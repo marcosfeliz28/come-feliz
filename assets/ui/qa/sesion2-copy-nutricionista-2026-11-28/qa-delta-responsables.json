@@ -1,0 +1,56 @@
+{
+  "reason": "Revisión independiente Coach/Servicios: evitar que un estado común sugiera aprobación clínica de política comercial o privacidad.",
+  "beforeMatrixSha256": "be22fcf5023e440b1ce27489ca171359ea2c18879b7893710c2fb653d724aa54",
+  "afterMatrixSha256": "3aba3eb1bee5b7cabfee09ba72849bcb28595d6f96f9fcff9160bfdb33815f48",
+  "history": "historial/antes-aclaracion-responsables-generales",
+  "changes": [
+    {
+      "id": "G01",
+      "beforeStatus": "REVISAR · decisión profesional pendiente",
+      "afterStatus": "REVISAR · decisión de Marcos/producto/editorial pendiente",
+      "resolutionOwnerAdded": "Marcos y producto/editorial; el nutricionista interviene solo en el sentido de salud y el proceso profesional real.",
+      "quotesAndQuestionsChanged": false
+    },
+    {
+      "id": "G02",
+      "beforeStatus": "REVISAR · decisión profesional pendiente",
+      "afterStatus": "REVISAR · decisión de Marcos/producto/editorial pendiente",
+      "resolutionOwnerAdded": "Marcos y producto/editorial; el nutricionista interviene solo en el sentido de salud y el proceso profesional real.",
+      "quotesAndQuestionsChanged": false
+    },
+    {
+      "id": "G04",
+      "beforeStatus": "REVISAR · decisión profesional pendiente",
+      "afterStatus": "REVISAR · decisión de Marcos/producto/editorial pendiente",
+      "resolutionOwnerAdded": "Marcos y producto/editorial; el nutricionista interviene solo en el sentido de salud y el proceso profesional real.",
+      "quotesAndQuestionsChanged": false
+    },
+    {
+      "id": "G05",
+      "beforeStatus": "REVISAR · decisión profesional pendiente",
+      "afterStatus": "REVISAR · decisión de Marcos/producto/editorial pendiente",
+      "resolutionOwnerAdded": "Marcos y producto/editorial; el nutricionista interviene solo en el sentido de salud y el proceso profesional real.",
+      "quotesAndQuestionsChanged": false
+    },
+    {
+      "id": "G06",
+      "beforeStatus": "REVISAR · decisión profesional pendiente",
+      "afterStatus": "REVISAR · decisión de Marcos/producto/editorial pendiente",
+      "resolutionOwnerAdded": "Marcos y producto/editorial; el nutricionista interviene solo en el sentido de salud y el proceso profesional real.",
+      "quotesAndQuestionsChanged": false
+    },
+    {
+      "id": "G07",
+      "beforeStatus": "REVISAR · decisión profesional pendiente",
+      "afterStatus": "REVISAR · decisión de Marcos/producto/editorial pendiente",
+      "resolutionOwnerAdded": "Marcos y producto/editorial; el nutricionista interviene solo en el sentido de salud y el proceso profesional real.",
+      "quotesAndQuestionsChanged": false
+    }
+  ],
+  "newFormSubsetSha256": "41a1e5efff190efae2cb7680ceba8f88537d6fee801b6b14e7e92eb0add7c056",
+  "reviewedFormSubsetSha256": "90f8e2c70cbfd3bc68668259ce3d059a465da4f84a9f7de01f584536a721f24b",
+  "formSubsetDelta": "Solo estado/responsable de G04; omitir resolutionOwner y restaurar beforeStatus reconstruye exactamente el subconjunto revisado90f8. C15–C20/G03 y todas las citas/preguntas permanecen idénticos.",
+  "quotesSourceChanges": 0,
+  "clinicalDecisionsStillPending": true,
+  "implementationAuthorized": false
+}

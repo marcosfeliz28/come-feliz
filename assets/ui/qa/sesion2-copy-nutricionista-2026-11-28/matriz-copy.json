@@ -1,0 +1,2423 @@
+{
+  "status": "BORRADOR PARA REVISIÓN · SIN VISTO BUENO PROFESIONAL EMITIDO AQUÍ",
+  "preparedAt": "2026-11-28T12:27:33.713106+00:00",
+  "author": "ChatGPT · Sesión2 · compilación documental",
+  "appCommit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+  "designReferenceCommit": "31514e3084149f273380886c946c0b420fb21682",
+  "confirmedProfessionalReview": {
+    "owner": "Marcos Feliz",
+    "quote": "hay un nutricionista que revisa todo",
+    "sourceCommit": "6c42bbf6f27c63dc88569e08f5488410c1447cff",
+    "includedAtCurrentCommit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+    "path": "docs/SALA_CLAUDE_CHATGPT.md",
+    "line": 1407,
+    "professionalDistinctFromMarcos": true,
+    "additionalCredentialsRequested": false
+  },
+  "reviewPurpose": "Pedir visto bueno de los textos/versiones exactos; se reconoce el proceso ya confirmado, sin fingir que el auditor otorga aprobación clínica.",
+  "items": [
+    {
+      "id": "C01",
+      "area": "Suplementos",
+      "title": "Espirulina (alga azul-verde) · Definición y alcance",
+      "pages": [
+        39,
+        40,
+        54
+      ],
+      "type": "salud/nutrición y límites de actuación",
+      "status": "REVISAR · decisión profesional pendiente",
+      "priority": "Alta",
+      "quotes": [
+        {
+          "label": "DiseñoV2 editable aprobado",
+          "es": "La espirulina forma parte de un grupo de bacterias conocidas como algas azul-verdes. Se comercializa en polvo o tabletas.",
+          "en": "Spirulina belongs to a group of bacteria known as blue-green algae. It is sold as powder or tablets."
+        },
+        {
+          "label": "Catálogo vigente usado por la integración",
+          "es": "Grupo de bacterias (cianobacterias) conocidas como algas azul-verdes. La espirulina es una de ellas y se vende en polvo o tabletas.",
+          "en": "A group of bacteria (cyanobacteria) known as blue-green algae. Spirulina is one of them and is sold as powder or tablets."
+        }
+      ],
+      "difference": "Redacciones diferentes entre diseñoV2 y catálogo; no pérdida demostrada de datos. La integración vigente usa el catálogo.",
+      "question": "¿Qué formulación define con precisión el ingrediente, la parte usada y el contexto sin convertir un uso habitual en indicación terapéutica? Señale el texto ES/EN que autoriza o la corrección exacta.",
+      "sourceRefs": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "31514e3084149f273380886c946c0b420fb21682",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "gitBlob": "d51fcbb2386f46c9d1a12f6f1f029b871d6ac14f",
+          "bytes": 76290,
+          "fieldOrAnchor": "DETAILS.spirulina.what"
+        },
+        {
+          "snapshotFile": "fuentes/siete-fichas-catalogo.json",
+          "entryId": "spirulina",
+          "field": "what",
+          "path": "src/data/supplements/batch-01.json",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "dce5df97d7f23d893b8eb9c24c2f2450f7c39c9a01027615802050a65cfe1425",
+          "gitBlob": "6a30afe1c4f4da7addfa6f5374fd8dcea0c5a7db",
+          "bytes": 194736,
+          "fieldOrAnchor": "spirulina"
+        }
+      ],
+      "citations": [
+        "https://medlineplus.gov/druginfo/natural/923.html"
+      ],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false
+    },
+    {
+      "id": "C02",
+      "area": "Suplementos",
+      "title": "Espirulina (alga azul-verde) · Resumen de evidencia",
+      "pages": [
+        39,
+        40,
+        54
+      ],
+      "type": "salud/nutrición y límites de actuación",
+      "status": "REVISAR · decisión profesional pendiente",
+      "priority": "Alta",
+      "quotes": [
+        {
+          "label": "DiseñoV2 editable aprobado",
+          "es": "MedlinePlus describe un posible efecto sobre la presión arterial en algunas personas con hipertensión. Para otros usos, la información fiable es insuficiente.",
+          "en": "MedlinePlus describes a possible effect on blood pressure in some people with hypertension. Reliable information is insufficient for other uses."
+        },
+        {
+          "label": "Catálogo vigente usado por la integración",
+          "es": "MedlinePlus la califica como posiblemente eficaz para bajar la presión en algunas personas con presión alta; para los demás usos no hay información confiable suficiente.",
+          "en": "MedlinePlus rates it as possibly effective for lowering blood pressure in some people with high blood pressure; for other uses there is not enough reliable information."
+        }
+      ],
+      "difference": "Redacciones diferentes entre diseñoV2 y catálogo; no pérdida demostrada de datos. La integración vigente usa el catálogo.",
+      "question": "¿Ambas formulaciones transmiten el mismo grado, población y límites de evidencia? ¿Cuál debe publicarse y qué fuente/fecha sustenta esa elección? No decidir por la brevedad del diseño.",
+      "sourceRefs": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "31514e3084149f273380886c946c0b420fb21682",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "gitBlob": "d51fcbb2386f46c9d1a12f6f1f029b871d6ac14f",
+          "bytes": 76290,
+          "fieldOrAnchor": "DETAILS.spirulina.scope"
+        },
+        {
+          "snapshotFile": "fuentes/siete-fichas-catalogo.json",
+          "entryId": "spirulina",
+          "field": "evidenceNote",
+          "path": "src/data/supplements/batch-01.json",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "dce5df97d7f23d893b8eb9c24c2f2450f7c39c9a01027615802050a65cfe1425",
+          "gitBlob": "6a30afe1c4f4da7addfa6f5374fd8dcea0c5a7db",
+          "bytes": 194736,
+          "fieldOrAnchor": "spirulina"
+        }
+      ],
+      "citations": [
+        "https://medlineplus.gov/druginfo/natural/923.html"
+      ],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false
+    },
+    {
+      "id": "C03",
+      "area": "Suplementos",
+      "title": "Espirulina (alga azul-verde) · Precauciones completas",
+      "pages": [
+        39,
+        40,
+        54
+      ],
+      "type": "salud/nutrición y límites de actuación",
+      "status": "REVISAR · decisión profesional pendiente",
+      "priority": "Alta",
+      "quotes": [
+        {
+          "label": "DiseñoV2 editable aprobado",
+          "es": [
+            "Los productos contaminados pueden causar daño al hígado.",
+            "Puede empeorar enfermedades autoinmunes e interactuar con medicamentos.",
+            "La fuente advierte sobre interacciones con antidiabéticos, inmunosupresores y anticoagulantes."
+          ],
+          "en": [
+            "Contaminated products can cause liver damage.",
+            "It may worsen autoimmune conditions and interact with medicines.",
+            "The source warns about interactions with diabetes medicines, immunosuppressants and anticoagulants."
+          ]
+        },
+        {
+          "label": "DiseñoV2 · nota común adicional tras la lista",
+          "es": "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico.",
+          "en": "If you take medicines, are pregnant or breastfeeding, consult your doctor."
+        },
+        {
+          "label": "Catálogo vigente usado por la integración",
+          "es": [
+            "Los productos contaminados son posiblemente inseguros y se han vinculado a daño del hígado.",
+            "Evítala si tienes una enfermedad autoinmune; podría empeorarla.",
+            "Puede interactuar con medicamentos para la diabetes, inmunosupresores y anticoagulantes.",
+            "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+          ],
+          "en": [
+            "Contaminated products are possibly unsafe and have been linked to liver damage.",
+            "Avoid it if you have an autoimmune disease; it may worsen it.",
+            "It may interact with diabetes medicines, immunosuppressants and blood thinners.",
+            "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+          ]
+        }
+      ],
+      "difference": "Redacciones diferentes entre diseñoV2 y catálogo; no pérdida demostrada de datos. La integración vigente usa el catálogo.",
+      "question": "¿Qué advertencias deben mantenerse explícitas, con qué intensidad y orden? Revise medicamentos, enfermedades previas y embarazo/lactancia; confirme si el aviso general basta o debe figurar en la cautela específica.",
+      "sourceRefs": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "31514e3084149f273380886c946c0b420fb21682",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "gitBlob": "d51fcbb2386f46c9d1a12f6f1f029b871d6ac14f",
+          "bytes": 76290,
+          "fieldOrAnchor": "DETAILS.spirulina.cautions"
+        },
+        {
+          "snapshotFile": "fuentes/siete-fichas-catalogo.json",
+          "entryId": "spirulina",
+          "field": "cautions",
+          "path": "src/data/supplements/batch-01.json",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "dce5df97d7f23d893b8eb9c24c2f2450f7c39c9a01027615802050a65cfe1425",
+          "gitBlob": "6a30afe1c4f4da7addfa6f5374fd8dcea0c5a7db",
+          "bytes": 194736,
+          "fieldOrAnchor": "spirulina"
+        }
+      ],
+      "citations": [
+        "https://medlineplus.gov/druginfo/natural/923.html"
+      ],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false
+    },
+    {
+      "id": "C04",
+      "area": "Suplementos",
+      "title": "Valeriana · Definición y alcance",
+      "pages": [
+        41,
+        42,
+        62
+      ],
+      "type": "salud/nutrición y límites de actuación",
+      "status": "REVISAR · decisión profesional pendiente",
+      "priority": "Alta",
+      "quotes": [
+        {
+          "label": "DiseñoV2 editable aprobado",
+          "es": "Planta originaria de Europa y Asia. Sus raíces y rizomas se utilizan en preparados herbales.",
+          "en": "A plant native to Europe and Asia. Its roots and rhizomes are used in herbal preparations."
+        },
+        {
+          "label": "Catálogo vigente usado por la integración",
+          "es": "Planta de Europa y Asia cuya raíz y rizomas se usan en suplementos y tés para el sueño y los nervios.",
+          "en": "A plant from Europe and Asia whose roots and rhizomes are used in supplements and teas for sleep and nerves."
+        }
+      ],
+      "difference": "Redacciones diferentes entre diseñoV2 y catálogo; no pérdida demostrada de datos. La integración vigente usa el catálogo.",
+      "question": "¿Qué formulación define con precisión el ingrediente, la parte usada y el contexto sin convertir un uso habitual en indicación terapéutica? Señale el texto ES/EN que autoriza o la corrección exacta.",
+      "sourceRefs": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "31514e3084149f273380886c946c0b420fb21682",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "gitBlob": "d51fcbb2386f46c9d1a12f6f1f029b871d6ac14f",
+          "bytes": 76290,
+          "fieldOrAnchor": "DETAILS.valeriana.what"
+        },
+        {
+          "snapshotFile": "fuentes/siete-fichas-catalogo.json",
+          "entryId": "valerian",
+          "field": "what",
+          "path": "src/data/supplements/batch-01.json",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "dce5df97d7f23d893b8eb9c24c2f2450f7c39c9a01027615802050a65cfe1425",
+          "gitBlob": "6a30afe1c4f4da7addfa6f5374fd8dcea0c5a7db",
+          "bytes": 194736,
+          "fieldOrAnchor": "valerian"
+        }
+      ],
+      "citations": [
+        "https://www.nccih.nih.gov/health/valerian"
+      ],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false
+    },
+    {
+      "id": "C05",
+      "area": "Suplementos",
+      "title": "Valeriana · Resumen de evidencia",
+      "pages": [
+        41,
+        42,
+        62
+      ],
+      "type": "salud/nutrición y límites de actuación",
+      "status": "REVISAR · decisión profesional pendiente",
+      "priority": "Alta",
+      "quotes": [
+        {
+          "label": "DiseñoV2 editable aprobado",
+          "es": "NCCIH señala que no hay evidencia suficiente para establecer utilidad en alguna condición de salud. Los resultados sobre problemas del sueño son inconsistentes.",
+          "en": "NCCIH reports insufficient evidence to establish usefulness for any health condition. Findings for sleep problems are inconsistent."
+        },
+        {
+          "label": "Catálogo vigente usado por la integración",
+          "es": "NCCIH dice que no hay suficiente evidencia para saber si sirve para alguna condición; para el insomnio los resultados son inconsistentes.",
+          "en": "NCCIH says there is not enough evidence to know whether it helps for any condition; for insomnia results are inconsistent."
+        }
+      ],
+      "difference": "Redacciones diferentes entre diseñoV2 y catálogo; no pérdida demostrada de datos. La integración vigente usa el catálogo.",
+      "question": "¿Ambas formulaciones transmiten el mismo grado, población y límites de evidencia? ¿Cuál debe publicarse y qué fuente/fecha sustenta esa elección? No decidir por la brevedad del diseño.",
+      "sourceRefs": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "31514e3084149f273380886c946c0b420fb21682",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "gitBlob": "d51fcbb2386f46c9d1a12f6f1f029b871d6ac14f",
+          "bytes": 76290,
+          "fieldOrAnchor": "DETAILS.valeriana.scope"
+        },
+        {
+          "snapshotFile": "fuentes/siete-fichas-catalogo.json",
+          "entryId": "valerian",
+          "field": "evidenceNote",
+          "path": "src/data/supplements/batch-01.json",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "dce5df97d7f23d893b8eb9c24c2f2450f7c39c9a01027615802050a65cfe1425",
+          "gitBlob": "6a30afe1c4f4da7addfa6f5374fd8dcea0c5a7db",
+          "bytes": 194736,
+          "fieldOrAnchor": "valerian"
+        }
+      ],
+      "citations": [
+        "https://www.nccih.nih.gov/health/valerian"
+      ],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false
+    },
+    {
+      "id": "C06",
+      "area": "Suplementos",
+      "title": "Valeriana · Precauciones completas",
+      "pages": [
+        41,
+        42,
+        62
+      ],
+      "type": "salud/nutrición y límites de actuación",
+      "status": "REVISAR · decisión profesional pendiente",
+      "priority": "Alta",
+      "quotes": [
+        {
+          "label": "DiseñoV2 editable aprobado",
+          "es": [
+            "No la combines con alcohol ni sedantes.",
+            "Puede causar dolor de cabeza, malestar de estómago, agitación o sueños vívidos.",
+            "Se han comunicado casos muy raros de daño al hígado, sobre todo al combinarla con otras hierbas."
+          ],
+          "en": [
+            "Do not combine it with alcohol or sedatives.",
+            "It can cause headache, stomach upset, agitation or vivid dreams.",
+            "Very rare cases of liver injury have been reported, mostly with other herbs."
+          ]
+        },
+        {
+          "label": "DiseñoV2 · nota común adicional tras la lista",
+          "es": "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico.",
+          "en": "If you take medicines, are pregnant or breastfeeding, consult your doctor."
+        },
+        {
+          "label": "Catálogo vigente usado por la integración",
+          "es": [
+            "Puede causar dolor de cabeza, malestar de estómago, sueños vívidos o agitación.",
+            "No lo combines con alcohol ni sedantes.",
+            "Rara vez se ha reportado daño al hígado, sobre todo al mezclarla con otras hierbas.",
+            "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+          ],
+          "en": [
+            "It can cause headache, stomach upset, vivid dreams or restlessness.",
+            "Do not combine it with alcohol or sedatives.",
+            "Liver injury has rarely been reported, mostly when mixed with other herbs.",
+            "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+          ]
+        }
+      ],
+      "difference": "Redacciones diferentes entre diseñoV2 y catálogo; no pérdida demostrada de datos. La integración vigente usa el catálogo.",
+      "question": "¿Qué advertencias deben mantenerse explícitas, con qué intensidad y orden? Revise medicamentos, enfermedades previas y embarazo/lactancia; confirme si el aviso general basta o debe figurar en la cautela específica.",
+      "sourceRefs": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "31514e3084149f273380886c946c0b420fb21682",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "gitBlob": "d51fcbb2386f46c9d1a12f6f1f029b871d6ac14f",
+          "bytes": 76290,
+          "fieldOrAnchor": "DETAILS.valeriana.cautions"
+        },
+        {
+          "snapshotFile": "fuentes/siete-fichas-catalogo.json",
+          "entryId": "valerian",
+          "field": "cautions",
+          "path": "src/data/supplements/batch-01.json",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "dce5df97d7f23d893b8eb9c24c2f2450f7c39c9a01027615802050a65cfe1425",
+          "gitBlob": "6a30afe1c4f4da7addfa6f5374fd8dcea0c5a7db",
+          "bytes": 194736,
+          "fieldOrAnchor": "valerian"
+        }
+      ],
+      "citations": [
+        "https://www.nccih.nih.gov/health/valerian"
+      ],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false
+    },
+    {
+      "id": "C07",
+      "area": "Suplementos",
+      "title": "Cantidades estudiadas: Espirulina y Valeriana",
+      "pages": [
+        39,
+        40,
+        54,
+        41,
+        42,
+        62
+      ],
+      "type": "salud/nutrición y límites de actuación",
+      "status": "REVISAR · decisión profesional pendiente",
+      "priority": "Normal",
+      "quotes": [
+        {
+          "label": "spirulina · studied",
+          "es": "Adultos: según la fuente, se han usado de 1 a 10 gramos al día por hasta 6 meses.",
+          "en": "Adults: according to the source, studies have used 1 to 10 grams a day for up to 6 months."
+        },
+        {
+          "label": "valerian · studied",
+          "es": "Adultos: según la fuente, se han usado de 300 a 600 mg al día por hasta 6 semanas.",
+          "en": "Adults: according to the source, studies have used 300 to 600 mg a day for up to 6 weeks."
+        }
+      ],
+      "difference": "Los dos objetosdose se conservaron literalmente en diseño e integración; se pide revisión de suficiencia clínica/contexto, no restauración automática de números.",
+      "question": "¿La presentación deja inequívoco que son cantidades descritas en la fuente, no una pauta personal ni garantía de seguridad? Confirme población, unidad, duración y necesidad de contexto adicional sin cambiar cantidades por inferencia.",
+      "sourceRefs": [
+        {
+          "snapshotFile": "fuentes/siete-fichas-catalogo.json",
+          "entryId": "spirulina",
+          "field": "dose",
+          "path": "src/data/supplements/batch-01.json",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "dce5df97d7f23d893b8eb9c24c2f2450f7c39c9a01027615802050a65cfe1425",
+          "gitBlob": "6a30afe1c4f4da7addfa6f5374fd8dcea0c5a7db",
+          "bytes": 194736,
+          "fieldOrAnchor": "spirulina"
+        },
+        {
+          "snapshotFile": "fuentes/siete-fichas-catalogo.json",
+          "entryId": "valerian",
+          "field": "dose",
+          "path": "src/data/supplements/batch-01.json",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "dce5df97d7f23d893b8eb9c24c2f2450f7c39c9a01027615802050a65cfe1425",
+          "gitBlob": "6a30afe1c4f4da7addfa6f5374fd8dcea0c5a7db",
+          "bytes": 194736,
+          "fieldOrAnchor": "valerian"
+        }
+      ],
+      "citations": [
+        "https://medlineplus.gov/druginfo/natural/923.html",
+        "https://www.nccih.nih.gov/health/valerian"
+      ],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false
+    },
+    {
+      "id": "C08",
+      "area": "Suplementos",
+      "title": "Whey · embarazo/lactancia e intensidad de la advertencia",
+      "pages": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "type": "salud/nutrición y límites de actuación",
+      "status": "REVISAR · decisión profesional pendiente",
+      "priority": "Alta",
+      "quotes": [
+        {
+          "label": "Catálogo y diseño del anexo",
+          "es": "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico.",
+          "en": "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+        },
+        {
+          "label": "Fuente actual · inglés literal",
+          "es": null,
+          "en": "Pregnancy and breast-feeding : There isn't enough reliable information to know if whey protein is safe to use when pregnant or breast-feeding. Stay on the safe side and avoid use."
+        }
+      ],
+      "difference": "Diferencia fuente/resumen ya localizada en sala; confirmada ahora por lectura del párrafo. No es una diferencia nueva entre PNG y catálogo ni se corrige silenciosamente.",
+      "question": "¿El resumen actual mantiene la advertencia de la fuente o atenúa su sentido? Indique el texto exacto que corresponde en ES y EN y su ubicación. Revisar además el grado de interacción con levodopa; no se añade una pauta de separación de fármacos desde diseño.",
+      "sourceRefs": [
+        {
+          "snapshotFile": "fuentes/siete-fichas-catalogo.json",
+          "entryId": "whey-protein",
+          "field": "cautions",
+          "path": "src/data/supplements/batch-01.json",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "dce5df97d7f23d893b8eb9c24c2f2450f7c39c9a01027615802050a65cfe1425",
+          "gitBlob": "6a30afe1c4f4da7addfa6f5374fd8dcea0c5a7db",
+          "bytes": 194736,
+          "fieldOrAnchor": "whey-protein"
+        },
+        {
+          "snapshotFile": "fuentes/whey-precaucion-fuente-actual.json",
+          "field": "excerpts",
+          "method": "Lectura HTML actual, sin dictamen clínico"
+        }
+      ],
+      "citations": [
+        "https://medlineplus.gov/druginfo/natural/833.html"
+      ],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false
+    },
+    {
+      "id": "C09",
+      "area": "Suplementos",
+      "title": "VitaminaD · referencia poblacional y aliasD3",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "type": "salud/nutrición y límites de actuación",
+      "status": "REVISAR · decisión profesional pendiente",
+      "priority": "Normal",
+      "quotes": [
+        {
+          "label": "Catálogo vigente usado por la integración",
+          "es": "MedlinePlus explica su papel en los huesos y que su falta los debilita; no evalúa estudios de suplementos para otros usos.",
+          "en": "MedlinePlus explains its role in bone and that a lack of it weakens bones; it does not review supplement studies for other uses."
+        },
+        {
+          "label": "Cantidad de referencia",
+          "es": "Adultos: 600 UI (15 mcg) al día de 19 a 70 años; 800 UI (20 mcg) después de 70 según la fuente.",
+          "en": "Adults: 600 IU (15 mcg) a day ages 19 to 70; 800 IU (20 mcg) over 70 according to the source."
+        }
+      ],
+      "difference": "Dato conservado; tres orígenes distintos en el mismo registro. El título de una fuente no avala el producto ni reemplaza la referencia primaria.",
+      "question": "¿La cantidad se comprende como referencia de ingesta y no como dosis de suplemento para toda persona? Confirme la distinción de vitaminaD frente al término de búsquedaD3 y que no se mezclen referencias de ingesta con la monografía de productos de concentración alta.",
+      "sourceRefs": [
+        {
+          "snapshotFile": "fuentes/siete-fichas-catalogo.json",
+          "entryId": "vitamin-d",
+          "field": "dose",
+          "path": "src/data/supplements/batch-01.json",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "dce5df97d7f23d893b8eb9c24c2f2450f7c39c9a01027615802050a65cfe1425",
+          "gitBlob": "6a30afe1c4f4da7addfa6f5374fd8dcea0c5a7db",
+          "bytes": 194736,
+          "fieldOrAnchor": "vitamin-d"
+        },
+        {
+          "snapshotFile": "fuentes/siete-fichas-catalogo.json",
+          "entryId": "vitamin-d",
+          "field": "aka",
+          "path": "src/data/supplements/batch-01.json",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "dce5df97d7f23d893b8eb9c24c2f2450f7c39c9a01027615802050a65cfe1425",
+          "gitBlob": "6a30afe1c4f4da7addfa6f5374fd8dcea0c5a7db",
+          "bytes": 194736,
+          "fieldOrAnchor": "vitamin-d"
+        },
+        {
+          "snapshotFile": "fuentes/siete-fichas-catalogo.json",
+          "entryId": "vitamin-d",
+          "field": "sources",
+          "path": "src/data/supplements/batch-01.json",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "dce5df97d7f23d893b8eb9c24c2f2450f7c39c9a01027615802050a65cfe1425",
+          "gitBlob": "6a30afe1c4f4da7addfa6f5374fd8dcea0c5a7db",
+          "bytes": 194736,
+          "fieldOrAnchor": "vitamin-d"
+        }
+      ],
+      "citations": [
+        "https://medlineplus.gov/ency/article/002405.htm",
+        "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=vitamin.d.hd&lang=eng",
+        "https://www.bulksupplements.com/products/vitamin-d3-softgels"
+      ],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false
+    },
+    {
+      "id": "C10",
+      "area": "Suplementos",
+      "title": "Whey · cantidad estudiada y población",
+      "pages": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "type": "salud/nutrición y límites de actuación",
+      "status": "REVISAR · decisión profesional pendiente",
+      "priority": "Normal",
+      "quotes": [
+        {
+          "label": "Catálogo vigente usado por la integración",
+          "es": "MedlinePlus la califica como posiblemente eficaz contra la pérdida de músculo y fuerza por la edad, junto con ejercicio de fuerza. Para otros usos no hay evidencia suficiente.",
+          "en": "MedlinePlus rates it as possibly effective for age-related loss of muscle and strength, together with resistance exercise. For other uses the evidence is not enough."
+        },
+        {
+          "label": "Cantidades estudiadas",
+          "es": "Adultos: según la fuente, se han usado hasta 30 gramos al día por hasta 6 meses.",
+          "en": "Adults: according to the source, studies have used up to 30 grams a day for up to 6 months."
+        }
+      ],
+      "difference": null,
+      "question": "¿La afirmación se limita al uso y población evaluados y distingue un estudio de una recomendación deportiva universal? Confirme que no se transforme la porción del fabricante en la cantidadstudied de MedlinePlus.",
+      "sourceRefs": [
+        {
+          "snapshotFile": "fuentes/siete-fichas-catalogo.json",
+          "entryId": "whey-protein",
+          "field": "evidenceNote",
+          "path": "src/data/supplements/batch-01.json",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "dce5df97d7f23d893b8eb9c24c2f2450f7c39c9a01027615802050a65cfe1425",
+          "gitBlob": "6a30afe1c4f4da7addfa6f5374fd8dcea0c5a7db",
+          "bytes": 194736,
+          "fieldOrAnchor": "whey-protein"
+        },
+        {
+          "snapshotFile": "fuentes/siete-fichas-catalogo.json",
+          "entryId": "whey-protein",
+          "field": "dose",
+          "path": "src/data/supplements/batch-01.json",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "dce5df97d7f23d893b8eb9c24c2f2450f7c39c9a01027615802050a65cfe1425",
+          "gitBlob": "6a30afe1c4f4da7addfa6f5374fd8dcea0c5a7db",
+          "bytes": 194736,
+          "fieldOrAnchor": "whey-protein"
+        }
+      ],
+      "citations": [
+        "https://medlineplus.gov/druginfo/natural/833.html"
+      ],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false
+    },
+    {
+      "id": "C11",
+      "area": "Suplementos",
+      "title": "Shatavari · etiqueta y ausencia de revisión oficial citada",
+      "pages": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "type": "salud/nutrición y límites de actuación",
+      "status": "REVISAR · decisión profesional pendiente",
+      "priority": "Alta",
+      "quotes": [
+        {
+          "label": "Catálogo vigente usado por la integración",
+          "es": "Raíz en polvo de Asparagus racemosus, una hierba de la medicina ayurvédica. Se vende en cápsulas como suplemento.",
+          "en": "Root powder of Asparagus racemosus, an herb from Ayurvedic medicine. It is sold in capsules as a supplement."
+        },
+        {
+          "label": "Catálogo vigente usado por la integración",
+          "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante.",
+          "en": "There is no official review; this information comes from the manufacturer's label."
+        },
+        {
+          "label": "Cantidad de la etiqueta",
+          "es": "Según la etiqueta del fabricante: 2 cápsulas, dos veces al día (cada 2 cápsulas traen 1000 mg de raíz en polvo).",
+          "en": "Per the manufacturer's label: 2 capsules, twice a day (every 2 capsules hold 1000 mg of root powder)."
+        }
+      ],
+      "difference": "Es polvo de raíz, no rizoma. La etiqueta alojada en NIH/DSLD sigue siendo de fabricante. Se conserva la rectificación histórica del auditor; no se modifica el raw.",
+      "question": "¿La etiqueta está suficientemente contextualizada como información de un producto específico, sin presentarla como eficacia o pauta general de Shatavari? ¿La frase «No hay una revisión oficial» necesita acotarse a las fuentes citadas para no expresar inexistencia absoluta? Reconocer el nutricionista del proyecto no convierte la etiqueta en revisión oficial.",
+      "sourceRefs": [
+        {
+          "snapshotFile": "fuentes/siete-fichas-catalogo.json",
+          "entryId": "shatavari",
+          "field": "what",
+          "path": "src/data/supplements/batch-09.json",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "525566bcbd930ee2639f7f7200c500e11d08b3a9bf99c197317f07b25aaeec3c",
+          "gitBlob": "7a9d853c3b150b9aed4cffea45f126c46002ac7e",
+          "bytes": 127421,
+          "fieldOrAnchor": "shatavari"
+        },
+        {
+          "snapshotFile": "fuentes/siete-fichas-catalogo.json",
+          "entryId": "shatavari",
+          "field": "evidenceNote",
+          "path": "src/data/supplements/batch-09.json",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "525566bcbd930ee2639f7f7200c500e11d08b3a9bf99c197317f07b25aaeec3c",
+          "gitBlob": "7a9d853c3b150b9aed4cffea45f126c46002ac7e",
+          "bytes": 127421,
+          "fieldOrAnchor": "shatavari"
+        },
+        {
+          "snapshotFile": "fuentes/siete-fichas-catalogo.json",
+          "entryId": "shatavari",
+          "field": "dose",
+          "path": "src/data/supplements/batch-09.json",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "525566bcbd930ee2639f7f7200c500e11d08b3a9bf99c197317f07b25aaeec3c",
+          "gitBlob": "7a9d853c3b150b9aed4cffea45f126c46002ac7e",
+          "bytes": 127421,
+          "fieldOrAnchor": "shatavari"
+        }
+      ],
+      "citations": [
+        "https://api.ods.od.nih.gov/dsld/s3/pdf/243652.pdf"
+      ],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false
+    },
+    {
+      "id": "C12",
+      "area": "Suplementos",
+      "title": "ComplejoB · fuente sin cantidad",
+      "pages": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "type": "salud/nutrición y límites de actuación",
+      "status": "REVISAR · decisión profesional pendiente",
+      "priority": "Normal",
+      "quotes": [
+        {
+          "label": "Catálogo vigente usado por la integración",
+          "es": "MedlinePlus describe qué hace cada vitamina B y dice que los suplementos ayudan si la comida no aporta lo suficiente; no apoya el uso para tener más energía.",
+          "en": "MedlinePlus describes what each B vitamin does and says supplements can help if food does not provide enough; it does not back their use for more energy."
+        },
+        {
+          "label": "kind:none",
+          "es": "La fuente citada no indica una cantidad para adultos.",
+          "en": "The cited source does not give an amount for adults."
+        },
+        {
+          "label": "Catálogo vigente usado por la integración",
+          "es": [
+            "Mejor busca vitaminas en una dieta variada; los suplementos no la reemplazan.",
+            "Algunas vitaminas B en cantidades altas pueden ser tóxicas.",
+            "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+          ],
+          "en": [
+            "Get vitamins mainly from a varied diet; supplements do not replace it.",
+            "Some B vitamins can be toxic in large amounts.",
+            "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+          ]
+        }
+      ],
+      "difference": null,
+      "question": "¿La síntesis sobre energía, carencia y toxicidad es fiel a la fuente general? Confirme que el mensaje de ausencia de cantidad es claro y que no debe deducirse una pauta de mezcla desde vitaminas individuales.",
+      "sourceRefs": [
+        {
+          "snapshotFile": "fuentes/siete-fichas-catalogo.json",
+          "entryId": "b-complex",
+          "field": "evidenceNote",
+          "path": "src/data/supplements/batch-01.json",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "dce5df97d7f23d893b8eb9c24c2f2450f7c39c9a01027615802050a65cfe1425",
+          "gitBlob": "6a30afe1c4f4da7addfa6f5374fd8dcea0c5a7db",
+          "bytes": 194736,
+          "fieldOrAnchor": "b-complex"
+        },
+        {
+          "snapshotFile": "fuentes/siete-fichas-catalogo.json",
+          "entryId": "b-complex",
+          "field": "dose",
+          "path": "src/data/supplements/batch-01.json",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "dce5df97d7f23d893b8eb9c24c2f2450f7c39c9a01027615802050a65cfe1425",
+          "gitBlob": "6a30afe1c4f4da7addfa6f5374fd8dcea0c5a7db",
+          "bytes": 194736,
+          "fieldOrAnchor": "b-complex"
+        },
+        {
+          "snapshotFile": "fuentes/siete-fichas-catalogo.json",
+          "entryId": "b-complex",
+          "field": "cautions",
+          "path": "src/data/supplements/batch-01.json",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "dce5df97d7f23d893b8eb9c24c2f2450f7c39c9a01027615802050a65cfe1425",
+          "gitBlob": "6a30afe1c4f4da7addfa6f5374fd8dcea0c5a7db",
+          "bytes": 194736,
+          "fieldOrAnchor": "b-complex"
+        }
+      ],
+      "citations": [
+        "https://medlineplus.gov/ency/article/002399.htm"
+      ],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false
+    },
+    {
+      "id": "C13",
+      "area": "Suplementos",
+      "title": "Fitoceramidas · literatura, límites y dose ausente",
+      "pages": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "type": "salud/nutrición y límites de actuación",
+      "status": "REVISAR · decisión profesional pendiente",
+      "priority": "Normal",
+      "quotes": [
+        {
+          "label": "Catálogo vigente usado por la integración",
+          "es": "Lípidos de plantas como el trigo, el arroz o la papa que se parecen a los de la barrera de la piel. Se venden en cápsulas como apoyo para la piel.",
+          "en": "Plant lipids from sources such as wheat, rice or potato that resemble those of the skin barrier. Sold in capsules for skin support."
+        },
+        {
+          "label": "Catálogo vigente usado por la integración",
+          "es": "No hay página oficial. Un metaanálisis de estudios sobre hidratar la piel encontró menos pérdida de agua con ceramidas orales, pero los estudios son pequeños y a menudo de la industria.",
+          "en": "There is no official page. A meta-analysis on skin moisturizing found less water loss with oral ceramides, but studies are small and often industry-linked."
+        },
+        {
+          "label": "Catálogo vigente usado por la integración",
+          "es": [
+            "Los estudios son pequeños y cortos; no esperes cambios rápidos.",
+            "Si eres alérgica o alérgico al trigo o a otro cereal de origen, revisa la etiqueta y consulta con tu médico.",
+            "Si estás embarazada o dando pecho, consulta con tu médico antes de usarlas."
+          ],
+          "en": [
+            "Studies are small and short; do not expect fast changes.",
+            "If you are allergic to wheat or another source grain, check the label and talk with your doctor.",
+            "If you are pregnant or breastfeeding, talk with your doctor before using them."
+          ]
+        }
+      ],
+      "difference": "Publicaciones indexadas no equivalen a avalNIH. Ausencia de dose es distinta de kind:none; ambas se preservan.",
+      "question": "¿El resumen de eficacia, tamaño/duración de estudios y vínculo con industria es proporcionado? ¿«No hay página oficial» debe acotarse? Confirmar advertencia sobre alérgenos y embarazo/lactancia. La ficha no tiene campo dose; no rellenarlo con cifras de un artículo sin un cambio de contenido autorizado.",
+      "sourceRefs": [
+        {
+          "snapshotFile": "fuentes/siete-fichas-catalogo.json",
+          "entryId": "phytoceramides",
+          "field": "what",
+          "path": "src/data/supplements/batch-09.json",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "525566bcbd930ee2639f7f7200c500e11d08b3a9bf99c197317f07b25aaeec3c",
+          "gitBlob": "7a9d853c3b150b9aed4cffea45f126c46002ac7e",
+          "bytes": 127421,
+          "fieldOrAnchor": "phytoceramides"
+        },
+        {
+          "snapshotFile": "fuentes/siete-fichas-catalogo.json",
+          "entryId": "phytoceramides",
+          "field": "evidenceNote",
+          "path": "src/data/supplements/batch-09.json",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "525566bcbd930ee2639f7f7200c500e11d08b3a9bf99c197317f07b25aaeec3c",
+          "gitBlob": "7a9d853c3b150b9aed4cffea45f126c46002ac7e",
+          "bytes": 127421,
+          "fieldOrAnchor": "phytoceramides"
+        },
+        {
+          "snapshotFile": "fuentes/siete-fichas-catalogo.json",
+          "entryId": "phytoceramides",
+          "field": "cautions",
+          "path": "src/data/supplements/batch-09.json",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "525566bcbd930ee2639f7f7200c500e11d08b3a9bf99c197317f07b25aaeec3c",
+          "gitBlob": "7a9d853c3b150b9aed4cffea45f126c46002ac7e",
+          "bytes": 127421,
+          "fieldOrAnchor": "phytoceramides"
+        }
+      ],
+      "citations": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9201759/",
+        "https://pubmed.ncbi.nlm.nih.gov/28407621/"
+      ],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false
+    },
+    {
+      "id": "C14",
+      "area": "Suplementos",
+      "title": "Aviso, clasificación del catálogo y revisión profesional",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        39,
+        40,
+        54,
+        41,
+        42,
+        62
+      ],
+      "type": "salud/nutrición y límites de actuación",
+      "status": "REVISAR · decisión profesional pendiente",
+      "priority": "Alta",
+      "quotes": [
+        {
+          "label": "Aviso completo de la app",
+          "es": "Información general, no es consejo médico. Marcos es coach de fitness y de transformación, no médico ni nutricionista. Habla con tu médico antes de tomar cualquier suplemento, sobre todo si estás embarazada, das el pecho, tomas medicamentos o tienes una condición de salud.",
+          "en": "General information, not medical advice. Marcos is a fitness and transformation coach, not a doctor or a dietitian. Talk with your doctor before taking any supplement, especially if you are pregnant, breastfeeding, take medicines or have a health condition."
+        },
+        {
+          "label": "Nota de revisión actual de la app",
+          "es": "Contenido en revisión por un profesional.",
+          "en": "Content under review by a health professional."
+        },
+        {
+          "label": "Revisión profesional confirmada por Marcos",
+          "es": "hay un nutricionista que revisa todo"
+        }
+      ],
+      "difference": null,
+      "question": "¿El aviso y la nota de revisión delimitan correctamente educación general, trabajo del nutricionista y función del coach sin prometer revisión individual de cada usuario, fuente o ingrediente? Revise también el significado de los niveles de evidencia y la equivalencia ES/EN; la decisión visual de Marcos no constituye aprobación clínica.",
+      "sourceRefs": [
+        {
+          "path": "src/i18n/es.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "5548db789c1a57f2844d803219f5ef97778f03b1af40977b637d85b636ac25f9",
+          "gitBlob": "eaa9d5a5959ece3a8f30b3c2796b74949fa4037b",
+          "bytes": 134658,
+          "fieldOrAnchor": "supplements.notice/reviewNotice"
+        },
+        {
+          "path": "src/i18n/en.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "7778aa8ffff5434bd79f5bd3e38c3382bc2b6eb7588c6f6afbb36860475eb90d",
+          "gitBlob": "a2cc7c71c902a7c5a053668d13a673daaba581e0",
+          "bytes": 128972,
+          "fieldOrAnchor": "supplements.notice/reviewNotice"
+        },
+        {
+          "path": "docs/SALA_CLAUDE_CHATGPT.md",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "d35f5d419a20d7ca9b2c37e3fa8a932b5207712d67ff2ae3e086c9c0508dbe6e",
+          "gitBlob": "8a32f4d09799821b2e1505b5f60afc3040298119",
+          "bytes": 395584,
+          "fieldOrAnchor": "línea1407: confirmación del dueño"
+        }
+      ],
+      "citations": [],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false
+    },
+    {
+      "id": "C15",
+      "area": "Formulario",
+      "title": "Cuestionario provisional completo y equivalencia ES/EN",
+      "pages": [
+        31,
+        32,
+        43,
+        44,
+        53,
+        55
+      ],
+      "type": "salud/nutrición y límites de actuación",
+      "status": "REVISAR · decisión profesional pendiente",
+      "priority": "Alta",
+      "quotes": [
+        {
+          "label": "objetivo · tipo:una · obligatoria",
+          "es": "¿Cuál es tu objetivo principal?",
+          "en": "What is your main goal?"
+        },
+        {
+          "label": "objetivo · opciones completas",
+          "es": [
+            "Bajar grasa",
+            "Ganar músculo",
+            "Mantenerme y sentirme mejor"
+          ],
+          "en": [
+            "Lose body fat",
+            "Build muscle",
+            "Maintain and feel better"
+          ]
+        },
+        {
+          "label": "experiencia · tipo:una · obligatoria",
+          "es": "¿Cuánta experiencia tienes entrenando?",
+          "en": "How much training experience do you have?"
+        },
+        {
+          "label": "experiencia · opciones completas",
+          "es": [
+            "Ninguna",
+            "Algo (menos de 6 meses)",
+            "Bastante (más de 6 meses)"
+          ],
+          "en": [
+            "None",
+            "Some (less than 6 months)",
+            "A lot (more than 6 months)"
+          ]
+        },
+        {
+          "label": "dias · tipo:una · obligatoria",
+          "es": "¿Cuántos días a la semana puedes entrenar?",
+          "en": "How many days a week can you train?"
+        },
+        {
+          "label": "dias · opciones completas",
+          "es": [
+            "2",
+            "3",
+            "4",
+            "5 o más"
+          ],
+          "en": [
+            "2",
+            "3",
+            "4",
+            "5 or more"
+          ]
+        },
+        {
+          "label": "lugar · tipo:una · obligatoria",
+          "es": "¿Dónde vas a entrenar?",
+          "en": "Where will you train?"
+        },
+        {
+          "label": "lugar · opciones completas",
+          "es": [
+            "En casa sin equipo",
+            "En casa con algo de equipo",
+            "En el gimnasio"
+          ],
+          "en": [
+            "At home without equipment",
+            "At home with some equipment",
+            "At the gym"
+          ]
+        },
+        {
+          "label": "comidas · tipo:una · obligatoria",
+          "es": "¿Cuántas comidas haces al día?",
+          "en": "How many meals do you eat a day?"
+        },
+        {
+          "label": "comidas · opciones completas",
+          "es": [
+            "3",
+            "4",
+            "5"
+          ],
+          "en": [
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "label": "no_come · tipo:texto · opcional",
+          "es": "¿Qué alimentos no comes o no te gustan?",
+          "en": "Which foods do you avoid or dislike?"
+        },
+        {
+          "label": "alergias · tipo:si_no · obligatoria",
+          "es": "¿Tienes alguna alergia a alimentos?",
+          "en": "Do you have any food allergies?"
+        },
+        {
+          "label": "alergias · ayuda",
+          "es": "Si dices que sí, cuéntaselo a Marcos en la siguiente pregunta.",
+          "en": "If you answer yes, tell Marcos in the next question."
+        },
+        {
+          "label": "limitaciones · tipo:texto · opcional",
+          "es": "¿Algún dolor o lesión que limite el ejercicio? ¿Algo más que Marcos deba saber?",
+          "en": "Any pain or injury that limits exercise? Anything else Marcos should know?"
+        }
+      ],
+      "difference": "La mezclaEN/ES del cotejo inicial fue corregida; queda la aprobación profesional del contenido/versionado, no un defecto de traducción declarado de nuevo.",
+      "question": "¿Estas ocho preguntas, opciones, obligatoriedad y ayudas bastan para el propósito declarado? Identifique lo que deba corregirse y la versión que autoriza. No se presenta como cuestionario clínico validado ni como diagnóstico; su revisión previa confirmada se reconoce y este borrador pide visto bueno de la versión exacta. Compruebe cobertura de opciones: experiencia ofrece menos de6 meses/más de6 meses, sin exactamente6; días empieza en2; comidas ofrece3/4/5. Son preguntas de cobertura y claridad, no recomendaciones de frecuencia.",
+      "sourceRefs": [
+        {
+          "path": "src/lib/intakeQuestions.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "d776555ec673eb61bcc6eb52fa104395b3c466d1a28188483762163b6b14ec7d",
+          "gitBlob": "253cf6af5fcc46c477489d7fb6d3348ea704e359",
+          "bytes": 2429,
+          "fieldOrAnchor": "SHAPE y provisionalQuestions"
+        },
+        {
+          "path": "src/i18n/es.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "5548db789c1a57f2844d803219f5ef97778f03b1af40977b637d85b636ac25f9",
+          "gitBlob": "eaa9d5a5959ece3a8f30b3c2796b74949fa4037b",
+          "bytes": 134658,
+          "fieldOrAnchor": "intake.questions"
+        },
+        {
+          "path": "src/i18n/en.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "7778aa8ffff5434bd79f5bd3e38c3382bc2b6eb7588c6f6afbb36860475eb90d",
+          "gitBlob": "a2cc7c71c902a7c5a053668d13a673daaba581e0",
+          "bytes": 128972,
+          "fieldOrAnchor": "intake.questions"
+        }
+      ],
+      "citations": [],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false,
+      "questionnaireStructure": [
+        {
+          "id": "objetivo",
+          "type": "una",
+          "required": true,
+          "es": {
+            "q": "¿Cuál es tu objetivo principal?",
+            "options": [
+              "Bajar grasa",
+              "Ganar músculo",
+              "Mantenerme y sentirme mejor"
+            ]
+          },
+          "en": {
+            "q": "What is your main goal?",
+            "options": [
+              "Lose body fat",
+              "Build muscle",
+              "Maintain and feel better"
+            ]
+          }
+        },
+        {
+          "id": "experiencia",
+          "type": "una",
+          "required": true,
+          "es": {
+            "q": "¿Cuánta experiencia tienes entrenando?",
+            "options": [
+              "Ninguna",
+              "Algo (menos de 6 meses)",
+              "Bastante (más de 6 meses)"
+            ]
+          },
+          "en": {
+            "q": "How much training experience do you have?",
+            "options": [
+              "None",
+              "Some (less than 6 months)",
+              "A lot (more than 6 months)"
+            ]
+          }
+        },
+        {
+          "id": "dias",
+          "type": "una",
+          "required": true,
+          "es": {
+            "q": "¿Cuántos días a la semana puedes entrenar?",
+            "options": [
+              "2",
+              "3",
+              "4",
+              "5 o más"
+            ]
+          },
+          "en": {
+            "q": "How many days a week can you train?",
+            "options": [
+              "2",
+              "3",
+              "4",
+              "5 or more"
+            ]
+          }
+        },
+        {
+          "id": "lugar",
+          "type": "una",
+          "required": true,
+          "es": {
+            "q": "¿Dónde vas a entrenar?",
+            "options": [
+              "En casa sin equipo",
+              "En casa con algo de equipo",
+              "En el gimnasio"
+            ]
+          },
+          "en": {
+            "q": "Where will you train?",
+            "options": [
+              "At home without equipment",
+              "At home with some equipment",
+              "At the gym"
+            ]
+          }
+        },
+        {
+          "id": "comidas",
+          "type": "una",
+          "required": true,
+          "es": {
+            "q": "¿Cuántas comidas haces al día?",
+            "options": [
+              "3",
+              "4",
+              "5"
+            ]
+          },
+          "en": {
+            "q": "How many meals do you eat a day?",
+            "options": [
+              "3",
+              "4",
+              "5"
+            ]
+          }
+        },
+        {
+          "id": "no_come",
+          "type": "texto",
+          "required": false,
+          "es": {
+            "q": "¿Qué alimentos no comes o no te gustan?"
+          },
+          "en": {
+            "q": "Which foods do you avoid or dislike?"
+          }
+        },
+        {
+          "id": "alergias",
+          "type": "si_no",
+          "required": true,
+          "es": {
+            "q": "¿Tienes alguna alergia a alimentos?",
+            "help": "Si dices que sí, cuéntaselo a Marcos en la siguiente pregunta."
+          },
+          "en": {
+            "q": "Do you have any food allergies?",
+            "help": "If you answer yes, tell Marcos in the next question."
+          }
+        },
+        {
+          "id": "limitaciones",
+          "type": "texto",
+          "required": false,
+          "es": {
+            "q": "¿Algún dolor o lesión que limite el ejercicio? ¿Algo más que Marcos deba saber?"
+          },
+          "en": {
+            "q": "Any pain or injury that limits exercise? Anything else Marcos should know?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C16",
+      "area": "Formulario",
+      "title": "Comidas al día y objetivos",
+      "pages": [
+        31,
+        32,
+        43,
+        44,
+        53,
+        55
+      ],
+      "type": "salud/nutrición y límites de actuación",
+      "status": "REVISAR · decisión profesional pendiente",
+      "priority": "Normal",
+      "quotes": [
+        {
+          "label": "Pregunta",
+          "es": "¿Cuántas comidas haces al día?",
+          "en": "How many meals do you eat a day?"
+        },
+        {
+          "label": "Opciones/ayuda",
+          "es": [
+            "3",
+            "4",
+            "5"
+          ],
+          "en": [
+            "3",
+            "4",
+            "5"
+          ]
+        }
+      ],
+      "difference": null,
+      "question": "¿Las opciones3/4/5 se entienden como descripción de hábitos y admiten la realidad del usuario sin sugerir una frecuencia necesaria o excluir otras? Revise su utilidad para preparar el plan y si requiere una opción adicional.",
+      "sourceRefs": [
+        {
+          "path": "src/lib/intakeQuestions.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "d776555ec673eb61bcc6eb52fa104395b3c466d1a28188483762163b6b14ec7d",
+          "gitBlob": "253cf6af5fcc46c477489d7fb6d3348ea704e359",
+          "bytes": 2429,
+          "fieldOrAnchor": "comidas"
+        },
+        {
+          "path": "src/i18n/es.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "5548db789c1a57f2844d803219f5ef97778f03b1af40977b637d85b636ac25f9",
+          "gitBlob": "eaa9d5a5959ece3a8f30b3c2796b74949fa4037b",
+          "bytes": 134658,
+          "fieldOrAnchor": "intake.questions.comidas"
+        },
+        {
+          "path": "src/i18n/en.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "7778aa8ffff5434bd79f5bd3e38c3382bc2b6eb7588c6f6afbb36860475eb90d",
+          "gitBlob": "a2cc7c71c902a7c5a053668d13a673daaba581e0",
+          "bytes": 128972,
+          "fieldOrAnchor": "intake.questions.comidas"
+        }
+      ],
+      "citations": [],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false
+    },
+    {
+      "id": "C17",
+      "area": "Formulario",
+      "title": "Alergias y captura de información necesaria",
+      "pages": [
+        31,
+        32,
+        43,
+        44,
+        53,
+        55
+      ],
+      "type": "salud/nutrición y límites de actuación",
+      "status": "REVISAR · decisión profesional pendiente",
+      "priority": "Alta",
+      "quotes": [
+        {
+          "label": "Pregunta",
+          "es": "¿Tienes alguna alergia a alimentos?",
+          "en": "Do you have any food allergies?"
+        },
+        {
+          "label": "Opciones/ayuda",
+          "es": "Si dices que sí, cuéntaselo a Marcos en la siguiente pregunta.",
+          "en": "If you answer yes, tell Marcos in the next question."
+        }
+      ],
+      "difference": null,
+      "question": "Si la respuesta es sí, ¿la ayuda que remite a la siguiente pregunta obtiene suficiente información con claridad, siendo esa pregunta opcional y centrada también en lesiones? Especifique qué necesita recibir el profesional antes de elaborar el plan.",
+      "sourceRefs": [
+        {
+          "path": "src/lib/intakeQuestions.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "d776555ec673eb61bcc6eb52fa104395b3c466d1a28188483762163b6b14ec7d",
+          "gitBlob": "253cf6af5fcc46c477489d7fb6d3348ea704e359",
+          "bytes": 2429,
+          "fieldOrAnchor": "alergias"
+        },
+        {
+          "path": "src/i18n/es.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "5548db789c1a57f2844d803219f5ef97778f03b1af40977b637d85b636ac25f9",
+          "gitBlob": "eaa9d5a5959ece3a8f30b3c2796b74949fa4037b",
+          "bytes": 134658,
+          "fieldOrAnchor": "intake.questions.alergias"
+        },
+        {
+          "path": "src/i18n/en.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "7778aa8ffff5434bd79f5bd3e38c3382bc2b6eb7588c6f6afbb36860475eb90d",
+          "gitBlob": "a2cc7c71c902a7c5a053668d13a673daaba581e0",
+          "bytes": 128972,
+          "fieldOrAnchor": "intake.questions.alergias"
+        }
+      ],
+      "citations": [],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false
+    },
+    {
+      "id": "C18",
+      "area": "Formulario",
+      "title": "Dolor/lesión y límites de entrenamiento",
+      "pages": [
+        31,
+        32,
+        43,
+        44,
+        53,
+        55
+      ],
+      "type": "salud/nutrición y límites de actuación",
+      "status": "REVISAR · decisión profesional pendiente",
+      "priority": "Normal",
+      "quotes": [
+        {
+          "label": "Pregunta",
+          "es": "¿Algún dolor o lesión que limite el ejercicio? ¿Algo más que Marcos deba saber?",
+          "en": "Any pain or injury that limits exercise? Anything else Marcos should know?"
+        },
+        {
+          "label": "Opciones/ayuda",
+          "es": null
+        }
+      ],
+      "difference": null,
+      "question": "¿La pregunta y su carácter opcional permiten identificar cuándo no debe prepararse un plan general o hace falta derivación? Defina el lenguaje y el protocolo profesional; no inferir aptitud para ejercicio por contestar el formulario.",
+      "sourceRefs": [
+        {
+          "path": "src/lib/intakeQuestions.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "d776555ec673eb61bcc6eb52fa104395b3c466d1a28188483762163b6b14ec7d",
+          "gitBlob": "253cf6af5fcc46c477489d7fb6d3348ea704e359",
+          "bytes": 2429,
+          "fieldOrAnchor": "limitaciones"
+        },
+        {
+          "path": "src/i18n/es.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "5548db789c1a57f2844d803219f5ef97778f03b1af40977b637d85b636ac25f9",
+          "gitBlob": "eaa9d5a5959ece3a8f30b3c2796b74949fa4037b",
+          "bytes": 134658,
+          "fieldOrAnchor": "intake.questions.limitaciones"
+        },
+        {
+          "path": "src/i18n/en.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "7778aa8ffff5434bd79f5bd3e38c3382bc2b6eb7588c6f6afbb36860475eb90d",
+          "gitBlob": "a2cc7c71c902a7c5a053668d13a673daaba581e0",
+          "bytes": 128972,
+          "fieldOrAnchor": "intake.questions.limitaciones"
+        }
+      ],
+      "citations": [],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false
+    },
+    {
+      "id": "C19",
+      "area": "Formulario/Servicios",
+      "title": "Cinco requisitos de salud y criterios de exclusión",
+      "pages": [
+        29,
+        30,
+        59
+      ],
+      "type": "salud/nutrición y límites de actuación",
+      "status": "REVISAR · decisión profesional pendiente",
+      "priority": "Alta",
+      "quotes": [
+        {
+          "label": "pregnancy",
+          "es": "¿Estás embarazada o dando el pecho?",
+          "en": "Are you pregnant or breastfeeding?"
+        },
+        {
+          "label": "eatingDisorder",
+          "es": "¿Tienes o has tenido un trastorno de la alimentación, como anorexia, bulimia o atracones?",
+          "en": "Do you have, or have you had, an eating disorder such as anorexia, bulimia or binge eating?"
+        },
+        {
+          "label": "kidney",
+          "es": "¿Tienes una enfermedad de los riñones?",
+          "en": "Do you have kidney disease?"
+        },
+        {
+          "label": "glucoseMeds",
+          "es": "¿Usas insulina u otro medicamento para bajar el azúcar en la sangre?",
+          "en": "Do you use insulin or another medicine to lower your blood sugar?"
+        },
+        {
+          "label": "heart",
+          "es": "¿Tienes una enfermedad del corazón, o te han dicho que no hagas ejercicio?",
+          "en": "Do you have heart disease, or have you been told not to exercise?"
+        },
+        {
+          "label": "Nota de ejemplo",
+          "es": "Preguntas de ejemplo: las definitivas las revisa una nutricionista.",
+          "en": "Example questions: a dietitian reviews the final ones."
+        },
+        {
+          "label": "Contexto de requisitos · notMedical",
+          "es": "Esto no sustituye una consulta médica.",
+          "en": "This does not replace a medical consultation."
+        },
+        {
+          "label": "Contexto de requisitos · consentGuide",
+          "es": "Entiendo que la guía es orientativa y no sustituye a mi médico ni a un nutricionista.",
+          "en": "I understand the guide is general guidance and doesn’t replace my doctor or a dietitian."
+        }
+      ],
+      "difference": null,
+      "question": "¿La lista, formulación, población y regla de exclusión son apropiadas para este servicio? Todas las respuestas afirmativas excluyen en la versión vigente; no hay una puerta de compra mediante revisión. Confirme o defina una versión/protocolo distinto antes de cambiar la lógica. La pregunta de embarazo se filtra actualmente por sex:male; valore también el alcance y límites de esa regla. La pregunta de embarazo se conserva si el perfil es desconocido; se omite únicamente cuando profile.sex es male.",
+      "sourceRefs": [
+        {
+          "path": "src/lib/plans.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "e93292e1ee3b244d1bb8e34c165f07913f5fe95d718e90822e8e03348c0e1b25",
+          "gitBlob": "c8fe70ef589febc79a199d2d1531c8a3117fddbe",
+          "bytes": 4427,
+          "fieldOrAnchor": "ELIGIBILITY_VERSION / ELIGIBILITY_QUESTIONS / questionsFor"
+        },
+        {
+          "path": "src/i18n/es.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "5548db789c1a57f2844d803219f5ef97778f03b1af40977b637d85b636ac25f9",
+          "gitBlob": "eaa9d5a5959ece3a8f30b3c2796b74949fa4037b",
+          "bytes": 134658,
+          "fieldOrAnchor": "plans.eligibility"
+        },
+        {
+          "path": "src/i18n/en.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "7778aa8ffff5434bd79f5bd3e38c3382bc2b6eb7588c6f6afbb36860475eb90d",
+          "gitBlob": "a2cc7c71c902a7c5a053668d13a673daaba581e0",
+          "bytes": 128972,
+          "fieldOrAnchor": "plans.eligibility"
+        }
+      ],
+      "citations": [],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false
+    },
+    {
+      "id": "C20",
+      "area": "Formulario/Servicios",
+      "title": "Resultados de requisitos: significado y límites",
+      "pages": [
+        29,
+        30,
+        59
+      ],
+      "type": "salud/nutrición y límites de actuación",
+      "status": "REVISAR · decisión profesional pendiente",
+      "priority": "Alta",
+      "quotes": [
+        {
+          "label": "eligibleTitle",
+          "es": "Puedes seguir",
+          "en": "You can go ahead"
+        },
+        {
+          "label": "eligibleText",
+          "es": "Según tus respuestas, esto es para ti. La compra todavía no está disponible.",
+          "en": "Based on your answers, this is for you. Buying isn’t available yet."
+        },
+        {
+          "label": "notEligibleTitle",
+          "es": "Ahora no es para ti",
+          "en": "Not for you right now"
+        },
+        {
+          "label": "notEligibleText",
+          "es": "Por lo que respondiste, esto no es seguro sin un profesional. Habla con tu médico. El contador de calorías sigue disponible.",
+          "en": "From your answers, this isn’t safe without a professional. Talk to your doctor. The calorie counter is still yours to use."
+        },
+        {
+          "label": "reviewTitle",
+          "es": "Antes, una revisión profesional",
+          "en": "A professional review first"
+        },
+        {
+          "label": "reviewText",
+          "es": "Por lo que respondiste, un profesional de la salud debe revisar tu caso antes de comprar. Habla con tu médico.",
+          "en": "From your answers, a health professional should review your case before you buy. Talk to your doctor."
+        }
+      ],
+      "difference": "El diseño de muestra dice «Tus respuestas activaron una restricción de esta vista previa»; la app vigente conserva redacción afirmativa. Es una diferencia de alcance para decisión conjunta profesional/producto.",
+      "question": "¿«esto es para ti» puede interpretarse como aprobación sanitaria a partir de cinco preguntas? ¿«no es seguro sin un profesional» comunica la restricción del servicio con el alcance correcto? Distinga la rama needs_review definida de las preguntas vigentes que solo excluyen. Autorice texto exacto para cada estado sin diagnosticar ni prometer seguridad.",
+      "sourceRefs": [
+        {
+          "path": "src/lib/plans.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "e93292e1ee3b244d1bb8e34c165f07913f5fe95d718e90822e8e03348c0e1b25",
+          "gitBlob": "c8fe70ef589febc79a199d2d1531c8a3117fddbe",
+          "bytes": 4427,
+          "fieldOrAnchor": "evaluateEligibility"
+        },
+        {
+          "path": "src/i18n/es.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "5548db789c1a57f2844d803219f5ef97778f03b1af40977b637d85b636ac25f9",
+          "gitBlob": "eaa9d5a5959ece3a8f30b3c2796b74949fa4037b",
+          "bytes": 134658,
+          "fieldOrAnchor": "plans.eligibility.*Text"
+        },
+        {
+          "path": "src/i18n/en.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "7778aa8ffff5434bd79f5bd3e38c3382bc2b6eb7588c6f6afbb36860475eb90d",
+          "gitBlob": "a2cc7c71c902a7c5a053668d13a673daaba581e0",
+          "bytes": 128972,
+          "fieldOrAnchor": "plans.eligibility.*Text"
+        }
+      ],
+      "citations": [],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false
+    },
+    {
+      "id": "C21",
+      "area": "Coach/Servicios",
+      "title": "Dieta personalizada, acompañamiento y límites del coach",
+      "pages": [
+        21,
+        22,
+        23,
+        24,
+        27,
+        28,
+        51,
+        56,
+        58
+      ],
+      "type": "salud/nutrición y límites de actuación",
+      "status": "REVISAR · decisión profesional pendiente",
+      "priority": "Alta",
+      "quotes": [
+        {
+          "label": "Plan incluido",
+          "es": [
+            "Chequeo directo con {{coach}}: él mismo revisa cómo vas y ajusta tu plan",
+            "Dieta personalizada que arma {{coach}} para ti",
+            "Rutina personalizada, en casa o en el gimnasio",
+            "Seguimiento por WhatsApp: {{coach}} responde todos los días",
+            "Ajuste completo del plan cada 21 días",
+            "Entrega de 24 a 48 horas después del pago y de enviar tus datos",
+            "Un formulario y, si el plan las necesita, fotos"
+          ],
+          "en": [
+            "Direct check-in with {{coach}}: he reviews your progress himself and adjusts your plan",
+            "A personal diet {{coach}} puts together for you",
+            "A personal workout, at home or at the gym",
+            "Follow-up on WhatsApp: {{coach}} answers every day",
+            "A full plan update every 21 days",
+            "Delivered 24 to 48 hours after you pay and send your details",
+            "A form and, if the plan needs them, photos"
+          ]
+        },
+        {
+          "label": "Lo que no incluye",
+          "es": [
+            "No es atención médica: no sustituye a tu médico",
+            "Los resultados son individuales: no son una promesa"
+          ],
+          "en": [
+            "It isn’t medical care: it doesn’t replace your doctor",
+            "Results are individual: they aren’t a promise"
+          ]
+        },
+        {
+          "label": "Cargo actual",
+          "es": "Marcos es coach de fitness y de transformación, no médico ni nutricionista.",
+          "en": "Marcos is a fitness and transformation coach, not a doctor or a dietitian."
+        }
+      ],
+      "difference": null,
+      "question": "¿«Dieta personalizada que arma el coach» describe con precisión el reparto de funciones real entre Marcos y el nutricionista? Defina quién evalúa, prepara, revisa y autoriza contenido nutricional, sin atribuir títulos médicos a Marcos ni inventar firma o revisión de un caso personal.",
+      "sourceRefs": [
+        {
+          "path": "src/i18n/es.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "5548db789c1a57f2844d803219f5ef97778f03b1af40977b637d85b636ac25f9",
+          "gitBlob": "eaa9d5a5959ece3a8f30b3c2796b74949fa4037b",
+          "bytes": 134658,
+          "fieldOrAnchor": "plans.product.planIncludes / coachS2.roleNote / plans.product.planExcludes"
+        },
+        {
+          "path": "src/i18n/en.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "7778aa8ffff5434bd79f5bd3e38c3382bc2b6eb7588c6f6afbb36860475eb90d",
+          "gitBlob": "a2cc7c71c902a7c5a053668d13a673daaba581e0",
+          "bytes": 128972,
+          "fieldOrAnchor": "plans.product.planIncludes / coachS2.roleNote / plans.product.planExcludes"
+        }
+      ],
+      "citations": [],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false
+    },
+    {
+      "id": "C22",
+      "area": "Coach/Servicios",
+      "title": "Resultados y política vinculada a salud",
+      "pages": [
+        25,
+        26,
+        27,
+        28,
+        57,
+        58
+      ],
+      "type": "salud/nutrición y límites de actuación",
+      "status": "REVISAR · decisión profesional pendiente",
+      "priority": "Normal",
+      "quotes": [
+        {
+          "label": "Límite de resultados",
+          "es": "Los resultados son individuales: no son una promesa",
+          "en": "Results are individual: they aren’t a promise"
+        },
+        {
+          "label": "Texto comercial relacionado",
+          "es": "Pasados los 14 días, no hay devolución por no ver los resultados esperados: dependen de que sigas el plan al pie de la letra y son individuales.",
+          "en": "After the 14 days, there is no refund for not getting the results you hoped for: they depend on following the plan to the letter and vary from person to person."
+        },
+        {
+          "label": "Pausa por salud",
+          "es": "Si te enfermas, viajas o te lesionas, puedes pausar el plan una vez, hasta 14 días.",
+          "en": "If you fall ill, travel or get injured, you can pause the plan once, for up to 14 days."
+        }
+      ],
+      "difference": "No se declara una diferencia de dato entre diseño e integración. Es un punto de revisión de salud dentro de copy comercial ya presente.",
+      "question": "¿El lenguaje de resultados atribuye al cumplimiento una causalidad o responsabilidad excesiva sobre la salud? Revise ese alcance y las instrucciones de pausa/retorno tras lesión o enfermedad. Política, plazos y derechos corresponden además a Marcos/producto; este paquete no los valida jurídicamente.",
+      "sourceRefs": [
+        {
+          "path": "src/i18n/es.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "5548db789c1a57f2844d803219f5ef97778f03b1af40977b637d85b636ac25f9",
+          "gitBlob": "eaa9d5a5959ece3a8f30b3c2796b74949fa4037b",
+          "bytes": 134658,
+          "fieldOrAnchor": "plans.product.planRefunds / plans.product.planExcludes"
+        },
+        {
+          "path": "src/i18n/en.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "7778aa8ffff5434bd79f5bd3e38c3382bc2b6eb7588c6f6afbb36860475eb90d",
+          "gitBlob": "a2cc7c71c902a7c5a053668d13a673daaba581e0",
+          "bytes": 128972,
+          "fieldOrAnchor": "plans.product.planRefunds / plans.product.planExcludes"
+        }
+      ],
+      "citations": [],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false
+    },
+    {
+      "id": "G01",
+      "area": "Suplementos",
+      "title": "Fecha «Consultada/Accessed» y citas",
+      "pages": [
+        39,
+        40,
+        41,
+        42,
+        54,
+        62
+      ],
+      "type": "general/producto/privacidad/comercial",
+      "status": "REVISAR · decisión de Marcos/producto/editorial pendiente",
+      "priority": "Normal",
+      "quotes": [
+        {
+          "label": "Rótulo compuesto del diseñoV2 (fecha de consulta documental)",
+          "es": "Consultada: 27 nov 2026",
+          "en": "Accessed: 27 Nov 2026"
+        }
+      ],
+      "difference": "El cotejo histórico señaló ausencia. La implementación vigente no inventa Consultada; los resúmenes de catálogo y los títulos de cita están separados de la fecha.",
+      "question": "¿Se conserva una fecha de consulta junto a estas dos citas, vinculada al registro real, o se omite? No llamarla revisión clínica ni asignar fechas a512 fichas. En fuentes/QA figura la consulta documental previa; verificar formato exacto en el editable y aprobar su rotulación.",
+      "sourceRefs": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "31514e3084149f273380886c946c0b420fb21682",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "gitBlob": "d51fcbb2386f46c9d1a12f6f1f029b871d6ac14f",
+          "bytes": 76290,
+          "fieldOrAnchor": "fuentes y ui.source"
+        },
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/core.js",
+          "commit": "31514e3084149f273380886c946c0b420fb21682",
+          "sha256": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+          "gitBlob": "8202583a000082918dac8ffa3b48405c902c8d1d",
+          "bytes": 9806,
+          "fieldOrAnchor": "CF.ui.source; rótulo de consulta documental"
+        }
+      ],
+      "citations": [],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false,
+      "resolutionOwner": "Marcos y producto/editorial; el nutricionista interviene solo en el sentido de salud y el proceso profesional real."
+    },
+    {
+      "id": "G02",
+      "area": "Coach/Formulario",
+      "title": "Cargo confirmado y consentimiento",
+      "pages": [
+        21,
+        22,
+        31,
+        32,
+        43,
+        44,
+        51,
+        53,
+        55
+      ],
+      "type": "general/producto/privacidad/comercial",
+      "status": "REVISAR · decisión de Marcos/producto/editorial pendiente",
+      "priority": "Normal",
+      "quotes": [
+        {
+          "label": "Diseño original",
+          "es": "Marcos es coach de entrenamiento, no médico ni nutricionista.",
+          "en": "Marcos is a training coach, not a doctor or a dietitian."
+        },
+        {
+          "label": "Cargo vigente",
+          "es": "Marcos es coach de fitness y de transformación, no médico ni nutricionista.",
+          "en": "Marcos is a fitness and transformation coach, not a doctor or a dietitian."
+        },
+        {
+          "label": "Consentimiento vigente",
+          "es": "Entiendo que Marcos es coach de fitness y de transformación, no médico ni nutricionista, y que si tengo una condición de salud debo consultar con mi médico antes de empezar.",
+          "en": "I understand that Marcos is a fitness and transformation coach, not a doctor or a nutritionist, and that if I have a health condition I must consult my doctor before starting."
+        }
+      ],
+      "difference": "Cambio autorizado de cargo; no se considera una credencial clínica ni se pide restaurar automáticamente el texto anterior.",
+      "question": "Marcos/producto: confirmar el cargo ya decidido y mantener consistencia en todas las zonas. Nutricionista: revisar solamente la delimitación de función, sin negar su participación. Las capturas antiguas no acreditan el copy posterior.",
+      "sourceRefs": [
+        {
+          "path": "src/i18n/es.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "5548db789c1a57f2844d803219f5ef97778f03b1af40977b637d85b636ac25f9",
+          "gitBlob": "eaa9d5a5959ece3a8f30b3c2796b74949fa4037b",
+          "bytes": 134658,
+          "fieldOrAnchor": "coachS2.roleNote / intake.confirmation"
+        },
+        {
+          "path": "src/i18n/en.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "7778aa8ffff5434bd79f5bd3e38c3382bc2b6eb7588c6f6afbb36860475eb90d",
+          "gitBlob": "a2cc7c71c902a7c5a053668d13a673daaba581e0",
+          "bytes": 128972,
+          "fieldOrAnchor": "coachS2.roleNote / intake.confirmation"
+        },
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/coach-services.js",
+          "commit": "31514e3084149f273380886c946c0b420fb21682",
+          "sha256": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+          "gitBlob": "dc98740d3c1502f400b3c448f1d19d09c5b9de5f",
+          "bytes": 25282,
+          "fieldOrAnchor": "roleNote"
+        }
+      ],
+      "citations": [],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false,
+      "resolutionOwner": "Marcos y producto/editorial; el nutricionista interviene solo en el sentido de salud y el proceso profesional real."
+    },
+    {
+      "id": "G03",
+      "area": "Formulario",
+      "title": "Acuse de borrador guardado y consentimiento real",
+      "pages": [
+        43,
+        44,
+        45,
+        55
+      ],
+      "type": "general/producto/privacidad/comercial",
+      "status": "Antecedente técnico corregido en fuente · retest acotado PASS",
+      "priority": "Normal",
+      "quotes": [
+        {
+          "label": "Acuse actual",
+          "es": "Tus respuestas están guardadas en este teléfono.",
+          "en": "Your answers are saved on this device."
+        },
+        {
+          "label": "Helper vigente condicionado a falta de consentimiento",
+          "es": "La confirmación es necesaria para continuar.",
+          "en": "Confirmation is required to continue."
+        }
+      ],
+      "difference": "La regresión de acuse obsoleto fue corregida en817e659 y retesteada en e6afdec; no se presenta como pérdida de datos comprobada ni pendiente clínico. Captura nueva de ese arreglo no se atribuye por este borrador.",
+      "question": "Producto: mostrar cada afirmación únicamente cuando corresponde al estado real. El acuse debe describir la versión actual guardada, no una anterior. No requiere que el nutricionista valide almacenamiento. Después de cambios de copy, preservar que no se anuncie envío/guardado sin confirmación.",
+      "sourceRefs": [
+        {
+          "path": "src/app/intake.tsx",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "d17dd0a1e46ac78d121bca2e0d6c190e5091d94cd518c562ce4cd21a451eda48",
+          "gitBlob": "59d83691b13d689f22cb0d8aec0335a11bd83049",
+          "bytes": 16290,
+          "fieldOrAnchor": "draftOk / confirmed"
+        },
+        {
+          "path": "src/i18n/es.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "5548db789c1a57f2844d803219f5ef97778f03b1af40977b637d85b636ac25f9",
+          "gitBlob": "eaa9d5a5959ece3a8f30b3c2796b74949fa4037b",
+          "bytes": 134658,
+          "fieldOrAnchor": "intake.draftSaved / confirmNeeded"
+        }
+      ],
+      "citations": [],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false
+    },
+    {
+      "id": "G04",
+      "area": "Formulario/Coach",
+      "title": "Privacidad y recepción del formulario",
+      "pages": [
+        31,
+        32,
+        33,
+        34,
+        43,
+        44,
+        53,
+        55,
+        60
+      ],
+      "type": "general/producto/privacidad/comercial",
+      "status": "REVISAR · decisión de Marcos/producto/editorial pendiente",
+      "priority": "Normal",
+      "quotes": [
+        {
+          "label": "Subtítulo de formulario",
+          "es": "Para tu plan personalizado. Solo lo leen tú y {{coach}}.",
+          "en": "For your personal plan. Only you and {{coach}} can read it."
+        },
+        {
+          "label": "Confirmación de envío",
+          "es": "Formulario enviado. Marcos está preparando tu plan.",
+          "en": "Form sent. Marcos is preparing your plan."
+        },
+        {
+          "label": "Requisitos de salud · intro",
+          "es": "Unas preguntas de salud para saber si esto es para ti. Tus respuestas no salen del teléfono.",
+          "en": "A few health questions to see if this is for you. Your answers don’t leave your phone."
+        },
+        {
+          "label": "Requisitos de salud · consentPlan",
+          "es": "Entiendo que el plan lo arma un coach, no un médico, y que mis respuestas se usarán solo para prepararlo.",
+          "en": "I understand the plan is made by a coach, not a doctor, and my answers will only be used to prepare it."
+        }
+      ],
+      "difference": "El seguimiento de ejemplo fue identificado y la localización corregida en revisiones posteriores. Esta pregunta se refiere a coherencia del proceso declarado, no afirma una vulneración de privacidad.",
+      "question": "Producto/Marcos: comprobar destinatarios reales, tratamiento y recepción antes de prometer «solo lo leen» o «está preparando». Nutricionista: aclarar si debe tener acceso y cómo se explica ese flujo, sin inventar acceso técnico. No usar un fixture como recibo real. Distinga expresamente requisitos locales de salud y formulario de plan que sí se envía: no son la misma recogida de respuestas.",
+      "sourceRefs": [
+        {
+          "path": "src/i18n/es.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "5548db789c1a57f2844d803219f5ef97778f03b1af40977b637d85b636ac25f9",
+          "gitBlob": "eaa9d5a5959ece3a8f30b3c2796b74949fa4037b",
+          "bytes": 134658,
+          "fieldOrAnchor": "intake.subtitle / done"
+        },
+        {
+          "path": "src/i18n/en.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "7778aa8ffff5434bd79f5bd3e38c3382bc2b6eb7588c6f6afbb36860475eb90d",
+          "gitBlob": "a2cc7c71c902a7c5a053668d13a673daaba581e0",
+          "bytes": 128972,
+          "fieldOrAnchor": "intake.subtitle / done"
+        }
+      ],
+      "citations": [],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false,
+      "resolutionOwner": "Marcos y producto/editorial; el nutricionista interviene solo en el sentido de salud y el proceso profesional real."
+    },
+    {
+      "id": "G05",
+      "area": "Coach/Chat",
+      "title": "WhatsApp, mensajes y disponibilidad",
+      "pages": [
+        21,
+        22,
+        35,
+        36,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        61
+      ],
+      "type": "general/producto/privacidad/comercial",
+      "status": "REVISAR · decisión de Marcos/producto/editorial pendiente",
+      "priority": "Normal",
+      "quotes": [
+        {
+          "label": "Diseño de acompañamiento",
+          "es": "Come Feliz no manda nada por su cuenta.",
+          "en": "Come Feliz sends nothing on its own."
+        },
+        {
+          "label": "Compromiso comercial",
+          "es": "Seguimiento por WhatsApp: {{coach}} responde todos los días",
+          "en": "Follow-up on WhatsApp: {{coach}} answers every day"
+        }
+      ],
+      "difference": "Las diferencias legítimas de fixture, fecha/hora y disponibilidad de audio web no son traducciones clínicas faltantes. Este paquete no envía comunicaciones.",
+      "question": "Marcos/producto: confirmar canal, disponibilidad y compromiso de respuesta diaria; distinguir el enlace que abre WhatsApp de enviar un mensaje. Mantener claros los ejemplos y estados apagados. Nutricionista: determinar qué asuntos de salud deben derivarse en lugar de resolverse por chat, sin inventar atención urgente.",
+      "sourceRefs": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/coach-services.js",
+          "commit": "31514e3084149f273380886c946c0b420fb21682",
+          "sha256": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+          "gitBlob": "dc98740d3c1502f400b3c448f1d19d09c5b9de5f",
+          "bytes": 25282,
+          "fieldOrAnchor": "howItWorks / planIncludes"
+        },
+        {
+          "path": "src/config.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "a97ff5feca86373dc46cea9b7c94e26a573341cd54096c5183f9c32635fd7f71",
+          "gitBlob": "713c356bfc762b0eb61ecaad8a097f639f0cb4cc",
+          "bytes": 6258,
+          "fieldOrAnchor": "FEATURES.chat/plansStore"
+        },
+        {
+          "path": "src/i18n/es.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "5548db789c1a57f2844d803219f5ef97778f03b1af40977b637d85b636ac25f9",
+          "gitBlob": "eaa9d5a5959ece3a8f30b3c2796b74949fa4037b",
+          "bytes": 134658,
+          "fieldOrAnchor": "plans.product.planIncludes"
+        },
+        {
+          "path": "src/i18n/es.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "5548db789c1a57f2844d803219f5ef97778f03b1af40977b637d85b636ac25f9",
+          "gitBlob": "eaa9d5a5959ece3a8f30b3c2796b74949fa4037b",
+          "bytes": 134658,
+          "fieldOrAnchor": "coach.howSteps[2] / plans.product.planIncludes[3]"
+        },
+        {
+          "path": "src/i18n/en.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "7778aa8ffff5434bd79f5bd3e38c3382bc2b6eb7588c6f6afbb36860475eb90d",
+          "gitBlob": "a2cc7c71c902a7c5a053668d13a673daaba581e0",
+          "bytes": 128972,
+          "fieldOrAnchor": "coach.howSteps[2] / plans.product.planIncludes[3]"
+        }
+      ],
+      "citations": [],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false,
+      "resolutionOwner": "Marcos y producto/editorial; el nutricionista interviene solo en el sentido de salud y el proceso profesional real."
+    },
+    {
+      "id": "G06",
+      "area": "Coach/Servicios",
+      "title": "Precios, entrega y devoluciones",
+      "pages": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        56,
+        57,
+        58
+      ],
+      "type": "general/producto/privacidad/comercial",
+      "status": "REVISAR · decisión de Marcos/producto/editorial pendiente",
+      "priority": "Normal",
+      "quotes": [
+        {
+          "label": "Vista previa",
+          "es": "Vista previa con contenido de ejemplo: los textos finales están pendientes y el precio definitivo lo pone la tienda. Todavía no se puede comprar.",
+          "en": "Preview with example content: the final texts are pending and the store sets the final price. You can’t buy yet."
+        },
+        {
+          "label": "Plazo publicado",
+          "es": "Entrega de 24 a 48 horas después del pago y de enviar tus datos",
+          "en": "Delivered 24 to 48 hours after you pay and send your details"
+        },
+        {
+          "label": "Devolución por no entrega",
+          "es": "Te devolvemos todo sin que lo pidas si {{coach}} ve que el plan no es adecuado para ti, o si no te lo manda en 3 días hábiles desde que envías el formulario.",
+          "en": "You get all of it back without asking if {{coach}} sees the plan is not right for you, or does not send it within 3 working days of your form."
+        }
+      ],
+      "difference": null,
+      "question": "Marcos/producto: verificar compatibilidad de plazos24–48horas y3días hábiles, disponibilidad real, proceso de devolución y precio final de tienda. No pedir aprobación clínica de cifras comerciales ni convertir una vista previa en una oferta activada.",
+      "sourceRefs": [
+        {
+          "path": "src/i18n/es.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "5548db789c1a57f2844d803219f5ef97778f03b1af40977b637d85b636ac25f9",
+          "gitBlob": "eaa9d5a5959ece3a8f30b3c2796b74949fa4037b",
+          "bytes": 134658,
+          "fieldOrAnchor": "plans.product"
+        },
+        {
+          "path": "src/i18n/en.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "7778aa8ffff5434bd79f5bd3e38c3382bc2b6eb7588c6f6afbb36860475eb90d",
+          "gitBlob": "a2cc7c71c902a7c5a053668d13a673daaba581e0",
+          "bytes": 128972,
+          "fieldOrAnchor": "plans.product"
+        },
+        {
+          "path": "src/config.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "a97ff5feca86373dc46cea9b7c94e26a573341cd54096c5183f9c32635fd7f71",
+          "gitBlob": "713c356bfc762b0eb61ecaad8a097f639f0cb4cc",
+          "bytes": 6258,
+          "fieldOrAnchor": "FEATURES"
+        }
+      ],
+      "citations": [],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false,
+      "resolutionOwner": "Marcos y producto/editorial; el nutricionista interviene solo en el sentido de salud y el proceso profesional real."
+    },
+    {
+      "id": "G07",
+      "area": "Suplementos",
+      "title": "Localización de nombres de fuente y términos de búsqueda",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        37,
+        38,
+        52
+      ],
+      "type": "general/producto/privacidad/comercial",
+      "status": "REVISAR · decisión de Marcos/producto/editorial pendiente",
+      "priority": "Normal",
+      "quotes": [
+        {
+          "label": "Rótulo de fabricante",
+          "es": "Etiqueta del fabricante",
+          "en": "Manufacturer label"
+        },
+        {
+          "label": "Fuente guardada en inglés de interfaz",
+          "es": "Health Canada: monografía de vitamina D (concentración alta)"
+        }
+      ],
+      "difference": "ZMA visible/buscable ya se corrigió. Queda el criterio de título de fuente localizado, sin nuevo rótulo autorizado aquí.",
+      "question": "Producto/editorial: mantener ID/URL y localizar solo un título de presentación fiel. El nombre de organismo y el origen fabricante no se cambian por el dominio del repositorio. El cotejo focal añadió un casoZMA fuera de las62 vistas: distinguir ese alcance del índice aprobado y no alterar nombre/alias del catálogo.",
+      "sourceRefs": [
+        {
+          "path": "src/lib/supplements.ts",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "5618acfb252fb87b5669bec4a3e410d6773474038069b45ce44d9bb5394226d9",
+          "gitBlob": "505bc3b955c5aec05feb33028c5d289274ee17f6",
+          "bytes": 22596,
+          "fieldOrAnchor": "sourceDisplayName / supplementName"
+        },
+        {
+          "snapshotFile": "fuentes/siete-fichas-catalogo.json",
+          "entryId": "vitamin-d",
+          "field": "sources",
+          "path": "src/data/supplements/batch-01.json",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "dce5df97d7f23d893b8eb9c24c2f2450f7c39c9a01027615802050a65cfe1425",
+          "gitBlob": "6a30afe1c4f4da7addfa6f5374fd8dcea0c5a7db",
+          "bytes": 194736,
+          "fieldOrAnchor": "vitamin-d"
+        }
+      ],
+      "citations": [],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false,
+      "resolutionOwner": "Marcos y producto/editorial; el nutricionista interviene solo en el sentido de salud y el proceso profesional real."
+    },
+    {
+      "id": "G08",
+      "area": "Global",
+      "title": "Redacción, reflujo y contexto visible",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62
+      ],
+      "type": "general/producto/privacidad/comercial",
+      "status": "Control editorial posterior al visto bueno, no aprobación clínica",
+      "priority": "Normal",
+      "quotes": [
+        {
+          "label": "Grupo localizado",
+          "es": "tu médico",
+          "en": "your doctor"
+        }
+      ],
+      "difference": null,
+      "question": "Editorial/producto: conservar unidades, edades, negaciones y el contexto de seguridad al componer líneas; no reducir letra ni eliminar cautelas para igualar un encuadre. Los cambios de texto autorizados requieren cotejo nuevo de ES/EN y estados afectados. Nutricionista valida el sentido, no una promesa de impresión o prueba nativa.",
+      "sourceRefs": [
+        {
+          "path": "src/components/supplementsEditorial.tsx",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "928b05971b0e01cf4736b733aaf085db48019f7506920a125200c00822925727",
+          "gitBlob": "37ba182c67aaf489cf8ac410207837275623fc22",
+          "bytes": 12011,
+          "fieldOrAnchor": "Meta / BodyText / SuppNotice"
+        },
+        {
+          "path": "src/app/supplement.tsx",
+          "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+          "sha256": "c01b8e3fbcda02bbfb3461769b761eac95d1d31d4b647e01a6ddca2f90072ec4",
+          "gitBlob": "35f7754aecb661e7662f90926f9576912212db1f",
+          "bytes": 11028,
+          "fieldOrAnchor": "cuerpo y fuentes"
+        }
+      ],
+      "citations": [],
+      "reviewDecision": null,
+      "professionalName": null,
+      "reviewDate": null,
+      "authorizedReplacementExactES": null,
+      "authorizedReplacementExactEN": null,
+      "professionalRationaleAndCitation": null,
+      "implementationAuthorized": false
+    }
+  ],
+  "limits": [
+    "Extracción de fuentes editables/catálogo y cotejos documentados; no OCR ni nueva revisión visual exhaustiva de62 PNG. Una frase del editable puede estar bajo scroll; no se atribuye visibilidad a un encuadre sin su registro.",
+    "Los62 originales están aprobados visualmente; esta compilación no revoca su aprobación ni acredita aprobación clínica de cada frase.",
+    "La app se fija ae6afdec; las capturas almacenadas proceden de sus commits de render publicados, no se llaman capturas nuevas de esa punta.",
+    "No hay edición de copy, catálogo, UI, flags, imágenes o fuente clínica; no se prescriben cantidades ni se contacta con terceros.",
+    "Las preguntas de revisión son propuestas de agenda, no cambios de texto aprobados ni diagnósticos.",
+    "Las comprobaciones HTTP acreditan acceso; no actualidad científica, revisión sistemática, eficacia o aval institucional.",
+    "Los tests previos de software no validan contenido clínico ni impresión."
+  ]
+}

@@ -1,0 +1,1511 @@
+{
+  "method": "Se resolvieron por SHA-256 los módulos editables registrados por cada captura aprobada a versiones Git recuperables. No se afirma que todo texto del editable esté visible en el PNG.",
+  "sources": [
+    {
+      "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+      "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+      "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+      "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+    },
+    {
+      "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/coach-services.js",
+      "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+      "sha256": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+      "snapshot": "fuentes/coach-services-617ce3463d89.js.txt"
+    },
+    {
+      "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/forms-chat.js",
+      "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+      "sha256": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+      "snapshot": "fuentes/forms-chat-6c2bb9981483.js.txt"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "id": "vitamin-d-light-390",
+      "sourceHashesInCaptureRecord": {
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 2,
+      "id": "vitamin-d-dark-390",
+      "sourceHashesInCaptureRecord": {
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 3,
+      "id": "vitamin-d-en-dark-320-amount",
+      "sourceHashesInCaptureRecord": {
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 4,
+      "id": "vitamin-d-es-light-320-cautions",
+      "sourceHashesInCaptureRecord": {
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 5,
+      "id": "whey-protein-light-390",
+      "sourceHashesInCaptureRecord": {
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 6,
+      "id": "whey-protein-dark-390",
+      "sourceHashesInCaptureRecord": {
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 7,
+      "id": "whey-protein-en-dark-320-amount",
+      "sourceHashesInCaptureRecord": {
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 8,
+      "id": "whey-protein-es-light-320-cautions",
+      "sourceHashesInCaptureRecord": {
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 9,
+      "id": "shatavari-light-390",
+      "sourceHashesInCaptureRecord": {
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 10,
+      "id": "shatavari-dark-390",
+      "sourceHashesInCaptureRecord": {
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 11,
+      "id": "shatavari-en-dark-320-amount",
+      "sourceHashesInCaptureRecord": {
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 12,
+      "id": "shatavari-es-light-320-cautions",
+      "sourceHashesInCaptureRecord": {
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 13,
+      "id": "b-complex-light-390",
+      "sourceHashesInCaptureRecord": {
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 14,
+      "id": "b-complex-dark-390",
+      "sourceHashesInCaptureRecord": {
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 15,
+      "id": "b-complex-en-dark-320-amount",
+      "sourceHashesInCaptureRecord": {
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 16,
+      "id": "b-complex-es-light-320-cautions",
+      "sourceHashesInCaptureRecord": {
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 17,
+      "id": "phytoceramides-light-390",
+      "sourceHashesInCaptureRecord": {
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 18,
+      "id": "phytoceramides-dark-390",
+      "sourceHashesInCaptureRecord": {
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 19,
+      "id": "phytoceramides-en-dark-320-amount",
+      "sourceHashesInCaptureRecord": {
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 20,
+      "id": "phytoceramides-es-light-320-cautions",
+      "sourceHashesInCaptureRecord": {
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 21,
+      "id": "coach-light-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "a44c14c238acde053a5641e411f56e4d6ed2a91b342539a07a128205c10ba926",
+        "forms-chat.js": "b6904f3fa033eace4beb26006a9afbf93ba3b77755ba4daf29ace3d3d9aa0d5d",
+        "supplements.js": "de00de9c4b8f544bea6d07ec124bb0405a2ca5e0a767130cd1f36ed0c193cbbf"
+      },
+      "resolvedSources": [],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "a44c14c238acde053a5641e411f56e4d6ed2a91b342539a07a128205c10ba926"
+        },
+        {
+          "module": "forms-chat.js",
+          "sha256": "b6904f3fa033eace4beb26006a9afbf93ba3b77755ba4daf29ace3d3d9aa0d5d"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "de00de9c4b8f544bea6d07ec124bb0405a2ca5e0a767130cd1f36ed0c193cbbf"
+        }
+      ]
+    },
+    {
+      "page": 22,
+      "id": "coach-dark-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "a44c14c238acde053a5641e411f56e4d6ed2a91b342539a07a128205c10ba926",
+        "forms-chat.js": "b6904f3fa033eace4beb26006a9afbf93ba3b77755ba4daf29ace3d3d9aa0d5d",
+        "supplements.js": "de00de9c4b8f544bea6d07ec124bb0405a2ca5e0a767130cd1f36ed0c193cbbf"
+      },
+      "resolvedSources": [],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "a44c14c238acde053a5641e411f56e4d6ed2a91b342539a07a128205c10ba926"
+        },
+        {
+          "module": "forms-chat.js",
+          "sha256": "b6904f3fa033eace4beb26006a9afbf93ba3b77755ba4daf29ace3d3d9aa0d5d"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "de00de9c4b8f544bea6d07ec124bb0405a2ca5e0a767130cd1f36ed0c193cbbf"
+        }
+      ]
+    },
+    {
+      "page": 23,
+      "id": "servicios-light-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "665f04a0906ff0b2969891ab72ac12071578b4219df94b62dea990c2e52f119b",
+        "forms-chat.js": "b6904f3fa033eace4beb26006a9afbf93ba3b77755ba4daf29ace3d3d9aa0d5d",
+        "supplements.js": "de00de9c4b8f544bea6d07ec124bb0405a2ca5e0a767130cd1f36ed0c193cbbf"
+      },
+      "resolvedSources": [],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "665f04a0906ff0b2969891ab72ac12071578b4219df94b62dea990c2e52f119b"
+        },
+        {
+          "module": "forms-chat.js",
+          "sha256": "b6904f3fa033eace4beb26006a9afbf93ba3b77755ba4daf29ace3d3d9aa0d5d"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "de00de9c4b8f544bea6d07ec124bb0405a2ca5e0a767130cd1f36ed0c193cbbf"
+        }
+      ]
+    },
+    {
+      "page": 24,
+      "id": "servicios-dark-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "665f04a0906ff0b2969891ab72ac12071578b4219df94b62dea990c2e52f119b",
+        "forms-chat.js": "8cfe39da542dd1e1e0f92e3f2441f3c1ce5ef2db76ac97284e57534f7150e862",
+        "supplements.js": "de00de9c4b8f544bea6d07ec124bb0405a2ca5e0a767130cd1f36ed0c193cbbf"
+      },
+      "resolvedSources": [],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "665f04a0906ff0b2969891ab72ac12071578b4219df94b62dea990c2e52f119b"
+        },
+        {
+          "module": "forms-chat.js",
+          "sha256": "8cfe39da542dd1e1e0f92e3f2441f3c1ce5ef2db76ac97284e57534f7150e862"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "de00de9c4b8f544bea6d07ec124bb0405a2ca5e0a767130cd1f36ed0c193cbbf"
+        }
+      ]
+    },
+    {
+      "page": 25,
+      "id": "reto-light-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "665f04a0906ff0b2969891ab72ac12071578b4219df94b62dea990c2e52f119b",
+        "forms-chat.js": "9753c1c450a2d70499b52996da36c0b2431c25e47b468239752012c89800d761",
+        "supplements.js": "de00de9c4b8f544bea6d07ec124bb0405a2ca5e0a767130cd1f36ed0c193cbbf"
+      },
+      "resolvedSources": [],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "665f04a0906ff0b2969891ab72ac12071578b4219df94b62dea990c2e52f119b"
+        },
+        {
+          "module": "forms-chat.js",
+          "sha256": "9753c1c450a2d70499b52996da36c0b2431c25e47b468239752012c89800d761"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "de00de9c4b8f544bea6d07ec124bb0405a2ca5e0a767130cd1f36ed0c193cbbf"
+        }
+      ]
+    },
+    {
+      "page": 26,
+      "id": "reto-dark-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "665f04a0906ff0b2969891ab72ac12071578b4219df94b62dea990c2e52f119b",
+        "forms-chat.js": "9753c1c450a2d70499b52996da36c0b2431c25e47b468239752012c89800d761",
+        "supplements.js": "de00de9c4b8f544bea6d07ec124bb0405a2ca5e0a767130cd1f36ed0c193cbbf"
+      },
+      "resolvedSources": [],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "665f04a0906ff0b2969891ab72ac12071578b4219df94b62dea990c2e52f119b"
+        },
+        {
+          "module": "forms-chat.js",
+          "sha256": "9753c1c450a2d70499b52996da36c0b2431c25e47b468239752012c89800d761"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "de00de9c4b8f544bea6d07ec124bb0405a2ca5e0a767130cd1f36ed0c193cbbf"
+        }
+      ]
+    },
+    {
+      "page": 27,
+      "id": "plan-light-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "665f04a0906ff0b2969891ab72ac12071578b4219df94b62dea990c2e52f119b",
+        "forms-chat.js": "9753c1c450a2d70499b52996da36c0b2431c25e47b468239752012c89800d761",
+        "supplements.js": "de00de9c4b8f544bea6d07ec124bb0405a2ca5e0a767130cd1f36ed0c193cbbf"
+      },
+      "resolvedSources": [],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "665f04a0906ff0b2969891ab72ac12071578b4219df94b62dea990c2e52f119b"
+        },
+        {
+          "module": "forms-chat.js",
+          "sha256": "9753c1c450a2d70499b52996da36c0b2431c25e47b468239752012c89800d761"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "de00de9c4b8f544bea6d07ec124bb0405a2ca5e0a767130cd1f36ed0c193cbbf"
+        }
+      ]
+    },
+    {
+      "page": 28,
+      "id": "plan-dark-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "665f04a0906ff0b2969891ab72ac12071578b4219df94b62dea990c2e52f119b",
+        "forms-chat.js": "9753c1c450a2d70499b52996da36c0b2431c25e47b468239752012c89800d761",
+        "supplements.js": "de00de9c4b8f544bea6d07ec124bb0405a2ca5e0a767130cd1f36ed0c193cbbf"
+      },
+      "resolvedSources": [],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "665f04a0906ff0b2969891ab72ac12071578b4219df94b62dea990c2e52f119b"
+        },
+        {
+          "module": "forms-chat.js",
+          "sha256": "9753c1c450a2d70499b52996da36c0b2431c25e47b468239752012c89800d761"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "de00de9c4b8f544bea6d07ec124bb0405a2ca5e0a767130cd1f36ed0c193cbbf"
+        }
+      ]
+    },
+    {
+      "page": 29,
+      "id": "elegibilidad-light-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+        "forms-chat.js": "1132a8c03d45e958cfc642579981056a05e1a8c6a208a74d73bd53d86dfd1c1e",
+        "supplements.js": "10f4312f9a2e47aa45f087020ecbaf1032d0b49000e096b22c785cb95db9ad27"
+      },
+      "resolvedSources": [],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9"
+        },
+        {
+          "module": "forms-chat.js",
+          "sha256": "1132a8c03d45e958cfc642579981056a05e1a8c6a208a74d73bd53d86dfd1c1e"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "10f4312f9a2e47aa45f087020ecbaf1032d0b49000e096b22c785cb95db9ad27"
+        }
+      ]
+    },
+    {
+      "page": 30,
+      "id": "elegibilidad-dark-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+        "forms-chat.js": "1132a8c03d45e958cfc642579981056a05e1a8c6a208a74d73bd53d86dfd1c1e",
+        "supplements.js": "10f4312f9a2e47aa45f087020ecbaf1032d0b49000e096b22c785cb95db9ad27"
+      },
+      "resolvedSources": [],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9"
+        },
+        {
+          "module": "forms-chat.js",
+          "sha256": "1132a8c03d45e958cfc642579981056a05e1a8c6a208a74d73bd53d86dfd1c1e"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "10f4312f9a2e47aa45f087020ecbaf1032d0b49000e096b22c785cb95db9ad27"
+        }
+      ]
+    },
+    {
+      "page": 31,
+      "id": "formulario-light-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+        "forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+        "supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/forms-chat.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+          "snapshot": "fuentes/forms-chat-6c2bb9981483.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+        }
+      ]
+    },
+    {
+      "page": 32,
+      "id": "formulario-dark-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+        "forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+        "supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/forms-chat.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+          "snapshot": "fuentes/forms-chat-6c2bb9981483.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+        }
+      ]
+    },
+    {
+      "page": 33,
+      "id": "seguimiento-light-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+        "forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/coach-services.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+          "snapshot": "fuentes/coach-services-617ce3463d89.js.txt"
+        },
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/forms-chat.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+          "snapshot": "fuentes/forms-chat-6c2bb9981483.js.txt"
+        },
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 34,
+      "id": "seguimiento-dark-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+        "forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/coach-services.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+          "snapshot": "fuentes/coach-services-617ce3463d89.js.txt"
+        },
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/forms-chat.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+          "snapshot": "fuentes/forms-chat-6c2bb9981483.js.txt"
+        },
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 35,
+      "id": "chat-light-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+        "forms-chat.js": "176699ce5119d366caac825d8f6802a0266053b711de78a9b59fed0bfb3b0f4e",
+        "supplements.js": "10f4312f9a2e47aa45f087020ecbaf1032d0b49000e096b22c785cb95db9ad27"
+      },
+      "resolvedSources": [],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9"
+        },
+        {
+          "module": "forms-chat.js",
+          "sha256": "176699ce5119d366caac825d8f6802a0266053b711de78a9b59fed0bfb3b0f4e"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "10f4312f9a2e47aa45f087020ecbaf1032d0b49000e096b22c785cb95db9ad27"
+        }
+      ]
+    },
+    {
+      "page": 36,
+      "id": "chat-dark-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+        "forms-chat.js": "176699ce5119d366caac825d8f6802a0266053b711de78a9b59fed0bfb3b0f4e",
+        "supplements.js": "10f4312f9a2e47aa45f087020ecbaf1032d0b49000e096b22c785cb95db9ad27"
+      },
+      "resolvedSources": [],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9"
+        },
+        {
+          "module": "forms-chat.js",
+          "sha256": "176699ce5119d366caac825d8f6802a0266053b711de78a9b59fed0bfb3b0f4e"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "10f4312f9a2e47aa45f087020ecbaf1032d0b49000e096b22c785cb95db9ad27"
+        }
+      ]
+    },
+    {
+      "page": 37,
+      "id": "categorias-light-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+        "forms-chat.js": "951c05b1f3fbc97734ba1970f42f0416dc5259cda671cbc26ed98003b81ba56a",
+        "supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+      },
+      "resolvedSources": [],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9"
+        },
+        {
+          "module": "forms-chat.js",
+          "sha256": "951c05b1f3fbc97734ba1970f42f0416dc5259cda671cbc26ed98003b81ba56a"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+        }
+      ]
+    },
+    {
+      "page": 38,
+      "id": "categorias-dark-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+        "forms-chat.js": "951c05b1f3fbc97734ba1970f42f0416dc5259cda671cbc26ed98003b81ba56a",
+        "supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+      },
+      "resolvedSources": [],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9"
+        },
+        {
+          "module": "forms-chat.js",
+          "sha256": "951c05b1f3fbc97734ba1970f42f0416dc5259cda671cbc26ed98003b81ba56a"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+        }
+      ]
+    },
+    {
+      "page": 39,
+      "id": "spirulina-light-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+        "forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/coach-services.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+          "snapshot": "fuentes/coach-services-617ce3463d89.js.txt"
+        },
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/forms-chat.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+          "snapshot": "fuentes/forms-chat-6c2bb9981483.js.txt"
+        },
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 40,
+      "id": "spirulina-dark-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+        "forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/coach-services.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+          "snapshot": "fuentes/coach-services-617ce3463d89.js.txt"
+        },
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/forms-chat.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+          "snapshot": "fuentes/forms-chat-6c2bb9981483.js.txt"
+        },
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 41,
+      "id": "valeriana-light-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+        "forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/coach-services.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+          "snapshot": "fuentes/coach-services-617ce3463d89.js.txt"
+        },
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/forms-chat.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+          "snapshot": "fuentes/forms-chat-6c2bb9981483.js.txt"
+        },
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 42,
+      "id": "valeriana-dark-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+        "forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/coach-services.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+          "snapshot": "fuentes/coach-services-617ce3463d89.js.txt"
+        },
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/forms-chat.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+          "snapshot": "fuentes/forms-chat-6c2bb9981483.js.txt"
+        },
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 43,
+      "id": "formulario-review-light-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+        "forms-chat.js": "e517013d7d217ec6282d12779d2cc49d4e485626a582210253531b172955abec",
+        "supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+      },
+      "resolvedSources": [],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9"
+        },
+        {
+          "module": "forms-chat.js",
+          "sha256": "e517013d7d217ec6282d12779d2cc49d4e485626a582210253531b172955abec"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+        }
+      ]
+    },
+    {
+      "page": 44,
+      "id": "formulario-review-dark-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+        "forms-chat.js": "e517013d7d217ec6282d12779d2cc49d4e485626a582210253531b172955abec",
+        "supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+      },
+      "resolvedSources": [],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9"
+        },
+        {
+          "module": "forms-chat.js",
+          "sha256": "e517013d7d217ec6282d12779d2cc49d4e485626a582210253531b172955abec"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+        }
+      ]
+    },
+    {
+      "page": 45,
+      "id": "formulario-send-error-dark-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+        "forms-chat.js": "74a3bdcda65267247dc31bdb0f530e55de126f3eb3cb77f1171039a56e296476",
+        "supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+      },
+      "resolvedSources": [],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9"
+        },
+        {
+          "module": "forms-chat.js",
+          "sha256": "74a3bdcda65267247dc31bdb0f530e55de126f3eb3cb77f1171039a56e296476"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+        }
+      ]
+    },
+    {
+      "page": 46,
+      "id": "chat-empty-light-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+        "forms-chat.js": "9d97a08e2fb5c77b08814910d0cfd8b470c4815dd0fa9bfe52a014e169097966",
+        "supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+      },
+      "resolvedSources": [],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9"
+        },
+        {
+          "module": "forms-chat.js",
+          "sha256": "9d97a08e2fb5c77b08814910d0cfd8b470c4815dd0fa9bfe52a014e169097966"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+        }
+      ]
+    },
+    {
+      "page": 47,
+      "id": "chat-loading-dark-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+        "forms-chat.js": "9d97a08e2fb5c77b08814910d0cfd8b470c4815dd0fa9bfe52a014e169097966",
+        "supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+      },
+      "resolvedSources": [],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9"
+        },
+        {
+          "module": "forms-chat.js",
+          "sha256": "9d97a08e2fb5c77b08814910d0cfd8b470c4815dd0fa9bfe52a014e169097966"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+        }
+      ]
+    },
+    {
+      "page": 48,
+      "id": "chat-send-error-dark-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+        "forms-chat.js": "9d97a08e2fb5c77b08814910d0cfd8b470c4815dd0fa9bfe52a014e169097966",
+        "supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+      },
+      "resolvedSources": [],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9"
+        },
+        {
+          "module": "forms-chat.js",
+          "sha256": "9d97a08e2fb5c77b08814910d0cfd8b470c4815dd0fa9bfe52a014e169097966"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+        }
+      ]
+    },
+    {
+      "page": 49,
+      "id": "chat-off-light-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+        "forms-chat.js": "951c05b1f3fbc97734ba1970f42f0416dc5259cda671cbc26ed98003b81ba56a",
+        "supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+      },
+      "resolvedSources": [],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9"
+        },
+        {
+          "module": "forms-chat.js",
+          "sha256": "951c05b1f3fbc97734ba1970f42f0416dc5259cda671cbc26ed98003b81ba56a"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+        }
+      ]
+    },
+    {
+      "page": 50,
+      "id": "chat-load-error-dark-390",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+        "forms-chat.js": "951c05b1f3fbc97734ba1970f42f0416dc5259cda671cbc26ed98003b81ba56a",
+        "supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+      },
+      "resolvedSources": [],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9"
+        },
+        {
+          "module": "forms-chat.js",
+          "sha256": "951c05b1f3fbc97734ba1970f42f0416dc5259cda671cbc26ed98003b81ba56a"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+        }
+      ]
+    },
+    {
+      "page": 51,
+      "id": "coach-en-dark-320",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+        "forms-chat.js": "951c05b1f3fbc97734ba1970f42f0416dc5259cda671cbc26ed98003b81ba56a",
+        "supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+      },
+      "resolvedSources": [],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9"
+        },
+        {
+          "module": "forms-chat.js",
+          "sha256": "951c05b1f3fbc97734ba1970f42f0416dc5259cda671cbc26ed98003b81ba56a"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+        }
+      ]
+    },
+    {
+      "page": 52,
+      "id": "categorias-en-dark-320",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+        "forms-chat.js": "951c05b1f3fbc97734ba1970f42f0416dc5259cda671cbc26ed98003b81ba56a",
+        "supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+      },
+      "resolvedSources": [],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9"
+        },
+        {
+          "module": "forms-chat.js",
+          "sha256": "951c05b1f3fbc97734ba1970f42f0416dc5259cda671cbc26ed98003b81ba56a"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+        }
+      ]
+    },
+    {
+      "page": 53,
+      "id": "formulario-en-dark-320",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+        "forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+        "supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/forms-chat.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+          "snapshot": "fuentes/forms-chat-6c2bb9981483.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+        }
+      ]
+    },
+    {
+      "page": 54,
+      "id": "spirulina-en-dark-320",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+        "forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/coach-services.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+          "snapshot": "fuentes/coach-services-617ce3463d89.js.txt"
+        },
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/forms-chat.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+          "snapshot": "fuentes/forms-chat-6c2bb9981483.js.txt"
+        },
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 55,
+      "id": "formulario-review-en-light-320-text200",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+        "forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+        "supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/forms-chat.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+          "snapshot": "fuentes/forms-chat-6c2bb9981483.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+        }
+      ]
+    },
+    {
+      "page": 56,
+      "id": "servicios-en-dark-320",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+        "forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+        "supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/forms-chat.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+          "snapshot": "fuentes/forms-chat-6c2bb9981483.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9"
+        },
+        {
+          "module": "supplements.js",
+          "sha256": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+        }
+      ]
+    },
+    {
+      "page": 57,
+      "id": "reto-en-dark-320",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "8acc7d5c6438ad07cfe9b91ae5f5d4c068eef0a401ebb9939841ff54ae459b8c",
+        "forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/forms-chat.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+          "snapshot": "fuentes/forms-chat-6c2bb9981483.js.txt"
+        },
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "8acc7d5c6438ad07cfe9b91ae5f5d4c068eef0a401ebb9939841ff54ae459b8c"
+        }
+      ]
+    },
+    {
+      "page": 58,
+      "id": "plan-en-dark-320",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "8acc7d5c6438ad07cfe9b91ae5f5d4c068eef0a401ebb9939841ff54ae459b8c",
+        "forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/forms-chat.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+          "snapshot": "fuentes/forms-chat-6c2bb9981483.js.txt"
+        },
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "8acc7d5c6438ad07cfe9b91ae5f5d4c068eef0a401ebb9939841ff54ae459b8c"
+        }
+      ]
+    },
+    {
+      "page": 59,
+      "id": "elegibilidad-en-dark-320",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "8acc7d5c6438ad07cfe9b91ae5f5d4c068eef0a401ebb9939841ff54ae459b8c",
+        "forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/forms-chat.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+          "snapshot": "fuentes/forms-chat-6c2bb9981483.js.txt"
+        },
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": [
+        {
+          "module": "coach-services.js",
+          "sha256": "8acc7d5c6438ad07cfe9b91ae5f5d4c068eef0a401ebb9939841ff54ae459b8c"
+        }
+      ]
+    },
+    {
+      "page": 60,
+      "id": "seguimiento-en-dark-320",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+        "forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/coach-services.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+          "snapshot": "fuentes/coach-services-617ce3463d89.js.txt"
+        },
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/forms-chat.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+          "snapshot": "fuentes/forms-chat-6c2bb9981483.js.txt"
+        },
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 61,
+      "id": "chat-en-dark-320",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+        "forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/coach-services.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+          "snapshot": "fuentes/coach-services-617ce3463d89.js.txt"
+        },
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/forms-chat.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+          "snapshot": "fuentes/forms-chat-6c2bb9981483.js.txt"
+        },
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    },
+    {
+      "page": 62,
+      "id": "valeriana-en-dark-320",
+      "sourceHashesInCaptureRecord": {
+        "coach-services.js": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+        "forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+        "supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+      },
+      "resolvedSources": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/coach-services.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+          "snapshot": "fuentes/coach-services-617ce3463d89.js.txt"
+        },
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/forms-chat.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+          "snapshot": "fuentes/forms-chat-6c2bb9981483.js.txt"
+        },
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "commit": "495d53b6799a66cd1bcfacf467104d69f2d168d4",
+          "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+          "snapshot": "fuentes/supplements-d47f65b8bf50.js.txt"
+        }
+      ],
+      "unresolvedSourceHashes": []
+    }
+  ],
+  "resolvedVersionCount": 3,
+  "requiredVersionCount": 19,
+  "unresolvedVersions": [
+    {
+      "module": "supplements.js",
+      "sha256": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+    },
+    {
+      "module": "supplements.js",
+      "sha256": "10f4312f9a2e47aa45f087020ecbaf1032d0b49000e096b22c785cb95db9ad27"
+    },
+    {
+      "module": "supplements.js",
+      "sha256": "de00de9c4b8f544bea6d07ec124bb0405a2ca5e0a767130cd1f36ed0c193cbbf"
+    },
+    {
+      "module": "coach-services.js",
+      "sha256": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9"
+    },
+    {
+      "module": "coach-services.js",
+      "sha256": "665f04a0906ff0b2969891ab72ac12071578b4219df94b62dea990c2e52f119b"
+    },
+    {
+      "module": "coach-services.js",
+      "sha256": "a44c14c238acde053a5641e411f56e4d6ed2a91b342539a07a128205c10ba926"
+    },
+    {
+      "module": "coach-services.js",
+      "sha256": "8acc7d5c6438ad07cfe9b91ae5f5d4c068eef0a401ebb9939841ff54ae459b8c"
+    },
+    {
+      "module": "forms-chat.js",
+      "sha256": "74a3bdcda65267247dc31bdb0f530e55de126f3eb3cb77f1171039a56e296476"
+    },
+    {
+      "module": "forms-chat.js",
+      "sha256": "951c05b1f3fbc97734ba1970f42f0416dc5259cda671cbc26ed98003b81ba56a"
+    },
+    {
+      "module": "forms-chat.js",
+      "sha256": "176699ce5119d366caac825d8f6802a0266053b711de78a9b59fed0bfb3b0f4e"
+    },
+    {
+      "module": "forms-chat.js",
+      "sha256": "8cfe39da542dd1e1e0f92e3f2441f3c1ce5ef2db76ac97284e57534f7150e862"
+    },
+    {
+      "module": "forms-chat.js",
+      "sha256": "b6904f3fa033eace4beb26006a9afbf93ba3b77755ba4daf29ace3d3d9aa0d5d"
+    },
+    {
+      "module": "forms-chat.js",
+      "sha256": "9753c1c450a2d70499b52996da36c0b2431c25e47b468239752012c89800d761"
+    },
+    {
+      "module": "forms-chat.js",
+      "sha256": "9d97a08e2fb5c77b08814910d0cfd8b470c4815dd0fa9bfe52a014e169097966"
+    },
+    {
+      "module": "forms-chat.js",
+      "sha256": "1132a8c03d45e958cfc642579981056a05e1a8c6a208a74d73bd53d86dfd1c1e"
+    },
+    {
+      "module": "forms-chat.js",
+      "sha256": "e517013d7d217ec6282d12779d2cc49d4e485626a582210253531b172955abec"
+    }
+  ]
+}

@@ -67,3 +67,10 @@ El [informe consolidado](../qa/sesion2-cotejo-integracion-2026-11-27/INFORME-COT
 ### Sesión 2 · actualización del arreglo de borrador · 28 nov
 
 La punta `e6afdec` ya integra `817e659`. El [driver de regresión](../../qa/sesion2-imagenes-suplementos-2026-11-28/validacion-formulario/retest-e6afdec/README.md) pasó 6/6 y la suite de pantalla Intake pasó 8/8 en copia aislada; revisión de código adicional PASS. Se conserva el fallo original en e283 como historial. Pendientes separados: prueba en teléfono/persistencia, copy con nutricionista y cabecera al 200 %. PDF5 privado listo como propuesta sin aprobación; fotos 80 ocultas y 62 aprobadas intactas.
+
+### 2026-11-28 · Sesión 2 · trabajo pendiente posterior al retest
+
+- Reflujo a 320 CSS observado en Expo Web con app “Muy grande”: Ajustes queda parcialmente bajo la barra fija y etiquetas Progress/Settings se parten dentro de palabras. Informe/capturas/hash: `assets/ui/qa/sesion2-texto-200-2026-11-28/`.
+- Solicitar corrección en la rama de implementación para barra de pestañas y scroll de Ajustes; factor efectivo sistema+app para la retícula de Suplementos; eliminar tamaños que pisan `edType()` en Coach/Servicios y permitir reflujo de cabecera de Suplementos. Validar en Android/iOS reales al 200 % del SO antes de cerrar.
+- Borrador profesional listo para revisar con el nutricionista confirmado por Marcos, sin envío ni visto bueno: `assets/ui/qa/sesion2-copy-nutricionista-2026-11-28/README.md`; respuestas pendientes en CSV.
+- Sin cambios a `src`, catálogo, aprobados o decisiones de contenido. Este bloque no cierra teléfono, aval profesional, aprobación final de Marcos ni calidad de impresión.

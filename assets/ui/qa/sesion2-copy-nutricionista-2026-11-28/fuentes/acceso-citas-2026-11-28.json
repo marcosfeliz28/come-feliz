@@ -1,0 +1,273 @@
+{
+  "status": "Comprobación de acceso solamente; las citas son las vigentes en catálogoe6afdec",
+  "links": [
+    {
+      "url": "https://medlineplus.gov/ency/article/002405.htm",
+      "citedBy": [
+        "vitamin-d"
+      ],
+      "catalogNames": [
+        "MedlinePlus: Vitamin D"
+      ],
+      "catalogKinds": [
+        "unspecified"
+      ],
+      "checkedAt": "2026-11-28T12:22:54.813298+00:00",
+      "method": "GET sin cuenta, cookies, formulario o escritura externa; lectura limitada4MiB, comprobación de acceso, no validación clínica.",
+      "status": 200,
+      "finalUrl": "https://medlineplus.gov/ency/article/002405.htm",
+      "contentType": "text/html",
+      "bytesRead": 32707,
+      "truncated": false,
+      "sha256OfReadBytes": "39974ba6a52932139145527e806eddb34add04192940b99b441a30ee528b9212",
+      "semanticReviewPerformedNow": false
+    },
+    {
+      "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=vitamin.d.hd&lang=eng",
+      "citedBy": [
+        "vitamin-d"
+      ],
+      "catalogNames": [
+        "Health Canada: monografía de vitamina D (concentración alta)"
+      ],
+      "catalogKinds": [
+        "unspecified"
+      ],
+      "checkedAt": "2026-11-28T12:22:54.814083+00:00",
+      "method": "GET sin cuenta, cookies, formulario o escritura externa; lectura limitada4MiB, comprobación de acceso, no validación clínica.",
+      "error": "HTTP Error 503: Service Unavailable",
+      "semanticReviewPerformedNow": false
+    },
+    {
+      "url": "https://www.bulksupplements.com/products/vitamin-d3-softgels",
+      "citedBy": [
+        "vitamin-d"
+      ],
+      "catalogNames": [
+        "Etiqueta del fabricante"
+      ],
+      "catalogKinds": [
+        "fabricante"
+      ],
+      "checkedAt": "2026-11-28T12:22:54.814614+00:00",
+      "method": "GET sin cuenta, cookies, formulario o escritura externa; lectura limitada4MiB, comprobación de acceso, no validación clínica.",
+      "status": 200,
+      "finalUrl": "https://www.bulksupplements.com/products/vitamin-d3-softgels",
+      "contentType": "text/html; charset=utf-8",
+      "bytesRead": 3437435,
+      "truncated": false,
+      "sha256OfReadBytes": "0b96ff3af83a38127f5d7b2871496079242694989a0c6c2719194922c89416f5",
+      "semanticReviewPerformedNow": false
+    },
+    {
+      "url": "https://medlineplus.gov/druginfo/natural/833.html",
+      "citedBy": [
+        "whey-protein"
+      ],
+      "catalogNames": [
+        "MedlinePlus: Whey Protein"
+      ],
+      "catalogKinds": [
+        "unspecified"
+      ],
+      "checkedAt": "2026-11-28T12:22:54.815171+00:00",
+      "method": "GET sin cuenta, cookies, formulario o escritura externa; lectura limitada4MiB, comprobación de acceso, no validación clínica.",
+      "status": 200,
+      "finalUrl": "https://medlineplus.gov/druginfo/natural/833.html",
+      "contentType": "text/html",
+      "bytesRead": 188810,
+      "truncated": false,
+      "sha256OfReadBytes": "8711c045e40a38d1eef5712599a01ca61a55ad146087c3e0e3338f2d036de841",
+      "semanticReviewPerformedNow": false
+    },
+    {
+      "url": "https://www.bulksupplements.com/products/whey-protein-powder-isolate-90-percent-clean",
+      "citedBy": [
+        "whey-protein"
+      ],
+      "catalogNames": [
+        "Etiqueta del fabricante"
+      ],
+      "catalogKinds": [
+        "fabricante"
+      ],
+      "checkedAt": "2026-11-28T12:22:54.816152+00:00",
+      "method": "GET sin cuenta, cookies, formulario o escritura externa; lectura limitada4MiB, comprobación de acceso, no validación clínica.",
+      "status": 200,
+      "finalUrl": "https://www.bulksupplements.com/products/whey-protein-powder-isolate-90-percent-clean",
+      "contentType": "text/html; charset=utf-8",
+      "bytesRead": 3147417,
+      "truncated": false,
+      "sha256OfReadBytes": "165c80562fa7bb085a11ecdfcfc067bc3eb34cafa70eaf49c77f70e070cf2c4a",
+      "semanticReviewPerformedNow": false
+    },
+    {
+      "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/243652.pdf",
+      "citedBy": [
+        "shatavari"
+      ],
+      "catalogNames": [
+        "Etiqueta del fabricante"
+      ],
+      "catalogKinds": [
+        "fabricante"
+      ],
+      "checkedAt": "2026-11-28T12:22:55.212328+00:00",
+      "method": "GET sin cuenta, cookies, formulario o escritura externa; lectura limitada4MiB, comprobación de acceso, no validación clínica.",
+      "status": 200,
+      "finalUrl": "https://api.ods.od.nih.gov/dsld/s3/pdf/243652.pdf",
+      "contentType": "application/pdf",
+      "bytesRead": 109145,
+      "truncated": false,
+      "sha256OfReadBytes": "1da512a852b89c1fef3f574f2eb97484182754c42b8bca0ad12ee8460db7fe75",
+      "semanticReviewPerformedNow": false
+    },
+    {
+      "url": "https://medlineplus.gov/ency/article/002399.htm",
+      "citedBy": [
+        "b-complex"
+      ],
+      "catalogNames": [
+        "MedlinePlus: Vitamins"
+      ],
+      "catalogKinds": [
+        "unspecified"
+      ],
+      "checkedAt": "2026-11-28T12:22:55.581320+00:00",
+      "method": "GET sin cuenta, cookies, formulario o escritura externa; lectura limitada4MiB, comprobación de acceso, no validación clínica.",
+      "status": 200,
+      "finalUrl": "https://medlineplus.gov/ency/article/002399.htm",
+      "contentType": "text/html",
+      "bytesRead": 37824,
+      "truncated": false,
+      "sha256OfReadBytes": "236911eba16ee662f57b1acfd7cca5474baf46ce9081259f336673065889eff4",
+      "semanticReviewPerformedNow": false
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9201759/",
+      "citedBy": [
+        "phytoceramides"
+      ],
+      "catalogNames": [
+        "Dietary supplements for skin moisturizing: systematic review and meta-analysis (PMC)"
+      ],
+      "catalogKinds": [
+        "unspecified"
+      ],
+      "checkedAt": "2026-11-28T12:22:55.592633+00:00",
+      "method": "GET sin cuenta, cookies, formulario o escritura externa; lectura limitada4MiB, comprobación de acceso, no validación clínica.",
+      "status": 200,
+      "finalUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9201759/",
+      "contentType": "text/html; charset=utf-8",
+      "bytesRead": 277626,
+      "truncated": false,
+      "sha256OfReadBytes": "6e3b0f2994cc83c32c75ac89a8f7c6ef18f014a357cb7a0835f190fef4ff905e",
+      "semanticReviewPerformedNow": false
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28407621/",
+      "citedBy": [
+        "phytoceramides"
+      ],
+      "catalogNames": [
+        "Potential applications of phyto-derived ceramides for the epidermal barrier (PubMed)"
+      ],
+      "catalogKinds": [
+        "unspecified"
+      ],
+      "checkedAt": "2026-11-28T12:22:56.058908+00:00",
+      "method": "GET sin cuenta, cookies, formulario o escritura externa; lectura limitada4MiB, comprobación de acceso, no validación clínica.",
+      "status": 203,
+      "finalUrl": "https://pubmed.ncbi.nlm.nih.gov/28407621/",
+      "contentType": "text/html; charset=utf-8",
+      "bytesRead": 5590,
+      "truncated": false,
+      "sha256OfReadBytes": "6f0616dc89cd7bc53b3bc07580c1adb6c1c42ac4bada5114672aa90c2125d926",
+      "semanticReviewPerformedNow": false
+    },
+    {
+      "url": "https://medlineplus.gov/druginfo/natural/923.html",
+      "citedBy": [
+        "spirulina"
+      ],
+      "catalogNames": [
+        "MedlinePlus: Blue-Green Algae"
+      ],
+      "catalogKinds": [
+        "unspecified"
+      ],
+      "checkedAt": "2026-11-28T12:22:56.303690+00:00",
+      "method": "GET sin cuenta, cookies, formulario o escritura externa; lectura limitada4MiB, comprobación de acceso, no validación clínica.",
+      "status": 200,
+      "finalUrl": "https://medlineplus.gov/druginfo/natural/923.html",
+      "contentType": "text/html",
+      "bytesRead": 79225,
+      "truncated": false,
+      "sha256OfReadBytes": "de4bc621b4f145d76a9b8576eae160c61dc0e3e5f635d91041da4cd734c83402",
+      "semanticReviewPerformedNow": false
+    },
+    {
+      "url": "https://www.bulksupplements.com/products/spirulina-capsules",
+      "citedBy": [
+        "spirulina"
+      ],
+      "catalogNames": [
+        "Etiqueta del fabricante"
+      ],
+      "catalogKinds": [
+        "fabricante"
+      ],
+      "checkedAt": "2026-11-28T12:22:56.361614+00:00",
+      "method": "GET sin cuenta, cookies, formulario o escritura externa; lectura limitada4MiB, comprobación de acceso, no validación clínica.",
+      "status": 200,
+      "finalUrl": "https://www.bulksupplements.com/products/spirulina-capsules",
+      "contentType": "text/html; charset=utf-8",
+      "bytesRead": 3074881,
+      "truncated": false,
+      "sha256OfReadBytes": "e2ed2678589526efea9dae6d26a745e146b251ddba7b650f81eda2f985a66bc2",
+      "semanticReviewPerformedNow": false
+    },
+    {
+      "url": "https://www.nccih.nih.gov/health/valerian",
+      "citedBy": [
+        "valerian"
+      ],
+      "catalogNames": [
+        "NCCIH: Valerian: Usefulness and Safety"
+      ],
+      "catalogKinds": [
+        "unspecified"
+      ],
+      "checkedAt": "2026-11-28T12:22:56.418563+00:00",
+      "method": "GET sin cuenta, cookies, formulario o escritura externa; lectura limitada4MiB, comprobación de acceso, no validación clínica.",
+      "status": 200,
+      "finalUrl": "https://www.nccih.nih.gov/health/valerian",
+      "contentType": "text/html",
+      "bytesRead": 518778,
+      "truncated": false,
+      "sha256OfReadBytes": "253f253a2b878c41d2ee3b17cdb930a381245b3430a47f173e7f16472d68d28c",
+      "semanticReviewPerformedNow": false
+    },
+    {
+      "url": "https://www.bulksupplements.com/products/valerian-root-pills",
+      "citedBy": [
+        "valerian"
+      ],
+      "catalogNames": [
+        "Etiqueta del fabricante"
+      ],
+      "catalogKinds": [
+        "fabricante"
+      ],
+      "checkedAt": "2026-11-28T12:22:56.573793+00:00",
+      "method": "GET sin cuenta, cookies, formulario o escritura externa; lectura limitada4MiB, comprobación de acceso, no validación clínica.",
+      "status": 200,
+      "finalUrl": "https://www.bulksupplements.com/products/valerian-root-pills",
+      "contentType": "text/html; charset=utf-8",
+      "bytesRead": 3134100,
+      "truncated": false,
+      "sha256OfReadBytes": "74e98eb20ae8f3d09f84b056b26e85a57e0dfc4f2b77a2149ff3ad36895ced8c",
+      "semanticReviewPerformedNow": false
+    }
+  ]
+}
