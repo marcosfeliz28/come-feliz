@@ -132,7 +132,7 @@ export default function LogScreen() {
                 onChangeText={setQuery}
                 onSubmitEditing={search}
                 returnKeyType="search"
-                placeholder={t('editorial.searchPlaceholder')}
+                placeholder={t('editorial.searchHint')}
                 placeholderTextColor={c.edOnCreamMuted}
                 accessibilityLabel={t('editorial.searchLabel')}
                 // minWidth 0: on the web an input keeps its default ~20-character width, pushing the button off at 320.
@@ -197,7 +197,7 @@ export default function LogScreen() {
             onChangeText={setQuery}
             onSubmitEditing={search}
             returnKeyType="search"
-            placeholder={t('editorial.searchPlaceholder')}
+            placeholder={t('editorial.searchHint')}
             placeholderTextColor={c.edOnCreamMuted}
             accessibilityLabel={t('editorial.searchLabel')}
             style={[{ flex: 1, minHeight: 52, color: c.edOnCream, outlineWidth: 0 }, edType('label')] as object}

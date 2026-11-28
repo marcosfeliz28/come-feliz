@@ -1,0 +1,155 @@
+{
+ "tabFocus": [
+  {
+   "t": "\nCome Feliz",
+   "top": 8,
+   "bottom": 56
+  },
+  {
+   "t": "",
+   "top": 8,
+   "bottom": 56
+  },
+  {
+   "t": "Ver fuente\n",
+   "top": 304,
+   "bottom": 352
+  },
+  {
+   "t": "\nComparar con otro alim",
+   "top": 389,
+   "bottom": 441
+  },
+  {
+   "t": "\n1 presa (sin hueso) · ",
+   "top": 497,
+   "bottom": 545
+  },
+  {
+   "t": "1 pechuga · 140 g",
+   "top": 553,
+   "bottom": 601
+  },
+  {
+   "t": "100 g",
+   "top": 553,
+   "bottom": 601
+  },
+  {
+   "t": "\nMi porción",
+   "top": 575,
+   "bottom": 623
+  },
+  {
+   "t": "Cantidad",
+   "top": 318,
+   "bottom": 366
+  },
+  {
+   "t": "",
+   "top": 318,
+   "bottom": 366
+  },
+  {
+   "t": "",
+   "top": 318,
+   "bottom": 366
+  },
+  {
+   "t": "Desayuno",
+   "top": 410,
+   "bottom": 458
+  },
+  {
+   "t": "Almuerzo",
+   "top": 410,
+   "bottom": 458
+  },
+  {
+   "t": "Cena",
+   "top": 410,
+   "bottom": 458
+  }
+ ],
+ "top": {
+  "vh": 700,
+  "scrollTop": 0,
+  "scrollMax": 693,
+  "svBottom": 623,
+  "footTop": 0,
+  "footH": 0,
+  "lastContentBottom": 1252,
+  "chipBottoms": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   657
+  ]
+ },
+ "bottom": {
+  "vh": 700,
+  "scrollTop": 693,
+  "scrollMax": 693,
+  "svBottom": 623,
+  "footTop": 0,
+  "footH": 0,
+  "lastContentBottom": 559,
+  "chipBottoms": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -36
+  ]
+ },
+ "focus": {
+  "vh": 700,
+  "scrollTop": 693,
+  "scrollMax": 693,
+  "svBottom": 623,
+  "footTop": 0,
+  "footH": 0,
+  "lastContentBottom": 559,
+  "chipBottoms": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -36
+  ]
+ }
+}

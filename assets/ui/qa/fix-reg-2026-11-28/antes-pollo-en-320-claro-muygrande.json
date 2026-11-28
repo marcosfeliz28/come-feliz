@@ -1,0 +1,140 @@
+{
+ "tabFocus": [
+  {
+   "t": "\nCome Feliz",
+   "top": 8,
+   "bottom": 56
+  },
+  {
+   "t": "",
+   "top": 8,
+   "bottom": 56
+  },
+  {
+   "t": "See source\n",
+   "top": 431,
+   "bottom": 479
+  },
+  {
+   "t": "\nCompare with another f",
+   "top": 503,
+   "bottom": 585
+  },
+  {
+   "t": "\n1 plate · 300 g",
+   "top": 317,
+   "bottom": 365
+  },
+  {
+   "t": "1 cup · 200 g",
+   "top": 373,
+   "bottom": 421
+  },
+  {
+   "t": "100 g",
+   "top": 373,
+   "bottom": 421
+  },
+  {
+   "t": "\nMy portion",
+   "top": 429,
+   "bottom": 477
+  },
+  {
+   "t": "Quantity",
+   "top": 523,
+   "bottom": 575
+  },
+  {
+   "t": "",
+   "top": 527,
+   "bottom": 575
+  },
+  {
+   "t": "",
+   "top": 527,
+   "bottom": 575
+  },
+  {
+   "t": "Breakfast",
+   "top": 317,
+   "bottom": 365
+  },
+  {
+   "t": "Lunch",
+   "top": 317,
+   "bottom": 365
+  },
+  {
+   "t": "Dinner",
+   "top": 373,
+   "bottom": 421
+  }
+ ],
+ "top": {
+  "vh": 700,
+  "scrollTop": 0,
+  "scrollMax": 1130,
+  "svBottom": 623,
+  "footTop": 623,
+  "footH": 77,
+  "lastContentBottom": 1689,
+  "chipBottoms": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "bottom": {
+  "vh": 700,
+  "scrollTop": 1130,
+  "scrollMax": 1130,
+  "svBottom": 623,
+  "footTop": 623,
+  "footH": 77,
+  "lastContentBottom": 559,
+  "chipBottoms": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "focus": {
+  "vh": 700,
+  "scrollTop": 1130,
+  "scrollMax": 1130,
+  "svBottom": 623,
+  "footTop": 623,
+  "footH": 77,
+  "lastContentBottom": 559,
+  "chipBottoms": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ }
+}

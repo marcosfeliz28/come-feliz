@@ -89,6 +89,7 @@ export const es = {
     logTitle: 'Registrar comida',
     searchPlaceholder: 'Buscar alimento o plato',
     searchLabel: 'Buscar alimento o plato',
+    searchHint: 'Busca un alimento',
     searchGo: 'Buscar',
     scan: 'Escanear',
     dictate: 'Dictar',
