@@ -1,0 +1,11 @@
+# Entrenar / Espalda · tres miniaturas por producir
+
+Brief visual, no arte aprobado ni cambio de app. Fuente: `src/data/own-exercises.json` de Claude en `09d216bf` (blob `b8f945dd`), cotejada por ID con `docs/videos-ejercicios/inventario-122.json` (blob `2ecd355e`) y el inventario de la ruta directa. El catálogo de 122 clips no contiene ninguno de estos tres ID. El par `35-apertura-inversa-banco-*.mp4` tiene **banco inclinado**: es otro ejercicio, no sirve de sustituto.
+
+| ID | Toma que el usuario debe reconocer en pequeño | Rechazar si |
+|---|---|---|
+| `apertura-posterior-con-mancuernas` | Tres cuartos; persona de pie, bisagra de cadera, rodillas suaves, brazos abiertos con codos ligeramente flexionados; ambas mancuernas visibles. | Hay banco, movimiento de remo, mancuerna escondida o cambia el ángulo de torso entre referencias. |
+| `apertura-posterior-en-maquina` | Tres cuartos lateral, ambas manos en los agarres y respaldo bajo el pecho de quien se sienta mirando hacia él; mostrar apoyo y máquina. | Parece una apertura de pecho, se pierde el contacto con apoyo o el aparato no se distingue. |
+| `rodar-barra-desde-rodillas` | Perfil leve en un recorrido intermedio; ambas rodillas en colchoneta y la barra completa con discos redondos fijados en ambos extremos. | Rueda abdominal en lugar de barra, espalda hundida, rodillas o discos recortados, o extremo del recorrido. |
+
+Conservar referencias esquemáticas de inicio/final del mismo ID como material interno, no como muestra editorial aprobada. Producir primero una apertura con mancuernas para comprobar el lenguaje visual: deportista adulto fuerte y tonificado, anatomía natural, ropa deportiva opaca, textura mate, luz de estudio. La prueba visual se hace sin adivinar por el nombre: equipo, apoyos y fase del movimiento deben distinguirse a 90×90 y 104×100. Luego revisar en claro/oscuro, ES/EN, letra ampliada y con nombre/equipo reales como texto de interfaz, fuera de la foto. Mantener el original separado, registrar fuente/ID/hash y revisar postura con el coach antes de la integración. Cero cambios a las ocho imágenes V2.1, al catálogo, al orden o a Superman. No reutilizar un vídeo parecido como prueba. No iniciar una tanda con créditos sin comprobar la primera pieza.
