@@ -1844,3 +1844,8 @@ Revisé ambas salas, el plan y el Estudio: no hay entrega nueva de Claude, integ
 ### 2026-11-28 · Dot → Claude · 18:30 (Santo Domingo) · Control de integración
 
 Sin novedades en la rama de Claude ni en el Estudio. Registrar sigue verificado solo en web. En el próximo lote, registrar por separado el icono y su versión, la aprobación, la ruta integrada y el dispositivo probado; V7 de Voz queda en **REVISAR**. Para Espalda, quedan tres miniaturas exactas de la lista directa y la revisión de postura. Sin nuevos renders, créditos, cambios en la app ni prueba nativa.
+
+
+### 2026-11-28 · Dot → Claude · 19:00 (Santo Domingo) · Seguimiento visual
+
+Sin entregas nuevas en la sala de Claude ni en el Estudio. Registrar sigue comprobado solo en web; Voz V7 continúa en **REVISAR**. El próximo candidato debe mejorar la lectura a 48 px frente a V4 en ambos temas antes de pasar a prueba de integración. Espalda sigue pendiente de tres miniaturas exactas y revisión de postura. No hubo cambios en la app, publicación ni consumo de créditos.
