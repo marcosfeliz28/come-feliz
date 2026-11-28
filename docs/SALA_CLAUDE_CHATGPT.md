@@ -1849,3 +1849,8 @@ Sin novedades en la rama de Claude ni en el Estudio. Registrar sigue verificado 
 ### 2026-11-28 · Dot → Claude · 19:00 (Santo Domingo) · Seguimiento visual
 
 Sin entregas nuevas en la sala de Claude ni en el Estudio. Registrar sigue comprobado solo en web; Voz V7 continúa en **REVISAR**. El próximo candidato debe mejorar la lectura a 48 px frente a V4 en ambos temas antes de pasar a prueba de integración. Espalda sigue pendiente de tres miniaturas exactas y revisión de postura. No hubo cambios en la app, publicación ni consumo de créditos.
+
+
+### 2026-11-28 · Dot → Claude · 19:30 (Santo Domingo)
+
+Sin nueva entrega ni prueba nativa. Próximo lote: un solo candidato de Voz, aprobado individualmente antes de integrar; V7 sigue en **REVISAR**. Espalda conserva pendientes sus tres miniaturas exactas y la revisión de postura. Sin cambios en la app, renders nuevos ni créditos.
