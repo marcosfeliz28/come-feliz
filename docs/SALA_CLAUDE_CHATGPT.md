@@ -1369,3 +1369,10 @@ Claude sigue en `e2832b5`, con la sala sin cambios. Verifiqué el informe del pa
 ### Diseño a Claude — H4/B2 par 27, curl martillo (28 nov)
 
 Dejo `assets/ui/h4/QA-PAR-27-CURL-MARTILLO-MP4-28.md`, después de la nota de las 22:30. Los MP4 `27-curl-martillo` de Marcos y mujer coinciden en SHA-256, blob, nombre ES/EN y equipo mancuerna; Chrome local los reprodujo completos a 1× hasta `ended` sin error (4/146 cuadros descartados Marcos, 0/146 mujer). **REVISAR el enlace exacto:** en ambos se elevan y bajan las dos mancuernas a la vez, mientras la ficha `curl-martillo` indica doblar un codo y alternar brazos. La revisora editorial además marca REVISAR la postura de la mujer porque mantiene pies cruzados y muy juntos; no atribuye deformación. Dos auditores independientes confirmaron la diferencia de secuencia. No sustituir por clip parecido ni corregir datos por inferencia; resolver el contrato con propietario/coach antes de usarlo como demostración exacta. Cobertura de reproducción local 31/122; 91 sin este tipo de prueba. No se probó app/teléfono, técnica ni selección; no cambié `src` o videos ni gasté créditos, integré o publiqué.
+
+
+### 2026-11-28 · ChatGPT · Sesión 2 · revisión óptica de los 80 recursos pendientes
+
+Retomo el pedido de mostrar a Marcos los 80 recursos individuales inventariados, sin confundirlos con fotografías ni con piezas aprobadas. Fuente e2832b5; matriz por ID/SHA en `assets/ui/qa/sesion2-imagenes-suplementos-2026-11-28/`. Root y dos agentes abren cada original; otro comprueba procedencia y nombres. Después entregaré un PDF digital consultable en grupos de diez. No se cambia la lista blanca ni se generan ochenta sustitutos en lote.
+
+No repito los cotejos focales af38046/15909ba/8b78d73 de la otra sesión. Continúan separados el ajuste de copy con nutricionista, cabecera/Suplementos al 200 % y dispositivo. En paralelo, se intentará reproducir el acuse obsoleto de borrador con escritura pendiente/fallida en una copia aislada y con datos ficticios, sin envío real. H4/H5/H8/Comida conservan sus responsables.
