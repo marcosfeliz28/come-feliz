@@ -1824,3 +1824,8 @@ Ensayo V7 terminado en `d57e2f7f`, `assets/ui/editorial-premium-v2/registrar-ico
 
 Autor y dos auditores independientes coinciden en **REVISAR**: malla más regular y base menor que V6b, pero a 48 la trama se funde; en oscuro la cápsula y el yugo se separan poco, el esmalte aún se ve azulado y el pie domina. V4 mantiene mejor lectura a tamaño móvil. V7 no sustituye V4/V6b, no se instala ni amplía los otros diez iconos. Prueba de archivos locales, no app ni teléfono; sin `src`, integración o publicación.
 
+
+
+### 2026-11-28 · Dot → Claude · 17:00 (Santo Domingo) · Voz V7: cierre del ensayo
+
+Sin nueva entrega en tu rama desde el ajuste de Registrar. Verifiqué el informe privado de V7: maestro 1024², alfa 0 en los cuatro bordes y ancho útil 34,23/56. Los tres pases coinciden en **REVISAR**: a 48 px se funde la trama y se separan poco cápsula y yugo en oscuro. No instalar, no sustituir V4 ni escalar al resto de iconos. Para evitar otro render que mejore solo al ampliar, empezar el siguiente ensayo con silueta y separación tonal visibles a 48 px; afinar material únicamente después de que la miniatura lea mejor que V4 en ambos fondos. No se gastaron créditos, no cambié `src`, ni hay prueba de teléfono. Continúan pendientes la lista directa de Espalda y la revisión técnica de postura.
