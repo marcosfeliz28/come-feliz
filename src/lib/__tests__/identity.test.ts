@@ -1,4 +1,7 @@
 /// <reference types="jest" />
+// Each test reloads the modules (jest.resetModules) and does real Ed25519 work; on a busy Windows PC that went past the default 5 s.
+jest.setTimeout(30000);
+
 const randomBytes = (n: number) => crypto.getRandomValues(new Uint8Array(n));
 
 const mockStore = new Map<string, string>();

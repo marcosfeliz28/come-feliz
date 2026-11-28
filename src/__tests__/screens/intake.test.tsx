@@ -6,6 +6,9 @@ import { INTAKE_DRAFT_KV } from '../../lib/intakeDraft';
 import { provisionalQuestions } from '../../lib/intakeQuestions';
 import IntakeScreen from '../../app/intake';
 
+// The first mount loads the whole screen; on a busy Windows PC it took over the default 5 s and the timeout cascaded into the next tests.
+jest.setTimeout(30000);
+
 const mockStore = new Map<string, unknown>();
 let mockSetFails = false;
 let mockSetHangs = false;
