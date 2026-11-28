@@ -1,0 +1,9 @@
+@import url('../entrenar.css');
+
+/* Reversible specimen treatment: the installed atlas geometry is untouched. */
+.atlas-frame{height:470px;border-color:#b9c9b9;background:#e5eae2}
+.dark .atlas-frame{border-color:#638172;background:#1c3026}
+body.compact .atlas-frame{height:425px}
+.atlas-note{max-width:35ch}
+.map-card{box-shadow:0 2px 0 var(--line),0 8px 16px #183e3308}
+.dark .map-card{box-shadow:0 2px 0 #0a1511,0 8px 16px #0002}
