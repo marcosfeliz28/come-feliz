@@ -1,0 +1,48 @@
+{
+  "reopenedAtUtc": "2026-11-28T10:44:24.692171+00:00",
+  "sha256": "2572eb0e85f037fe48fc5ebd2748a434c1bdab03a4c9db4b2ac9acbc2bd579cd",
+  "bytes": 8460815,
+  "pages": [
+    {
+      "page": 1,
+      "title": "Miel",
+      "note": "Alimento",
+      "headerAndLimits": "PASS",
+      "imagePlacements": 1,
+      "sha256": "2572eb0e85f037fe48fc5ebd2748a434c1bdab03a4c9db4b2ac9acbc2bd579cd"
+    },
+    {
+      "page": 2,
+      "title": "Zanahoria",
+      "note": "Materia prima: no representa el extracto de raíz",
+      "headerAndLimits": "PASS",
+      "imagePlacements": 1,
+      "sha256": "2572eb0e85f037fe48fc5ebd2748a434c1bdab03a4c9db4b2ac9acbc2bd579cd"
+    },
+    {
+      "page": 3,
+      "title": "Agua de coco",
+      "note": "Revisar set y origen: no representa el coco joven",
+      "headerAndLimits": "PASS",
+      "imagePlacements": 1,
+      "sha256": "2572eb0e85f037fe48fc5ebd2748a434c1bdab03a4c9db4b2ac9acbc2bd579cd"
+    },
+    {
+      "page": 4,
+      "title": "Lechosa/papaya madura",
+      "note": "Fruta madura, no extracto ni hoja",
+      "headerAndLimits": "PASS",
+      "imagePlacements": 1,
+      "sha256": "2572eb0e85f037fe48fc5ebd2748a434c1bdab03a4c9db4b2ac9acbc2bd579cd"
+    },
+    {
+      "page": 5,
+      "title": "Uvas",
+      "note": "Fruta, no extracto de semilla",
+      "headerAndLimits": "PASS",
+      "imagePlacements": 1,
+      "sha256": "2572eb0e85f037fe48fc5ebd2748a434c1bdab03a4c9db4b2ac9acbc2bd579cd"
+    }
+  ],
+  "result": "PASS root final reopen, text and one image/page"
+}

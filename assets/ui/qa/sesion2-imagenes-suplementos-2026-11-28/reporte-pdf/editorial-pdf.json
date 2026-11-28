@@ -1,0 +1,1259 @@
+{
+  "verdict": "PASS",
+  "reviewer": "/root/auditoria_paridad",
+  "role": "Revisión editorial independiente del empaquetado",
+  "reviewedUtc": "2026-11-28T03:03:09.630553+00:00",
+  "file": "/workspace/entrega-visual-come-feliz/Revision-80-recursos-suplementos.pdf",
+  "sha256": "88c3bf97df8e5d9f151e6ed01a712b2178244eab7f267e61eef321a8fd07bf14",
+  "sourceCommit": "e2832b5d855a60692af14e2f948c78b3bc53d36d",
+  "matrixSha256": "c83c18954ebb33bac20d0a35ecfa4f80db7025e3946e66640aea91b8d67acdd8",
+  "scope": "Paquete digital de consulta de 80 originales existentes. Cotejo de rótulos, orden, imágenes y acabado editorial de la plantilla.",
+  "openedPages": [
+    1,
+    11,
+    21,
+    31,
+    41,
+    51,
+    61,
+    71,
+    72,
+    78,
+    79,
+    80
+  ],
+  "measures": {
+    "pagesA4Portrait": 80,
+    "parentBookmarks": 8,
+    "childBookmarks": 80,
+    "nativeRgbMatches": 80,
+    "literalSourceNamesVerified": 80,
+    "shaPrefixChecks": 80,
+    "imagePlacementPoints": [
+      512,
+      512
+    ],
+    "effectivePpi": 144,
+    "imageBordersClippedOrOverlaid": 0,
+    "visibleEmbeddedFonts": [
+      "IBMPlexSans-Italic",
+      "IBMPlexSans-Regular",
+      "SourceSerif4Roman-Regula"
+    ],
+    "widestTitlePt": 440.9,
+    "availableTitlePt": 523.28
+  },
+  "defects": [],
+  "sampleObservations": [
+    "Una página completa por grupo, de 01 a 71. Cabecera, número, grupo, ID, imagen y pie visibles.",
+    "Los títulos más anchos en 72, 78, 79 y 80 aparecen en una línea y conservan sus signos. Phaseolus vulgaris se ve en cursiva.",
+    "La p. 51 también muestra Hericium en cursiva legible y conserva su paréntesis."
+  ],
+  "limits": [
+    "Se verificó preservación RGB de los WebP embebidos, no una nueva evaluación óptica de los 80 originales.",
+    "El PASS corresponde al PDF de consulta. El PDF y este informe no asignan otra ficha a un recurso ni aprueban su uso, y no acreditan prueba en dispositivo, accesibilidad o imprenta.",
+    "Las tres fuentes de texto visible están embebidas con mapa ToUnicode. Helvetica está declarada como recurso inicial de ReportLab, sin texto visible."
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "id": "acai",
+      "group": 1,
+      "literalName": "Açaí",
+      "assetSha256": "3775c67404105d44b6278f4dbe395c50c81a0f47601419676487b4e7d67bb52b",
+      "embeddedRgbSha256": "2ac0ccabedf36b8c001d67068879c15ce9db4f86eb1f4b7e0156b53626e81045",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 42.42
+    },
+    {
+      "page": 2,
+      "id": "apple-cider-vinegar",
+      "group": 1,
+      "literalName": "Vinagre de manzana (cápsulas)",
+      "assetSha256": "5e06aebf5c83a2047449cdd38ca23d35cc36613237d1d897291d6f8faecebb0f",
+      "embeddedRgbSha256": "348439e23837fe0256a8ce86f2cd48569795992f0ff284fa81155a22b607bd5a",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 306.94
+    },
+    {
+      "page": 3,
+      "id": "artichoke-leaf",
+      "group": 1,
+      "literalName": "Hoja de alcachofa",
+      "assetSha256": "c913744a65aac589604354aef8b7be5106ba0d165b1b4c4d217636962e412409",
+      "embeddedRgbSha256": "91a9829da16a7dbb555ca6686a53a5f4d63ce8f70323c9514d0735c54876508b",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 175.65
+    },
+    {
+      "page": 4,
+      "id": "ashwagandha",
+      "group": 1,
+      "literalName": "Ashwagandha",
+      "assetSha256": "4c215a037c0d4e71234626deeb7215845e7413af556915af6ebe4449899e0a48",
+      "embeddedRgbSha256": "eed8dc394f9a473d800248359a70332ced7e534d537b3aa42b4b63e880879aa9",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 138.82
+    },
+    {
+      "page": 5,
+      "id": "bee-pollen",
+      "group": 1,
+      "literalName": "Polen de abeja",
+      "assetSha256": "0ff30e7ca3f183137897ebb136f879e6647bd63cdfd1f2bb54b2d70d63f084fe",
+      "embeddedRgbSha256": "f8ef7ce3ceb3fcc7eec1a3bc348c85b3e3b6e8e7af7acb42ae42dd58a59cbc11",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 145.27
+    },
+    {
+      "page": 6,
+      "id": "bilberry",
+      "group": 1,
+      "literalName": "Arándano europeo (mirtilo)",
+      "assetSha256": "81596fedb5e72df1b79d776f45eeb0aea955208b60dde89e869f50422a6b320c",
+      "embeddedRgbSha256": "c19b17115858b487bce47703fa2559b52160922d10256ec7a5bec086e7bee562",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 267.3
+    },
+    {
+      "page": 7,
+      "id": "black-pepper",
+      "group": 1,
+      "literalName": "Pimienta negra",
+      "assetSha256": "d1a1905965f16f81e877a1970b2053328319f8b462363ed25d4c3f4f9e5db064",
+      "embeddedRgbSha256": "d27de6d218823a787c25ddaec3d558b5e5be99412a7dd167e3c1fbf67f339267",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 148.79
+    },
+    {
+      "page": 8,
+      "id": "black-tea",
+      "group": 1,
+      "literalName": "Té negro",
+      "assetSha256": "0f3f20ea69cea6564bee0a79e16c3f601c0ff79a37c3b66cbbf7ac979e486fd7",
+      "embeddedRgbSha256": "e7293e8bb3d615df751f72790451758b0682d0315a50ce1e43949dc29f5bfbf9",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 86.44
+    },
+    {
+      "page": 9,
+      "id": "blueberry",
+      "group": 1,
+      "literalName": "Arándano azul en polvo",
+      "assetSha256": "1cf3b9d74e6f018112db48215740939ef1329963edaeb9b92102f4d8be430f0a",
+      "embeddedRgbSha256": "766b2caf15af8b8e239cad68f8c0057ff7bc912ee409fb74b2a89629b1802599",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 230.54
+    },
+    {
+      "page": 10,
+      "id": "bromelain",
+      "group": 1,
+      "literalName": "Bromelina",
+      "assetSha256": "175e8ea685dd779fbdac28ed343aad4d4bae43e405ff31f7aea8f38dd10916ed",
+      "embeddedRgbSha256": "2c4629b9aa8eab27e3d9e013dc9c261ebe8e8d792d6ec605e45f70b1591de690",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 101.77
+    },
+    {
+      "page": 11,
+      "id": "caffeine",
+      "group": 2,
+      "literalName": "Cafeína",
+      "assetSha256": "4cb9b5a0fabb3f531ef3baf786ca8378035be195b357ef10add9c1452aca72dd",
+      "embeddedRgbSha256": "6fa5ad72080d88c6b93480f564d151803a6d191ba71448acdc49ea6602e5c0a9",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 74.36
+    },
+    {
+      "page": 12,
+      "id": "caffeine-anhydrous",
+      "group": 2,
+      "literalName": "Cafeína anhidra (polvo puro)",
+      "assetSha256": "f5052ba6612d7092ea03a5d05a5e1bbf7b35ada54e1427fac78c78584c380ba4",
+      "embeddedRgbSha256": "6b04ff3401beda07d899d391ec73c8a9ebf0443a22a4b96f8f088f9662bbb9bf",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 279.36
+    },
+    {
+      "page": 13,
+      "id": "calendula",
+      "group": 2,
+      "literalName": "Caléndula",
+      "assetSha256": "357ed992886d68729739f7b7855bb2c8721080dbd4090adf4a600d7a4bd2c619",
+      "embeddedRgbSha256": "4af2da93f44dcafc22f67b70ce951b74f9c5a5c097db0f6f51296f5a506ac26f",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 98.96
+    },
+    {
+      "page": 14,
+      "id": "capsicum",
+      "group": 2,
+      "literalName": "Chile (capsicum)",
+      "assetSha256": "6cbea6408d0bb99912fd0a661b4b06ce11c15baae2c06182a1b1f3ae045ffde1",
+      "embeddedRgbSha256": "20284b05e32c0e05fdaa4cf802411dbcb9e3ef60424eb5e8800d40b9ecbec471",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 164.21
+    },
+    {
+      "page": 15,
+      "id": "carrot",
+      "group": 2,
+      "literalName": "Zanahoria (extracto de raíz)",
+      "assetSha256": "0e0ae4ea147c526e32d9280aa40d25cc0d09b997d0de2062b9f0a91cc436d645",
+      "embeddedRgbSha256": "b929070de26e7d1c1ed570d04e62aab274a92cb9d37d1776cb7a868440fbc3a0",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 271.46
+    },
+    {
+      "page": 16,
+      "id": "casein",
+      "group": 2,
+      "literalName": "Caseína",
+      "assetSha256": "1e614a0e9e61bc5e58ef9f544230265d6921e3c624f5e190ef7333ea7f8b2482",
+      "embeddedRgbSha256": "975618936d015c0c7ecbe33769a387450f4e5dc74915be2ed6607dec3558f95c",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 77.95
+    },
+    {
+      "page": 17,
+      "id": "chamomile",
+      "group": 2,
+      "literalName": "Manzanilla",
+      "assetSha256": "94b49765a1437273552e01b34dfc4afb6cbc6353a3a31e05d53cc7662b478dd5",
+      "embeddedRgbSha256": "33c80ea62335368d1af8b6bcd4d27b04420c7c1966520898769c65f1deaeb0b6",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 105.78
+    },
+    {
+      "page": 18,
+      "id": "cinnamon",
+      "group": 2,
+      "literalName": "Canela (suplemento)",
+      "assetSha256": "73b3390531030e50873dbbac9483dfa56bb7a31dd1d21a813f7ae31080e1d237",
+      "embeddedRgbSha256": "dac876bcb233bea0dc9cdd358ba38840778b9e357ce74b3f8afa1882a2b2020d",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 205.5
+    },
+    {
+      "page": 19,
+      "id": "citrulline",
+      "group": 2,
+      "literalName": "Citrulina (L-citrulina)",
+      "assetSha256": "2d53abbaefe9203432e9f9e60fd198732e2878ba33aa2779d874f7cdc20efeab",
+      "embeddedRgbSha256": "e0d2e2bad2293e3f52f358281b8b77e3d53f841ff788659c3392cc7145cd9a64",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 203.5
+    },
+    {
+      "page": 20,
+      "id": "clove",
+      "group": 2,
+      "literalName": "Clavo de olor",
+      "assetSha256": "b817440e58d9fe1bfaf2f173b7ebc7bf546417a3deb16c313675e575c09e2659",
+      "embeddedRgbSha256": "8eddc856b895e20d8497ee937ffa04298157ad09864af635e7a96a6745fc1ecb",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 128.46
+    },
+    {
+      "page": 21,
+      "id": "coconut-oil",
+      "group": 3,
+      "literalName": "Aceite de coco",
+      "assetSha256": "74599825716cae67db474e958ff0c8f071028eaa5a5b5f14c461db2d6e4db8a8",
+      "embeddedRgbSha256": "9cd802b940408bd17d016865a2762e6a062d0a99eb21e50ddca8dd0859adee9a",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 144.54
+    },
+    {
+      "page": 22,
+      "id": "coconut-water",
+      "group": 3,
+      "literalName": "Agua de coco",
+      "assetSha256": "f112e2b2da7cbcc5fd4dc9d0c7543b05940cb3d6fdf750e216968718f27ffa56",
+      "embeddedRgbSha256": "c387ebe16cf40378b847c28dedf5f6879f1e6b1c9722a3ddb1e956ac1db2eff0",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 131.96
+    },
+    {
+      "page": 23,
+      "id": "cranberry",
+      "group": 3,
+      "literalName": "Arándano rojo (cranberry)",
+      "assetSha256": "06147f6173172b9bbf73ffe57e80f5d310b4d4ae59547969cbbc610ceb32836b",
+      "embeddedRgbSha256": "c5d2cb00e813d41d9d602927a9b48255c17faba8418d58805da9e875bea9c64e",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 254.43
+    },
+    {
+      "page": 24,
+      "id": "creatine",
+      "group": 3,
+      "literalName": "Creatina monohidrato",
+      "assetSha256": "74f796157bdc3b12eb7217e212c18e6bb7c9bca4dcd486a79e9a4de11b67b410",
+      "embeddedRgbSha256": "739cad4e08e037dbe6cfa4dd04c8547065888bc9e5a97d82fa08cb45524d4339",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 215.18
+    },
+    {
+      "page": 25,
+      "id": "creatine-hcl",
+      "group": 3,
+      "literalName": "Creatina HCl (clorhidrato)",
+      "assetSha256": "a4495e31882afa9ad81245315fa40f1f4c54ce9d6b60464e02e2f6f4d1bbefbc",
+      "embeddedRgbSha256": "33a0449f53bd7404c1aa16a85d3a7d28a2e91210d211757f7f3b993b79e5bee2",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 251.42
+    },
+    {
+      "page": 26,
+      "id": "dandelion",
+      "group": 3,
+      "literalName": "Diente de león",
+      "assetSha256": "200872b75d6e6f822e4f95bf7bacccfd4eda9223feb42bbafb4abec90c325f89",
+      "embeddedRgbSha256": "ef3a27c9aa668a171ecddacda85fa37c0c9a2b6ed8bf165f5a35bdb6582672a1",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 142.74
+    },
+    {
+      "page": 27,
+      "id": "dha",
+      "group": 3,
+      "literalName": "DHA (ácido docosahexaenoico)",
+      "assetSha256": "23ec64c194f93c087e2f45d40d694e2663640a00a61ae2126c16bb5fb1cf3413",
+      "embeddedRgbSha256": "ec7720326b93e767378dd491fab5675faa7070bfdf948a1c6dc049ac553a638f",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 307.12
+    },
+    {
+      "page": 28,
+      "id": "echinacea",
+      "group": 3,
+      "literalName": "Equinácea",
+      "assetSha256": "b7d62643d362c315626eef217a7a3cfcff1f975a895cffc9fd2721c8ba6fe978",
+      "embeddedRgbSha256": "8112f433dbb51bfa4a7fb98096ee8b0f5dd2e03144a6c9c9426a15b48c09dd66",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 102.72
+    },
+    {
+      "page": 29,
+      "id": "egg-protein",
+      "group": 3,
+      "literalName": "Proteína de huevo",
+      "assetSha256": "736cb0d5e74da7c7d6ef7a663246b7e4bf9787140a208f8a15b3b763c9b3f544",
+      "embeddedRgbSha256": "3c132683bd8062d0fc6f7a8081110907401fcca66b699e536c95efc73791bcf2",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 178.71
+    },
+    {
+      "page": 30,
+      "id": "elderberry",
+      "group": 3,
+      "literalName": "Saúco (elderberry)",
+      "assetSha256": "0597505e74c7a220b635ef1c047ec9cc14b616ef76bab00e196c6413f5130335",
+      "embeddedRgbSha256": "b2d42ba7aa4343c77171715cb512912688c80b3745ea4da691e986e14fd4d899",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 183.28
+    },
+    {
+      "page": 31,
+      "id": "eucalyptus",
+      "group": 4,
+      "literalName": "Eucalipto",
+      "assetSha256": "2863e08d7c1cbf8aca7e29564f0a13fcc0d471e1e418ea556353882a5ca692de",
+      "embeddedRgbSha256": "30cfa2f9c88cb0abd269b5a02d356d06f6730c1dbcecaa85f433ad96019777ce",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 92.42
+    },
+    {
+      "page": 32,
+      "id": "fennel",
+      "group": 4,
+      "literalName": "Hinojo",
+      "assetSha256": "7cefafdeea27b9c254285c82f3133e52c31537e7403af0f6b52db0d0fa4a5601",
+      "embeddedRgbSha256": "fceb7e575e6ab6a960c6206b1c15690495011d3e5a23ea74b23a380fabdb950f",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 63.69
+    },
+    {
+      "page": 33,
+      "id": "flaxseed",
+      "group": 4,
+      "literalName": "Linaza y aceite de linaza",
+      "assetSha256": "0b938be91bba07162f883f1f266f045cb8ca6a5fa44bebdd2749a645e2ad5f73",
+      "embeddedRgbSha256": "e94610f38ee2b9d205a68c818b9bc29660d6a3f97d6b549e491dda56bd20ac9f",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 237.18
+    },
+    {
+      "page": 34,
+      "id": "fucus",
+      "group": 4,
+      "literalName": "Fucus (alga parda, bladderwrack)",
+      "assetSha256": "e2cdcc9239a6fc4743c8b38d492169ebd54faaf3042ccae34ee38cd2a7320b81",
+      "embeddedRgbSha256": "893bee704cd41158fff6b761974ff26c13d468ca06b2508e698f3f3e1d8a4b35",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 329.1
+    },
+    {
+      "page": 35,
+      "id": "garlic",
+      "group": 4,
+      "literalName": "Ajo (suplemento)",
+      "assetSha256": "43f09875cd87193e03d1fe1aa069fb189671ea73e2a345a7cc25ab0226e8b405",
+      "embeddedRgbSha256": "6c006c00f2c03ab457cb04564a3fd984be7748a085635b2f0864bd7860900cae",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 169.71
+    },
+    {
+      "page": 36,
+      "id": "garlic-oil",
+      "group": 4,
+      "literalName": "Aceite de ajo",
+      "assetSha256": "d8dc102d47439d8b811d4eb6f473a52b3f72e364ea05171fc49be1b2805c5f62",
+      "embeddedRgbSha256": "a815bbec9fa9ae75aa1c50d8e5f6bff3325a574e35190f8eeef2f171044d2a66",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 127.34
+    },
+    {
+      "page": 37,
+      "id": "ginger",
+      "group": 4,
+      "literalName": "Jengibre",
+      "assetSha256": "cc63e110dcb180c6845d3ef2f6efb724292425c5d371bfbd16bf80c3603a808c",
+      "embeddedRgbSha256": "4cffc5091b63b348500f04fc7a56c7447badd493b0d1ae6b54f8815745e591fe",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 85.82
+    },
+    {
+      "page": 38,
+      "id": "ginkgo",
+      "group": 4,
+      "literalName": "Ginkgo biloba",
+      "assetSha256": "e9da5ffcc7b85ae99ca2524727a9a460c22deadb1c96428edd460d40bf50af34",
+      "embeddedRgbSha256": "e67f8552a17ffd686bb72c99a51db32bfac8c3675e0986a9958d484a4da9fbd4",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 134.38
+    },
+    {
+      "page": 39,
+      "id": "grape",
+      "group": 4,
+      "literalName": "Uva",
+      "assetSha256": "fc74a42d202b7c695aa3a04a113b887f53f61a97c69ba1b72655a7b7f640fe22",
+      "embeddedRgbSha256": "f97b3e31e0f87473409ce72088e3a494f25ea14e229acd4d130e4235832871e7",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 37.49
+    },
+    {
+      "page": 40,
+      "id": "grapefruit",
+      "group": 4,
+      "literalName": "Toronja (pomelo)",
+      "assetSha256": "b0233c0b6d5cf159f00214d16f2b00088703624794aa623118c1099ac50eadc2",
+      "embeddedRgbSha256": "9eaa2e60bfb8e7e7b925434ab4022d1ce87e8d6f77082320db3698b816872a15",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 169.64
+    },
+    {
+      "page": 41,
+      "id": "green-coffee",
+      "group": 5,
+      "literalName": "Café verde",
+      "assetSha256": "ab25d271ae072bb8de6f76968bb848fabd88c5bf6de2298e06ced7a6869f3fad",
+      "embeddedRgbSha256": "b27fe39f40c24c2c2775b31874ddaaa0028206691a8d65330435baa8a59f4d27",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 105.62
+    },
+    {
+      "page": 42,
+      "id": "green-tea-extract",
+      "group": 5,
+      "literalName": "Té verde (extracto)",
+      "assetSha256": "fd1808b7e1ac599892cbdfb61bcf049334cc999d0ca4289587342f4285eb55d8",
+      "embeddedRgbSha256": "95305de41e705666788a7e0630ede3cbe9c5dad0dbe4e7dba5b859fcb108e6de",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 187.48
+    },
+    {
+      "page": 43,
+      "id": "hemp-protein",
+      "group": 5,
+      "literalName": "Proteína de cáñamo",
+      "assetSha256": "a658c890e27fe8bfb6466953db6989819c39bdf5346cc7c53e42864c271be84e",
+      "embeddedRgbSha256": "4974095e49c8ce35392d0c6ce734bf597ee2031cffbbd24216efaa3950761176",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 197.08
+    },
+    {
+      "page": 44,
+      "id": "hibiscus",
+      "group": 5,
+      "literalName": "Hibisco (flor de Jamaica)",
+      "assetSha256": "bdb449624a1ca51bdf98c37687025840e1e924f05ac05b068a27c956ec45414c",
+      "embeddedRgbSha256": "36e726aed60d1e212797f98248ce93606615cc88e7481aebcb09b78695fd8b94",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 244.31
+    },
+    {
+      "page": 45,
+      "id": "honey",
+      "group": 5,
+      "literalName": "Miel de abeja",
+      "assetSha256": "47cd2ad6f12dcd50264a0ddbfdd85cd577e0dd154d40b8732d594c84cf6352a7",
+      "embeddedRgbSha256": "30fe0c729460ab7ed401e8b93879ed12d43c3ec11d5e4f3d5ce9d4646f70d713",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 130.48
+    },
+    {
+      "page": 46,
+      "id": "hops",
+      "group": 5,
+      "literalName": "Lúpulo",
+      "assetSha256": "6adae8fe11f0f48e6d6bae303bab5d1df74635cb42e5a78b86a98499f13a73b0",
+      "embeddedRgbSha256": "0e04bd57846c0c09857ae1a7f14dacf30d162f592e52572e74f585b8621ad6d1",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 67.08
+    },
+    {
+      "page": 47,
+      "id": "horse-chestnut",
+      "group": 5,
+      "literalName": "Castaño de Indias",
+      "assetSha256": "7f64c1b076946105c4026add90f4ed6a284eb715d2802e91119e034b6669d751",
+      "embeddedRgbSha256": "7ea9a0a9a71b4e084c61e78fcd59304789d21b260c52d08ffb28669bcdeccaf9",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 177.65
+    },
+    {
+      "page": 48,
+      "id": "juniper",
+      "group": 5,
+      "literalName": "Enebro",
+      "assetSha256": "2aa269dc17b84d013c7a98d51960d3590336c5dafed20c06e8ad75fc04864bf9",
+      "embeddedRgbSha256": "fdf764cd57e735b37f3f0f1291b8eb7009eda9e148e90fba395e5ec41a7a6423",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 70.55
+    },
+    {
+      "page": 49,
+      "id": "lavender",
+      "group": 5,
+      "literalName": "Lavanda",
+      "assetSha256": "8365e0bc58ba318f14c904462b0001319ba13d5354e438e4cb04b991a2dd65cd",
+      "embeddedRgbSha256": "3e07fbccff7fbdd6c41e482f2f39a47cecba9cdd219f2420f0dcf9f258599c03",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 82.35
+    },
+    {
+      "page": 50,
+      "id": "lemon-balm",
+      "group": 5,
+      "literalName": "Melisa (toronjil)",
+      "assetSha256": "f0d600eedadf4fd4dc7c86117b74e9b3a40ccc43f8c40750c860e43179bb7405",
+      "embeddedRgbSha256": "93d6b4755eec7bd00befab871a96866c96d0ba05f91c472298a71bea07ab69da",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 153.74
+    },
+    {
+      "page": 51,
+      "id": "lions-mane",
+      "group": 6,
+      "literalName": "Melena de león (Hericium)",
+      "assetSha256": "ca27dea13d06ec73d3fb8cd65fefd110d2b0aa172b9c6205b4910d9144bdcac8",
+      "embeddedRgbSha256": "5d23c770128e73e87758fee88017177b4138b16c24a48a213d2e6d8371718dc1",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 257.95
+    },
+    {
+      "page": 52,
+      "id": "lycopene",
+      "group": 6,
+      "literalName": "Licopeno",
+      "assetSha256": "d161212bd5656078130ebe2803bd76137255395773628de7f769b479a0829990",
+      "embeddedRgbSha256": "0172ef33b79584045c2c2132dbf8cffd51f3630bcb226e74bb73d3b04b437515",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 89.56
+    },
+    {
+      "page": 53,
+      "id": "maca",
+      "group": 6,
+      "literalName": "Maca",
+      "assetSha256": "ef3ba55acd18407709373bc873a326888afa8e2e493696cf7b11318f5fcf8b8d",
+      "embeddedRgbSha256": "723f6517165fa950281ef9b55e3292baafad1141ff36a77e463f1efcae6a1bdf",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 52.43
+    },
+    {
+      "page": 54,
+      "id": "maitake",
+      "group": 6,
+      "literalName": "Maitake",
+      "assetSha256": "36a22bb42e4ff6c71d67042236e7c8c782fbf5cbcfb1cbd40d85348bd2d1f080",
+      "embeddedRgbSha256": "b88452679f576d824efcce3363e21faf13cefa78f4b4a95f1453c3ab5490470e",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 78.25
+    },
+    {
+      "page": 55,
+      "id": "mangosteen",
+      "group": 6,
+      "literalName": "Mangostán",
+      "assetSha256": "c3024b91cbb4ffd40c1600af0a899a929e5c4ca4aecfd9cb76948ae3e5b334ef",
+      "embeddedRgbSha256": "774c913e85bc2609e5b811b1c1e45ebf7313e3107f5ea2dc72b727e4002774cd",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 108.72
+    },
+    {
+      "page": 56,
+      "id": "oats",
+      "group": 6,
+      "literalName": "Avena",
+      "assetSha256": "1f8f710d56f2b5447f255dd72335d1085c50172d0c2f782610fd158366c3cc1b",
+      "embeddedRgbSha256": "8225ca2513e586d197d58dedb65d9e9ddb98d30477090da15c695d9b161cab83",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 61.25
+    },
+    {
+      "page": 57,
+      "id": "omega-3",
+      "group": 6,
+      "literalName": "Omega-3 (aceite de pescado)",
+      "assetSha256": "23ec64c194f93c087e2f45d40d694e2663640a00a61ae2126c16bb5fb1cf3413",
+      "embeddedRgbSha256": "ec7720326b93e767378dd491fab5675faa7070bfdf948a1c6dc049ac553a638f",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 290.99
+    },
+    {
+      "page": 58,
+      "id": "papaya",
+      "group": 6,
+      "literalName": "Papaya",
+      "assetSha256": "bc338489252b72b66965903d0d54b95d5e7d8f0cce360b2364722bee7e702027",
+      "embeddedRgbSha256": "1a876f99d616e2fe54dc5db3bcb7a5b5566a820ae6f86193f18898d0586c8eaf",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 72.31
+    },
+    {
+      "page": 59,
+      "id": "passionflower",
+      "group": 6,
+      "literalName": "Pasiflora",
+      "assetSha256": "cb9fc2cbff641a9f3e431c4a0cf78cc713417c6b96aacaa3295c997d6853137a",
+      "embeddedRgbSha256": "6382a93c47647f398018f4ad7fa4afaefde1ad89a69c4d320a2c9ac564d729d0",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 86.55
+    },
+    {
+      "page": 60,
+      "id": "pea-protein",
+      "group": 6,
+      "literalName": "Proteína de chícharo (guisante)",
+      "assetSha256": "8fb76c3d75cf6a9a285ac800ddc6ee89d02725599c2060c00f7e7e295a0d1e85",
+      "embeddedRgbSha256": "cca9d516dc157ca0e2a10aaa36b77fe2fedaaa3a6f85a0ca1e2f30d479867bcc",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 307.56
+    },
+    {
+      "page": 61,
+      "id": "peanut-oil",
+      "group": 7,
+      "literalName": "Aceite de cacahuate (maní)",
+      "assetSha256": "3c433962717cb0f8e0a416c7e413a49f38fffe35d23fbf8a3c192fb071f2f255",
+      "embeddedRgbSha256": "c3a7236715e46488f724b57eac4581b9668be519248d8500fe14f52518831758",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 268.82
+    },
+    {
+      "page": 62,
+      "id": "peppermint-oil",
+      "group": 7,
+      "literalName": "Aceite de menta piperita",
+      "assetSha256": "50f5ab33630c3470a9d9c56190d8f556267ea95ab5e8d6bb0d10314a8786f4be",
+      "embeddedRgbSha256": "941cbdd2d4394fc68e3b176b82910241702c83d9ec3a6b828cbc7bf027e95da0",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 242.35
+    },
+    {
+      "page": 63,
+      "id": "pomegranate",
+      "group": 7,
+      "literalName": "Granada",
+      "assetSha256": "8f169798c4e98617591d3e2120ed2ecbd6256af477ece7e169f5f087a3cf0210",
+      "embeddedRgbSha256": "6ee751b27ff5e216c59dc34ccbb0ecd6ff9eb00b7f3b3546747ca5c24c5e8faf",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 83.86
+    },
+    {
+      "page": 64,
+      "id": "potato-protein",
+      "group": 7,
+      "literalName": "Proteína de papa (patata)",
+      "assetSha256": "5f678c2e3d061c3b1a2b849d732d7068535131e49eefd62ec90aca7bb479ab77",
+      "embeddedRgbSha256": "74512bc8011089744fad8d3ee66f11a80ba00fbded7c5487f42daa0dcf2dc765",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 250.89
+    },
+    {
+      "page": 65,
+      "id": "probiotics",
+      "group": 7,
+      "literalName": "Probióticos",
+      "assetSha256": "d7b502d782e0b6404336c976a2e4a7af05f7020a08d1c47ae6d2bad414f83e2c",
+      "embeddedRgbSha256": "309d0b98d9081def1f3358beb4f4b9a3d44a6dd991a6cb443e2ee0cd27221b50",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 111.63
+    },
+    {
+      "page": 66,
+      "id": "red-clover",
+      "group": 7,
+      "literalName": "Trébol rojo",
+      "assetSha256": "ae2d7f0e3a5e5f3203d6461d035eba7b5cc8b6426ab04c39424f9d0f110f9076",
+      "embeddedRgbSha256": "56a87e337aaa9ed57e69a691212c8f217f32c114fd9dda6dd7d5d6bc989bf7d0",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 107.21
+    },
+    {
+      "page": 67,
+      "id": "reishi",
+      "group": 7,
+      "literalName": "Hongo reishi",
+      "assetSha256": "662e97d18276b31d352d28cb9217941f196bc3f406b80137c337d6cd18bcea4e",
+      "embeddedRgbSha256": "b9e83e1e07d763141f2ec9c79e4efc1eaf80d93291dfe13c263d4b0a5663b942",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 123.86
+    },
+    {
+      "page": 68,
+      "id": "rice-protein",
+      "group": 7,
+      "literalName": "Proteína de arroz",
+      "assetSha256": "2d531271ef5bfceadf7fee61301b778570803af5d238a03f5ad05a59532008bd",
+      "embeddedRgbSha256": "527ba25c52937e1f3f500f4fd9d233cda7f2f6d91a5297f8fed2cc8ec0bb20f2",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 168.92
+    },
+    {
+      "page": 69,
+      "id": "rosemary",
+      "group": 7,
+      "literalName": "Romero (Rosmarinus officinalis)",
+      "assetSha256": "dd3adc54d400b674920e8d41242d15ae063fe9bab7a1214283bf58e62c5a8238",
+      "embeddedRgbSha256": "fcfe7eaa7d59ac7cef9483e98ffbd5a18b61b8f232be9edefbc8b3aa56b6b98b",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 315.06
+    },
+    {
+      "page": 70,
+      "id": "sage",
+      "group": 7,
+      "literalName": "Salvia",
+      "assetSha256": "0d0963b9c7b8f52ca1ce593d50cb7568c98d116bf7f63d33853eafff79ac352f",
+      "embeddedRgbSha256": "8f7ed5442c50d511d7fb67fb9cd67f6b5fb3b186dc98fea7883d605414a52150",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 58.59
+    },
+    {
+      "page": 71,
+      "id": "shiitake",
+      "group": 8,
+      "literalName": "Shiitake",
+      "assetSha256": "dc9aafdec2bf0012bb7a8c290815505b0a0b064f2b8e9cf7f40d6b774e11284c",
+      "embeddedRgbSha256": "80d7cd830b944da5eb316a17b4ab0e682edc3d28a9999c8ae02ef6068c3a24e4",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 79.42
+    },
+    {
+      "page": 72,
+      "id": "soy-protein",
+      "group": 8,
+      "literalName": "Proteína de soya (aislado o concentrado)",
+      "assetSha256": "a6355644997cae0b8ea8de5ea12598a88989a28b8c85dabf6ea613190cb643a7",
+      "embeddedRgbSha256": "4f840f3e0676ab7d3177244901cd2f177a5c89fb1b62cc690c0dd195f540b7bd",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 401.81
+    },
+    {
+      "page": 73,
+      "id": "spearmint",
+      "group": 8,
+      "literalName": "Menta verde (hierbabuena)",
+      "assetSha256": "5e1cb1565dff8ecdd1ba4962f9cf6d3b9f01ad4523b2a3eb2d23aa3764be33fc",
+      "embeddedRgbSha256": "ecb0a412e279af59437a37ce0c72cc88c5b3d2e1af60b7270afca77b7b0937c9",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 267.08
+    },
+    {
+      "page": 74,
+      "id": "turmeric",
+      "group": 8,
+      "literalName": "Cúrcuma (curcumina)",
+      "assetSha256": "27cde054bf67ffa11d13351cdaa6d7a6dc62bb6b9d32ad2b65690944b7a57119",
+      "embeddedRgbSha256": "e3b7d4c3129f6d0338792dbf465baadd9c5ce84c55b96b5d460db8c49f0c4031",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 212.83
+    },
+    {
+      "page": 75,
+      "id": "vitamin-c",
+      "group": 8,
+      "literalName": "Vitamina C",
+      "assetSha256": "5e0de956ea7d8963a725a22b9670d30e797d8593aab0c726a79fc465d9d3ff68",
+      "embeddedRgbSha256": "e236fe0da9d78b737e71802b31d7914e7a4013727ddbfe30b3308039940b7e5c",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 106.17
+    },
+    {
+      "page": 76,
+      "id": "wheat-protein",
+      "group": 8,
+      "literalName": "Proteína de trigo (gluten)",
+      "assetSha256": "4a73814224c596f8bfcfd49adcaa89098cbd8f25a002fee95298d4bdc44eba46",
+      "embeddedRgbSha256": "5027cc9feb8d1b26951b2238e6a9cc24560180ef29edf8b0ea994b770f5960e6",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 246.05
+    },
+    {
+      "page": 77,
+      "id": "whey-hydrolysate",
+      "group": 8,
+      "literalName": "Proteína de suero hidrolizada",
+      "assetSha256": "dde650f631f830f6510373244d753ca3e8ff18180d4cab218573d1af0592062d",
+      "embeddedRgbSha256": "5350b8e51c7f5950fb3717ae9400ee8426cbec860da9ef11decd13801bef527d",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 288.46
+    },
+    {
+      "page": 78,
+      "id": "whey-isolate",
+      "group": 8,
+      "literalName": "Aislado de proteína de suero (whey isolate)",
+      "assetSha256": "cd1d289575dd115b0f4bfb738c92a479c157e0da1addc71bd3b8f07e406e4f90",
+      "embeddedRgbSha256": "9c2c6a4a1b99a8904d0cb3bc9cbd699e859a1e2e0f2733b18be4f18f28f46c60",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 425.59
+    },
+    {
+      "page": 79,
+      "id": "whey-protein",
+      "group": 8,
+      "literalName": "Proteína de suero de leche (whey)",
+      "assetSha256": "0eed14d672c89aa758dc3cd39f1626636618a4054f089f25bc4b6358df02a6b6",
+      "embeddedRgbSha256": "cf8baff7674d30768c33ba05fde68f666c6cead5cf5d525a598be482b69fd520",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 335.48
+    },
+    {
+      "page": 80,
+      "id": "white-kidney-bean",
+      "group": 8,
+      "literalName": "Frijol blanco (extracto de Phaseolus vulgaris)",
+      "assetSha256": "cb26d4aff0524c544bebb5df03452695d428c84091ea9bf311a46e74ab146ccc",
+      "embeddedRgbSha256": "71dd48d881b3b46982bd4f44671752ca40e7b1b8c8f3aa7dc3005b0eeebe1b22",
+      "imageBoxPoints": [
+        41.63779830932617,
+        158.0,
+        553.6378173828125,
+        670.0
+      ],
+      "titleWidthPoints": 440.9
+    }
+  ]
+}

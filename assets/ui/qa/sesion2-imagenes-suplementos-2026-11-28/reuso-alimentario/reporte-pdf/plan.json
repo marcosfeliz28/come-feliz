@@ -1,0 +1,221 @@
+{
+  "preparedAt": "2026-11-28T03:06:59.938676+00:00",
+  "status": "prepared-no-export",
+  "output": "/workspace/entrega-visual-come-feliz/Propuestas-reutilizacion-alimentaria.pdf",
+  "sourceCommit": "e2832b5d855a60692af14e2f948c78b3bc53d36d",
+  "pages": 5,
+  "imagePlacements": 5,
+  "pageSizePoints": [
+    595.2755905511812,
+    841.8897637795277
+  ],
+  "imageRectPoints": [
+    41.63779527559058,
+    159.8897637795277,
+    512.0,
+    512.0
+  ],
+  "caption": "Propuestas de reutilización · Sin aprobación",
+  "minimumVectorTextPoints": 12,
+  "pdfEffectivePixelsPerInch": 144,
+  "matrixSha256AtPreparation": "0224ce136f8f59ac2e62cdf4e85ea24c92cdd3f35a4bc675afb823e73564fe8c",
+  "stableProjectionSha256": "0df00fc24a40469a8ff5e25c7f45f75536ba06c68a7b6923562537f0d48af50b",
+  "fontSources": [
+    {
+      "file": "assets/fonts/IBMPlexSans-Variable.ttf",
+      "sha256": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3"
+    },
+    {
+      "file": "assets/fonts/SourceSerif4-Variable.ttf",
+      "sha256": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b"
+    }
+  ],
+  "scriptSha256": "a3837cbec25525478921605a98604bb4f760a95fb97b53fce17b1b5046ad394a",
+  "guionSha256": "e86aa93306d9d6ade601b11e5f0bb7aab1494d893275a741bacc63ade33529cd",
+  "images": [
+    {
+      "number": 1,
+      "foodId": "b-miel",
+      "title": "Miel",
+      "note": "Alimento",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/food-photos/webp/b-miel.webp",
+      "gitPath": "assets/food-photos/webp/b-miel.webp",
+      "gitBlob": "49d496e6b2a6be094fadf9923a97c0f41b8281e9",
+      "sha256": "f72b6bf8f711592588f5248fe3cf55a19fba61d6199a67ebb946feecbbab3364",
+      "bytes": 81878,
+      "rgbSha256": "bd6ae11fbd55b668866167b28a79178fdba9f4d68f55992c1ac1c44014438859",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "displayRectPoints": [
+        41.63779527559058,
+        159.8897637795277,
+        512.0,
+        512.0
+      ],
+      "originDocumented": false,
+      "masterRecovered": false,
+      "originLabel": "Origen de generación no verificado",
+      "documentaryRecords": []
+    },
+    {
+      "number": 2,
+      "foodId": "b-zanahoria",
+      "title": "Zanahoria",
+      "note": "Materia prima: no representa el extracto de raíz",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/food-photos/webp/b-zanahoria.webp",
+      "gitPath": "assets/food-photos/webp/b-zanahoria.webp",
+      "gitBlob": "976c9a59504feb8d018b84cbbde7f4a4fa0e072e",
+      "sha256": "5fe352663e1e927d6c5ef8d0e275a9152a42d43b6ca143201b0923a8916eaeb5",
+      "bytes": 129882,
+      "rgbSha256": "4b4eb7dbbcf5283629a8218cb6e3fed50fe5b59c3a91b66c1288777c39287701",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "displayRectPoints": [
+        41.63779527559058,
+        159.8897637795277,
+        512.0,
+        512.0
+      ],
+      "originDocumented": false,
+      "masterRecovered": false,
+      "originLabel": "Origen de generación no verificado",
+      "documentaryRecords": []
+    },
+    {
+      "number": 3,
+      "foodId": "dr-agua-coco",
+      "title": "Agua de coco",
+      "note": "Revisar set y origen: no representa el coco joven",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/food-photos/webp/dr-agua-coco.webp",
+      "gitPath": "assets/food-photos/webp/dr-agua-coco.webp",
+      "gitBlob": "3f97f941374bebba986b1d0f8f079f3a82acb134",
+      "sha256": "cec5e382e3e6d555851ab3441d5a3ae29b64db59886e94f6a6aadda0125efe19",
+      "bytes": 259352,
+      "rgbSha256": "e5b7ed4e264ee3f918dd2d2c7523bdac1695c4eb709e9435c1acde8bc97cace1",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "displayRectPoints": [
+        41.63779527559058,
+        159.8897637795277,
+        512.0,
+        512.0
+      ],
+      "originDocumented": true,
+      "masterRecovered": false,
+      "originLabel": "Origen registrado: generación; maestro no recuperado",
+      "documentaryRecords": [
+        {
+          "document": "docs/fotos-comida/tanda-04-manifest.json",
+          "documentSha256": "299f6dba8185cf570143250155119d0eb7ed89e6d79fc0b22155fbe590a38458",
+          "record": {
+            "index": 62,
+            "file": "dr-agua-coco.png",
+            "food": "Agua de coco",
+            "description": "un vaso de agua de coco, transparente, junto a medio coco seco abierto, visto un poco de lado",
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "size_bytes": 1793973,
+            "sha256": "752b1f764378a8bfa1983145f80211f178ec635b7447b8a56d640c72701ed48c",
+            "origin": "Higgsfield",
+            "generated_date": "2026-10-02",
+            "model": "gpt_image_2_5",
+            "job_id": "38243fa1-62b8-4a01-b1cc-79849e604ee9",
+            "quality_requested": "max",
+            "resolution_requested": "1k",
+            "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: un vaso de agua de coco, transparente, junto a medio coco seco abierto, visto un poco de lado. Composition and details: Vista un poco de lado. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, pale wooden tabletop and cream linen styling of the reference. Use ONLY the plate, bowl, glass, board, leaf or utensil specifically required by this subject. For descriptions saying 'sin plato', OMIT the plate entirely. For beverages use the requested glass or cup, not a white food plate. Replace the reference food entirely with the requested subject.",
+            "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+            "illustrative": true,
+            "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+            "original_bytes_preserved": true,
+            "repeated_for_visual_correction": false,
+            "correction_reason": null,
+            "previous_sha256": null,
+            "original_request_params": null,
+            "key": "dr-agua-coco",
+            "variants": {
+              "webp": {
+                "path": "assets/food-photos/webp/dr-agua-coco.webp",
+                "dimensions": [
+                  1024,
+                  1024
+                ],
+                "bytes": 259352,
+                "sha256": "cec5e382e3e6d555851ab3441d5a3ae29b64db59886e94f6a6aadda0125efe19"
+              },
+              "thumbs": {
+                "path": "assets/food-photos/thumbs/dr-agua-coco.webp",
+                "dimensions": [
+                  384,
+                  384
+                ],
+                "bytes": 32404,
+                "sha256": "2c5ffe4dad0098146199b73bf7a60846411eacf3fee1b1b4500ed2e307c7aa1c"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "foodId": "fr-lechosa",
+      "title": "Lechosa/papaya madura",
+      "note": "Fruta madura, no extracto ni hoja",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/food-photos/webp/fr-lechosa.webp",
+      "gitPath": "assets/food-photos/webp/fr-lechosa.webp",
+      "gitBlob": "e9730901c070406e04bc6db25e50963fdb20f3b0",
+      "sha256": "de05f0404c208521779108297d19bac5f02a14b55be8bd2cd8ad172307dfedf2",
+      "bytes": 180452,
+      "rgbSha256": "a22751c7c010f6eebe3bdbd632f33c92573e2465d0b19dfba14b423b5ff44e04",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "displayRectPoints": [
+        41.63779527559058,
+        159.8897637795277,
+        512.0,
+        512.0
+      ],
+      "originDocumented": false,
+      "masterRecovered": false,
+      "originLabel": "Origen de generación no verificado",
+      "documentaryRecords": []
+    },
+    {
+      "number": 5,
+      "foodId": "fr-uvas",
+      "title": "Uvas",
+      "note": "Fruta, no extracto de semilla",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/food-photos/webp/fr-uvas.webp",
+      "gitPath": "assets/food-photos/webp/fr-uvas.webp",
+      "gitBlob": "d16e98a0efb5db4b1df98afe40d428415833f966",
+      "sha256": "0be1d5fb872e552fce032bfda94d078682672f3498f196495e07ccff4481d516",
+      "bytes": 123796,
+      "rgbSha256": "f8b483286d46c7c8d1767c42ce837fa45988fabae73eb4216bd55b11a7e1e791",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "displayRectPoints": [
+        41.63779527559058,
+        159.8897637795277,
+        512.0,
+        512.0
+      ],
+      "originDocumented": false,
+      "masterRecovered": false,
+      "originLabel": "Origen de generación no verificado",
+      "documentaryRecords": []
+    }
+  ],
+  "limits": "Existing food resources only, no new images, extract depiction, camera-origin claim, approval, app mapping change or print proof."
+}

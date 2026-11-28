@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "reviewedAtUtc": "2026-11-28T10:55:22.729312+00:00",
+  "sourceRef": "origin/claude/expo-calorie-counter-app-8ltevm",
+  "sourceCommit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+  "fixCommit": "817e65932d6436c60b5206f520609d3a83fbfe9d",
+  "previousSourceCommit": "e2832b5d855a60692af14e2f948c78b3bc53d36d",
+  "isolatedDirectory": "/workspace/come-feliz-qa-e6afdec",
+  "sourceTreeExtractedFromGitArchive": true,
+  "dependencyReuse": "/workspace/come-feliz-qa-191584d/node_modules; no install",
+  "packageSha256": "01e035dbf53da4a4ba073cd89e5725d7cd4d22a1b754b81ffb3f0b413d5e723c",
+  "lockSha256": "0516530d2a289ac11148ff8813166a49b21d0bc875155721960c30ae811672c4",
+  "driverSha256": "81d09cc002d73514ddf30b382dafe13e56414c936ab04afb80bf15289c4a7c0e",
+  "sourceFiles": {
+    "src/app/intake.tsx": "d17dd0a1e46ac78d121bca2e0d6c190e5091d94cd518c562ce4cd21a451eda48",
+    "src/__tests__/screens/intake.test.tsx": "76554e4f4e47ff8359720839fed9b4a15c08661b3b98589612b2bba80bb81f95",
+    "src/lib/intakeDraft.ts": "a85feaa4cac96951c85ce33bfbddfd1fb44e05db15f24ddfafacb81057e0f83f"
+  },
+  "regressionRun": {
+    "command": "./node_modules/.bin/jest --runInBand --no-cache --silent --runTestsByPath __qa_tests__/intake-draft-version.qa.test.tsx --json --outputFile __qa_audit__/regresion-jest.json",
+    "exitCode": 0,
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "oneSuite": true,
+    "result": "All six original driver assertions pass, including the formerly failing pending-write assertion."
+  },
+  "nativeChangedSuiteRun": {
+    "command": "./node_modules/.bin/jest --runInBand --no-cache --silent --runTestsByPath src/__tests__/screens/intake.test.tsx --json --outputFile __qa_audit__/intake-screen-jest.json",
+    "exitCode": 0,
+    "passed": 8,
+    "failed": 0,
+    "total": 8,
+    "scope": "Changed IntakeScreen native Jest suite only; not the full native test set."
+  },
+  "fixAssessment": {
+    "invalidatesPreviousAcknowledgementOnEdit": true,
+    "invalidatesOnStartOfNewWrite": true,
+    "nonBlockingSavePreserved": "void saveIntakeDraft(...).then(...) remains asynchronous and does not block interaction/send.",
+    "obsoleteCompletionGuardPreserved": "The per-effect live boolean and cleanup remain; an older completed promise cannot overwrite the state for a later render.",
+    "scope": "This removes the reproduced stale “saved” claim for current edits. It does not verify physical device storage, all concurrency schedules, EN, or visual/device UX."
+  },
+  "artifactsSha256": {
+    "driver-jest.json": "3d1b47341e33b06bbf9a706c5541d3ce4e1ee682001fde92009e53b4df19a74f",
+    "intake-screen-jest.json": "1d327e7006bd705ff843a812837ff576fe90f664e659c1b081432de2d10e1756",
+    "observaciones-draft-ok.json": "81156be5cff7317ae5362a9f01848fb882eb38ca03a0a6d4410bd389104b0518"
+  },
+  "notRun": [
+    "Full 5-suite/27-test Form baseline rerun",
+    "TypeScript/lint",
+    "device or persistence integration"
+  ]
+}

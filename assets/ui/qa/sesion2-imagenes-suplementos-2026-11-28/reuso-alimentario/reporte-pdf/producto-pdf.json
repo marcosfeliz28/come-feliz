@@ -1,0 +1,134 @@
+{
+  "reviewer": "producto_independiente_pdf5",
+  "reviewedAt": "2026-11-28T03:24:00Z",
+  "artifact": "/workspace/entrega-visual-come-feliz/Propuestas-reutilizacion-alimentaria.pdf",
+  "sha256": "2572eb0e85f037fe48fc5ebd2748a434c1bdab03a4c9db4b2ac9acbc2bd579cd",
+  "bytes": 8460815,
+  "scope": "Revisión de producto del empaquetado y las etiquetas en el PDF de cinco propuestas; no vuelve a aprobar las imágenes originales ni autoriza su integración en Suplementos.",
+  "verdict": "PASS_CONDICIONAL_DE_EMPAQUETADO",
+  "coverage": {
+    "pagesOpened": 5,
+    "pagesInspectedVisually": 5,
+    "imagesPerPage": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "sourceRGBMatches": [
+      "bd6ae11fbd55b668866167b28a79178fdba9f4d68f55992c1ac1c44014438859",
+      "4b4eb7dbbcf5283629a8218cb6e3fed50fe5b59c3a91b66c1288777c39287701",
+      "e5b7ed4e264ee3f918dd2d2c7523bdac1695c4eb709e9435c1acde8bc97cace1",
+      "a22751c7c010f6eebe3bdbd632f33c92573e2465d0b19dfba14b423b5ff44e04",
+      "f8b483286d46c7c8d1767c42ce837fa45988fabae73eb4216bd55b11a7e1e791"
+    ]
+  },
+  "checks": [
+    {
+      "result": "PASS",
+      "detail": "Each page contains one complete 1024×1024 RGB image; extracted RGB sample hashes match the five plan sources."
+    },
+    {
+      "result": "PASS",
+      "detail": "The repeated heading says “Propuestas de reutilización · Sin aprobación”; the framing identifies food options. Labels correctly distinguish carrot root from root extract, coconut drink from young-coconut origin, mature papaya fruit from extract/leaf, and grapes from seed extract."
+    },
+    {
+      "result": "PASS",
+      "detail": "Each page carries a food asset ID and source commit, abbreviated source SHA, and digital-use/no-print-proof caveat. No supplement efficacy, dosage, composition, medical or potency claim was added."
+    },
+    {
+      "result": "PASS",
+      "detail": "At 0.65–0.70 display scale, all page titles, conditions, source rows, hashes, and footers are present, unclipped and legible."
+    }
+  ],
+  "integrationLimitations": [
+    "The PDF is a conditional food-resource proposal, not approval for any supplement card or mapping change.",
+    "The honey page uses the concise label “Alimento”; if this asset is later proposed inside a supplement detail, retain a nearby “imagen ilustrativa” food-only label and do not imply product identity, therapeutic use, composition, or serving size.",
+    "The coconut page correctly discloses that the original shows mature coconut and is not the young-coconut origin described by the catalog; it remains a review item.",
+    "The carrot image is a root-food candidate only, not an image of standardized extract or powder.",
+    "The package review does not establish camera origin, print readiness, clinical validity, or owner acceptance."
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "images": 1,
+      "text": [
+        "COME FELIZ · OPCIONES ALIMENTARIAS",
+        "01/05",
+        "Propuestas de reutilización · Sin aprobación",
+        "Miel",
+        "Alimento",
+        "Origen de generación no verificado",
+        "ID alimentario · b-miel · Git e2832b5",
+        "SHA256 · f72b6bf8f711592588f5…",
+        "Recurso existente; imagen completa, RGB sin remuestreo.",
+        "Consulta digital; el zoom no añade detalle. No es prueba de imprenta."
+      ]
+    },
+    {
+      "page": 2,
+      "images": 1,
+      "text": [
+        "COME FELIZ · OPCIONES ALIMENTARIAS",
+        "02/05",
+        "Propuestas de reutilización · Sin aprobación",
+        "Zanahoria",
+        "Materia prima: no representa el extracto de raíz",
+        "Origen de generación no verificado",
+        "ID alimentario · b-zanahoria · Git e2832b5",
+        "SHA256 · 5fe352663e1e927d6c5e…",
+        "Recurso existente; imagen completa, RGB sin remuestreo.",
+        "Consulta digital; el zoom no añade detalle. No es prueba de imprenta."
+      ]
+    },
+    {
+      "page": 3,
+      "images": 1,
+      "text": [
+        "COME FELIZ · OPCIONES ALIMENTARIAS",
+        "03/05",
+        "Propuestas de reutilización · Sin aprobación",
+        "Agua de coco",
+        "Revisar set y origen: no representa el coco joven",
+        "Origen registrado: generación; maestro no recuperado",
+        "ID alimentario · dr-agua-coco · Git e2832b5",
+        "SHA256 · cec5e382e3e6d555851a…",
+        "Recurso existente; imagen completa, RGB sin remuestreo.",
+        "Consulta digital; el zoom no añade detalle. No es prueba de imprenta."
+      ]
+    },
+    {
+      "page": 4,
+      "images": 1,
+      "text": [
+        "COME FELIZ · OPCIONES ALIMENTARIAS",
+        "04/05",
+        "Propuestas de reutilización · Sin aprobación",
+        "Lechosa/papaya madura",
+        "Fruta madura, no extracto ni hoja",
+        "Origen de generación no verificado",
+        "ID alimentario · fr-lechosa · Git e2832b5",
+        "SHA256 · de05f0404c2085217791…",
+        "Recurso existente; imagen completa, RGB sin remuestreo.",
+        "Consulta digital; el zoom no añade detalle. No es prueba de imprenta."
+      ]
+    },
+    {
+      "page": 5,
+      "images": 1,
+      "text": [
+        "COME FELIZ · OPCIONES ALIMENTARIAS",
+        "05/05",
+        "Propuestas de reutilización · Sin aprobación",
+        "Uvas",
+        "Fruta, no extracto de semilla",
+        "Origen de generación no verificado",
+        "ID alimentario · fr-uvas · Git e2832b5",
+        "SHA256 · 0be1d5fb872e552fce03…",
+        "Recurso existente; imagen completa, RGB sin remuestreo.",
+        "Consulta digital; el zoom no añade detalle. No es prueba de imprenta."
+      ]
+    }
+  ]
+}

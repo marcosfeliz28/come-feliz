@@ -1,0 +1,27 @@
+{
+  "recordedAt": "2026-11-28T02:57:41.125049+00:00",
+  "authority": "/root",
+  "allowExport": true,
+  "rootMessage": "Root abrió los 80 y los dos agentes terminaron. A: 80 RECHAZAR para uso fotográfico; B: 52 REVISAR como ilustración condicional y 28 RECHAZAR, 0 fotográfico PASS; dictámenes propios se conservan. Plan que describiste está bien: 80 páginas sin veredictos internos, rótulo recursos existentes · Sin aprobación, nombres literales+ID, 8 marcadores grupos10, RGB exacto512pt (144ppi efectivos solo consulta). Ya puedes terminar plan/script y exportar UNA vez después de preflight4docs. Guarda autorización de esta coordinación explícita en su registro. No deben decir fotos nuevas ni listos para impresión. Avisa planSHA antes de export y resultado PDFhash+QAautor al terminar; luego A/B empaquetado y reapertura tuya.",
+  "rootMessageTranscription": "Espaciado normalizado; contenido de la autorización conservado.",
+  "planSha256": "7909410a614419b8e91b2bc403789b74144ec3717238d5bd866ad02b3bac84ce",
+  "guionSha256": "66c1cd21eb525a1b00c5d83c4ff2856d30632862163533b6ecf380eb49c2abb9",
+  "confirmedNameProjectionSha256": "fcf799a4825aa7207ee4d670ff6d4f34b41184fff840304394f16a04286b0433",
+  "originalReviewReports": [
+    {
+      "role": "editorial",
+      "file": "assets/ui/qa/sesion2-imagenes-suplementos-2026-11-28/editorial-80.json",
+      "sha256": "cb7b5b95bb9bdd3b343a8445b8a799a3f581a4391f6173f9a09b8a8cd95e9025",
+      "originalsReviewed": 80,
+      "scope": "Dictamen de los originales; no aprobación ni pase fotográfico."
+    },
+    {
+      "role": "product",
+      "file": "assets/ui/qa/sesion2-imagenes-suplementos-2026-11-28/producto-80.json",
+      "sha256": "5236975133cfebc520cfe875ded4df284bc5b6c81c9ba0e97c9a08fedf2ea85a",
+      "originalsReviewed": 80,
+      "scope": "Dictamen de los originales; no aprobación ni pase fotográfico."
+    }
+  ],
+  "limits": "Autoriza sólo empaquetar originales existentes sin aprobación, no su uso fotográfico ni arte nuevo."
+}

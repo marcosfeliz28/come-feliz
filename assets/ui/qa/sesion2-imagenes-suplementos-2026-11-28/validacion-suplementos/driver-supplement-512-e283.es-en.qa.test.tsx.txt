@@ -1,0 +1,106 @@
+/**
+ * Additional QA driver, NOT a replacement/edit of the application's native tests.
+ * Renders the real SupplementScreen for all 512 catalogue IDs in ES and EN.
+ * Content contract only: no screenshot, geometry, device, network or clinical approval.
+ */
+import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
+
+import i18n from '../src/i18n';
+import SupplementScreen from '../src/app/supplement';
+import { allSupplements } from '../src/lib/supplementCatalog';
+
+let mockId = 'vitamin-d';
+jest.mock('expo-router', () => ({
+  router: { push: jest.fn(), back: jest.fn(), canGoBack: () => true, replace: jest.fn() },
+  Stack: { Screen: () => null },
+  useLocalSearchParams: () => ({ id: mockId }),
+}));
+jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
+jest.mock('@expo/vector-icons', () => {
+  const mockReact = jest.requireActual<typeof import('react')>('react');
+  const icon = () => mockReact.createElement('Icon');
+  return { Ionicons: icon, MaterialCommunityIcons: icon };
+});
+
+// SupplementScreen, its template, catalogue, helpers, translations and notice are not mocked.
+// Explicit approved-design literals for the two V2 entries; no presentation helper is imported.
+// References: approved designs 39-42/54/62 and sesion-2-v2/modules/supplements.js.
+const APPROVED_V2 = {
+  spirulina: {
+    es: { title: 'Espirulina', subtitle: 'Alga azul-verde · Cianobacterias', evidence: 'Limitada', evidenceTitle: 'Evidencia', noticeButton: 'Aviso completo' },
+    en: { title: 'Spirulina', subtitle: 'Blue-green algae · Cyanobacteria', evidence: 'Limited', evidenceTitle: 'Evidence', noticeButton: 'Full notice' },
+  },
+  valerian: {
+    es: { title: 'Valeriana', subtitle: 'Valeriana officinalis · Raíz y rizomas', evidence: 'Insuficiente', evidenceTitle: 'Evidencia', noticeButton: 'Aviso completo' },
+    en: { title: 'Valerian', subtitle: 'Valeriana officinalis · Roots and rhizomes', evidence: 'Insufficient', evidenceTitle: 'Evidence', noticeButton: 'Full notice' },
+  },
+} as const;
+
+const entries = allSupplements();
+const normalizeNBSP = (text: string) => text.replace(/[\u00a0\u202f]/g, ' ');
+const nodeText = (node: ReactTestInstance): string => node.children.map((child) => typeof child === 'string' ? child : nodeText(child)).join('');
+let rendered: ReactTestRenderer | undefined;
+
+function hostText(): string[] {
+  return rendered!.root.findAll((node) => node.type === 'Text').map((node) => normalizeNBSP(nodeText(node)));
+}
+
+function headings(): string[] {
+  return rendered!.root.findAll((node) => node.type === 'Text' && node.props.accessibilityRole === 'header').map((node) => normalizeNBSP(nodeText(node)));
+}
+
+beforeAll(() => {
+  expect(entries).toHaveLength(512);
+  expect(new Set(entries.map((entry) => entry.id)).size).toBe(512);
+});
+
+afterEach(() => {
+  if (rendered) act(() => rendered!.unmount());
+  rendered = undefined;
+});
+
+afterAll(async () => { await i18n.changeLanguage('es'); });
+
+describe.each(['es', 'en'] as const)('QA512 real SupplementScreen / %s', (locale) => {
+  beforeAll(async () => { await i18n.changeLanguage(locale); });
+
+  test.each(entries.map((entry) => [entry.id, entry] as const))('%s', (id, entry) => {
+    mockId = id;
+    act(() => { rendered = create(<SupplementScreen />); });
+    const text = hostText();
+    const titles = headings();
+    const approvedV2 = id === 'spirulina' || id === 'valerian' ? APPROVED_V2[id][locale] : undefined;
+    const approvedName = id === 'zma' ? (locale === 'es' ? 'Zinc, magnesio y vitamina B6' : 'Zinc, magnesium and vitamin B6') : (approvedV2?.title ?? entry.name[locale]);
+    expect(titles).toContain(normalizeNBSP(approvedName));
+    expect(text).toContain(normalizeNBSP(approvedV2?.evidence ?? i18n.t(`supplements.evidence.${entry.evidence}`)));
+    if (approvedV2) {
+      expect(text).toContain(approvedV2.subtitle);
+      expect(titles).toContain(approvedV2.evidenceTitle);
+    }
+    expect(text).toContain(normalizeNBSP(entry.evidenceNote[locale]));
+    expect(titles).toContain(normalizeNBSP(i18n.t('supplements.cautionsTitle')));
+    for (const caution of entry.cautions[locale]) expect(text).toContain(normalizeNBSP(caution));
+
+    // Consultation remains visible; the real expandable notice is opened by its current public label.
+    // V2 uses a separate short line plus a full-notice button. Paragraph differences from designs remain a content review issue.
+    const noticeLabel = i18n.t('supplements.ed.noticeLabel');
+    expect(text).toContain(normalizeNBSP(noticeLabel));
+    expect(normalizeNBSP(noticeLabel)).toMatch(locale === 'es' ? /Consulta con tu médico/ : /Talk with your doctor/);
+    const noticeButtonLabel = approvedV2?.noticeButton ?? noticeLabel;
+    const noticeButtons = rendered!.root.findAll((node) => node.props.accessibilityRole === 'button'
+      && node.props.accessibilityLabel === noticeButtonLabel && typeof node.props.onPress === 'function');
+    expect(noticeButtons.length).toBeGreaterThan(0);
+    act(() => { noticeButtons[0].props.onPress(); });
+    expect(hostText()).toContain(normalizeNBSP(i18n.t('supplements.notice')));
+
+    const amountTitles = ['reference', 'studied', 'label', 'none'].map((kind) => normalizeNBSP(i18n.t(`supplements.ed.doseTitleKind.${kind}`)));
+    const actualAmountTitles = titles.filter((title) => amountTitles.includes(title));
+    if (entry.dose) {
+      expect(actualAmountTitles).toEqual([normalizeNBSP(i18n.t(`supplements.ed.doseTitleKind.${entry.dose.kind}`))]);
+      expect(text).toContain(normalizeNBSP(entry.dose.text[locale]));
+      expect(text.some((line) => (locale === 'es' ? /pregunta a tu médico antes de tomarlo/ : /ask your doctor before taking it/).test(line))).toBe(true);
+    } else {
+      expect(actualAmountTitles).toEqual([]);
+    }
+  });
+});

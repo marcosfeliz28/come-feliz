@@ -1,0 +1,123 @@
+{
+  "reviewer": "/root/auditoria_paridad",
+  "role": "Revisión editorial independiente de posible reutilización",
+  "reviewedAtUtc": "2026-11-28T03:00:07.214333+00:00",
+  "matrixSha256": "0224ce136f8f59ac2e62cdf4e85ea24c92cdd3f35a4bc675afb823e73564fe8c",
+  "sourceCommit": "e2832b5d855a60692af14e2f948c78b3bc53d36d",
+  "scope": "Representación de alimento o materia prima. Aptitud editorial visual de archivo. Sin inferir extracto, principio activo, composición o potencia.",
+  "limits": "Piezas en espera de decisión de Marcos y mapeo. Sin prueba de interfaz/app/teléfono, acreditación de procedencia adicional o nuevas imágenes.",
+  "count": 5,
+  "verdictCounts": {
+    "PASS": 4,
+    "REVISAR": 1
+  },
+  "references": [
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/39-spirulina-light-390.png",
+      "sha256": "16059480cc8f04a568b9d33435860f7c528936186ad5f701ff6167a983e13b64",
+      "openedIndividually": true
+    },
+    {
+      "file": "assets/ui/estilo/arte-editorial-h03-agua-final.webp",
+      "sha256": "3d154304a0565eed2a5798337d593a013996a74a4fee8e3cdaec7c5c1b4f50aa",
+      "openedIndividually": true
+    }
+  ],
+  "images": [
+    {
+      "number": 1,
+      "supplementIdCandidate": "honey",
+      "foodId": "b-miel",
+      "gitPath": "assets/food-photos/webp/b-miel.webp",
+      "openedFile": "/workspace/revision-suplementos-e2832b5/assets/food-photos/webp/b-miel.webp",
+      "sha256": "f72b6bf8f711592588f5248fe3cf55a19fba61d6199a67ebb946feecbbab3364",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "openedIndividually": true,
+      "verdict": "PASS",
+      "observation": "Cuenco crema entero, con espesor y moteado de esmalte. Reflejos y pequeñas burbujas dan volumen al líquido ámbar. La piedra, el verde bosque y la sombra lateral encajan con V2.",
+      "editorialUseScope": "Representación ilustrativa de miel como alimento. El líquido por sí solo no acredita origen, variedad o producto.",
+      "fileReviewOnly": true,
+      "marcosApprovalForSupplementUse": "PENDIENTE",
+      "originDocumented": false
+    },
+    {
+      "number": 2,
+      "supplementIdCandidate": "carrot",
+      "foodId": "b-zanahoria",
+      "gitPath": "assets/food-photos/webp/b-zanahoria.webp",
+      "openedFile": "/workspace/revision-suplementos-e2832b5/assets/food-photos/webp/b-zanahoria.webp",
+      "sha256": "5fe352663e1e927d6c5ef8d0e275a9152a42d43b6ca143201b0923a8916eaeb5",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "openedIndividually": true,
+      "verdict": "PASS",
+      "observation": "Zanahorias enteras y rodajas con superficie estriada, corazón visible y sombras de contacto entre las piezas. El plato completo y los materiales bosque/piedra siguen V2. Las piezas enteras son uniformes, pero los cortes aportan variación suficiente.",
+      "editorialUseScope": "Representación de la raíz alimentaria como materia prima. El registro del suplemento se refiere a un extracto de raíz.",
+      "fileReviewOnly": true,
+      "marcosApprovalForSupplementUse": "PENDIENTE",
+      "originDocumented": false
+    },
+    {
+      "number": 3,
+      "supplementIdCandidate": "coconut-water",
+      "foodId": "dr-agua-coco",
+      "gitPath": "assets/food-photos/webp/dr-agua-coco.webp",
+      "openedFile": "/workspace/revision-suplementos-e2832b5/assets/food-photos/webp/dr-agua-coco.webp",
+      "sha256": "cec5e382e3e6d555851ab3441d5a3ae29b64db59886e94f6a6aadda0125efe19",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "openedIndividually": true,
+      "verdict": "REVISAR",
+      "observation": "Vaso y medio coco enteros, con buen detalle de fibras, lino, grosor de vidrio y reflejo. La mesa clara ocupa todo el fondo, el punto de vista es más alto y la luz más envolvente que en V2. Como fotografía de bebida funciona. La ruptura de la serie bosque/piedra exige aceptar esa variante de forma expresa.",
+      "editorialUseScope": "Candidata condicional como representación de bebida alimentaria en un contexto que admita madera clara.",
+      "fileReviewOnly": true,
+      "marcosApprovalForSupplementUse": "PENDIENTE",
+      "originDocumented": true
+    },
+    {
+      "number": 4,
+      "supplementIdCandidate": "papaya",
+      "foodId": "fr-lechosa",
+      "gitPath": "assets/food-photos/webp/fr-lechosa.webp",
+      "openedFile": "/workspace/revision-suplementos-e2832b5/assets/food-photos/webp/fr-lechosa.webp",
+      "sha256": "de05f0404c208521779108297d19bac5f02a14b55be8bd2cd8ad172307dfedf2",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "openedIndividually": true,
+      "verdict": "PASS",
+      "observation": "Media lechosa con cavidad y semillas legibles, además de trozos con brillo húmedo contenido y detalle de pulpa. Piedra, cerámica crema, fondo bosque y arco terracota mantienen la dirección V2. El plato entero tiene un margen lateral más estrecho que las otras fotos.",
+      "editorialUseScope": "Representación de fruta comestible como materia prima. La imagen no justifica composición de un extracto, actividad enzimática ni dosis.",
+      "fileReviewOnly": true,
+      "marcosApprovalForSupplementUse": "PENDIENTE",
+      "originDocumented": false
+    },
+    {
+      "number": 5,
+      "supplementIdCandidate": "grape",
+      "foodId": "fr-uvas",
+      "gitPath": "assets/food-photos/webp/fr-uvas.webp",
+      "openedFile": "/workspace/revision-suplementos-e2832b5/assets/food-photos/webp/fr-uvas.webp",
+      "sha256": "0be1d5fb872e552fce032bfda94d078682672f3498f196495e07ccff4481d516",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "openedIndividually": true,
+      "verdict": "PASS",
+      "observation": "Racimo con pruina, variación de color, pedúnculo visible y frutos sueltos con apoyo reconocible sobre la loza. Luz lateral, verde bosque y piedra coherentes con V2. El motivo queda completo.",
+      "editorialUseScope": "Representación del fruto como alimento o materia prima. La imagen no distingue preparados de semilla u otros extractos ni respalda potencia.",
+      "fileReviewOnly": true,
+      "marcosApprovalForSupplementUse": "PENDIENTE",
+      "originDocumented": false
+    }
+  ]
+}

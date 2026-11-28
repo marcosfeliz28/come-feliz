@@ -51,3 +51,19 @@ Marcos respondió «Perfecto todo» tras la entrega privada del PDF de 62 págin
 El [informe consolidado](../qa/sesion2-cotejo-integracion-2026-11-27/INFORME-COTEJO-SESION2.md) devuelve a Claude 29 pares: 10 PASS, 17 REVISAR, dos sin scroll equivalente; conserva los dos dictámenes independientes y los 62 diseños aprobados. Whey, agrupaciones tipográficas, jerarquía de Espirulina/Valeriana, nombre genérico de ZMA y cursiva real tienen criterios concretos de corrección. Datos: 512 registros/994 textos conservados. Tipos/lint/56 pruebas existentes y 1024 casos adicionales de render/contenido PASS en copia aislada; no acreditan acabado visual ni dispositivo.
 
 **Claude:** corregir los puntos del informe y aportar portada 54/62, error EN completo, ampliación real 200 %, Coach sin toast y cargo actualizado. Condicionar guardado/consentimiento al estado real. Entregar metadatos de cada recaptura; conservar cantidades, fuentes, IDs y controles accesibles. **Sesión 2:** cotejar únicamente bytes nuevos contra los originales exactos y los criterios documentados, con autor/dos agentes/reapertura. El [PDF comparativo](../qa/sesion2-cotejo-integracion-2026-11-27/reporte-pdf/cotejo-integracion-suplementos.pdf) y su entrega privada están verificados. La integración sigue REVISAR; H4/H5/H8/Comida continúan atribuidos a la otra sesión. Sin nuevas fotos, vídeos, activaciones o publicación de la app.
+
+
+## Sesión 2 · continuidad del 28 nov · recursos y borrador
+
+[Auditoría de 80 originales](../qa/sesion2-imagenes-suplementos-2026-11-28/INFORME-SESION2.md) cerrada con autor/dos agentes/reverificación: ninguno apto para uso fotográfico; conservar ocultos sin eliminar sus bytes. [Cinco opciones alimentarias existentes](../qa/sesion2-imagenes-suplementos-2026-11-28/reuso-alimentario/README.md) quedan candidatas con límites por archivo, sin aprobación de ficha o mapeo. No duplicar esos recursos mediante generación ciega.
+
+**Claude:** corregir el acuse de borrador con versión de respuestas y conservar el driver de QA que reproduce A confirmado → B pendiente → envío simulado fallido. El informe y test ya están en la sala; cinco controles pasan y una regresión válida falla, aunque las 27 pruebas nativas pasan. El consentimiento condicional está cerrado en esa prueba. **Sesión 2:** cotejar solo corrección y evidencia nuevas; revisión de copy con nutricionista, cabecera/Suplementos al 200 % y dispositivo siguen separados. La validación de Suplementos actual pasó 1024 casos y 90 pruebas; no acredita fotografía o clínica. H4/H5/H8/Comida conservan responsables de la otra sesión.
+
+### Sesión 2 · cierre de PDF y documentación · 28 nov
+
+[Informe completo](../../qa/sesion2-imagenes-suplementos-2026-11-28/INFORME-SESION2.md). El PDF80 y el PDF5 se entregaron en Drive privado de Marcos, con descarga SHA idéntica. El de cinco propuestas tiene autor + revisores editorial/producto/integridad y reapertura sobre un solo SHA; es consulta digital sin aprobación. A/B distinguieron correctamente candidatos de alimento de uso en suplementos. Claude: conservar los 80 recursos ocultos. No asignar las cinco fotos a productos todavía. Corregir el acuse del borrador conforme al driver ya remitido. Cabecera al 200 %, revisión con nutricionista, verificación del dispositivo y copy siguen aparte.
+
+
+### Sesión 2 · actualización del arreglo de borrador · 28 nov
+
+La punta `e6afdec` ya integra `817e659`. El [driver de regresión](../../qa/sesion2-imagenes-suplementos-2026-11-28/validacion-formulario/retest-e6afdec/README.md) pasó 6/6 y la suite de pantalla Intake pasó 8/8 en copia aislada; revisión de código adicional PASS. Se conserva el fallo original en e283 como historial. Pendientes separados: prueba en teléfono/persistencia, copy con nutricionista y cabecera al 200 %. PDF5 privado listo como propuesta sin aprobación; fotos 80 ocultas y 62 aprobadas intactas.

@@ -1,0 +1,138 @@
+{
+  "revisor": "/root/auditoria_imagenes_b",
+  "fechaUTC": "2026-11-28T03:00:13.041115+00:00",
+  "commit": "e2832b5d855a60692af14e2f948c78b3bc53d36d",
+  "matrizSha256": "0224ce136f8f59ac2e62cdf4e85ea24c92cdd3f35a4bc675afb823e73564fe8c",
+  "alcance": "Cotejo de archivo y catálogo en e2832b5. Se abrieron las cinco variantes WebP completas en 1024 × 1024 y se verificaron contra el blob Git, SHA-256 y píxeles RGB. PASS se limita a elegibilidad como imagen ilustrativa de alimento en las condiciones indicadas. Los cinco recursos tienen apariencia fotográfica y no muestran texto, marcas, envases comerciales ni dosis. El origen generado de agua de coco está documentado. En ninguno se recuperó el maestro ni consta aprobación para la ficha de suplemento.",
+  "conteos": {
+    "PASS": 3,
+    "REVISAR": 2
+  },
+  "imagenes": [
+    {
+      "id": "honey",
+      "foodId": "b-miel",
+      "archivo": "assets/food-photos/webp/b-miel.webp",
+      "sha256": "f72b6bf8f711592588f5248fe3cf55a19fba61d6199a67ebb946feecbbab3364",
+      "dimensiones": [
+        1024,
+        1024
+      ],
+      "dictamen": "PASS",
+      "evidencia": "Cuenco de cerámica completo con líquido ámbar, burbujas pequeñas y reflejos contenidos. El contexto de alimento es coherente con la miel que se come en comidas. La imagen de un líquido ámbar por sí sola no autentica miel ni su composición.",
+      "condiciones": "Solo como alimento. Mantener leyenda «Miel como alimento · imagen ilustrativa». El cuenco no establece porción, producto terapéutico, aplicación tópica ni formulación ocular o nasal.",
+      "fuenteCatalogo": "src/data/supplements/batch-06.json",
+      "nombreCatalogo": {
+        "es": "Miel de abeja",
+        "en": "Honey"
+      },
+      "definicionCatalogo": {
+        "es": "Producto que hacen las abejas a partir del néctar de las flores. Es una mezcla de azúcares naturales con pequeñas cantidades de otros compuestos.",
+        "en": "A product made by bees from flower nectar. It is a mix of natural sugars with small amounts of other compounds."
+      },
+      "procedenciaGeneradaDocumentada": false,
+      "maestroRecuperado": false,
+      "aprobacionParaFicha": "PENDIENTE"
+    },
+    {
+      "id": "carrot",
+      "foodId": "b-zanahoria",
+      "archivo": "assets/food-photos/webp/b-zanahoria.webp",
+      "sha256": "5fe352663e1e927d6c5ef8d0e275a9152a42d43b6ca143201b0923a8916eaeb5",
+      "dimensiones": [
+        1024,
+        1024
+      ],
+      "dictamen": "REVISAR",
+      "evidencia": "Se ven tres raíces enteras y varias rodajas de zanahoria en un plato, con piel y corte detallados. El título del registro es «Zanahoria (extracto de raíz)» y la ficha describe polvo o extracto estandarizado.",
+      "condiciones": "Reutilización posible en un bloque aparte de origen alimentario, con «Raíz de zanahoria como alimento · imagen ilustrativa». El encuadre completo cabría en ficha, pero no se debe usar como imagen principal del extracto o del polvo estandarizado.",
+      "fuenteCatalogo": "src/data/supplements/batch-05.json",
+      "nombreCatalogo": {
+        "es": "Zanahoria (extracto de raíz)",
+        "en": "Carrot (root extract)"
+      },
+      "definicionCatalogo": {
+        "es": "Raíz de la zanahoria en polvo o extracto. Es rica en betacaroteno, que el cuerpo convierte en vitamina A.",
+        "en": "Carrot root as a powder or extract. It is rich in beta-carotene, which the body converts into vitamin A."
+      },
+      "procedenciaGeneradaDocumentada": false,
+      "maestroRecuperado": false,
+      "aprobacionParaFicha": "PENDIENTE"
+    },
+    {
+      "id": "coconut-water",
+      "foodId": "dr-agua-coco",
+      "archivo": "assets/food-photos/webp/dr-agua-coco.webp",
+      "sha256": "cec5e382e3e6d555851ab3441d5a3ae29b64db59886e94f6a6aadda0125efe19",
+      "dimensiones": [
+        1024,
+        1024
+      ],
+      "dictamen": "REVISAR",
+      "evidencia": "Vaso y coco completos, con fibra de cáscara y base de vidrio legibles. El medio coco es seco y maduro, tal como dice el manifiesto, y el líquido se ve algo turbio. El catálogo describe el líquido claro dentro del coco verde joven y lo distingue de la leche y aceite.",
+      "condiciones": "Candidato para ilustrar la bebida servida si se identifica como tal. En una ficha que explique su origen, el coco maduro al lado podría confundir; si se necesita esa función, hace falta un recurso que muestre coco joven o un uso separado que no represente el origen exacto. No inferir concentración ni porción.",
+      "fuenteCatalogo": "src/data/supplements/batch-03.json",
+      "nombreCatalogo": {
+        "es": "Agua de coco",
+        "en": "Coconut water"
+      },
+      "definicionCatalogo": {
+        "es": "Líquido claro del interior de los cocos verdes. Tiene azúcares naturales y electrolitos como potasio, sodio y magnesio. No es lo mismo que el aceite o la leche de coco.",
+        "en": "The clear liquid inside young green coconuts. It contains natural sugars and electrolytes such as potassium, sodium and magnesium. It is not the same as coconut oil or coconut milk."
+      },
+      "procedenciaGeneradaDocumentada": true,
+      "maestroRecuperado": false,
+      "aprobacionParaFicha": "PENDIENTE"
+    },
+    {
+      "id": "papaya",
+      "foodId": "fr-lechosa",
+      "archivo": "assets/food-photos/webp/fr-lechosa.webp",
+      "sha256": "de05f0404c208521779108297d19bac5f02a14b55be8bd2cd8ad172307dfedf2",
+      "dimensiones": [
+        1024,
+        1024
+      ],
+      "dictamen": "PASS",
+      "evidencia": "Mitad de papaya de pulpa naranja con semillas negras y tres gajos. Coherente con la fruta madura alimentaria de la ficha, que distingue fruta verde y látex con papaína y menciona extracto de hojas en su modo de toma.",
+      "condiciones": "Solo para el apartado alimentario, con «Papaya madura como alimento · imagen ilustrativa». No reutilizar al lado de extracto de hojas, como imagen de fruta verde ni de papaína.",
+      "fuenteCatalogo": "src/data/supplements/batch-05.json",
+      "nombreCatalogo": {
+        "es": "Papaya",
+        "en": "Papaya"
+      },
+      "definicionCatalogo": {
+        "es": "Fruta tropical muy común en la alimentación. La fruta madura es alimento; la fruta verde y el látex contienen papaína, una enzima que descompone proteínas.",
+        "en": "A tropical fruit that is very common in food. Ripe fruit is food; unripe fruit and its latex contain papain, an enzyme that breaks down proteins."
+      },
+      "procedenciaGeneradaDocumentada": false,
+      "maestroRecuperado": false,
+      "aprobacionParaFicha": "PENDIENTE"
+    },
+    {
+      "id": "grape",
+      "foodId": "fr-uvas",
+      "archivo": "assets/food-photos/webp/fr-uvas.webp",
+      "sha256": "0be1d5fb872e552fce032bfda94d078682672f3498f196495e07ccff4481d516",
+      "dimensiones": [
+        1024,
+        1024
+      ],
+      "dictamen": "PASS",
+      "evidencia": "Racimo de uvas rojizas con pruina visible, tallos y frutos sueltos. Representa la fruta de la ficha «Uva». No se ven semillas ni hojas ni formas de extracción.",
+      "condiciones": "Solo para fruta entera en el apartado alimentario, con «Uvas como alimento · imagen ilustrativa». No utilizar como imagen de extracto de semilla, hoja o fruta, crema ni concentración de polifenoles.",
+      "fuenteCatalogo": "src/data/supplements/batch-06.json",
+      "nombreCatalogo": {
+        "es": "Uva",
+        "en": "Grape"
+      },
+      "definicionCatalogo": {
+        "es": "Fruta de la vid. Su piel, sus semillas y sus hojas contienen polifenoles llamados proantocianidinas. Se come como fruta o se bebe como jugo.",
+        "en": "Fruit of the grapevine. Its skin, seeds and leaves contain polyphenols called proanthocyanidins. It is eaten as fruit or drunk as juice."
+      },
+      "procedenciaGeneradaDocumentada": false,
+      "maestroRecuperado": false,
+      "aprobacionParaFicha": "PENDIENTE"
+    }
+  ]
+}

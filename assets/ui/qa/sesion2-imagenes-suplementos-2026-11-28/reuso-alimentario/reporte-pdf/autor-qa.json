@@ -1,0 +1,74 @@
+{
+  "timeUtc": "2026-11-28T03:09:06.149550+00:00",
+  "reviewer": "ChatGPT · Sesión 2 · diseñador/exportador",
+  "verdict": "PASS autor del PDF de consulta",
+  "scope": "Empaquetado de cinco propuestas alimentarias existentes; no aprobación de uso en suplementos ni pase de extractos.",
+  "pdf": {
+    "file": "/workspace/entrega-visual-come-feliz/Propuestas-reutilizacion-alimentaria.pdf",
+    "sha256": "2572eb0e85f037fe48fc5ebd2748a434c1bdab03a4c9db4b2ac9acbc2bd579cd",
+    "bytes": 8460815,
+    "pages": 5,
+    "imagePlacements": 5
+  },
+  "metadata": {
+    "file": "metadata.json",
+    "sha256": "379189494bdc8fdbff4d15a5399ce52dab3a3a18c86f56d47c5f8fea816a9149"
+  },
+  "preflight": {
+    "file": "assets/ui/qa/sesion2-imagenes-suplementos-2026-11-28/reuso-alimentario/reporte-pdf/preflight/2026-11-28T03-07-34.353825+00-00.json",
+    "sha256": "0c0d21f1d4025d28da411d80e4fecf5a9e9b4fa2ced33aca2c5882eb681b3b99"
+  },
+  "checks": {
+    "originalSha256Verified": 5,
+    "nativeRgbSamplesVerified": 5,
+    "literalTitlesNotesOrigins": 5,
+    "sourceDimensions": [
+      1024,
+      1024
+    ],
+    "imagePoints": [
+      512,
+      512
+    ],
+    "minimumVectorTextPoints": 12,
+    "textOverImages": 0,
+    "textOutsidePage": 0,
+    "interpolateTrue": 0,
+    "bookmarks": 5,
+    "pdfExports": 1,
+    "newPngFiles": 0,
+    "sourceImagesChanged": 0
+  },
+  "fullPagesOpened": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "zoomedPages": [
+    2,
+    3
+  ],
+  "pdf80ClosedBeforeThisExport": {
+    "file": "assets/ui/qa/sesion2-imagenes-suplementos-2026-11-28/reporte-pdf/reapertura-final.json",
+    "sha256": "a2723af494b1d968efee40bd5bddfa07c24fcb762e09301183bb2d6c8ad61d76",
+    "pdfSha256": "88c3bf97df8e5d9f151e6ed01a712b2178244eab7f267e61eef321a8fd07bf14"
+  },
+  "independentPackagingReviews": {
+    "editorial": "PASS con límites; editorial-pdf.json",
+    "product": "PASS condicional; producto-pdf.json",
+    "integrity": "PASS limitado; revision-independiente.json"
+  },
+  "finalReopenAfterReviews": {
+    "file": "reapertura-final.json",
+    "sha256": "2572eb0e85f037fe48fc5ebd2748a434c1bdab03a4c9db4b2ac9acbc2bd579cd",
+    "allFivePagesAndNotes": "PASS"
+  },
+  "limits": [
+    "Cinco candidatos alimentarios o de materia prima; no fotos nuevas ni aprobación para este uso.",
+    "Miel, papaya y uvas tienen pase de producto alimentario; zanahoria y agua de coco mantienen REVISAR y condiciones explícitas.",
+    "Cuatro procedencias no verificadas; agua de coco con registro coincidente y maestro no recuperado. No foto de cámara afirmada.",
+    "Consulta digital, no prueba de imprenta ni nuevo detalle nativo."
+  ]
+}

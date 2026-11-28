@@ -1,0 +1,47 @@
+{
+  "reviewer": "/root/pdf5_editorial",
+  "reviewedAt": "2026-11-28",
+  "artifact": "/workspace/entrega-visual-come-feliz/Propuestas-reutilizacion-alimentaria.pdf",
+  "sha256": "2572eb0e85f037fe48fc5ebd2748a434c1bdab03a4c9db4b2ac9acbc2bd579cd",
+  "scope": "Independent editorial packaging review of the five-page digital proposal PDF. Not a fresh source-image editorial/product review, approval for supplement cards, clinical review, print proof, app integration, or owner approval.",
+  "verdict": "PASS_WITH_SCOPE_LIMITS",
+  "pagesOpened": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "zoomedPages": [
+    2,
+    3
+  ],
+  "checks": {
+    "fivePagesOnePerCandidate": true,
+    "fiveEmbeddedImagesAre1024SquareRGBOriginalsPerPackagingMetadata": true,
+    "visualSourceMatches": true,
+    "foodTitlesAndLiteralCaveatsMatchScript": true,
+    "approvalCaveatVisibleOnEveryPage": true,
+    "provenanceDistinguishesCoconutGenerationRecord": true,
+    "noTextOrMarksOverImage": true,
+    "fontFamiliesAndMinimum12pt": true,
+    "noClippingOrTextOutsidePage": true,
+    "digitalOnlyNotPrintProofDisclosed": true,
+    "noFalseExtractOrIngredientRepresentation": true
+  },
+  "observations": [
+    "All five A4 pages opened at 1.4x; pages 2 and 3 were inspected at enlarged render. Every page has one complete square food image, the proposal heading, candidate name, condition/provenance text, SHA identifier and digital-use limitation.",
+    "Zanahoria is explicitly limited to materia prima, not the root extract. Agua de coco explicitly asks to review set/origin and says it does not represent young coconut; its generation record is distinguished from the four unverified generation origins.",
+    "Papaya and grape caveats distinguish mature fruit from leaf/extract and fruit from seed extract. No page presents an image as an extract, supplement ingredient, or approved asset.",
+    "Visual hierarchy is legible and restrained; titles, captions and metadata remain outside the photos. Text spans are within page boundaries; minimum visible text is 12 pt, IBM Plex Sans labels/body and Source Serif 4 heading. One 1024x1024 image is embedded per page.",
+    "At this render size, images retain clear subjects and credible material/light detail. This pass validates layout and readability, not novel provenance or original photo generation quality."
+  ],
+  "limitations": [
+    "not_owner_approved",
+    "not_approved_for_supplements",
+    "not_print_proof",
+    "no_phone_or_app_mapping_test",
+    "no_clinical_review"
+  ],
+  "reopenedSha256": "2572eb0e85f037fe48fc5ebd2748a434c1bdab03a4c9db4b2ac9acbc2bd579cd"
+}

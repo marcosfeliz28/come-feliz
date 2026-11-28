@@ -1,0 +1,246 @@
+{
+  "status": "PASS limitado de regresión de contenido/contratos en Jest; no aprobación visual o clínica",
+  "sourceCommit": "e2832b5d855a60692af14e2f948c78b3bc53d36d",
+  "isolatedDirectory": "/workspace/come-feliz-qa-e2832b5",
+  "reasonToRerun": "La plantilla real SupplementScreen cambió desde9cc: composición específica de Espirulina/Valeriana, nombres y subtítulos, fila de evidencia, aviso, agrupación de texto y cabecera. El driver9cc no basta parae283.",
+  "sourceDiffStatFrom9cc": "src/app/supplement.tsx                  | 263 +++++++++++++++++++++-----------\n src/components/supplementsEditorial.tsx |  78 ++++++----\n src/lib/supplementDisplay.ts            | 100 +++++++++++-\n src/lib/supplements.ts                  |  18 ++-\n 4 files changed, 333 insertions(+), 126 deletions(-)",
+  "driver": {
+    "archive": "driver-supplement-512-e283.es-en.qa.test.tsx.txt",
+    "sha256": "464e7dfd097f3b69c69589e08c1dd3d3c77a0104f4605af9e51cabe14eba0415",
+    "originalArchive": "driver-9cc-original.es-en.qa.test.tsx.txt",
+    "originalSha256": "79f4aa4f65d619c88d35c67f3075bbbb068ff855b1592e67b04856d42bab0235",
+    "runs": 2,
+    "adaptedRuns": 1,
+    "firstRun": {
+      "path": "historial/primer-run-zma-only/driver-1024-jest.json",
+      "passed": 1020,
+      "failed": 4,
+      "exceptions": [
+        {
+          "title": "QA512 real SupplementScreen / es spirulina",
+          "status": "failed"
+        },
+        {
+          "title": "QA512 real SupplementScreen / es valerian",
+          "status": "failed"
+        },
+        {
+          "title": "QA512 real SupplementScreen / en spirulina",
+          "status": "failed"
+        },
+        {
+          "title": "QA512 real SupplementScreen / en valerian",
+          "status": "failed"
+        }
+      ],
+      "interpretation": "Incompatibilidad conocida de expectativas previas del driver en cuatro casosV2 ES/EN, no defecto nativo demostrado."
+    },
+    "final": {
+      "path": "driver-1024-jest.json",
+      "passed": 1024,
+      "failed": 0,
+      "suites": 1,
+      "success": true
+    },
+    "explicitExceptions": {
+      "zma": {
+        "es": "Zinc, magnesio y vitamina B6",
+        "en": "Zinc, magnesium and vitamin B6"
+      },
+      "spirulina": {
+        "es": {
+          "title": "Espirulina",
+          "subtitle": "Alga azul-verde · Cianobacterias",
+          "evidence": "Limitada"
+        },
+        "en": {
+          "title": "Spirulina",
+          "subtitle": "Blue-green algae · Cyanobacteria",
+          "evidence": "Limited"
+        }
+      },
+      "valerian": {
+        "es": {
+          "title": "Valeriana",
+          "subtitle": "Valeriana officinalis · Raíz y rizomas",
+          "evidence": "Insuficiente"
+        },
+        "en": {
+          "title": "Valerian",
+          "subtitle": "Valeriana officinalis · Roots and rhizomes",
+          "evidence": "Insufficient"
+        }
+      }
+    },
+    "unmocked": [
+      "SupplementScreen",
+      "plantilla",
+      "512datos",
+      "helpers",
+      "traducciones",
+      "aviso íntegro"
+    ],
+    "mocks": [
+      "expo-router y parámetros de ruta",
+      "safe-area insets",
+      "iconos",
+      "mocks del preset jest-expo / React Native"
+    ],
+    "expectationsNotDerivedFromInternalPresentationHelpers": true
+  },
+  "coverage": {
+    "catalogEntries": 512,
+    "uniqueIds": 512,
+    "locales": [
+      "es",
+      "en"
+    ],
+    "screenCases": 1024,
+    "nameEvidenceCautionsDoctorNoticeCases": 1024,
+    "doseObjects": 497,
+    "doseTextAssertionsBilingual": 994,
+    "doseKindsEntries": {
+      "studied": 66,
+      "reference": 248,
+      "none": 131,
+      "label": 52,
+      "absent": 15
+    },
+    "noneTextAssertionsBilingual": 262,
+    "numericAmountTextsBilingual": 732,
+    "absentDoseEntries": 15,
+    "absentDoseScreenCases": 30,
+    "cautionItemsPerLocale": 1573,
+    "cautionLiteralAssertionsBilingual": 3146,
+    "note": "994 son textos del campo dose, incluidos262 textos tipo none sin cantidad. No equivalen a994 posologías numéricas, recomendaciones individuales ni fuentes verificadas clínicamente."
+  },
+  "nativeSuites": {
+    "runCount": 1,
+    "passedSuites": 7,
+    "passedTests": 90,
+    "failedTests": 0,
+    "files": [
+      {
+        "path": "src/lib/__tests__/supplements.test.ts",
+        "sha256": "d52a2c9dcb2975255677ccd2e4192311a8d3e68bad23cc28dde3f3a77cea3c38",
+        "tests": 49,
+        "status": "passed"
+      },
+      {
+        "path": "src/__tests__/screens/supplement.test.tsx",
+        "sha256": "9f08ecd6ab16eb1196d590014c86e43520a76afb265f78b9b371be01a690c6e2",
+        "tests": 13,
+        "status": "passed"
+      },
+      {
+        "path": "src/lib/__tests__/supplementDisplay.test.ts",
+        "sha256": "309943d466fa4054bc879663cfda311c8b5d3c404e594616e5ada776d7094b64",
+        "tests": 13,
+        "status": "passed"
+      },
+      {
+        "path": "src/__tests__/screens/supplements.test.tsx",
+        "sha256": "198cac6ecc49c9dc8558803f7a5f68dc7c2b73dd7df66786c169f0eb19dd7660",
+        "tests": 3,
+        "status": "passed"
+      },
+      {
+        "path": "src/lib/__tests__/supplementCatalog.test.ts",
+        "sha256": "4d38a62becf3998c5bfa7f5790e0fb27d2c82214c175b2f78a0a4df56a3d97af",
+        "tests": 7,
+        "status": "passed"
+      },
+      {
+        "path": "src/theme/__tests__/italicFont.test.ts",
+        "sha256": "23febdfc3fed109f58f60c3baa4b3421af5c9014bda56803c78107e6442bef2d",
+        "tests": 3,
+        "status": "passed"
+      },
+      {
+        "path": "src/lib/__tests__/sourceDisplayName.test.ts",
+        "sha256": "906df8b152cb697ed22f4284ae28b87baa5f46d0091885ef1a2cf095cd3a2abe",
+        "tests": 2,
+        "status": "passed"
+      }
+    ]
+  },
+  "integrity": {
+    "report": "integridad-final.json",
+    "originalFiles": 820,
+    "exactGitAssetRecoveries": 181,
+    "checkedAfterTests": 1001,
+    "changedFiles": [],
+    "appSourceEdited": false,
+    "originalNativeTestsEdited": false,
+    "dependenciesInstalled": false,
+    "packageLockUnchanged": true,
+    "catalogBatches": [
+      {
+        "path": "src/data/supplements/batch-01.json",
+        "sha256": "dce5df97d7f23d893b8eb9c24c2f2450f7c39c9a01027615802050a65cfe1425"
+      },
+      {
+        "path": "src/data/supplements/batch-02.json",
+        "sha256": "40eeaa47084ecf9b36a8f8c94617a0f345f2c927c798c53a90cc13ba721700af"
+      },
+      {
+        "path": "src/data/supplements/batch-03.json",
+        "sha256": "299ca1f3aa7d4bb24ac4874ee1c8f6958e2fcc3bd262186a668509b5331f0a65"
+      },
+      {
+        "path": "src/data/supplements/batch-04.json",
+        "sha256": "9e734cd02b664fce13e7ccbb37e14fd703967e3b3dab52987abac4b435ad779e"
+      },
+      {
+        "path": "src/data/supplements/batch-05.json",
+        "sha256": "9afc778fea78c878ce389594d047005f39856be5a59e7463664ee156c4c206f3"
+      },
+      {
+        "path": "src/data/supplements/batch-06.json",
+        "sha256": "ef03ceea088321d2317770ab066e0f523e1036bde2526f1ac1b1d2ec5c14ae23"
+      },
+      {
+        "path": "src/data/supplements/batch-07.json",
+        "sha256": "abd49ee3677686f5d5a8bbc58ad8867365b51a7bd7458079ab0b48af60dd018d"
+      },
+      {
+        "path": "src/data/supplements/batch-08.json",
+        "sha256": "30285b35ace3967983b170234923626630ceb8c77d74bd455365918b29594924"
+      },
+      {
+        "path": "src/data/supplements/batch-09.json",
+        "sha256": "525566bcbd930ee2639f7f7200c500e11d08b3a9bf99c197317f07b25aaeec3c"
+      },
+      {
+        "path": "src/data/supplements/batch-10.json",
+        "sha256": "be5f7e1b5053492d8666ceba0f884d6bf97c7b9b091ae74620936d0fa62e4bca"
+      },
+      {
+        "path": "src/data/supplements/batch-11.json",
+        "sha256": "efcd428deac877ca1c78b6f9cb164e2481eda4d40326902c1017570e842d2926"
+      },
+      {
+        "path": "src/data/supplements/batch-12.json",
+        "sha256": "0a8c1f0bd2832739bb18111cc317aa2728cb443df86ba384fb2e5cb6b8dfdc64"
+      },
+      {
+        "path": "src/data/supplements/batch-13.json",
+        "sha256": "541b66dd597f4592a3db6f947ba24dc65b400c7ae80e57235a2c5f5ed61857f7"
+      }
+    ]
+  },
+  "sharedPriorChecks": {
+    "typecheck": "Forms ejecutó y pasó tsc en la misma copia fuente, antes de estas pruebas; no se repitió. Véase ../validacion-formulario/tipos.log.",
+    "lint": "Forms ejecutó y pasó lint sin caché en la misma copia fuente; no se repitió. Véase ../validacion-formulario/lint-sin-cache.log.",
+    "filesRemainIdenticalToThatRun": true
+  },
+  "limits": [
+    "Prueba de árbol ReactTestRenderer y contratos de contenido, no de dispositivo físico, compilación instalada, pantalla iOS/Android o navegador.",
+    "No se producen capturas ni imágenes; no valida ópticamente los80 recursos ni los PNG aprobados.",
+    "Se normalizan espacios no separables para comparar literales; no se mide reflujo, geometría, contraste, corte, tamaño físico o fidelidad tipográfica.",
+    "Los cuatro casosV2 tienen una tabla explícita de rótulos/subtítulos/evidencia aprobados. Los párrafos y cantidades se contrastan contra catálogo; las diferencias de párrafos con los diseñosV2 permanecen REVISAR contenido y no se fuerzan como igualdad.",
+    "No se consultaron URLs externas ni se certifican evidencia científica, dosis, procedencia oficial, seguridad individual o revisión clínica.",
+    "Los archivos nativos y el driver9cc original permanecen intactos. El primer run se conserva con hashes y no se borra ni se presenta como PASS.",
+    "Los assets faltaban en la selección de copia aislada; se recuperaron de Git exacto, no eran defectos demostrados de app."
+  ]
+}
