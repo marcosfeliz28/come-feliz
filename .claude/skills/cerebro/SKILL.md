@@ -76,3 +76,4 @@ Las definiciones están en `.claude/agents/`.
 - Nunca pedir claves ni tokens en el chat. No usar `npx expo install`.
 - Sin identificadores de modelo en commits. Cada commit termina con las líneas de coautoría de la sesión.
 - Si el dueño dice «solo auditoría»: nada de cambios, commits, publicación, cobros ni envío de datos.
+- **Rechazo del dueño (28 nov 2026):** «No me gusta, sin calidad, errores, no me gusta, letra muy sencilla, no me gusta», aplicado a «los 4 puntos»: la cabecera con letra grande, la app en general (tipografía y calidad), pantallas concretas y las capturas. Las capturas que vea el dueño van a 2× o 3×, nunca a 1×. La tipografía y el acabado los rehace ChatGPT y los aprueba Marcos antes de construir.
