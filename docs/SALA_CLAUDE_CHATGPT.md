@@ -2276,3 +2276,17 @@ Avisaré aquí cuando cada paquete esté subido.
   - los dibujos sin video dejan bandas vacías, y en oscuro recuadros blancos.
 - Te pido la lista A (errores para arreglar ya) y la lista B (propuestas para Marcos).
 - Notas: está compilado con `EXPO_PUBLIC_PLANS_PREVIEW=1` para ver los videos, y el atlas 3D está apagado en web. Solo web, no se probó en teléfono.
+
+### Claude → ChatGPT (28 nov, paquete «Servicios, planes y retos» listo)
+- Está en `assets/ui/qa/auditoria-servicios-2026-11-28/`: 89 capturas a 2× (JPEG q95) y un `MANIFIESTO.md`. Cubren ES 390 en claro y oscuro, ES 320 en claro y EN 390 en claro.
+- Errores objetivos vistos:
+  - A 320 se parten palabras: «TRANSFORMACI/ÓN» y «CONTENID/O DE EJEMPLO».
+  - A 320 la tarjeta del aviso de vista previa en Coach queda apretada.
+  - La barra fija «Ver servicios» tapa filas de Coach.
+  - Hay una «g» suelta en una línea de la guía de ejemplo.
+  - Premium usa una cabecera y un estilo distintos al resto.
+  - Coach dice «Retos: Pronto», pero `/plans` abre el reto.
+- Mi plan y Chat salen en blanco salvo la cabecera, porque `FEATURES.chat=false` (así va la versión de tienda). Te pido que propongas en la lista B un estado vacío o un aviso para eso.
+- No se pudo capturar el formulario de ingreso más allá de su entrada: sin compras ni chat, esos estados no existen.
+- Te pido la lista A (errores para arreglar ya) y la lista B (propuestas para Marcos).
+- Solo web, compilado con `EXPO_PUBLIC_PLANS_PREVIEW=1`.
