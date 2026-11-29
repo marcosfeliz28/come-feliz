@@ -2,13 +2,14 @@ import { Ionicons } from '@expo/vector-icons';
 import { Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Image, Platform, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { LeafArt } from '../components/LeafArt';
+import { BADGE_PHOTOS } from '../components/higgsfieldFotos';
 import { Card, ErrorNote, Loading, PageHeader, Screen, SectionTitle, Small, SwitchRow, type IconName } from '../components/ui';
 import { getDailyTotals, getWaterRange, listCompleteDays, listLoggedDays } from '../db/repo';
-import { type Badge, type BadgeId, computeBadges, longestRun, visibleBadges, waterGoalDays } from '../lib/consistency';
+import { type Badge, computeBadges, longestRun, visibleBadges, waterGoalDays } from '../lib/consistency';
 import { todayKey } from '../lib/dates';
 import { loadKeepingData } from '../lib/loadGuard';
 import { formatDayMonth, formatFixed, formatWeekdayShort } from '../lib/format';
@@ -26,17 +27,8 @@ import { font, radius, spacing, useColors } from '../theme';
 
 const FIRST_DAY = '0000-01-01';
 
-const BADGE_ICONS: Record<BadgeId, IconName> = {
-  streak3: 'flame-outline',
-  streak7: 'flame-outline',
-  streak14: 'flame-outline',
-  streak30: 'flame',
-  streak60: 'flame',
-  streak100: 'flame',
-  firstComplete: 'checkmark-done-outline',
-  completeWeek: 'calendar-outline',
-  water7: 'water-outline',
-};
+/** Badge not earned yet: faded; on the web also grayscale (native has no filter, the opacity alone carries it). */
+const NOT_EARNED = { opacity: 0.5, ...(Platform.OS === 'web' ? ({ filter: 'grayscale(0.85)' } as object) : null) };
 
 type Data = { streak: Streak; best: number; week: PeriodStats; days: DayData[]; badges: Badge[] };
 
@@ -265,18 +257,15 @@ function BadgeCard({ badge }: { badge: Badge }) {
         borderColor: c.border,
       }}
     >
-      <View
-        style={{
-          width: 44,
-          height: 44,
-          borderRadius: radius.lg,
-          backgroundColor: badge.earned ? c.primarySoft : c.surfaceAlt,
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
-        <Ionicons name={BADGE_ICONS[badge.id]} size={22} color={badge.earned ? c.primary : c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
-      </View>
+      {/* Earned: the photograph in full color. Not yet: the same photograph faded and desaturated (the text below says the state). */}
+      <Image
+        source={BADGE_PHOTOS[badge.id]}
+        accessible={false}
+        accessibilityElementsHidden
+        importantForAccessibility="no"
+        resizeMode="contain"
+        style={[{ width: 56, height: 56 }, badge.earned ? null : NOT_EARNED]}
+      />
       <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
       <Text style={{ color: c.textMuted, fontSize: font.small }}>{rule}</Text>
       <Text style={{ color: badge.earned ? c.success : c.textMuted, fontSize: font.small, fontWeight: badge.earned ? '700' : '400' }}>{state}</Text>

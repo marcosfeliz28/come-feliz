@@ -2,8 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ListRenderItemInfo } from 'react-native';
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
+import { ActivityIndicator, Image, Pressable, StyleSheet, useWindowDimensions, View, type ListRenderItemInfo } from 'react-native';
 import { RegistrarGlyph, type RegistrarGlyphId } from '../components/RegistrarGlyph';
 import { Text } from '../components/typography';
 
@@ -11,7 +10,7 @@ import { FoodRow } from '../components/FoodRow';
 import { ListScreen } from '../components/ListScreen';
 import { QuickTiles } from '../components/today';
 import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
-import { Divider, EmptyState, ErrorNote, Field, IconButton, InfoNote, PageHeader, Segmented, Small } from '../components/ui';
+import { Divider, EmptyState, ErrorNote, Field, IconButton, InfoNote, PageHeader, Segmented, Small, useTextScale } from '../components/ui';
 import { LOCAL_FOODS } from '../data/foods-latam';
 import { getRecentEntries, listCustomFoods, listRecipes } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -19,6 +18,7 @@ import { dateParam } from '../lib/dates';
 import { customFoodToItem, entryToItem, listFavoriteFoods, recipeToItem, rememberFood } from '../lib/foods';
 import { genericDb, searchGenericFoods, withoutShownNames } from '../lib/genericFoods';
 import { isMealType } from '../lib/meals';
+import { shouldStackQuickTiles } from '../lib/hoyLayout';
 import { relief } from '../lib/relief';
 import { REGISTRAR_ART, REGISTRAR_GLYPH, REGISTRAR_ROW_ART, type RegistrarArtId, type RegistrarIconId } from '../lib/registrarIcons';
 import { pendingPhotoUri } from '../lib/pendingPhotos';
@@ -42,10 +42,10 @@ const keyExtractor = (row: Row) => row.key;
 const foodRows = (section: string, items: FoodItem[]): Row[] =>
   items.map((item, i) => ({ kind: 'food', key: `${section}:${item.key}`, item, divider: i > 0, last: i === items.length - 1 }));
 
-/** Below this width «Arma tu plato» leaves the lane for a row of its own. */
+/** Below this width «Arma tu plato» leaves the chips for a row of its own. */
 const NARROW_MAX = 430;
-/** Width of the fade at the right edge of the shortcut lane. */
-const LANE_FADE = 32;
+/** Least width of a chip before the next one goes to the next row (two per row at 390 dp). */
+const CHIP_BASIS = 150;
 /** The Favoritos tab's glyph: the smallest of the approved range, so the three tabs still share a row at 320. */
 const FAVORITES_GLYPH = 20;
 
@@ -54,6 +54,7 @@ export default function AddScreen() {
   const c = useColors();
   const light = useIsLight();
   const { width } = useWindowDimensions();
+  const stackChips = shouldStackQuickTiles(useTextScale());
   const locale = currentLocale();
   // `photo`: a photo saved to log later (improvement 28), shown as a reminder of what was eaten.
   // `pending`: the id of a photo saved to log later; its file is looked up on this phone (never taken from the link).
@@ -263,7 +264,7 @@ export default function AddScreen() {
   // Narrow phones (ChatGPT, sala 28 Nov 12:30): «Arma tu plato» gets a whole row of its own, the rest stays in the lane.
   const plateAction = width < NARROW_MAX ? more.find((a) => a.id === 'registrar-arma-tu-plato') : undefined;
   const lane = plateAction ? more.filter((a) => a !== plateAction) : more;
-  const chip = (a: (typeof actions)[number], full = false) => (
+  const chip = (a: (typeof actions)[number], full = false, grid = false) => (
     <Pressable
       key={a.label}
       onPress={a.onPress}
@@ -273,7 +274,9 @@ export default function AddScreen() {
         alignItems: 'center',
         justifyContent: full ? 'center' : undefined,
         gap: full ? 10 : 6,
+        ...(grid ? { flexGrow: 1, flexBasis: stackChips ? '100%' : CHIP_BASIS, minWidth: 0 } : null),
         minHeight: 48,
+        ...(grid ? { paddingVertical: spacing.xs } : null),
         paddingHorizontal: spacing.lg,
         borderRadius: radius.md,
         backgroundColor: c.primarySoft,
@@ -351,23 +354,12 @@ export default function AddScreen() {
           }
         />
         <QuickTiles quick={tiles} />
-        {plateAction ? chip(plateAction, true) : null}
-        {lane.length > 0 && (
-          <View>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm, paddingRight: LANE_FADE }}>
-              {lane.map((a) => chip(a))}
-            </ScrollView>
-            {/* The lane fades out at the right edge: a visible sign that it slides. */}
-            <Svg pointerEvents="none" width={LANE_FADE} height="100%" style={{ position: 'absolute', right: 0, top: 0, bottom: 0 }}>
-              <Defs>
-                <LinearGradient id="laneFade" x1="0" y1="0" x2="1" y2="0">
-                  <Stop offset="0" stopColor={c.background} stopOpacity={0} />
-                  <Stop offset="1" stopColor={c.background} stopOpacity={1} />
-                </LinearGradient>
-              </Defs>
-              <Rect width="100%" height="100%" fill="url(#laneFade)" />
-            </Svg>
-          </View>
+        {/* While searching, the shortcuts give way to the results (the three tiles stay). */}
+        {plateAction && !searching ? chip(plateAction, true) : null}
+        {lane.length > 0 && !searching && (
+          // All the chips are visible, in as many rows as they need (no sliding lane that cuts «Comidas guardadas»); a label that does
+          // not fit on one line breaks between words, and with enlarged text each chip takes a whole row, so no word is ever split.
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>{lane.map((a) => chip(a, false, true))}</View>
         )}
         {!searching && (
           <Segmented<Tab>

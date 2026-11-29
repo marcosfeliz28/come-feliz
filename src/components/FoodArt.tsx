@@ -7,6 +7,7 @@ import type { FoodPhotoMatch } from '../lib/foodPhotoMatch';
 import { radius } from '../theme';
 import { foodArtXml } from './foodArtXml';
 import { FOOD_PHOTOS, type FoodPhotoFiles } from './foodPhotos';
+import { FOOD_ART_PHOTOS } from './higgsfieldFotos';
 import { FOOD_PHOTOS_BY_FOOD } from './foodPhotosByFood';
 
 /** The two files of a food's photo: its own, else that of its kind. */
@@ -17,6 +18,8 @@ function filesFor(photo: FoodPhotoMatch | null | undefined): FoodPhotoFiles | un
 
 /** Pictures up to this size (points) use the 384 px file; bigger ones the 1024 px file. */
 const SMALL_MAX = 160;
+/** Pictures up to this size (points) use the 192 px file of a kind's photo. */
+const KIND_SMALL_MAX = 96;
 
 /**
  * Photos that failed to load in this session: never tried again, so a broken file can't loop; the
@@ -52,8 +55,11 @@ export const FoodArt = memo(function FoodArt({
   const h = height ?? width;
   const files = filesFor(photo);
   const appPhoto = files ? (Math.max(width, h) <= SMALL_MAX ? files.small : files.large) : undefined;
-  const source: ImageSourcePropType | undefined = photoUri ? { uri: photoUri } : appPhoto;
-  const id = photoUri ?? appPhoto;
+  // No photo of its own: the Higgsfield photo of its kind (192 px up to 96 dp, else 384 px); the drawing is only the last resort.
+  const kindFiles = FOOD_ART_PHOTOS[kind];
+  const kindPhoto = kindFiles ? (Math.max(width, h) <= KIND_SMALL_MAX ? kindFiles.small : kindFiles.large) : undefined;
+  const source: ImageSourcePropType | undefined = photoUri ? { uri: photoUri } : appPhoto ?? kindPhoto;
+  const id = photoUri ?? appPhoto ?? kindPhoto;
   return (
     <View
       accessibilityElementsHidden
