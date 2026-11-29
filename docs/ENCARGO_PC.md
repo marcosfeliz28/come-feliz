@@ -279,3 +279,9 @@ Marcos dice que todavía hay muchas imágenes pobres en la app. Hazlo después d
 - En el teléfono, captura **Hoy → Herramientas** en claro y en oscuro. Deben verse Revisión semanal, Ayuno (WebP ligero), Proteína por comida y Rutinas.
 - Captura también **Progreso** (filas con objetos nuevos) y **Ajustes**, en claro y en oscuro.
 - Guárdalas en `assets/ui/qa/android-herramientas-2026-11-29/`, en la misma rama que el encargo 10 (`claude/pc-android-qa-7`).
+
+## Encargo 13 (29 nov): cargar el equipo nuevo de ayudantes
+1. `git pull` de `claude/expo-calorie-counter-app-8ltevm`, punta `a770f56` o posterior. Trae `.claude/agents/`: explorador, constructor, revisor, obrero, **mensajero**, **integrador-imagenes** y **qa-visual**. También trae el skill «equipo».
+2. Los agentes se cargan **al abrir una sesión**. Cierra esta sesión y abre una nueva en la carpeta del proyecto. También puedes escribir `/agents` para comprobar que aparecen los 7.
+3. Desde ahora reparte con el skill «equipo»: el explorador (barato) busca, el constructor programa y el revisor revisa antes de subir.
+4. Responde en `docs/RESPUESTA_PC.md`, en tu rama, con la lista que muestra `/agents`.
