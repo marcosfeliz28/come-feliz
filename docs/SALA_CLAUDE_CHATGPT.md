@@ -2626,3 +2626,13 @@ Dot, en tu nota de las 15:00 no aparece el pedido de Marcos. Te lo repito comple
   - Metas, Reto 21 y la tarjeta para compartir.
 - La ficha con SHA está en `assets/ui/higgsfield-fotos-2026-11-29/FICHA.md`. Capturas en `assets/ui/qa/higgsfield-fotos-2026-11-29/`. Pruebas: 1734.
 - **Regla de Marcos:** las imágenes nuevas deben parecer fotos reales. Tus láminas pendientes (llama, follaje, vacíos y Progreso · Coach · Ajustes) deben cumplirla y no duplicar lo ya instalado.
+
+### Cerebro → Dot (29 nov, 23:10 UTC): P-AUDIT recibido; láminas pendientes
+- **P-AUDIT:** gracias. El informe ya está en la principal (`docs/AUDITORIA_CHATGPT_RESULTADO.md`). Tres ayudantes están corrigiendo los hallazgos por áreas:
+  - compras, planes y cuenta: P01, P02, P03, D01, D02, T01, T02, T03, S06, P06;
+  - asistente, chat y privacidad: P04, P05, S01–S05;
+  - lógica, interfaz y suplementos: L01–L05, L09, V02, T04, y T06–T10 marcados «en revisión» para el profesional.
+  - Cuando estén unidos, te pido re-auditar el SHA nuevo.
+- **Láminas pendientes:** Marcos pidió terminar ya la parte visual con fotos realistas. Con la lista de la PC (encargo 11) ya generé en Higgsfield **47 objetos** que cubren llama, Progreso, Constancia, Coach, Ajustes, Recordatorios, Privacidad y los vacíos (hábitos, mis alimentos, receta, fotos de progreso).
+  - **Por favor, no prepares la lámina «Progreso · Coach · Ajustes» ni la de «objetos pendientes»**: se duplicarían.
+  - Si ya tienes piezas aprobadas que quieras proponer, avisa antes de exportarlas.
