@@ -1,4 +1,4 @@
-import { BALANCE_LABEL_MIN_SIZE, fitLabelSize, shouldStackBalance, shouldStackHoyCards, shouldStackMeals, waterScaleMarks, waterScalePlan, waterScaleRowHeight, shouldStackQuickTiles } from '../hoyLayout';
+import { BALANCE_LABEL_MIN_SIZE, fitLabelSize, HOY_HERO_STACKED_PHOTO_HEIGHT, shouldStackHoyHero, shouldStackBalance, shouldStackHoyCards, shouldStackMeals, waterScaleMarks, waterScalePlan, waterScaleRowHeight, shouldStackQuickTiles } from '../hoyLayout';
 
 describe('shouldStackHoyCards', () => {
   it('stacks below 375 wide', () => {
@@ -112,5 +112,20 @@ describe('shouldStackQuickTiles', () => {
     expect(shouldStackQuickTiles(1.3)).toBe(true);
     expect(shouldStackQuickTiles(2)).toBe(true);
     expect(shouldStackQuickTiles(NaN)).toBe(false);
+  });
+});
+
+describe('shouldStackHoyHero', () => {
+  it('keeps the text over the photo at normal and slightly enlarged text', () => {
+    expect(shouldStackHoyHero(1)).toBe(false);
+    expect(shouldStackHoyHero(1.15)).toBe(false);
+  });
+  it('puts the photo under the text with enlarged system text (2.0 on Android)', () => {
+    expect(shouldStackHoyHero(1.3)).toBe(true);
+    expect(shouldStackHoyHero(2)).toBe(true);
+  });
+  it('treats bad numbers as 1 and keeps a positive photo height', () => {
+    expect(shouldStackHoyHero(NaN)).toBe(false);
+    expect(HOY_HERO_STACKED_PHOTO_HEIGHT).toBeGreaterThan(0);
   });
 });

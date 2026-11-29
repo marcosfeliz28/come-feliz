@@ -10,7 +10,7 @@ import { mealArtFor } from '../lib/foodArt';
 import { mealPhotoFor } from '../lib/foodPhotoMatch';
 import { formatNumber } from '../lib/format';
 import { isDone, type Habit, type HabitsState } from '../lib/habits';
-import { BALANCE_LABEL_MIN_SIZE, fitLabelSize, HOY_STACK_FONT_SCALE, shouldStackBalance, shouldStackMeals, waterScaleMarks, waterScalePlan, waterScaleRowHeight } from '../lib/hoyLayout';
+import { BALANCE_LABEL_MIN_SIZE, fitLabelSize, HOY_HERO_STACKED_PHOTO_HEIGHT, HOY_STACK_FONT_SCALE, shouldStackHoyHero, shouldStackBalance, shouldStackMeals, waterScaleMarks, waterScalePlan, waterScaleRowHeight } from '../lib/hoyLayout';
 import { parseDecimal } from '../lib/units';
 import { MEAL_TYPES, type LogEntry, type MealType } from '../lib/types';
 import { ED_RADIUS, edType, useColors, useIsLight } from '../theme';
@@ -95,19 +95,38 @@ export function MoveRoutineCard({ onPress }: { onPress: () => void }) {
 export function HoyHeroLight({ title, subtitle }: { title: string; subtitle: string }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
+  const { fontScale } = useWindowDimensions();
+  const stacked = shouldStackHoyHero(fontScale);
+  const text = (
+    <View style={{ paddingHorizontal: ED.inset, gap: 4, paddingTop: 8, maxWidth: stacked ? undefined : '62%' }}>
+      <DisplayText accessibilityRole="header" numberOfLines={stacked ? undefined : 2} style={[{ color: c.text }, edType('screenTitle')]}>
+        {title}
+      </DisplayText>
+      <View style={{ width: 52, height: 3, borderRadius: 2, backgroundColor: c.edPeach, marginVertical: 8 }} />
+      <Text style={[{ color: c.text }, edType('body')]}>{subtitle}</Text>
+    </View>
+  );
+  if (stacked) {
+    // Enlarged text: the words keep their own space on the page background and the photo goes under them, never behind.
+    return (
+      <View style={{ overflow: 'hidden' }}>
+        <View style={{ height: insets.top + 8 }} />
+        <EdBrand look="plain" />
+        {text}
+        <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ height: HOY_HERO_STACKED_PHOTO_HEIGHT, marginTop: 16 }}>
+          <CoverPhoto source={ED_PHOTOS.walk.large} ratio={ED_PHOTOS.walk.ratio} focusX={0.5} focusY={0.32} />
+          <Fade color={c.edBackground} from={0} to={1} style={{ top: '60%' }} />
+        </View>
+      </View>
+    );
+  }
   return (
     <View style={{ minHeight: 350 + insets.top, overflow: 'hidden' }}>
       <CoverPhoto source={ED_PHOTOS.walk.large} ratio={ED_PHOTOS.walk.ratio} focusX={0.5} focusY={0.32} />
       <Fade color={c.edBackground} from={0} to={1} style={{ top: '72%' }} />
       <View style={{ height: insets.top + 8 }} />
       <EdBrand look="plain" />
-      <View style={{ paddingHorizontal: ED.inset, gap: 4, paddingTop: 8, maxWidth: '62%' }}>
-        <DisplayText accessibilityRole="header" numberOfLines={2} style={[{ color: c.text }, edType('screenTitle')]}>
-          {title}
-        </DisplayText>
-        <View style={{ width: 52, height: 3, borderRadius: 2, backgroundColor: c.edPeach, marginVertical: 8 }} />
-        <Text style={[{ color: c.text }, edType('body')]}>{subtitle}</Text>
-      </View>
+      {text}
     </View>
   );
 }

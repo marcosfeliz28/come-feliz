@@ -13,6 +13,14 @@ export function plansDestination(unlocked: boolean, features: { chat: boolean; p
 }
 
 /**
+ * Where «Ver servicios» (Coach tab) and «Volver a Servicios» («Chat no disponible») go: the same function and arguments for both,
+ * so they can never diverge. «Retos y planes» (/plans) in preview builds, the Premium plans (/premium) otherwise.
+ */
+export function servicesDestination(features: { plansPreview: boolean }): Href {
+  return features.plansPreview ? '/plans' : '/premium';
+}
+
+/**
  * Where the «Mensajes» row of the Coach tab goes. With the chat off it opens the «Chat no disponible» status screen
  * (/chat renders it), never a conversation. With the chat on the row stays as it was (no action): the chat has its own button.
  */

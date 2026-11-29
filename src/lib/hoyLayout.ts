@@ -81,3 +81,16 @@ export function shouldStackQuickTiles(fontScale: number): boolean {
 export function shouldStackMeals(width: number, fontScale: number, textScale: number): boolean {
   return shouldStackHoyCards(width, fontScale) || shouldStackBalance(fontScale, textScale);
 }
+
+/**
+ * True when the light «Hoy» header must stop laying its text over the photo: with enlarged system text (font scale above 1.15) the
+ * title and «Tu día, a tu ritmo.» no longer fit in the photo's fixed height (Android, font scale 2.0, 29 Nov 2026). The text then
+ * goes first in normal flow and the photo is a block under it, so the photo is pushed down and nothing overlaps.
+ */
+export function shouldStackHoyHero(fontScale: number): boolean {
+  const f = Number.isFinite(fontScale) ? fontScale : 1;
+  return f > HOY_STACK_FONT_SCALE;
+}
+
+/** Height (dp) of the photo block when the Hoy header is stacked: the photo keeps its look, the text takes what it needs. */
+export const HOY_HERO_STACKED_PHOTO_HEIGHT = 220;

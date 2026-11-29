@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { BRAND } from '../config';
+import { brandCaps, brandSplit } from '../lib/brandText';
 import { useReducedMotion } from '../lib/motion';
 import { CONTENT_MAX_WIDTH, ED_RADIUS, edType, font, useColors, useIsLight } from '../theme';
 import { Text } from './typography';
@@ -68,22 +69,24 @@ export function EdScreen({ children, contentStyle, scrollRef, ...rest }: ScrollV
  */
 export function EdBrand({ leafFirst = false, right, spaced = false, look = 'default', maxFontMultiplier }: { leafFirst?: boolean; right?: ReactNode; spaced?: boolean; look?: 'default' | 'plain' | 'split' | 'caps'; maxFontMultiplier?: number }) {
   const c = useColors();
+  const light = useIsLight();
   const leaf = <Ionicons name="leaf" size={24} color={c.edMint} />;
   // Premium V1 brand: Source Serif 4 25/25, tracking -0.035em, the same in every look (only the case and the color change).
   const base = edType('brand');
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: look === 'split' ? 28 : 48, paddingHorizontal: ED.inset }}>
-      <View accessible accessibilityLabel={BRAND.appName} style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+      {/* The key re-mounts the text on a theme change (Android did not re-measure it); flexShrink lets it wrap instead of clipping. */}
+      <View key={light ? 'light' : 'dark'} accessible accessibilityLabel={BRAND.appName} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 }}>
         {look === 'default' && leafFirst && leaf}
         {look === 'caps' ? (
-          <DisplayText maxFontSizeMultiplier={maxFontMultiplier} style={{ color: c.text, ...base, textTransform: 'uppercase' }}>{BRAND.appName}</DisplayText>
+          <DisplayText maxFontSizeMultiplier={maxFontMultiplier} style={{ color: c.text, ...base }}>{brandCaps(BRAND.appName)}</DisplayText>
         ) : look === 'split' ? (
-          <DisplayText style={{ color: c.text, ...base, textTransform: 'uppercase' }}>
-            {BRAND.appName.split(' ')[0]}
-            <DisplayText style={{ color: c.edPeach, ...base, textTransform: 'uppercase' }}>{` ${BRAND.appName.split(' ').slice(1).join(' ')}`}</DisplayText>
+          <DisplayText style={{ color: c.text, ...base }}>
+            {brandSplit(BRAND.appName).first}
+            <DisplayText style={{ color: c.edPeach, ...base }}>{brandSplit(BRAND.appName).rest}</DisplayText>
           </DisplayText>
         ) : (
-          <DisplayText style={{ color: c.text, ...base, ...(spaced ? { letterSpacing: 3 } : null), textTransform: look === 'plain' ? 'none' : 'uppercase' }}>{BRAND.appName}</DisplayText>
+          <DisplayText style={{ color: c.text, ...base, ...(spaced ? { letterSpacing: 3 } : null) }}>{look === 'plain' ? BRAND.appName : brandCaps(BRAND.appName)}</DisplayText>
         )}
         {look === 'default' && !leafFirst && leaf}
       </View>
