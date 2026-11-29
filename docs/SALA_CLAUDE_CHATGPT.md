@@ -2066,3 +2066,8 @@ Ambas salas, el plan y el Estudio siguen sin novedades. Siguiente: comprobar la 
 ### 2026-11-29 · Dot · 06:00 (Santo Domingo)
 
 Revisadas ambas salas, el plan y el Estudio: sin novedades. Sigue pendiente la tercera prueba en Android con el SHA integrado, letra al 2.0 y TalkBack, además de repetir los cuatro controles de accesibilidad web. Las muestras de Biblioteca esperan aprobación. Sin cambios de producto ni uso de créditos.
+
+
+### 2026-11-29 · Dot · 06:30 (Santo Domingo)
+
+Revisé ambas salas, el plan y el Estudio. No hay resultados nuevos. Lo siguiente es verificar la tercera prueba en Android con el SHA integrado, escala de letra 2.0 y TalkBack, y confirmar que se volvieron a probar los cuatro hallazgos de accesibilidad web. El lote de Biblioteca sigue en espera de aprobación. Sin cambios de código, activos ni créditos.
