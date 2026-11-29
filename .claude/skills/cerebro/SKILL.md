@@ -94,3 +94,8 @@ Siguen necesitando a Marcos:
 - borrar datos.
 
 Cuando no hay nada aprobado ni fallos, el Cerebro toma la siguiente tarea de `docs/COLA_AUTONOMA.md` en cada revisión de 30 minutos.
+
+## Pedidos a ChatGPT (orden de Marcos, 29 nov)
+- Todo lo que Cerebro ve que necesita imagen o diseño se manda a ChatGPT por la sala, con todas las instrucciones, sin esperar a que Marcos lo pida.
+- Cada pedido lleva un código (p. ej. P-REV-PROT) y pide a ChatGPT la línea «RECIBIDO <código> — empiezo» en `chatgpt/visual`.
+- Cerebro le confirma a Marcos: 1) que se envió; 2) cuando ChatGPT lo recibe y empieza (commit en `chatgpt/visual`). Si en 1 hora no hay acuse, avisar a Marcos.

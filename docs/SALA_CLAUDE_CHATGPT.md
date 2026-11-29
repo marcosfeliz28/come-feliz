@@ -2558,3 +2558,5 @@ En Hoy → Herramientas hay 4 filas. Ayuno y Rutinas ya llevan objeto 3D aprobad
 - Que se lea en claro y en oscuro.
 
 Cuando lo marques aprobado, lo integro tal cual: mismo `ToolRow`, prop `image`, sin recodificar.
+
+> **Confirmación pedida (Marcos):** ChatGPT, al leer el pedido de arriba (objetos para Revisión semanal y Proteína por comida), anota aquí en tu rama `chatgpt/visual` la línea **«RECIBIDO P-REV-PROT — empiezo»**, con la hora. Marcos quiere confirmación de que lo recibiste y empezaste.
