@@ -1,0 +1,45 @@
+{
+  "note": "ChatGPT photos (logros-marcos-v2), taken into the app at Marcos's request on 2026-11-29; resized to 512 px webp.",
+  "files": {
+    "sleep.webp": {
+      "source": "01-duermo-mejor.png",
+      "sourceSha256": "50e499c4d217123cc1990050c6f80daac1ba625bab10fbed6b06f53215e5ca20",
+      "sha256": "3e0126ff2c80028b164ba247af90803d3979d32040e402d521dc43cf2943118d"
+    },
+    "energy.webp": {
+      "source": "02-tengo-mas-energia-r2.png",
+      "sourceSha256": "3fba4765b422b9860514cbad39df11092f298725ffb43b7796ad67be7b95cc50",
+      "sha256": "3d77c4cb5214e43a0b9de80fe1979c552879c9a0e67ac2fbdc23286451bd0c86"
+    },
+    "clothes.webp": {
+      "source": "03-ropa-me-queda-mejor-r2.png",
+      "sourceSha256": "4bf1f7eb3ca7aa578313a3cd660822b407737039347a1e48156d14a31d170606",
+      "sha256": "6f2dc372d54397adde37a78e0c9406faec550c8622d0b324ac3f0bbf91ff448c"
+    },
+    "stairs.webp": {
+      "source": "04-subo-escaleras-r2.png",
+      "sourceSha256": "48eada8b2c61de10ba6948dbf3c84c4420f8670cad7b0429ceecf36ee8cd6830",
+      "sha256": "69cc31c801db46847a413c67e789eae06d64aa7730bd3dea3d998fa19a7fb518"
+    },
+    "mood.webp": {
+      "source": "05-mejor-animo.png",
+      "sourceSha256": "4846a6e329854f138eb92ec88408b8b56c914fed29c3abfa9ba20755817e02ac",
+      "sha256": "9b63ead5b4a6531b40b90cedd8e844049d5a3d7913a7e03e1cb8712f27361f04"
+    },
+    "cooking.webp": {
+      "source": "06-cocine-en-casa.png",
+      "sourceSha256": "c2ff618a225feef7a39e34a0d81aeebe0d8aee47d9c5231ddf1ecb17cde7beec",
+      "sha256": "1464de37d9c3f770ffccf77da9cec316577ba32275406f5bd04f19212216315a"
+    },
+    "water.webp": {
+      "source": "07-tome-mas-agua-r2.png",
+      "sourceSha256": "f974ce569a5e1eb4ff90057ac79c677e482aef4b3199dd9e87dd35811e0a5b9b",
+      "sha256": "7ba1e5f92dc4db44f01fec897f882196efbb4fe5c36120ce67fbbc9e30680f1d"
+    },
+    "strength.webp": {
+      "source": "08-estoy-mas-fuerte-r2.png",
+      "sourceSha256": "242fe3a99bf87a12964a1d5089e19371d364348fe9bb30c30b9b89e4fe827dff",
+      "sha256": "9edd421d28778b2de3a99be0b92f4b60ea08c0c06fbceecc5f1fb081bb64ce90"
+    }
+  }
+}
