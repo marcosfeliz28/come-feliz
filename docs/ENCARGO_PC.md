@@ -159,3 +159,30 @@ No pegues claves, no publiques y no hagas push a main.
    - si algo se cierra, `adb logcat` de alrededor del cierre.
 4. Las capturas van en `assets/ui/qa/android-real-2026-11-29/` y el informe en `INFORME.md`.
 5. Commit, push a `claude/pc-android-qa-2` y avisa. Mismas reglas que el encargo 4.
+
+## Encargo 6 (29 nov): tercera vuelta en el Android con el paquete aprobado ya integrado
+
+**Qué hay nuevo en `claude/expo-calorie-counter-app-8ltevm`** (punta `d9e3472` o posterior):
+- los 11 iconos de Añadir comida;
+- Hoy «Tu día, de un vistazo»;
+- «Chat no disponible» (Coach → Mensajes);
+- Espalda directa con foto en los 10 ejercicios;
+- Ajustes: Apariencia y Reducir movimiento;
+- arreglos de letra grande: agua, «Escanear», «mancuernas» y barra inferior.
+
+**Qué hacer:**
+1. Prepara la rama: `git fetch`, `git switch -c claude/pc-android-qa-3 origin/claude/expo-calorie-counter-app-8ltevm` y `npm ci`.
+2. Los iconos son PNG nuevos. Recompila con `npx expo run:android --device` para que entren en el paquete.
+3. Anota el SHA exacto que probaste.
+4. Revisa en el teléfono, con letra del sistema normal (1.1) y a 2.0, en claro y en oscuro:
+   - **Añadir comida:** los 11 iconos se ven nítidos, porque en el teléfono tienen que salir los @2x/@3x. Ninguna palabra se parte.
+   - **Hoy:** «Tu día» con datos, vacío y con «Sin números» (Ajustes). El botón +250 ml ya no tapa la escala.
+   - **Coach → Mensajes:** abre «Chat no disponible». «Volver a Servicios» y Atrás funcionan.
+   - **Entrenar → tarjeta Espalda:** las 10 filas con foto, y cada una abre su ejercicio. En Dorsales, «mancuernas» ya no se parte.
+   - **Ajustes:** Apariencia en Oscuro con el teléfono en claro cambia la app. Reducir movimiento en Activado.
+   - **Barra inferior a 2.0:** hay aire entre «Progreso» y «Registrar».
+   - **Atrás desde pantallas apiladas,** por ejemplo un ejercicio, un alimento o un suplemento.
+5. Guarda las capturas en `assets/ui/qa/android-real-2026-11-29b/` con su `INFORME.md`.
+6. Haz commit y push a `claude/pc-android-qa-3` y avisa.
+
+**Reglas:** las del encargo 4. **No generes imágenes;** eso lo hace ChatGPT, por regla de Marcos.
