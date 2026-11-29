@@ -6,9 +6,10 @@ import { Alert, Pressable, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { LineChart } from '../components/charts';
-import { Button, Card, EmptyState, Field, IconButton, Screen, SectionTitle, Small } from '../components/ui';
+import { Button, Card, EmptyState, ErrorNote, Field, IconButton, Screen, SectionTitle, Small } from '../components/ui';
 import { deleteMeasurementsOfDay, listMeasurements, type MeasurementRow, setMeasurements } from '../db/repo';
 import { currentLocale } from '../i18n';
+import { loadKeepingData } from '../lib/loadGuard';
 import { bodyFatFromRows } from '../lib/bodyFat';
 import { fromDateKey, todayKey } from '../lib/dates';
 import { formatDateLong, formatDateShort, formatNumber } from '../lib/format';
@@ -34,8 +35,10 @@ export default function MeasurementsScreen() {
   const [kind, setKind] = useState<MeasurementKind>('waist');
   const [saving, setSaving] = useState(false);
 
+  /** Reading the measurements failed: say so instead of showing «nothing yet», and keep what is on screen. */
+  const [loadError, setLoadError] = useState(false);
   const reload = useCallback(() => {
-    listMeasurements().then(setRows);
+    void loadKeepingData(listMeasurements, setRows, setLoadError);
   }, []);
   useFocusEffect(reload);
 
@@ -91,6 +94,7 @@ export default function MeasurementsScreen() {
 
   return (
     <Screen>
+      {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={reload} />}
       <Card style={{ backgroundColor: c.surfaceAlt }}>
         <Text style={{ color: c.text, fontSize: font.body, lineHeight: font.body * 1.5 }}>{t('measurements.hint')}</Text>
       </Card>
@@ -126,7 +130,7 @@ export default function MeasurementsScreen() {
       </Card>
 
       {rows.length === 0 ? (
-        <EmptyState icon="body-outline" text={t('measurements.empty')} />
+        loadError ? null : <EmptyState icon="body-outline" text={t('measurements.empty')} />
       ) : (
         <>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>

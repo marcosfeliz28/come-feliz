@@ -1,0 +1,244 @@
+/*
+ * Same rule as loadErrors.test.tsx, for the screens that read foods, the diary of a day, the plans bought and the guide:
+ * a failed read shows the ErrorNote (or the screen's own error line) with «Reintentar», never a blank or «not found»,
+ * and the retry works. The repo, the plan repo, the food catalog and the network helpers are replaced by jest.fn.
+ */
+import type { ReactElement } from 'react';
+import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
+
+import CoachScreen from '../../app/(tabs)/coach';
+import AddScreen from '../../app/add';
+import CompareScreen from '../../app/compare';
+import FoodScreen from '../../app/food';
+import GuideScreen from '../../app/guide';
+import PlansScreen from '../../app/plans';
+import WhatToEatScreen from '../../app/what-to-eat';
+import i18n from '../../i18n';
+import type { Goals, Profile } from '../../lib/types';
+import { useApp } from '../../store/app';
+
+jest.setTimeout(30000);
+jest.mock('react-native-reanimated', () => ({ getUseOfValueInStyleWarning: () => null }));
+jest.mock('expo-video', () => ({ useVideoPlayer: () => ({}), VideoView: () => null }));
+
+const mockParams: Record<string, string> = {};
+jest.mock('expo-router', () => {
+  const mockReact = jest.requireActual<typeof import('react')>('react');
+  return {
+    router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), navigate: jest.fn(), dismissTo: jest.fn(), canGoBack: () => true },
+    Stack: { Screen: () => null },
+    useFocusEffect: (cb: () => void) => mockReact.useEffect(cb, [cb]),
+    useLocalSearchParams: () => mockParams,
+    useNavigation: () => ({ addListener: () => () => undefined }),
+  };
+});
+jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
+jest.mock('@expo/vector-icons', () => {
+  const mockReact = jest.requireActual<typeof import('react')>('react');
+  const icon = () => mockReact.createElement('Icon');
+  return { Ionicons: icon, MaterialCommunityIcons: icon };
+});
+jest.mock('../../config', () => ({ ...jest.requireActual('../../config'), FEATURES: { ...jest.requireActual('../../config').FEATURES, plansStore: true, plansPreview: true } }));
+jest.mock('../../db/repo', () => {
+  const registry = new Map<string, jest.Mock>();
+  (globalThis as { __repoMocks?: Map<string, jest.Mock> }).__repoMocks = registry;
+  return new Proxy(
+    {},
+    {
+      get: (_target, name) => {
+        if (typeof name !== 'string' || name === '__esModule' || name === 'then') return undefined;
+        if (!registry.has(name)) registry.set(name, jest.fn());
+        return registry.get(name);
+      },
+    },
+  );
+});
+jest.mock('../../db/planRepo', () => ({ getExampleService: jest.fn(), listBoughtServices: jest.fn(), getBoughtGuide: jest.fn(), listMarks: jest.fn(), lastServerTime: jest.fn() }));
+jest.mock('../../lib/accountState', () => ({ getLinkedAccount: jest.fn() }));
+jest.mock('../../lib/guideTemplateRuntime', () => ({ refreshTemplate: jest.fn() }));
+jest.mock('../../lib/planSyncRunner', () => ({ syncPlans: jest.fn(async () => undefined) }));
+jest.mock('../../lib/openfoodfacts', () => ({ searchProducts: jest.fn() }));
+jest.mock('../../lib/genericFoods', () => ({
+  ...jest.requireActual('../../lib/genericFoods'),
+  genericDb: jest.fn(() => Promise.reject(new Error('no generic list in this test'))),
+}));
+jest.mock('../../lib/foods', () => ({ ...jest.requireActual('../../lib/foods'), resolveFood: jest.fn(), listFavoriteFoods: jest.fn() }));
+
+const repo = (name: string): jest.Mock => {
+  const registry = (globalThis as { __repoMocks?: Map<string, jest.Mock> }).__repoMocks!;
+  if (!registry.has(name)) registry.set(name, jest.fn());
+  return registry.get(name)!;
+};
+const answering = (answers: Record<string, unknown>) => Object.entries(answers).forEach(([n, v]) => repo(n).mockResolvedValue(v));
+const failing = (...names: string[]) => names.forEach((n) => repo(n).mockRejectedValue(new Error('db')));
+const planRepo = () => jest.requireMock<Record<string, jest.Mock>>('../../db/planRepo');
+const account = () => jest.requireMock<{ getLinkedAccount: jest.Mock }>('../../lib/accountState').getLinkedAccount;
+const foods = () => jest.requireMock<{ resolveFood: jest.Mock; listFavoriteFoods: jest.Mock }>('../../lib/foods');
+const realResolve = (key: string) => jest.requireActual<typeof import('../../lib/foods')>('../../lib/foods').resolveFood(key, 'es', 'ración');
+
+const PROFILE: Profile = { sex: 'male', birthYear: 1990, heightCm: 175, weightKg: 80, activity: 'moderate', goal: 'maintain', weeklyRateKg: 0, units: 'metric' };
+const GOALS: Goals = { kcal: 2000, protein: 120, carbs: 220, fat: 60, waterMl: 2000, custom: false };
+const initialState = useApp.getState();
+const RICE = 'local:b-arroz-blanco-hervido';
+const BEANS = 'local:b-arroz-blanco-hervido';
+
+const flush = () =>
+  act(async () => {
+    await new Promise((r) => setTimeout(r, 0));
+  });
+let r: ReactTestRenderer | null = null;
+const mount = async (el: ReactElement) => {
+  await act(async () => {
+    r = create(el);
+  });
+  await flush();
+};
+const textOf = (node: ReactTestInstance | string): string => (typeof node === 'string' ? node : node.children.map((c) => textOf(c)).join(''));
+const screenText = () => r!.root.findAll((n) => (n.type as unknown) === 'Text').map((n) => textOf(n).replace(/ /g, ' '));
+const has = (text: string) => screenText().includes(text);
+const retryButtons = () =>
+  r!.root.findAll((n) => n.props.accessibilityRole === 'button' && typeof n.props.onPress === 'function' && n.findAll((m) => (m.type as unknown) === 'Text' && textOf(m) === i18n.t('common.retry')).length > 0);
+const pressRetry = async () => {
+  const buttons = retryButtons();
+  expect(buttons.length).toBeGreaterThan(0);
+  await act(async () => {
+    buttons[0].props.onPress();
+  });
+  await flush();
+};
+
+beforeEach(async () => {
+  await i18n.changeLanguage('es');
+  jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+  for (const k of Object.keys(mockParams)) delete mockParams[k];
+  (globalThis as { __repoMocks?: Map<string, jest.Mock> }).__repoMocks?.forEach((f) => f.mockReset());
+  Object.values(planRepo()).forEach((f) => f.mockReset());
+  account().mockReset();
+  foods().resolveFood.mockReset();
+  foods().listFavoriteFoods.mockReset();
+  useApp.setState({ ...initialState, profile: PROFILE, goals: GOALS }, true);
+});
+afterEach(() => {
+  if (r) act(() => r!.unmount());
+  r = null;
+  jest.restoreAllMocks();
+});
+
+describe('Detalle de alimento', () => {
+  it('a failed read is not «no encontrado»: it shows the note with «Reintentar», and the retry opens the food', async () => {
+    Object.assign(mockParams, { key: RICE });
+    answering({ listCustomPortions: [], isFavorite: false });
+    foods().resolveFood.mockRejectedValue(new Error('catalog'));
+    await mount(<FoodScreen />);
+    expect(has(i18n.t('common.loadError'))).toBe(true);
+    expect(has(i18n.t('food.notFound'))).toBe(false);
+    const item = await realResolve(RICE);
+    foods().resolveFood.mockResolvedValue(item);
+    await pressRetry();
+    expect(has(i18n.t('common.loadError'))).toBe(false);
+    expect(has(item!.name)).toBe(true);
+  });
+});
+
+describe('Comparar', () => {
+  it('a failed read is not «no encontrado»: it shows the note with «Reintentar», and the retry shows the comparison', async () => {
+    Object.assign(mockParams, { a: RICE, b: BEANS });
+    foods().resolveFood.mockRejectedValue(new Error('catalog'));
+    await mount(<CompareScreen />);
+    expect(has(i18n.t('common.loadError'))).toBe(true);
+    expect(has(i18n.t('food.notFound'))).toBe(false);
+    const item = await realResolve(RICE);
+    foods().resolveFood.mockResolvedValue(item);
+    await pressRetry();
+    expect(has(i18n.t('common.loadError'))).toBe(false);
+    expect(has(i18n.t('food.notFound'))).toBe(false);
+  });
+});
+
+describe('Qué como ahora', () => {
+  it('a failed read of the day shows the note with «Reintentar» instead of spinning, and the retry shows the ideas', async () => {
+    Object.assign(mockParams, { date: '2026-11-29', meal: 'lunch' });
+    answering({ listFoodUseCounts: new Map(), kvGet: null, listFavoriteKeys: [] });
+    failing('getEntriesForDate');
+    await mount(<WhatToEatScreen />);
+    expect(has(i18n.t('common.loadError'))).toBe(true);
+    answering({ getEntriesForDate: [] });
+    await pressRetry();
+    expect(has(i18n.t('common.loadError'))).toBe(false);
+    expect(retryButtons()).toHaveLength(0);
+  });
+});
+
+describe('Añadir alimento', () => {
+  it('a list that could not be read says so instead of «nothing yet», and the retry brings it back', async () => {
+    Object.assign(mockParams, { meal: 'lunch', date: '2026-11-29' });
+    answering({ getRecentEntries: [], listRecipes: [] });
+    failing('listCustomFoods');
+    foods().listFavoriteFoods.mockResolvedValue([]);
+    await mount(<AddScreen />);
+    expect(has(i18n.t('common.loadError'))).toBe(true);
+    expect(has(i18n.t('add.emptyRecent'))).toBe(false);
+    answering({ listCustomFoods: [] });
+    await pressRetry();
+    expect(has(i18n.t('common.loadError'))).toBe(false);
+    expect(has(i18n.t('add.emptyRecent'))).toBe(true);
+  });
+
+  it('a failed online search shows the note with «Reintentar» and keeps the typed search; the retry shows the results', async () => {
+    Object.assign(mockParams, { meal: 'lunch', date: '2026-11-29', q: 'arroz' });
+    answering({ getRecentEntries: [], listCustomFoods: [], listRecipes: [] });
+    foods().listFavoriteFoods.mockResolvedValue([]);
+    const search = jest.requireMock<{ searchProducts: jest.Mock }>('../../lib/openfoodfacts').searchProducts;
+    search.mockRejectedValue(new Error('offline'));
+    await mount(<AddScreen />);
+    const online = r!.root.find((n) => n.props.accessibilityRole === 'button' && typeof n.props.onPress === 'function' && n.findAll((m) => (m.type as unknown) === 'Text' && textOf(m) === i18n.t('add.searchOnline', { query: 'arroz' })).length > 0);
+    await act(async () => online.props.onPress());
+    await flush();
+    expect(has(i18n.t('add.networkError'))).toBe(true);
+    expect(r!.root.findAll((n) => (n.type as unknown) === 'TextInput')[0].props.value).toBe('arroz');
+    search.mockResolvedValue([]);
+    await pressRetry();
+    expect(has(i18n.t('add.networkError'))).toBe(false);
+    expect(has(i18n.t('add.noOnlineResults'))).toBe(true);
+  });
+});
+
+describe('Retos y planes', () => {
+  it('a failed read of the example guide shows the note with «Reintentar», and the retry shows its row', async () => {
+    planRepo().getExampleService.mockRejectedValue(new Error('db'));
+    await mount(<PlansScreen />);
+    expect(has(i18n.t('common.loadError'))).toBe(true);
+    expect(has(i18n.t('coachS2.resources'))).toBe(true);
+    planRepo().getExampleService.mockResolvedValue(null);
+    await pressRetry();
+    expect(has(i18n.t('common.loadError'))).toBe(false);
+  });
+});
+
+describe('Coach: mis planes', () => {
+  it('plans that could not be read are not hidden as if there were none: the note offers «Reintentar»', async () => {
+    account().mockResolvedValue({ appUserId: 'u1' });
+    planRepo().listBoughtServices.mockRejectedValue(new Error('db'));
+    await mount(<CoachScreen />);
+    expect(has(i18n.t('common.loadError'))).toBe(true);
+    planRepo().listBoughtServices.mockResolvedValue([]);
+    await pressRetry();
+    expect(has(i18n.t('common.loadError'))).toBe(false);
+  });
+});
+
+describe('Guía', () => {
+  it('a stored template that cannot be read ends in the error line with «Reintentar», not an endless spinner', async () => {
+    const refresh = jest.requireMock<{ refreshTemplate: jest.Mock }>('../../lib/guideTemplateRuntime').refreshTemplate;
+    refresh.mockRejectedValue(new Error('kv'));
+    account().mockResolvedValue(null);
+    answering({ kvGet: null });
+    planRepo().lastServerTime.mockResolvedValue(null);
+    planRepo().getExampleService.mockResolvedValue(null);
+    await mount(<GuideScreen />);
+    expect(has(i18n.t('plans.guide.error'))).toBe(true);
+    refresh.mockResolvedValue(undefined);
+    await pressRetry();
+    expect(has(i18n.t('plans.guide.error'))).toBe(false);
+  });
+});

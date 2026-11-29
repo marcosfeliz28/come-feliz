@@ -4,10 +4,11 @@ import { useTranslation } from 'react-i18next';
 import { View, type ListRenderItemInfo } from 'react-native';
 
 import { CardRow, ListScreen } from '../components/ListScreen';
-import { Button, Card, EmptyState, ListRow, SectionTitle, type IconName } from '../components/ui';
+import { Button, Card, EmptyState, ErrorNote, ListRow, SectionTitle, type IconName } from '../components/ui';
 import { listCustomFoods, listRecipes, type CustomFood, type Recipe } from '../db/repo';
 import { useApp } from '../store/app';
 import { currentLocale } from '../i18n';
+import { loadKeepingData } from '../lib/loadGuard';
 import { recipePerServing } from '../lib/foods';
 import { formatNumber } from '../lib/format';
 import type { Locale } from '../lib/types';
@@ -28,19 +29,24 @@ export default function MyFoodsScreen() {
   const [foods, setFoods] = useState<CustomFood[]>([]);
   const [recipes, setRecipes] = useState<Recipe[]>([]);
 
-  useFocusEffect(
-    useCallback(() => {
-      Promise.all([listCustomFoods(), listRecipes()]).then(([f, r]) => {
+  /** Reading the foods and recipes failed: say so instead of «none yet», and offer to try again. */
+  const [loadError, setLoadError] = useState(false);
+  const load = useCallback(() => {
+    void loadKeepingData(
+      () => Promise.all([listCustomFoods(), listRecipes()]),
+      ([f, r]) => {
         setFoods(f);
         setRecipes(r);
-      });
-    }, []),
-  );
+      },
+      setLoadError,
+    );
+  }, []);
+  useFocusEffect(load);
 
   // Per-serving totals are computed once per load, not on every render of a row.
   const rows = useMemo<Row[]>(() => {
     const out: Row[] = [{ kind: 'title', key: 'title:recipes', text: t('add.recipeTag'), first: true }];
-    if (recipes.length === 0) out.push({ kind: 'empty', key: 'empty:recipes', icon: 'book-outline', text: t('add.emptyMine') });
+    if (recipes.length === 0 && !loadError) out.push({ kind: 'empty', key: 'empty:recipes', icon: 'book-outline', text: t('add.emptyMine') });
     recipes.forEach((r, i) => {
       const perServing = recipePerServing(r);
       out.push({
@@ -55,10 +61,10 @@ export default function MyFoodsScreen() {
       });
     });
     out.push({ kind: 'title', key: 'title:foods', text: t('add.tabs.mine'), first: false });
-    if (foods.length === 0) out.push({ kind: 'empty', key: 'empty:foods', icon: 'create-outline', text: t('add.emptyMine') });
+    if (foods.length === 0 && !loadError) out.push({ kind: 'empty', key: 'empty:foods', icon: 'create-outline', text: t('add.emptyMine') });
     foods.forEach((f, i) => out.push({ kind: 'food', key: `food:${f.id}`, food: f, first: i === 0, last: i === foods.length - 1 }));
     return out;
-  }, [recipes, foods, t]);
+  }, [recipes, foods, loadError, t]);
 
   const renderItem = useCallback(
     ({ item: row }: ListRenderItemInfo<Row>) => {
@@ -91,9 +97,12 @@ export default function MyFoodsScreen() {
       renderItem={renderItem}
       initialNumToRender={14}
       ListHeaderComponent={
-        <View style={{ flexDirection: 'row', gap: spacing.md, paddingBottom: spacing.lg }}>
-          <Button title={t('add.create')} icon="create-outline" small style={{ flex: 1 }} onPress={() => router.push('/custom-food')} />
-          <Button title={t('add.createRecipe')} icon="book-outline" small variant="secondary" style={{ flex: 1 }} onPress={() => router.push('/recipe')} />
+        <View style={{ gap: spacing.lg, paddingBottom: spacing.lg }}>
+          {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
+          <View style={{ flexDirection: 'row', gap: spacing.md }}>
+            <Button title={t('add.create')} icon="create-outline" small style={{ flex: 1 }} onPress={() => router.push('/custom-food')} />
+            <Button title={t('add.createRecipe')} icon="book-outline" small variant="secondary" style={{ flex: 1 }} onPress={() => router.push('/recipe')} />
+          </View>
         </View>
       }
     />

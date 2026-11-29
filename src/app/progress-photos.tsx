@@ -6,10 +6,11 @@ import { useTranslation } from 'react-i18next';
 import { Alert, Image, Platform, View } from 'react-native';
 import { Text } from '../components/typography';
 
-import { Button, Card, EmptyState, IconButton, InfoNote, Screen, SectionTitle, Small } from '../components/ui';
+import { Button, Card, EmptyState, ErrorNote, IconButton, InfoNote, Screen, SectionTitle, Small } from '../components/ui';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
 import { formatDateLong, formatDateShort } from '../lib/format';
+import { loadKeepingData } from '../lib/loadGuard';
 import { addProgressPhoto, deleteProgressPhoto, listProgressPhotos, type ProgressPhoto } from '../lib/progressPhotos';
 import { font, radius, spacing, useColors } from '../theme';
 
@@ -24,11 +25,11 @@ export default function ProgressPhotosScreen() {
   const [photos, setPhotos] = useState<ProgressPhoto[] | null>(null);
   const [busy, setBusy] = useState(false);
 
+  /** Listing the photos failed: say so instead of «no photos yet» (none was deleted), and offer to try again. */
+  const [loadError, setLoadError] = useState(false);
   const reload = useCallback(() => {
     if (WEB) return;
-    listProgressPhotos()
-      .then(setPhotos)
-      .catch(() => setPhotos([]));
+    void loadKeepingData(listProgressPhotos, setPhotos, setLoadError);
   }, []);
   useFocusEffect(reload);
 
@@ -107,6 +108,7 @@ export default function ProgressPhotosScreen() {
         </View>
       )}
 
+      {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={reload} />}
       {photos !== null && photos.length === 0 && <EmptyState icon="image-outline" text={t('progressPhotos.empty')} />}
 
       {first && last && photos && photos.length > 1 && (

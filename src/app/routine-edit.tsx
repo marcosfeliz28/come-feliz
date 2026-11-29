@@ -1,11 +1,12 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 
 import { Text } from '../components/typography';
-import { Button, Card, EmptyState, Field, IconButton, ListRow, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
+import { Button, Card, EmptyState, ErrorNote, Field, IconButton, ListRow, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { currentLocale } from '../i18n';
+import { loadKeepingData } from '../lib/loadGuard';
 import { ownExercise, searchOwn } from '../lib/ownExercises';
 import { draftProblem, addRoutine, moveItem, ROUTINE_LIMITS, type Routine, type RoutineDraft, type RoutineItem, updateRoutine } from '../lib/routines';
 import { newRoutineId, readRoutines, writeRoutines } from '../lib/routineStore';
@@ -76,9 +77,13 @@ export default function RoutineEditScreen() {
   const [query, setQuery] = useState('');
   const [errorKey, setErrorKey] = useState<string | null>(null);
 
-  useEffect(() => {
-    readRoutines()
-      .then((list) => {
+  /** Reading the routines failed (not «it does not exist»): only the note is shown, never a blank form to save over it. */
+  const [loadError, setLoadError] = useState(false);
+  const alive = useRef(true);
+  const load = useCallback(() => {
+    void loadKeepingData(
+      readRoutines,
+      (list) => {
         const current = id ? list.find((r) => r.id === id) : undefined;
         if (id && !current) {
           setNotFound(true);
@@ -89,12 +94,27 @@ export default function RoutineEditScreen() {
         const existing = (current?.items ?? []).map(toDraft);
         const added = addId && ownExercise(addId) ? [newDraft(addId)] : [];
         setDrafts([...existing, ...added]);
-      })
-      .catch((error) => {
-        console.warn('Routine not loaded', error);
-        setNotFound(true);
-      });
+      },
+      setLoadError,
+      () => alive.current,
+    );
   }, [id, addId]);
+  useEffect(() => {
+    alive.current = true;
+    load();
+    return () => {
+      alive.current = false;
+    };
+  }, [load]);
+
+  if (loadError) {
+    return (
+      <Screen>
+        <Stack.Screen options={{ title: '' }} />
+        <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />
+      </Screen>
+    );
+  }
 
   if (notFound) {
     return (

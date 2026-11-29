@@ -5,10 +5,11 @@ import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 import { Text } from '../components/typography';
 
-import { Body, Button, Card, EmptyState, IconButton, Screen, Small } from '../components/ui';
+import { Body, Button, Card, EmptyState, ErrorNote, IconButton, Screen, Small } from '../components/ui';
 import { deleteSavedMeal, listSavedMeals, logSavedMeal, type SavedMeal } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { dateParam } from '../lib/dates';
+import { loadKeepingData } from '../lib/loadGuard';
 import { formatNumber } from '../lib/format';
 import { isMealType } from '../lib/meals';
 import { useApp } from '../store/app';
@@ -31,8 +32,10 @@ export default function SavedMealsScreen() {
   const [meals, setMeals] = useState<SavedMeal[] | null>(null);
   const [busy, setBusy] = useState<number | null>(null);
 
+  /** Reading the saved meals failed: say so instead of «none saved», and offer to try again. */
+  const [loadError, setLoadError] = useState(false);
   const reload = useCallback(() => {
-    listSavedMeals().then(setMeals);
+    void loadKeepingData(listSavedMeals, setMeals, setLoadError);
   }, []);
   useFocusEffect(reload);
 
@@ -66,7 +69,8 @@ export default function SavedMealsScreen() {
     <Screen>
       <Stack.Screen options={{ title: t('savedMeals.title') }} />
       <Small>{t('savedMeals.hint', { meal: t(`meals.${meal}`) })}</Small>
-      {meals !== null && meals.length === 0 && <EmptyState icon="bookmark-outline" text={t('savedMeals.empty')} />}
+      {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={reload} />}
+      {meals !== null && meals.length === 0 && !loadError && <EmptyState icon="bookmark-outline" text={t('savedMeals.empty')} />}
       {meals?.map((saved) => (
         <Card key={saved.id} style={{ gap: spacing.sm }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>

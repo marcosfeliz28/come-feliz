@@ -1,15 +1,16 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { OwnExerciseMedia } from '../components/OwnExerciseMedia';
 import { SetLog } from '../components/SetLog';
 import { Text } from '../components/typography';
-import { Button, Card, EmptyState, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
+import { Button, Card, EmptyState, ErrorNote, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { listWorkoutSetsForDate, type WorkoutSet } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
+import { loadKeepingData } from '../lib/loadGuard';
 import { ownExercise } from '../lib/ownExercises';
 import { availableItems, setsDoneInRun, type Routine, type RoutineItem, unavailableItems } from '../lib/routines';
 import { readRoutines } from '../lib/routineStore';
@@ -46,23 +47,37 @@ export default function RoutineRunScreen() {
   const [daySets, setDaySets] = useState<WorkoutSet[] | null>(null);
   const [startedAt] = useState(() => Date.now());
 
-  useEffect(() => {
-    readRoutines()
-      .then((list) => setRoutine(list.find((r) => r.id === id) ?? null))
-      .catch((error) => {
-        console.warn('Routine not loaded', error);
-        setRoutine(null);
-      });
+  /** Reading the routine failed (not «it does not exist»): the note offers to try again. */
+  const [loadError, setLoadError] = useState(false);
+  const alive = useRef(true);
+  const load = useCallback(() => {
+    void loadKeepingData(readRoutines, (list) => setRoutine(list.find((r) => r.id === id) ?? null), setLoadError, () => alive.current);
   }, [id]);
-
-  // The day's sets for the summary, read when the run ends.
   useEffect(() => {
-    if (!finished) return;
-    listWorkoutSetsForDate(todayKey())
-      .then(setDaySets)
-      .catch(() => setDaySets([]));
-  }, [finished]);
+    alive.current = true;
+    load();
+    return () => {
+      alive.current = false;
+    };
+  }, [load]);
 
+  // The day's sets for the summary, read when the run ends. A failed read is not «0 sets done».
+  const [setsError, setSetsError] = useState(false);
+  const loadSets = useCallback(() => {
+    void loadKeepingData(() => listWorkoutSetsForDate(todayKey()), setDaySets, setSetsError, () => alive.current);
+  }, []);
+  useEffect(() => {
+    if (finished) loadSets();
+  }, [finished, loadSets]);
+
+  if (loadError && routine === undefined) {
+    return (
+      <Screen>
+        <Stack.Screen options={{ title: '' }} />
+        <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />
+      </Screen>
+    );
+  }
   if (routine === undefined) return <Loading />;
   if (routine === null) {
     return (
@@ -86,7 +101,8 @@ export default function RoutineRunScreen() {
 
         <Card style={{ gap: spacing.sm }}>
           <SectionTitle>{t('routines.run.setsToday')}</SectionTitle>
-          {steps.map((item, i) => {
+          {setsError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={loadSets} />}
+          {!setsError && steps.map((item, i) => {
             const name = ownExercise(item.exercise)?.name[locale] ?? item.exercise;
             const done = setsDoneInRun(daySets ?? [], item.exercise, startedAt);
             return (

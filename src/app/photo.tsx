@@ -37,6 +37,9 @@ import { font, radius, spacing, useColors } from '../theme';
 
 type Row = AiRow;
 
+/** A photo chosen but not yet prepared (compressed) for sending. */
+type PhotoAsset = { uri: string; width: number; height: number };
+
 /** A photo ready to send. The same idempotency key is reused when retrying it (see src/lib/photoAttempt.ts). */
 type Pending = { uri: string; base64: string; key: string; hash: string };
 
@@ -46,7 +49,7 @@ type Phase =
   | { kind: 'analyzing'; uri: string; step: 'preparing' | 'sending' }
   /** `key`: the analysis' Idempotency-Key, sent with a report of this result. */
   | { kind: 'results'; uri: string; key: string; rows: Row[]; notes?: string; remaining?: number }
-  | { kind: 'error'; uri?: string; message: string; retry?: Pending };
+  | { kind: 'error'; uri?: string; message: string; retry?: Pending; retryPhoto?: PhotoAsset };
 
 
 /** Grams typed by the user, or null when invalid. */
@@ -190,17 +193,23 @@ export default function PhotoScreen() {
   };
 
   const pick = async (source: 'camera' | 'library') => {
-    if (!(await ensureConsent())) return;
     let result: ImagePicker.ImagePickerResult;
-    if (source === 'camera') {
-      const perm = await ImagePicker.requestCameraPermissionsAsync();
-      if (!perm.granted) {
-        setPhase({ kind: 'error', message: t('photo.errors.camera') });
-        return;
+    try {
+      if (!(await ensureConsent())) return;
+      if (source === 'camera') {
+        const perm = await ImagePicker.requestCameraPermissionsAsync();
+        if (!perm.granted) {
+          setPhase({ kind: 'error', message: t('photo.errors.camera') });
+          return;
+        }
+        result = await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.8 });
+      } else {
+        result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.8 });
       }
-      result = await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.8 });
-    } else {
-      result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.8 });
+    } catch {
+      // The consent could not be read or saved, or the camera/library failed: say so instead of doing nothing.
+      setPhase({ kind: 'error', message: t('photo.errors.generic') });
+      return;
     }
     if (result.canceled || !result.assets?.[0]) return;
     await analyze(result.assets[0]);
@@ -208,7 +217,12 @@ export default function PhotoScreen() {
 
   /** A photo saved to log later: same consent, compression and credits as a new one. */
   const analyzeSaved = async (uri: string) => {
-    if (!(await ensureConsent())) return;
+    try {
+      if (!(await ensureConsent())) return;
+    } catch {
+      setPhase({ kind: 'error', uri, message: t('photo.errors.generic') });
+      return;
+    }
     const size = await new Promise<{ width: number; height: number } | null>((resolve) =>
       Image.getSize(
         uri,
@@ -243,13 +257,21 @@ export default function PhotoScreen() {
       }
       base64 = photo.base64;
     } catch {
-      setPhase({ kind: 'error', uri: asset.uri, message: t('photo.errors.generic') });
+      setPhase({ kind: 'error', uri: asset.uri, message: t('photo.errors.generic'), retryPhoto: asset });
       return;
     }
-    // The same photo sent again within 15 minutes, with no answer yet, keeps its key: never charged twice.
-    const hash = await digestStringAsync(CryptoDigestAlgorithm.SHA256, base64);
-    const key = reusableKey(await kvGet(PHOTO_ATTEMPT_KV), hash, Date.now()) ?? randomUUID();
-    await send({ uri: asset.uri, base64, key, hash });
+    let pending: Pending;
+    try {
+      // The same photo sent again within 15 minutes, with no answer yet, keeps its key: never charged twice.
+      const hash = await digestStringAsync(CryptoDigestAlgorithm.SHA256, base64);
+      const key = reusableKey(await kvGet(PHOTO_ATTEMPT_KV), hash, Date.now()) ?? randomUUID();
+      pending = { uri: asset.uri, base64, key, hash };
+    } catch {
+      // Nothing was sent: the screen must not stay on «preparing».
+      setPhase({ kind: 'error', uri: asset.uri, message: t('photo.errors.generic'), retryPhoto: asset });
+      return;
+    }
+    await send(pending);
   };
 
   /** Nutrients scaled to the grams the user typed (invalid input blocks saving; see `invalidRows`). */
@@ -349,19 +371,11 @@ export default function PhotoScreen() {
       {phase.kind === 'analyzing' && <AnalyzingStatus step={phase.step} />}
 
       {phase.kind === 'error' && (
-        <Card style={{ borderColor: c.danger, gap: spacing.md }}>
-          <Body style={{ color: c.danger }} accessibilityLiveRegion="polite">
-            {phase.message}
-          </Body>
-          {phase.retry && (
-            <Button
-              title={t('common.retry')}
-              icon="refresh"
-              variant="secondary"
-              onPress={() => phase.retry && send(phase.retry)}
-            />
-          )}
-        </Card>
+        <ErrorNote
+          text={phase.message}
+          retryLabel={t('common.retry')}
+          onRetry={phase.retry || phase.retryPhoto ? () => (phase.retry ? send(phase.retry) : phase.retryPhoto && analyze(phase.retryPhoto)) : undefined}
+        />
       )}
 
       {phase.kind === 'results' && (

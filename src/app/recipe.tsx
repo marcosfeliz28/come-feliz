@@ -1,14 +1,15 @@
 import { router, Stack, useLocalSearchParams, useNavigation } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Platform, View } from 'react-native';
 import { Text } from '../components/typography';
 
-import { Button, Card, Divider, EmptyState, Field, IconButton, Screen, SectionTitle, Small } from '../components/ui';
+import { Button, Card, Divider, EmptyState, ErrorNote, Field, IconButton, Screen, SectionTitle, Small } from '../components/ui';
 import { deleteRecipe, getRecipe, saveRecipe } from '../db/repo';
 import i18n, { currentLocale } from '../i18n';
 import { recipePerServing, recipeTotalGrams } from '../lib/foods';
 import { formatNumber } from '../lib/format';
+import { loadKeepingData } from '../lib/loadGuard';
 import { sumTotals } from '../lib/nutrition';
 import { parseDecimal } from '../lib/units';
 import { isValidCookedGrams, isValidServings } from '../lib/validate';
@@ -32,44 +33,51 @@ export default function RecipeScreen() {
   /** The recipe being edited no longer exists: nothing is shown, so a stale draft can't overwrite another one. */
   const [notFound, setNotFound] = useState(false);
 
+  /** Reading the recipe (or its saved draft) failed: only the note is shown, never a blank form that could be saved over it. */
+  const [loadError, setLoadError] = useState(false);
+  const alive = useRef(true);
+
   // Initialize the draft once; it survives while ingredients are picked on other screens.
   // If the app was closed with unsaved changes to this recipe, offer to continue them.
-  useEffect(() => {
-    let active = true;
-    (async () => {
-      const [recipe, saved] = await Promise.all([
-        editingId ? getRecipe(editingId) : Promise.resolve(null),
-        loadSavedRecipeDraft(editingId),
-      ]);
-      if (!active) return;
-      if (editingId && !recipe) {
-        setNotFound(true);
-        return;
-      }
-      const { start, resume } = useRecipeDraft.getState();
-      start(recipe ?? undefined);
-      if (!saved) return;
-      const title = i18n.t('recipe.resumeTitle');
-      const body = i18n.t('recipe.resumeBody');
-      if (Platform.OS === 'web') {
-        if (window.confirm(`${title}\n\n${body}`)) resume(saved);
-        else discardSavedRecipeDraft(editingId);
-        return;
-      }
-      Alert.alert(
-        title,
-        body,
-        [
-          { text: i18n.t('recipe.discard'), style: 'destructive', onPress: () => discardSavedRecipeDraft(editingId) },
-          { text: i18n.t('recipe.resume'), onPress: () => resume(saved) },
-        ],
-        { cancelable: false },
-      );
-    })();
-    return () => {
-      active = false;
-    };
+  const init = useCallback(() => {
+    void loadKeepingData(
+      () => Promise.all([editingId ? getRecipe(editingId) : Promise.resolve(null), loadSavedRecipeDraft(editingId)]),
+      ([recipe, saved]) => {
+        if (editingId && !recipe) {
+          setNotFound(true);
+          return;
+        }
+        const { start, resume } = useRecipeDraft.getState();
+        start(recipe ?? undefined);
+        if (!saved) return;
+        const title = i18n.t('recipe.resumeTitle');
+        const body = i18n.t('recipe.resumeBody');
+        if (Platform.OS === 'web') {
+          if (window.confirm(`${title}\n\n${body}`)) resume(saved);
+          else discardSavedRecipeDraft(editingId);
+          return;
+        }
+        Alert.alert(
+          title,
+          body,
+          [
+            { text: i18n.t('recipe.discard'), style: 'destructive', onPress: () => discardSavedRecipeDraft(editingId) },
+            { text: i18n.t('recipe.resume'), onPress: () => resume(saved) },
+          ],
+          { cancelable: false },
+        );
+      },
+      setLoadError,
+      () => alive.current,
+    );
   }, [editingId]);
+  useEffect(() => {
+    alive.current = true;
+    init();
+    return () => {
+      alive.current = false;
+    };
+  }, [init]);
 
   const servings = parseDecimal(servingsText);
   // Same rules everywhere a recipe is used (src/lib/validate.ts): any number of servings above 0.
@@ -149,6 +157,14 @@ export default function RecipeScreen() {
   };
 
   const f = (n: number, d = 0) => formatNumber(n, locale, d);
+
+  if (loadError) {
+    return (
+      <Screen>
+        <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={init} />
+      </Screen>
+    );
+  }
 
   if (notFound) {
     return (

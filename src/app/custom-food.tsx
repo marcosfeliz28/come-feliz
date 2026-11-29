@@ -1,10 +1,11 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 
-import { Button, Card, Field, Screen, Small } from '../components/ui';
+import { Button, Card, ErrorNote, Field, Screen, Small } from '../components/ui';
 import { deleteCustomFood, getCustomFood, saveCustomFood } from '../db/repo';
+import { loadKeepingData } from '../lib/loadGuard';
 import { CUSTOM_FOOD_LIMITS } from '../lib/validate';
 import { parseDecimal } from '../lib/units';
 import { spacing } from '../theme';
@@ -41,23 +42,32 @@ export default function CustomFoodScreen() {
   const [submitted, setSubmitted] = useState(false);
   const [saving, setSaving] = useState(false);
 
-  useEffect(() => {
+  /** Reading the food to edit failed: only the note is shown, never an empty form that could be saved over it. */
+  const [loadError, setLoadError] = useState(false);
+  const load = useCallback(() => {
     if (!editingId) return;
-    getCustomFood(editingId).then((f) => {
-      if (!f) return;
-      setForm({
-        name: f.name,
-        brand: f.brand ?? '',
-        barcode: f.barcode ?? '',
-        servingLabel: f.servingLabel,
-        servingGrams: String(f.servingGrams),
-        kcal: String(f.kcal),
-        protein: String(f.protein),
-        carbs: String(f.carbs),
-        fat: String(f.fat),
-      });
-    });
+    void loadKeepingData(
+      () => getCustomFood(editingId),
+      (f) => {
+        if (!f) return;
+        setForm({
+          name: f.name,
+          brand: f.brand ?? '',
+          barcode: f.barcode ?? '',
+          servingLabel: f.servingLabel,
+          servingGrams: String(f.servingGrams),
+          kcal: String(f.kcal),
+          protein: String(f.protein),
+          carbs: String(f.carbs),
+          fat: String(f.fat),
+        });
+      },
+      setLoadError,
+    );
   }, [editingId]);
+  useEffect(() => {
+    load();
+  }, [load]);
 
   const set = (key: keyof Form) => (value: string) => setForm((f) => ({ ...f, [key]: value }));
 
@@ -115,6 +125,15 @@ export default function CustomFoodScreen() {
       },
     ]);
   };
+
+  if (loadError) {
+    return (
+      <Screen>
+        <Stack.Screen options={{ title: t('custom.titleEdit') }} />
+        <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />
+      </Screen>
+    );
+  }
 
   return (
     <Screen>

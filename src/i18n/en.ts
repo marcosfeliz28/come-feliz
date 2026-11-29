@@ -14,6 +14,7 @@ export const en: Translation = {
     back: 'Back',
     close: 'Close',
     retry: 'Retry',
+    loadError: 'We couldn’t read your data. Nothing was changed.',
     webOtherTab: 'Come Feliz is already open in another tab or window of this browser. Close the other one and tap Retry: your data is saved in this browser and only one tab can use it at a time.',
     loading: 'Loading…',
     error: 'Something went wrong',

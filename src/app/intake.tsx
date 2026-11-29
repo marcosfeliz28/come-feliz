@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { ErrorNote } from '../components/ui';
 import { FormActionPair, FormAlert, FormBadge, FormButton, FormChoice, FormField, FormHeading, FormScreen, FormSectionTitle, FormState, FormText, useFormTokens } from '../components/formEditorial';
 import { BRAND, FEATURES } from '../config';
 import { getService } from '../db/planRepo';
@@ -32,7 +33,7 @@ const draftStore: IntakeDraftStore = { get: kvGet, set: kvSet, remove: kvDelete 
 const FORM_STATES: readonly string[] = ['form_pending', 'in_review'];
 
 type Problem = 'keyRequired' | 'chatOff' | 'wrongState' | 'notFound' | 'rateLimited' | 'offline' | 'error' | 'missing' | 'invalid';
-type Loaded = 'loading' | 'missing' | 'closed' | 'ok';
+type Loaded = 'loading' | 'failed' | 'missing' | 'closed' | 'ok';
 
 export default function IntakeScreen() {
   const { t, i18n } = useTranslation();
@@ -42,6 +43,8 @@ export default function IntakeScreen() {
   const serviceId = typeof params.serviceId === 'string' ? params.serviceId : '';
   const coach = BRAND.coachName.split(' ')[0];
   const [loaded, setLoaded] = useState<Loaded>('loading');
+  /** Bumped by «Reintentar» to read the plan and the saved draft again. */
+  const [attempt, setAttempt] = useState(0);
   const [linked, setLinked] = useState<boolean | null>(null);
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, unknown>>({});
@@ -62,9 +65,24 @@ export default function IntakeScreen() {
 
   useEffect(() => {
     let live = true;
-    Promise.all([getLinkedAccount(), serviceId ? getService(serviceId) : Promise.resolve(null), serviceId ? loadIntakeDraft(draftStore, serviceId, QUESTIONS, allProvisionalQuestions()) : Promise.resolve(null)])
+    // `loadIntakeDraft` answers «no draft» when the storage cannot be read: tell that apart, so a failed read never
+    // lets the next edit write over the draft that is still saved.
+    let draftUnreadable = false;
+    const readableStore: IntakeDraftStore = {
+      ...draftStore,
+      get: async (key) => {
+        try {
+          return await draftStore.get(key);
+        } catch (error) {
+          draftUnreadable = true;
+          throw error;
+        }
+      },
+    };
+    Promise.all([getLinkedAccount(), serviceId ? getService(serviceId) : Promise.resolve(null), serviceId ? loadIntakeDraft(readableStore, serviceId, QUESTIONS, allProvisionalQuestions()) : Promise.resolve(null)])
       .then(([account, service, draft]) => {
         if (!live) return;
+        if (draftUnreadable) throw new Error('draft unreadable');
         if (draft) {
           setAnswers(draft.answers);
           setStep(draft.step);
@@ -74,12 +92,13 @@ export default function IntakeScreen() {
         setLoaded(!service ? 'missing' : FORM_STATES.includes(service.state) ? 'ok' : 'closed');
       })
       .catch(() => {
-        if (live) setLoaded('missing');
+        // A read that failed is not «this plan does not exist»: say so and offer to read it again. The draft is untouched.
+        if (live) setLoaded('failed');
       });
     return () => {
       live = false;
     };
-  }, [serviceId, QUESTIONS]);
+  }, [serviceId, QUESTIONS, attempt]);
 
   useEffect(() => {
     if (!draftReady.current || sent || !serviceId) return;
@@ -195,6 +214,16 @@ export default function IntakeScreen() {
       )}
 
       {loaded === 'loading' && <FormText muted>{t('intake.loading')}</FormText>}
+      {loaded === 'failed' && (
+        <ErrorNote
+          text={t('common.loadError')}
+          retryLabel={t('common.retry')}
+          onRetry={() => {
+            setLoaded('loading');
+            setAttempt((n) => n + 1);
+          }}
+        />
+      )}
       {loaded === 'missing' && <FormAlert text={t('intake.notFound')} />}
       {loaded === 'closed' && <FormAlert text={t('intake.wrongState')} />}
 

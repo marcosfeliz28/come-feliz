@@ -1,13 +1,14 @@
 import { Stack, useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { Text } from '../components/typography';
 
-import { Card, EmptyState, Loading, PageHeader, Screen, Small } from '../components/ui';
+import { Card, EmptyState, ErrorNote, Loading, PageHeader, Screen, Small } from '../components/ui';
 import { getDailyTotals, getWaterRange, kvGet } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
+import { loadKeepingData } from '../lib/loadGuard';
 import { formatMonthYear, formatNumber } from '../lib/format';
 import { HABITS_KV, sanitizeHabits } from '../lib/habits';
 import { monthWindow, summarizeMonth, type MonthSummary } from '../lib/monthSummary';
@@ -31,38 +32,50 @@ export default function MonthScreen() {
   const win = monthWindow(today);
   const previous = win.month !== today.slice(0, 7);
 
+  /** Reading the month failed: say so instead of showing an empty month, and keep what is on screen. */
+  const [loadError, setLoadError] = useState(false);
+  const focused = useRef(false);
+  const load = useCallback(() => {
+    const win = monthWindow(todayKey());
+    void loadKeepingData(
+      () => Promise.all([getDailyTotals(win.from, win.to), getWaterRange(win.from, win.to), kvGet<unknown>(WINS_KV), kvGet<unknown>(HABITS_KV)]),
+      ([totals, water, rawWins, rawHabits]) =>
+        setSummary(
+          summarizeMonth({
+            window: win,
+            loggedDays: totals.map((d) => d.date),
+            dailyKcal: totals.map((d) => ({ date: d.date, kcal: d.kcal })),
+            water,
+            waterGoalMl,
+            wins: sanitizeWins(rawWins),
+            habits: sanitizeHabits(rawHabits),
+            showNumbers: !hideNumbers,
+          }),
+        ),
+      setLoadError,
+      () => focused.current,
+    );
+  }, [waterGoalMl, hideNumbers]);
+
   useFocusEffect(
     useCallback(() => {
-      let active = true;
-      const now = todayKey();
-      const win = monthWindow(now);
-      Promise.all([getDailyTotals(win.from, win.to), getWaterRange(win.from, win.to), kvGet<unknown>(WINS_KV), kvGet<unknown>(HABITS_KV)])
-        .then(([totals, water, rawWins, rawHabits]) => {
-          if (!active) return;
-          setSummary(
-            summarizeMonth({
-              window: win,
-              loggedDays: totals.map((d) => d.date),
-              dailyKcal: totals.map((d) => ({ date: d.date, kcal: d.kcal })),
-              water,
-              waterGoalMl,
-              wins: sanitizeWins(rawWins),
-              habits: sanitizeHabits(rawHabits),
-              showNumbers: !hideNumbers,
-            }),
-          );
-        })
-        .catch((error: unknown) => {
-          console.warn('Month summary not loaded', error);
-          if (active) setSummary(summarizeMonth({ window: win, loggedDays: [], dailyKcal: [], water: [], waterGoalMl, wins: [], habits: sanitizeHabits(null), showNumbers: !hideNumbers }));
-        });
+      focused.current = true;
+      load();
       return () => {
-        active = false;
+        focused.current = false;
       };
-    }, [waterGoalMl, hideNumbers]),
+    }, [load]),
   );
 
-  if (!summary) return <Loading />;
+  if (!summary) {
+    return loadError ? (
+      <Screen>
+        <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />
+      </Screen>
+    ) : (
+      <Loading />
+    );
+  }
 
   const dayCount = (count: number) => t('month.dayCount', { count });
   const rows: { key: string; label: string; value: string }[] = [
@@ -84,6 +97,7 @@ export default function MonthScreen() {
     <Screen>
       <Stack.Screen options={{ title: '' }} />
       <PageHeader eyebrow={formatMonthYear(win.from, locale)} title={t('month.title')} subtitle={t(previous ? 'month.previousNote' : 'month.intro')} />
+      {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
 
       {summary.daysLogged === 0 && <EmptyState icon="calendar-outline" text={t('month.empty')} />}
 

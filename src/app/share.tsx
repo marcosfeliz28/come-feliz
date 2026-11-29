@@ -9,11 +9,12 @@ import Svg, { Circle, Rect } from 'react-native-svg';
 import { captureRef, releaseCapture } from 'react-native-view-shot';
 
 import { LeafArt } from '../components/LeafArt';
-import { Body, Button, Card, Chip, Divider, InfoNote, PageHeader, Screen, SectionTitle, Small, SwitchRow } from '../components/ui';
+import { Body, Button, Card, Chip, Divider, ErrorNote, InfoNote, PageHeader, Screen, SectionTitle, Small, SwitchRow } from '../components/ui';
 import { BRAND } from '../config';
 import { getEntriesForDate, listLoggedDays } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { dateParam, todayKey } from '../lib/dates';
+import { loadKeepingData } from '../lib/loadGuard';
 import { formatDateFull, formatDateLong, formatNumber } from '../lib/format';
 import { sumTotals } from '../lib/nutrition';
 import { useApp } from '../store/app';
@@ -53,16 +54,23 @@ export default function ShareScreen() {
   const [sharing, setSharing] = useState(false);
   const [error, setError] = useState(false);
 
-  useFocusEffect(
-    useCallback(() => {
-      const today = todayKey();
-      Promise.all([getEntriesForDate(date), listLoggedDays(today)]).then(([entries, days]) => {
+  /** Reading the day failed: say so, and never offer to share a card of zeros that is not the real day. */
+  const [loadError, setLoadError] = useState(false);
+  const [dayRead, setDayRead] = useState(false);
+  const load = useCallback(() => {
+    const today = todayKey();
+    void loadKeepingData(
+      () => Promise.all([getEntriesForDate(date), listLoggedDays(today)]),
+      ([entries, days]) => {
         setTotals(sumTotals(entries));
         // The streak is about today; an older day's card doesn't show it.
         setStreakDays(date === today ? computeStreak(days, today).days : 0);
-      });
-    }, [date]),
-  );
+        setDayRead(true);
+      },
+      setLoadError,
+    );
+  }, [date]);
+  useFocusEffect(load);
 
   const content = shareCardContent(options, totals, streakDays, hideNumbers);
   const toggle = (key: 'numbers' | 'streak') => (on: boolean) => setOptions((o) => ({ ...o, [key]: on }));
@@ -103,6 +111,7 @@ export default function ShareScreen() {
   return (
     <Screen>
       <PageHeader title={t('share.title')} />
+      {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
       <SectionTitle>{t('share.preview')}</SectionTitle>
       <View style={{ alignItems: 'center' }}>
         {/* The card itself: everything inside this view is what gets shared. */}
@@ -182,7 +191,7 @@ export default function ShareScreen() {
 
       <InfoNote icon="lock-closed-outline" title={t('share.youDecideTitle')} text={t('share.youDecide')} />
 
-      <Button title={Platform.OS === 'web' ? t('share.download') : t('share.share')} icon="share-outline" onPress={share} loading={sharing} />
+      <Button title={Platform.OS === 'web' ? t('share.download') : t('share.share')} icon="share-outline" onPress={share} loading={sharing} disabled={!dayRead} />
       {error && (
         <Body style={{ color: c.danger }} accessibilityLiveRegion="polite">
           {t('share.error')}
