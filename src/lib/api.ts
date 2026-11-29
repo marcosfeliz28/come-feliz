@@ -292,6 +292,10 @@ export function chatRead(upTo: number): Promise<{ ok: boolean }> {
   return authorized('/v1/chat/read', { upTo }, {}, 15_000);
 }
 
+export function chatFile(id: string, idx: number): Promise<{ box: SealedBox; total: number }> {
+  return authorized('/v1/chat/file', { id, idx }, {}, 30_000);
+}
+
 export function chatPlans(): Promise<{ plans: { id: string; kind: 'diet' | 'routine'; box: SealedBox; createdAt: number; updatedAt: number }[] }> {
   return authorized('/v1/chat/plans', {}, {}, 20_000);
 }

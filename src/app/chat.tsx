@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Linking, Platform } from 'react-native';
 
 import { ChatUnavailable } from '../components/chatUnavailable';
-import { ChatView, type ChatAudioNote, type ChatViewState } from '../components/chatView';
+import { ChatView, type ChatAudioNote, type ChatPdfNote, type ChatViewState } from '../components/chatView';
 import { BRAND, FEATURES } from '../config';
 import { currentLocale } from '../i18n';
 import { getLinkedAccount } from '../lib/accountState';
@@ -26,7 +26,8 @@ import {
   type MicAccess,
 } from '../lib/chatAudio';
 import { chatDeps as deps } from '../lib/chatDeps';
-import { loadChat, markChatRead, sendChatAudio, sendChatText, startChat, type ChatMessage, type ChatSession } from '../lib/chatClient';
+import { clearChatPdfCache, saveChatPdf, viewChatPdf } from '../lib/chatFiles';
+import { fetchChatPdf, loadChat, markChatRead, sendChatAudio, sendChatText, startChat, type ChatMessage, type ChatSession } from '../lib/chatClient';
 import { AUDIO_MAX_SECONDS } from '../lib/chatPayload';
 import { registerChatPush } from '../lib/chatPush';
 import { kvGet, kvSet } from '../db/repo';
@@ -81,6 +82,8 @@ function ChatScreen() {
   const [micAccess, setMicAccess] = useState<MicAccess | null>(null);
   const [audioNote, setAudioNote] = useState<AudioNote>(null);
   const [playingSeq, setPlayingSeq] = useState<number | null>(null);
+  const [pdfBusySeq, setPdfBusySeq] = useState<number | null>(null);
+  const [pdfNote, setPdfNote] = useState<ChatPdfNote>(null);
   // The notification switch: off by default, read from the saved value when the screen opens.
   const [chatPush, setChatPush] = useState(false);
   const [pushNote, setPushNote] = useState<'denied' | 'failed' | null>(null);
@@ -97,6 +100,7 @@ function ChatScreen() {
       setState('ready');
       await markChatRead(deps, all).catch(() => {});
     } catch (e) {
+      if (e instanceof ApiError && e.code === 'plan_required') return setState('plan_required');
       setState(e instanceof ApiError && (e.code === 'not_enabled' || e.code === 'not_configured') ? 'off' : 'error');
     }
   }, []);
@@ -109,6 +113,7 @@ function ChatScreen() {
         clearInterval(timer);
         // Leaving the chat: a clip stops and a recording still running is thrown away, never left going.
         stopChatAudio();
+        clearChatPdfCache();
         if (recordingRef.current) {
           recordingRef.current = false;
           setRecording(false);
@@ -244,6 +249,23 @@ function ChatScreen() {
     }
   };
 
+  // «Ver» and «Guardar» on a PDF: download its parts, open and check them, then hand the file to the system.
+  const pdfAction = async (m: ChatMessage, action: 'view' | 'save') => {
+    if (!m.pdf || !session.current || pdfBusySeq !== null) return;
+    setPdfNote(null);
+    setPdfBusySeq(m.seq);
+    try {
+      const bytes = await fetchChatPdf(deps, session.current, m.id, m.pdf);
+      const title = t('chat.pdfTitle');
+      const done = action === 'view' ? await viewChatPdf(m.pdf.name, bytes, title) : await saveChatPdf(m.pdf.name, bytes, title);
+      if (mounted.current) setPdfNote(done === 'unavailable' ? 'unavailable' : action === 'save' && done === 'ok' && Platform.OS === 'android' ? 'saved' : null);
+    } catch {
+      if (mounted.current) setPdfNote('error');
+    } finally {
+      if (mounted.current) setPdfBusySeq(null);
+    }
+  };
+
   const send = async () => {
     if (!session.current || !text.trim()) return;
     setSending(true);
@@ -275,6 +297,8 @@ function ChatScreen() {
       micAccess={micAccess}
       audioNote={audioNote}
       playingSeq={playingSeq}
+      pdfBusySeq={pdfBusySeq}
+      pdfNote={pdfNote}
       chatPush={chatPush}
       pushNote={pushNote}
       onSend={() => void send()}
@@ -287,6 +311,9 @@ function ChatScreen() {
       onStopSend={() => void stopAndSend()}
       onCancelRecording={() => void cancelRecording()}
       onListen={(m) => void listen(m)}
+      onViewPdf={(m) => void pdfAction(m, 'view')}
+      onSavePdf={(m) => void pdfAction(m, 'save')}
+      onGoPlans={() => router.push(servicesDestination(FEATURES))}
       onOpenPhoneSettings={() => void Linking.openSettings()}
     />
   );

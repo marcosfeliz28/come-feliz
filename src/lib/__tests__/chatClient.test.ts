@@ -38,6 +38,7 @@ describe('chat client', () => {
         const rest = server.state.messages.filter((m) => m.seq > after);
         return { messages: rest.slice(0, pageSize), more: rest.length > pageSize };
       },
+      file: async () => { throw new Error('no_file'); },
       read: async (upTo) => {
         server.state.read = upTo;
       },

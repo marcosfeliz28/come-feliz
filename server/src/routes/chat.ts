@@ -8,11 +8,14 @@
  *   POST /v1/chat/send  { id, kind, box }      → { seq, createdAt }
  *   POST /v1/chat/list  { after? }             → { messages, more }
  *   POST /v1/chat/read  { upTo }               → { ok }
+ *   POST /v1/chat/file  { id, idx }            → { box, total }   one sealed part of a PDF (docs/CHAT_PLANES_PDF.md)
+ * Every client route answers 403 plan_required without a personalized plan (chatEligible); /v1/chat/plans does not.
  * Coach's desktop program (Ed25519 signature, X-Coach-Timestamp / X-Coach-Signature):
  *   POST /v1/coach-app/threads                     → { threads }
  *   POST /v1/coach-app/messages { client, after? } → { messages, more, clientKey }
  *   POST /v1/coach-app/send { client, id, kind, box } → { seq, createdAt, notified }
  *   POST /v1/coach-app/read { client, upTo }       → { ok }
+ *   POST /v1/coach-app/file-part { client, id, idx, total, box } → { ok }   then /send with kind "pdf" and the same id
  *   POST /v1/coach-app/plan-put { client, id, kind: diet|routine|full, box, serviceId? } → { ok, notified }
  *   POST /v1/coach-app/plan-list { client }        → { plans }
  *   POST /v1/coach-app/plan-delete { client, id }  → { ok }
@@ -32,6 +35,7 @@ import {
   type ChatRow,
   chatView,
   checkParties,
+  chatEligible,
   isBoxKey,
   MESSAGE_ID,
   parseBox,
@@ -125,12 +129,16 @@ async function markRead(db: D1Database, appUserId: string, sender: "client" | "c
 
 /* ---------- client ---------- */
 
-async function client(request: Request, env: Env, deps: ChatDeps, maxBody: number) {
+async function client(request: Request, env: Env, deps: ChatDeps, maxBody: number, needPlan = true) {
   enabledOrFail(env);
   const now = (deps.now ?? Date.now)();
   const appUserId = await requireSession(request, env, now);
   if (!(await isAccount(env.DB, appUserId))) {
     throw new HttpError(403, "account_required", "Para escribirle al coach necesitas iniciar sesión con Apple o Google.");
+  }
+  // The chat belongs to the clients of a personalized plan; the server decides, not the phone (docs/CHAT_PLANES_PDF.md).
+  if (needPlan && !(await chatEligible(env.DB, appUserId, now))) {
+    throw new HttpError(403, "plan_required", "El chat está disponible con un plan.");
   }
   const body = parseJson(await readBodyLimited(request, maxBody, "payload_too_large"), true);
   if (!isRecord(body)) throw new HttpError(400, "bad_request", "El cuerpo no es válido.");
@@ -158,6 +166,8 @@ export async function handleChatSend(request: Request, env: Env, deps: ChatDeps 
   const c = await client(request, env, deps, SEND_BODY);
   const coach = coachBoxKey(env);
   const kind = kindOf(c.body.kind);
+  // Files come from Marcos only: a client sends text and voice notes.
+  if (kind === "pdf") throw new HttpError(403, "coach_only", "Solo el coach envía archivos.");
   const id = idOf(c.body.id);
   const mine = await clientKey(env.DB, c.appUserId);
   if (!mine) throw new HttpError(409, "key_required", "Primero registra la llave del teléfono.");
@@ -235,6 +245,7 @@ export async function handleCoachSend(request: Request, env: Env, deps: ChatDeps
   const who = await clientOf(env.DB, c.body.client);
   const box = parseBox(c.body.box, kind);
   checkParties(box, coachBoxKey(env), who.key);
+  if (kind === "pdf") await requireCompleteFile(env.DB, id, who.id);
   const saved = await store(env.DB, who.id, "coach", id, kind, box, c.now);
   const notified = saved.fresh ? await notifyClient(env, who.id, deps.fetchImpl ?? fetch) : false;
   return json({ seq: saved.seq, createdAt: saved.createdAt, notified });
@@ -245,6 +256,61 @@ export async function handleCoachRead(request: Request, env: Env, deps: ChatDeps
   const who = await clientOf(env.DB, c.body.client);
   await markRead(env.DB, who.id, "client", seqOf(c.body.upTo), c.now);
   return json({ ok: true });
+}
+
+/* ---------- PDF files (docs/CHAT_PLANES_PDF.md) ---------- */
+
+/** A file must have all its parts before the message that carries it can be stored. */
+async function requireCompleteFile(db: D1Database, id: string, appUserId: string): Promise<void> {
+  const file = await db.prepare("SELECT total FROM chat_files WHERE id = ? AND app_user_id = ?").bind(id, appUserId).first<{ total: number }>();
+  const have = await db.prepare("SELECT COUNT(*) AS n FROM chat_file_parts WHERE file_id = ?").bind(id).first<{ n: number }>();
+  if (!file || (have?.n ?? 0) !== file.total) throw new HttpError(409, "file_incomplete", "El archivo no se subió completo.");
+}
+
+/** Coach: one part of a file, sealed for the client and for him. Retrying a part replaces it. */
+export async function handleCoachFilePart(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
+  const c = await coach(request, env, deps, SEND_BODY);
+  const id = idOf(c.body.id);
+  const who = await clientOf(env.DB, c.body.client);
+  const { idx, total } = c.body;
+  if (!Number.isSafeInteger(idx) || !Number.isSafeInteger(total) || (total as number) < 1 || (total as number) > CHAT_LIMITS.pdfMaxParts || (idx as number) < 0 || (idx as number) >= (total as number)) {
+    throw new HttpError(400, "bad_request", "La parte del archivo no es válida.");
+  }
+  const box = parseBox(c.body.box, "pdfpart");
+  checkParties(box, coachBoxKey(env), who.key);
+  if ((await env.DB.prepare("SELECT 1 AS ok FROM chat_messages WHERE id = ?").bind(id).first()) !== null) {
+    throw new HttpError(409, "id_in_use", "Ese identificador ya se usó.");
+  }
+  const text = JSON.stringify(box);
+  const prior = await env.DB.prepare("SELECT app_user_id, total FROM chat_files WHERE id = ?").bind(id).first<{ app_user_id: string; total: number }>();
+  if (prior && (prior.app_user_id !== who.id || prior.total !== total)) throw new HttpError(409, "id_in_use", "Ese identificador ya se usó.");
+  const used = await env.DB.prepare("SELECT COALESCE(SUM(bytes), 0) AS n FROM chat_files WHERE app_user_id = ? AND id <> ?").bind(who.id, id).first<{ n: number }>();
+  if ((used?.n ?? 0) + text.length > CHAT_LIMITS.pdfBytesPerClient) throw new HttpError(409, "too_many_files", "Este cliente ya tiene demasiados archivos: espera a que se borren los viejos.");
+  if ((await reserveAttempt(env.DB, "coach-file-parts", hourBucket(c.now), CHAT_LIMITS.pdfPartsPerHour)) === null) throw rateLimited("coach_file_parts");
+  await env.DB.batch([
+    env.DB.prepare("INSERT OR IGNORE INTO chat_files (id, app_user_id, total, bytes, created_at) VALUES (?, ?, ?, 0, ?)").bind(id, who.id, total, c.now),
+    env.DB.prepare("INSERT OR REPLACE INTO chat_file_parts (file_id, idx, box) VALUES (?, ?, ?)").bind(id, idx, text),
+    env.DB.prepare("UPDATE chat_files SET bytes = COALESCE((SELECT SUM(LENGTH(box)) FROM chat_file_parts WHERE file_id = ?), 0) WHERE id = ?").bind(id, id),
+  ]);
+  return json({ ok: true });
+}
+
+/** Client: one part of a file of its own conversation. Another client's file answers 404. */
+export async function handleChatFile(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
+  const c = await client(request, env, deps, SMALL_BODY);
+  const id = idOf(c.body.id);
+  const idx = c.body.idx;
+  if (!Number.isSafeInteger(idx) || (idx as number) < 0 || (idx as number) >= CHAT_LIMITS.pdfMaxParts) throw new HttpError(400, "bad_request", "La parte del archivo no es válida.");
+  if ((await reserveAttempt(env.DB, `chat-file:${c.appUserId}`, hourBucket(c.now), CHAT_LIMITS.pdfPartsPerHour)) === null) throw rateLimited("chat_file");
+  const row = await env.DB.prepare(
+    `SELECT p.box, f.total FROM chat_file_parts p JOIN chat_files f ON f.id = p.file_id
+       JOIN chat_messages m ON m.id = f.id AND m.kind = 'pdf'
+      WHERE p.file_id = ? AND p.idx = ? AND f.app_user_id = ? AND m.app_user_id = ?`,
+  )
+    .bind(id, idx, c.appUserId, c.appUserId)
+    .first<{ box: string; total: number }>();
+  if (!row) throw new HttpError(404, "not_found", "Ese archivo ya no está disponible.");
+  return json({ box: JSON.parse(row.box) as unknown, total: row.total });
 }
 
 /** «Marcos te respondió», without the text: the notification goes through Apple, Google and Expo. */
@@ -289,7 +355,7 @@ async function plansOf(db: D1Database, appUserId: string) {
 }
 
 export async function handleChatPlans(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
-  const c = await client(request, env, deps, SMALL_BODY);
+  const c = await client(request, env, deps, SMALL_BODY, false);
   if ((await reserveAttempt(env.DB, `chat-plans:${c.appUserId}`, hourBucket(c.now), 120)) === null) throw rateLimited("chat_plans");
   return json({ plans: await plansOf(env.DB, c.appUserId) });
 }

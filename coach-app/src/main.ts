@@ -10,6 +10,7 @@ import path from 'node:path';
 
 import { backupSecret, restoreSecret, type KeyBackup } from '../../src/lib/e2e';
 import { whatsappReply } from '../../src/lib/chatPayload';
+import { PDF_MAX_BYTES } from '../../src/lib/chatPdf';
 import { parsePlanContent } from '../../src/lib/planContent';
 import { LOCAL_FOODS } from '../../src/data/foods-latam';
 import { EXERCISES, exampleTemplate, templateCatalog } from '../../src/lib/guideExample';
@@ -64,6 +65,8 @@ function friendly(error: unknown): string {
     if (error.code === 'not_enabled') return 'El chat todavía está apagado en el servidor.';
     if (error.code === 'coach_unauthorized') return 'El servidor no reconoce la llave de este programa. Revisa COACH_APP_PUBLIC_KEY.';
     if (error.code === 'coach_clock') return 'La hora de esta PC no coincide con la del servidor. Corrige la hora de Windows.';
+    if (error.code === 'file_incomplete') return 'El archivo no se subió completo. Vuelve a enviarlo.';
+    if (error.code === 'too_many_files') return 'Este cliente ya tiene muchos archivos guardados. Espera a que se borren los viejos.';
     if (error.code === 'plan_missing') return 'Primero envía el plan de este cliente.';
     if (error.code === 'wrong_state') return 'Este plan ya no admite ese cambio.';
     return error.message;
@@ -228,6 +231,27 @@ function registerIpc(): void {
     if (!isText(id, 128) || !isText(clientKey, 64) || (type !== 'audio/mp4' && type !== 'audio/webm' && type !== 'audio/ogg')) throw new Error('Audio no válido.');
     if (!(bytes instanceof Uint8Array) || typeof seconds !== 'number') throw new Error('Audio no válido.');
     return needClient().sendAudio(id, clientKey, { type, seconds, bytes });
+  });
+
+  // Marcos picks a PDF in the system dialog (the window never sees a path); it is checked, cut up, sealed and sent.
+  handle('chat:sendPdf', async (id: unknown, clientKey: unknown) => {
+    if (!isText(id, 128) || !isText(clientKey, 64)) throw new Error('Cliente no válido.');
+    if (!win) throw new Error('No hay ventana.');
+    const picked = await dialog.showOpenDialog(win, { title: 'Elige el PDF de la dieta', properties: ['openFile'], filters: [{ name: 'PDF', extensions: ['pdf'] }] });
+    const chosen = picked.filePaths[0];
+    if (picked.canceled || !chosen) return { sent: false as const };
+    const stat = await fs.stat(chosen);
+    if (stat.size > PDF_MAX_BYTES) throw new Error('El PDF pesa más de 10 MB. Comprímelo y vuelve a intentarlo.');
+    const bytes = new Uint8Array(await fs.readFile(chosen));
+    try {
+      await needClient().sendPdf(id, clientKey, path.basename(chosen), bytes);
+    } catch (error) {
+      if (error instanceof Error && error.message === 'not_pdf') throw new Error('Ese archivo no es un PDF.');
+      if (error instanceof Error && error.message === 'too_big') throw new Error('El PDF pesa más de 10 MB. Comprímelo y vuelve a intentarlo.');
+      if (error instanceof Error && error.message === 'empty') throw new Error('Ese archivo está vacío.');
+      throw error;
+    }
+    return { sent: true as const };
   });
 
   handle('chat:whatsappText', async () => whatsappReply(WHATSAPP));

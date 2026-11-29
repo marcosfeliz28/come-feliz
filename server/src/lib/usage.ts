@@ -102,6 +102,8 @@ export const RETENTION = {
   /** Chat with the coach (encrypted; docs/CENTRAL_COACH.md): texts and voice notes. A VERIFICAR with the lawyer. */
   chatTextDays: 365,
   chatAudioDays: 90,
+  /** PDF files (diets): the message and its parts. Parts of a file that never got its message go after a day. */
+  chatPdfDays: 90,
 } as const;
 
 /** Deletes stale rows. Called once a day by the cron trigger. */
@@ -136,5 +138,11 @@ export async function cleanup(db: D1Database, now: number = Date.now()): Promise
   await db.batch([
     db.prepare("DELETE FROM chat_messages WHERE kind = 'text' AND created_at < ?").bind(now - RETENTION.chatTextDays * day),
     db.prepare("DELETE FROM chat_messages WHERE kind = 'audio' AND created_at < ?").bind(now - RETENTION.chatAudioDays * day),
+  ]);
+  // Its own batch too (migration 0019): old PDF messages, their parts, and uploads that never became a message.
+  await db.batch([
+    db.prepare("DELETE FROM chat_messages WHERE kind = 'pdf' AND created_at < ?").bind(now - RETENTION.chatPdfDays * day),
+    db.prepare("DELETE FROM chat_file_parts WHERE file_id NOT IN (SELECT id FROM chat_messages WHERE kind = 'pdf') AND file_id IN (SELECT id FROM chat_files WHERE created_at < ?)").bind(now - day),
+    db.prepare("DELETE FROM chat_files WHERE id NOT IN (SELECT id FROM chat_messages WHERE kind = 'pdf') AND created_at < ?").bind(now - day),
   ]);
 }

@@ -1,4 +1,5 @@
 import { toBase64Url } from './base64';
+import { decodePdfHeader, joinPdf, type PdfHeader } from './chatPdf';
 import { decodeAudio, decodeText, encodeAudio, encodeText, type AudioPayload } from './chatPayload';
 import { open, seal, type BoxKeys, type Random, type SealedBox } from './e2e';
 import { parsePlanContent, type PlanContent } from './planContent';
@@ -9,8 +10,10 @@ import { parsePlanContent, type PlanContent } from './planContent';
  * coach and for the phone itself, so the history can be read again on this phone.
  */
 
+export type ChatKind = 'text' | 'audio' | 'pdf';
+
 /** A message as the server sends it (server/src/routes/chat.ts). */
-export type ChatWireMessage = { seq: number; id: string; sender: 'client' | 'coach'; kind: 'text' | 'audio'; box: SealedBox; createdAt: number; readAt: number | null };
+export type ChatWireMessage = { seq: number; id: string; sender: 'client' | 'coach'; kind: ChatKind; box: SealedBox; createdAt: number; readAt: number | null };
 
 export type ChatDeps = {
   random: Random;
@@ -20,18 +23,23 @@ export type ChatDeps = {
   send: (id: string, kind: 'text' | 'audio', box: SealedBox) => Promise<{ seq: number; createdAt: number }>;
   list: (after: number) => Promise<{ messages: ChatWireMessage[]; more: boolean }>;
   read: (upTo: number) => Promise<unknown>;
+  /** One sealed part of a PDF of this conversation (POST /v1/chat/file). */
+  file: (id: string, idx: number) => Promise<{ box: SealedBox; total: number }>;
 };
 
 export type ChatMessage = {
   seq: number;
+  id: string;
   sender: 'client' | 'coach';
-  kind: 'text' | 'audio';
+  kind: ChatKind;
   createdAt: number;
   readAt: number | null;
   /** False when the box did not open (an old key of this phone, or changed on the way). */
   ok: boolean;
   text?: string;
   audio?: AudioPayload;
+  /** A PDF from the coach: only its header here; the file is fetched when the person taps «Ver» or «Guardar». */
+  pdf?: PdfHeader;
 };
 
 export type ChatSession = { coachKey: string; me: BoxKeys };
@@ -45,10 +53,16 @@ export async function startChat(deps: ChatDeps): Promise<ChatSession> {
 }
 
 export function openChatMessage(m: ChatWireMessage, s: ChatSession): ChatMessage {
-  const base = { seq: m.seq, sender: m.sender, kind: m.kind, createdAt: m.createdAt, readAt: m.readAt };
+  const base = { seq: m.seq, id: m.id, sender: m.sender, kind: m.kind, createdAt: m.createdAt, readAt: m.readAt };
   try {
     const plain = open(m.box, s.me, m.sender === 'coach' ? s.coachKey : s.me.publicKey);
-    return m.kind === 'text' ? { ...base, ok: true, text: decodeText(plain) } : { ...base, ok: true, audio: decodeAudio(plain) };
+    if (m.kind === 'text') return { ...base, ok: true, text: decodeText(plain) };
+    if (m.kind === 'pdf') {
+      // Only the coach sends files: one that claims to come from the phone itself is not shown.
+      if (m.sender !== 'coach') throw new Error('bad_pdf');
+      return { ...base, ok: true, pdf: decodePdfHeader(plain) };
+    }
+    return { ...base, ok: true, audio: decodeAudio(plain) };
   } catch {
     return { ...base, ok: false };
   }
@@ -75,6 +89,18 @@ export function sendChatText(deps: ChatDeps, s: ChatSession, text: string) {
 
 export function sendChatAudio(deps: ChatDeps, s: ChatSession, audio: AudioPayload) {
   return deps.send(newId(deps.random), 'audio', seal(encodeAudio(audio), s.me, [s.coachKey, s.me.publicKey], deps.random));
+}
+
+/** Downloads, opens and checks every part of a PDF; throws if any part is missing, changed or not from the coach. */
+export async function fetchChatPdf(deps: ChatDeps, s: ChatSession, id: string, h: PdfHeader, onPart?: (done: number, total: number) => void): Promise<Uint8Array> {
+  const parts: Uint8Array[] = [];
+  for (let idx = 0; idx < h.parts; idx++) {
+    const res = await deps.file(id, idx);
+    if (res.total !== h.parts) throw new Error('bad_pdf');
+    parts.push(open(res.box, s.me, s.coachKey));
+    onPart?.(idx + 1, h.parts);
+  }
+  return joinPdf(parts, h);
 }
 
 /** Marks the coach's messages read up to the newest one shown. */

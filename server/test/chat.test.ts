@@ -21,7 +21,7 @@ import {
   handleCoachSend,
   handleCoachThreads,
 } from "../src/routes/chat";
-import { auth, DAY_MS, makeEnv, NOW } from "./helpers/setup";
+import { auth, DAY_MS, makeEnv, NOW, seedPlan } from "./helpers/setup";
 
 const CLIENT = "cf_chat_client";
 const rand = (n: number) => bytesToBase64Url(crypto.getRandomValues(new Uint8Array(n)));
@@ -48,6 +48,7 @@ beforeAll(async () => {
 function world(overrides: Partial<Env> = {}) {
   const w = makeEnv({ CHAT_ENABLED: "true", COACH_BOX_KEY: COACH_BOX, COACH_APP_PUBLIC_KEY: coachPublic, ...overrides });
   w.d1.execSql("INSERT INTO accounts (id, app_user_id, created_at) VALUES ('acct-chat', ?, ?)", CLIENT, NOW);
+  seedPlan(w.d1, CLIENT);
   return w;
 }
 

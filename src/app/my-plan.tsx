@@ -7,7 +7,7 @@ import { Text } from '../components/typography';
 import { Card, ErrorNote, InfoNote, PageHeader, Screen } from '../components/ui';
 import { BRAND, FEATURES } from '../config';
 import { getLinkedAccount } from '../lib/accountState';
-import { ApiError, chatInfo, chatList, chatPlans, chatRead, chatRegisterKey, chatSend } from '../lib/api';
+import { ApiError, chatFile, chatInfo, chatList, chatPlans, chatRead, chatRegisterKey, chatSend } from '../lib/api';
 import { chatKeys, chatRandom } from '../lib/chatKeys';
 import { openCoachPlans, startChat, type ChatDeps, type CoachPlan } from '../lib/chatClient';
 import { font, spacing, useColors } from '../theme';
@@ -17,7 +17,7 @@ import { font, spacing, useColors } from '../theme';
  * end-to-end encrypted and checked (src/lib/planContent.ts). Plain text only. Off with FEATURES.chat.
  */
 
-const deps: ChatDeps = { random: chatRandom, keys: chatKeys, info: chatInfo, registerKey: chatRegisterKey, send: chatSend, list: chatList, read: chatRead };
+const deps: ChatDeps = { random: chatRandom, keys: chatKeys, info: chatInfo, registerKey: chatRegisterKey, send: chatSend, list: chatList, read: chatRead, file: chatFile };
 
 export default function MyPlanScreen() {
   const { t } = useTranslation();

@@ -109,9 +109,11 @@ export const FEATURES = {
   plansStore: false,
   /**
    * Encrypted chat with the coach (docs/CENTRAL_COACH.md, batch C3): needs a linked account, CHAT_ENABLED on the
-   * server and the coach's keys there. Off until Marcos's desktop program and a new app version are ready.
+   * server and the coach's keys there. Off in store builds until Marcos's desktop program and a new app version are
+   * ready; on in the preview builds (EXPO_PUBLIC_PLANS_PREVIEW=1, the ones the owner keeps on). The server only lets in
+   * clients with a personalized plan (docs/CHAT_PLANES_PDF.md): the others see «Disponible con un plan».
    */
-  chat: false,
+  chat: process.env.EXPO_PUBLIC_PLANS_PREVIEW === '1',
   /**
    * The rotating 3D muscle atlas (owner's decision, 24 November 2026; built by ChatGPT, docs/INSTRUCTIVO_CHATGPT_PAQUETE_G.md).
    * Only in development and preview builds until the model ships without internal or reproductive organs and Marcos

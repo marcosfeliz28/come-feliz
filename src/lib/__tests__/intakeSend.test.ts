@@ -22,6 +22,7 @@ function fakes(overrides: Partial<IntakeSendDeps> = {}) {
     send: jest.fn(async () => ({ seq: 1, createdAt: 1 })),
     list: jest.fn(async () => ({ messages: [], more: false })),
     read: jest.fn(async () => ({ ok: true })),
+    file: jest.fn(async () => { throw new Error('no_file'); }),
   };
   const plansIntake = jest.fn(async (_serviceId: string, _box: SealedBox) => ({ ok: true, state: 'in_review', serverTime: 1 }));
   return { deps: { chat, plansIntake, ...overrides } as IntakeSendDeps, chat, plansIntake };
