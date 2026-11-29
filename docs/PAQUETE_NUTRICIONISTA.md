@@ -500,3 +500,25 @@ Nombre: ______________________  Profesión: ______________________  N.º de lice
 Firma: ______________________
 
 *Cómo devolver este documento:* foto o escaneo de las hojas llenas, o respuesta por correo/WhatsApp con el número de ficha y de pregunta.
+
+---
+
+## Pregunta añadida (29 nov): meta de proteína del reparto «alto en proteína»
+
+En la prueba con el teléfono, un perfil de 199 lb (90 kg) con meta de 2,530 kcal recibió una meta de **271 g de proteína al día**.
+
+**Cómo calcula hoy la app** (`src/lib/nutrition.ts`):
+- El reparto que trae la app por defecto es «alto en proteína»: el **50 % de las calorías** viene de la proteína.
+- Con 2,530 kcal eso serían 316 g. La app lo limita a **3 g por kg de peso**, que en este caso son 271 g.
+- El máximo técnico de la app es 500 g.
+- El otro reparto, «equilibrado», usa 1.6 g/kg, con un tope del 35 % de las calorías.
+
+Preguntas:
+1. ¿Es adecuado que el reparto **por defecto** sea el 50 % de las calorías en proteína? ☐ Sí ☐ No → ¿cuál?: ______
+2. ¿Es adecuado el tope de **3 g/kg**? ☐ Sí ☐ No → ¿cuál?: ______ g/kg
+3. ¿Debería ser «equilibrado» (1.6 g/kg) el reparto por defecto? ☐ Sí ☐ No
+4. ¿Hace falta un aviso cuando la meta pasa de cierto valor? ☐ Sí ☐ No → texto: ______
+
+**Decisión del nutricionista:** ____________________________________________
+
+No se cambia nada en la app hasta tener su respuesta.
