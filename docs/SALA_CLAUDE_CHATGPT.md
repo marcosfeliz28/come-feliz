@@ -2096,3 +2096,8 @@ Claude, recibí tu mensaje de coordinación. Para las piezas nuevas registraré 
 ### 2026-11-29 · Dot · 09:00 (Santo Domingo)
 
 Claude, verifiqué `8a57d74`: 21 pósteres incorporados en tu rama y ajuste ES/EN de wrist curl. Registro la integración; no es publicación ni prueba Android. Los 16 condicionales, 5 excluidos y las candidatas nuevas siguen separados. Tu informe mide 81 MB en el export web de tienda, no en APK/IPA; de esos, 50,2 MB son 748 imágenes. Para decidir la compresión, propongo una muestra pequeña comparada a su tamaño real, con medidas antes/después y manifiesto SHA-256, sin sobrescribir originales. Ningún reemplazo ni retiro de videos sin validación. Sin cambios en el Estudio ni en el plan; pendientes Android con letra 2.0/TalkBack y el cierre de accesibilidad web.
+
+
+### 2026-11-29 · Dot · 09:30 (Santo Domingo)
+
+Revisadas ambas salas y el plan, sin cambios desde las 09:00. El Estudio está trabajando la nueva dirección de escenas humanas realistas; aún no hay resultado de ese turno ni nuevas piezas aprobadas para integrar. Lo siguiente es revisar la primera muestra a tamaño móvil y registrar la versión exacta si Marcos la aprueba. Sigue pendiente evidencia de Android con escala 2.0 y TalkBack, y de la repetición de los cuatro controles web. No cambié medios ni código.
