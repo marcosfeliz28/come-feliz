@@ -172,6 +172,13 @@ describe('restore', () => {
   });
 });
 
+let rcCurrent = 'cf_active';
+/** getAppUserID follows what logIn set, like the real SDK. */
+function followLogIn() {
+  rcCurrent = 'cf_active';
+  mockRc.getAppUserID.mockImplementation(async () => rcCurrent);
+}
+
 describe('syncPurchasesUser', () => {
   it('null before RevenueCat is configured', async () => {
     jest.resetModules();
@@ -193,7 +200,11 @@ describe('syncPurchasesUser', () => {
   it('logs in with the new active id and reports its purchases', async () => {
     await start();
     mockAccount.id = 'cf_linked';
-    mockRc.logIn.mockResolvedValue({ customerInfo: info(['coach']), created: false });
+    followLogIn();
+    mockRc.logIn.mockImplementation(async (id: string) => {
+      rcCurrent = id;
+      return { customerInfo: info(['coach']), created: false };
+    });
     expect(await p.syncPurchasesUser()).toEqual({ tier: 'coach', coachUntil: null });
     expect(mockRc.logIn).toHaveBeenCalledWith('cf_linked');
     expect(updates).toEqual([{ tier: 'coach', coachUntil: null }]);
@@ -202,10 +213,61 @@ describe('syncPurchasesUser', () => {
   it('a failed logIn gives null, and the next call still works', async () => {
     await start();
     mockAccount.id = 'cf_linked';
+    followLogIn();
     mockRc.logIn.mockRejectedValueOnce({ code: 'NET' });
     expect(await p.syncPurchasesUser()).toBeNull();
-    mockRc.logIn.mockResolvedValue({ customerInfo: info(['plus']), created: false });
+    mockRc.logIn.mockImplementation(async (id: string) => {
+      rcCurrent = id;
+      return { customerInfo: info(['plus']), created: false };
+    });
     expect((await p.syncPurchasesUser())?.tier).toBe('plus');
+  });
+
+  describe('identity must match the active account (audit D01)', () => {
+    it('a failed logIn clears the old entitlements instead of leaving them for the new account', async () => {
+      await start();
+      mockAccount.id = 'cf_new';
+      followLogIn();
+      mockRc.logIn.mockRejectedValue({ code: 'NET' });
+      await p.syncPurchasesUser();
+      expect(updates).toEqual([{ tier: 'free', coachUntil: null }]);
+    });
+
+    it('a logIn that leaves RevenueCat on another id is not confirmed', async () => {
+      await start();
+      mockAccount.id = 'cf_new';
+      followLogIn();
+      mockRc.logIn.mockResolvedValue({ customerInfo: info(['coach']), created: false });
+      expect(await p.syncPurchasesUser()).toBeNull();
+      expect(updates).toEqual([{ tier: 'free', coachUntil: null }]);
+    });
+
+    it('refresh, purchase and restore do nothing while the identity is unconfirmed', async () => {
+      await start();
+      mockAccount.id = 'cf_new';
+      followLogIn();
+      mockRc.logIn.mockRejectedValue({ code: 'NET' });
+      expect(await p.refreshPurchases()).toBeNull();
+      expect(mockRc.getCustomerInfo).toHaveBeenCalledTimes(1); // only the one at startup
+      expect(await p.purchase(product)).toEqual({ status: 'error', reason: 'identity' });
+      expect(mockRc.purchaseStoreProduct).not.toHaveBeenCalled();
+      await expect(p.restore()).rejects.toThrow('identity_unconfirmed');
+      expect(mockRc.restorePurchases).not.toHaveBeenCalled();
+    });
+
+    it('once the identity is confirmed (retry), purchase works', async () => {
+      await start();
+      mockAccount.id = 'cf_new';
+      followLogIn();
+      mockRc.logIn.mockRejectedValueOnce({ code: 'NET' });
+      mockRc.logIn.mockImplementation(async (id: string) => {
+        rcCurrent = id;
+        return { customerInfo: info(), created: false };
+      });
+      expect(await p.purchase(product)).toMatchObject({ status: 'error', reason: 'identity' });
+      mockRc.purchaseStoreProduct.mockResolvedValue({ customerInfo: info(['plus']) });
+      expect((await p.purchase(product)).status).toBe('success');
+    });
   });
 
   it('calls run one at a time', async () => {

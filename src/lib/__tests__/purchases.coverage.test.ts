@@ -138,6 +138,7 @@ describe('starting purchases', () => {
     expect(mockRc.configure).toHaveBeenCalledTimes(1);
     const customerListener = mockRc.addCustomerInfoUpdateListener.mock.calls[0]![0] as (i: Info) => void;
     customerListener(info(['plus']));
+    await new Promise<void>((r) => setImmediate(() => r()));
     expect(b).toEqual([{ tier: 'plus', coachUntil: null }]);
     expect(a).toHaveLength(1);
   });

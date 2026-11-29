@@ -509,6 +509,7 @@ export default function SettingsScreen() {
         <Divider />
         <ListRow icon="document-text-outline" title={t('settings.exportCsv')} onPress={exportCsv} />
       </Card>
+      <Small>{t('settings.backupNotIncluded')}</Small>
       </View>
 
       <SectionTitle>{t('settings.legal')}</SectionTitle>

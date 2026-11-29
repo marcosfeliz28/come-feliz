@@ -28,6 +28,8 @@ export const DEVICE_ONLY_KV = new Set([
   'deviceBinding',
   // Health answers of the plan form, in progress (src/lib/intakeDraft.ts): they stay on this phone.
   'intakeDraft',
+  // A challenge/plan paid in the store whose server confirmation is still pending (plan-eligibility.tsx).
+  'planPurchasePending',
 ]);
 
 /** Unsaved recipe drafts and the unsaved plate are never exported, and a restore drops them (their ids and days may not match). */

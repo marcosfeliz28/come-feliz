@@ -73,7 +73,12 @@ async function configure(): Promise<boolean> {
     const appUserId = await getActiveAppUserId();
     Purchases.configure(appUserId ? { apiKey: REVENUECAT.apiKey, appUserID: appUserId } : { apiKey: REVENUECAT.apiKey });
     configured = true;
-    Purchases.addCustomerInfoUpdateListener((info) => onUpdate?.(purchaseStateFrom(info)));
+    // An update is shown only while RevenueCat is on the app's active id (never one account's snapshot under another).
+    Purchases.addCustomerInfoUpdateListener((info) => {
+      void identityMatches().then((ok) => {
+        if (ok) onUpdate?.(purchaseStateFrom(info));
+      });
+    });
     // Linked, unlinked or deleted (also from another phone): follow the new active id.
     subscribeLinkedAccount(() => {
       syncPurchasesUser();
@@ -86,10 +91,33 @@ async function configure(): Promise<boolean> {
   }
 }
 
+/** True when RevenueCat is using the app's active id (or the app has no id to compare, e.g. web). Never throws. */
+async function identityMatches(): Promise<boolean> {
+  if (!mod) return false;
+  try {
+    const target = await getActiveAppUserId();
+    return !target || (await mod.default.getAppUserID()) === target;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Makes sure RevenueCat is on the active app user id before entitlements are shown or anything is bought or
+ * restored (audit D01): if not, tries `logIn` once. False means «not confirmed»: callers must not use any
+ * snapshot RevenueCat could give, because it may belong to the previous account.
+ */
+async function ensureIdentity(): Promise<boolean> {
+  if (!(await whenPurchasesReady()) || !mod) return false;
+  await syncPurchasesUser();
+  return identityMatches();
+}
+
 /** Re-reads purchases from RevenueCat (after redeeming a code in the store, or on returning to the app). */
 export async function refreshPurchases(): Promise<PurchaseState | null> {
   if (!(await whenPurchasesReady()) || !mod) return null;
   try {
+    if (!(await ensureIdentity())) return null;
     await mod.default.invalidateCustomerInfoCache();
     const state = purchaseStateFrom(await mod.default.getCustomerInfo());
     onUpdate?.(state);
@@ -115,11 +143,14 @@ export function syncPurchasesUser(): Promise<PurchaseState | null> {
       const target = await getActiveAppUserId();
       if (!target || (await mod.default.getAppUserID()) === target) return null;
       const { customerInfo } = await mod.default.logIn(target);
+      if ((await mod.default.getAppUserID()) !== target) throw new Error('identity_mismatch');
       const state = purchaseStateFrom(customerInfo);
       onUpdate?.(state);
       return state;
     } catch (error) {
       console.warn('RevenueCat logIn failed', errorCode(error));
+      // Identity not confirmed: the previous account's entitlements must not stay on screen for the new one.
+      onUpdate?.({ tier: 'free', coachUntil: null });
       return null;
     }
   });
@@ -165,7 +196,7 @@ export async function loadPlanProduct(storeProductId: string): Promise<Purchases
 }
 
 /** Why a purchase failed, in terms the app can explain in the user's language (the SDK's own message is in English). */
-export type PurchaseFailure = 'network' | 'pending' | 'other';
+export type PurchaseFailure = 'network' | 'pending' | 'identity' | 'other';
 
 export type PurchaseOutcome = { status: 'success'; state: PurchaseState } | { status: 'cancelled' } | { status: 'error'; reason: PurchaseFailure };
 
@@ -174,6 +205,8 @@ const errorCode = (error: unknown) => String((error as { code?: unknown } | null
 
 export async function purchase(product: PurchasesStoreProduct): Promise<PurchaseOutcome> {
   if (!configured || !mod) return { status: 'error', reason: 'other' };
+  // Never charge a purchase that RevenueCat could attach to another account's id.
+  if (!(await ensureIdentity())) return { status: 'error', reason: 'identity' };
   try {
     const { customerInfo } = await mod.default.purchaseStoreProduct(product);
     const state = purchaseStateFrom(customerInfo);
@@ -190,6 +223,7 @@ export async function purchase(product: PurchasesStoreProduct): Promise<Purchase
 
 export async function restore(): Promise<PurchaseState | null> {
   if (!configured || !mod) return null;
+  if (!(await ensureIdentity())) throw new Error('identity_unconfirmed');
   const state = purchaseStateFrom(await mod.default.restorePurchases());
   onUpdate?.(state);
   return state;

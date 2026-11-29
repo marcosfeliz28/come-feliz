@@ -6,7 +6,7 @@ import { Text } from './typography';
 import type { PurchasesStoreProduct } from 'react-native-purchases';
 
 import { refreshCredits } from '../lib/credits';
-import { loadProducts, purchase, purchasesAvailable } from '../lib/purchases';
+import { loadProducts, purchase, purchasesAvailable, restore } from '../lib/purchases';
 import { font, spacing, useColors } from '../theme';
 import { Body, Button, Card, Small } from './ui';
 
@@ -44,7 +44,20 @@ export function PhotoPackCard({ emphasis }: { emphasis?: boolean }) {
         await refreshCredits(true);
         Alert.alert(t('credits.packThanks'));
       } else if (result.status === 'error') {
-        Alert.alert(t('premium.purchaseError'), t(`premium.purchaseFailure.${result.reason}`));
+        // A lost connection does not prove nothing was charged: offer to check (restore) before buying again.
+        const checkAgain = async () => {
+          try {
+            await restore();
+            await refreshCredits(true);
+          } catch {
+            Alert.alert(t('premium.purchaseError'));
+          }
+        };
+        Alert.alert(
+          t('premium.purchaseError'),
+          t(`premium.purchaseFailure.${result.reason}`),
+          result.reason === 'network' ? [{ text: t('premium.checkAgain'), onPress: () => void checkAgain() }, { text: t('common.done') }] : undefined,
+        );
       }
     } finally {
       setBuying(false);
