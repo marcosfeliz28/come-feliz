@@ -39,6 +39,8 @@ export default function PlansScreen() {
     <ServicePage>
       <ServiceHeading eyebrow={t('plans.hub.eyebrow')} title={t('plans.sectionTitle')} subtitle={t('plans.hub.subtitle', { coach })} />
       <PreviewLine />
+      {/* Shown to everyone since 29 November 2026 (plansPreview is on in every build): say it is an example. */}
+      <Text style={[{ color: c.edMuted }, edType('body')]}>{t('plans.hub.exampleNote')}</Text>
 
       <View>
         <ListRow

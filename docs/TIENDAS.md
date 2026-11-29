@@ -168,6 +168,10 @@ Apple limita el nombre a 30 caracteres y la descripción a 45.
 | `comefeliz_coach` | Plan Coach | Plus + mensaje directo con Marcos Feliz | Coach Plan | Plus + direct message with Marcos Feliz |
 | `comefeliz_fotos_100` | 100 fotos con IA | 100 fotos más para la foto con IA | 100 AI Photos | 100 more photos for AI photo |
 | `comefeliz_coach_1m` | Coach: 1 mes | 30 días de Coach y 60 fotos con IA | Coach: 1 Month | 30 days of Coach and 60 AI photos |
+| `comefeliz_plan_gluteos_4` | Plan de glúteos: 4 semanas | Plan a distancia para glúteos, 4 semanas | Glute Plan: 4 Weeks | Remote glute plan, 4 weeks |
+| `comefeliz_plan_gluteos_8` | Plan de glúteos: 8 semanas | Plan a distancia para glúteos, 8 semanas | Glute Plan: 8 Weeks | Remote glute plan, 8 weeks |
+| `comefeliz_plan_gluteos_12` | Plan de glúteos: 12 semanas | Plan a distancia para glúteos, 12 semanas | Glute Plan: 12 Weeks | Remote glute plan, 12 weeks |
+| `comefeliz_plan_gluteos_16` | Plan de glúteos: 16 semanas | Plan a distancia para glúteos, 16 semanas | Glute Plan: 16 Weeks | Remote glute plan, 16 weeks |
 
 Las descripciones de Plus y Coach también pueden decir «incluye 150 fotos con IA» si caben en el
 límite de la tienda.
@@ -356,7 +360,7 @@ decir comprobado en el código; nada de esto se probó todavía en un iPhone rea
 | 5 | La cuenta de prueba no funciona | **Bien.** No hace falta cuenta. Las notas para la revisión explican cómo probar todo. **Antes de enviarla:** la llave de Anthropic en Cloudflare y RevenueCat configurado, para que la foto con IA y las compras funcionen al revisarlas |
 | 6 | La pantalla se rompe en iPad | **Bien en el código:** la app es solo para iPhone (`supportsTablet: false`); en iPad se abre en modo iPhone. **Falta** abrirla en un iPad o en su simulador (T2) |
 | 7 | Capturas viejas | **Proceso:** hacerlas con la versión que se envía (lista de abajo) |
-| 8 | Pantallas de «Próximamente» | **Bien.** Los «Próximamente» están solo en «Retos y planes», que no entra en la versión de tienda (`FEATURES.plansPreview`). «No disponible en esta versión» sale solo si las compras no están configuradas: hay que configurarlas antes de enviar (O3) |
+| 8 | Pantallas de «Próximamente» | **Revisar.** Desde el 29 de noviembre de 2026 «Retos y planes» **sí sale en la versión de tienda** (`FEATURES.plansPreview` encendida por decisión del dueño, «mantenla encendida así vamos viendo si hay más errores»): está marcado «contenido de ejemplo» y no ofrece compra real (`plansStore` apagado); mencionarlo en las notas para el revisor. «No disponible en esta versión» sale solo si las compras no están configuradas: hay que configurarlas antes de enviar (O3) |
 | 9 | Enlaces rotos | **Arreglado** el 6 de octubre: la dirección del servidor va fija en `eas.json` para todas las versiones (`easConfig.test.ts`). Las cuatro páginas abren (el dueño, 5 de octubre) |
 | 10 | Función de «Reportar» | **Arreglado** el 6 de octubre: «Reportar un problema con este resultado» en cada resultado de la foto con IA (`POST /v1/ai/report`). La app no tiene contenido de otras personas |
 | 11 | «Restaurar compras» no funciona | **Bien en el código:** botón en la pantalla de planes. **Falta** probarlo con compras de prueba (T3) |

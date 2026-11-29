@@ -1,3 +1,5 @@
+// Hard rule (owner): RepDB drawings and data never ship in store builds. plansPreview being on in every build
+// (29 Nov 2026) does NOT change this: a store build without EXPO_PUBLIC_PLANS_PREVIEW=1 still gets the stand-ins.
 // «Retos y planes» only shows in development and in preview builds (FEATURES.plansPreview in
 // src/config.ts). A store build (production, without EXPO_PUBLIC_PLANS_PREVIEW=1) gets empty stand-ins
 // (src/data/store-stubs) for the exercise videos, the Library posters, the RepDB drawings and the RepDB data, so it does not

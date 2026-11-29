@@ -23,7 +23,8 @@ cada moneda (probablemente 29,99 en lugar de 30) y lo muestra antes de pagar, co
 
 Los precios de 4, 8 y 12 semanas son los de los flyers. Los flyers no traían 16 semanas: el dueño
 puso 420 y 255 USD el 5 de octubre de 2026 (`REFERENCE_PRICES_USD` en `src/lib/plans.ts`). El plan de
-glúteos todavía no es un producto: le faltan la rutina y la revisión de Marcos.
+glúteos es un producto desde el 29 de noviembre de 2026 (`comefeliz_plan_gluteos_4/8/12/16`, dueño: «Crear su
+producto»); le faltan la rutina y la revisión de Marcos.
 
 ## Reglas
 
@@ -71,8 +72,10 @@ redondeado hacia abajo al centavo. Ejemplos:
 envía, Marcos no llega tarde. Ejemplo: formulario el viernes 2, plazo hasta el miércoles 7, y
 devolución automática desde el jueves 8.
 
-**Cómo se pide:** por correo a Marcos (`BRAND.contactEmail` en la app y `CONTACT_EMAIL` en el
-servidor): **marcos.feliz@gmail.com** (dueño, 5 de octubre de 2026). Marcos revisa cada caso fuera de la app y decide (decisión del dueño,
+**Cómo se pide:** primero **por correo** a Marcos (`BRAND.contactEmail` en la app y `CONTACT_EMAIL` en el
+servidor): **marcos.feliz@gmail.com** (dueño, 5 de octubre de 2026); y, como alternativa, **por WhatsApp**
+(`BRAND.whatsappNumber`, +1 829 610 1655, `https://wa.me/18296101655`; dueño, 29 de noviembre de 2026: «Ambos»).
+Por WhatsApp solo se escribe lo necesario para la devolución: no se piden ni se mandan datos de salud. Marcos revisa cada caso fuera de la app y decide (decisión del dueño,
 5 de octubre de 2026). No hay botón ni trámite dentro de la app. El dinero lo devuelve siempre la tienda:
 en Android, Marcos en Play Console; en iPhone, la persona se lo pide a Apple y Apple decide. **No hay pago
 directo** fuera de las tiendas. Lo que la ley y los términos obligan a devolver (los 14 días, y todo
@@ -179,6 +182,7 @@ citan igual en varias fuentes. El abogado debe confirmarlo con el texto oficial.
   derechos de cada país; botón «Pedir devolución» como pendiente de la fase B.
 - 5 de octubre de 2026: precios de 16 semanas, 420 USD el plan a distancia y 255 USD el de glúteos.
 - 5 de octubre de 2026: sin botón «Pedir devolución»; se pide por WhatsApp y se habla caso por caso.
+- 29 de noviembre de 2026: las devoluciones se piden por correo (principal) y por WhatsApp (alternativa); «Ambos».
 - 5 de octubre de 2026: se pide por correo, Marcos decide fuera de la app, el dinero vuelve solo por las
   tiendas (sin pago directo) y la app no sale en Argentina.
 - 5 de octubre de 2026: el dueño dice que el abogado revisó todo. Las notas «Para el abogado» de la

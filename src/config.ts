@@ -22,6 +22,8 @@ export const BRAND = {
    */
   contactEmail: 'marcos.feliz@gmail.com',
 };
+// Refunds (owner, 29 November 2026, «Ambos»): by email first (BRAND.contactEmail, the main way) and by WhatsApp
+// as the alternative (BRAND.whatsappNumber / whatsappDisplay, +1 829 610 1655, https://wa.me/18296101655).
 
 /**
  * Cloudflare Worker base URL, without trailing slash. Every EAS build sets it in eas.json (the published server,
@@ -92,10 +94,13 @@ export const FEATURES = {
   coachMessages: false,
   /**
    * «Retos y planes», phase A of the proposal of 3 October 2026: the two paths of the first screen, the
-   * products and their health requirements, with example content and no real purchase. Shown only in
-   * development and in preview builds (EXPO_PUBLIC_PLANS_PREVIEW=1, eas.json), never in a store build.
+   * products and their health requirements, with example content («contenido de ejemplo») and no real
+   * purchase (buying needs plansStore, still false). On in every build, store builds included.
+   * Owner's decision, 29 November 2026: «mantenla encendida así vamos viendo si hay más errores».
+   * Before that it was only on in development and in preview builds. EXPO_PUBLIC_PLANS_PREVIEW=0 turns it
+   * off (metro.store-stubs.js then also swaps the exercise media for empty stand-ins again).
    */
-  plansPreview: __DEV__ || process.env.EXPO_PUBLIC_PLANS_PREVIEW === '1',
+  plansPreview: process.env.EXPO_PUBLIC_PLANS_PREVIEW !== '0',
   /**
    * «Retos y planes», phase B (docs/FASE_B.md): buying a challenge with a linked account, syncing it with
    * the server and the signed validity. Off until the products exist in the stores, the server has
@@ -131,6 +136,11 @@ export const PLAN_STORE_PRODUCTS = {
   plan_8: 'comefeliz_plan_8',
   plan_12: 'comefeliz_plan_12',
   plan_16: 'comefeliz_plan_16',
+  // Glute plan, 4 to 16 weeks (owner, 29 November 2026: «Crear su producto»). Same pattern as the plans above.
+  gluteos_4: 'comefeliz_plan_gluteos_4',
+  gluteos_8: 'comefeliz_plan_gluteos_8',
+  gluteos_12: 'comefeliz_plan_gluteos_12',
+  gluteos_16: 'comefeliz_plan_gluteos_16',
 } as const;
 
 /** Days of history available on the free tier (today included). */

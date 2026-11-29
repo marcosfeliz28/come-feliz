@@ -36,9 +36,10 @@ export function groupServices<T extends { state: string }>(list: readonly T[]): 
 
 /** «4 semanas» for a plan_4 (the server gives the weeks; the product id is the fallback). */
 export function productLabel(product: string, weeks: number | null): string {
-  if (weeks && weeks > 0) return weeks === 1 ? '1 semana' : `${weeks} semanas`;
-  const m = /^plan_(\d+)$/.exec(product);
-  return m ? `${m[1]} semanas` : 'Plan personalizado';
+  const glutes = product.startsWith('gluteos_') ? 'Glúteos · ' : '';
+  if (weeks && weeks > 0) return glutes + (weeks === 1 ? '1 semana' : `${weeks} semanas`);
+  const m = /^(plan|gluteos)_(\d+)$/.exec(product);
+  return m ? `${glutes}${m[2]} semanas` : 'Plan personalizado';
 }
 
 export function emptyDay(n: number): DayDraft {

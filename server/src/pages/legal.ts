@@ -223,7 +223,7 @@ function termsEs(c: Ctx): string {
   <li>Plan: te devolvemos todo, sin que lo pidas, si el coach ve que el plan no es adecuado para ti o si no te lo manda en 3 días hábiles desde que envías el formulario. Pasados los 14 días, mientras no te haya mandado nada, te devolvemos todo si lo pides; si ya te mandó una parte, te devolvemos las semanas que faltan por mandar.</li>
   <li>Puedes pausar un plan una vez, hasta 14 días, por enfermedad, viaje o lesión.</li>
   <li>Pasados los 14 días, no hay devolución por no obtener los resultados esperados: dependen de seguir el plan al pie de la letra y son individuales.</li>
-  <li>Para pedir una devolución, ${c.email ? `escríbenos un correo a <a href="mailto:${c.email}">${c.email}</a>` : "escríbenos un correo (publicaremos la dirección aquí antes de que se puedan comprar)"}. Cada caso se revisa de forma individual, fuera de la app; no se tramitan devoluciones dentro de la app.</li>
+  <li>Para pedir una devolución, ${c.email ? `escríbenos un correo a <a href="mailto:${c.email}">${c.email}</a>` : "escríbenos un correo (publicaremos la dirección aquí antes de que se puedan comprar)"}. Si prefieres, también por <a href="${c.wa}">WhatsApp al ${c.phone}</a> (escribe solo lo necesario para la devolución; no mandes datos de salud). Cada caso se revisa de forma individual, fuera de la app; no se tramitan devoluciones dentro de la app.</li>
   <li>El dinero lo devuelve la tienda donde pagaste. En iPhone solo tú puedes pedírselo a Apple, y Apple decide si devuelve todo o una parte; te decimos cómo pedirlo, también cuando te corresponde sin que lo pidas.</li>
 </ul>
 <p>Nada de esta sección limita los derechos que te reconocen las leyes de protección al consumidor de tu país.</p>
@@ -266,7 +266,7 @@ function termsEn(c: Ctx): string {
   <li>Plan: you get all of it back without asking if the coach sees the plan is not right for you or does not send it within 3 working days of your form. After the 14 days, while nothing has been sent, you get all of it back if you ask; if part of it has been sent, you get back the weeks still to be sent.</li>
   <li>You can pause a plan once, for up to 14 days, because of illness, travel or injury.</li>
   <li>After the 14 days, there is no refund for not getting the results you hoped for: they depend on following the plan to the letter and vary from person to person.</li>
-  <li>To ask for a refund, ${c.email ? `email us at <a href="mailto:${c.email}">${c.email}</a>` : "email us (we will publish the address here before they can be bought)"}. Each case is reviewed one by one, outside the app; refunds are not handled inside the app.</li>
+  <li>To ask for a refund, ${c.email ? `email us at <a href="mailto:${c.email}">${c.email}</a>` : "email us (we will publish the address here before they can be bought)"}. If you prefer, you can also use <a href="${c.wa}">WhatsApp at ${c.phone}</a> (write only what the refund needs; do not send health data). Each case is reviewed one by one, outside the app; refunds are not handled inside the app.</li>
   <li>The money is returned by the store where you paid. On iPhone only you can ask Apple for it, and Apple decides whether to refund all of it or a part; we tell you how to ask, also when you are owed it without asking.</li>
 </ul>
 <p>Nothing in this section limits the rights the consumer protection laws of your country give you.</p>

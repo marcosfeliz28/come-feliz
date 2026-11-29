@@ -43,6 +43,8 @@ describe("Planes por hacer: the list", () => {
     expect(productLabel("plan_4", null)).toBe("4 semanas");
     expect(productLabel("plan_1", 1)).toBe("1 semana");
     expect(productLabel("otro", null)).toBe("Plan personalizado");
+    expect(productLabel("gluteos_8", 8)).toBe("Glúteos · 8 semanas");
+    expect(productLabel("gluteos_12", null)).toBe("Glúteos · 12 semanas");
   });
 });
 

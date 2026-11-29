@@ -12,7 +12,7 @@ npx expo export --platform web --output-dir web-dist
 
 Eso crea una carpeta de archivos estáticos (`web-dist`). Para probarla en local hace falta servirla con cualquier servidor de archivos que devuelva `index.html` en las rutas que no existan (es una app de una sola página). Conviene que envíe las cabeceras `Cross-Origin-Opener-Policy: same-origin` y `Cross-Origin-Embedder-Policy: credentialless`, que usa la base de datos del navegador.
 
-Para que la versión web sea igual que la de las tiendas, constrúyela sin `EXPO_PUBLIC_PLANS_PREVIEW` (así «Retos y planes», la biblioteca de ejercicios, el chat y el atlas 3D siguen apagados, como en la tienda). Con `EXPO_PUBLIC_PLANS_PREVIEW=1` se ven también esas pantallas de prueba.
+Desde el 29 de noviembre de 2026 «Retos y planes» y la biblioteca de ejercicios están encendidas en todas las versiones (dueño: «mantenla encendida así vamos viendo si hay más errores»), también sin `EXPO_PUBLIC_PLANS_PREVIEW`; el chat y la compra siguen apagados y el atlas 3D solo sale con `EXPO_PUBLIC_PLANS_PREVIEW=1`. Con `EXPO_PUBLIC_PLANS_PREVIEW=0` se apaga todo eso.
 
 **Publicarla en un dominio es decisión del dueño. No se ha hecho: no hay ningún sitio publicado ni nada desplegado.**
 

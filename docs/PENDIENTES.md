@@ -6,8 +6,8 @@ archivo y la línea que se citan.
 
 **Dos lanzamientos distintos:**
 1. **La app de calorías.** Es lo que se publica primero.
-2. **La venta de retos y planes.** Hoy solo se ve en las versiones de prueba (`FEATURES.plansPreview`,
-   `src/config.ts`): no frena el primer lanzamiento. Lo marcado «retos» solo frena la venta.
+2. **La venta de retos y planes.** La vista previa (`FEATURES.plansPreview`, `src/config.ts`) está encendida en todas las versiones
+   desde el 29 de noviembre de 2026, con contenido de ejemplo y sin compra: no frena el primer lanzamiento. Lo marcado «retos» solo frena la venta.
 
 ## 1. Lo que hace Claude en el código (sin publicar ni desplegar)
 

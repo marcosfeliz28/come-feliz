@@ -31,8 +31,13 @@ consumible (la propuesta, sección 9). Precios de referencia en `REFERENCE_PRICE
 | `comefeliz_plan_8` | `plan_8` | Plan personalizado | 8 semanas |
 | `comefeliz_plan_12` | `plan_12` | Plan personalizado | 12 semanas |
 | `comefeliz_plan_16` | `plan_16` | Plan personalizado | 16 semanas |
+| `comefeliz_plan_gluteos_4` | `gluteos_4` | Plan aumento de glúteos | 4 semanas |
+| `comefeliz_plan_gluteos_8` | `gluteos_8` | Plan aumento de glúteos | 8 semanas |
+| `comefeliz_plan_gluteos_12` | `gluteos_12` | Plan aumento de glúteos | 12 semanas |
+| `comefeliz_plan_gluteos_16` | `gluteos_16` | Plan aumento de glúteos | 16 semanas |
 
-El plan de glúteos tendrá sus IDs cuando tenga rutina.
+El plan de glúteos tiene sus IDs desde el 29 de noviembre de 2026 (dueño: «Crear su producto»); sigue detrás de
+`plansStore` como los demás planes y le falta su rutina.
 
 ## Reglas
 
@@ -60,7 +65,8 @@ El plan de glúteos tendrá sus IDs cuando tenga rutina.
   - «Borrar mi cuenta»: hace lo mismo con todos los servicios de la cuenta y sube la época de la cuenta.
   - El registro mínimo de la compra (transacción, producto, fecha) se conserva, para que la misma compra
     no vuelva a crear un servicio. El plazo legal está **A VERIFICAR** con el abogado.
-- **Devoluciones:** no hay trámite en la app. Se piden por correo y Marcos decide fuera de la app
+- **Devoluciones:** no hay trámite en la app. Se piden por correo (principal) o por WhatsApp (alternativa: +1 829 610 1655,
+  `https://wa.me/18296101655`; dueño, 29 de noviembre de 2026, «Ambos») y Marcos decide fuera de la app
   (`docs/DEVOLUCIONES.md`).
 
 ## Rutas del servidor

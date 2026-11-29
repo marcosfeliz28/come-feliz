@@ -122,10 +122,10 @@ llegue, estos serán los productos, con los precios de referencia del dueño (`R
 |---|---|---|
 | `guide_cut`, `guide_bulk` | Reto de 21 días, de secado o de aumento | US$30 |
 | `plan_4`, `plan_8`, `plan_12`, `plan_16` | Plan personalizado a distancia | US$150, 285, 330 y 420 |
-| (sin ID todavía) | Plan aumento de glúteos de 4, 8, 12 y 16 semanas, cuando tenga rutina | US$95, 145, 185 y 255 |
+| `gluteos_4`, `gluteos_8`, `gluteos_12`, `gluteos_16` | Plan aumento de glúteos (`comefeliz_plan_gluteos_N`; producto desde el 29 de noviembre de 2026) | US$95, 145, 185 y 255 |
 
-- Las devoluciones de estos productos siguen [DEVOLUCIONES.md](DEVOLUCIONES.md): se piden por WhatsApp
-  y se hablan caso por caso.
+- Las devoluciones de estos productos siguen [DEVOLUCIONES.md](DEVOLUCIONES.md): se piden por correo
+  (principal) o por WhatsApp (alternativa, +1 829 610 1655), y se hablan caso por caso.
 - **A VERIFICAR en la fase B:**
   - El tipo de producto en cada tienda: un reto se puede comprar más de una vez.
   - Si el plan con seguimiento personal debe cobrarse con la compra de la tienda. Apple hace una

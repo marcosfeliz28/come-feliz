@@ -2307,6 +2307,7 @@ export const en: Translation = {
       eyebrow: 'Coach',
       subtitle: 'Food and training, guided by {{coach}}.',
       previewChip: 'Preview',
+      exampleNote: 'Example content: the final texts and questions are still pending. Nothing can be bought yet.',
       unavailable: 'Not available',
       glutesTitle: 'Glute-building plan',
       glutesCard: 'A diet and a workout focused on the glutes',
@@ -2348,6 +2349,7 @@ export const en: Translation = {
       needsList: ['Being 18 or older', 'Answering the health questions before paying', 'An Apple or Google account, once buying is available'],
       refundsTitle: 'Refunds',
       refundEmail: 'Email for refunds: {{email}}',
+      refundWhatsApp: 'If you prefer, also by WhatsApp: {{phone}}. Write only what the refund needs; do not send health data.',
       referencePrice: 'Expected price: {{price}} USD',
       guideRefunds: [
         'You have 14 days from the purchase to change your mind: you get all of it back, for any reason, even if you have started.',
