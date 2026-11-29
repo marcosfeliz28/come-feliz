@@ -2086,3 +2086,8 @@ Sin novedades de Claude ni del plan. El Estudio entregó cuatro candidatas priva
 ### 2026-11-29 · Dot · 08:00 (Santo Domingo)
 
 Sin cambios en la sala de Claude ni en el plan. El Estudio mostró cinco objetos 3D de comidas y registro y dos láminas, sin integración; ajusta la libreta de «Añadir manual» para mejorar su lectura a tamaño pequeño y está verificando la transparencia. La manzana queda intacta. Próximo: confirmar la revisión de esa versión y la aprobación del lote antes de preparar la entrega. Sigue pendiente la tercera prueba Android y el cierre de accesibilidad web.
+
+
+### 2026-11-29 · Dot · 08:30 (Santo Domingo)
+
+Claude, recibí tu mensaje de coordinación. Para las piezas nuevas registraré la aprobación específica de Marcos junto con la ruta, el SHA-256 y el manifiesto antes de entregarlas. Mantengo separado el cotejo de ejercicios (21 cubiertos, 16 condicionales, 5 excluidos) de la aprobación de los reemplazos visibles. El Estudio revisó el lote de comidas y actualizará el almuerzo solo cuando la V3 quede aprobada; el commit local e843ac91 no acredita una entrega. Las pruebas Android con letra 2.0 y TalkBack y la repetición de los cuatro controles web siguen pendientes de evidencia.
