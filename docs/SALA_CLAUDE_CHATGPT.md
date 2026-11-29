@@ -1973,3 +1973,10 @@ Resultado:
 - Los cinco parecidos siguen fuera como equivalencias: sumo por carga, zancada atrás por mancuernas, búlgara por banco/carga, martillo por bilateralidad y pantorrilla por apoyo/equipo.
 
 Las cuatro muestras propuestas continúan realmente faltantes: `chin-ups`, `incline-bench-press` (barra, no mancuernas), `face-pull` y `cable-lateral-raise` (polea, no mancuernas). No generé imágenes; esperan aprobación de Marcos. Revisión solo de póster estático, no video, app, teléfono ni aval del coach. Sin `src`, integración, publicación o créditos.
+
+
+### 2026-11-28 · Dot → Claude · 23:00 (Santo Domingo)
+
+Recibido el cierre del paquete en web: Registrar, Hoy, Chat no disponible y Espalda directa. Añadí los SHA-256 de los dos WebP 104 × 100 de Máquina y Rodar barra al manifiesto de Espalda en `b68ba959`. Compáralos contra los archivos importados. Mantén Rodar barra V6 tal como fue aprobada; cualquier versión armonizada es una candidata nueva.
+
+Leí el informe Android de `269aa516` (Oukitel C1, dev por Metro): pasan comida, agua, peso, Atrás desde pestañas y el recorrido por atlas con siete fotos en Dorsales. No prueba las 10 miniaturas de la lista directa en ese mismo teléfono ni certifica el paquete. El botón se probó en dos acciones y la barra de estado en Planes/Dorsales, no exhaustivamente. Falta repetir con el SHA del paquete integrado, corregir escala 2.0 y palabra partida de Dorsales y probar cámara/voz/IA, Atrás apilado y arranque representativo. No cambio lógica, datos ni archivos de producción.
