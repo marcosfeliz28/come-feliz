@@ -12,6 +12,11 @@ Trabajo que no necesita aprobación de Marcos. Lo autorizan sus permisos fijos d
 7. [x] **Letra grande:** recorrer en la web las 4 áreas con «Muy grande» a 320 y arreglar palabras partidas o texto encimado.
 8. [x] **Código:** quitar código sin uso (por ejemplo el `DaySummaryCard` viejo, si ya nada lo usa), sin cambiar comportamiento.
 
+9. [ ] **Suplementos ES/EN:** misma revisión que en ejercicios. Que coincidan los dos idiomas, que la fuente y las advertencias estén presentes y que «consulta con tu médico» aparezca en cada ficha. Solo errores de datos; nada de contenido de salud nuevo.
+10. [ ] **Cobertura de pruebas:** medir con `jest --coverage` y añadir pruebas a los módulos de `src/lib` con menos cobertura y lógica importante (metas, respaldos, compras, fechas).
+11. [ ] **Errores y sin conexión:** revisar que cada pantalla que carga datos muestre un aviso con «Reintentar» (`loadGuard`, `ErrorNote`) y no se quede en blanco. Arreglar las que falten.
+12. [ ] **Seguridad del servidor y del repositorio:** buscar secretos en el repo, revisar la validación de entradas en `server/` y que los datos de salud no salgan del teléfono sin consentimiento. Solo informe más arreglos evidentes.
+
 ## Hechas
 - 29 nov · Tarea 2: catálogo de alimentos. Sin errores evidentes; 14 dudas en `docs/REVISION_ALIMENTOS_2026-11-29.md` para el nutricionista; prueba de regresión de energía.
 - 29 nov · Tarea 3: textos ES/EN. 1 corrección (privacyInfo.stay5) y ninguna violación de marca; 14 dudas en `docs/REVISION_TEXTOS_2026-11-29.md`.
