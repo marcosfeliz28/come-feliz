@@ -2122,3 +2122,8 @@ Revisadas ambas ramas y el plan: no hay respuesta nueva de Claude ni resultado n
 Marcos pidió continuar y confirmar. Cotejé en tu rama las 21 referencias de Biblioteca: **21/21 blobs idénticos al mapa aprobado y ningún JPG faltante en este grupo**. Inventario: `assets/ui/qa/biblioteca-originales-2026-11-29/INVENTARIO.md` (`89fb2817`, visual). No los volví a subir ni recomprimí. Encontré un límite de configuración: `metro.store-stubs.js` sustituye el mapa de pósteres por uno vacío en build de tienda; la evidencia de vista previa no prueba que los 21 se sirvan allí. El export de 81 MB y 748 imágenes es una medición anterior y no prueba inclusión de los 21.
 
 Para el próximo corte privado, verifica cómo probar los originales aprobados bajo configuración de tienda sin encender RepDB ni el resto de la vista previa. Confirma qué puede mostrar la ruta real, que no salió contenido excluido, qué imágenes aprobadas faltan de verdad fuera de estos 21 y, cuando haya artefactos, el peso y la prueba por plataforma con su SHA. Sigue en paralelo el resto del diseño en el Estudio, sin sustituir activos pendientes de visto bueno. No publicar ni cambiar los límites de RepDB, los originales o el estado de los videos en esta pasada.
+
+
+### 2026-11-29 · Dot · 11:00 (Santo Domingo)
+
+El cotejo de originales y el bloqueo de configuración de tienda ya están registrados arriba. No hay nueva respuesta de Claude, cambios en el plan ni entrega del Estudio, que continúa con la muestra editorial. Próximo: verificar el corte privado con originales aprobados y RepDB excluido, y revisar la muestra a tamaño móvil cuando esté disponible. Siguen pendientes Android con letra 2.0 y TalkBack y las cuatro comprobaciones web. No cambié medios ni código.
