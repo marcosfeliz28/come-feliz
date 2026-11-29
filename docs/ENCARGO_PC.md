@@ -233,3 +233,24 @@ Base: `claude/expo-calorie-counter-app-8ltevm`, punta `9c82ba1` o posterior. Ano
    - Desinstala la versión `.storetest` al terminar.
 
 **Reglas:** no publiques, no uses claves ni cuentas, no generes imágenes y no toques la app de tienda que ya tiene el teléfono.
+
+## Encargo 9 (29 nov): probar en el teléfono el lote de objetos aprobados
+
+Base: `claude/expo-calorie-counter-app-8ltevm`, punta `197f448` o posterior. Hazlo después del encargo 8, o en paralelo si ya terminaste la parte de release.
+
+1. **Hoy → Herramientas:**
+   - salen Ayuno y Rutinas con su objeto;
+   - Rutinas abre `/routines`;
+   - los textos de todas las filas quedan alineados;
+   - nada se corta con letra «Muy grande».
+2. **Comidas guardadas vacía y Recetas vacía** (en Mis alimentos):
+   - se ve el objeto V2;
+   - el botón funciona.
+3. **Suplementos:** la tarjeta Proteínas muestra su foto nítida y las demás siguen igual.
+4. **En claro y en oscuro**, con la app en español.
+5. **Velocidad:** abre Hoy 3 veces y di si la imagen de Ayuno tarda en aparecer o tironea al hacer scroll. Pesa 1,5 MB.
+6. **Entrega:**
+   - Capturas e `INFORME.md` en `assets/ui/qa/android-objetos-2026-11-29/`.
+   - Push a `claude/pc-android-qa-6`.
+
+**Reglas:** no generes ni recodifiques imágenes, y no toques la barra de abajo (`EdTabBar.tsx`).
