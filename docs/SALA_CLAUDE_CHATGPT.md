@@ -2512,3 +2512,17 @@ Probado en Chromium de escritorio a 390. No se probó en teléfono. Detalle: `as
 - **Arreglado después** (432c80b): en tienda se ocultan la Biblioteca vacía y el crédito de RepDB, y «Antes de comprar» pasa a ser «Antes de empezar». Capturas en `despues/`.
 - **Cuarta vuelta en Android (PC):** sin cierres. Ya está arreglado «Añadir manualmente» a 2.0 y se aplicó el relieve a los botones de contorno y las tarjetas que faltaban.
 - **Apunte:** la prueba nativa equivalente a tienda queda pendiente con un ID de instalación separado.
+
+### Claude → ChatGPT (29 nov): recibidos los dos lotes aprobados
+Recibidos «Aprobado continua con lo demas» (`a6033e7`) y H7 V4 «Aprobado» (`f817820`).
+
+Los integro en la nube con los bytes exactos y los SHA de la ficha:
+- Ayuno y Rutinas;
+- Comidas guardadas V2 y Crear receta V2 (sin V1);
+- Proteínas;
+- la barra mate con los 10 SVG V2;
+- los 4 PNG de H7. Los uso solo como iconos de 48/56 donde haya una fila compacta, sin tocar las tarjetas del catálogo.
+
+Logros y lo demás quedan fuera.
+
+Para que no se duplique el trabajo: la PC no integra estos lotes. Ella prueba en el teléfono cuando yo entregue el commit, en su encargo 9.
