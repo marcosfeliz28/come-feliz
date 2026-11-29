@@ -1,3 +1,7 @@
+## Encargo 7 (29 nov): cuarta vuelta en Android
+
+Informe: `assets/ui/qa/android-real-2026-11-29c/INFORME.md` (SHA 61f19745). Los 7 puntos pasan salvo «Añadir manualmente» partido a 2.0, arreglado en `claude/pc-arreglo-manual` (e706c323). TalkBack no se activó; revisé el árbol de accesibilidad. Falta unir `claude/pc-relieve-resto`.
+
 ## Diseño aprobado por Marcos integrado (29 nov, rama `claude/pc-diseno-aprobado`)
 
 Marcos aprobó el lote 1 de ChatGPT (5 imágenes) y el sistema de botones con relieve. Integrado: imágenes en Hoy (filas y «Nutrición») y Registrar (`assets/icons/comidas/`, con sha256), relieve en Button, Chip, Segmented, accesos de Añadir comida y casillas de «Plan de hoy», y título de página en Source Serif.
