@@ -1,4 +1,4 @@
-import { chatInfo, chatList, chatRead, chatRegisterKey, chatSend } from './api';
+import { chatFile, chatInfo, chatList, chatRead, chatRegisterKey, chatSend } from './api';
 import { chatKeys, chatRandom } from './chatKeys';
 import type { ChatDeps } from './chatClient';
 
@@ -11,4 +11,5 @@ export const chatDeps: ChatDeps = {
   send: chatSend,
   list: chatList,
   read: chatRead,
+  file: chatFile,
 };

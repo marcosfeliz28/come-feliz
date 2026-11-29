@@ -305,6 +305,15 @@ export async function deleteAccount(db: D1Database, accountId: string, plans?: {
     } catch {
       console.error({ event: "plan_intake_delete_failed" });
     }
+    // The PDF files of the chat (migration 0019), in their own batch: the parts first, then their rows.
+    try {
+      await db.batch([
+        db.prepare("DELETE FROM chat_file_parts WHERE file_id IN (SELECT id FROM chat_files WHERE app_user_id = ?)").bind(plans.appUserId),
+        db.prepare("DELETE FROM chat_files WHERE app_user_id = ?").bind(plans.appUserId),
+      ]);
+    } catch {
+      console.error({ event: "chat_files_delete_failed" });
+    }
     // The chat with the coach (migration 0015): messages and the phone's encryption key.
     try {
       await db.batch([

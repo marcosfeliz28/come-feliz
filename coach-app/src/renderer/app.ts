@@ -21,7 +21,7 @@ declare global {
 
 type Attention = { reason: 'waiting' | 'quiet'; days: number; order: number };
 type Thread = { client: string; clientKey: string; lastAt: number | null; unread: number; name: string | null; note: string; tags: string[]; attention: Attention | null };
-type Msg = { seq: number; sender: 'client' | 'coach'; kind: 'text' | 'audio'; createdAt: number; ok: boolean; text?: string; audio?: { type: string; seconds: number; base64: string } };
+type Msg = { seq: number; sender: 'client' | 'coach'; kind: 'text' | 'audio' | 'pdf'; createdAt: number; ok: boolean; text?: string; pdf?: { name: string; size: number }; audio?: { type: string; seconds: number; base64: string } };
 
 const root = document.getElementById('app')!;
 let threads: Thread[] = [];
@@ -212,7 +212,7 @@ async function chatPane(t: Thread): Promise<HTMLElement> {
   return el('section', { class: 'chat with-notes' },
     el('header', {}, el('h2', { textContent: t.name ?? shortId(t.client) }), name, plansButton()),
     el('div', { class: 'split' }, log, notesPanel(t)),
-    el('div', { class: 'compose' }, text, send, el('div', { class: 'row' }, quick, record, whatsapp, errorLine()), assistBar(assistantUi, t.client, text)),
+    el('div', { class: 'compose' }, text, send, el('div', { class: 'row' }, quick, record, pdfButton(t), whatsapp, errorLine()), assistBar(assistantUi, t.client, text)),
   );
 }
 
@@ -231,6 +231,7 @@ function bubble(m: Msg): HTMLElement {
     const player = el('audio', { controls: true, src: URL.createObjectURL(new Blob([bytes], { type: m.audio.type })) });
     box.append(player, ` ${Math.round(m.audio.seconds)} s`);
   }
+  else if (m.pdf) box.append(el('span', { textContent: `📄 ${m.pdf.name} · ${(m.pdf.size / 1024 / 1024).toFixed(1)} MB` }));
   box.append(el('small', { textContent: `${m.sender === 'coach' ? 'Tú' : 'Cliente'} · ${when(m.createdAt)}` }));
   return box;
 }
@@ -394,6 +395,18 @@ function recorder(t: Thread): HTMLElement {
     rec.start();
     stopTimer = window.setTimeout(() => rec?.stop(), 120_000);
     button.textContent = '⏹ Parar y enviar';
+  };
+  return button;
+}
+
+/** «Enviar PDF»: Marcos picks the diet in the system dialog; the program checks, seals and sends it in the conversation. */
+function pdfButton(t: Thread): HTMLElement {
+  const button = el('button', { class: 'ghost', textContent: '📄 Enviar PDF' });
+  button.onclick = async () => {
+    button.setAttribute('disabled', 'true');
+    button.textContent = 'Enviando…';
+    await call('chat:sendPdf', t.client, t.clientKey);
+    void renderMain();
   };
   return button;
 }

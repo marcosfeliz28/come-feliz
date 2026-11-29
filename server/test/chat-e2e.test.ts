@@ -23,7 +23,7 @@ import {
   handleCoachSend,
   handleCoachThreads,
 } from "../src/routes/chat";
-import { auth, makeEnv, NOW } from "./helpers/setup";
+import { auth, makeEnv, NOW, seedPlan } from "./helpers/setup";
 
 const random = (n: number) => crypto.getRandomValues(new Uint8Array(n));
 const CLIENT = "cf_e2e_client";
@@ -34,6 +34,7 @@ describe("chat from end to end", () => {
     const pub = publicKeys(coachKeys);
     const { d1, env } = makeEnv({ CHAT_ENABLED: "true", COACH_APP_PUBLIC_KEY: pub.COACH_APP_PUBLIC_KEY, COACH_BOX_KEY: pub.COACH_BOX_KEY });
     d1.execSql("INSERT INTO accounts (id, app_user_id, created_at) VALUES ('acct-e2e', ?, ?)", CLIENT, NOW);
+    seedPlan(d1, CLIENT);
     const phone = generateBoxKeys(random);
 
     const asPhone = async (h: (r: Request, e: typeof env, d?: { now?: () => number }) => Promise<Response>, body: unknown) => {

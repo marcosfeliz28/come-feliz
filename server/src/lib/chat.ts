@@ -8,7 +8,7 @@ import { base64UrlToBytes } from "./base64url";
 import { HttpError, isRecord } from "./http";
 import { verifyEd25519 } from "./session";
 
-export const CHAT_KINDS = ["text", "audio"] as const;
+export const CHAT_KINDS = ["text", "audio", "pdf"] as const;
 export type ChatKind = (typeof CHAT_KINDS)[number];
 
 /** Base64url characters of the ciphertext: a long text (about 12 KB) and a 2-minute voice note (about 420 KB). */
@@ -21,6 +21,17 @@ export const CHAT_LIMITS = {
   coachRequestsPerHour: 2000,
   planChars: 200_000,
   plansPerClient: 50,
+  /** A PDF travels as small sealed parts (a D1 row holds at most 2 MB): each part is a box of at most this many characters. */
+  pdfPartChars: 530_000,
+  /** The sealed header of a PDF (name, size, parts, sha256). */
+  pdfHeaderChars: 4_000,
+  /** At most 10 MB of PDF, in parts of 384 KB. */
+  pdfMaxBytes: 10 * 1024 * 1024,
+  pdfPartBytes: 384 * 1024,
+  pdfMaxParts: 28,
+  /** Ciphertext kept per client in total (about 5 PDFs of 10 MB). */
+  pdfBytesPerClient: 70_000_000,
+  pdfPartsPerHour: 400,
   /** The health form of a plan (routes/intake.ts): at most 60 000 characters of ciphertext. */
   intakeChars: 60_000,
 } as const;
@@ -50,12 +61,12 @@ const bad = (message: string) => new HttpError(400, "bad_request", message);
 export const isBoxKey = (v: unknown): v is string => typeof v === "string" && KEY.test(v);
 
 /** A cf-box-v1 the server can store: well formed, within the size of its kind. */
-export function parseBox(raw: unknown, kind: ChatKind | "plan" | "intake"): Box {
+export function parseBox(raw: unknown, kind: ChatKind | "plan" | "intake" | "pdfpart"): Box {
   if (!isRecord(raw) || raw.v !== 1) throw bad("El mensaje no es válido.");
   const { from, eph, nonce, ct, keys } = raw;
   if (!isBoxKey(from) || !isBoxKey(eph) || typeof nonce !== "string" || !NONCE.test(nonce)) throw bad("El mensaje no es válido.");
   const max =
-    kind === "audio" ? CHAT_LIMITS.audioChars : kind === "plan" ? CHAT_LIMITS.planChars : kind === "intake" ? CHAT_LIMITS.intakeChars : CHAT_LIMITS.textChars;
+    kind === "pdf" ? CHAT_LIMITS.pdfHeaderChars : kind === "pdfpart" ? CHAT_LIMITS.pdfPartChars : kind === "audio" ? CHAT_LIMITS.audioChars : kind === "plan" ? CHAT_LIMITS.planChars : kind === "intake" ? CHAT_LIMITS.intakeChars : CHAT_LIMITS.textChars;
   if (typeof ct !== "string" || ct.length < 22 || ct.length > max || !B64URL.test(ct)) throw bad("El mensaje es demasiado largo o no es válido.");
   if (!Array.isArray(keys) || keys.length < 1 || keys.length > 8) throw bad("El mensaje no es válido.");
   const parsed = keys.map((k) => {
@@ -108,6 +119,27 @@ export async function verifyCoachRequest(request: Request, body: Uint8Array, pub
 export async function acceptCoachTimestamp(db: D1Database, ts: number): Promise<boolean> {
   const res = await db.prepare("UPDATE coach_app_state SET last_timestamp = ? WHERE id = 1 AND last_timestamp < ?").bind(ts, ts).run();
   return (res.meta.changes ?? 0) === 1;
+}
+
+/** Days a finished plan keeps the chat (its last answers and the PDF can still be fetched). */
+export const CHAT_GRACE_DAYS = 30;
+
+/**
+ * Whether this client may use the chat: a personalized plan («plan», not a 21-day challenge) that is bought and not
+ * refunded or declared not viable: waiting for the form, in review, delivered, active or paused, or finished less
+ * than CHAT_GRACE_DAYS ago. Read from the server's own tables, never from the phone.
+ */
+export async function chatEligible(db: D1Database, appUserId: string, now: number): Promise<boolean> {
+  const row = await db
+    .prepare(
+      `SELECT 1 AS ok FROM plan_services s LEFT JOIN plan_purchases p ON p.purchase_key = s.purchase_key
+        WHERE s.app_user_id = ? AND s.kind = 'plan' AND p.refunded_at IS NULL
+          AND (s.state IN ('form_pending', 'in_review', 'delivered', 'active', 'paused') OR (s.state = 'finished' AND s.updated_at >= ?))
+        LIMIT 1`,
+    )
+    .bind(appUserId, now - CHAT_GRACE_DAYS * 24 * 3600 * 1000)
+    .first();
+  return row !== null;
 }
 
 export type ChatRow = {

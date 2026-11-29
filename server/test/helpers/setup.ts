@@ -293,3 +293,26 @@ export function subscriber(opts: {
   if (opts.coachMonths) nonSubs.comefeliz_coach_1m = opts.coachMonths.map(purchase);
   return { subscriber: { original_app_user_id: opts.original, entitlements, non_subscriptions: nonSubs } };
 }
+
+/** A bought personalized plan for `appUserId` (what the chat checks): its purchase and its service. */
+export function seedPlan(d1: FakeD1, appUserId: string, state = "form_pending", opts: { refunded?: boolean; kind?: "plan" | "guide"; updatedAt?: number } = {}): void {
+  const key = `test:${appUserId}:${state}:${opts.kind ?? "plan"}`;
+  d1.execSql(
+    "INSERT INTO plan_purchases (purchase_key, app_user_id, product, store, sandbox, purchased_at, refunded_at, created_at) VALUES (?, ?, 'plan_4', 'test', 1, ?, ?, ?)",
+    key,
+    appUserId,
+    NOW,
+    opts.refunded ? NOW : null,
+    NOW,
+  );
+  d1.execSql(
+    "INSERT INTO plan_services (id, app_user_id, purchase_key, product, kind, state, created_at, updated_at) VALUES (?, ?, ?, 'plan_4', ?, ?, ?, ?)",
+    `svc-${key}`.slice(0, 60),
+    appUserId,
+    key,
+    opts.kind ?? "plan",
+    state,
+    NOW,
+    opts.updatedAt ?? NOW,
+  );
+}

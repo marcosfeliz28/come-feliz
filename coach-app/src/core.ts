@@ -7,6 +7,7 @@ import { ed25519 } from '@noble/curves/ed25519';
 import { sha256 } from '@noble/hashes/sha256';
 
 import { fromBase64Url, toBase64Url } from '../../src/lib/base64';
+import { decodePdfHeader, encodePdfHeader, pdfHeaderFor, splitPdf, type PdfHeader } from '../../src/lib/chatPdf';
 import { decodeAudio, decodeText, encodeAudio, encodeText, type AudioType } from '../../src/lib/chatPayload';
 import { parseIntake, type IntakePayload } from '../../src/lib/intakeForm';
 import { generateBoxKeys, open, publicKeyOf, safetyCode, seal, type BoxKeys, type Random, type SealedBox } from '../../src/lib/e2e';
@@ -45,10 +46,12 @@ export function signedText(path: string, timestamp: number, body: Uint8Array): s
 }
 
 export type Thread = { client: string; clientKey: string; lastSeq: number | null; lastAt: number | null; unread: number };
-export type WireMessage = { seq: number; id: string; sender: 'client' | 'coach'; kind: 'text' | 'audio'; box: SealedBox; createdAt: number; readAt: number | null };
+export type WireMessage = { seq: number; id: string; sender: 'client' | 'coach'; kind: 'text' | 'audio' | 'pdf'; box: SealedBox; createdAt: number; readAt: number | null };
 export type OpenedMessage = Omit<WireMessage, 'box'> & {
   text?: string;
   audio?: { type: AudioType; seconds: number; base64: string };
+  /** A PDF sent by Marcos: name, size and hash only; the file stays in the server's parts. */
+  pdf?: PdfHeader;
   /** False when the box did not open (another key, or changed on the way): shown as «no se pudo leer». */
   ok: boolean;
 };
@@ -121,6 +124,7 @@ export class CoachClient {
     try {
       const plain = open(box, this.keys.box, m.sender === 'client' ? clientKey : this.keys.box.publicKey);
       if (m.kind === 'text') return { ...rest, ok: true, text: decodeText(plain) };
+      if (m.kind === 'pdf') return { ...rest, ok: true, pdf: decodePdfHeader(plain) };
       const a = decodeAudio(plain);
       return { ...rest, ok: true, audio: { type: a.type, seconds: a.seconds, base64: toBase64(a.bytes) } };
     } catch {
@@ -140,6 +144,24 @@ export class CoachClient {
   sendAudio(client: string, clientKey: string, audio: { type: AudioType; seconds: number; bytes: Uint8Array }) {
     const box = seal(encodeAudio(audio), this.keys.box, [clientKey, this.keys.box.publicKey], this.random);
     return this.request<{ seq: number; createdAt: number; notified: boolean }>('/v1/coach-app/send', { client, id: this.newId(), kind: 'audio', box });
+  }
+
+  /**
+   * Sends a PDF (a diet): checked here first (it starts with %PDF, at most 10 MB; the server only sees ciphertext), cut
+   * into parts, each sealed for the client and for Marcos and uploaded; then the message with the sealed header goes
+   * last, so the client never sees a file with missing parts. Throws 'not_pdf', 'empty' or 'too_big' before sending.
+   */
+  async sendPdf(client: string, clientKey: string, name: string, bytes: Uint8Array, onPart?: (done: number, total: number) => void) {
+    const header = pdfHeaderFor(name, bytes);
+    const id = this.newId();
+    const to = [clientKey, this.keys.box.publicKey];
+    const parts = splitPdf(bytes);
+    for (let idx = 0; idx < parts.length; idx++) {
+      await this.request('/v1/coach-app/file-part', { client, id, idx, total: parts.length, box: seal(parts[idx]!, this.keys.box, to, this.random) });
+      onPart?.(idx + 1, parts.length);
+    }
+    const box = seal(encodePdfHeader(header), this.keys.box, to, this.random);
+    return this.request<{ seq: number; createdAt: number; notified: boolean }>('/v1/coach-app/send', { client, id, kind: 'pdf', box });
   }
 
   markRead(client: string, upTo: number) {

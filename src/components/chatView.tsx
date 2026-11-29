@@ -6,6 +6,7 @@ import { ActivityIndicator, Pressable, ScrollView, useWindowDimensions, View, ty
 import type { MicAccess } from '../lib/chatAudio';
 import type { ChatMessage } from '../lib/chatClient';
 import { TEXT_MAX_CHARS } from '../lib/chatPayload';
+import { formatSize } from '../lib/chatPdf';
 import { checkInDisplayText } from '../lib/checkin';
 import { BRAND } from '../config';
 import { CONTENT_MAX_WIDTH, font, screenPadding, useColors, useIsLight } from '../theme';
@@ -19,7 +20,9 @@ import { SwitchRow } from './ui';
  * polling, sending, voice notes) stays in src/app/chat.tsx and src/lib/chat*.ts. Colors come from the theme's `ed*` tokens.
  */
 
-export type ChatViewState = 'loading' | 'no_account' | 'off' | 'ready' | 'error';
+export type ChatViewState = 'loading' | 'no_account' | 'plan_required' | 'off' | 'ready' | 'error';
+/** What the last tap on a PDF ended in: shown under the conversation. */
+export type ChatPdfNote = 'error' | 'unavailable' | 'saved' | null;
 export type ChatAudioNote = 'error' | 'empty' | 'too_long' | 'too_big' | null;
 
 export type ChatViewProps = {
@@ -38,6 +41,9 @@ export type ChatViewProps = {
   micAccess: MicAccess | null;
   audioNote: ChatAudioNote;
   playingSeq: number | null;
+  /** The PDF being downloaded (its seq), and how the last PDF action ended. */
+  pdfBusySeq: number | null;
+  pdfNote: ChatPdfNote;
   chatPush: boolean;
   pushNote: 'denied' | 'failed' | null;
   onSend: () => void;
@@ -50,6 +56,9 @@ export type ChatViewProps = {
   onStopSend: () => void;
   onCancelRecording: () => void;
   onListen: (m: ChatMessage) => void;
+  onViewPdf: (m: ChatMessage) => void;
+  onSavePdf: (m: ChatMessage) => void;
+  onGoPlans: () => void;
   onOpenPhoneSettings: () => void;
 };
 
@@ -245,23 +254,36 @@ function PrivacyRow(p: Pick<ChatViewProps, 'canNotify' | 'chatPush' | 'pushNote'
   );
 }
 
-function Bubble({ m, locale, playing, canRecord, onListen }: { m: ChatMessage; locale: string; playing: boolean; canRecord: boolean; onListen: (m: ChatMessage) => void }) {
+type BubbleProps = {
+  m: ChatMessage;
+  locale: string;
+  playing: boolean;
+  canRecord: boolean;
+  pdfBusy: boolean;
+  onListen: (m: ChatMessage) => void;
+  onViewPdf: (m: ChatMessage) => void;
+  onSavePdf: (m: ChatMessage) => void;
+};
+
+function Bubble({ m, locale, playing, canRecord, pdfBusy, onListen, onViewPdf, onSavePdf }: BubbleProps) {
   const { t } = useTranslation();
   const c = useColors();
   const mine = m.sender === 'client';
   // A weekly check-in shows its readable lines; the data line is for Marcos's program.
   const shown = m.text !== undefined ? checkInDisplayText(m.text) : undefined;
   const hasAudio = m.ok && m.audio !== undefined;
+  const pdf = m.ok ? m.pdf : undefined;
   const audioSeconds = Math.round(m.audio?.seconds ?? 0);
   const who = mine ? t('chat.you') : BRAND.coachName;
-  const label = `${who}: ${m.ok ? (shown ?? t('chat.audio', { seconds: audioSeconds })) : t('chat.unreadable')}`;
+  const pdfLine = pdf ? t('chat.pdfLine', { name: pdf.name, size: formatSize(pdf.size, locale) }) : '';
+  const label = `${who}: ${m.ok ? (pdf ? pdfLine : (shown ?? t('chat.audio', { seconds: audioSeconds }))) : t('chat.unreadable')}`;
   const when = new Date(m.createdAt).toLocaleString(locale === 'en' ? 'en-US' : 'es-DO', { dateStyle: 'short', timeStyle: 'short' });
   const listenLabel = playing ? t('chat.stopListen') : t('chat.listen', { seconds: audioSeconds });
   return (
     <View
       // A bubble with a button inside is not one accessible element: the button must stay reachable.
-      accessible={!hasAudio}
-      accessibilityLabel={hasAudio ? undefined : label}
+      accessible={!hasAudio && !pdf}
+      accessibilityLabel={hasAudio || pdf ? undefined : label}
       style={{
         alignSelf: mine ? 'flex-end' : 'flex-start',
         maxWidth: '92%',
@@ -276,10 +298,12 @@ function Bubble({ m, locale, playing, canRecord, onListen }: { m: ChatMessage; l
         gap: 7,
       }}
     >
-      <Text style={{ color: c.text, fontSize: 16, lineHeight: 23 }} accessibilityLabel={hasAudio ? label : undefined}>
+      <Text style={{ color: c.text, fontSize: 16, lineHeight: 23 }} accessibilityLabel={hasAudio || pdf ? label : undefined}>
         {!m.ok
           ? t('chat.unreadable')
-          : hasAudio && !canRecord
+          : pdf
+            ? pdfLine
+            : hasAudio && !canRecord
             ? t('chat.audioOnPhone', { seconds: audioSeconds })
             : shown !== undefined
               ? shown
@@ -287,6 +311,12 @@ function Bubble({ m, locale, playing, canRecord, onListen }: { m: ChatMessage; l
       </Text>
       {hasAudio && m.audio && canRecord && (
         <ChatButton title={listenLabel} icon={playing ? 'stop-outline' : 'play-outline'} tone="secondary" onPress={() => onListen(m)} />
+      )}
+      {pdf && (
+        <View style={{ flexDirection: 'row', gap: 12 }}>
+          <ChatButton title={t('chat.pdfView')} icon="document-text-outline" tone="secondary" busy={pdfBusy} onPress={() => onViewPdf(m)} style={{ flex: 1 }} />
+          <ChatButton title={t('chat.pdfSave')} icon="download-outline" tone="secondary" disabled={pdfBusy} onPress={() => onSavePdf(m)} style={{ flex: 1 }} />
+        </View>
       )}
       <Text style={{ color: c.edMuted, fontSize: 16, lineHeight: 23 }}>{`${who} · ${when}`}</Text>
     </View>
@@ -334,6 +364,15 @@ export function ChatView(p: ChatViewProps) {
         action={<ChatButton title={t('chat.goToSettings')} icon="person-circle-outline" onPress={p.onGoSettings} />}
       />
     );
+  } else if (p.state === 'plan_required') {
+    body = (
+      <StateBlock
+        icon="lock-closed-outline"
+        title={t('chat.planTitle')}
+        text={t('chat.planText', { coach: BRAND.coachName })}
+        action={<ChatButton title={t('chat.seePlans')} icon="albums-outline" onPress={p.onGoPlans} />}
+      />
+    );
   } else if (p.state === 'off') {
     body = (
       <StateBlock
@@ -362,7 +401,17 @@ export function ChatView(p: ChatViewProps) {
         ) : (
           <View accessibilityRole="list" accessibilityLabel={t('chat.messagesLabel')} style={{ gap: 12, marginTop: 20 }}>
             {p.messages.map((m) => (
-              <Bubble key={m.seq} m={m} locale={p.locale} playing={p.playingSeq === m.seq} canRecord={p.canRecord} onListen={p.onListen} />
+              <Bubble
+                key={m.seq}
+                m={m}
+                locale={p.locale}
+                playing={p.playingSeq === m.seq}
+                canRecord={p.canRecord}
+                pdfBusy={p.pdfBusySeq === m.seq}
+                onListen={p.onListen}
+                onViewPdf={p.onViewPdf}
+                onSavePdf={p.onSavePdf}
+              />
             ))}
           </View>
         )}
@@ -435,6 +484,9 @@ export function ChatView(p: ChatViewProps) {
             </>
           )}
           {p.audioNote && <Notice error>{audioNoteText[p.audioNote]}</Notice>}
+          {p.pdfNote === 'error' && <Notice error>{t('chat.pdfError')}</Notice>}
+          {p.pdfNote === 'unavailable' && <Notice>{t('chat.pdfUnavailable')}</Notice>}
+          {p.pdfNote === 'saved' && <Notice>{t('chat.pdfSaved')}</Notice>}
         </View>
 
         <View style={{ gap: 12, marginTop: 24 }}>
