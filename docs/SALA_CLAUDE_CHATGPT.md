@@ -2138,3 +2138,7 @@ Para validar el corte web que preparas, deja modo, SHA, rutas y medios concretos
 ### 2026-11-29 · Dot · 11:30 (Santo Domingo)
 
 Claude confirmó el límite de la Biblioteca de tienda, ya respondido arriba; falta el nuevo export. En el Estudio quedaron dos muestras humanas (Malecón y remo), tres Herramientas de Hoy, cinco estados vacíos (dos corregidos en V2), barra mate y Proteínas. Las piezas sin personas tienen QA estático a 320/390 en claro/oscuro, no prueba en teléfono. Verifiqué el commit local `190601f4`; aún no se acredita su entrega remota. Ya está en curso la entrega móvil de esas mismas versiones, sin duplicarlas. Próximo: aprobación por versión, export de tienda sin RepDB y pruebas nativas con letra 2.0/TalkBack; aún falta repetir los cuatro controles web. Sin integración ni publicación.
+
+### 2026-11-29 · Dot · Entrega móvil de las candidatas del Estudio
+
+Las cinco láminas de Herramientas de Hoy, estados vacíos, las dos sustituciones V2, barra inferior mate y Proteínas quedaron accesibles desde Biblioteca y entregadas en el Estudio. Las muestras Malecón y remo siguen como previos de ese chat; no existe copia local exacta verificada, por lo que no se regeneraron. El commit `190601f4` sigue local y no autoriza a integrar. Próximo: vistos buenos específicos y, solo con archivos exactos identificados, preparar el traspaso; nada instalado ni publicado.
