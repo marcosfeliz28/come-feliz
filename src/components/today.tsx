@@ -328,12 +328,13 @@ export function WhatToEatCard({ idea, onPress }: { idea: { name: string; kind: F
 export function NextStepCard({ text, onPress }: { text: string; onPress: () => void }) {
   const { t } = useTranslation();
   const c = useColors();
+  const light = useIsLight();
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={`${t('diary.nextStepTitle')}. ${text}`}
-      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 64, padding: spacing.lg, borderRadius: radius.xl, backgroundColor: c.surfaceAlt, opacity: pressed ? 0.75 : 1 })}
+      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 64, padding: spacing.lg, borderRadius: radius.xl, backgroundColor: c.surfaceAlt, ...relief('neutral', pressed, light) })}
     >
       <Ionicons name="footsteps-outline" size={28} color={c.brand} />
       <View style={{ flex: 1, gap: 2 }}>

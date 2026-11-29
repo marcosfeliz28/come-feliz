@@ -22,7 +22,8 @@ import { PlanProgress } from '../../components/seguimientoEditorial';
 import { productKind } from '../../lib/plans';
 import { coachTimeActive, hasFeature } from '../../lib/tiers';
 import { useApp, useTier } from '../../store/app';
-import { CONTENT_MAX_WIDTH, font, radius, spacing, useColors } from '../../theme';
+import { relief } from '../../lib/relief';
+import { CONTENT_MAX_WIDTH, font, radius, spacing, useColors, useIsLight } from '../../theme';
 
 /**
  * The coach (redesign of 2 October 2026, COA01 and COA02): who the coach is (initials until there
@@ -222,6 +223,7 @@ function PersonalPlanCard({ service }: { service: PlanService }) {
 
 function SoftRow({ icon, title, text, href }: { icon: IconName; title: string; text: string; href: Href }) {
   const c = useColors();
+  const light = useIsLight();
   return (
     <Pressable
       onPress={() => router.push(href)}
@@ -235,7 +237,7 @@ function SoftRow({ icon, title, text, href }: { icon: IconName; title: string; t
         padding: spacing.lg,
         borderRadius: radius.lg,
         backgroundColor: c.surfaceAlt,
-        opacity: pressed ? 0.7 : 1,
+        ...relief('neutral', pressed, light),
       })}
     >
       <View style={{ width: 44, height: 44, borderRadius: radius.md, backgroundColor: c.surface, alignItems: 'center', justifyContent: 'center' }}>

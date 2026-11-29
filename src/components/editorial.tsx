@@ -8,6 +8,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { BRAND } from '../config';
 import { brandCaps, brandSplit } from '../lib/brandText';
 import { useReducedMotion } from '../lib/motion';
+import { relief } from '../lib/relief';
 import { CONTENT_MAX_WIDTH, ED_RADIUS, edType, font, useColors, useIsLight } from '../theme';
 import { Text } from './typography';
 import { TopInsetCover } from './TopInsetCover';
@@ -283,8 +284,9 @@ export function EdButton({
             alignItems: 'center',
             justifyContent: 'center',
             gap: 10,
-            opacity: disabled ? 0.45 : pressed ? 0.8 : 1,
+            opacity: disabled ? 0.45 : 1,
           },
+          disabled ? null : relief(tone === 'mint' || tone === 'ink' ? 'forest' : 'neutral', pressed && !reduced, light),
           style,
         ]}
       >
