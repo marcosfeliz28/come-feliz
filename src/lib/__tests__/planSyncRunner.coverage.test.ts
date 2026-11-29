@@ -107,11 +107,8 @@ describe('runPlanSync, details', () => {
     expect((await runPlanSync(other.deps)).status).toBe('error');
   });
 
-  // BUG (not fixed here, see docs/REVISION_COBERTURA_2026-11-29.md): `Array.isArray(answer.services) ? … : []` turns an
-  // answer without a list (a malformed 200) into «no services», and saveServerServices then deletes every bought
-  // service, its marks and its queue from the phone. The header of the file promises that nothing local is removed
-  // because of an answer that cannot be trusted.
-  it.skip('BUG: an answer whose `services` is not a list stores nothing (it must not wipe the local services)', async () => {
+  // Fixed 29 Nov 2026: a malformed 200 (no `services` list) must not wipe the local services.
+  it('an answer whose `services` is not a list stores nothing (it must not wipe the local services)', async () => {
     const { deps, calls } = fakes({ fetchServices: async () => ({ serverTime: 1, accountEpoch: 0, purchasesChecked: true } as never) });
     const res = await runPlanSync(deps);
     expect(res.status).not.toBe('ok');

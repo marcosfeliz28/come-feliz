@@ -65,7 +65,9 @@ export async function runPlanSync(deps: PlanSyncDeps): Promise<PlanSyncOutcome> 
       await deps.drop(res.rejected.map((r) => r.id));
     }
     const answer = await deps.fetchServices();
-    const services = verifiedServices(account, Array.isArray(answer.services) ? answer.services : [], deps.publicKey);
+    // An answer without a list cannot be trusted: storing «no services» would delete the bought ones from the phone.
+    if (!Array.isArray(answer.services)) return { status: 'error', at };
+    const services = verifiedServices(account, answer.services, deps.publicKey);
     if (!services) return { status: 'bad_signature', at };
     // The account may have changed while we waited: never store one account's services under another.
     if ((await deps.account()) !== account) return { status: 'no_account', at };
