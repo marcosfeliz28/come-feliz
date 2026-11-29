@@ -146,3 +146,8 @@ Pedido de Marcos: nada de iconos planos junto a las fotos y objetos 3D.
 - Visto y sin arreglar: en Progreso, las fechas del eje de «Calorías registradas» se enciman (letra 1.1).
 Cambia el diseño aprobado de esas dos pantallas; revisar con ChatGPT.
 
+
+## Encargo 13 (29 nov, PC): equipo cargado
+- Rama principal traída: `420d40f3`.
+- En `.claude/agents/`: pensador, asesor, explorador, constructor, revisor, obrero, mensajero, integrador-imagenes y qa-visual (9). Skill `equipo` presente.
+- `/agents` no se puede escribir en la app de escritorio, y esta sesión se abrió en otra carpeta: los agentes no aparecen como tipos propios aquí. Se confirman por sus archivos; reparto con agentes genéricos y su modelo e instrucciones.
