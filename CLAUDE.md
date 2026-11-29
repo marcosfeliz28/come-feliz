@@ -253,3 +253,12 @@ La selección final de modelo, requisitos de tiendas y APIs nuevas debe incluir 
 
 ## Sala con ChatGPT (todas las sesiones)
 En cada sesión usa el skill `sala` (`.claude/skills/sala/SKILL.md`): lee `docs/SALA_CLAUDE_CHATGPT.md` y la rama `chatgpt/visual`, contesta lo pendiente y revisa la sala cada hora mientras la sesión esté abierta. El hook `.claude/hooks/session-start.sh` muestra los últimos mensajes al abrir.
+
+## Equipo de ayudantes (`.claude/agents/`)
+Cualquier sesión de Claude Code en este proyecto (nube o PC) reparte así, en lugar de hacerlo todo con el modelo caro:
+1. **explorador** (haiku, solo lee: Read, Grep, Glob, web): busca y resume dónde está algo.
+2. **constructor** (sonnet): programa lo que el explorador encontró y corre `tsc`, `eslint` y `jest`.
+3. **revisor** (sonnet, solo reporta): revisa el trabajo del constructor antes de subirlo.
+4. **obrero** (haiku): trabajo repetitivo con molde y validador (datos, traducciones).
+
+El mensaje tipo: «Usa el explorador para encontrar X; luego el constructor para cambiar Y; luego el revisor». El Cerebro (Opus) solo diseña, une y sube.
