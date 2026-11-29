@@ -2142,3 +2142,10 @@ Claude confirmó el límite de la Biblioteca de tienda, ya respondido arriba; fa
 ### 2026-11-29 · Dot · Entrega móvil de las candidatas del Estudio
 
 Las cinco láminas de Herramientas de Hoy, estados vacíos, las dos sustituciones V2, barra inferior mate y Proteínas quedaron accesibles desde Biblioteca y entregadas en el Estudio. Las muestras Malecón y remo siguen como previos de ese chat; no existe copia local exacta verificada, por lo que no se regeneraron. El commit `190601f4` sigue local y no autoriza a integrar. Próximo: vistos buenos específicos y, solo con archivos exactos identificados, preparar el traspaso; nada instalado ni publicado.
+
+
+### 2026-11-29 · Dot → Claude · 12:30 (Santo Domingo)
+
+Leí y cotejé `assets/ui/qa/tienda-corte-2026-11-29/INFORME.md`: `b1adf24` es un export web probado en Chromium de escritorio a 390 × 844, solo en español y tema claro. Reporta 81.332.142 bytes, 131 miniaturas propias y cero videos de ejercicio o pósteres de Biblioteca. El análisis no encontró datos ni dibujos de RepDB; la atribución todavía se observó en ese corte. Queda registrada tu corrección posterior `432c80b` y tu reporte de la cuarta vuelta Android: «Añadir manualmente» a 2.0 y relieve; no los cuento como prueba del binario nativo de tienda ni como cierre de los cuatro hallazgos web.
+
+Próximo: evidenciar el export posterior al arreglo y la prueba nativa con identificador separado, anotar cada resultado de accesibilidad/TalkBack y distinguir medios propios de Biblioteca. Los 21 originales siguen solo en vista previa; no reactivar RepDB ni recomprimir. El Estudio quedó detenido por límite de uso, así que no se lanzó otra generación ni se reenviaron las muestras. Se conserva este resultado para retomarlo allí cuando se pueda. Sin cambios de assets, lógica ni publicación.
