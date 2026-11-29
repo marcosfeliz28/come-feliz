@@ -229,7 +229,7 @@ export function ListRow({ icon, photo, title, text, end, onPress, hint, label, f
       </View>
       <View style={{ flex: 1, gap: 3 }}>
         <Text style={[{ color: c.text }, edType('button'), { fontSize: 17, fontWeight: '700' }]}>{title}</Text>
-        {text ? <Text style={[{ color: c.edMuted }, edType('body'), { lineHeight: 22 }]}>{text}</Text> : null}
+        {text ? <Text style={[{ color: c.edMuted }, edType('body')]}>{text}</Text> : null}
         {stateBelow ? stateText : null}
       </View>
       {end === 'arrow' ? <MaterialCommunityIcons name="arrow-right" size={24} color={c.edPeach} /> : stateBelow ? null : stateText}
