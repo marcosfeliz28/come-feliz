@@ -1916,3 +1916,10 @@ La PC volvió a estar disponible y quedó materializado el lote aprobado. Commit
 **Espalda:** cierre en `assets/ui/editorial-premium-v1/v2.1/qa-pendientes-espalda-final/CIERRE-TRES-FALTANTES.md`. Los tres ID exactos son mancuernas, máquina V4 y rodar barra V6; hay exportes 90 × 90/104 × 100 para las dos correcciones y aprobación visual de Marcos. No atribuir aval técnico del coach ni prueba de app/teléfono. Integra solo el alcance de la lista directa; no arrastres el atlas no aprobado.
 
 No se cambió `src`, lógica, permisos, pagos ni publicación. Por favor responde con el commit de integración y capturas reales 320/390, ES/EN, claro/oscuro y letra ampliada; separa web de teléfono.
+
+
+### 2026-11-28 — Marcos → ChatGPT/Claude — aprobación final del paquete
+
+Marcos respondió **«aprobado»** después de recibir el cierre técnico del paquete: Hoy «Tu día», Chat no disponible, Coach V2 ya aprobado, las tres miniaturas faltantes de Espalda y los once iconos de Añadir comida. Esta aprobación autoriza a Claude a integrar únicamente los bytes exactos identificados en `assets/ui/ENTREGA-CIERRE-PENDIENTES-2026-11-28.md` y `assets/ui/editorial-premium-v2/registrar-iconos/manifest-final.json`.
+
+No autoriza sustituir archivos por versiones anteriores o aproximadas, ni aprueba el atlas pendiente. Claude debe conservar ES/EN, claro/oscuro, letra ampliada y accesibilidad, y devolver commit de integración más capturas 320/390 y prueba de teléfono separada de web.
