@@ -41,8 +41,9 @@ través de la revisión semanal (check-in) que el cliente manda por el chat, y a
    `auto` **con esa etiqueta**; todo lo demás se trata como «para Marcos».
 5. **Crisis**: el texto es **fijo** (nunca lo escribe el modelo): amable, pide hablar con un profesional de salud o
    llamar al 911 / emergencias, y avisa que Marcos lo verá. Se envía y se levanta una alerta **urgente** (notificación
-   del sistema, sin nombres ni texto, y primero en «Clientes para hoy»). Esto solo funciona con el interruptor
-   encendido: apagado, el programa no analiza nada.
+   del sistema, sin nombres ni texto, y primero en «Clientes para hoy»). Con el interruptor APAGADO el programa
+   igual revisa cada mensaje nuevo con las palabras de `redLines.ts`, solo en la PC (sin Claude ni red): crisis →
+   alerta urgente, salud o dieta → marca «para ti». Apagado, jamás envía nada al cliente, ni el texto fijo.
 6. Límites en el programa: 1 respuesta automática por cliente cada 6 horas, 20 al día, cada mensaje se juzga una sola
    vez, máx. 3 por ronda (cada 30 s), y **cualquier error deja el mensaje para Marcos** sin reintentar. Los mensajes de
    voz y las revisiones semanales no se responden solos. Tras una respuesta automática el mensaje del cliente queda

@@ -20,6 +20,8 @@ export type AssistantSettings = {
   faq: string;
   /** Per client: the last message (seq) already looked at, so each one is judged once. */
   done: Record<string, number>;
+  /** Per client: last message (seq) the LOCAL red-line wall already looked at (works with the switch off). */
+  seen: Record<string, number>;
   /** When the last auto-replies went out (ms), for the limits. */
   sent: { client: string; at: number }[];
   /** Messages the assistant left for Marcos (never auto-answered), newest last. */
@@ -28,13 +30,14 @@ export type AssistantSettings = {
 
 export type Flag = { client: string; seq: number; at: number; category: string; urgent: boolean };
 
-export const DEFAULT_ASSISTANT: AssistantSettings = { auto: false, faq: '', done: {}, sent: [], flags: [] };
+export const DEFAULT_ASSISTANT: AssistantSettings = { auto: false, faq: '', done: {}, seen: {}, sent: [], flags: [] };
 
 export function cleanAssistant(raw: unknown): AssistantSettings {
   const r = (typeof raw === 'object' && raw !== null ? raw : {}) as Partial<AssistantSettings>;
   return {
     auto: r.auto === true,
     faq: typeof r.faq === 'string' ? r.faq.slice(0, ASSISTANT_LIMITS.faqChars) : '',
+    seen: typeof r.seen === 'object' && r.seen !== null ? r.seen : {},
     done: typeof r.done === 'object' && r.done !== null ? r.done : {},
     sent: Array.isArray(r.sent) ? r.sent.slice(-200) : [],
     flags: Array.isArray(r.flags) ? r.flags.slice(-100) : [],

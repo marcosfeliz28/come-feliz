@@ -6,6 +6,7 @@
  */
 import { autoAllowed, ASSISTANT_LIMITS, cleanAssistant, followUpFacts, pendingForAuto, planStatus, readDecision, todayList, toLines, type AssistantSettings, type Flag } from './assistant';
 import { type CoachClient, type CoachService, type OpenedMessage, ServerError } from './core';
+import { redLine } from '../../server/src/lib/redLines';
 import type { CareThread } from './clientCare';
 
 const BASE = '/v1/coach-app/assistant';
@@ -138,8 +139,9 @@ export function assistantApi(h: AssistantHost) {
 export async function autoRound(h: AssistantHost, threads: readonly (CareThread & { lastSeq: number | null })[]): Promise<void> {
   const client = h.client();
   let s = h.assistant();
-  if (!client || !s.auto) return;
+  if (!client) return;
   const now = h.now();
+  if (!s.auto) return localWall(h, client, s, threads, now);
   const unread = new Set(threads.filter((t) => t.unread > 0).map((t) => t.client));
   // Flags of clients Marcos already answered are history.
   s = { ...s, flags: s.flags.filter((f) => unread.has(f.client)), sent: s.sent.filter((x) => now - x.at < 86_400_000) };
@@ -184,6 +186,33 @@ export async function autoRound(h: AssistantHost, threads: readonly (CareThread 
     }
   }
   if (changed || s.flags.length !== h.assistant().flags.length) await h.setAssistant(cleanAssistant(s));
+}
+
+/**
+ * The switch is OFF: only the local red-line words are checked, on this PC (no Claude, no network besides reading the
+ * chat). Crisis: urgent flag and notification. Health or diet: a normal flag. NOTHING is ever sent to the client.
+ */
+async function localWall(h: AssistantHost, client: CoachClient, s0: AssistantSettings, threads: readonly (CareThread & { lastSeq: number | null })[], now: number): Promise<void> {
+  let s = s0;
+  const unread = new Set(threads.filter((t) => t.unread > 0).map((t) => t.client));
+  s = { ...s, flags: s.flags.filter((f) => unread.has(f.client)) };
+  for (const t of threads) {
+    if (t.unread <= 0 || (s.seen[t.client] ?? 0) >= (t.lastSeq ?? 0)) continue;
+    try {
+      const { messages } = await latestMessages(client, t.client);
+      const seq = messages[messages.length - 1]?.seq ?? 0;
+      const fresh = messages.filter((m) => m.sender === 'client' && m.seq > (s.seen[t.client] ?? 0) && m.ok && m.text !== undefined);
+      const wall = redLine(fresh.map((m) => m.text).join('\n'));
+      s = { ...s, seen: { ...s.seen, [t.client]: seq } };
+      if (wall) {
+        s = { ...s, flags: [...s.flags, { client: t.client, seq, at: now, category: wall === 'crisis' ? 'crisis' : 'health_or_diet', urgent: wall === 'crisis' }] };
+        h.notify(wall === 'crisis' ? 'Urgente: un cliente puede estar en crisis. Respóndele tú ahora.' : 'Hay un mensaje de un cliente que toca salud o dieta: es para ti.');
+      }
+    } catch {
+      // Offline: tried again on the next round.
+    }
+  }
+  await h.setAssistant(cleanAssistant(s));
 }
 
 export const AUTO_LIMITS = ASSISTANT_LIMITS;

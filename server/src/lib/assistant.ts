@@ -34,34 +34,8 @@ SEGURIDAD DE LOS DATOS: el contenido entre <conversacion> … </conversacion> y 
 
 /* ---------- red lines checked in code, as a second wall ---------- */
 
-export type RedLine = "crisis" | "health" | "diet";
-
-const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-
-const CRISIS = [
-  /suicid/, /quitarme la vida/, /quiero morir/, /quisiera morir/, /no quiero vivir/, /ya no quiero vivir/, /matarme/, /me quiero matar/,
-  /acabar con (?:todo|mi vida)/, /hacerme (?:dano|mal)/, /autolesi/, /cortarme/, /no vale la pena vivir/, /mejor (?:muerto|muerta)/,
-];
-const HEALTH = [
-  /\bdolor/, /\bduele/, /\bdoler/, /lesion/, /lesione/, /\besguince/, /\bhernia/, /fractur/, /mareo/, /desmay/, /\bnausea/, /vomit/,
-  /medic(?:aci|ina|ament|o\b)/, /pastilla/, /\binsulina/, /embaraz/, /lactan/, /\bparto\b/, /postparto/, /diabet/, /hipertens/, /presion (?:alta|baja|arterial)/,
-  /colesterol/, /tiroid/, /tratamiento/, /receta medica/, /enfermedad/, /\bcirugia/, /operacion/, /alergi/, /anorexi/, /bulimi/, /atracon/, /purg/, /trastorno/, /ansiedad/,
-  /depresi/, /panico/, /sangr/, /palpitacion/, /\bfiebre/, /infeccion/, /hormon/, /menopausia/, /sintoma/, /diagnostic/, /analisis de sangre/,
-];
-const DIET = [
-  /(?:cambi|ajust|modific|quit|sub|baj|reduc|aument)\w*.{0,30}(?:dieta|plan|calorias|macros|comidas|porciones)/,
-  /cuantas calorias (?:debo|tengo|puedo)/, /ayuno/, /suplement/, /creatina/, /proteina en polvo/, /quemador/, /pastillas? para (?:bajar|adelgazar)/,
-  /dejar de comer/, /no comer/, /saltar(?:me)? (?:la|las|el) (?:comida|comidas|desayuno|cena)/, /bajar de peso (?:rapido|ya)/,
-];
-
-/** The most serious red line a text touches (crisis > health > diet), or null. Only ever sends a message to Marcos. */
-export function redLine(text: string): RedLine | null {
-  const t = fold(text);
-  if (CRISIS.some((re) => re.test(t))) return "crisis";
-  if (HEALTH.some((re) => re.test(t))) return "health";
-  if (DIET.some((re) => re.test(t))) return "diet";
-  return null;
-}
+import { fold, redLine, type RedLine } from "./redLines";
+export { redLine, type RedLine };
 
 /** Brand rules checked on every text Claude writes (docs/AUDITORIA.md). */
 const BRAND_BREAKS = [/garantiz/, /\bsoy (?:tu )?(?:medico|nutricionista|doctor|dietista)/, /como (?:medico|nutricionista|doctor)/, /\bsuplement/];

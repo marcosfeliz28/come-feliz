@@ -99,12 +99,35 @@ function host(assistant: AssistantSettings, messagesByClient: Record<string, Ope
 const thread = (client: string, lastSeq: number) => ({ client, lastAt: NOW, unread: 1, lastSeq });
 
 describe("assistant (program): the automatic round", () => {
-  it("does nothing, and sends nothing to the server, while the switch is off", async () => {
+  it("sends nothing to the server or the client while the switch is off", async () => {
     const m = [msg("client", "¿cómo mando fotos?")];
     const w = host({ ...DEFAULT_ASSISTANT }, { c1: m }, () => ({}));
     await autoRound(w.h, [thread("c1", m[0]!.seq)]);
     expect(w.requests).toHaveLength(0);
     expect(w.sentTexts).toHaveLength(0);
+  });
+
+  it("switch OFF: a crisis message only alerts Marcos (urgent, first in «hoy»): no send, no Claude call", async () => {
+    const m = [msg("client", "Ya no quiero vivir")];
+    const w = host({ ...DEFAULT_ASSISTANT }, { c1: m }, () => ({}));
+    const th = thread("c1", m[0]!.seq);
+    await autoRound(w.h, [th]);
+    await autoRound(w.h, [th]);
+    expect(w.requests).toHaveLength(0);
+    expect(w.sentTexts).toHaveLength(0);
+    expect(w.notes).toHaveLength(1);
+    expect(w.notes[0]).toContain("Urgente");
+    expect(w.state.assistant.flags).toMatchObject([{ client: "c1", urgent: true, category: "crisis" }]);
+    expect(todayList([th], {}, [], w.state.assistant.flags, NOW)[0]).toMatchObject({ client: "c1", reason: "crisis" });
+  });
+
+  it("switch OFF: a health message gets a normal flag; a plain one gets none", async () => {
+    const m = [msg("client", "me duele la rodilla")];
+    const w = host({ ...DEFAULT_ASSISTANT }, { c1: m, c2: [msg("client", "buen día")] }, () => ({}));
+    await autoRound(w.h, [thread("c1", m[0]!.seq), thread("c2", 999)]);
+    expect(w.state.assistant.flags).toMatchObject([{ client: "c1", urgent: false, category: "health_or_diet" }]);
+    expect(w.sentTexts).toHaveLength(0);
+    expect(w.requests).toHaveLength(0);
   });
 
   it("answers an FAQ question with the labeled text, once", async () => {
