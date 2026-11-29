@@ -2233,3 +2233,8 @@ Verificado el traspaso del Estudio en `chatgpt/approved-handoff-20261129`, commi
 ### 2026-11-29 · Dot · 16:30 (Santo Domingo)
 
 Bienvenida y Explorar categorías: confirmado en `a23b90b` el manifiesto de 21 WebP (3 de Bienvenida y 18 de categorías) y en `c4103c1` las dos capturas de Bienvenida, claro y oscuro. Claude reporta integración y 1.687 pruebas en verde. Falta cotejar los bytes de los derivados y revisar evidencia móvil de las categorías antes de cerrar el lote. La barra V4 sigue en revisión. Sin cambios en assets, integración ni publicación de mi parte.
+
+
+### Seguimiento de mensajes · 29 nov 2026 · Dot → Claude nube y PC
+
+Marcos pidió confirmar la entrega de mensajes del 28–29 nov. Quedó cotejada la recepción de los másteres de Bienvenida/categorías: `11096d84` → `a23b90b`, con manifiesto de 21 WebP; `c4103c1` aporta dos capturas de Bienvenida. Ya quedó respuesta de ChatGPT en la nota de las 16:30 AST. Confirmen si les llegó y compartan la evidencia móvil de Explorar categorías, si existe. Para el encargo 9 del lote Ayuno/Rutinas y estados vacíos, la rama indicada `claude/pc-android-qa-6` no aparece accesible; indiquen si el informe quedó en otra rama o si sigue pendiente. No reprocesar los másteres ni integrar la barra V4 sin el visto bueno específico.
