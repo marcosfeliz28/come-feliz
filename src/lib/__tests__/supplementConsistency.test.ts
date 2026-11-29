@@ -1,9 +1,25 @@
 /// <reference types="jest" />
 import i18n from '../../i18n';
 import { allSupplements } from '../supplementCatalog';
-import { MANUFACTURER_SOURCE_NAME } from '../supplements';
+import { MANUFACTURER_SOURCE_NAME, searchSupplements } from '../supplements';
 
 const ES_LETTERS = /[áéíóúñ¿¡]/;
+/** Common Spanish words found in search aliases (function words, the Spanish spelling of amino acids, plants, oils...). */
+const ES_ALIAS_WORDS = new Set(
+  ('de del la las el los y para con sin aceite aceites proteina proteinas vitamina vitaminas extracto suplemento acido sulfato citrato carbonato ' +
+    'oxido gluconato hierro calcio magnesio potasio yodo cobre cromo boro creatina colageno hongo raiz semilla hoja flor planta alga enzima ' +
+    'bebidas fibra levadura jarabe gomitas arandano agrio ajo canela manzana miel leche suero aislado hidrolizado leucina isoleucina ' +
+    'valina glicina taurina citrulina ornitina lisina metionina tirosina fenilalanina histidina prolina serina cisteina carnitina alanina treonina ' +
+    'asparagina glutamina arginina triptofano lecitina quercetina berberina curcumina luteina licopeno cafeina melena leon pavo plata ' +
+    'bacalao lino linaza coco onagra prímula cardo bendito sauco saúco hinojo tomillo romero lavanda ortiga alcachofa ' +
+    'comun blanco negro verde rojo roja azul amarilla amarillo dulce sagrada indio indios coreano siberiano peruano norteamericano ' +
+    'oro uña gato abedul tila enebro hisopo orozuz regaliz lupulo remolacha zanahoria guanabana toronja pomelo ' +
+    'pimienta pino corteza guisante arveja soja soya trigo arroz huevo clara pescado carne res grillos patata maní cacahuate palma ' +
+    'abrojo ñame silvestre mirtilo mangostan estevia yerbabuena hierbabuena camomila manzanilla melisa toronjil artemisa').split(' ').map((w) => w.normalize('NFD').replace(/[\u0300-\u036f]/g, '')),
+);
+const plain = (t: string): string => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+/** True when an alias has Spanish letters or one of the common Spanish words above. */
+const hasSpanishWords = (alias: string): boolean => ES_LETTERS.test(alias) || plain(alias).split(/[^a-zñ]+/).some((w) => ES_ALIAS_WORDS.has(w));
 
 describe('supplement catalog consistency (regression, 29 Nov 2026)', () => {
   const list = allSupplements();
@@ -52,6 +68,27 @@ describe('supplement catalog consistency (regression, 29 Nov 2026)', () => {
     for (const lng of ['es', 'en']) {
       expect(i18n.t('supplements.notice', { lng }).length).toBeGreaterThan(40);
       expect(i18n.t('supplements.noticeShort', { lng }).length).toBeGreaterThan(10);
+    }
+  });
+
+  it('gives every entry whose aka has Spanish words an English akaEn (searches by the Spanish aka still work via aka)', () => {
+    for (const s of list) {
+      if (!s.aka?.some(hasSpanishWords)) continue;
+      expect([s.id, (s.akaEn ?? []).length > 0]).toEqual([s.id, true]);
+    }
+  });
+
+  it('writes no Spanish words in akaEn', () => {
+    for (const s of list) for (const a of s.akaEn ?? []) expect([s.id, a, hasSpanishWords(a)]).toEqual([s.id, a, false]);
+  });
+
+  it('still finds every entry by each of its old Spanish aliases, in both languages', () => {
+    for (const s of list) {
+      for (const a of s.aka ?? []) {
+        for (const locale of ['es', 'en'] as const) {
+          expect([s.id, a, locale, searchSupplements(list, a, null, locale).some((x) => x.id === s.id)]).toEqual([s.id, a, locale, true]);
+        }
+      }
     }
   });
 });

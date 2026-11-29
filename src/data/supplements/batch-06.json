@@ -9,6 +9,10 @@
       "hisopo",
       "Hyssopus officinalis"
     ],
+    "akaEn": [
+      "hyssop",
+      "Hyssopus officinalis"
+    ],
     "category": "plantas",
     "what": {
       "es": "Hierba del hisopo (Hyssopus officinalis), usada en infusiones tradicionales.",
@@ -83,6 +87,10 @@
     },
     "aka": [
       "hierba gatera",
+      "Nepeta cataria"
+    ],
+    "akaEn": [
+      "catnip",
       "Nepeta cataria"
     ],
     "category": "plantas",
@@ -161,6 +169,10 @@
       "enebro común",
       "Juniperus communis"
     ],
+    "akaEn": [
+      "common juniper",
+      "Juniperus communis"
+    ],
     "category": "plantas",
     "what": {
       "es": "Frutos secos del enebro común (Juniperus communis), usados en infusiones tradicionales.",
@@ -233,6 +245,10 @@
     },
     "aka": [
       "abedul",
+      "Betula"
+    ],
+    "akaEn": [
+      "birch",
       "Betula"
     ],
     "category": "plantas",
@@ -319,6 +335,10 @@
       "pulmonaria",
       "Pulmonaria officinalis"
     ],
+    "akaEn": [
+      "lungwort",
+      "Pulmonaria officinalis"
+    ],
     "category": "plantas",
     "what": {
       "es": "Hoja seca de la planta Pulmonaria officinalis, usada en infusiones tradicionales.",
@@ -400,6 +420,10 @@
     "aka": [
       "L. acidophilus",
       "probiótico acidophilus"
+    ],
+    "akaEn": [
+      "L. acidophilus",
+      "acidophilus probiotic"
     ],
     "category": "probioticos",
     "what": {
@@ -575,6 +599,9 @@
       "cartílago de tiburón",
       "shark cartilage"
     ],
+    "akaEn": [
+      "shark cartilage"
+    ],
     "category": "otros",
     "what": {
       "es": "Tejido de soporte de las aletas del tiburón. Se vende en cápsulas y polvo, y fue popular desde los años setenta.",
@@ -660,6 +687,10 @@
     "aka": [
       "deer velvet",
       "terciopelo de venado"
+    ],
+    "akaEn": [
+      "deer velvet",
+      "velvet antler"
     ],
     "category": "otros",
     "what": {
@@ -750,6 +781,9 @@
       "jalea real",
       "royal jelly"
     ],
+    "akaEn": [
+      "royal jelly"
+    ],
     "category": "otros",
     "what": {
       "es": "Secreción de las abejas obreras que alimentan a la reina. Es un producto fresco, espeso y ácido que se vende en cápsulas y en frascos.",
@@ -836,6 +870,10 @@
       "alga chlorella",
       "chlorella vulgaris"
     ],
+    "akaEn": [
+      "chlorella algae",
+      "Chlorella vulgaris"
+    ],
     "category": "plantas",
     "what": {
       "es": "Alga verde de agua dulce, muy pequeña, que se vende en polvo y en tabletas. Tiene proteína, vitaminas y minerales.",
@@ -917,6 +955,10 @@
     "aka": [
       "cordyceps militaris",
       "hongo cordyceps"
+    ],
+    "akaEn": [
+      "Cordyceps militaris",
+      "cordyceps mushroom"
     ],
     "category": "otros",
     "what": {
@@ -1005,6 +1047,11 @@
       "hericium",
       "melena de león",
       "hongo melena de león"
+    ],
+    "akaEn": [
+      "lion's mane",
+      "hericium",
+      "lion's mane mushroom"
     ],
     "category": "otros",
     "what": {
@@ -1097,6 +1144,11 @@
       "grifola frondosa",
       "hen of the woods"
     ],
+    "akaEn": [
+      "maitake mushroom",
+      "Grifola frondosa",
+      "hen of the woods"
+    ],
     "category": "otros",
     "what": {
       "es": "Hongo grande que crece en la base de los árboles. Se come en la cocina y también se vende en cápsulas y polvo.",
@@ -1187,6 +1239,10 @@
       "inonotus obliquus",
       "hongo chaga"
     ],
+    "akaEn": [
+      "Inonotus obliquus",
+      "chaga mushroom"
+    ],
     "category": "otros",
     "what": {
       "es": "Hongo que crece sobre todo en abedules de climas fríos. Se vende en polvo, extracto y té.",
@@ -1272,6 +1328,10 @@
     "aka": [
       "hongo shiitake",
       "lentinula edodes"
+    ],
+    "akaEn": [
+      "shiitake mushroom",
+      "Lentinula edodes"
     ],
     "category": "otros",
     "what": {
@@ -1364,6 +1424,11 @@
       "hongo cola de pavo",
       "kawaratake"
     ],
+    "akaEn": [
+      "Trametes versicolor",
+      "turkey tail mushroom",
+      "kawaratake"
+    ],
     "category": "otros",
     "what": {
       "es": "Hongo de colores que crece en troncos caídos. Se vende en cápsulas, polvo y extracto, y se usa mucho en la medicina tradicional de Asia.",
@@ -1449,6 +1514,11 @@
     "aka": [
       "tremella fuciformis",
       "hongo de plata",
+      "silver ear"
+    ],
+    "akaEn": [
+      "Tremella fuciformis",
+      "silver ear mushroom",
       "silver ear"
     ],
     "category": "otros",
@@ -1542,6 +1612,11 @@
       "himematsutake",
       "hongo del sol"
     ],
+    "akaEn": [
+      "agaricus blazei",
+      "himematsutake",
+      "sun mushroom"
+    ],
     "category": "otros",
     "what": {
       "es": "Hongo originario de Brasil, cultivado sobre todo en Asia. Se vende en cápsulas, polvo y té.",
@@ -1632,6 +1707,10 @@
       "gelatina",
       "colágeno de gelatina"
     ],
+    "akaEn": [
+      "gelatin",
+      "gelatin collagen"
+    ],
     "category": "proteinas",
     "what": {
       "es": "Proteína que se obtiene del colágeno animal, sobre todo de vacas y cerdos. Se usa en alimentos y en cápsulas.",
@@ -1717,6 +1796,10 @@
     "aka": [
       "té negro",
       "camellia sinensis negro"
+    ],
+    "akaEn": [
+      "black tea",
+      "black Camellia sinensis"
     ],
     "category": "plantas",
     "what": {
@@ -1805,6 +1888,10 @@
     "aka": [
       "alfalfa en brotes",
       "medicago sativa"
+    ],
+    "akaEn": [
+      "alfalfa sprouts",
+      "Medicago sativa"
     ],
     "category": "plantas",
     "what": {
@@ -1895,6 +1982,11 @@
       "origanum vulgare",
       "aceite de oregano"
     ],
+    "akaEn": [
+      "oregano",
+      "Origanum vulgare",
+      "oregano oil"
+    ],
     "category": "plantas",
     "what": {
       "es": "Hierba de sabor fuerte que se usa en la cocina. Su aceite, muy concentrado, se vende en cápsulas y para la piel.",
@@ -1984,6 +2076,11 @@
       "clavo de olor",
       "syzygium aromaticum"
     ],
+    "akaEn": [
+      "clove",
+      "clove bud",
+      "Syzygium aromaticum"
+    ],
     "category": "plantas",
     "what": {
       "es": "Botón seco de la flor de un árbol de Indonesia. Es una especia común, y su aceite contiene eugenol.",
@@ -2072,6 +2169,10 @@
       "flor de muerto",
       "pot marigold",
       "calendula officinalis"
+    ],
+    "akaEn": [
+      "pot marigold",
+      "Calendula officinalis"
     ],
     "category": "plantas",
     "what": {
@@ -2244,6 +2345,11 @@
       "ginseng siberiano",
       "eleutherococcus senticosus"
     ],
+    "akaEn": [
+      "eleuthero",
+      "Siberian ginseng",
+      "Eleutherococcus senticosus"
+    ],
     "category": "plantas",
     "what": {
       "es": "Arbusto leñoso de Asia del Este y Siberia. No es un verdadero ginseng. Se usa como «adaptógeno», un término que se refiere a ayudar al cuerpo a manejar el estrés.",
@@ -2327,6 +2433,11 @@
     "aka": [
       "chile",
       "capsaicina",
+      "capsaicin",
+      "chili pepper"
+    ],
+    "akaEn": [
+      "chili",
       "capsaicin",
       "chili pepper"
     ],
@@ -2421,6 +2532,10 @@
       "pomelo",
       "citrus paradisi"
     ],
+    "akaEn": [
+      "grapefruit",
+      "Citrus paradisi"
+    ],
     "category": "plantas",
     "what": {
       "es": "Cítrico grande y amargo-dulce, fuente de vitamina C y fibra. Sus jugos afectan la forma en que el cuerpo procesa muchos medicamentos.",
@@ -2512,6 +2627,11 @@
       "ulmus rubra",
       "slippery elm bark"
     ],
+    "akaEn": [
+      "slippery elm",
+      "Ulmus rubra",
+      "slippery elm bark"
+    ],
     "category": "plantas",
     "what": {
       "es": "Árbol de América del Norte. Solo se usa la parte interna de la corteza, que al masticarla se siente resbalosa.",
@@ -2593,6 +2713,11 @@
     "aka": [
       "ñame silvestre",
       "dioscorea villosa",
+      "wild yam root"
+    ],
+    "akaEn": [
+      "wild yam",
+      "Dioscorea villosa",
       "wild yam root"
     ],
     "category": "plantas",
@@ -2682,6 +2807,10 @@
     "aka": [
       "cardo bendito",
       "cnicus benedictus"
+    ],
+    "akaEn": [
+      "blessed thistle",
+      "Cnicus benedictus"
     ],
     "category": "plantas",
     "what": {
@@ -2856,6 +2985,10 @@
       "lavanda",
       "lavandula"
     ],
+    "akaEn": [
+      "lavender",
+      "Lavandula"
+    ],
     "category": "plantas",
     "what": {
       "es": "Planta aromática de flores moradas. Su aroma se usa en perfumes, baños y aromaterapia, y también en infusiones.",
@@ -2945,6 +3078,11 @@
       "palma de açaí",
       "euterpe oleracea"
     ],
+    "akaEn": [
+      "acai",
+      "acai palm",
+      "Euterpe oleracea"
+    ],
     "category": "plantas",
     "what": {
       "es": "Fruto morado de una palmera de la Amazonía. Se vende como pulpa, polvo y cápsulas, y tiene antioxidantes.",
@@ -3030,6 +3168,10 @@
     "aka": [
       "arándano",
       "arándano azul"
+    ],
+    "akaEn": [
+      "blueberry",
+      "wild blueberry"
     ],
     "category": "plantas",
     "what": {
@@ -3121,6 +3263,9 @@
       "mangostán",
       "mangosteen"
     ],
+    "akaEn": [
+      "mangosteen"
+    ],
     "category": "plantas",
     "what": {
       "es": "Fruta tropical de Asia. Su cáscara y su pulpa contienen compuestos antioxidantes llamados xantonas. Se vende como jugo, polvo o extracto.",
@@ -3208,6 +3353,10 @@
     "aka": [
       "miel",
       "miel de abeja"
+    ],
+    "akaEn": [
+      "honey",
+      "bee honey"
     ],
     "category": "otros",
     "what": {
@@ -3299,6 +3448,10 @@
       "corteza de pino",
       "pine bark"
     ],
+    "akaEn": [
+      "pine bark",
+      "pine bark extract"
+    ],
     "category": "plantas",
     "what": {
       "es": "Extracto de la corteza del pino marítimo francés. Contiene antioxidantes llamados proantocianidinas.",
@@ -3382,6 +3535,10 @@
     "aka": [
       "uva",
       "uvas"
+    ],
+    "akaEn": [
+      "grape",
+      "grapes"
     ],
     "category": "plantas",
     "what": {
@@ -3473,6 +3630,10 @@
       "menta verde",
       "hierbabuena"
     ],
+    "akaEn": [
+      "spearmint",
+      "mint"
+    ],
     "category": "plantas",
     "what": {
       "es": "Hierba aromática de la familia de la menta. Sus hojas se usan para hacer té y como condimento.",
@@ -3561,6 +3722,10 @@
       "mirtilo",
       "arándano europeo"
     ],
+    "akaEn": [
+      "bilberry",
+      "European blueberry"
+    ],
     "category": "plantas",
     "what": {
       "es": "Pequeño fruto azul de Europa, parecido al arándano. Su fruto y sus hojas tienen antocianinas, y se vende como extracto.",
@@ -3640,6 +3805,10 @@
       "luo han guo",
       "monk fruit"
     ],
+    "akaEn": [
+      "monk fruit",
+      "luo han guo"
+    ],
     "category": "otros",
     "what": {
       "es": "Fruta de una planta del sur de China, que se usa como endulzante natural. Sus extractos se venden en polvo o en líquido.",
@@ -3708,6 +3877,9 @@
     },
     "aka": [
       "granada",
+      "pomegranate"
+    ],
+    "akaEn": [
       "pomegranate"
     ],
     "category": "plantas",
@@ -3797,6 +3969,10 @@
     "aka": [
       "morinda",
       "fruta del noni"
+    ],
+    "akaEn": [
+      "Morinda citrifolia",
+      "noni fruit"
     ],
     "category": "plantas",
     "what": {

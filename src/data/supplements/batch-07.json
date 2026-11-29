@@ -9,6 +9,10 @@
       "Phyllanthus emblica",
       "grosella india"
     ],
+    "akaEn": [
+      "Phyllanthus emblica",
+      "Indian gooseberry"
+    ],
     "category": "plantas",
     "what": {
       "es": "Fruto seco de un árbol de la India, conocido como grosella india. En la medicina tradicional ayurvédica se usa como tónico y para la digestión.",
@@ -97,6 +101,10 @@
       "Piper nigrum",
       "pimienta"
     ],
+    "akaEn": [
+      "Piper nigrum",
+      "pepper"
+    ],
     "category": "plantas",
     "what": {
       "es": "Fruto seco de la planta Piper nigrum, molido en polvo. Es la especia de la cocina; en la medicina tradicional ayurvédica el polvo se toma para la digestión.",
@@ -176,6 +184,10 @@
     "aka": [
       "Arctium lappa",
       "raíz de bardana"
+    ],
+    "akaEn": [
+      "Arctium lappa",
+      "burdock root"
     ],
     "category": "plantas",
     "what": {
@@ -270,6 +282,10 @@
       "toronjil",
       "Melissa officinalis"
     ],
+    "akaEn": [
+      "lemon balm",
+      "Melissa officinalis"
+    ],
     "category": "plantas",
     "what": {
       "es": "Hierba de la familia de la menta, con hojas de olor a limón. Se usa en té o en extractos.",
@@ -354,6 +370,10 @@
       "artemisa",
       "artemisa común",
       "mugwort"
+    ],
+    "akaEn": [
+      "mugwort",
+      "common mugwort"
     ],
     "category": "plantas",
     "what": {
@@ -444,6 +464,11 @@
       "albahaca india",
       "holy basil"
     ],
+    "akaEn": [
+      "tulsi",
+      "Indian basil",
+      "holy basil"
+    ],
     "category": "plantas",
     "what": {
       "es": "Hoja seca de la albahaca sagrada, una planta usada en la medicina tradicional ayurvédica de la India.",
@@ -525,6 +550,11 @@
     "aka": [
       "frijol blanco",
       "alubia blanca",
+      "Phaseolus vulgaris"
+    ],
+    "akaEn": [
+      "white kidney bean",
+      "white bean",
       "Phaseolus vulgaris"
     ],
     "category": "plantas",
@@ -609,6 +639,10 @@
       "romero",
       "Rosmarinus officinalis"
     ],
+    "akaEn": [
+      "rosemary",
+      "Rosmarinus officinalis"
+    ],
     "category": "plantas",
     "what": {
       "es": "Hoja seca del romero, la hierba de cocina que también se usa en la herbolaria.",
@@ -688,6 +722,10 @@
     "aka": [
       "rutina",
       "rutósido",
+      "rutoside"
+    ],
+    "akaEn": [
+      "rutin",
       "rutoside"
     ],
     "category": "plantas",
@@ -773,6 +811,11 @@
       "ortiga",
       "urtica",
       "nettle"
+    ],
+    "akaEn": [
+      "nettle",
+      "Urtica dioica",
+      "stinging nettle"
     ],
     "category": "plantas",
     "what": {
@@ -866,6 +909,10 @@
       "escutelaria",
       "skullcap",
       "scutellaria"
+    ],
+    "akaEn": [
+      "skullcap",
+      "Scutellaria lateriflora"
     ],
     "category": "plantas",
     "what": {
@@ -1038,6 +1085,11 @@
     "aka": [
       "tribulus",
       "abrojo",
+      "gokshura"
+    ],
+    "akaEn": [
+      "tribulus",
+      "puncturevine",
       "gokshura"
     ],
     "category": "plantas",

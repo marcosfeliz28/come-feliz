@@ -187,6 +187,9 @@
     "aka": [
       "cetonas exógenas"
     ],
+    "akaEn": [
+      "exogenous ketones"
+    ],
     "category": "otros",
     "what": {
       "es": "Bebida con un compuesto que el cuerpo convierte en beta-hidroxibutirato, un cuerpo cetónico. Se ha usado en estudios con deportistas.",
@@ -261,6 +264,10 @@
     },
     "aka": [
       "proteína de colza"
+    ],
+    "akaEn": [
+      "canola protein",
+      "rapeseed protein"
     ],
     "category": "proteinas",
     "what": {
@@ -716,6 +723,10 @@
       "bicarbonato sódico",
       "baking soda"
     ],
+    "akaEn": [
+      "sodium bicarbonate",
+      "baking soda"
+    ],
     "category": "rendimiento",
     "what": {
       "es": "Sal de sodio. La fuente oficial la describe como antiácido en tabletas y polvo; también se vende como suplemento para el deporte.",
@@ -802,6 +813,9 @@
     "aka": [
       "norvalina"
     ],
+    "akaEn": [
+      "norvaline"
+    ],
     "category": "aminoacidos",
     "what": {
       "es": "Aminoácido no esencial, isómero de la valina pero sin ramificaciones en su estructura. Se vende como polvo o cápsulas, y el fabricante dice que se usa en mezclas previas al entrenamiento.",
@@ -875,6 +889,9 @@
     },
     "aka": [
       "beta-ecdisterona"
+    ],
+    "akaEn": [
+      "beta-ecdysterone"
     ],
     "category": "rendimiento",
     "what": {
@@ -956,6 +973,10 @@
     },
     "aka": [
       "triglicéridos de cadena media"
+    ],
+    "akaEn": [
+      "medium-chain triglycerides",
+      "MCT"
     ],
     "category": "acidos_grasos",
     "what": {

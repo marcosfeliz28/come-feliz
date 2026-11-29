@@ -6,6 +6,7 @@
       "en": "L-arginine"
     },
     "aka": ["arginina", "arginine"],
+    "akaEn": ["arginine"],
     "category": "aminoacidos",
     "what": {
       "es": "Aminoácido que está en la carne roja, el pollo, el pescado y los lácteos. El cuerpo lo usa para producir óxido nítrico, que ayuda a que los vasos sanguíneos se ensanchen.",
@@ -98,6 +99,7 @@
       "en": "L-tryptophan"
     },
     "aka": ["triptófano", "tryptophan"],
+    "akaEn": ["tryptophan"],
     "category": "aminoacidos",
     "what": {
       "es": "Aminoácido esencial: el cuerpo no lo produce y lo obtienes de la carne, el pollo, los huevos y los lácteos. El cuerpo lo convierte en serotonina, un mensajero químico que influye en el ánimo.",
@@ -192,6 +194,7 @@
       "en": "5-HTP (5-hydroxytryptophan)"
     },
     "aka": ["5-HTP", "hidroxitriptófano", "griffonia"],
+    "akaEn": ["5-HTP", "hydroxytryptophan", "griffonia"],
     "category": "aminoacidos",
     "what": {
       "es": "Sustancia que se saca de las semillas de una planta africana llamada Griffonia simplicifolia. El cuerpo la usa para producir serotonina, que influye en el ánimo y el sueño.",
@@ -280,6 +283,7 @@
       "en": "SAMe (S-adenosyl-L-methionine)"
     },
     "aka": ["SAMe", "S-adenosilmetionina"],
+    "akaEn": ["SAMe", "S-adenosylmethionine"],
     "category": "otros",
     "what": {
       "es": "Compuesto que el cuerpo produce a partir del aminoácido metionina. En Estados Unidos se vende como suplemento.",
@@ -365,6 +369,7 @@
       "en": "DHEA (dehydroepiandrosterone)"
     },
     "aka": ["DHEA", "deshidroepiandrosterona"],
+    "akaEn": ["DHEA", "dehydroepiandrosterone"],
     "category": "otros",
     "what": {
       "es": "Hormona que producen las glándulas suprarrenales y el hígado. El cuerpo la convierte en hormonas sexuales masculinas y femeninas, y sus niveles bajan con la edad.",
@@ -456,6 +461,7 @@
       "en": "Quercetin"
     },
     "aka": ["quercetina"],
+    "akaEn": ["quercetin"],
     "category": "otros",
     "what": {
       "es": "Pigmento de las plantas (un flavonoide) que está en la cebolla, la manzana, las bayas, el té verde y el vino tinto. También se vende como suplemento.",
@@ -644,6 +650,7 @@
       "en": "Lycopene"
     },
     "aka": ["licopeno"],
+    "akaEn": ["lycopene"],
     "category": "otros",
     "what": {
       "es": "Pigmento rojo (un carotenoide) que está en el tomate y en otras frutas y verduras. También se vende como suplemento antioxidante.",
@@ -730,6 +737,7 @@
       "en": "Lutein"
     },
     "aka": ["luteína"],
+    "akaEn": ["lutein"],
     "category": "otros",
     "what": {
       "es": "Pigmento amarillo (un carotenoide) que está en la yema del huevo, la espinaca y la col rizada. Es uno de los dos carotenoides principales del ojo.",
@@ -806,6 +814,7 @@
       "en": "Boron"
     },
     "aka": ["boro", "ácido bórico"],
+    "akaEn": ["boron", "boric acid"],
     "category": "minerales",
     "what": {
       "es": "Elemento químico. El ácido bórico, una de sus formas, se ha usado contra las infecciones vaginales por hongos, aunque la evidencia es limitada.",
@@ -902,6 +911,7 @@
       "en": "Niacinamide (vitamin B3)"
     },
     "aka": ["nicotinamida", "vitamina B3", "niacinamide"],
+    "akaEn": ["nicotinamide", "vitamin B3", "niacinamide"],
     "category": "vitaminas",
     "what": {
       "es": "Una forma de la vitamina B3 que está en la carne, el pescado, la leche, los huevos y los cereales. A diferencia de la niacina, no baja el colesterol.",
@@ -996,6 +1006,7 @@
       "en": "Evening primrose oil"
     },
     "aka": ["onagra", "prímula nocturna"],
+    "akaEn": ["evening primrose", "primrose oil"],
     "category": "acidos_grasos",
     "what": {
       "es": "Aceite que se saca de las semillas de la planta Oenothera biennis. Contiene ácidos grasos omega-6, entre ellos el ácido gamma-linolénico (GLA).",
@@ -1075,6 +1086,7 @@
       "en": "Flaxseed and flaxseed oil"
     },
     "aka": ["linaza", "aceite de linaza", "lino"],
+    "akaEn": ["flaxseed", "flaxseed oil", "flax"],
     "category": "acidos_grasos",
     "what": {
       "es": "Semilla de la planta del lino y el aceite que se saca de ella. Contiene ácido alfa-linolénico (ALA), un tipo de omega-3.",
@@ -1167,6 +1179,7 @@
       "en": "Red yeast rice"
     },
     "aka": ["arroz de levadura roja", "red yeast rice"],
+    "akaEn": ["red yeast rice"],
     "category": "otros",
     "what": {
       "es": "Producto que se hace al fermentar un hongo (Monascus purpureus) sobre arroz. Algunos productos contienen monacolina K, que es idéntica a la lovastatina, un medicamento para el colesterol.",
@@ -1247,6 +1260,7 @@
       "en": "Saw palmetto"
     },
     "aka": ["saw palmetto", "serenoa"],
+    "akaEn": ["saw palmetto", "Serenoa repens"],
     "category": "plantas",
     "what": {
       "es": "Palma pequeña de las Antillas y del sureste de Norteamérica. Sus bayas se usan en suplementos.",
@@ -1335,6 +1349,7 @@
       "en": "Cranberry"
     },
     "aka": ["cranberry", "arándano agrio"],
+    "akaEn": ["cranberry"],
     "category": "plantas",
     "what": {
       "es": "Arbusto de zonas húmedas de Norteamérica cuyas bayas se usan en jugo y en suplementos. Hoy se promueve sobre todo para las infecciones urinarias.",
@@ -1419,6 +1434,7 @@
       "en": "Fenugreek"
     },
     "aka": ["alholva", "fenugreek"],
+    "akaEn": ["fenugreek"],
     "category": "plantas",
     "what": {
       "es": "Hierba parecida al trébol del Mediterráneo y de Asia. Sus semillas huelen a sirope de arce y se usan como especia y como suplemento.",
@@ -1515,6 +1531,7 @@
       "en": "Omega-6 fatty acids"
     },
     "aka": ["omega-6", "ácido gamma-linolénico", "GLA"],
+    "akaEn": ["omega-6", "gamma-linolenic acid", "GLA"],
     "category": "acidos_grasos",
     "what": {
       "es": "Familia de grasas que está en algunos aceites vegetales y semillas. Ayudan a que las células funcionen, pero demasiado podría dañar las células del corazón y de los vasos sanguíneos.",
@@ -1611,6 +1628,7 @@
       "en": "Methylsulfonylmethane (MSM)"
     },
     "aka": ["MSM", "metilsulfonilmetano"],
+    "akaEn": ["MSM", "methylsulfonylmethane"],
     "category": "otros",
     "what": {
       "es": "Compuesto que existe de forma natural en el cuerpo, en algunas plantas y en animales, y que también se hace en laboratorio. Podría aportar azufre para fabricar otras sustancias del cuerpo. No lo confundas con el DMSO.",
@@ -1691,6 +1709,7 @@
       "en": "Beta-carotene"
     },
     "aka": ["beta caroteno", "beta-carotene"],
+    "akaEn": ["beta carotene", "beta-carotene"],
     "category": "vitaminas",
     "what": {
       "es": "Pigmento que está en muchas frutas y verduras y que el cuerpo convierte en vitamina A. También se vende como suplemento antioxidante.",
@@ -1785,6 +1804,7 @@
       "en": "Cod liver oil"
     },
     "aka": ["aceite de bacalao", "cod liver oil"],
+    "akaEn": ["cod liver oil"],
     "category": "acidos_grasos",
     "what": {
       "es": "Aceite que sale del hígado fresco del bacalao. Aporta vitaminas A y D y grasas omega-3.",
@@ -1867,6 +1887,7 @@
       "en": "Coconut oil"
     },
     "aka": ["coco", "coconut oil"],
+    "akaEn": ["coconut", "coconut oil"],
     "category": "acidos_grasos",
     "what": {
       "es": "Aceite que sale de la nuez del coco y contiene ácidos grasos de cadena media. Es una grasa saturada y también se usa para hidratar la piel.",
@@ -2037,6 +2058,7 @@
       "en": "Black seed"
     },
     "aka": ["nigella", "Nigella sativa", "semilla negra"],
+    "akaEn": ["nigella", "Nigella sativa", "black cumin"],
     "category": "plantas",
     "what": {
       "es": "Planta con flores de Asia y el Mediterráneo (Nigella sativa). Su semilla se usa desde hace miles de años en la medicina tradicional.",
@@ -2139,6 +2161,7 @@
       "en": "Bitter melon"
     },
     "aka": ["cundeamor", "Momordica charantia", "bitter gourd"],
+    "akaEn": ["Momordica charantia", "bitter gourd"],
     "category": "plantas",
     "what": {
       "es": "Enredadera de India y otros países de Asia que se usa desde hace mucho para la diabetes. Contiene una sustancia que actúa parecido a la insulina.",
@@ -2221,6 +2244,7 @@
       "en": "Boswellia (Indian frankincense)"
     },
     "aka": ["Boswellia serrata", "incienso", "frankincense"],
+    "akaEn": ["Boswellia serrata", "frankincense"],
     "category": "plantas",
     "what": {
       "es": "Árbol de India, África y la Península Arábiga que se usa en la medicina ayurvédica. Se toman extractos de su resina, corteza y otras partes.",
@@ -2376,6 +2400,7 @@
       "en": "Propolis"
     },
     "aka": ["propóleos", "propolis"],
+    "akaEn": ["propolis"],
     "category": "otros",
     "what": {
       "es": "Material parecido a una resina que las abejas hacen con los brotes de ciertos árboles, sobre todo para construir la colmena. Se cree que ayuda contra bacterias, virus y hongos.",
@@ -2464,6 +2489,7 @@
       "en": "Raspberry ketone"
     },
     "aka": ["cetonas de frambuesa", "raspberry ketone"],
+    "akaEn": ["raspberry ketone"],
     "category": "otros",
     "what": {
       "es": "Sustancia que está en las frambuesas rojas y en otras frutas, como el kiwi, el durazno y la uva. Se vende como suplemento.",
@@ -2552,6 +2578,7 @@
       "en": "Green coffee"
     },
     "aka": ["extracto de café verde", "green coffee bean"],
+    "akaEn": ["green coffee extract", "green coffee bean"],
     "category": "plantas",
     "what": {
       "es": "Granos de café sin tostar. Tienen más ácido clorogénico y menos cafeína que el café normal, y se venden como suplemento.",
@@ -2905,6 +2932,7 @@
       "en": "Stevia"
     },
     "aka": ["estevia", "Stevia rebaudiana"],
+    "akaEn": ["stevia", "Stevia rebaudiana"],
     "category": "plantas",
     "what": {
       "es": "Arbusto de Paraguay, Brasil y Argentina, conocido como endulzante natural. Sus compuestos son mucho más dulces que el azúcar.",
@@ -2993,6 +3021,7 @@
       "en": "Saccharomyces boulardii"
     },
     "aka": ["S. boulardii", "levadura probiótica"],
+    "akaEn": ["S. boulardii", "probiotic yeast"],
     "category": "probioticos",
     "what": {
       "es": "Levadura probiótica, una cepa de Saccharomyces cerevisiae. No es lo mismo que la levadura de cerveza o de pan, ni que alimentos fermentados como el yogur.",
@@ -3249,6 +3278,7 @@
       "en": "Hibiscus (roselle)"
     },
     "aka": ["flor de Jamaica", "Hibiscus sabdariffa", "rosa de Jamaica"],
+    "akaEn": ["Jamaica flower", "Hibiscus sabdariffa", "roselle"],
     "category": "plantas",
     "what": {
       "es": "Planta cuyas flores se usan para hacer té y bebidas. Se considera segura en las cantidades que se usan en la comida.",
@@ -3417,6 +3447,7 @@
       "en": "American ginseng"
     },
     "aka": ["Panax quinquefolius", "ginseng norteamericano"],
+    "akaEn": ["Panax quinquefolius", "North American ginseng"],
     "category": "plantas",
     "what": {
       "es": "Hierba que crece sobre todo en Norteamérica. Se considera un adaptógeno y contiene ginsenósidos. No es lo mismo que el ginseng asiático.",
@@ -3495,6 +3526,7 @@
       "en": "Yohimbe"
     },
     "aka": ["yohimbina", "Pausinystalia johimbe"],
+    "akaEn": ["yohimbine", "Pausinystalia johimbe"],
     "category": "plantas",
     "what": {
       "es": "Árbol siempreverde de África central y occidental. Su corteza contiene yohimbina y se ha usado tradicionalmente como afrodisíaco.",
@@ -3583,6 +3615,7 @@
       "en": "Bitter orange"
     },
     "aka": ["naranja agria", "Citrus aurantium", "zhi shi"],
+    "akaEn": ["Citrus aurantium", "zhi shi"],
     "category": "plantas",
     "what": {
       "es": "Fruta cítrica (Citrus aurantium) que se usa en la cocina, en bebidas y en perfumes. Sus suplementos contienen sinefrina, un compuesto parecido a la efedrina.",
@@ -3751,6 +3784,7 @@
       "en": "Chamomile"
     },
     "aka": ["camomila", "manzanilla alemana"],
+    "akaEn": ["chamomile", "German chamomile"],
     "category": "plantas",
     "what": {
       "es": "Hierba (manzanilla alemana) que se toma en té y también como suplemento. Se usa para calmar el estómago y relajarse.",
@@ -3835,6 +3869,7 @@
       "en": "Grape seed extract"
     },
     "aka": ["semilla de uva", "grape seed"],
+    "akaEn": ["grape seed", "grape seed extract"],
     "category": "plantas",
     "what": {
       "es": "Extracto que se hace con las semillas de uvas de vino. Contiene proantocianidinas y se vende como suplemento y en productos para la piel.",
@@ -3919,6 +3954,7 @@
       "en": "Black cohosh"
     },
     "aka": ["black cohosh", "Actaea racemosa", "cimicífuga"],
+    "akaEn": ["black cohosh", "Actaea racemosa"],
     "category": "plantas",
     "what": {
       "es": "Hierba de Norteamérica cuya raíz se usa sobre todo como suplemento para los síntomas de la menopausia.",
@@ -4092,6 +4128,7 @@
       "en": "Bee pollen"
     },
     "aka": ["polen", "bee pollen"],
+    "akaEn": ["pollen", "bee pollen"],
     "category": "otros",
     "what": {
       "es": "Polen de flores que recogen las abejas obreras y mezclan con néctar y saliva de abeja. Podría estimular el sistema inmunitario, pero no está claro cómo.",
@@ -4261,6 +4298,7 @@
       "en": "Willow bark"
     },
     "aka": ["sauce blanco", "willow bark", "salicina"],
+    "akaEn": ["white willow", "willow bark", "salicin"],
     "category": "plantas",
     "what": {
       "es": "Corteza de varias clases de sauce. Contiene salicina, una sustancia parecida a la aspirina.",

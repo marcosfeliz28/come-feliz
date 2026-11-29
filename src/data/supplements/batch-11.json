@@ -2277,6 +2277,9 @@
     "aka": [
       "ecdisteroide"
     ],
+    "akaEn": [
+      "ecdysteroid"
+    ],
     "category": "rendimiento",
     "what": {
       "es": "Compuesto de la familia de los ecdisteroides que se extrae de plantas como Ajuga turkestanica. Se vende en cápsulas y polvo para deportistas.",
@@ -2520,6 +2523,10 @@
     },
     "aka": [
       "creatina alcalina"
+    ],
+    "akaEn": [
+      "alkaline creatine",
+      "buffered creatine"
     ],
     "category": "rendimiento",
     "what": {
@@ -2789,6 +2796,9 @@
     },
     "aka": [
       "tri-malato de creatina"
+    ],
+    "akaEn": [
+      "creatine tri-malate"
     ],
     "category": "rendimiento",
     "what": {
@@ -3434,6 +3444,9 @@
     "aka": [
       "(-)-epicatequina"
     ],
+    "akaEn": [
+      "(-)-epicatechin"
+    ],
     "category": "plantas",
     "what": {
       "es": "Flavonoide que se encuentra en el té, el cacao y algunas frutas. Se vende aislado en cápsulas, normalmente extraído del té verde.",
@@ -3502,6 +3515,9 @@
     },
     "aka": [
       "5-alfa-hidroxi-laxogenina",
+      "5-alpha-hydroxy-laxogenin"
+    ],
+    "akaEn": [
       "5-alpha-hydroxy-laxogenin"
     ],
     "category": "rendimiento",
@@ -3619,6 +3635,10 @@
     "aka": [
       "palatinosa"
     ],
+    "akaEn": [
+      "palatinose",
+      "isomaltulose"
+    ],
     "category": "rendimiento",
     "what": {
       "es": "Carbohidrato de absorción lenta formado por glucosa y fructosa unidas. Se vende en polvo para mezclar con agua antes o durante el ejercicio.",
@@ -3683,6 +3703,10 @@
     },
     "aka": [
       "cetonas exógenas",
+      "BHB"
+    ],
+    "akaEn": [
+      "exogenous ketones",
       "BHB"
     ],
     "category": "otros",
@@ -3760,6 +3784,10 @@
     "aka": [
       "glicerina"
     ],
+    "akaEn": [
+      "glycerin",
+      "glycerol"
+    ],
     "category": "rendimiento",
     "what": {
       "es": "Alcohol de azúcar que retiene agua en el cuerpo. Se vende en polvo o líquido para mezclar con una bebida antes del ejercicio, para llegar más hidratado.",
@@ -3832,6 +3860,9 @@
     },
     "aka": [
       "beta-hidroxi-beta-metilbutirato ácido libre"
+    ],
+    "akaEn": [
+      "beta-hydroxy-beta-methylbutyrate free acid"
     ],
     "category": "aminoacidos",
     "what": {

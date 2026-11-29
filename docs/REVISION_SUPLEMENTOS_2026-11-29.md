@@ -38,3 +38,23 @@ El aviso médico lo pone la pantalla (`src/app/supplement.tsx`, componente `Supp
 
 - `src/lib/__tests__/supplementConsistency.test.ts`: paridad ES/EN y campos vacíos, sin letras españolas en campos EN, fuente en toda ficha y dosis con su fuente, unidades de dosis iguales en ES y EN, y línea de «consulta a tu médico» en cada ficha.
 - `src/__tests__/screens/supplementNotice.test.tsx`: renderiza las 512 fichas en ES y EN y confirma que el aviso médico aparece.
+
+## Alias de búsqueda en inglés (`akaEn`)
+
+- Fichas con `akaEn` añadido: 325 (solo traducción de nombres: nombres comunes en inglés y los mismos binomios latinos; sin tocar dosis, avisos, fuentes, `what` ni `usedFor`). Las 5 fichas de riesgo y whey solo recibieron `akaEn`.
+- 9 fichas con `aka` ya en inglés o latín quedan sin `akaEn` (la pantalla en inglés ya muestra `aka`): ginger, resveratrol, yerba-mate, gymnema, horny-goat-weed, dmha, cascara, pau-darco, gotu-kola. Las que ya eran solo inglés/latín (p. ej. `andrographis`) tampoco lo necesitan.
+- La búsqueda usa `aka` y `akaEn`, así que los alias en español siguen funcionando (prueba nueva).
+- Pruebas nuevas en `supplementConsistency.test.ts`: toda ficha con palabras españolas en `aka` tiene `akaEn`; `akaEn` no tiene palabras españolas; cada alias `aka` encuentra su ficha en ES y EN.
+
+Dudas de traducción (a revisar por el dueño o un traductor):
+
+| Ficha | Duda |
+|---|---|
+| `calendula` | «flor de muerto» (en México suele ser Tagetes) no se tradujo; se dejó «pot marigold» y el binomio. |
+| `agaricus-blazei` | «hongo del sol» -> «sun mushroom»; nombre común poco fijo. |
+| `black-cohosh` | «cimicífuga» no se añadió; se usó el binomio Actaea racemosa. |
+| `hibiscus` | «flor/rosa de Jamaica» -> «Jamaica flower» y «roselle». |
+| `chanca-piedra` | «rompe piedra» -> «stone breaker». |
+| `moringa-leaf` | «árbol del rábano picante» -> «horseradish tree». |
+| `noni`, `st-johns-wort`, `pau-darco` | Se usó el binomio o el nombre inglés de `name.en` donde el alias español no tenía equivalente claro. |
+| `vitamin-d` | «vitamina del sol» -> «sunshine vitamin». |

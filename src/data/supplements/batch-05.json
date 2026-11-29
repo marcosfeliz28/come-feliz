@@ -9,6 +9,10 @@
       "serratiopeptidasa",
       "serratiopeptidase"
     ],
+    "akaEn": [
+      "serratiopeptidase",
+      "serrapeptase"
+    ],
     "category": "otros",
     "what": {
       "es": "Enzima digestiva que produce una bacteria y que ayuda a descomponer proteínas, como las del moco. Se vende como suplemento en cápsulas de liberación retardada.",
@@ -92,6 +96,10 @@
     "aka": [
       "I3C",
       "indol-3-carbinol"
+    ],
+    "akaEn": [
+      "I3C",
+      "indole-3-carbinol"
     ],
     "category": "otros",
     "what": {
@@ -184,6 +192,10 @@
       "3,3'-diindolilmetano",
       "diindolylmethane"
     ],
+    "akaEn": [
+      "diindolylmethane",
+      "3,3'-diindolylmethane"
+    ],
     "category": "otros",
     "what": {
       "es": "Compuesto que se forma al digerir verduras crucíferas como el brócoli y la col. Se vende como suplemento y es un antioxidante.",
@@ -275,6 +287,10 @@
       "betacaroteno de zanahoria",
       "carrot"
     ],
+    "akaEn": [
+      "carrot",
+      "carrot beta-carotene"
+    ],
     "category": "otros",
     "what": {
       "es": "Raíz de la zanahoria en polvo o extracto. Es rica en betacaroteno, que el cuerpo convierte en vitamina A.",
@@ -350,6 +366,10 @@
     "aka": [
       "Carica papaya",
       "fruta de papaya"
+    ],
+    "akaEn": [
+      "Carica papaya",
+      "papaya fruit"
     ],
     "category": "otros",
     "what": {
@@ -437,6 +457,10 @@
       "escaramujo",
       "rosa mosqueta",
       "rosa canina"
+    ],
+    "akaEn": [
+      "rose hip",
+      "dog rose"
     ],
     "category": "otros",
     "what": {
@@ -533,6 +557,10 @@
       "aceite de cacahuate",
       "peanut oil"
     ],
+    "akaEn": [
+      "peanut oil",
+      "groundnut oil"
+    ],
     "category": "acidos_grasos",
     "what": {
       "es": "Aceite prensado de cacahuates. Es alto en grasas monoinsaturadas y bajo en grasas saturadas; se usa para cocinar.",
@@ -617,6 +645,10 @@
       "aceite de palma roja",
       "palm oil",
       "aceite de palma"
+    ],
+    "akaEn": [
+      "red palm oil",
+      "palm oil"
     ],
     "category": "acidos_grasos",
     "what": {
@@ -703,6 +735,11 @@
     "aka": [
       "enzima lipasa",
       "lipasa digestiva",
+      "lipase"
+    ],
+    "akaEn": [
+      "lipase enzyme",
+      "digestive lipase",
       "lipase"
     ],
     "category": "otros",
@@ -797,6 +834,10 @@
       "vitamina C y E",
       "antioxidants"
     ],
+    "akaEn": [
+      "antioxidants",
+      "vitamin C and E"
+    ],
     "category": "otros",
     "what": {
       "es": "Suplementos con vitaminas como la C y la E, o el betacaroteno, que se venden para contrarrestar el estrés oxidativo en las células.",
@@ -878,6 +919,10 @@
     "aka": [
       "konjac",
       "glucomanano"
+    ],
+    "akaEn": [
+      "konjac",
+      "glucomannan"
     ],
     "category": "otros",
     "what": {
@@ -964,6 +1009,10 @@
     "aka": [
       "inulina de achicoria",
       "fibra de inulina"
+    ],
+    "akaEn": [
+      "chicory inulin",
+      "inulin fiber"
     ],
     "category": "otros",
     "what": {
@@ -1053,6 +1102,10 @@
       "FOS",
       "oligofructosa"
     ],
+    "akaEn": [
+      "FOS",
+      "oligofructose"
+    ],
     "category": "otros",
     "what": {
       "es": "Cadena corta de azúcares de origen vegetal, parecida a la inulina. El cuerpo no la digiere y llega al colon, donde la usan las bacterias buenas.",
@@ -1139,6 +1192,10 @@
       "GOS",
       "transgalactooligosacáridos"
     ],
+    "akaEn": [
+      "GOS",
+      "trans-galactooligosaccharides"
+    ],
     "category": "otros",
     "what": {
       "es": "Azúcares de cadena corta obtenidos de la lactosa de la leche. El cuerpo no los digiere y llegan al colon, donde los usan las bacterias buenas.",
@@ -1223,6 +1280,10 @@
     },
     "aka": [
       "goma arábiga",
+      "acacia"
+    ],
+    "akaEn": [
+      "gum arabic",
       "acacia"
     ],
     "category": "otros",
@@ -1311,6 +1372,10 @@
       "beta-glucano",
       "fibra de avena soluble"
     ],
+    "akaEn": [
+      "beta-glucan",
+      "soluble oat fiber"
+    ],
     "category": "otros",
     "what": {
       "es": "Fibra soluble que está en el salvado de avena y de cebada. Al disolverse forma una sustancia espesa en el intestino.",
@@ -1384,6 +1449,10 @@
     "aka": [
       "glucano de levadura",
       "beta-glucano"
+    ],
+    "akaEn": [
+      "yeast glucan",
+      "beta-glucan"
     ],
     "category": "otros",
     "what": {
@@ -1459,6 +1528,10 @@
     "aka": [
       "enzimas digestivas multienzima",
       "enzimas para la digestión"
+    ],
+    "akaEn": [
+      "multi-enzyme blend",
+      "digestive enzymes"
     ],
     "category": "otros",
     "what": {
@@ -1551,6 +1624,9 @@
     "aka": [
       "enzima lactasa"
     ],
+    "akaEn": [
+      "lactase enzyme"
+    ],
     "category": "otros",
     "what": {
       "es": "Enzima que rompe la lactosa, el azúcar de la leche. Sin suficiente lactasa, la lactosa puede causar gases y malestar.",
@@ -1637,6 +1713,10 @@
       "alfa-galactosidasa",
       "enzima para las legumbres"
     ],
+    "akaEn": [
+      "alpha-galactosidase",
+      "bean enzyme"
+    ],
     "category": "otros",
     "what": {
       "es": "Enzima que rompe los azúcares complejos de las legumbres y de algunas verduras, llamados oligosacáridos, para que no fermenten en el colon.",
@@ -1719,6 +1799,9 @@
     },
     "aka": [
       "enzima de la piña"
+    ],
+    "akaEn": [
+      "pineapple enzyme"
     ],
     "category": "otros",
     "what": {
@@ -1810,6 +1893,9 @@
     },
     "aka": [
       "enzima de la papaya"
+    ],
+    "akaEn": [
+      "papaya enzyme"
     ],
     "category": "otros",
     "what": {
@@ -1903,6 +1989,10 @@
       "betaína",
       "betaína HCl"
     ],
+    "akaEn": [
+      "betaine",
+      "betaine HCl"
+    ],
     "category": "otros",
     "what": {
       "es": "Forma de la betaína, un compuesto natural que está en la remolacha y en el trigo. El clorhidrato aporta ácido al estómago.",
@@ -1987,6 +2077,10 @@
     "aka": [
       "menta piperita",
       "peppermint"
+    ],
+    "akaEn": [
+      "peppermint",
+      "Mentha piperita"
     ],
     "category": "plantas",
     "what": {
@@ -2076,6 +2170,10 @@
       "malvavisco",
       "Althaea officinalis"
     ],
+    "akaEn": [
+      "marshmallow",
+      "Althaea officinalis"
+    ],
     "category": "plantas",
     "what": {
       "es": "Raíz de la planta Althaea officinalis. Al mezclarse con agua forma una sustancia espesa y suave que se usa en remedios tradicionales.",
@@ -2153,6 +2251,10 @@
     "aka": [
       "aloe",
       "sábila"
+    ],
+    "akaEn": [
+      "aloe",
+      "aloe vera"
     ],
     "category": "plantas",
     "what": {
@@ -2238,6 +2340,10 @@
       "DGL",
       "regaliz sin glicirrizina"
     ],
+    "akaEn": [
+      "DGL",
+      "licorice without glycyrrhizin"
+    ],
     "category": "plantas",
     "what": {
       "es": "Raíz de regaliz a la que se le quitó la glicirrizina, el compuesto que puede subir la presión arterial. Se mastica antes de las comidas.",
@@ -2302,6 +2408,10 @@
     },
     "aka": [
       "alcachofa",
+      "Cynara scolymus"
+    ],
+    "akaEn": [
+      "artichoke",
       "Cynara scolymus"
     ],
     "category": "plantas",
@@ -2394,6 +2504,10 @@
       "hinojo dulce",
       "Foeniculum vulgare"
     ],
+    "akaEn": [
+      "sweet fennel",
+      "Foeniculum vulgare"
+    ],
     "category": "plantas",
     "what": {
       "es": "Semilla pequeña de la planta de hinojo. Tiene aroma parecido al anís y se usa en infusiones.",
@@ -2480,6 +2594,10 @@
     },
     "aka": [
       "sena",
+      "Senna alexandrina"
+    ],
+    "akaEn": [
+      "senna",
       "Senna alexandrina"
     ],
     "category": "plantas",
@@ -2661,6 +2779,9 @@
     "aka": [
       "triphala ayurvédica"
     ],
+    "akaEn": [
+      "Ayurvedic triphala"
+    ],
     "category": "plantas",
     "what": {
       "es": "Mezcla tradicional ayurvédica de tres frutos secos: amalaki, haritaki y bibhitaki.",
@@ -2741,6 +2862,10 @@
     },
     "aka": [
       "olivo",
+      "Olea europaea"
+    ],
+    "akaEn": [
+      "olive",
       "Olea europaea"
     ],
     "category": "plantas",
@@ -2837,6 +2962,10 @@
       "astrágalo",
       "Astragalus membranaceus"
     ],
+    "akaEn": [
+      "astragalus",
+      "Astragalus membranaceus"
+    ],
     "category": "plantas",
     "what": {
       "es": "Raíz seca de la planta Astragalus membranaceus, usada en la medicina tradicional china y en suplementos.",
@@ -2921,6 +3050,10 @@
     },
     "aka": [
       "sello de oro",
+      "Hydrastis canadensis"
+    ],
+    "akaEn": [
+      "goldenseal",
       "Hydrastis canadensis"
     ],
     "category": "plantas",
@@ -3009,6 +3142,10 @@
     },
     "aka": [
       "espino blanco",
+      "Crataegus"
+    ],
+    "akaEn": [
+      "hawthorn",
       "Crataegus"
     ],
     "category": "plantas",
@@ -3101,6 +3238,10 @@
       "castaño de indias",
       "Aesculus hippocastanum"
     ],
+    "akaEn": [
+      "horse chestnut",
+      "Aesculus hippocastanum"
+    ],
     "category": "plantas",
     "what": {
       "es": "Semilla del castaño de Indias (Aesculus hippocastanum). Contiene escina, un compuesto que se usa en extractos.",
@@ -3181,6 +3322,10 @@
     },
     "aka": [
       "gayuba",
+      "Arctostaphylos uva-ursi"
+    ],
+    "akaEn": [
+      "bearberry",
       "Arctostaphylos uva-ursi"
     ],
     "category": "plantas",
@@ -3339,6 +3484,9 @@
     "aka": [
       "carbón vegetal activado"
     ],
+    "akaEn": [
+      "activated charcoal"
+    ],
     "category": "otros",
     "what": {
       "es": "Carbón tratado para tener muchos poros internos que atrapan sustancias. Se toma por boca sobre todo en algunos envenenamientos, bajo supervisión médica.",
@@ -3426,6 +3574,10 @@
       "Uncaria tomentosa",
       "uña de gato amazónica"
     ],
+    "akaEn": [
+      "Uncaria tomentosa",
+      "Amazon cat's claw"
+    ],
     "category": "plantas",
     "what": {
       "es": "Bejuco leñoso de la selva amazónica (Uncaria tomentosa). Se vende en cápsulas y como té.",
@@ -3507,6 +3659,10 @@
     },
     "aka": [
       "genciana amarilla",
+      "Gentiana lutea"
+    ],
+    "akaEn": [
+      "yellow gentian",
       "Gentiana lutea"
     ],
     "category": "plantas",
@@ -3596,6 +3752,10 @@
       "boldo chileno",
       "Peumus boldus"
     ],
+    "akaEn": [
+      "Chilean boldo",
+      "Peumus boldus"
+    ],
     "category": "plantas",
     "what": {
       "es": "Hojas de un árbol chileno, Peumus boldus. Se usa en infusiones tradicionales.",
@@ -3670,6 +3830,10 @@
     },
     "aka": [
       "alcaravea",
+      "Carum carvi"
+    ],
+    "akaEn": [
+      "caraway",
       "Carum carvi"
     ],
     "category": "plantas",
@@ -3830,6 +3994,10 @@
       "tomillo común",
       "Thymus vulgaris"
     ],
+    "akaEn": [
+      "common thyme",
+      "Thymus vulgaris"
+    ],
     "category": "plantas",
     "what": {
       "es": "Hierba del tomillo (Thymus vulgaris), usada en infusiones y como condimento.",
@@ -3906,6 +4074,10 @@
     },
     "aka": [
       "rábano picante",
+      "Armoracia rusticana"
+    ],
+    "akaEn": [
+      "horseradish",
       "Armoracia rusticana"
     ],
     "category": "plantas",
@@ -3996,6 +4168,10 @@
     },
     "aka": [
       "tila",
+      "Tilia"
+    ],
+    "akaEn": [
+      "linden",
       "Tilia"
     ],
     "category": "plantas",
