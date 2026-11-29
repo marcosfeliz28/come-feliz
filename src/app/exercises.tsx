@@ -9,7 +9,7 @@ import { GBody, GButton, GChip, GEyebrow, GTitle, GalaxyScreen } from '../compon
 import { Text } from '../components/typography';
 import { FEATURES } from '../config';
 import { currentLocale } from '../i18n';
-import { GEAR, gearOf, libraryExercises, searchLibrary, ZONES, type Gear, type LibraryExercise, type Zone } from '../lib/exerciseLibrary';
+import { GEAR, gearOf, libraryAvailable, libraryExercises, searchLibrary, ZONES, type Gear, type LibraryExercise, type Zone } from '../lib/exerciseLibrary';
 import { font, spacing } from '../theme';
 import { galaxy, galaxyRadius } from '../theme/galaxy';
 
@@ -31,6 +31,19 @@ export default function ExercisesScreen() {
   const found = useMemo(() => searchLibrary(query, { zone, gear, locale }), [query, zone, gear, locale]);
 
   if (!FEATURES.plansPreview) return null;
+
+  // No content shipped (store build): say so, instead of «0 ejercicios» and a search-result message, and no RepDB credit.
+  if (!libraryAvailable()) {
+    return (
+      <GalaxyScreen>
+        <View style={{ gap: spacing.sm }}>
+          <GEyebrow color={galaxy.moveText}>{t('plans.library.eyebrow')}</GEyebrow>
+          <GTitle>{t('plans.library.title')}</GTitle>
+          <GBody muted>{t('plans.library.unavailable')}</GBody>
+        </View>
+      </GalaxyScreen>
+    );
+  }
 
   const total = libraryExercises().length;
   const reset = (apply: () => void) => {

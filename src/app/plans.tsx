@@ -10,7 +10,7 @@ import { ErrorNote } from '../components/ui';
 import { BRAND, FEATURES } from '../config';
 import { getExampleService, type PlanService } from '../db/planRepo';
 import { todayKey } from '../lib/dates';
-import { libraryExercises } from '../lib/exerciseLibrary';
+import { libraryAvailable, libraryExercises } from '../lib/exerciseLibrary';
 import { loadKeepingData } from '../lib/loadGuard';
 import { dayForDate, GUIDE_DAYS } from '../lib/guideExample';
 import { edType, useColors } from '../theme';
@@ -74,20 +74,24 @@ export default function PlansScreen() {
 
       <Text style={[{ color: c.edMuted }, edType('body')]}>{t('coachS2.roleNote')}</Text>
 
+      {(example || loadError || libraryAvailable()) && (
       <View style={{ gap: 6 }}>
         <BlockTitle>{t('coachS2.resources')}</BlockTitle>
         {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
         <View>
           {example && <ListRow icon="retos" title={t('plans.guide.coachRow')} text={exampleStatus(example, t)} end="arrow" onPress={() => router.push('/guide')} />}
-          <ListRow
-            first={!example}
-            icon="planes"
-            title={t('plans.library.title')}
-            text={t('plans.library.card', { count: libraryExercises().length })}
-            onPress={() => router.push('/exercises')}
-          />
+          {libraryAvailable() && (
+            <ListRow
+              first={!example}
+              icon="planes"
+              title={t('plans.library.title')}
+              text={t('plans.library.card', { count: libraryExercises().length })}
+              onPress={() => router.push('/exercises')}
+            />
+          )}
         </View>
       </View>
+      )}
     </ServicePage>
   );
 }

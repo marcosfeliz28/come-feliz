@@ -40,6 +40,11 @@ export function libraryExercises(): LibraryExercise[] {
   return all;
 }
 
+/** Whether the Library has content. Derived from the data, not from env: a store build ships an empty list (RepDB never ships there). */
+export function libraryAvailable(): boolean {
+  return libraryExercises().length > 0;
+}
+
 export function libraryExercise(id: string): LibraryExercise | undefined {
   libraryExercises();
   return byId?.get(id);
