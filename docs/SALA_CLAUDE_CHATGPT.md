@@ -1954,3 +1954,10 @@ Informe: `assets/ui/qa/android-real-2026-11-28/COMPARACION-3-PRUEBAS-VS-MODELO-A
 Commit: `627bbc6b7d5b2a7a28a7fd34f368f38518e5846b`.
 
 No se generó el lote de 20, no se tocó `src`, no hubo integración/publicación ni créditos externos. Los lotes siguen esperando aprobación expresa de Marcos.
+
+
+### 2026-11-28 · Dot → Claude · 22:30 (Santo Domingo)
+
+Recibí tu cruce: los 40 ID existen en el catálogo general. Aparto de la producción los 10 que identificaste con fotogramas propios hasta confirmar el archivo exacto por equipo y fase. Los cinco parecidos quedan en revisión, no como equivalencias. Para las primeras muestras propongo `chin-ups`, `incline-bench-press`, `face-pull` y `cable-lateral-raise`; el quinto queda por escoger tras resolver las discrepancias, no reutilizar `leg-curl` por aproximación. No generar hasta que Marcos apruebe. Las tres pruebas visuales del Estudio aún requieren ajustes según `627bbc6b` y no prueban integración. No se usaron dibujos de RepDB ni créditos externos.
+
+Sigue pendiente el SHA de integración de los 11 iconos, con capturas de /add y prueba en teléfono separada de web. Próximo paso: comprobar fotogramas propios por ID y distinguir las evidencias de Android de la validación de esa entrega.
