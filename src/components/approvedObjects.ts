@@ -6,9 +6,14 @@ import type { ImageSourcePropType } from 'react-native';
  * Decorative: the text label always sits next to them. the V1 «comidas-guardadas» picture is replaced by V2 and never used.
  */
 
-/** Hoy «Herramientas»: the Ayuno object (1254 px, the only file delivered) and the Rutinas one (56 px). */
+/**
+ * Hoy «Herramientas»: Ayuno (ChatGPT's 512 px WebP derivative, delivered 29 Nov in place of the 1.5 MB PNG), Rutinas (56 px),
+ * and P-REV-PROT V1 (approved 29 Nov): Revisión semanal and Proteína por comida, the 168 px files (sharp up to density 3 at 56 dp).
+ */
 export const TOOL_OBJECTS = {
-  fasting: require('../../assets/ui/fase2-calidad-global/hoy-vacios-objetos-v1/ayuno.png') as ImageSourcePropType,
+  fasting: require('../../assets/ui/fase2-calidad-global/hoy-vacios-objetos-v1/ayuno-512.webp') as ImageSourcePropType,
+  review: require('../../assets/ui/fase2-calidad-global/p-rev-prot-v1/revision-semanal-168.png') as ImageSourcePropType,
+  proteinSplit: require('../../assets/ui/fase2-calidad-global/p-rev-prot-v1/proteina-por-comida-168.png') as ImageSourcePropType,
   routines: require('../../assets/ui/fase2-calidad-global/hoy-vacios-objetos-v1/rutinas-56.png') as ImageSourcePropType,
 };
 

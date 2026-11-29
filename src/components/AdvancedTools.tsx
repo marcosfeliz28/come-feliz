@@ -49,6 +49,7 @@ export function AdvancedTools({
       <Card style={{ paddingVertical: spacing.xs }}>
         <ToolRow
           icon="analytics-outline"
+          image={TOOL_OBJECTS.review}
           title={t('review.title')}
           subtitle={
             review.paused
@@ -66,6 +67,7 @@ export function AdvancedTools({
         <ToolRow icon="timer-outline" image={TOOL_OBJECTS.fasting} title={t('fasting.title')} subtitle={fastLine} active={!!fast} onPress={() => router.push('/fasting')} />
         <ToolRow
           icon="barbell-outline"
+          image={TOOL_OBJECTS.proteinSplit}
           title={t('proteinSplit.title')}
           subtitle={proteinSplit ? (hideNumbers ? t('proteinSplit.subtitle') : t('proteinSplit.todaySet', { total: splitTotal(proteinSplit) })) : t('proteinSplit.todayOff')}
           onPress={() => router.push('/protein-split')}

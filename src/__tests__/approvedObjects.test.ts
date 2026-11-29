@@ -20,6 +20,9 @@ const BASE = 'assets/ui/fase2-calidad-global';
 /** The ficha ENTREGA-APROBADA-OBJETOS-01.md and the sala entry «H7 V4 aprobado» (the large originals and masters are not bundled). */
 const SHIPPED: Record<string, string> = {
   'hoy-vacios-objetos-v1/ayuno.png': '04ada25cf00b5b1cb97c5f7fef0fbf42066b193417238fa20c1915168a4bcbee',
+  'hoy-vacios-objetos-v1/ayuno-512.webp': '849b182e63ca0685a0609b8be811a6f9bd0fd2f76fbe56ae66d277b792ddaca7',
+  'p-rev-prot-v1/revision-semanal-168.png': '0bb3c15a1e5887d4082b175e891da7a6c5c6c2d7db714ebd9d0e053d55a3c775',
+  'p-rev-prot-v1/proteina-por-comida-168.png': 'dfb4d9c3521bdcd53ff052aba8eb85ed8b2c17b89f07ae86337df3b02ebfd54a',
   'hoy-vacios-objetos-v1/rutinas-56.png': '0afee46232fc4476270ff0d048f8ee9debfb4355453ab3f8368881ca98d01f56',
   'hoy-vacios-objetos-v2/comidas-guardadas-v2-56.png': '48649d3760dfa96cf03c20510e3555cb3b352a97a893cb98cbdc20f585d1ddd5',
   'hoy-vacios-objetos-v2/comidas-guardadas-v2-112.png': '3389dd716d8f2f301f5641a6832722278165c9473785fe888059abcf7149e8f4',
@@ -68,6 +71,8 @@ describe('approved objects', () => {
     for (const o of Object.values(EMPTY_OBJECTS)) expect(o.size1x && o.size2x).toBeTruthy();
     expect(TOOL_OBJECTS.fasting).toBeTruthy();
     expect(TOOL_OBJECTS.routines).toBeTruthy();
+    expect(TOOL_OBJECTS.review).toBeTruthy();
+    expect(TOOL_OBJECTS.proteinSplit).toBeTruthy();
     expect(SUPPLEMENT_CATEGORIES).toContain('proteinas');
     for (const k of Object.keys(H7_V4_ICONS)) expect(SUPPLEMENT_CATEGORIES).toContain(k);
     for (const k of ['acidos_grasos', 'probioticos'] as const) expect([H7_V4_ICONS[k][48], H7_V4_ICONS[k][56]].every(Boolean)).toBe(true);
