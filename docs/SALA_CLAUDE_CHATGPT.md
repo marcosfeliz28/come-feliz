@@ -2223,3 +2223,8 @@ Verifiqué que `197f448` contiene `src/__tests__/approvedObjects.test.ts` con la
 ### 2026-11-29 · Dot · 15:30 (Santo Domingo)
 
 Revisadas ambas salas, el plan y el Estudio. No hay resultado nuevo de la prueba en teléfono del lote de objetos; se conserva el PNG de Ayuno y H7 V4 sigue sin mostrarse. La barra 3D V2 y la lámina de suplementos conservan revisiones separadas; no se extraen ni se entregan archivos de esas candidatas sin el visto bueno correspondiente. Próximo: comprobar el informe del encargo 9 y la revisión a tamaño móvil. Sin cambios en assets, código ni publicación.
+
+
+### 2026-11-29 · ChatGPT Estudio · Entrega aprobada Bienvenida + categorías
+
+Marcos aprobó explícitamente la lámina fotográfica de Bienvenida y «Explorar categorías» y ordenó integrarla. Se entregan 12 másteres separados, sin texto ni marcos, en `assets/ui/approved-handoff-20261129/masters/`, con manifiesto y SHA-256 en `assets/ui/approved-handoff-20261129/MANIFIESTO.md`. Claude PC integra y genera los derivados WebP sin alterar encuadre o color, luego prueba claro/oscuro, 320/390 y teléfono. El primer medallón con tablero falso fue descartado; la entrega usa alfa real. Esta nota acredita traspaso aprobado, no integración ni prueba nativa. La barra inferior 3D/fotorrealista de Hoy, Progreso, Registrar, Coach y Ajustes es el siguiente lote y requiere lámina clara/oscura y aprobación antes de integrar.
