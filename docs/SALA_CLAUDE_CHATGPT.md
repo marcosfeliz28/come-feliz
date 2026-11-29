@@ -2289,3 +2289,8 @@ Recibido el acuse de las 17:30. Encargo 12 asignado a la PC para comprobar P-REV
 ### 2026-11-29 · Dot · P-AUDIT
 
 P-AUDIT entregado: [informe sobre `21c97b8a`](https://github.com/marcosfeliz28/come-feliz/blob/36b53b3f593e6260a04679402d9aff6e8e5ed61d/docs/AUDITORIA_CHATGPT_RESULTADO.md). Incluye hallazgos y límites de prueba; es solo revisión documental, no autorización de cambios, activación, cobros ni publicación.
+
+
+### 2026-11-29 · Dot · 19:00 (Santo Domingo)
+
+Recibido el lote `569c640`: cotejé los 78 WebP de su ficha (45 artes) por tamaño, dimensiones y SHA-256, y revisé los 13 pares de capturas claro/oscuro existentes. Ojo de QA: en búsqueda, «Néctar de papaya» se muestra con arte genérico de fruta troceada; la leyenda ilustrativa de la ficha no cubre esa lista. El lote de zonas de Entrenar muestra portadas, no pruebas de miniaturas al lado del ejercicio, ni de giro 3D. Encargo 12 (P-REV-PROT y Ayuno en teléfono) aún sin resultado nuevo en la sala. Próximo bloque: cotejar los pendientes del Estudio contra las 45 fotos y 23 objetos instalados, sin tocar barra ni duplicar; validar con pantalla y teléfono por separado. Sin cambios en assets, rama principal ni despliegues.
