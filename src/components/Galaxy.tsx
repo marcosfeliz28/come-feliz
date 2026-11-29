@@ -29,6 +29,7 @@ import { NATIVE_DRIVER, useReducedMotion } from '../lib/motion';
 import { CONTENT_MAX_WIDTH, font, screenPadding, spacing, useScheme } from '../theme';
 import { ACCENTS, galaxy, galaxyRadius, type GalaxyAccent } from '../theme/galaxy';
 import { Text } from './typography';
+import { TopInsetCover } from './TopInsetCover';
 import { SWITCH_THUMB, type IconName } from './ui';
 
 /*
@@ -66,6 +67,7 @@ export function GalaxyScreen({
     <View style={{ flex: 1, backgroundColor: galaxy.bg }}>
       <StatusBar style="auto" />
       <GalaxyBackground />
+      <TopInsetCover color={galaxy.bg} />
       <ScrollView
         // The area's colors are read when it renders: a change of the phone's theme redraws it.
         key={scheme ?? 'light'}

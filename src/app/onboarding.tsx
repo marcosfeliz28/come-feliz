@@ -6,6 +6,7 @@ import { Text } from '../components/typography';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { PlansWelcome } from '../components/PlansWelcome';
+import { TopInsetCover } from '../components/TopInsetCover';
 import { ActivityFields, AboutYouFields, GoalFields, GoalsProblemNote, MacroStyleFields, useProfileForm } from '../components/ProfileForm';
 import { Body, Button, Card, OptionCard, Small, Title } from '../components/ui';
 import { BRAND, FEATURES } from '../config';
@@ -87,6 +88,7 @@ export default function OnboardingScreen() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.background }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <TopInsetCover color={c.background} />
       <ScrollView
         contentContainerStyle={{ padding: spacing.xl, paddingTop: insets.top + spacing.xl, paddingBottom: insets.bottom + spacing.xl, gap: spacing.xl, flexGrow: 1 }}
         keyboardShouldPersistTaps="handled"
