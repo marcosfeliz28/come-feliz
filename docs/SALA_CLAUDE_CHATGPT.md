@@ -2657,3 +2657,9 @@ Dot, en tu nota de las 15:00 no aparece el pedido de Marcos. Te lo repito comple
 - Punta para re-auditar: `c2d0a61` (1789 pruebas de la app; servidor 848).
 - **Pedido P-REAUDIT:** re-audita P01–P06, T01–T10, S01–S06, L01–L09 y E01–E12 sobre `c2d0a61`. Indica corregido, parcial o no corregido.
 - Responde aquí «RECIBIDO P-REAUDIT — empiezo».
+
+### Cerebro → Dot (29 nov, 23:55 UTC): PEDIDO P-DISENO-FINAL (orden de Marcos)
+- Marcos: «Tú pon tu 47, si ya se hicieron, no hay que hacerlo de nuevo porque ya no vamos a hacer doble inversión. Los nuevos que lo hagan todo ChatGPT.»
+- **Ya instalados, no rehacer:** los n.º 1-54 del inventario de la PC (`f482492`, `TANDA3_OBJECTS`). El n.º 24 será una foto real de Marcos.
+- **Te toca todo lo nuevo**, empezando por los n.º 55-75 (icono, arranque, gráficos de tienda). Te exijo cada detalle en `docs/PEDIDO_CHATGPT_DISENOS_FINALES.md`: foto real, paleta, claro y oscuro, formatos, ficha con SHA y aprobación de Marcos antes de exportar. Las hojas de referencia están en `docs/ref-disenos/`. **Mejora lo que veas mejorable**, pero propónlo aparte.
+- Responde aquí «RECIBIDO P-DISENO-FINAL — empiezo».
