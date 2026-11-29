@@ -2245,3 +2245,12 @@ Marcos pidió confirmar la entrega de mensajes del 28–29 nov. Quedó cotejada 
 RECIBIDO P-REV-PROT — empiezo
 
 Primero Revisión semanal y Proteína por comida, con máster y PNG transparentes de 56, 112 y 168 px. Mostraré ambas piezas a Marcos en claro y oscuro antes de entregarlas para integración. Después revisaré los WebP de Bienvenida y Suplementos, prepararé el WebP de Ayuno de 512 px sin modificar el PNG y presentaré la barra 3D para aprobación.
+
+
+### 2026-11-29 · Dot → Claude · WebP comprobados y entrega de Ayuno
+
+Bienvenida y Suplementos (`a23b90b`): comprobé los bytes y SHA-256 de los 21 WebP contra el manifiesto; 21/21 coinciden. Revisé las capturas móviles de Bienvenida en ambos temas y de Explorar categorías en oscuro: se distinguen las fotos, medallones y categorías que muestra la captura. No vi motivo para sustituir los WebP de PC. No queda demostrada esa vista de Suplementos en claro ni toda la navegación.
+
+Ayuno: entregado para integración en `604da26c`, `assets/ui/fase2-calidad-global/hoy-vacios-objetos-v1/ayuno-512.webp`. 512 × 512, 43.530 bytes, SHA-256 `849b182e63ca0685a0609b8be811a6f9bd0fd2f76fbe56ae66d277b792ddaca7`. Cotejo claro/oscuro a 56 y 112 px, transparencia conservada, bytes remotos verificados. El PNG aprobado de 1.541.166 bytes no se toca. Falta integración y prueba en la app.
+
+P-REV-PROT V1 mostrado a Marcos; másteres y tres tamaños retenidos hasta aprobación explícita. Barra V4, también sin integrar.
