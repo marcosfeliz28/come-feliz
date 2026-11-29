@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
-import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, Switch, View } from 'react-native';
+import { createContext, useContext, type ReactNode } from 'react';
+import type { ImageSourcePropType } from 'react-native';
+import { Image, Pressable, StyleSheet, Switch, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { edType, FONT_FAMILY, useColors, useIsLight } from '../theme';
@@ -41,7 +42,15 @@ export function SettingsHeroLight({ title, subtitle }: { title: string; subtitle
  * A section. Dark: its serif title in mint and a card with its rows. Light: a bold sans title and the rows on the page,
  * separated by fine lines, as in the approved light design.
  */
-export function SettingsSection({ title, children }: { title: string; children: ReactNode }) {
+/** With `leadCell` every row of the section keeps its mark in a 56 dp wide cell, so a row with an object picture lines up with the others. */
+const SectionLeadCell = createContext(false);
+
+export function SettingsSection({ title, children, leadCell }: { title: string; children: ReactNode; leadCell?: boolean }) {
+  const inner = <SettingsSectionBody title={title}>{children}</SettingsSectionBody>;
+  return leadCell ? <SectionLeadCell.Provider value>{inner}</SectionLeadCell.Provider> : inner;
+}
+
+function SettingsSectionBody({ title, children }: { title: string; children: ReactNode }) {
   const c = useColors();
   const light = useIsLight();
   if (light) {
@@ -68,13 +77,17 @@ export function SettingsRow({
   title,
   onPress,
   last = false,
+  image,
 }: {
   icon: keyof typeof Ionicons.glyphMap;
   title: string;
   onPress: () => void;
   last?: boolean;
+  /** An approved object picture (decorative) in the 56 dp leading cell, instead of the icon (kept as the fallback). */
+  image?: ImageSourcePropType;
 }) {
   const c = useColors();
+  const cell = useContext(SectionLeadCell) || !!image;
   return (
     <Pressable
       onPress={onPress}
@@ -90,7 +103,17 @@ export function SettingsRow({
         opacity: pressed ? 0.7 : 1,
       })}
     >
-      <Ionicons name={icon} size={28} color={c.text} />
+      {cell ? (
+        <View style={{ width: 56, height: 56, alignItems: 'center', justifyContent: 'center' }}>
+          {image ? (
+            <Image accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 56, height: 56 }} />
+          ) : (
+            <Ionicons name={icon} size={28} color={c.text} />
+          )}
+        </View>
+      ) : (
+        <Ionicons name={icon} size={28} color={c.text} />
+      )}
       <Text style={[{ flex: 1, color: c.text }, edType('label')]}>{title}</Text>
       <Ionicons name="chevron-forward" size={24} color={c.text} />
     </Pressable>

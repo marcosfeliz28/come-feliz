@@ -10,6 +10,7 @@ import { FoodArt } from '../components/FoodArt';
 import { LightDot, lightWords } from '../components/FoodLight';
 import { MicrosCard } from '../components/MicrosCard';
 import { PlateCard } from '../components/PlateCard';
+import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
 import { Button, Card, EmptyState, ErrorNote, Loading, PageHeader, Screen, SectionTitle, Small, useTextScale, WordFitText } from '../components/ui';
 import { getEntriesForDate, getRecipe } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -157,7 +158,7 @@ export default function MealScreen() {
       {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
       {entries.length === 0 && loadError ? null : entries.length === 0 ? (
         <View style={{ gap: spacing.md }}>
-          <EmptyState icon="restaurant-outline" text={t('meal.empty', { meal: name })} />
+          <EmptyState icon="restaurant-outline" object={HIGGSFIELD_EMPTY.emptyPlate} text={t('meal.empty', { meal: name })} />
           <Button title={t('diary.addTo', { meal: name })} icon="add" onPress={addFood} style={{ borderRadius: radius.lg }} />
           <Button title={t('diary.copyFromDay')} variant="secondary" icon="copy-outline" onPress={copy} style={{ borderRadius: radius.lg }} />
         </View>

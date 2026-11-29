@@ -6,6 +6,7 @@ import { Alert, Pressable, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { LineChart } from '../components/charts';
+import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
 import { Button, Card, EmptyState, ErrorNote, Field, IconButton, Screen, SectionTitle, Small } from '../components/ui';
 import { deleteMeasurementsOfDay, listMeasurements, type MeasurementRow, setMeasurements } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -130,7 +131,7 @@ export default function MeasurementsScreen() {
       </Card>
 
       {rows.length === 0 ? (
-        loadError ? null : <EmptyState icon="body-outline" text={t('measurements.empty')} />
+        loadError ? null : <EmptyState icon="body-outline" object={HIGGSFIELD_EMPTY.measurements} text={t('measurements.empty')} />
       ) : (
         <>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>

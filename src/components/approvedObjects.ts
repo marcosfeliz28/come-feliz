@@ -48,3 +48,48 @@ export const H7_V4_ICONS = {
     56: require('../../assets/ui/fase2-calidad-global/suplementos-categorias-v4/correccion-probioticos-01/derivados/probioticos-clean-56.png'),
   },
 } as const;
+
+/*
+ * Higgsfield photoreal objects (gpt_image_2_6, approved by Marcos 29 Nov 2026; assets/ui/higgsfield-objetos-2026-11-29/FICHA.md).
+ * Decorative: the label always sits next to them. `row` files are 168 px (56 dp, sharp up to density 3), `empty` files 336 px (112 dp).
+ * The 1024 px masters stay in `masters/` and are never required, so they are not bundled.
+ */
+
+/** Leading pictures for list rows (56 dp). */
+export const HIGGSFIELD_OBJECTS = {
+  wins: require('../../assets/ui/higgsfield-objetos-2026-11-29/logros-168.webp') as ImageSourcePropType,
+  supplements: require('../../assets/ui/higgsfield-objetos-2026-11-29/suplementos-168.webp') as ImageSourcePropType,
+  workout: require('../../assets/ui/higgsfield-objetos-2026-11-29/entrenamiento-168.webp') as ImageSourcePropType,
+  measurements: require('../../assets/ui/higgsfield-objetos-2026-11-29/medidas-168.webp') as ImageSourcePropType,
+  nutritionGoals: require('../../assets/ui/higgsfield-objetos-2026-11-29/metas-nutricion-168.webp') as ImageSourcePropType,
+  backupUp: require('../../assets/ui/higgsfield-objetos-2026-11-29/respaldo-subir-168.webp') as ImageSourcePropType,
+  backupDown: require('../../assets/ui/higgsfield-objetos-2026-11-29/respaldo-bajar-168.webp') as ImageSourcePropType,
+  privacy: require('../../assets/ui/higgsfield-objetos-2026-11-29/privacidad-168.webp') as ImageSourcePropType,
+  news: require('../../assets/ui/higgsfield-objetos-2026-11-29/novedades-168.webp') as ImageSourcePropType,
+  legal: require('../../assets/ui/higgsfield-objetos-2026-11-29/legal-168.webp') as ImageSourcePropType,
+  advancedOptions: require('../../assets/ui/higgsfield-objetos-2026-11-29/opciones-avanzadas-168.webp') as ImageSourcePropType,
+  healthNotice: require('../../assets/ui/higgsfield-objetos-2026-11-29/aviso-salud-168.webp') as ImageSourcePropType,
+};
+
+const both = (src: ImageSourcePropType): EmptyObject => ({ size1x: src, size2x: src });
+
+/** Empty states (112 dp): the 336 px file for every density. */
+export const HIGGSFIELD_EMPTY: Record<
+  | 'wins' | 'workout' | 'stats' | 'favorites' | 'recent' | 'createFood' | 'emptyPlate' | 'pendingPhotos' | 'records'
+  | 'recordsCompare' | 'copyMeal' | 'whatToEat' | 'measurements',
+  EmptyObject
+> = {
+  wins: both(require('../../assets/ui/higgsfield-objetos-2026-11-29/logros-336.webp')),
+  workout: both(require('../../assets/ui/higgsfield-objetos-2026-11-29/entrenamiento-336.webp')),
+  stats: both(require('../../assets/ui/higgsfield-objetos-2026-11-29/estadisticas-336.webp')),
+  favorites: both(require('../../assets/ui/higgsfield-objetos-2026-11-29/favoritos-336.webp')),
+  recent: both(require('../../assets/ui/higgsfield-objetos-2026-11-29/recientes-336.webp')),
+  createFood: both(require('../../assets/ui/higgsfield-objetos-2026-11-29/crear-alimento-336.webp')),
+  emptyPlate: both(require('../../assets/ui/higgsfield-objetos-2026-11-29/plato-vacio-336.webp')),
+  pendingPhotos: both(require('../../assets/ui/higgsfield-objetos-2026-11-29/fotos-pendientes-336.webp')),
+  records: both(require('../../assets/ui/higgsfield-objetos-2026-11-29/record-336.webp')),
+  recordsCompare: both(require('../../assets/ui/higgsfield-objetos-2026-11-29/records-comparar-336.webp')),
+  copyMeal: both(require('../../assets/ui/higgsfield-objetos-2026-11-29/copiar-comida-336.webp')),
+  whatToEat: both(require('../../assets/ui/higgsfield-objetos-2026-11-29/que-comer-336.webp')),
+  measurements: both(require('../../assets/ui/higgsfield-objetos-2026-11-29/medidas-vacio-336.webp')),
+};

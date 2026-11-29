@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { Text } from '../components/typography';
 
+import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
 import { Body, Button, Card, EmptyState, ErrorNote, Screen, Small } from '../components/ui';
 import { copyMeal, type DayMeal, listDayMeals } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -61,7 +62,7 @@ export default function CopyMealScreen() {
       <Stack.Screen options={{ title: t('copyMeal.title', { meal: t(`meals.${meal}`) }) }} />
       <Small>{t('copyMeal.hint', { day: label(date) })}</Small>
       {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
-      {days !== null && days.length === 0 && <EmptyState icon="copy-outline" text={t('copyMeal.empty', { meal: t(`meals.${meal}`) })} />}
+      {days !== null && days.length === 0 && <EmptyState icon="copy-outline" object={HIGGSFIELD_EMPTY.copyMeal} text={t('copyMeal.empty', { meal: t(`meals.${meal}`) })} />}
       {days?.map((day) => (
         <Card key={day.date} style={{ gap: spacing.sm }}>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>

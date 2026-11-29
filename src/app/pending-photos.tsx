@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Alert, Image, Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../components/typography';
 
+import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
 import { Button, Chip, EmptyState, ErrorNote, IconButton, InfoNote, PageHeader, Screen, SectionTitle, Small, StatusPill } from '../components/ui';
 import { currentLocale } from '../i18n';
 import { dateParam, daysBetween, todayKey } from '../lib/dates';
@@ -133,7 +134,7 @@ export default function PendingPhotosScreen() {
 
       {error === 'load' && <ErrorNote text={t('pending.loadError')} retryLabel={t('common.retry')} onRetry={reload} />}
       {photos && photos.length > 0 && <SectionTitle>{t('pending.waiting', { count: photos.length })}</SectionTitle>}
-      {photos && photos.length === 0 && !error && <EmptyState icon="images-outline" title={t('pending.emptyTitle')} text={t('pending.empty')} />}
+      {photos && photos.length === 0 && !error && <EmptyState icon="images-outline" object={HIGGSFIELD_EMPTY.pendingPhotos} title={t('pending.emptyTitle')} text={t('pending.empty')} />}
       {photos?.map((photo) => {
         const age = daysBetween(photo.date, todayKey());
         const when = age === 0 ? t('common.today') : age === 1 ? t('common.yesterday') : formatDateLong(photo.date, locale);

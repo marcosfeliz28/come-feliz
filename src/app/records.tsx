@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
 import { Text } from '../components/typography';
+import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
 import { Button, Card, EmptyState, ErrorNote, Loading, PageHeader, Screen, Small } from '../components/ui';
 import { listWorkoutSets, type WorkoutSet } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -79,7 +80,7 @@ export default function RecordsScreen() {
       <Button title={t('routines.title')} variant="secondary" icon="list-outline" onPress={() => router.push('/routines')} />
 
       {rows.length === 0 ? (
-        <EmptyState icon="trophy-outline" text={t('workout.records.empty')} />
+        <EmptyState icon="trophy-outline" object={HIGGSFIELD_EMPTY.records} text={t('workout.records.empty')} />
       ) : (
         rows.map(({ exercise, records }) => {
           const name = exercise.name[locale];

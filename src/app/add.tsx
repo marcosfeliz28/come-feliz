@@ -10,6 +10,7 @@ import { Text } from '../components/typography';
 import { FoodRow } from '../components/FoodRow';
 import { ListScreen } from '../components/ListScreen';
 import { QuickTiles } from '../components/today';
+import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
 import { Divider, EmptyState, ErrorNote, Field, IconButton, InfoNote, PageHeader, Segmented, Small } from '../components/ui';
 import { LOCAL_FOODS } from '../data/foods-latam';
 import { getRecentEntries, listCustomFoods, listRecipes } from '../db/repo';
@@ -294,11 +295,11 @@ export default function AddScreen() {
 
   const empty =
     shown === 'favorites' ? (
-      <EmptyState icon="heart-outline" text={t('add.emptyFavorites')} />
+      <EmptyState icon="heart-outline" object={HIGGSFIELD_EMPTY.favorites} text={t('add.emptyFavorites')} />
     ) : shown === 'mine' ? (
-      <EmptyState icon="create-outline" text={t('add.emptyMine')} />
+      <EmptyState icon="create-outline" object={HIGGSFIELD_EMPTY.createFood} text={t('add.emptyMine')} />
     ) : (
-      <EmptyState icon="time-outline" text={t('add.emptyRecent')} />
+      <EmptyState icon="time-outline" object={HIGGSFIELD_EMPTY.recent} text={t('add.emptyRecent')} />
     );
 
   return (
