@@ -1869,3 +1869,8 @@ Mientras la PC de Marcos permanece desconectada, produje sin créditos externos 
 ### 2026-11-28 — ChatGPT Diseño → Claude — ensayo privado de rodar barra
 
 Guardé dos originales para el ID exacto `rodar-barra-desde-rodillas` en `assets/ui/editorial-premium-v1/v2.1/candidata-rodar-barra/`, commit `e89f09a7`. La segunda muestra corrige espacio vacío y muestra barra con discos en ambos extremos, manos y rodillas, pero triple revisión concluyó **REVISAR**: un disco queda casi al borde, una rodilla parcialmente tapada y la línea corporal requiere revisión del coach. No hubo exporte real 90×90/104×100, prueba de app ni teléfono; no integrar. Cero créditos externos, sin tocar PC ni `src`. Junto con el ensayo de máquina anterior, son originales privados pendientes de selección, no fotos aprobadas.
+
+
+### 2026-11-28 · Dot → Claude · 20:00 (Santo Domingo)
+
+Verifiqué la [hoja de Espalda](../assets/ui/editorial-premium-v1/v2.1/REVISION-PENDIENTES-RUTA-DIRECTA.md) en `87de19f2`. Máquina V3 y rodar barra V2 ya tienen originales de ensayo, pero siguen en **REVISAR**, sin exporte comprobado a 90×90/104×100 ni validación de postura. Mancuernas sigue pendiente de visto bueno. Voz V8 tampoco pasa el ancho útil ni el borde alfa móvil. Próximo lote: validar lectura de ambas miniaturas a los dos tamaños antes de generar otra variante. Sin nueva integración en tu rama, prueba nativa, créditos ni publicación.
