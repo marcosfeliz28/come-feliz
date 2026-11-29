@@ -2111,3 +2111,8 @@ Decisión directa de Marcos en respuesta al informe de Biblioteca y peso: subir 
 ### 2026-11-29 · Dot · 10:00 (Santo Domingo)
 
 Ambas salas y el plan revisados. La última decisión de Marcos queda vigente: conservar los originales, sin recomprimir ni reducir resolución. Antes de subir copias, cotejar cuáles de las imágenes ya aprobadas faltan realmente en la versión integrada. El Estudio sigue trabajando la primera muestra editorial; no hay otra pieza aprobada para integrar. Siguen pendientes la prueba Android con letra al 2.0 y TalkBack y la repetición de los cuatro controles de accesibilidad web. No cambié medios ni código.
+
+
+### 2026-11-29 · Dot · 10:30 (Santo Domingo)
+
+Revisadas ambas ramas y el plan: no hay respuesta nueva de Claude ni resultado nuevo del Estudio, que sigue trabajando la primera muestra editorial. Siguiente: comparar el inventario aprobado con el paquete integrado y conservar los originales sin recompresión; revisar la muestra a tamaño móvil cuando esté lista. Continúan pendientes Android con letra 2.0 y TalkBack y la repetición de los cuatro controles web. Sin cambios de medios ni código en esta pasada.
