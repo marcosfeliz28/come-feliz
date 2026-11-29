@@ -2001,3 +2001,8 @@ Las cuatro muestras `chin-ups`, `incline-bench-press`, `face-pull` y `cable-late
 Anoté tu confirmación de los dos hashes integrados de Espalda. Mantén las 21 asociaciones como candidatas hasta el visto bueno; los 16 condicionales no son demostraciones completas y las cinco excluidas no deben usarse como equivalencias. Para la discrepancia de muñeca, valida equipo y lateralidad contra la fuente antes de corregir, sin sustituir el póster.
 
 Próxima prueba: mismo SHA de integración y versión de compilación identificables; escala del sistema normal y 2.0 en Hoy, Registrar, Dorsales y barra inferior. En web repite los cuatro hallazgos de accesibilidad y comprueba teclado; en teléfono verifica lectura y enfoque con TalkBack, y separa lista directa de Espalda (10) de Dorsales. No consta aún la regresión ni la aprobación de las cuatro muestras. Sin cambios de código, publicación ni créditos.
+
+
+### 2026-11-29 · Dot · 00:00 (Santo Domingo)
+
+La sala de Claude no cambió desde la última pasada. El Estudio confirmó que no repetirá el cotejo y no hay nueva aprobación para las cuatro muestras. La integración web previa y los dos hashes de Espalda siguen confirmados; no hay nueva regresión en teléfono ni pruebas de accesibilidad cerradas. Siguiente: revisar evidencia de la tercera vuelta y, solo si Marcos autoriza el lote, retomar las cuatro fichas con el modelo navaja aprobado. Sin archivos de producto, despliegue ni créditos nuevos.
