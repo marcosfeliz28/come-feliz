@@ -30,6 +30,7 @@ import {
 import { kvGet, kvSet } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { getLinkedAccount } from '../lib/accountState';
+import { libraryAvailable } from '../lib/exerciseLibrary';
 import { plansActivate, plansDelete } from '../lib/api';
 import { effectiveNow, hasAccess } from '../lib/planSync';
 import { storeServiceAnswer, syncPlans } from '../lib/planSyncRunner';
@@ -428,7 +429,7 @@ export default function GuideScreen() {
           </View>
         );
       })}
-      <GButton variant="ghost" small icon="library-outline" title={t('plans.library.open')} onPress={() => router.push('/exercises')} />
+      {libraryAvailable() && <GButton variant="ghost" small icon="library-outline" title={t('plans.library.open')} onPress={() => router.push('/exercises')} />}
 
       {!future && (
         <GButton
