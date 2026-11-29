@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 import { Text } from '../components/typography';
 
+import { EMPTY_OBJECTS } from '../components/approvedObjects';
 import { Body, Button, Card, EmptyState, ErrorNote, IconButton, Screen, Small } from '../components/ui';
 import { deleteSavedMeal, listSavedMeals, logSavedMeal, type SavedMeal } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -70,7 +71,7 @@ export default function SavedMealsScreen() {
       <Stack.Screen options={{ title: t('savedMeals.title') }} />
       <Small>{t('savedMeals.hint', { meal: t(`meals.${meal}`) })}</Small>
       {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={reload} />}
-      {meals !== null && meals.length === 0 && !loadError && <EmptyState icon="bookmark-outline" text={t('savedMeals.empty')} />}
+      {meals !== null && meals.length === 0 && !loadError && <EmptyState icon="bookmark-outline" object={EMPTY_OBJECTS.savedMeals} text={t('savedMeals.empty')} />}
       {meals?.map((saved) => (
         <Card key={saved.id} style={{ gap: spacing.sm }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>

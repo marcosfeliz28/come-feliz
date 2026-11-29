@@ -3,6 +3,8 @@ import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View, type ListRenderItemInfo } from 'react-native';
 
+import { EMPTY_OBJECTS } from '../components/approvedObjects';
+import type { EmptyObject } from '../components/approvedObjects';
 import { CardRow, ListScreen } from '../components/ListScreen';
 import { Button, Card, EmptyState, ErrorNote, ListRow, SectionTitle, type IconName } from '../components/ui';
 import { listCustomFoods, listRecipes, type CustomFood, type Recipe } from '../db/repo';
@@ -17,7 +19,7 @@ import { spacing } from '../theme';
 // Both sections share one virtualized list: titles, empty cards and card rows are cells.
 type Row =
   | { kind: 'title'; key: string; text: string; first: boolean }
-  | { kind: 'empty'; key: string; icon: IconName; text: string }
+  | { kind: 'empty'; key: string; icon: IconName; text: string; object?: EmptyObject }
   | { kind: 'recipe'; key: string; id: number; name: string; kcal: number; grams: number; first: boolean; last: boolean }
   | { kind: 'food'; key: string; food: CustomFood; first: boolean; last: boolean };
 
@@ -46,7 +48,7 @@ export default function MyFoodsScreen() {
   // Per-serving totals are computed once per load, not on every render of a row.
   const rows = useMemo<Row[]>(() => {
     const out: Row[] = [{ kind: 'title', key: 'title:recipes', text: t('add.recipeTag'), first: true }];
-    if (recipes.length === 0 && !loadError) out.push({ kind: 'empty', key: 'empty:recipes', icon: 'book-outline', text: t('add.emptyMine') });
+    if (recipes.length === 0 && !loadError) out.push({ kind: 'empty', key: 'empty:recipes', icon: 'book-outline', text: t('add.emptyMine'), object: EMPTY_OBJECTS.recipe });
     recipes.forEach((r, i) => {
       const perServing = recipePerServing(r);
       out.push({
@@ -78,7 +80,7 @@ export default function MyFoodsScreen() {
         case 'empty':
           return (
             <Card style={{ paddingVertical: spacing.xs }}>
-              <EmptyState icon={row.icon} text={row.text} />
+              <EmptyState icon={row.icon} text={row.text} object={row.object} />
             </Card>
           );
         case 'recipe':

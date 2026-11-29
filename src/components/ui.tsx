@@ -3,6 +3,8 @@ import { useState, type ComponentProps, type ReactNode } from 'react';
 import type React from 'react';
 import {
   ActivityIndicator,
+  Image,
+  PixelRatio,
   Platform,
   Pressable,
   ScrollView,
@@ -22,6 +24,7 @@ import { relief } from '../lib/relief';
 import { fitWordSize } from '../lib/textFit';
 import { webPressed } from '../lib/webA11y';
 import { CONTENT_MAX_WIDTH, font, radius, screenPadding, spacing, useColors, useIsLight } from '../theme';
+import { EMPTY_OBJECT_SIZE, type EmptyObject } from './approvedObjects';
 import { Text, TextInput } from './typography';
 
 export type IconName = ComponentProps<typeof Ionicons>['name'];
@@ -625,22 +628,35 @@ export function EmptyState({
   title,
   text,
   action,
+  object,
 }: {
   icon: IconName;
   title?: string;
   text: string;
   action?: { title: string; onPress: () => void; icon?: IconName };
+  /** An approved object picture (decorative) shown instead of the icon disc. */
+  object?: EmptyObject;
 }) {
   const c = useColors();
   return (
     <View style={{ alignItems: 'center', gap: spacing.md, paddingVertical: spacing.xxl, paddingHorizontal: spacing.md }}>
-      <View
-        accessibilityElementsHidden
-        importantForAccessibility="no-hide-descendants"
-        style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}
-      >
-        <Ionicons name={icon} size={30} color={c.brand} />
-      </View>
+      {object ? (
+        <Image
+          accessible={false}
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          source={PixelRatio.get() > 1 ? object.size2x : object.size1x}
+          style={{ width: EMPTY_OBJECT_SIZE, height: EMPTY_OBJECT_SIZE }}
+        />
+      ) : (
+        <View
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}
+        >
+          <Ionicons name={icon} size={30} color={c.brand} />
+        </View>
+      )}
       {title ? (
         <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '700', textAlign: 'center' }}>
           {title}
