@@ -256,6 +256,8 @@ type FieldProps = TextInputProps & {
   ref?: React.Ref<RNTextInput>;
   /** Decorative icon at the start (a magnifier in a search box). */
   icon?: IconName;
+  /** A drawn icon at the start instead of `icon` (the approved «Buscar» glyph); decorative. */
+  iconNode?: ReactNode;
   /** A control at the end, inside the box (e.g. a button to clear the text). */
   right?: ReactNode;
   /** A stacked row: the label on the left and the numeric box on the right (Metas diarias, 25 Nov 2026). */
@@ -277,7 +279,7 @@ export function WordFitText({ text, style }: { text: string; style: TextStyle })
   );
 }
 
-export function Field({ label, error, suffix, containerStyle, style, icon, right, row, ...input }: FieldProps) {
+export function Field({ label, error, suffix, containerStyle, style, icon, iconNode, right, row, ...input }: FieldProps) {
   const c = useColors();
   // The whole box shows the focus (a thicker terracotta border), instead of the browser's own ring
   // around the inner text only.
@@ -301,7 +303,7 @@ export function Field({ label, error, suffix, containerStyle, style, icon, right
           gap: spacing.sm,
         }}
       >
-        {icon ? <Ionicons name={icon} size={20} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" /> : null}
+        {iconNode ?? (icon ? <Ionicons name={icon} size={20} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" /> : null)}
         <TextInput
           placeholderTextColor={c.textMuted}
           style={[{ flex: 1, minWidth: 0, color: c.text, fontSize: font.body, paddingVertical: spacing.md, minHeight: 48 }, NO_WEB_OUTLINE, style]}
@@ -337,10 +339,13 @@ export function Segmented<T extends string | number>({
   value,
   onChange,
   snug = false,
+  iconSize = 0,
 }: {
-  options: { value: T; label: string }[];
+  options: { value: T; label: string; /** A drawn icon before the label (decorative; `iconSize` points wide). */ iconNode?: ReactNode }[];
   value: T;
   onChange: (value: T) => void;
+  /** Width reserved for an option's `iconNode`, so the row does not crowd without noticing it. */
+  iconSize?: number;
   /**
    * Fewer points reserved per option (72 or what the label needs, about 8 a letter plus padding), so three short
    * labels such as «Recientes · Favoritos · Míos» stay in one row at 320. With big text it still wraps into chips.
@@ -352,13 +357,17 @@ export function Segmented<T extends string | number>({
   // Room for every label on one line: at least 96 points per option, or what its words need (about
   // 9 points a letter plus padding at normal size), more with big text.
   const scale = useTextScale();
-  const needed = options.reduce((sum, o) => sum + (snug ? Math.max(72, o.label.length * 8 + 20) : Math.max(96, o.label.length * 9 + 28)) * scale, 0);
+  const want = (o: { label: string; iconNode?: ReactNode }) =>
+    (snug ? Math.max(72, o.label.length * 8 + 20) : Math.max(96, o.label.length * 9 + 28)) + (o.iconNode ? iconSize + 4 : 0);
+  const needed = options.reduce((sum, o) => sum + want(o) * scale, 0);
+  // With an icon in the row, each option takes a share of the width by what it needs (an icon must not cut its label short).
+  const share = options.some((o) => o.iconNode);
   const crowded = needed > width - spacing.lg * 2;
   if (crowded) {
     return (
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
         {options.map((o) => (
-          <Chip key={String(o.value)} tone="strong" label={o.label} selected={o.value === value} onPress={() => onChange(o.value)} />
+          <Chip key={String(o.value)} tone="strong" label={o.label} iconNode={o.iconNode} selected={o.value === value} onPress={() => onChange(o.value)} />
         ))}
       </View>
     );
@@ -374,7 +383,7 @@ export function Segmented<T extends string | number>({
             accessibilityState={{ selected: active }}
             onPress={() => onChange(o.value)}
             style={{
-              flex: 1,
+              flex: share ? want(o) : 1,
               minHeight: 48,
               justifyContent: 'center',
               paddingVertical: spacing.sm,
@@ -383,9 +392,12 @@ export function Segmented<T extends string | number>({
               alignItems: 'center',
             }}
           >
-            <Text numberOfLines={1} style={{ color: active ? c.onPrimary : c.text, fontWeight: active ? '700' : '500', fontSize: font.small + 1 }}>
-              {o.label}
-            </Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, maxWidth: '100%' }}>
+              {o.iconNode}
+              <Text numberOfLines={1} style={{ flexShrink: 1, color: active ? c.onPrimary : c.text, fontWeight: active ? '700' : '500', fontSize: font.small + 1 }}>
+                {o.label}
+              </Text>
+            </View>
           </Pressable>
         );
       })}
@@ -524,6 +536,7 @@ export function SwitchRow({
 export function Chip({
   label,
   icon,
+  iconNode,
   selected,
   onPress,
   tone = 'soft',
@@ -531,6 +544,8 @@ export function Chip({
 }: {
   label: string;
   icon?: IconName;
+  /** A drawn icon instead of `icon` (decorative). */
+  iconNode?: ReactNode;
   selected: boolean;
   onPress: () => void;
   tone?: 'soft' | 'strong';
@@ -562,7 +577,7 @@ export function Chip({
         opacity: pressed ? 0.75 : 1,
       })}
     >
-      {icon && <Ionicons name={icon} size={18} color={selected ? fg : c.primary} />}
+      {iconNode ?? (icon && <Ionicons name={icon} size={18} color={selected ? fg : c.primary} />)}
       <Text style={{ color: fg, fontSize: font.small + 1, fontWeight: selected ? '700' : '500' }}>{label}</Text>
     </Pressable>
   );
