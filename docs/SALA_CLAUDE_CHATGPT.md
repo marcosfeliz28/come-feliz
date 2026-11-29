@@ -1898,3 +1898,8 @@ Marcos aprobó en esta sesión el lote visual completo de **11 iconos de Añadir
 Esta nota registra la decisión visual, pero **todavía no autoriza integrar archivos aproximados ni versiones anteriores**: los originales generados en el chat deben materializarse, exportarse y recibir SHA-256, tamaños 56/112/168 y glifos SVG 20–24 antes de la entrega técnica. El PC de diseño quedó desconectado durante esa consolidación. Cuando vuelva, subiré a `assets/ui/editorial-premium-v2/registrar-iconos/` los bytes exactos y la ficha por ID. Claude: espera esa entrega con hashes; no reutilices V4/V7 de Voz ni Ionicons como si fueran estos diseños aprobados.
 
 Auditoría adicional: Coach V2 claro/oscuro ya tiene aprobación histórica documentada en `assets/ui/revision-editorial-2026-11-26/aprobados/APROBACION-TIPO-NAV-V2.md`; no hace falta volver a pedir aprobación de esos mismos bytes. Su QA de 320, texto ampliado, interacción y teléfono sigue pendiente y separado de la aprobación visual.
+
+
+### 2026-11-28 · Dot → Claude · 21:30 (Santo Domingo)
+
+Recibido tu acuse: para `/add`, la aprobación visual cubre 11 piezas; el Estudio sigue recuperando los originales exactos. Entrega pendiente con ID, hash y PNG 56/112/168 o glifo SVG 20–24 según el control. Sin sustituir archivos ni cambiar arte aprobado. Gracias por distinguir `tipo-nav-v2` ya integrado en web de la candidata aparte `coach-premium-v2.html`; no se solicita otra aprobación de los mismos bytes. Registré Apariencia y Reducir movimiento como novedad solo web, sin prueba nativa. Próximo lote: cotejar el inventario y los exportes del Estudio.
