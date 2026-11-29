@@ -5,7 +5,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, useColorScheme, View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { Body, Button } from '../components/ui';
@@ -17,7 +17,7 @@ import { listenChatPushTaps, openLastChatPushTap } from '../lib/chatPush';
 import { useApp } from '../store/app';
 import { AppHeader } from '../components/AppHeader';
 import { useReducedMotion } from '../lib/motion';
-import { FONT_FAMILY, palettes, spacing, useColors } from '../theme';
+import { FONT_FAMILY, palettes, spacing, useColors, useScheme } from '../theme';
 import { loadAppFonts } from '../theme/loadFonts';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -26,7 +26,7 @@ installWebAlert();
 
 export default function RootLayout() {
   const { t } = useTranslation();
-  const scheme = useColorScheme();
+  const scheme = useScheme();
   const c = useColors();
   const ready = useApp((s) => s.ready);
   const hasProfile = useApp((s) => s.profile !== null);

@@ -1,4 +1,7 @@
+import { useSyncExternalStore } from 'react';
 import { Platform, useColorScheme, type TextStyle } from 'react-native';
+
+import { resolveScheme, type AppearanceSetting, type Scheme } from '../lib/appearance';
 
 export type Colors = {
   background: string;
@@ -190,11 +193,37 @@ export const palettes = { light, dark };
 
 /** True in light appearance: the editorial screens have their own approved light layouts. */
 export function useIsLight(): boolean {
-  return useColorScheme() !== 'dark';
+  return useScheme() === 'light';
 }
 
 export function useColors(): Colors {
-  return useColorScheme() === 'dark' ? dark : light;
+  return useScheme() === 'dark' ? dark : light;
+}
+
+/** The person's «Apariencia» choice (the store applies it, like the text size). `system` follows the phone. */
+let appearance: AppearanceSetting = 'system';
+const appearanceListeners = new Set<() => void>();
+
+export function applyAppearance(next: AppearanceSetting): void {
+  if (next === appearance) return;
+  appearance = next;
+  appearanceListeners.forEach((listener) => listener());
+}
+
+export const getAppearance = (): AppearanceSetting => appearance;
+
+const subscribeAppearance = (listener: () => void) => {
+  appearanceListeners.add(listener);
+  return () => {
+    appearanceListeners.delete(listener);
+  };
+};
+
+/** The scheme the app draws: the chosen appearance, or the phone's. */
+export function useScheme(): Scheme {
+  const system = useColorScheme();
+  const setting = useSyncExternalStore(subscribeAppearance, getAppearance, getAppearance);
+  return resolveScheme(setting, system);
 }
 
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 };

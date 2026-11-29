@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Alert, useColorScheme, View } from 'react-native';
+import { ActivityIndicator, Alert, View } from 'react-native';
 import { Text } from './typography';
 
 import { currentLocale } from '../i18n';
@@ -21,7 +21,7 @@ import {
   unlinkAccount,
 } from '../lib/account';
 import { formatDateFull } from '../lib/format';
-import { font, radius, spacing, useColors } from '../theme';
+import { font, radius, spacing, useColors, useScheme } from '../theme';
 import { Button, Card, Small } from './ui';
 
 type Busy = AccountProvider | 'unlink' | 'delete' | 'devices' | `remove:${string}` | null;
@@ -35,7 +35,7 @@ const PROVIDER_NAME: Record<AccountProvider, string> = { apple: 'Apple', google:
 export function AccountCard() {
   const { t } = useTranslation();
   const c = useColors();
-  const scheme = useColorScheme();
+  const scheme = useScheme();
   const [providers, setProviders] = useState<AccountProvider[]>([]);
   const [linked, setLinked] = useState<LinkedAccount | null>(null);
   const [busy, setBusy] = useState<Busy>(null);

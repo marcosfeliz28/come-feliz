@@ -13,7 +13,6 @@ import {
   ScrollView,
   StyleSheet,
   Switch,
-  useColorScheme,
   useWindowDimensions,
   View,
   type ImageSourcePropType,
@@ -27,7 +26,7 @@ import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
 import { BRAND } from '../config';
 import { NATIVE_DRIVER, useReducedMotion } from '../lib/motion';
-import { CONTENT_MAX_WIDTH, font, screenPadding, spacing } from '../theme';
+import { CONTENT_MAX_WIDTH, font, screenPadding, spacing, useScheme } from '../theme';
 import { ACCENTS, galaxy, galaxyRadius, type GalaxyAccent } from '../theme/galaxy';
 import { Text } from './typography';
 import { SWITCH_THUMB, type IconName } from './ui';
@@ -62,7 +61,7 @@ export function GalaxyScreen({
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const pad = screenPadding(width);
-  const scheme = useColorScheme();
+  const scheme = useScheme();
   return (
     <View style={{ flex: 1, backgroundColor: galaxy.bg }}>
       <StatusBar style="auto" />

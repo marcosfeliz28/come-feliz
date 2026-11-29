@@ -4,9 +4,10 @@ import { useFocusEffect } from 'expo-router';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, AppState, Image, Pressable, View } from 'react-native';
+import { AppState, Image, Pressable, View } from 'react-native';
 
 import type { ExerciseMedia } from '../lib/exerciseVideos';
+import { useReducedMotion } from '../lib/motion';
 import { font, spacing } from '../theme';
 import { galaxy, galaxyRadius } from '../theme/galaxy';
 import { Text } from './typography';
@@ -23,17 +24,18 @@ const FIRST_FRAME_TIMEOUT_MS = 10000;
  */
 export function useDemoSlot() {
   const [active, setActive] = useState<string | null>(null);
+  const reduced = useReducedMotion();
   useFocusEffect(
     useCallback(() => {
       return () => setActive(null);
     }, []),
   );
-  useEffect(() => {
-    const sub = AccessibilityInfo.addEventListener('reduceMotionChanged', (on) => {
-      if (on) setActive(null);
-    });
-    return () => sub.remove();
-  }, []);
+  // Stop at the moment «reduce motion» turns on (state adjusted while rendering, not in an effect).
+  const [wasReduced, setWasReduced] = useState(reduced);
+  if (reduced !== wasReduced) {
+    setWasReduced(reduced);
+    if (reduced) setActive(null);
+  }
   const play = useCallback((key: string) => setActive(key), []);
   const stop = useCallback(() => setActive(null), []);
   return { active, play, stop };

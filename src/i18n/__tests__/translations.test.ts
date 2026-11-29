@@ -38,4 +38,16 @@ describe('translations', () => {
       }
     }
   });
+
+  it('has the Apariencia and Reducir movimiento labels in both languages', () => {
+    const keys = [
+      'settings.appearanceTitle', 'settings.appearanceSystem', 'settings.appearanceLight', 'settings.appearanceDark', 'settings.appearanceHint',
+      'settings.reduceMotionTitle', 'settings.reduceMotionSystem', 'settings.reduceMotionOn', 'settings.reduceMotionOff', 'settings.reduceMotionHint',
+      'editorial.settingsSetInApp',
+    ];
+    for (const key of keys) {
+      expect({ key, es: typeof esFlat.get(key) }).toEqual({ key, es: 'string' });
+      expect({ key, en: typeof enFlat.get(key) }).toEqual({ key, en: 'string' });
+    }
+  });
 });
