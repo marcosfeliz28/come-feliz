@@ -285,7 +285,8 @@ export function QuickTiles({ quick }: { quick: { label: string; onPress: () => v
           ) : q.icon ? (
             <Ionicons name={q.icon} size={26} color={c.primary} />
           ) : null}
-          <Text numberOfLines={2} style={{ color: c.primary, fontSize: font.small, fontWeight: '700', textAlign: 'center' }}>
+          {/* A single word shrinks to fit instead of breaking in the middle («Escane / ar» with large text). */}
+          <Text numberOfLines={q.label.includes(' ') ? 2 : 1} adjustsFontSizeToFit minimumFontScale={0.6} style={{ color: c.primary, fontSize: font.small, fontWeight: '700', textAlign: 'center', alignSelf: 'stretch' }}>
             {q.label}
           </Text>
         </Pressable>

@@ -209,6 +209,11 @@ export type ListIcon = keyof typeof ICONS;
  */
 export function ListRow({ icon, title, text, end, onPress, hint, label, first = true }: { icon: ListIcon; title: string; text?: string; end?: 'arrow' | string; onPress?: (() => void) | null; hint?: string; label?: string; first?: boolean }) {
   const c = useColors();
+  const { fontScale } = useWindowDimensions();
+  const state = end && end !== 'arrow' ? end : undefined;
+  // With large text the state word goes under the helper text: its narrow right column would break it mid-word.
+  const stateBelow = fontScale > 1.3;
+  const stateText = state ? <Text style={[{ color: c.edPeach }, stateBelow ? null : { textAlign: 'right', maxWidth: 110 }, edType('button'), { fontWeight: '700' }]}>{state}</Text> : null;
   const body = (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 74, paddingVertical: 12, borderTopWidth: first ? 1 : 0, borderBottomWidth: 1, borderColor: c.edBorder }}>
       <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
@@ -219,15 +224,11 @@ export function ListRow({ icon, title, text, end, onPress, hint, label, first = 
       <View style={{ flex: 1, gap: 3 }}>
         <Text style={[{ color: c.text }, edType('button'), { fontSize: 17, fontWeight: '700' }]}>{title}</Text>
         {text ? <Text style={[{ color: c.edMuted }, edType('body'), { lineHeight: 22 }]}>{text}</Text> : null}
+        {stateBelow ? stateText : null}
       </View>
-      {end === 'arrow' ? (
-        <MaterialCommunityIcons name="arrow-right" size={24} color={c.edPeach} />
-      ) : end ? (
-        <Text style={[{ color: c.edPeach, textAlign: 'right', maxWidth: 110 }, edType('button'), { fontWeight: '700' }]}>{end}</Text>
-      ) : null}
+      {end === 'arrow' ? <MaterialCommunityIcons name="arrow-right" size={24} color={c.edPeach} /> : stateBelow ? null : stateText}
     </View>
   );
-  const state = end && end !== 'arrow' ? end : undefined;
   return onPress ? (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label ?? [title, text].filter(Boolean).join('. ')} accessibilityHint={hint} style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}>
       {body}

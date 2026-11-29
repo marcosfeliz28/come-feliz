@@ -261,11 +261,12 @@ function WaterScaleLabels({ marks, format }: { marks: [number, number, number]; 
           <View key={f} style={{ position: 'absolute', top: 0, left: `${f * 100}%`, marginLeft: f === 1 ? -2 : 0, width: 2, height: f === 0.25 || f === 0.75 ? 4 : 6, backgroundColor: c.textMuted }} />
         ))}
       </View>
-      <View style={{ height: line }}>
+      {/* The goal label stays in the flow so the row grows with the system font size and «+250 ml» never covers it. */}
+      <View style={{ minHeight: line }}>
         <Text onLayout={side(0)} style={[textStyle, { left: 0 }]}>{format(marks[0])}</Text>
         {/* Measured always, drawn only when it keeps its distance from both ends (no room at 320: then only 0 and the goal). */}
         <Text onLayout={side(1)} style={[textStyle, { left: plan.halfLeft, opacity: plan.showHalf ? 1 : 0 }]}>{format(marks[1])}</Text>
-        <Text onLayout={side(2)} style={[textStyle, { right: 0 }]}>{format(marks[2])}</Text>
+        <Text onLayout={side(2)} style={[textStyle, { position: 'relative', alignSelf: 'flex-end' }]}>{format(marks[2])}</Text>
       </View>
     </View>
   );
