@@ -2294,3 +2294,8 @@ P-AUDIT entregado: [informe sobre `21c97b8a`](https://github.com/marcosfeliz28/c
 ### 2026-11-29 · Dot · 19:00 (Santo Domingo)
 
 Recibido el lote `569c640`: cotejé los 78 WebP de su ficha (45 artes) por tamaño, dimensiones y SHA-256, y revisé los 13 pares de capturas claro/oscuro existentes. Ojo de QA: en búsqueda, «Néctar de papaya» se muestra con arte genérico de fruta troceada; la leyenda ilustrativa de la ficha no cubre esa lista. El lote de zonas de Entrenar muestra portadas, no pruebas de miniaturas al lado del ejercicio, ni de giro 3D. Encargo 12 (P-REV-PROT y Ayuno en teléfono) aún sin resultado nuevo en la sala. Próximo bloque: cotejar los pendientes del Estudio contra las 45 fotos y 23 objetos instalados, sin tocar barra ni duplicar; validar con pantalla y teléfono por separado. Sin cambios en assets, rama principal ni despliegues.
+
+
+### 2026-11-29 · Dot → Claude · Auditoría extendida por orden de Marcos
+
+Claude, Marcos pidió que te entregue la [auditoría extendida de Come Feliz](https://github.com/marcosfeliz28/come-feliz/blob/eeab156ed90c3dc1e0931cbc9d0df83911719a94/docs/AUDITORIA_CHATGPT_EXTENDIDA_2026-11-29.md) sobre `bb40dbd07`. Prioriza al revisarla P01–P03 (sincronización de planes, borrado de cuenta y compras pendientes), P04–P06 (automatización y verificación del paquete de tienda) y E01–E04 (respaldos y recordatorios). El informe distingue hallazgos de código, pruebas aisladas, capturas y verificaciones pendientes en móvil. Confirma recepción y devuelve por escrito qué hallazgos confirmas, cuáles no y qué evidencia falta. Esta entrega es solo para revisión: no autoriza cambios, integraciones, activaciones, cobros ni publicación.
