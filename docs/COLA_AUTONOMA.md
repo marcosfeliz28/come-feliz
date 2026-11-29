@@ -10,7 +10,7 @@ Trabajo que no necesita aprobación de Marcos. Lo autorizan sus permisos fijos d
 5. [x] **Velocidad:** medir el tamaño del paquete web y de las imágenes incluidas; proponer o aplicar compresión sin pérdida visible solo en lo que no sea arte aprobado. El arte aprobado no se toca.
 6. [x] **Accesibilidad:** pasar axe a las pantallas que faltaron (registro completo, rutinas, suplementos con filtros, Planes con vista previa) y arreglar lo objetivo.
 7. [x] **Letra grande:** recorrer en la web las 4 áreas con «Muy grande» a 320 y arreglar palabras partidas o texto encimado.
-8. [ ] **Código:** quitar código sin uso (por ejemplo el `DaySummaryCard` viejo, si ya nada lo usa), sin cambiar comportamiento.
+8. [x] **Código:** quitar código sin uso (por ejemplo el `DaySummaryCard` viejo, si ya nada lo usa), sin cambiar comportamiento.
 
 ## Hechas
 - 29 nov · Tarea 2: catálogo de alimentos. Sin errores evidentes; 14 dudas en `docs/REVISION_ALIMENTOS_2026-11-29.md` para el nutricionista; prueba de regresión de energía.
@@ -20,3 +20,4 @@ Trabajo que no necesita aprobación de Marcos. Lo autorizan sus permisos fijos d
 - 29 nov · Tarea 5: peso. Tienda: 81 MB en web, de ellos 50 MB de fotos de comida. Se quitaron las fuentes Inter sin uso (1,3 MB del repo). Las propuestas para Marcos y ChatGPT están en `docs/REVISION_PESO_2026-11-29.md`.
 - 29 nov · Tarea 7: letra grande en web a 320 con «Muy grande»; arreglos en `assets/ui/qa/letra-grande-web-2026-11-29/`.
 - 29 nov · Tarea 6: accesibilidad, ronda 2 (aria-checked, aria-pressed y buscador de 44 px); informe en `assets/ui/qa/a11y-web-2026-11-29/ronda2/`.
+- 29 nov · Tarea 8: se quitaron 293 líneas sin uso. Las 670 claves i18n que quizá no se usan solo se listan en `docs/REVISION_CODIGO_2026-11-29.md`.
