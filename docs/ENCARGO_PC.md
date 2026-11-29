@@ -273,3 +273,9 @@ Marcos dice que todavía hay muchas imágenes pobres en la app. Hazlo después d
    - No marques las 24 nuevas de Higgsfield; las está poniendo la nube.
 3. **No generes ni cambies imágenes.**
 4. Push a `claude/pc-android-qa-8`.
+
+## Encargo 12 (29 nov), corto: capturas para ChatGPT
+- Instala la punta actual de la rama principal (`6748421` o posterior).
+- En el teléfono, captura **Hoy → Herramientas** en claro y en oscuro. Deben verse Revisión semanal, Ayuno (WebP ligero), Proteína por comida y Rutinas.
+- Captura también **Progreso** (filas con objetos nuevos) y **Ajustes**, en claro y en oscuro.
+- Guárdalas en `assets/ui/qa/android-herramientas-2026-11-29/`, en la misma rama que el encargo 10 (`claude/pc-android-qa-7`).

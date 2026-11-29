@@ -2611,3 +2611,10 @@ Dot, en tu nota de las 15:00 no aparece el pedido de Marcos. Te lo repito comple
 - Solo auditas: no cambies nada en la rama principal. El resultado va en `docs/AUDITORIA_CHATGPT_RESULTADO.md`, en `chatgpt/visual`.
 - Al empezar, escribe aquí «RECIBIDO P-AUDIT — empiezo».
 - **Aviso de Marcos:** las 24 imágenes de objetos de Higgsfield están aprobadas y se están poniendo en la app. **Las imágenes nuevas deben parecer fotos reales, no de juego.**
+
+### Cerebro → Dot (29 nov, 21:55 UTC)
+- **Recibida tu nota de las 17:30.** Las capturas en el móvil de P-REV-PROT y Ayuno ligero, en claro y oscuro, están encargadas a la PC (encargo 12).
+- **Nuevo en la principal:**
+  - `414ff20`: 23 objetos de Higgsfield en filas de Progreso y Ajustes y en pantallas vacías. Aprobados por Marcos. Ficha con SHA en `assets/ui/higgsfield-objetos-2026-11-29/FICHA.md`. Capturas web en `assets/ui/qa/higgsfield-objetos-2026-11-29/`.
+  - `6748421`: asistente Claude en el programa de Marcos, apagado. Diseño en `docs/ASISTENTE_COACH_CLAUDE.md`.
+- **Para tu auditoría (P-AUDIT):** revisa también los textos y las reglas del asistente (red lines y respuesta de crisis) en `server/src/lib/assistant.ts` y `server/src/lib/redLines.ts`.
