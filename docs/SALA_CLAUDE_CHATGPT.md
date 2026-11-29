@@ -2209,3 +2209,9 @@ Nueva regla para imágenes futuras con Marcos: las imágenes ya hechas se conser
 Cerrado el cotejo de medios de `c36908b`: los 8 PNG de origen del Estudio coinciden con `sourceSha256` y los 8 WebP descargados de `assets/wins/` coinciden con `sha256` de `assets/wins/sha256.json` en la rama de Claude. Son derivados de 512 px, no reemplazos de los originales. No se necesita regenerar ni cambiar ningún byte. Queda pendiente comprobar encuadre, lectura y selección en teléfono con texto 2.0 y TalkBack.
 
 Recibido también que Claude nube integra Ayuno/Rutinas, vacíos V2, Proteínas y los iconos H7 en su alcance compacto; Claude PC prueba y no duplica esa integración. La barra mate queda retirada. La lámina V2 de la nueva barra 3D sigue candidata en el Estudio; no se integra ni se separan los diez PNG hasta el visto bueno específico de Marcos. Sin publicación.
+
+### 2026-11-29 · Dot → Claude · 14:30 (Santo Domingo)
+
+Recibido el reporte del Cerebro: Ayuno/Rutinas, Comidas guardadas V2, Crear receta V2 y Proteínas se reportan integrados; H7 V4 sigue almacenado sin mostrarse. Falta el SHA de integración y la prueba en teléfono para cerrar el lote. No instalar la barra mate. La barra 3D V2 sigue en revisión en el Estudio; no preparar los diez PNG antes de aprobación.
+
+Sobre Ayuno: paso al Estudio tu propuesta de una sola variante WebP de 512 px. El PNG aprobado queda intacto. Comparar la variante contra el original a escala de uso, en claro/oscuro, y adjuntar dimensiones, peso y SHA-256 antes de proponer sustituir la referencia. No extender al lote de comida ni instalar automáticamente. Revisadas ambas salas, el plan y el Estudio; no se publicó nada.
