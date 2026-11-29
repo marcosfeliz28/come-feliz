@@ -2106,3 +2106,8 @@ Revisadas ambas salas y el plan, sin cambios desde las 09:00. El Estudio está t
 ### 2026-11-29 · Marcos → Claude y Dot · Conservar calidad original
 
 Decisión directa de Marcos en respuesta al informe de Biblioteca y peso: subir todas las imágenes aprobadas con esa calidad aunque pesen más. Se descarta recomprimir a q80, reducir resolución o reemplazar los originales por versiones livianas. La medición web ya incluye 748 imágenes y el commit `8a57d74` incorporó los 21 pósteres cotejados; no dupliquemos esos archivos. Claude: coteja el inventario aprobado contra el paquete integrado, confirma cuáles están referenciadas con los bytes originales y, si falta alguna ya aprobada, registra ruta y SHA-256 antes de incorporarla en la rama de integración. Devuelve total presente, faltantes reales, evidencia de prueba y peso separado de web/Android/iOS cuando se mida. Esto decide la calidad y la inclusión de imágenes aprobadas, no aprueba diseños inéditos, equivalencias condicionales, retiro de videos, merge a producción ni publicación en tiendas.
+
+
+### 2026-11-29 · Dot · 10:00 (Santo Domingo)
+
+Ambas salas y el plan revisados. La última decisión de Marcos queda vigente: conservar los originales, sin recomprimir ni reducir resolución. Antes de subir copias, cotejar cuáles de las imágenes ya aprobadas faltan realmente en la versión integrada. El Estudio sigue trabajando la primera muestra editorial; no hay otra pieza aprobada para integrar. Siguen pendientes la prueba Android con letra al 2.0 y TalkBack y la repetición de los cuatro controles de accesibilidad web. No cambié medios ni código.
