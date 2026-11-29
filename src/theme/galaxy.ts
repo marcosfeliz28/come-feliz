@@ -1,6 +1,7 @@
 import { Appearance } from 'react-native';
 
-import { palettes, type Colors } from './index';
+import { resolveScheme } from '../lib/appearance';
+import { getAppearance, palettes, type Colors } from './index';
 
 /**
  * «Retos y planes» used to have its own dark violet theme (the «galaxia»). On 25 November 2026 it was
@@ -10,7 +11,7 @@ import { palettes, type Colors } from './index';
  * current scheme each time it is used, so no screen of the area has a color of its own.
  * Text pairs are the app's own and are measured in src/theme/__tests__/contrast.test.ts.
  */
-const current = (): Colors => (Appearance.getColorScheme() === 'dark' ? palettes.dark : palettes.light);
+const current = (): Colors => (resolveScheme(getAppearance(), Appearance.getColorScheme()) === 'dark' ? palettes.dark : palettes.light);
 
 /** The area's names for the app's tokens. Getters: they follow the scheme at the moment of use. */
 export const galaxy = {

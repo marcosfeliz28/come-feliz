@@ -176,6 +176,32 @@ describe('backup and restore on real SQLite', () => {
     expect(b.food_cache).toEqual([{ food_key: 'off:local', data: '{}', updated_at: 2 }]);
   });
 
+  it('carries «Apariencia» and «Reducir movimiento» in a backup, and an older backup without them restores', async () => {
+    const source = open('a.db');
+    seed(source, 'A');
+    source.prepare('INSERT INTO kv (key, value) VALUES (?, ?)').run('appearance', '"dark"');
+    source.prepare('INSERT INTO kv (key, value) VALUES (?, ?)').run('reduceMotion', '"on"');
+    mockState.db = source;
+    const file = await exportJson();
+    expect(inspectBackup(file).ok).toBe(true);
+
+    const target = open('b.db');
+    mockState.db = target;
+    await restoreBackup(file);
+    const kv = Object.fromEntries(snapshot(target).kv.map((r) => [r.key, r.value]));
+    expect(kv.appearance).toBe('"dark"');
+    expect(kv.reduceMotion).toBe('"on"');
+
+    // A backup from before these settings simply has no rows: the app then reads `system`.
+    const older = open('c.db');
+    seed(older, 'A');
+    mockState.db = older;
+    const olderFile = await exportJson();
+    const rows = (olderFile as { tables: { kv: { key: string }[] } }).tables.kv.map((r) => r.key);
+    expect(rows).not.toContain('appearance');
+    expect(inspectBackup(olderFile).ok).toBe(true);
+  });
+
   it('rejects an invalid file without touching the data', async () => {
     const db = open('a.db');
     seed(db, 'A');

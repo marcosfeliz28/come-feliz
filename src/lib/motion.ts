@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Platform } from 'react-native';
 
-/** True while the system asks for less motion ("Reduce Motion" / "Remove animations"). */
-export function useReducedMotion(): boolean {
+import { useApp } from '../store/app';
+import { resolveReducedMotion } from './appearance';
+
+/** True while the phone asks for less motion ("Reduce Motion" / "Remove animations"). */
+export function useSystemReducedMotion(): boolean {
   const [reduced, setReduced] = useState(false);
   useEffect(() => {
     let alive = true;
@@ -16,6 +19,16 @@ export function useReducedMotion(): boolean {
     };
   }, []);
   return reduced;
+}
+
+/**
+ * True while motion should be reduced: the person's «Reducir movimiento» choice (Ajustes) when it is
+ * on or off, the phone's setting when it is `system` (the default). The one place the app reads it.
+ */
+export function useReducedMotion(): boolean {
+  const system = useSystemReducedMotion();
+  const setting = useApp((s) => s.reduceMotion);
+  return resolveReducedMotion(setting, system);
 }
 
 /** The native driver moves transforms and opacity off the JS thread; the web has none. */

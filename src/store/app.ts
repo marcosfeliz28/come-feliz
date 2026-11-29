@@ -2,6 +2,7 @@ import { create } from 'zustand';
 
 import { kvGet, kvSet, kvSetMany } from '../db/repo';
 import { setLanguage as applyLanguage, type LanguageSetting } from '../i18n';
+import { APPEARANCE_KV, MOTION_KV, sanitizeAppearance, sanitizeMotionSetting, type AppearanceSetting, type MotionSetting } from '../lib/appearance';
 import { checkDeviceBinding } from '../lib/deviceBinding';
 import { calculateGoals } from '../lib/nutrition';
 import { sanitizeStartTab, type StartTab } from '../lib/plans';
@@ -11,7 +12,7 @@ import { resolveTier } from '../lib/tiers';
 import type { AppMode, Goals, Profile, TextSize, Tier } from '../lib/types';
 import { DEFAULT_WEIGH_FREQUENCY, sanitizeWeighFrequency, WEIGH_KV, type WeighFrequency } from '../lib/weighFrequency';
 import { goalOutOfRange, goalsForProfile, sanitizeDateTime, sanitizeGoals, sanitizeLanguage, sanitizeMode, sanitizeProfile, sanitizeReminders, sanitizeTextSize, sanitizeTier } from '../lib/validate';
-import { applyTextSize } from '../theme';
+import { applyAppearance, applyTextSize } from '../theme';
 
 export type ReminderTime = { enabled: boolean; hour: number; minute: number };
 
@@ -76,6 +77,10 @@ type AppState = {
   startTab: StartTab;
   /** How often Today asks for the weight: every day (the default), once a week or never (lib/weighFrequency.ts). */
   weighFrequency: WeighFrequency;
+  /** «Apariencia»: follow the phone (default), always light or always dark. */
+  appearance: AppearanceSetting;
+  /** «Reducir movimiento»: follow the phone (default), always reduced (on) or never reduced (off). */
+  reduceMotion: MotionSetting;
 
   load: () => Promise<void>;
   saveProfile: (profile: Profile) => Promise<void>;
@@ -94,6 +99,8 @@ type AppState = {
   setProteinSplit: (split: ProteinSplit | null) => Promise<void>;
   setStartTab: (tab: StartTab) => Promise<void>;
   setWeighFrequency: (frequency: WeighFrequency) => Promise<void>;
+  setAppearance: (appearance: AppearanceSetting) => Promise<void>;
+  setReduceMotion: (setting: MotionSetting) => Promise<void>;
   setUndo: (undo: AppState['undo']) => void;
   touchData: () => void;
   /** Time used to decide whether Coach months are still active. */
@@ -122,12 +129,14 @@ export const useApp = create<AppState>((set, get) => ({
   startTab: 'today',
   undo: null,
   weighFrequency: DEFAULT_WEIGH_FREQUENCY,
+  appearance: 'system',
+  reduceMotion: 'system',
   clock: Date.now(),
 
   load: async () => {
     // A diary restored from another phone's backup drops what belonged to that phone (deviceBinding.ts).
     await checkDeviceBinding().catch((error: unknown) => console.warn('Device binding check failed', error));
-    const [rawProfile, rawGoals, rawLanguage, rawReminders, rawTier, rawCoachUntil, rawCelebrations, rawMode, rawTextSize, rawShowBadges, rawProteinSplit, rawShowFoodLight, rawShowCoachTip, rawStartTab, rawHideNumbers, rawWeighFrequency] = await Promise.all([
+    const [rawProfile, rawGoals, rawLanguage, rawReminders, rawTier, rawCoachUntil, rawCelebrations, rawMode, rawTextSize, rawShowBadges, rawProteinSplit, rawShowFoodLight, rawShowCoachTip, rawStartTab, rawHideNumbers, rawWeighFrequency, rawAppearance, rawReduceMotion] = await Promise.all([
       kvGet<unknown>('profile'),
       kvGet<unknown>('goals'),
       kvGet<unknown>('language'),
@@ -144,6 +153,8 @@ export const useApp = create<AppState>((set, get) => ({
       kvGet<unknown>('startTab'),
       kvGet<unknown>('hideNumbers'),
       kvGet<unknown>(WEIGH_KV),
+      kvGet<unknown>(APPEARANCE_KV),
+      kvGet<unknown>(MOTION_KV),
     ]);
     // Stored values are checked at runtime: anything invalid falls back to a safe default.
     const profile = sanitizeProfile(rawProfile);
@@ -152,6 +163,8 @@ export const useApp = create<AppState>((set, get) => ({
     applyLanguage(lang);
     const textSize = sanitizeTextSize(rawTextSize);
     applyTextSize(textSize);
+    const appearance = sanitizeAppearance(rawAppearance);
+    applyAppearance(appearance);
     set({
       ready: true,
       profile,
@@ -170,6 +183,8 @@ export const useApp = create<AppState>((set, get) => ({
       proteinSplit: sanitizeProteinSplit(rawProteinSplit),
       startTab: sanitizeStartTab(rawStartTab),
       weighFrequency: sanitizeWeighFrequency(rawWeighFrequency),
+      appearance,
+      reduceMotion: sanitizeMotionSetting(rawReduceMotion),
     });
   },
 
@@ -257,6 +272,17 @@ export const useApp = create<AppState>((set, get) => ({
   setWeighFrequency: async (weighFrequency) => {
     await kvSet(WEIGH_KV, weighFrequency);
     set({ weighFrequency });
+  },
+
+  setAppearance: async (appearance) => {
+    await kvSet(APPEARANCE_KV, appearance);
+    applyAppearance(appearance);
+    set({ appearance });
+  },
+
+  setReduceMotion: async (reduceMotion) => {
+    await kvSet(MOTION_KV, reduceMotion);
+    set({ reduceMotion });
   },
 
   setUndo: (undo) => set({ undo }),

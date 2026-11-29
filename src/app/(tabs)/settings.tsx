@@ -3,7 +3,7 @@ import Constants from 'expo-constants';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Pressable, useColorScheme, View, type ScrollView } from 'react-native';
+import { Alert, Pressable, View, type ScrollView } from 'react-native';
 import { Text } from '../../components/typography';
 
 import { AccountCard } from '../../components/AccountCard';
@@ -14,6 +14,7 @@ import { Card, Divider, ListRow, SectionTitle, Segmented, Small, SwitchRow } fro
 import { AI_PROVIDER, BRAND, FEATURES, LEGAL_URLS } from '../../config';
 import { getEntriesInRange, kvDelete, kvGet, kvSet } from '../../db/repo';
 import { currentLocale, type LanguageSetting } from '../../i18n';
+import type { AppearanceSetting, MotionSetting } from '../../lib/appearance';
 import { adPrivacyOptionsRequired, showAdPrivacyOptions } from '../../lib/ads';
 import { aiConsentIsCurrent } from '../../lib/aiConsent';
 import { createBackup, entriesToCsv, inspectBackup, restoreBackupKeepingCopy } from '../../lib/backup';
@@ -27,7 +28,7 @@ import type { StartTab } from '../../lib/plans';
 import type { AppMode, TextSize } from '../../lib/types';
 import type { WeighFrequency } from '../../lib/weighFrequency';
 import { useApp, useTier } from '../../store/app';
-import { font, spacing, useColors } from '../../theme';
+import { font, spacing, useColors, useScheme } from '../../theme';
 
 export default function SettingsScreen() {
   const { t } = useTranslation();
@@ -35,7 +36,7 @@ export default function SettingsScreen() {
   /** Where «Más ajustes» and «Datos» start, to scroll to them from the design's rows. */
   const anchors = useRef({ more: 0, data: 0 });
   const reducedMotion = useReducedMotion();
-  const dark = useColorScheme() === 'dark';
+  const dark = useScheme() === 'dark';
   const c = useColors();
   const locale = currentLocale();
   const tier = useTier();
@@ -51,6 +52,10 @@ export default function SettingsScreen() {
   const setWeighFrequency = useApp((s) => s.setWeighFrequency);
   const startTab = useApp((s) => s.startTab);
   const setStartTab = useApp((s) => s.setStartTab);
+  const appearance = useApp((s) => s.appearance);
+  const setAppearance = useApp((s) => s.setAppearance);
+  const reduceMotionSetting = useApp((s) => s.reduceMotion);
+  const setReduceMotion = useApp((s) => s.setReduceMotion);
   const textSize = useApp((s) => s.textSize);
   const setTextSize = useApp((s) => s.setTextSize);
   const setCelebrations = useApp((s) => s.setCelebrations);
@@ -246,7 +251,7 @@ export default function SettingsScreen() {
               <SystemSettingRow
                 icon="play-circle-outline"
                 title={t('editorial.settingsReduceMotion')}
-                hint={`${t('editorial.settingsReduceMotionHint')} ${t(reducedMotion ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}`}
+                hint={`${t('editorial.settingsReduceMotionHint')} ${t(reduceMotionSetting !== 'system' ? 'editorial.settingsSetInApp' : reducedMotion ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}`}
                 on={reducedMotion}
                 stateLabel={t(reducedMotion ? 'editorial.stateOn' : 'editorial.stateOff')}
                 last
@@ -256,7 +261,7 @@ export default function SettingsScreen() {
               <SystemSettingRow
                 icon="moon-outline"
                 title={t('editorial.settingsDark')}
-                hint={t(dark ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}
+                hint={t(appearance !== 'system' ? 'editorial.settingsSetInApp' : dark ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}
                 on={dark}
                 stateLabel={t(dark ? 'editorial.stateOn' : 'editorial.stateOff')}
                 last
@@ -273,14 +278,14 @@ export default function SettingsScreen() {
               <SystemSettingRow
                 icon="moon-outline"
                 title={t('editorial.settingsDark')}
-                hint={t(dark ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}
+                hint={t(appearance !== 'system' ? 'editorial.settingsSetInApp' : dark ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}
                 on={dark}
                 stateLabel={t(dark ? 'editorial.stateOn' : 'editorial.stateOff')}
               />
               <SystemSettingRow
                 icon="pulse-outline"
                 title={t('editorial.settingsReduceMotion')}
-                hint={`${t('editorial.settingsReduceMotionHint')} ${t(reducedMotion ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}`}
+                hint={`${t('editorial.settingsReduceMotionHint')} ${t(reduceMotionSetting !== 'system' ? 'editorial.settingsSetInApp' : reducedMotion ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}`}
                 on={reducedMotion}
                 stateLabel={t(reducedMotion ? 'editorial.stateOn' : 'editorial.stateOff')}
                 last
@@ -433,6 +438,30 @@ export default function SettingsScreen() {
           />
         </>
       )}
+
+      <SectionTitle>{t('settings.appearanceTitle')}</SectionTitle>
+      <Segmented<AppearanceSetting>
+        value={appearance}
+        onChange={setAppearance}
+        options={[
+          { value: 'system', label: t('settings.appearanceSystem') },
+          { value: 'light', label: t('settings.appearanceLight') },
+          { value: 'dark', label: t('settings.appearanceDark') },
+        ]}
+      />
+      <Small>{t('settings.appearanceHint')}</Small>
+
+      <SectionTitle>{t('settings.reduceMotionTitle')}</SectionTitle>
+      <Segmented<MotionSetting>
+        value={reduceMotionSetting}
+        onChange={setReduceMotion}
+        options={[
+          { value: 'system', label: t('settings.reduceMotionSystem') },
+          { value: 'on', label: t('settings.reduceMotionOn') },
+          { value: 'off', label: t('settings.reduceMotionOff') },
+        ]}
+      />
+      <Small>{t('settings.reduceMotionHint')}</Small>
 
       <SectionTitle>{t('settings.textSizeTitle')}</SectionTitle>
       <Segmented<TextSize>
