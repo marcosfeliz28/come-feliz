@@ -65,6 +65,35 @@ describe('food drawings (redesign of 2 October 2026)', () => {
     expect(foodArtFor({ name: 'Crema, batida', group: 'dairy' })).toBe('dairy');
   });
 
+  it('a drink made of a fruit, vegetable or cereal is a drink, not that food (E05)', () => {
+    const cases: [string, string][] = [
+      ['Néctar de papaya', 'drink'],
+      ['Néctar de mango', 'drink'],
+      ['Jugo de naranja', 'drink'],
+      ['Jugo de tomate', 'drink'],
+      ['Jugo de zanahoria', 'drink'],
+      ['Batido de fresa', 'drink'],
+      ['Batido de avena', 'drink'],
+      ['Refresco de cola', 'drink'],
+      ['Agua de coco', 'drink'],
+      ['Agua', 'drink'],
+      ['Leche de almendras', 'drink'],
+      ['Leche de avena', 'drink'],
+      ['Orange juice', 'drink'],
+      // Not drinks: the same words inside another food.
+      ['Aguacate', 'salad'],
+      ['Leche entera', 'dairy'],
+      ['Papaya', 'fruit'],
+      ['Fresas', 'fruit'],
+      ['Sopa de pollo', 'soup'],
+      ['Sopa de fideos con arroz', 'soup'],
+      ['Pan con queso', 'bread'],
+      ['Pan integral', 'bread'],
+      ['Pan de ajo', 'bread'],
+    ];
+    for (const [name, kind] of cases) expect([name, foodArtFor({ name })]).toEqual([name, kind]);
+  });
+
   it('without a known word, the food group decides; otherwise a plate', () => {
     expect(foodArtFor({ name: 'Kale crudo', group: 'veg' })).toBe('salad');
     expect(foodArtFor({ name: 'Producto X', group: 'treat' })).toBe('sweet');

@@ -156,23 +156,48 @@ async function replaceAll(tx: Tx, tables: BackupFile['tables']): Promise<void> {
  * before anything is replaced; if `keepCopy` fails, nothing is replaced. `keepCopy` runs inside the
  * transaction, so it must not use the database. The copy is kept only if it could itself be restored
  * (data left inconsistent by an older version is not): `undoAvailable` says whether there is one.
+ *
+ * `keepCopy` only stages the copy: the copy that was there stays until the restore is committed. Then `finish(true)`
+ * makes the staged copy the real one; if the restore fails, `finish(false)` drops it. A failure of `finish(true)`
+ * does not undo the restore (it already happened): it is reported as `copyError` with no undo available.
  */
 export async function restoreBackupKeepingCopy(
   data: unknown,
   keepCopy: (json: string) => void | Promise<void>,
-): Promise<{ undoAvailable: boolean }> {
+  finish?: (committed: boolean) => void | Promise<void>,
+): Promise<{ undoAvailable: boolean; copyError: boolean }> {
   const inspection = inspectBackup(data);
   if (!inspection.ok) throw new Error(`invalid_backup:${inspection.reason}`);
   let undoAvailable = false;
-  await runInTransaction(async (tx) => {
-    const current = asBackup(await readTables(tx));
-    if (inspectBackup(current).ok) {
-      await keepCopy(JSON.stringify(current));
-      undoAvailable = true;
+  let staged = false;
+  try {
+    await runInTransaction(async (tx) => {
+      const current = asBackup(await readTables(tx));
+      if (inspectBackup(current).ok) {
+        staged = true;
+        await keepCopy(JSON.stringify(current));
+        undoAvailable = true;
+      }
+      await replaceAll(tx, inspection.backup.tables);
+    });
+  } catch (e) {
+    if (staged) {
+      try {
+        await finish?.(false);
+      } catch {
+        // A leftover staging file is overwritten by the next restore.
+      }
     }
-    await replaceAll(tx, inspection.backup.tables);
-  });
-  return { undoAvailable };
+    throw e;
+  }
+  if (!undoAvailable) return { undoAvailable: false, copyError: false };
+  try {
+    await finish?.(true);
+  } catch (e) {
+    console.warn('Undo copy could not be finalised', e);
+    return { undoAvailable: false, copyError: true };
+  }
+  return { undoAvailable: true, copyError: false };
 }
 
 /** Text a spreadsheet would run as a formula: it starts with =, +, -, @, a tab or a carriage return. */

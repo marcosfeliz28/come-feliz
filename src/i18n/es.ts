@@ -1036,6 +1036,9 @@ export const es = {
     importSummary: 'Respaldo del {{date}}: {{entries}} alimentos registrados, {{weights}} pesos, {{foods}} alimentos propios y {{recipes}} recetas.',
     importUndoHint: 'Guardamos una copia de tus datos anteriores. Si te equivocaste, usa «Deshacer la restauración» en Ajustes.',
     importFailed: 'No se pudo restaurar. Tus datos no cambiaron.',
+    importWarn_copy: 'Tus datos sí se restauraron, pero no se pudo guardar la copia para deshacer.',
+    importWarn_marker: 'Tus datos sí se restauraron, pero no se pudo anotar la copia para deshacer: puede que no aparezca «Deshacer la restauración».',
+    importWarn_refresh: 'Tus datos sí se restauraron, pero la pantalla no terminó de actualizarse. Cierra y abre la app para verlos.',
     undoRestore: 'Deshacer la restauración',
     exportCsv: 'Exportar diario (CSV)',
     csvHeaders: ['Fecha', 'Comida', 'Alimento', 'Marca', 'Cantidad', 'Porción', 'Gramos', 'Calorías', 'Proteína (g)', 'Carbohidratos (g)', 'Grasa (g)'],
@@ -2325,6 +2328,7 @@ export const es = {
   plans: {
     sectionTitle: 'Retos y planes',
     previewBadge: 'Vista previa · contenido de ejemplo',
+    previewA11y: 'Vista previa, compra no disponible',
     guideTitle: 'Reto de 21 días',
     guideCard: 'Tu guía alimenticia y rutina, día por día',
     planTitle: 'Plan personalizado',

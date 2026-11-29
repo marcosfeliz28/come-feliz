@@ -50,6 +50,11 @@ describe('protein per meal (improvement 19)', () => {
         expect(splitTotal(suggestSplit(kind, goal))).toBe(Math.round(goal / 5) * 5);
       }
     }
+    // Audit E06: «repartir igual» keeps the total (100 g used to give 35+35+35 = 105).
+    expect(suggestSplit('even', 100)).toEqual({ breakfast: 35, lunch: 35, dinner: 30, snack: 0 });
+    expect(splitTotal(suggestSplit('even', 100))).toBe(100);
+    expect(splitTotal(suggestSplit('even', 101))).toBe(100);
+    expect(splitTotal(suggestSplit('even', 150))).toBe(150);
     expect(suggestSplit('biggerLunch', 120)).toEqual({ breakfast: 25, lunch: 55, dinner: 30, snack: 10 });
   });
 

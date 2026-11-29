@@ -248,7 +248,7 @@ describe('backup and restore on real SQLite', () => {
       restoreBackupKeepingCopy(fileB, (json) => {
         copy = json;
       }),
-    ).resolves.toEqual({ undoAvailable: true });
+    ).resolves.toEqual({ undoAvailable: true, copyError: false });
     expect(snapshot(db).weights).toEqual([{ date: '2026-09-30', kg: 72, created_at: 1 }]);
 
     await restoreBackup(JSON.parse(copy));
@@ -288,7 +288,7 @@ describe('backup and restore on real SQLite', () => {
       VALUES (9, 99, 'local:b-arroz', 'Arroz', 100, 130, 2.7, 28, 0.3)`).run();
     mockState.db = db;
     const keepCopy = jest.fn();
-    await expect(restoreBackupKeepingCopy(fileB, keepCopy)).resolves.toEqual({ undoAvailable: false });
+    await expect(restoreBackupKeepingCopy(fileB, keepCopy)).resolves.toEqual({ undoAvailable: false, copyError: false });
     expect(keepCopy).not.toHaveBeenCalled();
     expect(snapshot(db).weights).toEqual([{ date: '2026-09-30', kg: 72, created_at: 1 }]);
     expect(snapshot(db).recipe_items).toHaveLength(1);

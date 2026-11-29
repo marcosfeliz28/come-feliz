@@ -257,6 +257,22 @@ describe('applyReminders', () => {
     expect(order.indexOf('cancel:old-1')).toBeGreaterThan(order.lastIndexOf('schedule'));
   });
 
+  it('audit E04: the planned counter is written only after the new schedule is in place, and not at all if it failed', async () => {
+    const order: string[] = [];
+    mockN.getAllScheduledNotificationsAsync.mockResolvedValue([{ identifier: 'old-1' }]);
+    mockN.scheduleNotificationAsync.mockImplementation(async () => 'new');
+    mockN.cancelScheduledNotificationAsync.mockImplementation(async (id: string) => void order.push(`cancel:${id}`));
+    mockDb.kvSet.mockImplementation(async (k: string) => void order.push(`kv:${k}`));
+    await load().applyReminders(settings({ dinner: { enabled: true, hour: 19, minute: 0 } }), texts);
+    expect(order).toEqual(['cancel:old-1', 'kv:remindersPlanned']);
+    expect(planned()?.count).toBeGreaterThan(0);
+
+    mockDb.kvSet.mockClear();
+    mockN.scheduleNotificationAsync.mockRejectedValue(new Error('native failure'));
+    await expect(load().applyReminders(settings({ dinner: { enabled: true, hour: 19, minute: 0 } }), texts)).rejects.toThrow('native failure');
+    expect(planned()).toBeUndefined();
+  });
+
   it('if reading the data fails, the old reminders stay untouched', async () => {
     mockN.getAllScheduledNotificationsAsync.mockResolvedValue([{ identifier: 'old-1' }]);
     mockDb.getEntriesInRange.mockRejectedValue(new Error('db'));

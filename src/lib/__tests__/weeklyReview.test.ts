@@ -44,6 +44,15 @@ describe('estimated expenditure (improvement 2)', () => {
     expect(estimateExpenditure({ today: TODAY, intake: days(10, 2000), completeDays: [], trend: spread }).ok).toBe(true);
   });
 
+  it('audit E07: the 7-day span rule applies to the estimate itself, exactly at the boundary', () => {
+    const pts = (span: number): TrendPoint[] =>
+      [-2 - span, -2 - span + 1, -3, -2].map((o, i) => ({ date: addDays(TODAY, o), kg: 80 - i * 0.2, trend: 80 - i * 0.2 }));
+    const six = estimateExpenditure({ today: TODAY, intake: days(10, 2000), completeDays: [], trend: pts(6) });
+    expect(six).toMatchObject({ ok: false, reason: 'data', spanDays: 6 });
+    const seven = estimateExpenditure({ today: TODAY, intake: days(10, 2000), completeDays: [], trend: pts(7) });
+    expect(seven.ok).toBe(true);
+  });
+
   it('intake plus what the weight lost: 2000 kcal a day while losing 0.9 kg in 12 days ≈ 2580 kcal', () => {
     const e = estimateExpenditure({ today: TODAY, intake: days(14, 2000), completeDays: [], trend: trend(80, -0.3) });
     expect(e).toEqual({ ok: true, kcal: 2580, avgIntake: 2000, days: 14, usedComplete: false, kgPerWeek: -0.53 });

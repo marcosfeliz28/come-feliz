@@ -18,13 +18,14 @@ import { currentLocale, type LanguageSetting } from '../../i18n';
 import type { AppearanceSetting, MotionSetting } from '../../lib/appearance';
 import { adPrivacyOptionsRequired, showAdPrivacyOptions } from '../../lib/ads';
 import { aiConsentIsCurrent } from '../../lib/aiConsent';
-import { createBackup, entriesToCsv, inspectBackup, restoreBackupKeepingCopy } from '../../lib/backup';
+import { createBackup, entriesToCsv, inspectBackup } from '../../lib/backup';
 import { setCoachPush } from '../../lib/coachMessages';
 import { todayKey } from '../../lib/dates';
-import { pickJsonFile, readAutoBackup, saveAutoBackup, shareTextFile } from '../../lib/files';
+import { commitAutoBackup, discardAutoBackup, pickJsonFile, readAutoBackup, saveAutoBackup, shareTextFile } from '../../lib/files';
 import { formatDateFull, formatNumber } from '../../lib/format';
 import { libraryAvailable, REPDB_CREDIT, REPDB_URL } from '../../lib/exerciseLibrary';
 import { openPage } from '../../lib/links';
+import { runRestore } from '../../lib/restoreFlow';
 import type { StartTab } from '../../lib/plans';
 import type { AppMode, TextSize } from '../../lib/types';
 import type { WeighFrequency } from '../../lib/weighFrequency';
@@ -171,14 +172,20 @@ export default function SettingsScreen() {
           try {
             // Keeps a copy of the current data first, so this restore can be undone; an undo too, so the
             // days logged since the restore are never lost without a copy (audit, 3 October 2026).
-            const { undoAvailable } = await restoreBackupKeepingCopy(inspection.backup, (json) => saveAutoBackup(json));
-            // An older copy must never be offered for a newer restore.
-            if (undoAvailable) await kvSet('lastAutoBackup', new Date().toISOString());
-            else await kvDelete('lastAutoBackup');
-            await useApp.getState().load();
-            useApp.getState().touchData();
+            // Once the diary is replaced a later failure is a warning, never «failed» (audit E01).
+            const { undoAvailable, warnings } = await runRestore(inspection.backup, {
+              keepCopy: (json) => saveAutoBackup(json),
+              finishCopy: (committed) => (committed ? commitAutoBackup() : discardAutoBackup()),
+              setUndoMarker: (on) => (on ? kvSet('lastAutoBackup', new Date().toISOString()) : kvDelete('lastAutoBackup')),
+              refresh: async () => {
+                await useApp.getState().load();
+                useApp.getState().touchData();
+              },
+            });
             setHasUndo(undoAvailable);
-            Alert.alert(t('settings.importDone'), undoAvailable ? t('settings.importUndoHint') : undefined);
+            const notes = warnings.map((w) => t(`settings.importWarn_${w}`));
+            if (undoAvailable && warnings.length === 0) notes.push(t('settings.importUndoHint'));
+            Alert.alert(t('settings.importDone'), notes.length > 0 ? notes.join('\n\n') : undefined);
           } catch (e) {
             console.warn('Restore failed', e);
             Alert.alert(t('settings.importFailed'));
