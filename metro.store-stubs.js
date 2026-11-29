@@ -1,10 +1,10 @@
 // «Retos y planes» only shows in development and in preview builds (FEATURES.plansPreview in
 // src/config.ts). A store build (production, without EXPO_PUBLIC_PLANS_PREVIEW=1) gets empty stand-ins
-// (src/data/store-stubs) for the exercise videos, the RepDB drawings and the RepDB data, so it does not
+// (src/data/store-stubs) for the exercise videos, the Library posters, the RepDB drawings and the RepDB data, so it does not
 // carry them. Used by metro.config.js; kept apart so it can be tested without Metro.
 const path = require('node:path');
 
-const FILES = ['exerciseImages.ts', 'exerciseMediaBundled.ts', 'exercises.json'];
+const FILES = ['exerciseImages.ts', 'exerciseMediaBundled.ts', 'exercises.json', 'libraryPosters.ts'];
 
 function isStoreBuild(env) {
   return env.NODE_ENV === 'production' && env.EXPO_PUBLIC_PLANS_PREVIEW !== '1';

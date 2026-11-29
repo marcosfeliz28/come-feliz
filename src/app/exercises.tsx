@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, TextInput, View } from 'react-native';
 
-import { ExerciseImage, RepdbCredit } from '../components/ExerciseImage';
+import { ExerciseImage, libraryPoster, RepdbCredit } from '../components/ExerciseImage';
 import { GBody, GButton, GChip, GEyebrow, GTitle, GalaxyScreen } from '../components/Galaxy';
 import { Text } from '../components/typography';
 import { FEATURES } from '../config';
@@ -165,7 +165,7 @@ function ExerciseRow({ item }: { item: LibraryExercise }) {
         opacity: pressed ? 0.8 : 1,
       })}
     >
-      <ExerciseImage id={item.id} size={64} radius={12} />
+      <ExerciseImage id={item.id} size={libraryPoster(item.id) ? 96 : 64} radius={12} />
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '700' }}>{name}</Text>
         <Text style={{ color: galaxy.textMuted, fontSize: font.small }}>{meta}</Text>
