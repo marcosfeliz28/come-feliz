@@ -28,12 +28,6 @@ export const EMPTY_OBJECTS: Record<'savedMeals' | 'recipe', EmptyObject> = {
 
 export const EMPTY_OBJECT_SIZE = 112;
 
-/** Proteínas: the square photograph of its category card (384 px thumbnail, 1024 px large). */
-export const PROTEIN_PHOTO = {
-  small: require('../../assets/ui/fase2-calidad-global/suplementos-basicos-v1/proteinas-384.webp'),
-  large: require('../../assets/ui/fase2-calidad-global/suplementos-basicos-v1/proteinas-1024.webp'),
-};
-
 /**
  * H7 V4 (approved «Aprobado», 29 Nov 2026): 48 and 56 px ICONS (not square scene photos) for Ácidos grasos and Probióticos
  * (the `-clean` files only). The app has no compact row that shows a category icon, and the catalog cards stay as they are,

@@ -1,4 +1,4 @@
-import { EMPTY_OBJECTS, H7_V4_ICONS, PROTEIN_PHOTO, TOOL_OBJECTS } from '../components/approvedObjects';
+import { EMPTY_OBJECTS, H7_V4_ICONS, TOOL_OBJECTS } from '../components/approvedObjects';
 import { SUPPLEMENT_CATEGORY_PHOTOS } from '../components/supplementImages';
 import { en } from '../i18n/en';
 import { es } from '../i18n/es';
@@ -70,11 +70,8 @@ describe('approved objects', () => {
     expect(TOOL_OBJECTS.fasting).toBeTruthy();
     expect(TOOL_OBJECTS.routines).toBeTruthy();
     expect(SUPPLEMENT_CATEGORIES).toContain('proteinas');
-    expect(SUPPLEMENT_CATEGORY_PHOTOS.proteinas).toBe(PROTEIN_PHOTO);
     for (const k of Object.keys(H7_V4_ICONS)) expect(SUPPLEMENT_CATEGORIES).toContain(k);
     for (const k of ['acidos_grasos', 'probioticos'] as const) expect([H7_V4_ICONS[k][48], H7_V4_ICONS[k][56]].every(Boolean)).toBe(true);
-    // The other supplement categories keep their own photographs.
-    for (const k of SUPPLEMENT_CATEGORIES.filter((c) => c !== 'proteinas')) expect(SUPPLEMENT_CATEGORY_PHOTOS[k]).not.toBe(PROTEIN_PHOTO);
     // Labels stay in text, in both languages.
     for (const d of [es, en]) {
       expect(d.routines.title).toBeTruthy();

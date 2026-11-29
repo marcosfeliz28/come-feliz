@@ -1,0 +1,107 @@
+{
+ "assets/plans/hero-orbita.webp": {
+  "sha256": "944876e2c4257df773605711e4ea2777e6cfc7f98ca65419a533727758ee929e",
+  "bytes": 146818,
+  "source": "assets/ui/approved-handoff-20261129/masters/bienvenida/hero-orbita-real.png"
+ },
+ "assets/plans/medalla-plan.webp": {
+  "sha256": "e82e038f9a19535e26b2d91f00a0f1dac6d867bea600c61cd494c95a14e11beb",
+  "bytes": 18022,
+  "source": "assets/ui/approved-handoff-20261129/masters/bienvenida/medalla-plan-marcos-real.png"
+ },
+ "assets/plans/medalla-contador.webp": {
+  "sha256": "4ec20ecb97aa4eda503f611047bc030a6c9512c03eeefe0b5803eeca6e573c31",
+  "bytes": 17958,
+  "source": "assets/ui/approved-handoff-20261129/masters/bienvenida/medalla-nutricion-real.png"
+ },
+ "assets/supplements/category/thumbs/proteinas.webp": {
+  "sha256": "6ab040f8eca760cfc3124a2c9413215ab44243f1621c34a7bc69e7ef60f97658",
+  "bytes": 44504,
+  "source": "assets/ui/approved-handoff-20261129/masters/suplementos/proteinas.png"
+ },
+ "assets/supplements/category/webp/proteinas.webp": {
+  "sha256": "deeaf4b0bdfb75f4eb6d0ede43b747177b86ed06a6fe4a91c0b363bf49f74f9d",
+  "bytes": 226294,
+  "source": "assets/ui/approved-handoff-20261129/masters/suplementos/proteinas.png"
+ },
+ "assets/supplements/category/thumbs/aminoacidos.webp": {
+  "sha256": "fe33f1db60971547037a0dda389f9bfc66d50d3c63ff96ee4919f9769a91e368",
+  "bytes": 28436,
+  "source": "assets/ui/approved-handoff-20261129/masters/suplementos/aminoacidos.png"
+ },
+ "assets/supplements/category/webp/aminoacidos.webp": {
+  "sha256": "3591c13bf223d6ae5bd108b667322a954dd9495486d1cf651b4f37b2398d3423",
+  "bytes": 138792,
+  "source": "assets/ui/approved-handoff-20261129/masters/suplementos/aminoacidos.png"
+ },
+ "assets/supplements/category/thumbs/vitaminas.webp": {
+  "sha256": "77b586cc5bf0d36f93085a7d99f8a451a69fb677db8cf32f4e39f376e2986ab9",
+  "bytes": 40724,
+  "source": "assets/ui/approved-handoff-20261129/masters/suplementos/vitaminas.png"
+ },
+ "assets/supplements/category/webp/vitaminas.webp": {
+  "sha256": "5aa205332b9887830cca1dadef20a73e27cd8c2efdc185921a09adf58c739366",
+  "bytes": 203764,
+  "source": "assets/ui/approved-handoff-20261129/masters/suplementos/vitaminas.png"
+ },
+ "assets/supplements/category/thumbs/minerales.webp": {
+  "sha256": "3e76c0098dc8999d4e2e7fe4cc7c2bc966504f567a17417a2660250ffc495f8a",
+  "bytes": 36822,
+  "source": "assets/ui/approved-handoff-20261129/masters/suplementos/minerales.png"
+ },
+ "assets/supplements/category/webp/minerales.webp": {
+  "sha256": "5d61eedb45d719a6ce897afa9b17b03e69175ce135323a81d70f6e7ba6a49cfa",
+  "bytes": 206066,
+  "source": "assets/ui/approved-handoff-20261129/masters/suplementos/minerales.png"
+ },
+ "assets/supplements/category/thumbs/acidos_grasos.webp": {
+  "sha256": "518f117a9555508b0ad9ac07fe947f11363e07bc0cb93ba3a34c5123c37aa0d2",
+  "bytes": 30856,
+  "source": "assets/ui/approved-handoff-20261129/masters/suplementos/acidos-grasos.png"
+ },
+ "assets/supplements/category/webp/acidos_grasos.webp": {
+  "sha256": "a26cb47733a1f31404266301e2a778de8ea56771c6f8eb57ea437aaa8c1a8595",
+  "bytes": 151520,
+  "source": "assets/ui/approved-handoff-20261129/masters/suplementos/acidos-grasos.png"
+ },
+ "assets/supplements/category/thumbs/rendimiento.webp": {
+  "sha256": "2cec30c592f195752d1ad5beadb4698262e67dc46fb53ac9b4c407ff4e18b5fc",
+  "bytes": 22398,
+  "source": "assets/ui/approved-handoff-20261129/masters/suplementos/rendimiento.png"
+ },
+ "assets/supplements/category/webp/rendimiento.webp": {
+  "sha256": "bfcef0d5190d0edb0e71c4b4c7a587bab371588af6b087fbb05b27cd49706807",
+  "bytes": 130220,
+  "source": "assets/ui/approved-handoff-20261129/masters/suplementos/rendimiento.png"
+ },
+ "assets/supplements/category/thumbs/plantas.webp": {
+  "sha256": "57698f07a5015f232c0f2d42d945b0b14286077b63c8a782dbceef26185c19f6",
+  "bytes": 49324,
+  "source": "assets/ui/approved-handoff-20261129/masters/suplementos/plantas.png"
+ },
+ "assets/supplements/category/webp/plantas.webp": {
+  "sha256": "e5d4dddaaf6693d8c5327af7e113c23281271635ba7e639c72b0eb568f644d2d",
+  "bytes": 254098,
+  "source": "assets/ui/approved-handoff-20261129/masters/suplementos/plantas.png"
+ },
+ "assets/supplements/category/thumbs/probioticos.webp": {
+  "sha256": "b89f136300187545aeb1fb516baeec5db954f61f3153441361f8d023ff326e0d",
+  "bytes": 26874,
+  "source": "assets/ui/approved-handoff-20261129/masters/suplementos/probioticos.png"
+ },
+ "assets/supplements/category/webp/probioticos.webp": {
+  "sha256": "6876eaa0bf3e4cd0cbdff2e817818707d1b61bde02e68c0439da19ecd1cf7816",
+  "bytes": 125986,
+  "source": "assets/ui/approved-handoff-20261129/masters/suplementos/probioticos.png"
+ },
+ "assets/supplements/category/thumbs/otros.webp": {
+  "sha256": "19b2ba0cbe2110fc1c5a9bef41ed4cc1021112d9e85370c99156e6a3a7ed000e",
+  "bytes": 41468,
+  "source": "assets/ui/approved-handoff-20261129/masters/suplementos/otros.png"
+ },
+ "assets/supplements/category/webp/otros.webp": {
+  "sha256": "c6766eb4f3318603d799b82e95f64430120fcbcb16ece64fcb08b4d89fd674be",
+  "bytes": 215484,
+  "source": "assets/ui/approved-handoff-20261129/masters/suplementos/otros.png"
+ }
+}

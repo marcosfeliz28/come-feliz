@@ -33,7 +33,7 @@ export function PlansWelcome({
   const coach = BRAND.coachName.split(' ')[0];
   return (
     <GalaxyScreen header={false} contentStyle={{ gap: spacing.md }}>
-      <FloatingArt source={HERO} aspectRatio={1050 / 534} maxHeight={260} framed />
+      <FloatingArt source={HERO} aspectRatio={3 / 2} maxHeight={260} framed />
       <GTitle size={font.page - 2}>{t('onboarding.welcomeTitle')}</GTitle>
       <GBody muted>{t('onboarding.welcomeBodyPlans')}</GBody>
       <Text style={{ color: galaxy.textMuted, fontSize: font.small }}>{t('onboarding.byCoach', { coach: BRAND.coachName })}</Text>
