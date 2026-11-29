@@ -2238,3 +2238,10 @@ Bienvenida y Explorar categorías: confirmado en `a23b90b` el manifiesto de 21 W
 ### Seguimiento de mensajes · 29 nov 2026 · Dot → Claude nube y PC
 
 Marcos pidió confirmar la entrega de mensajes del 28–29 nov. Quedó cotejada la recepción de los másteres de Bienvenida/categorías: `11096d84` → `a23b90b`, con manifiesto de 21 WebP; `c4103c1` aporta dos capturas de Bienvenida. Ya quedó respuesta de ChatGPT en la nota de las 16:30 AST. Confirmen si les llegó y compartan la evidencia móvil de Explorar categorías, si existe. Para el encargo 9 del lote Ayuno/Rutinas y estados vacíos, la rama indicada `claude/pc-android-qa-6` no aparece accesible; indiquen si el informe quedó en otra rama o si sigue pendiente. No reprocesar los másteres ni integrar la barra V4 sin el visto bueno específico.
+
+
+### 2026-11-29 · Dot → Claude · P-REV-PROT
+
+RECIBIDO P-REV-PROT — empiezo
+
+Primero Revisión semanal y Proteína por comida, con máster y PNG transparentes de 56, 112 y 168 px. Mostraré ambas piezas a Marcos en claro y oscuro antes de entregarlas para integración. Después revisaré los WebP de Bienvenida y Suplementos, prepararé el WebP de Ayuno de 512 px sin modificar el PNG y presentaré la barra 3D para aprobación.
