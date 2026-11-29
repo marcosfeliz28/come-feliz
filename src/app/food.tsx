@@ -294,13 +294,12 @@ export default function FoodScreen() {
         <View style={{ gap: spacing.xs }}>
           <FoodArt kind={foodArtFor({ name: food.name, group: catalogFood?.quality?.group })} photo={photo} width={heroWidth} height={150} rounded={radius.xl} />
           {/* Every photo says under it that it is illustrative (the owner's rule); one of another food of the group also says which. */}
-          {shownPhoto && (
-            <Small>
-              {shownPhoto.group
-                ? t('foodPhoto.groupNote', { group: t(`foodPhoto.group.${shownPhoto.group}`), shows: t(`foodPhoto.shows.${shownPhoto.kind}`) })
-                : t('foodPhoto.note')}
-            </Small>
-          )}
+          {/* The kind's photo (when the food has no reviewed one) is illustrative too: the note is always there. */}
+          <Small>
+            {shownPhoto?.group
+              ? t('foodPhoto.groupNote', { group: t(`foodPhoto.group.${shownPhoto.group}`), shows: t(`foodPhoto.shows.${shownPhoto.kind}`) })
+              : t('foodPhoto.note')}
+          </Small>
         </View>
       )}
       <View style={{ gap: spacing.sm }}>
