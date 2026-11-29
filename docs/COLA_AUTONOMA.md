@@ -7,7 +7,7 @@ Trabajo que no necesita aprobación de Marcos. Lo autorizan sus permisos fijos d
 2. [x] **Catálogo de alimentos:** revisar que kcal y macros cuadren (4/4/9 ± 10 %), sin duplicados, con nombres ES/EN y unidades coherentes. Corregir solo lo evidente.
 3. [x] **Textos de la app:** revisar ortografía y tildes en `es.ts`, y que `en.ts` no tenga texto en español ni al revés.
 4. [x] **Pruebas de recorrido:** añadir pruebas de pantalla para el flujo registrar comida → Hoy → Progreso y el de agua y peso.
-5. [ ] **Velocidad:** medir el tamaño del paquete web y de las imágenes incluidas; proponer o aplicar compresión sin pérdida visible solo en lo que no sea arte aprobado. El arte aprobado no se toca.
+5. [x] **Velocidad:** medir el tamaño del paquete web y de las imágenes incluidas; proponer o aplicar compresión sin pérdida visible solo en lo que no sea arte aprobado. El arte aprobado no se toca.
 6. [ ] **Accesibilidad:** pasar axe a las pantallas que faltaron (registro completo, rutinas, suplementos con filtros, Planes con vista previa) y arreglar lo objetivo.
 7. [ ] **Letra grande:** recorrer en la web las 4 áreas con «Muy grande» a 320 y arreglar palabras partidas o texto encimado.
 8. [ ] **Código:** quitar código sin uso (por ejemplo el `DaySummaryCard` viejo, si ya nada lo usa), sin cambiar comportamiento.
@@ -17,3 +17,4 @@ Trabajo que no necesita aprobación de Marcos. Lo autorizan sus permisos fijos d
 - 29 nov · Tarea 3: textos ES/EN. 1 corrección (privacyInfo.stay5) y ninguna violación de marca; 14 dudas en `docs/REVISION_TEXTOS_2026-11-29.md`.
 - 29 nov · Tarea 1: ejercicios ES/EN. Sin contradicciones; 11 dudas de campo contra texto en `docs/REVISION_EJERCICIOS_2026-11-29.md`; prueba de regresión.
 - 29 nov · Tarea 4: 8 pruebas de recorrido con SQLite real (`src/__tests__/screens/flujos.test.tsx`).
+- 29 nov · Tarea 5: peso. Tienda: 81 MB en web, de ellos 50 MB de fotos de comida. Se quitaron las fuentes Inter sin uso (1,3 MB del repo). Las propuestas para Marcos y ChatGPT están en `docs/REVISION_PESO_2026-11-29.md`.
