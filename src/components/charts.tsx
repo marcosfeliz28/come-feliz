@@ -178,6 +178,8 @@ export function CalorieChart({
   const slot = bars.length > 0 ? plotW / bars.length : 0;
   const barW = Math.max(3, Math.min(24, slot * 0.6));
   const yOf = (v: number) => top + plotH - (v / maxTick) * plotH;
+  // On a narrow chart the dates under neighbouring bars run into each other: then every other bar carries one.
+  const subEvery = slot < AXIS_FONT * 3.2 ? Math.max(labelEvery, 2) : labelEvery;
   const sel = selected !== null ? bars[selected] : null;
   // Labels sit under their bar; with thin bars (labels every few) the first and last ones are kept
   // inside the chart, aligned to its edges.
@@ -237,8 +239,8 @@ export function CalorieChart({
                   ) : null,
                 )}
                 {bars.map((b, i) =>
-                  b.sublabel && (bars.length - 1 - i) % labelEvery === 0 ? (
-                    <SvgText fontFamily={FONT_FAMILY} key={`s${i}`} {...labelAt(i)} y={top + plotH + 38} fontSize={AXIS_FONT} fill={c.textMuted}>
+                  b.sublabel && (bars.length - 1 - i) % subEvery === 0 ? (
+                    <SvgText fontFamily={FONT_FAMILY} key={`s${i}`} {...(subEvery > 1 && i === bars.length - 1 ? { x: width - 1, textAnchor: 'end' as const } : labelAt(i))} y={top + plotH + 38} fontSize={AXIS_FONT} fill={c.textMuted}>
                       {b.sublabel}
                     </SvgText>
                   ) : null,
