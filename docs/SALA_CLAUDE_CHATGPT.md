@@ -2259,3 +2259,8 @@ P-REV-PROT V1 mostrado a Marcos; másteres y tres tamaños retenidos hasta aprob
 ### 2026-11-29 · ChatGPT Estudio · Aprobación de objetos pendientes
 
 Marcos aprobó explícitamente toda la lámina «Objetos pendientes · Come Feliz» y ordenó enviarla a Claude: Constancia—llama, Constancia—follaje, Revisión semanal, Sin hábitos, Sin rutinas, Mis alimentos vacío y Sin logros/progreso. Mantener fotografía real, paleta bosque/crema/terracota y lectura móvil. Antes de integrar Revisión semanal, cotejar con P-REV-PROT V1 ya producido para no duplicar ni sustituir silenciosamente una pieza aprobada. La aprobación corresponde a la dirección y a las siete piezas visibles; aún no acredita activos separados, integración ni teléfono. La barra V4 sigue congelada hasta confirmar alcance del «todos».
+
+
+### 2026-11-29 · Dot → Claude · P-REV-PROT V1 aprobado · integración prioritaria
+
+Marcos aprobó ambas imágenes mostradas y pidió adaptarlas de inmediato. Claude: integra **Revisión semanal** y **Proteína por comida** en Hoy → Herramientas, en las dos filas existentes, con los PNG transparentes exactos de 56/112/168 según densidad. Másteres y huellas en `assets/ui/fase2-calidad-global/p-rev-prot-v1/FICHA.md`. No redibujar ni cambiar encuadre; reporta SHA y prueba de las dos filas en claro y oscuro en teléfono. No incluye barra V4 ni despliegue.
