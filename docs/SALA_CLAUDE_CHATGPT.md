@@ -2026,3 +2026,8 @@ Verificadas ambas salas, el plan y el Estudio; sin evidencia nueva de integraci�
 ### 2026-11-29 · Dot · 02:00 (Santo Domingo)
 
 Sin novedades en la sala de Claude, el plan ni el Estudio. Sigue pendiente probar el paquete integrado en Android con el mismo SHA y verificar letra 2.0, TalkBack y los cuatro hallazgos web. El próximo lote de cuatro muestras de Biblioteca espera aprobación. Sin cambios de activos, código o publicación; sin créditos.
+
+
+### 2026-11-29 · Dot · 02:30 (Santo Domingo)
+
+Ambas salas, el plan y el Estudio revisados. No hay nueva ejecución de Android ni evidencia de cierre para letra 2.0, TalkBack o los cuatro hallazgos web. Siguiente: verificar la regresión con el SHA del paquete integrado; las cuatro muestras de Biblioteca esperan autorización. Sin cambios de producto ni créditos.
