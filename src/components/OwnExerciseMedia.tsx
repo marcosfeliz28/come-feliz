@@ -19,6 +19,7 @@ export function ownStills(id: string) {
  * looping, played only when the person asks and never with «reduce motion» on) or, with no video
  * (or in a store build, which carries none), its own still. Nothing at all if it has neither. The
  * written steps stay on the screen as text. RepDB media is never used here.
+ * Images need height: 'auto': on Android a bundled image keeps its pixel height and aspectRatio then widens it.
  */
 export function OwnExerciseMedia({ id, label }: { id: string; label: string }) {
   const { t } = useTranslation();
@@ -40,7 +41,7 @@ export function OwnExerciseMedia({ id, label }: { id: string; label: string }) {
     // Reduce motion: only the still of the video, no player.
     return (
       <Card style={{ gap: spacing.sm }}>
-        <Image source={media.poster} resizeMode="contain" accessible={false} style={{ width: '100%', aspectRatio: 16 / 9, borderRadius: 12, backgroundColor: c.surfaceAlt }} />
+        <Image source={media.poster} resizeMode="contain" accessible={false} style={{ width: '100%', height: 'auto', aspectRatio: 16 / 9, borderRadius: 12, backgroundColor: c.surfaceAlt }} />
       </Card>
     );
   }
@@ -49,7 +50,7 @@ export function OwnExerciseMedia({ id, label }: { id: string; label: string }) {
     <Card style={{ flexDirection: 'row', gap: spacing.sm }}>
       {stills.map((source, i) => (
         <View key={i} style={{ flex: 1 }}>
-          <Image source={source} resizeMode="contain" accessible={false} style={{ width: '100%', aspectRatio: 1, borderRadius: 12, backgroundColor: c.surfaceAlt }} />
+          <Image source={source} resizeMode="contain" accessible={false} style={{ width: '100%', height: 'auto', aspectRatio: 1, borderRadius: 12, backgroundColor: c.surfaceAlt }} />
         </View>
       ))}
     </Card>
