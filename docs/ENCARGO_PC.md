@@ -136,3 +136,26 @@ No pegues claves, no publiques y no hagas push a main.
 **Entrega**
 - Haz commit solo de `assets/ui/qa/android-real-2026-11-28/` y de `docs/RESPUESTA_PC.md`, con las dos líneas de coautoría de siempre. Haz push a `claude/pc-android-qa`.
 - Avisa con el SHA.
+
+## Encargo 5 (29 nov): segunda vuelta en el Android de Marcos
+
+**Ya arreglado desde el encargo 4.** Se subió todo a `claude/expo-calorie-counter-app-8ltevm`:
+- tu arreglo de la imagen fija;
+- la pantalla roja de `EdButton` (el `transform` ahora es siempre una lista);
+- el texto que pasaba bajo la barra de estado (`TopInsetCover` en el registro, el inicio y todas las pantallas `EdScreen`/`FormScreen` sin cabecera nativa).
+
+**Qué hacer:**
+1. `git fetch`, `git switch -c claude/pc-android-qa-2 origin/claude/expo-calorie-counter-app-8ltevm` y `npm ci`, y después `npx expo run:android --device`.
+2. **Confirma los 3 arreglos en el teléfono**, con captura de antes y después si puedes:
+   - la imagen fija con «reducir movimiento»;
+   - suelta varios botones salmón: no debe salir pantalla roja;
+   - desplaza el registro y otra pantalla editorial (Suplementos, Planes): nada debe pasar bajo la barra de estado.
+3. **Lo que quedó sin probar:**
+   - letra del sistema al máximo, en las 4 áreas;
+   - botón Atrás nativo en 5 pantallas;
+   - registrar una comida, un vaso de agua y un peso;
+   - Espalda → Dorsales (las 7 fotos);
+   - tiempo de arranque en frío;
+   - si algo se cierra, `adb logcat` de alrededor del cierre.
+4. Las capturas van en `assets/ui/qa/android-real-2026-11-29/` y el informe en `INFORME.md`.
+5. Commit, push a `claude/pc-android-qa-2` y avisa. Mismas reglas que el encargo 4.
