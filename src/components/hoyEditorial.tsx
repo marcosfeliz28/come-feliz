@@ -1,16 +1,18 @@
-import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { Ionicons } from '@expo/vector-icons';
 import { useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType, type TextStyle } from 'react-native';
+import { Alert, Image, Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType, type TextStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { currentLocale } from '../i18n';
 import { mealArtFor } from '../lib/foodArt';
+import { MEAL_ART } from '../lib/mealIcons';
 import { mealPhotoFor } from '../lib/foodPhotoMatch';
 import { formatNumber } from '../lib/format';
 import { isDone, type Habit, type HabitsState } from '../lib/habits';
 import { BALANCE_LABEL_MIN_SIZE, fitLabelSize, HOY_HERO_STACKED_PHOTO_HEIGHT, HOY_STACK_FONT_SCALE, shouldStackHoyHero, shouldStackBalance, shouldStackMeals, waterScaleMarks, waterScalePlan, waterScaleRowHeight } from '../lib/hoyLayout';
+import { relief } from '../lib/relief';
 import { parseDecimal } from '../lib/units';
 import { MEAL_TYPES, type LogEntry, type MealType } from '../lib/types';
 import { ED_RADIUS, edType, useColors, useIsLight } from '../theme';
@@ -488,12 +490,6 @@ export function BalanceCard({ totals, goals }: { totals: { kcal: number; protein
   );
 }
 
-const MEAL_ICON: Record<'breakfast' | 'lunch' | 'dinner', keyof typeof MaterialCommunityIcons.glyphMap> = {
-  breakfast: 'bowl-mix-outline',
-  lunch: 'room-service-outline',
-  dinner: 'silverware-fork-knife',
-};
-
 /** «Nutrición»: breakfast, lunch and dinner, ticked when the day has food logged on them. */
 export function NutritionCard({ entries, onMeal }: { entries: LogEntry[]; onMeal: (meal: MealType, logged: boolean) => void }) {
   const { t } = useTranslation();
@@ -520,7 +516,7 @@ export function NutritionCard({ entries, onMeal }: { entries: LogEntry[]; onMeal
                   : { flex: 1, minHeight: 104, borderRadius: ED_RADIUS.field, backgroundColor: c.edTile, alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 10, paddingHorizontal: 2, opacity: pressed ? 0.8 : 1 }
               }
             >
-              <MaterialCommunityIcons name={MEAL_ICON[meal]} size={30} color={c.text} />
+              <Image source={MEAL_ART[meal]} style={{ width: 48, height: 48 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
               <Text numberOfLines={stacked ? 2 : 1} adjustsFontSizeToFit={!stacked} minimumFontScale={0.9} style={[{ color: c.text }, edType('label'), stacked && { flex: 1 }]}>
                 {name}
               </Text>
@@ -554,6 +550,7 @@ export function TodayPlanCard({
 }) {
   const { t } = useTranslation();
   const c = useColors();
+  const light = useIsLight();
   const habits = state?.habits ?? [];
   return (
     <View style={{ backgroundColor: c.edCream, borderRadius: ED.cardRadius, padding: ED.pad, gap: 8 }}>
@@ -600,7 +597,7 @@ export function TodayPlanCard({
                   opacity: pressed ? 0.7 : 1,
                 })}
               >
-                <View style={{ width: 26, height: 26, borderRadius: 6, borderWidth: 2, borderColor: c.edOnCream, alignItems: 'center', justifyContent: 'center', backgroundColor: done ? c.edOnCream : 'transparent' }}>
+                <View style={{ width: 29, height: 29, borderRadius: 8, borderWidth: 1, borderColor: done ? c.edOnCream : c.edOnCreamMuted, alignItems: 'center', justifyContent: 'center', backgroundColor: done ? c.edOnCream : c.edCream, ...relief(done ? 'forest' : 'neutral', false, light) }}>
                   {done && <Ionicons name="checkmark" size={18} color={c.edCream} />}
                 </View>
                 <Text style={[{ flex: 1, color: c.edOnCream }, edType('body')]}>{label(h) || t('editorial.habitUnnamed')}</Text>

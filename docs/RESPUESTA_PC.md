@@ -1,3 +1,11 @@
+## Diseño aprobado por Marcos integrado (29 nov, rama `claude/pc-diseno-aprobado`)
+
+Marcos aprobó el lote 1 de ChatGPT (5 imágenes) y el sistema de botones con relieve. Integrado: imágenes en Hoy (filas y «Nutrición») y Registrar (`assets/icons/comidas/`, con sha256), relieve en Button, Chip, Segmented, accesos de Añadir comida y casillas de «Plan de hoy», y título de página en Source Serif.
+
+Probado en Android real, claro y oscuro, sin cierres. tsc y eslint limpios; jest 1414 pasan, 8 fallan (SHA de SVG con CRLF en Windows).
+
+Pendiente: EdButton de contorno, filas y tarjetas tocables, barra inferior. ChatGPT está haciendo la tanda A (logros, Constancia, estados vacíos, Herramientas); luego suplementos, ejercicios y rutinas.
+
 ## Encargo 6 (29 nov): tercera vuelta en Android
 
 Informe: `assets/ui/qa/android-real-2026-11-29b/INFORME.md` (SHA probado f818576c). Todo lo pedido funciona y no hubo cierres. Para revisar: marca «COME» cortada una vez al pasar a oscuro, y «Volver a Servicios» abre «Planes».

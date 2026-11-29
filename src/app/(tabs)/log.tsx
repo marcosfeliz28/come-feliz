@@ -1,8 +1,8 @@
-import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, Pressable, View } from 'react-native';
+import { Image, Pressable, View, type ImageSourcePropType } from 'react-native';
 
 import { CardTitle, CoverPhoto, ED, EdBrand, EdButton, EdCard, EdScreen, EdSectionTitle, EdTitle } from '../../components/editorial';
 import { ED_PHOTOS } from '../../components/editorialPhotos';
@@ -14,17 +14,11 @@ import { todayKey } from '../../lib/dates';
 import { formatDayMonthLong } from '../../lib/format';
 import { loadKeepingData } from '../../lib/loadGuard';
 import { suggestedMeal } from '../../lib/meals';
-import { REGISTRAR_ART, type RegistrarArtId } from '../../lib/registrarIcons';
-import { MEAL_TYPES, type LogEntry, type MealType } from '../../lib/types';
+import { MANUAL_ART, MEAL_ART } from '../../lib/mealIcons';
+import { REGISTRAR_ART } from '../../lib/registrarIcons';
+import { MEAL_TYPES, type LogEntry } from '../../lib/types';
 import { useApp } from '../../store/app';
 import { ED_RADIUS, edType, useColors, useIsLight } from '../../theme';
-
-const MEAL_ICON: Record<MealType, keyof typeof MaterialCommunityIcons.glyphMap> = {
-  breakfast: 'coffee-outline',
-  lunch: 'silverware-fork-knife',
-  dinner: 'room-service-outline',
-  snack: 'food-apple-outline',
-};
 
 /**
  * «Registrar comida» (the central tab), built to ChatGPT's approved dark design of 26 Nov 2026: search, scan and dictate,
@@ -90,7 +84,7 @@ export default function LogScreen() {
         })}
       >
         <View style={{ width: 64, alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch', borderRightWidth: 1, borderRightColor: c.edBorder, marginVertical: 14 }}>
-          <MaterialCommunityIcons name={MEAL_ICON[m]} size={32} color={c.edMint} />
+          <Image source={MEAL_ART[m]} style={{ width: 52, height: 52 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
         </View>
         <View style={{ flex: 1, paddingVertical: 12, paddingLeft: 14, gap: 2 }}>
           <Text style={[{ color: c.text }, edType('label')]}>{name}</Text>
@@ -111,11 +105,11 @@ export default function LogScreen() {
 
   if (light) {
     // The approved light design: title, photo, search card, three ways to add, and the day's meals.
-    // Scan and voice carry the approved 3D objects (the same as «Añadir comida»); manual has none yet.
-    const rows: { icon?: keyof typeof Ionicons.glyphMap; art?: RegistrarArtId; title: string; onPress: () => void }[] = [
-      { art: 'registrar-escanear', title: t('editorial.scanRow'), onPress: () => open('/scan') },
-      { art: 'registrar-voz', title: t('editorial.voiceRow'), onPress: () => open('/voice') },
-      { icon: 'create-outline', title: t('editorial.manualRow'), onPress: () => open('/custom-food') },
+    // Each way to add carries its approved 3D object.
+    const rows: { art: ImageSourcePropType; title: string; onPress: () => void }[] = [
+      { art: REGISTRAR_ART['registrar-escanear'], title: t('editorial.scanRow'), onPress: () => open('/scan') },
+      { art: REGISTRAR_ART['registrar-voz'], title: t('editorial.voiceRow'), onPress: () => open('/voice') },
+      { art: MANUAL_ART, title: t('editorial.manualRow'), onPress: () => open('/custom-food') },
     ];
     return (
       <EdScreen>
@@ -154,13 +148,7 @@ export default function LogScreen() {
               style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
             >
               <EdCard style={{ flexDirection: 'row', alignItems: 'center', gap: 16, minHeight: 72, paddingVertical: 12 }}>
-                {r.art ? (
-                  <Image source={REGISTRAR_ART[r.art]} style={{ width: 48, height: 48 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
-                ) : (
-                  <View style={{ width: 48, alignItems: 'center' }}>
-                    <Ionicons name={r.icon!} size={32} color={c.text} accessibilityElementsHidden importantForAccessibility="no" />
-                  </View>
-                )}
+                <Image source={r.art} style={{ width: 48, height: 48 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
                 <CardTitle style={{ flex: 1 }}>{r.title}</CardTitle>
                 <Ionicons name="chevron-forward" size={24} color={c.text} accessibilityElementsHidden importantForAccessibility="no" />
               </EdCard>
@@ -176,7 +164,7 @@ export default function LogScreen() {
               accessibilityLabel={`${t('editorial.mealsTodayEmpty')} ${t('editorial.addFood')}`}
               style={({ pressed }) => ({ minHeight: 130, borderRadius: ED.cardRadius, backgroundColor: c.edTile, alignItems: 'center', justifyContent: 'center', gap: 8, padding: ED.pad, opacity: pressed ? 0.8 : 1 })}
             >
-              <MaterialCommunityIcons name="room-service-outline" size={44} color={c.edMint} />
+              <Image source={MEAL_ART[meal]} style={{ width: 72, height: 72 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
               <Text style={[{ color: c.text, textAlign: 'center' }, edType('body')]}>{t('editorial.mealsTodayEmpty')}</Text>
             </Pressable>
           ) : (

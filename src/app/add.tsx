@@ -18,13 +18,14 @@ import { dateParam } from '../lib/dates';
 import { customFoodToItem, entryToItem, listFavoriteFoods, recipeToItem, rememberFood } from '../lib/foods';
 import { genericDb, searchGenericFoods, withoutShownNames } from '../lib/genericFoods';
 import { isMealType } from '../lib/meals';
+import { relief } from '../lib/relief';
 import { REGISTRAR_ART, REGISTRAR_GLYPH, REGISTRAR_ROW_ART, type RegistrarArtId, type RegistrarIconId } from '../lib/registrarIcons';
 import { pendingPhotoUri } from '../lib/pendingPhotos';
 import { searchProducts } from '../lib/openfoodfacts';
 import { searchItems, searchLocalFoods } from '../lib/search';
 import type { FoodItem } from '../lib/types';
 import { usePlateDraft } from '../store/plateDraft';
-import { font, radius, spacing, useColors } from '../theme';
+import { font, radius, spacing, useColors, useIsLight } from '../theme';
 
 type Tab = 'search' | 'recent' | 'favorites' | 'mine';
 
@@ -50,6 +51,7 @@ const FAVORITES_GLYPH = 20;
 export default function AddScreen() {
   const { t } = useTranslation();
   const c = useColors();
+  const light = useIsLight();
   const { width } = useWindowDimensions();
   const locale = currentLocale();
   // `photo`: a photo saved to log later (improvement 28), shown as a reminder of what was eaten.
@@ -266,7 +268,7 @@ export default function AddScreen() {
         // Visible keyboard focus on the web; the transparent border keeps the size the same without it.
         borderWidth: 2,
         borderColor: focused ? c.primary : 'transparent',
-        opacity: pressed ? 0.7 : 1,
+        ...relief('neutral', pressed, light),
       })}
     >
       {full ? (

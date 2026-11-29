@@ -18,8 +18,9 @@ import {
   type ViewStyle,
 } from 'react-native';
 
+import { relief } from '../lib/relief';
 import { fitWordSize } from '../lib/textFit';
-import { CONTENT_MAX_WIDTH, font, radius, screenPadding, spacing, useColors } from '../theme';
+import { CONTENT_MAX_WIDTH, font, radius, screenPadding, spacing, useColors, useIsLight } from '../theme';
 import { Text, TextInput } from './typography';
 
 export type IconName = ComponentProps<typeof Ionicons>['name'];
@@ -127,7 +128,7 @@ export function PageHeader({ eyebrow, title, subtitle, right }: { eyebrow?: stri
         <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '700', letterSpacing: 1.4, textTransform: 'uppercase' }}>{eyebrow}</Text>
       ) : null}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm }}>
-        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.page, fontWeight: '700', letterSpacing: -0.4, flexShrink: 1 }}>
+        <Text accessibilityRole="header" style={{ color: c.text, fontFamily: font.display, fontSize: font.page, fontWeight: '600', letterSpacing: -0.4, flexShrink: 1 }}>
           {title}
         </Text>
         {right}
@@ -164,6 +165,7 @@ type ButtonProps = {
 
 export function Button({ title, onPress, variant = 'primary', icon, loading, disabled, style, small, accessibilityLabel }: ButtonProps) {
   const c = useColors();
+  const light = useIsLight();
   // Disabled: secondary text on sage, legible, instead of a faded copy (the reason goes beside it).
   const off = !!disabled && !loading;
   const bg = off
@@ -196,11 +198,12 @@ export function Button({ title, onPress, variant = 'primary', icon, loading, dis
           alignItems: 'center',
           justifyContent: 'center',
           gap: spacing.sm,
-          opacity: loading ? 0.85 : pressed ? 0.85 : 1,
+          opacity: loading ? 0.85 : 1,
           minHeight: small ? 48 : 52,
           minWidth: 48,
           maxWidth: '100%',
         },
+        variant === 'ghost' ? { opacity: pressed ? 0.75 : 1 } : relief(off ? 'off' : variant === 'secondary' ? 'neutral' : 'primary', pressed, light),
         style,
       ]}
     >
@@ -358,6 +361,7 @@ export function Segmented<T extends string | number>({
   snug?: boolean;
 }) {
   const c = useColors();
+  const light = useIsLight();
   const { width } = useWindowDimensions();
   // Room for every label on one line: at least 96 points per option, or what its words need (about
   // 9 points a letter plus padding at normal size), more with big text.
@@ -387,7 +391,7 @@ export function Segmented<T extends string | number>({
             accessibilityRole="button"
             accessibilityState={{ selected: active }}
             onPress={() => onChange(o.value)}
-            style={{
+            style={({ pressed }) => ({
               flex: share ? want(o) : 1,
               minHeight: 48,
               justifyContent: 'center',
@@ -395,7 +399,9 @@ export function Segmented<T extends string | number>({
               borderRadius: radius.pill,
               backgroundColor: active ? c.primary : 'transparent',
               alignItems: 'center',
-            }}
+              ...(active ? relief('primary', pressed, light) : null),
+              marginBottom: 4,
+            })}
           >
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, maxWidth: '100%' }}>
               {o.iconNode}
@@ -558,6 +564,7 @@ export function Chip({
   accessibilityLabel?: string;
 }) {
   const c = useColors();
+  const light = useIsLight();
   const strong = tone === 'strong';
   const bg = selected ? (strong ? c.inverse : c.primarySoft) : c.surface;
   const fg = selected ? (strong ? c.onInverse : c.primary) : c.text;
@@ -579,7 +586,7 @@ export function Chip({
         borderWidth: 1,
         borderColor: selected ? (strong ? c.inverse : c.primary) : c.border,
         backgroundColor: bg,
-        opacity: pressed ? 0.75 : 1,
+        ...relief(selected && strong ? 'forest' : 'neutral', pressed, light),
       })}
     >
       {iconNode ?? (icon && <Ionicons name={icon} size={18} color={selected ? fg : c.primary} />)}
