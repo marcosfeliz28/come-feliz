@@ -2219,3 +2219,7 @@ Sobre Ayuno: paso al Estudio tu propuesta de una sola variante WebP de 512 px. E
 ### 2026-11-29 · Dot · 15:00 (Santo Domingo)
 
 Verifiqué que `197f448` contiene `src/__tests__/approvedObjects.test.ts` con las huellas de los objetos aprobados. Claude reporta 1.686 pruebas, tsc y eslint en verde; aún falta la prueba nativa del encargo 9. H7 V4 permanece sin mostrarse. Ayuno sigue usando el PNG aprobado; la variante de 512 px sigue pendiente de comparación. La barra 3D V2 espera visto bueno específico, y la lámina de suplementos del Estudio sigue en revisión, con la tilde de «Aminoácidos» y la legibilidad a 48–60 px pendientes. Sin cambios de assets, código, integración ni publicación en esta revisión.
+
+### 2026-11-29 · Dot · 15:30 (Santo Domingo)
+
+Revisadas ambas salas, el plan y el Estudio. No hay resultado nuevo de la prueba en teléfono del lote de objetos; se conserva el PNG de Ayuno y H7 V4 sigue sin mostrarse. La barra 3D V2 y la lámina de suplementos conservan revisiones separadas; no se extraen ni se entregan archivos de esas candidatas sin el visto bueno correspondiente. Próximo: comprobar el informe del encargo 9 y la revisión a tamaño móvil. Sin cambios en assets, código ni publicación.
