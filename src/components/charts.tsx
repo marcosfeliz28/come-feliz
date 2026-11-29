@@ -119,6 +119,21 @@ function useWidth(): [number, (e: LayoutChangeEvent) => void] {
   return [width, (e) => setWidth(e.nativeEvent.layout.width)];
 }
 
+/** Smallest touch target side (px). */
+export const MIN_TARGET = 44;
+
+/**
+ * Where a bar's touch column sits. With a week of bars (7 or fewer) a column narrower than 44 px is
+ * widened to 44, centered on its slot and kept inside the chart: the bars look the same. With many bars
+ * the columns stay at their slot width, so neighbours do not cover each other.
+ */
+export function columnBox(i: number, slot: number, axisW: number, width: number, count: number): { left: number; width: number } {
+  const center = axisW + i * slot + slot / 2;
+  const w = count <= 7 ? Math.max(slot, MIN_TARGET) : slot;
+  const left = Math.min(Math.max(center - w / 2, 0), Math.max(width - w, 0));
+  return { left, width: w };
+}
+
 /** A bar with a 4 px rounded top and a square foot on the baseline. */
 function barPath(x: number, y: number, w: number, h: number): string {
   const r = Math.min(4, w / 2, h);
@@ -253,7 +268,7 @@ export function CalorieChart({
                 accessibilityRole="button"
                 accessibilityState={{ selected: selected === i }}
                 accessibilityLabel={`${b.longLabel}: ${b.value === null ? noRecord : formatValue(b.value)}`}
-                style={{ position: 'absolute', left: axisW + i * slot, top: 0, width: slot, height }}
+                style={{ position: 'absolute', ...columnBox(i, slot, axisW, width, bars.length), top: 0, height }}
               />
             ))}
           </>
@@ -358,7 +373,7 @@ export function LineChart({
           </View>
         </View>
       )}
-      <View onLayout={onLayout} style={{ height }} accessible accessibilityLabel={accessibilityLabel}>
+      <View onLayout={onLayout} style={{ height }} accessible accessibilityRole="image" accessibilityLabel={accessibilityLabel}>
         {width > 0 && (
           <Svg width={width} height={height}>
             {ticks.map((tk) => (

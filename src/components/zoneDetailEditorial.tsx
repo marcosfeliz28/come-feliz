@@ -394,7 +394,6 @@ export function ZoneDetailScreen({ zone, onBack, onBrowseCatalog }: { zone: Deta
         <>
           {photoRows.length > 0 && (
             <View
-              accessibilityRole="list"
               style={{ marginHorizontal: compactList ? 16 : ED.margin, marginBottom: plainTiles.length ? 12 : 0, borderRadius: 21, borderWidth: 1, borderColor: c.edBorder, backgroundColor: c.edCard, overflow: 'hidden' }}
             >
               {photoRows.map((e, i) => (
@@ -403,7 +402,7 @@ export function ZoneDetailScreen({ zone, onBack, onBrowseCatalog }: { zone: Deta
             </View>
           )}
           {plainTiles.length > 0 && (
-            <View accessibilityRole="list" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, paddingHorizontal: ED.margin }}>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, paddingHorizontal: ED.margin }}>
               {plainTiles.map((e) => (
                 <ExerciseTile key={e.id} exercise={e} locale={locale} />
               ))}
