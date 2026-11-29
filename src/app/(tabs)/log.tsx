@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, Pressable, View, type ImageSourcePropType } from 'react-native';
+import { Image, Pressable, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
 
 import { CardTitle, CoverPhoto, ED, EdBrand, EdButton, EdCard, EdScreen, EdSectionTitle, EdTitle } from '../../components/editorial';
 import { ED_PHOTOS } from '../../components/editorialPhotos';
@@ -30,6 +30,8 @@ export default function LogScreen() {
   const { t } = useTranslation();
   const c = useColors();
   const light = useIsLight();
+  // With large text the picture goes above the words, so «manualmente» keeps the whole width.
+  const bigText = useWindowDimensions().fontScale > 1.3;
   const locale = currentLocale();
   const dataVersion = useApp((s) => s.dataVersion);
   const [entries, setEntries] = useState<LogEntry[]>([]);
@@ -147,10 +149,10 @@ export default function LogScreen() {
               accessibilityLabel={r.title}
               style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
             >
-              <EdCard style={{ flexDirection: 'row', alignItems: 'center', gap: 16, minHeight: 72, paddingVertical: 12 }}>
+              <EdCard style={{ flexDirection: bigText ? 'column' : 'row', alignItems: bigText ? 'flex-start' : 'center', gap: bigText ? 8 : 16, minHeight: 72, paddingVertical: 12 }}>
                 <Image source={r.art} style={{ width: 48, height: 48 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
-                <CardTitle style={{ flex: 1 }}>{r.title}</CardTitle>
-                <Ionicons name="chevron-forward" size={24} color={c.text} accessibilityElementsHidden importantForAccessibility="no" />
+                <CardTitle style={bigText ? { alignSelf: 'stretch' } : { flex: 1 }}>{r.title}</CardTitle>
+                {!bigText && <Ionicons name="chevron-forward" size={24} color={c.text} accessibilityElementsHidden importantForAccessibility="no" />}
               </EdCard>
             </Pressable>
           ))}
