@@ -1,0 +1,256 @@
+/// <reference types="jest" />
+/* eslint-disable @typescript-eslint/no-require-imports -- the platform changes per test and the module keeps a queue, so it is loaded fresh */
+/*
+ * src/lib/notifications.ts: permission states, the time zone, and the scheduling of reminders (what is skipped
+ * because it is already logged, the end of a fast, the comeback notice, one change at a time). The notification
+ * library, the database and the store are faked; the clock is fixed on a Sunday morning in New York.
+ */
+const mockN = {
+  setNotificationHandler: jest.fn(),
+  getPermissionsAsync: jest.fn(),
+  requestPermissionsAsync: jest.fn(),
+  setNotificationChannelAsync: jest.fn(),
+  cancelAllScheduledNotificationsAsync: jest.fn(),
+  scheduleNotificationAsync: jest.fn(),
+};
+const mockDb = {
+  getActiveFast: jest.fn(),
+  getEntriesInRange: jest.fn(),
+  getWaterRange: jest.fn(),
+  kvGet: jest.fn(),
+  kvSet: jest.fn(),
+};
+
+const mockGoals: { value: { waterMl: number } | null } = { value: { waterMl: 2500 } };
+
+type N = typeof import('../notifications');
+function load(os = 'ios'): N {
+  let mod!: N;
+  jest.isolateModules(() => {
+    jest.doMock('react-native', () => ({ Platform: { OS: os } }));
+    jest.doMock('expo-notifications', () => ({
+      ...mockN,
+      AndroidImportance: { DEFAULT: 3 },
+      SchedulableTriggerInputTypes: { DATE: 'date' },
+    }));
+    jest.doMock('../../db/repo', () => mockDb);
+    jest.doMock('../../store/app', () => ({ useApp: { getState: () => ({ goals: mockGoals.value }) } }));
+    mod = require('../notifications') as N;
+  });
+  return mod;
+}
+
+const NOW = new Date(2026, 10, 29, 7, 0, 0); // Sunday 29 November 2026, 07:00 local
+const texts = {
+  breakfast: 'B', lunch: 'L', dinner: 'D', water: 'W', body: 'body', channel: 'Recordatorios',
+  fastDone: (h: number) => `ayuno ${h}`, comebackTitle: 'CT', comebackBody: 'CB',
+};
+const off = { enabled: false, hour: 8, minute: 0 };
+const settings = (over: Record<string, unknown> = {}) =>
+  ({
+    breakfast: { ...off }, lunch: { ...off, hour: 12, minute: 30 }, dinner: { ...off, hour: 19 }, water: { enabled: false, everyHours: 2 },
+    quiet: { enabled: false, start: 1320, end: 420 }, days: [0, 1, 2, 3, 4, 5, 6], ...over,
+  }) as never;
+
+const scheduled = () => mockN.scheduleNotificationAsync.mock.calls.map(([arg]) => arg as { content: { title: string }; trigger: { date: Date; channelId: string } });
+const planned = () => mockDb.kvSet.mock.calls.find(([k]) => k === 'remindersPlanned')?.[1] as { count: number; zone: string; at: string } | undefined;
+
+beforeEach(() => {
+  // Only the clock (Date) is fake; every timer stays real.
+  jest.useFakeTimers({
+    now: NOW,
+    doNotFake: ['nextTick', 'setImmediate', 'clearImmediate', 'setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'hrtime', 'performance', 'queueMicrotask', 'requestAnimationFrame', 'cancelAnimationFrame', 'requestIdleCallback', 'cancelIdleCallback'],
+  });
+  jest.clearAllMocks();
+  mockN.getPermissionsAsync.mockResolvedValue({ granted: true, canAskAgain: true });
+  mockN.requestPermissionsAsync.mockResolvedValue({ granted: true });
+  mockDb.getActiveFast.mockResolvedValue(null);
+  mockDb.getEntriesInRange.mockResolvedValue([]);
+  mockDb.getWaterRange.mockResolvedValue([]);
+  mockDb.kvSet.mockResolvedValue(undefined);
+  mockGoals.value = { waterMl: 2500 };
+});
+afterEach(() => jest.useRealTimers());
+
+describe('startup and texts', () => {
+  it('registers the foreground handler on the phone, not on the web', async () => {
+    load('ios');
+    expect(mockN.setNotificationHandler).toHaveBeenCalledTimes(1);
+    const handler = mockN.setNotificationHandler.mock.calls[0]![0] as { handleNotification: () => Promise<Record<string, boolean>> };
+    expect(await handler.handleNotification()).toEqual({ shouldPlaySound: false, shouldSetBadge: false, shouldShowBanner: true, shouldShowList: true });
+    mockN.setNotificationHandler.mockClear();
+    load('web');
+    expect(mockN.setNotificationHandler).not.toHaveBeenCalled();
+  });
+
+  it('reminderTexts reads every text from the translations, the fast one with the hours', () => {
+    const t = jest.fn((key: string, opts?: unknown) => (opts ? `${key}:${JSON.stringify(opts)}` : key));
+    const r = load().reminderTexts(t as never);
+    expect(r.breakfast).toBe('reminders.notif.breakfast');
+    expect(r.channel).toBe('reminders.title');
+    expect(r.comebackBody).toBe('reminders.notif.comebackBody');
+    expect(r.fastDone(16)).toBe('fasting.notifDone:{"hours":16}');
+  });
+});
+
+describe('notificationAccess and ensurePermission', () => {
+  it('maps the phone permission to granted, undetermined, blocked or unavailable', async () => {
+    const n = load();
+    expect(await n.notificationAccess()).toBe('granted');
+    mockN.getPermissionsAsync.mockResolvedValue({ granted: false, canAskAgain: true });
+    expect(await n.notificationAccess()).toBe('undetermined');
+    mockN.getPermissionsAsync.mockResolvedValue({ granted: false, canAskAgain: false });
+    expect(await n.notificationAccess()).toBe('blocked');
+    mockN.getPermissionsAsync.mockRejectedValue(new Error('native'));
+    expect(await n.notificationAccess()).toBe('unavailable');
+    expect(await load('web').notificationAccess()).toBe('unavailable');
+  });
+
+  it('only asks again when the phone still allows it', async () => {
+    const n = load();
+    expect(await n.ensurePermission()).toBe(true);
+    expect(mockN.requestPermissionsAsync).not.toHaveBeenCalled();
+    mockN.getPermissionsAsync.mockResolvedValue({ granted: false, canAskAgain: false });
+    expect(await n.ensurePermission()).toBe(false);
+    expect(mockN.requestPermissionsAsync).not.toHaveBeenCalled();
+    mockN.getPermissionsAsync.mockResolvedValue({ granted: false, canAskAgain: true });
+    expect(await n.ensurePermission()).toBe(true);
+    mockN.requestPermissionsAsync.mockResolvedValue({ granted: false });
+    expect(await n.ensurePermission()).toBe(false);
+    expect(await load('web').ensurePermission()).toBe(false);
+  });
+});
+
+describe('deviceTimeZone and loadPlannedInfo', () => {
+  it('is the phone zone, or UTC when it cannot be known', () => {
+    const n = load();
+    expect(n.deviceTimeZone()).toBe('America/New_York');
+    const spy = jest.spyOn(Intl, 'DateTimeFormat');
+    spy.mockImplementationOnce(() => ({ resolvedOptions: () => ({ timeZone: '' }) }) as never);
+    expect(n.deviceTimeZone()).toBe('UTC');
+    spy.mockImplementationOnce(() => {
+      throw new Error('no Intl');
+    });
+    expect(n.deviceTimeZone()).toBe('UTC');
+    spy.mockRestore();
+  });
+
+  it('loadPlannedInfo reads what the last planning stored', async () => {
+    mockDb.kvGet.mockResolvedValue({ count: 3, zone: 'UTC', at: 'x' });
+    expect(await load().loadPlannedInfo()).toEqual({ count: 3, zone: 'UTC', at: 'x' });
+    expect(mockDb.kvGet).toHaveBeenCalledWith('remindersPlanned');
+  });
+});
+
+describe('applyReminders', () => {
+  it('on the web nothing is cancelled or scheduled', async () => {
+    await load('web').applyReminders(settings({ breakfast: { enabled: true, hour: 8, minute: 0 } }), texts);
+    expect(mockN.cancelAllScheduledNotificationsAsync).not.toHaveBeenCalled();
+    expect(mockDb.kvSet).not.toHaveBeenCalled();
+  });
+
+  it('everything off: old reminders are cancelled and the plan says 0', async () => {
+    await load().applyReminders(settings(), texts);
+    expect(mockN.cancelAllScheduledNotificationsAsync).toHaveBeenCalledTimes(1);
+    expect(mockN.scheduleNotificationAsync).not.toHaveBeenCalled();
+    expect(planned()).toMatchObject({ count: 0, zone: 'America/New_York' });
+  });
+
+  it('reminders on but the phone has not allowed notifications: nothing scheduled and the plan says 0', async () => {
+    mockN.getPermissionsAsync.mockResolvedValue({ granted: false, canAskAgain: false });
+    await load().applyReminders(settings({ breakfast: { enabled: true, hour: 8, minute: 0 } }), texts);
+    expect(mockN.scheduleNotificationAsync).not.toHaveBeenCalled();
+    expect(planned()?.count).toBe(0);
+  });
+
+  it('schedules each enabled meal on the days ahead, skipping what is already logged, on the «reminders» channel', async () => {
+    mockDb.getEntriesInRange.mockImplementation(async (from: string) =>
+      from === '2026-11-29' ? [{ date: '2026-11-29', meal: 'breakfast' }, { date: '2026-11-30', meal: 'breakfast' }] : [],
+    );
+    await load().applyReminders(settings({ breakfast: { enabled: true, hour: 8, minute: 0 } }), texts);
+    const items = scheduled();
+    expect(items.every((i) => i.content.title === 'B' && i.trigger.channelId === 'reminders')).toBe(true);
+    const days = items.map((i) => `${i.trigger.date.getMonth() + 1}-${i.trigger.date.getDate()}`);
+    expect(days).not.toContain('11-29');
+    expect(days).not.toContain('11-30');
+    expect(days).toContain('12-1');
+    expect(planned()?.count).toBe(items.filter((i) => i.content.title === 'B').length);
+  });
+
+  it('a day of the week left out gets no reminder (Sundays off)', async () => {
+    await load().applyReminders(settings({ dinner: { enabled: true, hour: 19, minute: 0 }, days: [1, 2, 3, 4, 5, 6] }), texts);
+    expect(scheduled().some((i) => i.trigger.date.getDay() === 0)).toBe(false);
+  });
+
+  it('the water goal comes from the profile goals, and water reminders are planned', async () => {
+    await load().applyReminders(settings({ water: { enabled: true, everyHours: 3 } }), texts);
+    expect(scheduled().some((i) => i.content.title === 'W')).toBe(true);
+    expect(mockDb.getWaterRange).toHaveBeenCalledWith('2026-11-29', '2026-12-03');
+  });
+
+  it('without goals yet, the water goal is 2000 ml: water already above it is not reminded', async () => {
+    mockGoals.value = null;
+    mockDb.getWaterRange.mockResolvedValue([{ date: '2026-11-29', ml: 2100 }]);
+    await load().applyReminders(settings({ water: { enabled: true, everyHours: 2 } }), texts);
+    const todayWater = scheduled().filter((i) => i.content.title === 'W' && i.trigger.date.getDate() === 29);
+    expect(todayWater).toEqual([]);
+    expect(scheduled().some((i) => i.content.title === 'W' && i.trigger.date.getDate() === 30)).toBe(true);
+  });
+
+  it('an end of fast still ahead is scheduled with its own title; one that already ended is not', async () => {
+    mockDb.getActiveFast.mockResolvedValue({ id: 1, startedAt: NOW.getTime() - 3_600_000, endedAt: null, targetHours: 16 });
+    await load().applyReminders(settings(), texts);
+    const [fast] = scheduled();
+    expect(fast!.content.title).toBe('ayuno 16');
+    expect(fast!.trigger.date.getTime()).toBe(NOW.getTime() - 3_600_000 + 16 * 3_600_000);
+    mockN.scheduleNotificationAsync.mockClear();
+    mockDb.getActiveFast.mockResolvedValue({ id: 1, startedAt: NOW.getTime() - 20 * 3_600_000, endedAt: null, targetHours: 16 });
+    await load().applyReminders(settings(), texts);
+    expect(mockN.scheduleNotificationAsync).not.toHaveBeenCalled();
+  });
+
+  it('an end of fast is not scheduled without permission', async () => {
+    mockN.getPermissionsAsync.mockResolvedValue({ granted: false, canAskAgain: true });
+    mockDb.getActiveFast.mockResolvedValue({ id: 1, startedAt: NOW.getTime(), endedAt: null, targetHours: 16 });
+    await load().applyReminders(settings(), texts);
+    expect(mockN.scheduleNotificationAsync).not.toHaveBeenCalled();
+  });
+
+  it('three days after the last logged day a kind comeback notice is scheduled, only if still ahead', async () => {
+    mockDb.getEntriesInRange.mockImplementation(async (from: string) => (from === '2026-10-30' ? [{ date: '2026-11-28', meal: 'lunch' }, { date: '2026-11-27', meal: 'lunch' }] : []));
+    await load().applyReminders(settings({ lunch: { enabled: true, hour: 12, minute: 30 } }), texts);
+    const comeback = scheduled().filter((i) => i.content.title === 'CT');
+    expect(comeback).toHaveLength(1);
+    expect(comeback[0]!.trigger.date.getDate()).toBe(1);
+    expect(comeback[0]!.trigger.date.getMonth()).toBe(11);
+    mockN.scheduleNotificationAsync.mockClear();
+    mockDb.getEntriesInRange.mockImplementation(async (from: string) => (from === '2026-10-30' ? [{ date: '2026-11-01', meal: 'lunch' }] : []));
+    await load().applyReminders(settings({ lunch: { enabled: true, hour: 12, minute: 30 } }), texts);
+    expect(scheduled().some((i) => i.content.title === 'CT')).toBe(false);
+  });
+
+  it('on Android the notification channel is created with the translated name', async () => {
+    await load('android').applyReminders(settings({ lunch: { enabled: true, hour: 12, minute: 30 } }), texts);
+    expect(mockN.setNotificationChannelAsync).toHaveBeenCalledWith('reminders', { name: 'Recordatorios', importance: 3 });
+    mockN.setNotificationChannelAsync.mockClear();
+    await load('ios').applyReminders(settings({ lunch: { enabled: true, hour: 12, minute: 30 } }), texts);
+    expect(mockN.setNotificationChannelAsync).not.toHaveBeenCalled();
+  });
+
+  it('quick successive changes run one after another, and a failure does not block the next one', async () => {
+    const order: string[] = [];
+    mockN.cancelAllScheduledNotificationsAsync
+      .mockImplementationOnce(async () => {
+        await Promise.resolve();
+        order.push('first');
+        throw new Error('native failure');
+      })
+      .mockImplementationOnce(async () => void order.push('second'));
+    const n = load();
+    const a = n.applyReminders(settings(), texts);
+    const b = n.applyReminders(settings(), texts);
+    await expect(a).rejects.toThrow('native failure');
+    await b;
+    expect(order).toEqual(['first', 'second']);
+  });
+});
