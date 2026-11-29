@@ -1,5 +1,5 @@
 /// <reference types="jest" />
-import { messagesRowDestination, plansDestination } from '../coachRoutes';
+import { messagesRowDestination, plansDestination, servicesDestination } from '../coachRoutes';
 
 describe('Coach «Planes» destination', () => {
   it('sends users with access to their plans (Mi plan) when the chat is on', () => {
@@ -21,8 +21,14 @@ describe('Coach «Mensajes» row', () => {
     expect(messagesRowDestination({ chat: false })).toBe('/chat');
     expect(messagesRowDestination({ chat: true })).toBeNull();
   });
-  it('«Volver a Servicios» uses the Planes destination: Premium without access, plans or training with it, never /chat', () => {
-    for (const unlocked of [true, false]) for (const plansPreview of [true, false]) expect(plansDestination(unlocked, { chat: false, plansPreview })).not.toBe('/chat');
-    expect(plansDestination(false, { chat: false, plansPreview: true })).toBe('/premium');
+  it('«Volver a Servicios» goes where Coach «Ver servicios» goes, in every flag state, and never to /chat', () => {
+    for (const chat of [true, false]) {
+      for (const plansPreview of [true, false]) {
+        const features = { chat, plansPreview };
+        // Both buttons call servicesDestination(FEATURES); the Coach one used to be `plansPreview ? '/plans' : '/premium'`.
+        expect(servicesDestination(features)).toBe(plansPreview ? '/plans' : '/premium');
+        expect(servicesDestination(features)).not.toBe('/chat');
+      }
+    }
   });
 });

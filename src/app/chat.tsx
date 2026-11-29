@@ -9,9 +9,7 @@ import { ChatView, type ChatAudioNote, type ChatViewState } from '../components/
 import { BRAND, FEATURES } from '../config';
 import { currentLocale } from '../i18n';
 import { getLinkedAccount } from '../lib/accountState';
-import { plansDestination } from '../lib/coachRoutes';
-import { hasFeature } from '../lib/tiers';
-import { useTier } from '../store/app';
+import { servicesDestination } from '../lib/coachRoutes';
 import { ApiError } from '../lib/api';
 import {
   askMicrophone,
@@ -48,18 +46,17 @@ type AudioNote = ChatAudioNote;
 
 /**
  * With FEATURES.chat off, /chat is the «Chat no disponible» status screen (no polling, no account, no conversation).
- * «Volver a Servicios» uses the same destination as «Planes» on the Coach tab.
+ * «Volver a Servicios» uses the same destination as «Ver servicios» on the Coach tab (servicesDestination).
  */
 export default function ChatRoute() {
   return FEATURES.chat ? <ChatScreen /> : <ChatOff />;
 }
 
 function ChatOff() {
-  const unlocked = hasFeature(useTier(), 'coachAccess');
   return (
     <>
       <Stack.Screen options={{ headerShown: false }} />
-      <ChatUnavailable onServices={() => router.replace(plansDestination(unlocked, FEATURES))} />
+      <ChatUnavailable onServices={() => router.replace(servicesDestination(FEATURES))} />
     </>
   );
 }

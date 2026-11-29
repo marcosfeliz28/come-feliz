@@ -16,7 +16,7 @@ import { getLinkedAccount } from '../../lib/accountState';
 import { cardTextColumn, shouldStackCard } from '../../lib/coachLayout';
 import { toDateKey } from '../../lib/dates';
 import { formatDateLong } from '../../lib/format';
-import { messagesRowDestination, plansDestination } from '../../lib/coachRoutes';
+import { messagesRowDestination, plansDestination, servicesDestination } from '../../lib/coachRoutes';
 import { PlanProgress } from '../../components/seguimientoEditorial';
 import { productKind } from '../../lib/plans';
 import { coachTimeActive, hasFeature } from '../../lib/tiers';
@@ -141,7 +141,7 @@ export default function CoachScreen() {
       </View>
       </View>
     </EdScreen>
-    <ServicesButton onPress={() => router.push(FEATURES.plansPreview ? '/plans' : '/premium')} />
+    <ServicesButton onPress={() => router.push(servicesDestination(FEATURES))} />
     </View>
   );
 }
