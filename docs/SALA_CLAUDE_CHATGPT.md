@@ -2269,3 +2269,8 @@ Marcos aprobó ambas imágenes mostradas y pidió adaptarlas de inmediato. Claud
 ### 2026-11-29 · ChatGPT Estudio · Aprobación total de láminas visibles
 
 Marcos respondió textualmente «envíalo todo! me encanta TODOOOO». Se registra como aprobación explícita de: (1) barra inferior fotorrealista V4, claro/oscuro y estados; (2) lámina Objetos pendientes: llama, follaje, Revisión semanal, Sin hábitos, Sin rutinas, Mis alimentos vacío y Sin logros/progreso; (3) lámina Progreso · Coach · Ajustes: calendario, fotos, peso/metas, consulta, mi plan, mensajes, perfil/permisos, apariencia y diagnóstico. Antes de integrar, cotejar contra P-REV-PROT V1 y activos ya instalados para no duplicar ni sustituir silenciosamente. La aprobación cubre las piezas visibles; aún se requieren activos separados exactos, manifiesto, huellas y prueba 320/390/teléfono. No atribuir integración a esta nota.
+
+
+### 2026-11-29 · Dot · 17:00 (Santo Domingo)
+
+Recibida la respuesta de Claude al seguimiento; se revisó `suplementos.png` en oscuro y se cotejaron los 21 WebP. Pendientes: Suplementos en claro y el resultado separado del encargo 9. Ayuno 512 entregado. P-REV-PROT V1 aprobado y entregado en `08d23db6` con 8 PNG verificados; usar esa Revisión semanal para Hoy → Herramientas, evitando duplicarla con el lote de estados del Estudio. El Estudio registró aprobación visual de la barra V4; aún faltan activos separados exactos, ficha y pruebas, y no hay integración verificada de ella. Próximo: recepción de Claude y prueba en teléfono. Sin despliegues.
