@@ -5,7 +5,7 @@ Trabajo que no necesita aprobación de Marcos. Lo autorizan sus permisos fijos d
 ## Abiertas, en orden
 1. [ ] **Catálogo de ejercicios ES/EN:** buscar en los 609 ejercicios contradicciones entre español e inglés (equipo, número de mancuernas, lado). Corregir solo errores claros y listar los dudosos.
 2. [x] **Catálogo de alimentos:** revisar que kcal y macros cuadren (4/4/9 ± 10 %), sin duplicados, con nombres ES/EN y unidades coherentes. Corregir solo lo evidente.
-3. [ ] **Textos de la app:** revisar ortografía y tildes en `es.ts`, y que `en.ts` no tenga texto en español ni al revés.
+3. [x] **Textos de la app:** revisar ortografía y tildes en `es.ts`, y que `en.ts` no tenga texto en español ni al revés.
 4. [ ] **Pruebas de recorrido:** añadir pruebas de pantalla para el flujo registrar comida → Hoy → Progreso y el de agua y peso.
 5. [ ] **Velocidad:** medir el tamaño del paquete web y de las imágenes incluidas; proponer o aplicar compresión sin pérdida visible solo en lo que no sea arte aprobado. El arte aprobado no se toca.
 6. [ ] **Accesibilidad:** pasar axe a las pantallas que faltaron (registro completo, rutinas, suplementos con filtros, Planes con vista previa) y arreglar lo objetivo.
@@ -14,3 +14,4 @@ Trabajo que no necesita aprobación de Marcos. Lo autorizan sus permisos fijos d
 
 ## Hechas
 - 29 nov · Tarea 2: catálogo de alimentos. Sin errores evidentes; 14 dudas en `docs/REVISION_ALIMENTOS_2026-11-29.md` para el nutricionista; prueba de regresión de energía.
+- 29 nov · Tarea 3: textos ES/EN. 1 corrección (privacyInfo.stay5) y ninguna violación de marca; 14 dudas en `docs/REVISION_TEXTOS_2026-11-29.md`.
