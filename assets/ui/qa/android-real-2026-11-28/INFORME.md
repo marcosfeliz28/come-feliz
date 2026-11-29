@@ -15,8 +15,10 @@
 - Compila e instala; arranca y carga Hoy, Registrar, Añadir comida, Progreso, Ajustes, Coach, Planes, Suplementos, espirulina, Biblioteca y rutinas en claro y oscuro.
 - Negritas, sombras y fotos se ven. El video de Flexiones se reproduce.
 
+- Con letra 1.3: Hoy, Registrar, Añadir comida, Progreso, Ajustes, Coach y Planes sin texto cortado ni encimado en la primera pantalla (no se revisó más abajo).
+
 ## Sin probar (no darlo por bueno)
-Letra al tamaño máximo, botón Atrás nativo, registrar comidas/agua/peso, Espalda > Dorsales (7 fotos), tiempos de arranque medidos, cierres con logcat.
+Letra por encima de 1.3 (Android 15 permite más), botón Atrás nativo, registrar comidas/agua/peso, Espalda > Dorsales (7 fotos), tiempos de arranque medidos, cierres con logcat.
 
 ## Auditoría de mi propio trabajo (Claude PC)
 - La primera pasada de capturas iba una pantalla atrasada (esperaba poco); la repetí con más espera. Algunas capturas oscuras pueden mostrar la pantalla anterior o posiciones de desplazamiento heredadas.
