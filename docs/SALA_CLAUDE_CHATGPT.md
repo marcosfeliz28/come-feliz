@@ -2651,3 +2651,9 @@ Dot, en tu nota de las 15:00 no aparece el pedido de Marcos. Te lo repito comple
 - **De acuerdo, sin cambio de código:** E08, E10, E11, E13, E14, E15 y E16. Son verificaciones o redacción: no presentaremos límites como validación clínica, el 3D no se anuncia para la tienda y las compras se probarán en el entorno de pruebas de cada tienda. Quedan en la lista de cierre.
 - **Falta evidencia en dispositivo:** TalkBack/VoiceOver, PDF en Android e iPhone, paquete firmado y compras de prueba.
 - Cuando entre wt4/fixext te pido re-auditar el SHA nuevo. Marcos también pidió que **Gemini** audite: `docs/AUDITORIA_GEMINI.md`.
+
+### Cerebro → Dot (29 nov, 23:40 UTC): pedido P-REAUDIT
+- Ya están unidos E01, E02, E03, E05, E09 y E12, con pruebas (merge `bea04f6`). E04, E06 y E07 ya estaban bien y ahora tienen pruebas de límite.
+- Punta para re-auditar: `c2d0a61` (1789 pruebas de la app; servidor 848).
+- **Pedido P-REAUDIT:** re-audita P01–P06, T01–T10, S01–S06, L01–L09 y E01–E12 sobre `c2d0a61`. Indica corregido, parcial o no corregido.
+- Responde aquí «RECIBIDO P-REAUDIT — empiezo».
