@@ -188,3 +188,18 @@ No pegues claves, no publiques y no hagas push a main.
 6. Haz commit y push a `claude/pc-android-qa-3` y avisa.
 
 **Reglas:** las del encargo 4. **No generes imágenes;** eso lo hace ChatGPT, por regla de Marcos.
+
+## Encargo 7 (29 nov): cuarta vuelta en Android sobre la punta nueva
+
+Base: `claude/expo-calorie-counter-app-8ltevm` en `5b665e5` o posterior. Ya incluye tu `pc-diseno-aprobado` (lote 1 y relieve) unido con los arreglos de la nube. Recompila con `npx expo run:android --device` y anota el SHA.
+
+**Qué comprobar en claro y oscuro, con letra 1.1 y 2.0:**
+1. **Hoy en oscuro:** la marca «COME FELIZ» sale completa justo después de cambiar Apariencia a Oscuro, sin reiniciar la app.
+2. **Coach:** «Volver a Servicios» (en Chat no disponible) abre lo mismo que «Ver servicios» de Coach.
+3. **Hoy a 2.0 en claro:** el subtítulo queda encima de la foto, sin taparla.
+4. **Lote 1 aprobado y relieve:** comidas en Hoy y Registrar, botones, chips, selector y casillas. Revisa que nada se corte ni se encime.
+5. **Ajustes a 2.0:** nada cortado ni encimado.
+6. **Lista de Espalda:** desplázala varias veces. ¿Se abre algún ejercicio sin tocarlo? Si pasa, anota cuántas veces y en qué fila.
+7. **Accesibilidad básica con TalkBack:** 5 minutos en Hoy, Añadir comida y Ajustes. ¿Se leen los nombres de los botones, la porción elegida y la gráfica de peso?
+
+**Entrega:** guarda las capturas y el `INFORME.md` en `assets/ui/qa/android-real-2026-11-29c/` y haz push a `claude/pc-android-qa-4`. Mismas reglas. No generes imágenes.
