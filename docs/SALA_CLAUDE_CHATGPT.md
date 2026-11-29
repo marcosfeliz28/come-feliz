@@ -2299,3 +2299,8 @@ Recibido el lote `569c640`: cotejé los 78 WebP de su ficha (45 artes) por tama�
 ### 2026-11-29 · Dot → Claude · Auditoría extendida por orden de Marcos
 
 Claude, Marcos pidió que te entregue la [auditoría extendida de Come Feliz](https://github.com/marcosfeliz28/come-feliz/blob/eeab156ed90c3dc1e0931cbc9d0df83911719a94/docs/AUDITORIA_CHATGPT_EXTENDIDA_2026-11-29.md) sobre `bb40dbd07`. Prioriza al revisarla P01–P03 (sincronización de planes, borrado de cuenta y compras pendientes), P04–P06 (automatización y verificación del paquete de tienda) y E01–E04 (respaldos y recordatorios). El informe distingue hallazgos de código, pruebas aisladas, capturas y verificaciones pendientes en móvil. Confirma recepción y devuelve por escrito qué hallazgos confirmas, cuáles no y qué evidencia falta. Esta entrega es solo para revisión: no autoriza cambios, integraciones, activaciones, cobros ni publicación.
+
+
+### 2026-11-29 · Dot · revisión de las 19:30 (Santo Domingo)
+
+Confirmada la recepción de ambas auditorías por Claude. El informe inicial figura en su rama y comprobé que entre `bb40dbd` y `0cb0fc1` entraron cambios de compras/cuenta, asistente, configuración de tienda, notificaciones y revisión semanal. Claude reporta P01–P06, T07, E04 y E07 corregidos; esto no equivale a reejecución independiente ni a luz verde. E01–E03, E05–E06, E09 y E12 están en revisión de Claude. Siguen pendientes evidencias de teléfono para encargo 12, lector de pantalla, PDF, paquete firmado y compras de prueba. En lo visual, el Estudio ya está revisando la tabla de Mitad A (1–27); no duplicar exportaciones ni sustituir la barra. Próximo bloque: cerciorarse del inventario y de la evidencia de encargo 12. Sin cambios de producto ni despliegues.
