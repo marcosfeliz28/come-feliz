@@ -1,6 +1,9 @@
+import { BADGE_PHOTOS, FOOD_ART_PHOTOS, GOALS_PHOTO, PLAN_PHOTOS, SHARE_PHOTO } from '../components/higgsfieldFotos';
 import { EMPTY_OBJECTS, H7_V4_ICONS, HIGGSFIELD_EMPTY, HIGGSFIELD_OBJECTS, TOOL_OBJECTS } from '../components/approvedObjects';
 import { en } from '../i18n/en';
 import { es } from '../i18n/es';
+import { FOOD_ART_KINDS } from '../lib/foodArt';
+import { REGISTRAR_ART } from '../lib/registrarIcons';
 import { SUPPLEMENT_CATEGORIES } from '../lib/supplements';
 
 const ROOT = process.cwd();
@@ -123,5 +126,64 @@ describe('approved objects', () => {
       const registry = fs.readFileSync(path.join(ROOT, 'src/components/approvedObjects.ts'), 'utf8');
       for (const [name] of rows) expect(registry).toContain(`higgsfield-objetos-2026-11-29/${name}`);
     });
+  });
+});
+
+describe('Higgsfield photographs, batch 3 (29 Nov 2026)', () => {
+  const HF = path.join(ROOT, 'assets/ui/higgsfield-fotos-2026-11-29');
+  const ficha = fs.readFileSync(path.join(HF, 'FICHA.md'), 'utf8');
+  const rows = [...ficha.matchAll(/^\| (\S+\.webp) \| (\d+) \| .*\| (\d+x\d+) \| (\d+) \| ([0-9a-f]{64}) \|$/gm)].map((m) => ({
+    name: m[1],
+    px: m[3],
+    bytes: Number(m[4]),
+    sha: m[5],
+  }));
+  /** A row is a file of the folder, or (reto-21, zones) a file that replaces one under assets/. */
+  const fileOf = (name: string) => (name.startsWith('assets/') ? path.join(ROOT, name) : path.join(HF, name));
+
+  test('every shipped file has the size, bytes and SHA-256 of the ficha', () => {
+    expect(rows).toHaveLength(78);
+    for (const r of rows) {
+      const bytes = fs.readFileSync(fileOf(r.name)) as { length: number };
+      expect([r.name, bytes.length]).toEqual([r.name, r.bytes]);
+      expect([r.name, createHash('sha256').update(bytes).digest('hex')]).toEqual([r.name, r.sha]);
+      expect(bytes.length).toBeLessThan(120000);
+    }
+  });
+
+  test('the derivatives of the folder are exactly the ficha rows; masters are never required by the source', () => {
+    const found = walk(HF)
+      .map((f) => path.relative(HF, f).split(path.sep).join('/'))
+      .filter((f) => !f.endsWith('.md') && !f.startsWith('masters/'))
+      .sort();
+    expect(found).toEqual(rows.filter((r) => !r.name.startsWith('assets/')).map((r) => r.name).sort());
+    expect(fs.readdirSync(path.join(HF, 'masters'), { withFileTypes: true }).length).toBe(45);
+    const src = walk(path.join(ROOT, 'src')).filter((f) => /\.(ts|tsx)$/.test(f) && !f.endsWith('.test.ts'));
+    for (const f of src) expect(fs.readFileSync(f, 'utf8')).not.toMatch(/higgsfield-fotos-2026-11-29\/masters/);
+  });
+
+  test('food photos: both sizes of each of the 21 kinds, and the registry reaches every other file', () => {
+    expect(Object.keys(FOOD_ART_PHOTOS).sort()).toEqual([...FOOD_ART_KINDS].sort());
+    for (const f of Object.values(FOOD_ART_PHOTOS)) expect(f.small && f.large).toBeTruthy();
+    const registry = fs.readFileSync(path.join(ROOT, 'src/components/higgsfieldFotos.ts'), 'utf8');
+    const reg = fs.readFileSync(path.join(ROOT, 'src/lib/registrarIcons.ts'), 'utf8');
+    for (const r of rows) {
+      if (r.name.startsWith('assets/') || r.name.startsWith('registrar/')) continue;
+      expect(registry).toContain(r.name);
+    }
+    for (const id of ['escanear', 'foto-ia', 'voz']) expect(reg).toContain(`higgsfield-fotos-2026-11-29/registrar/registrar-${id}.webp`);
+    expect([GOALS_PHOTO, SHARE_PHOTO, ...Object.values(PLAN_PHOTOS), ...Object.values(BADGE_PHOTOS)].every(Boolean)).toBe(true);
+    expect(Object.keys(PLAN_PHOTOS)).toHaveLength(3);
+    expect(Object.keys(BADGE_PHOTOS)).toHaveLength(9);
+    expect(['registrar-escanear', 'registrar-foto-ia', 'registrar-voz'].every((k) => REGISTRAR_ART[k as keyof typeof REGISTRAR_ART])).toBe(true);
+  });
+
+  test('replaced assets keep their pixel sizes', () => {
+    const px = (name: string) => rows.find((r) => r.name === name)?.px;
+    expect(px('assets/plans/reto-21.webp')).toBe('1050x525');
+    for (const z of ['legs', 'glutes', 'back', 'chest', 'core', 'arms']) {
+      expect(px(`assets/zones/${z}.webp`)).toBe('1024x768');
+      expect(px(`assets/zones/${z}@384.webp`)).toBe('384x288');
+    }
   });
 });

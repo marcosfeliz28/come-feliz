@@ -3,12 +3,11 @@ import * as Sharing from 'expo-sharing';
 import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, useWindowDimensions, View } from 'react-native';
+import { Image, Platform, useWindowDimensions, View } from 'react-native';
 import { Text } from '../components/typography';
-import Svg, { Circle, Rect } from 'react-native-svg';
 import { captureRef, releaseCapture } from 'react-native-view-shot';
 
-import { LeafArt } from '../components/LeafArt';
+import { SHARE_PHOTO } from '../components/higgsfieldFotos';
 import { Body, Button, Card, Chip, Divider, ErrorNote, InfoNote, PageHeader, Screen, SectionTitle, Small, SwitchRow } from '../components/ui';
 import { BRAND } from '../config';
 import { getEntriesForDate, listLoggedDays } from '../db/repo';
@@ -23,15 +22,12 @@ import { computeStreak } from '../lib/streak';
 import type { MacroTotals } from '../lib/types';
 import { font, FONT_SERIF, spacing, useColors } from '../theme';
 
-// The card in the brand's deep green (redesign COM01), with terracotta, peach and sage shapes and a
-// leaf drawn in lines. White text on the green: 11.8:1. The same colors in light and dark mode: the
-// image is the same wherever it is shared.
-const CARD_BG = '#183E33';
-const CARD_TERRACOTTA = '#B74426';
-const CARD_PEACH = '#F2D2BF';
-const CARD_SAGE = '#7FA58F';
-const CARD_TEXT = '#FFFFFF';
-const CARD_MUTED = '#D7E5DC';
+// The card is a photograph (Higgsfield, 29 Nov 2026): a fruit bowl at the bottom and an empty cream wall above it, where the text goes,
+// in the brand's deep green (about 10:1 on the wall). The same in light and dark mode: the image is the same wherever it is shared.
+const CARD_BG = '#F1E6D6';
+const CARD_INK = '#183E33';
+const CARD_MUTED = '#3C574C';
+const CARD_ACCENT = '#B74426';
 
 /**
  * A 9:16 card of the day for Instagram/WhatsApp Stories. Shown first as a preview; the image is only
@@ -124,30 +120,31 @@ export default function ShareScreen() {
           }, ${formatDateLong(date, locale)}`}
           style={{ width: cardWidth, height: (cardWidth * 16) / 9, borderRadius: 16 * s, overflow: 'hidden', backgroundColor: CARD_BG }}
         >
-          {/* Shapes: decoration only. */}
-          <Svg width="100%" height="100%" viewBox="0 0 320 569" preserveAspectRatio="xMidYMid slice" style={{ position: 'absolute' }}>
-            <Rect x="0" y="0" width="320" height="569" fill={CARD_BG} />
-            <Circle cx="300" cy="40" r="96" fill={CARD_PEACH} opacity={0.9} />
-            <Circle cx="330" cy="130" r="64" fill={CARD_SAGE} opacity={0.85} />
-            <Circle cx="285" cy="560" r="110" fill={CARD_TERRACOTTA} />
-            <Circle cx="340" cy="470" r="70" fill={CARD_PEACH} opacity={0.9} />
-          </Svg>
-          {/* The board's sprig of leaves at the right, behind the text (thin lines, as on board 4). */}
-          <View style={{ position: 'absolute', right: 6 * s, top: '34%' }}>
-            <LeafArt width={92 * s} height={138 * s} color={CARD_MUTED} strokeWidth={2} />
-          </View>
-          <View style={{ flex: 1, padding: 24 * s, justifyContent: 'space-between' }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 * s }}>
-              <Ionicons name="leaf-outline" size={22 * s} color={CARD_PEACH} accessibilityElementsHidden importantForAccessibility="no" />
-              <Text style={{ color: CARD_TEXT, fontSize: 14 * s, fontWeight: '700', letterSpacing: 2.5 * s, textTransform: 'uppercase' }}>{BRAND.appName}</Text>
+          {/* The photograph is inside the captured view, so it goes out with the image; decoration only. */}
+          <Image
+            source={SHARE_PHOTO}
+            accessible={false}
+            accessibilityElementsHidden
+            importantForAccessibility="no"
+            resizeMode="cover"
+            style={{ position: 'absolute', left: 0, top: 0, width: cardWidth, height: (cardWidth * 16) / 9 }}
+          />
+          {/* Text in the upper half (the empty wall); the lower half is the fruit bowl. */}
+          <View style={{ flex: 1, padding: 24 * s, gap: 22 * s }}>
+            <View style={{ gap: 6 * s }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 * s }}>
+                <Ionicons name="leaf-outline" size={22 * s} color={CARD_INK} accessibilityElementsHidden importantForAccessibility="no" />
+                <Text style={{ color: CARD_INK, fontSize: 14 * s, fontWeight: '700', letterSpacing: 2.5 * s, textTransform: 'uppercase' }}>{BRAND.appName}</Text>
+              </View>
+              <Text style={{ color: CARD_MUTED, fontSize: 13 * s, fontWeight: '700' }}>{formatDateFull(date, locale)}</Text>
             </View>
 
-            <View style={{ gap: 18 * s, maxWidth: '88%' }}>
+            <View style={{ gap: 16 * s, maxWidth: '92%' }}>
               {/* 32 keeps «mi alimentación» on one line, as on the board. */}
-              <Text style={{ color: CARD_TEXT, fontFamily: FONT_SERIF, fontSize: 32 * s, fontWeight: '400', lineHeight: 38 * s }}>{t(content.headlineKey)}</Text>
+              <Text style={{ color: CARD_INK, fontFamily: FONT_SERIF, fontSize: 32 * s, fontWeight: '400', lineHeight: 38 * s }}>{t(content.headlineKey)}</Text>
               {content.numbers && (
                 <View style={{ gap: 4 * s }}>
-                  <Text style={{ color: CARD_TEXT, fontSize: 28 * s, fontWeight: '700' }}>
+                  <Text style={{ color: CARD_INK, fontSize: 28 * s, fontWeight: '700' }}>
                     {f(content.numbers.kcal)} {t('common.kcal')}
                   </Text>
                   <Text style={{ color: CARD_MUTED, fontSize: 14 * s, fontWeight: '600' }}>
@@ -157,15 +154,13 @@ export default function ShareScreen() {
               )}
               {content.streakDays !== null && (
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 * s }}>
-                  <Ionicons name="flame" size={18 * s} color={CARD_PEACH} accessibilityElementsHidden importantForAccessibility="no" />
-                  <Text style={{ color: CARD_TEXT, fontSize: 16 * s, fontWeight: '700' }}>{t('streak.days', { count: content.streakDays })}</Text>
+                  <Ionicons name="flame" size={18 * s} color={CARD_ACCENT} accessibilityElementsHidden importantForAccessibility="no" />
+                  <Text style={{ color: CARD_INK, fontSize: 16 * s, fontWeight: '700' }}>{t('streak.days', { count: content.streakDays })}</Text>
                 </View>
               )}
               {/* The flag of the board; the other two phrases already end with it. */}
               {options.phrase === 'logged' && <Text style={{ fontSize: 30 * s }}>🇩🇴</Text>}
             </View>
-
-            <Text style={{ color: CARD_TEXT, fontSize: 14 * s, fontWeight: '700' }}>{formatDateFull(date, locale)}</Text>
           </View>
         </View>
       </View>

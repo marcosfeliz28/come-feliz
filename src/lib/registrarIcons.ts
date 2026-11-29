@@ -25,11 +25,14 @@ export const REGISTRAR_ICON_IDS = [
 
 export type RegistrarIconId = (typeof REGISTRAR_ICON_IDS)[number];
 
-/** The 3D objects: Metro picks @2x/@3x by itself from `registrar-x.png`. */
+/**
+ * The three big tiles show Higgsfield photographs (29 Nov 2026, higgsfield-fotos-2026-11-29/registrar: trimmed transparent WebP at 56/112/168 px);
+ * «Arma tu plato» keeps its approved object. Metro picks @2x/@3x by itself from `registrar-x.webp` / `registrar-x.png`.
+ */
 export const REGISTRAR_ART = {
-  'registrar-escanear': require('../../assets/icons/registrar/registrar-escanear.png') as ImageSourcePropType,
-  'registrar-foto-ia': require('../../assets/icons/registrar/registrar-foto-ia.png') as ImageSourcePropType,
-  'registrar-voz': require('../../assets/icons/registrar/registrar-voz.png') as ImageSourcePropType,
+  'registrar-escanear': require('../../assets/ui/higgsfield-fotos-2026-11-29/registrar/registrar-escanear.webp') as ImageSourcePropType,
+  'registrar-foto-ia': require('../../assets/ui/higgsfield-fotos-2026-11-29/registrar/registrar-foto-ia.webp') as ImageSourcePropType,
+  'registrar-voz': require('../../assets/ui/higgsfield-fotos-2026-11-29/registrar/registrar-voz.webp') as ImageSourcePropType,
   'registrar-arma-tu-plato': require('../../assets/icons/registrar/registrar-arma-tu-plato.png') as ImageSourcePropType,
 } as const;
 

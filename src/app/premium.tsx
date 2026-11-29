@@ -2,11 +2,12 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Platform, View } from 'react-native';
+import { Alert, Image, Platform, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { PhotoPackCard } from '../components/PhotoPackCard';
-import { Button, Card, ErrorNote, InfoNote, ListRow, PageHeader, Screen, Small, StatusPill, type IconName } from '../components/ui';
+import { Button, Card, ErrorNote, InfoNote, ListRow, PageHeader, Screen, Small, StatusPill } from '../components/ui';
+import { PLAN_PHOTOS } from '../components/higgsfieldFotos';
 import { BRAND, FEATURES, LEGAL_URLS } from '../config';
 import { currentLocale } from '../i18n';
 import { refreshCredits } from '../lib/credits';
@@ -100,7 +101,6 @@ export default function PremiumScreen() {
     );
 
   const web = Platform.OS === 'web';
-  const icons: Record<PaidTier, IconName> = { basic: 'stats-chart-outline', plus: 'camera-outline', coach: 'chatbubble-outline' };
   /** Where a plan stands here and now; never a price the store hasn't confirmed. */
   const status = (plan: PaidTier): { label: string; tone: 'sage' | 'neutral' } | null => {
     if (tierRank(purchasedTier) >= tierRank(plan)) return { label: t('premium.owned'), tone: 'sage' };
@@ -126,9 +126,14 @@ export default function PremiumScreen() {
         return (
           // As on board 5: the icon on the left; name with its status (or price) on the right, and the benefits under them.
           <Card key={plan} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md }}>
-            <View style={{ width: 52, height: 52, borderRadius: radius.lg, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}>
-              <Ionicons name={icons[plan]} size={26} color={c.brand} accessibilityElementsHidden importantForAccessibility="no" />
-            </View>
+            <Image
+              source={PLAN_PHOTOS[plan]}
+              accessible={false}
+              accessibilityElementsHidden
+              importantForAccessibility="no"
+              resizeMode="cover"
+              style={{ width: 52, height: 52, borderRadius: radius.lg, backgroundColor: c.surfaceAlt }}
+            />
             <View style={{ flex: 1, minWidth: 0, gap: spacing.sm }}>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm, paddingTop: spacing.xs }}>
                 <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.title, fontWeight: '700' }}>

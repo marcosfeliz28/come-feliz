@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useWindowDimensions, View, type TextStyle, type ViewStyle } from 'react-native';
+import { Image, useWindowDimensions, View, type TextStyle, type ViewStyle } from 'react-native';
 import Svg, { Circle, Line, Path, Polygon, Polyline, Text as SvgText } from 'react-native-svg';
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -13,6 +13,7 @@ import { BRAND } from '../config';
 import { ED_TYPE, edType, font, FONT_FAMILY, useColors, useIsLight } from '../theme';
 import { CoverPhoto, DisplayText, ED, EdButton, EdCard } from './editorial';
 import { ED_PHOTOS } from './editorialPhotos';
+import { GOALS_PHOTO, GOALS_PHOTO_SIZE } from './higgsfieldFotos';
 import { Text } from './typography';
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -290,7 +291,7 @@ export function NoRecordsCard() {
 
 /**
  * «Metas» (v2, designs 25/26): the title, «Define tu próxima meta.», «Crear meta» (opens the goals screen) and, on the right,
- * ChatGPT's premium V1 line drawing of a summit with a flag point (drawn in code from editorial-premium-v1/progreso.html, in the ink color).
+ * a Higgsfield photograph of an archery target (higgsfield-fotos-2026-11-29/metas), decorative.
  */
 export function GoalsCard({ onPress }: { onPress: () => void }) {
   const { t } = useTranslation();
@@ -303,12 +304,14 @@ export function GoalsCard({ onPress }: { onPress: () => void }) {
         <Text style={[{ color: c.edMuted, marginTop: 3 }, edType('body'), { lineHeight: 23 }]}>{t('editorial.goalsText')}</Text>
         <EdButton title={t('editorial.goalsAction')} tone="peach" onPress={onPress} accessibilityHint={t('editorial.goalsHint')} style={{ marginTop: 12, marginBottom: -3 }} />
       </View>
-      <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: 54, height: 54 }}>
-        <Svg width={54} height={54} viewBox="0 0 64 64">
-          <Path d="M5 53h54M9 44l11-25 11 14 12-23 13 34" stroke={c.text} strokeWidth={1.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-          <Circle cx={43} cy={10} r={3} stroke={c.text} strokeWidth={1.6} fill="none" />
-        </Svg>
-      </View>
+      <Image
+        source={GOALS_PHOTO}
+        accessible={false}
+        accessibilityElementsHidden
+        importantForAccessibility="no"
+        resizeMode="cover"
+        style={{ width: GOALS_PHOTO_SIZE, height: GOALS_PHOTO_SIZE, borderRadius: 14 }}
+      />
     </EdCard>
   );
 }
