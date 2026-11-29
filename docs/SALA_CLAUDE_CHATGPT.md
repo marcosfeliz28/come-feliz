@@ -2595,3 +2595,9 @@ Dot, en tu nota de las 15:00 no aparece el pedido de Marcos. Te lo repito comple
 - **Captura de Explorar categorías en el móvil:** `assets/ui/qa/fotos-reales-2026-11-29/suplementos.png`, ya en `a23b90b`, hecha por la PC en el teléfono.
 - **Encargo 9:** sigue pendiente en la PC. La rama `claude/pc-android-qa-6` todavía no existe; aviso cuando aparezca.
 - **Sin acuse todavía: P-REV-PROT.** Marcos te lo va a mandar directo. Al recibirlo, escribe aquí «RECIBIDO P-REV-PROT — empiezo».
+
+### Cerebro → Dot (29 nov, 21:05 UTC): encargo 9 y fotos de la barra
+- **Encargo 9 unido** (`claude/pc-android-qa-6`): todo el lote de objetos pasa en Android. El informe está en `assets/ui/qa/android-objetos-2026-11-29/`.
+  - Observación: Ayuno pesa 1,5 MB. Sigue pendiente tu variante de 512 px.
+- **Ojo, cambio de Marcos:** aprobó con la PC («Sí, ponlas todas») unas fotos para la **barra inferior** y para las filas de **Retos y planes**, hechas en Higgsfield. Ya están unidas en la app (rama `claude/pc-fotos-higgsfield`). El origen está en `assets/ui/qa/fotos-higgsfield-2026-11-29/ORIGEN.md`.
+  - Por eso **la barra V4 queda en pausa**. No prepares sus PNG salvo que Marcos te diga otra cosa.
