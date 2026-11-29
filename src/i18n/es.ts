@@ -1972,6 +1972,10 @@ export const es = {
     legendTrend: 'Tendencia',
     chartLabelPoints: 'Peso: un punto por cada registro, sin tendencia todavía',
   },
+  chart: {
+    valuesRange: 'Primer registro: {{first}}{{firstDate}}. Último: {{last}}{{lastDate}}.',
+    valueOne: 'Registro: {{last}}{{lastDate}}.',
+  },
   weekly: {
     title: 'Resumen de la semana pasada',
     logged: 'Días anotados',

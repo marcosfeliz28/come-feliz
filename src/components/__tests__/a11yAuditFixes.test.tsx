@@ -92,7 +92,7 @@ describe('Progreso charts', () => {
     );
     const img = byRole(r, 'image');
     expect(img).toHaveLength(1);
-    expect(img[0].props.accessibilityLabel).toBe('Peso: un punto por cada registro');
+    expect(img[0].props.accessibilityLabel).toBe('Peso: un punto por cada registro. Primer registro: 65 kg. Último: 64 kg.');
   });
 
   it('the 7-day weight chart is an image carrying its summary', async () => {

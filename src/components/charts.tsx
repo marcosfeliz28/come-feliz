@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, View, type LayoutChangeEvent } from 'react-native';
 import { Text } from './typography';
 import Svg, { Circle, Line, Path, Text as SvgText } from 'react-native-svg';
@@ -338,6 +339,7 @@ export function LineChart({
   legend?: { points: string; trend: string };
 }) {
   const c = useColors();
+  const { t } = useTranslation();
   const [width, onLayout] = useWidth();
   if (points.length === 0) return null;
   const smooth = trend && trend.length === points.length ? trend : null;
@@ -364,6 +366,13 @@ export function LineChart({
   // never the trend's value next to a dot that says something else.
   const lastY = py(last.value);
   const lastLabelY = lastY - 10 < 18 ? lastY + 20 : lastY - 10;
+  // A screen reader hears the values too, not only what the chart is (TalkBack/VoiceOver read nothing inside the drawing).
+  const when = (label?: string) => (label ? ` (${label})` : '');
+  const values =
+    points.length > 1
+      ? t('chart.valuesRange', { first: formatValue(first.value), firstDate: when(first.label), last: formatValue(last.value), lastDate: when(last.label) })
+      : t('chart.valueOne', { last: formatValue(last.value), lastDate: when(last.label) });
+  const fullLabel = accessibilityLabel ? `${accessibilityLabel}. ${values}` : values;
   return (
     <View style={{ gap: spacing.sm }}>
       {smooth && legend && (
@@ -378,7 +387,7 @@ export function LineChart({
           </View>
         </View>
       )}
-      <View onLayout={onLayout} style={{ height }} accessible accessibilityRole="image" accessibilityLabel={accessibilityLabel}>
+      <View onLayout={onLayout} style={{ height }} accessible accessibilityRole="image" accessibilityLabel={fullLabel}>
         {width > 0 && (
           <Svg width={width} height={height}>
             {ticks.map((tk) => (

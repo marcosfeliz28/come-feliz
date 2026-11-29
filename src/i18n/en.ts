@@ -1974,6 +1974,10 @@ export const en: Translation = {
     legendTrend: 'Trend',
     chartLabelPoints: 'Weight: one dot per entry, no trend yet',
   },
+  chart: {
+    valuesRange: 'First entry: {{first}}{{firstDate}}. Latest: {{last}}{{lastDate}}.',
+    valueOne: 'Entry: {{last}}{{lastDate}}.',
+  },
   weekly: {
     title: 'Last week’s summary',
     logged: 'Days logged',
