@@ -13,6 +13,7 @@ import { useStartup } from '../lib/startup';
 import { installWebAlert } from '../lib/webAlert';
 import { isStorageBusyError, webThemeColor } from '../lib/webLayout';
 import { FEATURES } from '../config';
+import { clearChatPdfCache } from '../lib/chatFiles';
 import { listenChatPushTaps, openLastChatPushTap } from '../lib/chatPush';
 import { useApp } from '../store/app';
 import { AppHeader } from '../components/AppHeader';
@@ -71,6 +72,11 @@ export default function RootLayout() {
     }
     meta.setAttribute('content', webThemeColor(scheme));
   }, [scheme]);
+
+  // A decrypted PDF left in the cache by an app that was closed while the system viewer had it: gone at the next start.
+  useEffect(() => {
+    if (FEATURES.chat && Platform.OS !== 'web') clearChatPdfCache();
+  }, []);
 
   // The only listener of taps on «Marcos te respondió»: a tap while the app runs opens the chat (or the coach tab for a plan).
   useEffect(() => (FEATURES.chat ? listenChatPushTaps() : undefined), []);

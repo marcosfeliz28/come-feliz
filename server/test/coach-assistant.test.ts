@@ -2,6 +2,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { cleanAssistant, DEFAULT_ASSISTANT, daysLeft, pendingForAuto, planStatus, readDecision, todayList, toLines, autoAllowed, type AssistantSettings } from "../../coach-app/src/assistant";
 import { assistantApi, autoRound, type AssistantHost } from "../../coach-app/src/assistantMain";
+import { CRISIS_MESSAGE } from "../src/lib/redLines";
 import { ServerError, type CoachClient, type CoachService, type OpenedMessage } from "../../coach-app/src/core";
 
 const DAY = 86_400_000;
@@ -79,7 +80,7 @@ describe("assistant (program): what may be judged for an automatic answer", () =
   });
 });
 
-function host(assistant: AssistantSettings, messagesByClient: Record<string, OpenedMessage[]>, classify: (body: any) => unknown | Promise<unknown>) {
+function host(assistant: AssistantSettings, messagesByClient: Record<string, OpenedMessage[]>, classify: (body: any) => unknown | Promise<unknown>, sendFails: { n: number } = { n: 0 }) {
   const sentTexts: { client: string; text: string }[] = [];
   const requests: { path: string; body: any }[] = [];
   const state = { assistant };
@@ -90,7 +91,13 @@ function host(assistant: AssistantSettings, messagesByClient: Record<string, Ope
       if (path.endsWith("/classify")) return classify(body);
       throw new Error("unexpected " + path);
     },
-    sendText: async (c: string, _k: string, text: string) => void sentTexts.push({ client: c, text }),
+    sendText: async (c: string, _k: string, text: string) => {
+      if (sendFails.n > 0) {
+        sendFails.n--;
+        throw new Error("offline");
+      }
+      sentTexts.push({ client: c, text });
+    },
   } as unknown as CoachClient;
   const notes: string[] = [];
   const h: AssistantHost = { client: () => client, assistant: () => state.assistant, setAssistant: async (n) => void (state.assistant = n), names: () => ({}), notes: () => ({}), tags: () => ({}), notify: (b) => void notes.push(b), now: () => NOW };
@@ -149,13 +156,69 @@ describe("assistant (program): the automatic round", () => {
     expect(w.notes).toHaveLength(1);
   });
 
-  it("crisis: sends the fixed safe message and raises an urgent flag", async () => {
-    const m = [msg("client", "ya no quiero vivir")];
-    const w = host({ ...DEFAULT_ASSISTANT, auto: true }, { c1: m }, () => ({ decision: "crisis", category: "crisis", reply: "🤖 Asistente de Marcos: Gracias por contármelo… 911", reason: "crisis_words" }));
+  it("crisis found by the server (no local keywords): saves the urgent alert BEFORE sending, then sends the fixed text", async () => {
+    const m = [msg("client", "siento que todo da igual")];
+    const order: string[] = [];
+    const w = host({ ...DEFAULT_ASSISTANT, auto: true }, { c1: m }, () => ({ decision: "crisis", category: "crisis", reply: "🤖 Asistente de Marcos: texto del modelo", reason: "classified_crisis" }));
+    const origSet = w.h.setAssistant;
+    w.h.setAssistant = async (n) => {
+      order.push(n.flags.some((f) => f.urgent) ? "saved-urgent" : "saved");
+      await origSet(n);
+    };
+    const client = w.h.client() as any;
+    const origSend = client.sendText;
+    client.sendText = async (...a: any[]) => (order.push("send"), origSend(...a));
     await autoRound(w.h, [thread("c1", m[0]!.seq)]);
-    expect(w.sentTexts[0]!.text).toContain("911");
-    expect(w.state.assistant.flags[0]).toMatchObject({ urgent: true });
+    expect(order.slice(0, 2)).toEqual(["saved-urgent", "send"]);
+    expect(w.sentTexts).toHaveLength(1);
+    expect(w.sentTexts[0]!.text).toContain(CRISIS_MESSAGE); // fixed local text, never the server's
+    expect(w.sentTexts[0]!.text).not.toContain("del modelo");
+    expect(w.state.assistant.flags[0]).toMatchObject({ urgent: true, category: "crisis" });
+    expect(w.state.assistant.crisisUnsent).toEqual([]);
     expect(w.notes[0]).toContain("Urgente");
+  });
+
+  it("crisis words are caught locally BEFORE asking the server, so a server outage cannot downgrade them", async () => {
+    const m = [msg("client", "ya no quiero vivir")];
+    const w = host({ ...DEFAULT_ASSISTANT, auto: true }, { c1: m }, () => {
+      throw new ServerError(502, "ai_error", "boom");
+    });
+    await autoRound(w.h, [thread("c1", m[0]!.seq)]);
+    expect(w.requests).toHaveLength(0);
+    expect(w.sentTexts[0]!.text).toContain("911");
+    expect(w.state.assistant.flags).toMatchObject([{ category: "crisis", urgent: true }]);
+  });
+
+  it("if the safe message cannot be sent, the alert stays urgent, the acknowledgement stays pending and the next round retries it", async () => {
+    const m = [msg("client", "ya no quiero vivir")];
+    const fails = { n: 1 };
+    const w = host({ ...DEFAULT_ASSISTANT, auto: true }, { c1: m }, () => ({}), fails);
+    const th = thread("c1", m[0]!.seq);
+    await autoRound(w.h, [th]);
+    expect(w.sentTexts).toHaveLength(0);
+    expect(w.state.assistant.flags).toMatchObject([{ category: "crisis", urgent: true }]);
+    expect(w.state.assistant.crisisUnsent).toMatchObject([{ client: "c1" }]);
+    expect(todayList([th], {}, [], w.state.assistant.flags, NOW)[0]).toMatchObject({ reason: "crisis" });
+    await autoRound(w.h, [th]); // next poll
+    expect(w.sentTexts).toHaveLength(1);
+    expect(w.sentTexts[0]!.text).toContain("911");
+    expect(w.state.assistant.crisisUnsent).toEqual([]);
+    expect(w.state.assistant.flags).toHaveLength(1); // not duplicated
+    await autoRound(w.h, [th]);
+    expect(w.sentTexts).toHaveLength(1); // sent once
+  });
+
+  it("a pending acknowledgement is dropped when Marcos already answered (nothing unread), and never sent while the switch is off", async () => {
+    const m = [msg("client", "ya no quiero vivir")];
+    const pend = { client: "c1", seq: m[0]!.seq, at: NOW };
+    const w = host({ ...DEFAULT_ASSISTANT, auto: true, crisisUnsent: [pend] }, { c1: m }, () => ({}));
+    await autoRound(w.h, [{ client: "c1", lastAt: NOW, unread: 0, lastSeq: m[0]!.seq }]);
+    expect(w.sentTexts).toHaveLength(0);
+    expect(w.state.assistant.crisisUnsent).toEqual([]);
+    const off = host({ ...DEFAULT_ASSISTANT, auto: false, crisisUnsent: [pend] }, { c1: m }, () => ({}));
+    await autoRound(off.h, [thread("c1", m[0]!.seq)]);
+    expect(off.sentTexts).toHaveLength(0);
+    expect(off.state.assistant.crisisUnsent).toHaveLength(1);
   });
 
   it("any error leaves the message for Marcos and is not retried", async () => {
@@ -180,14 +243,23 @@ describe("assistant (program): the automatic round", () => {
 });
 
 describe("assistant (program): draft and summary", () => {
-  it("«Sugerir respuesta» sends the last messages, Marcos's note and FAQ, and returns the draft without sending anything", async () => {
+  it("«Sugerir respuesta» sends only the last messages and the FAQ; Marcos's private note only when asked for this request", async () => {
     const m = [msg("client", "¿qué hago hoy?", 1)];
     const w = host({ ...DEFAULT_ASSISTANT, faq: "FAQ" }, { c1: m }, () => ({}));
     const calls: { path: string; body: any }[] = [];
     (w.h.client() as any).request = async (path: string, body: any) => (calls.push({ path, body }), { draft: "Hola, hoy toca…", warnings: [] });
-    const api = assistantApi({ ...w.h, notes: () => ({ c1: "rodilla delicada" }) });
+    const api = assistantApi({ ...w.h, notes: () => ({ c1: "rodilla delicada" }), tags: () => ({ c1: ["x"] }) });
     expect(await api.draft("c1", "corto")).toEqual({ draft: "Hola, hoy toca…", warnings: [] });
-    expect(calls[0]).toMatchObject({ path: "/v1/coach-app/assistant/draft", body: { note: "rodilla delicada", faq: "FAQ", hint: "corto", messages: [{ from: "client" }] } });
+    expect(calls[0]).toMatchObject({ path: "/v1/coach-app/assistant/draft", body: { faq: "FAQ", hint: "corto", messages: [{ from: "client" }] } });
+    expect(calls[0]!.body.note).toBeUndefined();
+    expect(calls[0]!.body.includeNotes).toBeUndefined();
+    await api.draft("c1", "corto", true);
+    expect(calls[1]!.body).toMatchObject({ includeNotes: true, note: "rodilla delicada" });
+    (w.h.client() as any).threads = async () => ({ threads: [] });
+    (w.h.client() as any).services = async () => ({ services: [] });
+    await api.summary("c1");
+    expect(calls[2]!.body.note).toBeUndefined();
+    expect(calls[2]!.body.tags).toBeUndefined();
     expect(w.sentTexts).toHaveLength(0);
   });
 

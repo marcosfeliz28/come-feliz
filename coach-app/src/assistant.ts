@@ -11,7 +11,7 @@ import { needsAttention, QUIET_DAYS, type CareThread } from './clientCare';
 const DAY_MS = 86_400_000;
 const days = (from: number, now: number) => Math.max(0, Math.floor((now - from) / DAY_MS));
 
-export const ASSISTANT_LIMITS = { contextMessages: 30, messageChars: 2000, faqChars: 6000, autoPerClientHours: 6, autoPerDay: 20, planEndingDays: 3 } as const;
+export const ASSISTANT_LIMITS = { contextMessages: 20, draftMessages: 12, messageChars: 2000, faqChars: 6000, autoPerClientHours: 6, autoPerDay: 20, planEndingDays: 3 } as const;
 
 export type AssistantSettings = {
   /** «Respuestas automáticas básicas»: OFF unless Marcos turns it on. */
@@ -26,11 +26,13 @@ export type AssistantSettings = {
   sent: { client: string; at: number }[];
   /** Messages the assistant left for Marcos (never auto-answered), newest last. */
   flags: Flag[];
+  /** Crises whose fixed safe message has NOT reached the client yet (the urgent alert is already saved). Retried every round until sent or Marcos answers. */
+  crisisUnsent: { client: string; seq: number; at: number }[];
 };
 
 export type Flag = { client: string; seq: number; at: number; category: string; urgent: boolean };
 
-export const DEFAULT_ASSISTANT: AssistantSettings = { auto: false, faq: '', done: {}, seen: {}, sent: [], flags: [] };
+export const DEFAULT_ASSISTANT: AssistantSettings = { auto: false, faq: '', done: {}, seen: {}, sent: [], flags: [], crisisUnsent: [] };
 
 export function cleanAssistant(raw: unknown): AssistantSettings {
   const r = (typeof raw === 'object' && raw !== null ? raw : {}) as Partial<AssistantSettings>;
@@ -41,6 +43,7 @@ export function cleanAssistant(raw: unknown): AssistantSettings {
     done: typeof r.done === 'object' && r.done !== null ? r.done : {},
     sent: Array.isArray(r.sent) ? r.sent.slice(-200) : [],
     flags: Array.isArray(r.flags) ? r.flags.slice(-100) : [],
+    crisisUnsent: Array.isArray(r.crisisUnsent) ? r.crisisUnsent.slice(-50) : [],
   };
 }
 

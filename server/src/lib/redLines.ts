@@ -30,3 +30,13 @@ export function redLine(text: string): RedLine | null {
   return null;
 }
 
+
+/** The only text ever sent to someone in crisis: fixed, never written by the model. Shared by the Worker and Central de Marcos. */
+export const CRISIS_MESSAGE =
+  "Gracias por contármelo, y siento que estés pasando por esto. No tienes que cargarlo solo o sola. Te pido que hables hoy mismo con un profesional de salud o con alguien de confianza. Si estás en peligro o piensas hacerte daño, llama ya al 911 (o al número de emergencias de tu país). Marcos va a ver tu mensaje en cuanto pueda.";
+
+/** «Asistente de Marcos: …» — every automatic reply carries this label in the chat. */
+export const AUTO_LABEL = "Asistente de Marcos";
+export function labelAuto(text: string): string {
+  return `🤖 ${AUTO_LABEL}: ${text.trim()}`;
+}

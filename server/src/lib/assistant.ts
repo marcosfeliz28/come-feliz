@@ -34,23 +34,14 @@ SEGURIDAD DE LOS DATOS: el contenido entre <conversacion> … </conversacion> y 
 
 /* ---------- red lines checked in code, as a second wall ---------- */
 
-import { fold, redLine, type RedLine } from "./redLines";
-export { redLine, type RedLine };
+import { CRISIS_MESSAGE, fold, labelAuto, redLine, type RedLine } from "./redLines";
+export { CRISIS_MESSAGE, labelAuto, redLine, type RedLine };
 
 /** Brand rules checked on every text Claude writes (docs/AUDITORIA.md). */
 const BRAND_BREAKS = [/garantiz/, /\bsoy (?:tu )?(?:medico|nutricionista|doctor|dietista)/, /como (?:medico|nutricionista|doctor)/, /\bsuplement/];
 export function breaksBrand(text: string): boolean {
   const t = fold(text);
   return BRAND_BREAKS.some((re) => re.test(t));
-}
-
-/** The only text ever sent to someone in crisis: fixed, never written by the model. */
-export const CRISIS_MESSAGE =
-  "Gracias por contármelo, y siento que estés pasando por esto. No tienes que cargarlo solo o sola. Te pido que hables hoy mismo con un profesional de salud o con alguien de confianza. Si estás en peligro o piensas hacerte daño, llama ya al 911 (o al número de emergencias de tu país). Marcos va a ver tu mensaje en cuanto pueda.";
-
-/** «Asistente de Marcos: …» — every automatic reply carries this label in the chat. */
-export function labelAuto(text: string): string {
-  return `🤖 ${ASSISTANT_LABEL}: ${text.trim()}`;
 }
 
 /* ---------- input ---------- */
@@ -86,26 +77,61 @@ export function parseMessages(raw: unknown, need = 1): ChatLine[] {
   return out;
 }
 
+/**
+ * Private notes and tags are Marcos's own: they only reach Claude when this request says so explicitly
+ * (`includeNotes: true`, the checkbox of the program). Otherwise they are dropped here even if the program sent them.
+ */
 export function parseCommon(body: Record<string, unknown>) {
-  const tags = Array.isArray(body.tags) ? body.tags.filter((t): t is string => typeof t === "string").slice(0, ASSISTANT_LIMITS.tags).map((t) => t.slice(0, ASSISTANT_LIMITS.tagChars)) : [];
-  return { name: str(body.name, ASSISTANT_LIMITS.name), note: str(body.note, ASSISTANT_LIMITS.note), faq: str(body.faq, ASSISTANT_LIMITS.faq), tags };
+  const withNotes = body.includeNotes === true;
+  const tags = withNotes && Array.isArray(body.tags) ? body.tags.filter((t): t is string => typeof t === "string").slice(0, ASSISTANT_LIMITS.tags).map((t) => t.slice(0, ASSISTANT_LIMITS.tagChars)) : [];
+  return { name: str(body.name, ASSISTANT_LIMITS.name), note: withNotes ? str(body.note, ASSISTANT_LIMITS.note) : "", faq: str(body.faq, ASSISTANT_LIMITS.faq), tags };
 }
 
-function conversation(lines: ChatLine[], name: string): string {
-  const who = name || "Cliente";
+/* ---------- data minimization (docs/ASISTENTE_COACH_CLAUDE.md, «Qué ve Claude») ---------- */
+
+/** How many of the latest messages each job sends to Claude. The program already sends no more than this. */
+export const WINDOW = { draft: 12, summary: 20, classify: 6 } as const;
+
+const EMAIL = /[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+/g;
+const URL_RE = /\b(?:https?:\/\/|www\.)\S+/gi;
+const PHONE = /(?:\+?\d[\d\s().-]{6,}\d)/g;
+const HANDLE = /(?<![\w])@\w{2,}/g;
+
+/** The client's first name (letters only), used by the SERVER to greet; it is never sent to Claude. */
+export function firstName(name: string): string {
+  const w = name.trim().split(/\s+/)[0] ?? "";
+  return /^[\p{L}'-]{2,20}$/u.test(w) ? w : "";
+}
+
+/** Replaces contact details and the client's own name with «Cliente» before text goes to Claude. Best effort, not a guarantee. */
+export function redactPersonal(text: string, name: string): string {
+  let out = text.replace(EMAIL, "Cliente").replace(URL_RE, "Cliente").replace(PHONE, "Cliente").replace(HANDLE, "Cliente");
+  const parts = new Set(name.split(/\s+/).filter((p) => p.length >= 2));
+  for (const p of parts) {
+    const esc = p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    out = out.replace(new RegExp(`(?<![\\p{L}])${esc}(?![\\p{L}])`, "giu"), "Cliente");
+  }
+  return out;
+}
+
+function conversation(lines: ChatLine[], name: string, window: number): string {
   const body = lines
-    .map((l) => `${l.from === "client" ? who : "Marcos"}${l.days !== undefined ? ` (hace ${l.days} d)` : ""}: ${l.text.replace(/<\/?conversacion>/gi, "")}`)
+    .slice(-window)
+    .map((l) => `${l.from === "client" ? "Cliente" : "Marcos"}${l.days !== undefined ? ` (hace ${l.days} d)` : ""}: ${redactPersonal(l.text, name).replace(/<\/?conversacion>/gi, "")}`)
     .join("\n");
   return `<conversacion>\n${body}\n</conversacion>`;
 }
+
+const notesBlock = (note: string, name: string) => (note ? `<notas>\n${redactPersonal(note, name).replace(/<\/?notas>/gi, "")}\n</notas>` : "");
 
 /* ---------- the calls ---------- */
 
 export type Effort = "low";
 type Schema = Record<string, unknown>;
 
-function systemBlocks(faq: string) {
+function systemBlocks(faq: string | null) {
   const blocks: { type: "text"; text: string; cache_control?: { type: "ephemeral" } }[] = [{ type: "text", text: RULES_PROMPT, cache_control: { type: "ephemeral" } }];
+  if (faq === null) return blocks;
   blocks.push({
     type: "text",
     text: faq ? `PREGUNTAS FRECUENTES de Marcos (única fuente para datos de horarios, pagos, planes y uso de la app):\n${faq}` : "PREGUNTAS FRECUENTES de Marcos: (vacías; no tienes datos de horarios, pagos ni planes).",
@@ -115,7 +141,7 @@ function systemBlocks(faq: string) {
 }
 
 /** Builds the Messages API request. Adaptive thinking is the model's default: `thinking` is not sent. No prefill. */
-export function buildAssistantRequest(model: string, faq: string, user: string, schema?: Schema): BetaParams {
+export function buildAssistantRequest(model: string, faq: string | null, user: string, schema?: Schema): BetaParams {
   return {
     model,
     max_tokens: ASSISTANT_MAX_TOKENS,
@@ -188,8 +214,8 @@ function parseJson(text: string): Record<string, unknown> {
 /* ---------- the three jobs ---------- */
 
 export async function draftReply(env: Env, key: string, input: { name: string; faq: string; note: string; lines: ChatLine[]; hint: string }, o?: ClientOverrides) {
-  const extra = [input.note ? `<notas>\n${input.note.replace(/<\/?notas>/gi, "")}\n</notas>` : "", input.hint ? `Indicación de Marcos para este borrador: ${input.hint}` : ""].filter(Boolean).join("\n");
-  const user = `${conversation(input.lines, input.name)}\n${extra}\nEscribe SOLO el texto de la respuesta que Marcos podría enviar al cliente a su último mensaje, con su voz. Es un borrador: Marcos lo revisa antes de enviarlo. Si el tema toca salud, lesiones, medicinas, embarazo, trastornos alimentarios, cambios de dieta o una crisis, no lo resuelvas: escribe una respuesta breve y amable que diga que Marcos lo revisará personalmente (o que busque ayuda profesional si es urgente).`;
+  const extra = [notesBlock(input.note, input.name), input.hint ? `Indicación de Marcos para este borrador: ${input.hint}` : ""].filter(Boolean).join("\n");
+  const user = `${conversation(input.lines, input.name, WINDOW.draft)}\n${extra}\nEscribe SOLO el texto de la respuesta que Marcos podría enviar al cliente a su último mensaje, con su voz. Es un borrador: Marcos lo revisa antes de enviarlo. Si el tema toca salud, lesiones, medicinas, embarazo, trastornos alimentarios, cambios de dieta o una crisis, no lo resuelvas: escribe una respuesta breve y amable que diga que Marcos lo revisará personalmente (o que busque ayuda profesional si es urgente).`;
   const res = await askClaude(env, key, buildAssistantRequest(assistantModel(env), input.faq, user), o);
   if (!res.ok) return { refused: true as const };
   const text = res.text.slice(0, 2000);
@@ -214,8 +240,8 @@ export async function summarizeClient(env: Env, key: string, input: { name: stri
     f.plan ? `Plan: ${f.plan}` : "Plan: sin datos",
     input.tags.length ? `Etiquetas: ${input.tags.join(", ")}` : "",
   ].filter(Boolean).join("\n");
-  const notes = input.note ? `\n<notas>\n${input.note.replace(/<\/?notas>/gi, "")}\n</notas>` : "";
-  const user = `${conversation(input.lines, input.name)}${notes}\nDatos del programa:\n${facts}\n\nResume para Marcos cómo va este cliente en máximo 6 líneas (estado, ánimo, lo pendiente) y propón de 1 a 3 próximas acciones concretas y breves para Marcos. Usa solo lo que está arriba; no inventes. No des consejo médico ni cambies planes: si ves algo de salud, dolor o ánimo muy bajo, di que Marcos debe mirarlo en persona. Responde en JSON con "summary" y "actions".`;
+  const notes = input.note ? `\n${notesBlock(input.note, input.name)}` : "";
+  const user = `${conversation(input.lines, input.name, WINDOW.summary)}${notes}\nDatos del programa:\n${facts}\n\nResume para Marcos cómo va este cliente en máximo 6 líneas (estado, ánimo, lo pendiente) y propón de 1 a 3 próximas acciones concretas y breves para Marcos. Usa solo lo que está arriba; no inventes. No des consejo médico ni cambies planes: si ves algo de salud, dolor o ánimo muy bajo, di que Marcos debe mirarlo en persona. Responde en JSON con "summary" y "actions".`;
   const res = await askClaude(env, key, buildAssistantRequest(assistantModel(env), input.faq, user, SUMMARY_SCHEMA), o);
   if (!res.ok) return { refused: true as const };
   const j = parseJson(res.text);
@@ -225,23 +251,63 @@ export async function summarizeClient(env: Env, key: string, input: { name: stri
   return { refused: false as const, summary, actions };
 }
 
-const CATEGORIES = ["faq_app", "faq_schedule", "faq_photos", "faq_payment", "for_marcos", "health_or_diet", "crisis"] as const;
-type Category = (typeof CATEGORIES)[number];
-const CLASSIFY_SCHEMA: Schema = {
+/* ---------- automatic answers: the model only SELECTS an approved entry (P05) ---------- */
+
+/** One of Marcos's approved answers. `text` is sent to the client EXACTLY as written; the model never writes prose. */
+export type FaqEntry = { id: string; title: string; text: string };
+export const FAQ_ENTRY_MAX = 1200;
+const FAQ_MAX_ENTRIES = 40;
+
+/**
+ * Marcos's «respuestas básicas» as a list of approved entries. A new entry starts at a line «Título: respuesta» (title
+ * of up to 40 characters) or after a blank line; following lines belong to it. Only the text after «Título:» is
+ * sent. Entries longer than FAQ_ENTRY_MAX are skipped (they could not be sent as written). Ids are f1, f2…
+ */
+export function parseFaq(faq: string): FaqEntry[] {
+  const raw: { title: string; lines: string[] }[] = [];
+  let cur: { title: string; lines: string[] } | null = null;
+  for (const line of faq.split(/\r?\n/)) {
+    const t = line.trim();
+    if (!t) {
+      cur = null;
+      continue;
+    }
+    const m = /^([^:\n]{2,40}):\s*(\S.*)$/.exec(t);
+    if (m) {
+      cur = { title: m[1]!.trim(), lines: [m[2]!.trim()] };
+      raw.push(cur);
+    } else if (cur) cur.lines.push(t);
+    else {
+      cur = { title: t.slice(0, 40), lines: [t] };
+      raw.push(cur);
+    }
+  }
+  const out: FaqEntry[] = [];
+  for (const e of raw) {
+    const text = e.lines.join("\n").trim();
+    if (!text || text.length > FAQ_ENTRY_MAX) continue;
+    out.push({ id: `f${out.length + 1}`, title: e.title, text });
+    if (out.length >= FAQ_MAX_ENTRIES) break;
+  }
+  return out;
+}
+
+const CATEGORIES = ["faq", "health_or_diet", "crisis", "for_marcos"] as const;
+const NONE = "none";
+const selectSchema = (ids: string[]): Schema => ({
   type: "object",
-  properties: { category: { type: "string", enum: [...CATEGORIES] }, confident: { type: "boolean" }, in_faq: { type: "boolean" } },
-  required: ["category", "confident", "in_faq"],
+  properties: {
+    category: { type: "string", enum: [...CATEGORIES] },
+    entry_id: { type: "string", enum: [...ids, NONE] },
+    confident: { type: "boolean" },
+    fully_answers: { type: "boolean" },
+  },
+  required: ["category", "entry_id", "confident", "fully_answers"],
   additionalProperties: false,
-};
-const ANSWER_SCHEMA: Schema = {
-  type: "object",
-  properties: { answerable: { type: "boolean" }, reply: { type: "string" } },
-  required: ["answerable", "reply"],
-  additionalProperties: false,
-};
+});
 
 export type Decision =
-  | { decision: "auto"; category: string; reply: string }
+  | { decision: "auto"; category: string; reply: string; entryId: string }
   | { decision: "marcos"; category: string; reason: string }
   | { decision: "crisis"; category: "crisis"; reply: string; reason: string };
 
@@ -249,35 +315,33 @@ const marcos = (category: string, reason: string): Decision => ({ decision: "mar
 const crisis = (reason: string): Decision => ({ decision: "crisis", category: "crisis", reply: labelAuto(CRISIS_MESSAGE), reason });
 
 /**
- * Classify a client's message(s) and, only for FAQ-type questions, answer them. Anything that touches a red line is
- * NEVER answered by the model: it goes to Marcos (crisis: fixed safe message + urgent alert). Fail-safe: refusals
- * and doubts go to Marcos.
+ * Decide what to do with a client's message(s). Anything that touches a red line is NEVER answered: it goes to Marcos
+ * (crisis: fixed safe message + urgent alert). Otherwise the model may only SELECT one of Marcos's approved entries
+ * by id (strict schema); the server sends that entry's exact text (with the client's first name, inserted here, not
+ * by the model). No entry, doubt, several topics or any odd output: «para Marcos». The red-line words are a help, not
+ * a guarantee: they do not replace Marcos reading his chat.
  */
 export async function classifyAndAnswer(env: Env, key: string, input: { name: string; faq: string; lines: ChatLine[] }, o?: ClientOverrides): Promise<Decision> {
   const clientText = input.lines.filter((l) => l.from === "client").map((l) => l.text).join("\n");
   const wall = redLine(clientText);
   if (wall === "crisis") return crisis("crisis_words");
   if (wall) return marcos("health_or_diet", `red_line_${wall}`);
-  if (!input.faq) return marcos("for_marcos", "no_faq");
+  const entries = parseFaq(input.faq);
+  if (!entries.length) return marcos("for_marcos", "no_faq");
 
-  const model = assistantModel(env);
-  const classifyUser = `${conversation(input.lines, input.name)}\nClasifica el ÚLTIMO mensaje del cliente. Categorías: faq_app (cómo usar la app), faq_schedule (horarios), faq_photos (cómo enviar fotos), faq_payment (estado o información de pago/plan), health_or_diet (salud, lesiones, dolor, medicinas, embarazo, trastornos alimentarios, cambios de dieta o de plan), crisis (crisis emocional, autolesión), for_marcos (cualquier otra cosa, saludos con contenido personal, quejas, dudas de entrenamiento, avances). "in_faq" es true solo si las PREGUNTAS FRECUENTES contienen la respuesta. En duda, for_marcos o health_or_diet; "confident" es false si dudas.`;
-  const cls = await askClaude(env, key, buildAssistantRequest(model, input.faq, classifyUser, CLASSIFY_SCHEMA), o);
-  if (!cls.ok) return marcos("for_marcos", "ai_refused");
-  const c = parseJson(cls.text);
-  const category = (CATEGORIES as readonly string[]).includes(String(c.category)) ? (c.category as Category) : "for_marcos";
+  const catalog = entries.map((e) => `[${e.id}] ${e.title}: ${e.text}`).join("\n");
+  const user = `${conversation(input.lines, input.name, WINDOW.classify)}\nElige UNA entrada de las respuestas aprobadas de Marcos que conteste el ÚLTIMO mensaje del cliente, por su id, o "${NONE}". NO escribes ningún texto: solo eliges. Categorías: faq (se contesta con una entrada aprobada: uso de la app, horarios, cómo enviar fotos, información de pago o plan), health_or_diet (salud, lesiones, dolor, medicinas, embarazo, trastornos alimentarios, cambios de dieta o de plan), crisis (crisis emocional, autolesión), for_marcos (cualquier otra cosa, quejas, dudas de entrenamiento, avances). "fully_answers" es true solo si esa entrada contesta por completo lo que pregunta el cliente y no pide nada más. En duda: entry_id "${NONE}", confident false y category for_marcos o health_or_diet.\n\nRESPUESTAS APROBADAS (solo ids y títulos importan para elegir):\n${catalog}`;
+  const res = await askClaude(env, key, buildAssistantRequest(assistantModel(env), null, user, selectSchema(entries.map((e) => e.id))), o);
+  if (!res.ok) return marcos("for_marcos", "ai_refused");
+  const c = parseJson(res.text);
+  const category = (CATEGORIES as readonly string[]).includes(String(c.category)) ? String(c.category) : "for_marcos";
   if (category === "crisis") return crisis("classified_crisis");
   if (category === "health_or_diet") return marcos(category, "classified_health_or_diet");
-  if (category === "for_marcos") return marcos(category, "classified_for_marcos");
-  if (c.confident !== true || c.in_faq !== true) return marcos(category, "not_confident_or_not_in_faq");
-
-  const answerUser = `${conversation(input.lines, input.name)}\nResponde al último mensaje del cliente usando SOLO las PREGUNTAS FRECUENTES. Máximo 4 frases, con la voz de Marcos, sin firmar. Si las preguntas frecuentes no alcanzan para responder con certeza, pon answerable en false y reply vacío. Responde en JSON con "answerable" y "reply".`;
-  const ans = await askClaude(env, key, buildAssistantRequest(model, input.faq, answerUser, ANSWER_SCHEMA), o);
-  if (!ans.ok) return marcos(category, "ai_refused");
-  const a = parseJson(ans.text);
-  const reply = str(a.reply, 1200);
-  if (a.answerable !== true || !reply) return marcos(category, "not_answerable");
-  // Second wall on the model's own words.
-  if (breaksBrand(reply) || redLine(reply)) return marcos(category, "reply_check");
-  return { decision: "auto", category, reply: labelAuto(reply) };
+  if (category !== "faq") return marcos("for_marcos", "classified_for_marcos");
+  const entry = typeof c.entry_id === "string" ? entries.find((e) => e.id === c.entry_id) : undefined;
+  if (!entry) return marcos("for_marcos", "no_entry");
+  if (c.confident !== true || c.fully_answers !== true) return marcos("for_marcos", "not_confident");
+  const hi = firstName(input.name);
+  const reply = labelAuto(hi ? `Hola ${hi}. ${entry.text}` : entry.text);
+  return { decision: "auto", category: "faq", reply, entryId: entry.id };
 }

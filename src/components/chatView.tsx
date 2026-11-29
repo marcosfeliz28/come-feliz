@@ -58,6 +58,9 @@ export type ChatViewProps = {
   onListen: (m: ChatMessage) => void;
   onViewPdf: (m: ChatMessage) => void;
   onSavePdf: (m: ChatMessage) => void;
+  /** Older history is loaded on demand (the chat opens with the most recent window only). */
+  hasOlder?: boolean;
+  onLoadOlder?: () => void;
   onGoPlans: () => void;
   onOpenPhoneSettings: () => void;
 };
@@ -400,6 +403,7 @@ export function ChatView(p: ChatViewProps) {
           <Text style={{ color: c.edMuted, fontSize: 16, lineHeight: 23, marginTop: 38 }}>{t('chat.noMessages')}</Text>
         ) : (
           <View accessibilityRole="list" accessibilityLabel={t('chat.messagesLabel')} style={{ gap: 12, marginTop: 20 }}>
+            {p.hasOlder && p.onLoadOlder ? <ChatButton title={t('chat.olderMessages')} tone="secondary" onPress={p.onLoadOlder} /> : null}
             {p.messages.map((m) => (
               <Bubble
                 key={m.seq}

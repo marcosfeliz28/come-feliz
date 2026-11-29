@@ -126,6 +126,26 @@ describe("chat with the coach", () => {
     expect(((await asClient(handleChatList, w.env, { after: 1 })).data?.messages as unknown[]).length).toBe(1);
   });
 
+  it("a long history: «latest» returns the newest page and «before» the page before a message, oldest first, with `more` = older exist", async () => {
+    const w = world();
+    await asClient(handleChatKey, w.env, { publicKey: CLIENT_BOX });
+    const stored = JSON.stringify(box(COACH_BOX, [CLIENT_BOX, COACH_BOX]));
+    for (let i = 1; i <= 250; i++) w.d1.execSql("INSERT INTO chat_messages (app_user_id, id, sender, kind, box, bytes, created_at) VALUES (?, ?, 'coach', 'text', ?, ?, ?)", CLIENT, `m-${String(i).padStart(14, "0")}`, stored, stored.length, NOW);
+    const seqs = (r: { data?: Record<string, unknown> }) => (r.data?.messages as { seq: number }[]).map((m) => m.seq);
+    const latest = await asClient(handleChatList, w.env, { latest: true });
+    expect(seqs(latest)[0]).toBe(151);
+    expect(seqs(latest).at(-1)).toBe(250);
+    expect(latest.data?.more).toBe(true);
+    const before = await asClient(handleChatList, w.env, { before: 151 });
+    expect(seqs(before)[0]).toBe(51);
+    expect(seqs(before).at(-1)).toBe(150);
+    const first = await asClient(handleChatList, w.env, { before: 51 });
+    expect(seqs(first)).toHaveLength(50);
+    expect(first.data?.more).toBe(false);
+    // The cursor mode is unchanged.
+    expect(seqs(await asClient(handleChatList, w.env, { after: 248 }))).toEqual([249, 250]);
+  });
+
   it("refuses boxes from another key, not readable by the coach, too big or malformed; a retry stores once", async () => {
     const w = world();
     await asClient(handleChatKey, w.env, { publicKey: CLIENT_BOX });

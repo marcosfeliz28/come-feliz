@@ -26,7 +26,7 @@ import { type AiRow, initialRows } from '../lib/aiRows';
 import { refreshCredits } from '../lib/credits';
 import { canUseAiPhotos } from '../lib/tiers';
 import { MEAL_TYPES, type MealType } from '../lib/types';
-import { aiConsentIsCurrent, newAiConsent } from '../lib/aiConsent';
+import { aiConsentIsCurrent, aiConsentNow, newAiConsent } from '../lib/aiConsent';
 import { compressForAnalysis, resizeTarget, SERVER_MAX_BASE64_CHARS } from '../lib/photoCompress';
 import { pendingPhotoUri } from '../lib/pendingPhotos';
 import { parseDecimal } from '../lib/units';
@@ -146,6 +146,13 @@ export default function PhotoScreen() {
   };
 
   const send = async (pending: Pending) => {
+    // The consent is checked again here, at the moment of the upload: a direct retry, a pending photo or a photo chosen
+    // before the person withdrew it in Settings must not go out.
+    if (!(await aiConsentNow(() => kvGet<unknown>('aiConsent')))) {
+      await kvDelete(PHOTO_ATTEMPT_KV).catch(() => {});
+      setPhase({ kind: 'error', uri: pending.uri, message: t('photo.consent.revoked') });
+      return;
+    }
     setPhase({ kind: 'analyzing', uri: pending.uri, step: 'sending' });
     try {
       await kvSet(PHOTO_ATTEMPT_KV, { hash: pending.hash, key: pending.key, at: Date.now() });

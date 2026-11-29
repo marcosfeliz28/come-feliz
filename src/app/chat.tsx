@@ -27,7 +27,7 @@ import {
 } from '../lib/chatAudio';
 import { chatDeps as deps } from '../lib/chatDeps';
 import { clearChatPdfCache, saveChatPdf, viewChatPdf } from '../lib/chatFiles';
-import { fetchChatPdf, loadChat, markChatRead, sendChatAudio, sendChatText, startChat, type ChatMessage, type ChatSession } from '../lib/chatClient';
+import { fetchChatPdf, loadNewChat, loadOlderChat, loadRecentChat, markChatRead, mergeChat, sendChatAudio, sendChatText, startChat, type ChatMessage, type ChatSession } from '../lib/chatClient';
 import { AUDIO_MAX_SECONDS } from '../lib/chatPayload';
 import { registerChatPush } from '../lib/chatPush';
 import { kvGet, kvSet } from '../db/repo';
@@ -67,6 +67,11 @@ function ChatScreen() {
   const locale = currentLocale();
   const [state, setState] = useState<ChatViewState>('loading');
   const [messages, setMessages] = useState<ChatMessage[]>([]);
+  // The chat opens with the most recent window; each poll asks only for what is after the newest seq shown; older history on demand.
+  const loaded = useRef<ChatMessage[]>([]);
+  const [hasOlder, setHasOlder] = useState(false);
+  // True while the chat screen has the focus: a PDF that finishes downloading after the person left is not opened.
+  const focused = useRef(false);
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState(false);
@@ -95,7 +100,16 @@ function ChatScreen() {
     try {
       if (!(await getLinkedAccount())) return setState('no_account');
       session.current ??= await startChat(deps);
-      const all = await loadChat(deps, session.current);
+      let all: ChatMessage[];
+      if (loaded.current.length === 0) {
+        const recent = await loadRecentChat(deps, session.current);
+        all = mergeChat(loaded.current, recent.messages);
+        if (loaded.current.length === 0) setHasOlder(recent.hasOlder);
+      } else {
+        const fresh = await loadNewChat(deps, session.current, loaded.current[loaded.current.length - 1]!.seq);
+        all = fresh.length ? mergeChat(loaded.current, fresh) : loaded.current;
+      }
+      loaded.current = all;
       setMessages(all);
       setState('ready');
       await markChatRead(deps, all).catch(() => {});
@@ -105,11 +119,25 @@ function ChatScreen() {
     }
   }, []);
 
+  const loadOlder = async () => {
+    if (!session.current || loaded.current.length === 0) return;
+    try {
+      const older = await loadOlderChat(deps, session.current, loaded.current[0]!.seq);
+      loaded.current = mergeChat(older.messages, loaded.current);
+      setMessages(loaded.current);
+      setHasOlder(older.hasOlder);
+    } catch {
+      // The button stays: the person can try again.
+    }
+  };
+
   useFocusEffect(
     useCallback(() => {
+      focused.current = true;
       void refresh();
       const timer = setInterval(() => void refresh(), POLL_MS);
       return () => {
+        focused.current = false;
         clearInterval(timer);
         // Leaving the chat: a clip stops and a recording still running is thrown away, never left going.
         stopChatAudio();
@@ -256,6 +284,8 @@ function ChatScreen() {
     setPdfBusySeq(m.seq);
     try {
       const bytes = await fetchChatPdf(deps, session.current, m.id, m.pdf);
+      // Left the chat while it downloaded: nothing is written or opened (the decrypted copy is made only when it can be shown).
+      if (!focused.current) return;
       const title = t('chat.pdfTitle');
       const done = action === 'view' ? await viewChatPdf(m.pdf.name, bytes, title) : await saveChatPdf(m.pdf.name, bytes, title);
       if (mounted.current) setPdfNote(done === 'unavailable' ? 'unavailable' : action === 'save' && done === 'ok' && Platform.OS === 'android' ? 'saved' : null);
@@ -313,6 +343,8 @@ function ChatScreen() {
       onListen={(m) => void listen(m)}
       onViewPdf={(m) => void pdfAction(m, 'view')}
       onSavePdf={(m) => void pdfAction(m, 'save')}
+      hasOlder={hasOlder}
+      onLoadOlder={() => void loadOlder()}
       onGoPlans={() => router.push(servicesDestination(FEATURES))}
       onOpenPhoneSettings={() => void Linking.openSettings()}
     />

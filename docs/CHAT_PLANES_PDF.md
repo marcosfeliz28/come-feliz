@@ -52,7 +52,9 @@ Pedido del dueño (29 de noviembre de 2026): que los clientes puedan hablar con 
 - **Retención:** mensajes `pdf` y sus partes, **90 días** (`RETENTION.chatPdfDays`, como los audios); partes de subidas que nunca llegaron a ser mensaje, 1 día. Pasados los 90 días el cliente ya no puede volver a descargarla del servidor: debe **guardarla** antes (la pantalla ofrece «Guardar»). La retención final queda **a verificar con el abogado**, como las demás.
 - **Borrar la cuenta** borra mensajes, partes y llaves del chat (`server/src/lib/accounts.ts`).
 - La copia que se guarda en el teléfono queda bajo el control de la persona.
-- Hay que actualizar la política de privacidad (`/privacy`) para decir que los archivos del chat se guardan cifrados 90 días. **Pendiente de redactar.**
+- La política de privacidad (`/privacy`, ES y EN) ya dice que el chat y los PDF viajan cifrados de extremo a extremo, que el servidor solo guarda texto cifrado, que el PDF se guarda 90 días, que hay copias en los dispositivos y que el asistente de Marcos puede enviar texto descifrado a Anthropic. Qué más declarar en las tiendas: **A VERIFICAR con abogado**.
+- Copia temporal en el teléfono: el PDF descifrado se escribe en la caché solo cuando ya se puede abrir (si la persona salió del chat mientras bajaba, no se escribe ni se abre), se borra al terminar la vista previa (en Android, al salir del chat, y una limpieza pedida mientras el archivo sigue en manos del sistema espera a que termine) y se barre al abrir la app. Las exportaciones que la persona guarda a propósito no están en esa carpeta.
+- Chat largo: la pantalla abre con la ventana más reciente (`list` con `latest`), cada sondeo pide solo lo posterior al último `seq` (cursor `after`) y el historial viejo se carga a pedido con «Ver mensajes anteriores» (`before`).
 - Marcos no es doctor ni nutricionista: la app no dice «dieta médica» ni promete resultados garantizados.
 
 ### e) Tiendas

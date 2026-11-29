@@ -143,13 +143,13 @@ function registerIpc(): void {
     if (typeof faq !== 'string' || faq.length > 6000) throw new Error('Las preguntas frecuentes son demasiado largas.');
     return assistant.setFaq(faq);
   });
-  handle('assistant:draft', (id: unknown, hint: unknown) => {
+  handle('assistant:draft', (id: unknown, hint: unknown, includeNotes: unknown) => {
     if (!isText(id, 128)) throw new Error('Cliente no válido.');
-    return assistant.draft(id, typeof hint === 'string' ? hint.slice(0, 300) : '');
+    return assistant.draft(id, typeof hint === 'string' ? hint.slice(0, 300) : '', includeNotes === true);
   });
-  handle('assistant:summary', (id: unknown) => {
+  handle('assistant:summary', (id: unknown, includeNotes: unknown) => {
     if (!isText(id, 128)) throw new Error('Cliente no válido.');
-    return assistant.summary(id);
+    return assistant.summary(id, includeNotes === true);
   });
   handle('assistant:today', () => assistant.today());
 
