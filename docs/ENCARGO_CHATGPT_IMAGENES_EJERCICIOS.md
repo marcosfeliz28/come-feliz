@@ -42,3 +42,11 @@ Audita también el trabajo de la PC: `assets/ui/qa/android-real-2026-11-28/INFOR
 
 ## Concepto de Claude (muestra, no aprobada)
 `assets/ui/qa/android-real-2026-11-28/prueba-claude-abdominal-navaja.png`: abdominal navaja con la receta de arriba, hecha una sola vez a pedido de Marcos. Úsala como comparación; la referencia que manda es la de flexiones.
+
+## Corrección de Marcos sobre el personaje (28 nov, manda sobre la receta)
+> «Busca mi rostro en esa imagen, y el de la imagen está más fuerte que ese que tú tienes ahí. No le quite calidad.»
+
+- El personaje es Marcos: **su rostro real** (usa las fotos de él que ya tienes), reconocible, mirando ligeramente a cámara.
+- Cuerpo **claramente más musculoso** que el de los posters actuales, con anatomía creíble.
+- No bajar la calidad: máxima resolución disponible, 16:9.
+- Segunda muestra de Claude con esa corrección (pendiente del visto bueno de Marcos): `assets/ui/qa/android-real-2026-11-28/prueba2-claude-marcos-navaja.jpg`.
