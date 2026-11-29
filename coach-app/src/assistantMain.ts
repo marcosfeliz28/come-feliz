@@ -1,0 +1,218 @@
+/*
+ * Central de Marcos, main process side of Marcos's assistant (docs/ASISTENTE_COACH_CLAUDE.md): the IPC channels the
+ * window uses («Sugerir respuesta», «Resumen del cliente», «Clientes para hoy», the switch of the automatic basic
+ * answers) and the round that, only if Marcos turned it on, answers FAQ-type questions. Kept out of main.ts so it
+ * stays easy to merge.
+ */
+import { autoAllowed, ASSISTANT_LIMITS, cleanAssistant, followUpFacts, pendingForAuto, planStatus, readDecision, todayList, toLines, type AssistantSettings, type Flag } from './assistant';
+import { type CoachClient, type CoachService, type OpenedMessage, ServerError } from './core';
+import { redLine } from '../../server/src/lib/redLines';
+import type { CareThread } from './clientCare';
+
+const BASE = '/v1/coach-app/assistant';
+const MAX_PER_ROUND = 3;
+
+export type AssistantHost = {
+  client(): CoachClient | null;
+  assistant(): AssistantSettings;
+  setAssistant(next: AssistantSettings): Promise<void>;
+  names(): Record<string, string>;
+  notes(): Record<string, string>;
+  tags(): Record<string, string[]>;
+  notify(body: string): void;
+  now(): number;
+};
+
+/** The newest messages of a client (up to ~60), following the pages of the server. */
+export async function latestMessages(client: CoachClient, id: string): Promise<{ messages: OpenedMessage[]; clientKey: string }> {
+  let after = 0;
+  let all: OpenedMessage[] = [];
+  let clientKey = '';
+  for (let page = 0; page < 20; page++) {
+    const res = await client.messages(id, after);
+    clientKey = res.clientKey;
+    all = [...all, ...res.messages].slice(-60);
+    const last = res.messages[res.messages.length - 1];
+    if (!res.more || !last) break;
+    after = last.seq;
+  }
+  return { messages: all, clientKey };
+}
+
+/** Said in Marcos's words: the assistant has its own switches on the server. */
+export function assistantError(e: unknown): Error {
+  if (e instanceof ServerError) {
+    if (e.code === 'not_enabled') return new Error('El asistente todavía está apagado en el servidor.');
+    if (e.code === 'not_configured') return new Error('Al servidor le falta la llave de Claude. Avísale a quien lo administra.');
+    return new Error(e.message);
+  }
+  return e instanceof Error ? e : new Error('Algo salió mal con el asistente.');
+}
+
+async function servicesOrEmpty(client: CoachClient): Promise<CoachService[]> {
+  try {
+    return (await client.services()).services;
+  } catch {
+    return [];
+  }
+}
+
+export function assistantApi(h: AssistantHost) {
+  const need = (): CoachClient => {
+    const c = h.client();
+    if (!c) throw new Error('Primero crea o recupera la llave del programa.');
+    return c;
+  };
+  const wrap = async <T>(fn: () => Promise<T>): Promise<T> => {
+    try {
+      return await fn();
+    } catch (e) {
+      throw assistantError(e);
+    }
+  };
+
+  return {
+    settings: async () => {
+      const s = h.assistant();
+      return { auto: s.auto, faq: s.faq, flags: s.flags };
+    },
+
+    setAuto: async (on: boolean) => {
+      await h.setAssistant({ ...h.assistant(), auto: on === true });
+      return { auto: on === true };
+    },
+
+    setFaq: async (faq: string) => {
+      const next = cleanAssistant({ ...h.assistant(), faq });
+      await h.setAssistant(next);
+      return { faq: next.faq };
+    },
+
+    /** «Sugerir respuesta»: a draft for Marcos to edit. Nothing is sent. */
+    draft: (id: string, hint: string) =>
+      wrap(async () => {
+        const now = h.now();
+        const { messages } = await latestMessages(need(), id);
+        const res = await need().request<{ draft: string; warnings: string[] }>(`${BASE}/draft`, {
+          name: h.names()[id] ?? '',
+          messages: toLines(messages, now),
+          note: h.notes()[id] ?? '',
+          faq: h.assistant().faq,
+          hint,
+        });
+        return { draft: res.draft, warnings: res.warnings };
+      }),
+
+    /** «Resumen del cliente»: where this client stands and 1 to 3 next steps. */
+    summary: (id: string) =>
+      wrap(async () => {
+        const now = h.now();
+        const c = need();
+        const [{ messages }, { threads }, services] = await Promise.all([latestMessages(c, id), c.threads(), servicesOrEmpty(c)]);
+        const thread = threads.find((t) => t.client === id);
+        const facts = followUpFacts(messages, { client: id, lastAt: thread?.lastAt ?? null, unread: thread?.unread ?? 0 }, planStatus(services, id, now), now);
+        return c.request<{ summary: string; actions: string[] }>(`${BASE}/summary`, {
+          name: h.names()[id] ?? '',
+          messages: toLines(messages, now),
+          note: h.notes()[id] ?? '',
+          tags: h.tags()[id] ?? [],
+          faq: h.assistant().faq,
+          facts,
+        });
+      }),
+
+    /** «Clientes para hoy»: computed on this PC, nothing is sent to Claude. */
+    today: async () => {
+      const c = need();
+      const [{ threads }, services] = await Promise.all([c.threads(), servicesOrEmpty(c)]);
+      const names = h.names();
+      return todayList(threads as CareThread[], h.tags(), services, h.assistant().flags, h.now()).map((i) => ({ ...i, name: names[i.client] ?? null }));
+    },
+  };
+}
+
+/**
+ * One round of the automatic basic answers. Does nothing unless Marcos turned them on. Every message is judged once;
+ * only an `auto` decision with a labeled reply is sent; crisis gets the fixed safe message and an urgent alert;
+ * everything else (and every error) is left for Marcos.
+ */
+export async function autoRound(h: AssistantHost, threads: readonly (CareThread & { lastSeq: number | null })[]): Promise<void> {
+  const client = h.client();
+  let s = h.assistant();
+  if (!client) return;
+  const now = h.now();
+  if (!s.auto) return localWall(h, client, s, threads, now);
+  const unread = new Set(threads.filter((t) => t.unread > 0).map((t) => t.client));
+  // Flags of clients Marcos already answered are history.
+  s = { ...s, flags: s.flags.filter((f) => unread.has(f.client)), sent: s.sent.filter((x) => now - x.at < 86_400_000) };
+  let judged = 0;
+  let changed = false;
+  for (const t of threads) {
+    if (judged >= MAX_PER_ROUND) break;
+    if (t.unread <= 0 || (s.done[t.client] ?? 0) >= (t.lastSeq ?? 0)) continue;
+    let seq = 0;
+    try {
+      const { messages, clientKey } = await latestMessages(client, t.client);
+      seq = messages[messages.length - 1]?.seq ?? 0;
+      const pending = pendingForAuto(messages, s.done[t.client] ?? 0, now);
+      if (!pending) {
+        s = { ...s, done: { ...s.done, [t.client]: seq } };
+        changed = true;
+        continue;
+      }
+      judged++;
+      const raw = await client.request<unknown>(`${BASE}/classify`, { name: h.names()[t.client] ?? '', messages: pending.lines, faq: s.faq });
+      const d = readDecision(raw);
+      const flag = (urgent: boolean, category: string): Flag => ({ client: t.client, seq: pending.seq, at: now, category, urgent });
+      if (d.decision === 'auto' && autoAllowed(s, t.client, now)) {
+        await client.sendText(t.client, clientKey, d.reply);
+        s = { ...s, sent: [...s.sent, { client: t.client, at: now }] };
+      } else if (d.decision === 'crisis') {
+        await client.sendText(t.client, clientKey, d.reply);
+        s = { ...s, flags: [...s.flags, flag(true, 'crisis')] };
+        h.notify('Urgente: un cliente puede estar en crisis. Respóndele tú ahora.');
+      } else {
+        s = { ...s, flags: [...s.flags, flag(false, d.decision === 'marcos' ? d.category : 'rate_limited')] };
+        h.notify('Hay un mensaje que el asistente dejó para ti.');
+      }
+      s = { ...s, done: { ...s.done, [t.client]: pending.seq } };
+      changed = true;
+    } catch (e) {
+      // Fail-safe: whatever went wrong, this message is for Marcos and is not tried again.
+      if (seq) {
+        s = { ...s, done: { ...s.done, [t.client]: seq }, flags: [...s.flags, { client: t.client, seq, at: now, category: e instanceof ServerError && e.code === 'ai_busy' ? 'ai_busy' : 'ai_error', urgent: false }] };
+        changed = true;
+      }
+    }
+  }
+  if (changed || s.flags.length !== h.assistant().flags.length) await h.setAssistant(cleanAssistant(s));
+}
+
+/**
+ * The switch is OFF: only the local red-line words are checked, on this PC (no Claude, no network besides reading the
+ * chat). Crisis: urgent flag and notification. Health or diet: a normal flag. NOTHING is ever sent to the client.
+ */
+async function localWall(h: AssistantHost, client: CoachClient, s0: AssistantSettings, threads: readonly (CareThread & { lastSeq: number | null })[], now: number): Promise<void> {
+  let s = s0;
+  const unread = new Set(threads.filter((t) => t.unread > 0).map((t) => t.client));
+  s = { ...s, flags: s.flags.filter((f) => unread.has(f.client)) };
+  for (const t of threads) {
+    if (t.unread <= 0 || (s.seen[t.client] ?? 0) >= (t.lastSeq ?? 0)) continue;
+    try {
+      const { messages } = await latestMessages(client, t.client);
+      const seq = messages[messages.length - 1]?.seq ?? 0;
+      const fresh = messages.filter((m) => m.sender === 'client' && m.seq > (s.seen[t.client] ?? 0) && m.ok && m.text !== undefined);
+      const wall = redLine(fresh.map((m) => m.text).join('\n'));
+      s = { ...s, seen: { ...s.seen, [t.client]: seq } };
+      if (wall) {
+        s = { ...s, flags: [...s.flags, { client: t.client, seq, at: now, category: wall === 'crisis' ? 'crisis' : 'health_or_diet', urgent: wall === 'crisis' }] };
+        h.notify(wall === 'crisis' ? 'Urgente: un cliente puede estar en crisis. Respóndele tú ahora.' : 'Hay un mensaje de un cliente que toca salud o dieta: es para ti.');
+      }
+    } catch {
+      // Offline: tried again on the next round.
+    }
+  }
+  await h.setAssistant(cleanAssistant(s));
+}
+
+export const AUTO_LIMITS = ASSISTANT_LIMITS;

@@ -96,6 +96,7 @@ créditos ni identificadores de Apple o Google.
 | Tercero | Qué recibe | Para qué | ¿Vinculado? | ¿Rastreo? | Retención |
 |---|---|---|---|---|---|
 | Anthropic (Claude) | La foto y las instrucciones del análisis; sin nombre, diario ni IDs | Estimar alimentos y nutrientes | Para el usuario, **sí** (declararlo así en las tiendas, porque nuestro servidor lo relaciona con su sesión) | No | Según las condiciones comerciales de Anthropic: **A VERIFICAR** en la consola o el contrato antes de declarar «efímero» |
+| Anthropic (Claude), asistente de Marcos | Solo cuando Marcos lo usa (o enciende las respuestas automáticas básicas): los últimos mensajes de ese cliente ya descifrados en la PC de Marcos, su nombre o apodo y sus notas privadas; no envía IDs ni claves | Borradores, resumen de seguimiento y respuestas básicas (docs/ASISTENTE_COACH_CLAUDE.md) | El servidor no guarda ni registra el texto; lo envía el programa de Marcos | No | Según Anthropic: **A VERIFICAR** |
 | RevenueCat | ID de compras, compras y reembolsos (vía Apple/Google), datos técnicos del SDK | Gestionar y restaurar compras | **Sí** | No | Según RevenueCat |
 | Apple / Google (compras) | La compra, en su tienda | Cobrar | — (lo declara la tienda) | No | — |
 | Apple / Google (inicio de sesión, opcional) | Su propio inicio de sesión; nos envían un comprobante con un ID opaco | Vincular la cuenta | **Sí** | No | Nosotros: ver §2 |
