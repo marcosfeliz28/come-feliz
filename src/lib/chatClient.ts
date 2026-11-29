@@ -21,7 +21,8 @@ export type ChatDeps = {
   info: () => Promise<{ coachBoxKey: string; myKey: string | null }>;
   registerKey: (publicKey: string) => Promise<unknown>;
   send: (id: string, kind: 'text' | 'audio', box: SealedBox) => Promise<{ seq: number; createdAt: number }>;
-  list: (after: number) => Promise<{ messages: ChatWireMessage[]; more: boolean }>;
+  /** `after`: forward from a cursor (more = newer exist). `latest` / `before`: the newest page / the page before a message, oldest first (more = older exist). */
+  list: (after: number, window?: { latest?: boolean; before?: number }) => Promise<{ messages: ChatWireMessage[]; more: boolean }>;
   read: (upTo: number) => Promise<unknown>;
   /** One sealed part of a PDF of this conversation (POST /v1/chat/file). */
   file: (id: string, idx: number) => Promise<{ box: SealedBox; total: number }>;
@@ -85,6 +86,34 @@ export async function loadChat(deps: ChatDeps, s: ChatSession, after = 0): Promi
     cursor = res.messages[res.messages.length - 1]!.seq;
   }
   return out;
+}
+
+/** Opening a chat: the most recent window only (never the whole history). `hasOlder` tells whether «Ver mensajes anteriores» applies. */
+export async function loadRecentChat(deps: ChatDeps, s: ChatSession): Promise<{ messages: ChatMessage[]; hasOlder: boolean }> {
+  const res = await deps.list(0, { latest: true });
+  return { messages: res.messages.map((m) => openChatMessage(m, s)), hasOlder: res.more };
+}
+
+/** Older history, one page on demand: the page before `beforeSeq`, oldest first. */
+export async function loadOlderChat(deps: ChatDeps, s: ChatSession, beforeSeq: number): Promise<{ messages: ChatMessage[]; hasOlder: boolean }> {
+  const res = await deps.list(0, { before: beforeSeq });
+  return { messages: res.messages.map((m) => openChatMessage(m, s)), hasOlder: res.more };
+}
+
+/**
+ * Each poll: only what is new after the cursor (the newest seq already shown). Only the new boxes are opened, never
+ * the history again. The server pages forward from the cursor, so nothing newer can be left out.
+ */
+export function loadNewChat(deps: ChatDeps, s: ChatSession, lastSeq: number): Promise<ChatMessage[]> {
+  return loadChat(deps, s, lastSeq);
+}
+
+/** Joins two lists of messages by seq, oldest first, without repeats (the second wins). */
+export function mergeChat(a: readonly ChatMessage[], b: readonly ChatMessage[]): ChatMessage[] {
+  const bySeq = new Map<number, ChatMessage>();
+  for (const m of a) bySeq.set(m.seq, m);
+  for (const m of b) bySeq.set(m.seq, m);
+  return [...bySeq.values()].sort((x, y) => x.seq - y.seq);
 }
 
 const newId = (random: Random) => toBase64Url(random(18));

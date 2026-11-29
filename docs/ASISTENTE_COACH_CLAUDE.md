@@ -27,25 +27,50 @@ apagado, solo sale texto cuando Marcos pulsa «Sugerir respuesta» o «Resumen d
 El programa no tiene datos de «días sin registrar comida»: ese dato vive en el teléfono del cliente. Llega solo a
 través de la revisión semanal (check-in) que el cliente manda por el chat, y ahí aparece en el resumen.
 
-## Respuestas automáticas: cómo se decide (pared doble)
+## Qué ve Claude (minimización de datos)
+
+Cuando Marcos usa el asistente, parte del texto del chat, ya descifrado en su PC, sale hacia Anthropic (pasando por
+nuestro servidor, que no lo guarda ni lo registra). Para que salga lo mínimo:
+
+- **Sin nombre ni contacto:** el servidor sustituye por «Cliente» el nombre del cliente, correos, teléfonos, enlaces y
+  @usuarios que aparezcan en los mensajes (`redactPersonal`). Es un esfuerzo razonable, **no una garantía**: un dato
+  personal escrito de forma rara puede pasar.
+- **Solo los últimos mensajes:** clasificar para responder, 6; borrador, 12; resumen, 20. El programa ya envía no más que eso.
+- **Sin notas privadas por defecto:** las notas y etiquetas de Marcos solo viajan si marca «Incluir mis notas privadas de
+  este cliente» **en esa petición** (`includeNotes`). Aun si el programa las enviara, el servidor las descarta sin esa marca.
+- **Sin IDs ni llaves**, y sin el plan salvo su estado en una frase («4 semanas (active) · termina en 1 d»).
+- El panel del asistente y la barra de cada chat lo dicen antes de pulsar.
+
+Pendiente de decisión legal (**A VERIFICAR con abogado**): si hace falta avisar o pedir consentimiento específico y
+revocable a cada cliente, y la retención real de Anthropic. El aviso público (`/privacy`) ya dice que el texto de un
+chat puede pasar por Anthropic si Marcos usa el asistente. La detección de crisis y de salud es una **ayuda, no una
+garantía**: no es un servicio de emergencias ni sustituye que Marcos lea su chat.
+
+## Respuestas automáticas: cómo se decide (el modelo solo ELIGE)
+
+Las «respuestas básicas» de Marcos son una lista de respuestas aprobadas: cada línea «Título: respuesta» (o cada párrafo)
+es una entrada con id `f1`, `f2`… (`parseFaq`; las de más de 1200 caracteres se ignoran porque no podrían enviarse tal cual).
 
 1. **Pared en código** (`redLine`): si el mensaje del cliente toca crisis, salud (dolor, lesión, medicinas, embarazo,
-   enfermedades, trastornos alimentarios, ansiedad…) o cambio de dieta/suplementos, **ni se llama a Claude para
-   responder**: queda marcado «para Marcos».
-2. **Clasificador** (llamada a Claude con salida JSON): `faq_*`, `health_or_diet`, `crisis`, `for_marcos`, más
-   `confident` e `in_faq`. Solo si es `faq_*`, con seguridad y con la respuesta en las respuestas básicas de Marcos, pasa
-   al paso 3. Ante cualquier duda: para Marcos. Una negativa de Claude (`refusal`) también va a Marcos.
-3. **Redacción** (segunda llamada, solo desde las respuestas básicas de Marcos, máx. 4 frases) y **revisión del
-   resultado**: si dice «garantiz…», suplementos, «soy médico/nutricionista» o toca una línea roja, se descarta.
+   enfermedades, trastornos alimentarios, ansiedad…) o cambio de dieta/suplementos, **ni se llama a Claude**: queda
+   marcado «para Marcos». Con crisis, el programa aplica estas mismas palabras **en la PC antes de preguntar al servidor**.
+2. **Selección** (una llamada a Claude con salida JSON estricta): el modelo devuelve solo `category` (`faq`,
+   `health_or_diet`, `crisis`, `for_marcos`), `entry_id` (uno de los ids o `none`), `confident` y `fully_answers`.
+   **No escribe texto.** Cualquier cosa distinta de `faq` + id válido + `confident` + `fully_answers` → «para Marcos»:
+   sin entrada que encaje, clasificación incierta, pregunta ambigua o con varios temas, o negativa del modelo.
+3. **Envío determinista:** el servidor envía el **texto exacto** de la entrada elegida, con «Hola Nombre. » delante si se
+   conoce el nombre de pila (lo inserta el servidor; el nombre no va a Claude). Ningún texto escrito por el modelo llega al cliente.
 4. Toda respuesta automática empieza con «🤖 Asistente de Marcos:». El programa solo envía lo que el servidor marca
    `auto` **con esa etiqueta**; todo lo demás se trata como «para Marcos».
-5. **Crisis**: el texto es **fijo** (nunca lo escribe el modelo): amable, pide hablar con un profesional de salud o
-   llamar al 911 / emergencias, y avisa que Marcos lo verá. Se envía y se levanta una alerta **urgente** (notificación
-   del sistema, sin nombres ni texto, y primero en «Clientes para hoy»). Con el interruptor APAGADO el programa
-   igual revisa cada mensaje nuevo con las palabras de `redLines.ts`, solo en la PC (sin Claude ni red): crisis →
-   alerta urgente, salud o dieta → marca «para ti». Apagado, jamás envía nada al cliente, ni el texto fijo.
+5. **Crisis**: el texto es **fijo** (`CRISIS_MESSAGE`, nunca lo escribe el modelo): amable, pide hablar con un profesional
+   de salud o llamar al 911 / emergencias, y avisa que Marcos lo verá. Orden en el programa: **(1) primero** se guarda en
+   la PC la alerta **urgente** (primera en «Clientes para hoy») y se notifica, **(2) después** se intenta enviar el
+   texto fijo. Si el envío falla, la alerta sigue urgente y el acuse queda **pendiente** (`crisisUnsent`): cada ronda
+   (30 s) lo reintenta hasta que sale o Marcos responde. Una crisis nunca se rebaja a un «error de IA» no urgente.
+   Con el interruptor APAGADO el programa igual revisa cada mensaje nuevo con las palabras de `redLines.ts`, solo en la
+   PC: crisis → alerta urgente, salud o dieta → marca «para ti». Apagado, jamás envía nada al cliente.
 6. Límites en el programa: 1 respuesta automática por cliente cada 6 horas, 20 al día, cada mensaje se juzga una sola
-   vez, máx. 3 por ronda (cada 30 s), y **cualquier error deja el mensaje para Marcos** sin reintentar. Los mensajes de
+   vez, máx. 3 por ronda (cada 30 s), y **cualquier otro error deja el mensaje para Marcos** sin reintentar. Los mensajes de
    voz y las revisiones semanales no se responden solos. Tras una respuesta automática el mensaje del cliente queda
    «sin leer»: Marcos la revisa al abrir el chat.
 
@@ -77,8 +102,9 @@ alimentarios, remite a un profesional y avisa a Marcos. Lo que escriben los clie
 3. Desplegar el servidor y abrir la versión nueva de Central de Marcos.
 4. Escribir sus «respuestas básicas» en «✨ Asistente y hoy» antes de encender las automáticas.
 5. Decidir si enciende «Respuestas automáticas básicas» (empieza apagado) y revisar los primeros días.
-6. Actualizar `docs/PRIVACIDAD.md` (ya hay una fila) y el aviso a clientes: el texto de algunos mensajes pasa por
-   Anthropic cuando Marcos usa el asistente; **verificar la retención de Anthropic** antes de declararlo.
+6. `docs/PRIVACIDAD.md` y `/privacy` (ES y EN) ya describen el paso del chat descifrado por Anthropic. Falta (**A VERIFICAR con
+   abogado**) decidir si hace falta un aviso o consentimiento específico del cliente y **verificar la retención de Anthropic**
+   antes de declararlo en las tiendas.
 
 ## Pruebas
 

@@ -284,8 +284,8 @@ export function chatSend(id: string, kind: 'text' | 'audio', box: SealedBox): Pr
   return authorized('/v1/chat/send', { id, kind, box }, {}, 30_000);
 }
 
-export function chatList(after: number): Promise<{ messages: ChatWireMessage[]; more: boolean }> {
-  return authorized('/v1/chat/list', { after }, {}, 20_000);
+export function chatList(after: number, window?: { latest?: boolean; before?: number }): Promise<{ messages: ChatWireMessage[]; more: boolean }> {
+  return authorized('/v1/chat/list', window?.latest ? { latest: true } : window?.before ? { before: window.before } : { after }, {}, 20_000);
 }
 
 export function chatRead(upTo: number): Promise<{ ok: boolean }> {

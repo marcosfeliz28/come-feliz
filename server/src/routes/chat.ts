@@ -6,7 +6,8 @@
  *   POST /v1/chat/info                         → { coachBoxKey, myKey }
  *   POST /v1/chat/key   { publicKey }          → { ok }
  *   POST /v1/chat/send  { id, kind, box }      → { seq, createdAt }
- *   POST /v1/chat/list  { after? }             → { messages, more }
+ *   POST /v1/chat/list  { after? | latest? | before? } → { messages, more }  (after: forward from a cursor, more = newer exist;
+ *                                              latest / before: the newest page / the page before a message, more = older exist)
  *   POST /v1/chat/read  { upTo }               → { ok }
  *   POST /v1/chat/file  { id, idx }            → { box, total }   one sealed part of a PDF (docs/CHAT_PLANES_PDF.md)
  * Every client route except info (two public keys) and /v1/chat/plans (diets already delivered) answers 403 plan_required without a personalized plan (chatEligible).
@@ -105,6 +106,18 @@ async function listMessages(db: D1Database, appUserId: string, after: number) {
   return { messages: results.slice(0, CHAT_LIMITS.listPage).map(chatView), more: results.length > CHAT_LIMITS.listPage };
 }
 
+/**
+ * The newest page of a conversation: the last `listPage` messages (before `before` when given), oldest first.
+ * `more` tells whether there are older messages. The phone opens a long chat with this, then follows by cursor.
+ */
+async function listRecent(db: D1Database, appUserId: string, before: number | null) {
+  const { results } = await db
+    .prepare("SELECT seq, id, app_user_id, sender, kind, box, created_at, read_at FROM chat_messages WHERE app_user_id = ? AND (? IS NULL OR seq < ?) ORDER BY seq DESC LIMIT ?")
+    .bind(appUserId, before, before, CHAT_LIMITS.listPage + 1)
+    .all<ChatRow>();
+  return { messages: results.slice(0, CHAT_LIMITS.listPage).reverse().map(chatView), more: results.length > CHAT_LIMITS.listPage };
+}
+
 /** Stores a message once: a retry with the same id answers the stored one. */
 async function store(db: D1Database, appUserId: string, sender: "client" | "coach", id: string, kind: ChatKind, box: unknown, now: number) {
   const text = JSON.stringify(box);
@@ -183,6 +196,9 @@ export async function handleChatSend(request: Request, env: Env, deps: ChatDeps 
 export async function handleChatList(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
   const c = await client(request, env, deps, SMALL_BODY);
   if ((await reserveAttempt(env.DB, `chat-list:${c.appUserId}`, hourBucket(c.now), 240)) === null) throw rateLimited("chat_list");
+  // `latest: true` → the newest page; `before: seq` → the page just before that message (older history on demand).
+  if (c.body.latest === true) return json(await listRecent(env.DB, c.appUserId, null));
+  if (Number.isSafeInteger(c.body.before) && (c.body.before as number) > 0) return json(await listRecent(env.DB, c.appUserId, c.body.before as number));
   return json(await listMessages(env.DB, c.appUserId, seqOf(c.body.after)));
 }
 

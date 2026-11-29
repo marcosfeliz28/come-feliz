@@ -17,3 +17,21 @@ export function aiConsentIsCurrent(stored: unknown): boolean {
 export function newAiConsent(now: Date = new Date()): AiConsent {
   return { version: AI_CONSENT_VERSION, provider: AI_PROVIDER.id, acceptedAt: now.toISOString() };
 }
+
+/**
+ * The consent as it is NOW, read right before an upload (not the one read when the photo was chosen): false if it was
+ * withdrawn in Settings, changed (new text version or provider) or cannot be read. Used by every send, retries included.
+ */
+export async function aiConsentNow(read: () => Promise<unknown>): Promise<boolean> {
+  try {
+    return aiConsentIsCurrent(await read());
+  } catch {
+    return false;
+  }
+}
+
+/** Runs `upload` only if the consent is current at this moment; otherwise nothing leaves the phone. */
+export async function uploadIfConsented<T>(read: () => Promise<unknown>, upload: () => Promise<T>): Promise<{ sent: true; value: T } | { sent: false }> {
+  if (!(await aiConsentNow(read))) return { sent: false };
+  return { sent: true, value: await upload() };
+}

@@ -5,7 +5,7 @@
  * box from another key is shown as unreadable instead of being trusted.
  */
 import { decodeText, encodeText } from '../chatPayload';
-import { loadChat, markChatRead, sendChatAudio, sendChatText, startChat, type ChatDeps, type ChatWireMessage } from '../chatClient';
+import { loadChat, loadNewChat, loadOlderChat, loadRecentChat, markChatRead, mergeChat, sendChatAudio, sendChatText, startChat, type ChatDeps, type ChatWireMessage } from '../chatClient';
 import { generateBoxKeys, open, seal, type SealedBox } from '../e2e';
 
 const random = (n: number) => globalThis.crypto.getRandomValues(new Uint8Array(n));
@@ -34,7 +34,11 @@ describe('chat client', () => {
         server.state.registers++;
       },
       send: async (_id, kind, box) => server.add('client', kind, box),
-      list: async (after) => {
+      list: async (after, window) => {
+        if (window?.latest || window?.before) {
+          const older = server.state.messages.filter((m) => !window.before || m.seq < window.before);
+          return { messages: older.slice(-pageSize), more: older.length > pageSize };
+        }
         const rest = server.state.messages.filter((m) => m.seq > after);
         return { messages: rest.slice(0, pageSize), more: rest.length > pageSize };
       },
@@ -75,5 +79,41 @@ describe('chat client', () => {
     expect(all[2]!.audio).toMatchObject({ type: 'audio/mp4', seconds: 3 });
     await markChatRead(d, all);
     expect(server.state.read).toBe(4);
+  });
+
+  it('a very long history: opens with the newest window, polls by cursor, loads older pages on demand', async () => {
+    const server = fakeServer(coach.publicKey);
+    const d = deps(server, 100);
+    const s = await startChat(d);
+    // 6000 messages: far above what 50 pages of 100 could ever reach from the start.
+    // (the same sealed box under every seq: only the paging is under test, and sealing 6000 boxes would be slow)
+    const box = seal(encodeText('mensaje'), coach, [phone.publicKey, coach.publicKey], random);
+    for (let i = 1; i <= 6000; i++) server.add('coach', 'text', box);
+    const spy = jest.spyOn(d, 'list');
+    const recent = await loadRecentChat(d, s);
+    expect(recent.messages).toHaveLength(100);
+    expect(recent.messages[99]!.seq).toBe(6000); // the newest message is never cut off
+    expect(recent.messages[0]!.seq).toBe(5901);
+    expect(recent.hasOlder).toBe(true);
+    expect(spy).toHaveBeenCalledTimes(1);
+
+    // New messages arrive: the poll asks after the newest seq only, and opens only those.
+    spy.mockClear();
+    server.add('coach', 'text', seal(encodeText('nuevo'), coach, [phone.publicKey, coach.publicKey], random));
+    const fresh = await loadNewChat(d, s, recent.messages[99]!.seq);
+    expect(spy).toHaveBeenCalledWith(6000);
+    expect(fresh.map((m) => [m.seq, m.text])).toEqual([[6001, 'nuevo']]);
+    expect(await loadNewChat(d, s, 6001)).toEqual([]);
+
+    // Older history: one page at a time, before the oldest shown.
+    const all = mergeChat(recent.messages, fresh);
+    const older = await loadOlderChat(d, s, all[0]!.seq);
+    expect(older.messages[older.messages.length - 1]!.seq).toBe(5900);
+    expect(older.messages).toHaveLength(100);
+    expect(older.hasOlder).toBe(true);
+    const merged = mergeChat(older.messages, all);
+    expect(merged).toHaveLength(201);
+    expect(merged.map((m) => m.seq)).toEqual([...merged.map((m) => m.seq)].sort((a, b) => a - b));
+    expect(mergeChat(merged, merged)).toHaveLength(201); // no repeats
   });
 });

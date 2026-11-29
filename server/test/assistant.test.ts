@@ -8,7 +8,7 @@ import type { Env } from "../src/env";
 import { bytesToBase64Url } from "../src/lib/base64url";
 import { coachSignedText } from "../src/lib/chat";
 import type { HttpError } from "../src/lib/http";
-import { breaksBrand, buildAssistantRequest, CRISIS_MESSAGE, redLine } from "../src/lib/assistant";
+import { breaksBrand, buildAssistantRequest, CRISIS_MESSAGE, parseFaq, redactPersonal, redLine } from "../src/lib/assistant";
 import { handleAssistantClassify, handleAssistantDraft, handleAssistantSummary } from "../src/routes/assistant";
 import { makeEnv, NOW } from "./helpers/setup";
 
@@ -180,18 +180,60 @@ describe("assistant: summary (Seguimiento)", () => {
   });
 });
 
-describe("assistant: automatic basic answers", () => {
-  const faqAnswer = [
-    JSON.stringify({ category: "faq_photos", confident: true, in_faq: true }),
-    JSON.stringify({ answerable: true, reply: "Usa el botón de la cámara en la app." }),
-  ];
+describe("assistant: automatic basic answers (the model only selects an approved entry)", () => {
+  const APPROVED = "Para enviar fotos de tu comida usa el botón de la cámara en la app.";
+  const pick = (over: Record<string, unknown> = {}) => JSON.stringify({ category: "faq", entry_id: "f1", confident: true, fully_answers: true, ...over });
+  const FAQ2 = `Fotos: ${APPROVED}\nChequeos: Los chequeos son los domingos.`;
+  const msgs2 = (text: string, name = "Ana García") => ({ name, faq: FAQ2, messages: [{ from: "coach", text: "¿Cómo vas?" }, { from: "client", text }] });
 
-  it("answers an FAQ question, labeled as the assistant's", async () => {
-    const f = fakeClaude(faqAnswer);
-    const r = await classify(world().env, msgs("¿Cómo te mando la foto de mi comida?"), f.claude);
-    expect(r.data).toMatchObject({ decision: "auto", category: "faq_photos", label: "Asistente de Marcos" });
-    expect(r.data!.reply).toBe("🤖 Asistente de Marcos: Usa el botón de la cámara en la app.");
-    expect(f.sent).toHaveLength(2);
+  it("parseFaq: one entry per «Título: texto» line or paragraph, ids f1…, over-long entries skipped", () => {
+    expect(parseFaq(FAQ2)).toEqual([
+      { id: "f1", title: "Fotos", text: APPROVED },
+      { id: "f2", title: "Chequeos", text: "Los chequeos son los domingos." },
+    ]);
+    expect(parseFaq("Pagos: línea uno\nlínea dos\n\nSolo texto suelto")).toMatchObject([{ id: "f1", text: "línea uno\nlínea dos" }, { id: "f2", text: "Solo texto suelto" }]);
+    expect(parseFaq("Largo: " + "x".repeat(1300))).toEqual([]);
+    expect(parseFaq("")).toEqual([]);
+  });
+
+  it("sends EXACTLY the approved text of the selected entry, with the first name added by the server", async () => {
+    const f = fakeClaude([pick()]);
+    const r = await classify(world().env, msgs2("¿Cómo te mando la foto de mi comida?"), f.claude);
+    expect(r.data).toMatchObject({ decision: "auto", category: "faq", entryId: "f1", label: "Asistente de Marcos" });
+    expect(r.data!.reply).toBe(`🤖 Asistente de Marcos: Hola Ana. ${APPROVED}`);
+    expect(f.sent).toHaveLength(1); // one call: no model-written prose
+    const out = f.sent[0]!.body.output_config.format.schema;
+    expect(out.additionalProperties).toBe(false);
+    expect(out.properties.entry_id.enum).toEqual(["f1", "f2", "none"]);
+  });
+
+  it("without a name, no greeting; the text is still the approved one", async () => {
+    const r = await classify(world().env, msgs2("¿Cómo mando fotos?", ""), fakeClaude([pick()]).claude);
+    expect(r.data!.reply).toBe(`🤖 Asistente de Marcos: ${APPROVED}`);
+  });
+
+  it("the model's words never reach the client: extra fields or an invented id are ignored or sent to Marcos", async () => {
+    const r1 = await classify(world().env, msgs2("¿Cómo mando fotos?"), fakeClaude([JSON.stringify({ category: "faq", entry_id: "f1", confident: true, fully_answers: true, reply: "Te garantizo resultados" })]).claude);
+    expect(r1.data!.reply).toBe(`🤖 Asistente de Marcos: Hola Ana. ${APPROVED}`);
+    const r2 = await classify(world().env, msgs2("¿Cómo mando fotos?"), fakeClaude([pick({ entry_id: "f9" })]).claude);
+    expect(r2.data).toMatchObject({ decision: "marcos", reason: "no_entry" });
+  });
+
+  it.each([
+    ["out of the FAQ (none)", { entry_id: "none" }],
+    ["uncertain classification", { confident: false }],
+    ["ambiguous: the entry does not fully answer", { fully_answers: false }],
+    ["other category", { category: "for_marcos" }],
+    ["unknown category", { category: "whatever" }],
+  ])("%s → para Marcos", async (_n, over) => {
+    const r = await classify(world().env, msgs2("¿Cuánto cuesta y además me das rutina?"), fakeClaude([pick(over)]).claude);
+    expect(r.data).toMatchObject({ decision: "marcos" });
+    expect(r.data!.reply).toBeUndefined();
+  });
+
+  it("unreadable model output → error, never an answer", async () => {
+    const r = await classify(world().env, msgs2("hola"), fakeClaude(["no es json"]).claude);
+    expect(r.status).toBe(502);
   });
 
   it.each([
@@ -202,7 +244,7 @@ describe("assistant: automatic basic answers", () => {
     "¿Me puedes cambiar la dieta? No me gusta el pollo",
     "Quiero tomar creatina",
     "Me siento con mucha ansiedad",
-  ])("red line «%s» goes to Marcos and Claude is never asked to answer", async (text) => {
+  ])("red line «%s» goes to Marcos and Claude is never called", async (text) => {
     const f = fakeClaude([]);
     const r = await classify(world().env, msgs(text), f.claude);
     expect(r.data).toMatchObject({ decision: "marcos", category: "health_or_diet" });
@@ -220,47 +262,70 @@ describe("assistant: automatic basic answers", () => {
   });
 
   it("a crisis the model notices (no keywords) is also fixed text, not its own words", async () => {
-    const f = fakeClaude([JSON.stringify({ category: "crisis", confident: true, in_faq: false })]);
-    const r = await classify(world().env, msgs("Siento que todo da igual últimamente"), f.claude);
+    const r = await classify(world().env, msgs("Siento que todo da igual últimamente"), fakeClaude([pick({ category: "crisis", entry_id: "none" })]).claude);
     expect(r.data).toMatchObject({ decision: "crisis" });
     expect(r.data!.reply).toContain(CRISIS_MESSAGE);
   });
 
-  it("health/diet classified by the model → Marcos, no second call", async () => {
-    const f = fakeClaude([JSON.stringify({ category: "health_or_diet", confident: true, in_faq: false })]);
+  it("health/diet classified by the model → Marcos, one call", async () => {
+    const f = fakeClaude([pick({ category: "health_or_diet", entry_id: "none" })]);
     const r = await classify(world().env, msgs("¿Puedo comer arroz de noche si quiero bajar?"), f.claude);
     expect(r.data).toMatchObject({ decision: "marcos", category: "health_or_diet" });
     expect(f.sent).toHaveLength(1);
   });
 
-  it("doubt, or not in Marcos's FAQ → Marcos; empty FAQ → Marcos without calling Claude", async () => {
-    const f1 = fakeClaude([JSON.stringify({ category: "faq_schedule", confident: false, in_faq: true })]);
-    expect((await classify(world().env, msgs("¿A qué hora abren?"), f1.claude)).data).toMatchObject({ decision: "marcos" });
-    const f2 = fakeClaude([JSON.stringify({ category: "faq_payment", confident: true, in_faq: false })]);
-    expect((await classify(world().env, msgs("¿Cuánto cuesta?"), f2.claude)).data).toMatchObject({ decision: "marcos" });
-    const f3 = fakeClaude([]);
-    expect((await classify(world().env, { messages: [{ from: "client", text: "¿cómo mando fotos?" }] }, f3.claude)).data).toMatchObject({ decision: "marcos", reason: "no_faq" });
-    expect(f3.sent).toHaveLength(0);
-  });
-
-  it("a model reply that breaks a red line or the brand is dropped → Marcos", async () => {
-    for (const reply of ["Te garantizo resultados.", "Tómate una pastilla y descansa."]) {
-      const f = fakeClaude([JSON.stringify({ category: "faq_app", confident: true, in_faq: true }), JSON.stringify({ answerable: true, reply })]);
-      const r = await classify(world().env, msgs("¿Cómo uso la app?"), f.claude);
-      expect(r.data).toMatchObject({ decision: "marcos", reason: "reply_check" });
-    }
+  it("empty FAQ → Marcos without calling Claude", async () => {
+    const f = fakeClaude([]);
+    expect((await classify(world().env, { messages: [{ from: "client", text: "¿cómo mando fotos?" }] }, f.claude)).data).toMatchObject({ decision: "marcos", reason: "no_faq" });
+    expect(f.sent).toHaveLength(0);
   });
 
   it("a refusal never auto-answers", async () => {
     const f = fakeClaude([{ stop_reason: "refusal", content: [] }]);
-    expect((await classify(world().env, msgs("¿Cómo uso la app?"), f.claude)).data).toMatchObject({ decision: "marcos", reason: "ai_refused" });
+    expect((await classify(world().env, msgs2("¿Cómo uso la app?"), f.claude)).data).toMatchObject({ decision: "marcos", reason: "ai_refused" });
   });
 
-  it("answers only from the FAQ: the prompt carries it as the only source", async () => {
-    const f = fakeClaude(faqAnswer);
-    await classify(world().env, msgs("¿Cómo te mando la foto?"), f.claude);
-    expect(f.sent[1]!.body.system[1].text).toContain(FAQ);
-    expect(f.sent[1]!.body.system[1].cache_control).toEqual({ type: "ephemeral" });
+  it("the approved list goes in the user turn (ids to choose), the client's name does not", async () => {
+    const f = fakeClaude([pick()]);
+    await classify(world().env, msgs2("Soy Ana García, mi cel es 809-555-1234, ¿cómo mando fotos?"), f.claude);
+    const sent = JSON.stringify(f.sent[0]!.body);
+    expect(f.sent[0]!.body.messages[0].content).toContain("[f1] Fotos:");
+    expect(sent).not.toContain("García");
+    expect(sent).not.toContain("809-555-1234");
+  });
+});
+
+describe("assistant: data minimization (S01)", () => {
+  it("redactPersonal replaces the client's name and contact details with «Cliente»", () => {
+    const out = redactPersonal("Soy Ana García, escríbeme a ana@correo.com o al +1 809 555 1234, mira https://x.co/a o @ana_g", "Ana García");
+    expect(out).not.toMatch(/Ana|García|correo|809|x\.co|@ana/);
+    expect(out).toContain("Cliente");
+    expect(redactPersonal("Banana", "Ana")).toBe("Banana");
+  });
+
+  it("draft: the name never goes to Claude, only the last messages, and no notes unless asked", async () => {
+    const lines = Array.from({ length: 30 }, (_, i) => ({ from: i % 2 ? "coach" : "client", text: `mensaje-${i} de Ana` }));
+    const f = fakeClaude(["ok", "ok"]);
+    await draft(world().env, { name: "Ana", note: "NOTA-PRIVADA-123", faq: FAQ, messages: lines }, f.claude);
+    const text = f.sent[0]!.body.messages[0].content as string;
+    expect(text).not.toContain("NOTA-PRIVADA-123");
+    expect(text).not.toContain("Ana");
+    expect(text).toContain("mensaje-29");
+    expect(text).not.toContain("mensaje-17");
+    expect(text.match(/mensaje-/g)).toHaveLength(12);
+    await draft(world().env, { name: "Ana", note: "NOTA-PRIVADA-123 de Ana", includeNotes: true, faq: FAQ, messages: lines }, f.claude);
+    const withNote = f.sent[1]!.body.messages[0].content as string;
+    expect(withNote).toContain("NOTA-PRIVADA-123");
+    expect(withNote).not.toContain("de Ana\n</notas>");
+  });
+
+  it("summary: notes and tags only with includeNotes", async () => {
+    const f = fakeClaude([JSON.stringify({ summary: "s", actions: [] }), JSON.stringify({ summary: "s", actions: [] })]);
+    const body = { name: "Ana", note: "NOTA-PRIVADA-123", tags: ["etiqueta-x"], messages: [{ from: "client", text: "hola" }], facts: {} };
+    await summary(world().env, body, f.claude);
+    expect(f.sent[0]!.body.messages[0].content).not.toMatch(/NOTA-PRIVADA|etiqueta-x/);
+    await summary(world().env, { ...body, includeNotes: true }, f.claude);
+    expect(f.sent[1]!.body.messages[0].content).toMatch(/NOTA-PRIVADA[\s\S]*etiqueta-x/);
   });
 });
 
@@ -272,7 +337,7 @@ describe("assistant: privacy", () => {
     await draft(w.env, msgs(SECRET_TEXT), fakeClaude([{ status: 429 }]).claude);
     await draft(w.env, msgs(SECRET_TEXT), fakeClaude([{ stop_reason: "refusal", content: [] }]).claude);
     await summary(w.env, msgs(SECRET_TEXT), fakeClaude([JSON.stringify({ summary: "s", actions: [] })]).claude);
-    await classify(w.env, msgs(SECRET_TEXT), fakeClaude([JSON.stringify({ category: "for_marcos", confident: true, in_faq: false })]).claude);
+    await classify(w.env, msgs(SECRET_TEXT), fakeClaude([JSON.stringify({ category: "for_marcos", entry_id: "none", confident: true, fully_answers: false })]).claude);
     await classify(w.env, msgs("Ya no quiero vivir " + SECRET_TEXT), fakeClaude([]).claude);
     const logged = JSON.stringify(spies.flatMap((s) => s.mock.calls));
     expect(logged).not.toContain(SECRET_TEXT);
