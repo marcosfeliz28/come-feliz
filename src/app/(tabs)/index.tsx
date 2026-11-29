@@ -14,7 +14,8 @@ import { MicrosCard } from '../../components/MicrosCard';
 import { MilestoneCard, StreakLine } from '../../components/StreakCard';
 import { ED, EdBrand, EdIconButton, EdScreen, EdSectionTitle, EdTitle } from '../../components/editorial';
 import { BalanceCard, HoyHeroLight, MealPhotoCard, MoveRoutineCard, MovementCard, NutritionCard, TodayPlanCard, WaterCard } from '../../components/hoyEditorial';
-import { DayHeader, DaySummaryCard, MealRow, NextStepCard, WhatToEatCard } from '../../components/today';
+import { TuDiaCard } from '../../components/TuDiaCard';
+import { DayHeader, MealRow, NextStepCard, WhatToEatCard } from '../../components/today';
 import type { IconName } from '../../components/ui';
 import { Card, Divider, ErrorNote, SectionTitle, SwitchRow } from '../../components/ui';
 import { UndoBar } from '../../components/UndoBar';
@@ -328,7 +329,7 @@ export default function TodayScreen() {
   const first = (
     <>
       {loaded ? (
-        <DaySummaryCard
+        <TuDiaCard
           totals={totals}
           goals={dayGoals}
           empty={entries.length === 0}
