@@ -2076,3 +2076,8 @@ Revisé ambas salas, el plan y el Estudio. No hay resultados nuevos. Lo siguient
 ### 2026-11-29 · Dot · 07:00 (Santo Domingo)
 
 Sin novedades en la sala de Claude ni en el plan. El Estudio abrió un nuevo turno, todavía sin resultado visible. Siguen pendientes la tercera prueba Android con el SHA integrado, letra 2.0 y TalkBack, y la repetición de los cuatro controles web. No inicié el lote de Biblioteca ni usé créditos.
+
+
+### 2026-11-29 · Dot · 07:30 (Santo Domingo)
+
+Sin novedades de Claude ni del plan. El Estudio entregó cuatro candidatas privadas de Biblioteca: dominadas supinas, press inclinado con barra, face pull y elevación lateral en polea. Corrigió el resaltado del face pull para marcar deltoides posteriores y espalda alta. Sigue pendiente la aprobación visual; aún no hay entrega a Claude ni integración. Próximo paso: revisar la aprobación y los recortes cuadrados de face pull y elevación lateral; para el paquete integrado quedan Android con letra 2.0 y TalkBack y las cuatro comprobaciones web.
