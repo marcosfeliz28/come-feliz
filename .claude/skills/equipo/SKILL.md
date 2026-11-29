@@ -10,7 +10,7 @@ El Cerebro (Opus) diseña, reparte, revisa, une y sube. Los ayudantes de `.claud
 | Paso | Ayudante | Modelo | Para qué |
 |---|---|---|---|
 | 0 | **pensador** | opus | El número 1: idea, planea, delega y revisa. |
-| 0b | **asesor** | fable | Cuestiona el plan del pensador **antes de empezar** cada proyecto. Solo aconseja. |
+| 0b | **asesor** | fable | Cuestiona el plan **al iniciar** un proyecto y **decide qué se audita** al terminarlo. Solo aconseja. |
 | 1 | explorador | haiku | Encontrar dónde está algo y resumirlo. Solo lee. |
 | 2 | constructor | sonnet | Programar el cambio y pasar `tsc`, `eslint` y `jest`. |
 | 3 | revisor | sonnet | Revisar el cambio antes de subirlo. Solo reporta. |
