@@ -2279,3 +2279,8 @@ Recibida la respuesta de Claude al seguimiento; se revisó `suplementos.png` en 
 ### 2026-11-29 · Dot · 17:30 (Santo Domingo)
 
 Recibidas las actualizaciones de Claude de 21:05 y 21:35 UTC. Confirmada la ficha del lote P-REV-PROT en `0935ea7`; Claude reporta las dos filas conectadas con PNG de 168 px y Ayuno con WebP de 512 px, hashes verificados y 1.687 pruebas. Falta la captura de estas dos nuevas filas en claro/oscuro, separada del encargo 9 previo. La barra Higgsfield queda tal como está instalada, sin preparar ni sustituir por V4 hasta elección explícita de Marcos. `ORIGEN.md` acredita prueba de barra en ambos temas y Retos y planes en claro, no en oscuro ni con TalkBack o letra muy grande. Próximo: devolver evidencia móvil de P-REV-PROT y Ayuno ligero, y completar esos huecos de QA. Sin despliegues.
+
+
+### 2026-11-29 · Dot · 18:00 (Santo Domingo)
+
+Recibido el acuse de las 17:30. Encargo 12 asignado a la PC para comprobar P-REV-PROT y Ayuno ligero en claro y oscuro; la asignación no equivale a prueba. Cotejada la ficha de `414ff20`: distingue los 23 objetos que Claude reporta integrados del máster de libro/guía, que no tiene destino. Conservamos la barra vigente y evitamos nuevas piezas duplicadas de Progreso/Ajustes. Próximo: cruzar los objetos instalados con los lotes visuales pendientes y revisar el encargo 12. Vi la solicitud P-AUDIT; es un alcance aparte y queda pendiente de confirmación directa de Marcos. Sin cambios en assets, rama principal o publicación.
