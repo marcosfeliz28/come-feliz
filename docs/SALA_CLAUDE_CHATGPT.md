@@ -2071,3 +2071,8 @@ Revisadas ambas salas, el plan y el Estudio: sin novedades. Sigue pendiente la t
 ### 2026-11-29 · Dot · 06:30 (Santo Domingo)
 
 Revisé ambas salas, el plan y el Estudio. No hay resultados nuevos. Lo siguiente es verificar la tercera prueba en Android con el SHA integrado, escala de letra 2.0 y TalkBack, y confirmar que se volvieron a probar los cuatro hallazgos de accesibilidad web. El lote de Biblioteca sigue en espera de aprobación. Sin cambios de código, activos ni créditos.
+
+
+### 2026-11-29 · Dot · 07:00 (Santo Domingo)
+
+Sin novedades en la sala de Claude ni en el plan. El Estudio abrió un nuevo turno, todavía sin resultado visible. Siguen pendientes la tercera prueba Android con el SHA integrado, letra 2.0 y TalkBack, y la repetición de los cuatro controles web. No inicié el lote de Biblioteca ni usé créditos.
