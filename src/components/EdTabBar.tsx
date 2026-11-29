@@ -1,21 +1,28 @@
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { useState } from 'react';
-import { Pressable, useWindowDimensions, View } from 'react-native';
+import { Image, Pressable, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { estimateLabelEm, fitTabLayout, TAB_BAR_EDGE, TAB_ITEM_MIN_WIDTH, TAB_MAX_FONT_MULTIPLIER } from '../lib/tabLayout';
 import { tabBarSidePadding } from '../lib/webLayout';
 import { edType, useColors } from '../theme';
-import { TabIcon, type TabIconName } from './TabIcon';
+import { TabIcon } from './TabIcon';
 import { Text } from './typography';
 
-const ICON: Record<string, TabIconName> = { index: 'hoy', progress: 'progreso', coach: 'coach', settings: 'ajustes' };
+/** Real photographs of objects (owner's approval, 29 Nov 2026, made in Higgsfield). Decorative: the label names the tab. */
+const PHOTO: Record<string, ImageSourcePropType> = {
+  index: require('../../assets/icons/tabs/hoy.webp'),
+  progress: require('../../assets/icons/tabs/progreso.webp'),
+  log: require('../../assets/icons/tabs/registrar.webp'),
+  coach: require('../../assets/icons/tabs/coach.webp'),
+  settings: require('../../assets/icons/tabs/ajustes.webp'),
+};
 
 /**
- * The bottom bar, v2 (approved 26 Nov 2026; designs 29/30, tipo-nav-v2): Hoy, Progreso, the round «Registrar» button, Coach and
- * Ajustes in five equal zones. The tab bar sits on the card color with a fine top border; inactive tabs are ink, the current one
- * is the action color (terracotta in light, peach in dark) with a heavier icon (2.3 against 1.8) and a short bar under it, so
- * the state does not rely on color alone. «Registrar» is a 40 round action button with a plus. Labels stay at 16 and every
+ * The bottom bar (designs 29/30, tipo-nav-v2; photographs since 29 Nov 2026): Hoy, Progreso, «Registrar», Coach and
+ * Ajustes in five equal zones. The tab bar sits on the card color with a fine top border; inactive labels are ink, the current one
+ * is the action color (terracotta in light, peach in dark) with a short bar under it, so the state does not rely on color alone.
+ * «Registrar» is a plate with a round plus on it. Labels stay at 16 and every
  * zone is at least 70 tall. Audit A (28 Nov 2026): items are sized to their labels and a real gap is kept between item boxes
  * (see `lib/tabLayout.ts`); large text lowers the label size toward 16 instead of letting neighbours touch.
  */
@@ -70,14 +77,17 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
             accessibilityRole="tab"
             accessibilityState={{ selected: focused }}
             accessibilityLabel={options.tabBarAccessibilityLabel ?? title}
-            style={({ pressed }) => ({ flexGrow: 1, flexShrink: 0, flexBasis: 'auto', minWidth: TAB_ITEM_MIN_WIDTH, minHeight: 70, alignItems: 'center', justifyContent: 'center', gap: isLog ? 1 : 5, opacity: pressed ? 0.8 : 1 })}
+            style={({ pressed }) => ({ flexGrow: 1, flexShrink: 0, flexBasis: 'auto', minWidth: TAB_ITEM_MIN_WIDTH, minHeight: 70, alignItems: 'center', justifyContent: 'center', gap: isLog ? 1 : 3, opacity: pressed ? 0.8 : 1 })}
           >
             {isLog ? (
-              <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: c.edPeach, alignItems: 'center', justifyContent: 'center' }}>
-                <TabIcon name="registrar" size={24} color={c.edOnPeach} focused />
+              <View style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
+                <Image source={PHOTO.log} accessible={false} style={{ position: 'absolute', width: 44, height: 44 }} />
+                <View style={{ width: 24, height: 24, borderRadius: 12, backgroundColor: c.edPeach, alignItems: 'center', justifyContent: 'center' }}>
+                  <TabIcon name="registrar" size={16} color={c.edOnPeach} focused />
+                </View>
               </View>
             ) : (
-              <TabIcon name={ICON[route.name] ?? 'hoy'} size={26} color={color} focused={focused} />
+              <Image source={PHOTO[route.name] ?? PHOTO.index} accessible={false} style={{ width: 34, height: 34 }} />
             )}
             <Text
               numberOfLines={2}

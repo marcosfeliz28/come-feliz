@@ -2,7 +2,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View, useWindowDimensions } from 'react-native';
+import { Image, Pressable, View, useWindowDimensions, type ImageSourcePropType } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
@@ -207,8 +207,9 @@ export type ListIcon = keyof typeof ICONS;
 /**
  * A row of the plain lists (Coach and Servicios): icon, bold title, helper text, and on the right an arrow, a state word or nothing.
  * Rows share their hairlines: each has a top line, and the list closes with `ListEnd`.
+ * A `photo` (decorative, the title sits next to it) takes the place of the line icon.
  */
-export function ListRow({ icon, title, text, end, onPress, hint, label, first = true }: { icon: ListIcon; title: string; text?: string; end?: 'arrow' | string; onPress?: (() => void) | null; hint?: string; label?: string; first?: boolean }) {
+export function ListRow({ icon, photo, title, text, end, onPress, hint, label, first = true }: { icon: ListIcon; photo?: ImageSourcePropType; title: string; text?: string; end?: 'arrow' | string; onPress?: (() => void) | null; hint?: string; label?: string; first?: boolean }) {
   const c = useColors();
   const { fontScale } = useWindowDimensions();
   const state = end && end !== 'arrow' ? end : undefined;
@@ -218,9 +219,13 @@ export function ListRow({ icon, title, text, end, onPress, hint, label, first = 
   const body = (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 74, paddingVertical: 12, borderTopWidth: first ? 1 : 0, borderBottomWidth: 1, borderColor: c.edBorder }}>
       <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        <Svg width={30} height={30} viewBox="0 0 34 34">
-          <Path d={ICONS[icon]} stroke={c.edPeach} strokeWidth={1.8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        </Svg>
+        {photo ? (
+          <Image source={photo} accessible={false} style={{ width: 64, height: 64, borderRadius: 14 }} />
+        ) : (
+          <Svg width={30} height={30} viewBox="0 0 34 34">
+            <Path d={ICONS[icon]} stroke={c.edPeach} strokeWidth={1.8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          </Svg>
+        )}
       </View>
       <View style={{ flex: 1, gap: 3 }}>
         <Text style={[{ color: c.text }, edType('button'), { fontSize: 17, fontWeight: '700' }]}>{title}</Text>
