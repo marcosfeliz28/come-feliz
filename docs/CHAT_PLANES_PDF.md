@@ -21,7 +21,7 @@ Pedido del dueño (29 de noviembre de 2026): que los clientes puedan hablar con 
 
 `chatEligible()` (`server/src/lib/chat.ts`) mira solo las tablas del servidor, sin llamar a RevenueCat. Entra quien tiene un **plan personalizado** (`kind = 'plan'`) comprado, no reembolsado, en uno de estos estados: esperando el formulario, en revisión, entregado, activo, en pausa, o terminado hace menos de 30 días. Quedan fuera: retos de 21 días, reembolsados, «no viable», borrados y planes terminados hace más de 30 días.
 
-- Se exige en `info`, `key`, `send`, `list`, `read` y `file`. Sin plan: 403 `plan_required`. `/v1/chat/plans` (dietas ya entregadas) no se exige.
+- Se exige en `key`, `send`, `list`, `read` y `file`. Sin plan: 403 `plan_required`. No se exigen `/v1/chat/plans` (dietas ya entregadas) ni `info` (solo dos llaves públicas): así «Mi plan» sigue mostrando las dietas entregadas aunque el chat esté cerrado (plan vencido hace más de 30 días o reembolsado).
 - «Esperando el formulario» y «en revisión» deben pasar: el cliente registra su llave del chat para mandar el formulario de salud.
 - La app solo muestra la pantalla «Disponible con un plan» (botón «Ver planes», va a Servicios/Planes) cuando el servidor responde `plan_required`.
 - **Pregunta para Marcos:** ¿los retos de 21 días también tienen chat? Hoy no (pidió «los planes»). Cambiarlo es una línea en `chatEligible`.

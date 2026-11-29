@@ -81,10 +81,11 @@ function setup() {
 describe("the chat is for clients with a plan", () => {
   it("refuses everything without a bought personalized plan; the server decides", async () => {
     const w = setup();
-    for (const h of [handleChatInfo, handleChatKey, handleChatSend, handleChatList, handleChatRead, handleChatFile]) {
+    for (const h of [handleChatKey, handleChatSend, handleChatList, handleChatRead, handleChatFile]) {
       expect(await w.call(h, A, { publicKey: w.phone.publicKey })).toMatchObject({ status: 403, code: "plan_required" });
     }
-    // The diets already delivered stay readable.
+    // The diets already delivered stay readable: the plans list and the coach's public key (info) are not gated.
+    expect((await w.call(handleChatInfo, A, {})).status).toBe(200);
     expect((await w.call(handleChatPlans, A, {})).status).toBe(200);
   });
 
@@ -92,11 +93,11 @@ describe("the chat is for clients with a plan", () => {
     for (const state of ["form_pending", "in_review", "delivered", "active", "paused"]) {
       const w = setup();
       seedPlan(w.d1, A, state);
-      expect((await w.call(handleChatInfo, A, {})).status, state).toBe(200);
+      expect((await w.call(handleChatList, A, {})).status, state).toBe(200);
     }
     const recent = setup();
     seedPlan(recent.d1, A, "finished", { updatedAt: NOW - 5 * DAY_MS });
-    expect((await recent.call(handleChatInfo, A, {})).status).toBe(200);
+    expect((await recent.call(handleChatList, A, {})).status).toBe(200);
 
     const refused: [string, () => ReturnType<typeof setup>][] = [
       ["a 21-day challenge", () => { const w = setup(); seedPlan(w.d1, A, "active", { kind: "guide" }); return w; }],
@@ -107,7 +108,7 @@ describe("the chat is for clients with a plan", () => {
       ["someone else's plan", () => { const w = setup(); seedPlan(w.d1, B, "active"); return w; }],
     ];
     for (const [name, make] of refused) {
-      expect(await make().call(handleChatInfo, A, {}), name).toMatchObject({ status: 403, code: "plan_required" });
+      expect(await make().call(handleChatList, A, {}), name).toMatchObject({ status: 403, code: "plan_required" });
     }
   });
 });

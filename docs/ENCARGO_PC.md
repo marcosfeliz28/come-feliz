@@ -259,3 +259,17 @@ Base: `claude/expo-calorie-counter-app-8ltevm`, punta `197f448` o posterior. Haz
 > - El informe 8 ya está unido.
 > - La gráfica de Peso ahora dice «Primer registro… Último…» al lector de pantalla (commit 2dba59b). Compruébalo con `uiautomator dump` en weight.
 > - TalkBack: espera el sí de Marcos. No lo actives sin él.
+
+## Encargo 10 (29 nov): TalkBack, ya autorizado por Marcos («autorizo a todo»)
+- Haz el punto 4 del encargo 8 en la app instalada, la normal; no hace falta la versión `.storetest`.
+- Recorre 5 minutos Hoy, Añadir comida, Progreso, Peso y Ajustes, y anota lo que lee mal o no lee. Comprueba que la gráfica de Peso ahora dice «Primer registro… Último…».
+- Al terminar, desactiva TalkBack.
+- Entrega: `assets/ui/qa/android-talkback-2026-11-29/INFORME.md` en la rama `claude/pc-android-qa-7`.
+
+## Encargo 11 (29 nov): recorrido de imágenes en el teléfono
+Marcos dice que todavía hay muchas imágenes pobres en la app. Hazlo después del encargo 10 (TalkBack).
+1. Abre en el teléfono **cada pantalla** de la app, en claro, y toma una captura de cada una: Hoy, Registrar y sus subpantallas, Progreso y cada fila, Coach, Planes, Ajustes y cada fila, y las pantallas vacías.
+2. Haz una tabla en `assets/ui/qa/android-imagenes-2026-11-29/INVENTARIO.md` con: pantalla, elemento (icono, foto o dibujo), si se ve **pobre, plano o de juego** (sí/no) y la captura.
+   - No marques las 24 nuevas de Higgsfield; las está poniendo la nube.
+3. **No generes ni cambies imágenes.**
+4. Push a `claude/pc-android-qa-8`.

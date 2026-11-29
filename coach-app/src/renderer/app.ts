@@ -5,6 +5,7 @@
  */
 import { checkInDisplayText, parseCheckIn, type CheckIn } from '../../../src/lib/checkin';
 import { brandWarnings, fillReply } from '../clientCare';
+import { assistantPane, assistBar, type Ui } from './assistantUi';
 import { answerText, type Answer } from '../../../src/lib/intakeForm';
 import { challengeExercises } from '../../../src/lib/ownExercises';
 import { type PlanContent } from '../../../src/lib/planContent';
@@ -26,7 +27,7 @@ const root = document.getElementById('app')!;
 let threads: Thread[] = [];
 let current: Thread | null = null;
 let view: 'chat' | 'plans' = 'chat';
-let section: 'clients' | 'challenge' | 'replies' | 'todo' = 'clients';
+let section: 'clients' | 'challenge' | 'replies' | 'todo' | 'assistant' = 'clients';
 let search = '';
 let replies: string[] = [];
 let error = '';
@@ -140,7 +141,7 @@ async function renderMain(): Promise<void> {
     });
   };
   const side = el('aside', { class: 'side' },
-    el('header', {}, el('h1', { textContent: 'Clientes' }), el('span', { class: 'muted', textContent: threads.length ? `${threads.length} con chat` : 'Todavía nadie te ha escrito.' }), find, todoButton(), challengeButton(), repliesButton()),
+    el('header', {}, el('h1', { textContent: 'Clientes' }), el('span', { class: 'muted', textContent: threads.length ? `${threads.length} con chat` : 'Todavía nadie te ha escrito.' }), find, todoButton(), challengeButton(), repliesButton(), assistantButton()),
     urgent.length ? el('h2', { class: 'group', textContent: `Necesitan atención (${urgent.length})` }) : null,
     urgent.length ? clientList(urgent, true) : null,
     el('h2', { class: 'group', textContent: 'Todos' }),
@@ -150,6 +151,7 @@ async function renderMain(): Promise<void> {
     section === 'todo' ? await todoPane()
     : section === 'challenge' ? await challengePane()
     : section === 'replies' ? repliesPane()
+    : section === 'assistant' ? await assistantPane(assistantUi)
     : current ? await (view === 'plans' ? plansPane(current) : chatPane(current))
     : el('section', { class: 'empty' }, el('p', { textContent: error || 'Elige un cliente para ver su chat.' }));
   root.replaceChildren(el('div', { class: 'layout' }, side, right));
@@ -210,7 +212,7 @@ async function chatPane(t: Thread): Promise<HTMLElement> {
   return el('section', { class: 'chat with-notes' },
     el('header', {}, el('h2', { textContent: t.name ?? shortId(t.client) }), name, plansButton()),
     el('div', { class: 'split' }, log, notesPanel(t)),
-    el('div', { class: 'compose' }, text, send, el('div', { class: 'row' }, quick, record, pdfButton(t), whatsapp, errorLine())),
+    el('div', { class: 'compose' }, text, send, el('div', { class: 'row' }, quick, record, pdfButton(t), whatsapp, errorLine()), assistBar(assistantUi, t.client, text)),
   );
 }
 
@@ -276,6 +278,28 @@ async function savedReplyPicker(t: Thread, box: HTMLTextAreaElement): Promise<HT
     pick.value = '';
   };
   return pick;
+}
+
+const assistantUi: Ui = {
+  el,
+  call,
+  error: () => error,
+  open: (client) => {
+    current = threads.find((t) => t.client === client) ?? current;
+    view = 'chat';
+    section = 'clients';
+    void renderMain();
+  },
+};
+
+function assistantButton(): HTMLElement {
+  const b = el('button', { class: 'ghost', textContent: '✨ Asistente y hoy' });
+  b.onclick = () => {
+    section = 'assistant';
+    current = null;
+    void renderMain();
+  };
+  return b;
 }
 
 function repliesButton(): HTMLElement {

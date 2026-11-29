@@ -3,7 +3,7 @@
  * PDF files of the chat (src/lib/chatPdf.ts): what counts as a PDF, the header every phone and Marcos's program read,
  * cutting into parts and putting them back, and the phone's download through fetchChatPdf.
  */
-import { fetchChatPdf, loadChat, startChat, type ChatDeps, type ChatWireMessage } from '../chatClient';
+import { fetchChatPdf, loadChat, openCoachPlans, planSession, startChat, type ChatDeps, type ChatWireMessage } from '../chatClient';
 import { cleanPdfName, decodePdfHeader, encodePdfHeader, formatSize, isPdf, joinPdf, pdfHeaderFor, PDF_MAX_BYTES, PDF_PART_BYTES, splitPdf } from '../chatPdf';
 import { generateBoxKeys, seal } from '../e2e';
 
@@ -109,5 +109,17 @@ describe('phone download', () => {
     const d = deps({ file: async (_id, idx) => ({ box: stored[idx]!, total: 9 }) });
     const s = await startChat(d);
     await expect(fetchChatPdf(d, s, message.id, header)).rejects.toThrow('bad_pdf');
+  });
+
+  it('«Mi plan» opens delivered diets without registering a key or needing chat access', async () => {
+    const register = jest.fn(async () => {
+      throw new Error('plan_required');
+    });
+    const d = deps({ registerKey: register, info: async () => ({ coachBoxKey: coach.publicKey, myKey: null }), list: async () => { throw new Error('plan_required'); } });
+    const plan = { v: 1, kind: 'diet', title: 'Semana 1', days: [{ label: 'Lunes', meals: [{ name: 'Desayuno', items: [{ food: 'Mangú', amount: '1 taza' }] }] }] };
+    const box = seal(new TextEncoder().encode(JSON.stringify(plan)), coach, to, random);
+    const s = await planSession(d);
+    expect(register).not.toHaveBeenCalled();
+    expect(openCoachPlans([{ id: 'p1', box, updatedAt: 1 }], s)).toMatchObject([{ ok: true, plan: { title: 'Semana 1' } }]);
   });
 });

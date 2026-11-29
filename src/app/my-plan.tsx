@@ -9,7 +9,7 @@ import { BRAND, FEATURES } from '../config';
 import { getLinkedAccount } from '../lib/accountState';
 import { ApiError, chatFile, chatInfo, chatList, chatPlans, chatRead, chatRegisterKey, chatSend } from '../lib/api';
 import { chatKeys, chatRandom } from '../lib/chatKeys';
-import { openCoachPlans, startChat, type ChatDeps, type CoachPlan } from '../lib/chatClient';
+import { openCoachPlans, planSession, type ChatDeps, type CoachPlan } from '../lib/chatClient';
 import { font, spacing, useColors } from '../theme';
 
 /*
@@ -28,7 +28,8 @@ export default function MyPlanScreen() {
   const load = useCallback(async () => {
     try {
       if (!(await getLinkedAccount())) return setState('no_account');
-      const session = await startChat(deps);
+      // The diets already delivered don't need the chat: only the keys. A lapsed plan (403 plan_required) still reads them.
+      const session = await planSession(deps);
       setPlans(openCoachPlans((await chatPlans()).plans, session));
       setState('ready');
     } catch (e) {

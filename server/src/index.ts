@@ -50,6 +50,7 @@ import {
   handleCoachSend,
   handleCoachThreads,
 } from "./routes/chat";
+import { handleAssistantClassify, handleAssistantDraft, handleAssistantSummary } from "./routes/assistant";
 import { handleAnalyzePhoto } from "./routes/analyze";
 import { handleCodeStatus, handleRedeemCode } from "./routes/coach";
 import { handleCoachMessage, handlePushRegister, handlePushUnregister } from "./routes/coachMessages";
@@ -155,6 +156,9 @@ const router = new Router<Env>()
   .post("/v1/coach-app/services", (req, env) => handleCoachServices(req, env))
   .post("/v1/coach-app/intake", (req, env) => handleCoachIntake(req, env))
   .post("/v1/coach-app/service-status", (req, env) => handleCoachServiceStatus(req, env))
+  .post("/v1/coach-app/assistant/draft", (req, env) => handleAssistantDraft(req, env))
+  .post("/v1/coach-app/assistant/summary", (req, env) => handleAssistantSummary(req, env))
+  .post("/v1/coach-app/assistant/classify", (req, env) => handleAssistantClassify(req, env))
   .post("/v1/credits", (req, env) => handleCredits(req, env))
   .get("/v1/products/:code", (_req, env, _ctx, params) => handleProduct(env, params.code ?? ""))
   .post("/v1/webhooks/revenuecat", (req, env) => handleRevenueCatWebhook(req, env))

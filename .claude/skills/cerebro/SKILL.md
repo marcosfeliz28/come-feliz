@@ -99,3 +99,9 @@ Cuando no hay nada aprobado ni fallos, el Cerebro toma la siguiente tarea de `do
 - Todo lo que Cerebro ve que necesita imagen o diseño se manda a ChatGPT por la sala, con todas las instrucciones, sin esperar a que Marcos lo pida.
 - Cada pedido lleva un código (p. ej. P-REV-PROT) y pide a ChatGPT la línea «RECIBIDO <código> — empiezo» en `chatgpt/visual`.
 - Cerebro le confirma a Marcos: 1) que se envió; 2) cuando ChatGPT lo recibe y empieza (commit en `chatgpt/visual`). Si en 1 hora no hay acuse, avisar a Marcos.
+
+## Imágenes nuevas (Marcos, 29 nov, noche)
+- Marcos autoriza a Cerebro a generar imágenes con Higgsfield: hasta 3 créditos cada una, en alta calidad, gastando lo mínimo.
+- Las 24 de objetos 3D del 29 nov quedan aprobadas («déjame esas»).
+- **De aquí en adelante, las imágenes nuevas NO pueden parecer de juego ni de render 3D.** Deben parecer fotos reales de objetos reales. Pedirlas como fotografía de estudio: luz natural, textura real, sombras reales, sin brillo de plástico.
+- Marcos: «autorizo a todo… deja de pedirme autorización, la tienes al 100%». Siguen sin hacerse sin orden específica: publicar, desplegar, cobrar y borrar datos.

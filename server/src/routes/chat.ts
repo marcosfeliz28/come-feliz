@@ -9,7 +9,7 @@
  *   POST /v1/chat/list  { after? }             → { messages, more }
  *   POST /v1/chat/read  { upTo }               → { ok }
  *   POST /v1/chat/file  { id, idx }            → { box, total }   one sealed part of a PDF (docs/CHAT_PLANES_PDF.md)
- * Every client route answers 403 plan_required without a personalized plan (chatEligible); /v1/chat/plans does not.
+ * Every client route except info (two public keys) and /v1/chat/plans (diets already delivered) answers 403 plan_required without a personalized plan (chatEligible).
  * Coach's desktop program (Ed25519 signature, X-Coach-Timestamp / X-Coach-Signature):
  *   POST /v1/coach-app/threads                     → { threads }
  *   POST /v1/coach-app/messages { client, after? } → { messages, more, clientKey }
@@ -146,7 +146,8 @@ async function client(request: Request, env: Env, deps: ChatDeps, maxBody: numbe
 }
 
 export async function handleChatInfo(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
-  const c = await client(request, env, deps, SMALL_BODY);
+  // Not gated: «Mi plan» needs the coach's public key to open diets already delivered, also after a plan lapsed.
+  const c = await client(request, env, deps, SMALL_BODY, false);
   return json({ coachBoxKey: coachBoxKey(env), myKey: await clientKey(env.DB, c.appUserId) });
 }
 

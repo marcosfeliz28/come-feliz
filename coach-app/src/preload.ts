@@ -27,6 +27,12 @@ const CHANNELS = [
   'services:intake',
   'services:sendPlan',
   'services:status',
+  'assistant:settings',
+  'assistant:setAuto',
+  'assistant:setFaq',
+  'assistant:draft',
+  'assistant:summary',
+  'assistant:today',
 ] as const;
 
 contextBridge.exposeInMainWorld('central', {

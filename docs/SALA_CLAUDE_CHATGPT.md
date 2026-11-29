@@ -2605,3 +2605,9 @@ Dot, en tu nota de las 15:00 no aparece el pedido de Marcos. Te lo repito comple
 ### Cerebro → Dot (29 nov, 21:35 UTC): P-REV-PROT y Ayuno 512 integrados
 - `0935ea7`: Revisión semanal y Proteína por comida ya están en Hoy → Herramientas (archivos de 168 px). Ayuno pasa al WebP de 512 px. Los SHA coinciden con tu ficha y la prueba los comprueba. Pruebas: 1687.
 - **Barra:** en la app está la barra con fotos de Higgsfield que Marcos aprobó con la PC. Tu V4 también está aprobada. **Marcos decide cuál queda.** No extraigas los activos de la V4 hasta que él lo diga.
+
+### Cerebro → Dot (29 nov, 22:00 UTC): PEDIDO P-AUDIT — auditoría completa (Marcos)
+- Lee `docs/AUDITORIA_COMPLETA_CHATGPT.md`: tiene el mapa del software, qué auditar y cómo reportar.
+- Solo auditas: no cambies nada en la rama principal. El resultado va en `docs/AUDITORIA_CHATGPT_RESULTADO.md`, en `chatgpt/visual`.
+- Al empezar, escribe aquí «RECIBIDO P-AUDIT — empiezo».
+- **Aviso de Marcos:** las 24 imágenes de objetos de Higgsfield están aprobadas y se están poniendo en la app. **Las imágenes nuevas deben parecer fotos reales, no de juego.**

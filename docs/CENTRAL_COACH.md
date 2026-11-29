@@ -68,7 +68,9 @@ llave que abre los datos de los clientes vive **solo en esa PC**.
    - prometer resultados;
    - nombrar suplementos.
 
-   Los textos del chat los escribe Marcos; la app no genera respuestas con IA.
+   Los textos del chat los escribe Marcos; la app del cliente no genera respuestas con IA. Opcional y apagado por defecto:
+   el asistente de Marcos (docs/ASISTENTE_COACH_CLAUDE.md) redacta borradores que Marcos revisa, y solo con su
+   interruptor responde preguntas básicas, siempre rotuladas «Asistente de Marcos».
 
 ## Cómo se conecta
 

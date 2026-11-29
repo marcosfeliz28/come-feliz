@@ -7,6 +7,7 @@ import { Text } from '../components/typography';
 
 import { FoodArt } from '../components/FoodArt';
 import { ListScreen } from '../components/ListScreen';
+import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
 import { Button, Chip, EmptyState, ErrorNote, Field, InfoNote, Loading, PageHeader, Screen, Small, type IconName } from '../components/ui';
 import { LOCAL_FOODS } from '../data/foods-latam';
 import { getEntriesForDate, kvGet, kvSet, listFavoriteKeys, listFoodUseCounts, setFavorite } from '../db/repo';
@@ -230,7 +231,7 @@ export default function WhatToEatScreen() {
   );
 
   const empty = goalReached ? (
-    <EmptyState icon="checkmark-circle-outline" text={t('whatToEat.goalReached')} />
+    <EmptyState icon="checkmark-circle-outline" object={HIGGSFIELD_EMPTY.whatToEat} text={t('whatToEat.goalReached')} />
   ) : (
     <View style={{ gap: spacing.md }}>
       <EmptyState icon="search" text={

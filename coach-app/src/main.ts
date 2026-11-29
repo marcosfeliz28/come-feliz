@@ -18,6 +18,8 @@ import { parseGuideTemplate } from '../../src/lib/guideTemplate';
 import { cleanNote, cleanReplies, cleanTags, DEFAULT_REPLIES, needsAttention } from './clientCare';
 import { CoachClient, createCoachKeys, DEFAULT_SERVER, publicKeys, ServerError, type CoachKeys, type CoachService } from './core';
 import { planProblem } from './todoPlans';
+import { cleanAssistant, DEFAULT_ASSISTANT, type AssistantSettings } from './assistant';
+import { assistantApi, autoRound, type AssistantHost } from './assistantMain';
 
 const random = (n: number) => new Uint8Array(randomBytes(n));
 const file = (name: string) => path.join(app.getPath('userData'), name);
@@ -32,6 +34,7 @@ type Settings = {
   notes: Record<string, string>;
   tags: Record<string, string[]>;
   replies: string[];
+  assistant?: AssistantSettings;
 };
 
 let keys: CoachKeys | null = null;
@@ -116,7 +119,40 @@ async function serviceWithKey(serviceId: string): Promise<{ service: CoachServic
   return { service, clientKey: thread.clientKey };
 }
 
+const assistantHost: AssistantHost = {
+  client: () => client,
+  assistant: () => settings.assistant ?? DEFAULT_ASSISTANT,
+  setAssistant: async (next) => {
+    settings.assistant = next;
+    await writeProtected('settings.bin', settings);
+  },
+  names: () => settings.names,
+  notes: () => settings.notes,
+  tags: () => settings.tags,
+  notify: (body) => {
+    if (Notification.isSupported()) new Notification({ title: 'Central de Marcos', body }).show();
+  },
+  now: () => Date.now(),
+};
+
 function registerIpc(): void {
+  const assistant = assistantApi(assistantHost);
+  handle('assistant:settings', () => assistant.settings());
+  handle('assistant:setAuto', (on: unknown) => assistant.setAuto(on === true));
+  handle('assistant:setFaq', (faq: unknown) => {
+    if (typeof faq !== 'string' || faq.length > 6000) throw new Error('Las preguntas frecuentes son demasiado largas.');
+    return assistant.setFaq(faq);
+  });
+  handle('assistant:draft', (id: unknown, hint: unknown) => {
+    if (!isText(id, 128)) throw new Error('Cliente no válido.');
+    return assistant.draft(id, typeof hint === 'string' ? hint.slice(0, 300) : '');
+  });
+  handle('assistant:summary', (id: unknown) => {
+    if (!isText(id, 128)) throw new Error('Cliente no válido.');
+    return assistant.summary(id);
+  });
+  handle('assistant:today', () => assistant.today());
+
   handle('setup:status', async () => ({ hasKeys: keys !== null, backupDone: settings.backupDone, server: settings.server, encryption: safeStorage.isEncryptionAvailable() }));
 
   handle('setup:create', async () => {
@@ -360,6 +396,7 @@ async function poll(): Promise<void> {
       new Notification({ title: 'Central de Marcos', body: 'Tienes un mensaje nuevo de un cliente.' }).show();
     }
     lastUnread = unread;
+    await autoRound(assistantHost, threads);
     win?.webContents.send('chat:changed');
   } catch {
     // Offline or chat off: tried again on the next round.
@@ -390,6 +427,7 @@ app.whenReady().then(async () => {
   });
   keys = await readProtected<CoachKeys>('keys.bin');
   settings = { ...settings, ...((await readProtected<Settings>('settings.bin')) ?? {}) };
+  settings.assistant = cleanAssistant(settings.assistant);
   connect();
   registerIpc();
   await createWindow();

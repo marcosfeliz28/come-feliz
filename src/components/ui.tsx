@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useState, type ComponentProps, type ReactNode } from 'react';
+import { createContext, useContext, useState, type ComponentProps, type ReactNode } from 'react';
 import type React from 'react';
 import {
   ActivityIndicator,
   Image,
+  type ImageSourcePropType,
   PixelRatio,
   Platform,
   Pressable,
@@ -66,9 +67,9 @@ export function Screen({ children, contentStyle, ...rest }: ScrollViewProps & { 
   );
 }
 
-export function Card({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
+export function Card({ children, style, leadCell }: { children: ReactNode; style?: StyleProp<ViewStyle>; leadCell?: boolean }) {
   const c = useColors();
-  return (
+  const body = (
     <View
       style={[
         {
@@ -82,6 +83,33 @@ export function Card({ children, style }: { children: ReactNode; style?: StylePr
       ]}
     >
       {children}
+    </View>
+  );
+  return leadCell ? <LeadCellContext.Provider value>{body}</LeadCellContext.Provider> : body;
+}
+
+/**
+ * A list card whose rows may carry a 56 dp object picture: with `leadCell` (Card) every row's leading mark, icon or picture,
+ * sits in the same 56 dp wide cell, so the texts line up whichever rows have a picture.
+ */
+export const LeadCellContext = createContext(false);
+export const LEAD_CELL = 56;
+
+/** The 56 dp leading cell: the approved object picture (decorative, hidden from screen readers) or, as a fallback, the icon. */
+export function LeadCell({ image, children }: { image?: ImageSourcePropType; children?: ReactNode }) {
+  return (
+    <View style={{ width: LEAD_CELL, height: image ? LEAD_CELL : undefined, alignItems: 'center', justifyContent: 'center' }}>
+      {image ? (
+        <Image
+          accessible={false}
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          source={image}
+          style={{ width: LEAD_CELL, height: LEAD_CELL }}
+        />
+      ) : (
+        children
+      )}
     </View>
   );
 }
@@ -473,6 +501,7 @@ export function ListRow({
   iconNode,
   iconColor,
   chevron,
+  image,
 }: {
   title: string;
   subtitle?: string;
@@ -483,8 +512,12 @@ export function ListRow({
   iconNode?: ReactNode;
   iconColor?: string;
   chevron?: boolean;
+  /** An approved object picture (decorative) in the 56 dp leading cell, instead of the icon (kept as the fallback). */
+  image?: ImageSourcePropType;
 }) {
   const c = useColors();
+  const cell = useContext(LeadCellContext) || !!image;
+  const lead = iconNode ?? (icon && <Ionicons name={icon} size={22} color={iconColor ?? c.primary} />);
   // Enlarged text: a long name («Estiramiento de pantorrilla en pared») gets four lines instead of being cut at two.
   const lines = useTextScale() > 1.15 ? 4 : 2;
   return (
@@ -498,11 +531,11 @@ export function ListRow({
         alignItems: 'center',
         gap: spacing.md,
         minHeight: 56,
-        paddingVertical: spacing.md,
+        paddingVertical: image ? spacing.sm : spacing.md,
         opacity: pressed ? 0.6 : 1,
       })}
     >
-      {iconNode ?? (icon && <Ionicons name={icon} size={22} color={iconColor ?? c.primary} />)}
+      {cell ? <LeadCell image={image}>{lead}</LeadCell> : lead}
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ color: c.text, fontSize: font.body }} numberOfLines={lines}>
           {title}
@@ -537,9 +570,11 @@ export function SwitchRow({
   icon?: IconName;
 }) {
   const c = useColors();
+  const cell = useContext(LeadCellContext);
+  const mark = icon && <Ionicons name={icon} size={22} color={c.primary} />;
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.md }}>
-      {icon && <Ionicons name={icon} size={22} color={c.primary} />}
+      {cell ? <LeadCell>{mark}</LeadCell> : mark}
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ color: c.text, fontSize: font.body }}>{title}</Text>
         {subtitle ? <Text style={{ color: c.textMuted, fontSize: font.small }}>{subtitle}</Text> : null}

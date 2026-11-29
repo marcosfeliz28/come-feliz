@@ -52,6 +52,12 @@ export async function startChat(deps: ChatDeps): Promise<ChatSession> {
   return { coachKey: info.coachBoxKey, me };
 }
 
+/** The keys needed to open the diets Marcos delivered: never registers the phone's key, so it works without chat access. */
+export async function planSession(deps: ChatDeps): Promise<ChatSession> {
+  const me = await deps.keys();
+  return { coachKey: (await deps.info()).coachBoxKey, me };
+}
+
 export function openChatMessage(m: ChatWireMessage, s: ChatSession): ChatMessage {
   const base = { seq: m.seq, id: m.id, sender: m.sender, kind: m.kind, createdAt: m.createdAt, readAt: m.readAt };
   try {

@@ -12,6 +12,7 @@ import { LockedCard } from '../../components/LockedCard';
 import { WeeklySummaryCard } from '../../components/WeeklySummaryCard';
 import { ED, EdScreen, EdSectionTitle } from '../../components/editorial';
 import { GoalsCard, NoRecordsCard, ProgressHero, useProgressLayout, WeekMovementCard, WeekWeightCard, type WeekWeight } from '../../components/progresoEditorial';
+import { HIGGSFIELD_EMPTY, HIGGSFIELD_OBJECTS, TOOL_OBJECTS } from '../../components/approvedObjects';
 import { Card, Chip, Divider, EmptyState, ErrorNote, InfoNote, ListRow, SectionTitle, Segmented, Small, useTextScale, type IconName } from '../../components/ui';
 import { getDailyTotals, getWaterRange, listCompleteDays, listWeights, listWorkoutSetsForDate, type DayTotals, type WeightRow } from '../../db/repo';
 import { currentLocale } from '../../i18n';
@@ -198,7 +199,7 @@ export default function ProgressScreen() {
       {locked ? (
         <LockedCard title={t('progress.lockedTitle')} body={t('progress.lockedBody')} icon="stats-chart" />
       ) : !data ? null : logged.length === 0 && data.weights.length === 0 ? (
-        <EmptyState icon="stats-chart-outline" text={t('progress.noData')} />
+        <EmptyState icon="stats-chart-outline" object={HIGGSFIELD_EMPTY.stats} text={t('progress.noData')} />
       ) : (
         <>
           {/* The period and its average, with how many days it includes (PRO01). */}
@@ -299,19 +300,19 @@ export default function ProgressScreen() {
 
       {/* After the period and its charts (board 4): last week's summary and the habits. */}
       {!hideNumbers && goals && week && (week.logged > 0 || week.weightChange !== null) && <WeeklySummaryCard stats={week} goals={goals} units={units} />}
-      <Card style={{ paddingVertical: spacing.xs }}>
+      <Card leadCell style={{ paddingVertical: spacing.xs }}>
         <ListRow icon="calendar-outline" title={t('month.title')} subtitle={t('month.rowHint')} chevron onPress={() => router.push('/month')} />
         <ListRow icon="flame-outline" title={t('consistency.title')} subtitle={t('consistency.rowHint')} chevron onPress={() => router.push('/consistency')} />
         <ListRow icon="checkbox-outline" title={t('habits.title')} subtitle={t('habits.rowHint')} chevron onPress={() => router.push('/habits')} />
-        <ListRow icon="ribbon-outline" title={t('wins.title')} subtitle={t('wins.rowHint')} chevron onPress={() => router.push('/wins')} />
-        <ListRow icon="medkit-outline" title={t('supplements.title')} subtitle={t('supplements.rowHint')} chevron onPress={() => router.push('/supplements')} />
-        <ListRow icon="barbell-outline" title={t('workout.title')} subtitle={t('workout.rowHint')} chevron onPress={() => router.push('/workout')} />
-        <ListRow icon="list-outline" title={t('routines.title')} subtitle={t('routines.rowHint')} chevron onPress={() => router.push('/routines')} />
+        <ListRow icon="ribbon-outline" image={HIGGSFIELD_OBJECTS.wins} title={t('wins.title')} subtitle={t('wins.rowHint')} chevron onPress={() => router.push('/wins')} />
+        <ListRow icon="medkit-outline" image={HIGGSFIELD_OBJECTS.supplements} title={t('supplements.title')} subtitle={t('supplements.rowHint')} chevron onPress={() => router.push('/supplements')} />
+        <ListRow icon="barbell-outline" image={HIGGSFIELD_OBJECTS.workout} title={t('workout.title')} subtitle={t('workout.rowHint')} chevron onPress={() => router.push('/workout')} />
+        <ListRow icon="list-outline" image={TOOL_OBJECTS.routines} title={t('routines.title')} subtitle={t('routines.rowHint')} chevron onPress={() => router.push('/routines')} />
       </Card>
 
       {advanced && (
-        <Card style={{ paddingVertical: spacing.xs }}>
-          <ListRow icon="body-outline" title={t('measurements.title')} subtitle={t('measurements.rowHint')} chevron onPress={() => router.push('/measurements')} />
+        <Card leadCell style={{ paddingVertical: spacing.xs }}>
+          <ListRow icon="body-outline" image={HIGGSFIELD_OBJECTS.measurements} title={t('measurements.title')} subtitle={t('measurements.rowHint')} chevron onPress={() => router.push('/measurements')} />
           <Divider />
           <ListRow
             icon="images-outline"

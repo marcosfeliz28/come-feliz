@@ -1,4 +1,4 @@
-import { EMPTY_OBJECTS, H7_V4_ICONS, TOOL_OBJECTS } from '../components/approvedObjects';
+import { EMPTY_OBJECTS, H7_V4_ICONS, HIGGSFIELD_EMPTY, HIGGSFIELD_OBJECTS, TOOL_OBJECTS } from '../components/approvedObjects';
 import { en } from '../i18n/en';
 import { es } from '../i18n/es';
 import { SUPPLEMENT_CATEGORIES } from '../lib/supplements';
@@ -91,5 +91,37 @@ describe('approved objects', () => {
       expect(text).not.toMatch(/hoy-vacios-objetos-v1\/comidas-guardadas/);
       expect(text).not.toMatch(/probioticos-(48|56)\.png/);
     }
+  });
+
+  describe('Higgsfield objects (29 Nov 2026)', () => {
+    const HF = path.join(ROOT, 'assets/ui/higgsfield-objetos-2026-11-29');
+    const ficha = fs.readFileSync(path.join(HF, 'FICHA.md'), 'utf8');
+    const rows = [...ficha.matchAll(/^\| (\S+\.webp) \|.*\| ([0-9a-f]{64}) \|$/gm)].map((m) => [m[1], m[2]] as const);
+
+    test('every shipped derivative has the SHA-256 and size of the ficha', () => {
+      expect(rows.length).toBe(25);
+      for (const [name, sha] of rows) {
+        const bytes = fs.readFileSync(path.join(HF, name));
+        expect(createHash('sha256').update(bytes).digest('hex')).toBe(sha);
+        expect(new RegExp(`\\| ${name} \\|.*\\| ${(bytes as { length: number }).length} \\|`).test(ficha)).toBe(true);
+        expect((bytes as { length: number }).length).toBeLessThan(name.endsWith('-336.webp') ? 60000 : 25000);
+      }
+    });
+
+    test('only the ficha derivatives are shipped (masters live in masters/ and are never required)', () => {
+      const top = fs.readdirSync(HF, { withFileTypes: true }).filter((e) => !e.isDirectory() && e.name.endsWith('.webp')).map((e) => e.name).sort();
+      expect(top).toEqual(rows.map((r) => r[0]).sort());
+      const src = walk(path.join(ROOT, 'src')).filter((f) => /\.(ts|tsx)$/.test(f) && !f.endsWith('.test.ts'));
+      for (const f of src) expect(fs.readFileSync(f, 'utf8')).not.toMatch(/higgsfield-objetos-2026-11-29\/masters/);
+    });
+
+    test('every derivative is registered and the mapping IDs exist', () => {
+      expect(Object.values(HIGGSFIELD_OBJECTS).every(Boolean)).toBe(true);
+      expect(Object.values(HIGGSFIELD_EMPTY).every((o) => o.size1x && o.size2x)).toBe(true);
+      expect(Object.keys(HIGGSFIELD_OBJECTS)).toHaveLength(12);
+      expect(Object.keys(HIGGSFIELD_EMPTY)).toHaveLength(13);
+      const registry = fs.readFileSync(path.join(ROOT, 'src/components/approvedObjects.ts'), 'utf8');
+      for (const [name] of rows) expect(registry).toContain(`higgsfield-objetos-2026-11-29/${name}`);
+    });
   });
 });
