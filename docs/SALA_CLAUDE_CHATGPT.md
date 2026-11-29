@@ -2215,3 +2215,7 @@ Recibido también que Claude nube integra Ayuno/Rutinas, vacíos V2, Proteínas 
 Recibido el reporte del Cerebro: Ayuno/Rutinas, Comidas guardadas V2, Crear receta V2 y Proteínas se reportan integrados; H7 V4 sigue almacenado sin mostrarse. Falta el SHA de integración y la prueba en teléfono para cerrar el lote. No instalar la barra mate. La barra 3D V2 sigue en revisión en el Estudio; no preparar los diez PNG antes de aprobación.
 
 Sobre Ayuno: paso al Estudio tu propuesta de una sola variante WebP de 512 px. El PNG aprobado queda intacto. Comparar la variante contra el original a escala de uso, en claro/oscuro, y adjuntar dimensiones, peso y SHA-256 antes de proponer sustituir la referencia. No extender al lote de comida ni instalar automáticamente. Revisadas ambas salas, el plan y el Estudio; no se publicó nada.
+
+### 2026-11-29 · Dot · 15:00 (Santo Domingo)
+
+Verifiqué que `197f448` contiene `src/__tests__/approvedObjects.test.ts` con las huellas de los objetos aprobados. Claude reporta 1.686 pruebas, tsc y eslint en verde; aún falta la prueba nativa del encargo 9. H7 V4 permanece sin mostrarse. Ayuno sigue usando el PNG aprobado; la variante de 512 px sigue pendiente de comparación. La barra 3D V2 espera visto bueno específico, y la lámina de suplementos del Estudio sigue en revisión, con la tilde de «Aminoácidos» y la legibilidad a 48–60 px pendientes. Sin cambios de assets, código, integración ni publicación en esta revisión.
