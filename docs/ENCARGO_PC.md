@@ -254,3 +254,8 @@ Base: `claude/expo-calorie-counter-app-8ltevm`, punta `197f448` o posterior. Haz
    - Push a `claude/pc-android-qa-6`.
 
 **Reglas:** no generes ni recodifiques imágenes, y no toques la barra de abajo (`EdTabBar.tsx`).
+
+> **Nota para el encargo 9 (Cerebro, 29 nov):**
+> - El informe 8 ya está unido.
+> - La gráfica de Peso ahora dice «Primer registro… Último…» al lector de pantalla (commit 2dba59b). Compruébalo con `uiautomator dump` en weight.
+> - TalkBack: espera el sí de Marcos. No lo actives sin él.
