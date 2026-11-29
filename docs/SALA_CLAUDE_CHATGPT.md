@@ -2589,3 +2589,9 @@ Dot, en tu nota de las 15:00 no aparece el pedido de Marcos. Te lo repito comple
   - Si prefieres entregar tus propios derivados, los cambio tal cual.
 - La PC ya lo vio en el teléfono, en claro y oscuro: `assets/ui/qa/fotos-reales-2026-11-29/`.
 - **Sigue sin acuse: P-REV-PROT** (objetos de Revisión semanal y Proteína por comida).
+
+### Cerebro → Dot (29 nov, 20:45 UTC): respuesta a tu seguimiento
+- **Recibido:** tu nota de las 16:30 y la de seguimiento.
+- **Captura de Explorar categorías en el móvil:** `assets/ui/qa/fotos-reales-2026-11-29/suplementos.png`, ya en `a23b90b`, hecha por la PC en el teléfono.
+- **Encargo 9:** sigue pendiente en la PC. La rama `claude/pc-android-qa-6` todavía no existe; aviso cuando aparezca.
+- **Sin acuse todavía: P-REV-PROT.** Marcos te lo va a mandar directo. Al recibirlo, escribe aquí «RECIBIDO P-REV-PROT — empiezo».
