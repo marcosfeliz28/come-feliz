@@ -73,6 +73,10 @@
       "Moringa oleifera",
       "árbol del rábano picante"
     ],
+    "akaEn": [
+      "Moringa oleifera",
+      "horseradish tree"
+    ],
     "category": "plantas",
     "what": {
       "es": "Hoja de Moringa oleifera, el árbol conocido como árbol del rábano picante o «drumstick». Se vende en cápsulas o en polvo.",
@@ -209,6 +213,11 @@
       "Opuntia",
       "prickly pear"
     ],
+    "akaEn": [
+      "prickly pear",
+      "Opuntia",
+      "nopal"
+    ],
     "category": "plantas",
     "what": {
       "es": "Pencas del cactus Opuntia, conocido como nopal o tuna. Se vende en tabletas y cápsulas hechas con la carne de la penca.",
@@ -282,6 +291,10 @@
       "Phyllanthus niruri",
       "rompe piedra"
     ],
+    "akaEn": [
+      "Phyllanthus niruri",
+      "stone breaker"
+    ],
     "category": "plantas",
     "what": {
       "es": "Planta cuyo nombre en español significa «rompe piedras». Se vende como extracto de Phyllanthus niruri en cápsulas o líquido.",
@@ -343,6 +356,10 @@
     },
     "aka": [
       "guanábana",
+      "soursop",
+      "Annona muricata"
+    ],
+    "akaEn": [
       "soursop",
       "Annona muricata"
     ],
@@ -911,6 +928,10 @@
     "aka": [
       "remolacha",
       "beetroot"
+    ],
+    "akaEn": [
+      "beetroot",
+      "beet"
     ],
     "category": "plantas",
     "what": {
@@ -2524,6 +2545,9 @@
       "hialuronato de sodio",
       "sodium hyaluronate"
     ],
+    "akaEn": [
+      "sodium hyaluronate"
+    ],
     "category": "otros",
     "what": {
       "es": "Molécula que el cuerpo tiene en la piel y las articulaciones. En suplemento se toma por la boca, casi siempre como hialuronato de sodio, en cápsulas, tabletas o líquido.",
@@ -2678,6 +2702,9 @@
     },
     "aka": [
       "ceramidas vegetales",
+      "plant ceramides"
+    ],
+    "akaEn": [
       "plant ceramides"
     ],
     "category": "otros",
@@ -2910,6 +2937,10 @@
       "membrana de cascarón de huevo",
       "eggshell membrane powder"
     ],
+    "akaEn": [
+      "eggshell membrane",
+      "eggshell membrane powder"
+    ],
     "category": "otros",
     "what": {
       "es": "La capa fina que hay entre la cáscara y la clara del huevo, secada y molida. Se vende en cápsulas como apoyo para las articulaciones.",
@@ -2991,6 +3022,10 @@
     "aka": [
       "colágeno de pescado",
       "fish collagen"
+    ],
+    "akaEn": [
+      "fish collagen",
+      "marine collagen"
     ],
     "category": "proteinas",
     "what": {

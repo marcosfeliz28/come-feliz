@@ -6,6 +6,7 @@
       "en": "Whey protein"
     },
     "aka": ["whey", "proteína de suero", "suero de leche"],
+    "akaEn": ["whey", "whey protein", "milk whey"],
     "category": "proteinas",
     "what": {
       "es": "Proteína que sale del suero, el líquido que queda cuando la leche se separa al hacer queso. Se vende sobre todo en polvo.",
@@ -104,6 +105,7 @@
       "en": "Creatine monohydrate"
     },
     "aka": ["creatina", "creatine"],
+    "akaEn": ["creatine"],
     "category": "rendimiento",
     "what": {
       "es": "Sustancia que el cuerpo produce y que también está en la carne roja y los mariscos. Casi toda se guarda en los músculos, donde ayuda a producir energía.",
@@ -198,6 +200,7 @@
       "en": "Collagen peptides"
     },
     "aka": ["colágeno hidrolizado", "colágeno"],
+    "akaEn": ["hydrolyzed collagen", "collagen"],
     "category": "proteinas",
     "what": {
       "es": "Fragmentos pequeños de proteína que se obtienen al descomponer el colágeno animal, presente en el cartílago, los huesos y la piel.",
@@ -282,6 +285,7 @@
       "en": "Vitamin D"
     },
     "aka": ["colecalciferol", "vitamina del sol"],
+    "akaEn": ["cholecalciferol", "sunshine vitamin"],
     "category": "vitaminas",
     "what": {
       "es": "Vitamina liposoluble que ayuda al cuerpo a absorber el calcio para formar huesos normales. El cuerpo la fabrica con el sol y hay pocos alimentos que la tengan.",
@@ -384,6 +388,7 @@
       "en": "Vitamin C"
     },
     "aka": ["ácido ascórbico"],
+    "akaEn": ["ascorbic acid"],
     "category": "vitaminas",
     "what": {
       "es": "Vitamina soluble en agua que ayuda a formar colágeno, a cicatrizar y a absorber el hierro. El cuerpo no la fabrica ni la almacena; viene de frutas y vegetales.",
@@ -476,6 +481,7 @@
       "en": "Vitamin B12"
     },
     "aka": ["cobalamina", "cianocobalamina"],
+    "akaEn": ["cobalamin", "cyanocobalamin"],
     "category": "vitaminas",
     "what": {
       "es": "Vitamina soluble en agua que ayuda a formar glóbulos rojos y a mantener el sistema nervioso. Está sobre todo en alimentos de origen animal.",
@@ -558,6 +564,7 @@
       "en": "B-complex"
     },
     "aka": ["vitaminas del complejo B", "vitaminas B"],
+    "akaEn": ["B-complex vitamins", "B vitamins"],
     "category": "vitaminas",
     "what": {
       "es": "Combinación de varias vitaminas B (como B1, B2, B3, B6, B12 y ácido fólico) que ayudan al cuerpo a usar los alimentos como energía y a formar glóbulos rojos.",
@@ -631,6 +638,7 @@
       "en": "Folic acid (folate)"
     },
     "aka": ["folato", "vitamina B9"],
+    "akaEn": ["folate", "vitamin B9"],
     "category": "vitaminas",
     "what": {
       "es": "Forma sintética del folato, una vitamina B (B9) que el cuerpo necesita para formar glóbulos rojos y ADN. Se añade a muchos granos y también se vende como suplemento.",
@@ -729,6 +737,7 @@
       "en": "Iron"
     },
     "aka": ["suplemento de hierro", "sulfato ferroso"],
+    "akaEn": ["iron supplement", "ferrous sulfate"],
     "category": "minerales",
     "what": {
       "es": "Mineral que el cuerpo necesita para fabricar hemoglobina, la proteína de los glóbulos rojos que lleva el oxígeno. El cuerpo no lo produce, así que viene de la comida.",
@@ -823,6 +832,7 @@
       "en": "Calcium"
     },
     "aka": ["carbonato de calcio", "citrato de calcio"],
+    "akaEn": ["calcium carbonate", "calcium citrate"],
     "category": "minerales",
     "what": {
       "es": "Mineral más abundante del cuerpo, guardado sobre todo en huesos y dientes. También ayuda a los músculos, los nervios y la coagulación de la sangre.",
@@ -910,6 +920,7 @@
       "en": "Magnesium"
     },
     "aka": ["citrato de magnesio", "glicinato de magnesio"],
+    "akaEn": ["magnesium citrate", "magnesium glycinate"],
     "category": "minerales",
     "what": {
       "es": "Mineral que interviene en más de 300 reacciones del cuerpo y ayuda a los nervios, los músculos, el corazón y los huesos.",
@@ -1004,6 +1015,7 @@
       "en": "Zinc"
     },
     "aka": ["suplemento de zinc"],
+    "akaEn": ["zinc supplement"],
     "category": "minerales",
     "what": {
       "es": "Mineral presente en todas las células del cuerpo que apoya las defensas, el crecimiento, la cicatrización y los sentidos del gusto y el olfato.",
@@ -1100,6 +1112,7 @@
       "en": "Potassium"
     },
     "aka": ["suplemento de potasio"],
+    "akaEn": ["potassium supplement"],
     "category": "minerales",
     "what": {
       "es": "Mineral que funciona como electrolito. Ayuda al corazón, los músculos y los huesos y al equilibrio de líquidos y ácidos del cuerpo.",
@@ -1200,6 +1213,7 @@
       "en": "Omega-3 (fish oil)"
     },
     "aka": ["aceite de pescado", "EPA y DHA", "fish oil", "aceite de krill"],
+    "akaEn": ["fish oil", "EPA and DHA", "krill oil"],
     "category": "acidos_grasos",
     "what": {
       "es": "Grasas presentes en el pescado azul y otros alimentos. Los suplementos suelen traer EPA y DHA (aceite de pescado, de hígado de pescado, de krill o de algas).",
@@ -1296,6 +1310,7 @@
       "en": "Melatonin"
     },
     "aka": ["hormona del sueño"],
+    "akaEn": ["sleep hormone"],
     "category": "otros",
     "what": {
       "es": "Hormona que el cerebro produce al oscurecer y que ayuda a regular el reloj interno y el sueño. Los suplementos suelen ser sintéticos.",
@@ -1380,6 +1395,7 @@
       "en": "Ashwagandha"
     },
     "aka": ["Withania somnifera", "ginseng indio"],
+    "akaEn": ["Withania somnifera", "Indian ginseng"],
     "category": "plantas",
     "what": {
       "es": "Arbusto de la India, África y Oriente Medio cuya raíz y hojas se usan en suplementos. Tiene una larga historia en la medicina ayurvédica.",
@@ -1464,6 +1480,7 @@
       "en": "Turmeric (curcumin)"
     },
     "aka": ["curcumina", "Curcuma longa"],
+    "akaEn": ["curcumin", "Curcuma longa"],
     "category": "plantas",
     "what": {
       "es": "Planta de la familia del jengibre cuyo rizoma se usa en la cocina. Su color amarillo viene sobre todo de la curcumina.",
@@ -1646,6 +1663,7 @@
       "en": "Green tea (extract)"
     },
     "aka": ["extracto de té verde", "catequinas", "EGCG"],
+    "akaEn": ["green tea extract", "catechins", "EGCG"],
     "category": "plantas",
     "what": {
       "es": "Extracto de las hojas de Camellia sinensis, que se secan sin fermentar. El té verde en bebida contiene cafeína y catequinas.",
@@ -1742,6 +1760,7 @@
       "en": "Probiotics"
     },
     "aka": ["Lactobacillus", "Bifidobacterium", "flora intestinal"],
+    "akaEn": ["Lactobacillus", "Bifidobacterium", "gut flora"],
     "category": "probioticos",
     "what": {
       "es": "Microorganismos vivos, como bacterias o levaduras, que se toman con la intención de beneficiar la salud. Están en el yogur, los fermentados y los suplementos.",
@@ -1837,6 +1856,7 @@
       "en": "Fiber (psyllium)"
     },
     "aka": ["psyllium", "cáscara de psyllium", "fibra soluble"],
+    "akaEn": ["psyllium", "psyllium husk", "soluble fiber"],
     "category": "otros",
     "what": {
       "es": "Cáscara de la semilla de la planta Plantago ovata. Absorbe agua y forma una masa que ayuda a ablandar o a dar más forma a las heces.",
@@ -1914,6 +1934,7 @@
       "en": "Glucosamine"
     },
     "aka": ["sulfato de glucosamina"],
+    "akaEn": ["glucosamine sulfate"],
     "category": "otros",
     "what": {
       "es": "Componente natural del cartílago de las articulaciones. En EE. UU. se vende como suplemento, sola o junto con condroitina.",
@@ -1998,6 +2019,7 @@
       "en": "Chondroitin"
     },
     "aka": ["sulfato de condroitina"],
+    "akaEn": ["chondroitin sulfate"],
     "category": "otros",
     "what": {
       "es": "Componente natural del cartílago que ayuda a que resista la compresión. Se vende como suplemento, sola o junto con glucosamina.",
@@ -2081,6 +2103,7 @@
       "en": "Coenzyme Q10"
     },
     "aka": ["CoQ10", "ubiquinona", "ubiquinol"],
+    "akaEn": ["CoQ10", "ubiquinone", "ubiquinol"],
     "category": "otros",
     "what": {
       "es": "Sustancia que el cuerpo produce de forma natural. En EE. UU. se vende como suplemento dietético.",
@@ -2165,6 +2188,7 @@
       "en": "Biotin"
     },
     "aka": ["vitamina B7", "vitamina H"],
+    "akaEn": ["vitamin B7", "vitamin H"],
     "category": "vitaminas",
     "what": {
       "es": "Vitamina B (B7) presente en alimentos como el huevo, la leche y el banano. Ayuda al cuerpo a descomponer grasas y carbohidratos.",
@@ -2257,6 +2281,7 @@
       "en": "Vitamin A"
     },
     "aka": ["retinol", "betacaroteno"],
+    "akaEn": ["retinol", "beta-carotene"],
     "category": "vitaminas",
     "what": {
       "es": "Vitamina liposoluble que se guarda en el hígado. Ayuda a la vista, sobre todo con poca luz, a la piel, los huesos y los dientes.",
@@ -2345,6 +2370,7 @@
       "en": "Vitamin E"
     },
     "aka": ["tocoferol", "alfa-tocoferol"],
+    "akaEn": ["tocopherol", "alpha-tocopherol"],
     "category": "vitaminas",
     "what": {
       "es": "Vitamina liposoluble con efecto antioxidante que ayuda a proteger las células y apoya las defensas. Está en aceites vegetales, nueces y semillas.",
@@ -2437,6 +2463,7 @@
       "en": "Vitamin K (including K2)"
     },
     "aka": ["vitamina K2", "K2", "menaquinona", "vitamina de la coagulación"],
+    "akaEn": ["vitamin K2", "K2", "menaquinone", "clotting vitamin"],
     "category": "vitaminas",
     "what": {
       "es": "Vitamina liposoluble que el hígado necesita para fabricar los factores que coagulan la sangre. La fuente consultada habla de la vitamina K en general, sin separar la K2.",
@@ -2513,6 +2540,7 @@
       "en": "Selenium"
     },
     "aka": ["suplemento de selenio"],
+    "akaEn": ["selenium supplement"],
     "category": "minerales",
     "what": {
       "es": "Mineral traza esencial que ayuda al cuerpo a fabricar enzimas antioxidantes que previenen el daño a las células. Viene de la comida.",
@@ -2609,6 +2637,7 @@
       "en": "Iodine"
     },
     "aka": ["suplemento de yodo", "yoduro de potasio"],
+    "akaEn": ["iodine supplement", "potassium iodide"],
     "category": "minerales",
     "what": {
       "es": "Mineral traza que el cuerpo necesita para que la tiroides funcione y fabrique sus hormonas.",
@@ -2786,6 +2815,7 @@
       "en": "Maca"
     },
     "aka": ["ginseng peruano", "Lepidium meyenii"],
+    "akaEn": ["Peruvian ginseng", "Lepidium meyenii"],
     "category": "plantas",
     "what": {
       "es": "Raíz de los Andes emparentada con el rábano que se cultiva desde hace mucho como alimento. También se vende en polvo y cápsulas.",
@@ -2876,6 +2906,7 @@
       "en": "Ginseng (Asian)"
     },
     "aka": ["Panax ginseng", "ginseng coreano", "ginseng rojo"],
+    "akaEn": ["Panax ginseng", "Korean ginseng", "red ginseng"],
     "category": "plantas",
     "what": {
       "es": "Raíz originaria del Lejano Oriente usada en la medicina china tradicional. Sus compuestos principales se llaman ginsenósidos.",
@@ -2960,6 +2991,7 @@
       "en": "Valerian"
     },
     "aka": ["raíz de valeriana", "Valeriana officinalis"],
+    "akaEn": ["valerian root", "Valeriana officinalis"],
     "category": "plantas",
     "what": {
       "es": "Planta de Europa y Asia cuya raíz y rizomas se usan en suplementos y tés para el sueño y los nervios.",
@@ -3038,6 +3070,7 @@
       "en": "Echinacea"
     },
     "aka": ["Echinacea purpurea", "flor de cono púrpura"],
+    "akaEn": ["Echinacea purpurea", "purple coneflower"],
     "category": "plantas",
     "what": {
       "es": "Grupo de plantas emparentadas con el girasol, originarias de Norteamérica, que se usan en suplementos con la idea de estimular las defensas.",
@@ -3122,6 +3155,7 @@
       "en": "Garlic (supplement)"
     },
     "aka": ["extracto de ajo", "Allium sativum", "ajo envejecido"],
+    "akaEn": ["garlic extract", "Allium sativum", "aged garlic"],
     "category": "plantas",
     "what": {
       "es": "Planta usada desde hace siglos en la comida y en la salud. Se vende como suplemento en cápsulas, tabletas o extractos.",
@@ -3206,6 +3240,10 @@
       "vinagre de sidra",
       "apple cider vinegar",
       "gomitas de vinagre de manzana"
+    ],
+    "akaEn": [
+      "apple cider vinegar",
+      "apple cider vinegar gummies"
     ],
     "category": "otros",
     "what": {
@@ -3299,6 +3337,7 @@
       "en": "Caffeine"
     },
     "aka": ["café", "cafeína anhidra", "bebidas energéticas"],
+    "akaEn": ["coffee", "anhydrous caffeine", "energy drinks"],
     "category": "rendimiento",
     "what": {
       "es": "Sustancia amarga presente de forma natural en más de 60 plantas, como el café, el té y el cacao. También se añade a medicamentos, bebidas y suplementos.",
@@ -3391,6 +3430,11 @@
       "sodio, potasio y magnesio",
       "bebidas isotónicas"
     ],
+    "akaEn": [
+      "oral rehydration salts",
+      "sodium, potassium and magnesium",
+      "sports drinks"
+    ],
     "category": "minerales",
     "what": {
       "es": "Minerales en la sangre y otros líquidos del cuerpo con carga eléctrica: calcio, cloruro, magnesio, fósforo, potasio y sodio. Se pierden al sudar.",
@@ -3462,6 +3506,11 @@
       "multivitaminas",
       "vitaminas y minerales",
       "complejo multivitamínico"
+    ],
+    "akaEn": [
+      "multivitamins",
+      "vitamins and minerals",
+      "multivitamin complex"
     ],
     "category": "vitaminas",
     "what": {
@@ -3549,6 +3598,7 @@
       "en": "Cinnamon (supplement)"
     },
     "aka": ["canela de Ceilán", "canela cassia", "Cinnamomum"],
+    "akaEn": ["Ceylon cinnamon", "cassia cinnamon", "Cinnamomum"],
     "category": "plantas",
     "what": {
       "es": "Especia que se hace de la corteza seca de árboles Cinnamomum. La canela cassia es la que más se vende en Norteamérica y la de Ceilán se considera la «verdadera».",
@@ -3637,6 +3687,7 @@
       "en": "Ginkgo biloba"
     },
     "aka": ["ginkgo", "extracto de hoja de ginkgo"],
+    "akaEn": ["ginkgo", "ginkgo leaf extract"],
     "category": "plantas",
     "what": {
       "es": "Árbol muy antiguo cuyo extracto de hojas es la forma más común del suplemento.",
@@ -3719,6 +3770,7 @@
       "en": "Milk thistle (silymarin)"
     },
     "aka": ["silimarina", "Silybum marianum"],
+    "akaEn": ["silymarin", "Silybum marianum"],
     "category": "plantas",
     "what": {
       "es": "Planta de Europa de flores moradas. Su componente principal en los extractos es la silimarina, una mezcla de compuestos.",
@@ -3799,6 +3851,7 @@
       "en": "St. John's wort"
     },
     "aka": ["hipérico", "Hypericum perforatum"],
+    "akaEn": ["hypericum", "Hypericum perforatum"],
     "category": "plantas",
     "what": {
       "es": "Planta de flores amarillas con una larga historia en la medicina tradicional, que se vende en suplementos para el ánimo.",
@@ -3883,6 +3936,7 @@
       "en": "Elderberry"
     },
     "aka": ["sauco", "Sambucus nigra", "jarabe de saúco"],
+    "akaEn": ["elder", "Sambucus nigra", "elderberry syrup"],
     "category": "plantas",
     "what": {
       "es": "Baya morada oscura del saúco negro o europeo. Se usa en la medicina popular y se vende como suplemento.",
@@ -3967,6 +4021,7 @@
       "en": "Rhodiola"
     },
     "aka": ["Rhodiola rosea", "raíz dorada", "raíz ártica"],
+    "akaEn": ["Rhodiola rosea", "golden root", "arctic root"],
     "category": "plantas",
     "what": {
       "es": "Planta de regiones frías y de altura de Europa, Asia y Norteamérica que se usa en la medicina tradicional y en suplementos.",
@@ -4045,6 +4100,7 @@
       "en": "L-theanine"
     },
     "aka": ["teanina", "theanine"],
+    "akaEn": ["theanine"],
     "category": "aminoacidos",
     "what": {
       "es": "Aminoácido presente en el té y en algunos hongos. Se parece al glutamato y podría influir en sustancias del cerebro como el GABA y la dopamina.",
@@ -4125,6 +4181,7 @@
       "en": "N-acetyl cysteine (NAC)"
     },
     "aka": ["NAC", "acetilcisteína"],
+    "akaEn": ["NAC", "acetylcysteine"],
     "category": "aminoacidos",
     "what": {
       "es": "Compuesto derivado del aminoácido cisteína y antioxidante. Como medicamento se usa para tratar el envenenamiento por acetaminofén; también aparece en suplementos.",
@@ -4213,6 +4270,7 @@
       "en": "Berberine"
     },
     "aka": ["berberina"],
+    "akaEn": ["berberine"],
     "category": "plantas",
     "what": {
       "es": "Compuesto amarillo de sabor amargo presente en plantas como el sello de oro y la uva de Oregón. Se estudia por sus efectos en el azúcar en la sangre y la inflamación.",
@@ -4303,6 +4361,7 @@
       "en": "Alpha-lipoic acid"
     },
     "aka": ["ALA", "ácido tióctico"],
+    "akaEn": ["ALA", "thioctic acid"],
     "category": "otros",
     "what": {
       "es": "Antioxidante que el cuerpo produce y que usa para descomponer carbohidratos y sacar energía. También está en algunos alimentos y se vende como suplemento.",

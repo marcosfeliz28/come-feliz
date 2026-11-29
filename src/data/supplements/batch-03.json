@@ -9,6 +9,10 @@
       "vitamina B1",
       "tiamina"
     ],
+    "akaEn": [
+      "vitamin B1",
+      "thiamin"
+    ],
     "category": "vitaminas",
     "what": {
       "es": "Vitamina del grupo B que el cuerpo usa para convertir los carbohidratos en energía y para el buen funcionamiento de los nervios. Está en cereales integrales, legumbres, cerdo y semillas.",
@@ -107,6 +111,10 @@
       "vitamina B2",
       "riboflavina"
     ],
+    "akaEn": [
+      "vitamin B2",
+      "riboflavin"
+    ],
     "category": "vitaminas",
     "what": {
       "es": "Vitamina del grupo B que ayuda al cuerpo a obtener energía de los alimentos y participa en el mantenimiento de la piel y los ojos. Está en lácteos, huevos, carnes y verduras de hoja verde.",
@@ -191,6 +199,10 @@
     "aka": [
       "vitamina B3",
       "ácido nicotínico"
+    ],
+    "akaEn": [
+      "vitamin B3",
+      "nicotinic acid"
     ],
     "category": "vitaminas",
     "what": {
@@ -283,6 +295,10 @@
     "aka": [
       "piridoxina",
       "vitamina B6"
+    ],
+    "akaEn": [
+      "pyridoxine",
+      "vitamin B6"
     ],
     "category": "vitaminas",
     "what": {
@@ -382,6 +398,10 @@
       "P5P",
       "vitamina B6 activa"
     ],
+    "akaEn": [
+      "P5P",
+      "active vitamin B6"
+    ],
     "category": "vitaminas",
     "what": {
       "es": "Forma activa de la vitamina B6 que el cuerpo puede usar sin convertirla antes. Se vende como suplemento y también se forma a partir de la B6 de la comida.",
@@ -474,6 +494,10 @@
     "aka": [
       "ergocalciferol",
       "vitamina D2"
+    ],
+    "akaEn": [
+      "ergocalciferol",
+      "vitamin D2"
     ],
     "category": "vitaminas",
     "what": {
@@ -575,6 +599,10 @@
       "L-metilfolato",
       "folato activo"
     ],
+    "akaEn": [
+      "L-methylfolate",
+      "active folate"
+    ],
     "category": "vitaminas",
     "what": {
       "es": "Forma activa del folato, la vitamina B9. El cuerpo la puede usar directamente, sin convertirla antes. Está en verduras de hoja verde, legumbres y alimentos fortificados.",
@@ -667,6 +695,10 @@
       "vitamina B12 metilada",
       "cobalamina"
     ],
+    "akaEn": [
+      "methylated vitamin B12",
+      "cobalamin"
+    ],
     "category": "vitaminas",
     "what": {
       "es": "Forma de la vitamina B12 que el cuerpo puede usar directamente. La B12 ayuda a formar glóbulos rojos y mantiene sanos los nervios. Está en carnes, pescado, huevos y lácteos.",
@@ -749,6 +781,9 @@
     },
     "aka": [
       "colina",
+      "choline"
+    ],
+    "akaEn": [
       "choline"
     ],
     "category": "vitaminas",
@@ -842,6 +877,10 @@
       "vitamina B5",
       "pantotenato"
     ],
+    "akaEn": [
+      "vitamin B5",
+      "pantothenate"
+    ],
     "category": "vitaminas",
     "what": {
       "es": "Vitamina del grupo B que forma parte de una sustancia que el cuerpo usa para obtener energía de los alimentos. Está en huevos, hongos, aguacate, carnes y granos integrales.",
@@ -926,6 +965,10 @@
     "aka": [
       "chromium",
       "cromo trivalente"
+    ],
+    "akaEn": [
+      "chromium",
+      "trivalent chromium"
     ],
     "category": "minerales",
     "what": {
@@ -1019,6 +1062,9 @@
     "aka": [
       "copper",
       "cobre"
+    ],
+    "akaEn": [
+      "copper"
     ],
     "category": "minerales",
     "what": {
@@ -1115,6 +1161,9 @@
       "manganese",
       "manganeso"
     ],
+    "akaEn": [
+      "manganese"
+    ],
     "category": "minerales",
     "what": {
       "es": "Mineral en cantidades pequeñas que participa en la formación de huesos y en el metabolismo de carbohidratos y grasas. Está en granos integrales, nueces, legumbres y té.",
@@ -1206,6 +1255,9 @@
       "molybdenum",
       "molibdeno"
     ],
+    "akaEn": [
+      "molybdenum"
+    ],
     "category": "minerales",
     "what": {
       "es": "Mineral en cantidades muy pequeñas que forma parte de enzimas que ayudan a procesar algunas sustancias en el cuerpo. Está en legumbres, cereales y lácteos.",
@@ -1295,6 +1347,10 @@
       "fósforo",
       "phosphate",
       "fosfato"
+    ],
+    "akaEn": [
+      "phosphorus",
+      "phosphate"
     ],
     "category": "minerales",
     "what": {
@@ -1388,6 +1444,9 @@
       "silicon",
       "silicio"
     ],
+    "akaEn": [
+      "silicon"
+    ],
     "category": "minerales",
     "what": {
       "es": "Elemento que está en plantas, granos integrales y agua. No se sabe con claridad cuánto necesita el cuerpo ni qué hace exactamente en las personas.",
@@ -1455,6 +1514,9 @@
     "aka": [
       "vanadium",
       "vanadio"
+    ],
+    "akaEn": [
+      "vanadium"
     ],
     "category": "minerales",
     "what": {
@@ -1546,6 +1608,9 @@
     "aka": [
       "magnesium citrate",
       "magnesio citrato"
+    ],
+    "akaEn": [
+      "magnesium citrate"
     ],
     "category": "minerales",
     "what": {
@@ -1647,6 +1712,9 @@
       "magnesium glycinate",
       "magnesio glicinato"
     ],
+    "akaEn": [
+      "magnesium glycinate"
+    ],
     "category": "minerales",
     "what": {
       "es": "Magnesio unido a la glicina, un aminoácido. Es una forma que se vende como suplemento. El magnesio participa en muchos procesos del cuerpo.",
@@ -1742,6 +1810,9 @@
       "magnesium oxide",
       "magnesio óxido"
     ],
+    "akaEn": [
+      "magnesium oxide"
+    ],
     "category": "minerales",
     "what": {
       "es": "Magnesio unido al oxígeno, una forma común en suplementos y productos para el estómago. El magnesio participa en muchos procesos del cuerpo.",
@@ -1835,6 +1906,9 @@
     "aka": [
       "magnesium threonate",
       "treonato de magnesio"
+    ],
+    "akaEn": [
+      "magnesium threonate"
     ],
     "category": "minerales",
     "what": {
@@ -1930,6 +2004,9 @@
     "aka": [
       "calcium carbonate",
       "carbonato de calcio"
+    ],
+    "akaEn": [
+      "calcium carbonate"
     ],
     "category": "minerales",
     "what": {
@@ -2029,6 +2106,9 @@
       "calcium citrate",
       "citrato de calcio"
     ],
+    "akaEn": [
+      "calcium citrate"
+    ],
     "category": "minerales",
     "what": {
       "es": "Forma de calcio unida al ácido cítrico, que se vende como suplemento. El calcio ayuda a formar y mantener los huesos y los dientes.",
@@ -2121,6 +2201,10 @@
     "aka": [
       "ferrous sulfate",
       "sulfato de hierro"
+    ],
+    "akaEn": [
+      "ferrous sulfate",
+      "iron sulfate"
     ],
     "category": "minerales",
     "what": {
@@ -2220,6 +2304,9 @@
       "iron bisglycinate",
       "hierro bisglicinato"
     ],
+    "akaEn": [
+      "iron bisglycinate"
+    ],
     "category": "minerales",
     "what": {
       "es": "Forma de hierro unida a la glicina, un aminoácido, que se vende como suplemento. El hierro forma parte de la hemoglobina de la sangre.",
@@ -2318,6 +2405,9 @@
       "zinc gluconate",
       "gluconato de zinc"
     ],
+    "akaEn": [
+      "zinc gluconate"
+    ],
     "category": "minerales",
     "what": {
       "es": "Forma de zinc unida al ácido glucónico, usada en suplementos. El zinc interviene en el sistema inmune, la piel y la división de las células.",
@@ -2407,6 +2497,9 @@
     "aka": [
       "potassium citrate",
       "citrato de potasio"
+    ],
+    "akaEn": [
+      "potassium citrate"
     ],
     "category": "minerales",
     "what": {
@@ -2506,6 +2599,9 @@
       "fluoride",
       "flúor"
     ],
+    "akaEn": [
+      "fluoride"
+    ],
     "category": "minerales",
     "what": {
       "es": "Mineral que se encuentra en el agua, el té y algunos alimentos. Se usa en pastas dentales y en agua fluorada para la salud de los dientes.",
@@ -2604,6 +2700,9 @@
       "colloidal silver",
       "plata coloidal"
     ],
+    "akaEn": [
+      "colloidal silver"
+    ],
     "category": "minerales",
     "what": {
       "es": "Líquido con partículas muy pequeñas de plata en suspensión. Se vende en internet como suplemento, aunque no está comprobado que sea útil.",
@@ -2683,6 +2782,10 @@
     "aka": [
       "avena",
       "salvado de avena",
+      "oat bran"
+    ],
+    "akaEn": [
+      "oats",
       "oat bran"
     ],
     "category": "plantas",
@@ -2775,6 +2878,9 @@
       "agua de coco",
       "coconut water"
     ],
+    "akaEn": [
+      "coconut water"
+    ],
     "category": "otros",
     "what": {
       "es": "Líquido claro del interior de los cocos verdes. Tiene azúcares naturales y electrolitos como potasio, sodio y magnesio. No es lo mismo que el aceite o la leche de coco.",
@@ -2863,6 +2969,10 @@
       "fucus vesiculosus",
       "bladderwrack",
       "alga vesiculosa"
+    ],
+    "akaEn": [
+      "Fucus vesiculosus",
+      "bladderwrack"
     ],
     "category": "plantas",
     "what": {
@@ -2953,6 +3063,11 @@
     "aka": [
       "caseinato",
       "proteína de caseína",
+      "casein"
+    ],
+    "akaEn": [
+      "caseinate",
+      "casein protein",
       "casein"
     ],
     "category": "proteinas",
@@ -3055,6 +3170,10 @@
       "proteína de soya",
       "soy isolate"
     ],
+    "akaEn": [
+      "soy protein",
+      "soy isolate"
+    ],
     "category": "proteinas",
     "what": {
       "es": "Proteína extraída de la soya, en forma de concentrado o de aislado en polvo. Es una opción de origen vegetal.",
@@ -3151,6 +3270,10 @@
     "aka": [
       "proteína de guisante",
       "proteína de arveja",
+      "pea protein isolate"
+    ],
+    "akaEn": [
+      "pea protein",
       "pea protein isolate"
     ],
     "category": "proteinas",
@@ -3250,6 +3373,10 @@
       "proteína de arroz integral",
       "rice protein isolate"
     ],
+    "akaEn": [
+      "brown rice protein",
+      "rice protein isolate"
+    ],
     "category": "proteinas",
     "what": {
       "es": "Proteína extraída del arroz, que se vende en polvo. Es una opción de origen vegetal sin lácteos.",
@@ -3345,6 +3472,9 @@
     },
     "aka": [
       "proteína de semilla de cáñamo",
+      "hemp seed protein"
+    ],
+    "akaEn": [
       "hemp seed protein"
     ],
     "category": "proteinas",
@@ -3444,6 +3574,10 @@
       "proteína de carne de res",
       "beef protein isolate"
     ],
+    "akaEn": [
+      "beef protein",
+      "beef protein isolate"
+    ],
     "category": "proteinas",
     "what": {
       "es": "Proteína obtenida de la carne de res y que se vende en polvo. Es una proteína de origen animal.",
@@ -3539,6 +3673,9 @@
     },
     "aka": [
       "aislado de suero",
+      "whey isolate"
+    ],
+    "akaEn": [
       "whey isolate"
     ],
     "category": "proteinas",
@@ -3646,6 +3783,10 @@
       "proteína de patata",
       "potato protein isolate"
     ],
+    "akaEn": [
+      "potato protein",
+      "potato protein isolate"
+    ],
     "category": "proteinas",
     "what": {
       "es": "Proteína extraída de la papa, que se vende en polvo. Es una opción de origen vegetal sin lácteos.",
@@ -3736,6 +3877,10 @@
     },
     "aka": [
       "proteína de grillos",
+      "cricket powder"
+    ],
+    "akaEn": [
+      "cricket protein",
       "cricket powder"
     ],
     "category": "proteinas",
@@ -3831,6 +3976,10 @@
       "proteína de trigo",
       "wheat gluten"
     ],
+    "akaEn": [
+      "wheat gluten",
+      "wheat protein"
+    ],
     "category": "proteinas",
     "what": {
       "es": "Proteína que se encuentra en el trigo, sobre todo como gluten. Se vende en polvo y se usa en algunos productos para deportistas.",
@@ -3924,6 +4073,10 @@
       "proteína de pescado",
       "fish hydrolysate"
     ],
+    "akaEn": [
+      "fish hydrolysate",
+      "fish protein"
+    ],
     "category": "proteinas",
     "what": {
       "es": "Proteína obtenida de pescado que se descompone en fragmentos más pequeños. Se vende en polvo.",
@@ -4015,6 +4168,10 @@
     "aka": [
       "L-leucina",
       "leucina"
+    ],
+    "akaEn": [
+      "L-leucine",
+      "leucine"
     ],
     "category": "aminoacidos",
     "what": {
@@ -4109,6 +4266,10 @@
       "L-isoleucina",
       "isoleucina"
     ],
+    "akaEn": [
+      "L-isoleucine",
+      "isoleucine"
+    ],
     "category": "aminoacidos",
     "what": {
       "es": "Aminoácido esencial que el cuerpo no fabrica. Forma parte de la proteína de la carne, los huevos y los lácteos.",
@@ -4201,6 +4362,10 @@
     "aka": [
       "L-valina",
       "valina"
+    ],
+    "akaEn": [
+      "L-valine",
+      "valine"
     ],
     "category": "aminoacidos",
     "what": {
@@ -4295,6 +4460,10 @@
       "glicina",
       "L-glicina"
     ],
+    "akaEn": [
+      "glycine",
+      "L-glycine"
+    ],
     "category": "aminoacidos",
     "what": {
       "es": "Aminoácido sencillo que forma parte del colágeno y de muchas proteínas. El cuerpo lo puede fabricar.",
@@ -4386,6 +4555,9 @@
     },
     "aka": [
       "taurina"
+    ],
+    "akaEn": [
+      "taurine"
     ],
     "category": "aminoacidos",
     "what": {

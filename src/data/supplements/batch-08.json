@@ -193,6 +193,9 @@
       "acetilcarnitina",
       "acetylcarnitine"
     ],
+    "akaEn": [
+      "acetylcarnitine"
+    ],
     "category": "aminoacidos",
     "what": {
       "es": "Carnitina unida a un grupo acetilo. Se vende en polvo o cápsulas y el cuerpo la usa de forma parecida a la carnitina común.",
@@ -279,6 +282,9 @@
     },
     "aka": [
       "colágeno hidrolizado",
+      "hydrolyzed collagen"
+    ],
+    "akaEn": [
       "hydrolyzed collagen"
     ],
     "category": "proteinas",
@@ -727,6 +733,10 @@
       "deanol",
       "dimetilaminoetanol"
     ],
+    "akaEn": [
+      "deanol",
+      "dimethylaminoethanol"
+    ],
     "category": "otros",
     "what": {
       "es": "Compuesto parecido a la colina que el cuerpo puede usar para hacer acetilcolina, un mensajero del cerebro. Se vende en cápsulas.",
@@ -819,6 +829,9 @@
     },
     "aka": [
       "proteína de clara de huevo",
+      "egg white protein"
+    ],
+    "akaEn": [
       "egg white protein"
     ],
     "category": "proteinas",
@@ -984,6 +997,10 @@
       "glucosa",
       "glucose"
     ],
+    "akaEn": [
+      "glucose",
+      "dextrose"
+    ],
     "category": "rendimiento",
     "what": {
       "es": "Azúcar simple, también llamada glucosa, que se disuelve fácilmente en agua. Se usa en bebidas y geles para dar energía rápida.",
@@ -1137,6 +1154,9 @@
       "aminoácidos de cadena ramificada",
       "branched-chain amino acids"
     ],
+    "akaEn": [
+      "branched-chain amino acids"
+    ],
     "category": "aminoacidos",
     "what": {
       "es": "Tres aminoácidos esenciales de cadena ramificada: leucina, isoleucina y valina. Se venden juntos en polvo o en cápsulas.",
@@ -1226,6 +1246,9 @@
     },
     "aka": [
       "aminoácidos esenciales",
+      "essential amino acids"
+    ],
+    "akaEn": [
       "essential amino acids"
     ],
     "category": "aminoacidos",
@@ -1321,6 +1344,9 @@
       "yohimbina",
       "yohimbine"
     ],
+    "akaEn": [
+      "yohimbine"
+    ],
     "category": "plantas",
     "what": {
       "es": "Yohimbina aislada, el compuesto activo que se extrae de la corteza del árbol de yohimbe. Se vende como ingrediente separado en cápsulas. No es lo mismo que la corteza entera del yohimbe.",
@@ -1407,6 +1433,9 @@
     },
     "aka": [
       "pre-entreno",
+      "pre-workout"
+    ],
+    "akaEn": [
       "pre-workout"
     ],
     "category": "rendimiento",
@@ -1507,6 +1536,9 @@
     },
     "aka": [
       "suplemento para bajar de peso",
+      "weight loss supplement"
+    ],
+    "akaEn": [
       "weight loss supplement"
     ],
     "category": "otros",
@@ -1682,6 +1714,10 @@
       "Alpha-GPC",
       "Glicerofosfocolina"
     ],
+    "akaEn": [
+      "Alpha-GPC",
+      "glycerophosphocholine"
+    ],
     "category": "aminoacidos",
     "what": {
       "es": "Compuesto que contiene colina, un nutriente que el cuerpo usa en el cerebro y los nervios. Se vende en cápsulas y polvo.",
@@ -1760,6 +1796,10 @@
     "aka": [
       "CDP-colina",
       "Citicolina"
+    ],
+    "akaEn": [
+      "CDP-choline",
+      "citicoline"
     ],
     "category": "aminoacidos",
     "what": {
@@ -1848,6 +1888,9 @@
     },
     "aka": [
       "Ácido gamma-aminobutírico"
+    ],
+    "akaEn": [
+      "gamma-aminobutyric acid"
     ],
     "category": "aminoacidos",
     "what": {
@@ -2472,6 +2515,10 @@
       "Trimetilglicina",
       "TMG"
     ],
+    "akaEn": [
+      "trimethylglycine",
+      "TMG"
+    ],
     "category": "otros",
     "what": {
       "es": "Sustancia que se encuentra en la remolacha y otros alimentos. El cuerpo la usa para procesar algunos compuestos. Se vende en polvo y cápsulas, sin ácido.",
@@ -2552,6 +2599,9 @@
     },
     "aka": [
       "Aceite esencial de ajo"
+    ],
+    "akaEn": [
+      "garlic essential oil"
     ],
     "category": "plantas",
     "what": {
@@ -2643,6 +2693,10 @@
       "Ácido palmitoleico",
       "Sea buckthorn"
     ],
+    "akaEn": [
+      "palmitoleic acid",
+      "sea buckthorn"
+    ],
     "category": "acidos_grasos",
     "what": {
       "es": "Grasa llamada ácido palmitoleico, que se vende sobre todo en el aceite del espino amarillo (sea buckthorn), una planta de bayas naranjas. Viene en cápsulas.",
@@ -2733,6 +2787,9 @@
     "aka": [
       "Ácido oleico"
     ],
+    "akaEn": [
+      "oleic acid"
+    ],
     "category": "acidos_grasos",
     "what": {
       "es": "Grasa llamada ácido oleico, la principal del aceite de oliva. El cuerpo la fabrica solo, por eso no es esencial. Se vende en cápsulas de aceite.",
@@ -2801,6 +2858,10 @@
     },
     "aka": [
       "Omega 369"
+    ],
+    "akaEn": [
+      "omega 369",
+      "omega 3-6-9"
     ],
     "category": "acidos_grasos",
     "what": {
@@ -2892,6 +2953,9 @@
     },
     "aka": [
       "Docosahexaenoico"
+    ],
+    "akaEn": [
+      "docosahexaenoic acid"
     ],
     "category": "acidos_grasos",
     "what": {
@@ -3082,6 +3146,10 @@
       "p-sinefrina",
       "Synephrine"
     ],
+    "akaEn": [
+      "p-synephrine",
+      "synephrine"
+    ],
     "category": "plantas",
     "what": {
       "es": "Sustancia estimulante que se encuentra en la naranja amarga. Se vende en cápsulas, sola o en mezclas para entrenar.",
@@ -3179,6 +3247,9 @@
     },
     "aka": [
       "Detox de colon"
+    ],
+    "akaEn": [
+      "colon detox"
     ],
     "category": "otros",
     "what": {

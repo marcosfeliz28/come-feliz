@@ -681,6 +681,10 @@
       "manosa",
       "mannose"
     ],
+    "akaEn": [
+      "mannose",
+      "D-mannose"
+    ],
     "category": "otros",
     "what": {
       "es": "Un azúcar sencillo que se encuentra en algunas frutas. En suplemento se vende en polvo o cápsulas, sobre todo para las vías urinarias.",
@@ -1221,6 +1225,10 @@
       "7-keto-DHEA",
       "3-acetil-7-keto-DHEA"
     ],
+    "akaEn": [
+      "7-keto-DHEA",
+      "3-acetyl-7-keto-DHEA"
+    ],
     "category": "otros",
     "what": {
       "es": "Un derivado de la DHEA, una hormona del cuerpo. En suplemento se vende en cápsulas, casi siempre con fines de control del peso. No es lo mismo que la DHEA.",
@@ -1399,6 +1407,10 @@
     "aka": [
       "cereza Montmorency",
       "Montmorency cherry"
+    ],
+    "akaEn": [
+      "Montmorency cherry",
+      "tart cherry"
     ],
     "category": "plantas",
     "what": {
@@ -1836,6 +1848,10 @@
       "NAC",
       "N-acetilcisteína"
     ],
+    "akaEn": [
+      "NAC",
+      "N-acetylcysteine"
+    ],
     "category": "otros",
     "what": {
       "es": "Producto para las vías respiratorias que junta N-acetilcisteína (NAC) con otros ingredientes, como vitamina C, zinc o hierbas. La mezcla cambia mucho entre productos.",
@@ -1997,6 +2013,10 @@
     "aka": [
       "sauco",
       "elderberry"
+    ],
+    "akaEn": [
+      "elderberry",
+      "elderberry gummies"
     ],
     "category": "plantas",
     "what": {

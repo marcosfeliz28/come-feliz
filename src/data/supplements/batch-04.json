@@ -10,6 +10,11 @@
       "citrulina",
       "citrulina malato"
     ],
+    "akaEn": [
+      "L-citrulline",
+      "citrulline",
+      "citrulline malate"
+    ],
     "category": "aminoacidos",
     "what": {
       "es": "Aminoácido presente en la sandía y que el cuerpo convierte en arginina. Se vende sola o como citrulina malato.",
@@ -103,6 +108,10 @@
       "L-ornitina",
       "ornitina"
     ],
+    "akaEn": [
+      "L-ornithine",
+      "ornithine"
+    ],
     "category": "aminoacidos",
     "what": {
       "es": "Aminoácido que el cuerpo produce al procesar la arginina. Se vende como suplemento, a veces junto con la citrulina.",
@@ -189,6 +198,10 @@
     "aka": [
       "L-lisina",
       "lisina"
+    ],
+    "akaEn": [
+      "L-lysine",
+      "lysine"
     ],
     "category": "aminoacidos",
     "what": {
@@ -282,6 +295,10 @@
     "aka": [
       "L-metionina",
       "metionina"
+    ],
+    "akaEn": [
+      "L-methionine",
+      "methionine"
     ],
     "category": "aminoacidos",
     "what": {
@@ -378,6 +395,10 @@
       "L-tirosina",
       "tirosina"
     ],
+    "akaEn": [
+      "L-tyrosine",
+      "tyrosine"
+    ],
     "category": "aminoacidos",
     "what": {
       "es": "Aminoácido que el cuerpo produce a partir de la fenilalanina. Está en la carne, el pescado, los lácteos y las semillas.",
@@ -472,6 +493,10 @@
     "aka": [
       "L-fenilalanina",
       "fenilalanina"
+    ],
+    "akaEn": [
+      "L-phenylalanine",
+      "phenylalanine"
     ],
     "category": "aminoacidos",
     "what": {
@@ -568,6 +593,10 @@
       "L-histidina",
       "histidina"
     ],
+    "akaEn": [
+      "L-histidine",
+      "histidine"
+    ],
     "category": "aminoacidos",
     "what": {
       "es": "Aminoácido esencial que el cuerpo no fabrica. Está en la carne, el pescado, las aves y los lácteos.",
@@ -660,6 +689,10 @@
     "aka": [
       "L-prolina",
       "prolina"
+    ],
+    "akaEn": [
+      "L-proline",
+      "proline"
     ],
     "category": "aminoacidos",
     "what": {
@@ -754,6 +787,10 @@
       "L-serina",
       "serina"
     ],
+    "akaEn": [
+      "L-serine",
+      "serine"
+    ],
     "category": "aminoacidos",
     "what": {
       "es": "Aminoácido que el cuerpo produce y que forma parte de muchas proteínas. Está en la soya, los huevos y la carne.",
@@ -846,6 +883,10 @@
     "aka": [
       "L-cisteína",
       "cisteína"
+    ],
+    "akaEn": [
+      "L-cysteine",
+      "cysteine"
     ],
     "category": "aminoacidos",
     "what": {
@@ -943,6 +984,11 @@
       "carnitina",
       "levocarnitina"
     ],
+    "akaEn": [
+      "L-carnitine",
+      "carnitine",
+      "levocarnitine"
+    ],
     "category": "aminoacidos",
     "what": {
       "es": "Compuesto que el cuerpo produce y que ayuda a llevar las grasas a las células para convertirlas en energía. Está en la carne roja y los lácteos.",
@@ -1034,6 +1080,10 @@
       "beta alanina",
       "β-alanina"
     ],
+    "akaEn": [
+      "beta alanine",
+      "β-alanine"
+    ],
     "category": "aminoacidos",
     "what": {
       "es": "Aminoácido que el cuerpo usa para formar la carnosina, que ayuda a amortiguar el ácido en los músculos. Se vende en polvo o en cápsulas.",
@@ -1122,6 +1172,10 @@
     "aka": [
       "L-alanina",
       "alanina"
+    ],
+    "akaEn": [
+      "L-alanine",
+      "alanine"
     ],
     "category": "aminoacidos",
     "what": {
@@ -1216,6 +1270,10 @@
       "L-treonina",
       "treonina"
     ],
+    "akaEn": [
+      "L-threonine",
+      "threonine"
+    ],
     "category": "aminoacidos",
     "what": {
       "es": "Aminoácido esencial que el cuerpo no fabrica. Está en la carne, los huevos, los lácteos y algunas legumbres.",
@@ -1309,6 +1367,10 @@
       "L-asparagina",
       "asparagina"
     ],
+    "akaEn": [
+      "L-asparagine",
+      "asparagine"
+    ],
     "category": "aminoacidos",
     "what": {
       "es": "Aminoácido que el cuerpo puede fabricar y que está en los espárragos, las papas y las legumbres.",
@@ -1401,6 +1463,10 @@
     "aka": [
       "L-aspártico",
       "ácido L-aspártico"
+    ],
+    "akaEn": [
+      "L-aspartic",
+      "L-aspartic acid"
     ],
     "category": "aminoacidos",
     "what": {
@@ -1496,6 +1562,11 @@
       "ácido L-glutámico",
       "glutamato"
     ],
+    "akaEn": [
+      "L-glutamic",
+      "L-glutamic acid",
+      "glutamate"
+    ],
     "category": "aminoacidos",
     "what": {
       "es": "Aminoácido que el cuerpo produce en grandes cantidades y que da sabor umami a los alimentos como el queso y el tomate.",
@@ -1589,6 +1660,10 @@
       "agmatina",
       "sulfato de agmatina"
     ],
+    "akaEn": [
+      "agmatine",
+      "agmatine sulfate"
+    ],
     "category": "aminoacidos",
     "what": {
       "es": "Compuesto que el cuerpo produce a partir de la arginina. Se vende como suplemento y se ha investigado en el sistema nervioso.",
@@ -1679,6 +1754,11 @@
       "CaHMB",
       "HMB calcio"
     ],
+    "akaEn": [
+      "beta-hydroxy-beta-methylbutyrate",
+      "CaHMB",
+      "calcium HMB"
+    ],
     "category": "aminoacidos",
     "what": {
       "es": "Sustancia que el cuerpo produce al procesar la leucina. Se vende como sal de calcio en polvo o en cápsulas.",
@@ -1754,6 +1834,10 @@
     },
     "aka": [
       "metilhexanamina",
+      "methylhexanamine",
+      "geranium extract"
+    ],
+    "akaEn": [
       "methylhexanamine",
       "geranium extract"
     ],
@@ -1892,6 +1976,10 @@
       "efedrina",
       "ephedrine"
     ],
+    "akaEn": [
+      "ma huang",
+      "ephedrine"
+    ],
     "category": "plantas",
     "what": {
       "es": "Planta que contiene efedrina, un estimulante. Durante años se vendió en suplementos para dar energía y para el control de peso.",
@@ -1976,6 +2064,9 @@
       "norcoclaurina",
       "norcoclaurine"
     ],
+    "akaEn": [
+      "norcoclaurine"
+    ],
     "category": "rendimiento",
     "what": {
       "es": "Compuesto de origen vegetal que algunos suplementos para el ejercicio usan como estimulante. La FDA lo ha encontrado en productos y ha enviado advertencias.",
@@ -2030,6 +2121,9 @@
     },
     "aka": [
       "N,N-dimetiltiramina",
+      "N,N-dimethyltyramine"
+    ],
+    "akaEn": [
       "N,N-dimethyltyramine"
     ],
     "category": "rendimiento",
@@ -2096,6 +2190,12 @@
     "aka": [
       "SARM",
       "moduladores selectivos de andrógenos",
+      "ostarine",
+      "LGD-4033"
+    ],
+    "akaEn": [
+      "SARM",
+      "selective androgen receptor modulators",
       "ostarine",
       "LGD-4033"
     ],
@@ -2174,6 +2274,10 @@
     "aka": [
       "garcinia",
       "ácido hidroxicítrico",
+      "hydroxycitric acid"
+    ],
+    "akaEn": [
+      "garcinia",
       "hydroxycitric acid"
     ],
     "category": "plantas",
@@ -2271,6 +2375,9 @@
       "quitosán",
       "chitosan"
     ],
+    "akaEn": [
+      "chitosan"
+    ],
     "category": "otros",
     "what": {
       "es": "Fibra que se obtiene de la cáscara de mariscos. Se vende en cápsulas, a menudo para el control de peso.",
@@ -2363,6 +2470,10 @@
     },
     "aka": [
       "lúpulo",
+      "Humulus lupulus"
+    ],
+    "akaEn": [
+      "hops",
       "Humulus lupulus"
     ],
     "category": "plantas",
@@ -2542,6 +2653,10 @@
       "flor de la pasión",
       "Passiflora incarnata"
     ],
+    "akaEn": [
+      "passionflower",
+      "Passiflora incarnata"
+    ],
     "category": "plantas",
     "what": {
       "es": "Planta trepadora de flores vistosas. Se usa como té, extracto o en cápsulas.",
@@ -2704,6 +2819,10 @@
     },
     "aka": [
       "salvia común",
+      "Salvia officinalis"
+    ],
+    "akaEn": [
+      "common sage",
       "Salvia officinalis"
     ],
     "category": "plantas",
@@ -2875,6 +2994,10 @@
     },
     "aka": [
       "agnocasto",
+      "Vitex agnus-castus"
+    ],
+    "akaEn": [
+      "chaste tree",
       "Vitex agnus-castus"
     ],
     "category": "plantas",
@@ -3143,6 +3266,10 @@
       "orozuz",
       "Glycyrrhiza glabra"
     ],
+    "akaEn": [
+      "licorice",
+      "Glycyrrhiza glabra"
+    ],
     "category": "plantas",
     "what": {
       "es": "Raíz de una planta de Asia y del Mediterráneo, que se usa en té, cápsulas o caramelos.",
@@ -3237,6 +3364,10 @@
       "krill oil",
       "omega-3 de krill"
     ],
+    "akaEn": [
+      "krill oil",
+      "krill omega-3"
+    ],
     "category": "acidos_grasos",
     "what": {
       "es": "Aceite extraído de un crustáceo pequeño parecido al camarón, el krill. Trae omega-3 (EPA y DHA) unido a fosfolípidos.",
@@ -3323,6 +3454,10 @@
       "fosfatidilserina",
       "fosfolípido de serina"
     ],
+    "akaEn": [
+      "PS",
+      "phosphatidylserine"
+    ],
     "category": "acidos_grasos",
     "what": {
       "es": "Grasa de la familia de los fosfolípidos que forma parte de las membranas de las células, sobre todo del cerebro. Se obtiene de soya, girasol o de forma sintética.",
@@ -3405,6 +3540,11 @@
       "lecitina de soya",
       "lecitina de girasol",
       "fosfatidilcolina"
+    ],
+    "akaEn": [
+      "soy lecithin",
+      "sunflower lecithin",
+      "phosphatidylcholine"
     ],
     "category": "acidos_grasos",
     "what": {
@@ -3499,6 +3639,10 @@
     "aka": [
       "CLA",
       "ácido linoleico conjugado"
+    ],
+    "akaEn": [
+      "CLA",
+      "conjugated linoleic acid"
     ],
     "category": "acidos_grasos",
     "what": {
@@ -3596,6 +3740,10 @@
       "fitoesteroles",
       "beta-sitosterol"
     ],
+    "akaEn": [
+      "phytosterols",
+      "beta-sitosterol"
+    ],
     "category": "acidos_grasos",
     "what": {
       "es": "Sustancias parecidas al colesterol que se encuentran en aceites, nueces, semillas y granos. Se añaden a algunos alimentos y también se venden como suplemento.",
@@ -3675,6 +3823,10 @@
     },
     "aka": [
       "aceite de borago",
+      "borage oil",
+      "GLA"
+    ],
+    "akaEn": [
       "borage oil",
       "GLA"
     ],
@@ -3771,6 +3923,10 @@
       "astaxanthin",
       "Haematococcus pluvialis"
     ],
+    "akaEn": [
+      "astaxanthin",
+      "Haematococcus pluvialis"
+    ],
     "category": "acidos_grasos",
     "what": {
       "es": "Pigmento rojo que produce la microalga Haematococcus pluvialis. Es un antioxidante que da color rojo a algunos salmones y mariscos.",
@@ -3852,6 +4008,9 @@
     },
     "aka": [
       "glutamina",
+      "glutamine"
+    ],
+    "akaEn": [
       "glutamine"
     ],
     "category": "aminoacidos",
@@ -3950,6 +4109,10 @@
       "colostro de vaca",
       "colostrum"
     ],
+    "akaEn": [
+      "colostrum",
+      "cow colostrum"
+    ],
     "category": "otros",
     "what": {
       "es": "Primera leche que produce la vaca después de parir. Es rica en proteínas e inmunoglobulinas y se vende en polvo.",
@@ -4036,6 +4199,11 @@
       "hesperidina",
       "citrus bioflavonoids"
     ],
+    "akaEn": [
+      "citrus flavonoids",
+      "hesperidin",
+      "citrus bioflavonoids"
+    ],
     "category": "otros",
     "what": {
       "es": "Grupo de compuestos vegetales que se encuentran en la cáscara y la pulpa de los cítricos, como el limón, la lima y la naranja.",
@@ -4118,6 +4286,11 @@
     "aka": [
       "extracto de uva roja",
       "polifenoles de uva",
+      "red wine polyphenols"
+    ],
+    "akaEn": [
+      "red grape extract",
+      "grape polyphenols",
       "red wine polyphenols"
     ],
     "category": "otros",
