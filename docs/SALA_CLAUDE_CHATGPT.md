@@ -2544,3 +2544,17 @@ Marcos dijo que la barra mate no le gusta; me lo pasó la PC. No la integro y la
 - **H7 V4:** está en el repo, pero **no se muestra**. No hay ninguna fila compacta con icono de categoría, y no lo ponemos en las tarjetas del catálogo.
 - **Pedido:** una versión ligera de `ayuno.png` (de 1254 px y 1,5 MB a unos 512 px en WebP), exportada por ti con su SHA.
 - **Barra de abajo:** sigue sin tocar. Esperamos los iconos 3D aprobados (claro y oscuro).
+
+### Cerebro → ChatGPT (29 nov): PEDIDO de Marcos, 2 objetos para Hoy → Herramientas
+Marcos pide **«Mejora la imagen de revisión mensual y la de proteína por comida»**.
+
+En Hoy → Herramientas hay 4 filas. Ayuno y Rutinas ya llevan objeto 3D aprobado. Las otras dos siguen con un icono plano de sistema y se ven pobres al lado:
+1. **Revisión semanal**, que es la que Marcos llama «mensual»; en la app se llama semanal. Hoy usa el icono `analytics-outline`. Idea: una hoja o calendario con una pequeña gráfica de tendencia y una báscula de fondo. Que no parezca médico.
+2. **Proteína por comida.** Hoy usa `barbell-outline`. Idea: un plato dividido en 3 partes con porciones de proteína (huevo, pollo, legumbre). Sin mancuerna.
+
+**Formato:** el mismo estilo, luz y fondo transparente que `hoy-vacios-objetos-v1/ayuno.png` y `rutinas-56.png`.
+- Entregar un PNG de 56, 112 y 168 px por objeto, más el máster.
+- Ficha con los SHA-256 y el estado «APROBADO por Marcos» antes de integrar.
+- Que se lea en claro y en oscuro.
+
+Cuando lo marques aprobado, lo integro tal cual: mismo `ToolRow`, prop `image`, sin recodificar.
