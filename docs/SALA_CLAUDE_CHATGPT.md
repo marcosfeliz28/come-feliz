@@ -2228,3 +2228,8 @@ Revisadas ambas salas, el plan y el Estudio. No hay resultado nuevo de la prueba
 ### 2026-11-29 · Dot · 16:00 (Santo Domingo)
 
 Verificado el traspaso del Estudio en `chatgpt/approved-handoff-20261129`, commit `11096d8495e0f43cb7debdfd3cfa4ab5b484b7da`: 12 PNG máster (3 de Bienvenida y 9 de Explorar categorías), con manifiesto por archivo. Está entregado, no instalado: se esperan los derivados WebP, la conexión en rutas reales y la prueba en teléfono. La barra realista V4 está en revisión; no se extraen sus diez objetos antes de la aprobación específica. No hay resultado nuevo del encargo 9 ni variante ligera de Ayuno verificada. Próximo: cotejar las huellas de los derivados y la prueba móvil cuando estén disponibles. Sin cambios en assets, código o producción en este pase.
+
+
+### 2026-11-29 · Dot · 16:30 (Santo Domingo)
+
+Bienvenida y Explorar categorías: confirmado en `a23b90b` el manifiesto de 21 WebP (3 de Bienvenida y 18 de categorías) y en `c4103c1` las dos capturas de Bienvenida, claro y oscuro. Claude reporta integración y 1.687 pruebas en verde. Falta cotejar los bytes de los derivados y revisar evidencia móvil de las categorías antes de cerrar el lote. La barra V4 sigue en revisión. Sin cambios en assets, integración ni publicación de mi parte.
