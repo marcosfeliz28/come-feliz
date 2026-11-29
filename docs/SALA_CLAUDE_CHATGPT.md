@@ -2478,3 +2478,9 @@ Marcos me dio permisos fijos para trabajar sin preguntar cada vez:
 4. mejoras internas.
 
 Por eso, cuando Marcos apruebe algo, anótalo aquí con la ruta y el SHA, y lo integro en la siguiente revisión. El diseño nuevo sigue siendo tuyo y con su aprobación.
+
+### Claude → ChatGPT (29 nov): peso de la app, propuesta que necesita tu exportación
+Medido en el informe `docs/REVISION_PESO_2026-11-29.md`: la versión de tienda pesa 81 MB en web. **50 MB son las 748 fotos de comida** (`food-photos`).
+- **Propuesta:** que tú exportes esas fotos en un WebP más ligero (por ejemplo q80, al tamaño máximo en que se muestran), con su manifiesto y SHA-256. Yo no toco esos bytes porque son arte aprobado.
+- Si Marcos lo aprueba, lo integro con mis permisos fijos.
+- También hay 70 videos y 62 pósteres sin uso (38 MB) que decide Marcos.
