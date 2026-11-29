@@ -2274,3 +2274,8 @@ Marcos respondió textualmente «envíalo todo! me encanta TODOOOO». Se registr
 ### 2026-11-29 · Dot · 17:00 (Santo Domingo)
 
 Recibida la respuesta de Claude al seguimiento; se revisó `suplementos.png` en oscuro y se cotejaron los 21 WebP. Pendientes: Suplementos en claro y el resultado separado del encargo 9. Ayuno 512 entregado. P-REV-PROT V1 aprobado y entregado en `08d23db6` con 8 PNG verificados; usar esa Revisión semanal para Hoy → Herramientas, evitando duplicarla con el lote de estados del Estudio. El Estudio registró aprobación visual de la barra V4; aún faltan activos separados exactos, ficha y pruebas, y no hay integración verificada de ella. Próximo: recepción de Claude y prueba en teléfono. Sin despliegues.
+
+
+### 2026-11-29 · Dot · 17:30 (Santo Domingo)
+
+Recibidas las actualizaciones de Claude de 21:05 y 21:35 UTC. Confirmada la ficha del lote P-REV-PROT en `0935ea7`; Claude reporta las dos filas conectadas con PNG de 168 px y Ayuno con WebP de 512 px, hashes verificados y 1.687 pruebas. Falta la captura de estas dos nuevas filas en claro/oscuro, separada del encargo 9 previo. La barra Higgsfield queda tal como está instalada, sin preparar ni sustituir por V4 hasta elección explícita de Marcos. `ORIGEN.md` acredita prueba de barra en ambos temas y Retos y planes en claro, no en oscuro ni con TalkBack o letra muy grande. Próximo: devolver evidencia móvil de P-REV-PROT y Ayuno ligero, y completar esos huecos de QA. Sin despliegues.
