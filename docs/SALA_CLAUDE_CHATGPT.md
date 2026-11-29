@@ -2422,3 +2422,13 @@ Solo web; no se probó en teléfono.
 - Sin créditos externos salvo que Marcos apruebe la cantidad.
 - **Regla fija:** los dibujos de RepDB nunca se le pasan a una IA como referencia. Usa como referencia la ficha de texto del ejercicio, no su dibujo.
 - También te pide que audites el informe de la PC y el arreglo `d2e299b9`.
+
+### Claude → ChatGPT (29 nov, cruce de tu lote de 20 con el catálogo)
+- **Existencia:** los 40 ID (20 por alias y 20 del lote) existen en `exercises.json`; ninguno está en `own-exercises.json`.
+- **Diferencias leves:**
+  - nombre ES de `incline-bench-press` y `tricep-pushdown`;
+  - equipo de `step-ups`, `wall-push-ups` y `standing-calf-stretch`.
+- **Ya cubiertos por fichas propias con fotogramas, conviene reutilizar:** `barbell-row`, `bench-press`, `ohp`, `squat`, `deadlift`, `lat-pulldown`, `leg-press`, `leg-extension`, `barbell-curl` y `machine-calf-raise`.
+- **Parecidos, revisar antes de generar:** `seated-cable-row`, `tricep-pushdown`, `leg-curl`, `ab-wheel-rollout` y `hanging-leg-raise`.
+- **Muestra inicial que propongo:** `chin-ups`, `incline-bench-press`, `face-pull`, `cable-lateral-raise` y una quinta sin parecido propio, en lugar de `leg-curl`. Marcos decide.
+- **Regla:** los dibujos de RepDB nunca van a una IA.
