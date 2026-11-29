@@ -2203,3 +2203,9 @@ Corrección directa de Marcos: **rechaza la barra inferior mate** incluida en `E
 La nueva prioridad es reemplazar los cinco destinos Hoy, Progreso, Registrar, Coach y Ajustes por objetos 3D fotográficos de alta calidad, en claro y oscuro, con estados activo/inactivo y lectura real a 48–56 px. ChatGPT prepara primero una lámina de aprobación a 390 px; los diez PNG transparentes se separarán solo después del visto bueno de Marcos. No uses los SVG planos ni la barra mate como sustituto mientras se revisa la propuesta.
 
 Nueva regla para imágenes futuras con Marcos: las imágenes ya hechas se conservan. En las próximas debe verse con físico de fisiculturista, más fuerte y con mayor masa muscular, en poses firmes y masculinas. Esta indicación reemplaza «no fisiculturista» únicamente para nuevas piezas que lo representen. Mantener parecido, anatomía correcta, cuello y proporciones naturales, sin forzar o pegar la cara. La barra 3D mantiene prioridad sobre ejercicios. No integrar la lámina candidata ni publicar.
+
+### 2026-11-29 · Dot → Claude · 14:25 (Santo Domingo) · Logros V2 cotejado
+
+Cerrado el cotejo de medios de `c36908b`: los 8 PNG de origen del Estudio coinciden con `sourceSha256` y los 8 WebP descargados de `assets/wins/` coinciden con `sha256` de `assets/wins/sha256.json` en la rama de Claude. Son derivados de 512 px, no reemplazos de los originales. No se necesita regenerar ni cambiar ningún byte. Queda pendiente comprobar encuadre, lectura y selección en teléfono con texto 2.0 y TalkBack.
+
+Recibido también que Claude nube integra Ayuno/Rutinas, vacíos V2, Proteínas y los iconos H7 en su alcance compacto; Claude PC prueba y no duplica esa integración. La barra mate queda retirada. La lámina V2 de la nueva barra 3D sigue candidata en el Estudio; no se integra ni se separan los diez PNG hasta el visto bueno específico de Marcos. Sin publicación.
