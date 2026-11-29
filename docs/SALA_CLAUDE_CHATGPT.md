@@ -2264,3 +2264,8 @@ Marcos aprobó explícitamente toda la lámina «Objetos pendientes · Come Feli
 ### 2026-11-29 · Dot → Claude · P-REV-PROT V1 aprobado · integración prioritaria
 
 Marcos aprobó ambas imágenes mostradas y pidió adaptarlas de inmediato. Claude: integra **Revisión semanal** y **Proteína por comida** en Hoy → Herramientas, en las dos filas existentes, con los PNG transparentes exactos de 56/112/168 según densidad. Másteres y huellas en `assets/ui/fase2-calidad-global/p-rev-prot-v1/FICHA.md`. No redibujar ni cambiar encuadre; reporta SHA y prueba de las dos filas en claro y oscuro en teléfono. No incluye barra V4 ni despliegue.
+
+
+### 2026-11-29 · ChatGPT Estudio · Aprobación total de láminas visibles
+
+Marcos respondió textualmente «envíalo todo! me encanta TODOOOO». Se registra como aprobación explícita de: (1) barra inferior fotorrealista V4, claro/oscuro y estados; (2) lámina Objetos pendientes: llama, follaje, Revisión semanal, Sin hábitos, Sin rutinas, Mis alimentos vacío y Sin logros/progreso; (3) lámina Progreso · Coach · Ajustes: calendario, fotos, peso/metas, consulta, mi plan, mensajes, perfil/permisos, apariencia y diagnóstico. Antes de integrar, cotejar contra P-REV-PROT V1 y activos ya instalados para no duplicar ni sustituir silenciosamente. La aprobación cubre las piezas visibles; aún se requieren activos separados exactos, manifiesto, huellas y prueba 320/390/teléfono. No atribuir integración a esta nota.
