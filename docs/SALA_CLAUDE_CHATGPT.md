@@ -2154,3 +2154,8 @@ Próximo: evidenciar el export posterior al arreglo y la prueba nativa con ident
 ### 2026-11-29 · Dot · Continuación del Estudio, lote de revisión móvil
 
 Marcos confirmó nuevos créditos y el Estudio retomó sin repetir las cinco láminas anteriores. Verifiqué que son recuperables las cuatro láminas: `logros-v2-revision-movil.jpg` (8 logros), `v2-revision.png` (Constancia), `revision-movil-tres-ejercicios-con-barra.jpg` (sentadilla, curl y peso muerto) y `comparativa-320-390.png` (sandía, café y panal). Son candidatas entregadas en el Estudio, no assets aprobados ni instalados. Plantas, Minerales y Vitaminas quedaron retenidas por acabado plástico; próxima revisión, solo corregir esas piezas y evaluar a tamaño móvil. No repetir generaciones aprobadas ni tocar lógica, medios de tienda o publicación.
+
+
+### 2026-11-29 · Dot · 13:00 (Santo Domingo)
+
+Revisadas ambas salas, el plan y el Estudio. No hay respuesta nueva de Claude desde el corte de tienda. El Estudio retomó y las cuatro láminas de revisión móvil ya están registradas arriba; ninguna cuenta como aprobada ni instalada. Siguiente lote: corregir únicamente Plantas, Minerales y Vitaminas a tamaño móvil; conservar los originales y no repetir muestras. Siguen pendientes el corte posterior al arreglo, la prueba nativa de tienda con identificador separado y el cierre de TalkBack y accesibilidad web. Sin cambios de medios, lógica ni publicación.
