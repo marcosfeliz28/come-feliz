@@ -27,12 +27,6 @@ export function inputWeightToKg(value: number, units: UnitSystem): number {
 
 export const weightUnit = (units: UnitSystem) => (units === 'imperial' ? 'lb' : 'kg');
 
-export function formatHeight(cm: number, units: UnitSystem): string {
-  if (units === 'metric') return `${Math.round(cm)} cm`;
-  const { ft, inches } = cmToFtIn(cm);
-  return `${ft}′ ${inches}″`;
-}
-
 /** Parses user-typed numbers accepting both "1,5" and "1.5". Returns NaN when invalid. */
 export function parseDecimal(text: string): number {
   const cleaned = text.trim().replace(',', '.');

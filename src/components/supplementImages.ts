@@ -136,8 +136,3 @@ export const APPROVED_SUPPLEMENT_PHOTO_IDS: readonly string[] = ['spirulina'];
 export function approvedSupplementPhoto(id: string): SupplementPhotoFiles | null {
   return APPROVED_SUPPLEMENT_PHOTO_IDS.includes(id) ? (SUPPLEMENT_PHOTOS[id] ?? null) : null;
 }
-
-/** The picture for a supplement: its own approved one, else its category's, else none (the icon is shown). */
-export function supplementPhoto(id: string, category: SupplementCategory): SupplementPhotoFiles | null {
-  return approvedSupplementPhoto(id) ?? SUPPLEMENT_CATEGORY_PHOTOS[category] ?? null;
-}

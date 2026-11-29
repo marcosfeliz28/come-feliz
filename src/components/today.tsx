@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useRef, useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image, Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
 import { Text } from './typography';
@@ -10,14 +10,13 @@ import { relief } from '../lib/relief';
 import { mealArtFor, type FoodArtKind } from '../lib/foodArt';
 import { foodPhotoFor, mealPhotoFor } from '../lib/foodPhotoMatch';
 import { shouldStackQuickTiles } from '../lib/hoyLayout';
-import { formatFixed, formatNumber } from '../lib/format';
+import { formatNumber } from '../lib/format';
 import type { Goals, LogEntry, MacroTotals, MealType } from '../lib/types';
-import { parseDecimal } from '../lib/units';
 import { font, radius, spacing, useColors, useIsLight } from '../theme';
 import { MultiRing, ProgressRing } from './charts';
 import { FoodArt } from './FoodArt';
 
-import { Button, Field, IconButton, useTextScale, WordFitText, type IconName } from './ui';
+import { IconButton, useTextScale, WordFitText, type IconName } from './ui';
 
 /** A label part as a sentence: a period only if it doesn't already end in one, «?» or «!» (no «?.»). */
 const sentence = (s: string) => (/[.?!…]$/.test(s.trim()) ? s.trim() : `${s.trim()}.`);
@@ -247,14 +246,6 @@ export function DaySummaryCard({
   );
 }
 
-export type QuickAction = { icon: IconName; label: string; onPress: () => void };
-
-/** The main action: log food (the board's big terracotta button). */
-export function LogButton({ onLog }: { onLog: () => void }) {
-  const { t } = useTranslation();
-  return <Button title={t('diary.logFood')} icon="add" onPress={onLog} style={{ minHeight: 56 }} />;
-}
-
 /** The other ways to log (scan, photo, voice) as three equal tiles; none logs anything by itself. */
 export function QuickTiles({ quick }: { quick: { label: string; onPress: () => void; icon?: IconName; art?: ImageSourcePropType }[] }) {
   const c = useColors();
@@ -439,135 +430,6 @@ export function MealRow({
         )}
       </Pressable>
 
-    </View>
-  );
-}
-
-const GLASS_ML = 250;
-/** Final glass-of-water photo (ChatGPT H0, 25 Nov 2026); the meter and every number stay live. */
-const WATER_GLASS = require('../../assets/water/vaso-agua.webp') as ImageSourcePropType;
-
-/** Most water a day can hold (the database accepts the same). */
-const MAX_WATER_ML = 10000;
-
-/**
- * Water: amount against the person's own goal (from their profile, not a universal «8 glasses»),
- * +250 ml in one tap, and a way to take one back or type the day's total. While a change is being
- * saved, further taps wait: a double tap can't add the same glass twice.
- */
-export function WaterRow({ ml, goalMl, onChange }: { ml: number; goalMl: number; onChange: (ml: number) => Promise<void> | void }) {
-  const { t } = useTranslation();
-  const c = useColors();
-  const scale = useTextScale();
-  const locale = currentLocale();
-  const busy = useRef(false);
-  const [editing, setEditing] = useState(false);
-  const [text, setText] = useState('');
-  const liters = (v: number) => formatFixed(v / 1000, locale, 1);
-  const share = goalMl > 0 ? Math.min(ml / goalMl, 1) : 0;
-
-  const change = async (next: number) => {
-    if (busy.current) return;
-    busy.current = true;
-    try {
-      await onChange(Math.max(0, Math.min(MAX_WATER_ML, Math.round(next))));
-    } finally {
-      busy.current = false;
-    }
-  };
-  const typed = parseDecimal(text);
-  const typedValid = Number.isFinite(typed) && typed >= 0 && typed <= MAX_WATER_ML;
-
-  return (
-    <View style={{ gap: spacing.sm, padding: spacing.lg, borderRadius: radius.xl, backgroundColor: c.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border }}>
-      {/* Compact (plan of 25 Nov 2026): words and the +250 ml button on one side, the glass photo (contained, never cropped) on the other. */}
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.lg }}>
-        <View style={{ flex: 1, minWidth: 0, gap: spacing.sm }}>
-          <View style={{ gap: spacing.sm }} accessible accessibilityLabel={t('diary.waterA11y', { current: formatNumber(ml, locale), goal: formatNumber(goalMl, locale) })}>
-            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('diary.water')}</Text>
-            <Text style={{ color: c.text, fontSize: font.body, fontVariant: ['tabular-nums'] }}>
-              <Text style={{ fontWeight: '700' }}>{liters(ml)}</Text>
-              {`\u00A0/\u00A0${liters(goalMl)}\u00A0L`}
-            </Text>
-            <View style={{ height: 6, backgroundColor: c.track, borderRadius: radius.pill, overflow: 'hidden' }}>
-              <View style={{ width: `${share * 100}%`, height: '100%', backgroundColor: c.water, borderRadius: radius.pill }} />
-            </View>
-          </View>
-          <Pressable
-            onPress={() => change(ml + GLASS_ML)}
-            accessibilityRole="button"
-            accessibilityLabel={t('diary.waterAdd')}
-            style={({ pressed }) => ({
-              alignSelf: 'flex-start',
-              minHeight: TOUCH,
-              minWidth: 120,
-              paddingHorizontal: spacing.lg,
-              borderRadius: radius.md,
-              backgroundColor: c.surfaceAlt,
-              alignItems: 'center',
-              justifyContent: 'center',
-              opacity: pressed ? 0.7 : 1,
-            })}
-          >
-            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('diary.waterAddShort')}</Text>
-          </Pressable>
-        </View>
-        <View
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
-          style={{ width: 96 * Math.min(scale, 1.3), height: 120 * Math.min(scale, 1.3), borderRadius: radius.md + 2, backgroundColor: c.waterSoft, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}
-        >
-          <Image source={WATER_GLASS} accessible={false} resizeMode="contain" style={{ width: '100%', height: '100%' }} />
-        </View>
-      </View>
-      {editing ? (
-        <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm }}>
-          <Field
-            label={t('diary.waterEditLabel')}
-            value={text}
-            onChangeText={setText}
-            keyboardType="number-pad"
-            suffix="ml"
-            autoFocus
-            containerStyle={{ flex: 1 }}
-            error={text !== '' && !typedValid ? t('diary.waterInvalid', { max: formatNumber(MAX_WATER_ML, locale) }) : null}
-          />
-          <Button
-            title={t('common.save')}
-            small
-            disabled={!typedValid}
-            onPress={async () => {
-              await change(typed);
-              setEditing(false);
-            }}
-          />
-          <IconButton icon="close" label={t('common.cancel')} color={c.textMuted} onPress={() => setEditing(false)} />
-        </View>
-      ) : (
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end', columnGap: spacing.md }}>
-          <Pressable
-            onPress={() => change(ml - GLASS_ML)}
-            disabled={ml <= 0}
-            accessibilityRole="button"
-            accessibilityLabel={t('diary.waterRemove')}
-            accessibilityState={{ disabled: ml <= 0 }}
-            style={({ pressed }) => ({ minHeight: 44, justifyContent: 'center', opacity: ml <= 0 ? 0.45 : pressed ? 0.6 : 1 })}
-          >
-            <Text style={{ color: c.primary, fontSize: font.small + 1, fontWeight: '700' }}>{t('diary.waterRemoveShort')}</Text>
-          </Pressable>
-          <Pressable
-            onPress={() => {
-              setText(String(ml));
-              setEditing(true);
-            }}
-            accessibilityRole="button"
-            accessibilityLabel={t('diary.waterEditA11y')}
-            style={({ pressed }) => ({ minHeight: 44, minWidth: 44, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
-          >
-            <Text style={{ color: c.primary, fontSize: font.small + 1, fontWeight: '700' }}>{t('common.edit')}</Text>
-          </Pressable>
-        </View>
-      )}
     </View>
   );
 }
