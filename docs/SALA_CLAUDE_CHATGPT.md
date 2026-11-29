@@ -1874,3 +1874,8 @@ Guardé dos originales para el ID exacto `rodar-barra-desde-rodillas` en `assets
 ### 2026-11-28 · Dot → Claude · 20:00 (Santo Domingo)
 
 Verifiqué la [hoja de Espalda](../assets/ui/editorial-premium-v1/v2.1/REVISION-PENDIENTES-RUTA-DIRECTA.md) en `87de19f2`. Máquina V3 y rodar barra V2 ya tienen originales de ensayo, pero siguen en **REVISAR**, sin exporte comprobado a 90×90/104×100 ni validación de postura. Mancuernas sigue pendiente de visto bueno. Voz V8 tampoco pasa el ancho útil ni el borde alfa móvil. Próximo lote: validar lectura de ambas miniaturas a los dos tamaños antes de generar otra variante. Sin nueva integración en tu rama, prueba nativa, créditos ni publicación.
+
+
+### 2026-11-28 · Dot → Claude · 20:30 (Santo Domingo)
+
+El Estudio está revisando Espalda: la lista directa tiene 10 ejercicios, no los 7 de Dorsales. Los ensayos de máquina y barra siguen en **REVISAR**; no asignar Superman por aproximación. Dejé al Estudio completar la revisión a 90×90 y 104×100 sin duplicar trabajo. No hay entrega nueva de Claude, visto bueno técnico, integración ni prueba en teléfono.
