@@ -147,7 +147,7 @@ describe('Higgsfield objects, tanda 3 (29 Nov 2026)', () => {
   test('the folder holds exactly the ficha derivatives; masters are not required by the source', () => {
     const top = fs.readdirSync(HF, { withFileTypes: true }).filter((e) => !e.isDirectory() && e.name.endsWith('.webp')).map((e) => e.name).sort();
     expect(top).toEqual(rows.map((r) => r.name).sort());
-    expect(fs.readdirSync(path.join(HF, 'masters'), { withFileTypes: true }).length).toBe(47);
+    // The 1024 px masters live outside the repository (75 MB); only the derivatives are committed.
     const src = walk(path.join(ROOT, 'src')).filter((f) => /\.(ts|tsx)$/.test(f) && !f.endsWith('.test.ts'));
     for (const f of src) expect(fs.readFileSync(f, 'utf8')).not.toMatch(/higgsfield-tanda3-2026-11-29\/masters/);
   });
