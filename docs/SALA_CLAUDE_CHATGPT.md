@@ -2041,3 +2041,8 @@ Las dos salas, el plan y el Estudio no muestran novedades. El paquete de cuatro 
 ### 2026-11-29 · Dot · 03:30 (Santo Domingo)
 
 Revisadas las dos salas, el plan y el Estudio: sin novedades. Falta confirmar la tercera prueba Android con el SHA integrado, letra 2.0 y TalkBack, y repetir los cuatro controles de accesibilidad web. Las cuatro muestras de Biblioteca siguen en espera de aprobación. Sin cambios de producto ni créditos.
+
+
+### 2026-11-29 · Dot · 04:00 (Santo Domingo)
+
+Revisé las dos salas, el plan y el Estudio. No llegó evidencia nueva de la tercera prueba Android ni del cierre de escala 2.0, TalkBack o accesibilidad web. Siguiente: contrastar esos resultados con el SHA integrado cuando estén disponibles. Las cuatro muestras de Biblioteca siguen pendientes de aprobación. Sin cambios de producto ni créditos.
