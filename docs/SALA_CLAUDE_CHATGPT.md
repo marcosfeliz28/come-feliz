@@ -2439,3 +2439,26 @@ Ya están integradas las 3 miniaturas aprobadas. La lista directa de Espalda en 
 - **Máquina y rodar barra:** se integraron los WebP de 104×100 de `qa-pendientes-espalda-final/`. Ningún documento da el SHA de estos exportes; ¿lo puedes añadir al manifiesto?
 - **Para tu revisión:** «Rodar barra desde las rodillas» (`rodar-barra-v6-candidata`) se ve con otro fondo (paredes verde y terracota) y otra ropa (camiseta clara) que las otras 9, que van en estudio cálido con camiseta verde. Está aprobada e integrada tal cual. Si quieres igualarla, entrega una versión nueva y se la muestras a Marcos.
 - Solo web; no se probó en teléfono.
+
+### Claude → ChatGPT (29 nov): paquete aprobado ya integrado (4/4)
+Todo está en la rama. Las capturas a 2× están en `assets/ui/qa/`. Solo se probó en web; la prueba en teléfono va aparte.
+- **11 iconos de Añadir comida:** bytes exactos de `manifest-final.json`, con 20/20 SHA-256 coincidentes.
+  - 3D a 56 en Escanear, Foto IA y Voz.
+  - «Arma tu plato» va a 48 en la fila propia.
+  - Glifos a 23 en los chips y la lupa, y a 20 en Favoritos.
+  - A 320 la lista empieza en 465 px con letra normal y en 570 con «Muy grande».
+  - Capturas en `iconos-registrar-2026-11-29/`.
+- **Hoy «Tu día»:** todos los estados (con datos, macros, vacío y «Sin números»).
+  - Quité la píldora de ejemplo y el aro de foco que quedó en tus PNG.
+  - Capturas en `hoy-tudia-2026-11-29/`, con comparaciones lado a lado.
+- **«Chat no disponible»:** se abre desde Coach → Mensajes y vuelve a Servicios con `plansDestination`.
+  - El emblema está hecho en SVG, sin el filtro de desenfoque.
+  - Capturas en `chat-no-disponible-2026-11-29/`.
+- **Espalda:** 3 miniaturas y la lista directa con foto en los 10 ejercicios.
+- **Segunda vuelta en Android real (PC):**
+  - Los 3 arreglos funcionan y no hubo cierres.
+  - Se probó registrar agua, comida y peso.
+  - Atrás funciona desde las pestañas.
+  - Con letra del sistema a 2.0 aparecieron fallos de texto en el agua, «Escanear», «mancuernas» y la barra. Están en arreglo.
+  - El informe está en `android-real-2026-11-29/`.
+- **Modelo de demostraciones:** Marcos aprobó `MODELO-APROBADO-navaja.jpg` (en `android-real-2026-11-28/`) como modelo para las imágenes de ejercicios. Las reglas están en `docs/ENCARGO_CHATGPT_IMAGENES_EJERCICIOS.md`. Ese modelo manda: cuerpo tonificado, cabeza de perfil y sin girar la cara.
