@@ -56,7 +56,7 @@ describe.each(['light', 'dark'] as const)('EdButton relief (%s)', (mode) => {
 
   it('moves down 2 px when pressed and comes back when released', () => {
     const r = render(<EdButton title="+250 ml" tone="peach" onPress={() => {}} />);
-    expect(flat(face(r)).transform).toBeUndefined();
+    expect(flat(face(r)).transform).toEqual([{ translateY: 0 }]);
     press(r, true);
     expect(flat(face(r)).transform).toEqual([{ translateY: 2 }]);
     press(r, false);
@@ -64,14 +64,14 @@ describe.each(['light', 'dark'] as const)('EdButton relief (%s)', (mode) => {
     act(() => {
       jest.advanceTimersByTime(500);
     });
-    expect(flat(face(r)).transform).toBeUndefined();
+    expect(flat(face(r)).transform).toEqual([{ translateY: 0 }]);
   });
 
   it('with reduced motion never translates; pressed shows an inner shadow instead', () => {
     mockReduced = true;
     const r = render(<EdButton title="+250 ml" tone="peach" onPress={() => {}} />);
     press(r, true);
-    expect(flat(face(r)).transform).toBeUndefined();
+    expect(flat(face(r)).transform).toEqual([{ translateY: 0 }]);
     const inner = r.root.findAll((n) => typeof n.type === 'string' && n.props.style && String(flat(n).boxShadow ?? '').startsWith('inset'));
     expect(inner.length).toBe(1);
   });
@@ -82,7 +82,7 @@ describe.each(['light', 'dark'] as const)('EdButton relief (%s)', (mode) => {
     const btn = r.root.findAll((n) => n.props.accessibilityRole === 'button' && n.props.accessibilityState)[0];
     expect(btn.props.accessibilityState).toEqual({ disabled: true });
     press(r, true);
-    expect(flat(face(r)).transform).toBeUndefined();
+    expect(flat(face(r)).transform).toEqual([{ translateY: 0 }]);
     expect(r.root.findAll((n) => typeof n.type === 'string' && n.props.style && flat(n).boxShadow !== undefined).length).toBe(0);
     expect(onPress).not.toHaveBeenCalled();
   });

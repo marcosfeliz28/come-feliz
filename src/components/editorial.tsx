@@ -316,7 +316,7 @@ export function EdButton({
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: 10,
-                transform: moves ? [{ translateY: PRESS }] : undefined,
+                transform: [{ translateY: moves ? PRESS : 0 }],
               }}
             >
               {!disabled && <View pointerEvents="none" style={{ position: 'absolute', left: radiusValue, right: radiusValue, top: 0, height: 1, backgroundColor: r.shine }} />}
