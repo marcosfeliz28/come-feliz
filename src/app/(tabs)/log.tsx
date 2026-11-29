@@ -15,6 +15,7 @@ import { formatDayMonthLong } from '../../lib/format';
 import { loadKeepingData } from '../../lib/loadGuard';
 import { suggestedMeal } from '../../lib/meals';
 import { MANUAL_ART, MEAL_ART } from '../../lib/mealIcons';
+import { relief } from '../../lib/relief';
 import { REGISTRAR_ART } from '../../lib/registrarIcons';
 import { MEAL_TYPES, type LogEntry } from '../../lib/types';
 import { useApp } from '../../store/app';
@@ -80,7 +81,7 @@ export default function LogScreen() {
           borderColor: c.edBorder,
           backgroundColor: c.edCard,
           paddingRight: 12,
-          opacity: pressed ? 0.8 : 1,
+          ...relief('neutral', pressed, light),
         })}
       >
         <View style={{ width: 64, alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch', borderRightWidth: 1, borderRightColor: c.edBorder, marginVertical: 14 }}>
@@ -145,7 +146,7 @@ export default function LogScreen() {
               onPress={r.onPress}
               accessibilityRole="button"
               accessibilityLabel={r.title}
-              style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
+              style={({ pressed }) => ({ borderRadius: ED.cardRadius, ...relief('neutral', pressed, light) })}
             >
               <EdCard style={{ flexDirection: 'row', alignItems: 'center', gap: 16, minHeight: 72, paddingVertical: 12 }}>
                 <Image source={r.art} style={{ width: 48, height: 48 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
