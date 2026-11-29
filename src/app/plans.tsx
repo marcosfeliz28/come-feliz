@@ -55,6 +55,7 @@ export default function PlansScreen() {
       <View>
         <ListRow
           icon="retos"
+          photo={require('../../assets/plans/fila-reto.webp')}
           title={t('plans.guideTitle')}
           text={t('coachS2.guideRow')}
           end="arrow"
@@ -64,12 +65,13 @@ export default function PlansScreen() {
         <ListRow
           first={false}
           icon="planes"
+          photo={require('../../assets/plans/fila-plan.webp')}
           title={t('plans.planTitle')}
           text={t('coachS2.planRow', { coach })}
           end={planOpen ? 'arrow' : t('plans.hub.unavailable')}
           onPress={planOpen ? () => router.push({ pathname: '/plan-product', params: { kind: 'plan', weeks: '8' } }) : null}
         />
-        <ListRow first={false} icon="planes" title={t('plans.hub.glutesTitle')} text={t('coachS2.glutesRow')} end={t('plans.hub.unavailable')} />
+        <ListRow first={false} icon="planes" photo={require('../../assets/plans/fila-gluteos.webp')} title={t('plans.hub.glutesTitle')} text={t('coachS2.glutesRow')} end={t('plans.hub.unavailable')} />
       </View>
 
       <Text style={[{ color: c.edMuted }, edType('body')]}>{t('coachS2.roleNote')}</Text>
