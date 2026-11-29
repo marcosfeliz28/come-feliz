@@ -1,0 +1,2007 @@
+{
+ "axe": [
+  {
+   "kind": "incomplete",
+   "route": "Onboarding paso 1",
+   "url": "/ (sin perfil)",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 1,
+   "nodes": [
+    {
+     "t": ".r-lrvibr",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 72px; color: rgb(183, 68, 38); font-family: ionicons; font-weight: normal; font-style: normal;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Hoy",
+   "url": "/",
+   "scheme": "light",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 6,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"]",
+     "h": "<div aria-label=\"Come Feliz\" class=\"css-g5y9jx\" style=\"flex-direction: row; align-items: center; gap: 8px;\">",
+     "s": ""
+    },
+    {
+     "t": "div[aria-label=\"Energía: 0 kcal\"]",
+     "h": "<div aria-label=\"Energía: 0 kcal\" class=\"css-g5y9jx\" style=\"width: 50%; padding-left: 0px; padding-right: 16px; border-left-width: 0px; border-left-color: rgb(2",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Hoy",
+   "url": "/",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 1,
+   "nodes": [
+    {
+     "t": "button > .css-g5y9jx > .css-g5y9jx > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 56px; color: rgb(29, 75, 62); font-family: material-community; font-weight: normal; font-style: n",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Registrar",
+   "url": "/log",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 8,
+   "nodes": [
+    {
+     "t": ".css-g5y9jx:nth-child(1) > .css-g5y9jx:nth-child(1) > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 28px; color: rgb(24, 62, 51); font-family: ionicons; font-weight: normal; font-style: normal;\"><",
+     "s": ""
+    },
+    {
+     "t": "button[aria-label=\"Buscar\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 28px; color: rgb(255, 255, 255); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "/add",
+   "url": "/add",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 3,
+   "nodes": [
+    {
+     "t": "h1[aria-label=\"Come Feliz\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(183, 68, 38); font-family: ionicons; font-weight: normal; font-style: normal;\">",
+     "s": ""
+    },
+    {
+     "t": "button[aria-label=\"Ver tu perfil\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(183, 68, 38); font-family: ionicons; font-weight: normal; font-style: normal;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Detalle alimento",
+   "url": "/food",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 10,
+   "nodes": [
+    {
+     "t": "button[aria-label=\"Atrás\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 24px; color: rgb(183, 68, 38); font-family: ionicons; font-weight: normal; font-style: normal;\">",
+     "s": ""
+    },
+    {
+     "t": ".r-13awgt0.r-1p0dtai.r-1d2f490:nth-child(2) > .r-12vffkv.r-184en5c.css-g5y9jx > .css-g5y9jx > .css-g5y9jx > .css-g5y9jx > button:nth-child(2) > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 24px; color: rgb(183, 68, 38); font-family: ionicons; font-weight: normal; font-style: normal;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Progreso",
+   "url": "/progress",
+   "scheme": "light",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 7,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"]",
+     "h": "<div aria-label=\"Come Feliz\" class=\"css-g5y9jx\" style=\"margin-right: 22px; margin-left: 22px; padding-top: 31px; padding-bottom: 12px; border-bottom-width: 1px;",
+     "s": ""
+    },
+    {
+     "t": ".r-150rngu > .css-g5y9jx > .css-g5y9jx:nth-child(2) > .css-g5y9jx:nth-child(1) > .css-g5y9jx",
+     "h": "<div aria-label=\"Actual: 65 kg. Inicio: 65 kg. Cambio: —\" class=\"css-g5y9jx\" style=\"gap: 12px;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Progreso",
+   "url": "/progress",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 11,
+   "nodes": [
+    {
+     "t": "text[y=\"13\"][x=\"46\"][fill=\"#52675C\"]",
+     "h": "<text x=\"46\" y=\"13\" fill=\"#52675C\" text-anchor=\"end\" style=\"font-family: &quot;IBM Plex Sans&quot;, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, sans",
+     "s": ""
+    },
+    {
+     "t": "text[y=\"43\"]",
+     "h": "<text x=\"46\" y=\"43\" fill=\"#52675C\" text-anchor=\"end\" style=\"font-family: &quot;IBM Plex Sans&quot;, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, sans",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Entrenar",
+   "url": "/workout",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 3,
+   "nodes": [
+    {
+     "t": "h1[aria-label=\"Come Feliz\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(183, 68, 38); font-family: ionicons; font-weight: normal; font-style: normal;\">",
+     "s": ""
+    },
+    {
+     "t": "button[aria-label=\"Ver tu perfil\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(183, 68, 38); font-family: ionicons; font-weight: normal; font-style: normal;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Zona Dorsales",
+   "url": "/workout#dorsales",
+   "scheme": "light",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 1,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"]",
+     "h": "<div aria-label=\"Come Feliz\" class=\"css-g5y9jx\" style=\"flex-direction: row; align-items: center; gap: 8px;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Zona Dorsales",
+   "url": "/workout#dorsales",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 2,
+   "nodes": [
+    {
+     "t": ".r-lrvibr",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 24px; color: rgb(24, 62, 51); font-family: ionicons; font-weight: normal; font-style: normal;\"><",
+     "s": ""
+    },
+    {
+     "t": "button[aria-label=\"Atrás\"] > .css-146c3p1[dir=\"auto\"]:nth-child(2)",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1\" style=\"color: rgb(24, 62, 51); font-family: &quot;IBM Plex Sans&quot;, system-ui, -apple-system, &quot;Segoe UI&quot;, Robot",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Detalle ejercicio (zona)",
+   "url": "/workout-exercise?id=remo-a-una-mano",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 2,
+   "nodes": [
+    {
+     "t": "h1[aria-label=\"Come Feliz\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(183, 68, 38); font-family: ionicons; font-weight: normal; font-style: normal;\">",
+     "s": ""
+    },
+    {
+     "t": "button[aria-label=\"Ver tu perfil\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(183, 68, 38); font-family: ionicons; font-weight: normal; font-style: normal;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Coach",
+   "url": "/coach",
+   "scheme": "light",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 3,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"]",
+     "h": "<div aria-label=\"Come Feliz\" class=\"css-g5y9jx\" style=\"flex-direction: row; align-items: center; gap: 8px;\">",
+     "s": ""
+    },
+    {
+     "t": ".r-150rngu > .css-g5y9jx > .css-g5y9jx:nth-child(2) > .css-g5y9jx:nth-child(1)",
+     "h": "<div aria-label=\"Marcos Feliz. Coach de fitness y de transformación\" class=\"css-g5y9jx\" style=\"flex-direction: row; align-items: center; gap: 14px;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Coach",
+   "url": "/coach",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 3,
+   "nodes": [
+    {
+     "t": "button:nth-child(3) > .css-g5y9jx > .css-g5y9jx:nth-child(2) > .css-146c3p1[dir=\"auto\"]:nth-child(1)",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1\" style=\"color: rgb(24, 62, 51); font-family: &quot;IBM Plex Sans&quot;, system-ui, -apple-system, &quot;Segoe UI&quot;, Robot",
+     "s": ""
+    },
+    {
+     "t": "button:nth-child(3) > .css-g5y9jx > .css-g5y9jx:nth-child(2) > .css-146c3p1[dir=\"auto\"]:nth-child(2)",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1\" style=\"color: rgb(82, 103, 92); font-family: &quot;IBM Plex Sans&quot;, system-ui, -apple-system, &quot;Segoe UI&quot;, Robo",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Suplementos",
+   "url": "/supplements",
+   "scheme": "light",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 3,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"]",
+     "h": "<div aria-label=\"Come Feliz\" class=\"css-g5y9jx\" style=\"flex-shrink: 0;\">",
+     "s": ""
+    },
+    {
+     "t": "div[aria-label=\"Filtrar por categoría\"]",
+     "h": "<div aria-label=\"Filtrar por categoría\" class=\"css-g5y9jx\" style=\"flex-flow: wrap; gap: 20px 14px; margin-top: 20px; margin-bottom: 26px;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Suplementos",
+   "url": "/supplements",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 1,
+   "nodes": [
+    {
+     "t": "button[aria-label=\"Atrás\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(24, 62, 51); font-family: ionicons; font-weight: normal; font-style: normal;\"><",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Espirulina",
+   "url": "/supplement?id=spirulina",
+   "scheme": "light",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 1,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"]",
+     "h": "<div aria-label=\"Come Feliz\" class=\"css-g5y9jx\" style=\"flex-shrink: 0;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Espirulina",
+   "url": "/supplement?id=spirulina",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 2,
+   "nodes": [
+    {
+     "t": "button[aria-label=\"Atrás\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(24, 62, 51); font-family: ionicons; font-weight: normal; font-style: normal;\"><",
+     "s": ""
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(4) > .css-g5y9jx:nth-child(1) > .r-1loqt21.r-1otgn73[role=\"link\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(24, 62, 51); font-family: ionicons; font-weight: normal; font-style: normal;\"><",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Ajustes",
+   "url": "/settings",
+   "scheme": "light",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 2,
+   "nodes": [
+    {
+     "t": ".r-150rngu > .css-g5y9jx > .css-g5y9jx:nth-child(2) > .css-g5y9jx:nth-child(2) > .css-g5y9jx > .css-g5y9jx:nth-child(1)",
+     "h": "<div aria-label=\"Modo oscuro: desactivado. Desactivado en los ajustes de tu teléfono.\" class=\"css-g5y9jx\" style=\"min-height: 56px; flex-direction: row; align-it",
+     "s": ""
+    },
+    {
+     "t": ".r-150rngu > .css-g5y9jx > .css-g5y9jx:nth-child(2) > .css-g5y9jx:nth-child(2) > .css-g5y9jx > .css-g5y9jx:nth-child(2)",
+     "h": "<div aria-label=\"Reducir movimiento: desactivado. Limita animaciones y transiciones. Desactivado en los ajustes de tu teléfono.\" class=\"css-g5y9jx\" style=\"min-h",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Ajustes",
+   "url": "/settings",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 8,
+   "nodes": [
+    {
+     "t": "button[aria-label=\"Perfil\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]:nth-child(1)",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 28px; color: rgb(24, 62, 51); font-family: ionicons; font-weight: normal; font-style: normal;\"><",
+     "s": ""
+    },
+    {
+     "t": "button[aria-label=\"Perfil\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]:nth-child(3)",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 24px; color: rgb(24, 62, 51); font-family: ionicons; font-weight: normal; font-style: normal;\"><",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Onboarding paso 1",
+   "url": "/ (sin perfil)",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 1,
+   "nodes": [
+    {
+     "t": ".r-lrvibr",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 72px; color: rgb(183, 68, 38); font-family: ionicons; font-weight: normal; font-style: normal;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Hoy",
+   "url": "/",
+   "scheme": "light",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 6,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"]",
+     "h": "<div aria-label=\"Come Feliz\" class=\"css-g5y9jx\" style=\"flex-direction: row; align-items: center; gap: 8px;\">",
+     "s": ""
+    },
+    {
+     "t": "div[aria-label=\"Energía: 0 kcal\"]",
+     "h": "<div aria-label=\"Energía: 0 kcal\" class=\"css-g5y9jx\" style=\"width: 50%; padding-left: 0px; padding-right: 16px; border-left-width: 0px; border-left-color: rgb(2",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Hoy",
+   "url": "/",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 1,
+   "nodes": [
+    {
+     "t": "button > .css-g5y9jx > .css-g5y9jx > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 56px; color: rgb(29, 75, 62); font-family: material-community; font-weight: normal; font-style: n",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Registrar",
+   "url": "/log",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 8,
+   "nodes": [
+    {
+     "t": ".css-g5y9jx:nth-child(1) > .css-g5y9jx:nth-child(1) > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 28px; color: rgb(24, 62, 51); font-family: ionicons; font-weight: normal; font-style: normal;\"><",
+     "s": ""
+    },
+    {
+     "t": "button[aria-label=\"Buscar\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 28px; color: rgb(255, 255, 255); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "/add",
+   "url": "/add",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 3,
+   "nodes": [
+    {
+     "t": "h1[aria-label=\"Come Feliz\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(183, 68, 38); font-family: ionicons; font-weight: normal; font-style: normal;\">",
+     "s": ""
+    },
+    {
+     "t": "button[aria-label=\"Ver tu perfil\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(183, 68, 38); font-family: ionicons; font-weight: normal; font-style: normal;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Detalle alimento",
+   "url": "/food",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 10,
+   "nodes": [
+    {
+     "t": "button[aria-label=\"Atrás\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 24px; color: rgb(183, 68, 38); font-family: ionicons; font-weight: normal; font-style: normal;\">",
+     "s": ""
+    },
+    {
+     "t": ".r-13awgt0.r-1p0dtai.r-1d2f490:nth-child(2) > .r-12vffkv.r-184en5c.css-g5y9jx > .css-g5y9jx > .css-g5y9jx > .css-g5y9jx > button:nth-child(2) > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 24px; color: rgb(183, 68, 38); font-family: ionicons; font-weight: normal; font-style: normal;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Progreso",
+   "url": "/progress",
+   "scheme": "light",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 7,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"]",
+     "h": "<div aria-label=\"Come Feliz\" class=\"css-g5y9jx\" style=\"margin-right: 16px; margin-left: 16px; padding-top: 31px; padding-bottom: 12px; border-bottom-width: 1px;",
+     "s": ""
+    },
+    {
+     "t": ".r-150rngu > .css-g5y9jx > .css-g5y9jx:nth-child(2) > .css-g5y9jx:nth-child(1) > .css-g5y9jx",
+     "h": "<div aria-label=\"Actual: 65 kg. Inicio: 65 kg. Cambio: —\" class=\"css-g5y9jx\" style=\"gap: 12px;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Progreso",
+   "url": "/progress",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 12,
+   "nodes": [
+    {
+     "t": "text[y=\"13\"][x=\"46\"][fill=\"#52675C\"]",
+     "h": "<text x=\"46\" y=\"13\" fill=\"#52675C\" text-anchor=\"end\" style=\"font-family: &quot;IBM Plex Sans&quot;, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, sans",
+     "s": ""
+    },
+    {
+     "t": "text[y=\"43\"]",
+     "h": "<text x=\"46\" y=\"43\" fill=\"#52675C\" text-anchor=\"end\" style=\"font-family: &quot;IBM Plex Sans&quot;, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, sans",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Entrenar",
+   "url": "/workout",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 3,
+   "nodes": [
+    {
+     "t": "h1[aria-label=\"Come Feliz\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(183, 68, 38); font-family: ionicons; font-weight: normal; font-style: normal;\">",
+     "s": ""
+    },
+    {
+     "t": "button[aria-label=\"Ver tu perfil\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(183, 68, 38); font-family: ionicons; font-weight: normal; font-style: normal;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Zona Dorsales",
+   "url": "/workout#dorsales",
+   "scheme": "light",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 1,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"]",
+     "h": "<div aria-label=\"Come Feliz\" class=\"css-g5y9jx\" style=\"flex-direction: row; align-items: center; gap: 8px;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Zona Dorsales",
+   "url": "/workout#dorsales",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 2,
+   "nodes": [
+    {
+     "t": ".r-lrvibr",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 24px; color: rgb(24, 62, 51); font-family: ionicons; font-weight: normal; font-style: normal;\"><",
+     "s": ""
+    },
+    {
+     "t": "button[aria-label=\"Atrás\"] > .css-146c3p1[dir=\"auto\"]:nth-child(2)",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1\" style=\"color: rgb(24, 62, 51); font-family: &quot;IBM Plex Sans&quot;, system-ui, -apple-system, &quot;Segoe UI&quot;, Robot",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Detalle ejercicio (zona)",
+   "url": "/workout-exercise?id=remo-a-una-mano",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 2,
+   "nodes": [
+    {
+     "t": "h1[aria-label=\"Come Feliz\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(183, 68, 38); font-family: ionicons; font-weight: normal; font-style: normal;\">",
+     "s": ""
+    },
+    {
+     "t": "button[aria-label=\"Ver tu perfil\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(183, 68, 38); font-family: ionicons; font-weight: normal; font-style: normal;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Coach",
+   "url": "/coach",
+   "scheme": "light",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 3,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"]",
+     "h": "<div aria-label=\"Come Feliz\" class=\"css-g5y9jx\" style=\"flex-direction: row; align-items: center; gap: 8px;\">",
+     "s": ""
+    },
+    {
+     "t": ".r-150rngu > .css-g5y9jx > .css-g5y9jx:nth-child(2) > .css-g5y9jx:nth-child(1)",
+     "h": "<div aria-label=\"Marcos Feliz. Coach de fitness y de transformación\" class=\"css-g5y9jx\" style=\"flex-direction: row; align-items: center; gap: 14px;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Coach",
+   "url": "/coach",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 2,
+   "nodes": [
+    {
+     "t": "button:nth-child(3) > .css-g5y9jx > .css-g5y9jx:nth-child(2) > .css-146c3p1[dir=\"auto\"]:nth-child(2)",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1\" style=\"color: rgb(82, 103, 92); font-family: &quot;IBM Plex Sans&quot;, system-ui, -apple-system, &quot;Segoe UI&quot;, Robo",
+     "s": ""
+    },
+    {
+     "t": ".r-150rngu > .css-g5y9jx > .css-g5y9jx:nth-child(2) > .css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1\" style=\"font-family: &quot;IBM Plex Sans&quot;, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, sans-serif; color: rg",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Suplementos",
+   "url": "/supplements",
+   "scheme": "light",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 3,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"]",
+     "h": "<div aria-label=\"Come Feliz\" class=\"css-g5y9jx\" style=\"flex-shrink: 0;\">",
+     "s": ""
+    },
+    {
+     "t": "div[aria-label=\"Filtrar por categoría\"]",
+     "h": "<div aria-label=\"Filtrar por categoría\" class=\"css-g5y9jx\" style=\"flex-flow: wrap; gap: 18px 12px; margin-top: 20px; margin-bottom: 26px;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Suplementos",
+   "url": "/supplements",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 1,
+   "nodes": [
+    {
+     "t": "button[aria-label=\"Atrás\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(24, 62, 51); font-family: ionicons; font-weight: normal; font-style: normal;\"><",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Espirulina",
+   "url": "/supplement?id=spirulina",
+   "scheme": "light",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 1,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"]",
+     "h": "<div aria-label=\"Come Feliz\" class=\"css-g5y9jx\" style=\"flex-shrink: 0;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Espirulina",
+   "url": "/supplement?id=spirulina",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 2,
+   "nodes": [
+    {
+     "t": "button[aria-label=\"Atrás\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(24, 62, 51); font-family: ionicons; font-weight: normal; font-style: normal;\"><",
+     "s": ""
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(4) > .css-g5y9jx:nth-child(1) > .r-1loqt21.r-1otgn73[role=\"link\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(24, 62, 51); font-family: ionicons; font-weight: normal; font-style: normal;\"><",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Ajustes",
+   "url": "/settings",
+   "scheme": "light",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 2,
+   "nodes": [
+    {
+     "t": ".r-150rngu > .css-g5y9jx > .css-g5y9jx:nth-child(2) > .css-g5y9jx:nth-child(2) > .css-g5y9jx > .css-g5y9jx:nth-child(1)",
+     "h": "<div aria-label=\"Modo oscuro: desactivado. Desactivado en los ajustes de tu teléfono.\" class=\"css-g5y9jx\" style=\"min-height: 56px; flex-direction: row; align-it",
+     "s": ""
+    },
+    {
+     "t": ".r-150rngu > .css-g5y9jx > .css-g5y9jx:nth-child(2) > .css-g5y9jx:nth-child(2) > .css-g5y9jx > .css-g5y9jx:nth-child(2)",
+     "h": "<div aria-label=\"Reducir movimiento: desactivado. Limita animaciones y transiciones. Desactivado en los ajustes de tu teléfono.\" class=\"css-g5y9jx\" style=\"min-h",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Ajustes",
+   "url": "/settings",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 6,
+   "nodes": [
+    {
+     "t": "button[aria-label=\"Perfil\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]:nth-child(1)",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 28px; color: rgb(24, 62, 51); font-family: ionicons; font-weight: normal; font-style: normal;\"><",
+     "s": ""
+    },
+    {
+     "t": "button[aria-label=\"Perfil\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]:nth-child(3)",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 24px; color: rgb(24, 62, 51); font-family: ionicons; font-weight: normal; font-style: normal;\"><",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Onboarding paso 1",
+   "url": "/ (sin perfil)",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 1,
+   "nodes": [
+    {
+     "t": ".r-lrvibr",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 72px; color: rgb(255, 179, 159); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Hoy",
+   "url": "/",
+   "scheme": "dark",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 2,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"]",
+     "h": "<div aria-label=\"Come Feliz\" class=\"css-g5y9jx\" style=\"flex-direction: row; align-items: center; gap: 8px;\">",
+     "s": ""
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(6)",
+     "h": "<div aria-label=\"Consejo del día. La orina clarita es una buena señal de que estás tomando suficiente agua.\" class=\"css-g5y9jx\" style=\"flex-direction: row; gap:",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Hoy",
+   "url": "/",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 6,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 24px; color: rgb(169, 214, 193); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    },
+    {
+     "t": "button[aria-label=\"Abrir recordatorios\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 28px; color: rgb(247, 245, 241); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Registrar",
+   "url": "/log",
+   "scheme": "dark",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 1,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"]",
+     "h": "<div aria-label=\"Come Feliz\" class=\"css-g5y9jx\" style=\"flex-direction: row; align-items: center; gap: 8px;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Registrar",
+   "url": "/log",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 9,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 24px; color: rgb(169, 214, 193); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    },
+    {
+     "t": ".r-150rngu > .css-g5y9jx > .css-g5y9jx:nth-child(3) > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 26px; color: rgb(169, 214, 193); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "/add",
+   "url": "/add",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 3,
+   "nodes": [
+    {
+     "t": "h1[aria-label=\"Come Feliz\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(255, 179, 159); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    },
+    {
+     "t": "button[aria-label=\"Ver tu perfil\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(255, 179, 159); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Detalle alimento",
+   "url": "/food",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 10,
+   "nodes": [
+    {
+     "t": "button[aria-label=\"Atrás\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 24px; color: rgb(255, 179, 159); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    },
+    {
+     "t": ".r-13awgt0.r-1p0dtai.r-1d2f490:nth-child(2) > .r-12vffkv.r-184en5c.css-g5y9jx > .css-g5y9jx > .css-g5y9jx > .css-g5y9jx > button:nth-child(2) > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 24px; color: rgb(255, 179, 159); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Progreso",
+   "url": "/progress",
+   "scheme": "dark",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 7,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"]",
+     "h": "<div aria-label=\"Come Feliz\" class=\"css-g5y9jx\" style=\"margin-right: 22px; margin-left: 22px; padding-top: 31px; padding-bottom: 12px; border-bottom-width: 1px;",
+     "s": ""
+    },
+    {
+     "t": ".r-150rngu > .css-g5y9jx > .css-g5y9jx:nth-child(2) > .css-g5y9jx:nth-child(1) > .css-g5y9jx",
+     "h": "<div aria-label=\"Actual: 65 kg. Inicio: 65 kg. Cambio: —\" class=\"css-g5y9jx\" style=\"gap: 12px;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Progreso",
+   "url": "/progress",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 11,
+   "nodes": [
+    {
+     "t": "text[y=\"13\"][x=\"46\"][fill=\"#C9D8CE\"]",
+     "h": "<text x=\"46\" y=\"13\" fill=\"#C9D8CE\" text-anchor=\"end\" style=\"font-family: &quot;IBM Plex Sans&quot;, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, sans",
+     "s": ""
+    },
+    {
+     "t": "text[y=\"43\"]",
+     "h": "<text x=\"46\" y=\"43\" fill=\"#C9D8CE\" text-anchor=\"end\" style=\"font-family: &quot;IBM Plex Sans&quot;, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, sans",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Entrenar",
+   "url": "/workout",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 3,
+   "nodes": [
+    {
+     "t": "h1[aria-label=\"Come Feliz\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(255, 179, 159); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    },
+    {
+     "t": "button[aria-label=\"Ver tu perfil\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(255, 179, 159); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Zona Dorsales",
+   "url": "/workout#dorsales",
+   "scheme": "dark",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 1,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"]",
+     "h": "<div aria-label=\"Come Feliz\" class=\"css-g5y9jx\" style=\"flex-direction: row; align-items: center; gap: 8px;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Zona Dorsales",
+   "url": "/workout#dorsales",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 2,
+   "nodes": [
+    {
+     "t": ".r-lrvibr",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 24px; color: rgb(247, 245, 241); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    },
+    {
+     "t": "button[aria-label=\"Atrás\"] > .css-146c3p1[dir=\"auto\"]:nth-child(2)",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1\" style=\"color: rgb(247, 245, 241); font-family: &quot;IBM Plex Sans&quot;, system-ui, -apple-system, &quot;Segoe UI&quot;, Ro",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Detalle ejercicio (zona)",
+   "url": "/workout-exercise?id=remo-a-una-mano",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 2,
+   "nodes": [
+    {
+     "t": "h1[aria-label=\"Come Feliz\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(255, 179, 159); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    },
+    {
+     "t": "button[aria-label=\"Ver tu perfil\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(255, 179, 159); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Coach",
+   "url": "/coach",
+   "scheme": "dark",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 3,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"]",
+     "h": "<div aria-label=\"Come Feliz\" class=\"css-g5y9jx\" style=\"flex-direction: row; align-items: center; gap: 8px;\">",
+     "s": ""
+    },
+    {
+     "t": ".r-150rngu > .css-g5y9jx > .css-g5y9jx:nth-child(2) > .css-g5y9jx:nth-child(1)",
+     "h": "<div aria-label=\"Marcos Feliz. Coach de fitness y de transformación\" class=\"css-g5y9jx\" style=\"flex-direction: row; align-items: center; gap: 14px;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Coach",
+   "url": "/coach",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 3,
+   "nodes": [
+    {
+     "t": "button:nth-child(3) > .css-g5y9jx > .css-g5y9jx:nth-child(2) > .css-146c3p1[dir=\"auto\"]:nth-child(1)",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1\" style=\"color: rgb(247, 245, 241); font-family: &quot;IBM Plex Sans&quot;, system-ui, -apple-system, &quot;Segoe UI&quot;, Ro",
+     "s": ""
+    },
+    {
+     "t": "button:nth-child(3) > .css-g5y9jx > .css-g5y9jx:nth-child(2) > .css-146c3p1[dir=\"auto\"]:nth-child(2)",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1\" style=\"color: rgb(201, 216, 206); font-family: &quot;IBM Plex Sans&quot;, system-ui, -apple-system, &quot;Segoe UI&quot;, Ro",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Suplementos",
+   "url": "/supplements",
+   "scheme": "dark",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 3,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"]",
+     "h": "<div aria-label=\"Come Feliz\" class=\"css-g5y9jx\" style=\"flex-shrink: 0;\">",
+     "s": ""
+    },
+    {
+     "t": "div[aria-label=\"Filtrar por categoría\"]",
+     "h": "<div aria-label=\"Filtrar por categoría\" class=\"css-g5y9jx\" style=\"flex-flow: wrap; gap: 20px 14px; margin-top: 20px; margin-bottom: 26px;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Suplementos",
+   "url": "/supplements",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 1,
+   "nodes": [
+    {
+     "t": "button[aria-label=\"Atrás\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(247, 245, 241); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Espirulina",
+   "url": "/supplement?id=spirulina",
+   "scheme": "dark",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 1,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"]",
+     "h": "<div aria-label=\"Come Feliz\" class=\"css-g5y9jx\" style=\"flex-shrink: 0;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Espirulina",
+   "url": "/supplement?id=spirulina",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 2,
+   "nodes": [
+    {
+     "t": "button[aria-label=\"Atrás\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(247, 245, 241); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(4) > .css-g5y9jx:nth-child(1) > .r-1loqt21.r-1otgn73[role=\"link\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(247, 245, 241); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Ajustes",
+   "url": "/settings",
+   "scheme": "dark",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 3,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"]",
+     "h": "<div aria-label=\"Come Feliz\" class=\"css-g5y9jx\" style=\"flex-direction: row; align-items: center; gap: 8px;\">",
+     "s": ""
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(3) > .css-g5y9jx:nth-child(4) > .css-g5y9jx > .css-g5y9jx",
+     "h": "<div aria-label=\"Reducir movimiento: desactivado. Limita animaciones y transiciones. Desactivado en los ajustes de tu teléfono.\" class=\"css-g5y9jx\" style=\"min-h",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Ajustes",
+   "url": "/settings",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 9,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 24px; color: rgb(169, 214, 193); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    },
+    {
+     "t": "button[aria-label=\"Datos personales\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]:nth-child(1)",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 28px; color: rgb(247, 245, 241); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Onboarding paso 1",
+   "url": "/ (sin perfil)",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 1,
+   "nodes": [
+    {
+     "t": ".r-lrvibr",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 72px; color: rgb(255, 179, 159); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Hoy",
+   "url": "/",
+   "scheme": "dark",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 2,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"]",
+     "h": "<div aria-label=\"Come Feliz\" class=\"css-g5y9jx\" style=\"flex-direction: row; align-items: center; gap: 8px;\">",
+     "s": ""
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(6)",
+     "h": "<div aria-label=\"Consejo del día. La orina clarita es una buena señal de que estás tomando suficiente agua.\" class=\"css-g5y9jx\" style=\"flex-direction: row; gap:",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Hoy",
+   "url": "/",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 5,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 24px; color: rgb(169, 214, 193); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    },
+    {
+     "t": "button[aria-label=\"Abrir recordatorios\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 28px; color: rgb(247, 245, 241); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Registrar",
+   "url": "/log",
+   "scheme": "dark",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 1,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"]",
+     "h": "<div aria-label=\"Come Feliz\" class=\"css-g5y9jx\" style=\"flex-direction: row; align-items: center; gap: 8px;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Registrar",
+   "url": "/log",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 7,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 24px; color: rgb(169, 214, 193); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    },
+    {
+     "t": ".r-150rngu > .css-g5y9jx > .css-g5y9jx:nth-child(3) > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 26px; color: rgb(169, 214, 193); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "/add",
+   "url": "/add",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 3,
+   "nodes": [
+    {
+     "t": "h1[aria-label=\"Come Feliz\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(255, 179, 159); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    },
+    {
+     "t": "button[aria-label=\"Ver tu perfil\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(255, 179, 159); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Detalle alimento",
+   "url": "/food",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 10,
+   "nodes": [
+    {
+     "t": "button[aria-label=\"Atrás\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 24px; color: rgb(255, 179, 159); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    },
+    {
+     "t": ".r-13awgt0.r-1p0dtai.r-1d2f490:nth-child(2) > .r-12vffkv.r-184en5c.css-g5y9jx > .css-g5y9jx > .css-g5y9jx > .css-g5y9jx > button:nth-child(2) > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 24px; color: rgb(255, 179, 159); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Progreso",
+   "url": "/progress",
+   "scheme": "dark",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 7,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"]",
+     "h": "<div aria-label=\"Come Feliz\" class=\"css-g5y9jx\" style=\"margin-right: 16px; margin-left: 16px; padding-top: 31px; padding-bottom: 12px; border-bottom-width: 1px;",
+     "s": ""
+    },
+    {
+     "t": ".r-150rngu > .css-g5y9jx > .css-g5y9jx:nth-child(2) > .css-g5y9jx:nth-child(1) > .css-g5y9jx",
+     "h": "<div aria-label=\"Actual: 65 kg. Inicio: 65 kg. Cambio: —\" class=\"css-g5y9jx\" style=\"gap: 12px;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Progreso",
+   "url": "/progress",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 12,
+   "nodes": [
+    {
+     "t": "text[y=\"13\"][x=\"46\"][fill=\"#C9D8CE\"]",
+     "h": "<text x=\"46\" y=\"13\" fill=\"#C9D8CE\" text-anchor=\"end\" style=\"font-family: &quot;IBM Plex Sans&quot;, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, sans",
+     "s": ""
+    },
+    {
+     "t": "text[y=\"43\"]",
+     "h": "<text x=\"46\" y=\"43\" fill=\"#C9D8CE\" text-anchor=\"end\" style=\"font-family: &quot;IBM Plex Sans&quot;, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, sans",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Entrenar",
+   "url": "/workout",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 3,
+   "nodes": [
+    {
+     "t": "h1[aria-label=\"Come Feliz\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(255, 179, 159); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    },
+    {
+     "t": "button[aria-label=\"Ver tu perfil\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(255, 179, 159); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Zona Dorsales",
+   "url": "/workout#dorsales",
+   "scheme": "dark",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 1,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"]",
+     "h": "<div aria-label=\"Come Feliz\" class=\"css-g5y9jx\" style=\"flex-direction: row; align-items: center; gap: 8px;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Zona Dorsales",
+   "url": "/workout#dorsales",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 2,
+   "nodes": [
+    {
+     "t": ".r-lrvibr",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 24px; color: rgb(247, 245, 241); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    },
+    {
+     "t": "button[aria-label=\"Atrás\"] > .css-146c3p1[dir=\"auto\"]:nth-child(2)",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1\" style=\"color: rgb(247, 245, 241); font-family: &quot;IBM Plex Sans&quot;, system-ui, -apple-system, &quot;Segoe UI&quot;, Ro",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Detalle ejercicio (zona)",
+   "url": "/workout-exercise?id=remo-a-una-mano",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 2,
+   "nodes": [
+    {
+     "t": "h1[aria-label=\"Come Feliz\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(255, 179, 159); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    },
+    {
+     "t": "button[aria-label=\"Ver tu perfil\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(255, 179, 159); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Coach",
+   "url": "/coach",
+   "scheme": "dark",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 3,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"]",
+     "h": "<div aria-label=\"Come Feliz\" class=\"css-g5y9jx\" style=\"flex-direction: row; align-items: center; gap: 8px;\">",
+     "s": ""
+    },
+    {
+     "t": ".r-150rngu > .css-g5y9jx > .css-g5y9jx:nth-child(2) > .css-g5y9jx:nth-child(1)",
+     "h": "<div aria-label=\"Marcos Feliz. Coach de fitness y de transformación\" class=\"css-g5y9jx\" style=\"flex-direction: row; align-items: center; gap: 14px;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Coach",
+   "url": "/coach",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 2,
+   "nodes": [
+    {
+     "t": "button:nth-child(3) > .css-g5y9jx > .css-g5y9jx:nth-child(2) > .css-146c3p1[dir=\"auto\"]:nth-child(2)",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1\" style=\"color: rgb(201, 216, 206); font-family: &quot;IBM Plex Sans&quot;, system-ui, -apple-system, &quot;Segoe UI&quot;, Ro",
+     "s": ""
+    },
+    {
+     "t": ".r-150rngu > .css-g5y9jx > .css-g5y9jx:nth-child(2) > .css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1\" style=\"font-family: &quot;IBM Plex Sans&quot;, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, sans-serif; color: rg",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Suplementos",
+   "url": "/supplements",
+   "scheme": "dark",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 3,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"]",
+     "h": "<div aria-label=\"Come Feliz\" class=\"css-g5y9jx\" style=\"flex-shrink: 0;\">",
+     "s": ""
+    },
+    {
+     "t": "div[aria-label=\"Filtrar por categoría\"]",
+     "h": "<div aria-label=\"Filtrar por categoría\" class=\"css-g5y9jx\" style=\"flex-flow: wrap; gap: 18px 12px; margin-top: 20px; margin-bottom: 26px;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Suplementos",
+   "url": "/supplements",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 1,
+   "nodes": [
+    {
+     "t": "button[aria-label=\"Atrás\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(247, 245, 241); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Espirulina",
+   "url": "/supplement?id=spirulina",
+   "scheme": "dark",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 1,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"]",
+     "h": "<div aria-label=\"Come Feliz\" class=\"css-g5y9jx\" style=\"flex-shrink: 0;\">",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Espirulina",
+   "url": "/supplement?id=spirulina",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 2,
+   "nodes": [
+    {
+     "t": "button[aria-label=\"Atrás\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(247, 245, 241); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(4) > .css-g5y9jx:nth-child(1) > .r-1loqt21.r-1otgn73[role=\"link\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 22px; color: rgb(247, 245, 241); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Ajustes",
+   "url": "/settings",
+   "scheme": "dark",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "count": 3,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"]",
+     "h": "<div aria-label=\"Come Feliz\" class=\"css-g5y9jx\" style=\"flex-direction: row; align-items: center; gap: 8px;\">",
+     "s": ""
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(3) > .css-g5y9jx:nth-child(4) > .css-g5y9jx > .css-g5y9jx",
+     "h": "<div aria-label=\"Reducir movimiento: desactivado. Limita animaciones y transiciones. Desactivado en los ajustes de tu teléfono.\" class=\"css-g5y9jx\" style=\"min-h",
+     "s": ""
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Ajustes",
+   "url": "/settings",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 9,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Come Feliz\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 24px; color: rgb(169, 214, 193); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    },
+    {
+     "t": "button[aria-label=\"Datos personales\"] > .r-lrvibr.css-146c3p1[dir=\"auto\"]:nth-child(1)",
+     "h": "<div dir=\"auto\" class=\"css-146c3p1 r-lrvibr\" style=\"font-size: 28px; color: rgb(247, 245, 241); font-family: ionicons; font-weight: normal; font-style: normal;\"",
+     "s": ""
+    }
+   ]
+  }
+ ],
+ "targets": [
+  {
+   "route": "Hoy",
+   "w": 390,
+   "items": [
+    {
+     "d": "input[role=switch] \"Terminé de anotar este día\"",
+     "w": 40,
+     "h": 20
+    }
+   ]
+  },
+  {
+   "route": "Registrar",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "/add",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Detalle alimento",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Progreso",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Entrenar",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Zona Dorsales",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Detalle ejercicio",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Detalle ejercicio (zona)",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Coach",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "/plans",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Suplementos",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Espirulina",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Ajustes",
+   "w": 390,
+   "items": [
+    {
+     "d": "input[role=switch] \"Modo oscuro\"",
+     "w": 40,
+     "h": 20
+    },
+    {
+     "d": "input[role=switch] \"Reducir movimiento\"",
+     "w": 40,
+     "h": 20
+    },
+    {
+     "d": "input[role=switch] \"Confeti en las rachas\"",
+     "w": 40,
+     "h": 20
+    },
+    {
+     "d": "input[role=switch] \"Semáforo de alimentos (experimental)\"",
+     "w": 40,
+     "h": 20
+    },
+    {
+     "d": "input[role=switch] \"Ocultar calorías y números\"",
+     "w": 40,
+     "h": 20
+    },
+    {
+     "d": "input[role=switch] \"Consejo del día\"",
+     "w": 40,
+     "h": 20
+    }
+   ]
+  },
+  {
+   "route": "Hoy",
+   "w": 320,
+   "items": [
+    {
+     "d": "input[role=switch] \"Terminé de anotar este día\"",
+     "w": 40,
+     "h": 20
+    }
+   ]
+  },
+  {
+   "route": "Registrar",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "/add",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Detalle alimento",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Progreso",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Entrenar",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Zona Dorsales",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Detalle ejercicio",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Detalle ejercicio (zona)",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Coach",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "/plans",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Suplementos",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Espirulina",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Ajustes",
+   "w": 320,
+   "items": [
+    {
+     "d": "input[role=switch] \"Modo oscuro\"",
+     "w": 40,
+     "h": 20
+    },
+    {
+     "d": "input[role=switch] \"Reducir movimiento\"",
+     "w": 40,
+     "h": 20
+    },
+    {
+     "d": "input[role=switch] \"Confeti en las rachas\"",
+     "w": 40,
+     "h": 20
+    },
+    {
+     "d": "input[role=switch] \"Semáforo de alimentos (experimental)\"",
+     "w": 40,
+     "h": 20
+    },
+    {
+     "d": "input[role=switch] \"Ocultar calorías y números\"",
+     "w": 40,
+     "h": 20
+    },
+    {
+     "d": "input[role=switch] \"Consejo del día\"",
+     "w": 40,
+     "h": 20
+    }
+   ]
+  }
+ ],
+ "kbd": {}
+}

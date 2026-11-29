@@ -133,6 +133,7 @@ export function SystemSettingRow({
       <Switch
         value={on}
         disabled
+        accessibilityLabel={title}
         accessible={false}
         importantForAccessibility="no-hide-descendants"
         trackColor={{ true: c.edMint, false: light ? c.edBorder : c.edTile }}

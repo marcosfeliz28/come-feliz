@@ -342,6 +342,8 @@ export default function FoodScreen() {
                 onPress={() => setServingIndex(i)}
                 accessibilityRole="radio"
                 accessibilityState={{ checked: active }}
+                // react-native-web 0.21 does not turn accessibilityState into aria-checked, so say it directly.
+                aria-checked={active}
                 style={{
                   minHeight: 48,
                   // A long portion name wraps inside the chip instead of running off the screen at 320.

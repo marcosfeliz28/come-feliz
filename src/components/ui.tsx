@@ -34,6 +34,8 @@ export function useTextScale(): number {
  * A white thumb on every platform. Android and the web otherwise pick their own accent color
  * (teal on the web), which is not in the app's palette. `activeThumbColor` is read only on the web.
  */
+/** The switch is drawn 40 x 20; this widens what answers to a touch to 44 x 44 (native; the web DOM keeps its drawn size). */
+export const SWITCH_HIT_SLOP = { top: 12, bottom: 12, left: 2, right: 2 };
 export const SWITCH_THUMB = { thumbColor: '#FFFFFF', activeThumbColor: '#FFFFFF' } as { thumbColor: string };
 
 /**
@@ -527,7 +529,7 @@ export function SwitchRow({
         <Text style={{ color: c.text, fontSize: font.body }}>{title}</Text>
         {subtitle ? <Text style={{ color: c.textMuted, fontSize: font.small }}>{subtitle}</Text> : null}
       </View>
-      <Switch value={value} onValueChange={onValueChange} trackColor={{ true: c.primary, false: c.border }} {...SWITCH_THUMB} accessibilityLabel={title} accessibilityHint={subtitle} />
+      <Switch value={value} onValueChange={onValueChange} trackColor={{ true: c.primary, false: c.border }} {...SWITCH_THUMB} hitSlop={SWITCH_HIT_SLOP} accessibilityLabel={title} accessibilityHint={subtitle} />
     </View>
   );
 }

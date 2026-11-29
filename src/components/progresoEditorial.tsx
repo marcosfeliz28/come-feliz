@@ -156,7 +156,7 @@ export function WeekWeightCard({
     : t('editorial.weightChartA11yNone');
 
   const chart = (
-    <View accessible accessibilityLabel={a11y} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
+    <View accessible accessibilityRole="image" accessibilityLabel={a11y} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
         {width > 0 && (
           <Svg width={width} height={H}>
             {ticks.map((v, i) => (
