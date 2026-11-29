@@ -9,3 +9,12 @@ Marcos aprobó visualmente el conjunto mostrado. Se conservan todos los ensayos 
 | `rodar-barra-desde-rodillas` | `../candidata-rodar-barra/rodar-barra-v6-candidata.png` | `b80fa4081c0ed996addb8ac0a3c3fb44e9eabcb6e55ceaac99aca2fd534fbbe3` | `rodar-barra-desde-rodillas-{90x90,104x100}.webp` |
 
 `revision-90-104-claro-oscuro.png` coteja las dos correcciones nuevas a tamaño móvil sobre ambos fondos. La revisión independiente confirmó lectura del equipo y ausencia de recortes o deformaciones visibles. Alcance: archivo y composición estática. Sin aval técnico de coach, integración, app o teléfono.
+
+### SHA-256 de las dos miniaturas 104 × 100 (exportes finales)
+
+| WebP | SHA-256 |
+| --- | --- |
+| `apertura-posterior-en-maquina-104x100.webp` | `048d27ac4ed21d871af7d5b605d051a4b9fcd586a0c74b0b2ee1bfe3dce13a4d` |
+| `rodar-barra-desde-rodillas-104x100.webp` | `f883933a1f862e813da982395c1bd1da257d2a3d846c2da48dce840ea449bdb2` |
+
+Calculados sobre los bytes de `chatgpt/visual`. No confundirlos con los SHA de los PNG fuente.
