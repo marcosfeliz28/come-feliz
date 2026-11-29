@@ -29,3 +29,7 @@ Contrato leído en `src/components/today.tsx` de `origin/claude/expo-calorie-cou
 
 Triple revisión: pase de autor y agentes independientes editorial/producto, con corrección de duplicación en vacío, aro de comidas, etiquetas accesibles y abreviatura inglesa. Dictamen final: PASS editorial y PASS de producto como candidato aislado; ambos revisaron archivos y capturas web, no la app ni el teléfono. Candidato para revisión de Marcos; Claude puede usar la especificación tras aprobación, sin sustituir fotografía ni agua.
 
+## Cierre de reflujo a 320 px
+
+Se corrigió el único solapamiento observado en texto ampliado: cada métrica de macros pasa a una fila de etiqueta y valor dentro de su propia columna. `python render.py` volvió a generar las vistas clara y oscura de 320 px sin desborde horizontal. Hashes finales: claro `d9b98f8881491c43a46da0ebc40dd86335e64018b4ad376c88d8a4df352a343c`; oscuro `6da98d450de945b6ce739d8777d5217b8739f9d43bc622744b0453ce901735d3`. Sigue pendiente la prueba nativa con escalado real del sistema.
+

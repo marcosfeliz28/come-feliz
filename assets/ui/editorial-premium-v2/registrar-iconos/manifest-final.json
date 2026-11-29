@@ -1,0 +1,313 @@
+{
+  "status": "candidate-approved-visual",
+  "approval": "Marcos: ME GUSTARON TODAS / PERFECTO",
+  "limitations": [
+    "Static file QA only",
+    "No app integration or phone test",
+    "SVG glyphs require product verification in React Native"
+  ],
+  "icons": [
+    {
+      "id": "registrar-voz",
+      "source": "registrar-voz/registrar-voz-final.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "sha256": "586286908e11c182fa9f2ac13ffb99db1302b30887c3f463c53c6fa5de928a0d",
+      "exports": [
+        {
+          "path": "registrar-voz/registrar-voz-56.png",
+          "width": 56,
+          "height": 56,
+          "sha256": "3610bd3c0a04438e58c100947492610312ca622e895a110f9787ea278eee84be"
+        },
+        {
+          "path": "registrar-voz/registrar-voz-112.png",
+          "width": 112,
+          "height": 112,
+          "sha256": "17c5a2ba34cc9516657227c009641c4ff6da0261da2e2e3446e3af0e571e8925"
+        },
+        {
+          "path": "registrar-voz/registrar-voz-168.png",
+          "width": 168,
+          "height": 168,
+          "sha256": "9cbadd1a058d6b072c1081b77c2b6a344e3fdd37be6b64c2d226abb047812714"
+        }
+      ]
+    },
+    {
+      "id": "registrar-foto-ia",
+      "source": "registrar-foto-ia/registrar-foto-ia-final.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "sha256": "6b302141d17fde421ef48965bd44eae5f8ba07515c3709c64048d4e3c65e1dea",
+      "exports": [
+        {
+          "path": "registrar-foto-ia/registrar-foto-ia-56.png",
+          "width": 56,
+          "height": 56,
+          "sha256": "f7fd33b33557d33ceb4986e6f7259575f6c4ef1ee5f73d147557b88085513f29"
+        },
+        {
+          "path": "registrar-foto-ia/registrar-foto-ia-112.png",
+          "width": 112,
+          "height": 112,
+          "sha256": "08ae38acb7731e028040dbc7bbeb536abdd1cd103a0f17ff3a33812211c3cf38"
+        },
+        {
+          "path": "registrar-foto-ia/registrar-foto-ia-168.png",
+          "width": 168,
+          "height": 168,
+          "sha256": "8da1a1a08c188743527352cc535f3bd48f49adb8ad05c0ce5066871779abaa16"
+        }
+      ]
+    },
+    {
+      "id": "registrar-escanear",
+      "source": "registrar-escanear/registrar-escanear-final.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "sha256": "d6bb6bd87b898636707a0b09b20dbda0e4987fcd4f1be18f88f4624596bbb35f",
+      "exports": [
+        {
+          "path": "registrar-escanear/registrar-escanear-56.png",
+          "width": 56,
+          "height": 56,
+          "sha256": "5a70633c90ccfe5fad0dded905d0c541c8d8696d8ed3ed51964c98706b0577c6"
+        },
+        {
+          "path": "registrar-escanear/registrar-escanear-112.png",
+          "width": 112,
+          "height": 112,
+          "sha256": "b351ab5953eedbcc5a825b983b10ba4beda43070cc6b9e1ca95909b4e37a6404"
+        },
+        {
+          "path": "registrar-escanear/registrar-escanear-168.png",
+          "width": 168,
+          "height": 168,
+          "sha256": "661b9f1e97e4fb9d1241256ad6b3115786ed82658e91cee0c08d0208bd2b3fa5"
+        }
+      ]
+    },
+    {
+      "id": "registrar-arma-tu-plato",
+      "source": "registrar-arma-tu-plato/registrar-arma-tu-plato-final.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "sha256": "1d775fe26bcb796aa7964d0f34157945c20e838101b70f0b0a6720a1b554d3b9",
+      "exports": [
+        {
+          "path": "registrar-arma-tu-plato/registrar-arma-tu-plato-56.png",
+          "width": 56,
+          "height": 56,
+          "sha256": "1c59f3ba9071c391dd8d0203349b7d6bbf4efe52766ea6568dfe1b413d9d486b"
+        },
+        {
+          "path": "registrar-arma-tu-plato/registrar-arma-tu-plato-112.png",
+          "width": 112,
+          "height": 112,
+          "sha256": "4ab9c01dfa0cc82bb4288e87c943a3f7b2f2e9242c5fa7a19406ae557c34f860"
+        },
+        {
+          "path": "registrar-arma-tu-plato/registrar-arma-tu-plato-168.png",
+          "width": 168,
+          "height": 168,
+          "sha256": "43ca19a10d4084889bad73d2bd0a97825e7b391c89c38dab8dee574617924b71"
+        }
+      ],
+      "svg": {
+        "path": "registrar-arma-tu-plato/registrar-arma-tu-plato.svg",
+        "sha256": "954faff3aa82231c4531ee950abf214523ea1b2952d245b58f9fbfa6ccf06c69"
+      }
+    },
+    {
+      "id": "registrar-foto-para-despues",
+      "source": "registrar-foto-para-despues/registrar-foto-para-despues-final.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "sha256": "2b82f7c89db1c93bd7ab5b1af0ed78e6dd218ff4e167625a78788eafb7385071",
+      "exports": [
+        {
+          "path": "registrar-foto-para-despues/registrar-foto-para-despues-48.png",
+          "width": 48,
+          "height": 48,
+          "sha256": "2206a1e680fd1509823599e5f27d2c174b30f94d25266d38e55a203eea7d9a93"
+        },
+        {
+          "path": "registrar-foto-para-despues/registrar-foto-para-despues-56.png",
+          "width": 56,
+          "height": 56,
+          "sha256": "1eaa1d762d5698ffc37ac5d78cfe6f95b4f41fbf4577ed48e97b0b615a5fc186"
+        }
+      ],
+      "svg": {
+        "path": "registrar-foto-para-despues/registrar-foto-para-despues.svg",
+        "sha256": "f04a9cd08befade44e2d8e91356b474a9849061f58a6a2dd7f8d5600f9977040"
+      }
+    },
+    {
+      "id": "registrar-favoritos",
+      "source": "registrar-favoritos/registrar-favoritos-final.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "sha256": "0aed2f060c818825880b06b97c3328035264180cce52374a18989e0a6f60a93e",
+      "exports": [
+        {
+          "path": "registrar-favoritos/registrar-favoritos-48.png",
+          "width": 48,
+          "height": 48,
+          "sha256": "91bf2b7db83d9bd45bdd633070034f229caa7ecd0fc97e76e6a30d55e006c94a"
+        },
+        {
+          "path": "registrar-favoritos/registrar-favoritos-56.png",
+          "width": 56,
+          "height": 56,
+          "sha256": "b68e52241b71045f04ae12fae0a917831558a160b678f39fd065d8c9206607de"
+        }
+      ],
+      "svg": {
+        "path": "registrar-favoritos/registrar-favoritos.svg",
+        "sha256": "9dadcd8d1f90020a7f3fa69a359f67c6c18516ceb875938e9c98f357abf38ef7"
+      }
+    },
+    {
+      "id": "registrar-comidas-guardadas",
+      "source": "registrar-comidas-guardadas/registrar-comidas-guardadas-final.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "sha256": "e4ff588bb75529e347e7b8d25721f13ecc8891933782b2b932cb70e1b3951050",
+      "exports": [
+        {
+          "path": "registrar-comidas-guardadas/registrar-comidas-guardadas-48.png",
+          "width": 48,
+          "height": 48,
+          "sha256": "9c7aac08c8640b2b5aeb88626fe954a9ae9b58b0e6e50332f5101fde66d30803"
+        },
+        {
+          "path": "registrar-comidas-guardadas/registrar-comidas-guardadas-56.png",
+          "width": 56,
+          "height": 56,
+          "sha256": "195116ef04bd4f1ce3f1b5e7c1b522a6ad458a7268471dabbcec2cf36f8b4c22"
+        }
+      ],
+      "svg": {
+        "path": "registrar-comidas-guardadas/registrar-comidas-guardadas.svg",
+        "sha256": "78007e8c644de031ebc16fe98879c8118bb108687a1cb97171e7db5691216d9c"
+      }
+    },
+    {
+      "id": "registrar-copiar-dia",
+      "source": "registrar-copiar-dia/registrar-copiar-dia-final.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "sha256": "b7f0f66aeb2bdc57634f5622198d021a0b722322db5f242acfe8985234c4c927",
+      "exports": [
+        {
+          "path": "registrar-copiar-dia/registrar-copiar-dia-48.png",
+          "width": 48,
+          "height": 48,
+          "sha256": "b75a8a4c821fa008e2508a85eaa3fc45f91e60759d8c72ac29dc3b810415574c"
+        },
+        {
+          "path": "registrar-copiar-dia/registrar-copiar-dia-56.png",
+          "width": 56,
+          "height": 56,
+          "sha256": "011ef89e2f6693877071e416b6521e7cb48327c9d3c3e6c1b8ca42defd2cfb47"
+        }
+      ],
+      "svg": {
+        "path": "registrar-copiar-dia/registrar-copiar-dia.svg",
+        "sha256": "a6e4d9649f9c285303c59cd2360ddce15e3c6e0f1fa0900385279b5bcf9c94a0"
+      }
+    },
+    {
+      "id": "registrar-crear-alimento",
+      "source": "registrar-crear-alimento/registrar-crear-alimento-final.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "sha256": "b4624e9c10131d738aa463dacd5fa277592db926ecba5f238da7328d52ce8ba5",
+      "exports": [
+        {
+          "path": "registrar-crear-alimento/registrar-crear-alimento-48.png",
+          "width": 48,
+          "height": 48,
+          "sha256": "e0afbb88648a8d17a3fe60c00e12cae9a7300cfd92d54fac2e270534da00fbd4"
+        },
+        {
+          "path": "registrar-crear-alimento/registrar-crear-alimento-56.png",
+          "width": 56,
+          "height": 56,
+          "sha256": "09193a22679c5b9d2687433b9d2055ea4f53e8842ae3231a3b574881eb70f475"
+        }
+      ],
+      "svg": {
+        "path": "registrar-crear-alimento/registrar-crear-alimento.svg",
+        "sha256": "b5a87039b46e43d9c2f0a1bb42e90fe99f91a2332a6b7b58cf0205bbd0f350bc"
+      }
+    },
+    {
+      "id": "registrar-crear-receta",
+      "source": "registrar-crear-receta/registrar-crear-receta-final.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "sha256": "69854d1decc719e72467c18e39d27a5ec0e28c31ca60ac675bb04ccba6c905cd",
+      "exports": [
+        {
+          "path": "registrar-crear-receta/registrar-crear-receta-48.png",
+          "width": 48,
+          "height": 48,
+          "sha256": "326b5568adf18e78a809d2d3876178ccf70d54d501b767a3f28642fc0a1e9109"
+        },
+        {
+          "path": "registrar-crear-receta/registrar-crear-receta-56.png",
+          "width": 56,
+          "height": 56,
+          "sha256": "3e31c58438c6db189088417828d0ab50a62cbbe3bbb647013bdfb0113a685751"
+        }
+      ],
+      "svg": {
+        "path": "registrar-crear-receta/registrar-crear-receta.svg",
+        "sha256": "5bb3081f104c2d0304f7c3ce06001524ce4e041f026eabfdf7becf7bc842c64a"
+      }
+    },
+    {
+      "id": "registrar-buscar",
+      "source": "registrar-buscar/registrar-buscar-final.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "sha256": "bb872f5d75d8d9859ea2570be65bf2cb0e79eb61bb116d1c67be12b5bf32df94",
+      "exports": [
+        {
+          "path": "registrar-buscar/registrar-buscar-48.png",
+          "width": 48,
+          "height": 48,
+          "sha256": "0986db12c9c4902bf86238b0517c9e77898c0080bfaacb951abebdc1a50d1d29"
+        },
+        {
+          "path": "registrar-buscar/registrar-buscar-56.png",
+          "width": 56,
+          "height": 56,
+          "sha256": "fe0249141e96d0b8cb2c9c88fcdaf707e5a13b0e2404f9d8dcea7d4f60654671"
+        }
+      ],
+      "svg": {
+        "path": "registrar-buscar/registrar-buscar.svg",
+        "sha256": "175501a3893f53b07b0ac1501abd24a4eb4be12fdb7c391415798e21aa7483f5"
+      }
+    }
+  ],
+  "contact_sheet": {
+    "path": "qa-registrar-iconos-claro-oscuro.png",
+    "sha256": "44648162bf053b2b4a0ab73791e7495dbb5e3524132ef6b675a9c5d58f7b7abf"
+  }
+}
