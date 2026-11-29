@@ -147,7 +147,13 @@ export default function SupplementScreen() {
     </SuppSection>
   );
 
-  const doseSection = s.dose ? (
+  // An entry under professional review shows no amounts at all (audit T06–T10): the amount text is not
+  // yet backed by its cited source.
+  const doseSection = s.inReview ? (
+    <SuppSection title={t('supplements.ed.inReviewTitle')} rules>
+      <BodyText style={{ fontWeight: '600' }}>{t('supplements.ed.inReviewBody')}</BodyText>
+    </SuppSection>
+  ) : s.dose ? (
     <SuppSection title={t(`supplements.ed.doseTitleKind.${s.dose.kind}`)} rules>
       {s.dose.kind === 'reference' ? (
         <Text accessibilityRole="text" style={accentLine}>

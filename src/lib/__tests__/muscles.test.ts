@@ -35,4 +35,15 @@ describe('muscles (technical names and simple zones)', () => {
     expect(muscleFromLabel('Pantorrillas')).toBe('calves');
     expect(muscleFromLabel('Nariz')).toBeNull();
   });
+
+  it('audit L09: broad words are not matched — «piernas» is neither quads nor hamstrings, trapezius/rhomboids are not lats', () => {
+    expect(worksMuscle({ muscles: ['piernas'] }, 'quads')).toBe(false);
+    expect(worksMuscle({ muscles: ['piernas'] }, 'hamstrings')).toBe(false);
+    expect(worksMuscle({ muscles: ['trapecio'] }, 'lats')).toBe(false);
+    expect(worksMuscle({ muscles: ['romboides'] }, 'lats')).toBe(false);
+    // Spanish and English names of the lower back do match when an exercise names them.
+    expect(worksMuscle({ muscles: ['espalda baja'] }, 'lowerBack')).toBe(true);
+    expect(worksMuscle({ muscles: ['Lumbares'] }, 'lowerBack')).toBe(true);
+    expect(worksMuscle({ muscles: ['erectores de la columna'] }, 'lowerBack')).toBe(true);
+  });
 });

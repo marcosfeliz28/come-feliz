@@ -15,7 +15,7 @@ import { loadKeepingData } from '../lib/loadGuard';
 import { formatDateLong, formatDateShort, formatDayMonth, formatNumber } from '../lib/format';
 import { type TrendPoint, trendShown, weightTrend } from '../lib/trend';
 import type { Locale, UnitSystem } from '../lib/types';
-import { displayWeight, inputWeightToKg, parseDecimal, weightUnit } from '../lib/units';
+import { displayWeight, editedWeightKg, inputWeightToKg, parseDecimal, weightUnit } from '../lib/units';
 import { useApp } from '../store/app';
 import { font, radius, spacing, useColors } from '../theme';
 
@@ -121,7 +121,11 @@ export default function WeightScreen() {
 
   const saveEdit = useCallback(
     async (edit: Edit) => {
-      const kg = Math.round(inputWeightToKg(parseDecimal(edit.text), units) * 100) / 100;
+      const original = rows.find((r) => r.date === edit.date);
+      if (!original) return;
+      // Only the date moved: keep the stored value exactly (no rounding through the shown text).
+      const shown = formatNumber(displayWeight(original.kg, units), locale, 1).replace(/,/g, '');
+      const kg = editedWeightKg(original.kg, edit.text, shown, units);
       if (!(kg >= MIN_KG && kg <= MAX_KG)) return;
       if (edit.newDate !== edit.date && rows.some((r) => r.date === edit.newDate)) return;
       // One transaction: a failure never loses the weigh-in.
@@ -131,7 +135,7 @@ export default function WeightScreen() {
       setRows(list);
       setEditing(null);
     },
-    [rows, units, syncProfile],
+    [rows, units, locale, syncProfile],
   );
 
   const history = useMemo(() => [...rows].reverse(), [rows]);

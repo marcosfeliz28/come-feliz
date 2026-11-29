@@ -22,14 +22,24 @@ export const SPLIT_SUGGESTIONS = {
 
 export type SplitSuggestion = keyof typeof SPLIT_SUGGESTIONS;
 
-const roundToStep = (g: number) => Math.round(g / PROTEIN_STEP) * PROTEIN_STEP;
-
-/** A suggestion in grams for a daily protein goal, rounded to 5 g. */
+/**
+ * A suggestion in grams for a daily protein goal, in steps of 5 g. The meals add up to the goal (itself
+ * rounded to 5 g): each takes its share rounded down and the leftover steps go to the largest remainders,
+ * so the suggestion never overshoots the goal (audit L08: 100 g could become 105 g).
+ */
 export function suggestSplit(kind: SplitSuggestion, dailyProtein: number): ProteinSplit {
   const shares = SPLIT_SUGGESTIONS[kind];
-  return Object.fromEntries(
-    MEAL_TYPES.map((m) => [m, Math.min(PROTEIN_MEAL_MAX, roundToStep(Math.max(0, dailyProtein) * shares[m]))]),
-  ) as ProteinSplit;
+  const units = Math.round(Math.max(0, dailyProtein) / PROTEIN_STEP);
+  const exact = MEAL_TYPES.map((m) => shares[m] * units);
+  const given = exact.map((v) => Math.floor(v + 1e-9));
+  let left = units - given.reduce((a, b) => a + b, 0);
+  const order = exact.map((v, i) => ({ i, rest: v - given[i]! })).sort((x, y) => y.rest - x.rest || x.i - y.i);
+  for (const { i } of order) {
+    if (left <= 0) break;
+    given[i]! += 1;
+    left -= 1;
+  }
+  return Object.fromEntries(MEAL_TYPES.map((m, i) => [m, Math.min(PROTEIN_MEAL_MAX, given[i]! * PROTEIN_STEP)])) as ProteinSplit;
 }
 
 export const splitTotal = (split: ProteinSplit): number => MEAL_TYPES.reduce((s, m) => s + split[m], 0);

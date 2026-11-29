@@ -501,6 +501,7 @@
       },
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5632318/"
     },
+    "inReview": true,
     "reviewed": false
   },
   {
@@ -2274,6 +2275,7 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
     },
+    "inReview": true,
     "reviewed": false
   },
   {
@@ -3368,6 +3370,7 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
     },
+    "inReview": true,
     "reviewed": false
   },
   {

@@ -522,3 +522,23 @@ Preguntas:
 **Decisión del nutricionista:** ____________________________________________
 
 No se cambia nada en la app hasta tener su respuesta.
+
+---
+
+## Fichas de suplementos marcadas «en revisión» (auditoría P-AUDIT, 29 nov 2026)
+
+Estas seis fichas llevan `inReview: true` en su archivo de datos (`src/data/supplements/`). Mientras estén así, la ficha muestra el aviso de revisión y, en lugar de las cantidades, el texto «Cantidades en revisión profesional». **No se cambió ningún contenido de salud**: solo se ocultan las cantidades hasta que usted las confirme o corrija. Para levantar la marca hay que corregir el texto con la fuente y quitar `inReview`.
+
+| Id (archivo) | Nota de la auditoría | Qué se pide al revisor |
+|---|---|---|
+| `whey-protein` (batch-01) · T06 | Figura sin revisión especializada; generaliza la precaución en embarazo y lactancia y el diseño muestra la cantidad antes de las advertencias detalladas. Cotejada con MedlinePlus (la fuente de la ficha). | Alinear el texto ES/EN con la fuente, confirmar precauciones y el orden (advertencias antes de cantidades). |
+| `calcium-ascorbate` (batch-10) · T07 · **bloquea publicar ese bloque** | Mezcla máximos genéricos de los dos nutrientes (2,000 mg de vitamina C y 1,500 mg de calcio). La fuente (Health Canada, apéndice I, tabla 16) explica que aplicar el máximo general de calcio a esta forma rebasa el máximo de vitamina C de esa monografía. | Corregir forma, unidad y alcance en ambos idiomas; no presentar un máximo regulatorio como recomendación personal. |
+| `horse-chestnut` (batch-05) · T08 | No separa con suficiente claridad las preparaciones revisadas de las partes crudas (Health Canada y NCCIH). | Aclarar formulación y riesgo; no mostrar cantidades aplicables a material no identificado. |
+| `bentonite-clay` (batch-10) · T09 | La referencia citada (PMC5632318) no acreditó las instrucciones precisas de separar fármacos ni la de macrólidos; que falte respaldo no es evidencia de inocuidad. | Quitar instrucciones no sustentadas y mantener solo advertencias verificadas. |
+| `zinc-bisglycinate` (batch-10) · T10 | El rango de monografía (0.7–50 mg de zinc elemental) no aclara que no equivale al límite de ingesta total (ficha NIH-ODS sobre zinc). | Separar límite de producto, ingesta total y cantidad de referencia. |
+| `moringa-leaf` (batch-09) · T10 | La cantidad descansa en una etiqueta comercial que no se pudo abrir; queda sin verificar. | Verificar la fuente o retirar la cantidad: no publicar cantidades sin fuente verificable. |
+
+Fuente de las notas: `docs/AUDITORIA_CHATGPT_RESULTADO.md`, sección 1 (T06–T10).
+
+**Decisión del nutricionista / revisor:** ____________________________________________
+

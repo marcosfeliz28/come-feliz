@@ -19,3 +19,19 @@ export async function loadKeepingData<T>(
     if (live()) setError(true);
   }
 }
+
+/**
+ * Runs a write for a screen: a failure is never silent. The error flag is raised (the screen shows a
+ * message and the person can try again) and cleared by the next attempt that succeeds. Returns whether
+ * the write went through.
+ */
+export async function runGuarded(task: () => Promise<void>, setError: (failed: boolean) => void): Promise<boolean> {
+  try {
+    await task();
+    setError(false);
+    return true;
+  } catch {
+    setError(true);
+    return false;
+  }
+}

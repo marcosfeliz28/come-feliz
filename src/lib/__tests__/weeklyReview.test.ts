@@ -5,6 +5,7 @@ import type { TrendPoint } from '../trend';
 import type { Goals, Profile } from '../types';
 import { sanitizeGoals } from '../validate';
 import {
+  acceptedState,
   estimateExpenditure,
   estimateGoalDate,
   proposeGoals,
@@ -13,6 +14,8 @@ import {
   sanitizeReviewDay,
   sanitizeReviewState,
   sanitizeTargetWeight,
+  showGoalCard,
+  undoneState,
 } from '../weeklyReview';
 
 const TODAY = '2026-10-01'; // a Thursday
@@ -25,11 +28,20 @@ const profile: Profile = { sex: 'female', birthYear: 1988, heightCm: 165, weight
 
 describe('estimated expenditure (improvement 2)', () => {
   it('needs 2 weeks: 10 logged days and 4 weigh-ins', () => {
-    expect(estimateExpenditure({ today: TODAY, intake: days(9, 2000), completeDays: [], trend: trend(80, -0.3) })).toEqual({ ok: false, reason: 'data', logged: 9, weighIns: 4 });
+    expect(estimateExpenditure({ today: TODAY, intake: days(9, 2000), completeDays: [], trend: trend(80, -0.3) })).toEqual({ ok: false, reason: 'data', logged: 9, weighIns: 4, spanDays: 12 });
     expect(estimateExpenditure({ today: TODAY, intake: days(12, 2000), completeDays: [], trend: trend(80, -0.3, 3) })).toMatchObject({ ok: false, logged: 12, weighIns: 3 });
     // Today doesn't count (it isn't finished), nor days older than 14.
     const withToday = [{ date: TODAY, kcal: 2000 }, { date: addDays(TODAY, -20), kcal: 2000 }, ...days(9, 2000)];
     expect(estimateExpenditure({ today: TODAY, intake: withToday, completeDays: [], trend: trend(80, -0.3) })).toMatchObject({ ok: false, logged: 9 });
+  });
+
+  it('audit L02: 4 weigh-ins in 3 days and 10 logged days do NOT give an estimate (not enough spread)', () => {
+    const close: TrendPoint[] = [-5, -4, -3, -2].map((o, i) => ({ date: addDays(TODAY, o), kg: 80 - i * 0.2, trend: 80 - i * 0.2 }));
+    const e = estimateExpenditure({ today: TODAY, intake: days(10, 2000), completeDays: [], trend: close });
+    expect(e).toMatchObject({ ok: false, reason: 'data', logged: 10, weighIns: 4, spanDays: 3 });
+    // The same four weigh-ins one week apart do.
+    const spread = [-14, -11, -8, -2].map((o, i) => ({ date: addDays(TODAY, o), kg: 80 - i * 0.2, trend: 80 - i * 0.2 }));
+    expect(estimateExpenditure({ today: TODAY, intake: days(10, 2000), completeDays: [], trend: spread }).ok).toBe(true);
   });
 
   it('intake plus what the weight lost: 2000 kcal a day while losing 0.9 kg in 12 days ≈ 2580 kcal', () => {
@@ -146,5 +158,41 @@ describe('estimated date (improvement 4)', () => {
     expect(estimateGoalDate({ today: TODAY, trend: losing.slice(0, 2), targetKg: 75 })).toEqual({ ok: false, reason: 'no_rate' });
     expect(sanitizeTargetWeight(500)).toBeNull();
     expect(sanitizeTargetWeight(70)).toBe(70);
+  });
+});
+
+describe('accepting and undoing a review (audit L03)', () => {
+  const g = (kcal: number): Goals => ({ ...goalsForCalories(kcal, profile), waterMl: 2600 });
+  const empty = { week: null, previous: null, paused: false };
+  it('accepting stores the previous goals with the week; undoing clears them', () => {
+    const s = acceptedState(empty, '2026-09-28', g(1800));
+    expect(s).toEqual({ week: '2026-09-28', previous: g(1800), paused: false });
+    expect(undoneState(s)).toEqual({ week: '2026-09-28', previous: null, paused: false });
+  });
+  it('the card (and Deshacer) stays while the accepted change can be undone, even with no proposal', () => {
+    const s = acceptedState(empty, '2026-09-28', g(1800));
+    expect(showGoalCard(false, s, true)).toBe(true);
+    expect(showGoalCard(false, s, false)).toBe(false);
+    expect(showGoalCard(false, undoneState(s), true)).toBe(false);
+    expect(showGoalCard(true, empty, false)).toBe(true);
+  });
+});
+
+describe('goal date ignores weigh-ins after today (audit L07)', () => {
+  it('a future point changes neither the rate nor the current weight', () => {
+    const past: TrendPoint[] = [-12, -8, -4, 0].map((o, i) => ({ date: addDays(TODAY, o), kg: 80 - i * 0.4, trend: 80 - i * 0.4 }));
+    const future: TrendPoint = { date: addDays(TODAY, 3), kg: 70, trend: 70 };
+    const base = estimateGoalDate({ today: TODAY, trend: past, targetKg: 75 });
+    expect(estimateGoalDate({ today: TODAY, trend: [...past, future], targetKg: 75 })).toEqual(base);
+  });
+});
+
+describe('editing a weigh-in (audit L06)', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { editedWeightKg } = require('../units') as typeof import('../units');
+  it('moving only the date keeps 80.13 kg exactly; a typed change is rounded to 0.01', () => {
+    expect(editedWeightKg(80.13, '80.1', '80.1', 'metric')).toBe(80.13);
+    expect(editedWeightKg(80.13, '80.1', '80.1', 'imperial')).toBe(80.13);
+    expect(editedWeightKg(80.13, '81', '80.1', 'metric')).toBe(81);
   });
 });

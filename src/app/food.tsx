@@ -34,7 +34,7 @@ import { isMealType } from '../lib/meals';
 import { microsForGrams, nutrientsForGrams } from '../lib/nutrition';
 import { MEAL_TYPES, type FoodItem, type LogEntry, type MealType } from '../lib/types';
 import { parseDecimal } from '../lib/units';
-import { CUSTOM_PORTION_LIMITS } from '../lib/validate';
+import { CUSTOM_PORTION_LIMITS, withinBackupLimit } from '../lib/validate';
 import { useApp } from '../store/app';
 import { usePlateDraft } from '../store/plateDraft';
 import { useRecipeDraft } from '../store/recipeDraft';
@@ -149,6 +149,8 @@ export default function FoodScreen() {
   const customPortion = portions.find((p) => p.label === serving?.label && !food?.servings.some((s) => s.label === p.label)) ?? null;
   const grams = serving && validQty ? serving.grams * quantity : 0;
   const totals = useMemo(() => (food ? nutrientsForGrams(food.per100g, grams) : null), [food, grams]);
+  // Whatever the diary saves must also fit in a backup: a huge amount of a dense food is refused here.
+  const fitsBackup = !food || !totals || withinBackupLimit([grams, totals.kcal, totals.protein, totals.carbs, totals.fat, ...Object.values(microsForGrams(food.per100g, grams))]);
 
   // With no color too: the card says why (missing data, added sugar, no group…).
   const lightEvaluation = showFoodLight && catalogFood ? evaluateFood(catalogFood) : null;
@@ -208,7 +210,7 @@ export default function FoodScreen() {
   };
 
   const save = async () => {
-    if (!validQty || savingRef.current) return;
+    if (!validQty || !fitsBackup || savingRef.current) return;
     savingRef.current = true;
     setSaving(true);
     try {
@@ -453,7 +455,7 @@ export default function FoodScreen() {
             value={quantityText}
             onChangeText={setQuantityText}
             keyboardType="decimal-pad"
-            error={validQty ? null : t('common.invalidNumber')}
+            error={!validQty ? t('common.invalidNumber') : !fitsBackup ? t('food.quantityTooLarge') : null}
             containerStyle={{ flex: 1 }}
             selectTextOnFocus
           />
@@ -524,7 +526,7 @@ export default function FoodScreen() {
         icon={entry ? 'checkmark' : 'add'}
         onPress={save}
         loading={saving}
-        disabled={!validQty}
+        disabled={!validQty || !fitsBackup}
         style={{ alignSelf: 'center', width: '100%', maxWidth: 720 }}
       />
     </View>

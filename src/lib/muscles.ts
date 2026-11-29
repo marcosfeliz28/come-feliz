@@ -6,6 +6,8 @@ import type { OwnExercise, OwnZone } from './ownExercises';
  * technical name and the simple zone it belongs to. Owner's decision (24 November 2026): technical names AND the
  * option of simple zones. The exercise library tags each exercise with a zone and, in Spanish, the muscles it works;
  * a muscle finds its exercises by those words (accents ignored), or by its zone when no exercise names it.
+ * Words are precise (audit L09): the generic «piernas» names neither quadriceps nor hamstrings, and the trapezius and
+ * rhomboids are not passed off as lats. Lumbares has no exercise in the own catalog that names it: it shows the honest empty state.
  */
 
 export const MUSCLES = [
@@ -43,11 +45,11 @@ export const MUSCLE_INFO: Record<Muscle, MuscleInfo> = {
   forearms: { id: 'forearms', technical: { es: 'Antebrazos', en: 'Forearms' }, zone: 'arms', side: 'both', words: ['antebrazo', 'agarre'] },
   abs: { id: 'abs', technical: { es: 'Abdomen (recto abdominal)', en: 'Abs (rectus abdominis)' }, zone: 'core', side: 'front', words: ['abdomen', 'abdominal', 'recto abdominal'] },
   obliques: { id: 'obliques', technical: { es: 'Oblicuos', en: 'Obliques' }, zone: 'core', side: 'front', words: ['oblicuo'] },
-  lats: { id: 'lats', technical: { es: 'Dorsales', en: 'Lats' }, zone: 'back', side: 'back', words: ['dorsal', 'espalda alta', 'romboide', 'trapecio'] },
+  lats: { id: 'lats', technical: { es: 'Dorsales', en: 'Lats' }, zone: 'back', side: 'back', words: ['dorsal', 'espalda alta'] },
   lowerBack: { id: 'lowerBack', technical: { es: 'Lumbares', en: 'Lower back' }, zone: 'back', side: 'back', words: ['lumbar', 'espalda baja', 'erector'] },
   glutes: { id: 'glutes', technical: { es: 'Glúteos', en: 'Glutes' }, zone: 'glutes', side: 'back', words: ['gluteo'] },
-  quads: { id: 'quads', technical: { es: 'Cuádriceps', en: 'Quadriceps' }, zone: 'legs', side: 'front', words: ['cuadriceps', 'piernas'] },
-  hamstrings: { id: 'hamstrings', technical: { es: 'Isquiotibiales', en: 'Hamstrings' }, zone: 'legs', side: 'back', words: ['isquiotibial', 'femoral', 'piernas'] },
+  quads: { id: 'quads', technical: { es: 'Cuádriceps', en: 'Quadriceps' }, zone: 'legs', side: 'front', words: ['cuadriceps'] },
+  hamstrings: { id: 'hamstrings', technical: { es: 'Isquiotibiales', en: 'Hamstrings' }, zone: 'legs', side: 'back', words: ['isquiotibial', 'femoral'] },
   calves: { id: 'calves', technical: { es: 'Pantorrillas', en: 'Calves' }, zone: 'calves', side: 'both', words: ['pantorrilla', 'gemelo', 'soleo', 'gastrocnemio'] },
 };
 

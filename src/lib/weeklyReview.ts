@@ -6,7 +6,8 @@ import type { Goals, Profile } from './types';
 /**
  * Improvements 2, 3 and 4 (Avanzado): the estimated expenditure, the weekly review and the estimated
  * date. Decisions of the owner (2 October 2026):
- *   - the expenditure is shown only with 2 weeks of data: at least 10 logged days and 4 weigh-ins;
+ *   - the expenditure is shown only with 2 weeks of data: at least 10 logged days and 4 weigh-ins that
+ *     are at least 7 days apart (audit L02: a few weigh-ins in a row are not a trend);
  *   - the weekly review proposes at most 150 kcal of change; the person accepts it, keeps their goal,
  *     pauses the review or undoes it. Nothing changes a goal by itself;
  *   - the date to reach the goal weight is a range of months, only while the weight moves towards it;
@@ -18,6 +19,11 @@ import type { Goals, Profile } from './types';
 export const WINDOW_DAYS = 14;
 export const MIN_LOGGED_DAYS = 10;
 export const MIN_WEIGH_INS = 4;
+/**
+ * The weigh-ins must also be spread out: from the first to the last at least this many days apart (so they
+ * fall in two different weeks). Four weigh-ins in three days say nothing about a weekly trend.
+ */
+export const MIN_WEIGH_SPAN_DAYS = 7;
 /** Largest change of the calorie goal a review proposes. */
 export const MAX_CHANGE_KCAL = 150;
 /** Smaller differences aren't worth a change. */
@@ -58,6 +64,8 @@ export type Expenditure =
       reason: 'data' | 'implausible';
       logged: number;
       weighIns: number;
+      /** Days from the first to the last weigh-in of the window (0 with fewer than two). */
+      spanDays: number;
     };
 
 /** The 14 days the estimate looks at: from 14 days ago to yesterday. */
@@ -80,8 +88,9 @@ export function estimateExpenditure(input: {
   const logged = input.intake.filter((d) => inWindow(d.date) && d.kcal > 0);
   const complete = new Set(input.completeDays.filter(inWindow));
   const weighIns = input.trend.filter((p) => inWindow(p.date));
-  if (logged.length < MIN_LOGGED_DAYS || weighIns.length < MIN_WEIGH_INS) {
-    return { ok: false, reason: 'data', logged: logged.length, weighIns: weighIns.length };
+  const spanDays = weighIns.length >= 2 ? daysBetween(weighIns[0].date, weighIns[weighIns.length - 1].date) : 0;
+  if (logged.length < MIN_LOGGED_DAYS || weighIns.length < MIN_WEIGH_INS || spanDays < MIN_WEIGH_SPAN_DAYS) {
+    return { ok: false, reason: 'data', logged: logged.length, weighIns: weighIns.length, spanDays };
   }
   const completeLogged = logged.filter((d) => complete.has(d.date));
   const usedComplete = completeLogged.length >= MIN_LOGGED_DAYS;
@@ -89,11 +98,11 @@ export function estimateExpenditure(input: {
   const avgIntake = used.reduce((s, d) => s + d.kcal, 0) / used.length;
   const first = weighIns[0];
   const last = weighIns[weighIns.length - 1];
-  const span = Math.max(1, daysBetween(first.date, last.date));
+  const span = Math.max(1, spanDays);
   const kgPerDay = (last.trend - first.trend) / span;
   const kcal = Math.round((avgIntake - kgPerDay * KCAL_PER_KG) / 10) * 10;
   if (kcal < PLAUSIBLE_KCAL.min || kcal > PLAUSIBLE_KCAL.max) {
-    return { ok: false, reason: 'implausible', logged: logged.length, weighIns: weighIns.length };
+    return { ok: false, reason: 'implausible', logged: logged.length, weighIns: weighIns.length, spanDays };
   }
   return { ok: true, kcal, avgIntake: Math.round(avgIntake), days: used.length, usedComplete, kgPerWeek: Math.round(kgPerDay * 7 * 100) / 100 };
 }
@@ -176,6 +185,17 @@ export function sanitizeReviewState(v: unknown, sanitizeGoals: (g: unknown) => G
   };
 }
 
+/** The review state after accepting a change: remembers the goals it replaced, so it can be undone. */
+export const acceptedState = (state: ReviewState, week: string, previous: Goals): ReviewState => ({ ...state, week, previous });
+/** The review state after undoing the accepted change. */
+export const undoneState = (state: ReviewState): ReviewState => ({ ...state, previous: null });
+/**
+ * Whether the goal card is shown. Besides when there is a proposal, it stays while this week's accepted
+ * change can still be undone: Deshacer must not depend on the data that produced the proposal.
+ */
+export const showGoalCard = (hasProposal: boolean, state: ReviewState, doneThisWeek: boolean): boolean =>
+  hasProposal || (doneThisWeek && state.previous !== null);
+
 /** True when this week's review hasn't been done yet (and the review isn't paused). */
 export const reviewDue = (state: ReviewState, today: string, reviewDay: number): boolean =>
   !state.paused && state.week !== reviewWeekKey(today, reviewDay);
@@ -189,7 +209,10 @@ export type GoalDate =
  * 25 % faster or slower). Only while the trend moves towards the goal weight.
  */
 export function estimateGoalDate(input: { today: string; trend: readonly TrendPoint[]; targetKg: number | null }): GoalDate {
-  const { today, trend, targetKg } = input;
+  const { today, targetKg } = input;
+  // The same cut for the whole series: a weigh-in dated after today (imported, clock change) is not used for
+  // the rate nor for the current weight (audit L07).
+  const trend = input.trend.filter((p) => p.date <= today);
   if (targetKg === null) return { ok: false, reason: 'no_target' };
   const rate = weeklyRate(trend, today);
   const current = trend[trend.length - 1]?.trend;

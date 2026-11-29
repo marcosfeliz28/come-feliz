@@ -6,7 +6,7 @@ import { Alert, View } from 'react-native';
 import { Button, Card, ErrorNote, Field, Screen, Small } from '../components/ui';
 import { deleteCustomFood, getCustomFood, saveCustomFood } from '../db/repo';
 import { loadKeepingData } from '../lib/loadGuard';
-import { CUSTOM_FOOD_LIMITS } from '../lib/validate';
+import { CUSTOM_FOOD_LIMITS as L, customFoodProblems, type CustomFoodField } from '../lib/validate';
 import { parseDecimal } from '../lib/units';
 import { spacing } from '../theme';
 
@@ -74,11 +74,16 @@ export default function CustomFoodScreen() {
   const num = (key: keyof Form) => parseDecimal(form[key] || (key === 'kcal' || key === 'servingGrams' ? '' : '0'));
   const errors: Partial<Record<keyof Form, string>> = {};
   if (!form.name.trim()) errors.name = t('common.required');
-  const L = CUSTOM_FOOD_LIMITS;
-  const maxOf = (key: keyof Form) => (key === 'servingGrams' ? L.servingGrams : key === 'kcal' ? L.kcal : L.macroGrams);
+  const problems = customFoodProblems({
+    servingGrams: num('servingGrams'),
+    kcal: num('kcal'),
+    protein: num('protein'),
+    carbs: num('carbs'),
+    fat: num('fat'),
+  });
   for (const key of NUMERIC) {
-    const v = num(key);
-    if (!Number.isFinite(v) || v < 0 || (key === 'servingGrams' && v <= 0) || v > maxOf(key)) errors[key] = t('common.invalidNumber');
+    const p = problems[key as CustomFoodField];
+    if (p) errors[key] = t(p === 'kcalPer100' ? 'custom.kcalTooHigh' : p === 'macroOverServing' ? 'custom.macroOverServing' : 'common.invalidNumber');
   }
   const valid = Object.keys(errors).length === 0;
   const show = (key: keyof Form) => (submitted ? errors[key] : null);

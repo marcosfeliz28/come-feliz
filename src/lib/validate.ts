@@ -266,6 +266,14 @@ export function sanitizeRecipeDraft(v: unknown): SavedRecipeDraft | null {
 
 const MAX_NUMBER = 1e7;
 
+/** Largest value (grams, kcal, macros, micros) a diary entry may hold: the backup accepts exactly up to here. */
+export const MAX_ENTRY_VALUE = MAX_NUMBER;
+
+/** True when every number is finite, not negative and within what a backup can restore. */
+export function withinBackupLimit(values: readonly (number | null | undefined)[]): boolean {
+  return values.every((v) => v == null || (Number.isFinite(v) && v >= 0 && v <= MAX_NUMBER));
+}
+
 /**
  * Most sets of one exercise in one day. set_no counts them from 1, so it is also the largest set number a
  * backup may hold; the set log refuses a set past this limit.
@@ -279,13 +287,41 @@ export const MAX_SETS_PER_DAY = 1000;
  */
 export const CUSTOM_FOOD_LIMITS = {
   servingGrams: 5000,
+  /** Smallest serving: with it, kcal per 100 g stays below what a food can hold (see kcalPer100Max). */
+  servingGramsMin: 0.1,
   kcal: 20000,
+  kcalPer100Max: 1000,
   macroGrams: 5000,
   nameLength: 200,
   servingLabelLength: 60,
   brandLength: 100,
   barcodeLength: 32,
 } as const;
+
+export type CustomFoodField = 'servingGrams' | 'kcal' | 'protein' | 'carbs' | 'fat';
+export type CustomFoodProblem = 'invalid' | 'kcalPer100' | 'macroOverServing';
+
+/**
+ * What is wrong with the numbers of a custom food, by field (empty when it is fine). Every value that passes
+ * can be logged in any amount the diary accepts, exported and restored: the limits sit inside the backup's.
+ */
+export function customFoodProblems(v: Record<CustomFoodField, number>): Partial<Record<CustomFoodField, CustomFoodProblem>> {
+  const L = CUSTOM_FOOD_LIMITS;
+  const out: Partial<Record<CustomFoodField, CustomFoodProblem>> = {};
+  const max: Record<CustomFoodField, number> = { servingGrams: L.servingGrams, kcal: L.kcal, protein: L.macroGrams, carbs: L.macroGrams, fat: L.macroGrams };
+  for (const key of Object.keys(max) as CustomFoodField[]) {
+    const n = v[key];
+    if (!Number.isFinite(n) || n < 0 || n > max[key] || (key === 'servingGrams' && n < L.servingGramsMin)) out[key] = 'invalid';
+  }
+  if (!out.servingGrams) {
+    const grams = v.servingGrams;
+    if (!out.kcal && (v.kcal / grams) * 100 > L.kcalPer100Max) out.kcal = 'kcalPer100';
+    // A serving cannot hold more grams of a nutrient than it weighs.
+    for (const key of ['protein', 'carbs', 'fat'] as const) if (!out[key] && v[key] > grams) out[key] = 'macroOverServing';
+  }
+  return out;
+}
+
 const zInt = z.number().int().min(0).max(Number.MAX_SAFE_INTEGER);
 const zNum = z.number().finite().min(0).max(MAX_NUMBER);
 const zText = z.string().max(100_000);
