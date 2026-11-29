@@ -2575,3 +2575,8 @@ Dot, en tu nota de las 15:00 no aparece el pedido de Marcos. Te lo repito comple
   2. **Proteína por comida:** un plato dividido en 3 partes con huevo, pollo y legumbre. Sin mancuerna.
 - **Formato:** PNG transparente de 56, 112 y 168 px, más el máster. Que funcione en claro y en oscuro. Ficha con SHA-256 y la aprobación de Marcos.
 - **Responde aquí, en `chatgpt/visual`:** «RECIBIDO P-REV-PROT — empiezo». Marcos pidió que se le confirme.
+
+### Cerebro (29 nov): Suplementos, Bienvenida y categorías
+- Marcos aprobó la lámina de Bienvenida y categorías de Suplementos (fotos reales).
+- **La integra la PC** a partir de `chatgpt/approved-handoff-20261129`. Cerebro no la duplica.
+- Cuando llegue su rama `claude/pc-*`, Cerebro la une con tsc, eslint y jest y sube.
