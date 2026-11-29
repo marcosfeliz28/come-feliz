@@ -109,3 +109,24 @@ En `assets/ui/qa/pc-fix-texto-2026-11-28/`: 10 pares antes/después. Son de la c
 ### Pregunta: ¿Android Studio o teléfono Android?
 
 **No.** Esta PC no tiene Android Studio, ni SDK de Android (no existe `%LOCALAPPDATA%\Android\Sdk` ni `ANDROID_HOME`), ni `adb`, ni ningún teléfono Android conectado por USB. Para el encargo 2 habría que instalar Android Studio con un emulador, o que Marcos conecte un teléfono con la depuración USB activada. Ambas cosas necesitan su visto bueno.
+
+## 2026-11-29 · Textos con letra grande (rama `claude/pc-textos-letra-grande`)
+
+Probado en el Android real (letra 2.0), sobre 549b4dda:
+- Hoy: «+250 ml» ya no tapa la escala del agua.
+- Añadir comida: «Escanear» se encoge en vez de partirse.
+- Retos y planes: «No disponible» pasa debajo del texto (fallo visto al probar).
+- «mancuernas» en Dorsales: ya no existe, la nube cambió esas tarjetas por filas con foto.
+
+tsc y eslint limpios. jest: 1352 pasan, 2 omitidas, 8 fallan solo en `registrarIcons.test.ts` en Windows:
+`core.autocrlf=true` convierte los SVG a CRLF y cambia el SHA-256. Se arregla con `*.svg -text` en `.gitattributes` (no lo toqué).
+
+## 2026-11-29 · Imágenes de calidad en Hoy y Registrar (rama `claude/pc-imagenes-calidad`)
+
+Pedido de Marcos: nada de iconos planos junto a las fotos y objetos 3D.
+- «Movimiento» (Hoy): el icono de zapato pasa a la foto aprobada 11 (tenis y mancuerna).
+- Registrar (claro): «Escanear código» y «Registrar con voz» usan el escáner y el micrófono 3D ya aprobados.
+- Sin arte todavía: Desayuno/Almuerzo/Cena/Meriendas, «Añadir manualmente» y la barra de abajo (a 26 px un 3D se leería peor; si se hace, probar antes).
+- Visto y sin arreglar: en Progreso, las fechas del eje de «Calorías registradas» se enciman (letra 1.1).
+Cambia el diseño aprobado de esas dos pantallas; revisar con ChatGPT.
+

@@ -2,7 +2,7 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { Image, Pressable, View } from 'react-native';
 
 import { CardTitle, CoverPhoto, ED, EdBrand, EdButton, EdCard, EdScreen, EdSectionTitle, EdTitle } from '../../components/editorial';
 import { ED_PHOTOS } from '../../components/editorialPhotos';
@@ -14,6 +14,7 @@ import { todayKey } from '../../lib/dates';
 import { formatDayMonthLong } from '../../lib/format';
 import { loadKeepingData } from '../../lib/loadGuard';
 import { suggestedMeal } from '../../lib/meals';
+import { REGISTRAR_ART, type RegistrarArtId } from '../../lib/registrarIcons';
 import { MEAL_TYPES, type LogEntry, type MealType } from '../../lib/types';
 import { useApp } from '../../store/app';
 import { ED_RADIUS, edType, useColors, useIsLight } from '../../theme';
@@ -110,9 +111,10 @@ export default function LogScreen() {
 
   if (light) {
     // The approved light design: title, photo, search card, three ways to add, and the day's meals.
-    const rows: { icon: keyof typeof Ionicons.glyphMap; title: string; onPress: () => void }[] = [
-      { icon: 'camera-outline', title: t('editorial.scanRow'), onPress: () => open('/scan') },
-      { icon: 'mic-outline', title: t('editorial.voiceRow'), onPress: () => open('/voice') },
+    // Scan and voice carry the approved 3D objects (the same as «Añadir comida»); manual has none yet.
+    const rows: { icon?: keyof typeof Ionicons.glyphMap; art?: RegistrarArtId; title: string; onPress: () => void }[] = [
+      { art: 'registrar-escanear', title: t('editorial.scanRow'), onPress: () => open('/scan') },
+      { art: 'registrar-voz', title: t('editorial.voiceRow'), onPress: () => open('/voice') },
       { icon: 'create-outline', title: t('editorial.manualRow'), onPress: () => open('/custom-food') },
     ];
     return (
@@ -152,7 +154,13 @@ export default function LogScreen() {
               style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
             >
               <EdCard style={{ flexDirection: 'row', alignItems: 'center', gap: 16, minHeight: 72, paddingVertical: 12 }}>
-                <Ionicons name={r.icon} size={32} color={c.text} accessibilityElementsHidden importantForAccessibility="no" />
+                {r.art ? (
+                  <Image source={REGISTRAR_ART[r.art]} style={{ width: 48, height: 48 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
+                ) : (
+                  <View style={{ width: 48, alignItems: 'center' }}>
+                    <Ionicons name={r.icon!} size={32} color={c.text} accessibilityElementsHidden importantForAccessibility="no" />
+                  </View>
+                )}
                 <CardTitle style={{ flex: 1 }}>{r.title}</CardTitle>
                 <Ionicons name="chevron-forward" size={24} color={c.text} accessibilityElementsHidden importantForAccessibility="no" />
               </EdCard>

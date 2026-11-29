@@ -262,12 +262,22 @@ function WaterScaleLabels({ marks, format }: { marks: [number, number, number]; 
           <View key={f} style={{ position: 'absolute', top: 0, left: `${f * 100}%`, marginLeft: f === 1 ? -2 : 0, width: 2, height: f === 0.25 || f === 0.75 ? 4 : 6, backgroundColor: c.textMuted }} />
         ))}
       </View>
-      <View style={{ height: line }}>
+      {/* The goal label stays in the flow so the row grows with the system font size and «+250 ml» never covers it. */}
+      <View style={{ minHeight: line }}>
         <Text onLayout={side(0)} style={[textStyle, { left: 0 }]}>{format(marks[0])}</Text>
         {/* Measured always, drawn only when it keeps its distance from both ends (no room at 320: then only 0 and the goal). */}
         <Text onLayout={side(1)} style={[textStyle, { left: plan.halfLeft, opacity: plan.showHalf ? 1 : 0 }]}>{format(marks[1])}</Text>
-        <Text onLayout={side(2)} style={[textStyle, { right: 0 }]}>{format(marks[2])}</Text>
+        <Text onLayout={side(2)} style={[textStyle, { position: 'relative', alignSelf: 'flex-end' }]}>{format(marks[2])}</Text>
       </View>
+    </View>
+  );
+}
+
+/** The approved still life with the real sneaker (photo 11), in place of the flat shoe glyph. */
+function MovementPhoto() {
+  return (
+    <View style={{ flexGrow: 1, minHeight: 130, borderRadius: 14, overflow: 'hidden' }}>
+      <CoverPhoto source={ED_PHOTOS.goals.small} ratio={ED_PHOTOS.goals.ratio} focusX={0.2} focusY={0.55} />
     </View>
   );
 }
@@ -275,7 +285,6 @@ function WaterScaleLabels({ marks, format }: { marks: [number, number, number]; 
 /** «Movimiento»: the exercise sets logged today (honest «Sin movimiento» when there are none). */
 export function MovementCard({ sets, onOpen, stacked = false }: { sets: number; onOpen: () => void; stacked?: boolean }) {
   const { t } = useTranslation();
-  const { fontScale } = useWindowDimensions();
   const c = useColors();
   const light = useIsLight();
   const state = sets > 0 ? t('editorial.movementSets', { count: sets }) : t('editorial.movementNone');
@@ -290,20 +299,8 @@ export function MovementCard({ sets, onOpen, stacked = false }: { sets: number; 
       >
         <EdCard style={{ ...(stacked ? null : { flex: 1 }), padding: ED.padCompact, gap: 8 }}>
           <CardTitle>{t('editorial.movementTitle')}</CardTitle>
-          {stacked ? (
-            // Stacked: the status and the shoe share a row; with enlarged text the shoe goes under the status.
-            <View style={{ flexDirection: fontScale > HOY_STACK_FONT_SCALE ? 'column' : 'row', alignItems: fontScale > HOY_STACK_FONT_SCALE ? 'flex-end' : 'center', gap: 8 }}>
-              <Text style={[{ color: c.text, alignSelf: 'stretch' }, fontScale > HOY_STACK_FONT_SCALE ? null : { flex: 1 }, edType('body')]}>{text}</Text>
-              <MaterialCommunityIcons name="shoe-sneaker" size={56} color={c.edMint} />
-            </View>
-          ) : (
-            <>
-              <Text style={[{ color: c.text }, edType('body')]}>{text}</Text>
-              <View style={{ flex: 1, minHeight: 56, alignItems: 'flex-end', justifyContent: 'flex-end' }}>
-                <MaterialCommunityIcons name="shoe-sneaker" size={56} color={c.edMint} />
-              </View>
-            </>
-          )}
+          <Text style={[{ color: c.text }, edType('body')]}>{text}</Text>
+          <MovementPhoto />
         </EdCard>
       </Pressable>
     );
@@ -322,9 +319,9 @@ export function MovementCard({ sets, onOpen, stacked = false }: { sets: number; 
         </Pressable>
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-        <MaterialCommunityIcons name="shoe-sneaker" size={30} color={c.edMint} />
         <Text style={[{ flex: 1, color: c.text }, edType('body')]}>{t('editorial.movementToday')}</Text>
       </View>
+      <MovementPhoto />
       <EdButton
         title={state}
         tone="outline"
