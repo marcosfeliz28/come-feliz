@@ -1,7 +1,6 @@
 import type { ImageSourcePropType } from 'react-native';
 
 import type { SupplementCategory } from '../lib/supplements';
-import { PROTEIN_PHOTO } from './approvedObjects';
 import type { IconName } from './ui';
 
 /*
@@ -27,7 +26,7 @@ export const SUPPLEMENT_CATEGORY_ICONS: Record<SupplementCategory, IconName> = {
 
 /** One illustration per category (assets/supplements/category/), when delivered. */
 export const SUPPLEMENT_CATEGORY_PHOTOS: Partial<Record<SupplementCategory, SupplementPhotoFiles>> = {
-  'proteinas': PROTEIN_PHOTO,
+  'proteinas': { small: require('../../assets/supplements/category/thumbs/proteinas.webp'), large: require('../../assets/supplements/category/webp/proteinas.webp') },
   'aminoacidos': { small: require('../../assets/supplements/category/thumbs/aminoacidos.webp'), large: require('../../assets/supplements/category/webp/aminoacidos.webp') },
   'vitaminas': { small: require('../../assets/supplements/category/thumbs/vitaminas.webp'), large: require('../../assets/supplements/category/webp/vitaminas.webp') },
   'minerales': { small: require('../../assets/supplements/category/thumbs/minerales.webp'), large: require('../../assets/supplements/category/webp/minerales.webp') },
