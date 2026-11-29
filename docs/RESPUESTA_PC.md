@@ -1,3 +1,7 @@
+## Encargo 6 (29 nov): tercera vuelta en Android
+
+Informe: `assets/ui/qa/android-real-2026-11-29b/INFORME.md` (SHA probado f818576c). Todo lo pedido funciona y no hubo cierres. Para revisar: marca «COME» cortada una vez al pasar a oscuro, y «Volver a Servicios» abre «Planes».
+
 ## Encargo 5 (29 nov): segunda vuelta en Android
 
 Informe: `assets/ui/qa/android-real-2026-11-29/INFORME.md`. Los 3 arreglos funcionan; Dorsales con 7 fotos; sin cierres. 6 puntos nuevos, los 3 primeros de texto. Modelo de demostraciones aprobado por Marcos en `claude/pc-android-qa`.
