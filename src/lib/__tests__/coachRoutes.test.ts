@@ -1,5 +1,5 @@
 /// <reference types="jest" />
-import { plansDestination } from '../coachRoutes';
+import { messagesRowDestination, plansDestination } from '../coachRoutes';
 
 describe('Coach «Planes» destination', () => {
   it('sends users with access to their plans (Mi plan) when the chat is on', () => {
@@ -13,5 +13,16 @@ describe('Coach «Planes» destination', () => {
   it('sends users without access to Premium, and users with access never to the paywall', () => {
     expect(plansDestination(false, { chat: true, plansPreview: true })).toBe('/premium');
     for (const chat of [true, false]) for (const plansPreview of [true, false]) expect(plansDestination(true, { chat, plansPreview })).not.toBe('/premium');
+  });
+});
+
+describe('Coach «Mensajes» row', () => {
+  it('opens the «Chat no disponible» screen (/chat) while the chat is off, and stays without action when it is on', () => {
+    expect(messagesRowDestination({ chat: false })).toBe('/chat');
+    expect(messagesRowDestination({ chat: true })).toBeNull();
+  });
+  it('«Volver a Servicios» uses the Planes destination: Premium without access, plans or training with it, never /chat', () => {
+    for (const unlocked of [true, false]) for (const plansPreview of [true, false]) expect(plansDestination(unlocked, { chat: false, plansPreview })).not.toBe('/chat');
+    expect(plansDestination(false, { chat: false, plansPreview: true })).toBe('/premium');
   });
 });

@@ -1,13 +1,17 @@
 import { useAudioRecorder, useAudioRecorderState } from 'expo-audio';
-import { router, useFocusEffect } from 'expo-router';
+import { router, Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, Platform } from 'react-native';
 
+import { ChatUnavailable } from '../components/chatUnavailable';
 import { ChatView, type ChatAudioNote, type ChatViewState } from '../components/chatView';
 import { BRAND, FEATURES } from '../config';
 import { currentLocale } from '../i18n';
 import { getLinkedAccount } from '../lib/accountState';
+import { plansDestination } from '../lib/coachRoutes';
+import { hasFeature } from '../lib/tiers';
+import { useTier } from '../store/app';
 import { ApiError } from '../lib/api';
 import {
   askMicrophone,
@@ -42,7 +46,25 @@ const POLL_MS = 15_000;
 
 type AudioNote = ChatAudioNote;
 
-export default function ChatScreen() {
+/**
+ * With FEATURES.chat off, /chat is the «Chat no disponible» status screen (no polling, no account, no conversation).
+ * «Volver a Servicios» uses the same destination as «Planes» on the Coach tab.
+ */
+export default function ChatRoute() {
+  return FEATURES.chat ? <ChatScreen /> : <ChatOff />;
+}
+
+function ChatOff() {
+  const unlocked = hasFeature(useTier(), 'coachAccess');
+  return (
+    <>
+      <Stack.Screen options={{ headerShown: false }} />
+      <ChatUnavailable onServices={() => router.replace(plansDestination(unlocked, FEATURES))} />
+    </>
+  );
+}
+
+function ChatScreen() {
   const { t } = useTranslation();
   const locale = currentLocale();
   const [state, setState] = useState<ChatViewState>('loading');
@@ -224,8 +246,6 @@ export default function ChatScreen() {
       setAudioNote('error');
     }
   };
-
-  if (!FEATURES.chat) return null;
 
   const send = async () => {
     if (!session.current || !text.trim()) return;

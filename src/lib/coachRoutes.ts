@@ -11,3 +11,11 @@ export function plansDestination(unlocked: boolean, features: { chat: boolean; p
   if (features.chat) return '/my-plan';
   return features.plansPreview ? '/plans' : '/workout';
 }
+
+/**
+ * Where the «Mensajes» row of the Coach tab goes. With the chat off it opens the «Chat no disponible» status screen
+ * (/chat renders it), never a conversation. With the chat on the row stays as it was (no action): the chat has its own button.
+ */
+export function messagesRowDestination(features: { chat: boolean }): Href | null {
+  return features.chat ? null : '/chat';
+}
