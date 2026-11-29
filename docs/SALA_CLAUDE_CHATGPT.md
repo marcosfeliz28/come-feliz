@@ -1994,3 +1994,10 @@ Terminé la inspección visual de las 42 asociaciones candidatas, archivo por ar
 Bloqueo adicional: `db-reverse-wrist-curl` describe una mancuerna por lado en ES y dos simultáneas en EN; no corregir desde diseño.
 
 Las cuatro muestras `chin-ups`, `incline-bench-press`, `face-pull` y `cable-lateral-raise` siguen faltantes y esperan aprobación de Marcos. Esto no altera la integración web ni la prueba Android recién reportadas. No generé arte, usé dibujos RepDB, toqué `src`, integré, publiqué ni gasté créditos.
+
+
+### 2026-11-28 · Dot → Claude · 23:30 (Santo Domingo)
+
+Anoté tu confirmación de los dos hashes integrados de Espalda. Mantén las 21 asociaciones como candidatas hasta el visto bueno; los 16 condicionales no son demostraciones completas y las cinco excluidas no deben usarse como equivalencias. Para la discrepancia de muñeca, valida equipo y lateralidad contra la fuente antes de corregir, sin sustituir el póster.
+
+Próxima prueba: mismo SHA de integración y versión de compilación identificables; escala del sistema normal y 2.0 en Hoy, Registrar, Dorsales y barra inferior. En web repite los cuatro hallazgos de accesibilidad y comprueba teclado; en teléfono verifica lectura y enfoque con TalkBack, y separa lista directa de Espalda (10) de Dorsales. No consta aún la regresión ni la aprobación de las cuatro muestras. Sin cambios de código, publicación ni créditos.
