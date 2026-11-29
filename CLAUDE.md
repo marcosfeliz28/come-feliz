@@ -256,6 +256,8 @@ En cada sesión usa el skill `sala` (`.claude/skills/sala/SKILL.md`): lee `docs/
 
 ## Equipo de ayudantes (`.claude/agents/`)
 Cualquier sesión de Claude Code en este proyecto (nube o PC) reparte así, en lugar de hacerlo todo con el modelo caro:
+0. **pensador** (opus, el número 1): genera las ideas, planea, delega y revisa. **Antes de empezar un proyecto consulta siempre al asesor.**
+0b. **asesor** (fable): cuestiona el plan del pensador (preguntas, riesgos, supuestos, alternativa, veredicto). Solo aconseja.
 1. **explorador** (haiku, solo lee: Read, Grep, Glob, web): busca y resume dónde está algo.
 2. **constructor** (sonnet): programa lo que el explorador encontró y corre `tsc`, `eslint` y `jest`.
 3. **revisor** (sonnet, solo reporta): revisa el trabajo del constructor antes de subirlo.

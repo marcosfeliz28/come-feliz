@@ -9,6 +9,8 @@ El Cerebro (Opus) diseña, reparte, revisa, une y sube. Los ayudantes de `.claud
 
 | Paso | Ayudante | Modelo | Para qué |
 |---|---|---|---|
+| 0 | **pensador** | opus | El número 1: idea, planea, delega y revisa. |
+| 0b | **asesor** | fable | Cuestiona el plan del pensador **antes de empezar** cada proyecto. Solo aconseja. |
 | 1 | explorador | haiku | Encontrar dónde está algo y resumirlo. Solo lee. |
 | 2 | constructor | sonnet | Programar el cambio y pasar `tsc`, `eslint` y `jest`. |
 | 3 | revisor | sonnet | Revisar el cambio antes de subirlo. Solo reporta. |
@@ -18,7 +20,7 @@ El Cerebro (Opus) diseña, reparte, revisa, une y sube. Los ayudantes de `.claud
 | — | mensajero | haiku | Pedidos a ChatGPT (sala) y a la PC (encargos), con acuse. |
 
 ## Mensaje tipo
-> Usa el **explorador** para encontrar <X>. Luego el **constructor** para cambiar <Y> y pasar las pruebas. Luego el **revisor**. Si hay que pedir algo a ChatGPT o a la PC, usa el **mensajero** y confírmame cuando acusen recibo.
+> Pensador: arma el plan y consúltalo con el **asesor** antes de empezar. Luego: Usa el **explorador** para encontrar <X>. Luego el **constructor** para cambiar <Y> y pasar las pruebas. Luego el **revisor**. Si hay que pedir algo a ChatGPT o a la PC, usa el **mensajero** y confírmame cuando acusen recibo.
 
 ## Reglas de reparto
 - **Separar el trabajo:** cada constructor trabaja en su propia copia (`git worktree`). Nunca pongas dos ayudantes en los mismos archivos.
