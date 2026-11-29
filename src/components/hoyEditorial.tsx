@@ -10,7 +10,7 @@ import { mealArtFor } from '../lib/foodArt';
 import { mealPhotoFor } from '../lib/foodPhotoMatch';
 import { formatNumber } from '../lib/format';
 import { isDone, type Habit, type HabitsState } from '../lib/habits';
-import { BALANCE_LABEL_MIN_SIZE, fitLabelSize, HOY_STACK_FONT_SCALE, shouldStackBalance, shouldStackMeals, waterScaleMarks, waterScalePlan } from '../lib/hoyLayout';
+import { BALANCE_LABEL_MIN_SIZE, fitLabelSize, HOY_STACK_FONT_SCALE, shouldStackBalance, shouldStackMeals, waterScaleMarks, waterScalePlan, waterScaleRowHeight } from '../lib/hoyLayout';
 import { parseDecimal } from '../lib/units';
 import { MEAL_TYPES, type LogEntry, type MealType } from '../lib/types';
 import { ED_RADIUS, edType, useColors, useIsLight } from '../theme';
@@ -247,7 +247,8 @@ function WaterScaleLabels({ marks, format }: { marks: [number, number, number]; 
   const c = useColors();
   const [box, setBox] = useState(0);
   const [w, setW] = useState<[number, number, number]>([0, 0, 0]);
-  const line = edType('note').lineHeight ?? 22;
+  const { fontScale } = useWindowDimensions();
+  const line = waterScaleRowHeight(edType('note').lineHeight ?? 22, fontScale);
   const plan = waterScalePlan(box, w);
   const side = (i: 0 | 1 | 2) => (e: { nativeEvent: { layout: { width: number } } }) => {
     const width = Math.ceil(e.nativeEvent.layout.width);

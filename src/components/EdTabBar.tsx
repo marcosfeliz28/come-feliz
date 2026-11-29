@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Pressable, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { fitTabLayout, TAB_BAR_EDGE, TAB_ITEM_MIN_WIDTH } from '../lib/tabLayout';
+import { estimateLabelEm, fitTabLayout, TAB_BAR_EDGE, TAB_ITEM_MIN_WIDTH, TAB_MAX_FONT_MULTIPLIER } from '../lib/tabLayout';
 import { tabBarSidePadding } from '../lib/webLayout';
 import { edType, useColors } from '../theme';
 import { TabIcon, type TabIconName } from './TabIcon';
@@ -23,11 +23,13 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
   const c = useColors();
   const active = c.edPeach;
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  const { width, fontScale } = useWindowDimensions();
   const [em, setEm] = useState<number[]>([]);
   const requested = edType('tab').fontSize ?? 16;
   const sidePadding = Math.max(TAB_BAR_EDGE, tabBarSidePadding(width));
-  const fit = fitTabLayout({ em: em.length === state.routes.length && em.every((v) => v > 0) ? em : [], available: width - 2 * sidePadding, requested });
+  // A label not measured yet counts by its length, so the bar fits from the first frame and a missed measurement cannot leave it wider than the screen.
+  const emFor = state.routes.map((route, i) => (em[i] > 0 ? em[i] : estimateLabelEm(descriptors[route.key].options.title ?? route.name) * Math.min(Math.max(fontScale, 1), TAB_MAX_FONT_MULTIPLIER)));
+  const fit = fitTabLayout({ em: emFor, available: width - 2 * sidePadding, requested, fontScale });
   const measure = (index: number) => (e: { nativeEvent: { layout: { width: number } } }) => {
     const next = e.nativeEvent.layout.width / fit.size;
     setEm((prev) => {
@@ -79,7 +81,7 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
             )}
             <Text
               numberOfLines={2}
-              maxFontSizeMultiplier={1.5}
+              maxFontSizeMultiplier={TAB_MAX_FONT_MULTIPLIER}
               onLayout={measure(index)}
               style={[{ color, textAlign: 'center' }, edType('tab'), { fontSize: fit.size, lineHeight: Math.round((fit.size * 20) / 16) }]}
             >

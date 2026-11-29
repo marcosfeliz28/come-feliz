@@ -16,12 +16,12 @@ import { canonicalOwnId, ownExercises, type OwnExercise, type OwnZone } from '..
 import { type DetailZone, exercisesForDetail } from '../lib/trainingZones';
 import { brandMultiplier, eyebrowMultiplier, titleMultiplier } from '../lib/headerLayout';
 import { MEDALLION_SPOTS, medallionBox } from '../lib/zoneMedallion';
-import { ZONE_TILE_BOX, ZONE_TILE_TEXT } from '../lib/zoneTileLayout';
+import { ZONE_TILE_BOX, ZONE_TILE_LETTER_EM, ZONE_TILE_TEXT } from '../lib/zoneTileLayout';
 import { CONTENT_MAX_WIDTH, edType, font, useColors } from '../theme';
 import { BodyMap, type BodyCrop } from './BodyMap';
 import { CoverPhoto, DisplayText, ED, EdBrand, EdButton, EdCard, EdScreen } from './editorial';
 import { useStackedHeader } from './useStackedHeader';
-import { useTextScale } from './ui';
+import { useTextScale, WordFitText } from './ui';
 import { ED_PHOTOS } from './editorialPhotos';
 import { Text } from './typography';
 
@@ -213,7 +213,7 @@ function ExerciseTile({ exercise, locale }: { exercise: OwnExercise; locale: 'es
           <Ionicons name="barbell-outline" size={35} color={c.text} />
         )}
       </View>
-      <Text {...({ lang: locale } as object)} style={[{ color: c.text }, ZONE_TILE_TEXT, edType('label')]}>{name}</Text>
+      <WordFitText text={name} em={ZONE_TILE_LETTER_EM} style={{ color: c.text, ...ZONE_TILE_TEXT, ...edType('label') }} />
     </Pressable>
   );
 }

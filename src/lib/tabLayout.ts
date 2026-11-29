@@ -15,6 +15,26 @@ export const TAB_BAR_EDGE = 6;
 /** Touch target: an item is never narrower than this. */
 export const TAB_ITEM_MIN_WIDTH = 48;
 
+/** Largest system font scale the tab labels follow (`maxFontSizeMultiplier` of the label in EdTabBar). */
+export const TAB_MAX_FONT_MULTIPLIER = 1.5;
+
+/**
+ * Smallest label size to set. The floor of 16 is on the size as drawn (size × the system's font scale, up to the cap): at font
+ * scale 2.0 labels are drawn at 1.5 ×, so the size may come down to 11 (drawn 16.5) to keep the gap between items.
+ */
+export function tabLabelFloor(fontScale: number, floor: number = TAB_LABEL_MIN_SIZE): number {
+  const m = Number.isFinite(fontScale) ? Math.min(Math.max(fontScale, 1), TAB_MAX_FONT_MULTIPLIER) : 1;
+  return Math.ceil(floor / m);
+}
+
+/** Width of a letter of a tab label in em, with margin (measured: «Registrar» 3.9 em for 9 letters = 0.43). */
+export const TAB_LETTER_EM = 0.5;
+
+/** Width in em of a label that has not been measured yet, so the bar never starts (or stays) wider than the screen. */
+export function estimateLabelEm(title: string): number {
+  return Math.max(1, Array.from(title).length * TAB_LETTER_EM);
+}
+
 export type TabLayout = { size: number; gap: number; fits: boolean };
 
 /** Width of each item at a label size: the label plus nothing, but never below the touch target. */
@@ -25,11 +45,11 @@ export function tabItemWidths(em: number[], size: number, minWidth = TAB_ITEM_MI
 /**
  * The label size and the gap for a bar. `em` is each label's width in em (measured width / the size it was drawn at);
  * `available` is the bar width minus its side padding. Largest size not above `requested` for which the items and the full
- * gap fit; below `minSize` the gap narrows instead. With nothing measured yet it keeps the requested size.
+ * gap fit (`em` as drawn, i.e. including the system font scale; `fontScale` only lowers the floor, see `tabLabelFloor`); below `minSize` the gap narrows instead. With nothing measured yet it keeps the requested size.
  */
-export function fitTabLayout(opts: { em: number[]; available: number; requested: number; minSize?: number; gap?: number; minGap?: number; minWidth?: number }): TabLayout {
+export function fitTabLayout(opts: { em: number[]; available: number; requested: number; minSize?: number; fontScale?: number; gap?: number; minGap?: number; minWidth?: number }): TabLayout {
   const { em, available, requested } = opts;
-  const minSize = Math.min(opts.minSize ?? TAB_LABEL_MIN_SIZE, requested);
+  const minSize = Math.min(opts.minSize ?? tabLabelFloor(opts.fontScale ?? 1), requested);
   const gap = opts.gap ?? TAB_ITEM_GAP;
   const minGap = opts.minGap ?? TAB_ITEM_MIN_GAP;
   const minWidth = opts.minWidth ?? TAB_ITEM_MIN_WIDTH;

@@ -58,6 +58,23 @@ export function waterScalePlan(box: number, w: [number, number, number], gap: nu
 }
 
 /**
+ * Height (dp) of the row that holds the water scale numbers. The numbers are absolutely positioned, so the row does not grow
+ * with them: it must be as tall as one line of the enlarged text (system font scale, which multiplies the line height), or the
+ * «+250 ml» button below lands on top of them (Android, font scale 2.0, 29 Nov 2026). A scale below 1 never shrinks it.
+ */
+export function waterScaleRowHeight(lineHeight: number, fontScale: number): number {
+  const l = Number.isFinite(lineHeight) && lineHeight > 0 ? lineHeight : 22;
+  const f = Number.isFinite(fontScale) && fontScale > 1 ? fontScale : 1;
+  return Math.ceil(l * f);
+}
+
+/** True when the three quick tiles of «Añadir comida» (scan, photo, voice) must go one under the other: enlarged system text. */
+export function shouldStackQuickTiles(fontScale: number): boolean {
+  const f = Number.isFinite(fontScale) ? fontScale : 1;
+  return f > HOY_STACK_FONT_SCALE;
+}
+
+/**
  * True when the «Nutrición» meal tiles must go one under the other, each as a row with its whole label: the three side-by-side
  * tiles are too narrow for «Desayuno» / «Almuerzo» below 375 dp or with enlarged text (same rule as the Agua / Movimiento cards).
  */
