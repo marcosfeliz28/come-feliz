@@ -203,3 +203,33 @@ Base: `claude/expo-calorie-counter-app-8ltevm` en `5b665e5` o posterior. Ya incl
 7. **Accesibilidad básica con TalkBack:** 5 minutos en Hoy, Añadir comida y Ajustes. ¿Se leen los nombres de los botones, la porción elegida y la gráfica de peso?
 
 **Entrega:** guarda las capturas y el `INFORME.md` en `assets/ui/qa/android-real-2026-11-29c/` y haz push a `claude/pc-android-qa-4`. Mismas reglas. No generes imágenes.
+
+## Encargo 8 (29 nov): versión equivalente a tienda en el teléfono, peso real y TalkBack
+
+Base: `claude/expo-calorie-counter-app-8ltevm`, punta `9c82ba1` o posterior. Anota siempre el SHA.
+
+1. **Compilación de release equivalente a tienda, separada de las otras.**
+   - Usa un ID de instalación propio para no pisar la app de tienda ni la de desarrollo, por ejemplo `applicationIdSuffix ".storetest"`. Solo en `android/` local, que no se sube al repo.
+   - Comando: `NODE_ENV=production npx expo run:android --variant release --device`. No pongas `EXPO_PUBLIC_PLANS_PREVIEW`.
+   - Si pide firma, usa la de depuración local. **No uses claves de tienda.**
+   - Si falla, anota el error exacto y para.
+2. **En esa versión, comprueba:**
+   - que no hay Biblioteca ni crédito de RepDB, en Planes, en la guía y en Ajustes;
+   - que Planes dice «Vista previa, compra no disponible»;
+   - que Entrenar y Espalda muestran sus fotos;
+   - que ningún botón lleva a una pantalla vacía o rota.
+3. **Peso y velocidad:**
+   - el tamaño del APK de release;
+   - el espacio que ocupa la app instalada (Ajustes → Apps);
+   - el tiempo de arranque en frío, 3 veces, con `adb shell am start -W`.
+4. **TalkBack:** intenta activarlo con `adb shell settings put secure enabled_accessibility_services com.google.android.marvin.talkback/com.google.android.marvin.talkback.TalkBackService` y `adb shell settings put secure accessibility_enabled 1`.
+   - Si se activa, recorre 5 minutos Hoy, Añadir comida, Progreso y Ajustes, y anota lo que lee mal o no lee.
+   - Desactívalo al terminar.
+   - Si el sistema no lo permite, dilo.
+5. **Gráfica de peso:** dime cuál revisaste cuando dijiste que «no dice valores», la de la tarjeta de Progreso o la de la pantalla de Peso. Lee su etiqueta con `uiautomator dump`.
+6. **Entrega:**
+   - Capturas e `INFORME.md` en `assets/ui/qa/android-tienda-2026-11-29/`.
+   - Push a `claude/pc-android-qa-5`.
+   - Desinstala la versión `.storetest` al terminar.
+
+**Reglas:** no publiques, no uses claves ni cuentas, no generes imágenes y no toques la app de tienda que ya tiene el teléfono.
