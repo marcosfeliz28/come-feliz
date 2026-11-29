@@ -97,7 +97,7 @@ export function EdBrand({ leafFirst = false, right, spaced = false, look = 'defa
 }
 
 /** Round 48 pt icon button used in the header (bell). */
-export function EdIconButton({ icon, label, onPress }: { icon: keyof typeof Ionicons.glyphMap; label: string; onPress: () => void }) {
+export function EdIconButton({ icon, label, onPress, image }: { icon: keyof typeof Ionicons.glyphMap; label: string; onPress: () => void; image?: ImageSourcePropType }) {
   const c = useColors();
   return (
     <Pressable
@@ -106,7 +106,11 @@ export function EdIconButton({ icon, label, onPress }: { icon: keyof typeof Ioni
       accessibilityLabel={label}
       style={({ pressed }) => ({ width: 48, height: 48, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
     >
-      <Ionicons name={icon} size={28} color={c.text} />
+      {image ? (
+        <Image accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 40, height: 40 }} />
+      ) : (
+        <Ionicons name={icon} size={28} color={c.text} />
+      )}
     </Pressable>
   );
 }

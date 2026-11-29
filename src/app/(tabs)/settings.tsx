@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
@@ -10,8 +9,8 @@ import { AccountCard } from '../../components/AccountCard';
 import { SettingsHeroLight, SettingsPhotoBand, SettingsRow, SettingsSection, SystemSettingRow } from '../../components/ajustesEditorial';
 import { EdBrand, EdScreen, EdTitle, ED } from '../../components/editorial';
 import { useReducedMotion } from '../../lib/motion';
-import { HIGGSFIELD_OBJECTS } from '../../components/approvedObjects';
-import { Card, Divider, ListRow, SectionTitle, Segmented, Small, SwitchRow } from '../../components/ui';
+import { HIGGSFIELD_OBJECTS, TANDA3_OBJECTS } from '../../components/approvedObjects';
+import { Card, DecorImage, Divider, ListRow, SectionTitle, Segmented, Small, SwitchRow } from '../../components/ui';
 import { AI_PROVIDER, BRAND, FEATURES, LEGAL_URLS } from '../../config';
 import { getEntriesInRange, kvDelete, kvGet, kvSet } from '../../db/repo';
 import { currentLocale, type LanguageSetting } from '../../i18n';
@@ -241,16 +240,17 @@ export default function SettingsScreen() {
         {dark ? (
           <>
             <SettingsSection leadCell title={t('editorial.settingsProfile')}>
-              <SettingsRow icon="person-outline" title={t('editorial.settingsPersonal')} onPress={() => router.push('/profile')} />
+              <SettingsRow icon="person-outline" image={TANDA3_OBJECTS.inv29.row} title={t('editorial.settingsPersonal')} onPress={() => router.push('/profile')} />
               <SettingsRow icon="options-outline" image={HIGGSFIELD_OBJECTS.advancedOptions} title={t('editorial.settingsPreferences')} last onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.more, animated: !reducedMotion })} />
             </SettingsSection>
-            <SettingsSection title={t('editorial.settingsPrivacy')}>
-              <SettingsRow icon="shield-checkmark-outline" title={t('editorial.settingsPermissions')} onPress={() => router.push('/privacy-info')} />
-              <SettingsRow icon="server-outline" title={t('editorial.settingsManageData')} last onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.data, animated: !reducedMotion })} />
+            <SettingsSection leadCell title={t('editorial.settingsPrivacy')}>
+              <SettingsRow icon="shield-checkmark-outline" image={TANDA3_OBJECTS.inv30.row} title={t('editorial.settingsPermissions')} onPress={() => router.push('/privacy-info')} />
+              <SettingsRow icon="server-outline" image={TANDA3_OBJECTS.inv31.row} title={t('editorial.settingsManageData')} last onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.data, animated: !reducedMotion })} />
             </SettingsSection>
-            <SettingsSection title={t('editorial.settingsAccessibility')}>
+            <SettingsSection leadCell title={t('editorial.settingsAccessibility')}>
               <SystemSettingRow
                 icon="play-circle-outline"
+                image={TANDA3_OBJECTS.inv32.row}
                 title={t('editorial.settingsReduceMotion')}
                 hint={`${t('editorial.settingsReduceMotionHint')} ${t(reduceMotionSetting !== 'system' ? 'editorial.settingsSetInApp' : reducedMotion ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}`}
                 on={reducedMotion}
@@ -258,9 +258,10 @@ export default function SettingsScreen() {
                 last
               />
             </SettingsSection>
-            <SettingsSection title={t('editorial.settingsAppearance')}>
+            <SettingsSection leadCell title={t('editorial.settingsAppearance')}>
               <SystemSettingRow
                 icon="moon-outline"
+                image={TANDA3_OBJECTS.inv33.row}
                 title={t('editorial.settingsDark')}
                 hint={t(appearance !== 'system' ? 'editorial.settingsSetInApp' : dark ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}
                 on={dark}
@@ -272,12 +273,13 @@ export default function SettingsScreen() {
         ) : (
           <>
             <SettingsSection leadCell title={t('editorial.settingsAccount')}>
-              <SettingsRow icon="person-outline" title={t('editorial.settingsProfile')} onPress={() => router.push('/profile')} />
+              <SettingsRow icon="person-outline" image={TANDA3_OBJECTS.inv35.row} title={t('editorial.settingsProfile')} onPress={() => router.push('/profile')} />
               <SettingsRow icon="lock-closed-outline" image={HIGGSFIELD_OBJECTS.privacy} title={t('editorial.settingsPrivacyRow')} last onPress={() => router.push('/privacy-info')} />
             </SettingsSection>
-            <SettingsSection title={t('editorial.settingsPreferences')}>
+            <SettingsSection leadCell title={t('editorial.settingsPreferences')}>
               <SystemSettingRow
                 icon="moon-outline"
+                image={TANDA3_OBJECTS.inv33.row}
                 title={t('editorial.settingsDark')}
                 hint={t(appearance !== 'system' ? 'editorial.settingsSetInApp' : dark ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}
                 on={dark}
@@ -285,6 +287,7 @@ export default function SettingsScreen() {
               />
               <SystemSettingRow
                 icon="pulse-outline"
+                image={TANDA3_OBJECTS.inv32.row}
                 title={t('editorial.settingsReduceMotion')}
                 hint={`${t('editorial.settingsReduceMotionHint')} ${t(reduceMotionSetting !== 'system' ? 'editorial.settingsSetInApp' : reducedMotion ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}`}
                 on={reducedMotion}
@@ -292,10 +295,10 @@ export default function SettingsScreen() {
                 last
               />
             </SettingsSection>
-            <SettingsSection title={t('editorial.settingsHelp')}>
-              <SettingsRow icon="shield-outline" title={t('editorial.settingsPermissions')} onPress={() => router.push('/privacy-info')} />
+            <SettingsSection leadCell title={t('editorial.settingsHelp')}>
+              <SettingsRow icon="shield-outline" image={TANDA3_OBJECTS.inv30.row} title={t('editorial.settingsPermissions')} onPress={() => router.push('/privacy-info')} />
               <SettingsRow icon="medkit-outline" title={t('editorial.settingsDiagnostics')} onPress={() => router.push('/diagnostics')} />
-              <SettingsRow icon="server-outline" title={t('editorial.settingsStorage')} last onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.data, animated: !reducedMotion })} />
+              <SettingsRow icon="server-outline" image={TANDA3_OBJECTS.inv31.row} title={t('editorial.settingsStorage')} last onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.data, animated: !reducedMotion })} />
             </SettingsSection>
           </>
         )}
@@ -317,7 +320,7 @@ export default function SettingsScreen() {
           borderColor: c.primarySoft,
         }}
       >
-        <Ionicons name="star" size={28} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
+        <DecorImage source={TANDA3_OBJECTS.inv34.row} size={48} />
         <View style={{ flex: 1 }}>
           <Small>{t('settings.plan')}</Small>
           <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{t(`tiers.${tier}`)}</Text>
@@ -333,7 +336,7 @@ export default function SettingsScreen() {
       <AccountCard />
 
       <Card leadCell style={{ paddingVertical: spacing.xs }}>
-        <ListRow icon="person-outline" title={t('settings.profile')} chevron onPress={() => router.push('/profile')} />
+        <ListRow icon="person-outline" image={TANDA3_OBJECTS.inv35.row} title={t('settings.profile')} chevron onPress={() => router.push('/profile')} />
         <Divider />
         <ListRow
           icon="flag-outline"
@@ -348,12 +351,13 @@ export default function SettingsScreen() {
           onPress={() => router.push('/goals')}
         />
         <Divider />
-        <ListRow icon="scale-outline" title={t('settings.weight')} chevron onPress={() => router.push('/weight')} />
+        <ListRow icon="scale-outline" image={TANDA3_OBJECTS.inv36.row} title={t('settings.weight')} chevron onPress={() => router.push('/weight')} />
         <Divider />
-        <ListRow icon="book-outline" title={t('settings.myFoods')} chevron onPress={() => router.push('/my-foods')} />
+        <ListRow icon="book-outline" image={TANDA3_OBJECTS.inv37.row} title={t('settings.myFoods')} chevron onPress={() => router.push('/my-foods')} />
         <Divider />
         <ListRow
           icon="notifications-outline"
+          image={TANDA3_OBJECTS.inv38.row}
           title={t('settings.reminders')}
           chevron
           onPress={() => router.push('/reminders')}
@@ -361,6 +365,7 @@ export default function SettingsScreen() {
         <Divider />
         <SwitchRow
           icon="sparkles-outline"
+          image={TANDA3_OBJECTS.inv39.row}
           title={t('settings.celebrations')}
           subtitle={t('settings.celebrationsHint')}
           value={celebrations}
@@ -369,6 +374,7 @@ export default function SettingsScreen() {
         <Divider />
         <SwitchRow
           icon="ellipse-outline"
+          image={TANDA3_OBJECTS.inv40.row}
           title={t('light.setting')}
           subtitle={t('light.settingHint')}
           value={showFoodLight}
@@ -377,6 +383,7 @@ export default function SettingsScreen() {
         <Divider />
         <SwitchRow
           icon="eye-off-outline"
+          image={TANDA3_OBJECTS.inv41.row}
           title={t('noNumbers.setting')}
           subtitle={t('noNumbers.settingHint')}
           value={hideNumbers}
@@ -385,6 +392,7 @@ export default function SettingsScreen() {
         <Divider />
         <SwitchRow
           icon="bulb-outline"
+          image={TANDA3_OBJECTS.inv02.row}
           title={t('coachMsg.tipSetting')}
           subtitle={t('coachMsg.tipSettingHint', { name: BRAND.coachName })}
           value={showCoachTip}

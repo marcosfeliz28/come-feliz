@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Alert, Image, Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../components/typography';
 
-import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
+import { HIGGSFIELD_EMPTY, TANDA3_OBJECTS } from '../components/approvedObjects';
 import { Button, Chip, EmptyState, ErrorNote, IconButton, InfoNote, PageHeader, Screen, SectionTitle, Small, StatusPill } from '../components/ui';
 import { currentLocale } from '../i18n';
 import { dateParam, daysBetween, todayKey } from '../lib/dates';
@@ -185,7 +185,7 @@ export default function PendingPhotosScreen() {
           </View>
         );
       })}
-      <InfoNote icon="sparkles-outline" title={t('pending.aiNoteTitle')} text={t('pending.aiNote')} />
+      <InfoNote icon="sparkles-outline" image={TANDA3_OBJECTS.inv48.row} title={t('pending.aiNoteTitle')} text={t('pending.aiNote')} />
       {/* «Ver privacidad» (board 3): where the photos are kept, folded under one row. */}
       <View style={{ gap: spacing.sm }}>
         <Pressable

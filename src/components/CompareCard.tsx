@@ -15,7 +15,8 @@ import type { Goals, UnitSystem } from '../lib/types';
 import { displayWeight, weightUnit } from '../lib/units';
 import { useApp } from '../store/app';
 import { font, spacing, useColors } from '../theme';
-import { Card, Segmented, SectionTitle, Small } from './ui';
+import { TANDA3_OBJECTS } from './approvedObjects';
+import { Card, DecorImage, Segmented, SectionTitle, Small } from './ui';
 
 type Span = 7 | 30;
 
@@ -83,7 +84,12 @@ export function CompareCard({ goals, units }: { goals: Goals; units: UnitSystem 
 
   return (
     <Card style={{ gap: spacing.md }}>
-      <SectionTitle>{t('compare.title')}</SectionTitle>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+        <DecorImage source={TANDA3_OBJECTS.inv19.row} />
+        <View style={{ flex: 1 }}>
+          <SectionTitle>{t('compare.title')}</SectionTitle>
+        </View>
+      </View>
       <Segmented<Span>
         value={span}
         onChange={setSpan}

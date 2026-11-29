@@ -2,10 +2,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Linking, Pressable, Switch, View } from 'react-native';
+import { Linking, Pressable, Switch, View, type ImageSourcePropType } from 'react-native';
 import { Text } from '../components/typography';
 
-import { Button, Card, Chip, Divider, ErrorNote, IconButton, InfoNote, PageHeader, Screen, SectionTitle, Small, SWITCH_THUMB, type IconName } from '../components/ui';
+import { TANDA3_OBJECTS } from '../components/approvedObjects';
+import { Button, Card, Chip, DecorImage, Divider, ErrorNote, IconButton, InfoNote, PageHeader, Screen, SectionTitle, Small, SWITCH_THUMB, type IconName } from '../components/ui';
 import { currentLocale } from '../i18n';
 import { formatTime } from '../lib/format';
 import { useForeground } from '../lib/foreground';
@@ -25,6 +26,9 @@ import { font, radius, spacing, useColors } from '../theme';
 
 const MEALS = ['breakfast', 'lunch', 'dinner'] as const;
 type Meal = (typeof MEALS)[number];
+/** The picture of each meal's reminder row (tanda 3, inventory 43). */
+const MEAL_OBJECT = { breakfast: TANDA3_OBJECTS.inv43a, lunch: TANDA3_OBJECTS.inv43b, dinner: TANDA3_OBJECTS.inv43c };
+
 type Row = Meal | 'water' | 'quiet';
 /** Monday first, as on Dominican calendars (0 is Sunday). */
 const WEEK = [1, 2, 3, 4, 5, 6, 0];
@@ -155,6 +159,7 @@ export default function RemindersScreen() {
               {i > 0 && <Divider />}
               <ReminderRow
                 icon="restaurant-outline"
+                image={MEAL_OBJECT[meal].row}
                 title={name}
                 value={formatTime(r.hour, r.minute)}
                 on={r.enabled}
@@ -183,6 +188,7 @@ export default function RemindersScreen() {
       <Card style={{ paddingVertical: spacing.xs }}>
         <ReminderRow
           icon="water-outline"
+          image={TANDA3_OBJECTS.inv21.row}
           title={t('macros.water')}
           value={t('reminders.waterValue', { hours: reminders.water.everyHours, from: formatTime(WATER_FROM, 0), to: formatTime(WATER_TO, 0) })}
           on={reminders.water.enabled}
@@ -213,6 +219,7 @@ export default function RemindersScreen() {
       <Card style={{ paddingVertical: spacing.xs }}>
         <ReminderRow
           icon="moon-outline"
+          image={TANDA3_OBJECTS.inv45.row}
           title={t('reminders.quiet')}
           value={`${hm(reminders.quiet.start)} – ${hm(reminders.quiet.end)}`}
           on={reminders.quiet.enabled}
@@ -255,7 +262,7 @@ export default function RemindersScreen() {
         <Small>{reminders.days.length === 7 ? t('reminders.daysAll') : t('reminders.daysSome')}</Small>
       </Card>
 
-      <InfoNote icon="time-outline" title={t('reminders.routineTitle')} text={t('reminders.routineText')} />
+      <InfoNote icon="time-outline" image={TANDA3_OBJECTS.inv46.row} title={t('reminders.routineTitle')} text={t('reminders.routineText')} />
 
       <View style={{ gap: spacing.sm }}>
         <Pressable
@@ -330,6 +337,7 @@ function AccessCard({
 
 function ReminderRow({
   icon,
+  image,
   title,
   value,
   on,
@@ -342,6 +350,8 @@ function ReminderRow({
   children,
 }: {
   icon: IconName;
+  /** An approved object picture (decorative, 56 dp) in place of the icon. */
+  image?: ImageSourcePropType;
   title: string;
   value: string;
   on: boolean;
@@ -358,8 +368,12 @@ function ReminderRow({
   return (
     <View style={{ paddingVertical: spacing.sm, gap: spacing.sm }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 56 }}>
-        <Ionicons name={icon} size={24} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
-        <View style={{ flex: 1, gap: 2, marginLeft: spacing.xs }}>
+        {image ? (
+          <DecorImage source={image} />
+        ) : (
+          <Ionicons name={icon} size={24} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
+        )}
+        <View style={{ flex: 1, gap: 2, marginLeft: image ? 0 : spacing.xs }}>
           <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
           <Text style={{ color: c.textMuted, fontSize: font.small }}>{value}</Text>
           {warning && (

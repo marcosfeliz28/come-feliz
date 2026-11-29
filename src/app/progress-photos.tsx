@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Alert, Image, Platform, View } from 'react-native';
 import { Text } from '../components/typography';
 
+import { TANDA3_OBJECTS } from '../components/approvedObjects';
 import { Button, Card, EmptyState, ErrorNote, IconButton, InfoNote, Screen, SectionTitle, Small } from '../components/ui';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
@@ -109,7 +110,7 @@ export default function ProgressPhotosScreen() {
       )}
 
       {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={reload} />}
-      {photos !== null && photos.length === 0 && <EmptyState icon="image-outline" text={t('progressPhotos.empty')} />}
+      {photos !== null && photos.length === 0 && <EmptyState icon="image-outline" object={TANDA3_OBJECTS.inv49.empty} text={t('progressPhotos.empty')} />}
 
       {first && last && photos && photos.length > 1 && (
         <Card style={{ gap: spacing.md }}>

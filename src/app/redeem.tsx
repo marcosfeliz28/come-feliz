@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Platform, View } from 'react-native';
 import { Text } from '../components/typography';
 
+import { TANDA3_OBJECTS } from '../components/approvedObjects';
 import { Body, Button, Card, ErrorNote, InfoNote, PageHeader, Screen, StatusPill } from '../components/ui';
 import { BRAND } from '../config';
 import { currentLocale } from '../i18n';
@@ -114,7 +115,7 @@ export default function RedeemScreen() {
         ))}
       </Card>
 
-      <InfoNote icon="lock-closed-outline" title={t('redeem.privacyTitle')} text={t('redeem.privacyText')} />
+      <InfoNote icon="lock-closed-outline" image={TANDA3_OBJECTS.inv53.row} title={t('redeem.privacyTitle')} text={t('redeem.privacyText')} />
 
       {available === false ? (
         <InfoNote

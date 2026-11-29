@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, useWindowDimensions, View } from 'react-native';
 import { Text } from '../../components/typography';
 
+import { TANDA3_OBJECTS } from '../../components/approvedObjects';
 import { CoachHero, CoachIdentity, CoachRows, ServicesButton } from '../../components/coachEditorial';
 import { ED, EdScreen, EdSectionTitle } from '../../components/editorial';
 import { PlansBanner } from '../../components/PlansBanner';
@@ -60,8 +61,8 @@ export default function CoachScreen() {
         <CoachIdentity />
         <CoachRows
           rows={[
-            { icon: 'planes', title: t('editorial.coachPlansTitle'), text: t('coachS2.plansText'), onPress: () => router.push(plansDestination(unlocked, FEATURES)) },
-            { icon: 'retos', title: t('editorial.coachChallenges'), text: t('coachS2.challengesText'), onPress: null },
+            { icon: 'planes', photo: TANDA3_OBJECTS.inv25.row, title: t('editorial.coachPlansTitle'), text: t('coachS2.plansText'), onPress: () => router.push(plansDestination(unlocked, FEATURES)) },
+            { icon: 'retos', photo: TANDA3_OBJECTS.inv26.row, title: t('editorial.coachChallenges'), text: t('coachS2.challengesText'), onPress: null },
             { icon: 'mensajes', title: t('editorial.coachMessages'), text: t('coachS2.messagesText'), onPress: messagesHref ? () => router.push(messagesHref) : null },
           ]}
         />

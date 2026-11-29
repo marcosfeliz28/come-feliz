@@ -20,7 +20,8 @@ import { CardTitle, CoverPhoto, DisplayText, ED, EdBrand, EdButton, EdCard, Fade
 import { ED_PHOTOS } from './editorialPhotos';
 import { FoodArt } from './FoodArt';
 import { Text } from './typography';
-import { Button, Field, IconButton } from './ui';
+import { TANDA3_OBJECTS } from './approvedObjects';
+import { Button, DecorImage, Field, IconButton } from './ui';
 
 const GLASS_ML = 250;
 const MAX_WATER_ML = 10000;
@@ -555,7 +556,7 @@ export function TodayPlanCard({
   return (
     <View style={{ backgroundColor: c.edCream, borderRadius: ED.cardRadius, padding: ED.pad, gap: 8 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-        <Ionicons name="calendar-outline" size={26} color="#C0582F" />
+        <DecorImage source={TANDA3_OBJECTS.inv01.row} size={48} />
         <Text accessibilityRole="header" style={[{ color: c.edOnCream }, edType('cardTitle')]}>
           {t('editorial.planTitle')}
         </Text>

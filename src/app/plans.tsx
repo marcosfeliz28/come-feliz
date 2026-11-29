@@ -10,6 +10,7 @@ import { ErrorNote } from '../components/ui';
 import { BRAND, FEATURES } from '../config';
 import { getExampleService, type PlanService } from '../db/planRepo';
 import { todayKey } from '../lib/dates';
+import { TANDA3_OBJECTS } from '../components/approvedObjects';
 import { libraryAvailable, libraryExercises } from '../lib/exerciseLibrary';
 import { loadKeepingData } from '../lib/loadGuard';
 import { dayForDate, GUIDE_DAYS } from '../lib/guideExample';
@@ -86,6 +87,7 @@ export default function PlansScreen() {
             <ListRow
               first={!example}
               icon="planes"
+              photo={TANDA3_OBJECTS.inv28.row}
               title={t('plans.library.title')}
               text={t('plans.library.card', { count: libraryExercises().length })}
               onPress={() => router.push('/exercises')}

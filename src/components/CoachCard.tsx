@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { Text } from './typography';
@@ -9,7 +8,8 @@ import type { LiveMessage } from '../lib/coachMessages';
 import { toDateKey } from '../lib/dates';
 import { formatDateLong } from '../lib/format';
 import { font, radius, spacing, useColors } from '../theme';
-import { Avatar, Button } from './ui';
+import { TANDA3_OBJECTS } from './approvedObjects';
+import { Avatar, Button, DecorImage } from './ui';
 
 /**
  * A message the coach sent from his panel, with his name, the «MF» badge (until there is a photo he
@@ -65,9 +65,7 @@ export function CoachTipCard({ text }: { text: string }) {
         padding: spacing.lg,
       }}
     >
-      <View style={{ width: 40, height: 40, borderRadius: radius.lg, backgroundColor: c.primarySoft, alignItems: 'center', justifyContent: 'center' }}>
-        <Ionicons name="bulb-outline" size={22} color={c.primary} />
-      </View>
+      <DecorImage source={TANDA3_OBJECTS.inv02.row} size={48} />
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ color: c.primary, fontSize: font.small, fontWeight: '700', letterSpacing: 0.6, textTransform: 'uppercase' }}>{t('coachMsg.tipTitle')}</Text>
         <Text style={{ color: c.text, fontSize: font.body }}>{text}</Text>

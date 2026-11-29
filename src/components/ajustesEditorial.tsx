@@ -131,8 +131,11 @@ export function SystemSettingRow({
   on,
   stateLabel,
   last = false,
+  image,
 }: {
   icon: keyof typeof Ionicons.glyphMap;
+  /** An approved object picture (decorative) in the 56 dp leading cell, instead of the icon. */
+  image?: ImageSourcePropType;
   title: string;
   hint: string;
   on: boolean;
@@ -148,7 +151,13 @@ export function SystemSettingRow({
       accessibilityRole="text"
       style={{ minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 8, borderBottomWidth: last ? 0 : StyleSheet.hairlineWidth, borderBottomColor: c.edBorder }}
     >
-      <Ionicons name={icon} size={28} color={c.text} />
+      {image ? (
+        <View style={{ width: 56, height: 56, alignItems: 'center', justifyContent: 'center' }}>
+          <Image accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 56, height: 56 }} />
+        </View>
+      ) : (
+        <Ionicons name={icon} size={28} color={c.text} />
+      )}
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={[{ color: c.text }, edType('label')]}>{title}</Text>
         <Text style={[{ color: c.textMuted }, edType('note')]}>{hint}</Text>

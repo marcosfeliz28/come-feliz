@@ -7,7 +7,9 @@ import { useState } from 'react';
 import { edType, font, useColors, useIsLight } from '../theme';
 import { DisplayText } from './editorial';
 import { ServiceBackBar } from './coachServicesEditorial';
+import { TANDA3_OBJECTS } from './approvedObjects';
 import { Text } from './typography';
+import { DecorImage } from './ui';
 
 /**
  * «Chat no disponible»: the status screen /chat shows while FEATURES.chat is off. Design by ChatGPT, approved by Marcos
@@ -108,7 +110,9 @@ export function ChatUnavailable({ onServices }: { onServices: () => void }) {
           }}
         >
           <View style={{ marginTop: 2, marginBottom: compact ? 17 : 18 }}>
-            <ChatEmblem size={compact ? 122 : 146} />
+            <View style={{ alignSelf: 'center' }}>
+              <DecorImage source={TANDA3_OBJECTS.inv27.empty.size2x} size={compact ? 122 : 146} />
+            </View>
           </View>
           <Text style={[{ color: c.edPeach, textTransform: 'uppercase', marginBottom: 7 }, edType('overline')]}>{t('chatUnavailable.stateLabel')}</Text>
           <DisplayText accessibilityRole="header" style={[{ color: c.text, marginBottom: 9 }, edType('sectionTitle'), { fontSize: sz(27), lineHeight: sz(29) }]}>

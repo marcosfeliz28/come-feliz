@@ -114,6 +114,19 @@ export function LeadCell({ image, children }: { image?: ImageSourcePropType; chi
   );
 }
 
+/** A decorative object picture of `size` dp (hidden from screen readers; the text label always sits next to it). */
+export function DecorImage({ source, size = LEAD_CELL }: { source: ImageSourcePropType; size?: number }) {
+  return (
+    <Image
+      accessible={false}
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      source={source}
+      style={{ width: size, height: size }}
+    />
+  );
+}
+
 export function Title({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
   const c = useColors();
   return <Text style={[{ color: c.text, fontSize: font.title, fontWeight: '700', letterSpacing: -0.2 }, style]}>{children}</Text>;
@@ -562,19 +575,22 @@ export function SwitchRow({
   value,
   onValueChange,
   icon,
+  image,
 }: {
   title: string;
   subtitle?: string;
   value: boolean;
   onValueChange: (value: boolean) => void;
   icon?: IconName;
+  /** An approved object picture (decorative) in the 56 dp leading cell, instead of the icon. */
+  image?: ImageSourcePropType;
 }) {
   const c = useColors();
-  const cell = useContext(LeadCellContext);
+  const cell = useContext(LeadCellContext) || !!image;
   const mark = icon && <Ionicons name={icon} size={22} color={c.primary} />;
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.md }}>
-      {cell ? <LeadCell>{mark}</LeadCell> : mark}
+      {cell ? <LeadCell image={image}>{mark}</LeadCell> : mark}
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ color: c.text, fontSize: font.body }}>{title}</Text>
         {subtitle ? <Text style={{ color: c.textMuted, fontSize: font.small }}>{subtitle}</Text> : null}
@@ -731,12 +747,15 @@ export function ErrorNote({ text, onRetry, retryLabel }: { text: string; onRetry
  */
 export function InfoNote({
   icon = 'information-circle-outline',
+  image,
   title,
   text,
   onPress,
   tone = 'sage',
 }: {
   icon?: IconName;
+  /** An approved object picture (decorative, 56 dp) in place of the icon. */
+  image?: ImageSourcePropType;
   title?: string;
   text: string;
   onPress?: () => void;
@@ -754,8 +773,12 @@ export function InfoNote({
         backgroundColor: tone === 'peach' ? c.primarySoft : c.surfaceAlt,
       }}
     >
-      <Ionicons name={icon} size={24} color={tone === 'peach' ? c.primary : c.brand} accessibilityElementsHidden importantForAccessibility="no" />
-      <View style={{ flex: 1, gap: 2 }}>
+      {image ? (
+        <DecorImage source={image} />
+      ) : (
+        <Ionicons name={icon} size={24} color={tone === 'peach' ? c.primary : c.brand} accessibilityElementsHidden importantForAccessibility="no" />
+      )}
+      <View style={{ flex: 1, gap: 2, alignSelf: image ? 'center' : undefined }}>
         {title ? <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text> : null}
         <Text style={{ color: c.textMuted, fontSize: font.small, lineHeight: Math.round(font.small * 1.45) }}>{text}</Text>
       </View>
