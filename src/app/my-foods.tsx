@@ -3,7 +3,7 @@ import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View, type ListRenderItemInfo } from 'react-native';
 
-import { EMPTY_OBJECTS } from '../components/approvedObjects';
+import { EMPTY_OBJECTS, TANDA3_OBJECTS } from '../components/approvedObjects';
 import type { EmptyObject } from '../components/approvedObjects';
 import { CardRow, ListScreen } from '../components/ListScreen';
 import { Button, Card, EmptyState, ErrorNote, ListRow, SectionTitle, type IconName } from '../components/ui';
@@ -63,7 +63,7 @@ export default function MyFoodsScreen() {
       });
     });
     out.push({ kind: 'title', key: 'title:foods', text: t('add.tabs.mine'), first: false });
-    if (foods.length === 0 && !loadError) out.push({ kind: 'empty', key: 'empty:foods', icon: 'create-outline', text: t('add.emptyMine') });
+    if (foods.length === 0 && !loadError) out.push({ kind: 'empty', key: 'empty:foods', icon: 'create-outline', text: t('add.emptyMine'), object: TANDA3_OBJECTS.inv50.empty });
     foods.forEach((f, i) => out.push({ kind: 'food', key: `food:${f.id}`, food: f, first: i === 0, last: i === foods.length - 1 }));
     return out;
   }, [recipes, foods, loadError, t]);

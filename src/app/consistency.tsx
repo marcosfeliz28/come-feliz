@@ -2,12 +2,13 @@ import { Ionicons } from '@expo/vector-icons';
 import { Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, Platform, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Image, Platform, Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
 import { Text } from '../components/typography';
 
 import { LeafArt } from '../components/LeafArt';
 import { BADGE_PHOTOS } from '../components/higgsfieldFotos';
-import { Card, ErrorNote, Loading, PageHeader, Screen, SectionTitle, Small, SwitchRow, type IconName } from '../components/ui';
+import { HIGGSFIELD_OBJECTS, TANDA3_OBJECTS } from '../components/approvedObjects';
+import { Card, DecorImage, ErrorNote, Loading, PageHeader, Screen, SectionTitle, Small, SwitchRow, type IconName } from '../components/ui';
 import { getDailyTotals, getWaterRange, listCompleteDays, listLoggedDays } from '../db/repo';
 import { type Badge, computeBadges, longestRun, visibleBadges, waterGoalDays } from '../lib/consistency';
 import { todayKey } from '../lib/dates';
@@ -144,12 +145,14 @@ export default function ConsistencyScreen() {
         <Habit icon="create-outline" title={t('consistency.habit.logged')} value={t('consistency.of', { n: week.logged, total: week.days })} />
         <Habit
           icon="checkmark-done-outline"
+          image={TANDA3_OBJECTS.inv20.row}
           title={t('consistency.habit.complete')}
           hint={t('consistency.habit.completeHint')}
           value={t('consistency.of', { n: week.complete, total: week.days })}
         />
         <Habit
           icon="water-outline"
+          image={TANDA3_OBJECTS.inv21.row}
           title={t('consistency.habit.water')}
           hint={
             week.avgWaterMl !== null
@@ -160,6 +163,7 @@ export default function ConsistencyScreen() {
         />
         <Habit
           icon="barbell-outline"
+          image={TANDA3_OBJECTS.inv22.row}
           title={t('consistency.habit.protein')}
           hint={t('consistency.habit.proteinHint')}
           value={t('consistency.of', { n: week.proteinDays, total: week.logged })}
@@ -201,14 +205,14 @@ export default function ConsistencyScreen() {
           </View>
         )}
         <Card style={{ paddingVertical: spacing.xs }}>
-          <SwitchRow icon="ribbon-outline" title={t('consistency.showBadges')} subtitle={t('consistency.badgesNote')} value={showBadges} onValueChange={setShowBadges} />
+          <SwitchRow icon="ribbon-outline" image={HIGGSFIELD_OBJECTS.wins} title={t('consistency.showBadges')} subtitle={t('consistency.badgesNote')} value={showBadges} onValueChange={setShowBadges} />
         </Card>
       </View>
     </Screen>
   );
 }
 
-function Habit({ icon, title, hint, value, last }: { icon: IconName; title: string; hint?: string; value: string; last?: boolean }) {
+function Habit({ icon, image, title, hint, value, last }: { icon: IconName; image?: ImageSourcePropType; title: string; hint?: string; value: string; last?: boolean }) {
   const c = useColors();
   return (
     <View
@@ -223,9 +227,13 @@ function Habit({ icon, title, hint, value, last }: { icon: IconName; title: stri
         borderBottomColor: c.border,
       }}
     >
-      <View style={{ width: 36, height: 36, borderRadius: radius.md, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}>
-        <Ionicons name={icon} size={20} color={c.success} accessibilityElementsHidden importantForAccessibility="no" />
-      </View>
+      {image ? (
+        <DecorImage source={image} size={44} />
+      ) : (
+        <View style={{ width: 44, height: 44, borderRadius: radius.md, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}>
+          <Ionicons name={icon} size={20} color={c.success} accessibilityElementsHidden importantForAccessibility="no" />
+        </View>
+      )}
       <View style={{ flex: 1, minWidth: 0 }}>
         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
         {hint ? <Text style={{ color: c.textMuted, fontSize: font.small }}>{hint}</Text> : null}

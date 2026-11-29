@@ -93,3 +93,56 @@ export const HIGGSFIELD_EMPTY: Record<
   whatToEat: both(require('../../assets/ui/higgsfield-objetos-2026-11-29/que-comer-336.webp')),
   measurements: both(require('../../assets/ui/higgsfield-objetos-2026-11-29/medidas-vacio-336.webp')),
 };
+
+const t3 = (row: ImageSourcePropType, empty: ImageSourcePropType) => ({ row, empty: both(empty) });
+
+/** Photoreal objects, tanda 3 (Higgsfield, approved by Marcos 29 Nov 2026), keyed by row of the phone inventory. One table so any item can be swapped (ChatGPT, plugin). */
+export const TANDA3_OBJECTS = {
+  inv01: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/agenda-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/agenda-336.webp')), // agenda
+  inv02: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/bombilla-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/bombilla-336.webp')), // bombilla
+  inv03: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/zapatillas-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/zapatillas-336.webp')), // zapatillas
+  inv04: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/fosforo-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/fosforo-336.webp')), // fosforo
+  inv05: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/campana-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/campana-336.webp')), // campana
+  inv08: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/foto-plato-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/foto-plato-336.webp')), // foto-plato
+  inv09: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/recipiente-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/recipiente-336.webp')), // recipiente
+  inv13: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/calendario-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/calendario-336.webp')), // calendario
+  inv14: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/cadena-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/cadena-336.webp')), // cadena
+  inv15: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/libreta-casillas-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/libreta-casillas-336.webp')), // libreta-casillas
+  inv16: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/cuaderno-mancuerna-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/cuaderno-mancuerna-336.webp')), // cuaderno-mancuerna
+  inv17: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/camara-instantanea-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/camara-instantanea-336.webp')), // camara-instantanea
+  inv18: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/zapatilla-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/zapatilla-336.webp')), // zapatilla
+  inv19: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/dos-cuadernos-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/dos-cuadernos-336.webp')), // dos-cuadernos
+  inv20: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/cuaderno-marcador-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/cuaderno-marcador-336.webp')), // cuaderno-marcador
+  inv21: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/vaso-agua-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/vaso-agua-336.webp')), // vaso-agua
+  inv22: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/plato-proteina-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/plato-proteina-336.webp')), // plato-proteina
+  inv25: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/tabla-plan-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/tabla-plan-336.webp')), // tabla-plan
+  inv26: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/copa-bronce-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/copa-bronce-336.webp')), // copa-bronce
+  inv27: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/telefono-mensaje-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/telefono-mensaje-336.webp')), // telefono-mensaje
+  inv28: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/libro-mancuerna-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/libro-mancuerna-336.webp')), // libro-mancuerna
+  inv29: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/tarjeta-id-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/tarjeta-id-336.webp')), // tarjeta-id
+  inv30: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/llave-escudo-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/llave-escudo-336.webp')), // llave-escudo
+  inv31: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/archivador-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/archivador-336.webp')), // archivador
+  inv32: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/reloj-arena-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/reloj-arena-336.webp')), // reloj-arena
+  inv33: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/lampara-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/lampara-336.webp')), // lampara
+  inv34: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/estrella-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/estrella-336.webp')), // estrella
+  inv35: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/toalla-botella-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/toalla-botella-336.webp')), // toalla-botella
+  inv36: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/bascula-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/bascula-336.webp')), // bascula
+  inv37: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/libro-recetas-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/libro-recetas-336.webp')), // libro-recetas
+  inv38: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/despertador-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/despertador-336.webp')), // despertador
+  inv39: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/confeti-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/confeti-336.webp')), // confeti
+  inv40: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/semaforo-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/semaforo-336.webp')), // semaforo
+  inv41: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/antifaz-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/antifaz-336.webp')), // antifaz
+  inv43a: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/taza-desayuno-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/taza-desayuno-336.webp')), // taza-desayuno
+  inv43b: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/plato-almuerzo-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/plato-almuerzo-336.webp')), // plato-almuerzo
+  inv43c: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/cena-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/cena-336.webp')), // cena
+  inv45: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/almohada-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/almohada-336.webp')), // almohada
+  inv46: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/reloj-pulsera-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/reloj-pulsera-336.webp')), // reloj-pulsera
+  inv47: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/usb-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/usb-336.webp')), // usb
+  inv48: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/lupa-plato-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/lupa-plato-336.webp')), // lupa-plato
+  inv49: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/marco-vacio-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/marco-vacio-336.webp')), // marco-vacio
+  inv50: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/despensa-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/despensa-336.webp')), // despensa
+  inv51: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/ingredientes-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/ingredientes-336.webp')), // ingredientes
+  inv52: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/libreta-blanco-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/libreta-blanco-336.webp')), // libreta-blanco
+  inv53: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/tarjeta-regalo-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/tarjeta-regalo-336.webp')), // tarjeta-regalo
+  inv54: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/etiqueta-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/etiqueta-336.webp')), // etiqueta
+};

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 
+import { TANDA3_OBJECTS } from '../components/approvedObjects';
 import { Button, Card, Chip, EmptyState, ErrorNote, Field, IconButton, Loading, PageHeader, Screen, SectionTitle, Small, SwitchRow } from '../components/ui';
 import { kvGet, kvSet } from '../db/repo';
 import { todayKey } from '../lib/dates';
@@ -60,7 +61,7 @@ export default function HabitsScreen() {
       <PageHeader eyebrow={t('habits.eyebrow')} title={t('habits.title')} subtitle={t('habits.intro')} />
 
       {state.habits.length === 0 ? (
-        <EmptyState icon="checkbox-outline" text={t('habits.empty')} />
+        <EmptyState icon="checkbox-outline" object={TANDA3_OBJECTS.inv52.empty} text={t('habits.empty')} />
       ) : (
         <Card style={{ paddingVertical: spacing.xs }}>
           {state.habits.map((h) => (

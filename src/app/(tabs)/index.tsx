@@ -16,6 +16,7 @@ import { ED, EdBrand, EdIconButton, EdScreen, EdSectionTitle, EdTitle } from '..
 import { BalanceCard, HoyHeroLight, MealPhotoCard, MoveRoutineCard, MovementCard, NutritionCard, TodayPlanCard, WaterCard } from '../../components/hoyEditorial';
 import { TuDiaCard } from '../../components/TuDiaCard';
 import { DayHeader, MealRow, NextStepCard, WhatToEatCard } from '../../components/today';
+import { TANDA3_OBJECTS } from '../../components/approvedObjects';
 import type { IconName } from '../../components/ui';
 import { Card, Divider, ErrorNote, SectionTitle, SwitchRow } from '../../components/ui';
 import { UndoBar } from '../../components/UndoBar';
@@ -453,7 +454,7 @@ export default function TodayScreen() {
           <HoyHeroLight title={dayLabel} subtitle={age === 0 ? t('editorial.daySubtitle') : formatDateLong(date, locale)} />
         ) : (
           <>
-            <EdBrand right={<EdIconButton icon="notifications-outline" label={t('editorial.openReminders')} onPress={() => router.push('/reminders')} />} />
+            <EdBrand right={<EdIconButton icon="notifications-outline" image={TANDA3_OBJECTS.inv05.row} label={t('editorial.openReminders')} onPress={() => router.push('/reminders')} />} />
             <EdTitle title={dayLabel} subtitle={age === 0 ? greeting : formatDateLong(date, locale)} />
           </>
         )}

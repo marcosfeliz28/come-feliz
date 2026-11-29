@@ -6,6 +6,7 @@ import { Alert, Image, Platform, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { PhotoPackCard } from '../components/PhotoPackCard';
+import { TANDA3_OBJECTS } from '../components/approvedObjects';
 import { Button, Card, ErrorNote, InfoNote, ListRow, PageHeader, Screen, Small, StatusPill } from '../components/ui';
 import { PLAN_PHOTOS } from '../components/higgsfieldFotos';
 import { BRAND, FEATURES, LEGAL_URLS } from '../config';
@@ -193,6 +194,7 @@ export default function PremiumScreen() {
         <Card style={{ paddingVertical: spacing.xs }}>
           <ListRow
             icon="pricetag-outline"
+            image={TANDA3_OBJECTS.inv54.row}
             title={t('coach.haveCode')}
             subtitle={t('premium.codeRow')}
             chevron

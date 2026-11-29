@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image, useWindowDimensions, View, type TextStyle, type ViewStyle } from 'react-native';
-import Svg, { Circle, Line, Path, Polygon, Polyline, Text as SvgText } from 'react-native-svg';
+import Svg, { Circle, Line, Polygon, Polyline, Text as SvgText } from 'react-native-svg';
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -11,10 +11,12 @@ import { formatNumber, formatWeekdayShort } from '../lib/format';
 import type { Locale } from '../lib/types';
 import { BRAND } from '../config';
 import { ED_TYPE, edType, font, FONT_FAMILY, useColors, useIsLight } from '../theme';
+import { TANDA3_OBJECTS } from './approvedObjects';
 import { CoverPhoto, DisplayText, ED, EdButton, EdCard } from './editorial';
 import { ED_PHOTOS } from './editorialPhotos';
 import { GOALS_PHOTO, GOALS_PHOTO_SIZE } from './higgsfieldFotos';
 import { Text } from './typography';
+import { DecorImage } from './ui';
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -252,13 +254,7 @@ export function WeekMovementCard({ sets, activeDays }: { sets: number; activeDay
   return (
     <EdCard radiusValue={cardRadius} style={[card, { gap: 17 }]}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-        <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: 44, height: 44, borderRadius: 12, backgroundColor: c.edChart, alignItems: 'center', justifyContent: 'center' }}>
-          {/* The runner of the premium V1 specimen (24 grid, 2 stroke), drawn at 29. */}
-          <Svg width={29} height={29} viewBox="0 0 24 24">
-            <Circle cx={14} cy={4} r={2} stroke={c.edMint} strokeWidth={2} fill="none" />
-            <Path d="m11 8 4 2-2 4 4 3m-6-9-3 4-4 1m9 1-3 5-4 2m7-7 5-1" stroke={c.edMint} strokeWidth={2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-          </Svg>
-        </View>
+        <DecorImage source={TANDA3_OBJECTS.inv18.row} size={48} />
         <SpecimenTitle>{t('editorial.movementWeekTitle')}</SpecimenTitle>
       </View>
       <View style={{ flexDirection: 'row' }}>

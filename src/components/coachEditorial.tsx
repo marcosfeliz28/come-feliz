@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { Pressable, View, type ImageSourcePropType } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BRAND } from '../config';
@@ -60,7 +60,7 @@ export function CoachIdentity() {
 }
 
 export type CoachRowIcon = ListIcon;
-type Row = { icon: CoachRowIcon; title: string; text: string; onPress: (() => void) | null };
+type Row = { icon: CoachRowIcon; photo?: ImageSourcePropType; title: string; text: string; onPress: (() => void) | null };
 
 /** «Planes» (opens the plan), «Retos» and «Mensajes» («Pronto», not buttons): rows between hairlines. */
 export function CoachRows({ rows }: { rows: Row[] }) {
@@ -72,6 +72,7 @@ export function CoachRows({ rows }: { rows: Row[] }) {
           key={r.title}
           first={i === 0}
           icon={r.icon}
+          photo={r.photo}
           title={r.title}
           text={r.text}
           end={r.onPress ? undefined : t('editorial.coachSoonShort')}

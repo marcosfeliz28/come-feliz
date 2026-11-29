@@ -1,11 +1,11 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import { Text } from './typography';
 
 import { milestoneMessageKey, type Streak } from '../lib/streak';
 import { font, radius, spacing, useColors } from '../theme';
-import { IconButton } from './ui';
+import { TANDA3_OBJECTS } from './approvedObjects';
+import { DecorImage, IconButton } from './ui';
 
 /**
  * One line under the date: the current logging streak, in encouraging words (never guilt). With
@@ -22,7 +22,9 @@ export function StreakLine({ streak, align = 'center', onPress, hint }: { streak
       : t('streak.keepGoing', { count: streak.days });
   const body = (
     <>
-      <Ionicons name={active ? 'flame' : 'flame-outline'} size={16} color={active ? c.primary : c.textMuted} />
+      <View style={{ opacity: active ? 1 : 0.55 }}>
+        <DecorImage source={TANDA3_OBJECTS.inv04.row} size={28} />
+      </View>
       <Text style={{ color: active ? c.text : c.textMuted, fontSize: font.small, fontWeight: '600', flexShrink: 1 }}>
         {active && streak.protectors ? `${text} · ${t('streak.protectors', { count: streak.protectors })}` : text}
       </Text>
@@ -78,7 +80,7 @@ export function MilestoneCard({ days, onClose }: { days: number; onClose: () => 
         borderColor: c.primary,
       }}
     >
-      <Ionicons name="flame" size={32} color={c.primary} />
+      <DecorImage source={TANDA3_OBJECTS.inv04.row} size={40} />
       <View style={{ flex: 1, gap: 4 }}>
         <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{t(milestoneMessageKey(days), { count: days })}</Text>
         <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('streak.howItWorks')}</Text>

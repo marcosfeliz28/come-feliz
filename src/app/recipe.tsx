@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Alert, Platform, View } from 'react-native';
 import { Text } from '../components/typography';
 
+import { TANDA3_OBJECTS } from '../components/approvedObjects';
 import { Button, Card, Divider, EmptyState, ErrorNote, Field, IconButton, Screen, SectionTitle, Small } from '../components/ui';
 import { deleteRecipe, getRecipe, saveRecipe } from '../db/repo';
 import i18n, { currentLocale } from '../i18n';
@@ -210,7 +211,7 @@ export default function RecipeScreen() {
       <SectionTitle>{t('recipe.ingredients')}</SectionTitle>
       <Card>
         {draft.items.length === 0 ? (
-          <EmptyState icon="nutrition-outline" text={t('recipe.noIngredients')} />
+          <EmptyState icon="nutrition-outline" object={TANDA3_OBJECTS.inv51.empty} text={t('recipe.noIngredients')} />
         ) : (
           draft.items.map((item, i) => (
             <View key={`${item.foodKey}-${i}`}>

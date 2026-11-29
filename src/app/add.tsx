@@ -2,15 +2,15 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Image, Pressable, StyleSheet, useWindowDimensions, View, type ListRenderItemInfo } from 'react-native';
+import { ActivityIndicator, Image, Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType, type ListRenderItemInfo } from 'react-native';
 import { RegistrarGlyph, type RegistrarGlyphId } from '../components/RegistrarGlyph';
 import { Text } from '../components/typography';
 
 import { FoodRow } from '../components/FoodRow';
 import { ListScreen } from '../components/ListScreen';
 import { QuickTiles } from '../components/today';
-import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
-import { Divider, EmptyState, ErrorNote, Field, IconButton, InfoNote, PageHeader, Segmented, Small, useTextScale } from '../components/ui';
+import { HIGGSFIELD_EMPTY, TANDA3_OBJECTS } from '../components/approvedObjects';
+import { DecorImage, Divider, EmptyState, ErrorNote, Field, IconButton, InfoNote, PageHeader, Segmented, Small, useTextScale } from '../components/ui';
 import { LOCAL_FOODS } from '../data/foods-latam';
 import { getRecentEntries, listCustomFoods, listRecipes } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -44,6 +44,11 @@ const foodRows = (section: string, items: FoodItem[]): Row[] =>
 
 /** Below this width «Arma tu plato» leaves the chips for a row of its own. */
 const NARROW_MAX = 430;
+/** Chips that carry a photoreal object (tanda 3, inventory 8 and 9) in place of the line glyph. */
+const CHIP_OBJECT: Partial<Record<RegistrarIconId, ImageSourcePropType>> = {
+  'registrar-foto-para-despues': TANDA3_OBJECTS.inv08.row,
+  'registrar-comidas-guardadas': TANDA3_OBJECTS.inv09.row,
+};
 /** Least width of a chip before the next one goes to the next row (two per row at 390 dp). */
 const CHIP_BASIS = 150;
 /** The Favoritos tab's glyph: the smallest of the approved range, so the three tabs still share a row at 320. */
@@ -289,6 +294,8 @@ export default function AddScreen() {
       {full ? (
         // The full-width «Arma tu plato» row carries its 3D object; as a lane chip it is the glyph.
         <Image source={REGISTRAR_ART['registrar-arma-tu-plato']} style={{ width: REGISTRAR_ROW_ART, height: REGISTRAR_ROW_ART }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
+      ) : CHIP_OBJECT[a.id] ? (
+        <DecorImage source={CHIP_OBJECT[a.id]!} size={36} />
       ) : (
         <RegistrarGlyph id={a.id as RegistrarGlyphId} size={REGISTRAR_GLYPH} />
       )}

@@ -16,7 +16,8 @@ import { font, radius, spacing, useColors, useIsLight } from '../theme';
 import { MultiRing, ProgressRing } from './charts';
 import { FoodArt } from './FoodArt';
 
-import { IconButton, useTextScale, WordFitText, type IconName } from './ui';
+import { TANDA3_OBJECTS } from './approvedObjects';
+import { DecorImage, IconButton, useTextScale, WordFitText, type IconName } from './ui';
 
 /** A label part as a sentence: a period only if it doesn't already end in one, «?» or «!» (no «?.»). */
 const sentence = (s: string) => (/[.?!…]$/.test(s.trim()) ? s.trim() : `${s.trim()}.`);
@@ -336,7 +337,7 @@ export function NextStepCard({ text, onPress }: { text: string; onPress: () => v
       accessibilityLabel={`${t('diary.nextStepTitle')}. ${text}`}
       style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 64, padding: spacing.lg, borderRadius: radius.xl, backgroundColor: c.surfaceAlt, ...relief('neutral', pressed, light) })}
     >
-      <Ionicons name="footsteps-outline" size={28} color={c.brand} />
+      <DecorImage source={TANDA3_OBJECTS.inv03.row} />
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('diary.nextStepTitle')}</Text>
         <Text style={{ color: c.textMuted, fontSize: font.small }}>{text}</Text>

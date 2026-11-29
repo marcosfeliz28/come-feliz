@@ -1,5 +1,5 @@
 import { BADGE_PHOTOS, FOOD_ART_PHOTOS, GOALS_PHOTO, PLAN_PHOTOS, SHARE_PHOTO } from '../components/higgsfieldFotos';
-import { EMPTY_OBJECTS, H7_V4_ICONS, HIGGSFIELD_EMPTY, HIGGSFIELD_OBJECTS, TOOL_OBJECTS } from '../components/approvedObjects';
+import { EMPTY_OBJECTS, H7_V4_ICONS, HIGGSFIELD_EMPTY, HIGGSFIELD_OBJECTS, TANDA3_OBJECTS, TOOL_OBJECTS } from '../components/approvedObjects';
 import { en } from '../i18n/en';
 import { es } from '../i18n/es';
 import { FOOD_ART_KINDS } from '../lib/foodArt';
@@ -126,6 +126,38 @@ describe('approved objects', () => {
       const registry = fs.readFileSync(path.join(ROOT, 'src/components/approvedObjects.ts'), 'utf8');
       for (const [name] of rows) expect(registry).toContain(`higgsfield-objetos-2026-11-29/${name}`);
     });
+  });
+});
+
+describe('Higgsfield objects, tanda 3 (29 Nov 2026)', () => {
+  const HF = path.join(ROOT, 'assets/ui/higgsfield-tanda3-2026-11-29');
+  const ficha = fs.readFileSync(path.join(HF, 'FICHA.md'), 'utf8');
+  const rows = [...ficha.matchAll(/^\| (\S+\.webp) \| .* \| (\d+)x\d+ \| (\d+) \| ([0-9a-f]{64}) \|$/gm)].map((m) => ({ name: m[1], px: Number(m[2]), bytes: Number(m[3]), sha: m[4] }));
+
+  test('every derivative has the size, bytes and SHA-256 of the ficha', () => {
+    expect(rows).toHaveLength(94);
+    for (const r of rows) {
+      const bytes = fs.readFileSync(path.join(HF, r.name)) as { length: number };
+      expect([r.name, bytes.length]).toEqual([r.name, r.bytes]);
+      expect([r.name, createHash('sha256').update(bytes).digest('hex')]).toEqual([r.name, r.sha]);
+      expect(bytes.length).toBeLessThan(r.px === 336 ? 30000 : 10000);
+    }
+  });
+
+  test('the folder holds exactly the ficha derivatives; masters are not required by the source', () => {
+    const top = fs.readdirSync(HF, { withFileTypes: true }).filter((e) => !e.isDirectory() && e.name.endsWith('.webp')).map((e) => e.name).sort();
+    expect(top).toEqual(rows.map((r) => r.name).sort());
+    expect(fs.readdirSync(path.join(HF, 'masters'), { withFileTypes: true }).length).toBe(47);
+    const src = walk(path.join(ROOT, 'src')).filter((f) => /\.(ts|tsx)$/.test(f) && !f.endsWith('.test.ts'));
+    for (const f of src) expect(fs.readFileSync(f, 'utf8')).not.toMatch(/higgsfield-tanda3-2026-11-29\/masters/);
+  });
+
+  test('TANDA3_OBJECTS has one entry per inventory row and registers every file', () => {
+    const keys = Object.keys(TANDA3_OBJECTS);
+    expect(keys).toHaveLength(47);
+    for (const o of Object.values(TANDA3_OBJECTS)) expect(o.row && o.empty.size1x && o.empty.size2x).toBeTruthy();
+    const registry = fs.readFileSync(path.join(ROOT, 'src/components/approvedObjects.ts'), 'utf8');
+    for (const r of rows) expect(registry).toContain(`higgsfield-tanda3-2026-11-29/${r.name}`);
   });
 });
 

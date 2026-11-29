@@ -12,7 +12,7 @@ import { LockedCard } from '../../components/LockedCard';
 import { WeeklySummaryCard } from '../../components/WeeklySummaryCard';
 import { ED, EdScreen, EdSectionTitle } from '../../components/editorial';
 import { GoalsCard, NoRecordsCard, ProgressHero, useProgressLayout, WeekMovementCard, WeekWeightCard, type WeekWeight } from '../../components/progresoEditorial';
-import { HIGGSFIELD_EMPTY, HIGGSFIELD_OBJECTS, TOOL_OBJECTS } from '../../components/approvedObjects';
+import { HIGGSFIELD_EMPTY, HIGGSFIELD_OBJECTS, TANDA3_OBJECTS, TOOL_OBJECTS } from '../../components/approvedObjects';
 import { Card, Chip, Divider, EmptyState, ErrorNote, InfoNote, ListRow, SectionTitle, Segmented, Small, useTextScale, type IconName } from '../../components/ui';
 import { getDailyTotals, getWaterRange, listCompleteDays, listWeights, listWorkoutSetsForDate, type DayTotals, type WeightRow } from '../../db/repo';
 import { currentLocale } from '../../i18n';
@@ -301,9 +301,9 @@ export default function ProgressScreen() {
       {/* After the period and its charts (board 4): last week's summary and the habits. */}
       {!hideNumbers && goals && week && (week.logged > 0 || week.weightChange !== null) && <WeeklySummaryCard stats={week} goals={goals} units={units} />}
       <Card leadCell style={{ paddingVertical: spacing.xs }}>
-        <ListRow icon="calendar-outline" title={t('month.title')} subtitle={t('month.rowHint')} chevron onPress={() => router.push('/month')} />
-        <ListRow icon="flame-outline" title={t('consistency.title')} subtitle={t('consistency.rowHint')} chevron onPress={() => router.push('/consistency')} />
-        <ListRow icon="checkbox-outline" title={t('habits.title')} subtitle={t('habits.rowHint')} chevron onPress={() => router.push('/habits')} />
+        <ListRow icon="calendar-outline" image={TANDA3_OBJECTS.inv13.row} title={t('month.title')} subtitle={t('month.rowHint')} chevron onPress={() => router.push('/month')} />
+        <ListRow icon="flame-outline" image={TANDA3_OBJECTS.inv14.row} title={t('consistency.title')} subtitle={t('consistency.rowHint')} chevron onPress={() => router.push('/consistency')} />
+        <ListRow icon="checkbox-outline" image={TANDA3_OBJECTS.inv15.row} title={t('habits.title')} subtitle={t('habits.rowHint')} chevron onPress={() => router.push('/habits')} />
         <ListRow icon="ribbon-outline" image={HIGGSFIELD_OBJECTS.wins} title={t('wins.title')} subtitle={t('wins.rowHint')} chevron onPress={() => router.push('/wins')} />
         <ListRow icon="medkit-outline" image={HIGGSFIELD_OBJECTS.supplements} title={t('supplements.title')} subtitle={t('supplements.rowHint')} chevron onPress={() => router.push('/supplements')} />
         <ListRow icon="barbell-outline" image={HIGGSFIELD_OBJECTS.workout} title={t('workout.title')} subtitle={t('workout.rowHint')} chevron onPress={() => router.push('/workout')} />
@@ -316,6 +316,7 @@ export default function ProgressScreen() {
           <Divider />
           <ListRow
             icon="images-outline"
+            image={TANDA3_OBJECTS.inv17.row}
             title={t('progressPhotos.title')}
             subtitle={t('progressPhotos.rowHint')}
             chevron
