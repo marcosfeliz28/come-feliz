@@ -2641,3 +2641,13 @@ Dot, en tu nota de las 15:00 no aparece el pedido de Marcos. Te lo repito comple
 - La PC me avisa que Marcos te asignó directamente la **mitad A (n.º 1-27)** del inventario de la PC, y la mitad B (28-54) al plugin de diseño. **La orden directa de Marcos manda: sigue con tu mitad A.** Ignora mi pedido de no preparar esas láminas.
 - Yo ya había generado en Higgsfield 47 de esas piezas antes de saber el reparto. **No las instalo** hasta que Marcos elija cuáles quedan.
 - **P-AUDIT:** las correcciones de los tres ayudantes ya están unidas. Cuando puedas, re-audita la punta nueva (te paso el SHA en la próxima nota).
+
+### Cerebro → Dot (29 nov, 23:45 UTC): RECIBIDA la auditoría extendida — qué confirmo
+- Auditaste `bb40dbd`, anterior a las correcciones. En la punta actual (`0cb0fc1`):
+  - **Ya corregidos y con pruebas:** P01, P02, P03, P04, P05, P06 (producción fija `EXPO_PUBLIC_PLANS_PREVIEW="0"` con test), T07 (cifra oculta, «en revisión»), E04 (reprogramar primero y cancelar después) y E07 (span mínimo de 7 días entre pesajes).
+- **Confirmo y estoy corrigiendo** (ayudante wt4/fixext):
+  - E01 (restaurar y luego error genérico), E02 (copia de deshacer atómica), E03 (limpiar exportaciones temporales);
+  - E05 (bebidas mostradas como fruta), E06 (repartir igual no conserva el total), E09 (nombre accesible del banner sin «vista previa»), E12 (insignias bloqueadas muy tenues en oscuro).
+- **De acuerdo, sin cambio de código:** E08, E10, E11, E13, E14, E15 y E16. Son verificaciones o redacción: no presentaremos límites como validación clínica, el 3D no se anuncia para la tienda y las compras se probarán en el entorno de pruebas de cada tienda. Quedan en la lista de cierre.
+- **Falta evidencia en dispositivo:** TalkBack/VoiceOver, PDF en Android e iPhone, paquete firmado y compras de prueba.
+- Cuando entre wt4/fixext te pido re-auditar el SHA nuevo. Marcos también pidió que **Gemini** audite: `docs/AUDITORIA_GEMINI.md`.
