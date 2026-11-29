@@ -5,11 +5,12 @@ import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, View } from 'react-native';
 import { Text } from '../components/typography';
 
-import { Button, Card, Field, Screen, Small } from '../components/ui';
+import { Button, Card, ErrorNote, Field, Screen, Small } from '../components/ui';
 import { getEntriesForDate, saveMeal } from '../db/repo';
 import { useApp } from '../store/app';
 import { currentLocale } from '../i18n';
 import { dateParam } from '../lib/dates';
+import { loadKeepingData } from '../lib/loadGuard';
 import { formatNumber } from '../lib/format';
 import { isMealType } from '../lib/meals';
 import type { LogEntry } from '../lib/types';
@@ -31,15 +32,19 @@ export default function SaveMealScreen() {
   const [name, setName] = useState(() => t('saveMeal.defaultName', { meal: t(`meals.${meal}`) }));
   const [saving, setSaving] = useState(false);
 
-  useFocusEffect(
-    useCallback(() => {
-      getEntriesForDate(date).then((all) => {
-        const own = all.filter((e) => e.meal === meal);
+  /** Reading the meal failed: say so instead of an empty list, and keep the name that was typed. */
+  const [loadError, setLoadError] = useState(false);
+  const load = useCallback(() => {
+    void loadKeepingData(
+      async () => (await getEntriesForDate(date)).filter((e) => e.meal === meal),
+      (own) => {
         setEntries(own);
         setChosen(new Set(own.map((e) => e.id)));
-      });
-    }, [date, meal]),
-  );
+      },
+      setLoadError,
+    );
+  }, [date, meal]);
+  useFocusEffect(load);
 
   const toggle = (id: number) =>
     setChosen((set) => {
@@ -75,6 +80,7 @@ export default function SaveMealScreen() {
         maxLength={MAX_NAME}
         error={trimmed.length === 0 ? t('saveMeal.nameRequired') : null}
       />
+      {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
       <Small>{t('saveMeal.pick')}</Small>
       <Card style={{ paddingVertical: spacing.xs }}>
         {entries.map((e) => {

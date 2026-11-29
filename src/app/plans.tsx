@@ -1,15 +1,17 @@
 import { router, useFocusEffect } from 'expo-router';
 import type { TFunction } from 'i18next';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { BlockTitle, ListRow, PreviewLine, ServiceHeading, ServicePage } from '../components/coachServicesEditorial';
 import { Text } from '../components/typography';
+import { ErrorNote } from '../components/ui';
 import { BRAND, FEATURES } from '../config';
 import { getExampleService, type PlanService } from '../db/planRepo';
 import { todayKey } from '../lib/dates';
 import { libraryExercises } from '../lib/exerciseLibrary';
+import { loadKeepingData } from '../lib/loadGuard';
 import { dayForDate, GUIDE_DAYS } from '../lib/guideExample';
 import { edType, useColors } from '../theme';
 
@@ -24,12 +26,20 @@ export default function PlansScreen() {
   const coach = BRAND.coachName.split(' ')[0];
   const [example, setExample] = useState<PlanService | null>(null);
 
+  /** Reading the example guide failed: its row is not silently dropped; the note offers to try again. */
+  const [loadError, setLoadError] = useState(false);
+  const focused = useRef(false);
+  const load = useCallback(() => {
+    void loadKeepingData(getExampleService, setExample, setLoadError, () => focused.current);
+  }, []);
   useFocusEffect(
     useCallback(() => {
-      getExampleService()
-        .then(setExample)
-        .catch(() => setExample(null));
-    }, []),
+      focused.current = true;
+      load();
+      return () => {
+        focused.current = false;
+      };
+    }, [load]),
   );
 
   if (!FEATURES.plansPreview) return null;
@@ -66,6 +76,7 @@ export default function PlansScreen() {
 
       <View style={{ gap: 6 }}>
         <BlockTitle>{t('coachS2.resources')}</BlockTitle>
+        {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
         <View>
           {example && <ListRow icon="retos" title={t('plans.guide.coachRow')} text={exampleStatus(example, t)} end="arrow" onPress={() => router.push('/guide')} />}
           <ListRow

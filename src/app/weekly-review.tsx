@@ -4,10 +4,11 @@ import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 import { Text } from '../components/typography';
 
-import { Button, Card, Chip, Field, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
+import { Button, Card, Chip, ErrorNote, Field, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { getDailyTotals, kvGet, kvSet, listCompleteDays, listWeights } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { fromDateKey, todayKey } from '../lib/dates';
+import { loadKeepingData } from '../lib/loadGuard';
 import { formatNumber } from '../lib/format';
 import { weightTrend, type TrendPoint } from '../lib/trend';
 import type { Goals } from '../lib/types';
@@ -53,27 +54,38 @@ export default function WeeklyReviewScreen() {
   const [targetText, setTargetText] = useState('');
   const today = todayKey();
 
-  const reload = useCallback(async () => {
-    const { from, to } = reviewWindow(today);
-    const [totals, complete, weights, rawState, rawDay, rawTarget] = await Promise.all([
-      getDailyTotals(from, to),
-      listCompleteDays(from, to),
-      listWeights(),
-      kvGet<unknown>('weeklyReview'),
-      kvGet<unknown>('weeklyReviewDay'),
-      kvGet<unknown>('targetWeightKg'),
-    ]);
-    const trend = weightTrend(weights);
-    const targetKg = sanitizeTargetWeight(rawTarget);
-    setData({
-      expenditure: estimateExpenditure({ today, intake: totals, completeDays: complete, trend }),
-      trend,
-      state: sanitizeReviewState(rawState, sanitizeGoals),
-      reviewDay: sanitizeReviewDay(rawDay),
-      targetKg,
-    });
-    if (targetKg !== null && profile) setTargetText(formatNumber(displayWeight(targetKg, profile.units), locale, 1));
-  }, [today, profile, locale]);
+  /** Reading the data for the review failed: say so, keep what is on screen and offer to try again. */
+  const [loadError, setLoadError] = useState(false);
+  const reload = useCallback(
+    () =>
+      loadKeepingData(
+        () => {
+          const { from, to } = reviewWindow(today);
+          return Promise.all([
+            getDailyTotals(from, to),
+            listCompleteDays(from, to),
+            listWeights(),
+            kvGet<unknown>('weeklyReview'),
+            kvGet<unknown>('weeklyReviewDay'),
+            kvGet<unknown>('targetWeightKg'),
+          ]);
+        },
+        ([totals, complete, weights, rawState, rawDay, rawTarget]) => {
+          const trend = weightTrend(weights);
+          const targetKg = sanitizeTargetWeight(rawTarget);
+          setData({
+            expenditure: estimateExpenditure({ today, intake: totals, completeDays: complete, trend }),
+            trend,
+            state: sanitizeReviewState(rawState, sanitizeGoals),
+            reviewDay: sanitizeReviewDay(rawDay),
+            targetKg,
+          });
+          if (targetKg !== null && profile) setTargetText(formatNumber(displayWeight(targetKg, profile.units), locale, 1));
+        },
+        setLoadError,
+      ),
+    [today, profile, locale],
+  );
 
   useFocusEffect(
     useCallback(() => {
@@ -81,7 +93,15 @@ export default function WeeklyReviewScreen() {
     }, [reload]),
   );
 
-  if (!data || !profile || !goals) return <Loading />;
+  if (!data || !profile || !goals) {
+    return loadError ? (
+      <Screen>
+        <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={() => void reload()} />
+      </Screen>
+    ) : (
+      <Loading />
+    );
+  }
 
   const n = (v: number, d = 0) => formatNumber(v, locale, d);
   /** «-0,3 kg», «+0,2 lb» or «0 kg» (to one decimal, with a sign only when it moved). */
@@ -139,6 +159,7 @@ export default function WeeklyReviewScreen() {
     <Screen>
       <Stack.Screen options={{ title: '' }} />
       <PageHeader eyebrow={t('review.eyebrow')} title={t('review.title')} subtitle={t('review.subtitle')} />
+      {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={() => void reload()} />}
 
       {/* Estimated expenditure. */}
       <Card style={{ gap: spacing.sm }}>

@@ -64,12 +64,12 @@ export default function PlanEligibilityScreen() {
   const buy = async () => {
     if (buying) return;
     setBuyProblem(null);
-    if (!(await getLinkedAccount())) {
-      setBuyProblem('account');
-      return;
-    }
     setBuying(true);
     try {
+      if (!(await getLinkedAccount())) {
+        setBuyProblem('account');
+        return;
+      }
       const storeProduct = await loadPlanProduct(PLAN_STORE_PRODUCTS[product]);
       if (!storeProduct) {
         setBuyProblem('store');

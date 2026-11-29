@@ -1,15 +1,16 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Stack, useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { LeafArt } from '../components/LeafArt';
-import { Card, Loading, PageHeader, Screen, SectionTitle, Small, SwitchRow, type IconName } from '../components/ui';
+import { Card, ErrorNote, Loading, PageHeader, Screen, SectionTitle, Small, SwitchRow, type IconName } from '../components/ui';
 import { getDailyTotals, getWaterRange, listCompleteDays, listLoggedDays } from '../db/repo';
 import { type Badge, type BadgeId, computeBadges, longestRun, visibleBadges, waterGoalDays } from '../lib/consistency';
 import { todayKey } from '../lib/dates';
+import { loadKeepingData } from '../lib/loadGuard';
 import { formatDayMonth, formatFixed, formatWeekdayShort } from '../lib/format';
 import { currentLocale } from '../i18n';
 import { buildDays, periodStats, rollingPeriods, type DayData, type PeriodStats } from '../lib/periods';
@@ -49,28 +50,45 @@ export default function ConsistencyScreen() {
   const setShowBadges = useApp((s) => s.setShowBadges);
   const [data, setData] = useState<Data | null>(null);
 
+  /** Reading the days failed: say so, keep what is on screen and offer to try again. */
+  const [loadError, setLoadError] = useState(false);
+  const focused = useRef(false);
+  const load = useCallback(() => {
+    if (!goals) return;
+    const today = todayKey();
+    const { from, to } = rollingPeriods(today, 7).current;
+    void loadKeepingData(
+      () => Promise.all([listLoggedDays(today), listCompleteDays(FIRST_DAY, today), getWaterRange(FIRST_DAY, today), getDailyTotals(from, to)]),
+      ([logged, complete, water, totals]) => {
+        const days = buildDays(from, to, totals, water, complete);
+        const week = periodStats(days, goals, []);
+        const badges = computeBadges({ loggedDays: logged, completeDays: complete, waterDays: waterGoalDays(water, goals.waterMl), today });
+        setData({ streak: computeProtectedStreak(logged, today), best: longestRun(logged), week, days, badges });
+      },
+      setLoadError,
+      () => focused.current,
+    );
+  }, [goals]);
+
   useFocusEffect(
     useCallback(() => {
-      if (!goals) return;
-      let alive = true;
-      const today = todayKey();
-      const { from, to } = rollingPeriods(today, 7).current;
-      Promise.all([listLoggedDays(today), listCompleteDays(FIRST_DAY, today), getWaterRange(FIRST_DAY, today), getDailyTotals(from, to)]).then(
-        ([logged, complete, water, totals]) => {
-          if (!alive) return;
-          const days = buildDays(from, to, totals, water, complete);
-          const week = periodStats(days, goals, []);
-          const badges = computeBadges({ loggedDays: logged, completeDays: complete, waterDays: waterGoalDays(water, goals.waterMl), today });
-          setData({ streak: computeProtectedStreak(logged, today), best: longestRun(logged), week, days, badges });
-        },
-      );
+      focused.current = true;
+      load();
       return () => {
-        alive = false;
+        focused.current = false;
       };
-    }, [goals]),
+    }, [load]),
   );
 
-  if (!data) return <Loading />;
+  if (!data) {
+    return loadError ? (
+      <Screen>
+        <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />
+      </Screen>
+    ) : (
+      <Loading />
+    );
+  }
   const { streak, best, week } = data;
   const shown = visibleBadges(data.badges);
   const earned = data.badges.filter((b) => b.earned).length;
@@ -79,6 +97,7 @@ export default function ConsistencyScreen() {
     <Screen>
       <Stack.Screen options={{ title: '' }} />
       <PageHeader title={t('consistency.title')} subtitle={t('consistency.subtitle')} />
+      {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
 
       {/* The current logging streak. */}
       <View

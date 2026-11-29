@@ -7,7 +7,7 @@ import { Text } from '../components/typography';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FoodArt, hasFoodPhoto } from '../components/FoodArt';
-import { Body, Button, Card, EmptyState, Field, IconButton, InfoNote, Loading, Screen, Segmented, Small, useTextScale, WordFitText } from '../components/ui';
+import { Body, Button, Card, EmptyState, ErrorNote, Field, IconButton, InfoNote, Loading, Screen, Segmented, Small, useTextScale, WordFitText } from '../components/ui';
 import {
   addEntry,
   cacheFood,
@@ -64,6 +64,9 @@ export default function FoodScreen() {
   const addPlateItem = usePlateDraft((s) => s.add);
 
   const [loading, setLoading] = useState(true);
+  /** Reading the food failed (not «it does not exist»): the note offers to read it again. */
+  const [loadError, setLoadError] = useState(false);
+  const [loadTick, setLoadTick] = useState(0);
   const [food, setFood] = useState<FoodItem | null>(null);
   const [entry, setEntry] = useState<LogEntry | null>(null);
   const [servingIndex, setServingIndex] = useState(0);
@@ -86,6 +89,9 @@ export default function FoodScreen() {
   useEffect(() => {
     (async () => {
       const servingLabel = t('food.servingLabel');
+      setLoadError(false);
+      /** True once the food is on screen: a later read that fails (e.g. the favorite heart) must not hide it. */
+      let foodShown = false;
       try {
       if (params.entryId) {
         const e = await getEntry(Number(params.entryId));
@@ -106,6 +112,7 @@ export default function FoodScreen() {
           setEntry(e);
           setCatalogFood(current);
           setFood(item);
+          foodShown = true;
           setServingIndex(idx);
           const shown = String(Math.round(e.quantity * 100) / 100);
           loggedQuantityText.current = shown;
@@ -117,17 +124,19 @@ export default function FoodScreen() {
         const item = await resolveFood(params.key, locale, servingLabel);
         setCatalogFood(item);
         setFood(item);
+        foodShown = true;
         if (item) setFav(await isFavorite(item.key));
       }
       } catch (error) {
-        // E.g. the bundled food list can't be opened: «not found» instead of loading forever.
+        // E.g. the bundled food list can't be opened: say so, with «Reintentar», instead of loading forever or «not found».
         console.warn('Food could not be loaded', error);
+        if (!foodShown) setLoadError(true);
       } finally {
         setLoading(false);
       }
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [params.entryId, params.key]);
+  }, [params.entryId, params.key, loadTick]);
 
   const quantity = parseDecimal(quantityText);
   const validQty = Number.isFinite(quantity) && quantity > 0 && quantity <= 100;
@@ -145,6 +154,20 @@ export default function FoodScreen() {
   const lightEvaluation = showFoodLight && catalogFood ? evaluateFood(catalogFood) : null;
 
   if (loading) return <Loading />;
+  if (loadError) {
+    return (
+      <Screen>
+        <ErrorNote
+          text={t('common.loadError')}
+          retryLabel={t('common.retry')}
+          onRetry={() => {
+            setLoading(true);
+            setLoadTick((n) => n + 1);
+          }}
+        />
+      </Screen>
+    );
+  }
   if (!food || !serving || !totals) {
     return (
       <Screen>

@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Linking, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../components/typography';
@@ -10,10 +10,11 @@ import { FoodArt } from '../components/FoodArt';
 import { LightDot, lightWords } from '../components/FoodLight';
 import { MicrosCard } from '../components/MicrosCard';
 import { PlateCard } from '../components/PlateCard';
-import { Button, Card, EmptyState, Loading, PageHeader, Screen, SectionTitle, Small, useTextScale, WordFitText } from '../components/ui';
+import { Button, Card, EmptyState, ErrorNote, Loading, PageHeader, Screen, SectionTitle, Small, useTextScale, WordFitText } from '../components/ui';
 import { getEntriesForDate, getRecipe } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { dateParam } from '../lib/dates';
+import { loadKeepingData } from '../lib/loadGuard';
 import { formatDateLong, formatNumber } from '../lib/format';
 import { foodArtFor } from '../lib/foodArt';
 import { foodPhotoFor } from '../lib/foodPhotoMatch';
@@ -87,20 +88,37 @@ export default function MealScreen() {
   }, [entries, locale]);
 
   // Read again on focus (after editing a food) and when a copy or an undo changes the diary.
+  /** Reading the meal failed: say so, keep what is on screen and offer to try again. */
+  const [loadError, setLoadError] = useState(false);
+  const focused = useRef(false);
+  const load = useCallback(() => {
+    void loadKeepingData(
+      async () => (await getEntriesForDate(date)).filter((e) => e.meal === meal),
+      setEntries,
+      setLoadError,
+      () => focused.current,
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- dataVersion: reload after copies and undos
+  }, [date, meal, dataVersion]);
   useFocusEffect(
     useCallback(() => {
-      let alive = true;
-      getEntriesForDate(date).then((all) => {
-        if (alive) setEntries(all.filter((e) => e.meal === meal));
-      });
+      focused.current = true;
+      load();
       return () => {
-        alive = false;
+        focused.current = false;
       };
-      // eslint-disable-next-line react-hooks/exhaustive-deps -- dataVersion: reload after copies and undos
-    }, [date, meal, dataVersion]),
+    }, [load]),
   );
 
-  if (!entries) return <Loading />;
+  if (!entries) {
+    return loadError ? (
+      <Screen>
+        <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />
+      </Screen>
+    ) : (
+      <Loading />
+    );
+  }
 
   const name = t(`meals.${meal}`);
   const totals = sumTotals(entries);
@@ -136,7 +154,8 @@ export default function MealScreen() {
       <Stack.Screen options={{ title: '' }} />
       <PageHeader eyebrow={t('meal.eyebrow')} title={name} subtitle={formatDateLong(date, locale)} />
 
-      {entries.length === 0 ? (
+      {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
+      {entries.length === 0 && loadError ? null : entries.length === 0 ? (
         <View style={{ gap: spacing.md }}>
           <EmptyState icon="restaurant-outline" text={t('meal.empty', { meal: name })} />
           <Button title={t('diary.addTo', { meal: name })} icon="add" onPress={addFood} style={{ borderRadius: radius.lg }} />

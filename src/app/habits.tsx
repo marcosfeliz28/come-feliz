@@ -1,11 +1,12 @@
 import { Stack } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 
-import { Button, Card, Chip, EmptyState, Field, IconButton, Loading, PageHeader, Screen, SectionTitle, Small, SwitchRow } from '../components/ui';
+import { Button, Card, Chip, EmptyState, ErrorNote, Field, IconButton, Loading, PageHeader, Screen, SectionTitle, Small, SwitchRow } from '../components/ui';
 import { kvGet, kvSet } from '../db/repo';
 import { todayKey } from '../lib/dates';
+import { loadKeepingData } from '../lib/loadGuard';
 import { addHabit, HABIT_LIMITS, HABIT_PRESETS, HABITS_KV, isDone, removeHabit, sanitizeHabits, toggleHabit, weekCount, type Habit, type HabitsState } from '../lib/habits';
 import { useApp } from '../store/app';
 import { spacing } from '../theme';
@@ -20,11 +21,24 @@ export default function HabitsScreen() {
   const [text, setText] = useState('');
   const today = todayKey();
 
-  useEffect(() => {
-    kvGet<unknown>(HABITS_KV).then((raw) => setState(sanitizeHabits(raw))).catch(() => setState(sanitizeHabits(null)));
+  /** Reading the habits failed. They are NOT shown as «none»: the next save would write over the real ones. */
+  const [loadError, setLoadError] = useState(false);
+  const load = useCallback(() => {
+    void loadKeepingData(() => kvGet<unknown>(HABITS_KV), (raw) => setState(sanitizeHabits(raw)), setLoadError);
   }, []);
+  useEffect(() => {
+    load();
+  }, [load]);
 
-  if (!state) return <Loading />;
+  if (!state) {
+    return loadError ? (
+      <Screen>
+        <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />
+      </Screen>
+    ) : (
+      <Loading />
+    );
+  }
 
   const save = async (next: HabitsState) => {
     setState(next);

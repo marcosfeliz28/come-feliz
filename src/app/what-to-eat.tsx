@@ -1,17 +1,18 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { memo, useCallback, useMemo, useState } from 'react';
+import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View, type ListRenderItemInfo } from 'react-native';
 import { Text } from '../components/typography';
 
 import { FoodArt } from '../components/FoodArt';
 import { ListScreen } from '../components/ListScreen';
-import { Button, Chip, EmptyState, Field, InfoNote, Loading, PageHeader, Small, type IconName } from '../components/ui';
+import { Button, Chip, EmptyState, ErrorNote, Field, InfoNote, Loading, PageHeader, Screen, Small, type IconName } from '../components/ui';
 import { LOCAL_FOODS } from '../data/foods-latam';
 import { getEntriesForDate, kvGet, kvSet, listFavoriteKeys, listFoodUseCounts, setFavorite } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { dateParam } from '../lib/dates';
+import { loadKeepingData } from '../lib/loadGuard';
 import { foodArtFor } from '../lib/foodArt';
 import { foodPhotoFor } from '../lib/foodPhotoMatch';
 import { formatNumber } from '../lib/format';
@@ -77,12 +78,17 @@ export default function WhatToEatScreen() {
   };
 
   // Read the day again when coming back from the food screen: something may have been logged.
+  /** Reading the day failed: the ideas depend on what is left today, so say so (with «Reintentar») instead of spinning. */
+  const [loadError, setLoadError] = useState(false);
+  const focused = useRef(false);
+  const loadDay = useCallback(() => {
+    void loadKeepingData(() => getEntriesForDate(date), setEntries, setLoadError, () => focused.current);
+  }, [date]);
   useFocusEffect(
     useCallback(() => {
       let alive = true;
-      getEntriesForDate(date).then((e) => {
-        if (alive) setEntries(e);
-      });
+      focused.current = true;
+      loadDay();
       Promise.all([listFoodUseCounts(), kvGet<unknown>('ideasSort'), listFavoriteKeys()])
         .then(([counts, saved, favs]) => {
           if (!alive) return;
@@ -93,8 +99,9 @@ export default function WhatToEatScreen() {
         .catch(() => {});
       return () => {
         alive = false;
+        focused.current = false;
       };
-    }, [date]),
+    }, [loadDay]),
   );
 
   const remaining = useMemo(
@@ -136,7 +143,15 @@ export default function WhatToEatScreen() {
   /** Board 3 shows a few ideas; «Explorar ideas» opens the rest, what is left today and the order. */
   const [explore, setExplore] = useState(false);
 
-  if (!entries) return <Loading />;
+  if (!entries) {
+    return loadError ? (
+      <Screen>
+        <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={loadDay} />
+      </Screen>
+    ) : (
+      <Loading />
+    );
+  }
 
   const goalReached = !(remaining.kcal > 0);
   const kcalLeft = formatNumber(Math.max(0, remaining.kcal), locale);

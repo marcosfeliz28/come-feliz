@@ -12,6 +12,7 @@ export const es = {
     back: 'Atrás',
     close: 'Cerrar',
     retry: 'Reintentar',
+    loadError: 'No pudimos leer tus datos. No se cambió nada.',
     webOtherTab: 'Come Feliz ya está abierta en otra pestaña o ventana de este navegador. Cierra la otra y toca Reintentar: tus datos se guardan en este navegador y solo una pestaña puede usarlos a la vez.',
     loading: 'Cargando…',
     error: 'Algo salió mal',

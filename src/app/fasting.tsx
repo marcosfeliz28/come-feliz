@@ -6,10 +6,11 @@ import { Alert, StyleSheet, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { ProgressRing } from '../components/charts';
-import { Button, Card, Chip, IconButton, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
+import { Button, Card, Chip, ErrorNote, IconButton, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { deleteFast, endFast, getActiveFast, kvGet, kvSet, listFasts, previousFastEnd, setFastStart, startFast } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey, toDateKey } from '../lib/dates';
+import { loadKeepingData } from '../lib/loadGuard';
 import {
   clampStart,
   FASTING_HOURS,
@@ -49,15 +50,24 @@ export default function FastingScreen() {
   /** «Otras horas» chosen: the − and + buttons stay even when they land on 14, 16 or 18. */
   const [customMode, setCustomMode] = useState(false);
 
-  const reload = useCallback(async () => {
-    const [h, notice, a, list] = await Promise.all([kvGet<unknown>('fastingHours'), kvGet<unknown>('fastingNotice'), getActiveFast(), listFasts(8)]);
-    const chosen = sanitizeFastingHours(h);
-    setHours(chosen);
-    setCustomMode(!(FASTING_PRESETS as readonly number[]).includes(chosen));
-    setNoticeOk(notice === FASTING_NOTICE_VERSION);
-    setActive(a);
-    setHistory(list.filter((f) => f.endedAt !== null).slice(0, 7));
-  }, []);
+  /** Reading the fast failed: say so, keep what is on screen and offer to try again. */
+  const [loadError, setLoadError] = useState(false);
+  const reload = useCallback(
+    () =>
+      loadKeepingData(
+        () => Promise.all([kvGet<unknown>('fastingHours'), kvGet<unknown>('fastingNotice'), getActiveFast(), listFasts(8)]),
+        ([h, notice, a, list]) => {
+          const chosen = sanitizeFastingHours(h);
+          setHours(chosen);
+          setCustomMode(!(FASTING_PRESETS as readonly number[]).includes(chosen));
+          setNoticeOk(notice === FASTING_NOTICE_VERSION);
+          setActive(a);
+          setHistory(list.filter((f) => f.endedAt !== null).slice(0, 7));
+        },
+        setLoadError,
+      ),
+    [],
+  );
   useFocusEffect(
     useCallback(() => {
       reload();
@@ -67,7 +77,15 @@ export default function FastingScreen() {
   // The clock moves every 30 seconds while a fast is running (no animation).
   const now = useNow(30000, !!active, active?.startedAt);
 
-  if (hours === null) return <Loading />;
+  if (hours === null) {
+    return loadError ? (
+      <Screen>
+        <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={() => void reload()} />
+      </Screen>
+    ) : (
+      <Loading />
+    );
+  }
 
   const duration = (ms: number) => {
     const { hours: h, minutes: m } = splitDuration(ms);
@@ -149,6 +167,7 @@ export default function FastingScreen() {
     <Screen>
       <Stack.Screen options={{ title: '' }} />
       <PageHeader eyebrow={t('fasting.eyebrow')} title={t('fasting.title')} subtitle={t('fasting.subtitle')} />
+      {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={() => void reload()} />}
 
       {!noticeOk && (
         <Card style={{ gap: spacing.md, borderWidth: 1, borderColor: c.warning }}>

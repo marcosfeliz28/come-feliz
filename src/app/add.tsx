@@ -10,7 +10,7 @@ import { Text } from '../components/typography';
 import { FoodRow } from '../components/FoodRow';
 import { ListScreen } from '../components/ListScreen';
 import { QuickTiles } from '../components/today';
-import { Divider, EmptyState, Field, IconButton, InfoNote, PageHeader, Segmented, Small } from '../components/ui';
+import { Divider, EmptyState, ErrorNote, Field, IconButton, InfoNote, PageHeader, Segmented, Small } from '../components/ui';
 import { LOCAL_FOODS } from '../data/foods-latam';
 import { getRecentEntries, listCustomFoods, listRecipes } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -91,26 +91,37 @@ export default function AddScreen() {
 
   const servingLabel = t('food.servingLabel');
 
+  /** One of the lists (recent, favorites, mine) could not be read: say so instead of «nothing yet», and offer to try again. */
+  const [listError, setListError] = useState(false);
+  const aliveLists = useRef(false);
+  const loadLists = useCallback(async () => {
+    // Each list on its own: if one fails (e.g. the bundled food list can't be opened for a favorite),
+    // the others still show.
+    const settled = await Promise.allSettled([getRecentEntries(), listFavoriteFoods(locale, servingLabel), listCustomFoods(), listRecipes()]);
+    if (!aliveLists.current) return;
+    settled.forEach((r) => r.status === 'rejected' && console.warn('List unavailable', r.reason));
+    setListError(settled.some((r) => r.status === 'rejected'));
+    // A list that failed keeps what it showed before: a failed read is never turned into an empty list.
+    if (settled[0].status === 'fulfilled') {
+      setRecent(settled[0].value.filter((e) => !recipeMode || !e.foodKey.startsWith('recipe:')).map(entryToItem));
+    }
+    if (settled[1].status === 'fulfilled') setFavorites(settled[1].value.filter((f) => !recipeMode || f.source !== 'recipe'));
+    const [, , customs, recipes] = settled;
+    if (customs.status === 'fulfilled' && recipes.status === 'fulfilled') {
+      setMine([
+        ...customs.value.map(customFoodToItem),
+        ...(recipeMode ? [] : recipes.value.filter((r) => r.items.length > 0).map((r) => recipeToItem(r, servingLabel))),
+      ]);
+    }
+  }, [locale, servingLabel, recipeMode]);
   useFocusEffect(
     useCallback(() => {
-      (async () => {
-        // Each list on its own: if one fails (e.g. the bundled food list can't be opened for a favorite),
-        // the others still show.
-        const settled = await Promise.allSettled([getRecentEntries(), listFavoriteFoods(locale, servingLabel), listCustomFoods(), listRecipes()]);
-        const value = <T,>(r: PromiseSettledResult<T>, fallback: T): T => (r.status === 'fulfilled' ? r.value : fallback);
-        settled.forEach((r) => r.status === 'rejected' && console.warn('List unavailable', r.reason));
-        const entries = value(settled[0], []);
-        const favs = value(settled[1], []);
-        const customs = value(settled[2], []);
-        const recipes = value(settled[3], []);
-        setRecent(entries.filter((e) => !recipeMode || !e.foodKey.startsWith('recipe:')).map(entryToItem));
-        setFavorites(favs.filter((f) => !recipeMode || f.source !== 'recipe'));
-        setMine([
-          ...customs.map(customFoodToItem),
-          ...(recipeMode ? [] : recipes.filter((r) => r.items.length > 0).map((r) => recipeToItem(r, servingLabel))),
-        ]);
-      })();
-    }, [locale, servingLabel, recipeMode]),
+      aliveLists.current = true;
+      void loadLists();
+      return () => {
+        aliveLists.current = false;
+      };
+    }, [loadLists]),
   );
 
   useEffect(() => () => abortRef.current?.abort(), []);
@@ -377,7 +388,14 @@ export default function AddScreen() {
         keyExtractor={keyExtractor}
         renderItem={renderItem}
         contentStyle={{ paddingTop: 0 }}
-        ListEmptyComponent={searching ? null : empty}
+        ListHeaderComponent={
+          !searching && listError ? (
+            <View style={{ paddingBottom: spacing.lg }}>
+              <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={() => void loadLists()} />
+            </View>
+          ) : null
+        }
+        ListEmptyComponent={searching || listError ? null : empty}
         ListFooterComponent={
           searching ? (
             <>
@@ -404,7 +422,7 @@ export default function AddScreen() {
                   </Text>
                 </Pressable>
               )}
-              {onlineError && <Small style={{ color: c.danger }}>{t('add.networkError')}</Small>}
+              {onlineError && <ErrorNote text={t('add.networkError')} retryLabel={t('common.retry')} onRetry={searchOnline} />}
             </>
           ) : trimmed.length === 1 ? (
             <Small>{t('add.typeToSearch')}</Small>

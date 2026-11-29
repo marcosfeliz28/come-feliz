@@ -1,14 +1,15 @@
 import { Stack } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, StyleSheet, View } from 'react-native';
 import { Text } from '../components/typography';
 
-import { Button, Card, Chip, EmptyState, Field, IconButton, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
+import { Button, Card, Chip, EmptyState, ErrorNote, Field, IconButton, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { kvGet, kvSet } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
 import { formatDateLong } from '../lib/format';
+import { loadKeepingData } from '../lib/loadGuard';
 import { addWin, removeWin, sanitizeWins, winCounts, WIN_KINDS, WIN_LIMITS, WINS_KV, type Win, type WinKind } from '../lib/wins';
 import { useApp } from '../store/app';
 import { font, spacing, useColors } from '../theme';
@@ -40,11 +41,14 @@ export default function WinsScreen() {
   const [text, setText] = useState('');
   const [added, setAdded] = useState<string | null>(null);
 
-  useEffect(() => {
-    kvGet<unknown>(WINS_KV)
-      .then((raw) => setWins(sanitizeWins(raw)))
-      .catch(() => setWins([]));
+  /** Reading the wins failed. They are NOT shown as «none»: the next save would write over the real ones. */
+  const [loadError, setLoadError] = useState(false);
+  const load = useCallback(() => {
+    void loadKeepingData(() => kvGet<unknown>(WINS_KV), (raw) => setWins(sanitizeWins(raw)), setLoadError);
   }, []);
+  useEffect(() => {
+    load();
+  }, [load]);
 
   const save = async (next: Win[]) => {
     setWins(next);
@@ -57,7 +61,15 @@ export default function WinsScreen() {
     }
   };
 
-  if (!wins) return <Loading />;
+  if (!wins) {
+    return loadError ? (
+      <Screen>
+        <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />
+      </Screen>
+    ) : (
+      <Loading />
+    );
+  }
 
   const add = (kind: WinKind, own?: string) => {
     const next = addWin(wins, { id: newId(), kind, date: todayKey(), ...(own ? { text: own } : {}) });

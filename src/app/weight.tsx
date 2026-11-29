@@ -7,10 +7,11 @@ import { Text } from '../components/typography';
 import { LineChart } from '../components/charts';
 import { CardRow, ListScreen } from '../components/ListScreen';
 import { WeightTrendNote } from '../components/WeightTrendNote';
-import { Button, Card, EmptyState, Field, IconButton, PageHeader, SectionTitle, Small } from '../components/ui';
+import { Button, Card, EmptyState, ErrorNote, Field, IconButton, PageHeader, SectionTitle, Small } from '../components/ui';
 import { deleteWeight, listWeights, moveWeight, setWeight, type WeightRow } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { addDays, fromDateKey, todayKey } from '../lib/dates';
+import { loadKeepingData } from '../lib/loadGuard';
 import { formatDateLong, formatDateShort, formatDayMonth, formatNumber } from '../lib/format';
 import { type TrendPoint, trendShown, weightTrend } from '../lib/trend';
 import type { Locale, UnitSystem } from '../lib/types';
@@ -44,7 +45,9 @@ export default function WeightScreen() {
   const [typed, setText] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
-  const reload = useCallback(async () => setRows(await listWeights()), []);
+  /** Reading the weigh-ins failed: say so instead of showing an empty list, and keep what is on screen. */
+  const [loadError, setLoadError] = useState(false);
+  const reload = useCallback(() => loadKeepingData(listWeights, setRows, setLoadError), []);
 
   useFocusEffect(
     useCallback(() => {
@@ -178,6 +181,7 @@ export default function WeightScreen() {
       ListHeaderComponent={
         <View style={{ gap: spacing.lg, paddingBottom: spacing.lg }}>
           <PageHeader title={t('weight.title')} />
+          {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={() => void reload()} />}
           {/* The board's green card to log today's weight, the last one ready in the field. */}
           <View style={{ gap: spacing.md, padding: spacing.lg, borderRadius: radius.xl, backgroundColor: c.surfaceAlt }}>
             <SectionTitle>{t('weight.logTitle')}</SectionTitle>
@@ -212,7 +216,7 @@ export default function WeightScreen() {
           )}
         </View>
       }
-      ListEmptyComponent={<EmptyState icon="scale-outline" text={t('weight.empty')} />}
+      ListEmptyComponent={loadError ? null : <EmptyState icon="scale-outline" text={t('weight.empty')} />}
       ListFooterComponent={
         undo ? (
           <View

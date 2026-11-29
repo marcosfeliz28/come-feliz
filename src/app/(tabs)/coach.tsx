@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect, type Href } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, useWindowDimensions, View } from 'react-native';
 import { Text } from '../../components/typography';
@@ -8,7 +8,7 @@ import { Text } from '../../components/typography';
 import { CoachHero, CoachIdentity, CoachRows, ServicesButton } from '../../components/coachEditorial';
 import { ED, EdScreen, EdSectionTitle } from '../../components/editorial';
 import { PlansBanner } from '../../components/PlansBanner';
-import { Avatar, Button, SectionTitle, StatusPill, type IconName } from '../../components/ui';
+import { Avatar, Button, ErrorNote, SectionTitle, StatusPill, type IconName } from '../../components/ui';
 import { BRAND, FEATURES } from '../../config';
 import { listBoughtServices, type PlanService } from '../../db/planRepo';
 import { currentLocale } from '../../i18n';
@@ -16,6 +16,7 @@ import { getLinkedAccount } from '../../lib/accountState';
 import { cardTextColumn, shouldStackCard } from '../../lib/coachLayout';
 import { toDateKey } from '../../lib/dates';
 import { formatDateLong } from '../../lib/format';
+import { loadKeepingData } from '../../lib/loadGuard';
 import { messagesRowDestination, plansDestination, servicesDestination } from '../../lib/coachRoutes';
 import { PlanProgress } from '../../components/seguimientoEditorial';
 import { productKind } from '../../lib/plans';
@@ -160,29 +161,39 @@ function RoleNote() {
 function PersonalPlans() {
   const { t } = useTranslation();
   const [plans, setPlans] = useState<PlanService[]>([]);
+  /** Reading the plans bought failed: they are not hidden as if there were none; the note offers to try again. */
+  const [loadError, setLoadError] = useState(false);
+  const focused = useRef(false);
+  const load = useCallback(() => {
+    void loadKeepingData(
+      async () => {
+        const account = await getLinkedAccount();
+        return account ? listBoughtServices(account.appUserId) : [];
+      },
+      (list) => setPlans(list.filter((s) => productKind(s.product) === 'plan')),
+      setLoadError,
+      () => focused.current,
+    );
+  }, []);
 
   useFocusEffect(
     useCallback(() => {
-      let live = true;
-      getLinkedAccount()
-        .then((account) => (account ? listBoughtServices(account.appUserId) : []))
-        .then((list) => {
-          if (live) setPlans(list.filter((s) => productKind(s.product) === 'plan'));
-        })
-        .catch(() => {
-          if (live) setPlans([]);
-        });
+      focused.current = true;
+      load();
       return () => {
-        live = false;
+        focused.current = false;
       };
-    }, []),
+    }, [load]),
   );
 
-  if (!(FEATURES.plansStore || FEATURES.plansPreview) || plans.length === 0) return null;
+  if (!(FEATURES.plansStore || FEATURES.plansPreview)) return null;
+  if (plans.length === 0 && loadError) return <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />;
+  if (plans.length === 0) return null;
   return (
     <View style={{ gap: spacing.sm }}>
       <SectionTitle>{t('planStatus.sectionTitle')}</SectionTitle>
       <StatusPill icon="person-outline" tone="sage" label={t('plans.hub.directCheck')} />
+      {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
       {plans.map((p) => (
         <PersonalPlanCard key={p.id} service={p} />
       ))}

@@ -107,9 +107,10 @@ export default function GuideScreen() {
   const clearRest = useCallback(() => setRest(null), []);
 
   const load = useCallback(async () => {
-    // The challenge Marcos published, if any (guideTemplateRuntime.ts): checked and then used by guideDay.
-    await refreshTemplate();
     try {
+      // The challenge Marcos published, if any (guideTemplateRuntime.ts): checked and then used by guideDay.
+      // Inside the try: if the stored template cannot be read, the screen says so (with «Reintentar») instead of spinning.
+      await refreshTemplate();
       const account = FEATURES.plansStore ? ((await getLinkedAccount())?.appUserId ?? null) : null;
       const [real, macros, clock] = await Promise.all([account ? getBoughtGuide(account) : Promise.resolve(null), kvGet<unknown>(MACROS_KV), lastServerTime()]);
       const s = real ?? (await getExampleService());

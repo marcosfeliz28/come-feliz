@@ -6,13 +6,14 @@ import { Platform, Pressable, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { PortionControl } from '../components/PortionControl';
-import { Badge, Body, Button, Card, Field, Screen, Segmented, Small, Title } from '../components/ui';
+import { Badge, Body, Button, Card, ErrorNote, Field, Screen, Segmented, Small, Title } from '../components/ui';
 import { LOCAL_FOODS } from '../data/foods-latam';
 import { addEntries, listCustomFoods, listRecipes } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { dateParam } from '../lib/dates';
 import { customFoodToItem, recipeToItem, rememberFood } from '../lib/foods';
 import { formatNumber } from '../lib/format';
+import { loadKeepingData } from '../lib/loadGuard';
 import { genericDb, searchGenericFoods, withoutShownNames } from '../lib/genericFoods';
 import { isMealType, suggestedMeal } from '../lib/meals';
 import { microsForGrams, nutrientsForGrams } from '../lib/nutrition';
@@ -67,13 +68,17 @@ export default function VoiceScreen() {
   const nextId = useRef(1);
   const servingLabel = t('food.servingLabel');
 
-  useFocusEffect(
-    useCallback(() => {
-      Promise.all([listCustomFoods(), listRecipes()]).then(([customs, recipes]) =>
+  /** Reading the user's own foods failed: what was typed stays, and the note says own foods may be missing. */
+  const [loadError, setLoadError] = useState(false);
+  const load = useCallback(() => {
+    void loadKeepingData(
+      () => Promise.all([listCustomFoods(), listRecipes()]),
+      ([customs, recipes]) =>
         setMine([...customs.map(customFoodToItem), ...recipes.filter((r) => r.items.length > 0).map((r) => recipeToItem(r, servingLabel))]),
-      );
-    }, [servingLabel]),
-  );
+      setLoadError,
+    );
+  }, [servingLabel]);
+  useFocusEffect(load);
 
   const catalog = useMemo(() => buildVoiceCatalog(LOCAL_FOODS, mine, locale), [mine, locale]);
 
@@ -175,6 +180,7 @@ export default function VoiceScreen() {
 
   return (
     <Screen>
+      {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
       <Card style={{ gap: spacing.md }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
           <View style={{ backgroundColor: c.primarySoft, borderRadius: radius.pill, padding: spacing.md }}>

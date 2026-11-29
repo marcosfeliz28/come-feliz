@@ -4,10 +4,11 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { Text } from '../components/typography';
 
-import { Body, Button, Card, EmptyState, Screen, Small } from '../components/ui';
+import { Body, Button, Card, EmptyState, ErrorNote, Screen, Small } from '../components/ui';
 import { copyMeal, type DayMeal, listDayMeals } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { dateParam, daysBetween, todayKey } from '../lib/dates';
+import { loadKeepingData } from '../lib/loadGuard';
 import { formatDateLong, formatNumber } from '../lib/format';
 import { isMealType } from '../lib/meals';
 import { useApp } from '../store/app';
@@ -30,11 +31,12 @@ export default function CopyMealScreen() {
   const [days, setDays] = useState<DayMeal[] | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
 
-  useFocusEffect(
-    useCallback(() => {
-      listDayMeals(meal, date).then(setDays);
-    }, [meal, date]),
-  );
+  /** Reading the earlier days failed: say so instead of showing nothing, and offer to try again. */
+  const [loadError, setLoadError] = useState(false);
+  const load = useCallback(() => {
+    void loadKeepingData(() => listDayMeals(meal, date), setDays, setLoadError);
+  }, [meal, date]);
+  useFocusEffect(load);
 
   const label = (day: string) => {
     const age = daysBetween(day, todayKey());
@@ -58,6 +60,7 @@ export default function CopyMealScreen() {
     <Screen>
       <Stack.Screen options={{ title: t('copyMeal.title', { meal: t(`meals.${meal}`) }) }} />
       <Small>{t('copyMeal.hint', { day: label(date) })}</Small>
+      {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
       {days !== null && days.length === 0 && <EmptyState icon="copy-outline" text={t('copyMeal.empty', { meal: t(`meals.${meal}`) })} />}
       {days?.map((day) => (
         <Card key={day.date} style={{ gap: spacing.sm }}>

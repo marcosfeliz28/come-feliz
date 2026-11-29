@@ -1,16 +1,17 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { LightDot, lightWords } from '../components/FoodLight';
-import { Button, Card, EmptyState, Loading, PageHeader, Screen, Segmented, Small } from '../components/ui';
+import { Button, Card, EmptyState, ErrorNote, Loading, PageHeader, Screen, Segmented, Small } from '../components/ui';
 import { currentLocale } from '../i18n';
 import { COMPARE_ROWS, compareFoods, type CompareRow } from '../lib/compareFoods';
 import { evaluateFood } from '../lib/foodQuality';
 import { resolveFood } from '../lib/foods';
 import { formatNumber } from '../lib/format';
+import { loadKeepingData } from '../lib/loadGuard';
 import { isHiddenNutrient } from '../lib/hideNumbers';
 import type { FoodItem } from '../lib/types';
 import { useApp } from '../store/app';
@@ -32,18 +33,29 @@ export default function CompareScreen() {
   const [foods, setFoods] = useState<[FoodItem | null, FoodItem | null] | null>(null);
   const [basis, setBasis] = useState<Basis>('per100');
 
-  useEffect(() => {
-    let alive = true;
+  /** Reading a food failed (not «it does not exist»): say so and offer to read it again. */
+  const [loadError, setLoadError] = useState(false);
+  const alive = useRef(true);
+  const load = useCallback(() => {
     const label = t('food.servingLabel');
-    const load = (key?: string) => (key ? resolveFood(key, locale, label).catch(() => null) : Promise.resolve(null));
-    Promise.all([load(params.a), load(params.b)]).then((pair) => {
-      if (alive) setFoods(pair);
-    });
-    return () => {
-      alive = false;
-    };
+    const one = (key?: string) => (key ? resolveFood(key, locale, label) : Promise.resolve(null));
+    void loadKeepingData(() => Promise.all([one(params.a), one(params.b)]), setFoods, setLoadError, () => alive.current);
   }, [params.a, params.b, locale, t]);
+  useEffect(() => {
+    alive.current = true;
+    load();
+    return () => {
+      alive.current = false;
+    };
+  }, [load]);
 
+  if (loadError) {
+    return (
+      <Screen>
+        <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />
+      </Screen>
+    );
+  }
   if (!foods) return <Loading />;
   const [a, b] = foods;
   if (!a || !b) {
