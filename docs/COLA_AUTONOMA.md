@@ -14,7 +14,7 @@ Trabajo que no necesita aprobación de Marcos. Lo autorizan sus permisos fijos d
 
 9. [x] **Suplementos ES/EN:** misma revisión que en ejercicios. Que coincidan los dos idiomas, que la fuente y las advertencias estén presentes y que «consulta con tu médico» aparezca en cada ficha. Solo errores de datos; nada de contenido de salud nuevo.
 10. [ ] **Cobertura de pruebas:** medir con `jest --coverage` y añadir pruebas a los módulos de `src/lib` con menos cobertura y lógica importante (metas, respaldos, compras, fechas).
-11. [ ] **Errores y sin conexión:** revisar que cada pantalla que carga datos muestre un aviso con «Reintentar» (`loadGuard`, `ErrorNote`) y no se quede en blanco. Arreglar las que falten.
+11. [x] **Errores y sin conexión:** revisar que cada pantalla que carga datos muestre un aviso con «Reintentar» (`loadGuard`, `ErrorNote`) y no se quede en blanco. Arreglar las que falten.
 12. [x] **Seguridad del servidor y del repositorio:** buscar secretos en el repo, revisar la validación de entradas en `server/` y que los datos de salud no salgan del teléfono sin consentimiento. Solo informe más arreglos evidentes.
 
 13. [x] **Alias en inglés de suplementos:** añadir `akaEn` a las 161 fichas que solo tienen alias en español. Es traducción de nombres, sin contenido de salud. El buscador sigue usando ambos.
@@ -31,3 +31,4 @@ Trabajo que no necesita aprobación de Marcos. Lo autorizan sus permisos fijos d
 - 29 nov · Tarea 9: suplementos. 512 fichas revisadas y 1 corrección. 161 fichas sin `akaEn` y 42 que solo citan la etiqueta, en `docs/REVISION_SUPLEMENTOS_2026-11-29.md`.
 - 29 nov · Tarea 12: seguridad. No hay secretos en el historial ni hallazgos altos. Marcos debe confirmar la longitud de 2 claves del servidor (`docs/REVISION_SEGURIDAD_2026-11-29.md`).
 - 29 nov · Tarea 13: `akaEn` en 325 suplementos, con 7 dudas anotadas en la revisión de suplementos.
+- 29 nov · Tarea 11: 30 pantallas con aviso y «Reintentar». Ya no se sobrescriben datos reales si falla la lectura (`docs/REVISION_ERRORES_2026-11-29.md`).
