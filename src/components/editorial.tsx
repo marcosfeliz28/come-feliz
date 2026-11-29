@@ -9,6 +9,7 @@ import { BRAND } from '../config';
 import { useReducedMotion } from '../lib/motion';
 import { CONTENT_MAX_WIDTH, ED_RADIUS, edType, font, useColors, useIsLight } from '../theme';
 import { Text } from './typography';
+import { TopInsetCover } from './TopInsetCover';
 
 /**
  * Building blocks of the five editorial screens (Hoy, Registrar, Progreso, Coach, Ajustes), built to match
@@ -43,18 +44,21 @@ export function EdScreen({ children, contentStyle, scrollRef, ...rest }: ScrollV
   const c = useColors();
   const insets = useSafeAreaInsets();
   return (
-    <ScrollView
-      ref={scrollRef}
-      style={{ flex: 1, backgroundColor: c.edBackground }}
-      contentContainerStyle={[
-        { paddingTop: insets.top + 8, paddingBottom: ED.group, gap: ED.gap, width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center' },
-        contentStyle,
-      ]}
-      keyboardShouldPersistTaps="handled"
-      {...rest}
-    >
-      {children}
-    </ScrollView>
+    <View style={{ flex: 1, backgroundColor: c.edBackground }}>
+      <TopInsetCover color={c.edBackground} />
+      <ScrollView
+        ref={scrollRef}
+        style={{ flex: 1, backgroundColor: c.edBackground }}
+        contentContainerStyle={[
+          { paddingTop: insets.top + 8, paddingBottom: ED.group, gap: ED.gap, width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center' },
+          contentStyle,
+        ]}
+        keyboardShouldPersistTaps="handled"
+        {...rest}
+      >
+        {children}
+      </ScrollView>
+    </View>
   );
 }
 
