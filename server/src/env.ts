@@ -57,6 +57,15 @@ export interface Env {
   COACH_BOX_KEY?: string;
   /** Ed25519 private key (PKCS#8, base64url) that signs each service's validity for the app. Secret. */
   PLANS_SIGNING_KEY?: string;
+  /**
+   * "true" turns on Marcos's assistant (docs/ASISTENTE_COACH_CLAUDE.md): /v1/coach-app/assistant/*. Needs ANTHROPIC_API_KEY.
+   * Default "false": those routes answer 503 not_enabled.
+   */
+  ASSISTANT_ENABLED?: string;
+  /** Model of the assistant (default: DEFAULT_MODEL). Change it here, no code change needed. */
+  COACH_ASSISTANT_MODEL?: string;
+  /** Assistant requests per hour for the whole coach program. Default 300, clamped to 1–10000. */
+  ASSISTANT_REQUESTS_PER_HOUR?: string;
   WHATSAPP_NUMBER?: string;
   /** Email for refunds of challenges and plans, shown in the terms (owner, 5 October 2026). Empty: not shown yet. */
   CONTACT_EMAIL?: string;
@@ -208,6 +217,15 @@ export function plansEnabled(env: Env): boolean {
 
 export function chatEnabled(env: Env): boolean {
   return ["true", "1", "yes"].includes((env.CHAT_ENABLED ?? "").trim().toLowerCase());
+}
+
+/** Marcos's assistant (/v1/coach-app/assistant/*). Off unless "true". */
+export function assistantEnabled(env: Pick<Env, "ASSISTANT_ENABLED">): boolean {
+  return ["true", "1", "yes"].includes((env.ASSISTANT_ENABLED ?? "").trim().toLowerCase());
+}
+
+export function assistantRequestsPerHour(env: Pick<Env, "ASSISTANT_REQUESTS_PER_HOUR">): number {
+  return clampedIntVar(env.ASSISTANT_REQUESTS_PER_HOUR, 300, 1, 10_000);
 }
 
 export function coachMessagesEnabled(env: Env): boolean {
