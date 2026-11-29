@@ -266,12 +266,15 @@ type FieldProps = TextInputProps & {
  * A short label (a field or macro name) that never breaks inside a word: when its longest word is wider than the box,
  * the font shrinks just enough for it to fit (`lib/textFit.ts`). It must sit where it gets the full width of its column.
  */
-export function WordFitText({ text, style }: { text: string; style: TextStyle }) {
+export function WordFitText({ text, style, em }: { text: string; style: TextStyle; em?: number }) {
   const { fontScale } = useWindowDimensions();
   const [width, setWidth] = useState(0);
   const size = style.fontSize ?? font.body;
+  const fitted = fitWordSize(text, size, width, Math.max(1, fontScale), em);
+  // The line height follows the size, so a shrunk label does not keep the room of the big one.
+  const line = style.lineHeight !== undefined && fitted < size ? Math.ceil((style.lineHeight * fitted) / size) : style.lineHeight;
   return (
-    <Text style={[style, { fontSize: fitWordSize(text, size, width, Math.max(1, fontScale)) }]} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
+    <Text style={[style, { fontSize: fitted, lineHeight: line }]} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
       {text}
     </Text>
   );

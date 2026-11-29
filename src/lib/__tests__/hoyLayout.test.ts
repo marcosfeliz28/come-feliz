@@ -1,4 +1,4 @@
-import { BALANCE_LABEL_MIN_SIZE, fitLabelSize, shouldStackBalance, shouldStackHoyCards, shouldStackMeals, waterScaleMarks, waterScalePlan } from '../hoyLayout';
+import { BALANCE_LABEL_MIN_SIZE, fitLabelSize, shouldStackBalance, shouldStackHoyCards, shouldStackMeals, waterScaleMarks, waterScalePlan, waterScaleRowHeight, shouldStackQuickTiles } from '../hoyLayout';
 
 describe('shouldStackHoyCards', () => {
   it('stacks below 375 wide', () => {
@@ -85,5 +85,32 @@ describe('shouldStackMeals', () => {
   });
   it('tolerates bad numbers', () => {
     expect(shouldStackMeals(NaN, NaN, NaN)).toBe(false);
+  });
+});
+
+describe('water scale row at font scale 1, 1.3 and 2.0', () => {
+  it('is as tall as one enlarged line so the button below never covers the numbers', () => {
+    expect(waterScaleRowHeight(22, 1)).toBe(22);
+    expect(waterScaleRowHeight(22, 1.3)).toBe(29);
+    expect(waterScaleRowHeight(22, 2)).toBe(44);
+  });
+  it('never shrinks below one line, and ignores bad numbers', () => {
+    expect(waterScaleRowHeight(22, 0.8)).toBe(22);
+    expect(waterScaleRowHeight(NaN, NaN)).toBe(22);
+  });
+  it('hides the half label when enlarged numbers leave no gap', () => {
+    // 320 card beside nothing: track 250 wide, numbers 2.0 x wider.
+    expect(waterScalePlan(250, [20, 60, 60]).showHalf).toBe(true);
+    expect(waterScalePlan(250, [40, 120, 120]).showHalf).toBe(false);
+  });
+});
+
+describe('shouldStackQuickTiles', () => {
+  it('stacks the scan / photo / voice tiles only with enlarged system text', () => {
+    expect(shouldStackQuickTiles(1)).toBe(false);
+    expect(shouldStackQuickTiles(1.15)).toBe(false);
+    expect(shouldStackQuickTiles(1.3)).toBe(true);
+    expect(shouldStackQuickTiles(2)).toBe(true);
+    expect(shouldStackQuickTiles(NaN)).toBe(false);
   });
 });

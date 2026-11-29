@@ -7,6 +7,7 @@ import { Text } from './typography';
 import { currentLocale } from '../i18n';
 import { mealArtFor, type FoodArtKind } from '../lib/foodArt';
 import { foodPhotoFor, mealPhotoFor } from '../lib/foodPhotoMatch';
+import { shouldStackQuickTiles } from '../lib/hoyLayout';
 import { formatFixed, formatNumber } from '../lib/format';
 import type { Goals, LogEntry, MacroTotals, MealType } from '../lib/types';
 import { parseDecimal } from '../lib/units';
@@ -14,7 +15,7 @@ import { font, radius, spacing, useColors } from '../theme';
 import { MultiRing, ProgressRing } from './charts';
 import { FoodArt } from './FoodArt';
 
-import { Button, Field, IconButton, useTextScale, type IconName } from './ui';
+import { Button, Field, IconButton, useTextScale, WordFitText, type IconName } from './ui';
 
 /** A label part as a sentence: a period only if it doesn't already end in one, «?» or «!» (no «?.»). */
 const sentence = (s: string) => (/[.?!…]$/.test(s.trim()) ? s.trim() : `${s.trim()}.`);
@@ -255,15 +256,19 @@ export function LogButton({ onLog }: { onLog: () => void }) {
 /** The other ways to log (scan, photo, voice) as three equal tiles; none logs anything by itself. */
 export function QuickTiles({ quick }: { quick: QuickAction[] }) {
   const c = useColors();
+  const { fontScale } = useWindowDimensions();
+  // Enlarged system text: one tile per row, so the label gets the whole width and never breaks inside a word.
+  const stacked = shouldStackQuickTiles(fontScale);
   return (
-    <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+    <View style={{ flexDirection: stacked ? 'column' : 'row', gap: spacing.sm }}>
       {quick.map((q) => (
         <Pressable
           key={q.label}
           onPress={q.onPress}
           accessibilityRole="button"
+          accessibilityLabel={q.label}
           style={({ pressed }) => ({
-            flex: 1,
+            ...(stacked ? { flexDirection: 'row' as const } : { flex: 1 }),
             alignItems: 'center',
             justifyContent: 'center',
             gap: 6,
@@ -276,9 +281,7 @@ export function QuickTiles({ quick }: { quick: QuickAction[] }) {
           })}
         >
           <Ionicons name={q.icon} size={26} color={c.primary} />
-          <Text numberOfLines={2} style={{ color: c.primary, fontSize: font.small, fontWeight: '700', textAlign: 'center' }}>
-            {q.label}
-          </Text>
+          <WordFitText text={q.label} style={{ color: c.primary, fontSize: font.small, fontWeight: '700', textAlign: 'center', ...(stacked ? { flex: 1, minWidth: 0 } : { alignSelf: 'stretch' }) }} />
         </Pressable>
       ))}
     </View>
