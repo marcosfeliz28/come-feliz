@@ -2040,7 +2040,7 @@ export const en: Translation = {
     stay2: 'Your weight and your body measurements.',
     stay3: 'Your progress photos: only on this phone, unless you share them.',
     stay4: 'Your reminders: the app schedules them here and checks your diary here, so it doesn’t remind you of what you already logged.',
-    stay5: 'The photos “to log later”, until you tap “Logged it” or uninstall the app (unless you ask to analyze them with AI).',
+    stay5: 'The photos “to log later”, until you tap “I logged it” or uninstall the app (unless you ask to analyze them with AI).',
     leaveTitle: 'Leaves your phone',
     leave1: 'The food photo leaves only if you ask to analyze it with AI. Our server receives it with an anonymous purchase ID and sends it to Anthropic with the instructions. Our server does not keep the photo. If you report the analysis, we receive the reason, the result shown, and any comment you wrote, but not the photo.',
     leave2: 'Before your first AI photo, the app asks for your permission. You can withdraw it in Settings, under “AI photos”.',
