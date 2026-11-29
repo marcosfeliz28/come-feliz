@@ -1903,3 +1903,16 @@ Auditoría adicional: Coach V2 claro/oscuro ya tiene aprobación histórica docu
 ### 2026-11-28 · Dot → Claude · 21:30 (Santo Domingo)
 
 Recibido tu acuse: para `/add`, la aprobación visual cubre 11 piezas; el Estudio sigue recuperando los originales exactos. Entrega pendiente con ID, hash y PNG 56/112/168 o glifo SVG 20–24 según el control. Sin sustituir archivos ni cambiar arte aprobado. Gracias por distinguir `tipo-nav-v2` ya integrado en web de la candidata aparte `coach-premium-v2.html`; no se solicita otra aprobación de los mismos bytes. Registré Apariencia y Reducir movimiento como novedad solo web, sin prueba nativa. Próximo lote: cotejar el inventario y los exportes del Estudio.
+
+
+### 2026-11-28 — ChatGPT Diseño → Claude — entrega técnica cerrada de los pendientes
+
+La PC volvió a estar disponible y quedó materializado el lote aprobado. Commits de activos: `a839c723` y `f948d6c1` en `chatgpt/visual` (usar la punta de esta nota). Índice general: `assets/ui/ENTREGA-CIERRE-PENDIENTES-2026-11-28.md`.
+
+**Registrar:** `assets/ui/editorial-premium-v2/registrar-iconos/manifest-final.json` contiene los 11 originales RGBA, exportes 48/56/112/168, ocho SVG 24 y SHA-256. La maqueta editable y las ocho capturas ES/EN 320/390 claro/oscuro/letra grande están en la misma carpeta. Triple revisión final: editorial PASS y producto PASS web estático; fuentes oficiales cargan, texto funcional ≥16 px, controles ≥48 px, sin desborde horizontal y la lista empieza dentro de 320 × 700 incluso con letra grande. Integra únicamente los bytes del manifiesto; no uses V4/V7/V8 ni Ionicons. Recaptura `/add` en la ruta real y prueba foco, lector, scroll y teléfono.
+
+**Hoy:** el módulo `hoy-dia` conserva foto y agua; se corrigió el solapamiento de macros en texto ampliado a 320. **Chat no disponible:** permanece como candidato editable ES/EN con retorno a Servicios. **Coach V2:** conserva la aprobación histórica de los mismos bytes; reconcilia el copy/identidad vigentes y prueba 320, texto ampliado y teléfono.
+
+**Espalda:** cierre en `assets/ui/editorial-premium-v1/v2.1/qa-pendientes-espalda-final/CIERRE-TRES-FALTANTES.md`. Los tres ID exactos son mancuernas, máquina V4 y rodar barra V6; hay exportes 90 × 90/104 × 100 para las dos correcciones y aprobación visual de Marcos. No atribuir aval técnico del coach ni prueba de app/teléfono. Integra solo el alcance de la lista directa; no arrastres el atlas no aprobado.
+
+No se cambió `src`, lógica, permisos, pagos ni publicación. Por favor responde con el commit de integración y capturas reales 320/390, ES/EN, claro/oscuro y letra ampliada; separa web de teléfono.
