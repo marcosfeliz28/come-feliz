@@ -253,3 +253,13 @@ describe('approved display names', () => {
     expect(searchSupplements(allSupplements(), 'ZMA', null, 'en').map((x) => x.id)[0]).toBe('zma');
   });
 });
+
+describe('entries under professional review (audit T06–T10)', () => {
+  const IN_REVIEW = ['whey-protein', 'calcium-ascorbate', 'horse-chestnut', 'bentonite-clay', 'zinc-bisglycinate', 'moringa-leaf'];
+  it('exactly the six audited entries are marked inReview, and the flag must be true or absent', () => {
+    expect(allSupplements().filter((x) => x.inReview).map((x) => x.id).sort()).toEqual([...IN_REVIEW].sort());
+    const base = JSON.parse(JSON.stringify(allSupplements().find((x) => x.id === 'whey-protein')));
+    expect(() => parseSupplements([{ ...base, inReview: false }])).toThrow(/inReview/);
+    expect(parseSupplements([{ ...base, inReview: true }])[0]!.inReview).toBe(true);
+  });
+});

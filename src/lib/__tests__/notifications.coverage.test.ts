@@ -10,7 +10,8 @@ const mockN = {
   getPermissionsAsync: jest.fn(),
   requestPermissionsAsync: jest.fn(),
   setNotificationChannelAsync: jest.fn(),
-  cancelAllScheduledNotificationsAsync: jest.fn(),
+  getAllScheduledNotificationsAsync: jest.fn(),
+  cancelScheduledNotificationAsync: jest.fn(),
   scheduleNotificationAsync: jest.fn(),
 };
 const mockDb = {
@@ -64,6 +65,10 @@ beforeEach(() => {
   jest.clearAllMocks();
   mockN.getPermissionsAsync.mockResolvedValue({ granted: true, canAskAgain: true });
   mockN.requestPermissionsAsync.mockResolvedValue({ granted: true });
+  mockN.getAllScheduledNotificationsAsync.mockResolvedValue([]);
+  mockN.cancelScheduledNotificationAsync.mockResolvedValue(undefined);
+  let idSeq = 0;
+  mockN.scheduleNotificationAsync.mockImplementation(async () => `new-${++idSeq}`);
   mockDb.getActiveFast.mockResolvedValue(null);
   mockDb.getEntriesInRange.mockResolvedValue([]);
   mockDb.getWaterRange.mockResolvedValue([]);
@@ -145,13 +150,14 @@ describe('deviceTimeZone and loadPlannedInfo', () => {
 describe('applyReminders', () => {
   it('on the web nothing is cancelled or scheduled', async () => {
     await load('web').applyReminders(settings({ breakfast: { enabled: true, hour: 8, minute: 0 } }), texts);
-    expect(mockN.cancelAllScheduledNotificationsAsync).not.toHaveBeenCalled();
+    expect(mockN.getAllScheduledNotificationsAsync).not.toHaveBeenCalled();
     expect(mockDb.kvSet).not.toHaveBeenCalled();
   });
 
   it('everything off: old reminders are cancelled and the plan says 0', async () => {
+    mockN.getAllScheduledNotificationsAsync.mockResolvedValue([{ identifier: 'old-1' }, { identifier: 'old-2' }]);
     await load().applyReminders(settings(), texts);
-    expect(mockN.cancelAllScheduledNotificationsAsync).toHaveBeenCalledTimes(1);
+    expect(mockN.cancelScheduledNotificationAsync.mock.calls.map((c) => c[0])).toEqual(['old-1', 'old-2']);
     expect(mockN.scheduleNotificationAsync).not.toHaveBeenCalled();
     expect(planned()).toMatchObject({ count: 0, zone: 'America/New_York' });
   });
@@ -237,15 +243,52 @@ describe('applyReminders', () => {
     expect(mockN.setNotificationChannelAsync).not.toHaveBeenCalled();
   });
 
+  it('the new schedule is created first and the old reminders are cancelled only afterwards', async () => {
+    const order: string[] = [];
+    mockN.getAllScheduledNotificationsAsync.mockResolvedValue([{ identifier: 'old-1' }]);
+    mockN.scheduleNotificationAsync.mockImplementation(async () => {
+      order.push('schedule');
+      return 'new';
+    });
+    mockN.cancelScheduledNotificationAsync.mockImplementation(async (id: string) => void order.push(`cancel:${id}`));
+    await load().applyReminders(settings({ dinner: { enabled: true, hour: 19, minute: 0 } }), texts);
+    expect(order[order.length - 1]).toBe('cancel:old-1');
+    expect(order.filter((o) => o === 'schedule').length).toBeGreaterThan(0);
+    expect(order.indexOf('cancel:old-1')).toBeGreaterThan(order.lastIndexOf('schedule'));
+  });
+
+  it('if reading the data fails, the old reminders stay untouched', async () => {
+    mockN.getAllScheduledNotificationsAsync.mockResolvedValue([{ identifier: 'old-1' }]);
+    mockDb.getEntriesInRange.mockRejectedValue(new Error('db'));
+    await expect(load().applyReminders(settings({ dinner: { enabled: true, hour: 19, minute: 0 } }), texts)).rejects.toThrow('db');
+    expect(mockN.cancelScheduledNotificationAsync).not.toHaveBeenCalled();
+  });
+
+  it('if scheduling fails midway, what was just created is removed and the old reminders stay', async () => {
+    mockN.getAllScheduledNotificationsAsync.mockResolvedValue([{ identifier: 'old-1' }]);
+    let n = 0;
+    mockN.scheduleNotificationAsync.mockImplementation(async () => {
+      if (++n === 3) throw new Error('native failure');
+      return `new-${n}`;
+    });
+    await expect(load().applyReminders(settings({ dinner: { enabled: true, hour: 19, minute: 0 } }), texts)).rejects.toThrow('native failure');
+    const cancelled = mockN.cancelScheduledNotificationAsync.mock.calls.map((c) => c[0]);
+    expect(cancelled).toEqual(['new-1', 'new-2']);
+    expect(cancelled).not.toContain('old-1');
+  });
+
   it('quick successive changes run one after another, and a failure does not block the next one', async () => {
     const order: string[] = [];
-    mockN.cancelAllScheduledNotificationsAsync
+    mockN.getAllScheduledNotificationsAsync
       .mockImplementationOnce(async () => {
         await Promise.resolve();
         order.push('first');
         throw new Error('native failure');
       })
-      .mockImplementationOnce(async () => void order.push('second'));
+      .mockImplementationOnce(async () => {
+        order.push('second');
+        return [];
+      });
     const n = load();
     const a = n.applyReminders(settings(), texts);
     const b = n.applyReminders(settings(), texts);

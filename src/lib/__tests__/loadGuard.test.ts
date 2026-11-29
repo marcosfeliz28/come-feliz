@@ -45,3 +45,14 @@ test('a stale read changes nothing', async () => {
   expect(apply).not.toHaveBeenCalled();
   expect(setError).not.toHaveBeenCalled();
 });
+
+describe('runGuarded', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports -- loaded here to keep the file's imports as they were
+  const { runGuarded } = require('../loadGuard') as typeof import('../loadGuard');
+  it('a failed write raises the error flag and returns false; the next success clears it', async () => {
+    const flags: boolean[] = [];
+    expect(await runGuarded(async () => { throw new Error('disk full'); }, (f) => flags.push(f))).toBe(false);
+    expect(await runGuarded(async () => undefined, (f) => flags.push(f))).toBe(true);
+    expect(flags).toEqual([true, false]);
+  });
+});

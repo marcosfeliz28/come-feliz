@@ -16,7 +16,7 @@ import { HIGGSFIELD_EMPTY, HIGGSFIELD_OBJECTS, TOOL_OBJECTS } from '../../compon
 import { Card, Chip, Divider, EmptyState, ErrorNote, InfoNote, ListRow, SectionTitle, Segmented, Small, useTextScale, type IconName } from '../../components/ui';
 import { getDailyTotals, getWaterRange, listCompleteDays, listWeights, listWorkoutSetsForDate, type DayTotals, type WeightRow } from '../../db/repo';
 import { currentLocale } from '../../i18n';
-import { averageOfLogged, dailyBars, weeklyBars } from '../../lib/chartData';
+import { averageOfLogged, dailyBars, hasNoProgressData, weeklyBars } from '../../lib/chartData';
 import { fromDateKey, lastNDays, todayKey } from '../../lib/dates';
 import { loadKeepingData } from '../../lib/loadGuard';
 import { formatDateLong, formatDateShort, formatDayMonth, formatFixed, formatNumber, formatWeekdayShort } from '../../lib/format';
@@ -198,7 +198,7 @@ export default function ProgressScreen() {
 
       {locked ? (
         <LockedCard title={t('progress.lockedTitle')} body={t('progress.lockedBody')} icon="stats-chart" />
-      ) : !data ? null : logged.length === 0 && data.weights.length === 0 ? (
+      ) : !data ? null : hasNoProgressData(data.days, data.weights.length) ? (
         <EmptyState icon="stats-chart-outline" object={HIGGSFIELD_EMPTY.stats} text={t('progress.noData')} />
       ) : (
         <>

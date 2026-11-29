@@ -33,3 +33,12 @@ export function parseDecimal(text: string): number {
   if (!/^\d*\.?\d+$|^\d+\.$/.test(cleaned)) return NaN;
   return Number(cleaned);
 }
+
+/**
+ * The kilos to save when a weigh-in is edited. If the text is exactly what the field showed, the stored
+ * value is kept (moving only the date must not round 80.13 kg to 80.1 or 80.15); otherwise the typed value.
+ */
+export function editedWeightKg(originalKg: number, typed: string, shown: string, units: UnitSystem): number {
+  if (typed === shown) return originalKg;
+  return Math.round(inputWeightToKg(parseDecimal(typed), units) * 100) / 100;
+}

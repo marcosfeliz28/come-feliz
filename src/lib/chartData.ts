@@ -92,3 +92,11 @@ export function rangeTicks(min: number, max: number): number[] {
   for (let v = first; v < hi + step * 0.999; v += step) ticks.push(Math.round(v * 1000) / 1000);
   return ticks;
 }
+
+/**
+ * True when the period has nothing at all to draw: no logged day and no weight. It looks at the data
+ * BEFORE the «Solo completos» filter, so the filter control never disappears with its own result (audit L04).
+ */
+export function hasNoProgressData(days: readonly DayKcal[], weightCount: number): boolean {
+  return weightCount === 0 && !days.some((d) => d.kcal > 0);
+}

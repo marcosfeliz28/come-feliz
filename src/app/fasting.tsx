@@ -11,7 +11,7 @@ import { Button, Card, Chip, ErrorNote, IconButton, LeadCell, Loading, PageHeade
 import { deleteFast, endFast, getActiveFast, kvGet, kvSet, listFasts, previousFastEnd, setFastStart, startFast } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey, toDateKey } from '../lib/dates';
-import { loadKeepingData } from '../lib/loadGuard';
+import { loadKeepingData, runGuarded } from '../lib/loadGuard';
 import {
   clampStart,
   FASTING_HOURS,
@@ -48,6 +48,9 @@ export default function FastingScreen() {
   const [active, setActive] = useState<Fast | null>(null);
   const [history, setHistory] = useState<Fast[]>([]);
   const [busy, setBusy] = useState(false);
+  /** A save failed (database full or unavailable): say so instead of leaving the screen as if it worked. */
+  const [saveError, setSaveError] = useState(false);
+  const guarded = (task: () => Promise<void>) => runGuarded(task, setSaveError);
   /** «Otras horas» chosen: the − and + buttons stay even when they land on 14, 16 or 18. */
   const [customMode, setCustomMode] = useState(false);
 
@@ -99,36 +102,43 @@ export default function FastingScreen() {
     return day === todayKey() ? time : t('fasting.dayAndTime', { day: formatDateLong(day, locale), time });
   };
 
-  const choose = async (h: number) => {
-    setHours(h);
-    await kvSet('fastingHours', h);
-  };
+  const choose = (h: number) =>
+    guarded(async () => {
+      await kvSet('fastingHours', h);
+      setHours(h);
+    });
 
-  const acceptNotice = async () => {
-    await kvSet('fastingNotice', FASTING_NOTICE_VERSION);
-    setNoticeOk(true);
-  };
+  const acceptNotice = () =>
+    guarded(async () => {
+      await kvSet('fastingNotice', FASTING_NOTICE_VERSION);
+      setNoticeOk(true);
+    });
 
   const start = async () => {
     if (busy) return;
     setBusy(true);
+    let started = false;
     try {
       // The fast starts right away, whatever happens with the permission question.
-      await startFast(hours, Date.now());
-      await reload();
+      started = await guarded(async () => {
+        await startFast(hours, Date.now());
+        await reload();
+      });
     } finally {
       setBusy(false);
     }
+    if (!started) return;
     // Then the notification at the end: asked once; planned with the reminders once it's answered.
     await ensurePermission().catch(() => false);
     touchData();
   };
 
-  const finish = async (fast: Fast) => {
-    await endFast(fast.id, Date.now());
-    touchData();
-    await reload();
-  };
+  const finish = (fast: Fast) =>
+    guarded(async () => {
+      await endFast(fast.id, Date.now());
+      touchData();
+      await reload();
+    });
 
   const confirmFinish = (fast: Fast) => {
     if (fastStatus(fast, Date.now()).reached) {
@@ -142,11 +152,13 @@ export default function FastingScreen() {
   };
 
   const moveStart = async (fast: Fast, delta: number) => {
-    const next = clampStart(fast.startedAt + delta, Date.now(), await previousFastEnd(fast.startedAt));
-    if (next === fast.startedAt) return;
-    await setFastStart(fast.id, next);
-    touchData();
-    await reload();
+    await guarded(async () => {
+      const next = clampStart(fast.startedAt + delta, Date.now(), await previousFastEnd(fast.startedAt));
+      if (next === fast.startedAt) return;
+      await setFastStart(fast.id, next);
+      touchData();
+      await reload();
+    });
   };
 
   const remove = (fast: Fast) =>
@@ -156,8 +168,10 @@ export default function FastingScreen() {
         text: t('common.delete'),
         style: 'destructive',
         onPress: async () => {
-          await deleteFast(fast.id);
-          await reload();
+          await guarded(async () => {
+            await deleteFast(fast.id);
+            await reload();
+          });
         },
       },
     ]);
@@ -169,6 +183,7 @@ export default function FastingScreen() {
       <Stack.Screen options={{ title: '' }} />
       <PageHeader eyebrow={t('fasting.eyebrow')} title={t('fasting.title')} subtitle={t('fasting.subtitle')} />
       {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={() => void reload()} />}
+      {saveError && <ErrorNote text={t('fasting.saveError')} />}
 
       {!noticeOk && (
         <Card style={{ gap: spacing.md, borderWidth: 1, borderColor: c.warning }}>

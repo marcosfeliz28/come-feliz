@@ -52,6 +52,11 @@ export type Supplement = {
    * the studies the source describes; 'none' = the source gives no amount (risky ones say so in the text).
    */
   dose?: { kind: SupplementDoseKind; text: { es: string; en: string }; source: string };
+  /**
+   * True while a professional reviews this entry (audit T06–T10): the screen says so and shows no amounts, because
+   * the amount text is not (yet) supported by the cited source. Only a professional's sign-off removes it.
+   */
+  inReview?: true;
   reviewed: false;
 };
 
@@ -164,6 +169,7 @@ const ENTRY_KEYS = [
   'foods',
   'forms',
   'dose',
+  'inReview',
   'reviewed',
 ];
 
@@ -393,6 +399,7 @@ function parseOne(raw: unknown, index: number): Supplement {
   }
 
   if (raw.reviewed !== false) fail(`${at}.reviewed`, 'must be false until a professional reviews it');
+  if (raw.inReview !== undefined && raw.inReview !== true) fail(`${at}.inReview`, 'must be true or absent');
 
   const out: Supplement = {
     id,
@@ -414,6 +421,7 @@ function parseOne(raw: unknown, index: number): Supplement {
   if (foods) out.foods = foods;
   if (forms) out.forms = forms;
   if (dose) out.dose = dose;
+  if (raw.inReview === true) out.inReview = true;
   return out;
 }
 

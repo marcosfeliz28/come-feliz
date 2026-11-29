@@ -42,8 +42,14 @@ describe('fasting (improvement 11)', () => {
 
 describe('protein per meal (improvement 19)', () => {
   it('ideas from the daily goal, in steps of 5 g', () => {
-    expect(suggestSplit('balanced', 180)).toEqual({ breakfast: 45, lunch: 65, dinner: 55, snack: 20 });
+    expect(suggestSplit('balanced', 180)).toEqual({ breakfast: 45, lunch: 60, dinner: 55, snack: 20 });
     expect(suggestSplit('even', 150)).toEqual({ breakfast: 50, lunch: 50, dinner: 50, snack: 0 });
+    // Audit L08: the suggestion adds up to the goal (rounded to 5 g), never above it.
+    for (const kind of ['balanced', 'even', 'biggerLunch'] as const) {
+      for (const goal of [60, 85, 100, 105, 133, 150, 180, 241]) {
+        expect(splitTotal(suggestSplit(kind, goal))).toBe(Math.round(goal / 5) * 5);
+      }
+    }
     expect(suggestSplit('biggerLunch', 120)).toEqual({ breakfast: 25, lunch: 55, dinner: 30, snack: 10 });
   });
 

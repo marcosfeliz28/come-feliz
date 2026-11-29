@@ -47,7 +47,7 @@ test('one template serves every catalog entry: name, evidence, cautions and the 
 });
 
 test('an entry with an amount shows it with its source; one without a photo shows the plain status line', () => {
-  const withDose = allSupplements().find((s) => s.dose && !approvedSupplementPhoto(s.id));
+  const withDose = allSupplements().find((s) => s.dose && !s.inReview && !approvedSupplementPhoto(s.id));
   expect(withDose).toBeDefined();
   render(withDose!.id);
   expect(has(i18n.t(`supplements.ed.doseTitleKind.${withDose!.dose!.kind}`))).toBe(true);
@@ -160,4 +160,12 @@ test('zma shows the generic approved name in the entry, its accessibility label 
   expect(has('Zinc, magnesio y vitamina B6')).toBe(true);
   expect(has('ZMA (zinc, magnesio y vitamina B6)')).toBe(false);
   expect(allSupplements().find((x) => x.id === 'zma')!.name.es).toBe('ZMA (zinc, magnesio y vitamina B6)');
+});
+
+test('an entry in professional review shows the review title and no amounts', () => {
+  const inReview = allSupplements().find((s) => s.inReview && s.dose);
+  expect(inReview).toBeDefined();
+  render(inReview!.id);
+  expect(has(i18n.t('supplements.ed.inReviewTitle'))).toBe(true);
+  expect(has(inReview!.dose!.text[i18n.language === 'en' ? 'en' : 'es'])).toBe(false);
 });

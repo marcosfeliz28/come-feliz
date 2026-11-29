@@ -111,61 +111,69 @@ export function applyReminders(settings: ReminderSettings, texts: ReminderTexts)
   return run;
 }
 
+type Request = { content: { title: string; body: string }; date: Date };
+
+/**
+ * Plans first, replaces after: the new schedule is built completely (every read can fail without
+ * touching what is already scheduled); then the new notifications are scheduled and only once they all
+ * are, the old ones are cancelled. If scheduling fails midway, the ones just created are removed and
+ * the old reminders stay.
+ */
 async function reschedule(settings: ReminderSettings, texts: ReminderTexts): Promise<void> {
   // Nothing to plan on the web: the screen says reminders are only on the phone (notificationAccess).
   if (Platform.OS === 'web') return;
-  await Notifications.cancelAllScheduledNotificationsAsync();
+  const requests: Request[] = [];
   // The end of a running fast (improvement 11), if it is still ahead and the person allowed notifications.
   const fast = await getActiveFast();
   const fastEnd = fast ? fastStatus(fast, Date.now()) : null;
   if (fast && fastEnd && !fastEnd.reached && (await Notifications.getPermissionsAsync()).granted) {
-    await ensureChannel(texts.channel);
-    await Notifications.scheduleNotificationAsync({
-      content: { title: texts.fastDone(fast.targetHours), body: texts.body },
-      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(fastEnd.endsAt), channelId: 'reminders' },
-    });
+    requests.push({ content: { title: texts.fastDone(fast.targetHours), body: texts.body }, date: new Date(fastEnd.endsAt) });
   }
 
   const anyEnabled =
     settings.breakfast.enabled || settings.lunch.enabled || settings.dinner.enabled || settings.water.enabled;
   // Without permission nothing is scheduled, and the screen says so instead of counting wishes.
-  if (!anyEnabled || !(await Notifications.getPermissionsAsync()).granted) {
-    await kvSet(PLANNED_KEY, { count: 0, zone: deviceTimeZone(), at: new Date().toISOString() } satisfies PlannedInfo);
-    return;
+  const allowed = anyEnabled && (await Notifications.getPermissionsAsync()).granted;
+  let planned = 0;
+  if (allowed) {
+    // Smart reminders (improvement 27): skip the meals already logged and the water once the goal is met.
+    const now = new Date();
+    const today = todayKey(now);
+    const [entries, water] = await Promise.all([
+      getEntriesInRange(today, addDays(today, MEAL_DAYS)),
+      getWaterRange(today, addDays(today, WATER_DAYS)),
+    ]);
+    const loggedMeals: Record<string, string[]> = {};
+    for (const e of entries) (loggedMeals[e.date] ??= []).push(e.meal);
+    const waterMl = Object.fromEntries(water.map((w) => [w.date, w.ml]));
+    const plan = planReminders({ settings, now, loggedMeals, waterMl, waterGoalMl: useApp.getState().goals?.waterMl ?? 2000 });
+    for (const r of plan) requests.push({ content: { title: texts[r.kind], body: texts.body }, date: r.at });
+    planned = plan.length;
+    // The return message (improvement 14): one notice 3 days after the last logged day, if that is still ahead.
+    const recent = await getEntriesInRange(addDays(today, -30), today);
+    const lastLogged = recent.reduce<string | null>((last, e) => (last === null || e.date > last ? e.date : last), null);
+    const comeback = comebackAt(lastLogged, now);
+    if (comeback) requests.push({ content: { title: texts.comebackTitle, body: texts.comebackBody }, date: comeback });
   }
-  await ensureChannel(texts.channel);
 
-  // Smart reminders (improvement 27): skip the meals already logged and the water once the goal is met.
-  const now = new Date();
-  const today = todayKey(now);
-  const [entries, water] = await Promise.all([
-    getEntriesInRange(today, addDays(today, MEAL_DAYS)),
-    getWaterRange(today, addDays(today, WATER_DAYS)),
-  ]);
-  const loggedMeals: Record<string, string[]> = {};
-  for (const e of entries) (loggedMeals[e.date] ??= []).push(e.meal);
-  const waterMl = Object.fromEntries(water.map((w) => [w.date, w.ml]));
-  const plan = planReminders({ settings, now, loggedMeals, waterMl, waterGoalMl: useApp.getState().goals?.waterMl ?? 2000 });
-
-  await Promise.all(
-    plan.map((r) =>
-      Notifications.scheduleNotificationAsync({
-        content: { title: texts[r.kind], body: texts.body },
-        trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: r.at, channelId: 'reminders' },
-      }),
-    ),
-  );
-  // The return message (improvement 14): one notice 3 days after the last logged day, if that is still ahead.
-  const recent = await getEntriesInRange(addDays(today, -30), today);
-  const lastLogged = recent.reduce<string | null>((last, e) => (last === null || e.date > last ? e.date : last), null);
-  const comeback = comebackAt(lastLogged, now);
-  if (comeback) {
-    await Notifications.scheduleNotificationAsync({
-      content: { title: texts.comebackTitle, body: texts.comebackBody },
-      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: comeback, channelId: 'reminders' },
-    });
+  const previous = (await Notifications.getAllScheduledNotificationsAsync()).map((n) => n.identifier);
+  if (requests.length > 0) await ensureChannel(texts.channel);
+  const created: string[] = [];
+  try {
+    for (const r of requests) {
+      created.push(
+        await Notifications.scheduleNotificationAsync({
+          content: r.content,
+          trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: r.date, channelId: 'reminders' },
+        }),
+      );
+    }
+  } catch (error) {
+    await Promise.all(created.map((id) => Notifications.cancelScheduledNotificationAsync(id).catch(() => undefined)));
+    throw error;
   }
+  await Promise.all(previous.map((id) => Notifications.cancelScheduledNotificationAsync(id).catch(() => undefined)));
   // The time zone the plan was made in: after a trip or a time change the plan is made again the
   // next time the app comes to the front (src/lib/startup.ts), in the new zone.
-  await kvSet(PLANNED_KEY, { count: plan.length, zone: deviceTimeZone(), at: new Date().toISOString() } satisfies PlannedInfo);
+  await kvSet(PLANNED_KEY, { count: planned, zone: deviceTimeZone(), at: new Date().toISOString() } satisfies PlannedInfo);
 }

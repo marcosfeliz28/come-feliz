@@ -56,3 +56,18 @@ describe('weight axis', () => {
     expect(rangeTicks(NaN, 1)).toEqual([]);
   });
 });
+
+describe('hasNoProgressData (audit L04)', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { hasNoProgressData } = require('../chartData') as typeof import('../chartData');
+  it('ignores the «only complete» filter: days with kcal but none complete are data, so the filter stays reachable', () => {
+    const days = [{ date: '2026-10-01', kcal: 1500 }, { date: '2026-10-02', kcal: 0 }];
+    expect(hasNoProgressData(days, 0)).toBe(false);
+    // The filtered list is empty, the unfiltered one is not.
+    expect(dailyBars('2026-10-01', '2026-10-02', days, new Set(['2026-10-02'])).every((b) => b.value === null)).toBe(true);
+  });
+  it('is empty only with no kcal days and no weights', () => {
+    expect(hasNoProgressData([{ date: '2026-10-02', kcal: 0 }], 0)).toBe(true);
+    expect(hasNoProgressData([], 1)).toBe(false);
+  });
+});

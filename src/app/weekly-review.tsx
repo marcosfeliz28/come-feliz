@@ -1,11 +1,11 @@
 import { Stack, useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { Button, Card, Chip, ErrorNote, Field, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
-import { getDailyTotals, kvGet, kvSet, listCompleteDays, listWeights } from '../db/repo';
+import { getDailyTotals, kvGet, kvSet, kvSetMany, listCompleteDays, listWeights } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { fromDateKey, todayKey } from '../lib/dates';
 import { loadKeepingData } from '../lib/loadGuard';
@@ -15,17 +15,21 @@ import type { Goals } from '../lib/types';
 import { displayWeight, inputWeightToKg, parseDecimal, weightUnit } from '../lib/units';
 import { goalOutOfRange, sanitizeGoals } from '../lib/validate';
 import {
+  acceptedState,
   estimateExpenditure,
   estimateGoalDate,
   MAX_CHANGE_KCAL,
   MIN_LOGGED_DAYS,
   MIN_WEIGH_INS,
+  MIN_WEIGH_SPAN_DAYS,
   proposeGoals,
   reviewWeekKey,
   reviewWindow,
   sanitizeReviewDay,
   sanitizeReviewState,
   sanitizeTargetWeight,
+  showGoalCard,
+  undoneState,
   type Expenditure,
   type ReviewState,
 } from '../lib/weeklyReview';
@@ -49,7 +53,7 @@ export default function WeeklyReviewScreen() {
   const locale = currentLocale();
   const profile = useApp((s) => s.profile);
   const goals = useApp((s) => s.goals);
-  const saveGoals = useApp((s) => s.saveGoals);
+  const busy = useRef(false);
   const [data, setData] = useState<Data | null>(null);
   const [targetText, setTargetText] = useState('');
   const today = todayKey();
@@ -115,25 +119,37 @@ export default function WeeklyReviewScreen() {
   const e = data.expenditure;
   const proposal = e.ok ? proposeGoals({ expenditureKcal: e.kcal, avgIntake: e.avgIntake, profile, goals, now: fromDateKey(today) }) : null;
 
-  const saveState = async (state: ReviewState) => {
-    await kvSet('weeklyReview', state);
-    setData((d) => d && { ...d, state });
+  /**
+   * The new goals and the review state are written in one transaction: either both change or neither,
+   * so a failure can never leave an accepted review without its goal (or the reverse). A second tap while
+   * one is running is ignored.
+   */
+  const commit = async (nextGoals: Goals | null, state: ReviewState) => {
+    if (busy.current) return;
+    busy.current = true;
+    try {
+      await (nextGoals ? kvSetMany({ goals: nextGoals, weeklyReview: state }) : kvSet('weeklyReview', state));
+      if (nextGoals) useApp.setState({ goals: nextGoals });
+      setData((d) => d && { ...d, state });
+    } catch {
+      Alert.alert(t('review.saveError'));
+    } finally {
+      busy.current = false;
+    }
   };
   const accept = async (next: Goals) => {
     if (goalOutOfRange(next)) {
       Alert.alert(t('settings.goalsOutOfRange'));
       return;
     }
-    await saveState({ ...data.state, week, previous: goals });
-    await saveGoals(next);
+    await commit(next, acceptedState(data.state, week, goals));
   };
-  const keep = () => saveState({ ...data.state, week, previous: null });
+  const keep = () => commit(null, { ...data.state, week, previous: null });
   const undo = async () => {
     if (!data.state.previous || goalOutOfRange(data.state.previous)) return;
-    await saveGoals(data.state.previous);
-    await saveState({ ...data.state, previous: null });
+    await commit(data.state.previous, undoneState(data.state));
   };
-  const setPaused = (paused: boolean) => saveState({ ...data.state, paused });
+  const setPaused = (paused: boolean) => commit(null, { ...data.state, paused });
   const setReviewDay = async (day: number) => {
     await kvSet('weeklyReviewDay', day);
     setData((d) => d && { ...d, reviewDay: day });
@@ -184,6 +200,7 @@ export default function WeeklyReviewScreen() {
             <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('review.needData')}</Text>
             <Small>{t('review.loggedProgress', { n: e.logged, total: MIN_LOGGED_DAYS })}</Small>
             <Small>{t('review.weighInProgress', { n: e.weighIns, total: MIN_WEIGH_INS })}</Small>
+            {e.weighIns >= MIN_WEIGH_INS && e.spanDays < MIN_WEIGH_SPAN_DAYS && <Small>{t('review.weighInSpread', { days: MIN_WEIGH_SPAN_DAYS })}</Small>}
           </>
         ) : (
           <Text style={{ color: c.text, fontSize: font.body }}>{t('review.implausible')}</Text>
@@ -191,7 +208,7 @@ export default function WeeklyReviewScreen() {
       </Card>
 
       {/* The goal: a proposal the person accepts, or not. */}
-      {proposal && (
+      {showGoalCard(proposal !== null, data.state, doneThisWeek) && (
         <Card style={{ gap: spacing.md }}>
           <SectionTitle>{t('review.goalTitle')}</SectionTitle>
           {data.state.paused ? (
@@ -205,7 +222,7 @@ export default function WeeklyReviewScreen() {
               {data.state.previous && <Button title={t('review.undo')} variant="secondary" icon="arrow-undo" onPress={undo} />}
               <Small>{t('review.nextWeek')}</Small>
             </>
-          ) : proposal.kind === 'lowIntake' ? (
+          ) : !proposal ? null : proposal.kind === 'lowIntake' ? (
             <>
               <Text style={{ color: c.text, fontSize: font.body }}>{t('review.lowIntake', { intake: n(e.ok ? e.avgIntake : 0), kcal: n(goals.kcal) })}</Text>
               <Button title={t('review.done')} icon="checkmark" onPress={keep} />
