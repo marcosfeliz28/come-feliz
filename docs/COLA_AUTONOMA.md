@@ -15,7 +15,9 @@ Trabajo que no necesita aprobación de Marcos. Lo autorizan sus permisos fijos d
 9. [x] **Suplementos ES/EN:** misma revisión que en ejercicios. Que coincidan los dos idiomas, que la fuente y las advertencias estén presentes y que «consulta con tu médico» aparezca en cada ficha. Solo errores de datos; nada de contenido de salud nuevo.
 10. [ ] **Cobertura de pruebas:** medir con `jest --coverage` y añadir pruebas a los módulos de `src/lib` con menos cobertura y lógica importante (metas, respaldos, compras, fechas).
 11. [ ] **Errores y sin conexión:** revisar que cada pantalla que carga datos muestre un aviso con «Reintentar» (`loadGuard`, `ErrorNote`) y no se quede en blanco. Arreglar las que falten.
-12. [ ] **Seguridad del servidor y del repositorio:** buscar secretos en el repo, revisar la validación de entradas en `server/` y que los datos de salud no salgan del teléfono sin consentimiento. Solo informe más arreglos evidentes.
+12. [x] **Seguridad del servidor y del repositorio:** buscar secretos en el repo, revisar la validación de entradas en `server/` y que los datos de salud no salgan del teléfono sin consentimiento. Solo informe más arreglos evidentes.
+
+13. [ ] **Alias en inglés de suplementos:** añadir `akaEn` a las 161 fichas que solo tienen alias en español. Es traducción de nombres, sin contenido de salud. El buscador sigue usando ambos.
 
 ## Hechas
 - 29 nov · Tarea 2: catálogo de alimentos. Sin errores evidentes; 14 dudas en `docs/REVISION_ALIMENTOS_2026-11-29.md` para el nutricionista; prueba de regresión de energía.
@@ -27,3 +29,4 @@ Trabajo que no necesita aprobación de Marcos. Lo autorizan sus permisos fijos d
 - 29 nov · Tarea 6: accesibilidad, ronda 2 (aria-checked, aria-pressed y buscador de 44 px); informe en `assets/ui/qa/a11y-web-2026-11-29/ronda2/`.
 - 29 nov · Tarea 8: se quitaron 293 líneas sin uso. Las 670 claves i18n que quizá no se usan solo se listan en `docs/REVISION_CODIGO_2026-11-29.md`.
 - 29 nov · Tarea 9: suplementos. 512 fichas revisadas y 1 corrección. 161 fichas sin `akaEn` y 42 que solo citan la etiqueta, en `docs/REVISION_SUPLEMENTOS_2026-11-29.md`.
+- 29 nov · Tarea 12: seguridad. No hay secretos en el historial ni hallazgos altos. Marcos debe confirmar la longitud de 2 claves del servidor (`docs/REVISION_SEGURIDAD_2026-11-29.md`).
