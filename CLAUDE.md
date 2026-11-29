@@ -260,5 +260,9 @@ Cualquier sesión de Claude Code en este proyecto (nube o PC) reparte así, en l
 2. **constructor** (sonnet): programa lo que el explorador encontró y corre `tsc`, `eslint` y `jest`.
 3. **revisor** (sonnet, solo reporta): revisa el trabajo del constructor antes de subirlo.
 4. **obrero** (haiku): trabajo repetitivo con molde y validador (datos, traducciones).
+5. **mensajero** (haiku): pedidos a ChatGPT (sala) y a la PC (encargos) con código y acuse de recibo.
+6. **integrador-imagenes** (sonnet): instala lotes de imágenes aprobados (ficha, SHA, capturas).
+7. **qa-visual** (sonnet, solo reporta): capturas web a 320/390 px en claro y oscuro.
+Guía completa: skill «equipo» (`.claude/skills/equipo/SKILL.md`).
 
 El mensaje tipo: «Usa el explorador para encontrar X; luego el constructor para cambiar Y; luego el revisor». El Cerebro (Opus) solo diseña, une y sube.
