@@ -589,6 +589,7 @@ export function TodayPlanCard({
                 onPress={() => onToggle(h)}
                 accessibilityRole="checkbox"
                 accessibilityState={{ checked: done }}
+                aria-checked={done}
                 accessibilityLabel={label(h) || t('editorial.habitUnnamed')}
                 style={({ pressed }) => ({
                   minHeight: 56,

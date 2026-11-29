@@ -117,6 +117,7 @@ export function FormChoice({ label, selected, onPress, multi = false, grow = fal
       onPress={onPress}
       accessibilityRole={multi ? 'checkbox' : 'radio'}
       accessibilityState={{ checked: selected }}
+      aria-checked={selected}
       accessibilityLabel={accessibilityLabel ?? label}
       style={({ pressed }) => ({
         flexGrow: grow ? 1 : 0,

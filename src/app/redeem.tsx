@@ -93,7 +93,8 @@ export default function RedeemScreen() {
   const active = !!coachUntil && coachTimeActive(coachUntil);
 
   return (
-    <Screen>
+    // On the web there is no store to open, so the page has no control and, at 320, it scrolls: the scroller itself takes focus so the keyboard can scroll it.
+    <Screen {...(Platform.OS === 'web' ? ({ tabIndex: 0 } as object) : null)}>
       <PageHeader title={t('redeem.title')} subtitle={t('redeem.intro', { coach: BRAND.coachName })} />
 
       {arrived && active ? (

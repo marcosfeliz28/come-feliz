@@ -22,6 +22,7 @@ import { DisplayText } from '../components/editorial';
 import { Text } from '../components/typography';
 import { currentLocale } from '../i18n';
 import { allSupplements } from '../lib/supplementCatalog';
+import { webPressed } from '../lib/webA11y';
 import { searchSupplements, SUPPLEMENT_CATEGORIES, supplementName, type Supplement, type SupplementCategory } from '../lib/supplements';
 import { CONTENT_MAX_WIDTH, FONT_FAMILY, useColors, useIsLight } from '../theme';
 
@@ -70,6 +71,7 @@ const CategoryTile = memo(function CategoryTile({ category, name, count, a11y, s
       accessibilityRole="button"
       accessibilityLabel={a11y}
       accessibilityState={{ selected }}
+      {...webPressed(selected)}
       style={({ pressed }) => ({ width: size, opacity: pressed ? 0.8 : 1 })}
     >
       {/* The design's thumbnail: 13 radius, hairline border and the soft drop shadow (0 1 0 line, 0 3 6 shadow). */}
@@ -186,6 +188,7 @@ export default function SupplementsScreen() {
             accessibilityRole="button"
             accessibilityLabel={t('supplements.ed.all')}
             accessibilityState={{ selected: category === null }}
+            {...webPressed(category === null)}
             style={({ pressed }) => ({ minHeight: 54, minWidth: 48, paddingHorizontal: 6, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
           >
             <Text style={{ color: c.text, fontSize: sz(17), lineHeight: sz(23), fontWeight: '600', textDecorationLine: 'underline' }}>{t('supplements.ed.all')}</Text>

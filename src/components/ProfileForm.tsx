@@ -244,6 +244,7 @@ function AdultConfirmation({ form }: { form: ProfileFormState }) {
         onPress={() => form.setAdultConfirmed(!checked)}
         accessibilityRole="checkbox"
         accessibilityState={{ checked }}
+        aria-checked={checked}
         accessibilityLabel={t('profile.adultConfirm', { age: MIN_AGE })}
         style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 48, paddingVertical: spacing.xs }}
       >

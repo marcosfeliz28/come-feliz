@@ -58,7 +58,7 @@ export default function ExercisesScreen() {
           autoCorrect={false}
           autoCapitalize="none"
           returnKeyType="search"
-          style={{ flex: 1, color: galaxy.text, fontSize: font.body, paddingVertical: spacing.sm }}
+          style={{ flex: 1, minHeight: 44, color: galaxy.text, fontSize: font.body, paddingVertical: spacing.sm }}
         />
         {query !== '' && (
           <Pressable onPress={() => reset(() => setQuery(''))} accessibilityRole="button" accessibilityLabel={t('plans.library.clearSearch')} hitSlop={10} style={{ minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' }}>

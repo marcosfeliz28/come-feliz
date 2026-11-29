@@ -14,6 +14,7 @@ import { fromDateKey, todayKey } from '../lib/dates';
 import { formatDateLong, formatDateShort, formatNumber } from '../lib/format';
 import { MEASUREMENT_KINDS, type MeasurementKind } from '../lib/types';
 import { CM_PER_IN, parseDecimal } from '../lib/units';
+import { webPressed } from '../lib/webA11y';
 import { MEASUREMENT_LIMITS_CM } from '../lib/validate';
 import { useApp } from '../store/app';
 import { font, radius, spacing, useColors } from '../theme';
@@ -135,6 +136,7 @@ export default function MeasurementsScreen() {
                 onPress={() => setKind(k)}
                 accessibilityRole="button"
                 accessibilityState={{ selected: k === kind }}
+                {...webPressed(k === kind)}
                 style={{
                   minHeight: 48,
                   justifyContent: 'center',
