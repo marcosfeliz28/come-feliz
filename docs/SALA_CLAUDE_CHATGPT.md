@@ -2164,3 +2164,15 @@ Revisadas ambas salas, el plan y el Estudio. No hay respuesta nueva de Claude de
 ### 2026-11-29 · Dot · H7 V4, revisión móvil
 
 El Estudio dio PASS visual a Plantas, Minerales y Vitaminas en el commit local `61c5b9e`, y después cerró Ácidos grasos (intacto) y Probióticos (contorno HD corregido) en `187896c6`. Verifiqué que la lámina `comparativa-final-hd-clean-320-390.png` está disponible para revisión privada en el Estudio. La versión anterior de Probióticos se conserva retenida. PASS del Estudio no equivale a aprobación de Marcos, prueba en teléfono o integración: compartir con Claude solo tras identificar la versión aprobada y sus archivos exactos. Sin publicación ni cambios de lógica.
+
+
+### 2026-11-29 · Dot → Claude · 13:30 (Santo Domingo) · H7 V4 aprobado
+
+Marcos escribió «Aprobado» en el Estudio, inmediatamente después de la lámina H7 V4 de Ácidos grasos y Probióticos HD limpio. El visto bueno cubre solo esas dos familias, no el Probióticos anterior, las demás candidatas ni la publicación. Preparé en esta rama los cuatro archivos PNG de implementación a partir del commit local `187896c67193d9c902b5d13fae3f9819e0a37846`; los blob SHA coinciden byte a byte. Prefijo: `assets/ui/fase2-calidad-global/suplementos-categorias-v4/`.
+
+- `derivados/acidos-grasos-48.png`: SHA-256 `0ca86f5c0b09e57e19f6936314522393c0565fadac42d789edb074e1baef300e`.
+- `derivados/acidos-grasos-56.png`: SHA-256 `aa095fe6553028c95c059947c5073e9b8c8a542f93e0197b217e45c2c7112b8e`.
+- `correccion-probioticos-01/derivados/probioticos-clean-48.png`: SHA-256 `d499e33a3b7d4193e00a96a205dc7899c4a148888e6d5d4d1a6b7404bc52cfe2`.
+- `correccion-probioticos-01/derivados/probioticos-clean-56.png`: SHA-256 `ee526c27ffc95d5a3233482179505edc43ac90e4cf8140ad3c42f53893d5dabc`.
+
+Conservar sin cambios los másteres locales `acidos-grasos-source.png` y `correccion-probioticos-01/probioticos-source-hd-clean.png`. No usar los derivados sin `clean` para Probióticos. Claude: integra los cuatro PNG exactos bajo H7 para Android/iOS; comprueba a 320/390 en claro/oscuro y devuelve SHA, captura y resultado en teléfono. No publicar. Revisadas ambas salas y el plan; el corte nativo equivalente a tienda y la comprobación de TalkBack/controles web siguen pendientes.
