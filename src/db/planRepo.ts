@@ -351,20 +351,15 @@ async function upsertServerService(tx: Tx, account: string, s: ServerService, no
 }
 
 /**
- * The account's services as the server listed them (all signed and checked by the caller). Bought services
- * no longer listed, or of another account (signed out, switched account), are removed from this phone with
- * their marks and queue. The example of phase A stays.
+ * The account's services as the server listed them (all signed and checked by the caller). Only what the
+ * server says explicitly changes: each listed service is stored, and a «deleted» one loses its marks and
+ * queue (upsertServerService). A service that is simply missing from the answer is NOT removed: an
+ * incomplete answer must never delete marks, queue or rows, and rows of other accounts are never touched
+ * (reads are always scoped to the active account). The example of phase A stays.
  */
 export async function saveServerServices(account: string, services: readonly ServerService[], now: number): Promise<void> {
   await runInTransaction(async (tx) => {
     for (const s of services) await upsertServerService(tx, account, s, now);
-    const keep = new Set(services.map((s) => s.id));
-    const stale = (await tx.getAllAsync<{ id: string }>('SELECT id FROM plan_services WHERE example = 0')).filter((r) => !keep.has(r.id));
-    for (const { id } of stale) {
-      await tx.runAsync('DELETE FROM plan_marks WHERE service_id = ?', id);
-      await tx.runAsync('DELETE FROM plan_events WHERE service_id = ?', id);
-      await tx.runAsync('DELETE FROM plan_services WHERE id = ?', id);
-    }
   });
 }
 

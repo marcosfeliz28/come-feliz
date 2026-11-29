@@ -277,54 +277,34 @@ export async function unlinkDevice(db: D1Database, keyHash: string, now: number)
   return account.app_user_id;
 }
 
-/** Deletes an account with its identities and devices (one transaction). */
+/**
+ * Deletes an account with its identities and devices AND all the data kept for its purchases id (plan
+ * progress, health forms, AI reports, chat messages/key/files/parts, coach plans), in ONE D1 batch (a single
+ * transaction). Either everything goes or nothing does: if any statement fails the batch rolls back, this
+ * function throws (the route answers an error, never «deleted»), the account is still there and the same
+ * request can be retried. The plan services stay as «deleted» tombstones with a higher epoch (planStore.ts).
+ */
 export async function deleteAccount(db: D1Database, accountId: string, plans?: { appUserId: string; now: number }): Promise<void> {
-  await db.batch([
+  const statements: D1PreparedStatement[] = [];
+  if (plans) {
+    const user = plans.appUserId;
+    statements.push(
+      ...deleteAccountPlanStatements(db, user, plans.now),
+      db.prepare("DELETE FROM ai_reports WHERE app_user_id = ?").bind(user),
+      deleteAccountIntakeStatement(db, user),
+      db.prepare("DELETE FROM chat_file_parts WHERE file_id IN (SELECT id FROM chat_files WHERE app_user_id = ?)").bind(user),
+      db.prepare("DELETE FROM chat_files WHERE app_user_id = ?").bind(user),
+      db.prepare("DELETE FROM chat_messages WHERE app_user_id = ?").bind(user),
+      db.prepare("DELETE FROM chat_keys WHERE app_user_id = ?").bind(user),
+      db.prepare("DELETE FROM coach_plans WHERE app_user_id = ?").bind(user),
+    );
+  }
+  statements.push(
     db.prepare("DELETE FROM account_identities WHERE account_id = ?").bind(accountId),
     db.prepare("DELETE FROM account_devices WHERE account_id = ?").bind(accountId),
     db.prepare("DELETE FROM accounts WHERE id = ?").bind(accountId),
-  ]);
-  // «Retos y planes» (phase B): the account's progress goes too, and its epoch goes up (planStore.ts). In its
-  // own batch, like every statement that needs a newer migration (0013): if it fails, the account is still gone
-  // and the failure is logged, without ids.
-  if (plans) {
-    try {
-      await db.batch(deleteAccountPlanStatements(db, plans.appUserId, plans.now));
-    } catch {
-      console.error({ event: "plans_delete_failed" });
-    }
-    // The account's reports of AI photo results (migration 0014), in their own batch for the same reason.
-    try {
-      await db.batch([db.prepare("DELETE FROM ai_reports WHERE app_user_id = ?").bind(plans.appUserId)]);
-    } catch {
-      console.error({ event: "ai_reports_delete_failed" });
-    }
-    // The health forms of the plans (migration 0018), in their own batch: the services are kept as tombstones.
-    try {
-      await db.batch([deleteAccountIntakeStatement(db, plans.appUserId)]);
-    } catch {
-      console.error({ event: "plan_intake_delete_failed" });
-    }
-    // The PDF files of the chat (migration 0019), in their own batch: the parts first, then their rows.
-    try {
-      await db.batch([
-        db.prepare("DELETE FROM chat_file_parts WHERE file_id IN (SELECT id FROM chat_files WHERE app_user_id = ?)").bind(plans.appUserId),
-        db.prepare("DELETE FROM chat_files WHERE app_user_id = ?").bind(plans.appUserId),
-      ]);
-    } catch {
-      console.error({ event: "chat_files_delete_failed" });
-    }
-    // The chat with the coach (migration 0015): messages and the phone's encryption key.
-    try {
-      await db.batch([
-        db.prepare("DELETE FROM chat_messages WHERE app_user_id = ?").bind(plans.appUserId),
-        db.prepare("DELETE FROM chat_keys WHERE app_user_id = ?").bind(plans.appUserId),
-        db.prepare("DELETE FROM coach_plans WHERE app_user_id = ?").bind(plans.appUserId),
-      ]);
-    } catch {
-      console.error({ event: "chat_delete_failed" });
-    }
-  }
+  );
+  await db.batch(statements);
 }
 
 /**

@@ -70,7 +70,12 @@ export default function PremiumScreen() {
         refreshCredits(true);
         Alert.alert(t('premium.thanks'));
       } else if (result.status === 'error') {
-        Alert.alert(t('premium.purchaseError'), t(`premium.purchaseFailure.${result.reason}`));
+        // A lost connection does not prove nothing was charged: offer to check (restore) before buying again.
+        Alert.alert(
+          t('premium.purchaseError'),
+          t(`premium.purchaseFailure.${result.reason}`),
+          result.reason === 'network' ? [{ text: t('premium.checkAgain'), onPress: () => void doRestore() }, { text: t('common.done') }] : undefined,
+        );
       }
     } finally {
       setBuying(null);

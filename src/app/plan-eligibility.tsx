@@ -1,14 +1,16 @@
 import { randomUUID } from 'expo-crypto';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { FormAlert, FormBadge, FormButton, FormChoice, FormHeading, FormScreen, FormSectionTitle, FormState, FormText, useFormTokens } from '../components/formEditorial';
 import { FEATURES, PLAN_STORE_PRODUCTS } from '../config';
 import { createExampleService, listBoughtServices } from '../db/planRepo';
+import { kvDelete, kvGet, kvSet } from '../db/repo';
 import { getLinkedAccount } from '../lib/accountState';
 import { EXAMPLE_TEMPLATE } from '../lib/guideExample';
+import { confirmPurchasedService, knownServiceIds } from '../lib/planPurchaseConfirm';
 import { syncPlans } from '../lib/planSyncRunner';
 import { evaluateEligibility, isProductId, productKind, questionsFor, type Answers } from '../lib/plans';
 import { loadPlanProduct, purchase } from '../lib/purchases';
@@ -33,6 +35,55 @@ export default function PlanEligibilityScreen() {
   const [openFailed, setOpenFailed] = useState(false);
   const [buying, setBuying] = useState(false);
   const [buyProblem, setBuyProblem] = useState<BuyProblem | null>(null);
+  /** Paid in the store but not yet seen by the server: only «check again» is offered, never another purchase. */
+  const [confirming, setConfirming] = useState<string[] | null>(null);
+
+  // A payment that was waiting for confirmation survives closing the app (device-only kv).
+  useEffect(() => {
+    let alive = true;
+    kvGet<{ product?: string; before?: unknown; at?: number }>(PENDING_KV)
+      .then((saved) => {
+        const fresh = typeof saved?.at === 'number' && Date.now() - saved.at < PENDING_MAX_MS;
+        if (saved && !fresh) void kvDelete(PENDING_KV).catch(() => undefined);
+        if (alive && fresh && saved?.product === product && Array.isArray(saved.before)) setConfirming(saved.before.filter((x): x is string => typeof x === 'string'));
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [product]);
+
+  /** Re-checks with the server (never buys): opens the challenge or form only when the new purchase is linked. */
+  const reconcile = useCallback(
+    async (before: string[]) => {
+      const account = await getLinkedAccount();
+      if (!account) {
+        setConfirming(before);
+        return;
+      }
+      const result = await confirmPurchasedService({ sync: syncPlans, list: () => listBoughtServices(account.appUserId) }, product, before);
+      if (result.status !== 'confirmed') {
+        setConfirming(before);
+        return;
+      }
+      setConfirming(null);
+      await kvDelete(PENDING_KV).catch(() => undefined);
+      // The server moves a bought plan to «form_pending»: its form opens now.
+      if (kind === 'plan') router.push(result.service.state === 'form_pending' ? { pathname: '/intake', params: { serviceId: result.service.id } } : '/coach');
+      else router.push('/guide');
+    },
+    [product, kind],
+  );
+
+  const recheck = async () => {
+    if (buying || !confirming) return;
+    setBuying(true);
+    try {
+      await reconcile(confirming);
+    } finally {
+      setBuying(false);
+    }
+  };
   if (!FEATURES.plansPreview) return null;
   /** Phase B: a challenge can be bought. Phase C: a personalized plan too, and then its form opens (docs/FASE_C_PLAN_PERSONALIZADO.md). */
   // A plan's form travels through the encrypted chat (the client's key is registered there): no chat, no plan to buy.
@@ -66,10 +117,12 @@ export default function PlanEligibilityScreen() {
     setBuyProblem(null);
     setBuying(true);
     try {
-      if (!(await getLinkedAccount())) {
+      const account = await getLinkedAccount();
+      if (!account) {
         setBuyProblem('account');
         return;
       }
+      const before = await knownServiceIds(() => listBoughtServices(account.appUserId), product);
       const storeProduct = await loadPlanProduct(PLAN_STORE_PRODUCTS[product]);
       if (!storeProduct) {
         setBuyProblem('store');
@@ -78,23 +131,18 @@ export default function PlanEligibilityScreen() {
       const outcome = await purchase(storeProduct);
       if (outcome.status === 'cancelled') return;
       if (outcome.status === 'error') {
-        setBuyProblem(outcome.reason === 'pending' ? 'pending' : outcome.reason === 'network' ? 'network' : 'store');
+        if (outcome.reason === 'network') {
+          // The store's answer was lost: the payment may have gone through. Check, never buy again blindly.
+          await kvSet(PENDING_KV, { product, before, at: Date.now() }).catch(() => undefined);
+          setConfirming(before);
+          return;
+        }
+        setBuyProblem(outcome.reason === 'pending' ? 'pending' : outcome.reason === 'identity' ? 'identity' : 'store');
         return;
       }
-      const synced = await syncPlans();
-      if (synced.status !== 'ok') {
-        setBuyProblem('later');
-        return;
-      }
-      if (kind === 'plan') {
-        // The server moves a bought plan to «form_pending»: its form opens now (the newest one of this product).
-        const account = await getLinkedAccount();
-        const bought = account ? (await listBoughtServices(account.appUserId)).filter((s) => s.product === product && s.state === 'form_pending') : [];
-        const service = bought[bought.length - 1];
-        router.push(service ? { pathname: '/intake', params: { serviceId: service.id } } : '/coach');
-        return;
-      }
-      router.push('/guide');
+      // Store paid: remember it, then look for exactly this new purchase on the server.
+      await kvSet(PENDING_KV, { product, before, at: Date.now() }).catch(() => undefined);
+      await reconcile(before);
     } catch {
       setBuyProblem('store');
     } finally {
@@ -132,7 +180,16 @@ export default function PlanEligibilityScreen() {
 
       {shown && result === 'eligible' && (
         <FormState icon="checkmark-circle-outline" title={t('plans.eligibility.eligibleTitle')} text={t('plans.eligibility.eligibleText')}>
-          {canBuy ? <FormButton title={t('plans.eligibility.buy')} busy={buying} onPress={buy} /> : <FormButton title={t('plans.eligibility.buySoon')} disabled />}
+          {confirming ? (
+            <>
+              <FormAlert text={t('plans.eligibility.buyProblem.confirming')} />
+              <FormButton title={t('plans.eligibility.checkAgain')} busy={buying} onPress={recheck} />
+            </>
+          ) : canBuy ? (
+            <FormButton title={t('plans.eligibility.buy')} busy={buying} onPress={buy} />
+          ) : (
+            <FormButton title={t('plans.eligibility.buySoon')} disabled />
+          )}
           {buyProblem && <FormAlert text={t(`plans.eligibility.buyProblem.${buyProblem}`)} />}
           {buyProblem === 'account' && <FormButton variant="secondary" title={t('plans.eligibility.goToSettings')} onPress={() => router.push('/settings')} />}
           {kind === 'guide' && (
@@ -150,4 +207,7 @@ export default function PlanEligibilityScreen() {
   );
 }
 
-type BuyProblem = 'account' | 'store' | 'pending' | 'network' | 'later';
+type BuyProblem = 'account' | 'store' | 'pending' | 'identity';
+const PENDING_KV = 'planPurchasePending';
+/** A «paid, confirming» note older than this is dropped, so a lost answer for a payment that never happened cannot lock the button. */
+const PENDING_MAX_MS = 24 * 3_600_000;

@@ -17,7 +17,7 @@ import { font, spacing, useColors } from '../theme';
 const SECTIONS = [
   { title: 'privacyInfo.stayTitle', icon: 'phone-portrait-outline', items: ['stay1', 'stay2', 'stay3', 'stay4', 'stay5'] },
   { title: 'privacyInfo.leaveTitle', icon: 'cloud-upload-outline', items: ['leave1', 'leave2', 'leave3', 'leave4', 'leave5', 'leave6', 'leave7', 'leave8', 'leave9', 'leave10', 'leave11'] },
-  { title: 'privacyInfo.backupTitle', icon: 'save-outline', items: ['backup1', 'backup2', 'backup3'] },
+  { title: 'privacyInfo.backupTitle', icon: 'save-outline', items: ['backup1', 'backup2', 'backup3', 'backup4'] },
 ] as const;
 
 export default function PrivacyInfoScreen() {

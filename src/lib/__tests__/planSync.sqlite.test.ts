@@ -222,13 +222,22 @@ describe('deleting from another phone', () => {
     expect(await getBoughtGuide(ACCOUNT)).toBeNull();
   });
 
-  it('services no longer listed, or of another account, leave this phone; the example stays', async () => {
+  it('an incomplete answer never deletes services, marks or queue; other accounts are untouched; the example stays', async () => {
     const db = await phone();
     await createExampleService('svc-example', 'guide_cut', EXAMPLE_TEMPLATE, 1);
     await saveServerServices(OTHER, [service({ id: 'svc_other_0001' })], NOW);
     await setMark('svc_other_0001', 'day:1', true, ev(OTHER));
-    await saveServerServices(ACCOUNT, [service()], NOW + 1);
-    expect(db.prepare('SELECT id FROM plan_services ORDER BY id').all()).toEqual([{ id: 'svc-example' }, { id: 'svc_server_0001' }]);
-    expect(db.prepare("SELECT COUNT(*) AS n FROM plan_events WHERE service_id = 'svc_other_0001'").get()).toEqual({ n: 0 });
+    await saveServerServices(ACCOUNT, [service(), service({ id: 'svc_server_0002', round: 2 })], NOW + 1);
+    await setMark('svc_server_0002', 'day:1', true, ev(ACCOUNT));
+    // The server answers valid but without svc_server_0002: nothing local goes.
+    await saveServerServices(ACCOUNT, [service()], NOW + 2);
+    expect(db.prepare('SELECT id FROM plan_services ORDER BY id').all()).toEqual([{ id: 'svc-example' }, { id: 'svc_other_0001' }, { id: 'svc_server_0001' }, { id: 'svc_server_0002' }]);
+    expect(db.prepare("SELECT COUNT(*) AS n FROM plan_events WHERE service_id = 'svc_other_0001'").get()).toEqual({ n: 1 });
+    expect(db.prepare("SELECT COUNT(*) AS n FROM plan_events WHERE service_id = 'svc_server_0002'").get()).toEqual({ n: 1 });
+    expect(await listMarks('svc_server_0002')).toEqual({ 'day:1': { done: true, entries: [] } });
+    // An explicit «deleted» still clears that service's marks and queue.
+    await saveServerServices(ACCOUNT, [service({ id: 'svc_server_0002', state: 'deleted', epoch: 1, startDate: null, endDate: null })], NOW + 3);
+    expect(await listMarks('svc_server_0002')).toEqual({});
+    expect(db.prepare("SELECT COUNT(*) AS n FROM plan_events WHERE service_id = 'svc_server_0002'").get()).toEqual({ n: 0 });
   });
 });

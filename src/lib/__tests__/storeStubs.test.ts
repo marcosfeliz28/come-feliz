@@ -57,4 +57,13 @@ describe('store builds: no «Retos y planes» media', () => {
     expect(storeResolver({ NODE_ENV: 'development', EXPO_PUBLIC_PLANS_PREVIEW: undefined })).toBeUndefined();
     expect(storeResolver({ NODE_ENV: 'production', EXPO_PUBLIC_PLANS_PREVIEW: '1' })).toBeUndefined();
   });
+
+  it('eas.json: the production profile never enables the preview and keeps the stand-ins', () => {
+    const eas = require('../../../eas.json') as { build: Record<string, { env?: Record<string, string> }> };
+    expect(eas.build.production.env?.EXPO_PUBLIC_PLANS_PREVIEW).toBe('0');
+    expect(eas.build.preview.env?.EXPO_PUBLIC_PLANS_PREVIEW).toBe('1');
+    const resolve = storeResolver({ NODE_ENV: 'production', ...eas.build.production.env });
+    expect(resolve).toBeDefined();
+    expect(resolve!(found(path.join(DATA, 'exercises.json')), 'x', 'android')).toEqual({ type: 'sourceFile', filePath: path.join(STUBS, 'exercises.json') });
+  });
 });
