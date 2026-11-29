@@ -7,14 +7,14 @@ import { ESPALDA_V21_IDS, ESPALDA_V21_THUMBS } from '../../data/espaldaV21Thumbs
 import { en } from '../../i18n/en';
 import { es } from '../../i18n/es';
 import { ownExercises } from '../ownExercises';
-import { exercisesForDetail } from '../trainingZones';
+import { exercisesForDetail, exercisesForZone } from '../trainingZones';
 
 /* eslint-disable @typescript-eslint/no-require-imports -- Node built-ins; the app's tsconfig has no Node types */
 const fs = require('node:fs') as { existsSync(p: string): boolean; readFileSync(p: string): unknown };
 const crypto = require('node:crypto') as { createHash(a: string): { update(b: unknown): { digest(f: string): string } } };
 /* eslint-enable @typescript-eslint/no-require-imports */
 
-const EXPECTED = ['superman', 'remo-a-una-mano', 'remo-inclinado-con-mancuernas', 'levantamiento-en-w', 'jalon-al-pecho-en-maquina', 'remo-en-maquina-con-apoyo', 'remo-con-barra', 'dominada-asistida'];
+const EXPECTED = ['superman', 'remo-a-una-mano', 'remo-inclinado-con-mancuernas', 'levantamiento-en-w', 'jalon-al-pecho-en-maquina', 'remo-en-maquina-con-apoyo', 'remo-con-barra', 'dominada-asistida', 'apertura-posterior-con-mancuernas', 'apertura-posterior-en-maquina', 'rodar-barra-desde-rodillas'];
 const SHA: Record<string, string> = {
   'superman': 'e6f138714018',
   'remo-a-una-mano': '8a5252f43f7c',
@@ -24,10 +24,13 @@ const SHA: Record<string, string> = {
   'remo-en-maquina-con-apoyo': '7a345ec1df1e',
   'remo-con-barra': '057d2a20bce0',
   'dominada-asistida': '46edd13c0eaa',
+  'apertura-posterior-con-mancuernas': 'e1205f875444',
+  'apertura-posterior-en-maquina': '048d27ac4ed2',
+  'rodar-barra-desde-rodillas': 'f883933a1f86',
 };
 
 describe('Espalda V2.1 photos', () => {
-  it('maps exactly the eight approved ids', () => {
+  it('maps exactly the eleven approved ids', () => {
     expect([...ESPALDA_V21_IDS].sort()).toEqual([...EXPECTED].sort());
     for (const id of ESPALDA_V21_IDS) expect(ESPALDA_V21_THUMBS[id]).toBeDefined();
   });
@@ -45,6 +48,13 @@ describe('Espalda V2.1 photos', () => {
     const lats = exercisesForDetail(ownExercises(), 'lats').map((e) => e.id);
     expect(lats).not.toContain('superman');
     for (const id of EXPECTED.filter((x) => x !== 'superman')) expect(lats).toContain(id);
+  });
+
+  it('the direct Espalda list (exercisesForZone back) has ten ids, all with a V2.1 photo, and never lists superman', () => {
+    const ids = exercisesForZone(ownExercises(), 'back').map((e) => e.id);
+    expect(ids).toHaveLength(10);
+    expect(ids).not.toContain('superman');
+    for (const id of ids) expect(ESPALDA_V21_THUMBS[id]).toBeDefined();
   });
 
   it('has an accessible pose description in both languages for each id', () => {

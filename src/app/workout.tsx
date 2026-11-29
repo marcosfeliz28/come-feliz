@@ -1,15 +1,17 @@
 import { router, Stack } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, View } from 'react-native';
+import { Platform, View, useWindowDimensions } from 'react-native';
 
 import { Atlas3D } from '../components/Atlas3D';
+import { BackPhotoRow } from '../components/BackPhotoRow';
 import { ZoneDetailScreen } from '../components/zoneDetailEditorial';
 import { ZoneCards } from '../components/ZoneCards';
 import { BodyMap, type BodySide, ZONES_BY_SIDE } from '../components/BodyMap';
 import { Button, Card, Chip, EmptyState, Field, ListRow, PageHeader, Screen, SectionTitle, Segmented, Small } from '../components/ui';
 import { kvGet, kvSet } from '../db/repo';
 import { FEATURES } from '../config';
+import { ESPALDA_V21_THUMBS } from '../data/espaldaV21Thumbs';
 import { currentLocale } from '../i18n';
 import { MUSCLE_INFO } from '../lib/muscles';
 import { filterOwnList, OWN_GEAR, type OwnGear, ownExercises } from '../lib/ownExercises';
@@ -40,6 +42,7 @@ import { spacing, useColors } from '../theme';
 export default function WorkoutScreen() {
   const { t } = useTranslation();
   const locale = currentLocale();
+  const { width } = useWindowDimensions();
   const c = useColors();
   const [side, setSide] = useState<BodySide>('front');
   // The 3D atlas is mounted only where it can be shown; if it fails later, it turns this off (the 2D map).
@@ -51,6 +54,8 @@ export default function WorkoutScreen() {
   const [view, setView] = useState<'zones' | 'muscle'>('zones');
   const [card, setCard] = useState<TrainingZone | null>(null);
   const searching = query.trim().length > 0;
+  // Entrenar V2.1: the direct Espalda card lists its exercises as one-column photo rows (every id that has an approved photo).
+  const photoList = view === 'zones' && card === 'back' && !searching;
   const showGrid = view === 'zones' && !card && !searching;
 
   // The choice of names is kept on the phone: read once here.
@@ -278,8 +283,11 @@ export default function WorkoutScreen() {
       ) : exercises.length === 0 ? (
         <EmptyState icon="search-outline" text={t('workout.noResults')} />
       ) : (
-        <Card style={{ paddingVertical: spacing.xs }}>
-          {exercises.map((e) => (
+        <Card style={photoList ? { padding: 0, overflow: 'hidden' } : { paddingVertical: spacing.xs }}>
+          {exercises.map((e, i) =>
+            photoList && ESPALDA_V21_THUMBS[e.id] ? (
+              <BackPhotoRow key={e.id} exercise={e} locale={locale} first={i === 0} compact={width <= 340} />
+            ) : (
             <ListRow
               key={e.id}
               icon="barbell-outline"
@@ -296,7 +304,8 @@ export default function WorkoutScreen() {
                 })
               }
             />
-          ))}
+            ),
+          )}
         </Card>
       )}
 
