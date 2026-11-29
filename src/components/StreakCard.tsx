@@ -23,7 +23,7 @@ export function StreakLine({ streak, align = 'center', onPress, hint }: { streak
   const body = (
     <>
       <View style={{ opacity: active ? 1 : 0.55 }}>
-        <DecorImage source={TANDA3_OBJECTS.inv04.row} size={24} />
+        <DecorImage source={TANDA3_OBJECTS.inv04.row} size={28} />
       </View>
       <Text style={{ color: active ? c.text : c.textMuted, fontSize: font.small, fontWeight: '600', flexShrink: 1 }}>
         {active && streak.protectors ? `${text} · ${t('streak.protectors', { count: streak.protectors })}` : text}
