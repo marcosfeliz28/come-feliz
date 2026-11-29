@@ -548,6 +548,18 @@ export const en: Translation = {
     youDecide: 'Exactly the image you see above is shared. Figures and the streak only appear if you turn them on; your weight, name and profile never.',
     preview: 'Preview',
   },
+  // "Chat unavailable" (/chat with FEATURES.chat off; design approved 28 Nov 2026). No date, account, messages or purchase.
+  chatUnavailable: {
+    eyebrow: 'Coach · Messages',
+    title: 'Chat unavailable',
+    lede: 'Chat with your coach is not available in this version of Come Feliz.',
+    stateLabel: 'Current status',
+    stateTitle: 'Feature not enabled',
+    detail: 'You can read about Services without opening a conversation.',
+    featureLabel: 'Coach chat',
+    featureValue: 'Unavailable',
+    button: 'Back to Services',
+  },
   chat: {
     title: 'Chat with {{coach}}',
     subtitle: 'Ask about your plan or your challenge.',

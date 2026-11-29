@@ -546,6 +546,18 @@ export const es = {
     youDecide: 'Se comparte exactamente la imagen que ves arriba. Las cifras y la racha solo salen si las activas; tu peso, tu nombre y tu perfil nunca.',
     preview: 'Vista previa',
   },
+  // «Chat no disponible» (/chat with FEATURES.chat off; design approved 28 Nov 2026). No date, account, messages or purchase.
+  chatUnavailable: {
+    eyebrow: 'Coach · Mensajes',
+    title: 'Chat no disponible',
+    lede: 'La conversación con tu coach no está disponible en esta versión de Come Feliz.',
+    stateLabel: 'Estado actual',
+    stateTitle: 'Función no habilitada',
+    detail: 'Puedes consultar la información de Servicios sin abrir una conversación.',
+    featureLabel: 'Chat con el coach',
+    featureValue: 'No disponible',
+    button: 'Volver a Servicios',
+  },
   chat: {
     title: 'Chat con {{coach}}',
     subtitle: 'Escribe tus dudas sobre tu plan o tu reto.',

@@ -16,7 +16,7 @@ import { getLinkedAccount } from '../../lib/accountState';
 import { cardTextColumn, shouldStackCard } from '../../lib/coachLayout';
 import { toDateKey } from '../../lib/dates';
 import { formatDateLong } from '../../lib/format';
-import { plansDestination } from '../../lib/coachRoutes';
+import { messagesRowDestination, plansDestination } from '../../lib/coachRoutes';
 import { PlanProgress } from '../../components/seguimientoEditorial';
 import { productKind } from '../../lib/plans';
 import { coachTimeActive, hasFeature } from '../../lib/tiers';
@@ -36,6 +36,7 @@ export default function CoachScreen() {
   const coachUntil = useApp((s) => s.coachUntil);
   const [howOpen, setHowOpen] = useState(false);
   const unlocked = hasFeature(tier, 'coachAccess');
+  const messagesHref = messagesRowDestination(FEATURES);
   const codeActive = !!coachUntil && coachTimeActive(coachUntil);
   const coachFirst = BRAND.coachName.split(' ')[0];
   // The role is in capitals: at narrow widths the avatar goes above the text so no word breaks in the middle («TRANSFORMACI/ÓN»).
@@ -52,14 +53,14 @@ export default function CoachScreen() {
     <EdScreen contentStyle={{ paddingTop: 0 }}>
       <CoachHero title={t('tabs.coach')} subtitle={t('editorial.coachSubtitleLight')} />
 
-      {/* The approved v2 designs (26 Nov 2026). Retos and Mensajes stay «Pronto»; the chat is not in the app yet. */}
+      {/* The approved v2 designs (26 Nov 2026). Retos stays «Pronto»; Mensajes opens the «Chat no disponible» screen while the chat is off. */}
       <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>
         <CoachIdentity />
         <CoachRows
           rows={[
             { icon: 'planes', title: t('editorial.coachPlansTitle'), text: t('coachS2.plansText'), onPress: () => router.push(plansDestination(unlocked, FEATURES)) },
             { icon: 'retos', title: t('editorial.coachChallenges'), text: t('coachS2.challengesText'), onPress: null },
-            { icon: 'mensajes', title: t('editorial.coachMessages'), text: t('coachS2.messagesText'), onPress: null },
+            { icon: 'mensajes', title: t('editorial.coachMessages'), text: t('coachS2.messagesText'), onPress: messagesHref ? () => router.push(messagesHref) : null },
           ]}
         />
         <RoleNote />
