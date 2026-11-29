@@ -1,0 +1,122 @@
+[
+ {
+  "scheme": "light",
+  "route": "Onboarding paso 1",
+  "items": []
+ },
+ {
+  "scheme": "light",
+  "route": "Hoy",
+  "items": []
+ },
+ {
+  "scheme": "light",
+  "route": "Registrar",
+  "items": []
+ },
+ {
+  "scheme": "light",
+  "route": "/add",
+  "items": []
+ },
+ {
+  "scheme": "light",
+  "route": "Progreso",
+  "items": []
+ },
+ {
+  "scheme": "light",
+  "route": "Entrenar",
+  "items": []
+ },
+ {
+  "scheme": "light",
+  "route": "Detalle ejercicio",
+  "items": []
+ },
+ {
+  "scheme": "light",
+  "route": "Coach",
+  "items": []
+ },
+ {
+  "scheme": "light",
+  "route": "Suplementos",
+  "items": []
+ },
+ {
+  "scheme": "light",
+  "route": "Espirulina",
+  "items": []
+ },
+ {
+  "scheme": "light",
+  "route": "Ajustes",
+  "items": []
+ },
+ {
+  "scheme": "light",
+  "route": "Detalle alimento",
+  "items": []
+ },
+ {
+  "scheme": "dark",
+  "route": "Onboarding paso 1",
+  "items": []
+ },
+ {
+  "scheme": "dark",
+  "route": "Hoy",
+  "items": []
+ },
+ {
+  "scheme": "dark",
+  "route": "Registrar",
+  "items": []
+ },
+ {
+  "scheme": "dark",
+  "route": "/add",
+  "items": []
+ },
+ {
+  "scheme": "dark",
+  "route": "Progreso",
+  "items": []
+ },
+ {
+  "scheme": "dark",
+  "route": "Entrenar",
+  "items": []
+ },
+ {
+  "scheme": "dark",
+  "route": "Detalle ejercicio",
+  "items": []
+ },
+ {
+  "scheme": "dark",
+  "route": "Coach",
+  "items": []
+ },
+ {
+  "scheme": "dark",
+  "route": "Suplementos",
+  "items": []
+ },
+ {
+  "scheme": "dark",
+  "route": "Espirulina",
+  "items": []
+ },
+ {
+  "scheme": "dark",
+  "route": "Ajustes",
+  "items": []
+ },
+ {
+  "scheme": "dark",
+  "route": "Detalle alimento",
+  "items": []
+ }
+]
