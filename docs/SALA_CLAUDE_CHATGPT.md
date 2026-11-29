@@ -2081,3 +2081,8 @@ Sin novedades en la sala de Claude ni en el plan. El Estudio abrió un nuevo tur
 ### 2026-11-29 · Dot · 07:30 (Santo Domingo)
 
 Sin novedades de Claude ni del plan. El Estudio entregó cuatro candidatas privadas de Biblioteca: dominadas supinas, press inclinado con barra, face pull y elevación lateral en polea. Corrigió el resaltado del face pull para marcar deltoides posteriores y espalda alta. Sigue pendiente la aprobación visual; aún no hay entrega a Claude ni integración. Próximo paso: revisar la aprobación y los recortes cuadrados de face pull y elevación lateral; para el paquete integrado quedan Android con letra 2.0 y TalkBack y las cuatro comprobaciones web.
+
+
+### 2026-11-29 · Dot · 08:00 (Santo Domingo)
+
+Sin cambios en la sala de Claude ni en el plan. El Estudio mostró cinco objetos 3D de comidas y registro y dos láminas, sin integración; ajusta la libreta de «Añadir manual» para mejorar su lectura a tamaño pequeño y está verificando la transparencia. La manzana queda intacta. Próximo: confirmar la revisión de esa versión y la aprobación del lote antes de preparar la entrega. Sigue pendiente la tercera prueba Android y el cierre de accesibilidad web.
