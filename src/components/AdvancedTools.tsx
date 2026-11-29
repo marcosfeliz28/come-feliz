@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Image, Pressable, StyleSheet, View, type ImageSourcePropType } from 'react-native';
 import { Text } from './typography';
 
 import { currentLocale } from '../i18n';
@@ -10,6 +10,7 @@ import { splitTotal, type ProteinSplit } from '../lib/proteinSplit';
 import { useNow } from '../lib/useNow';
 import { useApp } from '../store/app';
 import { font, radius, spacing, useColors } from '../theme';
+import { TOOL_OBJECTS } from './approvedObjects';
 import { Card, SectionTitle, type IconName } from './ui';
 
 /**
@@ -62,13 +63,14 @@ export function AdvancedTools({
           onPress={() => router.push('/weekly-review')}
           first
         />
-        <ToolRow icon="timer-outline" title={t('fasting.title')} subtitle={fastLine} active={!!fast} onPress={() => router.push('/fasting')} />
+        <ToolRow icon="timer-outline" image={TOOL_OBJECTS.fasting} title={t('fasting.title')} subtitle={fastLine} active={!!fast} onPress={() => router.push('/fasting')} />
         <ToolRow
           icon="barbell-outline"
           title={t('proteinSplit.title')}
           subtitle={proteinSplit ? (hideNumbers ? t('proteinSplit.subtitle') : t('proteinSplit.todaySet', { total: splitTotal(proteinSplit) })) : t('proteinSplit.todayOff')}
           onPress={() => router.push('/protein-split')}
         />
+        <ToolRow icon="list-outline" image={TOOL_OBJECTS.routines} title={t('routines.title')} subtitle={t('routines.rowHint')} onPress={() => router.push('/routines')} />
       </Card>
     </View>
   );
@@ -76,6 +78,7 @@ export function AdvancedTools({
 
 function ToolRow({
   icon,
+  image,
   title,
   subtitle,
   onPress,
@@ -83,6 +86,8 @@ function ToolRow({
   first,
 }: {
   icon: IconName;
+  /** An approved object picture (decorative) that replaces the icon tile. */
+  image?: ImageSourcePropType;
   title: string;
   subtitle: string;
   onPress: () => void;
@@ -106,8 +111,15 @@ function ToolRow({
         opacity: pressed ? 0.7 : 1,
       })}
     >
-      <View style={{ width: 44, height: 44, borderRadius: radius.lg, backgroundColor: active ? c.primary : c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}>
-        <Ionicons name={icon} size={22} color={active ? c.onPrimary : c.primary} />
+      {/* A 56 cell for every row, so the texts line up whether the leading mark is an approved object picture or an icon tile. */}
+      <View style={{ width: 56, height: 56, alignItems: 'center', justifyContent: 'center' }}>
+        {image ? (
+          <Image accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 56, height: 56 }} />
+        ) : (
+          <View style={{ width: 44, height: 44, borderRadius: radius.lg, backgroundColor: active ? c.primary : c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}>
+            <Ionicons name={icon} size={22} color={active ? c.onPrimary : c.primary} />
+          </View>
+        )}
       </View>
       <View style={{ flex: 1, minWidth: 0 }}>
         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>

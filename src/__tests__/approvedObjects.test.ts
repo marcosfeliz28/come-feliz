@@ -1,0 +1,94 @@
+import { EMPTY_OBJECTS, H7_V4_ICONS, PROTEIN_PHOTO, TOOL_OBJECTS } from '../components/approvedObjects';
+import { SUPPLEMENT_CATEGORY_PHOTOS } from '../components/supplementImages';
+import { en } from '../i18n/en';
+import { es } from '../i18n/es';
+import { SUPPLEMENT_CATEGORIES } from '../lib/supplements';
+
+const ROOT = process.cwd();
+/* eslint-disable @typescript-eslint/no-require-imports -- Node built-ins; the app's tsconfig has no Node types */
+const { createHash } = require('node:crypto') as { createHash(a: string): { update(b: unknown): { digest(e: string): string } } };
+const fs = require('node:fs') as {
+  existsSync(p: string): boolean;
+  readFileSync(p: string): unknown;
+  readFileSync(p: string, enc: string): string;
+  readdirSync(p: string, o: { withFileTypes: true }): { name: string; isDirectory(): boolean }[];
+};
+const path = require('node:path') as { join(...p: string[]): string; relative(a: string, b: string): string; sep: string };
+/* eslint-enable @typescript-eslint/no-require-imports */
+
+const BASE = 'assets/ui/fase2-calidad-global';
+
+/** The ficha ENTREGA-APROBADA-OBJETOS-01.md and the sala entry «H7 V4 aprobado» (the large originals and masters are not bundled). */
+const SHIPPED: Record<string, string> = {
+  'hoy-vacios-objetos-v1/ayuno.png': '04ada25cf00b5b1cb97c5f7fef0fbf42066b193417238fa20c1915168a4bcbee',
+  'hoy-vacios-objetos-v1/rutinas-56.png': '0afee46232fc4476270ff0d048f8ee9debfb4355453ab3f8368881ca98d01f56',
+  'hoy-vacios-objetos-v2/comidas-guardadas-v2-56.png': '48649d3760dfa96cf03c20510e3555cb3b352a97a893cb98cbdc20f585d1ddd5',
+  'hoy-vacios-objetos-v2/comidas-guardadas-v2-112.png': '3389dd716d8f2f301f5641a6832722278165c9473785fe888059abcf7149e8f4',
+  'hoy-vacios-objetos-v2/comidas-guardadas-v2-168.png': '2a49e6683535ce50d269c6943bc1726e0cf82196d9e7d153e0cd0147ab68739a',
+  'hoy-vacios-objetos-v2/crear-receta-v2-56.png': '0af7ea364f53cbb09745a45d194de9189c073b910ce286c86831448659e7b959',
+  'hoy-vacios-objetos-v2/crear-receta-v2-112.png': '3bd47d4d3152f1cbf6037222af87ab6ad885b03e5a9081a865d4098249577709',
+  'hoy-vacios-objetos-v2/crear-receta-v2-168.png': 'f11d89b3fab694ff017ee9fecd2e29ba0dd5f28570668180da5921b785ea7a80',
+  'suplementos-basicos-v1/proteinas-1024.webp': '1b809f03809a4fa070c6bc2f9217d6f42d7bc6d2a0fe6fa60d5ad3927a59aa44',
+  'suplementos-basicos-v1/proteinas-384.webp': '3a86fbfcfb95e4573fe8664d9dfcdd583f069c997e1278a18ecbdff09d56a880',
+  'suplementos-categorias-v4/derivados/acidos-grasos-48.png': '0ca86f5c0b09e57e19f6936314522393c0565fadac42d789edb074e1baef300e',
+  'suplementos-categorias-v4/derivados/acidos-grasos-56.png': 'aa095fe6553028c95c059947c5073e9b8c8a542f93e0197b217e45c2c7112b8e',
+  'suplementos-categorias-v4/correccion-probioticos-01/derivados/probioticos-clean-48.png': 'd499e33a3b7d4193e00a96a205dc7899c4a148888e6d5d4d1a6b7404bc52cfe2',
+  'suplementos-categorias-v4/correccion-probioticos-01/derivados/probioticos-clean-56.png': 'ee526c27ffc95d5a3233482179505edc43ac90e4cf8140ad3c42f53893d5dabc',
+};
+
+function walk(dir: string, out: string[] = []): string[] {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (e.name === 'node_modules' || e.name === 'qa') continue;
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) walk(p, out);
+    else out.push(p);
+  }
+  return out;
+}
+
+describe('approved objects', () => {
+  test('every shipped file has the SHA-256 of the ficha', () => {
+    for (const [rel, sha] of Object.entries(SHIPPED)) {
+      const file = path.join(ROOT, BASE, rel);
+      expect(fs.existsSync(file)).toBe(true);
+      expect(createHash('sha256').update(fs.readFileSync(file)).digest('hex')).toBe(sha);
+    }
+  });
+
+  test('only the listed files are shipped: no originals, masters, V1 comidas-guardadas or non-clean probióticos', () => {
+    const found = walk(path.join(ROOT, BASE))
+      .map((f) => path.relative(path.join(ROOT, BASE), f).split(path.sep).join('/'))
+      .filter((f) => !f.endsWith('.md'))
+      .sort();
+    expect(found).toEqual(Object.keys(SHIPPED).sort());
+    expect(found.some((f) => f.endsWith('hoy-vacios-objetos-v1/comidas-guardadas.png'))).toBe(false);
+  });
+
+  test('the mapping IDs exist', () => {
+    expect(Object.keys(EMPTY_OBJECTS).sort()).toEqual(['recipe', 'savedMeals']);
+    for (const o of Object.values(EMPTY_OBJECTS)) expect(o.size1x && o.size2x).toBeTruthy();
+    expect(TOOL_OBJECTS.fasting).toBeTruthy();
+    expect(TOOL_OBJECTS.routines).toBeTruthy();
+    expect(SUPPLEMENT_CATEGORIES).toContain('proteinas');
+    expect(SUPPLEMENT_CATEGORY_PHOTOS.proteinas).toBe(PROTEIN_PHOTO);
+    for (const k of Object.keys(H7_V4_ICONS)) expect(SUPPLEMENT_CATEGORIES).toContain(k);
+    for (const k of ['acidos_grasos', 'probioticos'] as const) expect([H7_V4_ICONS[k][48], H7_V4_ICONS[k][56]].every(Boolean)).toBe(true);
+    // The other supplement categories keep their own photographs.
+    for (const k of SUPPLEMENT_CATEGORIES.filter((c) => c !== 'proteinas')) expect(SUPPLEMENT_CATEGORY_PHOTOS[k]).not.toBe(PROTEIN_PHOTO);
+    // Labels stay in text, in both languages.
+    for (const d of [es, en]) {
+      expect(d.routines.title).toBeTruthy();
+      expect(d.routines.rowHint).toBeTruthy();
+      expect(d.fasting.title).toBeTruthy();
+    }
+  });
+
+  test('the V1 «comidas-guardadas.png» is not referenced by the source', () => {
+    const src = walk(path.join(ROOT, 'src')).filter((f) => /\.(ts|tsx)$/.test(f) && !f.endsWith('approvedObjects.test.ts'));
+    for (const f of src) {
+      const text = fs.readFileSync(f, 'utf8');
+      expect(text).not.toMatch(/hoy-vacios-objetos-v1\/comidas-guardadas/);
+      expect(text).not.toMatch(/probioticos-(48|56)\.png/);
+    }
+  });
+});
