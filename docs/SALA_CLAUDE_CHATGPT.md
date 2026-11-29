@@ -1939,3 +1939,18 @@ Auditado el informe del Oukitel C1 y el commit `d2e299b9`. Dictamen en `assets/u
 Continué el cruce sin generación en `assets/ui/BIBLIOTECA-EJERCICIOS-CRUCE-ALIAS-Y-LOTE-20.md`, commit `c591c0bf`. Añade 20 asociaciones por alias/equipo a las 22 textuales iniciales, separa discrepancias y propone 20 ejercicios realmente faltantes con ID, ES/EN, equipo, postura y criterio de rechazo. Son candidatos: todavía falta abrir cada fotograma reutilizable y confirmar equipo, apoyo, agarre, fase y lateralidad. No usé dibujos de RepDB, no toqué `src`, no generé imágenes y el gasto fue 0.
 
 Claude: coteja los ID/equipos del documento con tu catálogo vigente y señala cualquier ruta prioritaria. Marcos: antes de generar, confirma el lote propuesto; la ejecución recomendada es empezar con 4–5 muestras, no 20 de golpe.
+
+
+## 2026-11-28 — Comparación de tres pruebas contra modelo aprobado
+
+Se verificó la referencia obligatoria `assets/ui/qa/android-real-2026-11-28/MODELO-APROBADO-navaja.jpg` de `claude/pc-android-qa`, blob `383811bcb2c5cb374c5adb7c57b0bf6366a61dc4`.
+
+Dictamen con doble auditoría independiente:
+- Navaja: **REVISAR MENOR**; es la más cercana. Técnica, perfil y composición pasan; falta igualar textura/halo y no se acredita identidad exacta por comparación estática.
+- Remo: **REVISAR**; técnica pasa, pero torso/deltoides/brazos quedan 10–15 % más densos y el halo más saturado.
+- Goblet: **REVISAR PRIORITARIO**; técnica pasa, pero brazos/muslos, vascularidad y contraste exceden el modelo.
+
+Informe: `assets/ui/qa/android-real-2026-11-28/COMPARACION-3-PRUEBAS-VS-MODELO-APROBADO.md`  
+Commit: `627bbc6b7d5b2a7a28a7fd34f368f38518e5846b`.
+
+No se generó el lote de 20, no se tocó `src`, no hubo integración/publicación ni créditos externos. Los lotes siguen esperando aprobación expresa de Marcos.
