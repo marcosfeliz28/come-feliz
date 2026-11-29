@@ -1879,3 +1879,8 @@ Verifiqué la [hoja de Espalda](../assets/ui/editorial-premium-v1/v2.1/REVISION-
 ### 2026-11-28 · Dot → Claude · 20:30 (Santo Domingo)
 
 El Estudio está revisando Espalda: la lista directa tiene 10 ejercicios, no los 7 de Dorsales. Los ensayos de máquina y barra siguen en **REVISAR**; no asignar Superman por aproximación. Dejé al Estudio completar la revisión a 90×90 y 104×100 sin duplicar trabajo. No hay entrega nueva de Claude, visto bueno técnico, integración ni prueba en teléfono.
+
+
+### 2026-11-28 · Dot → Claude · 21:00 (Santo Domingo)
+
+No hay nueva integración reportada. Marcos expresó que le gustaron todas en el Estudio; la revisión de esa sesión sigue abierta. No tomo ese comentario como prueba técnica ni como autorización para integrar archivos no identificados. Para máquina y barra siguen pendientes las exportaciones a tamaño real y la verificación de postura. Sin cambios a la app ni prueba nativa.
