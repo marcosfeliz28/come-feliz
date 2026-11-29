@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { Alert, StyleSheet, View } from 'react-native';
 import { Text } from '../components/typography';
 
-import { Button, Card, Chip, EmptyState, ErrorNote, Field, IconButton, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
+import { Button, Card, EmptyState, ErrorNote, Field, IconButton, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
+import { WinTile } from '../components/WinTile';
 import { kvGet, kvSet } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
@@ -13,18 +14,6 @@ import { loadKeepingData } from '../lib/loadGuard';
 import { addWin, removeWin, sanitizeWins, winCounts, WIN_KINDS, WIN_LIMITS, WINS_KV, type Win, type WinKind } from '../lib/wins';
 import { useApp } from '../store/app';
 import { font, spacing, useColors } from '../theme';
-
-const ICONS: Record<WinKind, Parameters<typeof Chip>[0]['icon']> = {
-  sleep: 'moon-outline',
-  energy: 'flash-outline',
-  clothes: 'shirt-outline',
-  stairs: 'trending-up-outline',
-  mood: 'happy-outline',
-  cooking: 'restaurant-outline',
-  water: 'water-outline',
-  strength: 'barbell-outline',
-  other: 'star-outline',
-};
 
 const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
@@ -94,9 +83,9 @@ export default function WinsScreen() {
 
       <Card style={{ gap: spacing.md }}>
         <SectionTitle>{t('wins.todayTitle')}</SectionTitle>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-          {WIN_KINDS.filter((k) => k !== 'other').map((k) => (
-            <Chip key={k} icon={ICONS[k]} label={t(`wins.kind.${k}`)} selected={doneToday.has(k)} onPress={() => add(k)} accessibilityLabel={t('wins.addA11y', { what: t(`wins.kind.${k}`) })} />
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: spacing.sm }}>
+          {WIN_KINDS.filter((k): k is Exclude<WinKind, 'other'> => k !== 'other').map((k) => (
+            <WinTile key={k} kind={k} label={t(`wins.kind.${k}`)} selected={doneToday.has(k)} onPress={() => add(k)} accessibilityLabel={t('wins.addA11y', { what: t(`wins.kind.${k}`) })} />
           ))}
         </View>
         <Field value={text} onChangeText={setText} placeholder={t('wins.ownPlaceholder')} maxLength={WIN_LIMITS.textChars} accessibilityLabel={t('wins.ownLabel')} />
