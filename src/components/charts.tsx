@@ -7,6 +7,7 @@ import { axisTicks, rangeTicks } from '../lib/chartData';
 import { percentsTo100 } from '../lib/format';
 import { useTween } from '../lib/motion';
 import { font, FONT_FAMILY, radius, spacing, useColors } from '../theme';
+import { dayLabelSize } from '../lib/chartLayout';
 
 /** Size of the text inside charts (axes, values, dates): nothing under 16 (plan of 25 Nov 2026). */
 const AXIS_FONT = 16;
@@ -248,7 +249,7 @@ export function CalorieChart({
                 )}
                 {bars.map((b, i) =>
                   (bars.length - 1 - i) % labelEvery === 0 ? (
-                    <SvgText fontFamily={FONT_FAMILY} key={`l${i}`} {...labelAt(i)} y={top + plotH + 18} fontSize={AXIS_FONT} fill={c.textMuted}>
+                    <SvgText fontFamily={FONT_FAMILY} key={`l${i}`} {...labelAt(i)} y={top + plotH + 18} fontSize={labelEvery === 1 ? dayLabelSize(slot) : AXIS_FONT} fill={c.textMuted}>
                       {b.label}
                     </SvgText>
                   ) : null,
@@ -463,8 +464,8 @@ export function MacroSplit({
           accessibilityLabel={parts.map((p) => `${p.label} ${p.pct} %`).join(', ')}
         >
           {parts.map((p) => (
-            // A small part still gets room for its number.
-            <View key={p.key} style={{ flex: Math.max(p.value, (protein + carbs + fat) * 0.16), minWidth: 0, alignItems: 'center' }}>
+            // A small part still gets room for its number: at «Muy grande» «16 %» is wider than 16 % of a 320 dp card (29 Nov 2026).
+            <View key={p.key} style={{ flex: Math.max(p.value, (protein + carbs + fat) * 0.16), minWidth: Math.ceil(font.small * 2.8), alignItems: 'center' }}>
               <Text numberOfLines={1} style={{ color: c.text, fontSize: font.small, fontVariant: ['tabular-nums'] }}>{`${p.pct}\u00A0%`}</Text>
             </View>
           ))}
