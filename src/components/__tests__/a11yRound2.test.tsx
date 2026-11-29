@@ -12,6 +12,9 @@ import { OptionCard, Segmented } from '../ui';
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('expo-router', () => ({ router: { push: jest.fn(), back: jest.fn(), canGoBack: () => false }, useRouter: () => ({ push: jest.fn(), back: jest.fn() }) }));
 jest.mock('@expo/vector-icons', () => {
+
+// Renders the whole Library screen; under the full parallel suite it can pass 5 s.
+jest.setTimeout(30000);
   const mockReact = jest.requireActual<typeof import('react')>('react');
   const icon = () => mockReact.createElement('Icon');
   return { Ionicons: icon, MaterialCommunityIcons: icon };

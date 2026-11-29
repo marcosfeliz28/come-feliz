@@ -1,0 +1,72 @@
+{
+  "note": "Approved by Marcos on 2026-11-29; derived from ChatGPT originals (faint matte removed, trimmed, centered).",
+  "sources": {
+    "comida-desayuno-ultrareal-v3.png": "316b488832f8fd4919575ec4f6802bfca2c97f2ead94a485a2fa07694c3464b0",
+    "comida-almuerzo-ultrareal-v3.png": "0bccb66481c62fcc18d7055670c2341cc8bc13131ddfce5adf6f19e292d807aa",
+    "comida-cena-ultrareal-v3.png": "e8e614a71f80cd8b682f37592c4c788a4951a21d1fa3488df110a5a5cacbf2ec",
+    "comida-merienda-ultrareal-v3.png": "0747bf49d7186936a031626ec5d7668ea764c0d7908f8740b5bee9d9a2af98c2",
+    "registrar-manual-real.png": "2bb48156f1839256e8c9de89f7701938a01c82983de2d9308a114ca60890489e"
+  },
+  "files": {
+    "comida-desayuno.png": {
+      "sha256": "2e666ff86fb11dcf8df75070650a5f1624c5f499cb832202ea2208db642cad34",
+      "size": 56
+    },
+    "comida-desayuno@2x.png": {
+      "sha256": "14e3a7ecf2cd22859a0fc52675b23c4587136c0cd352508dcc8b3425bdb716aa",
+      "size": 112
+    },
+    "comida-desayuno@3x.png": {
+      "sha256": "ee725c2b0664d6f2acc3d8d4f1a96f4aa298d0e76460feb01e9ab979f188f275",
+      "size": 168
+    },
+    "comida-almuerzo.png": {
+      "sha256": "bb40c61c7f27d15dab1a349f55b25e14d233992c99aef3ffd2e3288d4dac5fd4",
+      "size": 56
+    },
+    "comida-almuerzo@2x.png": {
+      "sha256": "45d71516a960e98079625ff0aa38775dd29f258160b206194e1d646e11c57473",
+      "size": 112
+    },
+    "comida-almuerzo@3x.png": {
+      "sha256": "27c97573550d4cbd18b162660ba6386761c6c06434f8b0c081cfb95fceffed76",
+      "size": 168
+    },
+    "comida-cena.png": {
+      "sha256": "3d1847f4c7a77d3678ecdbdc153162a350147ee592b60e1896816d2277e6161c",
+      "size": 56
+    },
+    "comida-cena@2x.png": {
+      "sha256": "d094d72e3dfd81836b8cc0eebc410a30c1d2fd6f716a7ffb450e4f1f2968d887",
+      "size": 112
+    },
+    "comida-cena@3x.png": {
+      "sha256": "41438d0171a8229518fb90e9eff2dd41c100d504af5019859fae2c3246a10be5",
+      "size": 168
+    },
+    "comida-meriendas.png": {
+      "sha256": "3e44a84b223021c034d146109d33530441ed4d12e2f7a1d1a9a96a41fbc3b217",
+      "size": 56
+    },
+    "comida-meriendas@2x.png": {
+      "sha256": "d2692a6db9a72c4a1dd820338decd08f02d9070ca95efb54b8d9ae4b6517a0f3",
+      "size": 112
+    },
+    "comida-meriendas@3x.png": {
+      "sha256": "5fa1c3d9f39d3bfcdab8e66453db16a2d1b233a3a8477586fb0c05d6a1f89048",
+      "size": 168
+    },
+    "registrar-manual.png": {
+      "sha256": "175a920eb63bff0eaa75b5fe3344674ce919adc1df77d0395118fd97cc371136",
+      "size": 56
+    },
+    "registrar-manual@2x.png": {
+      "sha256": "cc790137d79a26a877427638d0a8f364e12ee603b8faafd8cf962d2a86631b00",
+      "size": 112
+    },
+    "registrar-manual@3x.png": {
+      "sha256": "f46ee49202a052e53a606ef0d207efb9c0b4d65ffcf2036e55d7b3c86b353819",
+      "size": 168
+    }
+  }
+}

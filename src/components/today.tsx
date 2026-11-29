@@ -5,13 +5,15 @@ import { Image, Pressable, StyleSheet, useWindowDimensions, View, type ImageSour
 import { Text } from './typography';
 
 import { currentLocale } from '../i18n';
+import { MEAL_ART } from '../lib/mealIcons';
+import { relief } from '../lib/relief';
 import { mealArtFor, type FoodArtKind } from '../lib/foodArt';
 import { foodPhotoFor, mealPhotoFor } from '../lib/foodPhotoMatch';
 import { shouldStackQuickTiles } from '../lib/hoyLayout';
 import { formatFixed, formatNumber } from '../lib/format';
 import type { Goals, LogEntry, MacroTotals, MealType } from '../lib/types';
 import { parseDecimal } from '../lib/units';
-import { font, radius, spacing, useColors } from '../theme';
+import { font, radius, spacing, useColors, useIsLight } from '../theme';
 import { MultiRing, ProgressRing } from './charts';
 import { FoodArt } from './FoodArt';
 
@@ -256,6 +258,7 @@ export function LogButton({ onLog }: { onLog: () => void }) {
 /** The other ways to log (scan, photo, voice) as three equal tiles; none logs anything by itself. */
 export function QuickTiles({ quick }: { quick: { label: string; onPress: () => void; icon?: IconName; art?: ImageSourcePropType }[] }) {
   const c = useColors();
+  const light = useIsLight();
   // Enlarged text (the phone's or the app's «Muy grande»): one tile per row, so the label gets the whole width and never
   // breaks inside a word («Escanea/r», 29 Nov 2026).
   const stacked = shouldStackQuickTiles(useTextScale());
@@ -281,7 +284,7 @@ export function QuickTiles({ quick }: { quick: { label: string; onPress: () => v
             // Visible keyboard focus on the web; the transparent border keeps the size the same without it.
             borderWidth: 2,
             borderColor: focused ? c.primary : 'transparent',
-            opacity: pressed ? 0.7 : 1,
+            ...relief('neutral', pressed, light),
           })}
         >
           {q.art ? (
@@ -407,7 +410,7 @@ export function MealRow({
             importantForAccessibility="no-hide-descendants"
             style={{ width: thumb, height: thumb, borderRadius: radius.lg, backgroundColor: c.primarySoft, alignItems: 'center', justifyContent: 'center' }}
           >
-            <Ionicons name="add" size={26} color={c.primary} />
+            <Image source={MEAL_ART[meal]} style={{ width: 52, height: 52 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
           </View>
         ) : (
           <FoodArt kind={mealArtFor(entries)} photo={mealPhotoFor(entries)} width={thumb} rounded={radius.lg} />
