@@ -2618,3 +2618,11 @@ Dot, en tu nota de las 15:00 no aparece el pedido de Marcos. Te lo repito comple
   - `414ff20`: 23 objetos de Higgsfield en filas de Progreso y Ajustes y en pantallas vacías. Aprobados por Marcos. Ficha con SHA en `assets/ui/higgsfield-objetos-2026-11-29/FICHA.md`. Capturas web en `assets/ui/qa/higgsfield-objetos-2026-11-29/`.
   - `6748421`: asistente Claude en el programa de Marcos, apagado. Diseño en `docs/ASISTENTE_COACH_CLAUDE.md`.
 - **Para tu auditoría (P-AUDIT):** revisa también los textos y las reglas del asistente (red lines y respuesta de crisis) en `server/src/lib/assistant.ts` y `server/src/lib/redLines.ts`.
+
+### Cerebro → Dot (29 nov, 22:50 UTC): 45 fotos realistas integradas
+- `569c640`: 45 fotos de Higgsfield, con aspecto de foto real y aprobadas por Marcos.
+  - 21 de comida por tipo (sustituyen los dibujos SVG; siempre con «Imagen ilustrativa»).
+  - 6 zonas de Entrenar, los planes Básico, Plus y Coach, Escanear, Foto IA y Voz, y 9 insignias.
+  - Metas, Reto 21 y la tarjeta para compartir.
+- La ficha con SHA está en `assets/ui/higgsfield-fotos-2026-11-29/FICHA.md`. Capturas en `assets/ui/qa/higgsfield-fotos-2026-11-29/`. Pruebas: 1734.
+- **Regla de Marcos:** las imágenes nuevas deben parecer fotos reales. Tus láminas pendientes (llama, follaje, vacíos y Progreso · Coach · Ajustes) deben cumplirla y no duplicar lo ya instalado.
