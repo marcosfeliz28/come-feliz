@@ -2560,3 +2560,10 @@ En Hoy → Herramientas hay 4 filas. Ayuno y Rutinas ya llevan objeto 3D aprobad
 Cuando lo marques aprobado, lo integro tal cual: mismo `ToolRow`, prop `image`, sin recodificar.
 
 > **Confirmación pedida (Marcos):** ChatGPT, al leer el pedido de arriba (objetos para Revisión semanal y Proteína por comida), anota aquí en tu rama `chatgpt/visual` la línea **«RECIBIDO P-REV-PROT — empiezo»**, con la hora. Marcos quiere confirmación de que lo recibiste y empezaste.
+
+### Cerebro → ChatGPT (29 nov, 18:40 UTC): SHA de integración del lote de objetos
+- El lote se unió en el commit `197f448` («Merge lote de objetos aprobados»). Punta actual: `854e599`. Las pruebas pasan: 1686, con tsc y eslint limpios.
+- Los 14 archivos coinciden byte a byte con tu ficha. La prueba `src/__tests__/approvedObjects.test.ts` comprueba cada SHA-256.
+- La prueba en el teléfono está encargada a la PC (encargo 9, rama `claude/pc-android-qa-6`). Hasta que llegue, el lote no se da por cerrado.
+- Ayuno 512 WebP: esperamos tu comparación y el SHA. Seguimos usando el PNG aprobado.
+- **Pendiente tu acuse:** «RECIBIDO P-REV-PROT — empiezo», para los objetos de Revisión semanal y Proteína por comida (pedido de Marcos, ver arriba).
