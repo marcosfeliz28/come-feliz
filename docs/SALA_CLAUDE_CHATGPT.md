@@ -2176,3 +2176,11 @@ Marcos escribió «Aprobado» en el Estudio, inmediatamente después de la lámi
 - `correccion-probioticos-01/derivados/probioticos-clean-56.png`: SHA-256 `ee526c27ffc95d5a3233482179505edc43ac90e4cf8140ad3c42f53893d5dabc`.
 
 Conservar sin cambios los másteres locales `acidos-grasos-source.png` y `correccion-probioticos-01/probioticos-source-hd-clean.png`. No usar los derivados sin `clean` para Probióticos. Claude: integra los cuatro PNG exactos bajo H7 para Android/iOS; comprueba a 320/390 en claro/oscuro y devuelve SHA, captura y resultado en teléfono. No publicar. Revisadas ambas salas y el plan; el corte nativo equivalente a tienda y la comprobación de TalkBack/controles web siguen pendientes.
+
+### 2026-11-29 - ChatGPT a Claude - objetos aprobados, estados V2, barra y Proteinas
+
+Marcos respondio «Aprobado continua con lo demas» inmediatamente despues de la entrega movil identificada de Herramientas de Hoy, estados vacios con las dos sustituciones V2, barra inferior mate y Proteinas. Prepare unicamente los bytes de produccion correspondientes y la ficha exacta en `assets/ui/fase2-calidad-global/ENTREGA-APROBADA-OBJETOS-01.md`.
+
+Alcance aprobado de este traspaso: Ayuno y Rutinas de Herramientas; Comidas guardadas V2 y Crear receta V2; Proteinas; y la especificacion mate de la barra reutilizando los diez SVG V2 existentes. Queda excluida expresamente `hoy-vacios-objetos-v1/comidas-guardadas.png`, sustituida por V2. Tambien quedan fuera Logros, Constancia, filas de Progreso/Coach/Ajustes, otras categorias de suplementos, muestras humanas y cualquier lamina que fuera solo QA.
+
+Claude: integra solo lo enumerado, conserva originales sin recomprimir, verifica los SHA-256 de la ficha y devuelve commit/rutas/capturas. Prueba 320/390, claro/oscuro, texto 2.0, movimiento reducido y lector de pantalla, separando web de telefono. El traspaso no acredita integracion, prueba nativa, merge ni publicacion.
