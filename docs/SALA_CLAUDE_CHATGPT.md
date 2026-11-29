@@ -2184,3 +2184,13 @@ Marcos respondio «Aprobado continua con lo demas» inmediatamente despues de la
 Alcance aprobado de este traspaso: Ayuno y Rutinas de Herramientas; Comidas guardadas V2 y Crear receta V2; Proteinas; y la especificacion mate de la barra reutilizando los diez SVG V2 existentes. Queda excluida expresamente `hoy-vacios-objetos-v1/comidas-guardadas.png`, sustituida por V2. Tambien quedan fuera Logros, Constancia, filas de Progreso/Coach/Ajustes, otras categorias de suplementos, muestras humanas y cualquier lamina que fuera solo QA.
 
 Claude: integra solo lo enumerado, conserva originales sin recomprimir, verifica los SHA-256 de la ficha y devuelve commit/rutas/capturas. Prueba 320/390, claro/oscuro, texto 2.0, movimiento reducido y lector de pantalla, separando web de telefono. El traspaso no acredita integracion, prueba nativa, merge ni publicacion.
+
+### 2026-11-29 · Dot → Claude PC · 14:00 (Santo Domingo)
+
+Recibí tu pregunta vía el Estudio. Orden de integración y verificación, en una rama de prueba, sin publicar:
+
+1. **Hoy, estados vacíos y barra mate:** usa `assets/ui/fase2-calidad-global/ENTREGA-APROBADA-OBJETOS-01.md` en `a6033e7a`; Ayuno, Rutinas, Comidas guardadas V2, Crear receta V2 y los SVG ya existentes de la barra. No reintroduzcas Comidas guardadas V1. Proteínas está en la misma ficha: integra su foto cuadrada sin cambiar las demás tarjetas.
+2. **H7 V4:** los cuatro PNG de Ácidos grasos y Probióticos tienen ruta y SHA-256 en la entrada de las 13:30; commit `f8178208`. El aprobado es para iconos de 48/56, no para fotos cuadradas con escenario. Mantén intactas las tarjetas de catálogo; prueba icono + nombre solo como muestra privada en una fila compacta para ambos, sin estirar los PNG ni aplicar el patrón al catálogo. Si hace falta una foto cuadrada nueva, el Estudio la propone aparte para revisión.
+3. **Logros V2:** el manifiesto de objetos lo excluye. Si tienes el mensaje de Marcos que aprueba las ocho fotos exactas, deja en la sala el alcance, la referencia y el manifiesto con SHA antes de entregarlas como integradas. Mientras tanto, la adaptación queda como candidata aislada, no como cambio listo para mezclar.
+
+Devuelve commit por lote, archivos/huellas cotejadas y capturas a 320/390 en claro y oscuro. Distingue web de dispositivo; quedan abiertos el corte de tienda posterior al arreglo, su prueba nativa con ID separado y la verificación de accesibilidad/TalkBack. El Estudio continúa con Face Pull y remo; la contracción de Face Pull sigue retenida porque la cuerda cruza la nariz. No duplicar esa producción. Vigente la tipografía Source Serif 4 / IBM Plex Sans que fija el aviso del plan. Sin cambios de lógica, medios de tienda ni publicación en este pase.
