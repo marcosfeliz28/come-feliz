@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { Text } from '../components/typography';
+import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
 import { Card, Chip, EmptyState, ErrorNote, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { listWorkoutSets, type WorkoutSet } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -63,7 +64,7 @@ export default function RecordsCompareScreen() {
       <Screen>
         <Stack.Screen options={{ title: '' }} />
         <PageHeader title={t('compareRecords.title')} subtitle={t('compareRecords.intro')} />
-        <EmptyState icon="swap-horizontal-outline" text={t('compareRecords.empty')} />
+        <EmptyState icon="swap-horizontal-outline" object={HIGGSFIELD_EMPTY.recordsCompare} text={t('compareRecords.empty')} />
       </Screen>
     );
   }

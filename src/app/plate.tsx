@@ -6,6 +6,7 @@ import { Text } from '../components/typography';
 
 import { FoodArt } from '../components/FoodArt';
 import { PlateCard } from '../components/PlateCard';
+import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
 import { Button, Card, EmptyState, IconButton, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { addEntries } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -81,7 +82,7 @@ export default function PlateScreen() {
       <Small>{t('plateBuilder.intro')}</Small>
 
       {items.length === 0 ? (
-        <EmptyState icon="restaurant-outline" text={t('plateBuilder.empty')} />
+        <EmptyState icon="restaurant-outline" object={HIGGSFIELD_EMPTY.emptyPlate} text={t('plateBuilder.empty')} />
       ) : (
         <>
           {!hideNumbers && (

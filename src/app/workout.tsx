@@ -8,6 +8,7 @@ import { BackPhotoRow } from '../components/BackPhotoRow';
 import { ZoneDetailScreen } from '../components/zoneDetailEditorial';
 import { ZoneCards } from '../components/ZoneCards';
 import { BodyMap, type BodySide, ZONES_BY_SIDE } from '../components/BodyMap';
+import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
 import { Button, Card, Chip, EmptyState, Field, ListRow, PageHeader, Screen, SectionTitle, Segmented, Small } from '../components/ui';
 import { kvGet, kvSet } from '../db/repo';
 import { FEATURES } from '../config';
@@ -279,7 +280,7 @@ export default function WorkoutScreen() {
       )}
 
       {showGrid ? null : muscleEmpty ? (
-        <EmptyState icon="barbell-outline" text={t('workout.muscleEmpty')} />
+        <EmptyState icon="barbell-outline" object={HIGGSFIELD_EMPTY.workout} text={t('workout.muscleEmpty')} />
       ) : exercises.length === 0 ? (
         <EmptyState icon="search-outline" text={t('workout.noResults')} />
       ) : (

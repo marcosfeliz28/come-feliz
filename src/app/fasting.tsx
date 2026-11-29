@@ -6,7 +6,8 @@ import { Alert, StyleSheet, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { ProgressRing } from '../components/charts';
-import { Button, Card, Chip, ErrorNote, IconButton, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
+import { HIGGSFIELD_OBJECTS } from '../components/approvedObjects';
+import { Button, Card, Chip, ErrorNote, IconButton, LeadCell, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { deleteFast, endFast, getActiveFast, kvGet, kvSet, listFasts, previousFastEnd, setFastStart, startFast } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey, toDateKey } from '../lib/dates';
@@ -172,7 +173,9 @@ export default function FastingScreen() {
       {!noticeOk && (
         <Card style={{ gap: spacing.md, borderWidth: 1, borderColor: c.warning }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-            <Ionicons name="medkit-outline" size={22} color={c.warningText} accessibilityElementsHidden importantForAccessibility="no" />
+            <LeadCell image={HIGGSFIELD_OBJECTS.healthNotice}>
+              <Ionicons name="medkit-outline" size={22} color={c.warningText} accessibilityElementsHidden importantForAccessibility="no" />
+            </LeadCell>
             <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '700', flexShrink: 1 }}>
               {t('fasting.noticeTitle')}
             </Text>

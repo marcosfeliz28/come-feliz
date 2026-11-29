@@ -10,6 +10,7 @@ import { AccountCard } from '../../components/AccountCard';
 import { SettingsHeroLight, SettingsPhotoBand, SettingsRow, SettingsSection, SystemSettingRow } from '../../components/ajustesEditorial';
 import { EdBrand, EdScreen, EdTitle, ED } from '../../components/editorial';
 import { useReducedMotion } from '../../lib/motion';
+import { HIGGSFIELD_OBJECTS } from '../../components/approvedObjects';
 import { Card, Divider, ListRow, SectionTitle, Segmented, Small, SwitchRow } from '../../components/ui';
 import { AI_PROVIDER, BRAND, FEATURES, LEGAL_URLS } from '../../config';
 import { getEntriesInRange, kvDelete, kvGet, kvSet } from '../../db/repo';
@@ -239,9 +240,9 @@ export default function SettingsScreen() {
         {dark && <SettingsPhotoBand />}
         {dark ? (
           <>
-            <SettingsSection title={t('editorial.settingsProfile')}>
+            <SettingsSection leadCell title={t('editorial.settingsProfile')}>
               <SettingsRow icon="person-outline" title={t('editorial.settingsPersonal')} onPress={() => router.push('/profile')} />
-              <SettingsRow icon="options-outline" title={t('editorial.settingsPreferences')} last onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.more, animated: !reducedMotion })} />
+              <SettingsRow icon="options-outline" image={HIGGSFIELD_OBJECTS.advancedOptions} title={t('editorial.settingsPreferences')} last onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.more, animated: !reducedMotion })} />
             </SettingsSection>
             <SettingsSection title={t('editorial.settingsPrivacy')}>
               <SettingsRow icon="shield-checkmark-outline" title={t('editorial.settingsPermissions')} onPress={() => router.push('/privacy-info')} />
@@ -270,9 +271,9 @@ export default function SettingsScreen() {
           </>
         ) : (
           <>
-            <SettingsSection title={t('editorial.settingsAccount')}>
+            <SettingsSection leadCell title={t('editorial.settingsAccount')}>
               <SettingsRow icon="person-outline" title={t('editorial.settingsProfile')} onPress={() => router.push('/profile')} />
-              <SettingsRow icon="lock-closed-outline" title={t('editorial.settingsPrivacyRow')} last onPress={() => router.push('/privacy-info')} />
+              <SettingsRow icon="lock-closed-outline" image={HIGGSFIELD_OBJECTS.privacy} title={t('editorial.settingsPrivacyRow')} last onPress={() => router.push('/privacy-info')} />
             </SettingsSection>
             <SettingsSection title={t('editorial.settingsPreferences')}>
               <SystemSettingRow
@@ -331,11 +332,12 @@ export default function SettingsScreen() {
       </Card>
       <AccountCard />
 
-      <Card style={{ paddingVertical: spacing.xs }}>
+      <Card leadCell style={{ paddingVertical: spacing.xs }}>
         <ListRow icon="person-outline" title={t('settings.profile')} chevron onPress={() => router.push('/profile')} />
         <Divider />
         <ListRow
           icon="flag-outline"
+          image={HIGGSFIELD_OBJECTS.nutritionGoals}
           title={t('settings.goals')}
           subtitle={
             goals
@@ -494,10 +496,10 @@ export default function SettingsScreen() {
       >
       <SectionTitle>{t('settings.data')}</SectionTitle>
       <Small>{t('settings.dataHint')}</Small>
-      <Card style={{ paddingVertical: spacing.xs }}>
-        <ListRow icon="cloud-upload-outline" title={t('settings.exportBackup')} onPress={exportBackup} />
+      <Card leadCell style={{ paddingVertical: spacing.xs }}>
+        <ListRow icon="cloud-upload-outline" image={HIGGSFIELD_OBJECTS.backupUp} title={t('settings.exportBackup')} onPress={exportBackup} />
         <Divider />
-        <ListRow icon="cloud-download-outline" title={t('settings.importBackup')} onPress={importBackup} />
+        <ListRow icon="cloud-download-outline" image={HIGGSFIELD_OBJECTS.backupDown} title={t('settings.importBackup')} onPress={importBackup} />
         {hasUndo && (
           <>
             <Divider />
@@ -510,7 +512,7 @@ export default function SettingsScreen() {
       </View>
 
       <SectionTitle>{t('settings.legal')}</SectionTitle>
-      <Card style={{ paddingVertical: spacing.xs }}>
+      <Card leadCell style={{ paddingVertical: spacing.xs }}>
         <ListRow
           icon="help-circle-outline"
           title={t('settings.support')}
@@ -529,6 +531,7 @@ export default function SettingsScreen() {
         <Divider />
         <ListRow
           icon="document-outline"
+          image={HIGGSFIELD_OBJECTS.legal}
           title={t('settings.terms')}
           chevron
           onPress={() => open(LEGAL_URLS.terms(locale))}
@@ -538,7 +541,7 @@ export default function SettingsScreen() {
         {showAdPrivacy && (
           <>
             <Divider />
-            <ListRow icon="megaphone-outline" title={t('settings.adPrivacy')} chevron onPress={openAdPrivacy} />
+            <ListRow icon="megaphone-outline" image={HIGGSFIELD_OBJECTS.news} title={t('settings.adPrivacy')} chevron onPress={openAdPrivacy} />
           </>
         )}
         {aiConsented && (

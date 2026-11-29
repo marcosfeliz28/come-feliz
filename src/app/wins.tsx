@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Alert, StyleSheet, View } from 'react-native';
 import { Text } from '../components/typography';
 
+import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
 import { Button, Card, EmptyState, ErrorNote, Field, IconButton, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { WinTile } from '../components/WinTile';
 import { kvGet, kvSet } from '../db/repo';
@@ -114,7 +115,7 @@ export default function WinsScreen() {
       )}
 
       {wins.length === 0 ? (
-        <EmptyState icon="ribbon-outline" text={t('wins.empty')} />
+        <EmptyState icon="ribbon-outline" object={HIGGSFIELD_EMPTY.wins} text={t('wins.empty')} />
       ) : (
         <Card style={{ paddingVertical: spacing.xs }}>
           {wins.map((w, i) => (
