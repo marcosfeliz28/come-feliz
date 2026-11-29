@@ -1,3 +1,7 @@
+## Encargo 5 (29 nov): segunda vuelta en Android
+
+Informe: `assets/ui/qa/android-real-2026-11-29/INFORME.md`. Los 3 arreglos funcionan; Dorsales con 7 fotos; sin cierres. 6 puntos nuevos, los 3 primeros de texto. Modelo de demostraciones aprobado por Marcos en `claude/pc-android-qa`.
+
 ## Encargo 4 (28 nov): Android real. Parcial
 
 Informe: `assets/ui/qa/android-real-2026-11-28/INFORME.md`. Arreglo de imágenes: `claude/pc-arreglo-imagenes` (d2e299b9; tsc, eslint y 63 pruebas de ejercicios en verde). Marcos pidió además imágenes realistas: `docs/ENCARGO_CHATGPT_IMAGENES_EJERCICIOS.md`. Faltan letra máxima y uso a fondo.
