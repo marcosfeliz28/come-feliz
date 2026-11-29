@@ -338,49 +338,12 @@ export function EdButton({
   );
 }
 
-/** The small «Próximamente» / «Ejemplo» style pill. */
-export function EdPill({ label, tone = 'peach' }: { label: string; tone?: 'peach' | 'mint' }) {
-  const c = useColors();
-  return (
-    <View style={{ alignSelf: 'flex-start', minHeight: 32, paddingHorizontal: 12, borderRadius: ED_RADIUS.chip, justifyContent: 'center', backgroundColor: tone === 'peach' ? c.edPill : c.edMint }}>
-      <Text style={[{ color: tone === 'peach' ? c.edOnPill : c.edOnMint }, edType('label')]}>{label}</Text>
-    </View>
-  );
-}
-
 /** «Escena ilustrativa» label on a photo that is an illustration, not a real person or place (v2 designs 25 to 28). */
 export function SceneChip() {
   const { t } = useTranslation();
   return (
     <View style={{ position: 'absolute', left: 10, bottom: 10, minHeight: 32, paddingHorizontal: 10, borderRadius: 8, justifyContent: 'center', backgroundColor: 'rgba(255,254,250,0.93)' }}>
       <Text style={[{ color: '#183E33' }, edType('label')]}>{t('editorial.coachScene')}</Text>
-    </View>
-  );
-}
-
-/**
- * Header of «Progreso» and «Coach» (v2, designs 25 to 28): brand (COME in ink, FELIZ in the action color), title, subtitle in the
- * secondary ink, then an approved photo in a rounded card with «Escena ilustrativa». Light and dark are the same layout.
- */
-export function EdPhotoHero({ title, subtitle, photo, height, focusY }: { title: string; subtitle: string; photo: { large: ImageSourcePropType; ratio: number }; height: number; focusY: number }) {
-  const c = useColors();
-  const insets = useSafeAreaInsets();
-  return (
-    <View style={{ gap: ED.gap }}>
-      <View style={{ height: insets.top + 5 }} />
-      <View style={{ gap: 5 }}>
-        <EdBrand look="split" />
-        <View style={{ paddingHorizontal: ED.inset, gap: 2 }}>
-          <DisplayText accessibilityRole="header" numberOfLines={2} style={[{ color: c.text }, edType('screenTitle'), { lineHeight: Math.round(Number(edType('screenTitle').fontSize) * 1.02) }]}>
-            {title}
-          </DisplayText>
-          <Text style={[{ color: c.edMuted }, edType('body'), { lineHeight: Math.round(Number(edType('body').fontSize) * 1.25) }]}>{subtitle}</Text>
-        </View>
-      </View>
-      <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ height, marginHorizontal: ED.margin, borderRadius: ED.photoRadius, overflow: 'hidden', backgroundColor: c.edTile }}>
-        <CoverPhoto source={photo.large} ratio={photo.ratio} focusX={0.5} focusY={focusY} />
-        <SceneChip />
-      </View>
     </View>
   );
 }

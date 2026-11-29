@@ -3,27 +3,8 @@ import { Pressable, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 
 import { font, spacing } from '../theme';
-import { ACCENTS, galaxy, type GalaxyAccent } from '../theme/galaxy';
-import { GCard } from './Galaxy';
+import { galaxy } from '../theme/galaxy';
 import { Text } from './typography';
-import type { IconName } from './ui';
-
-/** A titled list of short lines, each with its icon in an accent (what a product includes, excludes or needs). */
-export function GBulletCard({ title, items }: { title: string; items: { text: string; icon: IconName; accent: GalaxyAccent }[] }) {
-  return (
-    <GCard>
-      <Text accessibilityRole="header" style={{ color: galaxy.text, fontSize: font.large, fontWeight: '700' }}>
-        {title}
-      </Text>
-      {items.map((item) => (
-        <View key={item.text} style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' }}>
-          <Ionicons name={item.icon} size={20} color={ACCENTS[item.accent].line} accessibilityElementsHidden importantForAccessibility="no" style={{ marginTop: 1 }} />
-          <Text style={{ flex: 1, color: galaxy.text, fontSize: font.body, lineHeight: Math.round(font.body * 1.4) }}>{item.text}</Text>
-        </View>
-      ))}
-    </GCard>
-  );
-}
 
 /** A checkbox with its sentence, in the area's colors (a consent that must be ticked to go on). */
 export function GCheckLine({ label, checked, onChange }: { label: string; checked: boolean; onChange: (checked: boolean) => void }) {

@@ -324,16 +324,6 @@ export function GPill({ label, accent = 'food', icon }: { label: string; accent?
   );
 }
 
-/** An icon in a rounded square of its accent (a card's symbol). */
-export function GIconBox({ icon, accent, size = 56 }: { icon: IconName; accent: GalaxyAccent; size?: number }) {
-  const a = ACCENTS[accent];
-  return (
-    <View style={{ width: size, height: size, borderRadius: 16, borderWidth: 1, borderColor: `${a.line}55`, backgroundColor: a.soft, alignItems: 'center', justifyContent: 'center' }}>
-      <Ionicons name={icon} size={Math.round(size * 0.46)} color={a.line} />
-    </View>
-  );
-}
-
 /** A switch row in the area's colors. */
 export function GSwitchRow({ title, subtitle, value, onValueChange }: { title: string; subtitle?: string; value: boolean; onValueChange: (v: boolean) => void }) {
   return (

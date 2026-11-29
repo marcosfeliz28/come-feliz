@@ -64,28 +64,3 @@ export function useTween(target: number, duration = 600): number {
   }, [target, duration, reduced]);
   return reduced ? target : value;
 }
-
-/**
- * Time since `trigger` last changed, as 0 → 1 over `duration` ms (1 = settled). Stays at 1 when
- * motion is reduced and on the first render (nothing moves until something changes).
- */
-export function useSettle(trigger: unknown, duration: number): number {
-  const reduced = useReducedMotion();
-  const [t, setT] = useState(1);
-  const last = useRef(trigger);
-  useEffect(() => {
-    if (Object.is(last.current, trigger)) return;
-    last.current = trigger;
-    if (reduced) return;
-    const start = Date.now();
-    let frame = 0;
-    const step = () => {
-      const now = Math.min(1, (Date.now() - start) / duration);
-      setT(now);
-      if (now < 1) frame = requestAnimationFrame(step);
-    };
-    frame = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frame);
-  }, [trigger, duration, reduced]);
-  return reduced ? 1 : t;
-}

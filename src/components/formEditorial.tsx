@@ -256,12 +256,6 @@ export function FormField({ label, ...input }: { label: string } & TextInputProp
   );
 }
 
-/** A fine line between rows. */
-export function FormRule() {
-  const k = useFormTokens();
-  return <View style={{ height: 1, backgroundColor: k.line }} />;
-}
-
 
 /** A result or a state: a 42 pt icon tile, a serif title, the text and what to do (the design's `.empty-state`). */
 export function FormState({ icon, title, text, tone = 'neutral', children }: { icon: keyof typeof Ionicons.glyphMap; title: string; text: string; tone?: 'neutral' | 'warning'; children?: ReactNode }) {
