@@ -50,3 +50,6 @@ Audita también el trabajo de la PC: `assets/ui/qa/android-real-2026-11-28/INFOR
 - Cuerpo **claramente más musculoso** que el de los posters actuales, con anatomía creíble.
 - No bajar la calidad: máxima resolución disponible, 16:9.
 - Segunda muestra de Claude con esa corrección (pendiente del visto bueno de Marcos): `assets/ui/qa/android-real-2026-11-28/prueba2-claude-marcos-navaja.jpg`.
+
+## MODELO APROBADO por Marcos (28 nov). Manda sobre todo lo anterior
+`assets/ui/qa/android-real-2026-11-28/MODELO-APROBADO-navaja.jpg`: usa ese cuerpo (tonificado y fuerte, no fisicoculturista), esa cabeza de perfil con el cuello siguiendo la columna, y ese estilo. **No gires la cara hacia la cámara ni pegues una foto de frente**: deforma el cuello. Las muestras prueba2 y las de cara girada quedan descartadas.
