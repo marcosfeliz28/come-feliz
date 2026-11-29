@@ -256,9 +256,9 @@ export function LogButton({ onLog }: { onLog: () => void }) {
 /** The other ways to log (scan, photo, voice) as three equal tiles; none logs anything by itself. */
 export function QuickTiles({ quick }: { quick: { label: string; onPress: () => void; icon?: IconName; art?: ImageSourcePropType }[] }) {
   const c = useColors();
-  const { fontScale } = useWindowDimensions();
-  // Enlarged system text: one tile per row, so the label gets the whole width and never breaks inside a word.
-  const stacked = shouldStackQuickTiles(fontScale);
+  // Enlarged text (the phone's or the app's «Muy grande»): one tile per row, so the label gets the whole width and never
+  // breaks inside a word («Escanea/r», 29 Nov 2026).
+  const stacked = shouldStackQuickTiles(useTextScale());
   return (
     <View style={{ flexDirection: stacked ? 'column' : 'row', gap: spacing.sm }}>
       {quick.map((q) => (

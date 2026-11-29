@@ -1,11 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { Pressable, useWindowDimensions, View } from 'react-native';
 import { Text } from './typography';
 
 import { currentLocale } from '../i18n';
 import { foodArtFor } from '../lib/foodArt';
 import { foodPhotoFor } from '../lib/foodPhotoMatch';
+import { shouldStackFoodKcal } from '../lib/foodRowLayout';
 import { evaluateFood } from '../lib/foodQuality';
 import { formatNumber } from '../lib/format';
 import { defaultServing, nutrientsForGrams } from '../lib/nutrition';
@@ -14,7 +15,7 @@ import { useApp } from '../store/app';
 import { font, radius, spacing, useColors } from '../theme';
 import { FoodArt } from './FoodArt';
 import { LightDot, lightWords } from './FoodLight';
-import { Badge } from './ui';
+import { Badge, useTextScale } from './ui';
 
 /**
  * A food in a list (search, recent, favorites): a drawing of its kind (or the product's photo), name,
@@ -25,6 +26,8 @@ export function FoodRow({ item, onPress }: { item: FoodItem; onPress: () => void
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
+  const { width } = useWindowDimensions();
+  const stackKcal = shouldStackFoodKcal(width, useTextScale());
   const serving = defaultServing(item);
   const kcal = nutrientsForGrams(item.per100g, serving.grams).kcal;
   const showFoodLight = useApp((s) => s.showFoodLight);
@@ -56,6 +59,11 @@ export function FoodRow({ item, onPress }: { item: FoodItem; onPress: () => void
         <Text style={{ color: c.textMuted, fontSize: font.small }} numberOfLines={2}>
           {details}
         </Text>
+        {!hideNumbers && stackKcal && (
+          <Text style={{ color: c.text, fontWeight: '700', fontSize: font.body, fontVariant: ['tabular-nums'] }}>
+            {formatNumber(kcal, locale)} <Text style={{ color: c.textMuted, fontWeight: '400', fontSize: font.small }}>{t('common.kcal')}</Text>
+          </Text>
+        )}
         {light && (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
             <LightDot light={light} />
@@ -64,7 +72,7 @@ export function FoodRow({ item, onPress }: { item: FoodItem; onPress: () => void
         )}
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
-        {!hideNumbers && (
+        {!hideNumbers && !stackKcal && (
           <Text style={{ color: c.text, fontWeight: '700', fontSize: font.body, fontVariant: ['tabular-nums'] }}>
             {formatNumber(kcal, locale)} <Text style={{ color: c.textMuted, fontWeight: '400', fontSize: font.small }}>{t('common.kcal')}</Text>
           </Text>

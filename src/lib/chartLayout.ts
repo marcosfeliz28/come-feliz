@@ -1,0 +1,16 @@
+/**
+ * Day labels under the weekly weight chart: seven three-letter names share the chart's width, and at 320 dp «Sáb» and «Dom»
+ * touch (audit of 29 Nov 2026). The label shrinks a little so neighbours keep a gap, never below 14. Pure, for tests.
+ */
+
+/** Largest and smallest size (dp) of a day label. */
+export const DAY_LABEL_MAX = 16;
+export const DAY_LABEL_MIN = 14;
+/** Width of a three-letter name in em, with room for an accent and a gap of about half an em. */
+export const DAY_LABEL_SLOT_EM = 2.3;
+
+/** Size of a day label for a slot `slot` dp wide. Unmeasured or bad widths keep the largest size. */
+export function dayLabelSize(slot: number): number {
+  if (!Number.isFinite(slot) || slot <= 0) return DAY_LABEL_MAX;
+  return Math.max(DAY_LABEL_MIN, Math.min(DAY_LABEL_MAX, Math.floor(slot / DAY_LABEL_SLOT_EM)));
+}

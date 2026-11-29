@@ -296,7 +296,8 @@ export function Field({ label, error, suffix, containerStyle, style, icon, iconN
       {label && row && <Text style={{ flex: 1, flexShrink: 1, color: c.text, fontSize: font.body, fontWeight: '600' }}>{label}</Text>}
       <View
         style={{
-          ...(row ? { width: 156 } : null),
+          // The row's box gives way to the label's longest word («Carbohidratos» pushed it off a 320 dp screen at «Muy grande»).
+          ...(row ? { width: 156, flexShrink: 1, minWidth: 80 } : null),
           flexDirection: 'row',
           alignItems: 'center',
           backgroundColor: c.surface,
@@ -472,6 +473,8 @@ export function ListRow({
   chevron?: boolean;
 }) {
   const c = useColors();
+  // Enlarged text: a long name («Estiramiento de pantorrilla en pared») gets four lines instead of being cut at two.
+  const lines = useTextScale() > 1.15 ? 4 : 2;
   return (
     <Pressable
       disabled={!onPress}
@@ -489,11 +492,11 @@ export function ListRow({
     >
       {iconNode ?? (icon && <Ionicons name={icon} size={22} color={iconColor ?? c.primary} />)}
       <View style={{ flex: 1, gap: 2 }}>
-        <Text style={{ color: c.text, fontSize: font.body }} numberOfLines={2}>
+        <Text style={{ color: c.text, fontSize: font.body }} numberOfLines={lines}>
           {title}
         </Text>
         {subtitle ? (
-          <Text style={{ color: c.textMuted, fontSize: font.small }} numberOfLines={2}>
+          <Text style={{ color: c.textMuted, fontSize: font.small }} numberOfLines={lines}>
             {subtitle}
           </Text>
         ) : null}
@@ -574,6 +577,9 @@ export function Chip({
         alignItems: 'center',
         gap: 6,
         minHeight: 48,
+        // A long label wraps between words inside the chip instead of pushing it past the screen edge («I don’t want to weigh myself» at 320, «Muy grande»).
+        maxWidth: '100%',
+        paddingVertical: spacing.xs,
         paddingHorizontal: spacing.lg,
         borderRadius: strong ? radius.pill : radius.md,
         borderWidth: 1,
@@ -583,7 +589,7 @@ export function Chip({
       })}
     >
       {iconNode ?? (icon && <Ionicons name={icon} size={18} color={selected ? fg : c.primary} />)}
-      <Text style={{ color: fg, fontSize: font.small + 1, fontWeight: selected ? '700' : '500' }}>{label}</Text>
+      <Text style={{ flexShrink: 1, color: fg, fontSize: font.small + 1, fontWeight: selected ? '700' : '500' }}>{label}</Text>
     </Pressable>
   );
 }

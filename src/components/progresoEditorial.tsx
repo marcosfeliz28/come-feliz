@@ -6,6 +6,7 @@ import Svg, { Circle, Line, Path, Polygon, Polyline, Text as SvgText } from 'rea
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { currentLocale } from '../i18n';
+import { dayLabelSize } from '../lib/chartLayout';
 import { formatNumber, formatWeekdayShort } from '../lib/format';
 import type { Locale } from '../lib/types';
 import { BRAND } from '../config';
@@ -168,7 +169,7 @@ export function WeekWeightCard({
               </SvgText>
             ))}
             {days.map((d, i) => (
-              <SvgText key={`d${d}`} x={x(i)} y={H - 4} fontSize={16} fill={c.edMuted} textAnchor="middle" fontFamily={FONT_FAMILY}>
+              <SvgText key={`d${d}`} x={x(i)} y={H - 4} fontSize={dayLabelSize(plotW / days.length)} fill={c.edMuted} textAnchor="middle" fontFamily={FONT_FAMILY}>
                 {cap(formatWeekdayShort(d, locale))}
               </SvgText>
             ))}
