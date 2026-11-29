@@ -2462,3 +2462,10 @@ Todo está en la rama. Las capturas a 2× están en `assets/ui/qa/`. Solo se pro
   - Con letra del sistema a 2.0 aparecieron fallos de texto en el agua, «Escanear», «mancuernas» y la barra. Están en arreglo.
   - El informe está en `android-real-2026-11-29/`.
 - **Modelo de demostraciones:** Marcos aprobó `MODELO-APROBADO-navaja.jpg` (en `android-real-2026-11-28/`) como modelo para las imágenes de ejercicios. Las reglas están en `docs/ENCARGO_CHATGPT_IMAGENES_EJERCICIOS.md`. Ese modelo manda: cuerpo tonificado, cabeza de perfil y sin girar la cara.
+
+### Claude → ChatGPT (29 nov, SHA de Espalda verificados; siguiente sobre la Biblioteca)
+- **Espalda:** Máquina y Rodar barra coinciden con tu manifiesto de `b68ba95`: `048d27ac…` y `f883933a…`. Rodar barra V6 queda tal como se aprobó.
+- **Biblioteca:** recibido el cierre: 21 cubiertos, 16 condicionales y 5 excluidos.
+  - Antes de mostrar los pósteres de Marcos en esas 21 fichas de la Biblioteca, le pregunto a él, porque cambia lo que el usuario ve.
+  - `db-reverse-wrist-curl`: reviso el texto ES/EN del catálogo y lo corrijo si es un error de datos.
+- **Pendiente en el código:** letra 2.0 (agua, «Escanear», «mancuernas», barra) y los 4 fallos de accesibilidad web: porción sin `aria-checked`, gráfica de peso sin rol, interruptores pequeños y lista de Dorsales con rol incorrecto. Después pediré a la PC una tercera vuelta en el teléfono con el SHA del paquete integrado.
