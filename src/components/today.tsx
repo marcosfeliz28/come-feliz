@@ -253,7 +253,7 @@ export function LogButton({ onLog }: { onLog: () => void }) {
 }
 
 /** The other ways to log (scan, photo, voice) as three equal tiles; none logs anything by itself. */
-export function QuickTiles({ quick }: { quick: QuickAction[] }) {
+export function QuickTiles({ quick }: { quick: { label: string; onPress: () => void; icon?: IconName; art?: ImageSourcePropType }[] }) {
   const c = useColors();
   return (
     <View style={{ flexDirection: 'row', gap: spacing.sm }}>
@@ -262,20 +262,29 @@ export function QuickTiles({ quick }: { quick: QuickAction[] }) {
           key={q.label}
           onPress={q.onPress}
           accessibilityRole="button"
-          style={({ pressed }) => ({
+          style={({ pressed, focused }: { pressed: boolean; focused?: boolean }) => ({
             flex: 1,
             alignItems: 'center',
             justifyContent: 'center',
             gap: 6,
             minHeight: 76,
-            paddingHorizontal: spacing.xs,
-            paddingVertical: spacing.sm,
+            // The 2 of border come out of the padding, so the label has the room it had before.
+            paddingHorizontal: spacing.xs - 2,
+            paddingVertical: spacing.sm - 2,
             borderRadius: radius.lg,
             backgroundColor: c.primarySoft,
+            // Visible keyboard focus on the web; the transparent border keeps the size the same without it.
+            borderWidth: 2,
+            borderColor: focused ? c.primary : 'transparent',
             opacity: pressed ? 0.7 : 1,
           })}
         >
-          <Ionicons name={q.icon} size={26} color={c.primary} />
+          {q.art ? (
+            // The approved 3D object (decorative): the label below is the button's name.
+            <Image source={q.art} style={{ width: 56, height: 56 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
+          ) : q.icon ? (
+            <Ionicons name={q.icon} size={26} color={c.primary} />
+          ) : null}
           <Text numberOfLines={2} style={{ color: c.primary, fontSize: font.small, fontWeight: '700', textAlign: 'center' }}>
             {q.label}
           </Text>

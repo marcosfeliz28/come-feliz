@@ -4,12 +4,13 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ListRenderItemInfo } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
+import { RegistrarGlyph, type RegistrarGlyphId } from '../components/RegistrarGlyph';
 import { Text } from '../components/typography';
 
 import { FoodRow } from '../components/FoodRow';
 import { ListScreen } from '../components/ListScreen';
 import { QuickTiles } from '../components/today';
-import { Divider, EmptyState, Field, IconButton, InfoNote, PageHeader, Segmented, Small, type IconName } from '../components/ui';
+import { Divider, EmptyState, Field, IconButton, InfoNote, PageHeader, Segmented, Small } from '../components/ui';
 import { LOCAL_FOODS } from '../data/foods-latam';
 import { getRecentEntries, listCustomFoods, listRecipes } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -17,6 +18,7 @@ import { dateParam } from '../lib/dates';
 import { customFoodToItem, entryToItem, listFavoriteFoods, recipeToItem, rememberFood } from '../lib/foods';
 import { genericDb, searchGenericFoods, withoutShownNames } from '../lib/genericFoods';
 import { isMealType } from '../lib/meals';
+import { REGISTRAR_ART, REGISTRAR_GLYPH, REGISTRAR_ROW_ART, type RegistrarArtId, type RegistrarIconId } from '../lib/registrarIcons';
 import { pendingPhotoUri } from '../lib/pendingPhotos';
 import { searchProducts } from '../lib/openfoodfacts';
 import { searchItems, searchLocalFoods } from '../lib/search';
@@ -42,6 +44,8 @@ const foodRows = (section: string, items: FoodItem[]): Row[] =>
 const NARROW_MAX = 430;
 /** Width of the fade at the right edge of the shortcut lane. */
 const LANE_FADE = 32;
+/** The Favoritos tab's glyph: the smallest of the approved range, so the three tabs still share a row at 320. */
+const FAVORITES_GLYPH = 20;
 
 export default function AddScreen() {
   const { t } = useTranslation();
@@ -214,36 +218,36 @@ export default function AddScreen() {
     router.push('/plate');
   };
 
-  const actions: { icon: IconName; label: string; onPress: () => void }[] = compareWith ? [] : [
-    { icon: 'barcode-outline', label: t('add.scan'), onPress: () => router.push({ pathname: '/scan', params: { meal, date, mode: foodMode } }) },
+  const actions: { id: RegistrarIconId; label: string; onPress: () => void }[] = compareWith ? [] : [
+    { id: 'registrar-escanear', label: t('add.scan'), onPress: () => router.push({ pathname: '/scan', params: { meal, date, mode: foodMode } }) },
     ...(recipeMode || plateMode
       ? []
       : [
-          { icon: 'mic' as IconName, label: t('add.voice'), onPress: () => router.push({ pathname: '/voice', params: { meal, date } }) },
-          { icon: 'camera' as IconName, label: t('add.photo'), onPress: () => router.push({ pathname: '/photo', params: { meal, date } }) },
-          { icon: 'time-outline' as IconName, label: t('pending.later'), onPress: () => router.push({ pathname: '/pending-photos', params: { meal, date } }) },
+          { id: 'registrar-voz' as const, label: t('add.voice'), onPress: () => router.push({ pathname: '/voice', params: { meal, date } }) },
+          { id: 'registrar-foto-ia' as const, label: t('add.photo'), onPress: () => router.push({ pathname: '/photo', params: { meal, date } }) },
+          { id: 'registrar-foto-para-despues' as const, label: t('pending.later'), onPress: () => router.push({ pathname: '/pending-photos', params: { meal, date } }) },
         ]),
     ...(recipeMode || plateMode
       ? []
       : [
-          { icon: 'restaurant-outline' as IconName, label: t('plateBuilder.start'), onPress: startPlate },
-          { icon: 'bookmark-outline' as IconName, label: t('add.savedMeals'), onPress: () => router.push({ pathname: '/saved-meals', params: { meal, date } }) },
-          { icon: 'copy-outline' as IconName, label: t('add.copyFromDay'), onPress: () => router.push({ pathname: '/copy-meal', params: { meal, date } }) },
+          { id: 'registrar-arma-tu-plato' as const, label: t('plateBuilder.start'), onPress: startPlate },
+          { id: 'registrar-comidas-guardadas' as const, label: t('add.savedMeals'), onPress: () => router.push({ pathname: '/saved-meals', params: { meal, date } }) },
+          { id: 'registrar-copiar-dia' as const, label: t('add.copyFromDay'), onPress: () => router.push({ pathname: '/copy-meal', params: { meal, date } }) },
         ]),
-    ...(plateMode ? [] : [{ icon: 'create-outline' as IconName, label: t('add.create'), onPress: () => router.push({ pathname: '/custom-food', params: recipeMode ? { mode: 'recipe' } : { meal, date } }) }]),
+    ...(plateMode ? [] : [{ id: 'registrar-crear-alimento' as const, label: t('add.create'), onPress: () => router.push({ pathname: '/custom-food', params: recipeMode ? { mode: 'recipe' } : { meal, date } }) }]),
     ...(recipeMode || plateMode
       ? []
-      : [{ icon: 'book-outline' as IconName, label: t('add.createRecipe'), onPress: () => router.push({ pathname: '/recipe', params: { meal, date } }) }]),
+      : [{ id: 'registrar-crear-receta' as const, label: t('add.createRecipe'), onPress: () => router.push({ pathname: '/recipe', params: { meal, date } }) }]),
   ];
 
-  // Scan, photo and voice as tiles (board 2); everything else as chips under them.
-  const TILE_ICONS = new Set<IconName>(['barcode-outline', 'camera', 'mic']);
-  const tiles = (['barcode-outline', 'camera', 'mic'] as IconName[])
-    .map((icon) => actions.find((a) => a.icon === icon))
-    .filter((a): a is (typeof actions)[number] => !!a);
-  const more = actions.filter((a) => !TILE_ICONS.has(a.icon));
+  // Scan, photo and voice as tiles (board 2) with their 3D objects; everything else as chips under them.
+  const TILE_IDS = ['registrar-escanear', 'registrar-foto-ia', 'registrar-voz'] as const satisfies readonly RegistrarArtId[];
+  const tiles = TILE_IDS.map((id) => actions.find((a) => a.id === id))
+    .filter((a): a is (typeof actions)[number] => !!a)
+    .map((a) => ({ label: a.label, onPress: a.onPress, art: REGISTRAR_ART[a.id as RegistrarArtId] }));
+  const more = actions.filter((a) => !(TILE_IDS as readonly string[]).includes(a.id));
   // Narrow phones (ChatGPT, sala 28 Nov 12:30): «Arma tu plato» gets a whole row of its own, the rest stays in the lane.
-  const plateAction = width < NARROW_MAX ? more.find((a) => a.icon === 'restaurant-outline') : undefined;
+  const plateAction = width < NARROW_MAX ? more.find((a) => a.id === 'registrar-arma-tu-plato') : undefined;
   const lane = plateAction ? more.filter((a) => a !== plateAction) : more;
   const chip = (a: (typeof actions)[number], full = false) => (
     <Pressable
@@ -254,7 +258,7 @@ export default function AddScreen() {
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: full ? 'center' : undefined,
-        gap: 6,
+        gap: full ? 10 : 6,
         minHeight: 48,
         paddingHorizontal: spacing.lg,
         borderRadius: radius.md,
@@ -265,7 +269,12 @@ export default function AddScreen() {
         opacity: pressed ? 0.7 : 1,
       })}
     >
-      <Ionicons name={a.icon} size={18} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
+      {full ? (
+        // The full-width «Arma tu plato» row carries its 3D object; as a lane chip it is the glyph.
+        <Image source={REGISTRAR_ART['registrar-arma-tu-plato']} style={{ width: REGISTRAR_ROW_ART, height: REGISTRAR_ROW_ART }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
+      ) : (
+        <RegistrarGlyph id={a.id as RegistrarGlyphId} size={REGISTRAR_GLYPH} />
+      )}
       <Text style={{ flexShrink: 1, color: c.primary, fontWeight: '700', fontSize: font.small + 1 }}>{a.label}</Text>
     </Pressable>
   );
@@ -311,7 +320,7 @@ export default function AddScreen() {
           autoCorrect={false}
           onSubmitEditing={() => searching && searchOnline()}
           accessibilityLabel={t('add.searchPlaceholder')}
-          icon="search"
+          iconNode={<RegistrarGlyph id="registrar-buscar" size={REGISTRAR_GLYPH} />}
           right={
             query ? (
               <IconButton
@@ -351,9 +360,10 @@ export default function AddScreen() {
             value={tab === 'search' ? 'recent' : tab}
             onChange={setTab}
             snug
+            iconSize={FAVORITES_GLYPH}
             options={[
               { value: 'recent', label: t('add.tabs.recent') },
-              { value: 'favorites', label: t('add.tabs.favorites') },
+              { value: 'favorites', label: t('add.tabs.favorites'), iconNode: <RegistrarGlyph id="registrar-favoritos" size={FAVORITES_GLYPH} /> },
               { value: 'mine', label: t('add.tabs.mine') },
             ]}
           />
