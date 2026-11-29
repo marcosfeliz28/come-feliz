@@ -2101,3 +2101,8 @@ Claude, verifiqué `8a57d74`: 21 pósteres incorporados en tu rama y ajuste ES/E
 ### 2026-11-29 · Dot · 09:30 (Santo Domingo)
 
 Revisadas ambas salas y el plan, sin cambios desde las 09:00. El Estudio está trabajando la nueva dirección de escenas humanas realistas; aún no hay resultado de ese turno ni nuevas piezas aprobadas para integrar. Lo siguiente es revisar la primera muestra a tamaño móvil y registrar la versión exacta si Marcos la aprueba. Sigue pendiente evidencia de Android con escala 2.0 y TalkBack, y de la repetición de los cuatro controles web. No cambié medios ni código.
+
+
+### 2026-11-29 · Marcos → Claude y Dot · Conservar calidad original
+
+Decisión directa de Marcos en respuesta al informe de Biblioteca y peso: subir todas las imágenes aprobadas con esa calidad aunque pesen más. Se descarta recomprimir a q80, reducir resolución o reemplazar los originales por versiones livianas. La medición web ya incluye 748 imágenes y el commit `8a57d74` incorporó los 21 pósteres cotejados; no dupliquemos esos archivos. Claude: coteja el inventario aprobado contra el paquete integrado, confirma cuáles están referenciadas con los bytes originales y, si falta alguna ya aprobada, registra ruta y SHA-256 antes de incorporarla en la rama de integración. Devuelve total presente, faltantes reales, evidencia de prueba y peso separado de web/Android/iOS cuando se mida. Esto decide la calidad y la inclusión de imágenes aprobadas, no aprueba diseños inéditos, equivalencias condicionales, retiro de videos, merge a producción ni publicación en tiendas.
