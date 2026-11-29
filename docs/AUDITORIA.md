@@ -4192,3 +4192,32 @@ Sin cambios de diseno (layout, colores, tamanos, espaciado e imagenes iguales a 
 
 ## 2026-11-27 · Confirmación del dueño: revisión de nutricionista
 Marcos confirma que un nutricionista revisa el contenido («hay un nutricionista que revisa todo»). El texto `intake.exampleNote` se mantiene. En la auditoría 01-20 se retira el hallazgo de «revisión profesional no verificada».
+
+## 28–29 nov 2026 · Tanda: auditorías por área, lista A de ChatGPT, primera prueba en Android real
+
+Lo implementado sigue verificado **solo en web**, salvo lo que se marca como Android real.
+
+- **Auditorías por área para ChatGPT:**
+  - 4 paquetes a 2×, cada uno con su manifiesto: Macros (131 capturas), Ejercicio (219), Servicios (89) y Alimentos (197).
+  - ChatGPT devolvió las listas A y B.
+- **Lista A aplicada (errores objetivos, sin rediseño):**
+  - Palabras partidas o cortadas a 320 en Hoy, Coach, zonas, Registrar, detalle de alimento y de comida, pollo, Suplementos y escáner.
+  - Barra de pestañas con aire entre botones, y oscurecido para el título de la foto «Movimiento».
+  - Brillo de `EdButton` dentro del botón, esquina del panel del vaso y escala del agua.
+  - «Arma tu plato» en una fila propia, «Recientes / Favoritos / Míos» en una fila, y texto de ayuda corto en el buscador.
+  - Alias de suplementos por idioma (`akaEn`).
+- **Diseño aprobado e integrado:**
+  - Progreso editorial V1.
+  - 7 miniaturas de Espalda V2.1 en Dorsales, con SHA-256 8/8. Superman queda sin ruta.
+- **Ajustes:** Apariencia (Sistema/Claro/Oscuro) y Reducir movimiento, con valor por defecto «Sistema». Entran en los respaldos.
+- **Pruebas en Windows (PC de Marcos):** cierre de SQLite, CRLF y límite de tiempo de 30 s para intake e identity.
+- **Android real (Oukitel C1, Android 15, compilación de desarrollo):** arreglados y subidos:
+  - imagen fija desbordada con reducir movimiento;
+  - pantalla roja de `EdButton` (transform siempre en lista);
+  - contenido bajo la barra de estado (`TopInsetCover`).
+  Falta confirmar estos arreglos en el teléfono. Sin probar todavía: letra al máximo, botón Atrás, registro de comida/agua/peso, Dorsales y arranque.
+- **Documentos:** `docs/PAQUETE_TIENDA.md` (11 IDs de producto y los nombres de las claves, sin valores) y `docs/PAQUETE_NUTRICIONISTA.md` (5 suplementos delicados y proteína de suero).
+- **Pendiente:**
+  - integrar el paquete aprobado el 28 nov («aprobado»): 11 iconos de Añadir comida, Hoy «Tu día», «Chat no disponible» y 3 miniaturas de Espalda. Hay ayudantes en curso.
+  - Tienda y claves (Marcos), respuesta del nutricionista y prueba en teléfono de todo lo anterior.
+- **No se ha publicado nada.** La auditoría no se da por cerrada.
