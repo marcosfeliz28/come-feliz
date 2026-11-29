@@ -1,0 +1,16 @@
+# Cola de trabajo autónomo del Cerebro
+
+Trabajo que no necesita aprobación de Marcos. Lo autorizan sus permisos fijos del 29 nov (ver `.claude/skills/cerebro/SKILL.md`). En cada revisión de 30 minutos, si no hay entregas aprobadas ni fallos nuevos, el Cerebro toma la primera tarea abierta, la delega a un ayudante barato, la revisa, la sube y la marca aquí. Nunca: diseño nuevo, banderas, tienda, claves, publicar, salud ni borrar datos.
+
+## Abiertas, en orden
+1. [ ] **Catálogo de ejercicios ES/EN:** buscar en los 609 ejercicios contradicciones entre español e inglés (equipo, número de mancuernas, lado). Corregir solo errores claros y listar los dudosos.
+2. [ ] **Catálogo de alimentos:** revisar que kcal y macros cuadren (4/4/9 ± 10 %), sin duplicados, con nombres ES/EN y unidades coherentes. Corregir solo lo evidente.
+3. [ ] **Textos de la app:** revisar ortografía y tildes en `es.ts`, y que `en.ts` no tenga texto en español ni al revés.
+4. [ ] **Pruebas de recorrido:** añadir pruebas de pantalla para el flujo registrar comida → Hoy → Progreso y el de agua y peso.
+5. [ ] **Velocidad:** medir el tamaño del paquete web y de las imágenes incluidas; proponer o aplicar compresión sin pérdida visible solo en lo que no sea arte aprobado. El arte aprobado no se toca.
+6. [ ] **Accesibilidad:** pasar axe a las pantallas que faltaron (registro completo, rutinas, suplementos con filtros, Planes con vista previa) y arreglar lo objetivo.
+7. [ ] **Letra grande:** recorrer en la web las 4 áreas con «Muy grande» a 320 y arreglar palabras partidas o texto encimado.
+8. [ ] **Código:** quitar código sin uso (por ejemplo el `DaySummaryCard` viejo, si ya nada lo usa), sin cambiar comportamiento.
+
+## Hechas
+- (vacío)

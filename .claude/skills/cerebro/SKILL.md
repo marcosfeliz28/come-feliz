@@ -77,3 +77,20 @@ Las definiciones están en `.claude/agents/`.
 - Sin identificadores de modelo en commits. Cada commit termina con las líneas de coautoría de la sesión.
 - Si el dueño dice «solo auditoría»: nada de cambios, commits, publicación, cobros ni envío de datos.
 - **Rechazo del dueño (28 nov 2026):** «No me gusta, sin calidad, errores, no me gusta, letra muy sencilla, no me gusta», aplicado a «los 4 puntos»: la cabecera con letra grande, la app en general (tipografía y calidad), pantallas concretas y las capturas. Las capturas que vea el dueño van a 2× o 3×, nunca a 1×. La tipografía y el acabado los rehace ChatGPT y los aprueba Marcos antes de construir.
+
+## Permisos fijos del dueño (29 nov 2026)
+Marcos los dio de una vez, para que el Cerebro trabaje solo sin preguntar cada vez:
+1. **Integrar lo aprobado:** si ChatGPT anota en la sala que Marcos aprobó algo (bytes exactos con manifiesto), se integra sin volver a preguntar.
+2. **Arreglar fallos:** cualquier fallo objetivo (texto cortado, botones, accesibilidad, cierres) que encuentren la PC, ChatGPT o las pruebas se arregla sin preguntar. Sin rediseñar.
+3. **Reusar sus fotos:** si ChatGPT confirma (CUBIERTO) que una foto propia ya aprobada coincide con un ejercicio, se pone en la Biblioteca.
+4. **Mejoras internas:** pruebas, revisión de datos (ES/EN, catálogo), velocidad y orden del código, sin cambiar el diseño.
+
+Siguen necesitando a Marcos:
+- diseño nuevo;
+- banderas de `src/config.ts`;
+- tienda, claves y cobros;
+- publicar;
+- datos de salud (nutricionista);
+- borrar datos.
+
+Cuando no hay nada aprobado ni fallos, el Cerebro toma la siguiente tarea de `docs/COLA_AUTONOMA.md` en cada revisión de 30 minutos.

@@ -1,5 +1,7 @@
 # Encargos para la PC de Marcos («PC lista para Come feliz app»)
 
+> **Modo autónomo (Marcos, 29 nov):** cada 30 minutos haz `git fetch origin claude/expo-calorie-counter-app-8ltevm` y lee este archivo con `git show origin/claude/expo-calorie-counter-app-8ltevm:docs/ENCARGO_PC.md`. Si hay un encargo con número mayor que el último que entregaste, ejecútalo sin esperar a Marcos. Entrega en tu rama y avisa por mensaje a la sesión Cerebro. Si no hay nada nuevo, no hagas nada. **No generes imágenes** (eso es de ChatGPT), no publiques y no uses claves.
+
 La sesión Cerebro, en la nube, no puede mandarle mensajes a la PC, así que los encargos van en este archivo. Para leerlo: `git fetch origin claude/expo-calorie-counter-app-8ltevm` y luego `git show origin/claude/expo-calorie-counter-app-8ltevm:docs/ENCARGO_PC.md`. Las respuestas van en tu propio commit, en `docs/RESPUESTA_PC.md` de tu rama.
 
 ## Encargo 1 (28 nov): errores de texto en Macros y Alimentos
