@@ -140,6 +140,7 @@ export function Segmented({ options, selected, onSelect, label }: { options: { k
             onPress={() => onSelect(o.key)}
             accessibilityRole="radio"
             accessibilityState={{ selected: on }}
+            aria-checked={on}
             style={({ pressed }) => ({
               flexGrow: 1,
               flexBasis: '45%',

@@ -380,6 +380,7 @@ export default function PhotoScreen() {
                       onPress={() => updateRow(i, { selected: !row.selected })}
                       accessibilityRole="checkbox"
                       accessibilityState={{ checked: row.selected }}
+                      aria-checked={row.selected}
                       style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}
                     >
                       <Ionicons name={row.selected ? 'checkbox' : 'square-outline'} size={24} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />

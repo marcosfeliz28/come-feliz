@@ -19,6 +19,7 @@ import {
 } from 'react-native';
 
 import { fitWordSize } from '../lib/textFit';
+import { webPressed } from '../lib/webA11y';
 import { CONTENT_MAX_WIDTH, font, radius, screenPadding, spacing, useColors } from '../theme';
 import { Text, TextInput } from './typography';
 
@@ -387,6 +388,7 @@ export function Segmented<T extends string | number>({
             key={String(o.value)}
             accessibilityRole="button"
             accessibilityState={{ selected: active }}
+            {...webPressed(active)}
             onPress={() => onChange(o.value)}
             style={{
               flex: share ? want(o) : 1,
@@ -429,6 +431,7 @@ export function OptionCard({
     <Pressable
       accessibilityRole="radio"
       accessibilityState={{ checked: selected }}
+      aria-checked={selected}
       onPress={onPress}
       style={{
         flexDirection: 'row',

@@ -1,0 +1,3286 @@
+{
+ "axe": [
+  {
+   "kind": "run",
+   "route": "Onboarding 0 bienvenida",
+   "scheme": "light",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Onboarding 0 con camino",
+   "url": "/",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 1
+  },
+  {
+   "kind": "run",
+   "route": "Onboarding 0 con camino",
+   "scheme": "light",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "violation",
+   "route": "Onboarding 1 sobre ti",
+   "url": "/",
+   "scheme": "light",
+   "w": 390,
+   "id": "aria-required-attr",
+   "impact": "critical",
+   "help": "Required ARIA attributes must be provided",
+   "count": 1,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Tengo 18 años o más\"]",
+     "h": "<div aria-label=\"Tengo 18 años o más\" role=\"checkbox\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 8px; min-height: 48px; padding-top: 4px;",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Onboarding 1 sobre ti",
+   "url": "/",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 2
+  },
+  {
+   "kind": "run",
+   "route": "Onboarding 1 sobre ti",
+   "scheme": "light",
+   "w": 390,
+   "viol": 1
+  },
+  {
+   "kind": "violation",
+   "route": "Onboarding 2 actividad",
+   "url": "/",
+   "scheme": "light",
+   "w": 390,
+   "id": "aria-required-attr",
+   "impact": "critical",
+   "help": "Required ARIA attributes must be provided",
+   "count": 5,
+   "nodes": [
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(3)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(4)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(5)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Onboarding 2 actividad",
+   "url": "/",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 6
+  },
+  {
+   "kind": "run",
+   "route": "Onboarding 2 actividad",
+   "scheme": "light",
+   "w": 390,
+   "viol": 1
+  },
+  {
+   "kind": "violation",
+   "route": "Onboarding 3 meta",
+   "url": "/",
+   "scheme": "light",
+   "w": 390,
+   "id": "aria-required-attr",
+   "impact": "critical",
+   "help": "Required ARIA attributes must be provided",
+   "count": 6,
+   "nodes": [
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(1)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(3) > .r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(3) > .r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(3)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(4) > .r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Onboarding 3 meta",
+   "url": "/",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 10
+  },
+  {
+   "kind": "run",
+   "route": "Onboarding 3 meta",
+   "scheme": "light",
+   "w": 390,
+   "viol": 1
+  },
+  {
+   "kind": "violation",
+   "route": "Onboarding 4 resultado",
+   "url": "/",
+   "scheme": "light",
+   "w": 390,
+   "id": "aria-required-attr",
+   "impact": "critical",
+   "help": "Required ARIA attributes must be provided",
+   "count": 4,
+   "nodes": [
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(1)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(8)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(9)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Onboarding 4 resultado",
+   "url": "/",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 2
+  },
+  {
+   "kind": "run",
+   "route": "Onboarding 4 resultado",
+   "scheme": "light",
+   "w": 390,
+   "viol": 1
+  },
+  {
+   "kind": "incomplete",
+   "route": "Rutinas vacía",
+   "url": "/routines",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 4
+  },
+  {
+   "kind": "run",
+   "route": "Rutinas vacía",
+   "scheme": "light",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Rutina nueva (editar)",
+   "url": "/routine-edit",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 7
+  },
+  {
+   "kind": "run",
+   "route": "Rutina nueva (editar)",
+   "scheme": "light",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Rutinas lista",
+   "url": "/routines",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 7
+  },
+  {
+   "kind": "run",
+   "route": "Rutinas lista",
+   "scheme": "light",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Rutina editar existente",
+   "url": "/routine-edit?id=",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 6
+  },
+  {
+   "kind": "run",
+   "route": "Rutina editar existente",
+   "scheme": "light",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Rutina ejecutar",
+   "url": "/routine-run",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 4
+  },
+  {
+   "kind": "run",
+   "route": "Rutina ejecutar",
+   "scheme": "light",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Rutina resumen",
+   "url": "/routine-run (fin)",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 3
+  },
+  {
+   "kind": "run",
+   "route": "Rutina resumen",
+   "scheme": "light",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Suplementos filtro",
+   "url": "/supplements",
+   "scheme": "light",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "count": 3
+  },
+  {
+   "kind": "incomplete",
+   "route": "Suplementos filtro",
+   "url": "/supplements",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 1
+  },
+  {
+   "kind": "run",
+   "route": "Suplementos filtro",
+   "scheme": "light",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "/plans (preview)",
+   "url": "/plans",
+   "scheme": "light",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "count": 2
+  },
+  {
+   "kind": "incomplete",
+   "route": "/plans (preview)",
+   "url": "/plans",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 3
+  },
+  {
+   "kind": "run",
+   "route": "/plans (preview)",
+   "scheme": "light",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "violation",
+   "route": "Producto guía",
+   "url": "/plan-product?kind=guide",
+   "scheme": "light",
+   "w": 390,
+   "id": "aria-required-attr",
+   "impact": "critical",
+   "help": "Required ARIA attributes must be provided",
+   "count": 2,
+   "nodes": [
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(1)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 45%; min-height: 52px; border-radius: 14px; border-width: 1.5px 1.5px 3px; border-color: rgb(24, ",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 45%; min-height: 52px; border-radius: 14px; border-width: 1.5px 1.5px 3px; border-color: rgb(215,",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Producto guía",
+   "url": "/plan-product?kind=guide",
+   "scheme": "light",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "count": 2
+  },
+  {
+   "kind": "incomplete",
+   "route": "Producto guía",
+   "url": "/plan-product?kind=guide",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 1
+  },
+  {
+   "kind": "run",
+   "route": "Producto guía",
+   "scheme": "light",
+   "w": 390,
+   "viol": 1
+  },
+  {
+   "kind": "violation",
+   "route": "Producto plan",
+   "url": "/plan-product?kind=plan",
+   "scheme": "light",
+   "w": 390,
+   "id": "aria-required-attr",
+   "impact": "critical",
+   "help": "Required ARIA attributes must be provided",
+   "count": 4,
+   "nodes": [
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(1)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 45%; min-height: 52px; border-radius: 14px; border-width: 1.5px 1.5px 3px; border-color: rgb(215,",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 45%; min-height: 52px; border-radius: 14px; border-width: 1.5px 1.5px 3px; border-color: rgb(24, ",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(3)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 45%; min-height: 52px; border-radius: 14px; border-width: 1.5px 1.5px 3px; border-color: rgb(215,",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(4)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 45%; min-height: 52px; border-radius: 14px; border-width: 1.5px 1.5px 3px; border-color: rgb(215,",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Producto plan",
+   "url": "/plan-product?kind=plan",
+   "scheme": "light",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "count": 2
+  },
+  {
+   "kind": "incomplete",
+   "route": "Producto plan",
+   "url": "/plan-product?kind=plan",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 2
+  },
+  {
+   "kind": "run",
+   "route": "Producto plan",
+   "scheme": "light",
+   "w": 390,
+   "viol": 1
+  },
+  {
+   "kind": "violation",
+   "route": "Elegibilidad",
+   "url": "/plan-eligibility",
+   "scheme": "light",
+   "w": 390,
+   "id": "aria-required-attr",
+   "impact": "critical",
+   "help": "Required ARIA attributes must be provided",
+   "count": 11,
+   "nodes": [
+    {
+     "t": ".css-g5y9jx:nth-child(3) > .css-g5y9jx[role=\"radiogroup\"] > .r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(1)",
+     "h": "<div aria-label=\"¿Estás embarazada o dando el pecho? Sí\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 120px; min-height: 54px; flex-direction: row;",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(3) > .css-g5y9jx[role=\"radiogroup\"] > .r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div aria-label=\"¿Estás embarazada o dando el pecho? No\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 120px; min-height: 54px; flex-direction: row;",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(4) > .css-g5y9jx[role=\"radiogroup\"] > .r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(1)",
+     "h": "<div aria-label=\"¿Tienes o has tenido un trastorno de la alimentación, como anorexia, bulimia o atracones? Sí\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; fle",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(4) > .css-g5y9jx[role=\"radiogroup\"] > .r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div aria-label=\"¿Tienes o has tenido un trastorno de la alimentación, como anorexia, bulimia o atracones? No\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; fle",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Elegibilidad",
+   "url": "/plan-eligibility",
+   "scheme": "light",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "count": 1
+  },
+  {
+   "kind": "incomplete",
+   "route": "Elegibilidad",
+   "url": "/plan-eligibility",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 1
+  },
+  {
+   "kind": "run",
+   "route": "Elegibilidad",
+   "scheme": "light",
+   "w": 390,
+   "viol": 1
+  },
+  {
+   "kind": "incomplete",
+   "route": "Guía",
+   "url": "/guide",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 1
+  },
+  {
+   "kind": "run",
+   "route": "Guía",
+   "scheme": "light",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Chat no disponible",
+   "url": "/chat",
+   "scheme": "light",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "count": 1
+  },
+  {
+   "kind": "incomplete",
+   "route": "Chat no disponible",
+   "url": "/chat",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 2
+  },
+  {
+   "kind": "run",
+   "route": "Chat no disponible",
+   "scheme": "light",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Canjear código",
+   "url": "/redeem",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 4
+  },
+  {
+   "kind": "run",
+   "route": "Canjear código",
+   "scheme": "light",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Privacidad",
+   "url": "/privacy-info",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 9
+  },
+  {
+   "kind": "run",
+   "route": "Privacidad",
+   "scheme": "light",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Ajustes (legal)",
+   "url": "/settings",
+   "scheme": "light",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "count": 2
+  },
+  {
+   "kind": "incomplete",
+   "route": "Ajustes (legal)",
+   "url": "/settings",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 8
+  },
+  {
+   "kind": "run",
+   "route": "Ajustes (legal)",
+   "scheme": "light",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Premium/Coach legal",
+   "url": "/premium",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 13
+  },
+  {
+   "kind": "run",
+   "route": "Premium/Coach legal",
+   "scheme": "light",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Biblioteca lista",
+   "url": "/exercises",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 6
+  },
+  {
+   "kind": "run",
+   "route": "Biblioteca lista",
+   "scheme": "light",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Biblioteca detalle",
+   "url": "/exercise?id=",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 6
+  },
+  {
+   "kind": "run",
+   "route": "Biblioteca detalle",
+   "scheme": "light",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Biblioteca filtro zona",
+   "url": "/exercises",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 6
+  },
+  {
+   "kind": "run",
+   "route": "Biblioteca filtro zona",
+   "scheme": "light",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Espalda lista directa",
+   "url": "/workout (Espalda)",
+   "scheme": "light",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 6
+  },
+  {
+   "kind": "run",
+   "route": "Espalda lista directa",
+   "scheme": "light",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "run",
+   "route": "Onboarding 0 bienvenida",
+   "scheme": "light",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Onboarding 0 con camino",
+   "url": "/",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 1
+  },
+  {
+   "kind": "run",
+   "route": "Onboarding 0 con camino",
+   "scheme": "light",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "violation",
+   "route": "Onboarding 1 sobre ti",
+   "url": "/",
+   "scheme": "light",
+   "w": 320,
+   "id": "aria-required-attr",
+   "impact": "critical",
+   "help": "Required ARIA attributes must be provided",
+   "count": 1,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Tengo 18 años o más\"]",
+     "h": "<div aria-label=\"Tengo 18 años o más\" role=\"checkbox\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 8px; min-height: 48px; padding-top: 4px;",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Onboarding 1 sobre ti",
+   "url": "/",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 2
+  },
+  {
+   "kind": "run",
+   "route": "Onboarding 1 sobre ti",
+   "scheme": "light",
+   "w": 320,
+   "viol": 1
+  },
+  {
+   "kind": "violation",
+   "route": "Onboarding 2 actividad",
+   "url": "/",
+   "scheme": "light",
+   "w": 320,
+   "id": "aria-required-attr",
+   "impact": "critical",
+   "help": "Required ARIA attributes must be provided",
+   "count": 5,
+   "nodes": [
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(3)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(4)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(5)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Onboarding 2 actividad",
+   "url": "/",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 6
+  },
+  {
+   "kind": "run",
+   "route": "Onboarding 2 actividad",
+   "scheme": "light",
+   "w": 320,
+   "viol": 1
+  },
+  {
+   "kind": "violation",
+   "route": "Onboarding 3 meta",
+   "url": "/",
+   "scheme": "light",
+   "w": 320,
+   "id": "aria-required-attr",
+   "impact": "critical",
+   "help": "Required ARIA attributes must be provided",
+   "count": 6,
+   "nodes": [
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(1)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(3) > .r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(3) > .r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(3)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(4) > .r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Onboarding 3 meta",
+   "url": "/",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 10
+  },
+  {
+   "kind": "run",
+   "route": "Onboarding 3 meta",
+   "scheme": "light",
+   "w": 320,
+   "viol": 1
+  },
+  {
+   "kind": "violation",
+   "route": "Onboarding 4 resultado",
+   "url": "/",
+   "scheme": "light",
+   "w": 320,
+   "id": "aria-required-attr",
+   "impact": "critical",
+   "help": "Required ARIA attributes must be provided",
+   "count": 4,
+   "nodes": [
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(1)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(8)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(9)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Onboarding 4 resultado",
+   "url": "/",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 5
+  },
+  {
+   "kind": "run",
+   "route": "Onboarding 4 resultado",
+   "scheme": "light",
+   "w": 320,
+   "viol": 1
+  },
+  {
+   "kind": "incomplete",
+   "route": "Rutinas vacía",
+   "url": "/routines",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 4
+  },
+  {
+   "kind": "run",
+   "route": "Rutinas vacía",
+   "scheme": "light",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Rutina nueva (editar)",
+   "url": "/routine-edit",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 7
+  },
+  {
+   "kind": "run",
+   "route": "Rutina nueva (editar)",
+   "scheme": "light",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Rutinas lista",
+   "url": "/routines",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 7
+  },
+  {
+   "kind": "run",
+   "route": "Rutinas lista",
+   "scheme": "light",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Rutina editar existente",
+   "url": "/routine-edit?id=",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 6
+  },
+  {
+   "kind": "run",
+   "route": "Rutina editar existente",
+   "scheme": "light",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Rutina ejecutar",
+   "url": "/routine-run",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 4
+  },
+  {
+   "kind": "run",
+   "route": "Rutina ejecutar",
+   "scheme": "light",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Rutina resumen",
+   "url": "/routine-run (fin)",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 3
+  },
+  {
+   "kind": "run",
+   "route": "Rutina resumen",
+   "scheme": "light",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Suplementos filtro",
+   "url": "/supplements",
+   "scheme": "light",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "count": 3
+  },
+  {
+   "kind": "incomplete",
+   "route": "Suplementos filtro",
+   "url": "/supplements",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 1
+  },
+  {
+   "kind": "run",
+   "route": "Suplementos filtro",
+   "scheme": "light",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "/plans (preview)",
+   "url": "/plans",
+   "scheme": "light",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "count": 2
+  },
+  {
+   "kind": "incomplete",
+   "route": "/plans (preview)",
+   "url": "/plans",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 3
+  },
+  {
+   "kind": "run",
+   "route": "/plans (preview)",
+   "scheme": "light",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "violation",
+   "route": "Producto guía",
+   "url": "/plan-product?kind=guide",
+   "scheme": "light",
+   "w": 320,
+   "id": "aria-required-attr",
+   "impact": "critical",
+   "help": "Required ARIA attributes must be provided",
+   "count": 2,
+   "nodes": [
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(1)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 45%; min-height: 52px; border-radius: 14px; border-width: 1.5px 1.5px 3px; border-color: rgb(24, ",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 45%; min-height: 52px; border-radius: 14px; border-width: 1.5px 1.5px 3px; border-color: rgb(215,",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Producto guía",
+   "url": "/plan-product?kind=guide",
+   "scheme": "light",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "count": 2
+  },
+  {
+   "kind": "incomplete",
+   "route": "Producto guía",
+   "url": "/plan-product?kind=guide",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 1
+  },
+  {
+   "kind": "run",
+   "route": "Producto guía",
+   "scheme": "light",
+   "w": 320,
+   "viol": 1
+  },
+  {
+   "kind": "violation",
+   "route": "Producto plan",
+   "url": "/plan-product?kind=plan",
+   "scheme": "light",
+   "w": 320,
+   "id": "aria-required-attr",
+   "impact": "critical",
+   "help": "Required ARIA attributes must be provided",
+   "count": 4,
+   "nodes": [
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(1)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 45%; min-height: 52px; border-radius: 14px; border-width: 1.5px 1.5px 3px; border-color: rgb(215,",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 45%; min-height: 52px; border-radius: 14px; border-width: 1.5px 1.5px 3px; border-color: rgb(24, ",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(3)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 45%; min-height: 52px; border-radius: 14px; border-width: 1.5px 1.5px 3px; border-color: rgb(215,",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(4)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 45%; min-height: 52px; border-radius: 14px; border-width: 1.5px 1.5px 3px; border-color: rgb(215,",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Producto plan",
+   "url": "/plan-product?kind=plan",
+   "scheme": "light",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "count": 2
+  },
+  {
+   "kind": "incomplete",
+   "route": "Producto plan",
+   "url": "/plan-product?kind=plan",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 1
+  },
+  {
+   "kind": "run",
+   "route": "Producto plan",
+   "scheme": "light",
+   "w": 320,
+   "viol": 1
+  },
+  {
+   "kind": "violation",
+   "route": "Elegibilidad",
+   "url": "/plan-eligibility",
+   "scheme": "light",
+   "w": 320,
+   "id": "aria-required-attr",
+   "impact": "critical",
+   "help": "Required ARIA attributes must be provided",
+   "count": 11,
+   "nodes": [
+    {
+     "t": ".css-g5y9jx:nth-child(3) > .css-g5y9jx[role=\"radiogroup\"] > .r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(1)",
+     "h": "<div aria-label=\"¿Estás embarazada o dando el pecho? Sí\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 120px; min-height: 54px; flex-direction: row;",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(3) > .css-g5y9jx[role=\"radiogroup\"] > .r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div aria-label=\"¿Estás embarazada o dando el pecho? No\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 120px; min-height: 54px; flex-direction: row;",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(4) > .css-g5y9jx[role=\"radiogroup\"] > .r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(1)",
+     "h": "<div aria-label=\"¿Tienes o has tenido un trastorno de la alimentación, como anorexia, bulimia o atracones? Sí\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; fle",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(4) > .css-g5y9jx[role=\"radiogroup\"] > .r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div aria-label=\"¿Tienes o has tenido un trastorno de la alimentación, como anorexia, bulimia o atracones? No\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; fle",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Elegibilidad",
+   "url": "/plan-eligibility",
+   "scheme": "light",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "count": 1
+  },
+  {
+   "kind": "incomplete",
+   "route": "Elegibilidad",
+   "url": "/plan-eligibility",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 1
+  },
+  {
+   "kind": "run",
+   "route": "Elegibilidad",
+   "scheme": "light",
+   "w": 320,
+   "viol": 1
+  },
+  {
+   "kind": "incomplete",
+   "route": "Guía",
+   "url": "/guide",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 1
+  },
+  {
+   "kind": "run",
+   "route": "Guía",
+   "scheme": "light",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Chat no disponible",
+   "url": "/chat",
+   "scheme": "light",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "count": 1
+  },
+  {
+   "kind": "incomplete",
+   "route": "Chat no disponible",
+   "url": "/chat",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 2
+  },
+  {
+   "kind": "run",
+   "route": "Chat no disponible",
+   "scheme": "light",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "violation",
+   "route": "Canjear código",
+   "url": "/redeem",
+   "scheme": "light",
+   "w": 320,
+   "id": "scrollable-region-focusable",
+   "impact": "serious",
+   "help": "Scrollable region must have keyboard access",
+   "count": 1,
+   "nodes": [
+    {
+     "t": ".r-150rngu",
+     "h": "<div class=\"css-g5y9jx r-150rngu r-eqz5dr r-16y2uox r-1wbh5a2 r-11yh6sk r-1rnoaur r-agouwx\" style=\"flex: 1 1 0%; background-color: rgb(247, 245, 241);\">",
+     "s": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Canjear código",
+   "url": "/redeem",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 4
+  },
+  {
+   "kind": "run",
+   "route": "Canjear código",
+   "scheme": "light",
+   "w": 320,
+   "viol": 1
+  },
+  {
+   "kind": "incomplete",
+   "route": "Privacidad",
+   "url": "/privacy-info",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 7
+  },
+  {
+   "kind": "run",
+   "route": "Privacidad",
+   "scheme": "light",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Ajustes (legal)",
+   "url": "/settings",
+   "scheme": "light",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "count": 2
+  },
+  {
+   "kind": "incomplete",
+   "route": "Ajustes (legal)",
+   "url": "/settings",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 6
+  },
+  {
+   "kind": "run",
+   "route": "Ajustes (legal)",
+   "scheme": "light",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Premium/Coach legal",
+   "url": "/premium",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 12
+  },
+  {
+   "kind": "run",
+   "route": "Premium/Coach legal",
+   "scheme": "light",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Biblioteca lista",
+   "url": "/exercises",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 6
+  },
+  {
+   "kind": "run",
+   "route": "Biblioteca lista",
+   "scheme": "light",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Biblioteca detalle",
+   "url": "/exercise?id=",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 6
+  },
+  {
+   "kind": "run",
+   "route": "Biblioteca detalle",
+   "scheme": "light",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Biblioteca filtro zona",
+   "url": "/exercises",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 6
+  },
+  {
+   "kind": "run",
+   "route": "Biblioteca filtro zona",
+   "scheme": "light",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Espalda lista directa",
+   "url": "/workout (Espalda)",
+   "scheme": "light",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 6
+  },
+  {
+   "kind": "run",
+   "route": "Espalda lista directa",
+   "scheme": "light",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "run",
+   "route": "Onboarding 0 bienvenida",
+   "scheme": "dark",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Onboarding 0 con camino",
+   "url": "/",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 1
+  },
+  {
+   "kind": "run",
+   "route": "Onboarding 0 con camino",
+   "scheme": "dark",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "violation",
+   "route": "Onboarding 1 sobre ti",
+   "url": "/",
+   "scheme": "dark",
+   "w": 390,
+   "id": "aria-required-attr",
+   "impact": "critical",
+   "help": "Required ARIA attributes must be provided",
+   "count": 1,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Tengo 18 años o más\"]",
+     "h": "<div aria-label=\"Tengo 18 años o más\" role=\"checkbox\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 8px; min-height: 48px; padding-top: 4px;",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Onboarding 1 sobre ti",
+   "url": "/",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 2
+  },
+  {
+   "kind": "run",
+   "route": "Onboarding 1 sobre ti",
+   "scheme": "dark",
+   "w": 390,
+   "viol": 1
+  },
+  {
+   "kind": "violation",
+   "route": "Onboarding 2 actividad",
+   "url": "/",
+   "scheme": "dark",
+   "w": 390,
+   "id": "aria-required-attr",
+   "impact": "critical",
+   "help": "Required ARIA attributes must be provided",
+   "count": 5,
+   "nodes": [
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(3)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(4)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(5)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Onboarding 2 actividad",
+   "url": "/",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 6
+  },
+  {
+   "kind": "run",
+   "route": "Onboarding 2 actividad",
+   "scheme": "dark",
+   "w": 390,
+   "viol": 1
+  },
+  {
+   "kind": "violation",
+   "route": "Onboarding 3 meta",
+   "url": "/",
+   "scheme": "dark",
+   "w": 390,
+   "id": "aria-required-attr",
+   "impact": "critical",
+   "help": "Required ARIA attributes must be provided",
+   "count": 6,
+   "nodes": [
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(1)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(3) > .r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(3) > .r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(3)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(4) > .r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Onboarding 3 meta",
+   "url": "/",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 10
+  },
+  {
+   "kind": "run",
+   "route": "Onboarding 3 meta",
+   "scheme": "dark",
+   "w": 390,
+   "viol": 1
+  },
+  {
+   "kind": "violation",
+   "route": "Onboarding 4 resultado",
+   "url": "/",
+   "scheme": "dark",
+   "w": 390,
+   "id": "aria-required-attr",
+   "impact": "critical",
+   "help": "Required ARIA attributes must be provided",
+   "count": 4,
+   "nodes": [
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(1)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(8)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(9)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Onboarding 4 resultado",
+   "url": "/",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 2
+  },
+  {
+   "kind": "run",
+   "route": "Onboarding 4 resultado",
+   "scheme": "dark",
+   "w": 390,
+   "viol": 1
+  },
+  {
+   "kind": "incomplete",
+   "route": "Rutinas vacía",
+   "url": "/routines",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 4
+  },
+  {
+   "kind": "run",
+   "route": "Rutinas vacía",
+   "scheme": "dark",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Rutina nueva (editar)",
+   "url": "/routine-edit",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 7
+  },
+  {
+   "kind": "run",
+   "route": "Rutina nueva (editar)",
+   "scheme": "dark",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Rutinas lista",
+   "url": "/routines",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 7
+  },
+  {
+   "kind": "run",
+   "route": "Rutinas lista",
+   "scheme": "dark",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Rutina editar existente",
+   "url": "/routine-edit?id=",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 6
+  },
+  {
+   "kind": "run",
+   "route": "Rutina editar existente",
+   "scheme": "dark",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Rutina ejecutar",
+   "url": "/routine-run",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 4
+  },
+  {
+   "kind": "run",
+   "route": "Rutina ejecutar",
+   "scheme": "dark",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Rutina resumen",
+   "url": "/routine-run (fin)",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 3
+  },
+  {
+   "kind": "run",
+   "route": "Rutina resumen",
+   "scheme": "dark",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Suplementos filtro",
+   "url": "/supplements",
+   "scheme": "dark",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "count": 3
+  },
+  {
+   "kind": "incomplete",
+   "route": "Suplementos filtro",
+   "url": "/supplements",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 1
+  },
+  {
+   "kind": "run",
+   "route": "Suplementos filtro",
+   "scheme": "dark",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "/plans (preview)",
+   "url": "/plans",
+   "scheme": "dark",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "count": 2
+  },
+  {
+   "kind": "incomplete",
+   "route": "/plans (preview)",
+   "url": "/plans",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 3
+  },
+  {
+   "kind": "run",
+   "route": "/plans (preview)",
+   "scheme": "dark",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "violation",
+   "route": "Producto guía",
+   "url": "/plan-product?kind=guide",
+   "scheme": "dark",
+   "w": 390,
+   "id": "aria-required-attr",
+   "impact": "critical",
+   "help": "Required ARIA attributes must be provided",
+   "count": 2,
+   "nodes": [
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(1)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 45%; min-height: 52px; border-radius: 14px; border-width: 1.5px 1.5px 3px; border-color: rgb(247,",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 45%; min-height: 52px; border-radius: 14px; border-width: 1.5px 1.5px 3px; border-color: rgb(99, ",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Producto guía",
+   "url": "/plan-product?kind=guide",
+   "scheme": "dark",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "count": 2
+  },
+  {
+   "kind": "incomplete",
+   "route": "Producto guía",
+   "url": "/plan-product?kind=guide",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 1
+  },
+  {
+   "kind": "run",
+   "route": "Producto guía",
+   "scheme": "dark",
+   "w": 390,
+   "viol": 1
+  },
+  {
+   "kind": "violation",
+   "route": "Producto plan",
+   "url": "/plan-product?kind=plan",
+   "scheme": "dark",
+   "w": 390,
+   "id": "aria-required-attr",
+   "impact": "critical",
+   "help": "Required ARIA attributes must be provided",
+   "count": 4,
+   "nodes": [
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(1)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 45%; min-height: 52px; border-radius: 14px; border-width: 1.5px 1.5px 3px; border-color: rgb(99, ",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 45%; min-height: 52px; border-radius: 14px; border-width: 1.5px 1.5px 3px; border-color: rgb(247,",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(3)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 45%; min-height: 52px; border-radius: 14px; border-width: 1.5px 1.5px 3px; border-color: rgb(99, ",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(4)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 45%; min-height: 52px; border-radius: 14px; border-width: 1.5px 1.5px 3px; border-color: rgb(99, ",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Producto plan",
+   "url": "/plan-product?kind=plan",
+   "scheme": "dark",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "count": 2
+  },
+  {
+   "kind": "incomplete",
+   "route": "Producto plan",
+   "url": "/plan-product?kind=plan",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 2
+  },
+  {
+   "kind": "run",
+   "route": "Producto plan",
+   "scheme": "dark",
+   "w": 390,
+   "viol": 1
+  },
+  {
+   "kind": "violation",
+   "route": "Elegibilidad",
+   "url": "/plan-eligibility",
+   "scheme": "dark",
+   "w": 390,
+   "id": "aria-required-attr",
+   "impact": "critical",
+   "help": "Required ARIA attributes must be provided",
+   "count": 11,
+   "nodes": [
+    {
+     "t": ".css-g5y9jx:nth-child(3) > .css-g5y9jx[role=\"radiogroup\"] > .r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(1)",
+     "h": "<div aria-label=\"¿Estás embarazada o dando el pecho? Sí\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 120px; min-height: 54px; flex-direction: row;",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(3) > .css-g5y9jx[role=\"radiogroup\"] > .r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div aria-label=\"¿Estás embarazada o dando el pecho? No\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 120px; min-height: 54px; flex-direction: row;",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(4) > .css-g5y9jx[role=\"radiogroup\"] > .r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(1)",
+     "h": "<div aria-label=\"¿Tienes o has tenido un trastorno de la alimentación, como anorexia, bulimia o atracones? Sí\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; fle",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(4) > .css-g5y9jx[role=\"radiogroup\"] > .r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div aria-label=\"¿Tienes o has tenido un trastorno de la alimentación, como anorexia, bulimia o atracones? No\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; fle",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Elegibilidad",
+   "url": "/plan-eligibility",
+   "scheme": "dark",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "count": 1
+  },
+  {
+   "kind": "incomplete",
+   "route": "Elegibilidad",
+   "url": "/plan-eligibility",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 1
+  },
+  {
+   "kind": "run",
+   "route": "Elegibilidad",
+   "scheme": "dark",
+   "w": 390,
+   "viol": 1
+  },
+  {
+   "kind": "incomplete",
+   "route": "Guía",
+   "url": "/guide",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 1
+  },
+  {
+   "kind": "run",
+   "route": "Guía",
+   "scheme": "dark",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Chat no disponible",
+   "url": "/chat",
+   "scheme": "dark",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "count": 1
+  },
+  {
+   "kind": "incomplete",
+   "route": "Chat no disponible",
+   "url": "/chat",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 2
+  },
+  {
+   "kind": "run",
+   "route": "Chat no disponible",
+   "scheme": "dark",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Canjear código",
+   "url": "/redeem",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 4
+  },
+  {
+   "kind": "run",
+   "route": "Canjear código",
+   "scheme": "dark",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Privacidad",
+   "url": "/privacy-info",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 9
+  },
+  {
+   "kind": "run",
+   "route": "Privacidad",
+   "scheme": "dark",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Ajustes (legal)",
+   "url": "/settings",
+   "scheme": "dark",
+   "w": 390,
+   "id": "aria-prohibited-attr",
+   "count": 3
+  },
+  {
+   "kind": "incomplete",
+   "route": "Ajustes (legal)",
+   "url": "/settings",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 9
+  },
+  {
+   "kind": "run",
+   "route": "Ajustes (legal)",
+   "scheme": "dark",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Premium/Coach legal",
+   "url": "/premium",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 13
+  },
+  {
+   "kind": "run",
+   "route": "Premium/Coach legal",
+   "scheme": "dark",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Biblioteca lista",
+   "url": "/exercises",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 6
+  },
+  {
+   "kind": "run",
+   "route": "Biblioteca lista",
+   "scheme": "dark",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Biblioteca detalle",
+   "url": "/exercise?id=",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 6
+  },
+  {
+   "kind": "run",
+   "route": "Biblioteca detalle",
+   "scheme": "dark",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Biblioteca filtro zona",
+   "url": "/exercises",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 6
+  },
+  {
+   "kind": "run",
+   "route": "Biblioteca filtro zona",
+   "scheme": "dark",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Espalda lista directa",
+   "url": "/workout (Espalda)",
+   "scheme": "dark",
+   "w": 390,
+   "id": "color-contrast",
+   "count": 6
+  },
+  {
+   "kind": "run",
+   "route": "Espalda lista directa",
+   "scheme": "dark",
+   "w": 390,
+   "viol": 0
+  },
+  {
+   "kind": "run",
+   "route": "Onboarding 0 bienvenida",
+   "scheme": "dark",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Onboarding 0 con camino",
+   "url": "/",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 1
+  },
+  {
+   "kind": "run",
+   "route": "Onboarding 0 con camino",
+   "scheme": "dark",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "violation",
+   "route": "Onboarding 1 sobre ti",
+   "url": "/",
+   "scheme": "dark",
+   "w": 320,
+   "id": "aria-required-attr",
+   "impact": "critical",
+   "help": "Required ARIA attributes must be provided",
+   "count": 1,
+   "nodes": [
+    {
+     "t": "div[aria-label=\"Tengo 18 años o más\"]",
+     "h": "<div aria-label=\"Tengo 18 años o más\" role=\"checkbox\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 8px; min-height: 48px; padding-top: 4px;",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Onboarding 1 sobre ti",
+   "url": "/",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 2
+  },
+  {
+   "kind": "run",
+   "route": "Onboarding 1 sobre ti",
+   "scheme": "dark",
+   "w": 320,
+   "viol": 1
+  },
+  {
+   "kind": "violation",
+   "route": "Onboarding 2 actividad",
+   "url": "/",
+   "scheme": "dark",
+   "w": 320,
+   "id": "aria-required-attr",
+   "impact": "critical",
+   "help": "Required ARIA attributes must be provided",
+   "count": 5,
+   "nodes": [
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(3)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(4)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(5)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Onboarding 2 actividad",
+   "url": "/",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 6
+  },
+  {
+   "kind": "run",
+   "route": "Onboarding 2 actividad",
+   "scheme": "dark",
+   "w": 320,
+   "viol": 1
+  },
+  {
+   "kind": "violation",
+   "route": "Onboarding 3 meta",
+   "url": "/",
+   "scheme": "dark",
+   "w": 320,
+   "id": "aria-required-attr",
+   "impact": "critical",
+   "help": "Required ARIA attributes must be provided",
+   "count": 6,
+   "nodes": [
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(1)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(3) > .r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(3) > .r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(3)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(4) > .r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Onboarding 3 meta",
+   "url": "/",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 10
+  },
+  {
+   "kind": "run",
+   "route": "Onboarding 3 meta",
+   "scheme": "dark",
+   "w": 320,
+   "viol": 1
+  },
+  {
+   "kind": "violation",
+   "route": "Onboarding 4 resultado",
+   "url": "/",
+   "scheme": "dark",
+   "w": 320,
+   "id": "aria-required-attr",
+   "impact": "critical",
+   "help": "Required ARIA attributes must be provided",
+   "count": 4,
+   "nodes": [
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(1)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(8)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(9)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-direction: row; align-items: center; gap: 12px; padding: 16px; min-height: 56px; border-radius: 20px; border-width: 2p",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Onboarding 4 resultado",
+   "url": "/",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 5
+  },
+  {
+   "kind": "run",
+   "route": "Onboarding 4 resultado",
+   "scheme": "dark",
+   "w": 320,
+   "viol": 1
+  },
+  {
+   "kind": "incomplete",
+   "route": "Rutinas vacía",
+   "url": "/routines",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 4
+  },
+  {
+   "kind": "run",
+   "route": "Rutinas vacía",
+   "scheme": "dark",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Rutina nueva (editar)",
+   "url": "/routine-edit",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 7
+  },
+  {
+   "kind": "run",
+   "route": "Rutina nueva (editar)",
+   "scheme": "dark",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Rutinas lista",
+   "url": "/routines",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 7
+  },
+  {
+   "kind": "run",
+   "route": "Rutinas lista",
+   "scheme": "dark",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Rutina editar existente",
+   "url": "/routine-edit?id=",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 6
+  },
+  {
+   "kind": "run",
+   "route": "Rutina editar existente",
+   "scheme": "dark",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Rutina ejecutar",
+   "url": "/routine-run",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 4
+  },
+  {
+   "kind": "run",
+   "route": "Rutina ejecutar",
+   "scheme": "dark",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Rutina resumen",
+   "url": "/routine-run (fin)",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 3
+  },
+  {
+   "kind": "run",
+   "route": "Rutina resumen",
+   "scheme": "dark",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Suplementos filtro",
+   "url": "/supplements",
+   "scheme": "dark",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "count": 3
+  },
+  {
+   "kind": "incomplete",
+   "route": "Suplementos filtro",
+   "url": "/supplements",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 1
+  },
+  {
+   "kind": "run",
+   "route": "Suplementos filtro",
+   "scheme": "dark",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "/plans (preview)",
+   "url": "/plans",
+   "scheme": "dark",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "count": 2
+  },
+  {
+   "kind": "incomplete",
+   "route": "/plans (preview)",
+   "url": "/plans",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 3
+  },
+  {
+   "kind": "run",
+   "route": "/plans (preview)",
+   "scheme": "dark",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "violation",
+   "route": "Producto guía",
+   "url": "/plan-product?kind=guide",
+   "scheme": "dark",
+   "w": 320,
+   "id": "aria-required-attr",
+   "impact": "critical",
+   "help": "Required ARIA attributes must be provided",
+   "count": 2,
+   "nodes": [
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(1)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 45%; min-height: 52px; border-radius: 14px; border-width: 1.5px 1.5px 3px; border-color: rgb(247,",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 45%; min-height: 52px; border-radius: 14px; border-width: 1.5px 1.5px 3px; border-color: rgb(99, ",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Producto guía",
+   "url": "/plan-product?kind=guide",
+   "scheme": "dark",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "count": 2
+  },
+  {
+   "kind": "incomplete",
+   "route": "Producto guía",
+   "url": "/plan-product?kind=guide",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 1
+  },
+  {
+   "kind": "run",
+   "route": "Producto guía",
+   "scheme": "dark",
+   "w": 320,
+   "viol": 1
+  },
+  {
+   "kind": "violation",
+   "route": "Producto plan",
+   "url": "/plan-product?kind=plan",
+   "scheme": "dark",
+   "w": 320,
+   "id": "aria-required-attr",
+   "impact": "critical",
+   "help": "Required ARIA attributes must be provided",
+   "count": 4,
+   "nodes": [
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(1)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 45%; min-height: 52px; border-radius: 14px; border-width: 1.5px 1.5px 3px; border-color: rgb(99, ",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 45%; min-height: 52px; border-radius: 14px; border-width: 1.5px 1.5px 3px; border-color: rgb(247,",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(3)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 45%; min-height: 52px; border-radius: 14px; border-width: 1.5px 1.5px 3px; border-color: rgb(99, ",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(4)",
+     "h": "<div role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 45%; min-height: 52px; border-radius: 14px; border-width: 1.5px 1.5px 3px; border-color: rgb(99, ",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Producto plan",
+   "url": "/plan-product?kind=plan",
+   "scheme": "dark",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "count": 2
+  },
+  {
+   "kind": "incomplete",
+   "route": "Producto plan",
+   "url": "/plan-product?kind=plan",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 1
+  },
+  {
+   "kind": "run",
+   "route": "Producto plan",
+   "scheme": "dark",
+   "w": 320,
+   "viol": 1
+  },
+  {
+   "kind": "violation",
+   "route": "Elegibilidad",
+   "url": "/plan-eligibility",
+   "scheme": "dark",
+   "w": 320,
+   "id": "aria-required-attr",
+   "impact": "critical",
+   "help": "Required ARIA attributes must be provided",
+   "count": 11,
+   "nodes": [
+    {
+     "t": ".css-g5y9jx:nth-child(3) > .css-g5y9jx[role=\"radiogroup\"] > .r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(1)",
+     "h": "<div aria-label=\"¿Estás embarazada o dando el pecho? Sí\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 120px; min-height: 54px; flex-direction: row;",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(3) > .css-g5y9jx[role=\"radiogroup\"] > .r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div aria-label=\"¿Estás embarazada o dando el pecho? No\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; flex-basis: 120px; min-height: 54px; flex-direction: row;",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(4) > .css-g5y9jx[role=\"radiogroup\"] > .r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(1)",
+     "h": "<div aria-label=\"¿Tienes o has tenido un trastorno de la alimentación, como anorexia, bulimia o atracones? Sí\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; fle",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    },
+    {
+     "t": ".css-g5y9jx:nth-child(4) > .css-g5y9jx[role=\"radiogroup\"] > .r-1loqt21.r-1otgn73[role=\"radio\"]:nth-child(2)",
+     "h": "<div aria-label=\"¿Tienes o has tenido un trastorno de la alimentación, como anorexia, bulimia o atracones? No\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73\" style=\"flex-grow: 1; fle",
+     "s": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Elegibilidad",
+   "url": "/plan-eligibility",
+   "scheme": "dark",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "count": 1
+  },
+  {
+   "kind": "incomplete",
+   "route": "Elegibilidad",
+   "url": "/plan-eligibility",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 1
+  },
+  {
+   "kind": "run",
+   "route": "Elegibilidad",
+   "scheme": "dark",
+   "w": 320,
+   "viol": 1
+  },
+  {
+   "kind": "incomplete",
+   "route": "Guía",
+   "url": "/guide",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 1
+  },
+  {
+   "kind": "run",
+   "route": "Guía",
+   "scheme": "dark",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Chat no disponible",
+   "url": "/chat",
+   "scheme": "dark",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "count": 1
+  },
+  {
+   "kind": "incomplete",
+   "route": "Chat no disponible",
+   "url": "/chat",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 2
+  },
+  {
+   "kind": "run",
+   "route": "Chat no disponible",
+   "scheme": "dark",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "violation",
+   "route": "Canjear código",
+   "url": "/redeem",
+   "scheme": "dark",
+   "w": 320,
+   "id": "scrollable-region-focusable",
+   "impact": "serious",
+   "help": "Scrollable region must have keyboard access",
+   "count": 1,
+   "nodes": [
+    {
+     "t": ".r-150rngu",
+     "h": "<div class=\"css-g5y9jx r-150rngu r-eqz5dr r-16y2uox r-1wbh5a2 r-11yh6sk r-1rnoaur r-agouwx\" style=\"flex: 1 1 0%; background-color: rgb(16, 32, 27);\">",
+     "s": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+    }
+   ]
+  },
+  {
+   "kind": "incomplete",
+   "route": "Canjear código",
+   "url": "/redeem",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 4
+  },
+  {
+   "kind": "run",
+   "route": "Canjear código",
+   "scheme": "dark",
+   "w": 320,
+   "viol": 1
+  },
+  {
+   "kind": "incomplete",
+   "route": "Privacidad",
+   "url": "/privacy-info",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 7
+  },
+  {
+   "kind": "run",
+   "route": "Privacidad",
+   "scheme": "dark",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Ajustes (legal)",
+   "url": "/settings",
+   "scheme": "dark",
+   "w": 320,
+   "id": "aria-prohibited-attr",
+   "count": 3
+  },
+  {
+   "kind": "incomplete",
+   "route": "Ajustes (legal)",
+   "url": "/settings",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 9
+  },
+  {
+   "kind": "run",
+   "route": "Ajustes (legal)",
+   "scheme": "dark",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Premium/Coach legal",
+   "url": "/premium",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 12
+  },
+  {
+   "kind": "run",
+   "route": "Premium/Coach legal",
+   "scheme": "dark",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Biblioteca lista",
+   "url": "/exercises",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 6
+  },
+  {
+   "kind": "run",
+   "route": "Biblioteca lista",
+   "scheme": "dark",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Biblioteca detalle",
+   "url": "/exercise?id=",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 6
+  },
+  {
+   "kind": "run",
+   "route": "Biblioteca detalle",
+   "scheme": "dark",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Biblioteca filtro zona",
+   "url": "/exercises",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 6
+  },
+  {
+   "kind": "run",
+   "route": "Biblioteca filtro zona",
+   "scheme": "dark",
+   "w": 320,
+   "viol": 0
+  },
+  {
+   "kind": "incomplete",
+   "route": "Espalda lista directa",
+   "url": "/workout (Espalda)",
+   "scheme": "dark",
+   "w": 320,
+   "id": "color-contrast",
+   "count": 6
+  },
+  {
+   "kind": "run",
+   "route": "Espalda lista directa",
+   "scheme": "dark",
+   "w": 320,
+   "viol": 0
+  }
+ ],
+ "targets": [
+  {
+   "route": "Onboarding 0 bienvenida",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Onboarding 0 con camino",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Onboarding 1 sobre ti",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Onboarding 2 actividad",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Onboarding 3 meta",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Onboarding 4 resultado",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Rutinas vacía",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Rutina nueva (editar)",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Rutinas lista",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Rutina editar existente",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Rutina ejecutar",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Rutina resumen",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Suplementos filtro",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "/plans (preview)",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Producto guía",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Producto plan",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Elegibilidad",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Guía",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Chat no disponible",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Canjear código",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Privacidad",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Ajustes (legal)",
+   "w": 390,
+   "items": [
+    {
+     "d": "input[role=switch] \"Modo oscuro\"",
+     "w": 40,
+     "h": 20
+    },
+    {
+     "d": "input[role=switch] \"Reducir movimiento\"",
+     "w": 40,
+     "h": 20
+    },
+    {
+     "d": "input[role=switch] \"Confeti en las rachas\"",
+     "w": 40,
+     "h": 20
+    },
+    {
+     "d": "input[role=switch] \"Semáforo de alimentos (experimental)\"",
+     "w": 40,
+     "h": 20
+    },
+    {
+     "d": "input[role=switch] \"Ocultar calorías y números\"",
+     "w": 40,
+     "h": 20
+    },
+    {
+     "d": "input[role=switch] \"Consejo del día\"",
+     "w": 40,
+     "h": 20
+    }
+   ]
+  },
+  {
+   "route": "Premium/Coach legal",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Biblioteca lista",
+   "w": 390,
+   "items": [
+    {
+     "d": "input \"Buscar ejercicio\"",
+     "w": 296,
+     "h": 36
+    }
+   ]
+  },
+  {
+   "route": "Biblioteca detalle",
+   "w": 390,
+   "items": [
+    {
+     "d": "input \"Buscar ejercicio\"",
+     "w": 296,
+     "h": 36
+    }
+   ]
+  },
+  {
+   "route": "Biblioteca filtro zona",
+   "w": 390,
+   "items": [
+    {
+     "d": "input \"Buscar ejercicio\"",
+     "w": 296,
+     "h": 36
+    }
+   ]
+  },
+  {
+   "route": "Espalda lista directa",
+   "w": 390,
+   "items": []
+  },
+  {
+   "route": "Onboarding 0 bienvenida",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Onboarding 0 con camino",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Onboarding 1 sobre ti",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Onboarding 2 actividad",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Onboarding 3 meta",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Onboarding 4 resultado",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Rutinas vacía",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Rutina nueva (editar)",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Rutinas lista",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Rutina editar existente",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Rutina ejecutar",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Rutina resumen",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Suplementos filtro",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "/plans (preview)",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Producto guía",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Producto plan",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Elegibilidad",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Guía",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Chat no disponible",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Canjear código",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Privacidad",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Ajustes (legal)",
+   "w": 320,
+   "items": [
+    {
+     "d": "input[role=switch] \"Modo oscuro\"",
+     "w": 40,
+     "h": 20
+    },
+    {
+     "d": "input[role=switch] \"Reducir movimiento\"",
+     "w": 40,
+     "h": 20
+    },
+    {
+     "d": "input[role=switch] \"Confeti en las rachas\"",
+     "w": 40,
+     "h": 20
+    },
+    {
+     "d": "input[role=switch] \"Semáforo de alimentos (experimental)\"",
+     "w": 40,
+     "h": 20
+    },
+    {
+     "d": "input[role=switch] \"Ocultar calorías y números\"",
+     "w": 40,
+     "h": 20
+    },
+    {
+     "d": "input[role=switch] \"Consejo del día\"",
+     "w": 40,
+     "h": 20
+    }
+   ]
+  },
+  {
+   "route": "Premium/Coach legal",
+   "w": 320,
+   "items": []
+  },
+  {
+   "route": "Biblioteca lista",
+   "w": 320,
+   "items": [
+    {
+     "d": "input \"Buscar ejercicio\"",
+     "w": 248,
+     "h": 36
+    }
+   ]
+  },
+  {
+   "route": "Biblioteca detalle",
+   "w": 320,
+   "items": [
+    {
+     "d": "input \"Buscar ejercicio\"",
+     "w": 248,
+     "h": 36
+    }
+   ]
+  },
+  {
+   "route": "Biblioteca filtro zona",
+   "w": 320,
+   "items": [
+    {
+     "d": "input \"Buscar ejercicio\"",
+     "w": 248,
+     "h": 36
+    }
+   ]
+  },
+  {
+   "route": "Espalda lista directa",
+   "w": 320,
+   "items": []
+  }
+ ],
+ "kbd": [
+  {
+   "route": "Onboarding 0",
+   "seq": [
+    {
+     "d": "div[role=radio] \"Quiero un plan con Marcos. Reto de 21 dí\"",
+     "y": 457,
+     "ring": true
+    },
+    {
+     "d": "div[role=radio] \"Quiero llevar mi nutrición al día. Calcu\"",
+     "y": 593,
+     "ring": true
+    },
+    {
+     "d": "button[role=button] \"Empezar\"",
+     "y": 792,
+     "ring": true
+    }
+   ]
+  },
+  {
+   "route": "Onboarding 1",
+   "seq": [
+    {
+     "d": "input \"¿Cómo te llamas? (opcional)\"",
+     "y": 150,
+     "ring": false
+    },
+    {
+     "d": "button[role=button] \"Mujer\"",
+     "y": 244,
+     "ring": true
+    },
+    {
+     "d": "button[role=button] \"Hombre\"",
+     "y": 244,
+     "ring": true
+    },
+    {
+     "d": "input \"Año de nacimiento\"",
+     "y": 337,
+     "ring": false
+    },
+    {
+     "d": "div[role=checkbox] \"Tengo 18 años o más\"",
+     "y": 401,
+     "ring": true
+    },
+    {
+     "d": "button[role=button] \"Libras y pies\"",
+     "y": 495,
+     "ring": true
+    },
+    {
+     "d": "button[role=button] \"Kilos y cm\"",
+     "y": 495,
+     "ring": true
+    },
+    {
+     "d": "input \"Estatura, cm\"",
+     "y": 588,
+     "ring": false
+    },
+    {
+     "d": "input \"Peso actual, kg\"",
+     "y": 678,
+     "ring": false
+    },
+    {
+     "d": "button[role=button] \" Siguiente\"",
+     "y": 750,
+     "ring": true
+    },
+    {
+     "d": "button[role=button] \"Atrás\"",
+     "y": 792,
+     "ring": true
+    }
+   ]
+  },
+  {
+   "route": "/plans",
+   "seq": [
+    {
+     "d": "button[role=button] \"Atrás\"",
+     "y": 4,
+     "ring": true
+    },
+    {
+     "d": "button[role=button] \"Reto de 21 días. Tu guía alimenticia y r\"",
+     "y": 330,
+     "ring": true
+    },
+    {
+     "d": "button[role=button] \"Plan personalizado. 4, 8, 12 o 16 semana\"",
+     "y": 425,
+     "ring": true
+    },
+    {
+     "d": "button[role=button] \"Biblioteca de ejercicios. 609 ejercicios\"",
+     "y": 749,
+     "ring": true
+    }
+   ]
+  }
+ ],
+ "errors": []
+}

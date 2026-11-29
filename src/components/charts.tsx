@@ -6,6 +6,7 @@ import Svg, { Circle, Line, Path, Text as SvgText } from 'react-native-svg';
 import { axisTicks, rangeTicks } from '../lib/chartData';
 import { percentsTo100 } from '../lib/format';
 import { useTween } from '../lib/motion';
+import { webPressed } from '../lib/webA11y';
 import { font, FONT_FAMILY, radius, spacing, useColors } from '../theme';
 import { dayLabelSize } from '../lib/chartLayout';
 
@@ -270,6 +271,7 @@ export function CalorieChart({
                 onPress={() => setSelected((s) => (s === i ? null : i))}
                 accessibilityRole="button"
                 accessibilityState={{ selected: selected === i }}
+                {...webPressed(selected === i)}
                 accessibilityLabel={`${b.longLabel}: ${b.value === null ? noRecord : formatValue(b.value)}`}
                 style={{ position: 'absolute', ...columnBox(i, slot, axisW, width, bars.length), top: 0, height }}
               />
