@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Image, Pressable, useWindowDimensions, View } from 'react-native';
 
 import { ExerciseDemo, useDemoSlot } from '../components/ExerciseDemo';
-import { exerciseDrawings, ExerciseImage, muscleImage, RepdbCredit } from '../components/ExerciseImage';
+import { exerciseDrawings, ExerciseImage, libraryPoster, muscleImage, RepdbCredit } from '../components/ExerciseImage';
 import { GBody, GButton, GCard, GEyebrow, GPill, GTitle, GalaxyScreen } from '../components/Galaxy';
 import { Text } from '../components/typography';
 import { FEATURES } from '../config';
@@ -56,8 +56,8 @@ export default function ExerciseScreen() {
     );
   }
 
-  // With a video, the video shows the movement and RepDB's drawings stay out.
-  const twoFrames = !video && exerciseDrawings(item.id).length > 1;
+  // With a video, the video shows the movement and RepDB's drawings stay out; with the owner's own poster, the poster replaces them.
+  const twoFrames = !video && !libraryPoster(item.id) && exerciseDrawings(item.id).length > 1;
   const playing = twoFrames && focused && (choice ?? !reduced);
   const guideName = fromGuide?.name[locale];
   const name = guideName ? (easier ? t('plans.demo.easierName', { exercise: guideName }) : guideName) : item.name[locale];

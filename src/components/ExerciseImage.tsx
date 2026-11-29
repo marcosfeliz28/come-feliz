@@ -32,6 +32,13 @@ export function muscleImage(muscle: string): ImageSourcePropType | undefined {
   return load().MUSCLE_IMAGES[muscle];
 }
 
+/** The owner's own poster for a Library entry that one shows exactly (src/data/libraryPosters.ts), or undefined (the drawing stays). */
+export function libraryPoster(id: string): ImageSourcePropType | undefined {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  return (require('../data/libraryPosters') as { LIBRARY_POSTERS: Record<string, ImageSourcePropType> }).LIBRARY_POSTERS[id];
+}
+
+const POSTER_RATIO = 16 / 9;
 const HOLD_MS = 800;
 const FADE_MS = 240;
 
@@ -42,6 +49,7 @@ const FADE_MS = 240;
  * says what it shows.
  */
 export function ExerciseImage({ id, size, playing = false, frame = 1, radius = 16 }: { id: string; size: number; playing?: boolean; frame?: 0 | 1; radius?: number }) {
+  const poster = libraryPoster(id);
   const frames = exerciseDrawings(id);
   const moving = playing && frames.length > 1;
   const [fade] = useState(() => new Animated.Value(0));
@@ -56,6 +64,14 @@ export function ExerciseImage({ id, size, playing = false, frame = 1, radius = 1
   }, [moving, fade]);
 
   const box = { width: size, height: size };
+  if (poster) {
+    // The whole 16:9 frame, no crop of head, feet or equipment. Android needs height: 'auto' with aspectRatio.
+    return (
+      <View style={{ width: size, borderRadius: radius, overflow: 'hidden', backgroundColor: DRAWING_BG }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        <Image source={poster} resizeMode="contain" accessible={false} style={{ width: '100%', height: 'auto', aspectRatio: POSTER_RATIO }} />
+      </View>
+    );
+  }
   return (
     <View
       style={{ ...box, borderRadius: radius, overflow: 'hidden', backgroundColor: DRAWING_BG, alignItems: 'center', justifyContent: 'center' }}

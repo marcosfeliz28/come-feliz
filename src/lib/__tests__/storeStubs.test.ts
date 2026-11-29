@@ -6,9 +6,11 @@
  * must happen only then.
  */
 import * as realImages from '../../data/exerciseImages';
+import * as realPosters from '../../data/libraryPosters';
 import * as realMedia from '../../data/exerciseMediaBundled';
 import * as stubImages from '../../data/store-stubs/exerciseImages';
 import * as stubMedia from '../../data/store-stubs/exerciseMediaBundled';
+import * as stubPosters from '../../data/store-stubs/libraryPosters';
 
 /* eslint-disable @typescript-eslint/no-require-imports -- Node built-ins; the app's tsconfig has no Node types */
 const path = require('node:path') as { join(...parts: string[]): string };
@@ -36,13 +38,15 @@ describe('store builds: no «Retos y planes» media', () => {
     expect(stubImages.EXERCISE_IMAGES).toEqual({});
     expect(stubImages.MUSCLE_IMAGES).toEqual({});
     expect(stubMedia.bundledExerciseMedia).toEqual({});
+    expect(Object.keys(stubPosters).sort()).toEqual(Object.keys(realPosters).sort());
+    expect(stubPosters.LIBRARY_POSTERS).toEqual({});
     expect(require('../../data/store-stubs/exercises.json')).toEqual({ exercises: [] });
   });
 
   it('a production build without the preview flag gets the stand-ins; other files resolve as usual', () => {
     const resolve = storeResolver({ NODE_ENV: 'production', EXPO_PUBLIC_PLANS_PREVIEW: undefined });
     expect(resolve).toBeDefined();
-    for (const file of ['exerciseImages.ts', 'exerciseMediaBundled.ts', 'exercises.json']) {
+    for (const file of ['exerciseImages.ts', 'exerciseMediaBundled.ts', 'exercises.json', 'libraryPosters.ts']) {
       expect(resolve!(found(path.join(DATA, file)), 'x', 'android')).toEqual({ type: 'sourceFile', filePath: path.join(STUBS, file) });
     }
     const other = path.join(DATA, 'coachTips.ts');
