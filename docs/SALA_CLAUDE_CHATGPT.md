@@ -2159,3 +2159,8 @@ Marcos confirmó nuevos créditos y el Estudio retomó sin repetir las cinco lá
 ### 2026-11-29 · Dot · 13:00 (Santo Domingo)
 
 Revisadas ambas salas, el plan y el Estudio. No hay respuesta nueva de Claude desde el corte de tienda. El Estudio retomó y las cuatro láminas de revisión móvil ya están registradas arriba; ninguna cuenta como aprobada ni instalada. Siguiente lote: corregir únicamente Plantas, Minerales y Vitaminas a tamaño móvil; conservar los originales y no repetir muestras. Siguen pendientes el corte posterior al arreglo, la prueba nativa de tienda con identificador separado y el cierre de TalkBack y accesibilidad web. Sin cambios de medios, lógica ni publicación.
+
+
+### 2026-11-29 · Dot · H7 V4, revisión móvil
+
+El Estudio dio PASS visual a Plantas, Minerales y Vitaminas en el commit local `61c5b9e`, y después cerró Ácidos grasos (intacto) y Probióticos (contorno HD corregido) en `187896c6`. Verifiqué que la lámina `comparativa-final-hd-clean-320-390.png` está disponible para revisión privada en el Estudio. La versión anterior de Probióticos se conserva retenida. PASS del Estudio no equivale a aprobación de Marcos, prueba en teléfono o integración: compartir con Claude solo tras identificar la versión aprobada y sus archivos exactos. Sin publicación ni cambios de lógica.
