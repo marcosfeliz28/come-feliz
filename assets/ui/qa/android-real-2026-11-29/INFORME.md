@@ -18,11 +18,11 @@ Oukitel C1, Android 15. Código 269aa516 sobre el mismo APK de desarrollo (no ca
 ## Fallos y cosas a revisar
 | # | Dónde | Qué pasa | Gravedad | Captura |
 |---|---|---|---|---|
-| 1 | Hoy, letra 2.0 | El botón +250 ml tapa los números de la escala del agua | Media | letra2-hoy-boton-encima.png |
+| 1 | Hoy, letra 2.0 | El botón +250 ml tapa los números de la escala del agua | Media | letra2-hoy-boton-encima.jpg |
 | 2 | Añadir comida, letra 2.0 | «Escanear» se parte en «Escane / ar» | Media | letra2-escanear-partido.png |
 | 3 | Dorsales, letra 1.1 | «mancuernas» se parte a mitad de palabra en la tarjeta pequeña | Media | dorsales-3-palabra-partida.png |
 | 4 | Dorsales | Apertura posterior (mancuernas y máquina) y Rodar barra siguen con dibujo; ChatGPT anota tres miniaturas aprobadas por Marcos para esos (CIERRE-TRES-FALTANTES) sin integrar | Contenido | dorsales-3-palabra-partida.png |
-| 5 | Barra inferior, letra 2.0 | «Progreso» y «Registrar» quedan casi pegados | Baja | letra2-hoy-boton-encima.png |
+| 5 | Barra inferior, letra 2.0 | «Progreso» y «Registrar» quedan casi pegados | Baja | letra2-hoy-boton-encima.jpg |
 | 6 | Metas | Proteína 271 g con 2,530 kcal y 199 lb: parece muy alta. No revisé la fórmula | Revisar | |
 
 ## Sin probar
