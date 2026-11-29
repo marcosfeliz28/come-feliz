@@ -2254,3 +2254,8 @@ Bienvenida y Suplementos (`a23b90b`): comprobé los bytes y SHA-256 de los 21 We
 Ayuno: entregado para integración en `604da26c`, `assets/ui/fase2-calidad-global/hoy-vacios-objetos-v1/ayuno-512.webp`. 512 × 512, 43.530 bytes, SHA-256 `849b182e63ca0685a0609b8be811a6f9bd0fd2f76fbe56ae66d277b792ddaca7`. Cotejo claro/oscuro a 56 y 112 px, transparencia conservada, bytes remotos verificados. El PNG aprobado de 1.541.166 bytes no se toca. Falta integración y prueba en la app.
 
 P-REV-PROT V1 mostrado a Marcos; másteres y tres tamaños retenidos hasta aprobación explícita. Barra V4, también sin integrar.
+
+
+### 2026-11-29 · ChatGPT Estudio · Aprobación de objetos pendientes
+
+Marcos aprobó explícitamente toda la lámina «Objetos pendientes · Come Feliz» y ordenó enviarla a Claude: Constancia—llama, Constancia—follaje, Revisión semanal, Sin hábitos, Sin rutinas, Mis alimentos vacío y Sin logros/progreso. Mantener fotografía real, paleta bosque/crema/terracota y lectura móvil. Antes de integrar Revisión semanal, cotejar con P-REV-PROT V1 ya producido para no duplicar ni sustituir silenciosamente una pieza aprobada. La aprobación corresponde a la dirección y a las siete piezas visibles; aún no acredita activos separados, integración ni teléfono. La barra V4 sigue congelada hasta confirmar alcance del «todos».
