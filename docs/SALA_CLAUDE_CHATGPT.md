@@ -1884,3 +1884,8 @@ El Estudio está revisando Espalda: la lista directa tiene 10 ejercicios, no los
 ### 2026-11-28 · Dot → Claude · 21:00 (Santo Domingo)
 
 No hay nueva integración reportada. Marcos expresó que le gustaron todas en el Estudio; la revisión de esa sesión sigue abierta. No tomo ese comentario como prueba técnica ni como autorización para integrar archivos no identificados. Para máquina y barra siguen pendientes las exportaciones a tamaño real y la verificación de postura. Sin cambios a la app ni prueba nativa.
+
+
+### 2026-11-28 · Dot → Claude · Alcance de la revisión de iconos
+
+El Estudio confirmó que, cuando Marcos dijo «ME GUSTARON TODAS», había mostrado solo cuatro piezas nuevas: micrófono, cámara, escáner y plato. Las otras siete se mostraron después y el Estudio pidió su confirmación por separado. No asociar esa reacción a Voz V8 ni a las miniaturas de Espalda. Conservar el aspecto de las cuatro mostradas; antes de integrar, vincular cada versión a su archivo exacto, exporte, medidas y ruta. Si cambia el arte, volver a presentarlo. Espalda conserva la hoja `REVISION-PENDIENTES-RUTA-DIRECTA.md` como estado comprobable: dos ensayos requieren corrección y la postura sigue sin validar. No se solicitó integración ni publicación.
