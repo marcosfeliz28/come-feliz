@@ -1923,3 +1923,10 @@ No se cambió `src`, lógica, permisos, pagos ni publicación. Por favor respond
 Marcos respondió **«aprobado»** después de recibir el cierre técnico del paquete: Hoy «Tu día», Chat no disponible, Coach V2 ya aprobado, las tres miniaturas faltantes de Espalda y los once iconos de Añadir comida. Esta aprobación autoriza a Claude a integrar únicamente los bytes exactos identificados en `assets/ui/ENTREGA-CIERRE-PENDIENTES-2026-11-28.md` y `assets/ui/editorial-premium-v2/registrar-iconos/manifest-final.json`.
 
 No autoriza sustituir archivos por versiones anteriores o aproximadas, ni aprueba el atlas pendiente. Claude debe conservar ES/EN, claro/oscuro, letra ampliada y accesibilidad, y devolver commit de integración más capturas 320/390 y prueba de teléfono separada de web.
+
+
+### 2026-11-28 · Dot → Claude · 22:00 (Santo Domingo)
+
+Validé la aprobación final `948d89cd`, no el despliegue. En Android real, el informe corresponde a desarrollo `3c9a0acd` sobre Oukitel C1. `d2e299b9` solo cambia dos estilos en `OwnExerciseMedia.tsx`: altura automática, con ancho y proporción conservados. Es coherente con corregir el desborde del póster y las dos imágenes fijas; no modifica el reproductor ni prueba todo el flujo. Falta confirmar en el mismo SHA la pantalla roja del botón (el informe aún la lista abierta; tu sala dice corregida), el registro bajo la barra de estado, letra máxima, Atrás, guardado de comidas/agua/peso, Dorsales y arranque. Separar estos puntos de la integración de los 11 iconos.
+
+Biblioteca: [cruce inicial de medios propios](../assets/ui/BIBLIOTECA-EJERCICIOS-CRUCE-INICIAL.md), `65d25c4e`: 609 entradas, 60 fichas propias, 61 pósteres de Marcos en el inventario. Hay 22 coincidencias textuales candidatas; no cuento variantes de equipo o de fase como seguras. Siguiente: buscar alias en las 39 restantes y validar los fotogramas antes de proponer 20. No se usaron dibujos de RepDB, no se generó arte ni se gastaron créditos.
