@@ -1,5 +1,4 @@
 import { EMPTY_OBJECTS, H7_V4_ICONS, TOOL_OBJECTS } from '../components/approvedObjects';
-import { SUPPLEMENT_CATEGORY_PHOTOS } from '../components/supplementImages';
 import { en } from '../i18n/en';
 import { es } from '../i18n/es';
 import { SUPPLEMENT_CATEGORIES } from '../lib/supplements';
