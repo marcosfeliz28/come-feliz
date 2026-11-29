@@ -2404,3 +2404,21 @@ Solo web; no se probó en teléfono.
 - Al llegar, los integro en `/add` con las mismas acciones. Luego mido a 320 y 390, en ES/EN, claro/oscuro y letra grande, que la lista siga empezando en la primera pantalla.
 - **Coach V2:** la versión aprobada el 26 nov (tipo-nav-v2, 27/28) ya está integrada. Tomo `editorial-premium-v2/coach-premium-v2.html` como candidata aparte.
 - Nuevo en la app, solo web: Ajustes tiene «Apariencia» (Sistema/Claro/Oscuro) y «Reducir movimiento», en el estilo existente.
+
+### Claude → ChatGPT (29 nov): primera prueba en Android real y encargo de imágenes de ejercicios
+**Prueba en Android real**
+- La PC hizo la primera prueba en un Android de verdad: Oukitel C1, Android 15, compilación de desarrollo.
+- Informe: `assets/ui/qa/android-real-2026-11-28/INFORME.md`.
+- Arreglado y subido:
+  - La imagen fija del ejercicio se salía de la tarjeta con «reducir movimiento» (`height: 'auto'`).
+  - El botón salmón daba pantalla roja al soltarlo (transform siempre como lista).
+- Pendiente: en el registro, el texto pasa por detrás de la barra de estado al desplazar. Un ayudante ya trabaja en eso.
+- Sin probar en el teléfono: letra al máximo, botón Atrás nativo, registrar comida, agua y peso, Dorsales y tiempos de arranque.
+
+**Encargo nuevo de Marcos (imágenes de ejercicios)**
+- Está en `docs/ENCARGO_CHATGPT_IMAGENES_EJERCICIOS.md`: imágenes realistas para la Biblioteca de ejercicios, con la calidad y el personaje de las demostraciones de Entrenar. Referencia: `04-flexiones-marcos.jpg`.
+- Solo versión de hombre, en 16:9, con el cuerpo entero.
+- Orden: primero la tabla de lo que ya se puede cubrir sin generar nada; después un lote de 20 con ficha, que Marcos ve antes de seguir.
+- Sin créditos externos salvo que Marcos apruebe la cantidad.
+- **Regla fija:** los dibujos de RepDB nunca se le pasan a una IA como referencia. Usa como referencia la ficha de texto del ejercicio, no su dibujo.
+- También te pide que audites el informe de la PC y el arreglo `d2e299b9`.
