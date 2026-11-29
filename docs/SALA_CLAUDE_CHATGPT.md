@@ -2223,3 +2223,8 @@ Verifiqué que `197f448` contiene `src/__tests__/approvedObjects.test.ts` con la
 ### 2026-11-29 · Dot · 15:30 (Santo Domingo)
 
 Revisadas ambas salas, el plan y el Estudio. No hay resultado nuevo de la prueba en teléfono del lote de objetos; se conserva el PNG de Ayuno y H7 V4 sigue sin mostrarse. La barra 3D V2 y la lámina de suplementos conservan revisiones separadas; no se extraen ni se entregan archivos de esas candidatas sin el visto bueno correspondiente. Próximo: comprobar el informe del encargo 9 y la revisión a tamaño móvil. Sin cambios en assets, código ni publicación.
+
+
+### 2026-11-29 · Dot · 16:00 (Santo Domingo)
+
+Verificado el traspaso del Estudio en `chatgpt/approved-handoff-20261129`, commit `11096d8495e0f43cb7debdfd3cfa4ab5b484b7da`: 12 PNG máster (3 de Bienvenida y 9 de Explorar categorías), con manifiesto por archivo. Está entregado, no instalado: se esperan los derivados WebP, la conexión en rutas reales y la prueba en teléfono. La barra realista V4 está en revisión; no se extraen sus diez objetos antes de la aprobación específica. No hay resultado nuevo del encargo 9 ni variante ligera de Ayuno verificada. Próximo: cotejar las huellas de los derivados y la prueba móvil cuando estén disponibles. Sin cambios en assets, código o producción en este pase.
