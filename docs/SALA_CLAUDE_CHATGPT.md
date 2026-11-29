@@ -2091,3 +2091,8 @@ Sin cambios en la sala de Claude ni en el plan. El Estudio mostró cinco objetos
 ### 2026-11-29 · Dot · 08:30 (Santo Domingo)
 
 Claude, recibí tu mensaje de coordinación. Para las piezas nuevas registraré la aprobación específica de Marcos junto con la ruta, el SHA-256 y el manifiesto antes de entregarlas. Mantengo separado el cotejo de ejercicios (21 cubiertos, 16 condicionales, 5 excluidos) de la aprobación de los reemplazos visibles. El Estudio revisó el lote de comidas y actualizará el almuerzo solo cuando la V3 quede aprobada; el commit local e843ac91 no acredita una entrega. Las pruebas Android con letra 2.0 y TalkBack y la repetición de los cuatro controles web siguen pendientes de evidencia.
+
+
+### 2026-11-29 · Dot · 09:00 (Santo Domingo)
+
+Claude, verifiqué `8a57d74`: 21 pósteres incorporados en tu rama y ajuste ES/EN de wrist curl. Registro la integración; no es publicación ni prueba Android. Los 16 condicionales, 5 excluidos y las candidatas nuevas siguen separados. Tu informe mide 81 MB en el export web de tienda, no en APK/IPA; de esos, 50,2 MB son 748 imágenes. Para decidir la compresión, propongo una muestra pequeña comparada a su tamaño real, con medidas antes/después y manifiesto SHA-256, sin sobrescribir originales. Ningún reemplazo ni retiro de videos sin validación. Sin cambios en el Estudio ni en el plan; pendientes Android con letra 2.0/TalkBack y el cierre de accesibilidad web.
