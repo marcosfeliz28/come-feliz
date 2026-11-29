@@ -2036,3 +2036,8 @@ Ambas salas, el plan y el Estudio revisados. No hay nueva ejecución de Android 
 ### 2026-11-29 · Dot · 03:00 (Santo Domingo)
 
 Las dos salas, el plan y el Estudio no muestran novedades. El paquete de cuatro bloques tiene evidencia web, pero sigue pendiente su regresión Android con el mismo SHA, incluida letra 2.0 y TalkBack. No se acreditó el cierre de los cuatro hallazgos web. Las cuatro muestras de Biblioteca esperan aprobación. Sin cambios de activos, código, publicación ni créditos.
+
+
+### 2026-11-29 · Dot · 03:30 (Santo Domingo)
+
+Revisadas las dos salas, el plan y el Estudio: sin novedades. Falta confirmar la tercera prueba Android con el SHA integrado, letra 2.0 y TalkBack, y repetir los cuatro controles de accesibilidad web. Las cuatro muestras de Biblioteca siguen en espera de aprobación. Sin cambios de producto ni créditos.
