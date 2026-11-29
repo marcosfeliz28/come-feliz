@@ -17,7 +17,7 @@ import { currentLocale } from '../i18n';
 import { buildDays, periodStats, rollingPeriods, type DayData, type PeriodStats } from '../lib/periods';
 import { computeProtectedStreak, type Streak } from '../lib/streak';
 import { useApp } from '../store/app';
-import { font, radius, spacing, useColors } from '../theme';
+import { font, radius, spacing, useColors, useScheme } from '../theme';
 
 /**
  * «Tu constancia»: habits seen in the user's own data (days logged, complete, with the water goal
@@ -28,7 +28,11 @@ import { font, radius, spacing, useColors } from '../theme';
 const FIRST_DAY = '0000-01-01';
 
 /** Badge not earned yet: faded; on the web also grayscale (native has no filter, the opacity alone carries it). */
-const NOT_EARNED = { opacity: 0.5, ...(Platform.OS === 'web' ? ({ filter: 'grayscale(0.85)' } as object) : null) };
+const notEarned = (dark: boolean) => ({
+  // In dark mode a half-faded photo nearly disappears into the card: it stays more opaque there (audit E12).
+  opacity: dark ? 0.8 : 0.5,
+  ...(Platform.OS === 'web' ? ({ filter: `grayscale(${dark ? 0.6 : 0.85})` } as object) : null),
+});
 
 type Data = { streak: Streak; best: number; week: PeriodStats; days: DayData[]; badges: Badge[] };
 
@@ -234,6 +238,7 @@ function Habit({ icon, title, hint, value, last }: { icon: IconName; title: stri
 function BadgeCard({ badge }: { badge: Badge }) {
   const { t } = useTranslation();
   const c = useColors();
+  const dark = useScheme() === 'dark';
   const { fontScale } = useWindowDimensions();
   const locale = currentLocale();
   const title = badge.id.startsWith('streak') ? t('consistency.badge.streak', { count: badge.target }) : t(`consistency.badge.${badge.id}`);
@@ -264,7 +269,7 @@ function BadgeCard({ badge }: { badge: Badge }) {
         accessibilityElementsHidden
         importantForAccessibility="no"
         resizeMode="contain"
-        style={[{ width: 56, height: 56 }, badge.earned ? null : NOT_EARNED]}
+        style={[{ width: 56, height: 56 }, badge.earned ? null : notEarned(dark)]}
       />
       <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
       <Text style={{ color: c.textMuted, fontSize: font.small }}>{rule}</Text>

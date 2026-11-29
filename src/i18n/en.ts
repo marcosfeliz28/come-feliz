@@ -1038,6 +1038,9 @@ export const en: Translation = {
     importSummary: 'Backup from {{date}}: {{entries}} logged foods, {{weights}} weights, {{foods}} custom foods and {{recipes}} recipes.',
     importUndoHint: 'We kept a copy of your previous data. If this was a mistake, use “Undo restore” in Settings.',
     importFailed: 'The restore failed. Your data didn’t change.',
+    importWarn_copy: 'Your data was restored, but the copy needed to undo it could not be saved.',
+    importWarn_marker: 'Your data was restored, but the undo copy could not be registered: “Undo restore” may not show up.',
+    importWarn_refresh: 'Your data was restored, but the screen did not finish updating. Close and reopen the app to see it.',
     undoRestore: 'Undo restore',
     exportCsv: 'Export diary (CSV)',
     csvHeaders: ['Date', 'Meal', 'Food', 'Brand', 'Quantity', 'Serving', 'Grams', 'Calories', 'Protein (g)', 'Carbs (g)', 'Fat (g)'],
@@ -2327,6 +2330,7 @@ export const en: Translation = {
   plans: {
     sectionTitle: 'Challenges and plans',
     previewBadge: 'Preview · example content',
+    previewA11y: 'Preview, purchase not available',
     guideTitle: '21-day challenge',
     guideCard: 'Your meal guide and workout, day by day',
     planTitle: 'Personal plan',

@@ -42,6 +42,11 @@ const norm = (s: string) =>
  * counts only as the food itself («Azúcar blanca»), never «Café con azúcar» or «Limonada (con azúcar)».
  */
 const NAME_RULES: [RegExp, FoodArtKind][] = [
+  // A drink named by what it is made of is a drink, not that food («Néctar de papaya», «Jugo de tomate», «Batido de
+  // avena», «Agua de coco», «Leche de almendras»): first, before the words of the fruit, vegetable or cereal (audit E05).
+  [/^(nectar|nectares|jugo|jugos|zumo|batido|batidos|batida de|refresco|refrescos|agua|aguas|limonada|naranjada|smoothie|milkshake|juice|bebida|infusion|leche de (almendras?|soya|soja|avena|coco|arroz|nueces|marañon)|leche vegetal|almond milk|soy milk|oat milk|coconut (water|milk))\b/, 'drink'],
+  // «Pan con queso», «Pan de ajo»: the bread, not what goes in it.
+  [/^(pan|panes|bread)\b/, 'bread'],
   [/^(azucar|miel|melaza|sirope)\b/, 'sweet'],
   [/\b(dulce|bizcocho|flan|helado|majarete|postre|pudin|pudines|natillas?|^gelatina|tres leches|arroz con leche|galletas? dulces?|pastel|cake|ice cream|dessert|candy|chocolate bar|^chocolate (con leche|oscuro|amargo|blanco)(?! caliente))\b/, 'sweet'],
   // Breads whose names carry another food's word («de soda», «de maíz»).

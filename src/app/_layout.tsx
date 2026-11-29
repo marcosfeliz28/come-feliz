@@ -14,6 +14,7 @@ import { installWebAlert } from '../lib/webAlert';
 import { isStorageBusyError, webThemeColor } from '../lib/webLayout';
 import { FEATURES } from '../config';
 import { clearChatPdfCache } from '../lib/chatFiles';
+import { clearStaleExports } from '../lib/files';
 import { listenChatPushTaps, openLastChatPushTap } from '../lib/chatPush';
 import { useApp } from '../store/app';
 import { AppHeader } from '../components/AppHeader';
@@ -76,6 +77,11 @@ export default function RootLayout() {
   // A decrypted PDF left in the cache by an app that was closed while the system viewer had it: gone at the next start.
   useEffect(() => {
     if (FEATURES.chat && Platform.OS !== 'web') clearChatPdfCache();
+  }, []);
+
+  // Diary exports (JSON/CSV) left in the cache by an app closed while the share sheet was open: gone at the next start.
+  useEffect(() => {
+    if (Platform.OS !== 'web') clearStaleExports();
   }, []);
 
   // The only listener of taps on «Marcos te respondió»: a tap while the app runs opens the chat (or the coach tab for a plan).

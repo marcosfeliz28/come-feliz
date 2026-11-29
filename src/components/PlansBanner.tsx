@@ -31,7 +31,8 @@ export function PlansBanner() {
     <Pressable
       onPress={() => router.push('/plans')}
       accessibilityRole="button"
-      accessibilityLabel={`${title}. ${text}`}
+      // The preview state comes first, so it is heard before the title and the description (audit E09).
+      accessibilityLabel={`${t('plans.previewA11y')}. ${title}. ${text}`}
       style={({ pressed }) => ({
         flexDirection: stacked ? 'column' : 'row',
         alignItems: stacked ? 'stretch' : 'center',

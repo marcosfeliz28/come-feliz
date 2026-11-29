@@ -254,6 +254,28 @@ describe('restoreBackupKeepingCopy', () => {
     expect(mockStatements).toHaveLength(0);
   });
 
+  it('finishes the copy only after the restore committed, and drops it when the restore fails (E02)', async () => {
+    const finish = jest.fn();
+    const r = await restoreBackupKeepingCopy(validBackup(), () => {}, finish);
+    expect(finish).toHaveBeenCalledTimes(1);
+    expect(finish).toHaveBeenCalledWith(true);
+    expect(r).toEqual({ undoAvailable: true, copyError: false });
+
+    const failed = jest.fn();
+    mockTx.runAsync.mockRejectedValueOnce(new Error('disk full'));
+    await expect(restoreBackupKeepingCopy(validBackup(), () => {}, failed)).rejects.toThrow('disk full');
+    expect(failed).toHaveBeenCalledTimes(1);
+    expect(failed).toHaveBeenCalledWith(false);
+  });
+
+  it('a copy that cannot be finalised after the restore is reported, not thrown', async () => {
+    jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const r = await restoreBackupKeepingCopy(validBackup(), () => {}, () => {
+      throw new Error('rename failed');
+    });
+    expect(r).toEqual({ undoAvailable: false, copyError: true });
+  });
+
   it('does not even make a copy of the current data for an invalid file', async () => {
     const keepCopy = jest.fn();
     await expect(restoreBackupKeepingCopy({ app: 'come-feliz', schemaVersion: 1, tables: {} }, keepCopy)).rejects.toThrow(
