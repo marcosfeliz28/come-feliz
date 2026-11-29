@@ -8,8 +8,8 @@ Trabajo que no necesita aprobación de Marcos. Lo autorizan sus permisos fijos d
 3. [x] **Textos de la app:** revisar ortografía y tildes en `es.ts`, y que `en.ts` no tenga texto en español ni al revés.
 4. [x] **Pruebas de recorrido:** añadir pruebas de pantalla para el flujo registrar comida → Hoy → Progreso y el de agua y peso.
 5. [x] **Velocidad:** medir el tamaño del paquete web y de las imágenes incluidas; proponer o aplicar compresión sin pérdida visible solo en lo que no sea arte aprobado. El arte aprobado no se toca.
-6. [ ] **Accesibilidad:** pasar axe a las pantallas que faltaron (registro completo, rutinas, suplementos con filtros, Planes con vista previa) y arreglar lo objetivo.
-7. [ ] **Letra grande:** recorrer en la web las 4 áreas con «Muy grande» a 320 y arreglar palabras partidas o texto encimado.
+6. [x] **Accesibilidad:** pasar axe a las pantallas que faltaron (registro completo, rutinas, suplementos con filtros, Planes con vista previa) y arreglar lo objetivo.
+7. [x] **Letra grande:** recorrer en la web las 4 áreas con «Muy grande» a 320 y arreglar palabras partidas o texto encimado.
 8. [ ] **Código:** quitar código sin uso (por ejemplo el `DaySummaryCard` viejo, si ya nada lo usa), sin cambiar comportamiento.
 
 ## Hechas
@@ -18,3 +18,5 @@ Trabajo que no necesita aprobación de Marcos. Lo autorizan sus permisos fijos d
 - 29 nov · Tarea 1: ejercicios ES/EN. Sin contradicciones; 11 dudas de campo contra texto en `docs/REVISION_EJERCICIOS_2026-11-29.md`; prueba de regresión.
 - 29 nov · Tarea 4: 8 pruebas de recorrido con SQLite real (`src/__tests__/screens/flujos.test.tsx`).
 - 29 nov · Tarea 5: peso. Tienda: 81 MB en web, de ellos 50 MB de fotos de comida. Se quitaron las fuentes Inter sin uso (1,3 MB del repo). Las propuestas para Marcos y ChatGPT están en `docs/REVISION_PESO_2026-11-29.md`.
+- 29 nov · Tarea 7: letra grande en web a 320 con «Muy grande»; arreglos en `assets/ui/qa/letra-grande-web-2026-11-29/`.
+- 29 nov · Tarea 6: accesibilidad, ronda 2 (aria-checked, aria-pressed y buscador de 44 px); informe en `assets/ui/qa/a11y-web-2026-11-29/ronda2/`.
