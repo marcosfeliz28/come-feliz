@@ -59,7 +59,7 @@ Las referencias tipo `archivo:línea` son para Claude o para quien revise el có
 
 La app busca estos productos por su **ID exacto**. Un ID mal escrito y la compra no aparece.
 
-### 2.1 Los 11 IDs que el código espera
+### 2.1 Los 15 IDs que el código espera
 
 | # | ID exacto | Qué es | Tipo | Precio de referencia (US$) | Dónde está en el código |
 |---|---|---|---|---|---|
@@ -74,7 +74,10 @@ La app busca estos productos por su **ID exacto**. Un ID mal escrito y la compra
 | 9 | `comefeliz_plan_8` | Plan personalizado, 8 semanas | Ver nota | 285 | `src/config.ts:131` |
 | 10 | `comefeliz_plan_12` | Plan personalizado, 12 semanas | Ver nota | 330 | `src/config.ts:132` |
 | 11 | `comefeliz_plan_16` | Plan personalizado, **16 semanas** | Ver nota | **420** | `src/config.ts:133` |
-
+| 12 | `comefeliz_plan_gluteos_4` | Plan aumento de glúteos, 4 semanas | Ver nota | 95 | `PLAN_STORE_PRODUCTS.gluteos_4` |
+| 13 | `comefeliz_plan_gluteos_8` | Plan aumento de glúteos, 8 semanas | Ver nota | 145 | `gluteos_8` |
+| 14 | `comefeliz_plan_gluteos_12` | Plan aumento de glúteos, 12 semanas | Ver nota | 185 | `gluteos_12` |
+| 15 | `comefeliz_plan_gluteos_16` | Plan aumento de glúteos, 16 semanas | Ver nota | 255 | `gluteos_16` |
 - Precios de los planes: `src/lib/plans.ts:25` (plan), que el dueño fijó el 5 de octubre (`docs/AUDITORIA.md:3103`).
   Los precios de los planes, en US$: 150, 285, 330, 420.
 - Los dos precios de 16 semanas que confirmaste: **420 USD** (plan personalizado) y **255 USD** (plan de glúteos).
@@ -82,10 +85,9 @@ La app busca estos productos por su **ID exacto**. Un ID mal escrito y la compra
 - **Nota sobre los IDs 6 a 11:** están en el código, pero `docs/PUBLICAR.md` dice que **no se crean todavía**: primero
   hay que terminar la fase B (el servidor que reconoce esas compras). Crear antes de tiempo no da nada.
   El tipo de cada uno (no consumible o consumible) está **a verificar** (`docs/PUBLICAR.md`, «A VERIFICAR en la fase B»).
-- **Plan de glúteos (4, 8, 12 y 16 semanas, US$95, 145, 185 y 255):** **no tiene ID en el código**. Búsqueda hecha en
-  `src/` y `src/config.ts`: **no encontrado en el código**. Hay que decidir el ID antes de crearlo.
-- En total: **11 IDs** en el código (`src/config.ts`), de los cuales **5 son los de la tienda hoy** (IDs 1 a 5).
-  El plan de glúteos no tiene ID.
+- **Plan de glúteos (4, 8, 12 y 16 semanas, US$95, 145, 185 y 255):** ya tiene sus 4 IDs (IDs 12 a 15; decisión del
+  dueño, 29 de noviembre de 2026: «Crear su producto»). Siguen apagados detrás de `plansStore`: no se crean todavía.
+- En total: **15 IDs** en el código (`src/config.ts`), de los cuales **5 son los de la tienda hoy** (IDs 1 a 5).
 
 ### 2.2 Orden para crear los productos
 

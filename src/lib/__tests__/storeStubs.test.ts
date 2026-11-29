@@ -2,7 +2,7 @@
 /*
  * A store build does not carry «Retos y planes»' media (the exercise videos, the RepDB drawings and the
  * RepDB data): metro.config.js swaps them for empty stand-ins when building for production without
- * EXPO_PUBLIC_PLANS_PREVIEW=1. The stand-ins must keep the real modules' exports, empty, and the swap
+ * EXPO_PUBLIC_PLANS_PREVIEW=0 (since 29 November 2026 the preview is on by default). The stand-ins must keep the real modules' exports, empty, and the swap
  * must happen only then.
  */
 import * as realImages from '../../data/exerciseImages';
@@ -39,8 +39,8 @@ describe('store builds: no «Retos y planes» media', () => {
     expect(require('../../data/store-stubs/exercises.json')).toEqual({ exercises: [] });
   });
 
-  it('a production build without the preview flag gets the stand-ins; other files resolve as usual', () => {
-    const resolve = storeResolver({ NODE_ENV: 'production', EXPO_PUBLIC_PLANS_PREVIEW: undefined });
+  it('a production build with the preview turned off (=0) gets the stand-ins; other files resolve as usual', () => {
+    const resolve = storeResolver({ NODE_ENV: 'production', EXPO_PUBLIC_PLANS_PREVIEW: '0' });
     expect(resolve).toBeDefined();
     for (const file of ['exerciseImages.ts', 'exerciseMediaBundled.ts', 'exercises.json']) {
       expect(resolve!(found(path.join(DATA, file)), 'x', 'android')).toEqual({ type: 'sourceFile', filePath: path.join(STUBS, file) });
@@ -52,5 +52,7 @@ describe('store builds: no «Retos y planes» media', () => {
   it('development and preview builds keep everything', () => {
     expect(storeResolver({ NODE_ENV: 'development', EXPO_PUBLIC_PLANS_PREVIEW: undefined })).toBeUndefined();
     expect(storeResolver({ NODE_ENV: 'production', EXPO_PUBLIC_PLANS_PREVIEW: '1' })).toBeUndefined();
+    // The default: a production build with no variable keeps the media, because the preview is on.
+    expect(storeResolver({ NODE_ENV: 'production', EXPO_PUBLIC_PLANS_PREVIEW: undefined })).toBeUndefined();
   });
 });

@@ -13,8 +13,8 @@ export type PlanWeeks = (typeof PLAN_WEEKS)[number];
 /**
  * Reference prices in US dollars (owner, 5 October 2026: 4 to 12 weeks from the flyers, 16 weeks set
  * the same day), the ones to set up in the stores. The store sets the real price in each currency and
- * shows it before paying. The glute plan is not a product yet (it has no routine); its prices are kept
- * here for when it is.
+ * shows it before paying. The glute plan became a product on 29 November 2026 (owner: «Crear su producto»,
+ * `gluteos_*`); it stays behind plansStore like the other plans, with the prices written here.
  */
 export const REFERENCE_PRICES_USD: {
   guide: number;
@@ -26,7 +26,7 @@ export const REFERENCE_PRICES_USD: {
   glutes: { 4: 95, 8: 145, 12: 185, 16: 255 },
 };
 
-export const PRODUCT_IDS = ['guide_cut', 'guide_bulk', 'plan_4', 'plan_8', 'plan_12', 'plan_16'] as const;
+export const PRODUCT_IDS = ['guide_cut', 'guide_bulk', 'plan_4', 'plan_8', 'plan_12', 'plan_16', 'gluteos_4', 'gluteos_8', 'gluteos_12', 'gluteos_16'] as const;
 export type ProductId = (typeof PRODUCT_IDS)[number];
 export type ProductKind = 'guide' | 'plan';
 
@@ -44,6 +44,10 @@ export function guideProduct(goal: GuideGoal): ProductId {
 
 export function planProduct(weeks: PlanWeeks): ProductId {
   return `plan_${weeks}` as ProductId;
+}
+
+export function glutesProduct(weeks: PlanWeeks): ProductId {
+  return `gluteos_${weeks}` as ProductId;
 }
 
 /** What a «yes» does: «exclude» = not this product; «review» = a health professional first. */

@@ -47,12 +47,18 @@ de RevenueCat, no de un entitlement).
 | `comefeliz_plan_8` | Plan personalizado | 8 semanas | 285 | `plan_8` |
 | `comefeliz_plan_12` | Plan personalizado | 12 semanas | 330 | `plan_12` |
 | `comefeliz_plan_16` | Plan personalizado | 16 semanas | 420 | `plan_16` |
-
-- **Plan de glúteos** (4, 8, 12 y 16 semanas; US$95, 145, 185 y 255 en `REFERENCE_PRICES_USD`): **no tiene ID en el
-  código**. No se puede crear nada hasta que Marcos decida el ID y el producto tenga rutina. **Marcos decide.**
+| `comefeliz_plan_gluteos_4` | Plan aumento de glúteos | 4 semanas | 95 | `gluteos_4`; `PLAN_STORE_PRODUCTS`, servidor `PLAN_PRODUCTS` |
+| `comefeliz_plan_gluteos_8` | Plan aumento de glúteos | 8 semanas | 145 | `gluteos_8` |
+| `comefeliz_plan_gluteos_12` | Plan aumento de glúteos | 12 semanas | 185 | `gluteos_12` |
+| `comefeliz_plan_gluteos_16` | Plan aumento de glúteos | 16 semanas | 255 | `gluteos_16` |
+- **Plan de glúteos** (4, 8, 12 y 16 semanas; US$95, 145, 185 y 255 en `REFERENCE_PRICES_USD`): **ya tiene sus 4 IDs**
+  (`comefeliz_plan_gluteos_4`, `_8`, `_12` y `_16`, mismo patrón que `comefeliz_plan_N`; decisión del dueño, 29 de
+  noviembre de 2026: «Crear su producto»). Mismo tipo que los otros planes, **sin entitlement**, y detrás de
+  `plansStore` (apagado): no se crean en las tiendas hasta encenderlo. Pendiente: la rutina del plan.
 - Sobre los precios 285, 330 y 420: **verificar** que Apple y Google tengan ese valor exacto en su lista de precios;
   si no, la tienda ofrece el más cercano y hay que avisar a Claude para cambiar el precio de referencia.
-- Las devoluciones de estos productos se piden por correo (`docs/DEVOLUCIONES.md`); el informe del abogado sigue
+- Las devoluciones de estos productos se piden **por correo** (principal) o, como alternativa, **por WhatsApp**
+  (+1 829 610 1655, `https://wa.me/18296101655`; decisión del dueño, 29 de noviembre de 2026: «Ambos»; `docs/DEVOLUCIONES.md`); el informe del abogado sigue
   pendiente (`docs/PASOS_DEL_DUENO.md`, sección 6.1).
 
 ### 1.3 Suscripciones con renovación automática
@@ -97,8 +103,17 @@ Para cada fila de la sección 1.1 (y después 1.2):
    | `comefeliz_fotos_100` | 100 fotos con IA | 100 fotos más para la foto con IA | 100 AI Photos | 100 more photos for AI photo |
    | `comefeliz_coach_1m` | Coach: 1 mes | 30 días de Coach y 60 fotos con IA | Coach: 1 Month | 30 days of Coach and 60 AI photos |
 
-   Los textos de los 6 productos de retos y planes **todavía no existen** en el proyecto: Claude los redacta cuando
-   decidas encender `plansStore`.
+   Textos del plan de glúteos (dueño, 29 de noviembre de 2026; mismos límites de 30 y 45 caracteres):
+
+   | ID | Nombre (ES) | Descripción (ES) | Name (EN) | Description (EN) |
+   |---|---|---|---|---|
+   | `comefeliz_plan_gluteos_4` | Plan de glúteos: 4 semanas | Plan a distancia para glúteos, 4 semanas | Glute Plan: 4 Weeks | Remote glute plan, 4 weeks |
+   | `comefeliz_plan_gluteos_8` | Plan de glúteos: 8 semanas | Plan a distancia para glúteos, 8 semanas | Glute Plan: 8 Weeks | Remote glute plan, 8 weeks |
+   | `comefeliz_plan_gluteos_12` | Plan de glúteos: 12 semanas | Plan a distancia para glúteos, 12 semanas | Glute Plan: 12 Weeks | Remote glute plan, 12 weeks |
+   | `comefeliz_plan_gluteos_16` | Plan de glúteos: 16 semanas | Plan a distancia para glúteos, 16 semanas | Glute Plan: 16 Weeks | Remote glute plan, 16 weeks |
+
+   Los textos de los otros 6 productos de retos y planes **todavía no existen** en el proyecto: Claude los redacta
+   cuando decidas encender `plansStore`.
 8. **Review Screenshot (captura para el revisor):** Apple la pide por producto. La pantalla *Planes* sirve para los
    planes y el paquete de fotos; la tarjeta «¿Eres cliente de coaching online?» sirve para `comefeliz_coach_1m`
    (`docs/PUBLICAR.md`, paso 4.1).
@@ -347,7 +362,7 @@ cambiar el servidor). **Todas las decisiones de esta tabla son de Marcos.** Clau
 | `FEATURES.chat` | `false` | Chat cifrado con Marcos, formulario y plan personalizado. Junto con `plansStore` abre la compra de planes | `CHAT_ENABLED = "true"` y `COACH_APP_PUBLIC_KEY` / `COACH_BOX_KEY` en el servidor; el programa de la Central; compilar con `COME_FELIZ_CHAT=1` (micrófono); actualizar privacidad en las dos tiendas; revisar «Export compliance» de Apple | **Marcos** |
 | `FEATURES.coachMessages` | `false` | Mensajes del coach desde el panel del servidor, con notificaciones | `COACH_MESSAGES_ENABLED = "true"` y `ADMIN_PASSWORD` en el servidor | **Marcos** |
 | `FEATURES.codeRedemption` | `true` | Botón de canje de códigos oficiales de Coach. Apagarlo oculta el botón (hay que cambiar el texto de las notas de revisión) | nada; ya está encendido | **Marcos** |
-| `FEATURES.plansPreview` | solo desarrollo y `preview` | Ver «Retos y planes» con contenido de ejemplo y **sin compra real**. En tienda nunca sale | no se toca; está protegido por `eas.json` | no se cambia |
+| `FEATURES.plansPreview` | **encendida en todas las versiones, tienda incluida** (dueño, 29 de noviembre de 2026: «mantenla encendida así vamos viendo si hay más errores») | Se ve «Retos y planes» con contenido de ejemplo y **sin compra real** (comprar exige `plansStore`). `EXPO_PUBLIC_PLANS_PREVIEW=0` la apaga | nada | **Marcos** (la apaga con `=0`) |
 | `FEATURES.atlas3d` | solo desarrollo y `preview` | Atlas muscular 3D. En tienda se ve el mapa 2D | modelo sin órganos internos ni reproductivos y tu aprobación | **Marcos** (aprobar el modelo) |
 | `PLANS_PUBLIC_KEY` | puesta | Clave pública que verifica la firma del servidor | si se cambia el par de claves, versión nueva de la app | Claude, con tu permiso |
 
@@ -362,12 +377,14 @@ Interruptores del **servidor** (`server/wrangler.jsonc`) que van de la mano: `PL
    fase B»; `docs/FASE_B.md` y el código ya fijan los 6 IDs; `docs/PASOS_DEL_DUENO.md` dice «tipo: ver nota». **Mi
    lectura:** crearlos solo cuando decidas encender `plansStore`. El tipo (no renovable en Apple, consumible en Google)
    viene de `FASE_B.md` y no está confirmado por una prueba real: **verificar** en el sandbox.
-2. **Devoluciones: WhatsApp o correo.** `docs/PUBLICAR.md` dice que se piden por WhatsApp; `src/config.ts`
-   (`BRAND.contactEmail`) y `FASE_B.md` dicen **por correo** (`marcos.feliz@gmail.com`). Hay que unificar.
+2. ~~**Devoluciones: WhatsApp o correo.**~~ **Resuelto** (dueño, 29 de noviembre de 2026: «Ambos»): primero **correo**
+   (`BRAND.contactEmail`, `marcos.feliz@gmail.com`) y, como alternativa, **WhatsApp** (`BRAND.whatsappNumber`,
+   +1 829 610 1655, `https://wa.me/18296101655`). Igual en `PUBLICAR.md`, `FASE_B.md`, `DEVOLUCIONES.md` y los
+   términos del servidor.
 3. **Anuncios sin IDs.** El comentario de `src/config.ts` dice que sin IDs se usan los anuncios de prueba de Google; el
    código de `src/lib/ads.ts` y `docs/PUBLICAR.md` dicen que en la versión de tienda **no sale banner**. El código manda.
 4. **Precio de `comefeliz_coach_1m`:** sin decidir (solo hay un ejemplo de US$9.99). **Marcos decide.**
-5. **Plan de glúteos:** tiene precios pero no ID ni producto en el código.
+5. ~~**Plan de glúteos:** tiene precios pero no ID.~~ **Resuelto** (29 de noviembre de 2026): 4 IDs `comefeliz_plan_gluteos_N`, con los precios ya escritos.
 6. **Faltan en EAS y en el servidor** (no hay ninguna en el repositorio, como debe ser): las 6 variables de AdMob y
    RevenueCat de la sección 6.1 y `REVENUECAT_SECRET_KEY`, `REVENUECAT_WEBHOOK_SECRET`, `ANTHROPIC_API_KEY`.
 7. **Apple «Export compliance»:** la app declara que no usa cifrado no exento, pero el chat apagado ya incluye cifrado

@@ -6,7 +6,17 @@
 import { base64UrlToBytes, bytesToBase64Url } from "./base64url";
 
 export type PlanKind = "guide" | "plan";
-export type PlanProduct = "guide_cut" | "guide_bulk" | "plan_4" | "plan_8" | "plan_12" | "plan_16";
+export type PlanProduct =
+  | "guide_cut"
+  | "guide_bulk"
+  | "plan_4"
+  | "plan_8"
+  | "plan_12"
+  | "plan_16"
+  | "gluteos_4"
+  | "gluteos_8"
+  | "gluteos_12"
+  | "gluteos_16";
 
 /** Store product id → app product id, kind and length in days. */
 export const PLAN_PRODUCTS: Readonly<Record<string, { product: PlanProduct; kind: PlanKind; days: number }>> = {
@@ -16,6 +26,11 @@ export const PLAN_PRODUCTS: Readonly<Record<string, { product: PlanProduct; kind
   comefeliz_plan_8: { product: "plan_8", kind: "plan", days: 56 },
   comefeliz_plan_12: { product: "plan_12", kind: "plan", days: 84 },
   comefeliz_plan_16: { product: "plan_16", kind: "plan", days: 112 },
+  // Glute plan (owner, 29 November 2026: «Crear su producto»).
+  comefeliz_plan_gluteos_4: { product: "gluteos_4", kind: "plan", days: 28 },
+  comefeliz_plan_gluteos_8: { product: "gluteos_8", kind: "plan", days: 56 },
+  comefeliz_plan_gluteos_12: { product: "gluteos_12", kind: "plan", days: 84 },
+  comefeliz_plan_gluteos_16: { product: "gluteos_16", kind: "plan", days: 112 },
 };
 
 export function productInfo(product: string): { kind: PlanKind; days: number } | null {

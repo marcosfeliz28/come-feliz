@@ -22,7 +22,7 @@ import {
 const allNo = (ids: string[]) => Object.fromEntries(ids.map((id) => [id, false]));
 
 describe('products', () => {
-  it('six products: two guides and four plan lengths', () => {
+  it('six products: two guides and four plan lengths (the glute plan is separate: plansDecisions.test.ts)', () => {
     expect(guideProduct('cut')).toBe('guide_cut');
     expect(guideProduct('bulk')).toBe('guide_bulk');
     expect(PLAN_WEEKS.map(planProduct)).toEqual(['plan_4', 'plan_8', 'plan_12', 'plan_16']);

@@ -27,10 +27,12 @@ Este documento los resume, corrige lo que encontró la revisión y añade borrad
 
 ### Cómo queda fuera de la tienda lo que no debe salir
 
-1. `src/config.ts`: `plansPreview` y `atlas3d` solo valen en desarrollo o si existe
-   `EXPO_PUBLIC_PLANS_PREVIEW=1`. `plansStore`, `chat` y `coachMessages` están en `false`.
-2. `metro.config.js` + `metro.store-stubs.js`: cuando Metro empaqueta con `NODE_ENV=production` y **sin**
-   `EXPO_PUBLIC_PLANS_PREVIEW=1`, cambia `exerciseImages.ts`, `exerciseMediaBundled.ts` y `exercises.json`
+1. `src/config.ts`: `plansPreview` está **encendida en todas las versiones** desde el 29 de noviembre de 2026 (dueño:
+   «mantenla encendida así vamos viendo si hay más errores»; `EXPO_PUBLIC_PLANS_PREVIEW=0` la apaga). Solo muestra contenido
+   de ejemplo, sin compra real. `atlas3d` sigue solo en desarrollo o con `EXPO_PUBLIC_PLANS_PREVIEW=1`. `plansStore`, `chat` y
+   `coachMessages` están en `false`.
+2. `metro.config.js` + `metro.store-stubs.js`: cuando Metro empaqueta con `NODE_ENV=production` y
+   `EXPO_PUBLIC_PLANS_PREVIEW=0` (ya no basta con que falte), cambia `exerciseImages.ts`, `exerciseMediaBundled.ts` y `exercises.json`
    por versiones vacías (`src/data/store-stubs`). Así la compilación de tienda ni siquiera lleva los videos
    ni los dibujos de ejercicios. Hay una prueba automática (`src/lib/__tests__/storeStubs.test.ts`).
 3. Las compilaciones `production` de EAS empaquetan con `NODE_ENV=production`, así que la regla se activa

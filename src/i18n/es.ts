@@ -2305,6 +2305,7 @@ export const es = {
       eyebrow: 'Coach',
       subtitle: 'Comida y entrenamiento, guiados por {{coach}}.',
       previewChip: 'Vista previa',
+      exampleNote: 'Contenido de ejemplo: los textos y las preguntas finales están pendientes. Todavía no se puede comprar nada.',
       unavailable: 'No disponible',
       glutesTitle: 'Plan aumento de glúteos',
       glutesCard: 'Dieta y rutina enfocada en glúteos',
@@ -2346,6 +2347,7 @@ export const es = {
       needsList: ['Tener 18 años o más', 'Responder las preguntas de salud antes de pagar', 'Una cuenta de Apple o Google, cuando la compra esté disponible'],
       refundsTitle: 'Devoluciones',
       refundEmail: 'Correo para devoluciones: {{email}}',
+      refundWhatsApp: 'Si prefieres, también por WhatsApp: {{phone}}. Escribe solo lo necesario para la devolución; no mandes datos de salud.',
       referencePrice: 'Precio previsto: {{price}} USD',
       guideRefunds: [
         'Tienes 14 días desde la compra para cambiar de opinión: te devolvemos todo, por cualquier motivo, aunque ya hayas empezado.',

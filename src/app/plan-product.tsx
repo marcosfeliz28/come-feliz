@@ -35,6 +35,8 @@ export default function PlanProductScreen() {
   const refunds = [
     ...list(kind === 'guide' ? 'plans.product.guideRefunds' : 'plans.product.planRefunds'),
     ...(BRAND.contactEmail ? [t('plans.product.refundEmail', { email: BRAND.contactEmail })] : []),
+    // The alternative (owner, 29 November 2026): the same WhatsApp as the coach's, only to ask for the refund.
+    t('plans.product.refundWhatsApp', { phone: BRAND.whatsappDisplay }),
   ];
   const price = kind === 'guide' ? REFERENCE_PRICES_USD.guide : REFERENCE_PRICES_USD.plan[weeks];
 

@@ -8,7 +8,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import type { Env } from "../src/env";
 import { deleteAccount } from "../src/lib/accounts";
 import { base64UrlToBytes, bytesToBase64Url } from "../src/lib/base64url";
-import { endDate, OFFLINE_MARGIN_MS, parsePlanPurchases, signedText, targetDay, validUntil } from "../src/lib/plans";
+import { endDate, OFFLINE_MARGIN_MS, parsePlanPurchases, productInfo, signedText, targetDay, validUntil } from "../src/lib/plans";
 import {
   handlePlansActivate,
   handlePlansDelete,
@@ -161,6 +161,18 @@ describe("plans: purchases become services", () => {
     ]);
     // Other products, entries without an id or a date, and junk are left out.
     expect(parsePlanPurchases({ non_subscriptions: { comefeliz_plus: [{ store_transaction_id: "p", purchase_date: "2026-09-01T00:00:00Z" }], comefeliz_plan_4: [{ purchase_date: "2026-09-01T00:00:00Z" }, { id: "x" }, null] } })).toEqual([]);
+  });
+
+  it("the glute plan products (29 November 2026) are plans of the same length as the others", () => {
+    const purchase = (product: string, txn: string): Purchase => ({ product, date: "2026-09-30T13:00:00Z", txn });
+    const parsed = parsePlanPurchases(
+      (subscriberWith("x", [purchase("comefeliz_plan_gluteos_4", "g4"), purchase("comefeliz_plan_gluteos_16", "g16")]) as any).subscriber,
+    );
+    expect(parsed.map((p) => [p.product, p.kind]).sort()).toEqual([
+      ["gluteos_16", "plan"],
+      ["gluteos_4", "plan"],
+    ]);
+    expect([4, 8, 12, 16].map((w) => productInfo(`gluteos_${w}`)?.days)).toEqual([28, 56, 84, 112]);
   });
 
   it("one service per purchase: a challenge «assigned» with its template, a plan «form pending»; signed", async () => {
