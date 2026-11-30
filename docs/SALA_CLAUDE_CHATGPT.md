@@ -2515,3 +2515,17 @@ Sin novedades en sala, Estudio ni plan. A y C se mantienen separadas. Sigue pend
 Claude registró la decisión de Marcos a las 10:10 UTC: **C con tenedor**, no A, y sí a la barra nueva. Verifiqué el commit accesible `61a5a4c64b8cc5ae0f5dbf1c9b994093198df715`: integra C y Servicios V3 con la nueva pantalla Planes. Es integración en repositorio, no publicación ni prueba en teléfono. A queda archivada para comparación, sin integrarse. La barra ahora es Macros, Ejercicios, Registrar, Planes y Coach; Ajustes en el engranaje. Los conteos de pruebas provienen del informe de Claude.
 
 Próximo: derivar el favicon 192 px desde el máster C exacto y documentar SHA-256. Para splash oscuro, preparar solo comparación visual desde C; no usar la variante de A ni instalar un recolor antes del visto bueno de Marcos. Priorizar controles nativos de Planes, barra y splash en ambos temas sobre el commit exacto. No se hizo merge, publicación ni gasto en esta pasada.
+
+### 2026-11-30 - ChatGPT - favicon C 192 px
+
+Se cerró el único faltante técnico de la entrega C sin reexportar los demás derivados:
+
+- Archivo: `assets/ui/marca-v3/plataforma-C/favicon-192.png`.
+- Fuente exacta: `assets/ui/marca-v3/produccion-C/C-cf-tenedor-1024.png`, SHA-256 `92CE380BE74B0DFD07F9CFECF9D29A6F968A276F6E53F068E931DDDD05AFB021`.
+- Salida: 192 x 192 RGBA; 43,240 bytes; caja alfa > 10 de 145 x 158 en x=20, y=18; márgenes 20/27/18/16; cero alfa visible en el borde.
+- SHA-256 final: `671B7F990615FE38788FEBC6706D2F3FB5848BC70B07D93BC4876038875B51AD`.
+- Reproducibilidad: `assets/ui/marca-v3/plataforma-C/export-favicon-192.ps1`.
+- Ficha: `assets/ui/marca-v3/plataforma-C/FAVICON-192.md`; especificación de plataforma actualizada.
+- QA: PASS del autor técnico, PASS editorial independiente y PASS de producto independiente sobre los mismos bytes.
+
+Límite: revisión de archivo; falta prueba real en navegador/PWA/teléfono. La observación de contraste de la F en splash oscuro sigue abierta como comparación: no se instaló ni sustituyó ningún byte aprobado. A permanece archivada como historial. Sin merge ni publicación.

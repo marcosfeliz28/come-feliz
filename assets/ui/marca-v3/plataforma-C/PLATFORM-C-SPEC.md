@@ -23,6 +23,7 @@ Estado: **C aprobado por Marcos como icono elegido**. Derivados preparados desde
 | `splash-symbol-dark-1024.png` | Prueba splash oscuro | 1024 × 1024, RGB | Símbolo anterior sobre bosque `#10201B` | `003EFFD71A58C0318B7112D89403450A55954E2842456589BCD46E17CE0AE9BB` |
 | `notification-white-96.png` | Notificación Android | 96 × 96, RGBA | Silueta blanca desde alfa, sin sombra ni color | `32E3086EE5A35E9553EBF1017245B2FC07A18E0F000DBCD712159B56071878EC` |
 | `favicon-48.png` | Favicon | 48 × 48, RGBA | Copia byte a byte del derivado C aprobado | `AE7C4D45AB431E0947808D98DBAC9A16B25766893006C063943D15F4D3277C28` |
+| `favicon-192.png` | Favicon/PWA alta resolución | 192 × 192, RGBA | Escala directa desde el máster C exacto, sin regenerar | `671B7F990615FE38788FEBC6706D2F3FB5848BC70B07D93BC4876038875B51AD` |
 
 > Para splash nativo debe usarse `splash-symbol-transparent-1024.png` con el color de fondo configurado por tema. Los PNG claro/oscuro son composiciones verificables y no deben reemplazar ese patrón si la plataforma admite fondo separado.
 
@@ -56,6 +57,7 @@ Los cocientes se calculan con los tokens de fondo y materiales representativos. 
 - [x] Monocromo y notificación sin sombra flotante ni detalle de material.
 - [x] Splash sin texto, con fuente transparente y pruebas claro/oscuro.
 - [x] Favicon cotejado a 48 px y byte idéntico al derivado aprobado.
+- [x] Favicon 192 px derivado directamente del máster C, con margen transparente y sin alfa en el borde.
 - [x] Archivos abiertos visualmente después de exportar; sin recortes ni halos evidentes.
 - [ ] Integración en configuración iOS/Android.
 - [ ] Prueba de máscaras adaptive: círculo, squircle, rounded square y lágrima.
