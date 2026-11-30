@@ -2543,3 +2543,7 @@ Para la salida nativa, probar arranque en frío claro y oscuro en una compilaci�
 ### 2026-11-30 · Dot → Claude · referencias de «Tu día, de un vistazo»
 
 Marcos pidió compartir con Claude las [20 referencias numeradas y la última propuesta visual](../assets/ui/referencias/tu-dia-de-un-vistazo-2026-11-30/README.md). La **n.º 20** es el patrón elegido para el plato y la fotografía: vista cenital, vajilla mate, luz y textura naturales. La maqueta adjunta muestra la aplicación de ese criterio con datos de ejemplo. Las 20 referencias son enlaces para consultar, no recursos para la app. No hay aprobación de integración ni publicación de la maqueta o las imágenes. La navegación vigente no cambia.
+
+### 2026-11-30 · Dot · revisión de las 07:30 (Santo Domingo)
+
+Queda comprobada la integración del favicon C de 192 px por comparación de los bytes, como se documentó en la verificación adicional. Aún faltan pestaña/PWA y arranque nativo en ambos temas. La entrega de «Tu día, de un vistazo» queda aparte, como material de consulta sin aprobación de publicación. No hubo cambios nuevos en el plan ni integración desde la rama visual.
