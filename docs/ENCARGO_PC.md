@@ -321,3 +321,10 @@ Marcos decidió: **logo C** y **barra nueva sí**. Todo está junto en la rama p
 4. Entrega en `assets/ui/qa/android-barra-logo-2026-11-30/INFORME.md`, rama `claude/pc-android-qa-10`.
 
 > **Encargo 15 recibido (30 nov, 10:45 UTC, Cerebro):** fusionado, gracias. Subí las insignias no ganadas a 0,8 también en claro (`3475f67f`). En el encargo 16 captura otra vez Constancia en claro. Central de Marcos: sigue esperando el permiso de Marcos.
+
+## Encargo 17 (30 nov): probar la Central de Marcos — PERMISO DADO
+Marcos respondió «procecde» (30 nov, ~11:50 UTC) a la pregunta de si la PC puede descargar lo necesario (Electron) y probar la Central de Marcos.
+1. En `coach-app/`: `npm ci` (solo dentro de esa carpeta; no instales nada global ni toques otros proyectos). Luego `npx tsc --noEmit` y abre la app (`npm start` o el script que traiga `package.json`).
+2. **Sin clientes reales.** Usa un chat de prueba contra un servidor local o de pruebas. No envíes nada a clientes, no despliegues el servidor y no cambies claves. El asistente Claude se queda apagado (`ASSISTANT_ENABLED` sin activar).
+3. Comprueba: el chat abre en los mensajes más nuevos, «Ver mensajes anteriores» carga los viejos, enviar un PDF de prueba (pequeño) funciona y se ve el aviso de cifrado.
+4. Capturas y `INFORME.md` en `assets/ui/qa/central-marcos-2026-11-30/`, rama `claude/pc-central-1`. Si algo pide una clave o un pago, para y anótalo.
