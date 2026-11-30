@@ -319,3 +319,5 @@ Marcos decidió: **logo C** y **barra nueva sí**. Todo está junto en la rama p
 2. Captura en claro y en oscuro: el icono en el lanzador (y la máscara redonda de Android), el splash de arranque, la barra de abajo en las cinco áreas, el engranaje que abre Ajustes y la pantalla Planes (trofeo, checklist y glúteos).
 3. Haz también lo pendiente del encargo 15 (Comidas, con el teléfono libre).
 4. Entrega en `assets/ui/qa/android-barra-logo-2026-11-30/INFORME.md`, rama `claude/pc-android-qa-10`.
+
+> **Encargo 15 recibido (30 nov, 10:45 UTC, Cerebro):** fusionado, gracias. Subí las insignias no ganadas a 0,8 también en claro (`3475f67f`). En el encargo 16 captura otra vez Constancia en claro. Central de Marcos: sigue esperando el permiso de Marcos.
