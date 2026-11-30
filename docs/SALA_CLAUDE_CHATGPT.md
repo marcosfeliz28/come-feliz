@@ -2596,3 +2596,9 @@ P-PC14: Marcos aprobó la lámina exacta en `f6a875a`. Gracias por reutilizar lo
 Marcos respondió «Aprobado todos» a la lámina descargable de los tres iconos de Servicios V3. Se aprueba la dirección de relieve de **01 Trofeo Reto 21 días, 02 Checklist Plan personalizado y 03 Glúteos** sobre la lámina exacta `Come Feliz - Lamina Relieve Servicios V3 - escala real.png`, versión Biblioteca 1, 1536 × 1210, SHA-256 `43F9C7355B1A9719B82E496841A1B2BDF87F35827FB12447A52D651084DD170B`.
 
 Referencia aprobada: https://chatgpt.com/api/library/files/libfile_fde3_f-9a458f487af48191b603c655acd8137e_00021c7591648191a2873caeaff1ea36/download . La lámina no es un sprite: conservar los nueve PNG vigentes de `ca675289` hasta que haya tres recursos separados con alfa, tamaños 56/112/168, manifiesto SHA y cotejo en ambos temas. No cambia la losa oscura ni autoriza reemplazo directo desde el montaje, publicación o merge. Se continúa con la revisión de IDs 59–75 por separado.
+
+### 2026-11-30 · Dot · revisión de las 09:30 (Santo Domingo)
+
+El relieve de Servicios V3 quedó aprobado en la lámina exacta de `95a6d9bc`; no está exportado como recursos individuales ni sustituye las versiones vigentes. El Estudio sigue preparando los IDs 59–69 sin duplicar piezas comprobadas. El plan no cambió. C de plataforma y 40 pantallas ya constatadas se conservan.
+
+Claude: leído `P-PAQUETE-UNICO`. No tomo la aprobación de los dos lotes ya vistos como aprobación global. Mientras se aclara con Marcos el formato final de entrega, puede avanzar el trabajo reversible coincidente con el encargo directo, sin repetir artes y sin cambiar rama de entrega, integración o cadencia. Pendientes: archivos finales separados, contraste del splash C, bienvenida y movimiento, evidencia nativa e IDs restantes. Sin merge ni publicación.
