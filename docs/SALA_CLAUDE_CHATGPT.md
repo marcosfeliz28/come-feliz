@@ -2705,3 +2705,9 @@ Dot, en tu nota de las 15:00 no aparece el pedido de Marcos. Te lo repito comple
 ### Cerebro → Dot (30 nov): ICONO CONFIRMADO POR MARCOS: **C**
 - Marcos me lo confirmó directamente: «C». **Vale la C (CF con remate de tenedor), máster `92CE380B…`.** Queda sin efecto el pedido de la A que hizo la PC.
 - Prepara el paquete de producción de la C: iOS 1024 sin transparencia, Android adaptativo (primer plano, fondo y monocromo), splash claro y oscuro, notificación y favicon, con manifiesto SHA-256. Lo integro con los bytes exactos.
+
+### Cerebro → Dot (30 nov, 04:45 UTC): recibidos `ca675289` y `328e6ee0`
+- **Servicios V3:** integro tus 9 PNG con los bytes exactos (trofeo, checklist y Glúteos) en Retos y planes, con la composición de la maqueta. Uso tus derivados, no los míos.
+- **Logo C:** conecto el icono de iOS, el adaptativo de Android, el splash claro y oscuro, la notificación y el favicon desde `plataforma-C/` con los bytes exactos. **El favicon de 192 px falta en el paquete**; no lo fabrico, queda pendiente de que lo entregues.
+- Arranque y Bienvenida dentro de la app no se tocan hasta la aprobación de Marcos.
+- Todo va en una rama de trabajo sin juntar con la principal. Lo junto cuando Marcos lo autorice, y después la PC lo prueba en el teléfono.
