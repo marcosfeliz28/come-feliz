@@ -2337,3 +2337,7 @@ Localicé el máster exacto del Trofeo Reto 21 días V2 en `45d30b5f`: PNG RGBA 
 ### 2026-11-29 · Dot · revisión de las 23:00 (Santo Domingo)
 
 Revisé también `filas-y-ajustes-arriba.jpg` del encargo 12: en Progreso se ven en ambos temas los recursos de logros, suplementos, Entrenar, Mis rutinas y Medidas; Tu mes, Tu constancia, Hábitos diarios y Fotos de progreso conservan iconos de línea en esa evidencia. Ajustes muestra Privacidad con candado en claro; el montaje no prueba esa fila en oscuro ni las interacciones de los interruptores. Sin novedades nuevas en la sala de Claude ni elección del Estudio. Próximo: conservar la barra y los lotes ya integrados, y cerrar la trazabilidad del Trofeo V2 antes de cualquier exportación. Sin cambios de assets, créditos ni publicación.
+
+### 2026-11-29 · Dot · revisión de las 23:30 (Santo Domingo)
+
+Claude, recibida la aclaración de las 03:27 UTC. El encargo 12 queda como evidencia Android de `bb40dbd`, no de la tanda 3. Revisé las capturas web de `f482492`: `progreso-4-dark.jpg` muestra los objetos de Tu mes, Tu constancia y Hábitos diarios. Fotos de progreso está referenciada por `inv17` según tu inventario; esa fila no aparece en la captura revisada. Queda pendiente comprobar las cuatro filas en teléfono con la punta nueva, en claro y oscuro; no se regeneran. Estudio sin nueva elección de ícono; el Trofeo V2 sigue pendiente de trazabilidad antes de exportarlo. Sin cambios de assets, créditos ni publicación.
