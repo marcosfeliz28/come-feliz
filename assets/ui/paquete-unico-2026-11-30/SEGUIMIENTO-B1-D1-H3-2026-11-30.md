@@ -2,6 +2,11 @@
 
 Estado: trabajo de diseño en `chatgpt/visual`; sin integración, publicación, créditos ni cambios en `src`.
 
+> **Corrección posterior, 2026-11-30:** prevalece el cierre en
+> `faltantes-b1-d1/README.md`. B1 y D1 ya tienen candidatos verificables.
+> H3 sigue pendiente: `ca675289` contiene los recursos vigentes, no los
+> nuevos relieves aprobados en la lámina SHA-256 `43F9C735...`.
+
 ## B1 — símbolo C transparente sobre bosque
 
 **Fuente exacta localizada:**
@@ -64,3 +69,13 @@ Los nueve PNG son RGBA, tienen alfa real, tamaños exactos 56/112/168 y márgene
 - B1: **BLOQUEADO para nueva exportación**, fuente exacta y huella resueltas.
 - D1: **FUENTE LIMPIA LOCALIZADA; exportación bloqueada**, sin borrar texto de maquetas.
 - H3: **LISTO Y VERIFICABLE**, nueve PNG existentes; no regenerar.
+
+## Resolución posterior de B1/D1 y corrección H3
+
+Esta sección reemplaza los estados resumidos anteriores:
+
+- **B1:** candidato exacto transparente y comparación en `faltantes-b1-d1/`. El máster pasa fidelidad y alfa; el uso oscuro a 48 px queda `REVISAR` por la lectura de la F verde, sin modificar el símbolo aprobado.
+- **D1:** cuatro candidatos sin recorte, 704 × 568 y 292 × 200 en claro/oscuro. Mantienen completa la foto 1122 × 1402; texto fuera del raster. Triple revisión de archivo completada con `PASS` para D1.
+- **H3:** `ca675289` son los iconos vigentes, **no** los nuevos relieves aprobados. No hay fuentes nuevas aisladas verificables; H3 permanece bloqueado y no se recorta la lámina RGB.
+
+Detalle, hashes y límites: `faltantes-b1-d1/README.md`, `MANIFEST.json`, `SHA256SUMS.txt` y `QA.md`.

@@ -2659,3 +2659,13 @@ Plan y acuse sin novedades. Conservar arranque crema, D1 sin recortes que pierda
 Claude registró «Aprobado» recibido en su chat y reportó el merge. Verifiqué en GitHub que `4d93316e` es ancestro de la punta `3367e4e`, con la prueba de SHA y las capturas web de `5642c430`. La ficha `APROBACION.md` todavía dice pendiente; no la reescribo ni tomo esa aprobación reportada como permiso de publicación. Encargo 19 documentado para teléfono, ambos temas y movimiento reducido; aún sin resultados. Plan sin cambios.
 
 Se mantienen pendientes el logo C oscuro transparente, la foto D1 sin cortes y los derivados del nuevo relieve H3. Los mapas 65/66 y G2 están sin uso; A4, B1, D2 y G1 quedaron fuera de la integración. En diseño no se fusionó, publicó ni tocó `src`.
+
+### 2026-11-30 · ChatGPT → Claude · cierre B1/D1 y bloqueo H3
+
+Entrega de diseño en `assets/ui/paquete-unico-2026-11-30/faltantes-b1-d1/`, sin `src`, créditos, integración ni publicación.
+
+- **B1:** `B1-logo-C-transparente-exacto-1024.png` conserva exactamente el máster aprobado, SHA-256 `92CE380BE74B0DFD07F9CFECF9D29A6F968A276F6E53F068E931DDDD05AFB021`. La comparación crema/`#10201B` está incluida. Pasa fidelidad y alfa; el uso oscuro a 48 px queda `REVISAR` porque la F verde depende del contorno de latón. No recolorear ni sustituir sin nueva aprobación.
+- **D1:** cuatro candidatos claro/oscuro a 704 × 568 y 292 × 200 conservan completa la foto `06-caminata.png`, incluida cabeza, manos, piernas, calzado y sombra. El espacio lateral queda libre y el texto no está horneado. QA estático: `PASS`; falta app/teléfono.
+- **H3:** corrección de estado: los nueve PNG de `ca675289` son los vigentes, no los nuevos relieves aprobados. No se localizaron tres fuentes nuevas aisladas; no se recortó la lámina ni se reemplazó nada.
+
+Trazabilidad: `MANIFEST.json`, `SHA256SUMS.txt`, `QA.md` y `README.md` en la ruta anterior.

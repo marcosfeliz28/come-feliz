@@ -1,0 +1,89 @@
+{
+  "generated_at": "2026-11-30",
+  "scope": "B1 transparent exact C comparison and D1 full-photo framed candidates",
+  "source_photo": {
+    "path": "assets/ui/revision-editorial-2026-11-26/aprobados/06-caminata.png",
+    "sha256": "79D97D5D62BA69B27DCE7CD7E1293ECCD8BADD5C36193BD7364126EF389CC852",
+    "dimensions": [
+      1122,
+      1402
+    ]
+  },
+  "source_logo": {
+    "path": "C:\\Users\\marco\\cf-paquete-unico\\assets\\ui\\paquete-unico-2026-11-30\\A-C\\B-logo-C-contraste\\logo-C-exacto-1024.png",
+    "sha256": "92CE380BE74B0DFD07F9CFECF9D29A6F968A276F6E53F068E931DDDD05AFB021",
+    "copied_byte_identical": true
+  },
+  "files": [
+    {
+      "path": "B1-logo-C-transparente-exacto-1024.png",
+      "sha256": "92CE380BE74B0DFD07F9CFECF9D29A6F968A276F6E53F068E931DDDD05AFB021",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 1096320
+    },
+    {
+      "path": "B1-comparacion-C-transparente-crema-bosque.png",
+      "sha256": "184D085C36414F286409AF48CB1B061F88A751953973245D7C4D831440D647F3",
+      "dimensions": [
+        1400,
+        780
+      ],
+      "mode": "RGB",
+      "bytes": 203302
+    },
+    {
+      "path": "D1-caminata-completa-light-704x568.png",
+      "sha256": "79ACAE48A92070E77BF7B8C3B6EFDC6F53F9A73C7FFE02325ECF6F4938C8CCAE",
+      "dimensions": [
+        704,
+        568
+      ],
+      "mode": "RGB",
+      "bytes": 377961
+    },
+    {
+      "path": "D1-caminata-completa-dark-704x568.png",
+      "sha256": "EFF0A714DE498ED220B90A631936751C30891AD8E2DBBA73A4647EA4EE350075",
+      "dimensions": [
+        704,
+        568
+      ],
+      "mode": "RGB",
+      "bytes": 377161
+    },
+    {
+      "path": "D1-caminata-completa-light-292x200.png",
+      "sha256": "9EDE27310B7C19F0440F6095C374196A1A26EA5D73C2D66AAF59DEEF39B0F9FF",
+      "dimensions": [
+        292,
+        200
+      ],
+      "mode": "RGB",
+      "bytes": 48675
+    },
+    {
+      "path": "D1-caminata-completa-dark-292x200.png",
+      "sha256": "4D89456A2804B891160ED79FBA0CCD8F6DF492D27D98CBD77EA61639DCFAC132",
+      "dimensions": [
+        292,
+        200
+      ],
+      "mode": "RGB",
+      "bytes": 48524
+    },
+    {
+      "path": "D1-comparacion-foto-completa-claro-oscuro.png",
+      "sha256": "AEDFEF8FAD63104F479812A2FBECA426C874F05C67A6533C99562D83AC89D9C8",
+      "dimensions": [
+        1600,
+        1080
+      ],
+      "mode": "RGB",
+      "bytes": 479062
+    }
+  ]
+}
