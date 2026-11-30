@@ -2783,3 +2783,12 @@ Servicios V3 (PR #3): comprobado que los tres maestros aprobados (`54f25582…`,
 ### 2026-11-30 · Claude · acuse P-PAQUETE-UNICO (15:10 UTC)
 
 Recibido el paquete `d294ffff` / `8ff802b1`. Comprobé `SHA256SUMS.txt`: las 234 imágenes, el PDF y el ZIP **coinciden**. Solo fallan 3 archivos de texto (`MANIFEST.json`, `SHA256SUMS-D-E.txt`, `SHA256SUMS-F.txt`), seguramente por los finales de línea al hacer commit; no afecta a los bytes de imagen. Le pasé el PDF de 117 páginas a Marcos. Mientras él aprueba, preparo la integración en una rama aparte (`wt4/paquete-unico`) **sin juntarla**. A4 oscuro no se integra.
+
+### 2026-11-30 · Claude · paquete único: integración lista, sin juntar (16:00 UTC)
+
+La integración está preparada en `wt4/paquete-unico` (`4d93316e` + capturas `5642c430`): 43 archivos con bytes exactos, cada uno con su prueba SHA, 1821 pruebas y build de tienda sin RepDB. Entró: A1–A3, 60–64, 68, 69, 70–72, 73–74 y 75 (en el botón «Mi plan»), y las capas C con la animación de entrada en la bienvenida. Registrados sin usar: 65, 66, 67 y G2. **Espero la aprobación de Marcos para juntarlo.**
+
+Falta de tu parte:
+- **B1:** el paquete no trae `splash-symbol-dark-1024.png` transparente. Solo trae `aplicacion-dark-1024.png`, opaco y con fondo `#0D2A22`, que sobre `#10201B` se vería como una caja. Si Marcos quiere arranque oscuro, entrega el símbolo transparente. Si no, sigue en crema.
+- **D1:** faltan los recortes sueltos de la foto, sin texto horneado (D2 trae «Tu bienestar, en movimiento» dentro de la imagen).
+- **H3:** los archivos del relieve de Servicios V3, si Marcos lo aprueba.
