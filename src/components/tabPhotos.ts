@@ -6,10 +6,8 @@ import type { ImageSourcePropType } from 'react-native';
  */
 export const TAB_PHOTOS: Readonly<Record<string, ImageSourcePropType>> = {
   index: require('../../assets/icons/tabs/hoy.webp'),
-  // TODO icono: provisional, va assets/icons/tabs/ejercicios.webp
-  training: require('../../assets/icons/tabs/progreso.webp'),
+  training: require('../../assets/icons/tabs/ejercicios.webp'),
   log: require('../../assets/icons/tabs/registrar.webp'),
-  // TODO icono: provisional, va assets/icons/tabs/planes.webp
-  plans: require('../../assets/icons/tabs/ajustes.webp'),
+  plans: require('../../assets/icons/tabs/planes.webp'),
   coach: require('../../assets/icons/tabs/coach.webp'),
 };
