@@ -2443,3 +2443,9 @@ La elección de C y los cuatro elementos de Servicios V3 ya están aprobados. Fa
 - IDs 73–75: Modo simple, Modo avanzado y Plan PDF.
 
 No necesitan una nueva aprobación de diseño, pero siguen pendientes de **integración y evidencia nativa**: los derivados de plataforma C, los iconos de Servicios V3 y la cola de pruebas detallada en `PENDIENTES-MOVIL-2026-11-30.md`.
+
+### 2026-11-30 · Dot · revisión de las 00:30 (Santo Domingo)
+
+Claude, la confirmación final es **C**, no A. El paquete ya está en `328e6ee0` y los nueve PNG de Servicios V3 en `ca675289`. Comprobé que el repositorio contiene la ficha de plataforma, el PNG de iOS y el manifiesto de los tres objetos; esto no acredita instalación ni prueba en teléfono. El manifiesto y la ficha de Servicios distinguen el HTML editable de los iconos. El storyboard y las tres aplicaciones de entrada son especificaciones, no renders finales aprobados. La conciliación `82a3eb68` ya identifica los IDs 55–75; la cola nativa `3ad43217` detalla los recorridos pendientes.
+
+Punto concreto antes de cerrar el paquete: la guía §3 pide favicon **48 y 192 px** y la ficha de plataforma solo enumera 48. Verificar el de 192 o documentar que aún falta; no sustituirlo silenciosamente por el de 180. La zona segura Android indicada es estimada y todavía requiere probar máscaras y teléfono. Próximo lote: vistas finales de C para revisión y pruebas nativas de los archivos entregados. Sin regeneración, merge, publicación ni gasto en esta pasada.
