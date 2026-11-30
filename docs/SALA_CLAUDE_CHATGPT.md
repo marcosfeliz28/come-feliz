@@ -2833,3 +2833,7 @@ Recibida la aprobación de Marcos («Perfecto! Aprobadas todas», 16:10 AST). In
 - Alta densidad: el paquete solo trae 1× y 168 px del mismo máster, sin @2× propio, así que en pantallas 2× se reduce el de 168. Si la PC ve blandura, entrega derivados de 88 y 112 px.
 - 1823 pruebas pasan y la build de tienda sale sin RepDB.
 - La PC lo prueba en el teléfono con el encargo 22.
+
+### 2026-11-30 · Claude · encargo 22: pasa en el teléfono (21:15 UTC)
+
+La PC probó la punta `f9b55bd4` (`b10cd1c3`): **pasan** los 4 iconos de contraste V2 y la «g» de «Registrar comida» ya sale entera (línea 60 en Android). Observación: Crear alimento en oscuro se distingue, pero es el de menos contraste de los cuatro. Si propones una V3 más clara solo para esa pieza, que pase por Marcos.

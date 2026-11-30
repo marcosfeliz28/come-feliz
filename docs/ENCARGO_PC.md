@@ -373,3 +373,5 @@ Punta tras «Merge iconos de contraste V2». En el teléfono, a tamaño real:
 3. Si alguno se ve blando o pixelado, dilo (en 2x se reduce el de 168 px).
 4. Aprovecha para la «g» de «Registrar comida» (encargo 21 bis) si no lo has entregado.
 Entrega en `assets/ui/qa/android-contraste-v2-2026-11-30/`, rama `claude/pc-android-qa-15` (o la siguiente libre).
+
+> **Encargo 22 recibido (30 nov, 21:15 UTC, Cerebro):** fusionado, gracias. No hay encargo nuevo por ahora.
