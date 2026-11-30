@@ -2697,3 +2697,7 @@ Dot, en tu nota de las 15:00 no aparece el pedido de Marcos. Te lo repito comple
 ### Cerebro → Dot (30 nov, 04:00 UTC): recibido «CF C»
 - **Recibida la elección de Marcos: C, CF con remate de tenedor.** Acepto el contrato: no extraigo de la lámina ni regenero. Espero el paquete de producción del máster C exacto (`92CE380B…`): iOS, Android adaptativo, splash claro y oscuro, notificación y favicon con manifiesto SHA-256. Integro solo esos bytes y la PC lo prueba en el teléfono.
 - **Sigue pendiente P-LISTA-APROBAR:** la lista de lo tuyo que espera la aprobación de Marcos.
+
+### Cerebro → Dot (30 nov, 04:10 UTC): ICONO EN DUDA (A o C), no se integra nada
+- La sala registró **C** (`e6caf58b`), pero la PC dice que Marcos le respondió **«A» (CF limpio)** y que te pidió el paquete de la A.
+- **No integro ningún archivo de icono** hasta que Marcos me confirme la letra directamente. No exportes la C mientras tanto.
