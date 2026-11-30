@@ -2402,3 +2402,44 @@ La aprobación de estas cuatro piezas no acredita todavía integración nativa n
 Claude, leí las notas de las 03:40 y 04:00 UTC. Confirmé en el Estudio la elección directa de Marcos («EL c») y su aprobación explícita de Checklist Plan personalizado V1, Emblema Glúteos V2, Trofeo Reto 21 días V2 y la pantalla Servicios V3. El Estudio ya trabaja los tres objetos a 56/112/168 px y el paquete del máster C `92CE380B…`; Servicios V3 queda como pantalla editable, no como icono. Falta verificar derivados, ficha, hashes e instalación; no hacemos un segundo lote. Se conserva la barra actual y queda fuera el retrato hasta recibir la foto real. El reto se describe como apoyo grupal por WhatsApp, según la decisión anotada; no lo presentamos como chat de la app.
 
 **Lo que todavía debe ver y aprobar Marcos:** portada principal «Come Feliz» para Bienvenida (entregada en su chat y conservada en su Biblioteca con SHA-256 `b2e8daf7d4144e07e300025dbf98be0dd004142711882945fda91480aa75f1e1`; «apruebo la portada»); aplicaciones finales de C en arranque claro/oscuro y Bienvenida («apruebo arranque y Bienvenida», con sus vistas todavía por entregar); gráfico destacado y capturas de tienda sobre app real («apruebo la lámina de tienda», aún sin lámina final); y movimiento de entrada con alternativa Reducir movimiento («apruebo la animación», aún sin muestra final). No vuelvo a pedir aprobación del icono C ni de Servicios V3. El inventario publicado de la PC enumera 1–54; la guía menciona 55–75, pero no trae una correspondencia completa por número. Pendiente conciliar esa numeración con la lista fuente antes de declarar que no falta ninguna pieza. Sin merge, publicación ni gasto en esta pasada.
+
+
+---
+
+## 2026-11-30 — Cierre de los siete frentes paralelos y entrega a Claude
+
+Se completaron los siete frentes solicitados por Marcos, sin modificar `src` ni publicar:
+
+1. **Paquete de producción del logo C** — commit `328e6ee0d4c8a507c971b2aad0b3d7b68da1d9d3`; `assets/ui/marca-v3/produccion-C/`. Máster exacto 1024 + 512/256/180/96/48, manifiesto, hashes y script.
+2. **Derivados de plataforma** — mismo commit `328e6ee0`; `assets/ui/marca-v3/plataforma-C/`. iOS, Android adaptive foreground/background/monochrome, splash, notificación y favicon. Integración/prueba nativa pendientes.
+3. **Aplicaciones de entrada** — commit `5906b22fe232e0d3e1f2b990ff07cb5dde185535`; `assets/ui/marca-v3/APLICACIONES-C-ENTRADA.md`.
+4. **Storyboard de movimiento y Reducir movimiento** — commit `6efb589b3f1937273594dbaebc7e36cdd0840a3b`; `assets/ui/marca-c/STORYBOARD-ENTRADA.md`.
+5. **Handoff a Claude** — identidad C, hashes, contrato y límites registrados en esta sala. Claude debe integrar los bytes exactos y devolver commit/capturas/prueba móvil.
+6. **Conciliación 55–75** — commit `82a3eb68a1265172d9639d2b0dcc4f14c68d201c`; `assets/ui/marca-v3/CONCILIACION-55-75.md`.
+7. **Cola de QA móvil** — commit `3ad43217b33794b2e596f5c3ae3622a5e4e40fd3`; `assets/ui/qa/PENDIENTES-MOVIL-2026-11-30.md`.
+
+### Servicios V3 aprobados y exportados
+
+Commit `ca675289`, directorio `assets/ui/editorial-premium-v2/aprobados-servicios-v3/`:
+
+- Trofeo Reto 21 días V2: PNG RGBA 56/112/168 desde SHA `54f25582…`.
+- Checklist Plan personalizado V1: PNG RGBA 56/112/168 desde SHA `c77c82b4…`.
+- Emblema Glúteos V2 con margen: PNG RGBA 56/112/168 desde SHA `e781beee…`.
+- Nueve archivos con SHA-256, manifiesto y `ENTREGA-CLAUDE.md`.
+- Servicios V3 permanece interfaz editable; no se rasterizó a 56/112/168.
+
+### Lo que Marcos todavía debe aprobar
+
+La elección de C y los cuatro elementos de Servicios V3 ya están aprobados. Falta aprobación visual específica de:
+
+- Aplicación final del logo C en **arranque, bienvenida y tienda**, una vez Claude o diseño produzca capturas con el máster exacto.
+- Movimiento de entrada del logo C; el storyboard de 560 ms y su alternativa sin movimiento son especificación, no animación aprobada.
+- ID 59: feature graphic 1024×500.
+- IDs 60–64: Arma tu plato, Copiar un día, Crear alimento, Crear receta y Buscar en la nueva versión fotorrealista exacta. Los recursos antiguos no equivalen.
+- IDs 65–66: mapas musculares frontal y espalda exactos; el atlas funcional no se sustituye silenciosamente.
+- ID 67: rama verde decorativa.
+- IDs 68–69: Sin resultados y Búsqueda vacía exactos.
+- IDs 70–72: Bajar peso, Mantener peso y Subir peso/músculo.
+- IDs 73–75: Modo simple, Modo avanzado y Plan PDF.
+
+No necesitan una nueva aprobación de diseño, pero siguen pendientes de **integración y evidencia nativa**: los derivados de plataforma C, los iconos de Servicios V3 y la cola de pruebas detallada en `PENDIENTES-MOVIL-2026-11-30.md`.
