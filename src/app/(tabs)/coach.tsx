@@ -6,6 +6,7 @@ import { Pressable, useWindowDimensions, View, type ImageSourcePropType } from '
 import { Text } from '../../components/typography';
 
 import { HIGGSFIELD_ICONS, TANDA3_OBJECTS } from '../../components/approvedObjects';
+import { PAQUETE_OBJECTS } from '../../components/paqueteUnico';
 import { SettingsGear } from '../../components/areaHeader';
 import { CoachHero, CoachIdentity, CoachRows, ServicesButton } from '../../components/coachEditorial';
 import { ED, EdScreen, EdSectionTitle } from '../../components/editorial';
@@ -100,7 +101,7 @@ export default function CoachScreen() {
 
       {FEATURES.chat && <Button title={t('chat.title', { coach: BRAND.coachName })} icon="chatbubbles-outline" onPress={() => router.push('/chat')} />}
       {FEATURES.chat && <Button title={t('checkin.open')} icon="clipboard-outline" variant="secondary" onPress={() => router.push('/checkin')} />}
-      {FEATURES.chat && <Button title={t('myPlan.title')} icon="clipboard-outline" variant="secondary" onPress={() => router.push('/my-plan')} />}
+      {FEATURES.chat && <Button title={t('myPlan.title')} icon="clipboard-outline" image={PAQUETE_OBJECTS.planPdf.row} variant="secondary" onPress={() => router.push('/my-plan')} />}
 
       {unlocked ? (
         <>

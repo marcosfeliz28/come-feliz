@@ -30,9 +30,11 @@ import type { StartTab } from '../../lib/plans';
 import type { AppMode, TextSize } from '../../lib/types';
 import type { WeighFrequency } from '../../lib/weighFrequency';
 import { useApp, useTier } from '../../store/app';
+import { usePaqueteThemed } from '../../components/paqueteUnico';
 import { font, spacing, useColors, useScheme } from '../../theme';
 
 export default function SettingsScreen() {
+  const pu = usePaqueteThemed();
   const { t } = useTranslation();
   const scrollRef = useRef<ScrollView>(null);
   /** Where «Más ajustes» and «Datos» start, to scroll to them from the design's rows. */
@@ -309,7 +311,7 @@ export default function SettingsScreen() {
             </SettingsSection>
             <SettingsSection leadCell title={t('editorial.settingsHelp')}>
               <SettingsRow icon="shield-outline" image={TANDA3_OBJECTS.inv30.row} title={t('editorial.settingsPermissions')} onPress={() => router.push('/privacy-info')} />
-              <SettingsRow icon="medkit-outline" title={t('editorial.settingsDiagnostics')} onPress={() => router.push('/diagnostics')} />
+              <SettingsRow icon="medkit-outline" image={pu.diagnostico} title={t('editorial.settingsDiagnostics')} onPress={() => router.push('/diagnostics')} />
               <SettingsRow icon="server-outline" image={TANDA3_OBJECTS.inv31.row} title={t('editorial.settingsStorage')} last onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.data, animated: !reducedMotion })} />
             </SettingsSection>
           </>
@@ -388,7 +390,7 @@ export default function SettingsScreen() {
         <Divider />
         <SwitchRow
           icon="ellipse-outline"
-          image={TANDA3_OBJECTS.inv40.row}
+          image={pu.semaforo}
           title={t('light.setting')}
           subtitle={t('light.settingHint')}
           value={showFoodLight}
@@ -593,7 +595,7 @@ export default function SettingsScreen() {
       <Small>{t('settings.fontCredit')}</Small>
 
       <Card style={{ paddingVertical: spacing.xs }}>
-        <ListRow icon="pulse-outline" title={t('diagnostics.title')} subtitle={t('diagnostics.rowHint')} chevron onPress={() => router.push('/diagnostics')} />
+        <ListRow icon="pulse-outline" image={pu.diagnostico} title={t('diagnostics.title')} subtitle={t('diagnostics.rowHint')} chevron onPress={() => router.push('/diagnostics')} />
       </Card>
 
       <Small style={{ textAlign: 'center' }}>

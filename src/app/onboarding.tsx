@@ -1,10 +1,11 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { Text } from '../components/typography';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { LogoCEntrance } from '../components/LogoCEntrance';
+import { PAQUETE_OBJECTS } from '../components/paqueteUnico';
 import { PlansWelcome } from '../components/PlansWelcome';
 import { TopInsetCover } from '../components/TopInsetCover';
 import { ActivityFields, AboutYouFields, GoalFields, GoalsProblemNote, MacroStyleFields, useProfileForm } from '../components/ProfileForm';
@@ -97,9 +98,7 @@ export default function OnboardingScreen() {
 
         {step === 0 && (
           <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: spacing.xl }}>
-            <View style={{ backgroundColor: c.primarySoft, borderRadius: 999, padding: spacing.xl }}>
-              <Ionicons name="happy" size={72} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
-            </View>
+            <LogoCEntrance size={160} />
             <Title style={{ textAlign: 'center', fontSize: font.hero - 4 }}>{t('onboarding.welcomeTitle')}</Title>
             <Body center muted>
               {t('onboarding.welcomeBody')}
@@ -153,6 +152,7 @@ export default function OnboardingScreen() {
             <Title style={{ fontSize: font.large }}>{t('onboarding.modeTitle')}</Title>
             <OptionCard
               icon="leaf-outline"
+              image={PAQUETE_OBJECTS.modoSencillo.row}
               title={t('settings.modeSimple')}
               subtitle={t('settings.modeSimpleHint')}
               selected={mode === 'simple'}
@@ -160,6 +160,7 @@ export default function OnboardingScreen() {
             />
             <OptionCard
               icon="options-outline"
+              image={PAQUETE_OBJECTS.modoAvanzado.row}
               title={t('settings.modeAdvanced')}
               subtitle={t('settings.modeAdvancedHint')}
               selected={mode === 'advanced'}
