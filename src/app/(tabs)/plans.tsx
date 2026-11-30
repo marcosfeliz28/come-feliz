@@ -4,6 +4,7 @@ import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { SERVICIOS_V3 } from '../../components/approvedObjects';
 import { SettingsGear } from '../../components/areaHeader';
 import { BlockTitle, ListRow, PreviewLine, ServiceHeading } from '../../components/coachServicesEditorial';
 import { ED, EdBrand, EdScreen } from '../../components/editorial';
@@ -57,7 +58,8 @@ export default function PlansScreen() {
       <View>
         <ListRow
           icon="retos"
-          photo={require('../../../assets/plans/fila-reto.webp')}
+          photo={SERVICIOS_V3.trofeo}
+          photoTile
           title={t('plans.guideTitle')}
           text={t('coachS2.guideRow')}
           end={preview ? 'arrow' : t('plans.hub.unavailable')}
@@ -67,13 +69,14 @@ export default function PlansScreen() {
         <ListRow
           first={false}
           icon="planes"
-          photo={require('../../../assets/plans/fila-plan.webp')}
+          photo={SERVICIOS_V3.checklist}
+          photoTile
           title={t('plans.planTitle')}
           text={t('coachS2.planRow', { coach })}
           end={planOpen ? 'arrow' : t('plans.hub.unavailable')}
           onPress={planOpen ? () => router.push({ pathname: '/plan-product', params: { kind: 'plan', weeks: '8' } }) : null}
         />
-        <ListRow first={false} icon="planes" photo={require('../../../assets/plans/fila-gluteos.webp')} title={t('plans.hub.glutesTitle')} text={t('coachS2.glutesRow')} end={t('plans.hub.unavailable')} />
+        <ListRow first={false} icon="planes" photo={SERVICIOS_V3.gluteos} photoBare title={t('plans.hub.glutesTitle')} text={t('coachS2.glutesRow')} end={t('plans.hub.unavailable')} />
         <ListRow first={false} icon="planes" title={t('areas.plans.dietTitle')} text={t('areas.plans.dietText')} end={t('plans.hub.unavailable')} />
         <ListRow first={false} icon="planes" title={t('areas.plans.routineTitle')} text={t('areas.plans.routineText')} end={t('plans.hub.unavailable')} />
         <ListRow

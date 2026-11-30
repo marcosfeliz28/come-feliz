@@ -44,7 +44,7 @@ const config: ExpoConfig = {
   scheme: 'comefeliz',
   version: '1.0.0',
   orientation: 'portrait',
-  icon: './assets/icon.png',
+  icon: './assets/brand-c/ios-icon-1024.png',
   userInterfaceStyle: 'automatic',
   ios: {
     bundleIdentifier: IS_DEV ? `${BUNDLE_ID}.dev` : BUNDLE_ID,
@@ -78,9 +78,9 @@ const config: ExpoConfig = {
     package: IS_DEV ? `${BUNDLE_ID}.dev` : BUNDLE_ID,
     adaptiveIcon: {
       backgroundColor: '#183E33',
-      foregroundImage: './assets/android-icon-foreground.png',
-      backgroundImage: './assets/android-icon-background.png',
-      monochromeImage: './assets/android-icon-monochrome.png',
+      foregroundImage: './assets/brand-c/android-foreground-1024.png',
+      backgroundImage: './assets/brand-c/android-background-1024.png',
+      monochromeImage: './assets/brand-c/android-monochrome-1024.png',
     },
     predictiveBackGestureEnabled: false,
     // "Display over other apps" comes from the native template (developer tools); the app never uses it.
@@ -101,7 +101,7 @@ const config: ExpoConfig = {
     description: 'Cuenta tus calorías y macros, anota tus comidas y entrena. Tus datos se quedan en tu navegador.',
     themeColor: '#183E33',
     backgroundColor: '#F7F5F1',
-    favicon: './assets/favicon.png',
+    favicon: './assets/brand-c/favicon-48.png',
   },
   // Localized app name and permission texts (iOS).
   locales: {
@@ -170,14 +170,13 @@ const config: ExpoConfig = {
     [
       'expo-splash-screen',
       {
-        // Light: cream page (#F7F5F1) with the cream-page variant of the mark (splash-icon-light.png, a
-        // mechanical 1024² export of assets/ui/h1/splash-symbol-cream.svg). Dark: deep forest (#10201B)
-        // with the current mark, whose bowl is cream. Owner decision, 25 Nov 2026: both versions.
-        image: './assets/splash-icon-light.png',
+        // Logo C (approved by Marcos 30 Nov 2026): the transparent 1024² symbol (PLATFORM-C-SPEC.md) over the theme's own background
+        // colour: cream #F7F5F1 in light, deep forest #10201B in dark. The light/dark PNGs of the package are only proofs.
+        image: './assets/brand-c/splash-symbol-transparent-1024.png',
         imageWidth: 180,
         resizeMode: 'contain',
         backgroundColor: '#F7F5F1',
-        dark: { image: './assets/splash-icon.png', backgroundColor: '#10201B' },
+        dark: { image: './assets/brand-c/splash-symbol-transparent-1024.png', backgroundColor: '#10201B' },
       },
     ],
     [
@@ -214,7 +213,7 @@ const config: ExpoConfig = {
     [
       'expo-notifications',
       {
-        icon: './assets/notification-icon.png',
+        icon: './assets/brand-c/notification-white-96.png',
         color: '#B74426',
       },
     ],

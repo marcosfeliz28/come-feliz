@@ -163,3 +163,13 @@ export const HIGGSFIELD_ICONS = {
   codigo: require('../../assets/ui/higgsfield-iconos-2026-11-30/codigo.webp') as ImageSourcePropType,
   avisoCoach: require('../../assets/ui/higgsfield-iconos-2026-11-30/aviso-coach.webp') as ImageSourcePropType,
 };
+
+/**
+ * Servicios V3 icons (ChatGPT/Higgsfield, approved by Marcos; assets/plans/servicios-v3/ENTREGA-CLAUDE.md). Official 56/112/168 px RGBA PNGs, byte-exact,
+ * served by density through runtime/<name>.png, @2x, @3x (copies of the 56/112/168 files). Decorative: the row title stays next to them.
+ */
+export const SERVICIOS_V3: Record<'trofeo' | 'checklist' | 'gluteos', ImageSourcePropType> = {
+  trofeo: require('../../assets/plans/servicios-v3/runtime/trofeo.png'),
+  checklist: require('../../assets/plans/servicios-v3/runtime/checklist.png'),
+  gluteos: require('../../assets/plans/servicios-v3/runtime/gluteos.png'),
+};

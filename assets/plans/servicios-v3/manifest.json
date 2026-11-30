@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "source_commit": "45d30b5f6601dd4bd86f6407a20ac12c2342abb1",
+  "filter": "Pillow LANCZOS, premultiplied alpha",
+  "icons": [
+    {
+      "id": "trofeo",
+      "source": {
+        "git_commit": "45d30b5f6601dd4bd86f6407a20ac12c2342abb1",
+        "path": "assets/ui/editorial-premium-v2/art/higgsfield-v1/trophy-higgsfield-v2.png",
+        "sha256": "54f25582a20ec39770e191dcad1d608dd55dea4b90a2fbedf809096f19d413ec",
+        "dimensions": [
+          2048,
+          2048
+        ],
+        "mode": "RGBA",
+        "visible_bbox_alpha_ge_8": [
+          195,
+          174,
+          1790,
+          1952
+        ]
+      },
+      "exports": [
+        {
+          "path": "assets/ui/editorial-premium-v2/aprobados-servicios-v3/trofeo-56.png",
+          "sha256": "92d8c2471255656aaf1ba50b6251ecc50115c9e76ec3fd7dddbecd30957d8c0e",
+          "dimensions": [
+            56,
+            56
+          ],
+          "mode": "RGBA",
+          "bytes": 5668,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "visible_bbox_alpha_ge_8": [
+            5,
+            4,
+            49,
+            54
+          ],
+          "minimum_visible_margin_px": 2
+        },
+        {
+          "path": "assets/ui/editorial-premium-v2/aprobados-servicios-v3/trofeo-112.png",
+          "sha256": "ad6b9b083d5d06c6c9b459950b45639d9c9f75304cbf346c7bf78ff27e4b1797",
+          "dimensions": [
+            112,
+            112
+          ],
+          "mode": "RGBA",
+          "bytes": 16636,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "visible_bbox_alpha_ge_8": [
+            10,
+            9,
+            98,
+            107
+          ],
+          "minimum_visible_margin_px": 5
+        },
+        {
+          "path": "assets/ui/editorial-premium-v2/aprobados-servicios-v3/trofeo-168.png",
+          "sha256": "d20ddea92d0401401bac933ed66d899c37cc89434d275cd60e308e59d32041e9",
+          "dimensions": [
+            168,
+            168
+          ],
+          "mode": "RGBA",
+          "bytes": 32097,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "visible_bbox_alpha_ge_8": [
+            16,
+            14,
+            147,
+            160
+          ],
+          "minimum_visible_margin_px": 8
+        }
+      ]
+    },
+    {
+      "id": "checklist",
+      "source": {
+        "git_commit": "45d30b5f6601dd4bd86f6407a20ac12c2342abb1",
+        "path": "assets/ui/editorial-premium-v2/art/higgsfield-v1/checklist-higgsfield-v1.png",
+        "sha256": "c77c82b4e488d198996b0e0faffde166435b317f7392d9aa90d943d0eb4acb82",
+        "dimensions": [
+          2048,
+          2048
+        ],
+        "mode": "RGBA",
+        "visible_bbox_alpha_ge_8": [
+          417,
+          155,
+          1648,
+          1937
+        ]
+      },
+      "exports": [
+        {
+          "path": "assets/ui/editorial-premium-v2/aprobados-servicios-v3/checklist-56.png",
+          "sha256": "85c6435e0efb7f6b0990a5a39da82a44fcf21a39d13f656c376e2b84e19c408c",
+          "dimensions": [
+            56,
+            56
+          ],
+          "mode": "RGBA",
+          "bytes": 4129,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "visible_bbox_alpha_ge_8": [
+            11,
+            4,
+            45,
+            53
+          ],
+          "minimum_visible_margin_px": 3
+        },
+        {
+          "path": "assets/ui/editorial-premium-v2/aprobados-servicios-v3/checklist-112.png",
+          "sha256": "8d7d4c97b8ea2fae52d23d52c94e3b6191aa15631518f11d92e6d8a8466088dc",
+          "dimensions": [
+            112,
+            112
+          ],
+          "mode": "RGBA",
+          "bytes": 12734,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "visible_bbox_alpha_ge_8": [
+            23,
+            8,
+            90,
+            106
+          ],
+          "minimum_visible_margin_px": 6
+        },
+        {
+          "path": "assets/ui/editorial-premium-v2/aprobados-servicios-v3/checklist-168.png",
+          "sha256": "9c159bd7f42b206423a3cae56cbe1a50d80ce83c01a4ed93603881c0c8a458d9",
+          "dimensions": [
+            168,
+            168
+          ],
+          "mode": "RGBA",
+          "bytes": 25923,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "visible_bbox_alpha_ge_8": [
+            34,
+            12,
+            135,
+            159
+          ],
+          "minimum_visible_margin_px": 9
+        }
+      ]
+    },
+    {
+      "id": "gluteos",
+      "source": {
+        "git_commit": "45d30b5f6601dd4bd86f6407a20ac12c2342abb1",
+        "path": "assets/ui/editorial-premium-v2/art/higgsfield-v1/glutes-higgsfield-v2-icon.png",
+        "sha256": "e781beee44e65e3d0a7f11b00f9b012f9f49dbf03cea66c6565aa3d97904f8b3",
+        "dimensions": [
+          2048,
+          2048
+        ],
+        "mode": "RGBA",
+        "visible_bbox_alpha_ge_8": [
+          94,
+          105,
+          1918,
+          1951
+        ]
+      },
+      "exports": [
+        {
+          "path": "assets/ui/editorial-premium-v2/aprobados-servicios-v3/gluteos-56.png",
+          "sha256": "ecb5a59c51e45f61d32bec29355efde903cf97e4a8a3a8caf271dedd94c561e0",
+          "dimensions": [
+            56,
+            56
+          ],
+          "mode": "RGBA",
+          "bytes": 7119,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "visible_bbox_alpha_ge_8": [
+            2,
+            2,
+            53,
+            54
+          ],
+          "minimum_visible_margin_px": 2
+        },
+        {
+          "path": "assets/ui/editorial-premium-v2/aprobados-servicios-v3/gluteos-112.png",
+          "sha256": "300b0aa92551333d806af8bd34a46c7078641b946a2bfd3cb53c385b8a21fc86",
+          "dimensions": [
+            112,
+            112
+          ],
+          "mode": "RGBA",
+          "bytes": 21932,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "visible_bbox_alpha_ge_8": [
+            5,
+            5,
+            105,
+            107
+          ],
+          "minimum_visible_margin_px": 5
+        },
+        {
+          "path": "assets/ui/editorial-premium-v2/aprobados-servicios-v3/gluteos-168.png",
+          "sha256": "fadc347f65937f846d563b5900015e2333ead89810e17651510951a5a07c0fc4",
+          "dimensions": [
+            168,
+            168
+          ],
+          "mode": "RGBA",
+          "bytes": 43085,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "visible_bbox_alpha_ge_8": [
+            7,
+            8,
+            158,
+            161
+          ],
+          "minimum_visible_margin_px": 7
+        }
+      ]
+    }
+  ]
+}
