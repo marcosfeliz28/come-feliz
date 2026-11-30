@@ -4,14 +4,25 @@ import { AccessibilityInfo, Platform } from 'react-native';
 import { useApp } from '../store/app';
 import { resolveReducedMotion } from './appearance';
 
+/** Last answer from the phone, so screens mounted later start from it instead of `false`. */
+let lastSystemAnswer: boolean | null = null;
+
 /** True while the phone asks for less motion ("Reduce Motion" / "Remove animations"). */
 export function useSystemReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(false);
+  return useSystemReducedMotionState() ?? false;
+}
+
+/** The phone's setting, or null until it has answered once (a first-run entrance must not start on a guess). */
+export function useSystemReducedMotionState(): boolean | null {
+  const [reduced, setReduced] = useState<boolean | null>(lastSystemAnswer);
   useEffect(() => {
     let alive = true;
     AccessibilityInfo.isReduceMotionEnabled()
-      .then((value) => alive && setReduced(value))
-      .catch(() => {});
+      .then((value) => {
+        lastSystemAnswer = value;
+        if (alive) setReduced(value);
+      })
+      .catch(() => alive && setReduced((r) => r ?? false));
     const sub = AccessibilityInfo.addEventListener('reduceMotionChanged', setReduced);
     return () => {
       alive = false;
@@ -29,6 +40,14 @@ export function useReducedMotion(): boolean {
   const system = useSystemReducedMotion();
   const setting = useApp((s) => s.reduceMotion);
   return resolveReducedMotion(setting, system);
+}
+
+/** Like useReducedMotion, but null while the answer depends on the phone and it has not answered yet. */
+export function useReducedMotionKnown(): boolean | null {
+  const system = useSystemReducedMotionState();
+  const setting = useApp((s) => s.reduceMotion);
+  if (setting === 'system' && system === null) return null;
+  return resolveReducedMotion(setting, system ?? false);
 }
 
 /** The native driver moves transforms and opacity off the JS thread; the web has none. */

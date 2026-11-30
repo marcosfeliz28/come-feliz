@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Animated, Easing, Image, View } from 'react-native';
 
-import { NATIVE_DRIVER, useReducedMotion } from '../lib/motion';
+import { NATIVE_DRIVER, useReducedMotionKnown } from '../lib/motion';
 import { useIsLight } from '../theme';
 import { LOGO_C_LAYERS } from './paqueteUnico';
 
@@ -25,18 +25,21 @@ const CREAM = '#F4EBDD';
 const SPREAD = Easing.bezier(0.2, 0.8, 0.2, 1);
 
 export function LogoCEntrance({ size = 120 }: { size?: number }) {
-  const reduced = useReducedMotion();
+  // null until the phone has said whether it wants less motion: nothing is drawn for that instant, so a «Remove animations»
+  // phone never sees a first animated frame (ChatGPT review, 30 Nov).
+  const known = useReducedMotionKnown();
+  const reduced = known === true;
   const light = useIsLight();
   const [done, setDone] = useState(false);
   const [t] = useState(() => new Animated.Value(0));
 
   useEffect(() => {
-    if (reduced) return;
+    if (known !== false) return;
     t.setValue(0);
     const run = Animated.timing(t, { toValue: LOGO_C_DURATION_MS, duration: LOGO_C_DURATION_MS, easing: Easing.linear, useNativeDriver: NATIVE_DRIVER });
     run.start(({ finished }) => finished && setDone(true));
     return () => run.stop();
-  }, [reduced, t]);
+  }, [known, t]);
 
   const layer = { position: 'absolute', left: 0, top: 0, width: size, height: size } as const;
   // The native driver ignores `easing` in interpolate («Interpolation property 'easing' is not supported», Android, 30 Nov):
@@ -54,7 +57,7 @@ export function LogoCEntrance({ size = 120 }: { size?: number }) {
       {!light && (
         <View style={{ position: 'absolute', left: size * (1 - DISC) / 2, top: size * (1 - DISC) / 2 + size * 0.001, width: size * DISC, height: size * DISC, borderRadius: size, backgroundColor: CREAM }} />
       )}
-      {reduced || done ? (
+      {known === null ? null : reduced || done ? (
         <Image accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={LOGO_C_LAYERS.master} style={layer} testID="logo-c-master" />
       ) : (
         <>
