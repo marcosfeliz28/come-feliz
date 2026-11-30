@@ -237,9 +237,16 @@ async function chatPane(t: Thread): Promise<HTMLElement> {
   setTimeout(() => (log.scrollTop = log.scrollHeight));
   return el('section', { class: 'chat with-notes' },
     el('header', {}, el('h2', { textContent: t.name ?? shortId(t.client) }), name, plansButton()),
+    el('p', { class: 'muted', textContent: 'Cifrado de extremo a extremo: solo tú y tu cliente leen estos mensajes y PDF; el servidor guarda texto cifrado.' }),
     el('div', { class: 'split' }, log, notesPanel(t)),
     el('div', { class: 'compose' }, text, send, el('div', { class: 'row' }, quick, record, pdfButton(t), whatsapp, errorLine()), assistBar(assistantUi, t.client, text)),
   );
+}
+
+/** «0.0 MB» for a small PDF read as empty (PC test, 30 Nov): under 1 MB it shows KB. */
+function fileSize(bytes: number): string {
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 }
 
 function bubble(m: Msg): HTMLElement {
@@ -257,7 +264,7 @@ function bubble(m: Msg): HTMLElement {
     const player = el('audio', { controls: true, src: URL.createObjectURL(new Blob([bytes], { type: m.audio.type })) });
     box.append(player, ` ${Math.round(m.audio.seconds)} s`);
   }
-  else if (m.pdf) box.append(el('span', { textContent: `📄 ${m.pdf.name} · ${(m.pdf.size / 1024 / 1024).toFixed(1)} MB` }));
+  else if (m.pdf) box.append(el('span', { textContent: `📄 ${m.pdf.name} · ${fileSize(m.pdf.size)}` }));
   box.append(el('small', { textContent: `${m.sender === 'coach' ? 'Tú' : 'Cliente'} · ${when(m.createdAt)}` }));
   return box;
 }
