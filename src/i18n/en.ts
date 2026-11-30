@@ -2430,6 +2430,7 @@ export const en: Translation = {
         account: 'To buy, sign in with Apple or Google in Settings: your challenge then follows you to a new phone.',
         store: 'The purchase could not be completed. Please try again.',
         pending: 'The store has not confirmed the payment yet. When it does, your challenge will appear in “Challenges and plans”.',
+        accountToConfirm: 'Link your account to check the purchase',
         confirming: 'We are confirming your purchase with the store. If you were charged, your challenge will appear in “Challenges and plans” as soon as it is confirmed. Tap “Check again” and don’t buy twice.',
         identity: 'We couldn’t confirm your account with the store. Check your connection and try again.',
       },

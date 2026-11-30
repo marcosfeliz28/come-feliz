@@ -33,6 +33,8 @@ const CHANNELS = [
   'assistant:draft',
   'assistant:summary',
   'assistant:today',
+  'assistant:setExcluded',
+  'assistant:isExcluded',
 ] as const;
 
 contextBridge.exposeInMainWorld('central', {

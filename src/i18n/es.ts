@@ -2428,6 +2428,7 @@ export const es = {
         account: 'Para comprar, inicia sesión con Apple o Google en Ajustes: así tu reto te sigue si cambias de teléfono.',
         store: 'No se pudo completar la compra. Inténtalo de nuevo.',
         pending: 'La tienda todavía no confirma el pago. Cuando lo haga, tu reto aparecerá en «Retos y planes».',
+        accountToConfirm: 'Vincula tu cuenta para comprobar la compra',
         confirming: 'Estamos confirmando tu compra con la tienda. Si se te cobró, tu reto aparecerá en «Retos y planes» en cuanto se confirme. Toca «Revisar de nuevo» y no compres otra vez.',
         identity: 'No pudimos confirmar tu cuenta con la tienda. Revisa tu conexión e inténtalo de nuevo.',
       },

@@ -113,8 +113,10 @@ export class CoachClient {
     return this.request('/v1/coach-app/threads', {});
   }
 
-  async messages(client: string, after = 0): Promise<{ messages: OpenedMessage[]; more: boolean; clientKey: string }> {
-    const res = await this.request<{ messages: WireMessage[]; more: boolean; clientKey: string }>('/v1/coach-app/messages', { client, after });
+  /** `after`: by cursor (new messages). `{ latest: true }`: the newest page. `{ before: seq }`: the page before that message. */
+  async messages(client: string, after = 0, window?: { latest?: boolean; before?: number }): Promise<{ messages: OpenedMessage[]; more: boolean; clientKey: string }> {
+    const body: Record<string, unknown> = window?.latest === true ? { client, latest: true } : window?.before !== undefined ? { client, before: window.before } : { client, after };
+    const res = await this.request<{ messages: WireMessage[]; more: boolean; clientKey: string }>('/v1/coach-app/messages', body);
     return { ...res, messages: res.messages.map((m) => this.openMessage(m, res.clientKey)) };
   }
 

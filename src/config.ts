@@ -98,7 +98,8 @@ export const FEATURES = {
    * purchase (buying needs plansStore, still false). On in every build, store builds included.
    * Owner's decision, 29 November 2026: «mantenla encendida así vamos viendo si hay más errores».
    * Before that it was only on in development and in preview builds. EXPO_PUBLIC_PLANS_PREVIEW=0 turns it
-   * off (metro.store-stubs.js then also swaps the exercise media for empty stand-ins again).
+   * off. It does NOT decide whether RepDB ships: that is EXPO_PUBLIC_INCLUDE_REPDB (metro.store-stubs.js swaps the
+   * RepDB data and drawings for empty stand-ins in every production build without it, whatever this flag says).
    */
   plansPreview: process.env.EXPO_PUBLIC_PLANS_PREVIEW !== '0',
   /**
@@ -110,7 +111,7 @@ export const FEATURES = {
   /**
    * Encrypted chat with the coach (docs/CENTRAL_COACH.md, batch C3): needs a linked account, CHAT_ENABLED on the
    * server and the coach's keys there. Off in store builds until Marcos's desktop program and a new app version are
-   * ready; on in the preview builds (EXPO_PUBLIC_PLANS_PREVIEW=1, the ones the owner keeps on). The server only lets in
+   * ready; on only when EXPO_PUBLIC_PLANS_PREVIEW === '1' (the preview profile; the production profile does not set it). The server only lets in
    * clients with a personalized plan (docs/CHAT_PLANES_PDF.md): the others see «Disponible con un plan».
    */
   chat: process.env.EXPO_PUBLIC_PLANS_PREVIEW === '1',

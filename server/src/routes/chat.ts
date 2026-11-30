@@ -252,6 +252,11 @@ export async function handleCoachThreads(request: Request, env: Env, deps: ChatD
 export async function handleCoachMessages(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
   const c = await coach(request, env, deps, SMALL_BODY);
   const who = await clientOf(env.DB, c.body.client);
+  // Same cursors as /v1/chat/list: `latest: true` → newest page; `before: seq` → the page before it; else by `after`.
+  if (c.body.latest === true) return json({ ...(await listRecent(env.DB, who.id, null)), clientKey: who.key });
+  if (Number.isSafeInteger(c.body.before) && (c.body.before as number) > 0) {
+    return json({ ...(await listRecent(env.DB, who.id, c.body.before as number)), clientKey: who.key });
+  }
   return json({ ...(await listMessages(env.DB, who.id, seqOf(c.body.after))), clientKey: who.key });
 }
 
@@ -301,8 +306,13 @@ export async function handleCoachFilePart(request: Request, env: Env, deps: Chat
   const text = JSON.stringify(box);
   const prior = await env.DB.prepare("SELECT app_user_id, total FROM chat_files WHERE id = ?").bind(id).first<{ app_user_id: string; total: number }>();
   if (prior && (prior.app_user_id !== who.id || prior.total !== total)) throw new HttpError(409, "id_in_use", "Ese identificador ya se usó.");
-  const used = await env.DB.prepare("SELECT COALESCE(SUM(bytes), 0) AS n FROM chat_files WHERE app_user_id = ? AND id <> ?").bind(who.id, id).first<{ n: number }>();
-  if ((used?.n ?? 0) + text.length > CHAT_LIMITS.pdfBytesPerClient) throw new HttpError(409, "too_many_files", "Este cliente ya tiene demasiados archivos: espera a que se borren los viejos.");
+  // Quota: everything already stored for this client (including the parts of THIS file id), minus only the
+  // part being replaced, plus the new part (audit G04: the current file's own bytes used to be left out).
+  const used = await env.DB.prepare("SELECT COALESCE(SUM(bytes), 0) AS n FROM chat_files WHERE app_user_id = ?").bind(who.id).first<{ n: number }>();
+  const replaced = prior
+    ? await env.DB.prepare("SELECT LENGTH(box) AS n FROM chat_file_parts WHERE file_id = ? AND idx = ?").bind(id, idx).first<{ n: number }>()
+    : null;
+  if ((used?.n ?? 0) - (replaced?.n ?? 0) + text.length > CHAT_LIMITS.pdfBytesPerClient) throw new HttpError(409, "too_many_files", "Este cliente ya tiene demasiados archivos: espera a que se borren los viejos.");
   if ((await reserveAttempt(env.DB, "coach-file-parts", hourBucket(c.now), CHAT_LIMITS.pdfPartsPerHour)) === null) throw rateLimited("coach_file_parts");
   await env.DB.batch([
     env.DB.prepare("INSERT OR IGNORE INTO chat_files (id, app_user_id, total, bytes, created_at) VALUES (?, ?, ?, 0, ?)").bind(id, who.id, total, c.now),

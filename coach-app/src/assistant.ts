@@ -28,11 +28,13 @@ export type AssistantSettings = {
   flags: Flag[];
   /** Crises whose fixed safe message has NOT reached the client yet (the urgent alert is already saved). Retried every round until sent or Marcos answers. */
   crisisUnsent: { client: string; seq: number; at: number }[];
+  /** Clients Marcos excluded with «No usar el asistente con este cliente»: their text NEVER goes to the server assistant. */
+  excluded: string[];
 };
 
 export type Flag = { client: string; seq: number; at: number; category: string; urgent: boolean };
 
-export const DEFAULT_ASSISTANT: AssistantSettings = { auto: false, faq: '', done: {}, seen: {}, sent: [], flags: [], crisisUnsent: [] };
+export const DEFAULT_ASSISTANT: AssistantSettings = { auto: false, faq: '', done: {}, seen: {}, sent: [], flags: [], crisisUnsent: [], excluded: [] };
 
 export function cleanAssistant(raw: unknown): AssistantSettings {
   const r = (typeof raw === 'object' && raw !== null ? raw : {}) as Partial<AssistantSettings>;
@@ -44,8 +46,12 @@ export function cleanAssistant(raw: unknown): AssistantSettings {
     sent: Array.isArray(r.sent) ? r.sent.slice(-200) : [],
     flags: Array.isArray(r.flags) ? r.flags.slice(-100) : [],
     crisisUnsent: Array.isArray(r.crisisUnsent) ? r.crisisUnsent.slice(-50) : [],
+    excluded: Array.isArray(r.excluded) ? [...new Set(r.excluded.filter((x): x is string => typeof x === 'string' && x.length > 0 && x.length <= 128))].slice(0, 5000) : [],
   };
 }
+
+/** Allowed unless Marcos excluded this client. */
+export const assistantExcluded = (s: Pick<AssistantSettings, 'excluded'>, client: string): boolean => s.excluded.includes(client);
 
 export type ChatLine = { from: 'client' | 'coach'; text: string; days?: number };
 

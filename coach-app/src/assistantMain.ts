@@ -4,7 +4,7 @@
  * answers) and the round that, only if Marcos turned it on, answers FAQ-type questions. Kept out of main.ts so it
  * stays easy to merge.
  */
-import { autoAllowed, ASSISTANT_LIMITS, cleanAssistant, followUpFacts, pendingForAuto, planStatus, readDecision, todayList, toLines, type AssistantSettings, type Flag } from './assistant';
+import { assistantExcluded, autoAllowed, ASSISTANT_LIMITS, cleanAssistant, followUpFacts, pendingForAuto, planStatus, readDecision, todayList, toLines, type AssistantSettings, type Flag } from './assistant';
 import { type CoachClient, type CoachService, type OpenedMessage, ServerError } from './core';
 import { CRISIS_MESSAGE, labelAuto, redLine } from '../../server/src/lib/redLines';
 import type { CareThread } from './clientCare';
@@ -23,20 +23,13 @@ export type AssistantHost = {
   now(): number;
 };
 
-/** The newest messages of a client (up to ~60), following the pages of the server. */
+/**
+ * The newest messages of a client (up to ~60): ONE request for the most recent window (`latest`), never paging
+ * from the start of the thread (audit G03: with 20 pages of history a crisis word in the last message was missed).
+ */
 export async function latestMessages(client: CoachClient, id: string): Promise<{ messages: OpenedMessage[]; clientKey: string }> {
-  let after = 0;
-  let all: OpenedMessage[] = [];
-  let clientKey = '';
-  for (let page = 0; page < 20; page++) {
-    const res = await client.messages(id, after);
-    clientKey = res.clientKey;
-    all = [...all, ...res.messages].slice(-60);
-    const last = res.messages[res.messages.length - 1];
-    if (!res.more || !last) break;
-    after = last.seq;
-  }
-  return { messages: all, clientKey };
+  const res = await client.messages(id, 0, { latest: true });
+  return { messages: res.messages.slice(-60), clientKey: res.clientKey };
 }
 
 /** Said in Marcos's words: the assistant has its own switches on the server. */
@@ -63,6 +56,10 @@ export function assistantApi(h: AssistantHost) {
     if (!c) throw new Error('Primero crea o recupera la llave del programa.');
     return c;
   };
+  /** Checked BEFORE reading or sending anything: an excluded client's text never reaches the server assistant. */
+  const allowed = (id: string): void => {
+    if (assistantExcluded(h.assistant(), id)) throw new Error('Marcos excluyó a este cliente del asistente: no se envía nada de su chat.');
+  };
   const wrap = async <T>(fn: () => Promise<T>): Promise<T> => {
     try {
       return await fn();
@@ -82,6 +79,16 @@ export function assistantApi(h: AssistantHost) {
       return { auto: on === true };
     },
 
+    /** «No usar el asistente con este cliente»: per client, default allowed. */
+    setExcluded: async (id: string, excluded: boolean) => {
+      const cur = h.assistant();
+      const rest = cur.excluded.filter((x) => x !== id);
+      await h.setAssistant(cleanAssistant({ ...cur, excluded: excluded ? [...rest, id] : rest }));
+      return { excluded: excluded === true };
+    },
+
+    isExcluded: async (id: string) => ({ excluded: assistantExcluded(h.assistant(), id) }),
+
     setFaq: async (faq: string) => {
       const next = cleanAssistant({ ...h.assistant(), faq });
       await h.setAssistant(next);
@@ -91,6 +98,7 @@ export function assistantApi(h: AssistantHost) {
     /** «Sugerir respuesta»: a draft for Marcos to edit. Nothing is sent. */
     draft: (id: string, hint: string, includeNotes = false) =>
       wrap(async () => {
+        allowed(id);
         const now = h.now();
         const { messages } = await latestMessages(need(), id);
         const res = await need().request<{ draft: string; warnings: string[] }>(`${BASE}/draft`, {
@@ -107,6 +115,7 @@ export function assistantApi(h: AssistantHost) {
     /** «Resumen del cliente»: where this client stands and 1 to 3 next steps. */
     summary: (id: string, includeNotes = false) =>
       wrap(async () => {
+        allowed(id);
         const now = h.now();
         const c = need();
         const [{ messages }, { threads }, services] = await Promise.all([latestMessages(c, id), c.threads(), servicesOrEmpty(c)]);
@@ -188,6 +197,11 @@ export async function autoRound(h: AssistantHost, threads: readonly (CareThread 
   if (!client) return;
   const now = h.now();
   if (!s.auto) return localWall(h, client, s, threads, now);
+  // Excluded clients: only the local words on this PC (flag, never a call to the server assistant, never an auto-reply).
+  if (s.excluded.length) {
+    await localWall(h, client, s, threads, now, (id) => assistantExcluded(s, id));
+    s = h.assistant();
+  }
   const unread = new Set(threads.filter((t) => t.unread > 0).map((t) => t.client));
   // Flags of clients Marcos already answered are history.
   s = { ...s, flags: s.flags.filter((f) => unread.has(f.client)), sent: s.sent.filter((x) => now - x.at < 86_400_000) };
@@ -199,6 +213,7 @@ export async function autoRound(h: AssistantHost, threads: readonly (CareThread 
   let judged = 0;
   for (const t of threads) {
     if (judged >= MAX_PER_ROUND) break;
+    if (assistantExcluded(s, t.client)) continue;
     if (t.unread <= 0 || (s.done[t.client] ?? 0) >= (t.lastSeq ?? 0)) continue;
     let seq = 0;
     let crisisNow = false;
@@ -253,12 +268,12 @@ export async function autoRound(h: AssistantHost, threads: readonly (CareThread 
  * The switch is OFF: only the local red-line words are checked, on this PC (no Claude, no network besides reading the
  * chat). Crisis: urgent flag and notification. Health or diet: a normal flag. NOTHING is ever sent to the client.
  */
-async function localWall(h: AssistantHost, client: CoachClient, s0: AssistantSettings, threads: readonly (CareThread & { lastSeq: number | null })[], now: number): Promise<void> {
+async function localWall(h: AssistantHost, client: CoachClient, s0: AssistantSettings, threads: readonly (CareThread & { lastSeq: number | null })[], now: number, only: (id: string) => boolean = () => true): Promise<void> {
   let s = s0;
   const unread = new Set(threads.filter((t) => t.unread > 0).map((t) => t.client));
   s = { ...s, flags: s.flags.filter((f) => unread.has(f.client)) };
   for (const t of threads) {
-    if (t.unread <= 0 || (s.seen[t.client] ?? 0) >= (t.lastSeq ?? 0)) continue;
+    if (!only(t.client) || t.unread <= 0 || (s.seen[t.client] ?? 0) >= (t.lastSeq ?? 0)) continue;
     try {
       const { messages } = await latestMessages(client, t.client);
       const seq = messages[messages.length - 1]?.seq ?? 0;
