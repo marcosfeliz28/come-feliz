@@ -7,6 +7,7 @@
 import library from '../../data/own-exercises.json';
 import { OWN_EXERCISE_STILLS } from '../../data/ownExerciseStills';
 import { bundledExerciseMedia } from '../../data/exerciseMediaBundled';
+import { ownVideoMedia } from '../../data/ownVideoMedia';
 import { GUIDE_VIDEOS, OWN_EXERCISE_VIDEOS, guideVideo, ownExerciseVideo, DEFAULT_CHARACTER, EASIER_VIDEOS } from '../exerciseVideos';
 import { canonicalOwnId, ownExercise, ownExercises } from '../ownExercises';
 import { initialSelection, selectionResults, selectMuscle } from '../workoutSelection';
@@ -27,7 +28,7 @@ describe('own exercise media', () => {
     // A library id merged into a challenge exercise gets that exercise's video.
     expect(guideVideo(canonicalOwnId('sentadilla-al-aire'), 'marcos')).toEqual(guideVideo('squat', 'marcos'));
     // An exercise without a delivered video keeps none: nothing is matched by name.
-    expect(ownExerciseVideo(canonicalOwnId('curl-con-barra'), 'marcos')).toBeNull();
+    expect(ownExerciseVideo(canonicalOwnId('press-plano-con-barra'), 'marcos')).toBeNull();
     expect(ownExerciseVideo(canonicalOwnId('curl-martillo'), 'marcos')).not.toBeNull();
     expect(Object.keys(bundledExerciseMedia).length).toBeGreaterThan(0);
   });
@@ -60,9 +61,9 @@ describe('own exercise media', () => {
     expect(new Set(used).size).toBe(used.length);
     // The bundled registry holds exactly the linked videos (run scripts/bundle-exercise-media.js after a change).
     expect(Object.keys(bundledExerciseMedia).sort()).toEqual([...new Set(used)].sort());
-    // The lower-back lock: the audited rows that were rejected stay without a video.
+    // The lower-back lock: the audited rows that were rejected never take a package video (they use their own one).
     for (const id of ['puente-con-mancuerna', 'extension-de-rodilla', 'estiramiento-de-pecho-en-marco', 'estiramiento-de-cadera-arrodillado']) {
-      expect([id, ownExerciseVideo(id, 'marcos')]).toEqual([id, null]);
+      expect([id, OWN_EXERCISE_VIDEOS[id], GUIDE_VIDEOS[id]]).toEqual([id, undefined, undefined]);
     }
   });
 
@@ -77,6 +78,17 @@ describe('own exercise media', () => {
         }
       }
     }
+  });
+
+  it('every own video is for an own exercise without a package video, has its files, and serves both characters', () => {
+    const ids = Object.keys(ownVideoMedia);
+    expect(ids).toHaveLength(37);
+    for (const id of ids) {
+      expect([id, library_ids.includes(id), canonicalOwnId(id), OWN_EXERCISE_VIDEOS[id], GUIDE_VIDEOS[id]]).toEqual([id, true, id, undefined, undefined]);
+      for (const f of [`assets/own-exercises/videos/${id}.mp4`, `assets/own-exercises/posters/${id}.jpg`]) expect([f, fs.existsSync(path.join(ROOT, f))]).toEqual([f, true]);
+      for (const character of ['marcos', 'mujer'] as const) expect(ownExerciseVideo(id, character)).toBe(ownVideoMedia[id]);
+    }
+    for (const id of ['press-plano-con-barra', 'press-cerrado-con-barra']) expect(ids).not.toContain(id);
   });
 
   it('the stills cover the whole own library, each id and file exists, and none is a RepDB drawing', () => {
