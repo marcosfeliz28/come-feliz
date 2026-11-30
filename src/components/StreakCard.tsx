@@ -22,8 +22,8 @@ export function StreakLine({ streak, align = 'center', onPress, hint }: { streak
       : t('streak.keepGoing', { count: streak.days });
   const body = (
     <>
-      <View style={{ opacity: active ? 1 : 0.55 }}>
-        <DecorImage source={TANDA3_OBJECTS.inv04.row} size={28} />
+      <View style={{ opacity: active ? 1 : 0.75 }}>
+        <DecorImage source={TANDA3_OBJECTS.inv04.row} size={36} />
       </View>
       <Text style={{ color: active ? c.text : c.textMuted, fontSize: font.small, fontWeight: '600', flexShrink: 1 }}>
         {active && streak.protectors ? `${text} · ${t('streak.protectors', { count: streak.protectors })}` : text}
@@ -80,7 +80,7 @@ export function MilestoneCard({ days, onClose }: { days: number; onClose: () => 
         borderColor: c.primary,
       }}
     >
-      <DecorImage source={TANDA3_OBJECTS.inv04.row} size={40} />
+      <DecorImage source={TANDA3_OBJECTS.inv04.row} size={52} />
       <View style={{ flex: 1, gap: 4 }}>
         <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{t(milestoneMessageKey(days), { count: days })}</Text>
         <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('streak.howItWorks')}</Text>

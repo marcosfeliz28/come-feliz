@@ -3,7 +3,7 @@ import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View, type ListRenderItemInfo } from 'react-native';
 
-import { EMPTY_OBJECTS, TANDA3_OBJECTS } from '../components/approvedObjects';
+import { TANDA3_OBJECTS } from '../components/approvedObjects';
 import type { EmptyObject } from '../components/approvedObjects';
 import { CardRow, ListScreen } from '../components/ListScreen';
 import { Button, Card, EmptyState, ErrorNote, ListRow, SectionTitle, type IconName } from '../components/ui';
@@ -48,7 +48,7 @@ export default function MyFoodsScreen() {
   // Per-serving totals are computed once per load, not on every render of a row.
   const rows = useMemo<Row[]>(() => {
     const out: Row[] = [{ kind: 'title', key: 'title:recipes', text: t('add.recipeTag'), first: true }];
-    if (recipes.length === 0 && !loadError) out.push({ kind: 'empty', key: 'empty:recipes', icon: 'book-outline', text: t('add.emptyRecipes'), object: EMPTY_OBJECTS.recipe });
+    if (recipes.length === 0 && !loadError) out.push({ kind: 'empty', key: 'empty:recipes', icon: 'book-outline', text: t('add.emptyRecipes'), object: TANDA3_OBJECTS.inv37.empty });
     recipes.forEach((r, i) => {
       const perServing = recipePerServing(r);
       out.push({
