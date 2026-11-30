@@ -130,8 +130,9 @@ export function EdTitle({ title, subtitle, italicSubtitle = false }: { title: st
   const base = edType('screenTitle');
   const narrow = width < 340 ? { fontSize: Math.round(Number(base.fontSize) * (38 / 42)), lineHeight: Math.round(Number(base.lineHeight) * (43 / 46)) } : null;
   return (
-    <View style={{ paddingHorizontal: ED.inset, gap: 4, paddingBottom: 8 }}>
-      <DisplayText accessibilityRole="header" numberOfLines={2} style={[{ color: c.text }, base, narrow]}>
+    <View style={{ paddingHorizontal: ED.inset, gap: 4, paddingBottom: 5 }}>
+      {/* paddingBottom 3: with a 46 line for 42 type, Android clipped the tail of the «g» in «Registrar comida» (PC, 30 Nov). */}
+      <DisplayText accessibilityRole="header" numberOfLines={2} style={[{ color: c.text, paddingBottom: 3 }, base, narrow]}>
         {title}
       </DisplayText>
       {subtitle ? (

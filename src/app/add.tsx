@@ -302,7 +302,7 @@ export default function AddScreen() {
         // The full-width «Arma tu plato» row carries its 3D object; as a lane chip it is the glyph.
         <Image source={PAQUETE_OBJECTS.plato.row} style={{ width: REGISTRAR_ROW_ART, height: REGISTRAR_ROW_ART }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
       ) : CHIP_OBJECT[a.id] ? (
-        <DecorImage source={CHIP_OBJECT[a.id]!} size={36} />
+        <DecorImage source={CHIP_OBJECT[a.id]!} size={44} />
       ) : (
         <RegistrarGlyph id={a.id as RegistrarGlyphId} size={REGISTRAR_GLYPH} />
       )}

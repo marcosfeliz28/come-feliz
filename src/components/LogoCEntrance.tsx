@@ -39,8 +39,14 @@ export function LogoCEntrance({ size = 120 }: { size?: number }) {
   }, [reduced, t]);
 
   const layer = { position: 'absolute', left: 0, top: 0, width: size, height: size } as const;
-  const range = (from: number, to: number, a: number, b: number, easing?: (x: number) => number) =>
-    t.interpolate({ inputRange: [from, to], outputRange: [a, b], extrapolate: 'clamp', ...(easing ? { easing } : null) });
+  // The native driver ignores `easing` in interpolate («Interpolation property 'easing' is not supported», Android, 30 Nov):
+  // the curve is sampled into 12 linear steps instead, which the native driver supports.
+  const range = (from: number, to: number, a: number, b: number, easing?: (x: number) => number) => {
+    if (!easing) return t.interpolate({ inputRange: [from, to], outputRange: [a, b], extrapolate: 'clamp' });
+    const steps = 12;
+    const xs = Array.from({ length: steps + 1 }, (_, i) => i / steps);
+    return t.interpolate({ inputRange: xs.map((x) => from + (to - from) * x), outputRange: xs.map((x) => a + (b - a) * easing(x)), extrapolate: 'clamp' });
+  };
   const hide = { accessible: false, accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' } as const;
 
   return (

@@ -80,3 +80,6 @@ select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border
 .assist-out { display: grid; gap: 4px; }
 .msg.today { cursor: pointer; }
 .msg ol { margin: 4px 0; padding-left: 20px; }
+
+/* Encryption notice inside each chat: it sat flush against the left edge (PC, 30 Nov). */
+.e2e-note { margin: 0 0 8px; padding: 0 16px; font-size: 13px; }
