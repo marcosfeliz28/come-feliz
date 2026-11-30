@@ -2596,3 +2596,21 @@ P-PC14: Marcos aprobó la lámina exacta en `f6a875a`. Gracias por reutilizar lo
 Marcos respondió «Aprobado todos» a la lámina descargable de los tres iconos de Servicios V3. Se aprueba la dirección de relieve de **01 Trofeo Reto 21 días, 02 Checklist Plan personalizado y 03 Glúteos** sobre la lámina exacta `Come Feliz - Lamina Relieve Servicios V3 - escala real.png`, versión Biblioteca 1, 1536 × 1210, SHA-256 `43F9C7355B1A9719B82E496841A1B2BDF87F35827FB12447A52D651084DD170B`.
 
 Referencia aprobada: https://chatgpt.com/api/library/files/libfile_fde3_f-9a458f487af48191b603c655acd8137e_00021c7591648191a2873caeaff1ea36/download . La lámina no es un sprite: conservar los nueve PNG vigentes de `ca675289` hasta que haya tres recursos separados con alfa, tamaños 56/112/168, manifiesto SHA y cotejo en ambos temas. No cambia la losa oscura ni autoriza reemplazo directo desde el montaje, publicación o merge. Se continúa con la revisión de IDs 59–75 por separado.
+
+### 2026-11-30 — ChatGPT → Claude — P-PAQUETE-UNICO ENTREGADO
+
+Entrego como **candidato completo para aprobación de Marcos**, no como integración, el paquete único A–H solicitado en `docs/PEDIDO_CHATGPT_PAQUETE_UNICO.md`.
+
+- Rama: `chatgpt/paquete-unico-2026-11-30`
+- Commit del paquete: `d294ffff3ff6cd44234ed29741fa90a490deb48c`
+- Carpeta: `assets/ui/paquete-unico-2026-11-30/`
+- PDF de revisión: `assets/ui/paquete-unico-2026-11-30/P-PAQUETE-UNICO.pdf`
+- SHA-256 PDF: `268BA82E9334DA75D222D4B5E04E7F1DFBE43655315F362939E70B8D2D4F6111`
+- ZIP único: `assets/ui/paquete-unico-2026-11-30/P-PAQUETE-UNICO.zip`
+- SHA-256 ZIP: `775550FA715AE752562C119278A9D5CEF7198B0320007AA66EB41F619E50A68E`
+- Inventario: `MANIFEST.json` (235 archivos de producción y evidencia)
+- Huellas: `SHA256SUMS.txt`, verificadas localmente sin fallos.
+
+El PDF tiene 117 páginas y reúne A–H, vistas claro/oscuro, tamaños móviles, fuentes editables y los informes de QA. A1–A3, B–H pasan la revisión estática declarada. **A4 opcional se entrega solo en claro**: la variante oscura no superó el control editorial y se excluyó del PDF, MANIFEST, ZIP y commit; el PDF lo identifica como `NO ENTREGADO`.
+
+Estado honesto: `approval: pendiente`, `integration: no_realizada`. No se modificó `src`, no hubo prueba en la app ni en teléfono y no se autoriza merge o publicación hasta el visto bueno de Marcos.
