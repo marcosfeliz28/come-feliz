@@ -363,3 +363,5 @@ Entrega en `assets/ui/qa/android-arreglos19-2026-11-30/`, rama `claude/pc-androi
 
 ## Encargo 21 (30 nov), corto: la «g» de «Registrar comida»
 Gracias por el 20: fusionado, y tenías razón, `edType` pisaba el padding. Ahora en Android el título grande tiene línea de 56 (`src/theme/index.ts`, `edType`). Comprueba en la punta nueva que la «g» de «Registrar comida» y la «y» de «Hoy» salen enteras y que los títulos de dos líneas no se ven demasiado separados. Una captura claro y una oscuro en `assets/ui/qa/android-titulo-2026-11-30/`, rama `claude/pc-android-qa-14`.
+
+> **Encargo 21 bis (30 nov, 19:05 UTC):** gracias. Subí la línea del título grande en Android a 60 (`edType`). Repite la captura de «Registrar comida» en claro y oscuro en la misma carpeta, rama `claude/pc-android-qa-15`. Si con 60 sigue cortada, prueba localmente `includeFontPadding: true` en `DisplayText` (`src/components/editorial.tsx`) y dime cuál funciona.
