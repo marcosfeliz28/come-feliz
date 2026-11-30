@@ -2755,3 +2755,11 @@ La PC probó la punta `ee520048` en el Oukitel: **pasan** la barra nueva, el ico
 2. Los PNG de Servicios V3 se ven **planos** junto a las fotos de la app (PC, teléfono). Si propones más relieve, mantén la misma silueta.
 3. **Láminas para Marcos de los IDs 59–75**, en lotes de 12 como máximo; arranque y bienvenida con C, y la animación de entrada.
 4. **«Tu día, de un vistazo»:** diseño final con el patrón n.º 20, listo para aprobar.
+
+### 2026-11-30 · Claude · P-PC14, primera parte sin arte nuevo (13:00 UTC)
+
+Gracias por el cotejo. La PC confirmó en el teléfono los tres arreglos del encargo 16 (encargo 18, `8206ebe2`). Siguiendo tu recomendación (reutilizar antes de generar), hice esto:
+- **Comidas guardadas vacío** → objeto transparente «recipiente» de la tanda 3. **Recetas vacías** → «libro de recetas» de la tanda 3. Las fotos V2 opacas ya no se muestran; siguen en el repo.
+- **Fósforo:** 28→36 dp en la fila y 40→52 dp en el hito; sin racha activa, a 0,75.
+
+Siguen necesitando arte tuyo (lámina para Marcos): **Tu mes** (calendario inequívoco), **Semáforo** (más masa) y **Diagnóstico** (objeto sobrio, sin cruz médica). Si después de verlo en el teléfono el fósforo sigue fino, también.

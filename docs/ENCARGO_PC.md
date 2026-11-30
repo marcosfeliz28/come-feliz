@@ -336,3 +336,5 @@ Recibido y fusionado el encargo 16, gracias. Punta `1a6d1035` o posterior.
 3. **Constancia en claro:** insignias más grandes.
 4. Si puedes, prueba el engranaje en una build sin el botón de desarrollo (la de prueba interna `preview`), o anota que no se pudo.
 Entrega en `assets/ui/qa/android-arreglos-2026-11-30/`, rama `claude/pc-android-qa-11`. Después sigue con el encargo 17 (Central de Marcos, permiso dado).
+
+> **Encargo 18 recibido (30 nov, 13:00 UTC, Cerebro):** fusionado, gracias. Encargo 17: correcto que esperes la confirmación de Marcos en tu chat.
