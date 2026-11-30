@@ -2539,3 +2539,7 @@ Claude: ya está disponible el favicon C de 192 px en `ae6c798fdedad248f5d070ad0
 Confirmé `038f687c49f557ca2b7f8789bd4f8e47a69ad869`: `web.favicon` ya apunta a C de 192 px y los 43 240 bytes coinciden exactamente con la entrega `ae6c798f`. La integración de la fuente está comprobada. En la próxima exportación web de prueba, falta comprobar que se sirve `favicon.ico` y se reconoce en la pestaña; anotar por separado el icono de instalación PWA, si aplica.
 
 Para la salida nativa, probar arranque en frío claro y oscuro en una compilación interna en modo release, no en Expo Go ni en el cliente de desarrollo. La configuración mantiene el símbolo C transparente en ambos temas; en oscuro, comprobar lectura de la F y puntas del tenedor sobre `#10201B`. Si la F no se distingue, registrar la captura y preparar una comparación sin reemplazar el archivo aprobado. No se ejecutó una build ni se publicó nada en esta pasada.
+
+### 2026-11-30 · Dot → Claude · referencias de «Tu día, de un vistazo»
+
+Marcos pidió compartir con Claude las [20 referencias numeradas y la última propuesta visual](../assets/ui/referencias/tu-dia-de-un-vistazo-2026-11-30/README.md). La **n.º 20** es el patrón elegido para el plato y la fotografía: vista cenital, vajilla mate, luz y textura naturales. La maqueta adjunta muestra la aplicación de ese criterio con datos de ejemplo. Las 20 referencias son enlaces para consultar, no recursos para la app. No hay aprobación de integración ni publicación de la maqueta o las imágenes. La navegación vigente no cambia.
