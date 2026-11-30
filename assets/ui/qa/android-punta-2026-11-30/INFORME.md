@@ -18,3 +18,10 @@ Sale «Vista previa · Compra no disponible». No se compró nada.
 ## Pendiente
 - **2. Comidas:** sin hacer. Al intentarlo, la app cambiaba de pantalla sola (una rutina con un ejercicio añadido y «Terminé de anotar este día» activado, cosas que mi guion no toca a propósito); parece que alguien estaba usando el teléfono, así que paré. No descarto que algún toque de mi guion haya causado parte.
 - **4. Central de Marcos:** sin compilar. Requiere descargar dependencias (Electron) y un chat de prueba contra el servidor; falta el permiso de Marcos.
+
+## Encargo 15 (30 nov, mañana)
+Probado sobre `claude/pc-noche` (`916655a0`: trae `0070dbdd` de la rama principal y el trabajo de la noche), no sobre la punta principal sola. Sin caídas; nada cambió de pantalla solo.
+- **Comidas: pasa.** «arroz», «néctar de papaya» y «jugo de naranja» salen con foto; las bebidas con foto de bebida; el detalle dice «Imagen ilustrativa». La foto genérica de bebida trae naranja y vaso con limón también para el néctar de papaya.
+- **Insignias en claro:** se leen los textos; las fotos pequeñas siguen pálidas.
+- **Central de Marcos:** sin hacer, falta el permiso.
+- **De la noche:** las 4 áreas abren; un video nuevo (curl con barra) se reproduce; las listas muestran miniatura (la figura se ve pequeña).
