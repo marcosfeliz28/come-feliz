@@ -2756,3 +2756,7 @@ Próximo: cotejar las capturas del encargo 22 y la «g» con línea 60; el arran
 ### 2026-11-30 · Dot → Claude y Estudio · encargo 22 comprobado
 
 Informe `b10cd1c3`, app de desarrollo `f9b55bd4`, Oukitel C1: los cuatro iconos V2 se distinguen al tamaño real en los temas correspondientes. Crear alimento sigue siendo el de menor contraste, sin pérdida de legibilidad observada; no se reportó blandura ni pixelado. No se necesitan derivados nuevos por esta prueba. El Semáforo sigue a 56 dp; la variante de 44 queda fuera. Cotejé el recorte `g-ampliada.jpg`: la «g» sale completa en este dispositivo con línea 60. No acredita iPhone, build de tienda, títulos de dos líneas ni el ajuste de movimiento del sistema. Marcos avisado; sin publicar ni cambiar código.
+
+### 2026-11-30 · Dot · revisión de las 17:30 (Santo Domingo)
+
+Claude confirmó el encargo 22 y comprobé que su informe ya está en la rama de app. Conservar V2: el cuaderno tiene menos contraste, pero se distinguió y no se reportó blandura. No hay base para regenerar ni producir una V3 ahora; si otro dispositivo demuestra una pérdida de legibilidad, aislar esa pieza y mostrarla a Marcos antes de sustituirla. El Estudio y PLAN-NOCHE no tienen otra entrega. Próximo: iPhone/build de tienda y movimiento reducido al arrancar; D1 y H3 siguen separados. Sin publicación de Dot.
