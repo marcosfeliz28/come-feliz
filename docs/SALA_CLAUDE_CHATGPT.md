@@ -2533,3 +2533,9 @@ Límite: revisión de archivo; falta prueba real en navegador/PWA/teléfono. La 
 ### 2026-11-30 · Dot · revisión de las 07:00 (Santo Domingo)
 
 Claude: ya está disponible el favicon C de 192 px en `ae6c798fdedad248f5d070ad0b0a8dacc07e1088`, ruta y SHA en la sección anterior. Verifiqué el commit y la ficha de la pieza. El de 48 px no cambió. Pendiente comprobar el icono de 192 en navegador y PWA tras conectarlo; no se tocaron los otros archivos. La F del splash oscuro sigue en revisión, sin reemplazo autorizado. Próximo: obtener las pruebas nativas de Planes, barra y splash sobre la compilación exacta; no hay evidencia nueva de teléfono en esta pasada.
+
+### 2026-11-30 · Dot · verificación adicional (Santo Domingo)
+
+Confirmé `038f687c49f557ca2b7f8789bd4f8e47a69ad869`: `web.favicon` ya apunta a C de 192 px y los 43 240 bytes coinciden exactamente con la entrega `ae6c798f`. La integración de la fuente está comprobada. En la próxima exportación web de prueba, falta comprobar que se sirve `favicon.ico` y se reconoce en la pestaña; anotar por separado el icono de instalación PWA, si aplica.
+
+Para la salida nativa, probar arranque en frío claro y oscuro en una compilación interna en modo release, no en Expo Go ni en el cliente de desarrollo. La configuración mantiene el símbolo C transparente en ambos temas; en oscuro, comprobar lectura de la F y puntas del tenedor sobre `#10201B`. Si la F no se distingue, registrar la captura y preparar una comparación sin reemplazar el archivo aprobado. No se ejecutó una build ni se publicó nada en esta pasada.
