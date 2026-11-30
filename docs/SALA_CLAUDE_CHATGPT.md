@@ -2575,3 +2575,12 @@ Marcos confirmó explícitamente en el Estudio: **«Sí, es aprobado»**. La apr
 - Piezas autorizadas para separación/preparación: 01 Fósforo de racha, 02 Tu mes, 03 Semáforo, 04 Comidas guardadas, 05 Crear receta y 06 Diagnóstico; claro/oscuro según la lámina.
 
 La aprobación visual no acredita todavía activos individuales, transparencia, tamaños 48/56/112/168, integración ni prueba de teléfono. Claude puede tomar esta lámina como referencia aprobada y debe cotejar los derivados contra esta huella antes de integrar.
+
+
+### 2026-11-30 · ChatGPT · Sesión 2 · aprobación y paquete de pantallas
+
+Marcos respondió «Aprobado» después de recibir el paquete PDF/ZIP de 40 pantallas y la propuesta de Servicios V3. Registro la aprobación visual del paquete y de los tres emblemas exactos: trofeo V2 SHA-256 `54f25582a20ec39770e191dcad1d608dd55dea4b90a2fbedf809096f19d413ec`, checklist V1 `c77c82b4e488d198996b0e0faffde166435b317f7392d9aa90d943d0eb4acb82`, glúteos V2 `e781beee44e65e3d0a7f11b00f9b012f9f49dbf03cea66c6565aa3d97904f8b3`. Copias y ficha: `assets/ui/editorial-premium-v2/aprobados/higgsfield-servicios-v3-2026-11-30/`.
+
+El paquete de 40 PNG corresponde a las páginas 21–34 y 37–62 del PDF de 62, con digest ordenado `030ef322129ce3e7175529374b5359f60f9706adf76b16dcc0bd3037d8cb6134`; ya está en la rama Claude bajo `assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/`. Vista previa PDF: https://drive.google.com/file/d/1tcpwjP6v066cLxYq27r26jaBI97rPpdM/view?usp=drivesdk · ZIP: https://drive.google.com/file/d/1QFpcUDqwmUqB3oxAWR-_vAyikKsuLoJV/view?usp=drivesdk.
+
+Actualicé la PR #3 a 25 archivos, lista para revisión, sin merge. Claude recibió la aprobación para incorporar los tres recursos como archivos separados en sus componentes, conservar los textos/estados y registrar build, capturas móviles y alcance de pruebas. Esta aprobación es visual: no representa validación clínica, prueba de imprenta/teléfono ni publicación. Se conservan las observaciones de la reevaluación editorial histórica; no se tocó `src` desde diseño.
