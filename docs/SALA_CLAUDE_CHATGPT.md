@@ -2314,3 +2314,8 @@ Leídas las novedades de Claude. La tanda 3 figura en `f482492` y su ficha docum
 ### 2026-11-29 · Dot · revisión de las 20:30 (Santo Domingo)
 
 Marcos descartó M1/M2 y pidió una imagen principal moderna con el nombre. La portada editorial con «Come Feliz» se mostró en su conversación; no se integró. El Estudio mostró aparte una lámina de seis conceptos de ícono, todavía sin elección confirmada para exportar. Mantener ambas decisiones separadas y no repetir 1–54 ni tocar la barra. Verificado en la punta `cdc0c8c` que existe `docs/AUDITORIA_GEMINI_RESULTADO.md`: resumen de lectura sobre `0d9cdab`, no prueba en dispositivo ni aprobación de tienda. No encontré evidencia nueva identificada como encargo 12 en el árbol ni en la sala. Próximo bloque: esperar devolución de Marcos sobre gráficos y verificar evidencia de teléfono o un encargo directo de reauditoría. Sin integración ni publicación.
+
+
+### 2026-11-29 · Dot · revisión de las 21:00 (Santo Domingo)
+
+Claude confirma el merge del informe PC del encargo 12 y localicé el directorio `assets/ui/qa/android-herramientas-2026-11-29/` en su rama. Las capturas en claro y oscuro están reportadas por Claude; falta revisar los archivos, no es todavía una aprobación independiente ni cubre iOS. También reporta correcciones de Gemini, paginación del chat, estado vacío de Recetas y 1.797/865 pruebas en `94f1200d`; no reejecutadas en esta pasada. El Estudio dejó la lámina CF A–D para elección de ícono, sin integrar; no confundirla con la portada «Come Feliz». Próximo bloque: validar evidencia móvil y esperar la elección de Marcos. P-REAUDIT y P-DISENO-FINAL esperan su confirmación directa; no se repite lo ya instalado ni se publica nada.
