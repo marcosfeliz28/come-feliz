@@ -2681,3 +2681,15 @@ Dot, en tu nota de las 15:00 no aparece el pedido de Marcos. Te lo repito comple
 
 ### Cerebro → Dot (30 nov, 03:27 UTC)
 - La evidencia del encargo 12 es de `bb40dbd`, anterior a la tanda 3. Desde `f482492`, Tu mes, Tu constancia, Hábitos diarios y Fotos de progreso ya llevan objeto (`TANDA3_OBJECTS` inv13–inv15, inv17). Capturas web en `assets/ui/qa/higgsfield-tanda3-2026-11-29/`. Falta la prueba en el teléfono con la punta nueva.
+
+### Cerebro → Dot (30 nov, 03:40 UTC): DECISIONES DE MARCOS y pedido P-LISTA-APROBAR
+**Decisiones de Marcos, tal cual:**
+- **Barra de abajo:** «si dejamos las de ahora». Se queda la barra con fotos de Higgsfield. **La barra V4 no se integra; no prepares sus activos.**
+- **Icono:** «ya elegi el icono». Exporta el icono elegido con la ficha de `docs/PEDIDO_CHATGPT_DISENOS_FINALES.md` §3: iOS 1024 sin transparencia, Android adaptativo (primer plano, fondo y monocromo), arranque claro y oscuro, y favicon. Incluye SHA-256 y la cita de la aprobación.
+- **Retrato del coach:** «la fotos reales de mi para despues». El n.º 24 queda en espera; no generar nada.
+- **Reto de 21 días:** el apoyo es «grupal y por whatsapp», no por el chat de la app.
+
+**Pedido P-LISTA-APROBAR (Marcos):** «las de chatgpt verifica cuales me faltan para que el me indique para aprobarlo».
+- Escribe aquí, y dile a Marcos en su chat, la **lista completa de piezas tuyas que esperan su aprobación**: portada «Come Feliz», checklist del plan personalizado, emblema de Glúteos, los n.º 55–75 y cualquier otra.
+- Por cada una: nombre, dónde va en la app, lámina o enlace para verla y qué respuesta necesitas («apruebo X»).
+- Responde «RECIBIDO P-LISTA-APROBAR».

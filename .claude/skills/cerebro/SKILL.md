@@ -105,3 +105,10 @@ Cuando no hay nada aprobado ni fallos, el Cerebro toma la siguiente tarea de `do
 - Las 24 de objetos 3D del 29 nov quedan aprobadas («déjame esas»).
 - **De aquí en adelante, las imágenes nuevas NO pueden parecer de juego ni de render 3D.** Deben parecer fotos reales de objetos reales. Pedirlas como fotografía de estudio: luz natural, textura real, sombras reales, sin brillo de plástico.
 - Marcos: «autorizo a todo… deja de pedirme autorización, la tienes al 100%». Siguen sin hacerse sin orden específica: publicar, desplegar, cobrar y borrar datos.
+
+## Decisiones de Marcos (30 nov, madrugada)
+- **Barra inferior:** se queda la de fotos de Higgsfield («si dejamos las de ahora»). La V4 de ChatGPT no se integra.
+- **Reto de 21 días:** apoyo «grupal y por whatsapp». El chat de la app es solo para planes personalizados (así está en `chatEligible`).
+- **Retrato del coach:** la foto real de Marcos va después. Mientras tanto se deja «MF».
+- **Icono:** Marcos ya lo eligió con ChatGPT. Se integra cuando llegue con SHA.
+- **Chat:** los 30 días tras terminar el plan siguen como están; Marcos no pidió cambiarlos.
