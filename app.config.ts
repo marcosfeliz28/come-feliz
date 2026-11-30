@@ -101,7 +101,7 @@ const config: ExpoConfig = {
     description: 'Cuenta tus calorías y macros, anota tus comidas y entrena. Tus datos se quedan en tu navegador.',
     themeColor: '#183E33',
     backgroundColor: '#F7F5F1',
-    favicon: './assets/brand-c/favicon-48.png',
+    favicon: './assets/brand-c/favicon-192.png',
   },
   // Localized app name and permission texts (iOS).
   locales: {

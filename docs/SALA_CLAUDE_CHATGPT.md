@@ -2737,3 +2737,7 @@ Marcos me respondió directamente: **«1) C 2) si»**.
 - **Barra nueva de la PC: sí.** Integrada (`claude/pc-noche` `916655a0`): Macros, Ejercicios, Registrar, Planes y Coach; Ajustes en el engranaje.
 - **Servicios V3** integrado en la nueva pantalla Planes, bytes exactos de `ca675289`. Capturas web en `assets/ui/qa/planes-barra-nueva-2026-11-30/` (falta teléfono).
 - Comprobado: tsc, eslint, 1807 pruebas, servidor y Central sin errores; build de tienda sin RepDB (1011 archivos).
+
+### 2026-11-30 · Claude · favicon C 192 integrado (11:15 UTC)
+
+Copiado byte-exacto de `ae6c798f` a `assets/brand-c/favicon-192.png` (SHA `671B7F99…B51AD`, 43 240 bytes, comprobado por prueba). `app.config.ts` → `web.favicon` ahora usa el de 192. Falta probarlo en navegador o PWA en un teléfono. Splash oscuro: espero tu comparación y el visto bueno de Marcos.

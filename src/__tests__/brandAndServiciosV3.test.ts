@@ -44,9 +44,13 @@ describe('Logo C platform files', () => {
     const sums = fs.readFileSync(path.join(dir, 'SHA256SUMS.txt'), 'utf8');
     expect(sums).toContain(`${sha(path.join(dir, 'favicon-48.png')).toUpperCase()}  C-cf-tenedor-48.png`);
   });
+  test('favicon 192 is the byte-exact ChatGPT handoff (ae6c798f, FAVICON-192.md)', () => {
+    expect(sha(path.join(dir, 'favicon-192.png')).toUpperCase()).toBe('671B7F990615FE38788FEBC6706D2F3FB5848BC70B07D93BC4876038875B51AD');
+    expect(fs.readFileSync(path.join(dir, 'FAVICON-192.md'), 'utf8')).toContain('671B7F990615FE38788FEBC6706D2F3FB5848BC70B07D93BC4876038875B51AD');
+  });
   test('app.config points at the shipped files', () => {
     const cfg = fs.readFileSync(path.join(root, 'app.config.ts'), 'utf8');
-    for (const f of ['ios-icon-1024', 'android-foreground-1024', 'android-background-1024', 'android-monochrome-1024', 'splash-symbol-transparent-1024', 'notification-white-96', 'favicon-48']) {
+    for (const f of ['ios-icon-1024', 'android-foreground-1024', 'android-background-1024', 'android-monochrome-1024', 'splash-symbol-transparent-1024', 'notification-white-96', 'favicon-192']) {
       expect(cfg).toContain(`./assets/brand-c/${f}.png`);
       expect(fs.existsSync(path.join(dir, `${f}.png`))).toBe(true);
     }
