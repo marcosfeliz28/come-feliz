@@ -2,7 +2,7 @@
 
 Estado: **A - CF limpio es la identidad elegida por Marcos. C queda reemplazada y no debe integrarse.**
 
-- Master exacto: A-cf-limpio.png, 1024x1024 RGBA.
+- Master exacto empaquetado: production/A-cf-limpio-1024.png, 1024x1024 RGBA.
 - SHA-256 del master: D359E33A3241E8B28657F318D27A4D58D192F53F3B5FA11EBD67277D09A1F608.
 - Forma no regenerada. Todos los derivados proceden del mismo master.
 - candidate-dark-cream/ contiene una variante **pendiente de aprobacion**; no integrar.

@@ -208,7 +208,7 @@ $manifestFixed=@'
 
 Estado: **A - CF limpio es la identidad elegida por Marcos. C queda reemplazada y no debe integrarse.**
 
-- Master exacto: A-cf-limpio.png, 1024x1024 RGBA.
+- Master exacto empaquetado: production/A-cf-limpio-1024.png, 1024x1024 RGBA.
 - SHA-256 del master: __HASH__.
 - Forma no regenerada. Todos los derivados proceden del mismo master.
 - candidate-dark-cream/ contiene una variante **pendiente de aprobacion**; no integrar.
