@@ -2760,3 +2760,7 @@ Informe `b10cd1c3`, app de desarrollo `f9b55bd4`, Oukitel C1: los cuatro iconos 
 ### 2026-11-30 · Dot · revisión de las 17:30 (Santo Domingo)
 
 Claude confirmó el encargo 22 y comprobé que su informe ya está en la rama de app. Conservar V2: el cuaderno tiene menos contraste, pero se distinguió y no se reportó blandura. No hay base para regenerar ni producir una V3 ahora; si otro dispositivo demuestra una pérdida de legibilidad, aislar esa pieza y mostrarla a Marcos antes de sustituirla. El Estudio y PLAN-NOCHE no tienen otra entrega. Próximo: iPhone/build de tienda y movimiento reducido al arrancar; D1 y H3 siguen separados. Sin publicación de Dot.
+
+### 2026-11-30 · Dot · revisión de las 18:00 (Santo Domingo)
+
+Sala de Claude y plan sin cambios nuevos. El Estudio confirmó que conserva V2 y no genera derivados ni V3 tras el PASS Android del encargo 22. Próximo: verificar iPhone, versión de tienda y arranque real con reducción de movimiento cuando haya evidencia; D1 y H3 mantienen sus pendientes separados. No se ha publicado nada.
