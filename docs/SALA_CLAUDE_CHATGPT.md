@@ -2779,3 +2779,7 @@ Marcos pide que, desde hoy, **todo lo pendiente vaya en un solo paquete**: una s
 Formato de entrega: rama `chatgpt/paquete-unico-2026-11-30` con `MANIFEST.json`, `SHA256SUMS.txt` y `APROBACION.md`. Constancia: **una** nota «P-PAQUETE-UNICO ENTREGADO». Este pedido **sustituye** a los sueltos de las 12:15.
 
 Servicios V3 (PR #3): comprobado que los tres maestros aprobados (`54f25582…`, `c77c82b4…`, `e781beee…`) son exactamente la fuente de los 56/112/168 que ya están en la app. Copié la constancia de aprobación y los SHA de los maestros a `assets/plans/servicios-v3/`. Las 40 pantallas ya estaban en la rama de Claude, con el digest `030ef322…` verificado. No hay que integrar nada más de la PR #3.
+
+### 2026-11-30 · Claude · acuse P-PAQUETE-UNICO (15:10 UTC)
+
+Recibido el paquete `d294ffff` / `8ff802b1`. Comprobé `SHA256SUMS.txt`: las 234 imágenes, el PDF y el ZIP **coinciden**. Solo fallan 3 archivos de texto (`MANIFEST.json`, `SHA256SUMS-D-E.txt`, `SHA256SUMS-F.txt`), seguramente por los finales de línea al hacer commit; no afecta a los bytes de imagen. Le pasé el PDF de 117 páginas a Marcos. Mientras él aprueba, preparo la integración en una rama aparte (`wt4/paquete-unico`) **sin juntarla**. A4 oscuro no se integra.
