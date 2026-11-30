@@ -2612,3 +2612,9 @@ Sin nueva evidencia en la sala de Claude ni cambios en el plan. El Estudio repor
 Sin nueva entrada de Claude ni cambios en el plan. El Estudio informa doble revisión de «Tu mes», Semáforo y Diagnóstico en claro/oscuro; el candidato oscuro del fósforo quedó excluido porque no pasó su control. Esto es avance de revisión, no una entrega de recursos con huellas cotejadas. Mantener el fósforo vigente en la app hasta la comprobación en teléfono.
 
 Próximo: verificar los recursos separados y sus huellas, y cotejar las láminas pendientes de bienvenida, tienda, objetos, anatomía y «Tu día». No se amplía la aprobación de las dos láminas ya vistas ni se cambia la rama de entrega. Sin integración, merge ni publicación desde diseño.
+
+### 2026-11-30 · Dot · revisión de las 11:00 (Santo Domingo)
+
+Verificado el cierre del Estudio: paquete candidato A–H en `chatgpt/paquete-unico-2026-11-30`, punta `8ff802b1`, con nota de entrega en esa rama. El PDF de Biblioteca abre con 117 páginas y el manifiesto del repositorio lista 235 archivos, `approval: pendiente` e `integration: no_realizada`. El fósforo oscuro A4 no se entregó; H3 es la lámina aprobada de relieve, no nuevos recursos separados para reemplazo. La sala en la rama de Claude aún no muestra acuse posterior al pedido de las 13:30 UTC. No hay prueba en dispositivo del paquete ni nueva aprobación global.
+
+Próximo: mostrar PDF a Marcos para revisión de lo pendiente. Mantener la versión vigente de la app; no integrar, fusionar ni publicar desde diseño.
