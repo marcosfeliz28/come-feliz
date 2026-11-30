@@ -414,6 +414,7 @@ export const en: Translation = {
     networkError: 'Couldn’t connect. Check your internet.',
     emptyRecent: 'Foods you log will show up here.',
     emptyFavorites: 'Tap the heart on a food to keep it handy.',
+    emptyRecipes: "You don't have any recipes yet. Create one with your ingredients.",
     emptyMine: 'Create your own foods and recipes.',
     typeToSearch: 'Type at least 2 letters.',
     recipeTag: 'Recipe',

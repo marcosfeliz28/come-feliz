@@ -258,9 +258,12 @@ function registerIpc(): void {
     return settings.replies;
   });
 
-  handle('chat:messages', async (id: unknown, after: unknown) => {
+  handle('chat:messages', async (id: unknown, after: unknown, window: unknown) => {
     if (!isText(id, 128)) throw new Error('Cliente no válido.');
-    const res = await needClient().messages(id, Number.isSafeInteger(after) ? (after as number) : 0);
+    // The window opens on the newest page ({ latest: true }) or pages back ({ before: seq }); else by `after` cursor.
+    const w = typeof window === 'object' && window !== null ? (window as { latest?: unknown; before?: unknown }) : {};
+    const win = w.latest === true ? { latest: true } : Number.isSafeInteger(w.before) && (w.before as number) > 0 ? { before: w.before as number } : undefined;
+    const res = await needClient().messages(id, Number.isSafeInteger(after) ? (after as number) : 0, win);
     const lastClient = [...res.messages].reverse().find((m) => m.sender === 'client' && m.readAt === null);
     if (lastClient) await needClient().markRead(id, lastClient.seq);
     return res;

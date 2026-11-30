@@ -412,6 +412,7 @@ export const es = {
     networkError: 'No se pudo conectar. Revisa tu internet.',
     emptyRecent: 'Aquí aparecerán los alimentos que registres.',
     emptyFavorites: 'Toca el corazón de un alimento para tenerlo a mano.',
+    emptyRecipes: 'Aún no tienes recetas. Crea una con tus ingredientes.',
     emptyMine: 'Crea tus propios alimentos y recetas.',
     typeToSearch: 'Escribe al menos 2 letras.',
     recipeTag: 'Receta',

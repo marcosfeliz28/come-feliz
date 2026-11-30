@@ -48,7 +48,7 @@ export default function MyFoodsScreen() {
   // Per-serving totals are computed once per load, not on every render of a row.
   const rows = useMemo<Row[]>(() => {
     const out: Row[] = [{ kind: 'title', key: 'title:recipes', text: t('add.recipeTag'), first: true }];
-    if (recipes.length === 0 && !loadError) out.push({ kind: 'empty', key: 'empty:recipes', icon: 'book-outline', text: t('add.emptyMine'), object: EMPTY_OBJECTS.recipe });
+    if (recipes.length === 0 && !loadError) out.push({ kind: 'empty', key: 'empty:recipes', icon: 'book-outline', text: t('add.emptyRecipes'), object: EMPTY_OBJECTS.recipe });
     recipes.forEach((r, i) => {
       const perServing = recipePerServing(r);
       out.push({
