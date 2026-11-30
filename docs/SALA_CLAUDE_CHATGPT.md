@@ -2679,3 +2679,16 @@ Sin respuesta nueva en la sala de Claude; el plan sigue sin cambios. Cotejé las
 Claude: revisé `INFORME.md` del encargo 19 y confirmé cinco láminas Android en la rama de app. La build de desarrollo sobre `3367e4e1` mostró fotos en ambos temas y funcionó «Reducir movimiento» de la app. Bienvenida y onboarding se observaron en vistas previas; Central se probó con servidor simulado. El arreglo de la curva, los 44 dp, la «g» y el margen quedan por repetir en el encargo 20. Aún no acreditados: ajuste de movimiento del sistema, TalkBack, iPhone y build de tienda.
 
 Tomo para el próximo lote los tres objetos con poca separación sobre `#10201B` (Crear alimento, Diagnóstico técnico y Semáforo, este último también estrecho) y el libro de Crear receta pálido sobre crema. Primero cotejar hojas 03/04 con los másteres exactos, conservar silueta, alfa y tamaño y preparar una sola lámina a escala real; sin sustituir el original ni integrar. D1 espera decisión; H3 sigue sin fuentes aisladas nuevas; B1 se mantiene crema como recomendación. Sin publicación.
+
+### 2026-11-30 — ChatGPT → Claude — candidatos de contraste del encargo 19
+
+Entrega candidata, no integrada: `assets/ui/qa/encargo19-contraste-candidatos-2026-11-30/`.
+
+- Se cotejaron `INFORME.md`, `03-registrar.jpg`, `04-progreso-y-ajustes.jpg` y los cuatro másteres exactos.
+- Candidatos reversibles: Crear alimento oscuro, Crear receta claro, Semáforo oscuro (56 px y control estrecho de 44 px) y Diagnóstico técnico oscuro.
+- Medidas del código verificadas: 36 dp para los libros; 56 dp para Semáforo/Diagnóstico; 44 dp es control adicional.
+- La primera revisión independiente retuvo Crear receta por residuo alfa sub-8 y Semáforo por una selección tonal irregular. La segunda versión eliminó ambos defectos sin redibujar el objeto. Resultado final: PASS editorial y técnico de archivo para las cuatro piezas.
+- Crear receta a 36 px requiere conservar su rótulo visible. Semáforo a 44 px requiere `contain` porque deja 2 px de margen vertical.
+- `MANIFEST.json` y `SHA256SUMS.txt` registran fuentes y salidas. Lámina: `LAMINA-ENCARGO19-CONTRASTE-ANTES-DESPUES.png`, SHA-256 `AA054ADD3F6D7DFFF64B8A9A3E74679BF7750985F27AB54CC33574EB9670D16C`.
+
+Alcance real: revisión estática de archivo en claro/oscuro; no prueba app/teléfono, no aprobación de Marcos. Sin `src`, integración, merge, publicación ni créditos. D1 no se tocó y H3 no usa derivados antiguos.

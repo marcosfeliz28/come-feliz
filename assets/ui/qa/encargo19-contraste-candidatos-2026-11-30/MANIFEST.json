@@ -1,0 +1,216 @@
+{
+  "date": "2026-11-30",
+  "status": "candidato_no_integrado",
+  "cost": "0 creditos externos; ajuste local reproducible",
+  "code_sizes_dp": {
+    "crear-alimento": 36,
+    "crear-receta": 36,
+    "semaforo": 56,
+    "diagnostico": 56,
+    "control_adicional": 44
+  },
+  "sources": [
+    {
+      "id": "crear-alimento",
+      "path": "fuentes/crear-alimento-master-1024.png",
+      "sha256": "75C74EAB35C41055802729E01C768B69ECA82DECCFD55C6891C2D2A3C47BC56A",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "crear-receta",
+      "path": "fuentes/crear-receta-master-1024.png",
+      "sha256": "DDF2989DC46F2326FC25530E4D8CFC54A84DAA81BD2A882AEC9C064FDB3DC804",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "semaforo",
+      "path": "fuentes/semaforo-master-1024.png",
+      "sha256": "A40251C49841C772077B7A689003211D45541C1B69C778DC3A31EB05D86AF528",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "id": "diagnostico",
+      "path": "fuentes/diagnostico-master-1024.png",
+      "sha256": "A5016E59DDD18876BA951434D0272AD84C8596BC993D462D279341761DAD8869",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "candidatos/crear-alimento-dark-master-1024.png",
+      "sha256": "5294AD70A55CFCE52D9819E6464519AFFCD20F3E493AC890D3AAEBB80B048F09",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 1139623
+    },
+    {
+      "path": "candidatos/crear-alimento-dark-36px.png",
+      "sha256": "D7FDE043614906832EA5D34E2D76B5414266E715FF4C5F22486CC812FFC8D1AA",
+      "dimensions": [
+        36,
+        36
+      ],
+      "mode": "RGBA",
+      "bytes": 1808
+    },
+    {
+      "path": "candidatos/crear-alimento-dark-44px.png",
+      "sha256": "062E92DA3430288327563EA319A1A44B811C0F8177C56E4F3A03DDC7094E3BAA",
+      "dimensions": [
+        44,
+        44
+      ],
+      "mode": "RGBA",
+      "bytes": 2490
+    },
+    {
+      "path": "candidatos/crear-alimento-dark-168px.png",
+      "sha256": "3C52E6944ED331B9F5E280B52F29824546D4FC0D57D9D370DE94B515806C1227",
+      "dimensions": [
+        168,
+        168
+      ],
+      "mode": "RGBA",
+      "bytes": 25663
+    },
+    {
+      "path": "candidatos/crear-receta-light-master-1024.png",
+      "sha256": "9B660036C876DBDE831CFD98321E15DF3B4CF656FD8B40A4C7F99B7A811D4118",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 1045675
+    },
+    {
+      "path": "candidatos/crear-receta-light-36px.png",
+      "sha256": "EE7C8F8958F564954603DF508263B5B13EF188C8966D912CF3CAF8EE18929F01",
+      "dimensions": [
+        36,
+        36
+      ],
+      "mode": "RGBA",
+      "bytes": 1781
+    },
+    {
+      "path": "candidatos/crear-receta-light-44px.png",
+      "sha256": "7BA3D1CCCDED5ED51C865F7168C69D5119413277B843BE3BC5ED1E1DF659C6CB",
+      "dimensions": [
+        44,
+        44
+      ],
+      "mode": "RGBA",
+      "bytes": 2391
+    },
+    {
+      "path": "candidatos/crear-receta-light-168px.png",
+      "sha256": "ABECD0526D9661C8B33DB9461080046E4638DE16ED6090BE2A8337E7C0C030E2",
+      "dimensions": [
+        168,
+        168
+      ],
+      "mode": "RGBA",
+      "bytes": 25012
+    },
+    {
+      "path": "candidatos/semaforo-dark-master-1024.png",
+      "sha256": "E7BE9B42D99B174E2B6DA454B475A29EDCCDE851D02F0A3C7C29C304911C0D4E",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 441235
+    },
+    {
+      "path": "candidatos/semaforo-dark-44px.png",
+      "sha256": "F1CCA2259C366D871C2238E9F61BFDCF172A97A50E898B30A7E964D9FA25C04E",
+      "dimensions": [
+        44,
+        44
+      ],
+      "mode": "RGBA",
+      "bytes": 2669
+    },
+    {
+      "path": "candidatos/semaforo-dark-56px.png",
+      "sha256": "2813D73A23D765B29E42AFBB10F28516C3B9EC8D0A5CB83AADAE9BFB725EEA02",
+      "dimensions": [
+        56,
+        56
+      ],
+      "mode": "RGBA",
+      "bytes": 3879
+    },
+    {
+      "path": "candidatos/semaforo-dark-168px.png",
+      "sha256": "38ACC4C2581701E3046F5C31C42619AA27C2C876599FC0B5CD883D13DE1EBBB4",
+      "dimensions": [
+        168,
+        168
+      ],
+      "mode": "RGBA",
+      "bytes": 23863
+    },
+    {
+      "path": "candidatos/diagnostico-dark-master-1024.png",
+      "sha256": "0AA147DD7574448537D00EB7C5ABB1DAB8E49017A76772B5CD3FD81B5B836BE0",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 555741
+    },
+    {
+      "path": "candidatos/diagnostico-dark-56px.png",
+      "sha256": "020DC9DFAC65B9E5DC7804B497AA541190D3F00475AD50DBC7F24B557AC2A0C8",
+      "dimensions": [
+        56,
+        56
+      ],
+      "mode": "RGBA",
+      "bytes": 4098
+    },
+    {
+      "path": "candidatos/diagnostico-dark-168px.png",
+      "sha256": "435B82BB0734D391EA31DB7E2701CC55AE6F3CA6FC31D0DE72CA287DF29BC866",
+      "dimensions": [
+        168,
+        168
+      ],
+      "mode": "RGBA",
+      "bytes": 29149
+    },
+    {
+      "path": "LAMINA-ENCARGO19-CONTRASTE-ANTES-DESPUES.png",
+      "sha256": "AA054ADD3F6D7DFFF64B8A9A3E74679BF7750985F27AB54CC33574EB9670D16C",
+      "dimensions": [
+        1800,
+        1420
+      ],
+      "mode": "RGB",
+      "bytes": 176905
+    }
+  ]
+}
