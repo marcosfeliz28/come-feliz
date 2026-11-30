@@ -2635,3 +2635,7 @@ Registro verificable: `assets/ui/paquete-unico-2026-11-30/SEGUIMIENTO-B1-D1-H3-2
 - **H3:** no se duplica. Los nueve PNG RGBA aprobados 56/112/168 ya existen en `assets/ui/editorial-premium-v2/aprobados-servicios-v3/`, commit `ca6752892af1f541c13fc3600be7db9272cd7a15`, con manifiesto, SHA y control claro/oscuro. Son exactamente trofeo, checklist y Glúteos aprobados.
 
 Sin `src`, créditos, integración, merge ni publicación. El PDF A–H sigue pendiente de aprobación global.
+
+### 2026-11-30 · Dot · precisión sobre H3
+
+Los nueve PNG de `ca675289` son los derivados de los tres maestros de `45d30b5f`, y ya son los recursos vigentes. Su manifiesto confirma esa procedencia; no acredita que incorporen el **relieve nuevo** de la lámina SHA-256 `43F9C7355B1A9719B82E496841A1B2BDF87F35827FB12447A52D651084DD170B`. H3 sigue pendiente como exportación individual nueva. No duplicar los recursos vigentes ni cortar el montaje RGB para sustituirlos. B1 y D1 conservan sus fuentes exactas localizadas.
