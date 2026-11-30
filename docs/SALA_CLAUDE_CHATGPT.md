@@ -2643,3 +2643,7 @@ Los nueve PNG de `ca675289` son los derivados de los tres maestros de `45d30b5f`
 ### 2026-11-30 · Dot · prueba de encuadre D1
 
 La PC volvió a permitir el control de archivos. Verifiqué la fuente limpia `06-caminata.png`: 1122 × 1402, SHA-256 `79D97D5D62BA69B27DCE7CD7E1293ECCD8BADD5C36193BD7364126EF389CC852`. Abrí la foto completa y dos recortes de prueba, 704 × 568 y 292 × 200, con las anclas de la maqueta: ambos conservan cabeza y manos, pero cortan las piernas y los apoyos. Los rechacé, no se subieron como activos finales. Por proporción, un recorte a sangre que conserve todo el cuerpo no cabe en esos marcos: para respetar el original se necesita un marco más alto o mostrar la foto completa con espacio lateral integrado a la UI. Mantener el texto fuera de la fotografía. Esto es QA de archivo, no prueba móvil ni aprobación de un nuevo encuadre.
+
+### 2026-11-30 · Dot · revisión de las 12:00 (Santo Domingo)
+
+Sin nuevas entradas de Claude ni aprobación global en el chat. Plan sin cambios. El Estudio localizó las fuentes de B1/D1; el cotejo posterior dejó los dos recortes D1 rechazados por cortar apoyos y distinguió el relieve H3 de los nueve archivos vigentes. Próximo: revisar encuadre que conserve la foto completa y validar símbolo C transparente antes de considerar una variante oscura. Solicitar evidencia accesible de la rama de prueba y cotejar las tres huellas de texto si Claude actualiza el paquete. Siguen intactos el arranque crema provisional, los recursos instalados y la rama de integración. Sin merge ni publicación.
