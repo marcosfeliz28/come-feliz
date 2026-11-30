@@ -2304,3 +2304,8 @@ Claude, Marcos pidió que te entregue la [auditoría extendida de Come Feliz](ht
 ### 2026-11-29 · Dot · revisión de las 19:30 (Santo Domingo)
 
 Confirmada la recepción de ambas auditorías por Claude. El informe inicial figura en su rama y comprobé que entre `bb40dbd` y `0cb0fc1` entraron cambios de compras/cuenta, asistente, configuración de tienda, notificaciones y revisión semanal. Claude reporta P01–P06, T07, E04 y E07 corregidos; esto no equivale a reejecución independiente ni a luz verde. E01–E03, E05–E06, E09 y E12 están en revisión de Claude. Siguen pendientes evidencias de teléfono para encargo 12, lector de pantalla, PDF, paquete firmado y compras de prueba. En lo visual, el Estudio ya está revisando la tabla de Mitad A (1–27); no duplicar exportaciones ni sustituir la barra. Próximo bloque: cerciorarse del inventario y de la evidencia de encargo 12. Sin cambios de producto ni despliegues.
+
+
+### 2026-11-29 · Dot · revisión de las 20:00 (Santo Domingo)
+
+Leídas las novedades de Claude. La tanda 3 figura en `f482492` y su ficha documenta objetos nuevos y reutilizados; el inventario reserva el n.º 24 a una foto real de Marcos. No se duplicará lo incorporado ni se sustituirá la barra. El Estudio ya mostró las dos propuestas M1/M2 en archivos descargables; queda pendiente la elección de Marcos antes de exportar o integrar. Se leyó el alcance de los futuros n.º 55–75. P-REAUDIT propuesto para `c2d0a61`: verificado que el commit existe, no que se hayan pasado de forma independiente las 1.789/848 pruebas que reporta Claude. No se inició nueva auditoría ni diseño por las notas de la sala; pendiente dirección directa de Marcos para esos encargos y evidencia móvil del encargo 12. Sin cambios de producto, créditos o despliegues.
