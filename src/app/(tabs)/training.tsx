@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { HIGGSFIELD_OBJECTS, TANDA3_OBJECTS, TOOL_OBJECTS } from '../../components/approvedObjects';
+import { HIGGSFIELD_ICONS, HIGGSFIELD_OBJECTS, TANDA3_OBJECTS, TOOL_OBJECTS } from '../../components/approvedObjects';
 import { SettingsGear } from '../../components/areaHeader';
 import { ListRow, ServiceHeading } from '../../components/coachServicesEditorial';
 import { ED, EdBrand, EdScreen } from '../../components/editorial';
@@ -25,7 +25,7 @@ export default function TrainingScreen() {
         <View>
           <ListRow icon="planes" photo={HIGGSFIELD_OBJECTS.workout} title={t('areas.training.browseTitle')} text={t('areas.training.browseText')} end="arrow" onPress={() => router.push('/workout')} />
           <ListRow first={false} icon="planes" photo={TOOL_OBJECTS.routines} title={t('routines.title')} text={t('areas.training.mineText')} end="arrow" onPress={() => router.push('/routines')} />
-          <ListRow first={false} icon="planes" title={t('areas.training.createTitle')} text={t('areas.training.createText')} end="arrow" onPress={() => router.push('/routine-edit')} />
+          <ListRow first={false} icon="planes" photo={TOOL_OBJECTS.routines} title={t('areas.training.createTitle')} text={t('areas.training.createText')} end="arrow" onPress={() => router.push('/routine-edit')} />
           <ListRow
             first={false}
             icon="mensajes"
@@ -34,7 +34,7 @@ export default function TrainingScreen() {
             end="arrow"
             onPress={() => (FEATURES.chat ? router.push('/my-plan') : router.navigate('/plans'))}
           />
-          <ListRow first={false} icon="retos" title={t('workout.myRecords')} end="arrow" onPress={() => router.push('/records')} />
+          <ListRow first={false} icon="retos" photo={HIGGSFIELD_ICONS.avisoCoach} title={t('workout.myRecords')} end="arrow" onPress={() => router.push('/records')} />
           {FEATURES.plansPreview && libraryAvailable() && (
             <ListRow first={false} icon="planes" photo={TANDA3_OBJECTS.inv28.row} title={t('plans.library.title')} text={t('plans.library.card', { count: libraryExercises().length })} end="arrow" onPress={() => router.push('/exercises')} />
           )}

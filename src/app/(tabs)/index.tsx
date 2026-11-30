@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, Pressable, useWindowDimensions, View } from 'react-native';
+import { AccessibilityInfo, Pressable, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
 import { Text } from '../../components/typography';
 
 import { AdBanner } from '../../components/AdBanner';
@@ -17,9 +17,9 @@ import { ED, EdBrand, EdIconButton, EdScreen, EdSectionTitle, EdTitle } from '..
 import { BalanceCard, HoyHeroLight, MealPhotoCard, MoveRoutineCard, MovementCard, NutritionCard, TodayPlanCard, WaterCard } from '../../components/hoyEditorial';
 import { TuDiaCard } from '../../components/TuDiaCard';
 import { DayHeader, MealRow, NextStepCard, WhatToEatCard } from '../../components/today';
-import { TANDA3_OBJECTS } from '../../components/approvedObjects';
+import { HIGGSFIELD_ICONS, TANDA3_OBJECTS } from '../../components/approvedObjects';
 import type { IconName } from '../../components/ui';
-import { Card, Divider, ErrorNote, SectionTitle, SwitchRow } from '../../components/ui';
+import { Card, Divider, ErrorNote, LeadCell, SectionTitle, SwitchRow } from '../../components/ui';
 import { UndoBar } from '../../components/UndoBar';
 import { FEATURES, FREE_HISTORY_DAYS } from '../../config';
 import {
@@ -308,16 +308,18 @@ export default function TodayScreen() {
   })();
 
   const wide = width >= 768;
-  const dayRow = (icon: IconName, title: string, subtitle: string, onPress: () => void) => (
+  const dayRow = (icon: IconName, title: string, subtitle: string, onPress: () => void, image?: ImageSourcePropType) => (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={`${title}. ${subtitle}`}
       style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 64, paddingVertical: spacing.sm, opacity: pressed ? 0.7 : 1 })}
     >
-      <View style={{ width: 40, height: 40, borderRadius: radius.md, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}>
-        <Ionicons name={icon} size={22} color={c.brand} accessibilityElementsHidden importantForAccessibility="no" />
-      </View>
+      <LeadCell image={image}>
+        <View style={{ width: 40, height: 40, borderRadius: radius.md, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}>
+          <Ionicons name={icon} size={22} color={c.brand} accessibilityElementsHidden importantForAccessibility="no" />
+        </View>
+      </LeadCell>
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
         <Text style={{ color: c.textMuted, fontSize: font.small }}>{subtitle}</Text>
@@ -404,7 +406,7 @@ export default function TodayScreen() {
 
       <View style={{ gap: spacing.md }}>
         <SectionTitle>{t('diary.yourDay')}</SectionTitle>
-        <Card style={{ paddingVertical: spacing.xs }}>
+        <Card leadCell style={{ paddingVertical: spacing.xs }}>
           {pendingPhotos > 0 && (
             <>
               {dayRow('images-outline', t('pending.todayCard', { count: pendingPhotos }), t('pending.todayCardHint'), () => router.push('/pending-photos'))}
@@ -413,6 +415,7 @@ export default function TodayScreen() {
           )}
           <SwitchRow
             icon="checkmark-done-outline"
+            image={HIGGSFIELD_ICONS.termineDia}
             title={t('diary.dayComplete')}
             subtitle={t('diary.dayCompleteHint')}
             value={complete}
@@ -440,6 +443,7 @@ export default function TodayScreen() {
                 ? t('diary.lastWeight', { value: `${formatNumber(displayWeight(weight.kg, profile.units), locale, 1)} ${weightUnit(profile.units)}` })
                 : t('diary.logWeight'),
               () => router.push('/weight'),
+              HIGGSFIELD_ICONS.pesoHoy,
             )}
         </Card>
       </View>
