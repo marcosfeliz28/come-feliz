@@ -59,7 +59,7 @@ todo cuando quiera (tabla siguiente).
 | Todavía no se ha mandado nada | Reto sin empezar: todo, si lo pide | Todo, si lo pide, sin preguntas |
 | Ya se mandó una parte | Reto empezado: nada (puede volver a empezarlo una vez) | **Las semanas que faltan por mandar**, si lo reclama |
 | Ya se mandó todo, o terminó | Nada | Nada |
-| No vio los resultados esperados | Nada | Nada: dependen de seguir el plan al pie de la letra y son individuales |
+| No vio los resultados esperados | Nada | Nada: los resultados son individuales y dependen de muchos factores; no se prometen |
 | Enfermedad, viaje o lesión | — | Pausa, una vez, hasta 14 días, en lugar de devolución |
 
 **El cálculo de una reclamación:** precio pagado × semanas que faltan por mandar ÷ semanas del plan,
