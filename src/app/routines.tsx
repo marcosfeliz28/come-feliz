@@ -3,9 +3,11 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 
+import { ExerciseThumb } from '../components/ExerciseThumb';
 import { Text } from '../components/typography';
 import { Button, Card, EmptyState, ErrorNote, IconButton, ListRow, Loading, PageHeader, Screen, Small } from '../components/ui';
 import { currentLocale } from '../i18n';
+import { exerciseThumb } from '../lib/exerciseThumb';
 import { ownExercise } from '../lib/ownExercises';
 import { duplicateRoutine, removeRoutine, ROUTINE_LIMITS, type Routine, unavailableItems } from '../lib/routines';
 import { newRoutineId, readRoutines, writeRoutines } from '../lib/routineStore';
@@ -91,6 +93,7 @@ export default function RoutinesScreen() {
             <ListRow
               key={r.id}
               icon="list-outline"
+              image={r.items[0] && exerciseThumb(r.items[0].exercise)}
               title={r.name}
               subtitle={summary(r)}
               chevron
@@ -109,6 +112,11 @@ export default function RoutinesScreen() {
                   {t('routines.unavailableCount', { count: unavailableItems(r.items).length })}
                 </Text>
               )}
+            </View>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+              {r.items.map((item, i) => (
+                <ExerciseThumb key={i} id={item.exercise} size={48} />
+              ))}
             </View>
             <Button title={t('routines.start')} icon="play-outline" onPress={() => router.push({ pathname: '/routine-run', params: { id: r.id } })} />
             <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: spacing.sm }}>

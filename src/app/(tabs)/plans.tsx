@@ -4,22 +4,22 @@ import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { BlockTitle, ListRow, PreviewLine, ServiceHeading, ServicePage } from '../components/coachServicesEditorial';
-import { Text } from '../components/typography';
-import { ErrorNote } from '../components/ui';
-import { BRAND, FEATURES } from '../config';
-import { getExampleService, type PlanService } from '../db/planRepo';
-import { todayKey } from '../lib/dates';
-import { TANDA3_OBJECTS } from '../components/approvedObjects';
-import { libraryAvailable, libraryExercises } from '../lib/exerciseLibrary';
-import { loadKeepingData } from '../lib/loadGuard';
-import { dayForDate, GUIDE_DAYS } from '../lib/guideExample';
-import { edType, useColors } from '../theme';
+import { SettingsGear } from '../../components/areaHeader';
+import { BlockTitle, ListRow, PreviewLine, ServiceHeading } from '../../components/coachServicesEditorial';
+import { ED, EdBrand, EdScreen } from '../../components/editorial';
+import { Text } from '../../components/typography';
+import { ErrorNote } from '../../components/ui';
+import { BRAND, FEATURES } from '../../config';
+import { getExampleService, type PlanService } from '../../db/planRepo';
+import { todayKey } from '../../lib/dates';
+import { loadKeepingData } from '../../lib/loadGuard';
+import { dayForDate, GUIDE_DAYS } from '../../lib/guideExample';
+import { edType, useColors } from '../../theme';
 
 /**
- * «Retos y planes» (proposal v2; the style approved on 4 October 2026): who the coach is, the example
- * guide when there is one, and the three products. The glute plan has no content or price yet, so it
- * is shown as coming soon and does not open.
+ * The «Planes» area (owner, 30 Nov 2026; style of «Retos y planes», approved 4 October 2026): the products, what the
+ * coach delivered and the example guide. The glute plan, the diet alone and the monthly routine have no content or
+ * product yet: they are shown as unavailable and do not open (no price is made up). No plan asks to count macros.
  */
 export default function PlansScreen() {
   const { t } = useTranslation();
@@ -43,11 +43,12 @@ export default function PlansScreen() {
     }, [load]),
   );
 
-  if (!FEATURES.plansPreview) return null;
-
+  const preview = FEATURES.plansPreview;
   const planOpen = (FEATURES.plansStore && FEATURES.chat) || FEATURES.plansPreview;
   return (
-    <ServicePage>
+    <EdScreen contentStyle={{ gap: 0 }}>
+      <EdBrand look="split" right={<SettingsGear />} />
+      <View style={{ paddingHorizontal: ED.margin, paddingTop: 12, gap: 22 }}>
       <ServiceHeading eyebrow={t('plans.hub.eyebrow')} title={t('plans.sectionTitle')} subtitle={t('plans.hub.subtitle', { coach })} />
       <PreviewLine />
       {/* Shown to everyone since 29 November 2026 (plansPreview is on in every build): say it is an example. */}
@@ -56,47 +57,49 @@ export default function PlansScreen() {
       <View>
         <ListRow
           icon="retos"
-          photo={require('../../assets/plans/fila-reto.webp')}
+          photo={require('../../../assets/plans/fila-reto.webp')}
           title={t('plans.guideTitle')}
           text={t('coachS2.guideRow')}
-          end="arrow"
-          onPress={() => router.push({ pathname: '/plan-product', params: { kind: 'guide' } })}
+          end={preview ? 'arrow' : t('plans.hub.unavailable')}
+          onPress={preview ? () => router.push({ pathname: '/plan-product', params: { kind: 'guide' } }) : null}
         />
         {/* Personalized plans (Fase C): 4 to 16 weeks, chosen on the plan's own screen. */}
         <ListRow
           first={false}
           icon="planes"
-          photo={require('../../assets/plans/fila-plan.webp')}
+          photo={require('../../../assets/plans/fila-plan.webp')}
           title={t('plans.planTitle')}
           text={t('coachS2.planRow', { coach })}
           end={planOpen ? 'arrow' : t('plans.hub.unavailable')}
           onPress={planOpen ? () => router.push({ pathname: '/plan-product', params: { kind: 'plan', weeks: '8' } }) : null}
         />
-        <ListRow first={false} icon="planes" photo={require('../../assets/plans/fila-gluteos.webp')} title={t('plans.hub.glutesTitle')} text={t('coachS2.glutesRow')} end={t('plans.hub.unavailable')} />
+        <ListRow first={false} icon="planes" photo={require('../../../assets/plans/fila-gluteos.webp')} title={t('plans.hub.glutesTitle')} text={t('coachS2.glutesRow')} end={t('plans.hub.unavailable')} />
+        <ListRow first={false} icon="planes" title={t('areas.plans.dietTitle')} text={t('areas.plans.dietText')} end={t('plans.hub.unavailable')} />
+        <ListRow first={false} icon="planes" title={t('areas.plans.routineTitle')} text={t('areas.plans.routineText')} end={t('plans.hub.unavailable')} />
+        <ListRow
+          first={false}
+          icon="mensajes"
+          title={t('myPlan.title')}
+          text={t('areas.plans.mineText', { coach })}
+          end={FEATURES.chat ? 'arrow' : t('plans.hub.unavailable')}
+          onPress={FEATURES.chat ? () => router.push('/my-plan') : null}
+        />
       </View>
+      <Text style={[{ color: c.edMuted }, edType('body')]}>{t('areas.plans.noMacros')}</Text>
 
       <Text style={[{ color: c.edMuted }, edType('body')]}>{t('coachS2.roleNote')}</Text>
 
-      {(example || loadError || libraryAvailable()) && (
+      {(example || loadError) && (
       <View style={{ gap: 6 }}>
         <BlockTitle>{t('coachS2.resources')}</BlockTitle>
         {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
         <View>
           {example && <ListRow icon="retos" title={t('plans.guide.coachRow')} text={exampleStatus(example, t)} end="arrow" onPress={() => router.push('/guide')} />}
-          {libraryAvailable() && (
-            <ListRow
-              first={!example}
-              icon="planes"
-              photo={TANDA3_OBJECTS.inv28.row}
-              title={t('plans.library.title')}
-              text={t('plans.library.card', { count: libraryExercises().length })}
-              onPress={() => router.push('/exercises')}
-            />
-          )}
         </View>
       </View>
       )}
-    </ServicePage>
+      </View>
+    </EdScreen>
   );
 }
 

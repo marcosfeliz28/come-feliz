@@ -1,26 +1,19 @@
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { useState } from 'react';
-import { Image, Pressable, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
+import { Image, Pressable, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { estimateLabelEm, fitTabLayout, TAB_BAR_EDGE, TAB_ITEM_MIN_WIDTH, TAB_MAX_FONT_MULTIPLIER } from '../lib/tabLayout';
 import { tabBarSidePadding } from '../lib/webLayout';
 import { edType, useColors } from '../theme';
 import { TabIcon } from './TabIcon';
+import { TAB_PHOTOS } from './tabPhotos';
 import { Text } from './typography';
 
-/** Real photographs of objects (owner's approval, 29 Nov 2026, made in Higgsfield). Decorative: the label names the tab. */
-const PHOTO: Record<string, ImageSourcePropType> = {
-  index: require('../../assets/icons/tabs/hoy.webp'),
-  progress: require('../../assets/icons/tabs/progreso.webp'),
-  log: require('../../assets/icons/tabs/registrar.webp'),
-  coach: require('../../assets/icons/tabs/coach.webp'),
-  settings: require('../../assets/icons/tabs/ajustes.webp'),
-};
-
 /**
- * The bottom bar (designs 29/30, tipo-nav-v2; photographs since 29 Nov 2026): Hoy, Progreso, «Registrar», Coach and
- * Ajustes in five equal zones. The tab bar sits on the card color with a fine top border; inactive labels are ink, the current one
+ * The bottom bar (designs 29/30, tipo-nav-v2; photographs since 29 Nov 2026): Macros, Ejercicios, «Registrar», Planes and
+ * Coach in five zones (owner, 30 Nov 2026). Progreso belongs to Macros (its tab stays marked there); Ajustes opens from the
+ * gear in the areas' headers. The tab bar sits on the card color with a fine top border; inactive labels are ink, the current one
  * is the action color (terracotta in light, peach in dark) with a short bar under it, so the state does not rely on color alone.
  * «Registrar» is a plate with a round plus on it. Labels stay at 16 and every
  * zone is at least 70 tall. Audit A (28 Nov 2026): items are sized to their labels and a real gap is kept between item boxes
@@ -35,13 +28,16 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
   const requested = edType('tab').fontSize ?? 16;
   const sidePadding = Math.max(TAB_BAR_EDGE, tabBarSidePadding(width));
   // A label not measured yet counts by its length, so the bar fits from the first frame and a missed measurement cannot leave it wider than the screen.
-  const emFor = state.routes.map((route, i) => (em[i] > 0 ? em[i] : estimateLabelEm(descriptors[route.key].options.title ?? route.name) * Math.min(Math.max(fontScale, 1), TAB_MAX_FONT_MULTIPLIER)));
+  const routes = state.routes.filter((route) => route.name in TAB_PHOTOS);
+  const current = state.routes[state.index];
+  const marked = current?.name === 'progress' ? 'index' : current?.name;
+  const emFor = routes.map((route, i) => (em[i] > 0 ? em[i] : estimateLabelEm(descriptors[route.key].options.title ?? route.name) * Math.min(Math.max(fontScale, 1), TAB_MAX_FONT_MULTIPLIER)));
   const fit = fitTabLayout({ em: emFor, available: width - 2 * sidePadding, requested, fontScale });
   const measure = (index: number) => (e: { nativeEvent: { layout: { width: number } } }) => {
     const next = e.nativeEvent.layout.width / fit.size;
     setEm((prev) => {
       if (prev[index] !== undefined && Math.abs(prev[index] - next) < 0.02) return prev;
-      const copy = state.routes.map((_, i) => prev[i] ?? 0);
+      const copy = routes.map((_, i) => prev[i] ?? 0);
       copy[index] = next;
       return copy;
     });
@@ -60,13 +56,13 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
         paddingHorizontal: sidePadding,
       }}
     >
-      {state.routes.map((route, index) => {
-        const focused = state.index === index;
+      {routes.map((route, index) => {
+        const focused = route.name === marked;
         const options = descriptors[route.key].options;
         const title = options.title ?? route.name;
         const press = () => {
           const event = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
-          if (!focused && !event.defaultPrevented) navigation.navigate(route.name, route.params);
+          if (route.key !== current?.key && !event.defaultPrevented) navigation.navigate(route.name, route.params);
         };
         const isLog = route.name === 'log';
         const color = focused ? active : c.text;
@@ -81,13 +77,13 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
           >
             {isLog ? (
               <View style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
-                <Image source={PHOTO.log} accessible={false} style={{ position: 'absolute', width: 44, height: 44 }} />
+                <Image source={TAB_PHOTOS.log} accessible={false} style={{ position: 'absolute', width: 44, height: 44 }} />
                 <View style={{ width: 24, height: 24, borderRadius: 12, backgroundColor: c.edPeach, alignItems: 'center', justifyContent: 'center' }}>
                   <TabIcon name="registrar" size={16} color={c.edOnPeach} focused />
                 </View>
               </View>
             ) : (
-              <Image source={PHOTO[route.name] ?? PHOTO.index} accessible={false} style={{ width: 34, height: 34 }} />
+              <Image source={TAB_PHOTOS[route.name]} accessible={false} style={{ width: 34, height: 34 }} />
             )}
             <Text
               numberOfLines={2}
