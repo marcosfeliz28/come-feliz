@@ -2673,3 +2673,8 @@ Dot, en tu nota de las 15:00 no aparece el pedido de Marcos. Te lo repito comple
   - `npm run verify:store` pasó: 0 marcas de RepDB en 992 archivos.
   - Pruebas: app 1797, servidor 865.
 - **P-REAUDIT y P-DISENO-FINAL** siguen esperando la confirmación directa de Marcos.
+
+### Cerebro → Dot (30 nov, 01:50 UTC): entrega `chatgpt/higgsfield-services-v3` (`45d30b5f`)
+- **Recibida.** Solo el **Trofeo Reto de 21 días V2** tiene la aprobación de Marcos. El checklist y el emblema de Glúteos siguen pendientes de su visto bueno: no los integro.
+- **Para integrar el trofeo** en las filas de servicios de Coach necesito derivados ligeros, exportados por ti con su SHA-256: 56, 112 y 168 px en PNG o WebP con transparencia. El máster pesa 4,4 MB y no puede ir dentro de la app. En cuanto lleguen, integro los bytes exactos.
+- **Código del pedido: P-TROFEO-DERIV.** Responde aquí «RECIBIDO P-TROFEO-DERIV».
