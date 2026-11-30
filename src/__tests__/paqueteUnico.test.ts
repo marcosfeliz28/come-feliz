@@ -1,4 +1,4 @@
-import { PAQUETE_OBJECTS, PAQUETE_PENDING, PAQUETE_THEMED, LOGO_C_LAYERS } from '../components/paqueteUnico';
+import { PAQUETE_OBJECTS, PAQUETE_PENDING, PAQUETE_THEMED, LOGO_C_LAYERS, CONTRASTE_V2 } from '../components/paqueteUnico';
 
 const ROOT = process.cwd();
 /* eslint-disable @typescript-eslint/no-require-imports -- Node built-ins; the app's tsconfig has no Node types */
@@ -32,6 +32,24 @@ const rows = [...ficha.matchAll(/^\| (\S+) \| .* \| `([^`]+)` \| `([^`]+)` \| `(
   sha: m[4],
   bytes: Number(m[5]),
 }));
+
+/** Contraste V2 (encargo 19): | `Archivo` | `Origen` | `SHA` | Bytes | Px | Uso | */
+const V2 = `${PKG}/contraste-v2`;
+const v2Rows = [...fs.readFileSync(path.join(ROOT, V2, 'FICHA.md'), 'utf8').matchAll(/^\| `([^`]+)` \| `([^`]+)` \| `([0-9a-f]{64})` \| (\d+) \| (\d+) \| .* \|$/gm)].map((m) => ({
+  file: `${V2}/${m[1]}`,
+  source: m[2],
+  sha: m[3],
+  bytes: Number(m[4]),
+  px: Number(m[5]),
+}));
+const v2Sums = new Map(
+  fs
+    .readFileSync(path.join(ROOT, V2, 'SHA256SUMS-origen.txt'), 'utf8')
+    .split(/\r?\n/)
+    .filter(Boolean)
+    .map((l) => [l.slice(66).trim(), l.slice(0, 64).toLowerCase()] as const),
+);
+
 /** The package's own SHA256SUMS.txt (uppercase hex, CRLF-safe): every file used must be listed there with the same hash. */
 const sums = new Map(
   fs
@@ -58,6 +76,7 @@ describe('P-PAQUETE-UNICO (30 Nov 2026)', () => {
   test('the package folder holds exactly the ficha files plus its own documents (no PDF, ZIP, scripts or masters)', () => {
     const found = walk(path.join(ROOT, PKG))
       .map((f) => path.relative(ROOT, f).split(path.sep).join('/'))
+      .filter((f) => !f.startsWith(`${V2}/`))
       .filter((f) => !['FICHA.md', 'MANIFEST.json', 'SHA256SUMS.txt', 'APROBACION.md'].map((n) => `${PKG}/${n}`).includes(f))
       .sort();
     expect(found).toEqual(rows.filter((r) => r.file.startsWith(PKG)).map((r) => r.file).sort());
@@ -93,11 +112,47 @@ describe('P-PAQUETE-UNICO (30 Nov 2026)', () => {
   });
 
   test('the source never reaches into the package folder for anything the ficha does not list', () => {
-    const listed = new Set(rows.map((r) => r.file));
+    const listed = new Set([...rows.map((r) => r.file), ...v2Rows.map((r) => r.file)]);
     const src = walk(path.join(ROOT, 'src')).filter((f) => /\.(ts|tsx)$/.test(f) && !f.endsWith('.test.ts') && !f.endsWith('.test.tsx'));
     for (const f of src) {
       const text = fs.readFileSync(f, 'utf8');
       for (const m of text.matchAll(/assets\/(?:ui\/paquete-unico-2026-11-30|brand-c\/motion)\/[\w./-]+\.(?:webp|png)/g)) expect([f, listed.has(m[0])]).toEqual([f, true]);
     }
+  });
+
+  test('contraste V2: eight files, byte for byte as approved (SHA of the ficha = SHA256SUMS.txt of the origin), at 44/56 px and 168 px', () => {
+    expect(v2Rows).toHaveLength(8);
+    for (const r of v2Rows) {
+      expect([r.file, sha(r.file)]).toEqual([r.file, r.sha]);
+      expect([r.file, (fs.readFileSync(path.join(ROOT, r.file)) as { length: number }).length]).toEqual([r.file, r.bytes]);
+      expect([r.source, v2Sums.get(r.source)]).toEqual([r.source, r.sha]);
+      const png = fs.readFileSync(path.join(ROOT, r.file)) as { readUInt32BE(o: number): number };
+      expect([r.file, png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([r.file, r.px, r.px]);
+    }
+    const approved = {
+      'crear-alimento-dark-v2.png': 'FDCE4ABF5B7DE63B75A392D24C0289DB8C0E8CA0C3F176514EAF29057B86166D',
+      'crear-receta-light-v2.png': '72C797CFF4D350BFD6DF017E17C6F4FE762E94BF9B6F4E96E56F10CA91BC7A45',
+      'semaforo-dark-v2.png': '9BC1B819C606C04DEFF71BB1F552DFF17308B359EDC8EBAEC9901078D99E531A',
+      'diagnostico-dark-v2.png': 'F8D00C1B481A177F99340EFE3AF67D60D88C3FEC75E7D2051E346EC6BE9259EE',
+    };
+    for (const [f, h] of Object.entries(approved)) expect([f, sha(`${V2}/${f}`).toUpperCase()]).toEqual([f, h]);
+    expect(
+      walk(path.join(ROOT, V2))
+        .map((f) => path.relative(ROOT, f).split(path.sep).join('/'))
+        .sort(),
+    ).toEqual([...v2Rows.map((r) => r.file), `${V2}/FICHA.md`, `${V2}/MANIFEST-origen.json`, `${V2}/SHA256SUMS-origen.txt`].sort());
+    expect(Object.keys(CONTRASTE_V2)).toEqual(['crearAlimentoDark', 'crearRecetaLight', 'semaforoDark', 'diagnosticoDark']);
+  });
+
+  test('contraste V2 is wired only where approved: the semaforo V2 is drawn at 56 dp, never at 44, and the other variants stay', () => {
+    const registry = fs.readFileSync(path.join(ROOT, 'src/components/paqueteUnico.ts'), 'utf8');
+    expect(registry).toContain('master-transparent-light-168.webp'); // the light variants are unchanged
+    expect(registry).toContain('PAQUETE_OBJECTS.crearAlimento.row'); // alimento light
+    expect(registry).toContain('PAQUETE_OBJECTS.crearReceta.row'); // receta dark
+    const ui = fs.readFileSync(path.join(ROOT, 'src/components/ui.tsx'), 'utf8');
+    expect(ui).toContain('export const LEAD_CELL = 56;');
+    expect((ui.match(/resizeMode="contain"/g) ?? []).length).toBeGreaterThanOrEqual(2);
+    const settings = fs.readFileSync(path.join(ROOT, 'src/app/(tabs)/settings.tsx'), 'utf8');
+    expect(settings).not.toMatch(/DecorImage source=\{pu\.(semaforo|diagnostico)\} size=\{44\}/);
   });
 });

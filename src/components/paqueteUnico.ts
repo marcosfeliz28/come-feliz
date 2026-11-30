@@ -27,11 +27,37 @@ export const PAQUETE_THEMED: Record<'tuMes' | 'semaforo' | 'diagnostico', Pair> 
   },
 };
 
+/**
+ * Contraste V2 (ChatGPT, encargo 19; Marcos: «Perfecto! Aprobadas todas», 30 Nov 2026), SOLO para probar en teléfono; ficha en
+ * assets/ui/paquete-unico-2026-11-30/contraste-v2/FICHA.md. Each piece replaces only its approved variant; the other variant stays as it was.
+ * Metro picks `x.png` (1x) or `x@3x.png` (168 px, the package's own derivative of the same master) by itself.
+ * - crear alimento: dark, 44 dp (Registrar chip). - crear receta: light, 44 dp (Registrar chip).
+ * - semáforo and diagnóstico: dark, 56 dp (Ajustes). The semáforo V2 is NOT approved at 44 dp: it is only drawn at 56 (SwitchRow of Ajustes).
+ */
+export const CONTRASTE_V2 = {
+  crearAlimentoDark: require('../../assets/ui/paquete-unico-2026-11-30/contraste-v2/crear-alimento-dark-v2.png') as ImageSourcePropType,
+  crearRecetaLight: require('../../assets/ui/paquete-unico-2026-11-30/contraste-v2/crear-receta-light-v2.png') as ImageSourcePropType,
+  semaforoDark: require('../../assets/ui/paquete-unico-2026-11-30/contraste-v2/semaforo-dark-v2.png') as ImageSourcePropType,
+  diagnosticoDark: require('../../assets/ui/paquete-unico-2026-11-30/contraste-v2/diagnostico-dark-v2.png') as ImageSourcePropType,
+};
+
 /** The A1–A3 picture of the current scheme. Call it at the top of the component (it reads the theme). */
 export function usePaqueteThemed(): Record<keyof typeof PAQUETE_THEMED, ImageSourcePropType> {
   const light = useIsLight();
   const pick = (p: Pair) => (light ? p.light : p.dark);
-  return { tuMes: pick(PAQUETE_THEMED.tuMes), semaforo: pick(PAQUETE_THEMED.semaforo), diagnostico: pick(PAQUETE_THEMED.diagnostico) };
+  return {
+    tuMes: pick(PAQUETE_THEMED.tuMes),
+    semaforo: light ? PAQUETE_THEMED.semaforo.light : CONTRASTE_V2.semaforoDark,
+    diagnostico: light ? PAQUETE_THEMED.diagnostico.light : CONTRASTE_V2.diagnosticoDark,
+  };
+}
+
+/** The «Crear alimento» / «Crear receta» chip pictures (44 dp) of the current scheme: V2 only in the approved variant. */
+export function crearChipObjects(light: boolean): { alimento: ImageSourcePropType; receta: ImageSourcePropType } {
+  return {
+    alimento: light ? PAQUETE_OBJECTS.crearAlimento.row : CONTRASTE_V2.crearAlimentoDark,
+    receta: light ? CONTRASTE_V2.crearRecetaLight : PAQUETE_OBJECTS.crearReceta.row,
+  };
 }
 
 const obj = (row: ImageSourcePropType, empty: ImageSourcePropType) => ({ row, empty: { size1x: empty, size2x: empty } as EmptyObject });

@@ -106,6 +106,7 @@ export function LeadCell({ image, children }: { image?: ImageSourcePropType; chi
           importantForAccessibility="no-hide-descendants"
           source={image}
           style={{ width: LEAD_CELL, height: LEAD_CELL }}
+          resizeMode="contain"
         />
       ) : (
         children
@@ -123,6 +124,7 @@ export function DecorImage({ source, size = LEAD_CELL }: { source: ImageSourcePr
       importantForAccessibility="no-hide-descendants"
       source={source}
       style={{ width: size, height: size }}
+      resizeMode="contain"
     />
   );
 }

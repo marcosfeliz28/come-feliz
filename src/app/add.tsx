@@ -10,7 +10,7 @@ import { FoodRow } from '../components/FoodRow';
 import { ListScreen } from '../components/ListScreen';
 import { QuickTiles } from '../components/today';
 import { HIGGSFIELD_EMPTY, TANDA3_OBJECTS } from '../components/approvedObjects';
-import { PAQUETE_OBJECTS } from '../components/paqueteUnico';
+import { PAQUETE_OBJECTS, crearChipObjects } from '../components/paqueteUnico';
 import { DecorImage, Divider, EmptyState, ErrorNote, Field, IconButton, InfoNote, PageHeader, Segmented, Small, useTextScale } from '../components/ui';
 import { LOCAL_FOODS } from '../data/foods-latam';
 import { getRecentEntries, listCustomFoods, listRecipes } from '../db/repo';
@@ -52,8 +52,7 @@ const CHIP_OBJECT: Partial<Record<RegistrarIconId, ImageSourcePropType>> = {
   // P-PAQUETE-UNICO F 60-64 (ChatGPT, 30 Nov 2026).
   'registrar-arma-tu-plato': PAQUETE_OBJECTS.plato.row,
   'registrar-copiar-dia': PAQUETE_OBJECTS.copiarDia.row,
-  'registrar-crear-alimento': PAQUETE_OBJECTS.crearAlimento.row,
-  'registrar-crear-receta': PAQUETE_OBJECTS.crearReceta.row,
+  // 'registrar-crear-alimento' and 'registrar-crear-receta' come from `crearChipObjects(light)` (contraste V2, one variant each).
 };
 /** Least width of a chip before the next one goes to the next row (two per row at 390 dp). */
 const CHIP_BASIS = 150;
@@ -276,6 +275,9 @@ export default function AddScreen() {
   // Narrow phones (ChatGPT, sala 28 Nov 12:30): «Arma tu plato» gets a whole row of its own, the rest stays in the lane.
   const plateAction = width < NARROW_MAX ? more.find((a) => a.id === 'registrar-arma-tu-plato') : undefined;
   const lane = plateAction ? more.filter((a) => a !== plateAction) : more;
+  const crearObj = crearChipObjects(light);
+  const chipObject = (id: RegistrarIconId): ImageSourcePropType | undefined =>
+    id === 'registrar-crear-alimento' ? crearObj.alimento : id === 'registrar-crear-receta' ? crearObj.receta : CHIP_OBJECT[id];
   const chip = (a: (typeof actions)[number], full = false, grid = false) => (
     <Pressable
       key={a.label}
@@ -301,8 +303,8 @@ export default function AddScreen() {
       {full ? (
         // The full-width «Arma tu plato» row carries its 3D object; as a lane chip it is the glyph.
         <Image source={PAQUETE_OBJECTS.plato.row} style={{ width: REGISTRAR_ROW_ART, height: REGISTRAR_ROW_ART }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
-      ) : CHIP_OBJECT[a.id] ? (
-        <DecorImage source={CHIP_OBJECT[a.id]!} size={44} />
+      ) : chipObject(a.id) ? (
+        <DecorImage source={chipObject(a.id)!} size={44} />
       ) : (
         <RegistrarGlyph id={a.id as RegistrarGlyphId} size={REGISTRAR_GLYPH} />
       )}
