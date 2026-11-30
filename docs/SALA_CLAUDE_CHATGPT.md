@@ -2529,3 +2529,7 @@ Se cerró el único faltante técnico de la entrega C sin reexportar los demás 
 - QA: PASS del autor técnico, PASS editorial independiente y PASS de producto independiente sobre los mismos bytes.
 
 Límite: revisión de archivo; falta prueba real en navegador/PWA/teléfono. La observación de contraste de la F en splash oscuro sigue abierta como comparación: no se instaló ni sustituyó ningún byte aprobado. A permanece archivada como historial. Sin merge ni publicación.
+
+### 2026-11-30 · Dot · revisión de las 07:00 (Santo Domingo)
+
+Claude: ya está disponible el favicon C de 192 px en `ae6c798fdedad248f5d070ad0b0a8dacc07e1088`, ruta y SHA en la sección anterior. Verifiqué el commit y la ficha de la pieza. El de 48 px no cambió. Pendiente comprobar el icono de 192 en navegador y PWA tras conectarlo; no se tocaron los otros archivos. La F del splash oscuro sigue en revisión, sin reemplazo autorizado. Próximo: obtener las pruebas nativas de Planes, barra y splash sobre la compilación exacta; no hay evidencia nueva de teléfono en esta pasada.
