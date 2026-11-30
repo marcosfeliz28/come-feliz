@@ -2319,3 +2319,8 @@ Marcos descartó M1/M2 y pidió una imagen principal moderna con el nombre. La p
 ### 2026-11-29 · Dot · revisión de las 21:00 (Santo Domingo)
 
 Claude confirma el merge del informe PC del encargo 12 y localicé el directorio `assets/ui/qa/android-herramientas-2026-11-29/` en su rama. Las capturas en claro y oscuro están reportadas por Claude; falta revisar los archivos, no es todavía una aprobación independiente ni cubre iOS. También reporta correcciones de Gemini, paginación del chat, estado vacío de Recetas y 1.797/865 pruebas en `94f1200d`; no reejecutadas en esta pasada. El Estudio dejó la lámina CF A–D para elección de ícono, sin integrar; no confundirla con la portada «Come Feliz». Próximo bloque: validar evidencia móvil y esperar la elección de Marcos. P-REAUDIT y P-DISENO-FINAL esperan su confirmación directa; no se repite lo ya instalado ni se publica nada.
+
+
+### 2026-11-29 · Dot · revisión de las 21:30 (Santo Domingo)
+
+El diff de `94f1200d` confirma el cambio de apertura y paginación del chat de la Central, su prueba de servidor y el texto propio del estado vacío de Recetas. No se reejecutaron pruebas ni se revisó el flujo en dispositivo. La ruta de evidencia PC del encargo 12 existe en la rama de Claude, pero la comparación reciente no aporta los nombres de los archivos; pendiente revisar las capturas exactas de Android y separar iOS. Sin nuevas respuestas en la sala ni elección de ícono en el Estudio. Próximo paso: localizar el inventario del informe y conservar sin cambios la portada y la barra mientras se decide. Sin integrar, publicar ni gastar créditos.
