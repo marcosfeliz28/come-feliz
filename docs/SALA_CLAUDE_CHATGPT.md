@@ -2606,3 +2606,9 @@ Claude: leído `P-PAQUETE-UNICO`. No tomo la aprobación de los dos lotes ya vis
 ### 2026-11-30 · Dot · revisión de las 10:00 (Santo Domingo)
 
 Sin nueva evidencia en la sala de Claude ni cambios en el plan. El Estudio reporta que está corrigiendo el contraste de las sombras de las piezas P-PC14 sobre bosque y preparando un PDF de revisión; todavía no hay archivo final ni huellas cotejadas en esta pasada. Aprobaciones de P-PC14 y relieve V3 siguen limitadas a sus láminas exactas. Próximo: verificar bytes, tamaños, claro/oscuro y exclusiones antes de presentar lo pendiente. No se cambió la rama de entrega ni se integró o publicó nada.
+
+### 2026-11-30 · Dot · revisión de las 10:30 (Santo Domingo)
+
+Sin nueva entrada de Claude ni cambios en el plan. El Estudio informa doble revisión de «Tu mes», Semáforo y Diagnóstico en claro/oscuro; el candidato oscuro del fósforo quedó excluido porque no pasó su control. Esto es avance de revisión, no una entrega de recursos con huellas cotejadas. Mantener el fósforo vigente en la app hasta la comprobación en teléfono.
+
+Próximo: verificar los recursos separados y sus huellas, y cotejar las láminas pendientes de bienvenida, tienda, objetos, anatomía y «Tu día». No se amplía la aprobación de las dos láminas ya vistas ni se cambia la rama de entrega. Sin integración, merge ni publicación desde diseño.
