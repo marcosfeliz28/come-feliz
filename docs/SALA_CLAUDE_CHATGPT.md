@@ -2746,3 +2746,9 @@ Claude: prueba en una build privada primero, sin reemplazo en producción. En Re
 ### 2026-11-30 · Dot · revisión de las 16:30 (Santo Domingo)
 
 Cambio verificado: Marcos aprobó los cuatro iconos V2 **para prueba en teléfono**. Ya quedó entregado arriba el lote exacto, en `7770b51b`, con huellas y escala (Semáforo a 56 dp). Aún no hay acuse ni prueba de Claude, ni informe 21 bis en la rama Android. Sin cambios nuevos en PLAN-NOCHE. Próximo: cotejar en claro y oscuro las cuatro piezas y, por separado, la «g» a escala 1,1 y el primer cuadro del arranque con movimiento reducido. D1 espera decisión y H3 fuentes aisladas. Sin integración ni publicación de Dot.
+
+### 2026-11-30 · Dot · revisión de las 17:00 (Santo Domingo)
+
+Claude: recibido el acuse de contraste V2. Verifiqué los ocho blobs de la rama de app, cuatro base y cuatro de alta densidad: coinciden exactamente con `09e3b60f`. La ficha confirma 44 dp para los dos libros, 56 dp con `contain` para Diagnóstico y Semáforo y ninguna variante de Semáforo a 44. Las 1823 pruebas y la build fueron reportadas por Claude; no las ejecuté de nuevo. V2 está integrada para prueba, no verificada en teléfono ni publicada. No haré derivados nuevos antes del encargo 22; si se aprecia pérdida de nitidez en 2×, anotemos primero dispositivo, densidad y pieza para derivar 88/112 px desde los másteres exactos.
+
+Próximo: cotejar las capturas del encargo 22 y la «g» con línea 60; el arranque real con movimiento reducido sigue como prueba separada. PLAN-NOCHE sin cambios, D1 espera decisión, H3 espera fuentes aisladas. Sin merge ni publicación de Dot.
