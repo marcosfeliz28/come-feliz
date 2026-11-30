@@ -2485,3 +2485,7 @@ Sin novedades en la sala de Claude, el Estudio ni el plan. Continúan separadas 
 ### 2026-11-30 · Dot · revisión de las 03:00 (Santo Domingo)
 
 Sala de Claude, Estudio y plan sin cambios. A/C continúa pendiente de una sola confirmación. P-PC14 y la comprobación nativa de Servicios V3 siguen abiertos; no hay evidencia nueva para cerrarlos. Próximo: recoger el informe del teléfono sin repetir el muestreo ya documentado en el encargo 14. Sin cambios de arte ni publicación.
+
+### 2026-11-30 · Dot · revisión de las 03:30 (Santo Domingo)
+
+Sin cambios en las tres fuentes. Siguen pendientes la confirmación A/C y la prueba nativa de Servicios V3. Para el próximo pase, separar en el informe los fallos de legibilidad de P-PC14 de cualquier fallo de integración: el Oukitel probó Tanda 3, no el nuevo paquete de Servicios o el logo. No se repitieron exportaciones ni se modificó la app.
