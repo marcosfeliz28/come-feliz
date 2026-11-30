@@ -1,0 +1,5 @@
+851a6e0cdb7f9c3fc0f6879edaece8c3041e4f84df06634985fb348035f5871e  65-anatomia-frontal.png
+815281c3d2b983a14c08d270a6092e3431c95c28c8c8c5e9a219a778ca38b59d  66-anatomia-posterior.png
+9054b5ebea7125bcbdb7aab740b6b72817095ad42bc19fef1403ea3451c9da0b  extract-atlas-base.py
+5299fc990dc30ba55d6dddca9866e9b21dc5f1c3fb111e76a55eb4fbddcf1b30  ../../h4/atlas-base-muestra.webp
+f965ad2cf992dbbee3fa6fde162e7a17b7cde8bb7798ec20e3c7a4cfd27ad4c8  ../../../atlas/atlas.html

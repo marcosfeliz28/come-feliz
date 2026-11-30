@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Come Feliz · Tu día, de un vistazo</title>
+  <link rel="stylesheet" href="G1-tu-dia-final.css">
+</head>
+<body>
+  <main class="device" aria-label="Referencia visual editable de Hoy">
+    <header class="hero">
+      <img src="G2-plato-dominicano-800x800.png" alt="Plato dominicano equilibrado con pollo, arroz, habichuelas y aguacate">
+      <div class="hero-shade"></div>
+      <div class="brand">Come Feliz</div>
+      <button class="profile" aria-label="Perfil"><span></span></button>
+      <div class="day-pill"><span aria-hidden="true">‹</span><strong>Hoy</strong><span aria-hidden="true">›</span></div>
+    </header>
+
+    <section class="summary-card" aria-labelledby="day-title">
+      <div class="card-head">
+        <div>
+          <p class="eyebrow">RESUMEN NUTRICIONAL</p>
+          <h1 id="day-title">Tu día, de un vistazo</h1>
+        </div>
+        <span class="sample">DATOS ILUSTRATIVOS</span>
+      </div>
+
+      <div class="summary-row">
+        <div class="ring-wrap" aria-label="1120 de 2000 kilocalorías registradas">
+          <svg class="ring" viewBox="0 0 132 132" aria-hidden="true">
+            <circle class="track" cx="66" cy="66" r="52"></circle>
+            <circle class="value" cx="66" cy="66" r="52"></circle>
+          </svg>
+          <div class="ring-copy"><strong>1,120</strong><span>kcal</span></div>
+          <span class="logged">registradas</span>
+        </div>
+        <div class="goal">
+          <span>Meta del día</span>
+          <strong>2,000 kcal</strong>
+          <div class="hairline"></div>
+          <span>Te quedan</span>
+          <strong class="remaining">880 kcal</strong>
+        </div>
+      </div>
+
+      <div class="macros" aria-label="Macronutrientes ilustrativos">
+        <div class="macro protein"><div><strong>Proteína</strong><span>62 / 120 g</span></div><i><b></b></i></div>
+        <div class="macro carbs"><div><strong>Carbohidratos</strong><span>130 / 250 g</span></div><i><b></b></i></div>
+        <div class="macro fat"><div><strong>Grasa</strong><span>37 / 70 g</span></div><i><b></b></i></div>
+      </div>
+
+      <button class="details">Ver detalle del día <span aria-hidden="true">→</span></button>
+    </section>
+
+    <nav class="tabbar" aria-label="Navegación principal">
+      <a class="tab active" href="#" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V9l7-5 7 5v10H5Z"/><path d="M9 19v-6h6v6"/></svg><span class="tab-label">Macros</span>
+      </a>
+      <a class="tab" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8v8M8 6v12M16 6v12M20 8v8M8 12h8"/></svg><span class="tab-label">Ejerci<wbr>cios</span>
+      </a>
+      <a class="tab registrar" href="#">
+        <span class="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="tab-label">Regis<wbr>trar</span>
+      </a>
+      <a class="tab" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5z"/><path d="M8 15l3-3 2 2 4-5"/></svg><span class="tab-label">Planes</span>
+      </a>
+      <a class="tab" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20c.7-4 3-6 7-6s6.3 2 7 6"/></svg><span class="tab-label">Coach</span>
+      </a>
+    </nav>
+  </main>
+  <script>
+    const p = new URLSearchParams(location.search);
+    document.body.classList.toggle('dark', p.get('theme') === 'dark');
+    document.body.classList.toggle('scale2', p.get('scale') === '2');
+    document.body.classList.toggle('compact320', p.get('size') === '320');
+    window.scrollTo(0, 0);
+  </script>
+</body>
+</html>
