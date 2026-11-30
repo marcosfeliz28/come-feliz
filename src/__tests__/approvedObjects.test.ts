@@ -1,5 +1,5 @@
 import { BADGE_PHOTOS, FOOD_ART_PHOTOS, GOALS_PHOTO, PLAN_PHOTOS, SHARE_PHOTO } from '../components/higgsfieldFotos';
-import { EMPTY_OBJECTS, H7_V4_ICONS, HIGGSFIELD_EMPTY, HIGGSFIELD_OBJECTS, TANDA3_OBJECTS, TOOL_OBJECTS } from '../components/approvedObjects';
+import { EMPTY_OBJECTS, H7_V4_ICONS, HIGGSFIELD_EMPTY, HIGGSFIELD_ICONS, HIGGSFIELD_OBJECTS, TANDA3_OBJECTS, TOOL_OBJECTS } from '../components/approvedObjects';
 import { en } from '../i18n/en';
 import { es } from '../i18n/es';
 import { FOOD_ART_KINDS } from '../lib/foodArt';
@@ -218,4 +218,20 @@ describe('Higgsfield photographs, batch 3 (29 Nov 2026)', () => {
       expect(px(`assets/zones/${z}@384.webp`)).toBe('384x288');
     }
   });
+});
+
+test('Higgsfield icons (30 Nov 2026): the folder, the ficha and the registry agree', () => {
+  const HF = path.join(ROOT, 'assets/ui/higgsfield-iconos-2026-11-30');
+  const rows = [...fs.readFileSync(path.join(HF, 'FICHA.md'), 'utf8').matchAll(/^\| (\S+\.webp) \| .*\| 168x168 \| (\d+) \| ([0-9a-f]{64}) \| \S+ \|\r?$/gm)];
+  expect(rows).toHaveLength(14);
+  const registry = fs.readFileSync(path.join(ROOT, 'src/components/approvedObjects.ts'), 'utf8');
+  for (const [, name, size, sha] of rows) {
+    const bytes = fs.readFileSync(path.join(HF, name)) as { length: number };
+    expect([name, bytes.length]).toEqual([name, Number(size)]);
+    expect([name, createHash('sha256').update(bytes).digest('hex')]).toEqual([name, sha]);
+    expect(registry).toContain(`higgsfield-iconos-2026-11-30/${name}`);
+  }
+  const files = fs.readdirSync(HF, { withFileTypes: true }).map((e) => e.name).filter((n) => n.endsWith('.webp')).sort();
+  expect(files).toEqual(rows.map((r) => r[1]).sort());
+  expect(Object.values(HIGGSFIELD_ICONS).every(Boolean)).toBe(true);
 });

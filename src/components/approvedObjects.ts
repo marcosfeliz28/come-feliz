@@ -7,14 +7,14 @@ import type { ImageSourcePropType } from 'react-native';
  */
 
 /**
- * Hoy «Herramientas»: Ayuno (ChatGPT's 512 px WebP derivative, delivered 29 Nov in place of the 1.5 MB PNG), Rutinas (56 px),
+ * Hoy «Herramientas»: Ayuno (ChatGPT's 512 px WebP derivative, delivered 29 Nov in place of the 1.5 MB PNG), Rutinas (Higgsfield icon, 30 Nov),
  * and P-REV-PROT V1 (approved 29 Nov): Revisión semanal and Proteína por comida, the 168 px files (sharp up to density 3 at 56 dp).
  */
 export const TOOL_OBJECTS = {
   fasting: require('../../assets/ui/fase2-calidad-global/hoy-vacios-objetos-v1/ayuno-512.webp') as ImageSourcePropType,
   review: require('../../assets/ui/fase2-calidad-global/p-rev-prot-v1/revision-semanal-168.png') as ImageSourcePropType,
   proteinSplit: require('../../assets/ui/fase2-calidad-global/p-rev-prot-v1/proteina-por-comida-168.png') as ImageSourcePropType,
-  routines: require('../../assets/ui/fase2-calidad-global/hoy-vacios-objetos-v1/rutinas-56.png') as ImageSourcePropType,
+  routines: require('../../assets/ui/higgsfield-iconos-2026-11-30/rutinas.webp') as ImageSourcePropType,
 };
 
 export type EmptyObject = { size1x: ImageSourcePropType; size2x: ImageSourcePropType };
@@ -145,4 +145,21 @@ export const TANDA3_OBJECTS = {
   inv52: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/libreta-blanco-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/libreta-blanco-336.webp')), // libreta-blanco
   inv53: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/tarjeta-regalo-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/tarjeta-regalo-336.webp')), // tarjeta-regalo
   inv54: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/etiqueta-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/etiqueta-336.webp')), // etiqueta
+};
+
+/** Higgsfield icons (30 Nov 2026, assets/ui/higgsfield-iconos-2026-11-30/FICHA.md): 168 px, shown at 56 dp (32 dp in buttons). «rutinas» is TOOL_OBJECTS.routines. */
+export const HIGGSFIELD_ICONS = {
+  soporte: require('../../assets/ui/higgsfield-iconos-2026-11-30/soporte.webp') as ImageSourcePropType,
+  queSale: require('../../assets/ui/higgsfield-iconos-2026-11-30/que-sale.webp') as ImageSourcePropType,
+  politica: require('../../assets/ui/higgsfield-iconos-2026-11-30/politica.webp') as ImageSourcePropType,
+  fuentes: require('../../assets/ui/higgsfield-iconos-2026-11-30/fuentes.webp') as ImageSourcePropType,
+  termineDia: require('../../assets/ui/higgsfield-iconos-2026-11-30/termine-dia.webp') as ImageSourcePropType,
+  pesoHoy: require('../../assets/ui/higgsfield-iconos-2026-11-30/peso-hoy.webp') as ImageSourcePropType,
+  resumenEnviar: require('../../assets/ui/higgsfield-iconos-2026-11-30/resumen-enviar.webp') as ImageSourcePropType,
+  eligesCompartir: require('../../assets/ui/higgsfield-iconos-2026-11-30/eliges-compartir.webp') as ImageSourcePropType,
+  comoFunciona: require('../../assets/ui/higgsfield-iconos-2026-11-30/como-funciona.webp') as ImageSourcePropType,
+  mensajes: require('../../assets/ui/higgsfield-iconos-2026-11-30/mensajes.webp') as ImageSourcePropType,
+  verPlanes: require('../../assets/ui/higgsfield-iconos-2026-11-30/ver-planes.webp') as ImageSourcePropType,
+  codigo: require('../../assets/ui/higgsfield-iconos-2026-11-30/codigo.webp') as ImageSourcePropType,
+  avisoCoach: require('../../assets/ui/higgsfield-iconos-2026-11-30/aviso-coach.webp') as ImageSourcePropType,
 };

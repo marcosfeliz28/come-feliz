@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useId, useRef, useState } from 'react';
+import { useId, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Image, Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType, type TextStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -95,7 +95,7 @@ export function MoveRoutineCard({ onPress }: { onPress: () => void }) {
  * The top of the light «Hoy»: ChatGPT's walking photo behind «Come Feliz», the day's title, the short terracotta rule and the
  * subtitle, melting into the page at the bottom. The texts stay in the left column; the walker is on the right.
  */
-export function HoyHeroLight({ title, subtitle }: { title: string; subtitle: string }) {
+export function HoyHeroLight({ title, subtitle, right, below }: { title: string; subtitle: string; right?: ReactNode; below?: ReactNode }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
   const { fontScale } = useWindowDimensions();
@@ -114,7 +114,8 @@ export function HoyHeroLight({ title, subtitle }: { title: string; subtitle: str
     return (
       <View style={{ overflow: 'hidden' }}>
         <View style={{ height: insets.top + 8 }} />
-        <EdBrand look="plain" />
+        <EdBrand look="plain" right={right} />
+        {below}
         {text}
         <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ height: HOY_HERO_STACKED_PHOTO_HEIGHT, marginTop: 16 }}>
           <CoverPhoto source={ED_PHOTOS.walk.large} ratio={ED_PHOTOS.walk.ratio} focusX={0.5} focusY={0.32} />
@@ -127,8 +128,11 @@ export function HoyHeroLight({ title, subtitle }: { title: string; subtitle: str
     <View style={{ minHeight: 350 + insets.top, overflow: 'hidden' }}>
       <CoverPhoto source={ED_PHOTOS.walk.large} ratio={ED_PHOTOS.walk.ratio} focusX={0.5} focusY={0.32} />
       <Fade color={c.edBackground} from={0} to={1} style={{ top: '72%' }} />
+      {/* A soft veil from the left, behind the words; the walker on the right stays clear. */}
+      <Fade color={c.edBackground} from={0} to={0.92} direction="left" />
       <View style={{ height: insets.top + 8 }} />
-      <EdBrand look="plain" />
+      <EdBrand look="plain" right={right && <View style={{ borderRadius: 24, backgroundColor: `${c.edBackground}CC` }}>{right}</View>} />
+      {below}
       {text}
     </View>
   );

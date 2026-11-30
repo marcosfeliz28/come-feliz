@@ -1,11 +1,14 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 
+import { ExerciseThumb } from '../components/ExerciseThumb';
 import { Text } from '../components/typography';
 import { Button, Card, EmptyState, ErrorNote, Field, IconButton, ListRow, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { currentLocale } from '../i18n';
+import { exerciseThumb } from '../lib/exerciseThumb';
 import { loadKeepingData } from '../lib/loadGuard';
 import { ownExercise, searchOwn } from '../lib/ownExercises';
 import { draftProblem, addRoutine, moveItem, ROUTINE_LIMITS, type Routine, type RoutineDraft, type RoutineItem, updateRoutine } from '../lib/routines';
@@ -190,7 +193,10 @@ export default function RoutineEditScreen() {
           const timed = d.timed;
           return (
             <View key={d.key} style={{ gap: spacing.md, padding: spacing.md, borderRadius: 12, backgroundColor: c.surfaceAlt }}>
-              <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{`${i + 1}. ${label}`}</Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+                <ExerciseThumb id={d.exercise} />
+                <Text style={{ flex: 1, color: c.text, fontSize: font.body, fontWeight: '700' }}>{`${i + 1}. ${label}`}</Text>
+              </View>
               {available ? (
                 <View style={{ flexDirection: 'row', gap: spacing.md }}>
                   <Field
@@ -258,7 +264,15 @@ export default function RoutineEditScreen() {
         ) : (
           <View style={{ paddingVertical: spacing.xs }}>
             {results.map((e) => (
-              <ListRow key={e.id} icon="add-circle-outline" title={e.name[locale]} subtitle={t(`workout.zone.${e.zone}`)} onPress={() => addExercise(e.id)} />
+              <ListRow
+                key={e.id}
+                icon="add-circle-outline"
+                image={exerciseThumb(e.id)}
+                right={<Ionicons name="add-circle-outline" size={24} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />}
+                title={e.name[locale]}
+                subtitle={t(`workout.zone.${e.zone}`)}
+                onPress={() => addExercise(e.id)}
+              />
             ))}
           </View>
         )}

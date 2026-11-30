@@ -7,7 +7,7 @@
 // without Metro.
 const path = require('node:path');
 
-const FILES = ['exerciseImages.ts', 'exerciseMediaBundled.ts', 'exercises.json', 'libraryPosters.ts'];
+const FILES = ['exerciseImages.ts', 'exerciseMediaBundled.ts', 'exercises.json', 'libraryPosters.ts', 'ownVideoMedia.ts', 'videoThumbs.ts'];
 
 function isStoreBuild(env) {
   return env.NODE_ENV === 'production' && env.EXPO_PUBLIC_INCLUDE_REPDB !== '1';

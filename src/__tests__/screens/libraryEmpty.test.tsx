@@ -6,7 +6,8 @@ import type { ReactElement } from 'react';
 import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
 
 import ExercisesScreen from '../../app/exercises';
-import PlansScreen from '../../app/plans';
+import TrainingScreen from '../../app/(tabs)/training';
+import PlansScreen from '../../app/(tabs)/plans';
 import i18n from '../../i18n';
 import { libraryAvailable, REPDB_CREDIT } from '../../lib/exerciseLibrary';
 
@@ -91,6 +92,12 @@ describe('Biblioteca sin contenido (tienda)', () => {
     await mount(<PlansScreen />);
     expect(has(i18n.t('plans.library.title'))).toBe(false);
     expect(has(i18n.t('coachS2.resources'))).toBe(false);
+  });
+
+  it('the Ejercicios area does not offer the Library either', async () => {
+    await mount(<TrainingScreen />);
+    expect(has(i18n.t('areas.training.browseTitle'))).toBe(true);
+    expect(has(i18n.t('plans.library.title'))).toBe(false);
   });
 
   it('/exercises shows an honest empty state: no «0 ejercicios», no search message, no RepDB credit or note', async () => {

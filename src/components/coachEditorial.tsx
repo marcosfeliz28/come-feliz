@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View, type ImageSourcePropType } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -14,7 +15,7 @@ import { Text } from './typography';
  * illustrative consultation scene with «Escena ilustrativa» under it (fictitious people, never Marcos), Marcos's identity,
  * the three rows and, pinned above the tab bar, «Ver servicios».
  */
-export function CoachHero({ title, subtitle }: { title: string; subtitle: string }) {
+export function CoachHero({ title, subtitle, right }: { title: string; subtitle: string; right?: ReactNode }) {
   const { t } = useTranslation();
   const c = useColors();
   const insets = useSafeAreaInsets();
@@ -24,7 +25,7 @@ export function CoachHero({ title, subtitle }: { title: string; subtitle: string
     <View style={{ gap: 12 }}>
       <View style={{ height: insets.top + 5 }} />
       <View style={{ gap: 5 }}>
-        <EdBrand look="split" />
+        <EdBrand look="split" right={right} />
         <View style={{ paddingHorizontal: ED.inset, gap: 2 }}>
           <DisplayText accessibilityRole="header" numberOfLines={2} style={[{ color: c.text }, edType('screenTitle'), { lineHeight: Math.round(Number(edType('screenTitle').fontSize) * 1.02) }]}>
             {title}

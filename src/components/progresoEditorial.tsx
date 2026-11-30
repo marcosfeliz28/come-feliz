@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image, useWindowDimensions, View, type TextStyle, type ViewStyle } from 'react-native';
 import Svg, { Circle, Line, Polygon, Polyline, Text as SvgText } from 'react-native-svg';
@@ -62,7 +62,7 @@ function SpecimenTitle({ children }: { children: string }) {
  * «Cada paso cuenta.» in the secondary ink and ChatGPT's approved jogger photo (23) in a 22 radius card with the
  * «Escena ilustrativa» pill. Light and dark share this layout; only the tokens change.
  */
-export function ProgressHero({ title, subtitle }: { title: string; subtitle: string }) {
+export function ProgressHero({ title, subtitle, below }: { title: string; subtitle: string; below?: ReactNode }) {
   const { t } = useTranslation();
   const c = useColors();
   const light = useIsLight();
@@ -81,6 +81,7 @@ export function ProgressHero({ title, subtitle }: { title: string; subtitle: str
           <DisplayText style={{ color: c.edPeach, ...brand, textTransform: 'uppercase' }}>{` ${rest.join(' ')}`}</DisplayText>
         </DisplayText>
       </View>
+      {below}
       <View style={{ marginHorizontal: margin, marginTop: 10, marginBottom: 12 }}>
         <DisplayText accessibilityRole="header" numberOfLines={2} style={[{ color: c.text }, titleStyle, { fontSize: size, lineHeight: Math.round(size * 0.97), letterSpacing: Math.round(size * -0.045 * 100) / 100 }]}>
           {title}

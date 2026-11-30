@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { Text } from '../components/typography';
 
-import { HIGGSFIELD_OBJECTS, TANDA3_OBJECTS } from '../components/approvedObjects';
+import { HIGGSFIELD_ICONS, HIGGSFIELD_OBJECTS, TANDA3_OBJECTS } from '../components/approvedObjects';
 import { Card, DecorImage, Divider, ListRow, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { LEGAL_URLS } from '../config';
 import { currentLocale } from '../i18n';
@@ -46,9 +46,9 @@ export default function PrivacyInfoScreen() {
 
       <Small>{t('privacyInfo.mapNote')}</Small>
       <Card style={{ paddingVertical: spacing.xs }}>
-        <ListRow icon="shield-checkmark-outline" title={t('privacyInfo.policy')} chevron onPress={() => void openPage(LEGAL_URLS.privacy(locale))} />
+        <ListRow icon="shield-checkmark-outline" image={HIGGSFIELD_ICONS.politica} title={t('privacyInfo.policy')} chevron onPress={() => void openPage(LEGAL_URLS.privacy(locale))} />
         <Divider />
-        <ListRow icon="nutrition-outline" title={t('settings.foodData')} chevron onPress={() => void openPage(LEGAL_URLS.data(locale))} />
+        <ListRow icon="nutrition-outline" image={HIGGSFIELD_ICONS.fuentes} title={t('settings.foodData')} chevron onPress={() => void openPage(LEGAL_URLS.data(locale))} />
       </Card>
     </Screen>
   );

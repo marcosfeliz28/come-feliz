@@ -218,9 +218,10 @@ export function ListRow({ icon, photo, title, text, end, onPress, hint, label, f
   const stateText = state ? <Text style={[{ color: c.edPeach }, stateBelow ? null : { textAlign: 'right', maxWidth: 110 }, edType('button'), { fontWeight: '700' }]}>{state}</Text> : null;
   const body = (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 74, paddingVertical: 12, borderTopWidth: first ? 1 : 0, borderBottomWidth: 1, borderColor: c.edBorder }}>
-      <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      {/* One 56 cell for photos and line icons, so the texts of mixed rows line up. */}
+      <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: 56, alignItems: 'center' }}>
         {photo ? (
-          <Image source={photo} accessible={false} style={{ width: 64, height: 64, borderRadius: 14 }} />
+          <Image source={photo} accessible={false} style={{ width: 56, height: 56, borderRadius: 14 }} />
         ) : (
           <Svg width={30} height={30} viewBox="0 0 34 34">
             <Path d={ICONS[icon]} stroke={c.edPeach} strokeWidth={1.8} fill="none" strokeLinecap="round" strokeLinejoin="round" />

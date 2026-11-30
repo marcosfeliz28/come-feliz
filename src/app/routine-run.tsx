@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { ExerciseThumb } from '../components/ExerciseThumb';
 import { OwnExerciseMedia } from '../components/OwnExerciseMedia';
 import { SetLog } from '../components/SetLog';
 import { Text } from '../components/typography';
@@ -106,9 +107,10 @@ export default function RoutineRunScreen() {
             const name = ownExercise(item.exercise)?.name[locale] ?? item.exercise;
             const done = setsDoneInRun(daySets ?? [], item.exercise, startedAt);
             return (
-              <Text key={i} style={{ color: c.text, fontSize: font.body }}>
-                {`${name}: ${t('routines.run.doneOf', { done, total: item.sets })}`}
-              </Text>
+              <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+                <ExerciseThumb id={item.exercise} />
+                <Text style={{ flex: 1, color: c.text, fontSize: font.body }}>{`${name}: ${t('routines.run.doneOf', { done, total: item.sets })}`}</Text>
+              </View>
             );
           })}
           {skippedNotice}

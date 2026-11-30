@@ -8,11 +8,10 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { ESPALDA_V21_THUMBS, ESPALDA_V21_ZONES } from '../data/espaldaV21Thumbs';
 import { BackPhotoRow } from './BackPhotoRow';
-import { OWN_EXERCISE_STILLS } from '../data/ownExerciseStills';
 import { currentLocale } from '../i18n';
-import { ownExerciseVideo, DEFAULT_CHARACTER } from '../lib/exerciseVideos';
+import { exerciseThumb } from '../lib/exerciseThumb';
 import { MUSCLE_INFO } from '../lib/muscles';
-import { canonicalOwnId, ownExercises, type OwnExercise, type OwnZone } from '../lib/ownExercises';
+import { ownExercises, type OwnExercise, type OwnZone } from '../lib/ownExercises';
 import { type DetailZone, exercisesForDetail } from '../lib/trainingZones';
 import { brandMultiplier, eyebrowMultiplier, titleMultiplier } from '../lib/headerLayout';
 import { MEDALLION_SPOTS, medallionBox } from '../lib/zoneMedallion';
@@ -175,15 +174,9 @@ const ART: Record<DetailZone, ZoneArt> = {
   },
 };
 
-/** The thumbnail of an own exercise: its video's poster, or its own still; nothing (a tinted box) if it has neither. */
-function thumbnail(id: string) {
-  const media = ownExerciseVideo(canonicalOwnId(id), DEFAULT_CHARACTER);
-  return OWN_EXERCISE_STILLS[canonicalOwnId(id)]?.[0] ?? media?.poster ?? null;
-}
-
 function ExerciseTile({ exercise, locale }: { exercise: OwnExercise; locale: 'es' | 'en' }) {
   const c = useColors();
-  const thumb = thumbnail(exercise.id);
+  const thumb = exerciseThumb(exercise.id);
   const name = exercise.name[locale];
   return (
     <Pressable

@@ -186,7 +186,6 @@ export default function RootLayout() {
             <Stack.Screen name="plan-eligibility" options={{ headerShown: false }} />
             <Stack.Screen name="intake" options={{ headerShown: false }} />
             <Stack.Screen name="guide" options={{ headerShown: false }} />
-            <Stack.Screen name="plans" options={{ headerShown: false }} />
             <Stack.Screen name="exercise" options={{ headerShown: false }} />
             <Stack.Screen name="exercises" options={{ headerShown: false }} />
           </Stack.Protected>

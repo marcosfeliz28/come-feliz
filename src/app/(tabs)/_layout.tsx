@@ -9,6 +9,8 @@ export default function TabsLayout() {
   const c = useColors();
   return (
     <Tabs
+      // Back from Progreso or Ajustes returns to the area they were opened from.
+      backBehavior="history"
       tabBar={(props) => <EdTabBar {...props} />}
       screenOptions={{
         headerShown: false,
@@ -18,10 +20,12 @@ export default function TabsLayout() {
         sceneStyle: { backgroundColor: c.edBackground },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: t('tabs.today') }} />
-      <Tabs.Screen name="progress" options={{ title: t('tabs.progress') }} />
+      <Tabs.Screen name="index" options={{ title: t('tabs.macros') }} />
+      <Tabs.Screen name="training" options={{ title: t('tabs.exercises') }} />
       <Tabs.Screen name="log" options={{ title: t('tabs.log') }} />
+      <Tabs.Screen name="plans" options={{ title: t('tabs.plans') }} />
       <Tabs.Screen name="coach" options={{ title: t('tabs.coach') }} />
+      <Tabs.Screen name="progress" options={{ title: t('tabs.progress') }} />
       <Tabs.Screen name="settings" options={{ title: t('tabs.settings') }} />
     </Tabs>
   );

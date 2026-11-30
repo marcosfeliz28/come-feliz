@@ -8,9 +8,13 @@
 import * as realImages from '../../data/exerciseImages';
 import * as realPosters from '../../data/libraryPosters';
 import * as realMedia from '../../data/exerciseMediaBundled';
+import * as realOwnVideos from '../../data/ownVideoMedia';
+import * as realThumbs from '../../data/videoThumbs';
 import * as stubImages from '../../data/store-stubs/exerciseImages';
 import * as stubMedia from '../../data/store-stubs/exerciseMediaBundled';
+import * as stubOwnVideos from '../../data/store-stubs/ownVideoMedia';
 import * as stubPosters from '../../data/store-stubs/libraryPosters';
+import * as stubThumbs from '../../data/store-stubs/videoThumbs';
 
 /* eslint-disable @typescript-eslint/no-require-imports -- Node built-ins; the app's tsconfig has no Node types */
 const path = require('node:path') as { join(...parts: string[]): string };
@@ -38,6 +42,10 @@ describe('store builds: no «Retos y planes» media', () => {
     expect(stubImages.EXERCISE_IMAGES).toEqual({});
     expect(stubImages.MUSCLE_IMAGES).toEqual({});
     expect(stubMedia.bundledExerciseMedia).toEqual({});
+    expect(Object.keys(stubOwnVideos).sort()).toEqual(Object.keys(realOwnVideos).sort());
+    expect(stubOwnVideos.ownVideoMedia).toEqual({});
+    expect(Object.keys(stubThumbs).sort()).toEqual(Object.keys(realThumbs).sort());
+    expect(stubThumbs.videoThumbs).toEqual({});
     expect(Object.keys(stubPosters).sort()).toEqual(Object.keys(realPosters).sort());
     expect(stubPosters.LIBRARY_POSTERS).toEqual({});
     expect(require('../../data/store-stubs/exercises.json')).toEqual({ exercises: [] });
@@ -47,7 +55,7 @@ describe('store builds: no «Retos y planes» media', () => {
     for (const preview of [undefined, '1', '0']) {
       const resolve = storeResolver({ NODE_ENV: 'production', EXPO_PUBLIC_PLANS_PREVIEW: preview, EXPO_PUBLIC_INCLUDE_REPDB: undefined });
       expect(resolve).toBeDefined();
-      for (const file of ['exerciseImages.ts', 'exerciseMediaBundled.ts', 'exercises.json', 'libraryPosters.ts']) {
+      for (const file of ['exerciseImages.ts', 'exerciseMediaBundled.ts', 'exercises.json', 'libraryPosters.ts', 'ownVideoMedia.ts', 'videoThumbs.ts']) {
         expect(resolve!(found(path.join(DATA, file)), 'x', 'android')).toEqual({ type: 'sourceFile', filePath: path.join(STUBS, file) });
       }
       const other = path.join(DATA, 'coachTips.ts');

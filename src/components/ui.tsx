@@ -200,6 +200,8 @@ type ButtonProps = {
   onPress?: () => void;
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
   icon?: IconName;
+  /** A decorative 32 dp picture in place of `icon`. */
+  image?: ImageSourcePropType;
   loading?: boolean;
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
@@ -208,7 +210,7 @@ type ButtonProps = {
   accessibilityLabel?: string;
 };
 
-export function Button({ title, onPress, variant = 'primary', icon, loading, disabled, style, small, accessibilityLabel }: ButtonProps) {
+export function Button({ title, onPress, variant = 'primary', icon, image, loading, disabled, style, small, accessibilityLabel }: ButtonProps) {
   const c = useColors();
   const light = useIsLight();
   // Disabled: secondary text on sage, legible, instead of a faded copy (the reason goes beside it).
@@ -237,7 +239,8 @@ export function Button({ title, onPress, variant = 'primary', icon, loading, dis
           borderRadius: radius.md,
           borderWidth: variant === 'secondary' && !off ? 1 : 0,
           borderColor: c.primary,
-          paddingVertical: small ? spacing.sm : spacing.md,
+          // A 32 dp picture takes less padding, so the button keeps its height.
+          paddingVertical: small || image ? spacing.sm : spacing.md,
           paddingHorizontal: small ? spacing.md : spacing.xl,
           flexDirection: 'row',
           alignItems: 'center',
@@ -256,7 +259,7 @@ export function Button({ title, onPress, variant = 'primary', icon, loading, dis
         <ActivityIndicator color={fg} />
       ) : (
         <>
-          {icon && <Ionicons name={icon} size={small ? 18 : 20} color={fg} />}
+          {image ? <DecorImage source={image} size={32} /> : icon && <Ionicons name={icon} size={small ? 18 : 20} color={fg} />}
           <Text style={{ color: fg, fontSize: small ? font.small + 1 : font.body, fontWeight: '700', flexShrink: 1, textAlign: 'center' }}>{title}</Text>
         </>
       )}
