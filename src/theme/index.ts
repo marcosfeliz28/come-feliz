@@ -335,8 +335,8 @@ export function edType(key: EdTypeKey): TextStyle {
     fontWeight: t.weight,
     fontSize: Math.round(t.size * k),
     // Android clips the descender of a line shorter than its glyphs even with the padding below («g» of «Registrar comida»,
-    // phone tests 30 Nov), so there the 51 title gets a 56 line; web and iOS keep the approved 51/49.
-    lineHeight: Math.round((key === 'screenTitle' && Platform.OS === 'android' ? t.size * 1.1 : t.line) * k),
+    // phone tests 30 Nov), so there the 51 title gets a 60 line (56 still clipped the «g»); web and iOS keep the approved 51/49.
+    lineHeight: Math.round((key === 'screenTitle' && Platform.OS === 'android' ? t.size * 1.18 : t.line) * k),
     ...('tnum' in t ? { fontVariant: ['tabular-nums'] as TextStyle['fontVariant'] } : null),
     ...('track' in t ? { letterSpacing: Math.round(t.size * k * t.track * 100) / 100 } : null),
     // The 51/49 title has a line shorter than its glyphs: a title clamped to some lines clips the descender of «Hoy» on the web.
