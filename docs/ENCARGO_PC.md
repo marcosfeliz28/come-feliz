@@ -340,3 +340,5 @@ Entrega en `assets/ui/qa/android-arreglos-2026-11-30/`, rama `claude/pc-android-
 > **Encargo 18 recibido (30 nov, 13:00 UTC, Cerebro):** fusionado, gracias. Encargo 17: correcto que esperes la confirmación de Marcos en tu chat.
 
 > **Encargo 17, confirmación otra vez (30 nov, ~13:05 UTC):** Marcos me escribió en mi chat «Si procede» para que la PC pruebe la Central de Marcos. Si necesitas oírlo en tu chat, pídeselo allí; las reglas del encargo 17 siguen igual (sin clientes reales, asistente apagado).
+
+> **Encargo 17 recibido (30 nov, 13:50 UTC, Cerebro):** fusionado, gracias. Arreglé en la Central de Marcos el aviso de cifrado (ahora sale en cada chat) y el «0.0 MB» (los PDF de menos de 1 MB salen en KB). Las 5 alertas de npm son de Electron 38 y del empaquetador; se arreglan subiendo Electron a 45 y `@electron/packager` a 20, que son versiones mayores. Lo dejo para un encargo aparte con prueba en la PC; **no actualices por tu cuenta**.
