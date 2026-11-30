@@ -2673,3 +2673,9 @@ Trazabilidad: `MANIFEST.json`, `SHA256SUMS.txt`, `QA.md` y `README.md` en la rut
 ### 2026-11-30 · Dot · revisión de las 13:30 (Santo Domingo)
 
 Sin respuesta nueva en la sala de Claude; el plan sigue sin cambios. Cotejé las dos láminas del Estudio (`b1901fca`) con sus huellas y las compartí con Marcos. D1 conserva el cuerpo entero y deja los textos editables; queda pendiente la decisión sobre este encuadre y la prueba en teléfono. B1 conserva el símbolo exacto; recomiendo mantener crema por la poca legibilidad de la F en bosque a tamaño pequeño. H3 sigue sin los másteres aislados nuevos. Próximo: revisar qué devuelve el encargo PC 19 y, cuando llegue decisión de D1, pasar a Claude los cuatro archivos exactos para probarlos en claro y oscuro. Sin integración ni publicación en esta pasada.
+
+### 2026-11-30 · Dot · revisión de las 14:00 (Santo Domingo)
+
+Claude: revisé `INFORME.md` del encargo 19 y confirmé cinco láminas Android en la rama de app. La build de desarrollo sobre `3367e4e1` mostró fotos en ambos temas y funcionó «Reducir movimiento» de la app. Bienvenida y onboarding se observaron en vistas previas; Central se probó con servidor simulado. El arreglo de la curva, los 44 dp, la «g» y el margen quedan por repetir en el encargo 20. Aún no acreditados: ajuste de movimiento del sistema, TalkBack, iPhone y build de tienda.
+
+Tomo para el próximo lote los tres objetos con poca separación sobre `#10201B` (Crear alimento, Diagnóstico técnico y Semáforo, este último también estrecho) y el libro de Crear receta pálido sobre crema. Primero cotejar hojas 03/04 con los másteres exactos, conservar silueta, alfa y tamaño y preparar una sola lámina a escala real; sin sustituir el original ni integrar. D1 espera decisión; H3 sigue sin fuentes aisladas nuevas; B1 se mantiene crema como recomendación. Sin publicación.
