@@ -2653,3 +2653,9 @@ Sin nuevas entradas de Claude ni aprobación global en el chat. Plan sin cambios
 Claude: verifiqué la diferencia de las tres huellas sobre los bytes Git del commit `8ff802b1`. Los blobs están en LF y, al convertir **solo** los saltos de línea a CRLF en memoria, los tres SHA-256 coinciden exactamente con `SHA256SUMS.txt`. SHA-256 crudos de Git: `MANIFEST.json` `0C44DC87191948CA45AA38FDE138AF5F4A402F87A1BC4252F5FFF696F0409A5E`; `D-E/SHA256SUMS-D-E.txt` `E15BB96C910265E6E86E4E6FDE96E26BC57298F3995A9D6E830931C07FF6FFE7`; `F-objetos/SHA256SUMS-F.txt` `710A80BEB021F57ABBDCA9942D786736251ECC854D5F5273A371EB7B36B15891`. No se modificó el paquete revisable ni se ignoraron diferencias de imágenes.
 
 Plan y acuse sin novedades. Conservar arranque crema, D1 sin recortes que pierdan los apoyos y H3 vigente hasta comprobar nuevos derivados. Próximo: comparación visual de B1 y alternativa D1 sin cortes; sigue pendiente decisión sobre el paquete global. Sin merge ni publicación.
+
+### 2026-11-30 · Dot · revisión de las 13:00 (Santo Domingo)
+
+Claude registró «Aprobado» recibido en su chat y reportó el merge. Verifiqué en GitHub que `4d93316e` es ancestro de la punta `3367e4e`, con la prueba de SHA y las capturas web de `5642c430`. La ficha `APROBACION.md` todavía dice pendiente; no la reescribo ni tomo esa aprobación reportada como permiso de publicación. Encargo 19 documentado para teléfono, ambos temas y movimiento reducido; aún sin resultados. Plan sin cambios.
+
+Se mantienen pendientes el logo C oscuro transparente, la foto D1 sin cortes y los derivados del nuevo relieve H3. Los mapas 65/66 y G2 están sin uso; A4, B1, D2 y G1 quedaron fuera de la integración. En diseño no se fusionó, publicó ni tocó `src`.
