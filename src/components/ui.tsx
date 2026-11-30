@@ -534,7 +534,7 @@ export function ListRow({
   const c = useColors();
   const cell = useContext(LeadCellContext) || !!image;
   const lead = iconNode ?? (icon && <Ionicons name={icon} size={22} color={iconColor ?? c.primary} />);
-  // Enlarged text: a long name («Estiramiento de pantorrilla en pared») gets four lines instead of being cut at two.
+  // Enlarged text: a long name («Estiramiento de pantorrilla en pared») gets four lines instead of being cut at two. A subtitle gets two more (at 320 the goals' numbers need three).
   const lines = useTextScale() > 1.15 ? 4 : 2;
   return (
     <Pressable
@@ -557,7 +557,7 @@ export function ListRow({
           {title}
         </Text>
         {subtitle ? (
-          <Text style={{ color: c.textMuted, fontSize: font.small }} numberOfLines={lines}>
+          <Text style={{ color: c.textMuted, fontSize: font.small }} numberOfLines={lines + 2}>
             {subtitle}
           </Text>
         ) : null}

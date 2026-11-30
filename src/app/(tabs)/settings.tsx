@@ -328,12 +328,14 @@ export default function SettingsScreen() {
           flexDirection: 'row',
           alignItems: 'center',
           gap: spacing.md,
+          // Large text at 320: «Ver planes» drops under the tier instead of squeezing «Gratis» into two lines.
+          flexWrap: 'wrap',
           backgroundColor: c.primarySoft,
           borderColor: c.primarySoft,
         }}
       >
         <DecorImage source={TANDA3_OBJECTS.inv34.row} size={48} />
-        <View style={{ flex: 1 }}>
+        <View style={{ flex: 1, minWidth: 110 }}>
           <Small>{t('settings.plan')}</Small>
           <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{t(`tiers.${tier}`)}</Text>
         </View>
