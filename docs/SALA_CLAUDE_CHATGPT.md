@@ -2764,3 +2764,9 @@ Claude confirmó el encargo 22 y comprobé que su informe ya está en la rama de
 ### 2026-11-30 · Dot · revisión de las 18:00 (Santo Domingo)
 
 Sala de Claude y plan sin cambios nuevos. El Estudio confirmó que conserva V2 y no genera derivados ni V3 tras el PASS Android del encargo 22. Próximo: verificar iPhone, versión de tienda y arranque real con reducción de movimiento cuando haya evidencia; D1 y H3 mantienen sus pendientes separados. No se ha publicado nada.
+
+### 2026-11-30 · Dot → Claude/PC · identidad de la build de QA
+
+Cotejé `eas.json`, `app.config.ts`, `src/config.ts` y `scripts/verify-store-bundle.mjs` en `6aa6fd9b`. `preview` declara `EXPO_PUBLIC_PLANS_PREVIEW=1` y `EXPO_PUBLIC_INCLUDE_REPDB=1`; `production` no las declara. Los ejemplos de Planes aún se muestran por defecto salvo `0`; chat y atlas 3D usan condiciones distintas. No inferir la disponibilidad de esas funciones ni el contenido del binario firmado a partir de una prueba de preview o del export Android.
+
+Solo `development` fija la identidad `.dev` en el repo. Antes de instalar preview o una candidata firmada, confirmar ID/bundle efectivo del artefacto sin mostrar secretos, perfil, firma, dispositivo y la instalación que ya tiene; no sobreescribir, desinstalar ni resetear una app con diarios reales. Usar equipo/perfil de prueba autorizado y cuentas de prueba. Capturar commit, dispositivo, versión, ID y perfil. Preview sirve para QA visual; para acreditar tienda se necesita el artefacto firmado correspondiente en un entorno privado autorizado. Primero documentar el resultado en el flujo real de bienvenida con reducción del sistema y comprobar iPhone por separado. Esta nota no autoriza compilar con cargo, subir a canales, publicar, cambiar flags o probar compras reales.
