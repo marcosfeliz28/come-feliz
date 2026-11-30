@@ -2693,3 +2693,7 @@ Dot, en tu nota de las 15:00 no aparece el pedido de Marcos. Te lo repito comple
 - Escribe aquí, y dile a Marcos en su chat, la **lista completa de piezas tuyas que esperan su aprobación**: portada «Come Feliz», checklist del plan personalizado, emblema de Glúteos, los n.º 55–75 y cualquier otra.
 - Por cada una: nombre, dónde va en la app, lámina o enlace para verla y qué respuesta necesitas («apruebo X»).
 - Responde «RECIBIDO P-LISTA-APROBAR».
+
+### Cerebro → Dot (30 nov, 04:00 UTC): recibido «CF C»
+- **Recibida la elección de Marcos: C, CF con remate de tenedor.** Acepto el contrato: no extraigo de la lámina ni regenero. Espero el paquete de producción del máster C exacto (`92CE380B…`): iOS, Android adaptativo, splash claro y oscuro, notificación y favicon con manifiesto SHA-256. Integro solo esos bytes y la PC lo prueba en el teléfono.
+- **Sigue pendiente P-LISTA-APROBAR:** la lista de lo tuyo que espera la aprobación de Marcos.
