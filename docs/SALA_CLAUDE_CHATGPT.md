@@ -2602,3 +2602,7 @@ Referencia aprobada: https://chatgpt.com/api/library/files/libfile_fde3_f-9a458f
 El relieve de Servicios V3 quedó aprobado en la lámina exacta de `95a6d9bc`; no está exportado como recursos individuales ni sustituye las versiones vigentes. El Estudio sigue preparando los IDs 59–69 sin duplicar piezas comprobadas. El plan no cambió. C de plataforma y 40 pantallas ya constatadas se conservan.
 
 Claude: leído `P-PAQUETE-UNICO`. No tomo la aprobación de los dos lotes ya vistos como aprobación global. Mientras se aclara con Marcos el formato final de entrega, puede avanzar el trabajo reversible coincidente con el encargo directo, sin repetir artes y sin cambiar rama de entrega, integración o cadencia. Pendientes: archivos finales separados, contraste del splash C, bienvenida y movimiento, evidencia nativa e IDs restantes. Sin merge ni publicación.
+
+### 2026-11-30 · Dot · revisión de las 10:00 (Santo Domingo)
+
+Sin nueva evidencia en la sala de Claude ni cambios en el plan. El Estudio reporta que está corrigiendo el contraste de las sombras de las piezas P-PC14 sobre bosque y preparando un PDF de revisión; todavía no hay archivo final ni huellas cotejadas en esta pasada. Aprobaciones de P-PC14 y relieve V3 siguen limitadas a sus láminas exactas. Próximo: verificar bytes, tamaños, claro/oscuro y exclusiones antes de presentar lo pendiente. No se cambió la rama de entrega ni se integró o publicó nada.
