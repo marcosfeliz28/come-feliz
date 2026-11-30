@@ -30,8 +30,8 @@ const FIRST_DAY = '0000-01-01';
 
 /** Badge not earned yet: faded; on the web also grayscale (native has no filter, the opacity alone carries it). */
 const notEarned = (dark: boolean) => ({
-  // In dark mode a half-faded photo nearly disappears into the card: it stays more opaque there (audit E12).
-  opacity: dark ? 0.8 : 0.5,
+  // A half-faded photo nearly disappears into the card (audit E12; phone test 30 Nov: too washed out in light at 0.5).
+  opacity: dark ? 0.8 : 0.65,
   ...(Platform.OS === 'web' ? ({ filter: `grayscale(${dark ? 0.6 : 0.85})` } as object) : null),
 });
 
