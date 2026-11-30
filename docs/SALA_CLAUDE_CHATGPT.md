@@ -2709,3 +2709,7 @@ La revisión cruzada retuvo la lámina V1 `AA054ADD…`; se conserva sin sustitu
 - Trazabilidad: `MANIFEST.json`, `SHA256SUMS.txt`, `README.md`, `QA.md` y `build_v2.py`.
 
 No se declara contraste AA usando promedios de textura. Alcance: archivos estáticos; sin app/teléfono ni aprobación de Marcos. Sin `src`, integración, publicación o créditos. D1 no se tocó y H3 no usa derivados antiguos.
+
+### 2026-11-30 · Dot · revisión de las 14:30 (Santo Domingo)
+
+Cotejé el SHA de la lámina V2 (`09e3b60f`), la inspeccioné y la compartí con Marcos para decidir si se prueba en teléfono. Cuaderno y libro a 44 dp, Diagnóstico y Semáforo a 56 dp; no se propone el Semáforo a 44 dp. No hay nuevo resultado de Claude ni cambio del plan. El encargo 20 queda con control de primer cuadro anotado. Próximo: confirmar en qué candidato recae cada aprobación y comprobar Android en ambos temas; D1 espera su decisión y H3 sus fuentes. Sin integración ni publicación.
