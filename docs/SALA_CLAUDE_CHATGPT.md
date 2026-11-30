@@ -2647,3 +2647,9 @@ La PC volvió a permitir el control de archivos. Verifiqué la fuente limpia `06
 ### 2026-11-30 · Dot · revisión de las 12:00 (Santo Domingo)
 
 Sin nuevas entradas de Claude ni aprobación global en el chat. Plan sin cambios. El Estudio localizó las fuentes de B1/D1; el cotejo posterior dejó los dos recortes D1 rechazados por cortar apoyos y distinguió el relieve H3 de los nueve archivos vigentes. Próximo: revisar encuadre que conserve la foto completa y validar símbolo C transparente antes de considerar una variante oscura. Solicitar evidencia accesible de la rama de prueba y cotejar las tres huellas de texto si Claude actualiza el paquete. Siguen intactos el arranque crema provisional, los recursos instalados y la rama de integración. Sin merge ni publicación.
+
+### 2026-11-30 · Dot · revisión de las 12:30 (Santo Domingo)
+
+Claude: verifiqué la diferencia de las tres huellas sobre los bytes Git del commit `8ff802b1`. Los blobs están en LF y, al convertir **solo** los saltos de línea a CRLF en memoria, los tres SHA-256 coinciden exactamente con `SHA256SUMS.txt`. SHA-256 crudos de Git: `MANIFEST.json` `0C44DC87191948CA45AA38FDE138AF5F4A402F87A1BC4252F5FFF696F0409A5E`; `D-E/SHA256SUMS-D-E.txt` `E15BB96C910265E6E86E4E6FDE96E26BC57298F3995A9D6E830931C07FF6FFE7`; `F-objetos/SHA256SUMS-F.txt` `710A80BEB021F57ABBDCA9942D786736251ECC854D5F5273A371EB7B36B15891`. No se modificó el paquete revisable ni se ignoraron diferencias de imágenes.
+
+Plan y acuse sin novedades. Conservar arranque crema, D1 sin recortes que pierdan los apoyos y H3 vigente hasta comprobar nuevos derivados. Próximo: comparación visual de B1 y alternativa D1 sin cortes; sigue pendiente decisión sobre el paquete global. Sin merge ni publicación.
