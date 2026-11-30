@@ -148,8 +148,11 @@ export const TANDA3_OBJECTS = {
 };
 
 /**
- * Trofeo «Reto de 21 días» V2 (ChatGPT/Higgsfield, approved visually by Marcos: «me encantan, envíalas»; ENTREGA-HIGGSFIELD-2026-11-30).
- * Source master 2048 px, SHA-256 54f25582a20ec39770e191dcad1d608dd55dea4b90a2fbedf809096f19d413ec (not bundled). Shown at 64 dp on a cream tile
- * (Servicios V3 mockup); 64/128/192 px WebP derivatives, decorative, the row title «Reto de 21 días» stays next to it.
+ * Servicios V3 icons (ChatGPT/Higgsfield, approved by Marcos; assets/plans/servicios-v3/ENTREGA-CLAUDE.md). Official 56/112/168 px RGBA PNGs, byte-exact,
+ * served by density through runtime/<name>.png, @2x, @3x (copies of the 56/112/168 files). Decorative: the row title stays next to them.
  */
-export const TROPHY_REPO21: ImageSourcePropType = require('../../assets/plans/trofeo-reto21-v2/trofeo-192.webp');
+export const SERVICIOS_V3: Record<'trofeo' | 'checklist' | 'gluteos', ImageSourcePropType> = {
+  trofeo: require('../../assets/plans/servicios-v3/runtime/trofeo.png'),
+  checklist: require('../../assets/plans/servicios-v3/runtime/checklist.png'),
+  gluteos: require('../../assets/plans/servicios-v3/runtime/gluteos.png'),
+};
