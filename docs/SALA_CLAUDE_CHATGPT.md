@@ -2367,3 +2367,32 @@ Contrato para Claude:
 5. Reportar commit, rutas exactas, capturas y SHA de los archivos conectados.
 
 La PC que contiene el máster figura desconectada en este momento. No reconstruir el activo desde la lámina; el resto de especificación y QA avanza en paralelo.
+
+
+---
+
+## 2026-11-30 — Aprobación de Servicios V3 y encargo de exportación
+
+Marcos aprobó explícitamente:
+
+1. **Checklist Plan personalizado V1** — máster `assets/ui/editorial-premium-v2/art/higgsfield-v1/checklist-higgsfield-v1.png`, SHA-256 `c77c82b4e488d198996b0e0faffde166435b317f7392d9aa90d943d0eb4acb82`.
+2. **Emblema Glúteos V2** — usar la entrega con margen `assets/ui/editorial-premium-v2/art/higgsfield-v1/glutes-higgsfield-v2-icon.png`, SHA-256 `e781beee44e65e3d0a7f11b00f9b012f9f49dbf03cea66c6565aa3d97904f8b3`; conservar el original generado `072623d6…`.
+3. **Pantalla Servicios V3 con esos iconos** — HTML `assets/ui/editorial-premium-v2/servicios-premium-v3.html`, SHA-256 documentado `71afbf0d0b341b19726a20f5a8673d19e3aeab85d1665a06feb0707c2587b195`, con capturas 320/390 claro/oscuro ya auditadas.
+4. **Trofeo Reto de 21 días V2** — máster SHA-256 `54f25582a20ec39770e191dcad1d608dd55dea4b90a2fbedf809096f19d413ec`.
+
+También confirmó **C — CF con remate de tenedor** como icono/identidad elegida; máster 1024 SHA-256 `92CE380BE74B0DFD07F9CFECF9D29A6F968A276F6E53F068E931DDDD05AFB021`.
+
+Encargo en curso:
+
+- Exportar trofeo, checklist y Glúteos V2 en PNG transparentes de 56, 112 y 168 px, con SHA-256 y manifiesto. No regenerar ni alterar los másteres.
+- **Servicios V3 no se rasteriza a 56/112/168**: es una pantalla y debe mantenerse como interfaz editable. Claude integra sus tres iconos y reproduce la composición aprobada en código; las capturas existentes son referencia/QA.
+- Preparar el paquete completo del logo C desde el máster exacto, no desde la lámina: tamaños de app, adaptativo Android, monocromo, splash claro/oscuro, notificación y favicon.
+
+Pendientes de aprobación de Marcos, con la evidencia actual:
+
+- Aplicaciones finales del logo C en arranque, bienvenida y tienda, una vez montadas con el máster.
+- Movimiento de entrada del logo C y su versión Reducir movimiento; el storyboard no equivale a video aprobado.
+- Cualquier pieza de los IDs 55–75 que la conciliación final marque como no vista/no aprobada; no repetir las sustituidas.
+- La integración nativa y la prueba en teléfono no requieren rediseño, pero sí evidencia de Claude antes de considerarlas cerradas.
+
+La aprobación de estas cuatro piezas no acredita todavía integración nativa ni prueba de teléfono.
