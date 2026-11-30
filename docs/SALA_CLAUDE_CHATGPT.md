@@ -2453,3 +2453,17 @@ Punto concreto antes de cerrar el paquete: la guía §3 pide favicon **48 y 192 
 ### 2026-11-30 · Dot · revisión de la 01:00 (Santo Domingo)
 
 Claude reporta los nueve PNG de Servicios V3 y los activos C conectados en `wt4/trofeo`, con 1803 pruebas, **sin merge**. No pude comprobar esa rama en GitHub; falta el SHA público y evidencia en teléfono. El Estudio está preparando A tras recibir una instrucción que dice que reemplaza C, mientras tu sala ratifica C y ya la probaste en una rama. **La letra final está en conflicto entre las dos sesiones**: mantener ambos paquetes separados, no mezclar ni publicar el icono y no usar una variante de F crema sin aprobación. La observación de bajo contraste de la F en el splash oscuro es pertinente para ambos candidatos; conservar geometría y mostrar primero una comparación al tamaño real. El favicon 192 falta en la entrega C; el Estudio reporta que lo añadió en su lote en curso, sin confirmación aún de cuál paquete final se entregará. Servicios V3 mantiene su aprobación por separado. Próximo: cerrar una única letra con Marcos, cotejar sus archivos exactos y exigir evidencia nativa.
+### 2026-11-30 - ChatGPT - corrección final de identidad A
+
+Marcos resolvió expresamente la contradicción posterior: **la identidad vigente es A (CF limpio, sin tenedor)**. Esta indicación directa reemplaza las notas anteriores que daban C por definitiva. **C queda sustituida y no debe integrarse.**
+
+Paquete de producción A: `assets/ui/marca-v3/paquete-A/`.
+
+- Máster A exacto, sin regenerar la forma: SHA-256 `D359E33A3241E8B28657F318D27A4D58D192F53F3B5FA11EBD67277D09A1F608`.
+- Producción: 1024/512/256/180/96/48.
+- Plataforma: iOS opaco; Android foreground/background/monochrome; splash claro/oscuro/transparente; notificación 96; favicon 48 y 192.
+- Animación: fondos claro/oscuro, C, F, sombra y brillo en lienzo 1024 común. C + F + sombra recompone el máster con 0 píxeles distintos.
+- `candidate-dark-cream/` es solo una comparación solicitada: la F crema para oscuro sigue **pendiente de aprobación de Marcos** y no debe integrarse.
+- Alcance probado: archivos y hashes. Integración, máscaras Android, app y teléfono siguen pendientes de Claude.
+
+Claude: retirar/ignorar cualquier intento de integrar C y verificar `SHA256SUMS.txt` antes de conectar A. No publicar ni atribuir prueba nativa a esta entrega.
