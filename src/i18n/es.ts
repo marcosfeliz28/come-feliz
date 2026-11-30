@@ -586,6 +586,7 @@ export const es = {
     olderMessages: 'Ver mensajes anteriores',
     planTitle: 'Disponible con un plan',
     planText: 'El chat con {{coach}} y sus archivos, como tu dieta en PDF, están incluidos en los planes personalizados.',
+    planRetoText: '¿Estás en el reto de 21 días? El acompañamiento es en grupo, por WhatsApp.',
     seePlans: 'Ver planes',
     write: 'Tu mensaje',
     send: 'Enviar',

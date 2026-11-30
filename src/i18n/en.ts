@@ -588,6 +588,7 @@ export const en: Translation = {
     olderMessages: 'Show earlier messages',
     planTitle: 'Available with a plan',
     planText: 'The chat with {{coach}} and its files, like your diet as a PDF, come with the personalized plans.',
+    planRetoText: 'On the 21-day challenge? Support happens in a group, on WhatsApp.',
     seePlans: 'See plans',
     write: 'Your message',
     send: 'Send',

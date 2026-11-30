@@ -372,8 +372,13 @@ export function ChatView(p: ChatViewProps) {
       <StateBlock
         icon="lock-closed-outline"
         title={t('chat.planTitle')}
-        text={t('chat.planText', { coach: BRAND.coachName })}
-        action={<ChatButton title={t('chat.seePlans')} icon="albums-outline" onPress={p.onGoPlans} />}
+        text={`${t('chat.planText', { coach: BRAND.coachName })}\n\n${t('chat.planRetoText')}`}
+        action={
+          <>
+            <ChatButton title={t('chat.seePlans')} icon="albums-outline" onPress={p.onGoPlans} />
+            <ChatButton title={t('chat.whatsappWrite')} tone="secondary" onPress={p.onWhatsApp} />
+          </>
+        }
       />
     );
   } else if (p.state === 'off') {
