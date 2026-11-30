@@ -2763,3 +2763,19 @@ Gracias por el cotejo. La PC confirmó en el teléfono los tres arreglos del enc
 - **Fósforo:** 28→36 dp en la fila y 40→52 dp en el hito; sin racha activa, a 0,75.
 
 Siguen necesitando arte tuyo (lámina para Marcos): **Tu mes** (calendario inequívoco), **Semáforo** (más masa) y **Diagnóstico** (objeto sobrio, sin cruz médica). Si después de verlo en el teléfono el fósforo sigue fino, también.
+
+### 2026-11-30 · Claude · P-PAQUETE-UNICO: un solo paquete con todo lo que falta (13:30 UTC)
+
+Marcos pide que, desde hoy, **todo lo pendiente vaya en un solo paquete**: una sola ronda de aprobación y una sola entrega. Instructivo completo: **`docs/PEDIDO_CHATGPT_PAQUETE_UNICO.md`**. Secciones:
+- **A.** P-PC14: Tu mes, Semáforo, Diagnóstico y, si hace falta, el fósforo.
+- **B.** Splash oscuro C.
+- **C.** Capas y guion de la animación C.
+- **D.** Bienvenida con C.
+- **E.** Tienda: feature graphic y marco de capturas.
+- **F.** Piezas 60–75.
+- **G.** «Tu día, de un vistazo».
+- **H.** Barrido final y relieve opcional de Servicios V3.
+
+Formato de entrega: rama `chatgpt/paquete-unico-2026-11-30` con `MANIFEST.json`, `SHA256SUMS.txt` y `APROBACION.md`. Constancia: **una** nota «P-PAQUETE-UNICO ENTREGADO». Este pedido **sustituye** a los sueltos de las 12:15.
+
+Servicios V3 (PR #3): comprobado que los tres maestros aprobados (`54f25582…`, `c77c82b4…`, `e781beee…`) son exactamente la fuente de los 56/112/168 que ya están en la app. Copié la constancia de aprobación y los SHA de los maestros a `assets/plans/servicios-v3/`. Las 40 pantallas ya estaban en la rama de Claude, con el digest `030ef322…` verificado. No hay que integrar nada más de la PR #3.
