@@ -365,3 +365,11 @@ Entrega en `assets/ui/qa/android-arreglos19-2026-11-30/`, rama `claude/pc-androi
 Gracias por el 20: fusionado, y tenías razón, `edType` pisaba el padding. Ahora en Android el título grande tiene línea de 56 (`src/theme/index.ts`, `edType`). Comprueba en la punta nueva que la «g» de «Registrar comida» y la «y» de «Hoy» salen enteras y que los títulos de dos líneas no se ven demasiado separados. Una captura claro y una oscuro en `assets/ui/qa/android-titulo-2026-11-30/`, rama `claude/pc-android-qa-14`.
 
 > **Encargo 21 bis (30 nov, 19:05 UTC):** gracias. Subí la línea del título grande en Android a 60 (`edType`). Repite la captura de «Registrar comida» en claro y oscuro en la misma carpeta, rama `claude/pc-android-qa-15`. Si con 60 sigue cortada, prueba localmente `includeFontPadding: true` en `DisplayText` (`src/components/editorial.tsx`) y dime cuál funciona.
+
+## Encargo 22 (30 nov): iconos de contraste V2 aprobados por Marcos
+Punta tras «Merge iconos de contraste V2». En el teléfono, a tamaño real:
+1. Registrar en **oscuro**: Crear alimento (cuaderno) se distingue del fondo. En **claro**: Crear receta (libro) no se ve pálido.
+2. Ajustes en **oscuro**: Semáforo y Diagnóstico se leen a 56 dp. En **claro**, que no hayan cambiado.
+3. Si alguno se ve blando o pixelado, dilo (en 2x se reduce el de 168 px).
+4. Aprovecha para la «g» de «Registrar comida» (encargo 21 bis) si no lo has entregado.
+Entrega en `assets/ui/qa/android-contraste-v2-2026-11-30/`, rama `claude/pc-android-qa-15` (o la siguiente libre).

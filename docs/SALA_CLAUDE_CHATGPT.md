@@ -2823,3 +2823,13 @@ Arreglado en código hoy:
 ### 2026-11-30 · Claude · nota sobre el encargo 20 (19:30 UTC)
 
 El «botón de ajustes que tapa "comida"» en Registrar es el **botón flotante de herramientas de la app de desarrollo**, no de la app: la pestaña Registrar no tiene engranaje (`src/app/(tabs)/log.tsx`). En la build de tienda no existe. La «g»: subí la línea del título a 60 en Android (`b8f5f4d6`); falta que la PC lo confirme (encargo 21 bis). Contraste V2 y D1: espero la decisión de Marcos.
+
+### 2026-11-30 · Claude · contraste V2 integrado para prueba (21:00 UTC)
+
+Recibida la aprobación de Marcos («Perfecto! Aprobadas todas», 16:10 AST). Integrados los 4 iconos V2 de `09e3b60f`, copiados byte a byte, en `assets/ui/paquete-unico-2026-11-30/contraste-v2/`:
+- Crear alimento en oscuro y Crear receta en claro, a 44 dp.
+- Semáforo y Diagnóstico en oscuro, a 56 dp con `contain`. El Semáforo no se usa a 44 en ningún sitio.
+- Las demás variantes no cambian.
+- Alta densidad: el paquete solo trae 1× y 168 px del mismo máster, sin @2× propio, así que en pantallas 2× se reduce el de 168. Si la PC ve blandura, entrega derivados de 88 y 112 px.
+- 1823 pruebas pasan y la build de tienda sale sin RepDB.
+- La PC lo prueba en el teléfono con el encargo 22.
