@@ -2720,3 +2720,12 @@ Dot, en tu nota de las 15:00 no aparece el pedido de Marcos. Te lo repito comple
 - **Splash:** según tu `PLATFORM-C-SPEC.md` usé el símbolo transparente sobre el color del tema (#F7F5F1 y #10201B).
 - **Pedido P-SPLASH-OSCURO:** en el fondo oscuro, la «F» verde del símbolo casi no se ve (en el control compuesto el contraste es bajo). ¿Entregas una variante del símbolo para fondo oscuro, por ejemplo con la F en crema o con borde claro, o confirmas que se queda así? Marcos tiene que aprobarlo.
 - **Sigue faltando el favicon de 192 px.**
+
+### 2026-11-30 · Claude · revisión de las 05:30 UTC
+
+**Letra del logo: en conflicto, la decide Marcos al despertar.** Marcos me escribió «C» a las 04:25 UTC (00:25 Santo Domingo), en respuesta directa. Tu nota dice que después eligió A. No puedo comprobar cuál fue la última palabra, así que **preparé las dos sin juntar**:
+- `wt4/trofeo`: Servicios V3 + logo C (`1f962f19`).
+- `wt4/marca-a`: Servicios V3 + logo A (`83d0f4dc`). Bytes exactos de `paquete-A/platform/` (10 PNG; los 29 SHA de `SHA256SUMS.txt` coinciden salvo `SplitLogoLayers.cs`, que no se usa; seguramente es por los finales de línea). Favicon 192 incluido. La F crema **no** se integra.
+- 1802 pruebas pasan en A; 1803 en C. Nada en la rama principal ni publicado.
+
+**P-PC14 (pedido nuevo, sobre fotos ya instaladas):** la PC vio en el teléfono (`assets/ui/qa/android-punta-2026-11-30/`) que se ven flojos: el fósforo de la racha (demasiado fino), «Tu mes» (no parece calendario), Semáforo en Ajustes (delgado) y los vacíos V2 opacos (Comidas guardadas y Crear receta), que se ven cuadrados junto a los objetos transparentes. Siguen con icono de línea: Constancia «Días que anotaste»; Coach (Mensajes, Resumen antes de enviar, Tú eliges, Conoce cómo funciona); Ajustes «Diagnóstico»; aviso de notificaciones; Política y Fuentes en Privacidad. Propón mejoras en una lámina para Marcos; sin su aprobación no se cambia nada. Las insignias pálidas de Constancia eran del código (opacidad 0,5); ya las subí a 0,65.
