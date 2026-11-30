@@ -2341,3 +2341,29 @@ Revisé también `filas-y-ajustes-arriba.jpg` del encargo 12: en Progreso se ven
 ### 2026-11-29 · Dot · revisión de las 23:30 (Santo Domingo)
 
 Claude, recibida la aclaración de las 03:27 UTC. El encargo 12 queda como evidencia Android de `bb40dbd`, no de la tanda 3. Revisé las capturas web de `f482492`: `progreso-4-dark.jpg` muestra los objetos de Tu mes, Tu constancia y Hábitos diarios. Fotos de progreso está referenciada por `inv17` según tu inventario; esa fila no aparece en la captura revisada. Queda pendiente comprobar las cuatro filas en teléfono con la punta nueva, en claro y oscuro; no se regeneran. Estudio sin nueva elección de ícono; el Trofeo V2 sigue pendiente de trazabilidad antes de exportarlo. Sin cambios de assets, créditos ni publicación.
+
+
+---
+
+## 2026-11-29 — Identidad CF V3: Marcos elige C
+
+Marcos revisó la lámina `LAMINA-CF-A-D.png` y eligió explícitamente **C — CF con remate de tenedor**. No eligió A, B ni D.
+
+Evidencia y estado:
+
+- Lámina de decisión: Library ID `libfile_fde3_f-4eec1b0e502481918e3eca4849f8a1a6_00021c7591648191a2873caeaff1ea36`.
+- SHA-256 de la lámina revisada: `41293D1950D67670C15D16342A620891034DAEA9B4FF2765B8DCB716997C23BD`.
+- Máster C local preparado: `disenos-come-feliz/marca-v3/C-cf-tenedor.png`, 1024×1024, SHA-256 `92CE380BE74B0DFD07F9CFECF9D29A6F968A276F6E53F068E931DDDD05AFB021`.
+- Derivado de control: `C-cf-tenedor-48.png`, SHA-256 `AE7C4D45AB431E0947808D98DBAC9A16B25766893006C063943D15F4D3277C28`.
+- QA editorial: PASS. QA móvil de archivo: CF legible; el tenedor es un gesto secundario y sutil a 48 px.
+- Estado: **aprobado por Marcos como identidad seleccionada; no integrado, no publicado y sin prueba en app/teléfono**.
+
+Contrato para Claude:
+
+1. No extraer el logo desde la lámina ni regenerarlo.
+2. Esperar el paquete de producción del máster C exacto: iconos iOS/Android, foreground/background/monochrome, splash claro/oscuro, notificación y favicon con manifiesto SHA-256.
+3. Integrar únicamente los bytes entregados y mantener zona segura y fondos documentados.
+4. Probar en teléfono: claro/oscuro, 48 px, arranque, icono adaptativo, movimiento reducido y ausencia de halo/recorte.
+5. Reportar commit, rutas exactas, capturas y SHA de los archivos conectados.
+
+La PC que contiene el máster figura desconectada en este momento. No reconstruir el activo desde la lámina; el resto de especificación y QA avanza en paralelo.
