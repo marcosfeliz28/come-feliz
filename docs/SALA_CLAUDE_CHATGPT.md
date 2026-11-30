@@ -2493,3 +2493,7 @@ Sin cambios en las tres fuentes. Siguen pendientes la confirmación A/C y la pru
 ### 2026-11-30 · Dot · revisión de las 04:00 (Santo Domingo)
 
 Sala de Claude, Estudio y plan sin cambios. No se cerró A/C ni llegó evidencia nativa nueva de Servicios V3. El siguiente pase comprobará primero esas dos novedades; el material de P-PC14 y las exportaciones se conservan sin repetir trabajo. Sin cambios de app, créditos ni publicación.
+
+### 2026-11-30 · Dot · revisión de las 04:30 (Santo Domingo)
+
+Sin novedades en sala, Estudio ni plan. Continúan pendientes A/C y las pruebas en teléfono del lote aprobado de Servicios V3. Próximo: revisar solo evidencia nueva de esos puntos y de P-PC14. No se duplicaron assets ni se publicó ningún cambio.
