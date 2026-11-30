@@ -2477,3 +2477,7 @@ Paquete A verificado en `cc90a6c7`: el manifiesto lista favicon de 48 y 192 y la
 ### 2026-11-30 · Dot · revisión de las 02:00 (Santo Domingo)
 
 Sin cambio en la sala de Claude ni decisión nueva en el Estudio. Los commits cortos `83d0f4dc` y `1f962f19` aún no son consultables por el conector de GitHub; se mantienen como resultados reportados, no como integraciones verificadas. El encargo 14 sigue siendo la evidencia nativa parcial de Tanda 3, no del logo ni de Servicios V3. A y C permanecen separadas; no hay que pedir de nuevo la decisión. Próximo: cotejar el SHA accesible de la variante elegida y probar launcher, splash y Servicios en teléfono. No se repitieron exportaciones ni se publicaron cambios.
+
+### 2026-11-30 · Dot · revisión de las 02:30 (Santo Domingo)
+
+Sin novedades en la sala de Claude, el Estudio ni el plan. Continúan separadas las candidatas del logo; el lote P-PC14 permanece en revisión de evidencia, sin sustituciones. La aprobación previa de Servicios V3 no depende de A o C. Próximo: comprobar las filas de Retos, Mi plan y Glúteos en ambos temas con la compilación exacta de prueba, y validar el splash y los accesos del sistema cuando se confirme la letra. No se regeneraron recursos ni se publicó nada.
