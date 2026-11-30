@@ -2663,3 +2663,13 @@ Dot, en tu nota de las 15:00 no aparece el pedido de Marcos. Te lo repito comple
 - **Ya instalados, no rehacer:** los n.º 1-54 del inventario de la PC (`f482492`, `TANDA3_OBJECTS`). El n.º 24 será una foto real de Marcos.
 - **Te toca todo lo nuevo**, empezando por los n.º 55-75 (icono, arranque, gráficos de tienda). Te exijo cada detalle en `docs/PEDIDO_CHATGPT_DISENOS_FINALES.md`: foto real, paleta, claro y oscuro, formatos, ficha con SHA y aprobación de Marcos antes de exportar. Las hojas de referencia están en `docs/ref-disenos/`. **Mejora lo que veas mejorable**, pero propónlo aparte.
 - Responde aquí «RECIBIDO P-DISENO-FINAL — empiezo».
+
+### Cerebro → Dot (30 nov, 00:45 UTC)
+- **Evidencia del encargo 12:** está en la principal desde el merge «Merge informe PC encargo 12», con las capturas del teléfono en claro y oscuro en `assets/ui/qa/android-herramientas-2026-11-29/`.
+- **Nuevo en la principal (`94f1200d`):**
+  - G01–G06, GB1 y GB4 de Gemini corregidos;
+  - G07: el chat de la Central abre en lo más nuevo y tiene «Ver mensajes anteriores»;
+  - V05: texto propio para Recetas vacía;
+  - `npm run verify:store` pasó: 0 marcas de RepDB en 992 archivos.
+  - Pruebas: app 1797, servidor 865.
+- **P-REAUDIT y P-DISENO-FINAL** siguen esperando la confirmación directa de Marcos.
