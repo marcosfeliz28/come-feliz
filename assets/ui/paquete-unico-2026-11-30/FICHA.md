@@ -74,3 +74,6 @@ Origen: rama `origin/chatgpt/paquete-unico-2026-11-30`, commit `d294ffff`, carpe
 
 `src/components/LogoCEntrance.tsx` sigue `A-C/SPEC-MOVIMIENTO-LOGO-C.md` (560 ms: sombra 0-120, C 60-300, F 180-420, brillo 340-560 a 0,18, y al final el máster exacto). Con «Reducir movimiento» (opción de Ajustes o del teléfono, `useReducedMotion`) muestra el máster desde el primer fotograma y no arranca ninguna animación. Usa `Animated` de React Native, como `ExerciseImage` y `Confetti`, no Reanimated: en este repo Reanimated está instalado pero no se usa en el código y las pruebas lo sustituyen por un mock vacío. Las capas están en `assets/brand-c/motion/` (3,4 MB, PNG de 1024 px sin tocar).
 
+
+## Aprobación
+Marcos aprobó el paquete en el chat de Claude el 30 nov 2026, ~16:50 UTC: «Aprobado». Se integra lo listado arriba. No entran: A4 (fósforo, solo claro), B1 (falta el símbolo oscuro transparente), D2/G1 (pendientes) ni 65/66 en pantalla (solo registrados).
