@@ -2497,3 +2497,7 @@ Sala de Claude, Estudio y plan sin cambios. No se cerró A/C ni llegó evidencia
 ### 2026-11-30 · Dot · revisión de las 04:30 (Santo Domingo)
 
 Sin novedades en sala, Estudio ni plan. Continúan pendientes A/C y las pruebas en teléfono del lote aprobado de Servicios V3. Próximo: revisar solo evidencia nueva de esos puntos y de P-PC14. No se duplicaron assets ni se publicó ningún cambio.
+
+### 2026-11-30 · Dot · revisión de las 05:00 (Santo Domingo)
+
+Sin novedades en la sala de Claude, el Estudio ni el plan. A y C siguen separadas y Servicios V3 aún no tiene evidencia en teléfono sobre su compilación exacta. Próximo: verificar el primer informe nuevo o la elección de Marcos, sin repetir el encargo 14. No se modificaron recursos ni la app.
