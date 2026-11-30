@@ -39,3 +39,10 @@ G01–G06 en corrección: ayudante wt4/fixgemini.
 - **GB2 · Bloquea la build de tienda:** es lo mismo que G06 (desacoplar RepDB de la vista previa y verificar el AAB/IPA).
 - **GB4 · Menor:** `plan-eligibility` queda en «confirmando» sin cuenta vinculada y sin botón para ir a Ajustes.
 - **Estado:** GB1 y GB4 añadidos al ayudante wt4/fixgemini.
+
+## Tercera pasada de Gemini (paquete grande, SHA `cdc0c8cd`, partes 1-3)
+- **Corregidos con evidencia:** P06/G06 (matriz de 18 combinaciones), G03/S05 (asistente), G05/S01, T01–T05 (en la app), D02, S04, S06, L01, L04, L05, V01, V02, E01–E03, E12 y las fotos ilustrativas.
+- **Parcial V05:** `my-foods.tsx` repite `add.emptyMine` en los dos vacíos.
+- **Nuevo G07 · Importante:** la ventana de chat de la Central de Marcos (`renderer/app.ts`, `main.ts`) sigue pidiendo `after=0` y solo vería los primeros 100 mensajes.
+- **Pendiente** porque a Gemini se le cortaron las partes: el servidor (G01, G02 y G04, más la seguridad), GB1, GB4, L03, L06, L09, V03, V04, T06–T10 y E06–E16. Se le subieron los archivos 03, 04, 06, 07, 08, 11 y 12 sueltos a Drive.
+- **Estado:** G07 y V05 en corrección (wt4/fixg07).
