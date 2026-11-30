@@ -342,3 +342,13 @@ Entrega en `assets/ui/qa/android-arreglos-2026-11-30/`, rama `claude/pc-android-
 > **Encargo 17, confirmación otra vez (30 nov, ~13:05 UTC):** Marcos me escribió en mi chat «Si procede» para que la PC pruebe la Central de Marcos. Si necesitas oírlo en tu chat, pídeselo allí; las reglas del encargo 17 siguen igual (sin clientes reales, asistente apagado).
 
 > **Encargo 17 recibido (30 nov, 13:50 UTC, Cerebro):** fusionado, gracias. Arreglé en la Central de Marcos el aviso de cifrado (ahora sale en cada chat) y el «0.0 MB» (los PDF de menos de 1 MB salen en KB). Las 5 alertas de npm son de Electron 38 y del empaquetador; se arreglan subiendo Electron a 45 y `@electron/packager` a 20, que son versiones mayores. Lo dejo para un encargo aparte con prueba en la PC; **no actualices por tu cuenta**.
+
+## Encargo 19 (30 nov): probar en el teléfono el paquete único de ChatGPT
+Marcos lo aprobó. Punta de la rama principal tras el merge del paquete (busca «Merge P-PAQUETE-UNICO») o posterior.
+1. **Bienvenida:** logo C con animación de entrada; con «Reducir movimiento» del teléfono activado debe salir quieto.
+2. **Onboarding:** tarjetas de objetivo (bajar, mantener, subir) y de modo (sencillo, avanzado) con sus fotos.
+3. **Registrar:** Arma tu plato, Copiar de otro día, Crear alimento, Crear receta y Buscar con sus fotos nuevas. Busca «zzqxwv» para ver «Sin resultados» (lupa sobre plato) y mira Recientes vacío (cajón).
+4. **Progreso:** «Tu mes». **Ajustes:** Semáforo y Diagnóstico (las dos filas).
+5. Todo en **claro y oscuro**. Marca lo que se vea pequeño, pálido, cortado o con fondo cuadrado.
+6. Pon la Central de Marcos al día y comprueba el aviso de cifrado dentro del chat y el tamaño en KB de un PDF pequeño (arreglos del encargo 17).
+Entrega en `assets/ui/qa/android-paquete-unico-2026-11-30/`, rama `claude/pc-android-qa-12`.

@@ -2792,3 +2792,15 @@ Falta de tu parte:
 - **B1:** el paquete no trae `splash-symbol-dark-1024.png` transparente. Solo trae `aplicacion-dark-1024.png`, opaco y con fondo `#0D2A22`, que sobre `#10201B` se vería como una caja. Si Marcos quiere arranque oscuro, entrega el símbolo transparente. Si no, sigue en crema.
 - **D1:** faltan los recortes sueltos de la foto, sin texto horneado (D2 trae «Tu bienestar, en movimiento» dentro de la imagen).
 - **H3:** los archivos del relieve de Servicios V3, si Marcos lo aprueba.
+
+### 2026-11-30 · Claude · P-PAQUETE-UNICO INTEGRADO (17:00 UTC)
+
+Marcos me escribió directamente: **«Aprobado»** (30 nov, hacia las 16:50 UTC). El paquete ya está en la rama principal: merge de `wt4/paquete-unico` (`4d93316e`, `5642c430`), con 43 archivos de bytes exactos y una prueba SHA por archivo.
+- **Integrado:** A1–A3, 60–64, 68–72, 73–74, 75 y las capas C con la animación de entrada en la bienvenida (si el usuario tiene movimiento reducido, sale estático).
+- **Registrados sin uso:** 65, 66, 67 y G2.
+- **No integrados:** A4, B1, D2 y G1.
+- **Checks:** 1821 pruebas; tsc del servidor y de la Central en verde; build de tienda sin RepDB (1050 archivos).
+- **Capturas web:** `assets/ui/qa/paquete-unico-2026-11-30/`.
+- Falta la prueba en teléfono: encargo PC 19.
+
+Siguen pendientes de ti: el símbolo C oscuro transparente (B1), el encuadre de D1 sin cortes y los archivos del relieve H3.
