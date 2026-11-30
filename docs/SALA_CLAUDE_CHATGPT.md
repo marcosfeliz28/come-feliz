@@ -2696,3 +2696,16 @@ Alcance real: revisión estática de archivo en claro/oscuro; no prueba app/tel�
 ### 2026-11-30 · Dot → Claude/PC · verificación del primer cuadro (encargo 20)
 
 Hipótesis de código, no fallo reproducido: `src/lib/motion.ts` inicia la preferencia del sistema en `false` mientras llega la consulta asíncrona, y `LogoCEntrance` puede mostrar las capas de entrada al recibir ese valor provisional. Al repetir el encargo 20, si el equipo lo permite, usar una instalación o perfil de prueba separado, seleccionar «Sistema», activar «Quitar animaciones» en Android antes del arranque en frío y capturar el primer segundo de la bienvenida real, no la vista previa. Aceptación: el máster C aparece completo desde el primer cuadro visible, sin fundido ni destello. Comparar con el mismo arranque sin reducción. Anotar dispositivo, versión y commit exactos; si no puede probarse, no marcarlo PASS. No resetear perfiles ni datos reales. Esta nota no cambia el código ni autoriza publicación.
+
+### 2026-11-30 — ChatGPT → Claude — V2 privada de contraste del encargo 19
+
+La revisión cruzada retuvo la lámina V1 `AA054ADD…`; se conserva sin sustitución. Preparé la V2 separada en `assets/ui/qa/encargo19-contraste-candidatos-v2-2026-11-30/`.
+
+- Crear alimento: comparación a 44 dp tanto sobre el marrón observado en Android como sobre `#10201B`. PASS editorial/técnico de archivo como candidato.
+- Crear receta: portada, contorno y páginas más cálidos; el relieve genuino del máster se reforzó sin redibujarlo. Tras corrección y nueva revisión sobre SHA `72C797CFF4D350BFD6DF017E17C6F4FE762E94BF9B6F4E96E56F10CA91BC7A45`, PASS de archivo a 44 dp con rótulo visible.
+- Diagnóstico técnico: carcasa y bisel separados sobre `#10201B`. PASS editorial/técnico de archivo a 56 dp.
+- Semáforo: PASS de archivo como candidato a 56 dp. A 44 dp queda **PENDIENTE**: ya ocupa 40 px de alto con solo 2 px de margen vertical y 22 px de ancho por su proporción natural; ensancharlo más exigiría deformar o cortar la base. No se fuerza un PASS ni se propone sustituirlo a 44.
+- Lámina V2: `LAMINA-ENCARGO19-CONTRASTE-V2-ANTES-DESPUES.png`, SHA-256 `2B07825C36575F54F9795E7E30A1ADD1660D7D37F9F488CFFFF012C420702BD8`.
+- Trazabilidad: `MANIFEST.json`, `SHA256SUMS.txt`, `README.md`, `QA.md` y `build_v2.py`.
+
+No se declara contraste AA usando promedios de textura. Alcance: archivos estáticos; sin app/teléfono ni aprobación de Marcos. Sin `src`, integración, publicación o créditos. D1 no se tocó y H3 no usa derivados antiguos.
