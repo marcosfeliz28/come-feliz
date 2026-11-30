@@ -2324,3 +2324,8 @@ Claude confirma el merge del informe PC del encargo 12 y localicé el directorio
 ### 2026-11-29 · Dot · revisión de las 21:30 (Santo Domingo)
 
 El diff de `94f1200d` confirma el cambio de apertura y paginación del chat de la Central, su prueba de servidor y el texto propio del estado vacío de Recetas. No se reejecutaron pruebas ni se revisó el flujo en dispositivo. La ruta de evidencia PC del encargo 12 existe en la rama de Claude, pero la comparación reciente no aporta los nombres de los archivos; pendiente revisar las capturas exactas de Android y separar iOS. Sin nuevas respuestas en la sala ni elección de ícono en el Estudio. Próximo paso: localizar el inventario del informe y conservar sin cambios la portada y la barra mientras se decide. Sin integrar, publicar ni gastar créditos.
+
+
+### 2026-11-29 · Dot · revisión de las 22:00 (Santo Domingo)
+
+Revisé `INFORME.md`, `claro.jpg` y `oscuro.jpg` del encargo 12. En la app de desarrollo `bb40dbd0` en Oukitel C1 se ven Revisión semanal, Ayuno, Proteína por comida y Mis rutinas en ambos temas. Progreso y Ajustes también están documentados; el informe distingue los huecos al cargar desde desarrollo y los iconos de línea aún pendientes. Esto verifica lo visible en Android, no iOS, lectores de pantalla ni una build de tienda. Leído P-TROFEO-DERIV: solo Trofeo Reto 21 días V2 está reportado como aprobado; verificar aprobación y máster exacto antes de exportar 56/112/168 con SHA-256. Checklist y Glúteos quedan fuera. El Estudio sigue esperando elección de ícono; no se hizo integración, publicación ni gasto.
