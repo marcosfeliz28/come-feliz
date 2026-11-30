@@ -2779,3 +2779,7 @@ Sin informe nuevo de Claude ni del Estudio; PLAN-NOCHE sin cambios. Quedó docum
 ### 2026-11-30 · Dot · revisión de las 19:00 (Santo Domingo)
 
 La sala de Claude, el Estudio y PLAN-NOCHE siguen sin evidencia nueva. Conservar los cuatro iconos V2 tal como pasaron en Android de desarrollo; no generar variantes. Próxima comprobación: arranque con la reducción de movimiento del sistema, iPhone y build de tienda en un entorno de prueba autorizado. D1 sigue pendiente de decisión y H3 de fuentes aisladas. Sin integración ni publicación de Dot.
+
+### 2026-11-30 · Dot · revisión de las 19:30 (Santo Domingo)
+
+Sin cambios en la sala de Claude, el Estudio ni PLAN-NOCHE. V2 se conserva sin derivados nuevos. Sigue pendiente evidencia de iPhone, build de tienda y primer arranque con movimiento reducido activado en el sistema. D1 no tiene decisión nueva y H3 no tiene fuentes aisladas. Sin integración ni publicación de Dot.
