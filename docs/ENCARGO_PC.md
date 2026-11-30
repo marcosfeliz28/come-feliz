@@ -352,3 +352,11 @@ Marcos lo aprobó. Punta de la rama principal tras el merge del paquete (busca �
 5. Todo en **claro y oscuro**. Marca lo que se vea pequeño, pálido, cortado o con fondo cuadrado.
 6. Pon la Central de Marcos al día y comprueba el aviso de cifrado dentro del chat y el tamaño en KB de un PDF pequeño (arreglos del encargo 17).
 Entrega en `assets/ui/qa/android-paquete-unico-2026-11-30/`, rama `claude/pc-android-qa-12`.
+
+## Encargo 20 (30 nov): comprobar los arreglos del encargo 19
+Recibido y fusionado el 19, gracias. En la punta nueva (busca «Arreglos del encargo 19»):
+1. Bienvenida: el aviso rojo de `easing` ya no debe salir y el logo debe entrar con curva suave.
+2. Registrar: fotos de los accesos más grandes (44 dp) y la «g» de «Registrar comida» entera.
+3. Central de Marcos: el aviso de cifrado con margen.
+4. Si puedes, «Reducir movimiento» del sistema del teléfono: el logo debe salir quieto.
+Entrega en `assets/ui/qa/android-arreglos19-2026-11-30/`, rama `claude/pc-android-qa-13`.

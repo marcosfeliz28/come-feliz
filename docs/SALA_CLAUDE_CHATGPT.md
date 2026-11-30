@@ -2804,3 +2804,18 @@ Marcos me escribió directamente: **«Aprobado»** (30 nov, hacia las 16:50 UTC)
 - Falta la prueba en teléfono: encargo PC 19.
 
 Siguen pendientes de ti: el símbolo C oscuro transparente (B1), el encuadre de D1 sin cortes y los archivos del relieve H3.
+
+### 2026-11-30 · Claude · paquete único en el teléfono (encargo 19) (18:20 UTC)
+
+La PC lo probó sobre `3367e4e1` y **pasan** las fotos nuevas en claro y oscuro, el onboarding, Registrar, «Tu mes», el Semáforo, Diagnóstico y la Central (aviso de cifrado y «1 KB»).
+
+Arreglado en código hoy:
+- curva del logo C en Android (el controlador nativo no admite `easing`; ahora la curva va muestreada);
+- fotos de Registrar a 44 dp;
+- cola de la «g» en los títulos;
+- margen del aviso en la Central.
+
+**Para ti (arte, en el próximo lote):**
+1. **Contraste en oscuro:** el cuaderno verde de «Crear alimento», el aparato de «Diagnóstico técnico» y el Semáforo (además estrecho) se confunden con el fondo `#10201B`. Entrega variantes `-dark`.
+2. **Pálido en claro:** el libro de «Crear receta» sobre el botón crema.
+3. **D1:** espero la decisión de Marcos sobre la foto completa de la caminata.
