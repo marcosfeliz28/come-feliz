@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { Pressable, View, type ImageSourcePropType } from 'react-native';
 import { Text } from './typography';
 
 import { currentLocale } from '../i18n';
@@ -11,6 +11,7 @@ import type { ActivityLevel, GoalType, MacroStyle, Profile, Sex, UnitSystem } fr
 import { cmToFtIn, displayWeight, ftInToCm, inputWeightToKg, kgToLb, parseDecimal, weightUnit } from '../lib/units';
 import { calculatedGoalsProblem, MIN_AGE } from '../lib/validate';
 import { font, spacing, useColors } from '../theme';
+import { PAQUETE_OBJECTS } from './paqueteUnico';
 import { Field, OptionCard, Segmented, Small, type IconName } from './ui';
 
 export const ACTIVITIES: ActivityLevel[] = ['sedentary', 'light', 'moderate', 'active', 'very_active'];
@@ -23,6 +24,8 @@ export const RATES: Record<Exclude<GoalType, 'maintain'>, [number, number, numbe
 };
 
 const GOAL_ICONS: Record<GoalType, IconName> = { lose: 'trending-down', maintain: 'remove', gain: 'trending-up' };
+/** P-PAQUETE-UNICO F 70-72: báscula con cinta, balanza de latón, mancuerna con batido. */
+const GOAL_OBJECTS: Record<GoalType, ImageSourcePropType> = { lose: PAQUETE_OBJECTS.bajarPeso.row, maintain: PAQUETE_OBJECTS.mantenerPeso.row, gain: PAQUETE_OBJECTS.ganarMusculo.row };
 
 type Values = {
   name: string;
@@ -320,7 +323,7 @@ export function GoalFields({ form }: { form: ProfileFormState }) {
   return (
     <View style={{ gap: spacing.md }}>
       {GOALS.map((g) => (
-        <OptionCard key={g} title={t(`profile.goal.${g}`)} icon={GOAL_ICONS[g]} selected={values.goal === g} onPress={() => form.set('goal', g)} />
+        <OptionCard key={g} title={t(`profile.goal.${g}`)} icon={GOAL_ICONS[g]} image={GOAL_OBJECTS[g]} selected={values.goal === g} onPress={() => form.set('goal', g)} />
       ))}
       {values.goal !== 'maintain' && (
         <View style={{ gap: spacing.sm, marginTop: spacing.sm }}>

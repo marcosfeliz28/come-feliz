@@ -4,9 +4,10 @@ import { Platform, Pressable, View, type ImageSourcePropType } from 'react-nativ
 
 import { BRAND } from '../config';
 import type { StartTab } from '../lib/plans';
-import { font, spacing } from '../theme';
+import { edType, font, spacing } from '../theme';
 import { galaxy, galaxyRadius } from '../theme/galaxy';
 import { FloatingArt, GBody, GButton, GalaxyScreen, GTitle, HeartbeatLine, Medallion } from './Galaxy';
+import { LogoCEntrance } from './LogoCEntrance';
 import { Text } from './typography';
 
 const HERO = require('../../assets/plans/hero-orbita.webp') as ImageSourcePropType;
@@ -33,6 +34,13 @@ export function PlansWelcome({
   const coach = BRAND.coachName.split(' ')[0];
   return (
     <GalaxyScreen header={false} contentStyle={{ gap: spacing.md }}>
+      {/* D1 (P-PAQUETE-UNICO): the logo C and the name on top, then the photo. The logo enters once (C2); with «Reducir movimiento» it is still. */}
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+        <LogoCEntrance size={64} />
+        <Text style={[edType('brand'), { color: galaxy.text, flexShrink: 1 }]}>
+          {BRAND.appName}
+        </Text>
+      </View>
       <FloatingArt source={HERO} aspectRatio={3 / 2} maxHeight={260} framed />
       <GTitle size={font.page - 2}>{t('onboarding.welcomeTitle')}</GTitle>
       <GBody muted>{t('onboarding.welcomeBodyPlans')}</GBody>

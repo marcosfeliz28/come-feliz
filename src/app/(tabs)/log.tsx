@@ -7,7 +7,8 @@ import { Image, Pressable, View, type ImageSourcePropType } from 'react-native';
 import { CardTitle, CoverPhoto, ED, EdBrand, EdButton, EdCard, EdScreen, EdSectionTitle, EdTitle } from '../../components/editorial';
 import { ED_PHOTOS } from '../../components/editorialPhotos';
 import { Text, TextInput } from '../../components/typography';
-import { ErrorNote, useTextScale } from '../../components/ui';
+import { PAQUETE_OBJECTS } from '../../components/paqueteUnico';
+import { DecorImage, ErrorNote, useTextScale } from '../../components/ui';
 import { getEntriesForDate } from '../../db/repo';
 import { currentLocale } from '../../i18n';
 import { todayKey } from '../../lib/dates';
@@ -122,7 +123,7 @@ export default function LogScreen() {
         <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>
           <EdCard style={{ gap: ED.gap }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-              <Ionicons name="search-outline" size={28} color={c.text} accessibilityElementsHidden importantForAccessibility="no" />
+              <DecorImage source={PAQUETE_OBJECTS.buscar.row} size={40} />
               <CardTitle>{t('editorial.searchTitle')}</CardTitle>
             </View>
             {/* Large text: the button goes under the field, so «Busca un alimento» is not cut at 320. */}

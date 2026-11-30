@@ -27,6 +27,7 @@ import { type TrendPoint, trendShown, weightTrend } from '../../lib/trend';
 import { hasFeature } from '../../lib/tiers';
 import { displayWeight, weightUnit } from '../../lib/units';
 import { useAdvanced, useApp, useTier } from '../../store/app';
+import { usePaqueteThemed } from '../../components/paqueteUnico';
 import { font, radius, spacing, useColors } from '../../theme';
 
 type Range = 7 | 30 | 90;
@@ -34,6 +35,7 @@ type Range = 7 | 30 | 90;
 type Data = { from: string; to: string; days: DayTotals[]; weights: WeightRow[]; avgWaterMl: number | null; complete: string[] };
 
 export default function ProgressScreen() {
+  const pu = usePaqueteThemed();
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
@@ -302,7 +304,7 @@ export default function ProgressScreen() {
       {/* After the period and its charts (board 4): last week's summary and the habits. */}
       {!hideNumbers && goals && week && (week.logged > 0 || week.weightChange !== null) && <WeeklySummaryCard stats={week} goals={goals} units={units} />}
       <Card leadCell style={{ paddingVertical: spacing.xs }}>
-        <ListRow icon="calendar-outline" image={TANDA3_OBJECTS.inv13.row} title={t('month.title')} subtitle={t('month.rowHint')} chevron onPress={() => router.push('/month')} />
+        <ListRow icon="calendar-outline" image={pu.tuMes} title={t('month.title')} subtitle={t('month.rowHint')} chevron onPress={() => router.push('/month')} />
         <ListRow icon="flame-outline" image={TANDA3_OBJECTS.inv14.row} title={t('consistency.title')} subtitle={t('consistency.rowHint')} chevron onPress={() => router.push('/consistency')} />
         <ListRow icon="checkbox-outline" image={TANDA3_OBJECTS.inv15.row} title={t('habits.title')} subtitle={t('habits.rowHint')} chevron onPress={() => router.push('/habits')} />
         <ListRow icon="ribbon-outline" image={HIGGSFIELD_OBJECTS.wins} title={t('wins.title')} subtitle={t('wins.rowHint')} chevron onPress={() => router.push('/wins')} />

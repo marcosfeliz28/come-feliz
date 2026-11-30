@@ -472,12 +472,15 @@ export function OptionCard({
   selected,
   onPress,
   icon,
+  image,
 }: {
   title: string;
   subtitle?: string;
   selected: boolean;
   onPress: () => void;
   icon?: IconName;
+  /** An approved object picture (decorative) in place of the icon; the title stays the accessible name. */
+  image?: ImageSourcePropType;
 }) {
   const c = useColors();
   return (
@@ -498,7 +501,7 @@ export function OptionCard({
         backgroundColor: selected ? c.primarySoft : c.surface,
       }}
     >
-      {icon && <Ionicons name={icon} size={24} color={selected ? c.primary : c.textMuted} />}
+      {image ? <DecorImage source={image} size={56} /> : icon && <Ionicons name={icon} size={24} color={selected ? c.primary : c.textMuted} />}
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
         {subtitle && <Text style={{ color: c.textMuted, fontSize: font.small }}>{subtitle}</Text>}
