@@ -171,12 +171,13 @@ const config: ExpoConfig = {
       'expo-splash-screen',
       {
         // Logo C (approved by Marcos 30 Nov 2026): the transparent 1024² symbol (PLATFORM-C-SPEC.md) over the theme's own background
-        // colour: cream #F7F5F1 in light, deep forest #10201B in dark. The light/dark PNGs of the package are only proofs.
+        // colour. The green F nearly vanished on deep forest #10201B (phone test, 30 Nov), so dark mode also starts on cream until a
+        // dark variant is approved (P-SPLASH-OSCURO). The light/dark PNGs of the package are only proofs.
         image: './assets/brand-c/splash-symbol-transparent-1024.png',
         imageWidth: 180,
         resizeMode: 'contain',
         backgroundColor: '#F7F5F1',
-        dark: { image: './assets/brand-c/splash-symbol-transparent-1024.png', backgroundColor: '#10201B' },
+        dark: { image: './assets/brand-c/splash-symbol-transparent-1024.png', backgroundColor: '#F7F5F1' },
       },
     ],
     [

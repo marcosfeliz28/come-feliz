@@ -6,7 +6,7 @@ import { Image, Pressable, View, useWindowDimensions, type ImageSourcePropType }
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
-import { edType, useColors } from '../theme';
+import { edType, useColors, useScheme } from '../theme';
 import { DisplayText, ED, EdBrand, EdScreen } from './editorial';
 import { useStackedHeader } from './useStackedHeader';
 import { Text } from './typography';
@@ -209,8 +209,9 @@ export type ListIcon = keyof typeof ICONS;
  * Rows share their hairlines: each has a top line, and the list closes with `ListEnd`.
  * A `photo` (decorative, the title sits next to it) takes the place of the line icon.
  */
-export function ListRow({ icon, photo, photoTile = false, photoBare = false, title, text, end, onPress, hint, label, first = true }: { icon: ListIcon; photo?: ImageSourcePropType; /** Transparent art (e.g. the approved trophy) sits on a cream tile in both themes, as in the approved Servicios V3 mockup. */ photoTile?: boolean; /** Art with its own silhouette (the glutes emblem) shows with no tile, a little larger, as in the mockup. */ photoBare?: boolean; title: string; text?: string; end?: 'arrow' | string; onPress?: (() => void) | null; hint?: string; label?: string; first?: boolean }) {
+export function ListRow({ icon, photo, photoTile = false, photoBare = false, title, text, end, onPress, hint, label, first = true }: { icon: ListIcon; photo?: ImageSourcePropType; /** Transparent art (e.g. the approved trophy) sits on a tile: cream in light, as in the approved Servicios V3 mockup; the soft dark surface in dark. */ photoTile?: boolean; /** Art with its own silhouette (the glutes emblem) shows with no tile, a little larger, as in the mockup. */ photoBare?: boolean; title: string; text?: string; end?: 'arrow' | string; onPress?: (() => void) | null; hint?: string; label?: string; first?: boolean }) {
   const c = useColors();
+  const dark = useScheme() === 'dark';
   const { fontScale } = useWindowDimensions();
   const state = end && end !== 'arrow' ? end : undefined;
   // With large text the state word goes under the helper text: its narrow right column would break it mid-word.
@@ -221,7 +222,8 @@ export function ListRow({ icon, photo, photoTile = false, photoBare = false, tit
       {/* One 56 cell for photos and line icons, so the texts of mixed rows line up. */}
       <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: 56, alignItems: 'center' }}>
         {photo && photoTile ? (
-          <View style={{ width: 56, height: 56, borderRadius: 16, backgroundColor: '#F7F5F1', borderWidth: 1, borderColor: c.edBorder, alignItems: 'center', justifyContent: 'center' }}>
+          // Cream tile in light (approved mockup); in dark a cream square read as a white box on the phone (PC, 30 Nov), so it takes the soft dark surface.
+          <View style={{ width: 56, height: 56, borderRadius: 16, backgroundColor: dark ? c.surfaceAlt : '#F7F5F1', borderWidth: 1, borderColor: c.edBorder, alignItems: 'center', justifyContent: 'center' }}>
             <Image source={photo} accessible={false} resizeMode="contain" style={{ width: 43, height: 43 }} />
           </View>
         ) : photo && photoBare ? (

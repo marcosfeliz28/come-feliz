@@ -142,7 +142,7 @@ export default function ConsistencyScreen() {
           <Legend kind="logged" label={t('consistency.legend.logged')} />
           <Legend kind="none" label={t('consistency.legend.none')} />
         </View>
-        <Habit icon="create-outline" title={t('consistency.habit.logged')} value={t('consistency.of', { n: week.logged, total: week.days })} />
+        <Habit icon="create-outline" image={TANDA3_OBJECTS.inv16.row} title={t('consistency.habit.logged')} value={t('consistency.of', { n: week.logged, total: week.days })} />
         <Habit
           icon="checkmark-done-outline"
           image={TANDA3_OBJECTS.inv20.row}
@@ -277,7 +277,7 @@ function BadgeCard({ badge }: { badge: Badge }) {
         accessibilityElementsHidden
         importantForAccessibility="no"
         resizeMode="contain"
-        style={[{ width: 56, height: 56 }, badge.earned ? null : notEarned(dark)]}
+        style={[{ width: 72, height: 72 }, badge.earned ? null : notEarned(dark)]}
       />
       <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
       <Text style={{ color: c.textMuted, fontSize: font.small }}>{rule}</Text>
