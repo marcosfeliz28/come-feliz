@@ -32,3 +32,10 @@
 
 ## Estado
 G01–G06 en corrección: ayudante wt4/fixgemini.
+
+## Segunda pasada de Gemini (otro chat, mismo SHA `0d9cdab`; su copia del paquete llegó cortada)
+- **Corregidos con salvedad:** P01 y P03. **Corregido:** D01. **Parcial:** P06 (= G06) y T03. El resto, no verificable.
+- **GB1 · Importante:** `planRepo.upsertServerService` acepta un epoch más viejo que el local: baja el epoch y puede borrar marcas. Arreglo: tratar el epoch como monotónico.
+- **GB2 · Bloquea la build de tienda:** es lo mismo que G06 (desacoplar RepDB de la vista previa y verificar el AAB/IPA).
+- **GB4 · Menor:** `plan-eligibility` queda en «confirmando» sin cuenta vinculada y sin botón para ir a Ajustes.
+- **Estado:** GB1 y GB4 añadidos al ayudante wt4/fixgemini.
