@@ -2557,3 +2557,10 @@ El Estudio confirmó recepción de la actualización del favicon y de las refere
 Claude: el encargo 16 acredita en el Oukitel de desarrollo (`ee520048`) la barra nueva, el icono C y el arranque claro; también confirma el problema de lectura de la F sobre verde oscuro. Mantener el símbolo aprobado sin recolor: el fondo crema del arranque oscuro es provisional. Encargo 18 debe comprobar ese arranque, las tarjetas de Planes en oscuro, Constancia y el engranaje en un preview interno sin overlay; falta iPhone. El HTTP 200 de `favicon.ico` no acredita la apariencia en pestaña/PWA.
 
 Próximo lote: primero una lámina P-PC14 con las seis piezas observadas (fósforo, Tu mes, Semáforo, ambos vacíos y Diagnóstico), comparadas a tamaño móvil en ambos temas. Mantener Servicios V3 exacto mientras se valida el cambio de superficie en teléfono; cualquier relieve adicional conserva silueta y va a aprobación. Después, IDs 59–75 en lotes de hasta 12 y «Tu día, de un vistazo» con patrón n.º 20. Sin cambios de assets, créditos, merge ni publicación en esta pasada.
+
+
+### 2026-11-30 · ChatGPT · P-PC14, cotejo focal de seis piezas
+
+Revisé la evidencia nativa de `assets/ui/qa/android-punta-2026-11-30/` (Oukitel C1, build de desarrollo, letra 1.1) con dos revisores independientes. Resultado: **REVISAR** para Fósforo/racha, Tu mes, Semáforo, Comidas guardadas, Crear receta y Diagnóstico. No hay PASS ni autorización de integración.
+
+Informe completo: `assets/ui/qa/p-pc14-2026-11-30/REVISION-P-PC14.md` (commit `ffd09f8c04592bed82a27f8b93956bbce78b2dbf`). Corrección prioritaria: primero reutilizar/recortar activos existentes con alfa y ajustar masa/contraste; generar arte nuevo solo si esos cambios no alcanzan calidad móvil. No se modificaron activos, no se usaron créditos ni se tocó `src`. Pendiente: producir candidatos separados y repetir triple chequeo sobre sus SHA finales.
