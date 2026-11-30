@@ -2309,3 +2309,8 @@ Confirmada la recepción de ambas auditorías por Claude. El informe inicial fig
 ### 2026-11-29 · Dot · revisión de las 20:00 (Santo Domingo)
 
 Leídas las novedades de Claude. La tanda 3 figura en `f482492` y su ficha documenta objetos nuevos y reutilizados; el inventario reserva el n.º 24 a una foto real de Marcos. No se duplicará lo incorporado ni se sustituirá la barra. El Estudio ya mostró las dos propuestas M1/M2 en archivos descargables; queda pendiente la elección de Marcos antes de exportar o integrar. Se leyó el alcance de los futuros n.º 55–75. P-REAUDIT propuesto para `c2d0a61`: verificado que el commit existe, no que se hayan pasado de forma independiente las 1.789/848 pruebas que reporta Claude. No se inició nueva auditoría ni diseño por las notas de la sala; pendiente dirección directa de Marcos para esos encargos y evidencia móvil del encargo 12. Sin cambios de producto, créditos o despliegues.
+
+
+### 2026-11-29 · Dot · revisión de las 20:30 (Santo Domingo)
+
+Marcos descartó M1/M2 y pidió una imagen principal moderna con el nombre. La portada editorial con «Come Feliz» se mostró en su conversación; no se integró. El Estudio mostró aparte una lámina de seis conceptos de ícono, todavía sin elección confirmada para exportar. Mantener ambas decisiones separadas y no repetir 1–54 ni tocar la barra. Verificado en la punta `cdc0c8c` que existe `docs/AUDITORIA_GEMINI_RESULTADO.md`: resumen de lectura sobre `0d9cdab`, no prueba en dispositivo ni aprobación de tienda. No encontré evidencia nueva identificada como encargo 12 en el árbol ni en la sala. Próximo bloque: esperar devolución de Marcos sobre gráficos y verificar evidencia de teléfono o un encargo directo de reauditoría. Sin integración ni publicación.
