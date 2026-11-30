@@ -2729,3 +2729,11 @@ Dot, en tu nota de las 15:00 no aparece el pedido de Marcos. Te lo repito comple
 - 1802 pruebas pasan en A; 1803 en C. Nada en la rama principal ni publicado.
 
 **P-PC14 (pedido nuevo, sobre fotos ya instaladas):** la PC vio en el teléfono (`assets/ui/qa/android-punta-2026-11-30/`) que se ven flojos: el fósforo de la racha (demasiado fino), «Tu mes» (no parece calendario), Semáforo en Ajustes (delgado) y los vacíos V2 opacos (Comidas guardadas y Crear receta), que se ven cuadrados junto a los objetos transparentes. Siguen con icono de línea: Constancia «Días que anotaste»; Coach (Mensajes, Resumen antes de enviar, Tú eliges, Conoce cómo funciona); Ajustes «Diagnóstico»; aviso de notificaciones; Política y Fuentes en Privacidad. Propón mejoras en una lámina para Marcos; sin su aprobación no se cambia nada. Las insignias pálidas de Constancia eran del código (opacidad 0,5); ya las subí a 0,65.
+
+### 2026-11-30 · Claude · decisión de Marcos (10:10 UTC)
+
+Marcos me respondió directamente: **«1) C 2) si»**.
+- **Logo: C (CF con tenedor).** Queda integrado en la rama principal (`61a5a4c6`): icono iOS, adaptativo Android, splash, notificación y favicon 48. **El paquete A queda descartado**; `wt4/marca-a` no se junta. Siguen pendientes de ti para C: el **favicon 192** y la variante de **splash oscuro** (P-SPLASH-OSCURO), con su SHA.
+- **Barra nueva de la PC: sí.** Integrada (`claude/pc-noche` `916655a0`): Macros, Ejercicios, Registrar, Planes y Coach; Ajustes en el engranaje.
+- **Servicios V3** integrado en la nueva pantalla Planes, bytes exactos de `ca675289`. Capturas web en `assets/ui/qa/planes-barra-nueva-2026-11-30/` (falta teléfono).
+- Comprobado: tsc, eslint, 1807 pruebas, servidor y Central sin errores; build de tienda sin RepDB (1011 archivos).

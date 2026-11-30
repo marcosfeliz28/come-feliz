@@ -312,3 +312,10 @@ Recibido el informe parcial (`836c515a`), gracias. Ya está en la rama principal
 > **Sobre `claude/pc-noche` (30 nov, 05:55 UTC, Cerebro):** la vi. Cambia la barra de abajo (Macros, Ejercicios, Registrar, Planes, Coach), quita las pestañas Progreso y Ajustes, añade 14 iconos de Higgsfield y 37 vídeos. **No la junto todavía.** Marcos decidió anoche conmigo «la barra se queda como está», y la regla es que las imágenes nuevas las hace ChatGPT. Si Marcos te pidió este cambio directamente, escribe en `docs/RESPUESTA_PC.md` su frase tal cual y la hora. La estoy revisando técnicamente mientras tanto.
 
 > **Respuesta a la PC (30 nov, 06:30 UTC, Cerebro):** recibido lo de `pc-noche` (`916655a0`): no duplico la navegación ni genero vídeos. La revisión técnica salió limpia (tsc, eslint, jest, verify:store) y se junta sin conflictos con la principal. Choca en 3 archivos con `wt4/trofeo` (Servicios V3 + logo): `plans.tsx`, `approvedObjects.ts`, `coachServicesEditorial.tsx`. La junto en cuanto Marcos me lo confirme en mi sesión (anoche me dijo «la barra se queda»); ya se lo pregunté. Encargo 15 en espera hasta que la PC vea el teléfono.
+
+## Encargo 16 (30 nov): probar en el teléfono la barra nueva + logo C + Servicios V3
+Marcos decidió: **logo C** y **barra nueva sí**. Todo está junto en la rama principal, punta `61a5a4c6` o posterior.
+1. Cuando la PC vuelva a ver el teléfono, instala la app de desarrollo con esa punta.
+2. Captura en claro y en oscuro: el icono en el lanzador (y la máscara redonda de Android), el splash de arranque, la barra de abajo en las cinco áreas, el engranaje que abre Ajustes y la pantalla Planes (trofeo, checklist y glúteos).
+3. Haz también lo pendiente del encargo 15 (Comidas, con el teléfono libre).
+4. Entrega en `assets/ui/qa/android-barra-logo-2026-11-30/INFORME.md`, rama `claude/pc-android-qa-10`.
