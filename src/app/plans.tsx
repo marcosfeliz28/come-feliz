@@ -4,13 +4,13 @@ import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { TANDA3_OBJECTS, TROPHY_REPO21 } from '../components/approvedObjects';
 import { BlockTitle, ListRow, PreviewLine, ServiceHeading, ServicePage } from '../components/coachServicesEditorial';
 import { Text } from '../components/typography';
 import { ErrorNote } from '../components/ui';
 import { BRAND, FEATURES } from '../config';
 import { getExampleService, type PlanService } from '../db/planRepo';
 import { todayKey } from '../lib/dates';
-import { TANDA3_OBJECTS } from '../components/approvedObjects';
 import { libraryAvailable, libraryExercises } from '../lib/exerciseLibrary';
 import { loadKeepingData } from '../lib/loadGuard';
 import { dayForDate, GUIDE_DAYS } from '../lib/guideExample';
@@ -56,7 +56,8 @@ export default function PlansScreen() {
       <View>
         <ListRow
           icon="retos"
-          photo={require('../../assets/plans/fila-reto.webp')}
+          photo={TROPHY_REPO21}
+          photoTile
           title={t('plans.guideTitle')}
           text={t('coachS2.guideRow')}
           end="arrow"

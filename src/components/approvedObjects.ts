@@ -146,3 +146,10 @@ export const TANDA3_OBJECTS = {
   inv53: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/tarjeta-regalo-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/tarjeta-regalo-336.webp')), // tarjeta-regalo
   inv54: t3(require('../../assets/ui/higgsfield-tanda3-2026-11-29/etiqueta-168.webp'), require('../../assets/ui/higgsfield-tanda3-2026-11-29/etiqueta-336.webp')), // etiqueta
 };
+
+/**
+ * Trofeo «Reto de 21 días» V2 (ChatGPT/Higgsfield, approved visually by Marcos: «me encantan, envíalas»; ENTREGA-HIGGSFIELD-2026-11-30).
+ * Source master 2048 px, SHA-256 54f25582a20ec39770e191dcad1d608dd55dea4b90a2fbedf809096f19d413ec (not bundled). Shown at 64 dp on a cream tile
+ * (Servicios V3 mockup); 64/128/192 px WebP derivatives, decorative, the row title «Reto de 21 días» stays next to it.
+ */
+export const TROPHY_REPO21: ImageSourcePropType = require('../../assets/plans/trofeo-reto21-v2/trofeo-192.webp');

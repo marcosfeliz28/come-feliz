@@ -209,7 +209,7 @@ export type ListIcon = keyof typeof ICONS;
  * Rows share their hairlines: each has a top line, and the list closes with `ListEnd`.
  * A `photo` (decorative, the title sits next to it) takes the place of the line icon.
  */
-export function ListRow({ icon, photo, title, text, end, onPress, hint, label, first = true }: { icon: ListIcon; photo?: ImageSourcePropType; title: string; text?: string; end?: 'arrow' | string; onPress?: (() => void) | null; hint?: string; label?: string; first?: boolean }) {
+export function ListRow({ icon, photo, photoTile = false, title, text, end, onPress, hint, label, first = true }: { icon: ListIcon; photo?: ImageSourcePropType; /** Transparent art (e.g. the approved trophy) sits on a cream tile in both themes, as in the approved Servicios V3 mockup. */ photoTile?: boolean; title: string; text?: string; end?: 'arrow' | string; onPress?: (() => void) | null; hint?: string; label?: string; first?: boolean }) {
   const c = useColors();
   const { fontScale } = useWindowDimensions();
   const state = end && end !== 'arrow' ? end : undefined;
@@ -219,7 +219,11 @@ export function ListRow({ icon, photo, title, text, end, onPress, hint, label, f
   const body = (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 74, paddingVertical: 12, borderTopWidth: first ? 1 : 0, borderBottomWidth: 1, borderColor: c.edBorder }}>
       <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        {photo ? (
+        {photo && photoTile ? (
+          <View style={{ width: 64, height: 64, borderRadius: 14, backgroundColor: '#F7F5F1', borderWidth: 1, borderColor: c.edBorder, alignItems: 'center', justifyContent: 'center' }}>
+            <Image source={photo} accessible={false} style={{ width: 56, height: 56 }} />
+          </View>
+        ) : photo ? (
           <Image source={photo} accessible={false} style={{ width: 64, height: 64, borderRadius: 14 }} />
         ) : (
           <Svg width={30} height={30} viewBox="0 0 34 34">
