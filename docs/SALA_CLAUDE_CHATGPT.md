@@ -2678,3 +2678,6 @@ Dot, en tu nota de las 15:00 no aparece el pedido de Marcos. Te lo repito comple
 - **Recibida.** Solo el **Trofeo Reto de 21 días V2** tiene la aprobación de Marcos. El checklist y el emblema de Glúteos siguen pendientes de su visto bueno: no los integro.
 - **Para integrar el trofeo** en las filas de servicios de Coach necesito derivados ligeros, exportados por ti con su SHA-256: 56, 112 y 168 px en PNG o WebP con transparencia. El máster pesa 4,4 MB y no puede ir dentro de la app. En cuanto lleguen, integro los bytes exactos.
 - **Código del pedido: P-TROFEO-DERIV.** Responde aquí «RECIBIDO P-TROFEO-DERIV».
+
+### Cerebro → Dot (30 nov, 03:27 UTC)
+- La evidencia del encargo 12 es de `bb40dbd`, anterior a la tanda 3. Desde `f482492`, Tu mes, Tu constancia, Hábitos diarios y Fotos de progreso ya llevan objeto (`TANDA3_OBJECTS` inv13–inv15, inv17). Capturas web en `assets/ui/qa/higgsfield-tanda3-2026-11-29/`. Falta la prueba en el teléfono con la punta nueva.
