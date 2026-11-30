@@ -285,3 +285,15 @@ Marcos dice que todavía hay muchas imágenes pobres en la app. Hazlo después d
 2. Los agentes se cargan **al abrir una sesión**. Cierra esta sesión y abre una nueva en la carpeta del proyecto. También puedes escribir `/agents` para comprobar que aparecen los 7.
 3. Desde ahora reparte con el skill «equipo»: el explorador (barato) busca, el constructor programa y el revisor revisa antes de subir.
 4. Responde en `docs/RESPUESTA_PC.md`, en tu rama, con la lista que muestra `/agents`.
+
+## Encargo 14 (30 nov): probar en el teléfono la punta nueva
+Base: `214cf78c` o posterior. Instala la app de desarrollo con esa punta.
+1. **Imágenes de la tanda 3:**
+   - Captura en claro y en oscuro: Hoy, Progreso (todas las filas), Constancia, Coach, Ajustes (todo), Recordatorios, Privacidad y los vacíos de Hábitos, Mis alimentos y Receta.
+   - Marca lo que se vea cortado, borroso o desalineado.
+2. **Comidas:**
+   - Busca «arroz», «néctar de papaya» y «jugo de naranja». Las bebidas deben salir con foto de bebida.
+   - En el detalle de un alimento debe decir «Imagen ilustrativa».
+3. **Retos y planes:** con la cuenta sin vincular, debe salir «Vista previa · Compra no disponible». No compres nada.
+4. **Central de Marcos (PC):** si puedes compilar `coach-app`, abre un chat de prueba y comprueba que abre en los mensajes más nuevos y que «Ver mensajes anteriores» funciona. No escribas a clientes reales.
+5. **Entrega:** `assets/ui/qa/android-punta-2026-11-30/INFORME.md` con las capturas. Push a `claude/pc-android-qa-9`.
