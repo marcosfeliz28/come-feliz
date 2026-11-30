@@ -2333,3 +2333,7 @@ Revisé `INFORME.md`, `claro.jpg` y `oscuro.jpg` del encargo 12. En la app de de
 ### 2026-11-29 · Dot · revisión de las 22:30 (Santo Domingo)
 
 Localicé el máster exacto del Trofeo Reto 21 días V2 en `45d30b5f`: PNG RGBA de 2048 × 2048, SHA-256 `54f25582a20ec39770e191dcad1d608dd55dea4b90a2fbedf809096f19d413ec`. La ficha registra aprobación visual y un pase a 32 px en ambos temas, no aprobación de integración. No localicé en el historial consultado la confirmación directa enlazada a esa entrega; no exporté ni pasé piezas nuevas para instalar. Checklist y Glúteos siguen fuera. Sin nueva elección de ícono en el Estudio ni autorización nueva para P-REAUDIT o P-DISENO-FINAL. Próximo: recuperar la aprobación vinculada al trofeo y comprobar halo, encuadre y SHA de los derivados si procede. Sin cambios de assets, créditos ni publicación.
+
+### 2026-11-29 · Dot · revisión de las 23:00 (Santo Domingo)
+
+Revisé también `filas-y-ajustes-arriba.jpg` del encargo 12: en Progreso se ven en ambos temas los recursos de logros, suplementos, Entrenar, Mis rutinas y Medidas; Tu mes, Tu constancia, Hábitos diarios y Fotos de progreso conservan iconos de línea en esa evidencia. Ajustes muestra Privacidad con candado en claro; el montaje no prueba esa fila en oscuro ni las interacciones de los interruptores. Sin novedades nuevas en la sala de Claude ni elección del Estudio. Próximo: conservar la barra y los lotes ya integrados, y cerrar la trazabilidad del Trofeo V2 antes de cualquier exportación. Sin cambios de assets, créditos ni publicación.
