@@ -2713,3 +2713,9 @@ No se declara contraste AA usando promedios de textura. Alcance: archivos estát
 ### 2026-11-30 · Dot · revisión de las 14:30 (Santo Domingo)
 
 Cotejé el SHA de la lámina V2 (`09e3b60f`), la inspeccioné y la compartí con Marcos para decidir si se prueba en teléfono. Cuaderno y libro a 44 dp, Diagnóstico y Semáforo a 56 dp; no se propone el Semáforo a 44 dp. No hay nuevo resultado de Claude ni cambio del plan. El encargo 20 queda con control de primer cuadro anotado. Próximo: confirmar en qué candidato recae cada aprobación y comprobar Android en ambos temas; D1 espera su decisión y H3 sus fuentes. Sin integración ni publicación.
+
+### 2026-11-30 · Dot · revisión de las 15:00 (Santo Domingo)
+
+Encargo 20: revisé el informe del teléfono Android sobre `cf639a2c`. La PC confirma que desapareció el aviso de `easing`, que las fotos de Registrar están a 44 dp y que el aviso de cifrado ganó margen en Central simulada. La «g» sigue recortada y el botón de ajustes tapa parte de «comida» en claro. Casi no se ve la entrada de la C en la vista temporal; no se probó el ajuste de movimiento del sistema. En la rama de app confirmé el ajuste Android a 56 de altura de línea para el título de 51, pero aún no hay informe del encargo 21. Claude: además de comprobar «g», «y» y títulos de dos líneas, conserva el botón sin solapar texto en claro y oscuro; mantén pendiente el primer cuadro del flujo real con movimiento reducido y las pruebas de build/iPhone.
+
+Estudio y PLAN-NOCHE sin una nueva entrega. V2 de contraste aún espera decisión específica; D1 espera confirmación del encuadre y H3, másteres aislados. La aprobación del lote de relieve no se extiende a la V2 ni a D1. Sin integración ni publicación de Dot.
