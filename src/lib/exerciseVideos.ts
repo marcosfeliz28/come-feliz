@@ -1,6 +1,7 @@
 import type { ExerciseCharacter, ExerciseMedia, ExerciseMediaKey } from '../../assets/come-feliz/exercises';
 import { exerciseNames } from '../../assets/come-feliz/exercises/names';
 import { bundledExerciseMedia } from '../data/exerciseMediaBundled';
+import { ownVideoMedia } from '../data/ownVideoMedia';
 import type { LocalizedText } from './types';
 
 export type { ExerciseCharacter, ExerciseMedia, ExerciseMediaKey };
@@ -127,11 +128,12 @@ export function guideVideo(exerciseId: string, character: ExerciseCharacter, eas
 /**
  * The video and still of an own exercise (canonical id: a challenge exercise or a library one), or null.
  * Explicit tables only (GUIDE_VIDEOS for the challenge, OWN_EXERCISE_VIDEOS for the library): no name
- * matching. Nothing is loaded here; a video file is only read when a person plays it.
+ * matching. Without a package video, the library's own one (ownVideoMedia, by id; same for both characters).
+ * Nothing is loaded here; a video file is only read when a person plays it.
  */
 export function ownExerciseVideo(exerciseId: string, character: ExerciseCharacter): ExerciseMedia | null {
   const key = GUIDE_VIDEOS[exerciseId] ?? OWN_EXERCISE_VIDEOS[exerciseId];
-  return (key && bundledExerciseMedia[key]?.[character]) ?? null;
+  return (key ? bundledExerciseMedia[key]?.[character] : ownVideoMedia[exerciseId]) ?? null;
 }
 
 /** Whether a box (its top and height, in the scroll content) still shows on screen. */
