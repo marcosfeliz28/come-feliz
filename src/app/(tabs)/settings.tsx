@@ -9,7 +9,7 @@ import { AccountCard } from '../../components/AccountCard';
 import { SettingsHeroLight, SettingsPhotoBand, SettingsRow, SettingsSection, SystemSettingRow } from '../../components/ajustesEditorial';
 import { EdBrand, EdScreen, EdTitle, ED } from '../../components/editorial';
 import { useReducedMotion } from '../../lib/motion';
-import { HIGGSFIELD_OBJECTS, TANDA3_OBJECTS } from '../../components/approvedObjects';
+import { HIGGSFIELD_ICONS, HIGGSFIELD_OBJECTS, TANDA3_OBJECTS } from '../../components/approvedObjects';
 import { Card, DecorImage, Divider, ListRow, SectionTitle, Segmented, Small, SwitchRow } from '../../components/ui';
 import { AI_PROVIDER, BRAND, FEATURES, LEGAL_URLS } from '../../config';
 import { getEntriesInRange, kvDelete, kvGet, kvSet } from '../../db/repo';
@@ -531,15 +531,17 @@ export default function SettingsScreen() {
       <Card leadCell style={{ paddingVertical: spacing.xs }}>
         <ListRow
           icon="help-circle-outline"
+          image={HIGGSFIELD_ICONS.soporte}
           title={t('settings.support')}
           chevron
           onPress={() => open(LEGAL_URLS.support(locale))}
         />
         <Divider />
-        <ListRow icon="eye-outline" title={t('settings.privacyInfo')} subtitle={t('settings.privacyInfoHint')} chevron onPress={() => router.push('/privacy-info')} />
+        <ListRow icon="eye-outline" image={HIGGSFIELD_ICONS.queSale} title={t('settings.privacyInfo')} subtitle={t('settings.privacyInfoHint')} chevron onPress={() => router.push('/privacy-info')} />
         <Divider />
         <ListRow
           icon="shield-checkmark-outline"
+          image={HIGGSFIELD_ICONS.politica}
           title={t('settings.privacy')}
           chevron
           onPress={() => open(LEGAL_URLS.privacy(locale))}
@@ -553,7 +555,7 @@ export default function SettingsScreen() {
           onPress={() => open(LEGAL_URLS.terms(locale))}
         />
         <Divider />
-        <ListRow icon="nutrition-outline" title={t('settings.foodData')} chevron onPress={() => open(LEGAL_URLS.data(locale))} />
+        <ListRow icon="nutrition-outline" image={HIGGSFIELD_ICONS.fuentes} title={t('settings.foodData')} chevron onPress={() => open(LEGAL_URLS.data(locale))} />
         {showAdPrivacy && (
           <>
             <Divider />

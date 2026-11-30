@@ -2,15 +2,15 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect, type Href } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, useWindowDimensions, View } from 'react-native';
+import { Pressable, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
 import { Text } from '../../components/typography';
 
-import { TANDA3_OBJECTS } from '../../components/approvedObjects';
+import { HIGGSFIELD_ICONS, TANDA3_OBJECTS } from '../../components/approvedObjects';
 import { SettingsGear } from '../../components/areaHeader';
 import { CoachHero, CoachIdentity, CoachRows, ServicesButton } from '../../components/coachEditorial';
 import { ED, EdScreen, EdSectionTitle } from '../../components/editorial';
 import { PlansBanner } from '../../components/PlansBanner';
-import { Avatar, Button, ErrorNote, SectionTitle, StatusPill, type IconName } from '../../components/ui';
+import { Avatar, Button, DecorImage, ErrorNote, SectionTitle, StatusPill } from '../../components/ui';
 import { BRAND, FEATURES } from '../../config';
 import { listBoughtServices, type PlanService } from '../../db/planRepo';
 import { currentLocale } from '../../i18n';
@@ -64,7 +64,7 @@ export default function CoachScreen() {
           rows={[
             { icon: 'planes', photo: TANDA3_OBJECTS.inv25.row, title: t('editorial.coachPlansTitle'), text: t('coachS2.plansText'), onPress: () => router.push(plansDestination(unlocked, FEATURES)) },
             { icon: 'retos', photo: TANDA3_OBJECTS.inv26.row, title: t('editorial.coachChallenges'), text: t('coachS2.challengesText'), onPress: null },
-            { icon: 'mensajes', title: t('editorial.coachMessages'), text: t('coachS2.messagesText'), onPress: messagesHref ? () => router.push(messagesHref) : null },
+            { icon: 'mensajes', photo: HIGGSFIELD_ICONS.mensajes, title: t('editorial.coachMessages'), text: t('coachS2.messagesText'), onPress: messagesHref ? () => router.push(messagesHref) : null },
           ]}
         />
         <RoleNote />
@@ -94,8 +94,8 @@ export default function CoachScreen() {
       {unlocked && codeActive && <StatusPill tone="sage" icon="checkmark-circle-outline" label={t('coach.codeActive', { date: formatDateLong(toDateKey(new Date(coachUntil!)), locale) })} />}
 
       <View style={{ gap: spacing.sm }}>
-        <SoftRow icon="document-text-outline" title={t('coach.reviewTitle')} text={t('coach.reviewText')} href={{ pathname: '/coach-send', params: { kind: 'week' } }} />
-        <SoftRow icon="options-outline" title={t('coach.chooseTitle')} text={t('coach.chooseText')} href={{ pathname: '/coach-send', params: { kind: 'today' } }} />
+        <SoftRow image={HIGGSFIELD_ICONS.resumenEnviar} title={t('coach.reviewTitle')} text={t('coach.reviewText')} href={{ pathname: '/coach-send', params: { kind: 'week' } }} />
+        <SoftRow image={HIGGSFIELD_ICONS.eligesCompartir} title={t('coach.chooseTitle')} text={t('coach.chooseText')} href={{ pathname: '/coach-send', params: { kind: 'today' } }} />
       </View>
 
       {FEATURES.chat && <Button title={t('chat.title', { coach: BRAND.coachName })} icon="chatbubbles-outline" onPress={() => router.push('/chat')} />}
@@ -109,8 +109,8 @@ export default function CoachScreen() {
         </>
       ) : (
         <>
-          <Button title={t('common.seePlans')} icon="star" onPress={() => router.push('/premium')} />
-          {FEATURES.codeRedemption && <Button title={t('coach.haveCode')} icon="pricetag-outline" variant="secondary" onPress={() => router.push('/redeem')} />}
+          <Button title={t('common.seePlans')} icon="star" image={HIGGSFIELD_ICONS.verPlanes} onPress={() => router.push('/premium')} />
+          {FEATURES.codeRedemption && <Button title={t('coach.haveCode')} icon="pricetag-outline" image={HIGGSFIELD_ICONS.codigo} variant="secondary" onPress={() => router.push('/redeem')} />}
         </>
       )}
 
@@ -123,7 +123,7 @@ export default function CoachScreen() {
           accessibilityHint={t('editorial.coachHowHint')}
           style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.lg, opacity: pressed ? 0.7 : 1 })}
         >
-          <Ionicons name="barbell-outline" size={26} color={c.brand} accessibilityElementsHidden importantForAccessibility="no" />
+          <DecorImage source={HIGGSFIELD_ICONS.comoFunciona} />
           <View style={{ flex: 1, gap: 2 }}>
             <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('coach.howTitle')}</Text>
             <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('coach.howText')}</Text>
@@ -223,7 +223,7 @@ function PersonalPlanCard({ service }: { service: PlanService }) {
   return <PlanProgress view={view} onFillForm={() => router.push(form)} onOpenPlan={() => router.push('/my-plan')} />;
 }
 
-function SoftRow({ icon, title, text, href }: { icon: IconName; title: string; text: string; href: Href }) {
+function SoftRow({ image, title, text, href }: { image: ImageSourcePropType; title: string; text: string; href: Href }) {
   const c = useColors();
   const light = useIsLight();
   return (
@@ -242,9 +242,7 @@ function SoftRow({ icon, title, text, href }: { icon: IconName; title: string; t
         ...relief('neutral', pressed, light),
       })}
     >
-      <View style={{ width: 44, height: 44, borderRadius: radius.md, backgroundColor: c.surface, alignItems: 'center', justifyContent: 'center' }}>
-        <Ionicons name={icon} size={22} color={c.brand} accessibilityElementsHidden importantForAccessibility="no" />
-      </View>
+      <DecorImage source={image} />
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
         <Text style={{ color: c.textMuted, fontSize: font.small }}>{text}</Text>
