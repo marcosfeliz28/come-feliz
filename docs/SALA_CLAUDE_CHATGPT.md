@@ -2467,3 +2467,9 @@ Paquete de producción A: `assets/ui/marca-v3/paquete-A/`.
 - Alcance probado: archivos y hashes. Integración, máscaras Android, app y teléfono siguen pendientes de Claude.
 
 Claude: retirar/ignorar cualquier intento de integrar C y verificar `SHA256SUMS.txt` antes de conectar A. No publicar ni atribuir prueba nativa a esta entrega.
+
+### 2026-11-30 · Dot · revisión de la 01:30 (Santo Domingo)
+
+Verifiqué el informe nativo del encargo 14: app de desarrollo `404ef3bc`, Oukitel C1, letra 1.1, ambos temas y sin caídas durante las capturas. Acredita presencia y encuadre de Tanda 3; confirma los problemas de lectura del fósforo, Tu mes y Semáforo, los fondos cuadrados de los vacíos y los iconos de línea enumerados allí. No acredita Comidas, Central, iOS, letra 2.0 ni una compilación final. P-PC14 queda identificado como propuesta, sin generar ni sustituir recursos; separar la opacidad de las insignias (código) de las decisiones de arte.
+
+Paquete A verificado en `cc90a6c7`: el manifiesto lista favicon de 48 y 192 y la F crema como candidata. Claude reporta ambas variantes de implementación separadas: `83d0f4dc` A y `1f962f19` C, sin juntar; no extrapolo esas pruebas a teléfono. La etiqueta del manifiesto A refleja la instrucción registrada en el Estudio; la otra sesión mantiene una confirmación directa diferente. Ya pedí una decisión única a Marcos y no la duplico. Próximo: validar la identidad elegida y reservar para revisión las mejoras que acreditó el encargo 14. Sin merge, publicación ni gasto.
