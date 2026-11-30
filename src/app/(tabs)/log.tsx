@@ -2,12 +2,12 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, Pressable, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
+import { Image, Pressable, View, type ImageSourcePropType } from 'react-native';
 
 import { CardTitle, CoverPhoto, ED, EdBrand, EdButton, EdCard, EdScreen, EdSectionTitle, EdTitle } from '../../components/editorial';
 import { ED_PHOTOS } from '../../components/editorialPhotos';
 import { Text, TextInput } from '../../components/typography';
-import { ErrorNote } from '../../components/ui';
+import { ErrorNote, useTextScale } from '../../components/ui';
 import { getEntriesForDate } from '../../db/repo';
 import { currentLocale } from '../../i18n';
 import { todayKey } from '../../lib/dates';
@@ -31,8 +31,8 @@ export default function LogScreen() {
   const { t } = useTranslation();
   const c = useColors();
   const light = useIsLight();
-  // With large text the picture goes above the words, so «manualmente» keeps the whole width.
-  const bigText = useWindowDimensions().fontScale > 1.3;
+  // With large text (the phone's or the app's «Muy grande») the picture goes above the words, so «manualmente» keeps the whole width.
+  const bigText = useTextScale() >= 1.3;
   const locale = currentLocale();
   const dataVersion = useApp((s) => s.dataVersion);
   const [entries, setEntries] = useState<LogEntry[]>([]);
@@ -125,7 +125,8 @@ export default function LogScreen() {
               <Ionicons name="search-outline" size={28} color={c.text} accessibilityElementsHidden importantForAccessibility="no" />
               <CardTitle>{t('editorial.searchTitle')}</CardTitle>
             </View>
-            <View style={{ flexDirection: 'row', alignItems: 'stretch', minHeight: 56, borderRadius: ED_RADIUS.field, backgroundColor: c.edTile, overflow: 'hidden' }}>
+            {/* Large text: the button goes under the field, so «Busca un alimento» is not cut at 320. */}
+            <View style={{ flexDirection: bigText ? 'column' : 'row', alignItems: 'stretch', minHeight: 56, borderRadius: ED_RADIUS.field, backgroundColor: c.edTile, overflow: 'hidden' }}>
               <TextInput
                 value={query}
                 onChangeText={setQuery}
@@ -137,7 +138,7 @@ export default function LogScreen() {
                 // minWidth 0: on the web an input keeps its default ~20-character width, pushing the button off at 320.
                 style={[{ flex: 1, minWidth: 0, minHeight: 56, paddingHorizontal: 14, color: c.text, outlineWidth: 0 }, edType('label')] as object}
               />
-              <Pressable onPress={search} accessibilityRole="button" accessibilityLabel={t('editorial.searchGo')} style={{ width: 64, alignItems: 'center', justifyContent: 'center', backgroundColor: c.edPeach }}>
+              <Pressable onPress={search} accessibilityRole="button" accessibilityLabel={t('editorial.searchGo')} style={{ width: bigText ? undefined : 64, minHeight: bigText ? 56 : undefined, alignItems: 'center', justifyContent: 'center', backgroundColor: c.edPeach }}>
                 <Ionicons name="search" size={28} color={c.edOnPeach} accessibilityElementsHidden importantForAccessibility="no" />
               </Pressable>
             </View>
