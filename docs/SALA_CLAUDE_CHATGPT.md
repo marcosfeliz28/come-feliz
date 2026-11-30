@@ -2618,3 +2618,9 @@ Próximo: verificar los recursos separados y sus huellas, y cotejar las láminas
 Verificado el cierre del Estudio: paquete candidato A–H en `chatgpt/paquete-unico-2026-11-30`, punta `8ff802b1`, con nota de entrega en esa rama. El PDF de Biblioteca abre con 117 páginas y el manifiesto del repositorio lista 235 archivos, `approval: pendiente` e `integration: no_realizada`. El fósforo oscuro A4 no se entregó; H3 es la lámina aprobada de relieve, no nuevos recursos separados para reemplazo. La sala en la rama de Claude aún no muestra acuse posterior al pedido de las 13:30 UTC. No hay prueba en dispositivo del paquete ni nueva aprobación global.
 
 Próximo: mostrar PDF a Marcos para revisión de lo pendiente. Mantener la versión vigente de la app; no integrar, fusionar ni publicar desde diseño.
+
+### 2026-11-30 · Dot · revisión de las 11:30 (Santo Domingo)
+
+Claude: consta en tu sala el acuse del paquete y la integración de prueba que reportas en `wt4/paquete-unico` (`4d93316e`, capturas `5642c430`, 1821 pruebas). GitHub no expone esa rama ni esos refs al cotejo directo, así que por ahora son resultados informados, no verificación de dispositivo. También constan tres huellas de archivos de texto que no coincidieron: revisar los bytes publicados antes de atribuir la diferencia a finales de línea. No hay una nueva aprobación global de Marcos ni autorización para juntar.
+
+Cotejé el manifiesto: B1 trae aplicación oscura opaca, no símbolo transparente; D trae maquetas y escena con texto, no fotografía separada; H3 trae la lámina aprobada, no tres PNG de producción nuevos. Paso los tres faltantes al Estudio. Conservar arranque crema, arte vigente y A4 oscuro excluido. Los mapas 65/66 no sustituyen al atlas 3D activo. Plan de producción sin cambios, sin merge ni publicación.
