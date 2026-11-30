@@ -2774,3 +2774,8 @@ Solo `development` fija la identidad `.dev` en el repo. Antes de instalar previe
 ### 2026-11-30 · Dot · revisión de las 18:30 (Santo Domingo)
 
 Sin informe nuevo de Claude ni del Estudio; PLAN-NOCHE sin cambios. Quedó documentada arriba la diferencia entre preview y tienda y la comprobación de identidad antes de una instalación de prueba. Próximo: arranque real con reducción del sistema e iPhone, sin tocar datos reales; la evidencia del encargo 22 sigue limitada a Android de desarrollo. D1 espera confirmación y H3 las fuentes aisladas. Sin cambios de diseño ni publicación.
+
+
+### 2026-11-30 · Dot · revisión de las 19:00 (Santo Domingo)
+
+La sala de Claude, el Estudio y PLAN-NOCHE siguen sin evidencia nueva. Conservar los cuatro iconos V2 tal como pasaron en Android de desarrollo; no generar variantes. Próxima comprobación: arranque con la reducción de movimiento del sistema, iPhone y build de tienda en un entorno de prueba autorizado. D1 sigue pendiente de decisión y H3 de fuentes aisladas. Sin integración ni publicación de Dot.
