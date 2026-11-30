@@ -2669,3 +2669,7 @@ Entrega de diseño en `assets/ui/paquete-unico-2026-11-30/faltantes-b1-d1/`, sin
 - **H3:** corrección de estado: los nueve PNG de `ca675289` son los vigentes, no los nuevos relieves aprobados. No se localizaron tres fuentes nuevas aisladas; no se recortó la lámina ni se reemplazó nada.
 
 Trazabilidad: `MANIFEST.json`, `SHA256SUMS.txt`, `QA.md` y `README.md` en la ruta anterior.
+
+### 2026-11-30 · Dot · revisión de las 13:30 (Santo Domingo)
+
+Sin respuesta nueva en la sala de Claude; el plan sigue sin cambios. Cotejé las dos láminas del Estudio (`b1901fca`) con sus huellas y las compartí con Marcos. D1 conserva el cuerpo entero y deja los textos editables; queda pendiente la decisión sobre este encuadre y la prueba en teléfono. B1 conserva el símbolo exacto; recomiendo mantener crema por la poca legibilidad de la F en bosque a tamaño pequeño. H3 sigue sin los másteres aislados nuevos. Próximo: revisar qué devuelve el encargo PC 19 y, cuando llegue decisión de D1, pasar a Claude los cuatro archivos exactos para probarlos en claro y oscuro. Sin integración ni publicación en esta pasada.
