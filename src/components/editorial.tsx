@@ -7,6 +7,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { BRAND } from '../config';
 import { brandCaps, brandSplit } from '../lib/brandText';
+import { BRAND_EM, fitMultiplier } from '../lib/headerLayout';
 import { useReducedMotion } from '../lib/motion';
 import { relief } from '../lib/relief';
 import { CONTENT_MAX_WIDTH, ED_RADIUS, edType, font, useColors, useIsLight } from '../theme';
@@ -73,21 +74,28 @@ export function EdBrand({ leafFirst = false, right, spaced = false, look = 'defa
   const light = useIsLight();
   const leaf = <Ionicons name="leaf" size={24} color={c.edMint} />;
   // Premium V1 brand: Source Serif 4 25/25, tracking -0.035em, the same in every look (only the case and the color change).
-  const base = edType('brand');
+  const type = edType('brand');
+  // One line always (320 wide, large text): room left by the margins, up to two header buttons and the leaf.
+  const { width } = useWindowDimensions();
+  const room = width - 2 * ED.inset - (right ? 96 : 0) - (look === 'default' ? 32 : 0);
+  // BRAND_EM runs about 4 % short of the web measure (5.18 em): 10 % of margin.
+  const em = BRAND_EM * 1.1;
+  const base = { ...type, fontSize: Math.min(Number(type.fontSize), Math.floor(room / em)) };
+  const maxScale = maxFontMultiplier ?? fitMultiplier(base.fontSize, em, room);
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: look === 'split' ? 28 : 48, paddingHorizontal: ED.inset }}>
       {/* The key re-mounts the text on a theme change (Android did not re-measure it); flexShrink lets it wrap instead of clipping. */}
       <View key={light ? 'light' : 'dark'} accessible accessibilityLabel={BRAND.appName} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 }}>
         {look === 'default' && leafFirst && leaf}
         {look === 'caps' ? (
-          <DisplayText maxFontSizeMultiplier={maxFontMultiplier} style={{ color: c.text, ...base }}>{brandCaps(BRAND.appName)}</DisplayText>
+          <DisplayText numberOfLines={1} maxFontSizeMultiplier={maxScale} style={{ color: c.text, ...base }}>{brandCaps(BRAND.appName)}</DisplayText>
         ) : look === 'split' ? (
-          <DisplayText style={{ color: c.text, ...base }}>
+          <DisplayText numberOfLines={1} maxFontSizeMultiplier={maxScale} style={{ color: c.text, ...base }}>
             {brandSplit(BRAND.appName).first}
-            <DisplayText style={{ color: c.edPeach, ...base }}>{brandSplit(BRAND.appName).rest}</DisplayText>
+            <DisplayText numberOfLines={1} maxFontSizeMultiplier={maxScale} style={{ color: c.edPeach, ...base }}>{brandSplit(BRAND.appName).rest}</DisplayText>
           </DisplayText>
         ) : (
-          <DisplayText style={{ color: c.text, ...base, ...(spaced ? { letterSpacing: 3 } : null) }}>{look === 'plain' ? BRAND.appName : brandCaps(BRAND.appName)}</DisplayText>
+          <DisplayText numberOfLines={1} maxFontSizeMultiplier={maxScale} style={{ color: c.text, ...base, ...(spaced ? { letterSpacing: 3 } : null) }}>{look === 'plain' ? BRAND.appName : brandCaps(BRAND.appName)}</DisplayText>
         )}
         {look === 'default' && !leafFirst && leaf}
       </View>

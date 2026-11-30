@@ -6,6 +6,7 @@ import { Alert, Pressable, View, type ScrollView } from 'react-native';
 import { Text } from '../../components/typography';
 
 import { AccountCard } from '../../components/AccountCard';
+import { SettingsBack } from '../../components/areaHeader';
 import { SettingsHeroLight, SettingsPhotoBand, SettingsRow, SettingsSection, SystemSettingRow } from '../../components/ajustesEditorial';
 import { EdBrand, EdScreen, EdTitle, ED } from '../../components/editorial';
 import { useReducedMotion } from '../../lib/motion';
@@ -234,11 +235,15 @@ export default function SettingsScreen() {
     <EdScreen scrollRef={scrollRef} contentStyle={dark ? undefined : { paddingTop: 0 }}>
       {dark ? (
         <>
+          <SettingsBack />
           <EdBrand leafFirst spaced />
           <EdTitle title={t('settings.title')} subtitle={t('editorial.settingsSubtitle')} />
         </>
       ) : (
-        <SettingsHeroLight title={t('settings.title')} subtitle={t('editorial.settingsSubtitleLight')} />
+        <View>
+          <SettingsHeroLight title={t('settings.title')} subtitle={t('editorial.settingsSubtitleLight')} />
+          <SettingsBack overPhoto />
+        </View>
       )}
 
       {/* The approved designs (26 Nov 2026). Dark mode and reduce motion follow the phone, so they are shown, not changed, here. */}

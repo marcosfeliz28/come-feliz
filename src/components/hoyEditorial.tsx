@@ -128,8 +128,10 @@ export function HoyHeroLight({ title, subtitle, right, below }: { title: string;
     <View style={{ minHeight: 350 + insets.top, overflow: 'hidden' }}>
       <CoverPhoto source={ED_PHOTOS.walk.large} ratio={ED_PHOTOS.walk.ratio} focusX={0.5} focusY={0.32} />
       <Fade color={c.edBackground} from={0} to={1} style={{ top: '72%' }} />
+      {/* A soft veil from the left, behind the words; the walker on the right stays clear. */}
+      <Fade color={c.edBackground} from={0} to={0.92} direction="left" />
       <View style={{ height: insets.top + 8 }} />
-      <EdBrand look="plain" right={right} />
+      <EdBrand look="plain" right={right && <View style={{ borderRadius: 24, backgroundColor: `${c.edBackground}CC` }}>{right}</View>} />
       {below}
       {text}
     </View>

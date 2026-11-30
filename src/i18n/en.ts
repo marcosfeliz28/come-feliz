@@ -1022,7 +1022,7 @@ export const en: Translation = {
     reduceMotionHint: 'System follows your phone’s setting. On limits animations and transitions.',
     startTitle: 'When the app opens',
     startToday: 'Today',
-    startPlans: 'Challenges and plans',
+    startPlans: 'Plans',
     title: 'Settings',
     plan: 'Your plan',
     profile: 'Profile',

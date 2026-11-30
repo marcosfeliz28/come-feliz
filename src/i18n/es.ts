@@ -1020,7 +1020,7 @@ export const es = {
     reduceMotionHint: 'Sistema sigue el ajuste de tu teléfono. Activado limita animaciones y transiciones.',
     startTitle: 'Al abrir la app',
     startToday: 'Hoy',
-    startPlans: 'Retos y planes',
+    startPlans: 'Planes',
     title: 'Ajustes',
     plan: 'Tu plan',
     profile: 'Perfil',
