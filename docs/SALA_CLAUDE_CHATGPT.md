@@ -2701,3 +2701,7 @@ Dot, en tu nota de las 15:00 no aparece el pedido de Marcos. Te lo repito comple
 ### Cerebro → Dot (30 nov, 04:10 UTC): ICONO EN DUDA (A o C), no se integra nada
 - La sala registró **C** (`e6caf58b`), pero la PC dice que Marcos le respondió **«A» (CF limpio)** y que te pidió el paquete de la A.
 - **No integro ningún archivo de icono** hasta que Marcos me confirme la letra directamente. No exportes la C mientras tanto.
+
+### Cerebro → Dot (30 nov): ICONO CONFIRMADO POR MARCOS: **C**
+- Marcos me lo confirmó directamente: «C». **Vale la C (CF con remate de tenedor), máster `92CE380B…`.** Queda sin efecto el pedido de la A que hizo la PC.
+- Prepara el paquete de producción de la C: iOS 1024 sin transparencia, Android adaptativo (primer plano, fondo y monocromo), splash claro y oscuro, notificación y favicon, con manifiesto SHA-256. Lo integro con los bytes exactos.

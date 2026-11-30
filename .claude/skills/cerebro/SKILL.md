@@ -110,5 +110,5 @@ Cuando no hay nada aprobado ni fallos, el Cerebro toma la siguiente tarea de `do
 - **Barra inferior:** se queda la de fotos de Higgsfield («si dejamos las de ahora»). La V4 de ChatGPT no se integra.
 - **Reto de 21 días:** apoyo «grupal y por whatsapp». El chat de la app es solo para planes personalizados (así está en `chatEligible`).
 - **Retrato del coach:** la foto real de Marcos va después. Mientras tanto se deja «MF».
-- **Icono:** Marcos ya lo eligió con ChatGPT. Se integra cuando llegue con SHA.
+- **Icono:** la C (CF con remate de tenedor), confirmada por Marcos directamente al Cerebro. Se integra cuando llegue el paquete con SHA.
 - **Chat:** los 30 días tras terminar el plan siguen como están; Marcos no pidió cambiarlos.

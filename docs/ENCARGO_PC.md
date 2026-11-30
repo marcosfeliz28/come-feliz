@@ -297,3 +297,5 @@ Base: `214cf78c` o posterior. Instala la app de desarrollo con esa punta.
 3. **Retos y planes:** con la cuenta sin vincular, debe salir «Vista previa · Compra no disponible». No compres nada.
 4. **Central de Marcos (PC):** si puedes compilar `coach-app`, abre un chat de prueba y comprueba que abre en los mensajes más nuevos y que «Ver mensajes anteriores» funciona. No escribas a clientes reales.
 5. **Entrega:** `assets/ui/qa/android-punta-2026-11-30/INFORME.md` con las capturas. Push a `claude/pc-android-qa-9`.
+
+> **Nota (30 nov, Cerebro):** Marcos me confirmó directamente que el icono es la **C** (CF con tenedor), no la A. Queda anulado el pedido de la A a ChatGPT.
