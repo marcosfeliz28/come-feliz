@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Alert, View } from 'react-native';
 
 import { HIGGSFIELD_ICONS, HIGGSFIELD_OBJECTS, TANDA3_OBJECTS, TOOL_OBJECTS } from '../../components/approvedObjects';
 import { SettingsGear } from '../../components/areaHeader';
@@ -8,6 +8,8 @@ import { ListRow, ServiceHeading } from '../../components/coachServicesEditorial
 import { ED, EdBrand, EdScreen } from '../../components/editorial';
 import { BRAND, FEATURES } from '../../config';
 import { libraryAvailable, libraryExercises } from '../../lib/exerciseLibrary';
+import { ROUTINE_LIMITS } from '../../lib/routines';
+import { readRoutines } from '../../lib/routineStore';
 
 /**
  * The «Ejercicios» area (owner, 30 Nov 2026): see the exercises, the person's own routines and the coach's. Free to
@@ -17,6 +19,13 @@ import { libraryAvailable, libraryExercises } from '../../lib/exerciseLibrary';
 export default function TrainingScreen() {
   const { t } = useTranslation();
   const coach = BRAND.coachName.split(' ')[0];
+  // The same limit as /routines, said before writing a routine that could not be saved.
+  const createRoutine = async () => {
+    // If the list can't be read, the editor opens anyway: saving checks the limit again.
+    const routines = await readRoutines().catch(() => []);
+    if (routines.length >= ROUTINE_LIMITS.routines) Alert.alert(t('routines.full', { max: ROUTINE_LIMITS.routines }));
+    else router.push('/routine-edit');
+  };
   return (
     <EdScreen contentStyle={{ gap: 0 }}>
       <EdBrand look="split" right={<SettingsGear />} />
@@ -25,7 +34,7 @@ export default function TrainingScreen() {
         <View>
           <ListRow icon="planes" photo={HIGGSFIELD_OBJECTS.workout} title={t('areas.training.browseTitle')} text={t('areas.training.browseText')} end="arrow" onPress={() => router.push('/workout')} />
           <ListRow first={false} icon="planes" photo={TOOL_OBJECTS.routines} title={t('routines.title')} text={t('areas.training.mineText')} end="arrow" onPress={() => router.push('/routines')} />
-          <ListRow first={false} icon="planes" photo={TOOL_OBJECTS.routines} title={t('areas.training.createTitle')} text={t('areas.training.createText')} end="arrow" onPress={() => router.push('/routine-edit')} />
+          <ListRow first={false} icon="planes" photo={TOOL_OBJECTS.routines} title={t('areas.training.createTitle')} text={t('areas.training.createText')} end="arrow" onPress={() => void createRoutine()} />
           <ListRow
             first={false}
             icon="mensajes"
