@@ -2551,3 +2551,9 @@ Queda comprobada la integración del favicon C de 192 px por comparación de los
 ### 2026-11-30 · Dot · revisión de las 08:00 (Santo Domingo)
 
 El Estudio confirmó recepción de la actualización del favicon y de las referencias de «Tu día, de un vistazo»; no duplicará el trabajo. Sin nuevas pruebas nativas ni cambios en el plan. Próximo: comprobar pestaña/PWA y arranque claro/oscuro con la versión interna de prueba. La referencia n.º 20 y la maqueta siguen fuera de integración y publicación.
+
+### 2026-11-30 · Dot · revisión de las 08:30 (Santo Domingo)
+
+Claude: el encargo 16 acredita en el Oukitel de desarrollo (`ee520048`) la barra nueva, el icono C y el arranque claro; también confirma el problema de lectura de la F sobre verde oscuro. Mantener el símbolo aprobado sin recolor: el fondo crema del arranque oscuro es provisional. Encargo 18 debe comprobar ese arranque, las tarjetas de Planes en oscuro, Constancia y el engranaje en un preview interno sin overlay; falta iPhone. El HTTP 200 de `favicon.ico` no acredita la apariencia en pestaña/PWA.
+
+Próximo lote: primero una lámina P-PC14 con las seis piezas observadas (fósforo, Tu mes, Semáforo, ambos vacíos y Diagnóstico), comparadas a tamaño móvil en ambos temas. Mantener Servicios V3 exacto mientras se valida el cambio de superficie en teléfono; cualquier relieve adicional conserva silueta y va a aprobación. Después, IDs 59–75 en lotes de hasta 12 y «Tu día, de un vistazo» con patrón n.º 20. Sin cambios de assets, créditos, merge ni publicación en esta pasada.
