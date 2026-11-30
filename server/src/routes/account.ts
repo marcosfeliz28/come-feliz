@@ -193,6 +193,18 @@ export async function handleAccountLink(request: Request, env: Env, deps: Accoun
   }
 }
 
+/**
+ * Best-effort push-token cleanup after a change that is already done (unlink, revoke): a failure here is logged
+ * (error name only, never data) and never turns the completed change into a 500 (audit G02).
+ */
+async function tidyPushToken(env: Env, appUserId: string): Promise<void> {
+  try {
+    await dropOrphanPushToken(env.DB, appUserId);
+  } catch (err) {
+    console.log("push_token_cleanup_failed", { error: err instanceof Error ? err.name : "unknown" });
+  }
+}
+
 /** POST /v1/account/unlink — this device leaves its account; the app goes back to its own id. */
 export async function handleAccountUnlink(request: Request, env: Env, deps: AccountDeps = {}): Promise<Response> {
   const now = (deps.now ?? Date.now)();
@@ -202,7 +214,7 @@ export async function handleAccountUnlink(request: Request, env: Env, deps: Acco
   const left = await unlinkDevice(env.DB, keyHash, now);
   const unlinked = left !== null;
   // Its coach-notifications token on the account's id goes too, if this phone registered it.
-  if (left) await dropOrphanPushToken(env.DB, left);
+  if (left) await tidyPushToken(env, left);
   console.log("account_unlink", { unlinked });
   // Its own id, or (if it founded the account, whose id that is) its detached id.
   return json({ appUserId: await standaloneAppUserId(env.DB, keyHash), unlinked });
@@ -224,9 +236,9 @@ export async function handleAccountDelete(request: Request, env: Env, deps: Acco
   if (account.app_user_id !== session.appUserId) {
     throw new HttpError(403, "account_mismatch", "Esa cuenta no es la que está vinculada con este teléfono.");
   }
+  // The coach-notifications token of the account's id goes in the same batch (audit G02): once this returns,
+  // the deletion is complete, and a failure anywhere rolls everything back (a retry finishes it).
   await deleteAccount(env.DB, account.id, { appUserId: account.app_user_id, now });
-  // A coach-notifications token registered by a phone that now goes back to its own id stops getting them.
-  await dropOrphanPushToken(env.DB, account.app_user_id);
 
   let appleTokenRevoked: boolean | null = null;
   const revoke = body.provider === "apple" ? appleRevokeConfig(env) : null;
@@ -273,7 +285,7 @@ export async function handleAccountRevoke(request: Request, env: Env, deps: Acco
   const removed = await revokeDevice(env.DB, account.id, deviceId, now);
   if (!removed) throw new HttpError(404, "device_not_found", "Ese teléfono ya no está vinculado con la cuenta.");
   // If the removed phone registered the account's coach-notifications token, it stops getting them.
-  await dropOrphanPushToken(env.DB, account.app_user_id);
+  await tidyPushToken(env, account.app_user_id);
   const thisDevice = removed === keyHash;
   console.log("account_revoke", { thisDevice });
   return json({

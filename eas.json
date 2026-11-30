@@ -17,6 +17,7 @@
       "distribution": "internal",
       "env": {
         "EXPO_PUBLIC_PLANS_PREVIEW": "1",
+        "EXPO_PUBLIC_INCLUDE_REPDB": "1",
         "EXPO_PUBLIC_API_URL": "https://come-feliz-server.marcosfeliz.workers.dev"
       },
       "android": {
@@ -27,7 +28,6 @@
     "production": {
       "autoIncrement": true,
       "env": {
-        "EXPO_PUBLIC_PLANS_PREVIEW": "0",
         "EXPO_PUBLIC_API_URL": "https://come-feliz-server.marcosfeliz.workers.dev"
       },
       "environment": "production"

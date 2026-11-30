@@ -1,0 +1,83 @@
+#!/usr/bin/env node
+/*
+ * Store-bundle check (HARD RULE: RepDB never ships in a store build). Exports the Android bundle the way a store
+ * build is made (NODE_ENV=production, no EXPO_PUBLIC_INCLUDE_REPDB) and scans the whole output (JS/Hermes bundle and
+ * assets) for RepDB markers taken from the data itself. Exits 1 if any marker is found or the export fails.
+ *
+ *   npm run verify:store          (or: node scripts/verify-store-bundle.mjs [--dir <existing export>])
+ *
+ * It does NOT replace checking the signed AAB/IPA by hand (docs/PAQUETE_TIENDA.md).
+ */
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const dirArg = process.argv.indexOf('--dir');
+const existing = dirArg > -1 ? process.argv[dirArg + 1] : null;
+
+/** Distinctive strings of the RepDB data and of the media modules that store builds replace with stand-ins. */
+function markers() {
+  const out = new Set(['RepDB free tier']);
+  const data = JSON.parse(readFileSync(join(root, 'src/data/exercises.json'), 'utf8'));
+  const list = data.exercises ?? [];
+  const step = Math.max(1, Math.floor(list.length / 12));
+  for (let i = 0; i < list.length; i += step) {
+    const e = list[i];
+    if (e?.name?.en && e.name.en.length >= 10) out.add(e.name.en);
+    if (e?.about?.en && e.about.en.length >= 30) out.add(e.about.en.slice(0, 60));
+  }
+  for (const file of ['exerciseMediaBundled.ts', 'exerciseImages.ts', 'libraryPosters.ts']) {
+    const text = readFileSync(join(root, 'src/data', file), 'utf8');
+    const names = [...text.matchAll(/\/([A-Za-z0-9._-]{12,}?)\.(?:mp4|png|jpg|jpeg|webp|gif)'/g)].map((m) => m[1]);
+    for (const n of names.slice(0, 10)) out.add(n);
+  }
+  return [...out];
+}
+
+function walk(dir) {
+  return readdirSync(dir).flatMap((n) => {
+    const p = join(dir, n);
+    return statSync(p).isDirectory() ? walk(p) : [p];
+  });
+}
+
+let dir = existing;
+let tmp = null;
+if (!dir) {
+  tmp = mkdtempSync(join(tmpdir(), 'store-bundle-'));
+  dir = tmp;
+  const env = { ...process.env, NODE_ENV: 'production', CI: '1' };
+  delete env.EXPO_PUBLIC_INCLUDE_REPDB;
+  console.log(`Exporting a production Android bundle to ${dir} (no EXPO_PUBLIC_INCLUDE_REPDB)...`);
+  const r = spawnSync('npx', ['expo', 'export', '--platform', 'android', '--output-dir', dir], { cwd: root, env, stdio: 'inherit', shell: process.platform === 'win32' });
+  if (r.status !== 0) {
+    console.error('The export failed: nothing was verified.');
+    if (tmp) rmSync(tmp, { recursive: true, force: true });
+    process.exit(2);
+  }
+}
+
+const wanted = markers();
+const files = walk(dir);
+const found = [];
+for (const file of files) {
+  const buf = readFileSync(file);
+  const latin = buf.toString('latin1');
+  const utf16 = buf.toString('utf16le');
+  const asText = buf.toString('utf8');
+  for (const m of wanted) {
+    if (latin.includes(m) || asText.includes(m) || utf16.includes(m)) found.push(`${relative(dir, file)}: «${m.slice(0, 50)}»`);
+  }
+  // RepDB drawings and the exercise videos are media files in the output.
+  if (/\.mp4$/i.test(file)) found.push(`${relative(dir, file)}: video file`);
+}
+
+if (tmp) rmSync(tmp, { recursive: true, force: true });
+if (found.length) {
+  console.error(`FAIL: ${found.length} RepDB marker(s) in the store bundle:\n  ${found.slice(0, 40).join('\n  ')}`);
+  process.exit(1);
+}
+console.log(`OK: no RepDB marker in ${files.length} files (${wanted.length} markers checked). Still check the signed AAB/IPA by hand.`);

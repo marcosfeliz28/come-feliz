@@ -73,7 +73,8 @@
     "test": "jest",
     "typecheck": "tsc --noEmit",
     "lint": "expo lint",
-    "doctor": "expo-doctor"
+    "doctor": "expo-doctor",
+    "verify:store": "node scripts/verify-store-bundle.mjs"
   },
   "private": true,
   "jest": {

@@ -2,7 +2,7 @@
 /*
  * A store build does not carry «Retos y planes»' media (the exercise videos, the RepDB drawings and the
  * RepDB data): metro.config.js swaps them for empty stand-ins when building for production without
- * EXPO_PUBLIC_PLANS_PREVIEW=1. The stand-ins must keep the real modules' exports, empty, and the swap
+ * EXPO_PUBLIC_INCLUDE_REPDB=1 (only the preview profile sets it; RepDB never ships in a store build). The stand-ins must keep the real modules' exports, empty, and the swap
  * must happen only then.
  */
 import * as realImages from '../../data/exerciseImages';
@@ -43,27 +43,65 @@ describe('store builds: no «Retos y planes» media', () => {
     expect(require('../../data/store-stubs/exercises.json')).toEqual({ exercises: [] });
   });
 
-  it('a production build without the preview flag gets the stand-ins; other files resolve as usual', () => {
-    const resolve = storeResolver({ NODE_ENV: 'production', EXPO_PUBLIC_PLANS_PREVIEW: undefined });
-    expect(resolve).toBeDefined();
-    for (const file of ['exerciseImages.ts', 'exerciseMediaBundled.ts', 'exercises.json', 'libraryPosters.ts']) {
-      expect(resolve!(found(path.join(DATA, file)), 'x', 'android')).toEqual({ type: 'sourceFile', filePath: path.join(STUBS, file) });
+  it('a production build without INCLUDE_REPDB gets the stand-ins, even with PLANS_PREVIEW=1; other files resolve as usual', () => {
+    for (const preview of [undefined, '1', '0']) {
+      const resolve = storeResolver({ NODE_ENV: 'production', EXPO_PUBLIC_PLANS_PREVIEW: preview, EXPO_PUBLIC_INCLUDE_REPDB: undefined });
+      expect(resolve).toBeDefined();
+      for (const file of ['exerciseImages.ts', 'exerciseMediaBundled.ts', 'exercises.json', 'libraryPosters.ts']) {
+        expect(resolve!(found(path.join(DATA, file)), 'x', 'android')).toEqual({ type: 'sourceFile', filePath: path.join(STUBS, file) });
+      }
+      const other = path.join(DATA, 'coachTips.ts');
+      expect(resolve!(found(other), 'x', 'ios')).toEqual({ type: 'sourceFile', filePath: other });
     }
-    const other = path.join(DATA, 'coachTips.ts');
-    expect(resolve!(found(other), 'x', 'ios')).toEqual({ type: 'sourceFile', filePath: other });
   });
 
-  it('development and preview builds keep everything', () => {
-    expect(storeResolver({ NODE_ENV: 'development', EXPO_PUBLIC_PLANS_PREVIEW: undefined })).toBeUndefined();
-    expect(storeResolver({ NODE_ENV: 'production', EXPO_PUBLIC_PLANS_PREVIEW: '1' })).toBeUndefined();
+  it('development and builds with INCLUDE_REPDB=1 keep everything', () => {
+    expect(storeResolver({ NODE_ENV: 'development', EXPO_PUBLIC_INCLUDE_REPDB: undefined })).toBeUndefined();
+    expect(storeResolver({ NODE_ENV: 'production', EXPO_PUBLIC_INCLUDE_REPDB: '1' })).toBeUndefined();
   });
 
-  it('eas.json: the production profile never enables the preview and keeps the stand-ins', () => {
+  it('eas.json: production sets neither INCLUDE_REPDB nor PLANS_PREVIEW; preview sets both to 1', () => {
     const eas = require('../../../eas.json') as { build: Record<string, { env?: Record<string, string> }> };
-    expect(eas.build.production.env?.EXPO_PUBLIC_PLANS_PREVIEW).toBe('0');
+    expect(eas.build.production.env).not.toHaveProperty('EXPO_PUBLIC_INCLUDE_REPDB');
+    expect(eas.build.production.env).not.toHaveProperty('EXPO_PUBLIC_PLANS_PREVIEW');
     expect(eas.build.preview.env?.EXPO_PUBLIC_PLANS_PREVIEW).toBe('1');
+    expect(eas.build.preview.env?.EXPO_PUBLIC_INCLUDE_REPDB).toBe('1');
+    expect(storeResolver({ NODE_ENV: 'production', ...eas.build.preview.env })).toBeUndefined();
     const resolve = storeResolver({ NODE_ENV: 'production', ...eas.build.production.env });
     expect(resolve).toBeDefined();
     expect(resolve!(found(path.join(DATA, 'exercises.json')), 'x', 'android')).toEqual({ type: 'sourceFile', filePath: path.join(STUBS, 'exercises.json') });
+  });
+
+  describe('the feature flags per build', () => {
+    const features = (env: Record<string, string | undefined>) => {
+      const saved = { ...process.env };
+      for (const k of ['EXPO_PUBLIC_PLANS_PREVIEW', 'EXPO_PUBLIC_INCLUDE_REPDB']) delete process.env[k];
+      Object.assign(process.env, Object.fromEntries(Object.entries(env).filter(([, v]) => v !== undefined)));
+      const devBefore = (globalThis as { __DEV__?: boolean }).__DEV__;
+      (globalThis as { __DEV__?: boolean }).__DEV__ = false;
+      try {
+        let f!: { plansPreview: boolean; chat: boolean; atlas3d: boolean };
+        jest.isolateModules(() => {
+          // eslint-disable-next-line @typescript-eslint/no-require-imports -- a fresh copy of the module per environment
+          f = (require('../../config') as { FEATURES: typeof f }).FEATURES;
+        });
+        return f;
+      } finally {
+        process.env = saved;
+        (globalThis as { __DEV__?: boolean }).__DEV__ = devBefore;
+      }
+    };
+    it('production: plans preview ON, chat OFF, atlas3d OFF, stand-ins ON', () => {
+      const eas = require('../../../eas.json') as { build: Record<string, { env?: Record<string, string> }> };
+      const env = { NODE_ENV: 'production', ...eas.build.production.env };
+      expect(features(env)).toMatchObject({ plansPreview: true, chat: false, atlas3d: false });
+      expect(storeResolver(env)).toBeDefined();
+    });
+    it('preview: chat ON, atlas3d ON, stand-ins OFF', () => {
+      const eas = require('../../../eas.json') as { build: Record<string, { env?: Record<string, string> }> };
+      const env = { NODE_ENV: 'production', ...eas.build.preview.env };
+      expect(features(env)).toMatchObject({ plansPreview: true, chat: true, atlas3d: true });
+      expect(storeResolver(env)).toBeUndefined();
+    });
   });
 });

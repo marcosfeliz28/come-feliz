@@ -21,8 +21,27 @@ export function assistBar(ui: Ui, clientId: string, box: HTMLTextAreaElement): H
   const summary = el('button', { class: 'ghost', textContent: '🧾 Resumen del cliente' });
   const withNotes = el('input', { type: 'checkbox', checked: false });
   const notesLabel = el('label', { class: 'row' }, withNotes, 'Incluir mis notas privadas de este cliente (solo en esta petición)');
+  // «No usar el asistente con este cliente»: allowed by default; when ticked, nothing of this chat goes to the server assistant.
+  const exclude = el('input', { type: 'checkbox', checked: false });
+  let excluded = false;
+  const excludeLabel = el('label', { class: 'row' }, exclude, 'No usar el asistente con este cliente');
+  const lock = () => {
+    suggest.disabled = summary.disabled = excluded;
+    withNotes.disabled = excluded;
+  };
+  void ui.call<{ excluded: boolean }>('assistant:isExcluded', clientId).then((r) => {
+    excluded = r?.excluded === true;
+    exclude.checked = excluded;
+    lock();
+  });
+  exclude.onchange = async () => {
+    const r = await ui.call<{ excluded: boolean }>('assistant:setExcluded', clientId, exclude.checked);
+    excluded = r ? r.excluded : !exclude.checked;
+    exclude.checked = excluded;
+    lock();
+  };
   const busy = (on: boolean, what: string) => {
-    suggest.disabled = summary.disabled = on;
+    suggest.disabled = summary.disabled = on || excluded;
     if (on) out.replaceChildren(el('small', { class: 'muted', textContent: what }));
   };
 
@@ -49,7 +68,7 @@ export function assistBar(ui: Ui, clientId: string, box: HTMLTextAreaElement): H
     for (const a of r.actions) actions.append(el('li', { textContent: a }));
     out.replaceChildren(el('div', { class: 'msg wide' }, el('strong', { textContent: 'Resumen' }), el('p', { textContent: r.summary }), r.actions.length ? el('strong', { textContent: 'Próximos pasos' }) : null, r.actions.length ? actions : null, el('small', { class: 'muted', textContent: 'Lo escribió Claude con lo que hay en este chat: revísalo.' })));
   };
-  return el('div', { class: 'assist' }, el('div', { class: 'row' }, suggest, summary), notesLabel, el('small', { class: 'muted', textContent: 'Al pulsar, los últimos mensajes de este chat se envían a Claude (Anthropic) sin el nombre ni los datos de contacto del cliente. Tus notas privadas NO se envían salvo que marques la casilla.' }), out);
+  return el('div', { class: 'assist' }, el('div', { class: 'row' }, suggest, summary), excludeLabel, notesLabel, el('small', { class: 'muted', textContent: 'Al pulsar, los últimos mensajes de este chat se envían a Claude (Anthropic) sin el nombre ni los datos de contacto del cliente. Tus notas privadas NO se envían salvo que marques la casilla.' }), out);
 }
 
 /** The assistant's page: «Clientes para hoy», the switch of the automatic basic answers and Marcos's own FAQ. */

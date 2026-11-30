@@ -37,6 +37,8 @@ export default function PlanEligibilityScreen() {
   const [buyProblem, setBuyProblem] = useState<BuyProblem | null>(null);
   /** Paid in the store but not yet seen by the server: only «check again» is offered, never another purchase. */
   const [confirming, setConfirming] = useState<string[] | null>(null);
+  // «Confirmando» but no linked account: the purchase can only be checked after linking (explain it, offer Settings).
+  const [needsAccount, setNeedsAccount] = useState(false);
 
   // A payment that was waiting for confirmation survives closing the app (device-only kv).
   useEffect(() => {
@@ -45,7 +47,10 @@ export default function PlanEligibilityScreen() {
       .then((saved) => {
         const fresh = typeof saved?.at === 'number' && Date.now() - saved.at < PENDING_MAX_MS;
         if (saved && !fresh) void kvDelete(PENDING_KV).catch(() => undefined);
-        if (alive && fresh && saved?.product === product && Array.isArray(saved.before)) setConfirming(saved.before.filter((x): x is string => typeof x === 'string'));
+        if (alive && fresh && saved?.product === product && Array.isArray(saved.before)) {
+          setConfirming(saved.before.filter((x): x is string => typeof x === 'string'));
+          void getLinkedAccount().then((a) => alive && setNeedsAccount(!a)).catch(() => undefined);
+        }
       })
       .catch(() => undefined);
     return () => {
@@ -58,9 +63,11 @@ export default function PlanEligibilityScreen() {
     async (before: string[]) => {
       const account = await getLinkedAccount();
       if (!account) {
+        setNeedsAccount(true);
         setConfirming(before);
         return;
       }
+      setNeedsAccount(false);
       const result = await confirmPurchasedService({ sync: syncPlans, list: () => listBoughtServices(account.appUserId) }, product, before);
       if (result.status !== 'confirmed') {
         setConfirming(before);
@@ -182,7 +189,8 @@ export default function PlanEligibilityScreen() {
         <FormState icon="checkmark-circle-outline" title={t('plans.eligibility.eligibleTitle')} text={t('plans.eligibility.eligibleText')}>
           {confirming ? (
             <>
-              <FormAlert text={t('plans.eligibility.buyProblem.confirming')} />
+              <FormAlert text={t(needsAccount ? 'plans.eligibility.buyProblem.accountToConfirm' : 'plans.eligibility.buyProblem.confirming')} />
+              {needsAccount && <FormButton variant="secondary" title={t('plans.eligibility.goToSettings')} onPress={() => router.push('/settings')} />}
               <FormButton title={t('plans.eligibility.checkAgain')} busy={buying} onPress={recheck} />
             </>
           ) : canBuy ? (

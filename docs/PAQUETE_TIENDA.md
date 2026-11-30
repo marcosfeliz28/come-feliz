@@ -393,3 +393,16 @@ Interruptores del **servidor** (`server/wrangler.jsonc`) que van de la mano: `PL
    documento usa nombres de campo en vez de números de línea.
 9. **Retención de datos de Anthropic y declaraciones de AdMob y RevenueCat** siguen **A VERIFICAR**; no marcar «efímero»
    en Google Play hasta confirmarlo.
+
+## Comprobación del paquete de tienda (RepDB nunca va en una versión de tienda)
+
+La exclusión de RepDB depende de su propia variable, `EXPO_PUBLIC_INCLUDE_REPDB` (no de `EXPO_PUBLIC_PLANS_PREVIEW`):
+solo el perfil `preview` de `eas.json` la pone en `"1"`; el perfil `production` **no** debe ponerla (ni
+`EXPO_PUBLIC_PLANS_PREVIEW`). Con eso, `metro.store-stubs.js` cambia los datos y dibujos de RepDB y los videos por
+versiones vacías.
+
+- **Antes de cualquier envío a las tiendas** debe pasar `npm run verify:store`: exporta el paquete de Android con
+  `NODE_ENV=production` y sin `EXPO_PUBLIC_INCLUDE_REPDB`, y busca marcas de RepDB (textos de `exercises.json`, nombres de
+  los archivos de video, dibujos y pósters) en el JS y en los archivos. Sale con error si encuentra alguna.
+- No sustituye a mirar a mano el **AAB/IPA firmado** que se sube a las tiendas (por ejemplo, abrir el AAB y comprobar que
+  no trae videos ni `exercises.json` completo): eso sigue siendo obligatorio.

@@ -105,6 +105,14 @@ alimentarios, remite a un profesional y avisa a Marcos. Lo que escriben los clie
 6. `docs/PRIVACIDAD.md` y `/privacy` (ES y EN) ya describen el paso del chat descifrado por Anthropic. Falta (**A VERIFICAR con
    abogado**) decidir si hace falta un aviso o consentimiento específico del cliente y **verificar la retención de Anthropic**
    antes de declararlo en las tiendas.
+7. **Exclusión por cliente (auditoría G05).** En cada chat de Central de Marcos hay una casilla «No usar el asistente con
+   este cliente» (por defecto el asistente se puede usar; Marcos puede excluir a cualquiera). Con la casilla marcada, el
+   programa no envía nada del chat de ese cliente a los endpoints del asistente del servidor (ni borrador, ni resumen, ni
+   respuestas automáticas); solo corre la detección local de palabras de crisis/salud en la PC, que avisa a Marcos sin enviar
+   nada. La lista se guarda solo en su PC (`settings.assistant.excluded`). El asistente sigue **apagado por defecto** en el
+   servidor (`ASSISTANT_ENABLED` ausente = apagado).
+   **¿Hace falta consentimiento explícito (opt-in) del cliente antes de usar el asistente? A VERIFICAR con abogado antes de
+   encenderlo.** Hasta entonces no se enciende `ASSISTANT_ENABLED` en producción.
 
 ## Pruebas
 

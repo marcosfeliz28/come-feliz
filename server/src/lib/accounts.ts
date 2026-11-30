@@ -279,7 +279,7 @@ export async function unlinkDevice(db: D1Database, keyHash: string, now: number)
 
 /**
  * Deletes an account with its identities and devices AND all the data kept for its purchases id (plan
- * progress, health forms, AI reports, chat messages/key/files/parts, coach plans), in ONE D1 batch (a single
+ * progress, health forms, AI reports, chat messages/key/files/parts, coach plans, push token), in ONE D1 batch (a single
  * transaction). Either everything goes or nothing does: if any statement fails the batch rolls back, this
  * function throws (the route answers an error, never «deleted»), the account is still there and the same
  * request can be retried. The plan services stay as «deleted» tombstones with a higher epoch (planStore.ts).
@@ -297,6 +297,9 @@ export async function deleteAccount(db: D1Database, accountId: string, plans?: {
       db.prepare("DELETE FROM chat_messages WHERE app_user_id = ?").bind(user),
       db.prepare("DELETE FROM chat_keys WHERE app_user_id = ?").bind(user),
       db.prepare("DELETE FROM coach_plans WHERE app_user_id = ?").bind(user),
+      // Coach-notification token of this purchases id: in the same transaction (audit G02), so a completed
+      // deletion can never be followed by a failing cleanup step.
+      db.prepare("DELETE FROM push_tokens WHERE app_user_id = ?").bind(user),
     );
   }
   statements.push(

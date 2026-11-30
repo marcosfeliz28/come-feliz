@@ -206,6 +206,23 @@ describe('the queue that is sent', () => {
   });
 });
 
+describe('the plan epoch is monotonic', () => {
+  it('an older server answer is ignored: epoch and marks stay', async () => {
+    const db = await phone();
+    await saveServerServices(ACCOUNT, [service({ epoch: 5, marks: [{ target: 'day:3', done: true }] })], NOW);
+    expect(Object.keys(await listMarks('svc_server_0001'))).toEqual(['day:3']);
+    await saveServerServices(ACCOUNT, [service({ epoch: 4, marks: [], state: 'deleted' })], NOW + 1);
+    expect(Object.keys(await listMarks('svc_server_0001'))).toEqual(['day:3']);
+    expect(db.prepare("SELECT epoch, state FROM plan_services WHERE id = 'svc_server_0001'").get()).toEqual({ epoch: 5, state: 'active' });
+    // Same epoch applies (the mark goes); a newer one clears and applies.
+    await saveServerServices(ACCOUNT, [service({ epoch: 5, marks: [] })], NOW + 2);
+    expect(await listMarks('svc_server_0001')).toEqual({});
+    await saveServerServices(ACCOUNT, [service({ epoch: 6, marks: [{ target: 'day:1', done: true }] })], NOW + 3);
+    expect(Object.keys(await listMarks('svc_server_0001'))).toEqual(['day:1']);
+    expect(db.prepare("SELECT epoch FROM plan_services WHERE id = 'svc_server_0001'").get()).toEqual({ epoch: 6 });
+  });
+});
+
 describe('deleting from another phone', () => {
   it('a higher epoch wipes the local marks and queue of that service, but never the diary', async () => {
     await phone();

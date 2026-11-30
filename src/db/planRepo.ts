@@ -293,6 +293,9 @@ type Tx = Pick<SQLiteDatabase, 'runAsync' | 'getFirstAsync' | 'getAllAsync'>;
  */
 async function upsertServerService(tx: Tx, account: string, s: ServerService, now: number): Promise<void> {
   const local = await tx.getFirstAsync<{ epoch: number; account: string | null }>('SELECT epoch, account FROM plan_services WHERE id = ?', s.id);
+  // The epoch only goes up: an older answer (a stale server read) is ignored entirely — no downgrade, no marks applied,
+  // no marks deleted. Same-or-newer epochs apply; a newer one clears the local marks below.
+  if (local && local.epoch > s.epoch) return;
   if (local && (local.epoch < s.epoch || s.state === 'deleted' || local.account !== account)) {
     await tx.runAsync('DELETE FROM plan_marks WHERE service_id = ?', s.id);
     await tx.runAsync('DELETE FROM plan_events WHERE service_id = ?', s.id);

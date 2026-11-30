@@ -509,6 +509,49 @@ describe("POST /v1/account/unlink", () => {
     expect((await link(w, await bearer(w, b), "apple", APPLE_SUB)).json).toEqual({ appUserId: x, switched: true });
   });
 
+  it("a failing push-token cleanup never turns a completed unlink into an error (audit G02)", async () => {
+    const w = world();
+    const a = await newDevice();
+    const b = await newDevice();
+    const x = a.appUserId;
+    await link(w, await bearer(w, a), "apple", APPLE_SUB);
+    await link(w, await bearer(w, b), "apple", APPLE_SUB);
+    w.d1.fault = (sql) => (sql.includes("push_tokens") ? new Error("boom: secret detail") : null);
+    const logs: unknown[][] = [];
+    const spy = vi.spyOn(console, "log").mockImplementation((...args: unknown[]) => void logs.push(args));
+    try {
+      const res = await call(w, handleAccountUnlink, "/v1/account/unlink", await bearer(w, b, x));
+      expect(res.status).toBe(200);
+      expect(res.json).toMatchObject({ unlinked: true });
+    } finally {
+      spy.mockRestore();
+    }
+    expect(w.d1.query("SELECT COUNT(*) AS n FROM device_revocations")).toEqual([{ n: 1 }]);
+    // Only the error name is logged, never its message.
+    expect(JSON.stringify(logs)).toContain("push_token_cleanup_failed");
+    expect(JSON.stringify(logs)).not.toContain("secret detail");
+  });
+
+  it("deleting the account removes the account's push token in the same batch; a failure there rolls everything back (audit G02)", async () => {
+    const w = world();
+    const a = await newDevice();
+    await link(w, await bearer(w, a), "apple", APPLE_SUB);
+    await w.env.DB.prepare(
+      `INSERT INTO push_tokens (app_user_id, token, locale, is_coach, coach_until, created_at, updated_at, key_hash)
+       VALUES (?, 'ExponentPushToken[cccccccccccccccccccccc]', 'es', 0, NULL, ?, ?, ?)`,
+    )
+      .bind(a.appUserId, NOW, NOW, a.appUserId.slice(3))
+      .run();
+    w.d1.fault = (sql) => (sql.includes("DELETE FROM push_tokens") ? new Error("boom") : null);
+    await expect(del(w, await bearer(w, a), "apple", APPLE_SUB)).rejects.toThrow("boom");
+    expect(w.d1.query("SELECT COUNT(*) AS n FROM accounts")).toEqual([{ n: 1 }]);
+    expect(w.d1.query("SELECT COUNT(*) AS n FROM push_tokens")).toEqual([{ n: 1 }]);
+    w.d1.fault = null;
+    expect((await del(w, await bearer(w, a), "apple", APPLE_SUB)).status).toBe(200);
+    expect(w.d1.query("SELECT COUNT(*) AS n FROM accounts")).toEqual([{ n: 0 }]);
+    expect(w.d1.query("SELECT COUNT(*) AS n FROM push_tokens")).toEqual([{ n: 0 }]);
+  });
+
   it("leaving is recorded like a removal, and the phone's coach-notifications token on X goes (audit, 3 October 2026)", async () => {
     const w = world();
     const a = await newDevice();

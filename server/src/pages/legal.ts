@@ -40,8 +40,8 @@ const TITLES: Record<PageKind, Record<Lang, string>> = {
 };
 
 const EFFECTIVE: Record<Lang, string> = {
-  es: "Vigente desde el 3 de octubre de 2026",
-  en: "Effective October 3, 2026",
+  es: "Vigente desde el 29 de noviembre de 2026",
+  en: "Effective November 29, 2026",
 };
 
 function privacyEs(c: Ctx): string {
@@ -223,16 +223,15 @@ function termsEs(c: Ctx): string {
 <p>Las calorías y los nutrientes que muestra la app, incluidas las estimaciones de la foto con IA y los datos de productos de Open Food Facts, son aproximados y pueden ser inexactos. Revísalos y ajústalos cuando haga falta.</p>
 
 <h2>3. Compras</h2>
-<p>Las compras se procesan a través de Apple o Google. Los planes de pago único se compran una sola vez y puedes restaurarlos en otro dispositivo usando la misma cuenta de la tienda. Los paquetes de fotos con IA son productos consumibles: sus créditos se gastan al usarlos. Salvo lo que dice el párrafo siguiente, las compras no son reembolsables, sin perjuicio de las políticas de reembolso de la tienda donde compraste.</p>
+<p>Las compras se procesan a través de Apple o Google. Los planes de pago único se compran una sola vez y puedes restaurarlos en otro dispositivo usando la misma cuenta de la tienda. Los paquetes de fotos con IA son productos consumibles: sus créditos se gastan al usarlos. Los reembolsos se piden a la tienda donde compraste (Apple o Google), que decide según sus políticas.</p>
 <p>Retos y planes con ${c.owner}, cuando estén disponibles:</p>
 <ul>
-  <li>Tienes 14 días desde la compra para cambiar de opinión: te devolvemos todo, por cualquier motivo, aunque ya hayas empezado el reto o te hayan mandado el plan.</li>
-  <li>Reto, pasados los 14 días: si todavía no lo has empezado, te devolvemos todo si lo pides. Si ya lo empezaste, no hay devolución, pero puedes volver a empezarlo una vez.</li>
-  <li>Plan: te devolvemos todo, sin que lo pidas, si el coach ve que el plan no es adecuado para ti o si no te lo manda en 3 días hábiles desde que envías el formulario. Pasados los 14 días, mientras no te haya mandado nada, te devolvemos todo si lo pides; si ya te mandó una parte, te devolvemos las semanas que faltan por mandar.</li>
+  <li>Para pedir un reembolso, hazlo a través de Apple o Google, la tienda donde pagaste: ellos deciden si devuelven todo, una parte o nada, y no hay devoluciones automáticas.</li>
+  <li>Además, puedes escribirnos para que ${c.owner} revise tu caso (por ejemplo, si el plan no es adecuado para ti, si no te llegó o si todavía no has empezado un reto). ${c.owner} puede decidir, a su criterio, ayudarte con una solución o con la devolución; escribirnos no garantiza ninguna devolución.</li>
   <li>Puedes pausar un plan una vez, hasta 14 días, por enfermedad, viaje o lesión.</li>
-  <li>Pasados los 14 días, no hay devolución por no obtener los resultados esperados: dependen de seguir el plan al pie de la letra y son individuales.</li>
-  <li>Para pedir una devolución, ${c.email ? `escríbenos un correo a <a href="mailto:${c.email}">${c.email}</a>` : "escríbenos un correo (publicaremos la dirección aquí antes de que se puedan comprar)"}. Si prefieres, también por <a href="${c.wa}">WhatsApp al ${c.phone}</a> (escribe solo lo necesario para la devolución; no mandes datos de salud). Cada caso se revisa de forma individual, fuera de la app; no se tramitan devoluciones dentro de la app.</li>
-  <li>El dinero lo devuelve la tienda donde pagaste. En iPhone solo tú puedes pedírselo a Apple, y Apple decide si devuelve todo o una parte; te decimos cómo pedirlo, también cuando te corresponde sin que lo pidas.</li>
+  <li>Los resultados dependen de muchos factores y son individuales: no los prometemos ni los garantizamos.</li>
+  <li>Para que revisemos tu caso, ${c.email ? `escríbenos un correo a <a href="mailto:${c.email}">${c.email}</a>` : "escríbenos un correo (publicaremos la dirección aquí antes de que se puedan comprar)"}. Si prefieres, también por <a href="${c.wa}">WhatsApp al ${c.phone}</a> (escribe solo lo necesario; no mandes datos de salud). Cada caso se revisa de forma individual, fuera de la app; no se tramitan devoluciones dentro de la app.</li>
+  <li>Si hay devolución, el dinero lo devuelve la tienda donde pagaste. En iPhone solo tú puedes pedírselo a Apple, y Apple decide si devuelve todo o una parte; si lo necesitas, te decimos cómo pedirlo.</li>
 </ul>
 <p>Nada de esta sección limita los derechos que te reconocen las leyes de protección al consumidor de tu país.</p>
 
@@ -266,16 +265,15 @@ function termsEn(c: Ctx): string {
 <p>The calories and nutrients shown in the app, including AI photo estimates and product data from Open Food Facts, are approximate and may be inaccurate. Review and adjust them when needed.</p>
 
 <h2>3. Purchases</h2>
-<p>Purchases are processed by Apple or Google. One-time plans are bought once and can be restored on another device using the same store account. AI photo packs are consumable products: their credits are used up as you use them. Except as the next paragraph says, purchases are non-refundable, without prejudice to the refund policies of the store where you bought them.</p>
+<p>Purchases are processed by Apple or Google. One-time plans are bought once and can be restored on another device using the same store account. AI photo packs are consumable products: their credits are used up as you use them. Refunds are requested from the store where you bought (Apple or Google), which decides under its own policies.</p>
 <p>Challenges and plans with ${c.owner}, when available:</p>
 <ul>
-  <li>You have 14 days from the purchase to change your mind: you get all of it back, for any reason, even if you have started the challenge or your plan has been sent.</li>
-  <li>Challenge, after the 14 days: if you have not started it yet, you get all of it back if you ask. Once started there is no refund, but you can start it again once.</li>
-  <li>Plan: you get all of it back without asking if the coach sees the plan is not right for you or does not send it within 3 working days of your form. After the 14 days, while nothing has been sent, you get all of it back if you ask; if part of it has been sent, you get back the weeks still to be sent.</li>
+  <li>To ask for a refund, go through Apple or Google, the store where you paid: they decide whether to refund all of it, a part or nothing, and no refund is automatic.</li>
+  <li>You can also write to us so that ${c.owner} reviews your case (for example, if the plan is not right for you, did not reach you or you have not yet started a challenge). ${c.owner} may decide, at his discretion, to help with a solution or a refund; writing to us does not guarantee any refund.</li>
   <li>You can pause a plan once, for up to 14 days, because of illness, travel or injury.</li>
-  <li>After the 14 days, there is no refund for not getting the results you hoped for: they depend on following the plan to the letter and vary from person to person.</li>
-  <li>To ask for a refund, ${c.email ? `email us at <a href="mailto:${c.email}">${c.email}</a>` : "email us (we will publish the address here before they can be bought)"}. If you prefer, you can also use <a href="${c.wa}">WhatsApp at ${c.phone}</a> (write only what the refund needs; do not send health data). Each case is reviewed one by one, outside the app; refunds are not handled inside the app.</li>
-  <li>The money is returned by the store where you paid. On iPhone only you can ask Apple for it, and Apple decides whether to refund all of it or a part; we tell you how to ask, also when you are owed it without asking.</li>
+  <li>Results depend on many factors and vary from person to person: we do not promise or guarantee them.</li>
+  <li>For us to review your case, ${c.email ? `email us at <a href="mailto:${c.email}">${c.email}</a>` : "email us (we will publish the address here before they can be bought)"}. If you prefer, you can also use <a href="${c.wa}">WhatsApp at ${c.phone}</a> (write only what is needed; do not send health data). Each case is reviewed one by one, outside the app; refunds are not handled inside the app.</li>
+  <li>If there is a refund, the money is returned by the store where you paid. On iPhone only you can ask Apple for it, and Apple decides whether to refund all of it or a part; if you need it, we tell you how to ask.</li>
 </ul>
 <p>Nothing in this section limits the rights the consumer protection laws of your country give you.</p>
 
@@ -455,8 +453,14 @@ function deleteEs(c: Ctx): string {
 <p>Si ya no tienes la app, ${ask} con el asunto «Borrar mi cuenta» y el número de pedido de una compra (está en el recibo de Apple o de Google), para comprobar que la cuenta es tuya. Te confirmamos cuando esté hecho.</p>
 <h2>Qué se borra</h2>
 <ul>
-  <li>El identificador de Apple o Google de tu cuenta y los teléfonos vinculados.</li>
-  <li>Si tenías retos o planes, su avance (las comidas, series y días que marcaste).</li>
+  <li>Tu cuenta: el identificador de Apple o Google y los teléfonos vinculados.</li>
+  <li>Tus planes y retos, y su avance (las comidas, series y días que marcaste).</li>
+  <li>Los informes de problemas con resultados de la IA.</li>
+  <li>Los formularios de salud y hábitos que enviaste para tu plan.</li>
+  <li>Los mensajes del chat con ${c.owner} y su llave de cifrado.</li>
+  <li>Los archivos del chat (PDF y notas de voz) y sus partes.</li>
+  <li>Los planes que ${c.owner} te preparó.</li>
+  <li>El identificador de notificaciones de tu teléfono (push).</li>
 </ul>
 <h2>Qué se conserva</h2>
 <ul>
@@ -478,8 +482,14 @@ function deleteEn(c: Ctx): string {
 <p>If you no longer have the app, ${ask} with the subject "Delete my account" and the order number of a purchase (it is on the Apple or Google receipt), so we can check the account is yours. We confirm when it is done.</p>
 <h2>What is deleted</h2>
 <ul>
-  <li>Your account's Apple or Google identifier and the linked phones.</li>
-  <li>If you had challenges or plans, their progress (the meals, sets and days you marked).</li>
+  <li>Your account: the Apple or Google identifier and the linked phones.</li>
+  <li>Your plans and challenges, and their progress (the meals, sets and days you marked).</li>
+  <li>Reports about problems with AI results.</li>
+  <li>The health and habits forms you sent for your plan.</li>
+  <li>The chat messages with ${c.owner} and their encryption key.</li>
+  <li>The chat files (PDF and voice notes) and their parts.</li>
+  <li>The plans ${c.owner} prepared for you.</li>
+  <li>Your phone's notification (push) identifier.</li>
 </ul>
 <h2>What is kept</h2>
 <ul>

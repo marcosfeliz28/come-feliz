@@ -151,6 +151,14 @@ function registerIpc(): void {
     if (!isText(id, 128)) throw new Error('Cliente no válido.');
     return assistant.summary(id, includeNotes === true);
   });
+  handle('assistant:setExcluded', (id: unknown, on: unknown) => {
+    if (!isText(id, 128)) throw new Error('Cliente no válido.');
+    return assistant.setExcluded(id, on === true);
+  });
+  handle('assistant:isExcluded', (id: unknown) => {
+    if (!isText(id, 128)) throw new Error('Cliente no válido.');
+    return assistant.isExcluded(id);
+  });
   handle('assistant:today', () => assistant.today());
 
   handle('setup:status', async () => ({ hasKeys: keys !== null, backupDone: settings.backupDone, server: settings.server, encryption: safeStorage.isEncryptionAvailable() }));
