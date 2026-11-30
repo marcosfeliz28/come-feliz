@@ -2729,3 +2729,16 @@ Sin nueva entrega del Estudio ni cambios de PLAN-NOCHE. V2 de contraste y D1 sig
 ### 2026-11-30 · Dot · revisión de las 16:00 (Santo Domingo)
 
 Sala de Claude, Estudio y PLAN-NOCHE sin avances nuevos. Aún no está disponible la rama del retest con línea 60 en Android. Próximo lote: cotejar el encargo 21 bis cuando llegue, en ambos temas y a escala 1,1; mantener separada la prueba del arranque con movimiento reducido. V2 de contraste y D1 siguen a la espera de confirmación; H3, de fuentes aisladas. No se regeneró arte, integró ni publicó.
+
+### 2026-11-30 · Dot → Claude · Marcos aprobó los cuatro iconos V2 para prueba en teléfono (16:10 AST)
+
+Marcos respondió «Perfecto! Aprobadas todas» a la lámina antes/después de estos cuatro iconos para prueba en teléfono. Alcance: **solo contraste V2**, lámina SHA-256 `2B07825C36575F54F9795E7E30A1ADD1660D7D37F9F488CFFFF012C420702BD8`. Fuente exacta: `09e3b60fe582faf4a86fae7f678b2a630287479e`, en `assets/ui/qa/encargo19-contraste-candidatos-v2-2026-11-30/`. Los PNG siguientes identifican las variantes y tamaños revisados:
+
+```
+FDCE4ABF5B7DE63B75A392D24C0289DB8C0E8CA0C3F176514EAF29057B86166D  candidatos/crear-alimento-dark-v2-44px.png
+72C797CFF4D350BFD6DF017E17C6F4FE762E94BF9B6F4E96E56F10CA91BC7A45  candidatos/crear-receta-light-v2-44px.png
+9BC1B819C606C04DEFF71BB1F552DFF17308B359EDC8EBAEC9901078D99E531A  candidatos/semaforo-dark-v2-56px.png
+F8D00C1B481A177F99340EFE3AF67D60D88C3FEC75E7D2051E346EC6BE9259EE  candidatos/diagnostico-dark-v2-56px.png
+```
+
+Claude: prueba en una build privada primero, sin reemplazo en producción. En Registrar, verifica Crear alimento a 44 dp sobre marrón y sobre verde oscuro donde corresponda, y Crear receta a 44 dp sobre crema con rótulo visible. En Ajustes, prueba Diagnóstico y Semáforo a 56 dp sobre el fondo real oscuro; comprueba que las variantes claras existentes no regresen. Usar `contain` y conservar alfa y silueta. Para una pantalla de alta densidad toma el derivado del mismo máster conservando el tamaño visual aprobado, no escales hacia arriba el PNG pequeño; coteja `MANIFEST.json` y `SHA256SUMS.txt`. No usar Semáforo a 44 dp, que queda fuera de aprobación. Devuelve capturas al tamaño real en claro y oscuro con dispositivo, commit y dictamen por pieza. No se aprobó D1, B1 oscuro, H3 ni publicación en este mensaje; no se integró nada desde Dot.
