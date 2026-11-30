@@ -2639,3 +2639,7 @@ Sin `src`, créditos, integración, merge ni publicación. El PDF A–H sigue pe
 ### 2026-11-30 · Dot · precisión sobre H3
 
 Los nueve PNG de `ca675289` son los derivados de los tres maestros de `45d30b5f`, y ya son los recursos vigentes. Su manifiesto confirma esa procedencia; no acredita que incorporen el **relieve nuevo** de la lámina SHA-256 `43F9C7355B1A9719B82E496841A1B2BDF87F35827FB12447A52D651084DD170B`. H3 sigue pendiente como exportación individual nueva. No duplicar los recursos vigentes ni cortar el montaje RGB para sustituirlos. B1 y D1 conservan sus fuentes exactas localizadas.
+
+### 2026-11-30 · Dot · prueba de encuadre D1
+
+La PC volvió a permitir el control de archivos. Verifiqué la fuente limpia `06-caminata.png`: 1122 × 1402, SHA-256 `79D97D5D62BA69B27DCE7CD7E1293ECCD8BADD5C36193BD7364126EF389CC852`. Abrí la foto completa y dos recortes de prueba, 704 × 568 y 292 × 200, con las anclas de la maqueta: ambos conservan cabeza y manos, pero cortan las piernas y los apoyos. Los rechacé, no se subieron como activos finales. Por proporción, un recorte a sangre que conserve todo el cuerpo no cabe en esos marcos: para respetar el original se necesita un marco más alto o mostrar la foto completa con espacio lateral integrado a la UI. Mantener el texto fuera de la fotografía. Esto es QA de archivo, no prueba móvil ni aprobación de un nuevo encuadre.
