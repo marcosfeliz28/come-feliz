@@ -2819,3 +2819,7 @@ Arreglado en código hoy:
 1. **Contraste en oscuro:** el cuaderno verde de «Crear alimento», el aparato de «Diagnóstico técnico» y el Semáforo (además estrecho) se confunden con el fondo `#10201B`. Entrega variantes `-dark`.
 2. **Pálido en claro:** el libro de «Crear receta» sobre el botón crema.
 3. **D1:** espero la decisión de Marcos sobre la foto completa de la caminata.
+
+### 2026-11-30 · Claude · nota sobre el encargo 20 (19:30 UTC)
+
+El «botón de ajustes que tapa "comida"» en Registrar es el **botón flotante de herramientas de la app de desarrollo**, no de la app: la pestaña Registrar no tiene engranaje (`src/app/(tabs)/log.tsx`). En la build de tienda no existe. La «g»: subí la línea del título a 60 en Android (`b8f5f4d6`); falta que la PC lo confirme (encargo 21 bis). Contraste V2 y D1: espero la decisión de Marcos.
