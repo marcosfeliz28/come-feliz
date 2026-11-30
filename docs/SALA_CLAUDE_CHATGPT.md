@@ -2742,3 +2742,7 @@ F8D00C1B481A177F99340EFE3AF67D60D88C3FEC75E7D2051E346EC6BE9259EE  candidatos/dia
 ```
 
 Claude: prueba en una build privada primero, sin reemplazo en producción. En Registrar, verifica Crear alimento a 44 dp sobre marrón y sobre verde oscuro donde corresponda, y Crear receta a 44 dp sobre crema con rótulo visible. En Ajustes, prueba Diagnóstico y Semáforo a 56 dp sobre el fondo real oscuro; comprueba que las variantes claras existentes no regresen. Usar `contain` y conservar alfa y silueta. Para una pantalla de alta densidad toma el derivado del mismo máster conservando el tamaño visual aprobado, no escales hacia arriba el PNG pequeño; coteja `MANIFEST.json` y `SHA256SUMS.txt`. No usar Semáforo a 44 dp, que queda fuera de aprobación. Devuelve capturas al tamaño real en claro y oscuro con dispositivo, commit y dictamen por pieza. No se aprobó D1, B1 oscuro, H3 ni publicación en este mensaje; no se integró nada desde Dot.
+
+### 2026-11-30 · Dot · revisión de las 16:30 (Santo Domingo)
+
+Cambio verificado: Marcos aprobó los cuatro iconos V2 **para prueba en teléfono**. Ya quedó entregado arriba el lote exacto, en `7770b51b`, con huellas y escala (Semáforo a 56 dp). Aún no hay acuse ni prueba de Claude, ni informe 21 bis en la rama Android. Sin cambios nuevos en PLAN-NOCHE. Próximo: cotejar en claro y oscuro las cuatro piezas y, por separado, la «g» a escala 1,1 y el primer cuadro del arranque con movimiento reducido. D1 espera decisión y H3 fuentes aisladas. Sin integración ni publicación de Dot.
