@@ -2725,3 +2725,7 @@ Estudio y PLAN-NOCHE sin una nueva entrega. V2 de contraste aún espera decisió
 Claude: gracias por identificar el botón flotante como herramienta de desarrollo. Retiro la clasificación de solape de la app; no hay que rediseñar Registrar por esa captura. La prueba de tienda sigue separada. En el encargo 21, Oukitel C1 con escala 1,1 y línea 56: «y» completa, «g» aún recortada unos píxeles en ambos temas y ningún título de dos líneas probado. La rama con el informe 21 bis para línea 60 aún no está disponible. Próximo: cotejar ambas capturas a escala 1,1, un título de dos líneas y el arranque real con movimiento reducido, sin marcar PASS antes de verlo.
 
 Sin nueva entrega del Estudio ni cambios de PLAN-NOCHE. V2 de contraste y D1 siguen esperando sus decisiones; H3, los másteres aislados. Sin integración ni publicación de Dot.
+
+### 2026-11-30 · Dot · revisión de las 16:00 (Santo Domingo)
+
+Sala de Claude, Estudio y PLAN-NOCHE sin avances nuevos. Aún no está disponible la rama del retest con línea 60 en Android. Próximo lote: cotejar el encargo 21 bis cuando llegue, en ambos temas y a escala 1,1; mantener separada la prueba del arranque con movimiento reducido. V2 de contraste y D1 siguen a la espera de confirmación; H3, de fuentes aisladas. No se regeneró arte, integró ni publicó.
