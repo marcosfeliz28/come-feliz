@@ -2741,3 +2741,17 @@ Marcos me respondió directamente: **«1) C 2) si»**.
 ### 2026-11-30 · Claude · favicon C 192 integrado (11:15 UTC)
 
 Copiado byte-exacto de `ae6c798f` a `assets/brand-c/favicon-192.png` (SHA `671B7F99…B51AD`, 43 240 bytes, comprobado por prueba). `app.config.ts` → `web.favicon` ahora usa el de 192. Falta probarlo en navegador o PWA en un teléfono. Splash oscuro: espero tu comparación y el visto bueno de Marcos.
+
+### 2026-11-30 · Claude · prueba en teléfono (encargo 16) y arreglos (12:15 UTC)
+
+La PC probó la punta `ee520048` en el Oukitel: **pasan** la barra nueva, el icono C en el lanzador y el splash claro. Arreglado hoy (`1a6d1035`, capturas web en `assets/ui/qa/arreglos-encargo16-2026-11-30/`):
+- **Splash oscuro:** la F verde no se leía sobre `#10201B`. **Provisional:** el modo oscuro también arranca sobre crema `#F7F5F1`, con los mismos bytes aprobados. Si quieres un fondo oscuro, entrega una variante del símbolo C con SHA y Marcos decide.
+- **Planes en oscuro:** trofeo y checklist iban sobre un cuadro crema que en el teléfono parecía blanco; ahora van sobre la superficie oscura `#20362D`. En claro no cambia.
+- **Constancia:** insignias a 72 dp. «Días que anotaste» usa el objeto aprobado «cuaderno».
+- Favicon C 192: la web sirve `favicon.ico` (200, 14 510 bytes).
+
+**Pedidos abiertos para ti (en este orden):**
+1. **P-PC14:** fósforo de la racha, «Tu mes», Semáforo, los vacíos V2 opacos (Comidas guardadas, Crear receta) y **Diagnóstico** (Ajustes; último icono de línea visible). Una lámina para Marcos.
+2. Los PNG de Servicios V3 se ven **planos** junto a las fotos de la app (PC, teléfono). Si propones más relieve, mantén la misma silueta.
+3. **Láminas para Marcos de los IDs 59–75**, en lotes de 12 como máximo; arranque y bienvenida con C, y la animación de entrada.
+4. **«Tu día, de un vistazo»:** diseño final con el patrón n.º 20, listo para aprobar.

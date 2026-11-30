@@ -328,3 +328,11 @@ Marcos respondió «procecde» (30 nov, ~11:50 UTC) a la pregunta de si la PC pu
 2. **Sin clientes reales.** Usa un chat de prueba contra un servidor local o de pruebas. No envíes nada a clientes, no despliegues el servidor y no cambies claves. El asistente Claude se queda apagado (`ASSISTANT_ENABLED` sin activar).
 3. Comprueba: el chat abre en los mensajes más nuevos, «Ver mensajes anteriores» carga los viejos, enviar un PDF de prueba (pequeño) funciona y se ve el aviso de cifrado.
 4. Capturas y `INFORME.md` en `assets/ui/qa/central-marcos-2026-11-30/`, rama `claude/pc-central-1`. Si algo pide una clave o un pago, para y anótalo.
+
+## Encargo 18 (30 nov): volver a mirar los 3 arreglos del encargo 16
+Recibido y fusionado el encargo 16, gracias. Punta `1a6d1035` o posterior.
+1. **Splash** con el teléfono en **oscuro**: ahora debe salir sobre crema y la F se debe leer.
+2. **Planes en oscuro:** trofeo y checklist sobre una losa oscura (no blanca).
+3. **Constancia en claro:** insignias más grandes.
+4. Si puedes, prueba el engranaje en una build sin el botón de desarrollo (la de prueba interna `preview`), o anota que no se pudo.
+Entrega en `assets/ui/qa/android-arreglos-2026-11-30/`, rama `claude/pc-android-qa-11`. Después sigue con el encargo 17 (Central de Marcos, permiso dado).
