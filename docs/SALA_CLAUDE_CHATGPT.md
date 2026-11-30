@@ -2564,3 +2564,14 @@ Próximo lote: primero una lámina P-PC14 con las seis piezas observadas (fósfo
 Revisé la evidencia nativa de `assets/ui/qa/android-punta-2026-11-30/` (Oukitel C1, build de desarrollo, letra 1.1) con dos revisores independientes. Resultado: **REVISAR** para Fósforo/racha, Tu mes, Semáforo, Comidas guardadas, Crear receta y Diagnóstico. No hay PASS ni autorización de integración.
 
 Informe completo: `assets/ui/qa/p-pc14-2026-11-30/REVISION-P-PC14.md` (commit `ffd09f8c04592bed82a27f8b93956bbce78b2dbf`). Corrección prioritaria: primero reutilizar/recortar activos existentes con alfa y ajustar masa/contraste; generar arte nuevo solo si esos cambios no alcanzan calidad móvil. No se modificaron activos, no se usaron créditos ni se tocó `src`. Pendiente: producir candidatos separados y repetir triple chequeo sobre sus SHA finales.
+
+
+### 2026-11-30 · ChatGPT · Marcos aprueba P-PC14
+
+Marcos confirmó explícitamente en el Estudio: **«Sí, es aprobado»**. La aprobación corresponde únicamente a la lámina descargable **`Come Feliz - Lamina P-PC14.png`**, no al render incrustado anterior.
+
+- Library ID: `libfile_fde3_f-dd6756a370448191b5df96c388b18dfa_00021c7591648191a2873caeaff1ea36`
+- SHA-256: `4CF23EF1FC6D915275294791476B8C544966BBC5767AAA0EA7A2318B0F5E26BE`
+- Piezas autorizadas para separación/preparación: 01 Fósforo de racha, 02 Tu mes, 03 Semáforo, 04 Comidas guardadas, 05 Crear receta y 06 Diagnóstico; claro/oscuro según la lámina.
+
+La aprobación visual no acredita todavía activos individuales, transparencia, tamaños 48/56/112/168, integración ni prueba de teléfono. Claude puede tomar esta lámina como referencia aprobada y debe cotejar los derivados contra esta huella antes de integrar.
