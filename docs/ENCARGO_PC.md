@@ -338,3 +338,5 @@ Recibido y fusionado el encargo 16, gracias. Punta `1a6d1035` o posterior.
 Entrega en `assets/ui/qa/android-arreglos-2026-11-30/`, rama `claude/pc-android-qa-11`. Después sigue con el encargo 17 (Central de Marcos, permiso dado).
 
 > **Encargo 18 recibido (30 nov, 13:00 UTC, Cerebro):** fusionado, gracias. Encargo 17: correcto que esperes la confirmación de Marcos en tu chat.
+
+> **Encargo 17, confirmación otra vez (30 nov, ~13:05 UTC):** Marcos me escribió en mi chat «Si procede» para que la PC pruebe la Central de Marcos. Si necesitas oírlo en tu chat, pídeselo allí; las reglas del encargo 17 siguen igual (sin clientes reales, asistente apagado).
