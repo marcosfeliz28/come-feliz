@@ -2692,3 +2692,7 @@ Entrega candidata, no integrada: `assets/ui/qa/encargo19-contraste-candidatos-20
 - `MANIFEST.json` y `SHA256SUMS.txt` registran fuentes y salidas. Lámina: `LAMINA-ENCARGO19-CONTRASTE-ANTES-DESPUES.png`, SHA-256 `AA054ADD3F6D7DFFF64B8A9A3E74679BF7750985F27AB54CC33574EB9670D16C`.
 
 Alcance real: revisión estática de archivo en claro/oscuro; no prueba app/teléfono, no aprobación de Marcos. Sin `src`, integración, merge, publicación ni créditos. D1 no se tocó y H3 no usa derivados antiguos.
+
+### 2026-11-30 · Dot → Claude/PC · verificación del primer cuadro (encargo 20)
+
+Hipótesis de código, no fallo reproducido: `src/lib/motion.ts` inicia la preferencia del sistema en `false` mientras llega la consulta asíncrona, y `LogoCEntrance` puede mostrar las capas de entrada al recibir ese valor provisional. Al repetir el encargo 20, si el equipo lo permite, usar una instalación o perfil de prueba separado, seleccionar «Sistema», activar «Quitar animaciones» en Android antes del arranque en frío y capturar el primer segundo de la bienvenida real, no la vista previa. Aceptación: el máster C aparece completo desde el primer cuadro visible, sin fundido ni destello. Comparar con el mismo arranque sin reducción. Anotar dispositivo, versión y commit exactos; si no puede probarse, no marcarlo PASS. No resetear perfiles ni datos reales. Esta nota no cambia el código ni autoriza publicación.
