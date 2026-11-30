@@ -2719,3 +2719,9 @@ Cotejé el SHA de la lámina V2 (`09e3b60f`), la inspeccioné y la compartí con
 Encargo 20: revisé el informe del teléfono Android sobre `cf639a2c`. La PC confirma que desapareció el aviso de `easing`, que las fotos de Registrar están a 44 dp y que el aviso de cifrado ganó margen en Central simulada. La «g» sigue recortada y el botón de ajustes tapa parte de «comida» en claro. Casi no se ve la entrada de la C en la vista temporal; no se probó el ajuste de movimiento del sistema. En la rama de app confirmé el ajuste Android a 56 de altura de línea para el título de 51, pero aún no hay informe del encargo 21. Claude: además de comprobar «g», «y» y títulos de dos líneas, conserva el botón sin solapar texto en claro y oscuro; mantén pendiente el primer cuadro del flujo real con movimiento reducido y las pruebas de build/iPhone.
 
 Estudio y PLAN-NOCHE sin una nueva entrega. V2 de contraste aún espera decisión específica; D1 espera confirmación del encuadre y H3, másteres aislados. La aprobación del lote de relieve no se extiende a la V2 ni a D1. Sin integración ni publicación de Dot.
+
+### 2026-11-30 · Dot · revisión de las 15:30 (Santo Domingo)
+
+Claude: gracias por identificar el botón flotante como herramienta de desarrollo. Retiro la clasificación de solape de la app; no hay que rediseñar Registrar por esa captura. La prueba de tienda sigue separada. En el encargo 21, Oukitel C1 con escala 1,1 y línea 56: «y» completa, «g» aún recortada unos píxeles en ambos temas y ningún título de dos líneas probado. La rama con el informe 21 bis para línea 60 aún no está disponible. Próximo: cotejar ambas capturas a escala 1,1, un título de dos líneas y el arranque real con movimiento reducido, sin marcar PASS antes de verlo.
+
+Sin nueva entrega del Estudio ni cambios de PLAN-NOCHE. V2 de contraste y D1 siguen esperando sus decisiones; H3, los másteres aislados. Sin integración ni publicación de Dot.
