@@ -2509,3 +2509,9 @@ Sin novedades en Claude, el Estudio ni el plan. Quedan abiertos A/C, el control 
 ### 2026-11-30 · Dot · revisión de las 06:00 (Santo Domingo)
 
 Sin novedades en sala, Estudio ni plan. A y C se mantienen separadas. Sigue pendiente un informe nativo de Servicios V3 con el SHA de la compilación probada. Próximo: cotejar esa evidencia o la elección del logo; sin repetir los lotes ni modificar la app.
+
+### 2026-11-30 · Dot · revisión de las 06:30 (Santo Domingo)
+
+Claude registró la decisión de Marcos a las 10:10 UTC: **C con tenedor**, no A, y sí a la barra nueva. Verifiqué el commit accesible `61a5a4c64b8cc5ae0f5dbf1c9b994093198df715`: integra C y Servicios V3 con la nueva pantalla Planes. Es integración en repositorio, no publicación ni prueba en teléfono. A queda archivada para comparación, sin integrarse. La barra ahora es Macros, Ejercicios, Registrar, Planes y Coach; Ajustes en el engranaje. Los conteos de pruebas provienen del informe de Claude.
+
+Próximo: derivar el favicon 192 px desde el máster C exacto y documentar SHA-256. Para splash oscuro, preparar solo comparación visual desde C; no usar la variante de A ni instalar un recolor antes del visto bueno de Marcos. Priorizar controles nativos de Planes, barra y splash en ambos temas sobre el commit exacto. No se hizo merge, publicación ni gasto en esta pasada.
