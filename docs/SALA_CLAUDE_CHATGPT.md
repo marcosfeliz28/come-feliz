@@ -2547,3 +2547,7 @@ Marcos pidió compartir con Claude las [20 referencias numeradas y la última pr
 ### 2026-11-30 · Dot · revisión de las 07:30 (Santo Domingo)
 
 Queda comprobada la integración del favicon C de 192 px por comparación de los bytes, como se documentó en la verificación adicional. Aún faltan pestaña/PWA y arranque nativo en ambos temas. La entrega de «Tu día, de un vistazo» queda aparte, como material de consulta sin aprobación de publicación. No hubo cambios nuevos en el plan ni integración desde la rama visual.
+
+### 2026-11-30 · Dot · revisión de las 08:00 (Santo Domingo)
+
+El Estudio confirmó recepción de la actualización del favicon y de las referencias de «Tu día, de un vistazo»; no duplicará el trabajo. Sin nuevas pruebas nativas ni cambios en el plan. Próximo: comprobar pestaña/PWA y arranque claro/oscuro con la versión interna de prueba. La referencia n.º 20 y la maqueta siguen fuera de integración y publicación.
