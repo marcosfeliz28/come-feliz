@@ -146,6 +146,27 @@ describe("chat with the coach", () => {
     expect(seqs(await asClient(handleChatList, w.env, { after: 248 }))).toEqual([249, 250]);
   });
 
+  it("coach app: in a 105-message thread the newest page opens first, older ones load with «before», new ones by «after»", async () => {
+    const w = world();
+    await asClient(handleChatKey, w.env, { publicKey: CLIENT_BOX });
+    const stored = JSON.stringify(box(COACH_BOX, [CLIENT_BOX, COACH_BOX]));
+    const put = (i: number) => w.d1.execSql("INSERT INTO chat_messages (app_user_id, id, sender, kind, box, bytes, created_at) VALUES (?, ?, 'client', 'text', ?, ?, ?)", CLIENT, `m-${String(i).padStart(14, "0")}`, stored, stored.length, NOW);
+    for (let i = 1; i <= 105; i++) put(i);
+    const seqs = (r: { data?: Record<string, unknown> }) => (r.data?.messages as { seq: number }[]).map((m) => m.seq);
+    // The old window (after = 0) would stop at 100 and hide the newest five.
+    const oldest = await asCoach(handleCoachMessages, "/v1/coach-app/messages", w.env, { client: CLIENT, after: 0 });
+    expect(seqs(oldest).at(-1)).toBe(100);
+    const latest = await asCoach(handleCoachMessages, "/v1/coach-app/messages", w.env, { client: CLIENT, latest: true });
+    expect(seqs(latest)[0]).toBe(6);
+    expect(seqs(latest).at(-1)).toBe(105);
+    expect(latest.data).toMatchObject({ more: true, clientKey: CLIENT_BOX });
+    const older = await asCoach(handleCoachMessages, "/v1/coach-app/messages", w.env, { client: CLIENT, before: 6 });
+    expect(seqs(older)).toEqual([1, 2, 3, 4, 5]);
+    expect(older.data?.more).toBe(false);
+    put(106);
+    expect(seqs(await asCoach(handleCoachMessages, "/v1/coach-app/messages", w.env, { client: CLIENT, after: 105 }))).toEqual([106]);
+  });
+
   it("refuses boxes from another key, not readable by the coach, too big or malformed; a retry stores once", async () => {
     const w = world();
     await asClient(handleChatKey, w.env, { publicKey: CLIENT_BOX });

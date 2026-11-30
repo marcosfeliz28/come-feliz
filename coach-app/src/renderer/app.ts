@@ -183,9 +183,35 @@ function clientList(list: Thread[], withReason: boolean): HTMLElement {
 }
 
 async function chatPane(t: Thread): Promise<HTMLElement> {
-  const res = await call<{ messages: Msg[]; clientKey: string }>('chat:messages', t.client, 0);
+  // Open on the newest page (a long thread must not show only its oldest 100), then follow by cursor.
+  const res = await call<{ messages: Msg[]; more: boolean; clientKey: string }>('chat:messages', t.client, 0, { latest: true });
   const log = el('div', { class: 'log' });
-  for (const m of res?.messages ?? []) log.append(bubble(m));
+  const first = res?.messages ?? [];
+  let lastSeq = first.at(-1)?.seq ?? 0;
+  let oldestSeq = first[0]?.seq ?? 0;
+  for (const m of first) log.append(bubble(m));
+  const older = el('button', { class: 'ghost', textContent: 'Ver mensajes anteriores' });
+  older.onclick = async () => {
+    older.disabled = true;
+    const page = await call<{ messages: Msg[]; more: boolean }>('chat:messages', t.client, 0, { before: oldestSeq });
+    older.disabled = false;
+    if (!page) return;
+    const keep = log.scrollHeight - log.scrollTop;
+    const marker = older.nextSibling;
+    for (const m of page.messages) log.insertBefore(bubble(m), marker);
+    if (page.messages[0]) oldestSeq = page.messages[0].seq;
+    if (!page.more) older.remove();
+    log.scrollTop = log.scrollHeight - keep;
+  };
+  if (res?.more) log.prepend(older);
+  const poll = window.setInterval(async () => {
+    if (!log.isConnected) return window.clearInterval(poll);
+    const next = await call<{ messages: Msg[] }>('chat:messages', t.client, lastSeq);
+    if (!next || next.messages.length === 0 || !log.isConnected) return;
+    const atBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 80;
+    for (const m of next.messages) if (m.seq > lastSeq) { log.append(bubble(m)); lastSeq = m.seq; }
+    if (atBottom) log.scrollTop = log.scrollHeight;
+  }, 15_000);
 
   const name = el('input', { value: t.name ?? '', placeholder: 'Nombre para reconocerlo', 'aria-label': 'Nombre del cliente' } as Partial<HTMLInputElement>);
   name.onchange = async () => {
