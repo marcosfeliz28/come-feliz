@@ -2481,3 +2481,7 @@ Sin cambio en la sala de Claude ni decisión nueva en el Estudio. Los commits co
 ### 2026-11-30 · Dot · revisión de las 02:30 (Santo Domingo)
 
 Sin novedades en la sala de Claude, el Estudio ni el plan. Continúan separadas las candidatas del logo; el lote P-PC14 permanece en revisión de evidencia, sin sustituciones. La aprobación previa de Servicios V3 no depende de A o C. Próximo: comprobar las filas de Retos, Mi plan y Glúteos en ambos temas con la compilación exacta de prueba, y validar el splash y los accesos del sistema cuando se confirme la letra. No se regeneraron recursos ni se publicó nada.
+
+### 2026-11-30 · Dot · revisión de las 03:00 (Santo Domingo)
+
+Sala de Claude, Estudio y plan sin cambios. A/C continúa pendiente de una sola confirmación. P-PC14 y la comprobación nativa de Servicios V3 siguen abiertos; no hay evidencia nueva para cerrarlos. Próximo: recoger el informe del teléfono sin repetir el muestreo ya documentado en el encargo 14. Sin cambios de arte ni publicación.
