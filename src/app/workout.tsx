@@ -14,6 +14,7 @@ import { kvGet, kvSet } from '../db/repo';
 import { FEATURES } from '../config';
 import { ESPALDA_V21_THUMBS } from '../data/espaldaV21Thumbs';
 import { currentLocale } from '../i18n';
+import { exerciseThumb } from '../lib/exerciseThumb';
 import { MUSCLE_INFO } from '../lib/muscles';
 import { filterOwnList, OWN_GEAR, type OwnGear, ownExercises } from '../lib/ownExercises';
 import { DETAIL_FOR_CARD, detailForMuscle, exercisesForZone, TRAINING_ZONES, type TrainingZone } from '../lib/trainingZones';
@@ -292,6 +293,7 @@ export default function WorkoutScreen() {
             <ListRow
               key={e.id}
               icon="barbell-outline"
+              image={exerciseThumb(e.id)}
               title={e.name[locale]}
               subtitle={t('workout.rowMeta', {
                 zone: t(`workout.zone.${e.zone}`),

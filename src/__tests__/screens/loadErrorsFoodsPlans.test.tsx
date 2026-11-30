@@ -11,7 +11,7 @@ import AddScreen from '../../app/add';
 import CompareScreen from '../../app/compare';
 import FoodScreen from '../../app/food';
 import GuideScreen from '../../app/guide';
-import PlansScreen from '../../app/plans';
+import PlansScreen from '../../app/(tabs)/plans';
 import WhatToEatScreen from '../../app/what-to-eat';
 import i18n from '../../i18n';
 import type { Goals, Profile } from '../../lib/types';

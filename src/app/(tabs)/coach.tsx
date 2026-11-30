@@ -6,6 +6,7 @@ import { Pressable, useWindowDimensions, View } from 'react-native';
 import { Text } from '../../components/typography';
 
 import { TANDA3_OBJECTS } from '../../components/approvedObjects';
+import { SettingsGear } from '../../components/areaHeader';
 import { CoachHero, CoachIdentity, CoachRows, ServicesButton } from '../../components/coachEditorial';
 import { ED, EdScreen, EdSectionTitle } from '../../components/editorial';
 import { PlansBanner } from '../../components/PlansBanner';
@@ -54,7 +55,7 @@ export default function CoachScreen() {
   return (
     <View style={{ flex: 1 }}>
     <EdScreen contentStyle={{ paddingTop: 0 }}>
-      <CoachHero title={t('tabs.coach')} subtitle={t('editorial.coachSubtitleLight')} />
+      <CoachHero title={t('tabs.coach')} subtitle={t('editorial.coachSubtitleLight')} right={<SettingsGear />} />
 
       {/* The approved v2 designs (26 Nov 2026). Retos stays «Pronto»; Mensajes opens the «Chat no disponible» screen while the chat is off. */}
       <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>
