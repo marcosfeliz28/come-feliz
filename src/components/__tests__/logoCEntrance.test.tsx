@@ -1,4 +1,4 @@
-import { Animated } from 'react-native';
+import { AccessibilityInfo, Animated } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 
 import { useApp } from '../../store/app';
@@ -22,6 +22,29 @@ async function render(): Promise<ReactTestRenderer> {
 const ids = (r: ReactTestRenderer) => r.root.findAll((n) => typeof n.props.testID === 'string' && typeof n.type === 'string').map((n) => n.props.testID as string);
 
 describe('LogoCEntrance (guion C2)', () => {
+  test('draws no logo layer while the phone reduce-motion setting is still unknown', async () => {
+    act(() => useApp.setState({ reduceMotion: 'system' } as never));
+    jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockReturnValue(new Promise<boolean>(() => {}));
+    const timing = jest.spyOn(Animated, 'timing');
+
+    const r = await render();
+
+    expect(timing).not.toHaveBeenCalled();
+    expect(ids(r)).toEqual(['logo-c-entrance']);
+  });
+
+  test('shows the static master on the first known frame when the phone requests reduced motion', async () => {
+    act(() => useApp.setState({ reduceMotion: 'system' } as never));
+    jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(true);
+    const timing = jest.spyOn(Animated, 'timing');
+
+    const r = await render();
+
+    expect(timing).not.toHaveBeenCalled();
+    expect(ids(r)).toEqual(expect.arrayContaining(['logo-c-entrance', 'logo-c-master']));
+    for (const layer of ['logo-c-shadow', 'logo-c-c', 'logo-c-f', 'logo-c-glint']) expect(ids(r)).not.toContain(layer);
+  });
+
   test('lasts at most 560 ms', () => {
     expect(LOGO_C_DURATION_MS).toBeLessThanOrEqual(600);
     expect(LOGO_C_DURATION_MS).toBe(560);
