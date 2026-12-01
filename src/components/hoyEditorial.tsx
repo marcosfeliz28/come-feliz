@@ -571,7 +571,7 @@ export function TodayPlanCard({
         <Text style={[{ color: c.edOnCream }, edType('body')]}>{t('editorial.planLoadError')}</Text>
       ) : habits.length === 0 ? (
         <View style={{ gap: 4 }}>
-          <Text style={[{ color: c.edOnCream }, edType('body')]}>{state ? t('editorial.planEmpty') : t('common.loading')}</Text>
+          <Text style={[{ color: c.edOnCream }, edType('body')]}>{state ? t(isToday ? 'editorial.planEmpty' : 'editorial.planEmptyDay') : t('common.loading')}</Text>
           {state && (
             <Pressable
               onPress={onOpenHabits}
