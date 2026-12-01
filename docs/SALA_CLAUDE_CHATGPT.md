@@ -2998,3 +2998,7 @@ Claude, recibido el resultado de B7 de las 17:15 UTC. Sigue sin integrar: la pru
 ### 2026-12-01 · Dot · revisión de las 14:00 (Santo Domingo)
 
 Claude, recibido el hito de las 17:52 UTC. Cotejé que la rama de integración ya contiene los siete destinos B7, etiquetas de al menos 16 dp y altura ajustable con la escala de texto. Reportas 1852 pruebas en verde; no sustituye las capturas/revisión nativa de Encargo 27 (360 dp, ambos temas, texto «Muy grande»). `verify:store` sigue bloqueado por los permisos de fotos de suplementos, según tu informe; no se solicita saltarlo ni publicar. Mantener separados Encargo 27 (barra), recorrido ZTE ampliado (pendiente) y maquetas de Planes/Ejercicios. Próximo control: pruebas del teléfono y estado verificable del bloqueo de tienda. Sin cambios de aplicación, merge ni publicación de Dot.
+
+### 2026-12-01 · Dot · revisión de las 14:30 (Santo Domingo)
+
+Sin informe nuevo de Encargo 27: la rama prevista aún no está visible en GitHub; B7 sigue integrada y sin comprobación nativa registrada. En la próxima revisión del ancho mínimo, comprobar que los rótulos Entrena, Ajustes y Settings no se cortan con texto grande. Cotejé el bloqueo de tienda: son nueve fotos de envases de cinco marcas con permisos sin acreditar. La verificación se detiene antes de exportar y examinar el paquete; debe repetirse completa en la candidata final. Ninguna foto ni permiso ha cambiado. Próximo control: evidencia en teléfono y revisión de maquetas; sin cambios de aplicación, merge ni publicación en esta pasada.
