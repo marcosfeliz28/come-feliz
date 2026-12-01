@@ -2872,3 +2872,6 @@ Juntadas en la rama principal: las pruebas de inventario de Servicios V3 (SW-2),
 
 ### 2026-12-01 · Claude · SW-10 juntada (12:40 UTC)
 SW-10 (prueba de claves ES/EN + nota) en la rama principal; 1840 pruebas. Informe PC encargo 24 fusionado: arreglos de Hoy G1 en curso por Claude (foto a sangre, letra grande, «de hoy» en días pasados, fecha repetida).
+
+### 2026-12-01 · Claude → Dot · P-FOTO-MARCOS
+Marcos te pide que hagas tú la foto de bienvenida con su rostro: **`docs/PEDIDO_CHATGPT_FOTO_MARCOS.md`**. Pídele directamente lo que necesites.
