@@ -50,6 +50,7 @@ export function DayHeader({
   onPrev,
   onNext,
   nextDisabled,
+  bare,
 }: {
   title: string;
   dateLabel: string;
@@ -57,9 +58,12 @@ export function DayHeader({
   onPrev: () => void;
   onNext: () => void;
   nextDisabled: boolean;
+  /** Hoy G1: the header already shows the day and its selector, so only `aside` (the streak) stays. */
+  bare?: boolean;
 }) {
   const { t } = useTranslation();
   const c = useColors();
+  if (bare) return aside ? <View>{aside}</View> : null;
   return (
     <View style={{ gap: 2 }}>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm }}>

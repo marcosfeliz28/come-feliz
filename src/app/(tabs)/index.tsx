@@ -42,7 +42,7 @@ import {
   type WeightRow,
 } from '../../db/repo';
 import { currentLocale } from '../../i18n';
-import { shouldStackHoyCards } from '../../lib/hoyLayout';
+import { microsTitleKey, shouldStackHoyCards } from '../../lib/hoyLayout';
 import { currentCoachMessage, dismissCoachMessage, tipOfDay, type LiveMessage } from '../../lib/coachMessages';
 import { addDays, daysBetween, todayKey } from '../../lib/dates';
 import { HABITS_KV, sanitizeHabits, toggleHabit, type Habit, type HabitsState } from '../../lib/habits';
@@ -409,7 +409,7 @@ export default function TodayScreen() {
       {/* The coach's message of the day, from the 200 reserve messages, when he didn't send one. */}
       {age === 0 && !coachMessage && showCoachTip && <CoachTipCard text={tipOfDay(today)[locale]} />}
 
-      {advanced && entries.length > 0 && <MicrosCard entries={entries} title={t('micros.dayTitle')} />}
+      {advanced && entries.length > 0 && <MicrosCard entries={entries} title={t(microsTitleKey(age), { day: dayLabel })} />}
 
       {advanced && age === 0 && <AdvancedTools fast={fast} proteinSplit={proteinSplit} review={review} />}
 
@@ -481,7 +481,7 @@ export default function TodayScreen() {
               {locked ? null : tuDia}
             </HoyG1Top>
             <View style={{ paddingHorizontal: ED.inset }}>
-              <Text style={{ color: c.text, fontSize: font.body }}>{age === 0 ? greeting : formatDateLong(date, locale)}</Text>
+              {age <= 1 ? <Text style={{ color: c.text, fontSize: font.body }}>{age === 0 ? greeting : formatDateLong(date, locale)}</Text> : null}
             </View>
             <MacrosSwitch value="today" />
           </>
@@ -547,6 +547,7 @@ export default function TodayScreen() {
                 {t('editorial.detailTitle')}
               </EdSectionTitle>
               <DayHeader
+                bare={HOY_G1}
                 title={dayLabel}
                 dateLabel={age <= 1 ? formatDateLong(date, locale) : ''}
                 aside={

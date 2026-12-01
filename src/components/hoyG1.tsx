@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useId, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image, Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -7,6 +7,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { font } from '../theme';
 import { Text } from './typography';
+import { useTextScale } from './ui';
 
 /**
  * G1 «Tu día, de un vistazo» (ChatGPT, paquete único 30 Nov 2026, G/G1-tu-dia-final.css + SPEC-G.md): Hoy opens with the G2 photo of a
@@ -80,13 +81,17 @@ export function HeroButton({ icon, label, onPress }: { icon: keyof typeof Ionico
 /** The day selector pill of the sheet («‹ Hoy ›»), 48 high; both arrows are 48 × 48 targets. */
 function DayPill({ label, onPrev, onNext, nextDisabled }: { label: string; onPrev: () => void; onNext: () => void; nextDisabled: boolean }) {
   const { t } = useTranslation();
+  // The pill grows with the text size (the app's setting times the phone's): box sizes do not scale by themselves, font sizes do once (k).
+  const scale = Math.min(Math.max(useTextScale(), 1), 1.6);
+  const k = font.body / 16;
+  const box = Math.round(48 * scale);
   return (
     <View
       style={{
         alignSelf: 'center',
-        minWidth: 170,
+        minWidth: Math.round(170 * scale),
         maxWidth: '100%',
-        minHeight: 48,
+        minHeight: box,
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
@@ -96,10 +101,10 @@ function DayPill({ label, onPrev, onNext, nextDisabled }: { label: string; onPre
         backgroundColor: 'rgba(24,62,51,0.85)',
       }}
     >
-      <Pressable onPress={onPrev} accessibilityRole="button" accessibilityLabel={t('diary.prevDay')} style={{ width: 48, height: 48, alignItems: 'center', justifyContent: 'center' }}>
-        <Ionicons name="chevron-back" size={22} color="#FFFAF1" />
+      <Pressable onPress={onPrev} accessibilityRole="button" accessibilityLabel={t('diary.prevDay')} style={{ width: 48, minHeight: box, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' }}>
+        <Ionicons name="chevron-back" size={Math.round(22 * scale)} color="#FFFAF1" />
       </Pressable>
-      <Text accessibilityRole="header" style={{ color: '#FFFAF1', fontSize: 17, fontWeight: '700', textAlign: 'center', flexShrink: 1, paddingVertical: 4 }}>
+      <Text accessibilityRole="header" style={{ color: '#FFFAF1', fontSize: Math.round(17 * k), lineHeight: Math.round(22 * k), fontWeight: '700', textAlign: 'center', flexShrink: 1, paddingVertical: 4 }}>
         {label}
       </Text>
       <Pressable
@@ -108,9 +113,9 @@ function DayPill({ label, onPrev, onNext, nextDisabled }: { label: string; onPre
         accessibilityRole="button"
         accessibilityLabel={t('diary.nextDay')}
         accessibilityState={{ disabled: nextDisabled }}
-        style={{ width: 48, height: 48, alignItems: 'center', justifyContent: 'center', opacity: nextDisabled ? 0.4 : 1 }}
+        style={{ width: 48, minHeight: box, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', opacity: nextDisabled ? 0.4 : 1 }}
       >
-        <Ionicons name="chevron-forward" size={22} color="#FFFAF1" />
+        <Ionicons name="chevron-forward" size={Math.round(22 * scale)} color="#FFFAF1" />
       </Pressable>
     </View>
   );
@@ -140,15 +145,25 @@ export function HoyG1Top({
   const compact = width < 375;
   const m = compact ? G1_SIZES.marginCompact : G1_SIZES.margin;
   const height = compact ? G1_SIZES.heroCompact : G1_SIZES.hero;
+  const k = font.body / 16;
+  const minHeight = height + 28 + insets.top;
+  // The photo gets the container's real height in dp (measured), not '100%': on Android an absolute image inside a box that only has
+  // minHeight and padding stops at about two thirds. Until measured it uses the minimum; the box grows with the text and the photo follows.
+  const [box, setBox] = useState<{ w: number; h: number } | null>(null);
   return (
     <View>
-      <View style={{ minHeight: height + 28 + insets.top, backgroundColor: HERO_GREEN, overflow: 'hidden', justifyContent: 'space-between', paddingTop: insets.top + (compact ? 12 : 16), paddingBottom: G1_SIZES.overlap + 12 }}>
-        <Image source={G2_PHOTO} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" resizeMode="cover" style={[StyleSheet.absoluteFill, { width: '100%', height: '100%' }]} />
+      <View
+        onLayout={(e) => {
+          const { width: w, height: h } = e.nativeEvent.layout;
+          setBox((b) => (b && b.w === w && b.h === h ? b : { w, h }));
+        }}
+        style={{ minHeight, backgroundColor: HERO_GREEN, overflow: 'hidden', justifyContent: 'space-between', paddingTop: insets.top + (compact ? 12 : 16), paddingBottom: G1_SIZES.overlap + 12 }}>
+        <Image source={G2_PHOTO} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" resizeMode="cover" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, width: box?.w ?? '100%', height: box?.h ?? minHeight }} />
         <HeroShade />
         <View style={{ flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', paddingLeft: compact ? 16 : 20, paddingRight: compact ? 12 : 16, columnGap: 8 }}>
           <Text
             accessibilityRole="header"
-            style={{ flex: 1, color: '#FFF8EC', fontFamily: font.display, fontSize: compact ? 27 : 31, lineHeight: compact ? 32 : 36, fontWeight: '700', letterSpacing: -0.6, textShadowColor: 'rgba(0,0,0,0.53)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 8 }}
+            style={{ flex: 1, color: '#FFF8EC', fontFamily: font.display, fontSize: Math.round((compact ? 27 : 31) * k), lineHeight: Math.round((compact ? 32 : 36) * k), fontWeight: '700', letterSpacing: -0.6, textShadowColor: 'rgba(0,0,0,0.53)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 8 }}
           >
             Come Feliz
           </Text>

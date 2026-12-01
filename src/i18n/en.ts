@@ -1936,6 +1936,7 @@ export const en: Translation = {
   },
   micros: {
     dayTitle: 'Today’s fiber, sugars and sodium',
+    dayTitleOn: 'Fiber, sugars and sodium · {{day}}',
     mealTitle: 'Fiber, sugars and sodium',
     coverageAll_one: 'The food has this value',
     coverageAll_other: 'All {{count}} foods have this value',
