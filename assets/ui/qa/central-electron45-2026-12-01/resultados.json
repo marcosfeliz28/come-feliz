@@ -1,0 +1,188 @@
+{
+  "0 bloqueo de red verificado antes de abrir la app": {
+    "ok": true,
+    "detail": {
+      "global fetch https://example.com": "blocked (blocked_by_harness)",
+      "electron.net.fetch": "blocked (blocked_by_harness)",
+      "https.get": "blocked (blocked_by_harness)",
+      "node:net socket": "blocked (blocked_by_harness)",
+      "dns.lookup": "blocked (blocked_by_harness)",
+      "chromium session (original net.fetch)": "blocked (blocked_by_harness)"
+    }
+  },
+  "1a llave de prueba creada con Electron 38 (copia)": {
+    "ok": true,
+    "detail": {
+      "keysBefore": "465698f5d265b06257a3377534d00a0102d90d49331b7a7421b18cbaade7f836"
+    }
+  },
+  "1 llave anterior (Electron 38) leída con Electron 45 sin pedir otra": {
+    "ok": true,
+    "detail": {
+      "status": {
+        "ok": true,
+        "data": {
+          "hasKeys": true,
+          "backupDone": true,
+          "server": "https://come-feliz-server.marcosfeliz.workers.dev",
+          "encryption": true
+        }
+      },
+      "welcomeShown": false,
+      "pub": {
+        "COACH_APP_PUBLIC_KEY": "OvkzgCGIo9…"
+      }
+    }
+  },
+  "electron": "45.5.0",
+  "2 chat de prueba: enviado y el teléfono ficticio lo descifra": {
+    "ok": true,
+    "detail": {
+      "lastText": "Hola, este es un mensaje de prueba con Electron 45."
+    }
+  },
+  "3 elegir un PDF y enviarlo cifrado": {
+    "ok": true,
+    "detail": {
+      "pdf": {
+        "header": {
+          "name": "dieta-prueba.pdf",
+          "size": 402,
+          "parts": 1,
+          "sha256": "102735a431e8ff6e886a8f2679f612fe830c57e8f9ecacfdb00a0357607a94fd"
+        },
+        "clientOpenedAndJoined": true,
+        "identicalToFixture": true,
+        "headerCtContainsName": false
+      },
+      "parts": 1
+    }
+  },
+  "4 botón de WhatsApp (sin abrir el navegador de verdad)": {
+    "ok": true,
+    "detail": {
+      "textoRellenado": "Sigamos por WhatsApp: https://wa.me/18296101655",
+      "openExternalInterceptado": [
+        "https://wa.me/18296101655"
+      ],
+      "ventanas": 1
+    }
+  },
+  "5a copia de seguridad: guardar": {
+    "ok": true,
+    "detail": {
+      "saved": {
+        "ok": true,
+        "data": {
+          "saved": true
+        }
+      },
+      "campos": [
+        "v",
+        "kdf",
+        "N",
+        "r",
+        "p",
+        "salt",
+        "nonce",
+        "ct"
+      ]
+    }
+  },
+  "6 notificación de mensaje nuevo": {
+    "ok": true,
+    "detail": {
+      "notes": [
+        {
+          "title": "Central de Marcos",
+          "body": "Tienes un mensaje nuevo de un cliente."
+        }
+      ],
+      "supported": true
+    }
+  },
+  "run1": {
+    "warnings": [],
+    "console": [],
+    "mainOutput": "",
+    "blocked": [
+      "global fetch https://example.com/",
+      "electron.net.fetch https://example.com/",
+      "node:http(s) https://example.com/",
+      "node:net [{\"port\":443,\"host\":\"93.184.215.14\"},null]",
+      "node:dns example.com",
+      "electron.net.request {\"session\":{},\"method\":\"GET\",\"url\":\"https://example.com/\",\"credentials\":\"include\",\"cache\":\"default\",\"referrerPolicy\":\"\",\"redirect\":\"follow\"}",
+      "shell.openExternal https://wa.me/18296101655"
+    ],
+    "simulated": [
+      "/v1/coach-app/threads",
+      "/v1/coach-app/messages",
+      "/v1/coach-app/read",
+      "/v1/coach-app/send",
+      "/v1/coach-app/file-part"
+    ]
+  },
+  "1b keys.bin intacto (no se creó otra llave)": {
+    "ok": true,
+    "detail": {
+      "keysBefore": "465698f5d265b06257a3377534d00a0102d90d49331b7a7421b18cbaade7f836"
+    }
+  },
+  "7 reabrir: lee lo guardado con la API asíncrona": {
+    "ok": true,
+    "detail": {
+      "status2": {
+        "ok": true,
+        "data": {
+          "hasKeys": true,
+          "backupDone": true,
+          "server": "https://come-feliz-server.marcosfeliz.workers.dev",
+          "encryption": true
+        }
+      }
+    }
+  },
+  "9a el registro de avisos funciona (control)": {
+    "ok": true,
+    "detail": {
+      "w2b": [
+        "DeprecationWarning: control de la prueba"
+      ]
+    }
+  },
+  "run2": {
+    "warnings": [
+      "DeprecationWarning: control de la prueba"
+    ],
+    "console": [],
+    "mainOutput": "(node:7040) DeprecationWarning: control de la prueba\n(Use `electron --trace-deprecation ...` to show where the warning was created)\n"
+  },
+  "5b copia de seguridad: abrir (misma llave, frase mala rechazada)": {
+    "ok": true,
+    "detail": {
+      "wrongIpc": {
+        "ok": false,
+        "error": "La frase no es correcta o el archivo no es una copia de la llave."
+      },
+      "errorEnPantalla": ""
+    }
+  },
+  "run3": {
+    "warnings": [],
+    "console": [],
+    "mainOutput": ""
+  },
+  "8 .exe empaquetado abre (user-data temporal, sin red)": {
+    "ok": true,
+    "detail": {
+      "info4": {
+        "userData": "C:\\Users\\marco\\cf-noche\\central-harness\\run45\\packaged\\userdata",
+        "electron": "45.5.0",
+        "packaged": true,
+        "harness": false
+      },
+      "urlsEnNetLog": [],
+      "console": []
+    }
+  }
+}
