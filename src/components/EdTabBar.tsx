@@ -21,6 +21,7 @@ import {
   SW16_TAB_LABEL_SIZE,
   SW16_TAB_MIN_CELL_WIDTH,
 } from '../lib/bottomTabs';
+import { useReducedMotion } from '../lib/motion';
 import { useColors } from '../theme';
 import { TabIcon } from './TabIcon';
 import { TAB_PHOTOS } from './tabPhotos';
@@ -37,6 +38,7 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
   const insets = useSafeAreaInsets();
   const { fontScale } = useWindowDimensions();
   const [moreOpen, setMoreOpen] = useState(false);
+  const reducedMotion = useReducedMotion();
   const moreRef = useRef<React.ElementRef<typeof Pressable> | null>(null);
   const firstMenuRef = useRef<React.ElementRef<typeof Pressable> | null>(null);
   const language = i18n.resolvedLanguage ?? i18n.language ?? 'es';
@@ -73,8 +75,14 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
   };
   const pressRoute = (route: (typeof state.routes)[number], fromMenu = false) => {
     const event = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
-    if (!event.defaultPrevented && route.key !== current?.key) navigation.navigate(route.name, route.params);
-    if (fromMenu) setMoreOpen(false);
+    if (!event.defaultPrevented && route.key !== current?.key) {
+      const params = route.name === 'settings' ? { ...(route.params ?? {}), fromTabMenu: '1' } : route.params;
+      navigation.navigate(route.name, params);
+    }
+    if (fromMenu) {
+      if (route.key === current?.key) closeMore();
+      else setMoreOpen(false);
+    }
   };
 
   return (
@@ -205,7 +213,7 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
       <Modal
         visible={moreOpen}
         transparent
-        animationType="fade"
+        animationType={reducedMotion ? 'none' : 'fade'}
         onRequestClose={closeMore}
         statusBarTranslucent
       >
