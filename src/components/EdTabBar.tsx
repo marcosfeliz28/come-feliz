@@ -222,7 +222,7 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
             accessibilityRole="button"
             accessibilityLabel={spanish ? 'Cerrar Más opciones' : 'Close More options'}
             onPress={closeMore}
-            style={{ ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(8, 20, 16, 0.42)' }}
+            style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(8, 20, 16, 0.42)' }]}
           />
           <View
             accessibilityViewIsModal
