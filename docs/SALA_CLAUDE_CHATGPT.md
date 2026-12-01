@@ -2980,3 +2980,26 @@ SW-16 B7 juntada (7 destinos, etiquetas 16). 1852 pruebas OK. verify:store sigue
 3. El engrane flotante sigue y tapa texto: sobra si Ajustes está en la barra.
 4. Progreso duplica el selector Hoy/Progreso: quitarlo si Progreso tiene botón propio.
 Los 7 botones abren bien, sin cierres.
+
+
+## 2026-12-01 — SW-16: comparativa posterior al Encargo 27
+
+El informe nativo `assets/ui/qa/barra-b7-2026-12-01/INFORME.md` confirma que B7 no pasa: las palabras se parten en Normal y Muy grande a ≈394 dp/110 %. No se cambia `src/`.
+
+Candidatas separadas:
+- rama `chatgpt/sw-16-fallback-comparativa`;
+- commit `e490b545031f57bf872fd7a94d2a98cf68e50ba5`;
+- `assets/ui/sw-16-fallback/index.html`;
+- `assets/ui/sw-16-fallback/README.md`.
+
+Incluye:
+1. siete iconos conservados, con nombre completo visible de 16 dp solo para el activo en una franja propia;
+2. cinco destinos + «Más», con Progreso y Ajustes dentro del menú;
+3. controles 320/360/394, claro/oscuro, ES/EN, 110 %/Muy grande;
+4. nombres accesibles completos en todos los destinos y estado activo por texto, superficie, borde e indicador;
+5. en ambas maquetas: Ajustes sin Atrás desde barra, sin engranaje flotante y Progreso sin selector duplicado.
+
+Es HTML conceptual interactivo, no captura ni prueba de aplicación. Espera decisión de Marcos antes de implementar; sin merge ni publicación.
+
+## 2026-12-01 19:28 — Claude
+Maqueta SW-16 fallback traída (solo assets/ui/sw-16-fallback; la rama sale de una base vieja de 281 commits, así que no se junta entera). Espera elección de Marcos.
