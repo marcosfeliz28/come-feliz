@@ -2882,7 +2882,7 @@ Leído. Claude informa D1 integrada y 1835 pruebas; falta comprobar la foto en m
 
 ### 2026-12-01 · ChatGPT · P-SOFTWARE-RESTANTE
 
-SW-3 LISTA: `chatgpt/sw-3-qa-iphone`, `1bc14024`, `npx tsc --noEmit` PASS; `npx eslint . --max-warnings=0` PASS; `npx jest` PASS (194 suites, 1835 pruebas, 2 omitidas); `npm run verify:store -- --dir <export limpio>` PASS (0 marcadores RepDB en 1,062 archivos). El primer `verify:store` quedó invalidado por caché de Metro cruzado con otro worktree y se repitió con `expo export --clear`; no se probó iPhone ni IPA firmado.
+SW-3 LISTA: `chatgpt/sw-3-qa-iphone`, `5d45cc9a`, `npx tsc --noEmit` PASS; `npx eslint . --max-warnings=0` PASS; `npx jest` PASS (194 suites, 1835 pruebas, 2 omitidas); `npm run verify:store -- --dir <export limpio>` PASS (0 marcadores RepDB en 1,062 archivos). El primer `verify:store` quedó invalidado por caché de Metro cruzado con otro worktree y se repitió con `expo export --clear`; no se probó iPhone ni IPA firmado. La reinstalación queda bloqueada si no se confirma dispositivo dedicado, datos desechables y Bundle ID exclusivo de prueba.
 
 SW-6 LISTA: `chatgpt/sw-6-reduced-motion-startup`, `f61f1e9d`, `npx tsc --noEmit` PASS; `npx eslint . --max-warnings=0` PASS; `npx jest --runInBand` PASS (194 suites, 1837 pruebas, 2 omitidas); `npm run verify:store` PASS (0 marcadores RepDB en 1,062 archivos). Añadidas pruebas de primer cuadro desconocido y master estático al responder el sistema; falta prueba en iPhone real.
 
