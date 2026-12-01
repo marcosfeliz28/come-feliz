@@ -390,7 +390,7 @@ export function MealPhotoCard({ entries, onOpen, onAdd, isToday = true }: { entr
       onPress={() => (last ? onOpen(last.meal) : onAdd())}
       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
       accessibilityRole="button"
-      accessibilityLabel={last ? t('editorial.mealCardA11y', { text }) : `${title}. ${text}. ${t('editorial.mealCardEmptyAction')}`}
+      accessibilityLabel={last ? t(isToday ? 'editorial.mealCardA11y' : 'editorial.mealCardA11yDay', { text }) : `${title}. ${text}. ${t('editorial.mealCardEmptyAction')}`}
       style={({ pressed }) => ({ opacity: pressed ? 0.9 : 1 })}
       accessibilityHint={last ? undefined : t('editorial.mealCardEmptyAction')}
     >
