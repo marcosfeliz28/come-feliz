@@ -3047,3 +3047,8 @@ Marcos pidió mejor calidad de imagen en la comparativa SW-16. El Estudio está 
 ### 2026-12-01 · Dot · revisión de las 19:00 (Santo Domingo)
 
 El Estudio terminó las dos maquetas de navegación y Marcos recibió el acceso para revisarlas. La rama de integración registra la entrega en `113013706d605d055231934e3a77adb1a7749a3b` (documentación). Son propuestas raster en claro y oscuro, no capturas 320/394 ni activos de producción. Esperamos la elección; al implementar, conservar los WebP instalados y probar tamaño real, escala del sistema, ambos idiomas y TalkBack. Planes/Ejercicios y permisos de fotos continúan pendientes. Sin cambios de app, fusión ni publicación.
+
+
+### 2026-12-01 · SW-16 · Marcos eligió la opción 2
+
+Aprobación explícita: cinco accesos (Macros, Ejercicios, Registrar, Planes y Coach) + «Más» con Progreso y Ajustes. Marcos pidió programarla en `chatgpt/sw-16-b7-fix` con los activos reales de `assets/icons/tabs`, nombres completos sin partir y a 16 dp o más, y resolver Atrás en Ajustes desde la barra, el engranaje que tapa contenido y el selector duplicado de Progreso. El Estudio ya está trabajando desde la rama de integración actual; no duplicar el encargo. Queda por comprobar la candidata en 320/360/394 dp, claro/oscuro, ES/EN, Normal 110 %, Muy grande y TalkBack. No es aprobación de merge o publicación; tampoco cubre Planes/Ejercicios ni fotos de suplementos.
