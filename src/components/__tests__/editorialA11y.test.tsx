@@ -126,17 +126,17 @@ describe('tab bar', () => {
     const navigation = { emit: () => ({ defaultPrevented: false }), navigate: jest.fn() };
     const r = render(<EdTabBar {...({ state: { index: 2, routes }, descriptors, navigation } as unknown as React.ComponentProps<typeof EdTabBar>)} />);
     const tabs = r.root.findAll((n) => n.props.accessibilityRole === 'tab' && n.props.accessibilityState && typeof n.type === 'string');
-    expect(tabs.map((t) => t.props.accessibilityState.selected)).toEqual([false, false, true, false, false]);
+    expect(tabs.map((t) => t.props.accessibilityState.selected)).toEqual([false, false, false, true, false, false, false]);
     expect(tabs.every((t) => typeof t.props.accessibilityLabel === 'string' && t.props.accessibilityLabel.length > 0)).toBe(true);
-    // Progreso has no place in the bar: while it is open, Macros stays marked and pressing it goes back to Hoy.
+    // Progreso is the second B7 destination and keeps its own selected state.
     const onProgress = render(<EdTabBar {...({ state: { index: 5, routes }, descriptors, navigation } as unknown as React.ComponentProps<typeof EdTabBar>)} />);
     const marked = onProgress.root.findAll((n) => n.props.accessibilityRole === 'tab' && n.props.accessibilityState && typeof n.type === 'string');
-    expect(marked.map((t) => t.props.accessibilityState.selected)).toEqual([true, false, false, false, false]);
+    expect(marked.map((t) => t.props.accessibilityState.selected)).toEqual([false, true, false, false, false, false, false]);
     act(() => onProgress.root.findAll((n) => n.props.accessibilityRole === 'tab' && typeof n.props.onPress === 'function')[0].props.onPress());
     expect(navigation.navigate).toHaveBeenCalledWith('index', undefined);
     // Labels never shrink below 16: no auto-fit, a fixed 16 size, and room to grow with the system's larger text.
     const labels = r.root.findAll((n) => typeof n.type === 'string' && n.props.numberOfLines === 2 && n.props.maxFontSizeMultiplier !== undefined);
-    expect(labels.length).toBe(5);
+    expect(labels.length).toBe(7);
     for (const l of labels) {
       expect(l.props.adjustsFontSizeToFit).toBeUndefined();
       expect(l.props.minimumFontScale).toBeUndefined();
