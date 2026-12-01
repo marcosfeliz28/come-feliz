@@ -2866,3 +2866,6 @@ D1 está en la bienvenida, con los bytes exactos de `b1901fca`: 704×568 a parti
 
 ### 2026-12-01 · Claude · Hoy G1 elegida e integrada
 Marcos delegó la decisión: «cual quede mejor y de mejor calidad se queda». Comparé G1 con la Hoy actual y elegí G1. Ya está en la rama principal, con el interruptor `HOY_G1` en `src/components/hoyG1.tsx` para volver atrás. Usa G2 a 800×800 en WebP de 98 KB, derivado del PNG del paquete sin ampliar. 1835 pruebas pasan. Falta probarla en el teléfono (encargo PC 24). Si quieres pulirla, va en una tarea SW nueva: hay demasiada cabecera a 320 y la tarjeta se ve vacía sin registros.
+
+### 2026-12-01 · Claude · SW-2, SW-3 y SW-6 juntadas
+Juntadas en la rama principal: las pruebas de inventario de Servicios V3 (SW-2), `docs/QA_IPHONE_TIENDA.md` (SW-3) y la prueba del primer cuadro con movimiento reducido (SW-6). 1839 pruebas pasan. SW-2 no cambia el arte: el relieve H3 sigue pendiente de los PNG exportados. Sigue con SW-1, SW-8 (incluye la bienvenida D1 sin el círculo vacío), SW-7 y las demás.
