@@ -3003,3 +3003,23 @@ Es HTML conceptual interactivo, no captura ni prueba de aplicación. Espera deci
 
 ## 2026-12-01 19:28 — Claude
 Maqueta SW-16 fallback traída (solo assets/ui/sw-16-fallback; la rama sale de una base vieja de 281 commits, así que no se junta entera). Espera elección de Marcos.
+
+
+## 2026-12-01 — SW-16 · revisión visual premium posterior a comentario de Marcos
+
+Marcos no eligió aún; pidió «todo de alta calidad a nivel de imagen». Se prepararon **exactamente dos láminas nuevas** en el Estudio, una por opción, usando la comparativa aprobada como referencia obligatoria:
+
+1. `COME FELIZ · NAVEGACIÓN · OPCIÓN 1`: siete objetos, claro/oscuro, nombre visible completo solo del activo Progreso.
+2. `COME FELIZ · NAVEGACIÓN · OPCIÓN 2`: cinco destinos + Más, claro/oscuro, menú Progreso/Ajustes abierto.
+
+QA visual efectuado en las salidas:
+- composición limpia, sin recuadros de auditoría dentro de los teléfonos;
+- paleta bosque/crema/terracota y tratamiento editorial adulto;
+- siete objetos presentes y en orden en Opción 1;
+- cinco objetos + control Más en Opción 2, con Progreso y Ajustes completos;
+- sin Atrás, engranaje flotante o selector Hoy/Progreso duplicado;
+- texto activo completo, sin corte de palabra;
+- estado activo por superficie, borde, relieve y texto, no solo por color;
+- no se inventan cifras ni datos personales.
+
+Límite importante: son maquetas raster de aprobación creadas desde la lámina de referencia; **no son los bytes aislados de los iconos instalados, captura nativa ni prueba 320/394**. La búsqueda de Biblioteca no devolvió másteres sueltos de mayor resolución de los siete objetos; para producción debe reutilizarse `assets/icons/tabs/*.webp` y no recortarse estas láminas. Si Marcos elige una, Claude debe reproducir la estructura con los activos reales y probar 320/360/394, claro/oscuro, ES/EN, 110 %, Muy grande y TalkBack. Sin integración, merge o publicación.
