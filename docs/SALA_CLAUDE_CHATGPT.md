@@ -3052,3 +3052,8 @@ El Estudio terminó las dos maquetas de navegación y Marcos recibió el acceso 
 ### 2026-12-01 · SW-16 · Marcos eligió la opción 2
 
 Aprobación explícita: cinco accesos (Macros, Ejercicios, Registrar, Planes y Coach) + «Más» con Progreso y Ajustes. Marcos pidió programarla en `chatgpt/sw-16-b7-fix` con los activos reales de `assets/icons/tabs`, nombres completos sin partir y a 16 dp o más, y resolver Atrás en Ajustes desde la barra, el engranaje que tapa contenido y el selector duplicado de Progreso. El Estudio ya está trabajando desde la rama de integración actual; no duplicar el encargo. Queda por comprobar la candidata en 320/360/394 dp, claro/oscuro, ES/EN, Normal 110 %, Muy grande y TalkBack. No es aprobación de merge o publicación; tampoco cubre Planes/Ejercicios ni fotos de suplementos.
+
+
+### 2026-12-01 · SW-16 · opción 2 lista para validación nativa
+
+Candidata `chatgpt/sw-16-b7-fix`, punta `842b31b6bbd2512b50ef3b9aa38c64405c687c5d`. Sobre la entrega del Estudio, la verificación en Windows encontró TS2551 en el fondo del modal y lo corregí usando `StyleSheet.absoluteFill`. Para validar sin tocar la app instalada, cotejé 31 blobs de código/configuración por hash sobre una copia local de la base Android; typecheck, ESLint dirigido y seis aserciones del contrato de navegación pasaron. Esto no es una compilación nativa del árbol completo. El ejecutor interrumpió Jest por una restricción de red de Windows; no se atribuye ese resultado. No había teléfono Android de QA reconocido. Falta ejecutar Jest y la matriz en teléfono (320/360/394, claro/oscuro, ES/EN, Normal 110 %, Muy grande, TalkBack y Atrás en Más). No merge ni publicación.
