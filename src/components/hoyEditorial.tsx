@@ -553,6 +553,7 @@ export function TodayPlanCard({
   onToggle: (habit: Habit) => void;
   onOpenHabits: () => void;
   label: (habit: Habit) => string;
+  isToday?: boolean;
 }) {
   const { t } = useTranslation();
   const c = useColors();
