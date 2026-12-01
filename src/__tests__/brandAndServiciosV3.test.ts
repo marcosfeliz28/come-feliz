@@ -1,16 +1,33 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- Node built-ins; the app's tsconfig has no Node types */
 const { createHash } = require('node:crypto') as { createHash(a: string): { update(b: unknown): { digest(e: string): string } } };
-const fs = require('node:fs') as { readFileSync(p: string, e?: string): string; readdirSync(p: string): string[]; existsSync(p: string): boolean };
+type Bytes = { readonly [index: number]: number; readUInt32BE(offset: number): number };
+const fs = require('node:fs') as {
+  readFileSync(p: string, e?: string): string;
+  readdirSync(p: string): string[];
+  existsSync(p: string): boolean;
+};
 const path = require('node:path') as { join(...p: string[]): string };
 declare const __dirname: string;
 
 const root = path.join(__dirname, '../..');
 const sha = (file: string) => createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+const bytes = (file: string) => fs.readFileSync(file) as unknown as Bytes;
+const pngInfo = (file: string) => {
+  const data = bytes(file);
+  expect(Array.from({ length: 8 }, (_, i) => data[i])).toEqual([137, 80, 78, 71, 13, 10, 26, 10]);
+  return { width: data.readUInt32BE(16), height: data.readUInt32BE(20), colorType: data[25] };
+};
 
 // Servicios V3 icons (official ChatGPT exports): every shipped file matches manifest.json, and the density copies match their size.
 describe('Servicios V3 icons', () => {
   const dir = path.join(root, 'assets/plans/servicios-v3');
-  const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8')) as { icons: { id: string; exports: { path: string; sha256: string }[] }[] };
+  const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8')) as {
+    icons: {
+      id: string;
+      source: { sha256: string };
+      exports: { path: string; sha256: string; dimensions: [number, number]; mode: string }[];
+    }[];
+  };
   test('manifest lists the three icons at 56/112/168 and each file is byte-exact', () => {
     expect(manifest.icons.map((i) => i.id).sort()).toEqual(['checklist', 'gluteos', 'trofeo']);
     for (const icon of manifest.icons) {
@@ -24,6 +41,26 @@ describe('Servicios V3 icons', () => {
       expect(sha(path.join(dir, 'runtime', `${icon.id}.png`))).toBe(by(56));
       expect(sha(path.join(dir, 'runtime', `${icon.id}@2x.png`))).toBe(by(112));
       expect(sha(path.join(dir, 'runtime', `${icon.id}@3x.png`))).toBe(by(168));
+    }
+  });
+  test('the approved master SHA inventory matches the three manifest sources', () => {
+    const inventory = fs
+      .readFileSync(path.join(dir, 'MAESTROS-SHA256SUMS.txt'), 'utf8')
+      .trim()
+      .split(/\r?\n/)
+      .map((line) => line.split(/\s+/)[0])
+      .sort();
+    expect(inventory).toEqual(manifest.icons.map((icon) => icon.source.sha256).sort());
+  });
+  test('every export is a square RGBA PNG at exactly 56, 112 or 168 px', () => {
+    for (const icon of manifest.icons) {
+      for (const e of icon.exports) {
+        const file = path.join(dir, e.path.split('/').pop()!);
+        expect(pngInfo(file)).toEqual({ width: e.dimensions[0], height: e.dimensions[1], colorType: 6 });
+        expect([56, 112, 168]).toContain(e.dimensions[0]);
+        expect(e.dimensions[0]).toBe(e.dimensions[1]);
+        expect(e.mode).toBe('RGBA');
+      }
     }
   });
   test('the old trophy derivative is gone', () => {
