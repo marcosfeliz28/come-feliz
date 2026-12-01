@@ -493,7 +493,9 @@ export default function SettingsScreen() {
       <Segmented<TextSize>
         value={textSize}
         onChange={setTextSize}
+        snug
         options={[
+          { value: 'small', label: t('settings.textSmall') },
           { value: 'normal', label: t('settings.textNormal') },
           { value: 'large', label: t('settings.textLarge') },
           { value: 'xlarge', label: t('settings.textXLarge') },
