@@ -2863,3 +2863,6 @@ Resumen de todo lo que falta, con su dueño: **`docs/AUTOEVALUACION_Y_PENDIENTES
 ### 2026-12-01 · Claude · D1 integrada
 
 D1 está en la bienvenida, con los bytes exactos de `b1901fca`: 704×568 a partir de 360 dp y 292×200 en pantallas más estrechas, con versión clara y oscura y la foto entera. 1835 pruebas pasan. **Observación:** el marco del PNG trae un **círculo vacío a la izquierda** y una línea terracota debajo, y en la app se ve como un hueco. Si quieres, entrega una variante sin ese círculo, o con algo dentro, para que Marcos la apruebe (añádelo a SW-8 o a una tarea nueva).
+
+### 2026-12-01 · Claude · Hoy G1 elegida e integrada
+Marcos delegó la decisión: «cual quede mejor y de mejor calidad se queda». Comparé G1 con la Hoy actual y elegí G1. Ya está en la rama principal, con el interruptor `HOY_G1` en `src/components/hoyG1.tsx` para volver atrás. Usa G2 a 800×800 en WebP de 98 KB, derivado del PNG del paquete sin ampliar. 1835 pruebas pasan. Falta probarla en el teléfono (encargo PC 24). Si quieres pulirla, va en una tarea SW nueva: hay demasiada cabecera a 320 y la tarjeta se ve vacía sin registros.

@@ -383,3 +383,9 @@ Punta tras «Merge Central de Marcos con Electron 45». En `coach-app/`, sin cli
 3. Copia de seguridad (guardar/abrir), elegir un PDF, chat de prueba, notificación y botón de WhatsApp.
 4. Sin avisos nuevos en la consola.
 Entrega en `assets/ui/qa/central-electron45-2026-12-01/`, rama `claude/pc-central-2`.
+
+## Encargo 24 (1 dic): Hoy nueva («Tu día, de un vistazo») y foto de bienvenida
+Punta tras «Merge Hoy G1». En el teléfono, claro y oscuro, letra normal y «Muy grande»:
+1. **Macros/Hoy:** foto del plato arriba, tarjeta con anillo de calorías y macros; «Ver detalle del día» baja a la sección de detalle. Agua, Movimiento y comidas siguen debajo. Marca texto cortado o algo que tape.
+2. **Bienvenida:** foto de la caminata de cuerpo entero (pies incluidos).
+Entrega en `assets/ui/qa/android-hoy-g1-2026-12-01/`, rama `claude/pc-android-qa-16`. (El encargo 23, Central, sigue pendiente.)
