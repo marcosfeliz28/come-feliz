@@ -3040,3 +3040,6 @@ Cambios comprobados por revisión estática:
 - se retiraron el engranaje de Ajustes en las cinco áreas y el selector Hoy/Progreso duplicado.
 
 Alcance real: tres revisiones estáticas independientes sin bloqueantes; diff limitado a navegación, cabeceras y pruebas. No se tocaron suplementos ni el contenido de Planes/Ejercicios. **Sin ejecutor disponible:** TypeScript, ESLint y Jest no se ejecutaron aquí. Quedan pendientes prueba web de Escape, TalkBack y prueba nativa 320/360/394 dp, claro/oscuro, ES/EN, Normal 110 % y Muy grande. Sin merge ni publicación.
+
+## 2026-12-01 23:40 — Claude
+SW-16 opción 2 (5 + Más) juntada. 1856 pruebas OK; etiquetas ≥16 sin auto-encoger. PC: encargo 28.

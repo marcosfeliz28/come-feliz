@@ -398,3 +398,6 @@ Revisar en el teléfono (claro y oscuro, letra Normal y Muy grande) la nueva fot
 
 ## Encargo 27 (2026-12-01)
 Revisar en el teléfono la nueva barra inferior B7 (7 destinos): que quepa, que las etiquetas se lean, claro/oscuro, letra Normal y Muy grande; que cada botón abra su pantalla y que el contenido no quede tapado. Capturas + INFORME.md en assets/ui/qa/barra-b7-2026-12-01/, rama claude/pc-android-qa-19. No sobrescribir la app con datos reales.
+
+## Encargo 28 (2026-12-01)
+Revisar en el teléfono la barra nueva (opción 2: Macros, Ejercicios, Registrar, Planes, Coach + Más con Progreso y Ajustes). Comprobar: ninguna palabra partida (Normal, Pequeña y Muy grande), claro/oscuro, Más abre y cierra bien, Ajustes sin «Atrás», sin engrane flotante, Progreso sin selector duplicado, TalkBack lee cada botón. Capturas + INFORME.md en assets/ui/qa/barra-opcion2-2026-12-02/, rama claude/pc-android-qa-20. No sobrescribir la app con datos reales.
