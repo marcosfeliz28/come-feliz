@@ -468,10 +468,7 @@ export default function TodayScreen() {
             <HoyG1Top
               dayLabel={dayLabel}
               right={
-                <View style={{ flexDirection: 'row', columnGap: 4 }}>
-                  {!light && <HeroButton icon="notifications-outline" label={t('editorial.openReminders')} onPress={() => router.push('/reminders')} />}
-                  <HeroButton icon="settings-outline" label={t('tabs.settings')} onPress={() => router.push('/settings')} />
-                </View>
+                !light ? <HeroButton icon="notifications-outline" label={t('editorial.openReminders')} onPress={() => router.push('/reminders')} /> : undefined
               }
               onPrev={() => goTo(addDays(date, -1))}
               onNext={() => goTo(addDays(date, 1))}
