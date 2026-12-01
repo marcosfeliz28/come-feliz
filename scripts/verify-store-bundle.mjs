@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /*
- * Store-bundle check (HARD RULE: RepDB never ships in a store build). Exports the Android bundle the way a store
- * build is made (NODE_ENV=production, no EXPO_PUBLIC_INCLUDE_REPDB) and scans the whole output (JS/Hermes bundle and
- * assets) for RepDB markers taken from the data itself. Exits 1 if any marker is found or the export fails.
+ * Store-bundle check (HARD RULES: RepDB never ships, and unlicensed supplement package photos block store builds).
+ * Exports the Android bundle the way a store build is made (NODE_ENV=production, no EXPO_PUBLIC_INCLUDE_REPDB) and
+ * scans the whole output (JS/Hermes bundle and assets) for RepDB markers taken from the data itself. Exits nonzero
+ * if rights are uncleared, a marker is found, or the export fails.
  *
  *   npm run verify:store          (or: node scripts/verify-store-bundle.mjs [--dir <existing export>])
  *
@@ -13,10 +14,18 @@ import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:f
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { supplementPhotoRightsBlock } from './supplement-photo-rights.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dirArg = process.argv.indexOf('--dir');
 const existing = dirArg > -1 ? process.argv[dirArg + 1] : null;
+
+// Real product package images remain in this private candidate pending reuse-rights clearance.
+const rightsBlock = supplementPhotoRightsBlock(root);
+if (rightsBlock) {
+  console.error(`BLOCKED: ${rightsBlock} Obtain written permission covering the exact image files or replace them with cleared assets before a store bundle.`);
+  process.exit(3);
+}
 
 /** Distinctive strings of the RepDB data and of the media modules that store builds replace with stand-ins. */
 function markers() {
