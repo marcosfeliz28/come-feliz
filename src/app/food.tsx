@@ -7,7 +7,7 @@ import { Text } from '../components/typography';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FoodArt, hasFoodPhoto } from '../components/FoodArt';
-import { Body, Button, Card, EmptyState, ErrorNote, Field, IconButton, InfoNote, Loading, Screen, Segmented, Small, useTextScale, WordFitText } from '../components/ui';
+import { Body, Button, Card, EmptyState, ErrorNote, Field, IconButton, InfoNote, Loading, Screen, SectionTitle, Segmented, Small, useTextScale, WordFitText } from '../components/ui';
 import {
   addEntry,
   cacheFood,
