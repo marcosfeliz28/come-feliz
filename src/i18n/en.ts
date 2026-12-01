@@ -1008,6 +1008,7 @@ export const en: Translation = {
     modeSimpleHint: 'The essentials to log and see your day. You can switch to Advanced anytime.',
     modeAdvancedHint: 'Everything in Simple, plus measurements, progress photos and comparing weeks and months.',
     textSizeTitle: 'Text size',
+    textSmall: 'Small',
     textNormal: 'Normal',
     textLarge: 'Large',
     textXLarge: 'Extra large',
