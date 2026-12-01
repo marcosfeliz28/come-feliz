@@ -118,3 +118,22 @@ export const PAQUETE_PENDING = {
   platoDominicano: { id: 'G2', path: 'G/G2-plato-dominicano-1200x800.png', next: 'Hoy → tarjeta «Tu día, de un vistazo» (rediseño de Hoy según G1)' },
   platoDominicanoCuadrado: { id: 'G2', path: 'G/G2-plato-dominicano-800x800.png', next: 'recorte cuadrado de G2' },
 } as const;
+
+/**
+ * D1 (aprobada por Marcos, 1 dic 2026; assets/ui/paquete-unico-2026-11-30/d1/FICHA.md): la caminata con la persona de cuerpo entero, ya enmarcada.
+ * La foto va completa (nunca se recorta): 704 × 568 en pantallas anchas, 292 × 200 en las estrechas. Sin texto dentro; decorativa.
+ */
+export const D1_CAMINATA = {
+  light: {
+    large: require('../../assets/ui/paquete-unico-2026-11-30/d1/D1-caminata-completa-light-704x568.png') as ImageSourcePropType,
+    compact: require('../../assets/ui/paquete-unico-2026-11-30/d1/D1-caminata-completa-light-292x200.png') as ImageSourcePropType,
+  },
+  dark: {
+    large: require('../../assets/ui/paquete-unico-2026-11-30/d1/D1-caminata-completa-dark-704x568.png') as ImageSourcePropType,
+    compact: require('../../assets/ui/paquete-unico-2026-11-30/d1/D1-caminata-completa-dark-292x200.png') as ImageSourcePropType,
+  },
+} as const;
+/** Ratios of the two files (width / height), so the frame keeps the photo whole. */
+export const D1_RATIO = { large: 704 / 568, compact: 292 / 200 } as const;
+/** Below this window width (dp) the compact 292 × 200 file is used. */
+export const D1_COMPACT_BELOW = 360;

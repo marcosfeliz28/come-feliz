@@ -1,16 +1,16 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
-import { Platform, Pressable, View, type ImageSourcePropType } from 'react-native';
+import { Image, Platform, Pressable, View, useWindowDimensions, type ImageSourcePropType } from 'react-native';
 
 import { BRAND } from '../config';
 import type { StartTab } from '../lib/plans';
-import { edType, font, spacing } from '../theme';
+import { edType, font, spacing, useIsLight } from '../theme';
 import { galaxy, galaxyRadius } from '../theme/galaxy';
-import { FloatingArt, GBody, GButton, GalaxyScreen, GTitle, HeartbeatLine, Medallion } from './Galaxy';
+import { GBody, GButton, GalaxyScreen, GTitle, HeartbeatLine, Medallion } from './Galaxy';
 import { LogoCEntrance } from './LogoCEntrance';
+import { D1_CAMINATA, D1_COMPACT_BELOW, D1_RATIO } from './paqueteUnico';
 import { Text } from './typography';
 
-const HERO = require('../../assets/plans/hero-orbita.webp') as ImageSourcePropType;
 const MEDAL_PLAN = require('../../assets/plans/medalla-plan.webp') as ImageSourcePropType;
 const MEDAL_COUNTER = require('../../assets/plans/medalla-contador.webp') as ImageSourcePropType;
 
@@ -41,7 +41,7 @@ export function PlansWelcome({
           {BRAND.appName}
         </Text>
       </View>
-      <FloatingArt source={HERO} aspectRatio={3 / 2} maxHeight={260} framed />
+      <WelcomePhoto />
       <GTitle size={font.page - 2}>{t('onboarding.welcomeTitle')}</GTitle>
       <GBody muted>{t('onboarding.welcomeBodyPlans')}</GBody>
       <Text style={{ color: galaxy.textMuted, fontSize: font.small }}>{t('onboarding.byCoach', { coach: BRAND.coachName })}</Text>
@@ -68,6 +68,28 @@ export function PlansWelcome({
       </Text>
       <GButton title={t('onboarding.start')} onPress={onStart} style={{ marginTop: spacing.md }} />
     </GalaxyScreen>
+  );
+}
+
+/**
+ * D1: the whole walking photo, framed by the file itself (no crop: `contain` inside a box with the file's own ratio, so legs and feet
+ * always show). The 292 × 200 file on narrow windows, the 704 × 568 one otherwise; light or dark with the theme. Decorative: the texts are the app's.
+ */
+function WelcomePhoto() {
+  const light = useIsLight();
+  const { width } = useWindowDimensions();
+  const size = width < D1_COMPACT_BELOW ? 'compact' : 'large';
+  return (
+    <View accessible={false} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={{ width: '100%', maxWidth: 440, alignSelf: 'center', aspectRatio: D1_RATIO[size] }}>
+      <Image
+        testID="welcome-d1-photo"
+        source={D1_CAMINATA[light ? 'light' : 'dark'][size]}
+        accessible={false}
+        accessibilityIgnoresInvertColors
+        resizeMode="contain"
+        style={{ width: '100%', height: '100%' }}
+      />
+    </View>
   );
 }
 
