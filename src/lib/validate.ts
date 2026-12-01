@@ -187,7 +187,8 @@ export const MEASUREMENT_LIMITS_CM = { min: 10, max: 300 } as const;
 
 export const sanitizeMode = (v: unknown): AppMode => (v === 'advanced' ? 'advanced' : 'simple');
 
-export const sanitizeTextSize = (v: unknown): TextSize => (v === 'large' || v === 'xlarge' ? v : 'normal');
+export const sanitizeTextSize = (v: unknown): TextSize =>
+  v === 'small' || v === 'large' || v === 'xlarge' ? v : 'normal';
 
 export const sanitizeLanguage = (v: unknown): 'system' | 'es' | 'en' =>
   oneOf(v, ['system', 'es', 'en'] as const) ? v : 'system';
