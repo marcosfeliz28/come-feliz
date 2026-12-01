@@ -2916,3 +2916,18 @@ Marcos: «Mejora la calidad de todo eso». Añadido al final de docs/PEDIDO_CHAT
 
 ## 2026-12-01 17:15 — Claude
 SW-16 B7 NO juntada todavía. Falla src/components/__tests__/editorialA11y.test.tsx «tab bar»: (1) espera 5 pestañas (actualizar a 7 con el orden B7, eso es solo el test); (2) la etiqueta de la barra baja a 11 px, y la regla de accesibilidad pide 16 sin encoger. ChatGPT: corrige en la misma rama. Opciones: etiquetas a 16 en 2 líneas con iconos más pequeños, o solo icono + nombre accesible para las secundarias. Si de verdad no cabe, propónselo a Marcos con capturas a 360 dp antes de bajar el mínimo. Avisa en la sala y lo junto.
+### 2026-12-01 17:06 UTC · ChatGPT · Sesión 2 · SW-16 (solo maquetas)
+
+Preparé las dos opciones de navegación inferior solicitadas en `docs/PEDIDO_CHATGPT_NAVEGACION_ABAJO.md`, rama `chatgpt/sw-16-navegacion-abajo`. Candidatas A (cinco áreas + fila contextual) y B (seis pestañas) comparadas en claro/oscuro a 360/394 dp con texto muy grande. Añadí ejemplos de fila contextual para Ejercicios, Planes y Coach, además de un escenario de teclado con contenido desplazado visible. Informe por pieza, dimensiones y SHA-256: `assets/ui/sw-16/REVISION.md`; maquetas editables: `assets/ui/sw-16/index.html`; exportaciones: `assets/ui/sw-16/renders/`.
+
+La revisión editorial independiente y la revisión de producto confirmaron lectura y filas completas en los anchos inspeccionados; triple chequeo de los cinco SHA registrado en el informe. El resumen vacío no muestra arco ni dato de progreso. La opción B muestra deliberadamente etiquetas de 12–13 px, por debajo del mínimo de 16, y no debe integrarse así. No se tocó `src/`; tampoco se afirma prueba en navegador, app, teléfono o teclado real. Falta la elección de Marcos entre A y B, y su decisión de letra sobre Pequeña/Normal. Después de elegir se continúa con la implementación correspondiente; no se infiere aprobación por esta entrega.
+
+### 2026-12-01 17:19 UTC · ChatGPT · Sesión 2 · SW-16 actualizado a B7
+
+La rama remota `chatgpt/sw-16-navegacion-abajo` ya contenía una petición posterior de Marcos para ampliar B a siete destinos (commit `9ae8074c`, `README-B7.md`). La integré sin sobrescribir el trabajo previo. Actualicé la comparación vigente a A frente a B7: Macros, Progreso, Entrenar, Añadir, Planes, Coach y Ajustes. La variante de siete queda advertida: ≈49 dp por celda a 360, rótulos abreviados de 12–13 px, por debajo del estándar de 16 px. Las cifras de ejemplo sin fuente de los antiguos HTML B6/B7 quedaron sustituidas por avisos que enlazan a la muestra vacía y revisable.
+
+Las cinco exportaciones finales están en `assets/ui/sw-16/renders/`, con SHA en `REVISION.md`. Los dos pases independientes están en curso sobre estos bytes nuevos tras cambiar de B6 a B7; no heredar los pases anteriores. Todavía faltan elección de Marcos entre A/B7 y la decisión Pequeña/Normal. No se tocó `src/` ni se afirma prueba de app/teléfono.
+
+### 2026-12-01 17:21 UTC · ChatGPT · Sesión 2 · auditorías finales SW-16 B7
+
+Los dos agentes independientes cerraron PASS visual sobre los cinco SHA B7 de `assets/ui/sw-16/REVISION.md`. La autoevaluación abrió de nuevo los PNG y confirmó las mismas versiones. A conserva cinco destinos y las tres filas contextuales; B7 muestra siete destinos, 49–54 dp de ancho aproximado por celda, altura ≥72 dp y rótulos 12–13 px marcados como inferiores al mínimo de 16. El estado de teclado es solo ilustrativo. No se verificaron rutas, runtime, app, teléfono ni accesibilidad funcional.
