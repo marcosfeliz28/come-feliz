@@ -320,7 +320,7 @@ export function MovementCard({ sets, onOpen, stacked = false, isToday = true }: 
       <Pressable
         onPress={onOpen}
         accessibilityRole="button"
-        accessibilityLabel={t('editorial.movementOpenA11y', { state: text })}
+        accessibilityLabel={t(isToday ? 'editorial.movementOpenA11y' : 'editorial.movementOpenA11yDay', { state: text })}
         style={({ pressed }) => ({ ...(stacked ? { width: '100%' } : { flex: 1, flexBasis: 0, minWidth: 0 }), opacity: pressed ? 0.85 : 1 })}
       >
         <EdCard style={{ ...(stacked ? null : { flex: 1 }), padding: ED.padCompact, gap: 8 }}>
