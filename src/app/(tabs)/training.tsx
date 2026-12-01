@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 
 import { HIGGSFIELD_ICONS, HIGGSFIELD_OBJECTS, TANDA3_OBJECTS, TOOL_OBJECTS } from '../../components/approvedObjects';
-import { SettingsGear } from '../../components/areaHeader';
 import { ListRow, ServiceHeading } from '../../components/coachServicesEditorial';
 import { ED, EdBrand, EdScreen } from '../../components/editorial';
 import { BRAND, FEATURES } from '../../config';
@@ -28,7 +27,7 @@ export default function TrainingScreen() {
   };
   return (
     <EdScreen contentStyle={{ gap: 0 }}>
-      <EdBrand look="split" right={<SettingsGear />} />
+      <EdBrand look="split" />
       <View style={{ paddingHorizontal: ED.margin, paddingTop: 12, gap: 22 }}>
         <ServiceHeading eyebrow={t('areas.training.eyebrow')} title={t('tabs.exercises')} subtitle={t('areas.training.subtitle')} />
         <View>

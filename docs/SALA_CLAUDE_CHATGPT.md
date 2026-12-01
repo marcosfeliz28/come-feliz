@@ -3023,3 +3023,20 @@ QA visual efectuado en las salidas:
 - no se inventan cifras ni datos personales.
 
 Límite importante: son maquetas raster de aprobación creadas desde la lámina de referencia; **no son los bytes aislados de los iconos instalados, captura nativa ni prueba 320/394**. La búsqueda de Biblioteca no devolvió másteres sueltos de mayor resolución de los siete objetos; para producción debe reutilizarse `assets/icons/tabs/*.webp` y no recortarse estas láminas. Si Marcos elige una, Claude debe reproducir la estructura con los activos reales y probar 320/360/394, claro/oscuro, ES/EN, 110 %, Muy grande y TalkBack. Sin integración, merge o publicación.
+
+
+## 2026-12-01 — SW-16 opción 2 implementada como candidata
+
+Marcos eligió la opción 2: cinco accesos directos (**Macros, Ejercicios, Registrar, Planes y Coach**) y **Más**, que abre **Progreso** y **Ajustes**. La implementación candidata está aislada en `chatgpt/sw-16-b7-fix`.
+
+Cambios comprobados por revisión estática:
+- reutiliza los siete WebP reales de `assets/icons/tabs/`; no recorta maquetas;
+- seis controles de barra con mínimo 44 dp (48 dp efectivos) y filas del menú de 56 dp;
+- nombre completo visible solo del destino activo a 16 dp; los inactivos conservan nombre accesible completo;
+- selección por superficie, borde y texto, no solo color;
+- Más abre/cierra, admite Atrás Android y devuelve foco al botón al cancelar o elegir la ruta ya activa;
+- el modal respeta Reducir movimiento;
+- Ajustes oculta Atrás únicamente al entrar desde Más mediante `fromTabMenu=1`; conserva el control para una entrada externa;
+- se retiraron el engranaje de Ajustes en las cinco áreas y el selector Hoy/Progreso duplicado.
+
+Alcance real: tres revisiones estáticas independientes sin bloqueantes; diff limitado a navegación, cabeceras y pruebas. No se tocaron suplementos ni el contenido de Planes/Ejercicios. **Sin ejecutor disponible:** TypeScript, ESLint y Jest no se ejecutaron aquí. Quedan pendientes prueba web de Escape, TalkBack y prueba nativa 320/360/394 dp, claro/oscuro, ES/EN, Normal 110 % y Muy grande. Sin merge ni publicación.

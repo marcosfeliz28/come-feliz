@@ -12,7 +12,6 @@ import { Confetti } from '../../components/Confetti';
 import { LockedCard } from '../../components/LockedCard';
 import { MicrosCard } from '../../components/MicrosCard';
 import { MilestoneCard, StreakLine } from '../../components/StreakCard';
-import { MacrosSwitch, SettingsGear } from '../../components/areaHeader';
 import { ED, EdBrand, EdIconButton, EdScreen, EdSectionTitle, EdTitle } from '../../components/editorial';
 import { BalanceCard, HoyHeroLight, MealPhotoCard, MoveRoutineCard, MovementCard, NutritionCard, TodayPlanCard, WaterCard } from '../../components/hoyEditorial';
 import { HeroButton, HOY_G1, HoyG1Top } from '../../components/hoyG1';
@@ -469,10 +468,7 @@ export default function TodayScreen() {
             <HoyG1Top
               dayLabel={dayLabel}
               right={
-                <View style={{ flexDirection: 'row', columnGap: 4 }}>
-                  {!light && <HeroButton icon="notifications-outline" label={t('editorial.openReminders')} onPress={() => router.push('/reminders')} />}
-                  <HeroButton icon="settings-outline" label={t('tabs.settings')} onPress={() => router.push('/settings')} />
-                </View>
+                !light ? <HeroButton icon="notifications-outline" label={t('editorial.openReminders')} onPress={() => router.push('/reminders')} /> : undefined
               }
               onPrev={() => goTo(addDays(date, -1))}
               onNext={() => goTo(addDays(date, 1))}
@@ -483,21 +479,18 @@ export default function TodayScreen() {
             <View style={{ paddingHorizontal: ED.inset }}>
               {age <= 1 ? <Text style={{ color: c.text, fontSize: font.body }}>{age === 0 ? greeting : formatDateLong(date, locale)}</Text> : null}
             </View>
-            <MacrosSwitch value="today" />
           </>
         ) : light ? (
-          <HoyHeroLight title={dayLabel} subtitle={age === 0 ? t('editorial.daySubtitle') : formatDateLong(date, locale)} right={<SettingsGear />} below={<MacrosSwitch value="today" />} />
+          <HoyHeroLight title={dayLabel} subtitle={age === 0 ? t('editorial.daySubtitle') : formatDateLong(date, locale)} />
         ) : (
           <>
             <EdBrand
               right={
                 <View style={{ flexDirection: 'row' }}>
                   <EdIconButton icon="notifications-outline" image={TANDA3_OBJECTS.inv05.row} label={t('editorial.openReminders')} onPress={() => router.push('/reminders')} />
-                  <SettingsGear />
                 </View>
               }
             />
-            <MacrosSwitch value="today" />
             <EdTitle title={dayLabel} subtitle={age === 0 ? greeting : formatDateLong(date, locale)} />
           </>
         )}
