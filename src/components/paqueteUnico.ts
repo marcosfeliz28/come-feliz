@@ -120,17 +120,17 @@ export const PAQUETE_PENDING = {
 } as const;
 
 /**
- * D1 (aprobada por Marcos, 1 dic 2026; assets/ui/paquete-unico-2026-11-30/d1/FICHA.md): la caminata con la persona de cuerpo entero, ya enmarcada.
+ * D1: foto de Marcos (aprobada por Marcos, 1 dic 2026: «Usa esta y mándasela a Claude»; assets/ui/foto-marcos-bienvenida/ENTREGA.md). Cuerpo entero.
  * La foto va completa (nunca se recorta): 704 × 568 en pantallas anchas, 292 × 200 en las estrechas. Sin texto dentro; decorativa.
  */
 export const D1_CAMINATA = {
   light: {
-    large: require('../../assets/ui/paquete-unico-2026-11-30/d1/D1-caminata-completa-light-704x568.png') as ImageSourcePropType,
-    compact: require('../../assets/ui/paquete-unico-2026-11-30/d1/D1-caminata-completa-light-292x200.png') as ImageSourcePropType,
+    large: require('../../assets/ui/foto-marcos-bienvenida/marcos-bienvenida-claro-704x568.webp') as ImageSourcePropType,
+    compact: require('../../assets/ui/foto-marcos-bienvenida/marcos-bienvenida-claro-292x200.webp') as ImageSourcePropType,
   },
   dark: {
-    large: require('../../assets/ui/paquete-unico-2026-11-30/d1/D1-caminata-completa-dark-704x568.png') as ImageSourcePropType,
-    compact: require('../../assets/ui/paquete-unico-2026-11-30/d1/D1-caminata-completa-dark-292x200.png') as ImageSourcePropType,
+    large: require('../../assets/ui/foto-marcos-bienvenida/marcos-bienvenida-oscuro-704x568.webp') as ImageSourcePropType,
+    compact: require('../../assets/ui/foto-marcos-bienvenida/marcos-bienvenida-oscuro-292x200.webp') as ImageSourcePropType,
   },
 } as const;
 /** Ratios of the two files (width / height), so the frame keeps the photo whole. */

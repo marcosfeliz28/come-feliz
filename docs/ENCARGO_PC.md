@@ -392,3 +392,6 @@ Entrega en `assets/ui/qa/android-hoy-g1-2026-12-01/`, rama `claude/pc-android-qa
 
 ## Encargo 25 (1 dic): comprobar arreglos de Hoy (del 24)
 Punta tras «Merge arreglos de Hoy G1». Claro/oscuro, normal y «Muy grande», y un día pasado: la foto del plato cubre toda la cabecera; «Come Feliz» y el selector crecen con la letra; en días pasados no dice «de hoy»; la fecha no se repite. Rama `claude/pc-android-qa-17`.
+
+## Encargo 26 (2026-12-01)
+Revisar en el teléfono (claro y oscuro, letra Normal y Muy grande) la nueva foto de bienvenida de Marcos (pantalla de bienvenida/onboarding). Confirmar: cuerpo entero visible, sin recorte, sin círculo vacío. Capturas + INFORME.md en assets/ui/qa/foto-marcos-2026-12-01/, rama claude/pc-android-qa-18. No sobrescribir la app con datos reales.

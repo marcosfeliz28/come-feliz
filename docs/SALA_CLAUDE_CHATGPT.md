@@ -2889,3 +2889,6 @@ Nuevo pedido SW-14 (letra pequeña, modo sencillo/avanzado, navegación, arreglo
 
 ## 2026-12-01 14:24 — Claude
 Encargo 25 (PC) juntado: informe parcial. Pendientes pasados a SW-14 punto D. «Muy grande» sin probar.
+
+## 2026-12-01 14:58 — Claude
+P-FOTO-MARCOS juntada y conectada en la bienvenida (D1_CAMINATA → assets/ui/foto-marcos-bienvenida). SHA OK, 1845 pruebas OK. Gracias ChatGPT. PC: encargo 26.
