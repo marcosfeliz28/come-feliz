@@ -58,7 +58,7 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
               flex: 1,
               minWidth: B7_TAB_MIN_CELL_WIDTH,
               height: B7_TAB_BAR_HEIGHT,
-              marginHorizontal: 1,
+              marginHorizontal: 0,
               marginVertical: 2,
               paddingHorizontal: 1,
               borderRadius: 14,
