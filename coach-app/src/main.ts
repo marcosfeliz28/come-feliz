@@ -46,16 +46,17 @@ let lastUnread = -1;
 async function readProtected<T>(name: string): Promise<T | null> {
   try {
     const raw = await fs.readFile(file(name));
-    return JSON.parse(safeStorage.decryptString(raw)) as T;
+    const { result } = await safeStorage.decryptStringAsync(raw);
+    return JSON.parse(result) as T;
   } catch {
     return null;
   }
 }
 
 async function writeProtected(name: string, value: unknown): Promise<void> {
-  if (!safeStorage.isEncryptionAvailable()) throw new Error('Este equipo no permite guardar la llave protegida.');
+  if (!(await safeStorage.isAsyncEncryptionAvailable())) throw new Error('Este equipo no permite guardar la llave protegida.');
   const tmp = file(`${name}.tmp`);
-  await fs.writeFile(tmp, safeStorage.encryptString(JSON.stringify(value)), { mode: 0o600 });
+  await fs.writeFile(tmp, await safeStorage.encryptStringAsync(JSON.stringify(value)), { mode: 0o600 });
   await fs.rename(tmp, file(name));
 }
 
@@ -161,7 +162,7 @@ function registerIpc(): void {
   });
   handle('assistant:today', () => assistant.today());
 
-  handle('setup:status', async () => ({ hasKeys: keys !== null, backupDone: settings.backupDone, server: settings.server, encryption: safeStorage.isEncryptionAvailable() }));
+  handle('setup:status', async () => ({ hasKeys: keys !== null, backupDone: settings.backupDone, server: settings.server, encryption: await safeStorage.isAsyncEncryptionAvailable() }));
 
   handle('setup:create', async () => {
     if (keys) throw new Error('Este programa ya tiene llave.');
