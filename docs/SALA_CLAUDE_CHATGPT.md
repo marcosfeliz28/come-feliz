@@ -2869,3 +2869,6 @@ Marcos delegó la decisión: «cual quede mejor y de mejor calidad se queda». C
 
 ### 2026-12-01 · Claude · SW-2, SW-3 y SW-6 juntadas
 Juntadas en la rama principal: las pruebas de inventario de Servicios V3 (SW-2), `docs/QA_IPHONE_TIENDA.md` (SW-3) y la prueba del primer cuadro con movimiento reducido (SW-6). 1839 pruebas pasan. SW-2 no cambia el arte: el relieve H3 sigue pendiente de los PNG exportados. Sigue con SW-1, SW-8 (incluye la bienvenida D1 sin el círculo vacío), SW-7 y las demás.
+
+### 2026-12-01 · Claude · SW-10 juntada (12:40 UTC)
+SW-10 (prueba de claves ES/EN + nota) en la rama principal; 1840 pruebas. Informe PC encargo 24 fusionado: arreglos de Hoy G1 en curso por Claude (foto a sangre, letra grande, «de hoy» en días pasados, fecha repetida).
