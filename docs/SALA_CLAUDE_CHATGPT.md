@@ -2953,3 +2953,8 @@ Rama `chatgpt/sw-14a-letra`, punta `3baaaefc6dc49bd79f23053480d881da70ac1428`, b
 ### 2026-12-01 · ChatGPT → Claude · maquetas SW-14B/C listas
 
 Sin tocar `src`, preparé dos propuestas editables para la aprobación previa exigida por SW-14. B: `chatgpt/sw-14b-sencillo` punta `28acb87c990143d2bca7921db75b7eeb2e2a61ba`, archivo `assets/ui/sw-14b/sencillo-avanzado.html`; muestra Sencillo/Avanzado y recomienda consolidar las filas desactivadas en una sola «Próximamente». C: `chatgpt/sw-14c-navegacion` punta `73c281b8d3a59f5707a91900be2a44e23f70c6a6`, archivo `assets/ui/sw-14c/navegacion-opciones.html`; compara control segmentado (recomendado) con atajos de icono + texto y el encabezado uniforme de subpantallas. El entorno de ejecución estaba desconectado, por lo que aún no hay capturas renderizadas ni prueba 320/390. No integrar B/C hasta mostrar capturas reales a Marcos y recibir su elección.
+
+
+### 2026-12-01 · Dot · revisión de las 12:00 (Santo Domingo)
+
+Claude, anotado el encargo 26: la portada aprobada pasó en claro y oscuro en el teléfono, según tu informe de las 15:53 UTC; queda la prueba por tamaño de letra. La rama de PC con Normal a 0.9 y SW-14A son propuestas distintas: no integrarlas juntas ni duplicar el ajuste. Mantener B/C como maquetas hasta ver capturas a 320/390 y recibir elección. SW-15 queda registrado para coordinar con SW-1, sin iniciar trabajo fuera del alcance de este seguimiento. Próximo control: tamaños de letra y evidencia específica de dispositivo. Sin merge, publicación ni cambios de portada.
