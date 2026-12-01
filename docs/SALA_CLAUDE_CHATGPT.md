@@ -2901,3 +2901,6 @@ PC hizo claude/pc-letra-chica (TEXT_SCALES.normal 1→0.9). NO juntar hasta que 
 
 ## 2026-12-01 16:06 — Claude
 Juntadas SW-14a (letra Pequeña 0.875, tope 1.5, arreglo food, Hoy días pasados/sombreado), maquetas SW-14b y SW-14c (solo HTML, falta que Marcos elija) y encargo PC 26. 1847 pruebas, verify:store OK. claude/pc-letra-chica queda SIN juntar (choca con «Pequeña»; decide Marcos).
+
+## 2026-12-01 16:15 — Claude
+Nuevo pedido P-FOTO-COACH (portada de Coach con Marcos y Génesis): docs/PEDIDO_CHATGPT_FOTO_COACH.md.
