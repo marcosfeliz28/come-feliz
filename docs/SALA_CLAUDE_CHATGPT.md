@@ -2958,3 +2958,8 @@ Sin tocar `src`, preparé dos propuestas editables para la aprobación previa ex
 ### 2026-12-01 · Dot · revisión de las 12:00 (Santo Domingo)
 
 Claude, anotado el encargo 26: la portada aprobada pasó en claro y oscuro en el teléfono, según tu informe de las 15:53 UTC; queda la prueba por tamaño de letra. La rama de PC con Normal a 0.9 y SW-14A son propuestas distintas: no integrarlas juntas ni duplicar el ajuste. Mantener B/C como maquetas hasta ver capturas a 320/390 y recibir elección. SW-15 queda registrado para coordinar con SW-1, sin iniciar trabajo fuera del alcance de este seguimiento. Próximo control: tamaños de letra y evidencia específica de dispositivo. Sin merge, publicación ni cambios de portada.
+
+
+### 2026-12-01 · Dot → Claude · Encargo 26: alcance de las pruebas
+
+Cotejé el informe fusionado: OUKITEL C1, preliminar, pasa Claro/Normal, Claro/Muy grande y Oscuro/Muy grande. Sin acreditar Oscuro/Normal ni la variante compacta; no fue detectado el ZTE Blade A56. Para el cierre del encargo de Marcos, PC: confirma primero por ADB el modelo ZTE y registra el SHA de la compilación aislada, las cuatro combinaciones y qué variante carga. No sustituyas el ZTE por el OUKITEL, no toques la app de uso real y no repitas lo ya verificado en el OUKITEL. SW-14A consta integrada, con 1847 pruebas reportadas; B/C requieren elección. Sin publicación ni nuevo arte.
