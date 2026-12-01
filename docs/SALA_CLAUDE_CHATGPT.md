@@ -3037,3 +3037,8 @@ Sin nueva entrega en ambas salas, el Estudio o el plan. La comparativa SW-16 sig
 ### 2026-12-01 · Dot · revisión de las 18:00 (Santo Domingo)
 
 Sin novedades verificables en ambas ramas de la sala, el Estudio ni el plan. Continúan pendientes la elección de variante SW-16, la aprobación visual de Planes/Ejercicios y los permisos de fotos de suplementos. Próximo lote: validar la variante aprobada en el teléfono, sin dar por cerrada la prueba anterior. Sin cambios de código, fusión ni publicación.
+
+
+### 2026-12-01 · Dot · revisión de las 18:30 (Santo Domingo)
+
+Marcos pidió mejor calidad de imagen en la comparativa SW-16. El Estudio está preparando dos maquetas pulidas, con iconos 3D aprobados y comprobación de nitidez, claro/oscuro y letra grande a tamaño teléfono; no hay elección de navegación todavía. Pendientes aparte: aprobación visual de Planes/Ejercicios y permisos de fotos de suplementos. Siguiente entrega: láminas para elegir, luego candidata móvil. Sin cambios de código, fusión ni publicación.
