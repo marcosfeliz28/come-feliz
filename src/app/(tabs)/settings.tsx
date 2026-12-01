@@ -1,11 +1,12 @@
 import Constants from 'expo-constants';
-import { router, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, View, type ScrollView } from 'react-native';
 import { Text } from '../../components/typography';
 
 import { AccountCard } from '../../components/AccountCard';
+import { SettingsBack } from '../../components/areaHeader';
 import { SettingsHeroLight, SettingsPhotoBand, SettingsRow, SettingsSection, SystemSettingRow } from '../../components/ajustesEditorial';
 import { EdBrand, EdScreen, EdTitle, ED } from '../../components/editorial';
 import { useReducedMotion } from '../../lib/motion';
@@ -33,6 +34,8 @@ import { usePaqueteThemed } from '../../components/paqueteUnico';
 import { font, spacing, useColors, useScheme } from '../../theme';
 
 export default function SettingsScreen() {
+  const { fromTabMenu } = useLocalSearchParams<{ fromTabMenu?: string }>();
+  const showBack = fromTabMenu !== '1';
   const pu = usePaqueteThemed();
   const { t } = useTranslation();
   const scrollRef = useRef<ScrollView>(null);
@@ -236,12 +239,14 @@ export default function SettingsScreen() {
     <EdScreen scrollRef={scrollRef} contentStyle={dark ? undefined : { paddingTop: 0 }}>
       {dark ? (
         <>
+          {showBack && <SettingsBack />}
           <EdBrand leafFirst spaced />
           <EdTitle title={t('settings.title')} subtitle={t('editorial.settingsSubtitle')} />
         </>
       ) : (
         <View>
           <SettingsHeroLight title={t('settings.title')} subtitle={t('editorial.settingsSubtitleLight')} />
+          {showBack && <SettingsBack overPhoto />}
         </View>
       )}
 
