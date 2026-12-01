@@ -119,29 +119,39 @@ describe.each(['dark', 'light'] as const)('editorial a11y (%s)', (mode) => {
 });
 
 describe('tab bar', () => {
-  test('every tab exposes its label and selected state', () => {
+  test('shows five direct destinations plus More and opens Progress and Settings', () => {
     mockScheme = 'dark';
     const routes = ['index', 'training', 'log', 'plans', 'coach', 'progress', 'settings'].map((name) => ({ key: name, name }));
     const descriptors = Object.fromEntries(routes.map((r) => [r.key, { options: { title: r.name } }]));
     const navigation = { emit: () => ({ defaultPrevented: false }), navigate: jest.fn() };
     const r = render(<EdTabBar {...({ state: { index: 2, routes }, descriptors, navigation } as unknown as React.ComponentProps<typeof EdTabBar>)} />);
-    const tabs = r.root.findAll((n) => n.props.accessibilityRole === 'tab' && n.props.accessibilityState && typeof n.type === 'string');
-    expect(tabs.map((t) => t.props.accessibilityState.selected)).toEqual([false, false, false, true, false, false, false]);
-    expect(tabs.every((t) => typeof t.props.accessibilityLabel === 'string' && t.props.accessibilityLabel.length > 0)).toBe(true);
-    // Progreso is the second B7 destination and keeps its own selected state.
-    const onProgress = render(<EdTabBar {...({ state: { index: 5, routes }, descriptors, navigation } as unknown as React.ComponentProps<typeof EdTabBar>)} />);
-    const marked = onProgress.root.findAll((n) => n.props.accessibilityRole === 'tab' && n.props.accessibilityState && typeof n.type === 'string');
-    expect(marked.map((t) => t.props.accessibilityState.selected)).toEqual([false, true, false, false, false, false, false]);
-    act(() => onProgress.root.findAll((n) => n.props.accessibilityRole === 'tab' && typeof n.props.onPress === 'function')[0].props.onPress());
-    expect(navigation.navigate).toHaveBeenCalledWith('index', undefined);
-    // Labels never shrink below 16: no auto-fit, a fixed 16 size, and room to grow with the system's larger text.
-    const labels = r.root.findAll((n) => typeof n.type === 'string' && n.props.numberOfLines === 2 && n.props.maxFontSizeMultiplier !== undefined);
-    expect(labels.length).toBe(7);
-    for (const l of labels) {
-      expect(l.props.adjustsFontSizeToFit).toBeUndefined();
-      expect(l.props.minimumFontScale).toBeUndefined();
-      expect(StyleSheet.flatten(l.props.style).fontSize).toBe(16);
-    }
+
+    const direct = r.root.findAll((n) => n.props.accessibilityRole === 'tab' && n.props.accessibilityState && typeof n.type === 'string');
+    expect(direct.map((tab) => tab.props.accessibilityState.selected)).toEqual([false, false, true, false, false]);
+    expect(direct.every((tab) => typeof tab.props.accessibilityLabel === 'string' && tab.props.accessibilityLabel.length > 0)).toBe(true);
+
+    const more = r.root.findAll((n) => n.props.accessibilityRole === 'button' && n.props.accessibilityLabel === 'Más opciones' && typeof n.props.onPress === 'function')[0];
+    expect(more.props.accessibilityState).toEqual({ expanded: false, selected: false });
+    act(() => more.props.onPress());
+
+    const settings = r.root.findAll((n) => n.props.accessibilityRole === 'button' && n.props.accessibilityLabel === 'settings' && typeof n.props.onPress === 'function')[0];
+    act(() => settings.props.onPress());
+    expect(navigation.navigate).toHaveBeenCalledWith('settings', undefined);
+
+    const captions = r.root.findAll((n) => typeof n.type === 'string' && n.props.accessibilityLiveRegion === 'polite');
+    expect(captions.length).toBe(1);
+    expect(StyleSheet.flatten(captions[0].props.style).fontSize).toBe(16);
+    expect(captions[0].props.adjustsFontSizeToFit).toBeUndefined();
+  });
+
+  test('marks More when Progress is the current destination', () => {
+    const routes = ['index', 'training', 'log', 'plans', 'coach', 'progress', 'settings'].map((name) => ({ key: name, name }));
+    const descriptors = Object.fromEntries(routes.map((r) => [r.key, { options: { title: r.name } }]));
+    const navigation = { emit: () => ({ defaultPrevented: false }), navigate: jest.fn() };
+    const r = render(<EdTabBar {...({ state: { index: 5, routes }, descriptors, navigation } as unknown as React.ComponentProps<typeof EdTabBar>)} />);
+    const more = r.root.findAll((n) => n.props.accessibilityRole === 'button' && n.props.accessibilityLabel === 'Más opciones')[0];
+    expect(more.props.accessibilityState.selected).toBe(true);
+    expect(labels(r)).toContain('Más opciones');
   });
 });
 
