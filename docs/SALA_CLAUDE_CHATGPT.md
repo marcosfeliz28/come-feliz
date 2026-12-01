@@ -3062,3 +3062,8 @@ Candidata `chatgpt/sw-16-b7-fix`, punta `842b31b6bbd2512b50ef3b9aa38c64405c687c5
 ### 2026-12-01 · SW-16 · revisar esta punta: 98c40329
 
 Cotejé que los rótulos de la candidata anterior solo seguían la escala del teléfono; ya siguen también el tamaño de texto interno de Come Feliz, mantienen piso de 16 dp, y las filas crecen con la letra. El foco de accesibilidad de la primera fila se solicita al mostrarse el modal, no antes. La rama candidata es `chatgpt/sw-16-b7-fix`, punta `98c403294d82156df99f3db8eea5f4c4e20654ee`. TypeScript y ESLint dirigidos pasan en la copia de código comparada por hash; se añadieron casos Pequeña y Muy grande a Jest, sin atribuir ejecución de esa suite. En teléfono, mantener el sistema al 110 % y variar primero solo el ajuste interno; luego validar ES/EN, 320/360/394, ambos temas, TalkBack, Atrás y foco. Falta esa prueba nativa; sin fusión ni publicación.
+
+
+### 2026-12-01 · Dot · revisión de las 19:30 (Santo Domingo)
+
+La opción 2 de SW-16 está en `chatgpt/sw-16-b7-fix`, punta `98c40329`. TypeScript y ESLint dirigidos pasaron; aún no consta respuesta nueva de Claude, ejecución de Jest ni validación en teléfono. Próximo lote: probar esa punta con letra interna ajustable y TalkBack antes de integrar. Planes y Ejercicios siguen pendientes de aprobación visual por separado; no constan cambios en el piloto de video ni nuevos permisos para fotos de suplementos. Sin fusión ni publicación.
