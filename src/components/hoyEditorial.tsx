@@ -564,7 +564,7 @@ export function TodayPlanCard({
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
         <DecorImage source={TANDA3_OBJECTS.inv01.row} size={48} />
         <Text accessibilityRole="header" style={[{ color: c.edOnCream }, edType('cardTitle')]}>
-          {t('editorial.planTitle')}
+          {t(isToday ? 'editorial.planTitle' : 'editorial.planTitleDay')}
         </Text>
       </View>
       {error ? (
