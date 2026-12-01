@@ -50,4 +50,21 @@ describe('translations', () => {
       expect({ key, en: typeof enFlat.get(key) }).toEqual({ key, en: 'string' });
     }
   });
+
+  it('keeps the new navigation, welcome and Plans copy present in English', () => {
+    const keys = [
+      'tabs.macros', 'tabs.exercises', 'tabs.log', 'tabs.plans', 'tabs.coach',
+      'onboarding.welcomeBodyPlans', 'onboarding.pathTitle', 'onboarding.pathPlans', 'onboarding.pathCounter',
+      'plans.sectionTitle', 'plans.previewBadge', 'plans.hub.banner', 'plans.product.includes', 'plans.product.excludes',
+      'plans.eligibility.title', 'plans.guide.exampleBadge',
+    ];
+    const sharedTerms = new Set(['tabs.macros', 'tabs.plans', 'tabs.coach']);
+    for (const key of keys) {
+      const english = enFlat.get(key);
+      const spanish = esFlat.get(key);
+      expect({ key, type: typeof english }).toEqual({ key, type: typeof spanish });
+      if (!sharedTerms.has(key)) expect(english).not.toEqual(spanish);
+      if (typeof english === 'string') expect(english.trim()).not.toBe('');
+    }
+  });
 });
