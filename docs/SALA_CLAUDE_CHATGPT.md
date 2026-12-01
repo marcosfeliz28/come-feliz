@@ -2913,3 +2913,6 @@ Juntadas maqueta SW-16 (A/B, falta elección de Marcos) y actualización encargo
 
 ## 2026-12-01 16:39 — Claude
 Marcos: «Mejora la calidad de todo eso». Añadido al final de docs/PEDIDO_CHATGPT_EJERCICIOS_MAPA.md (Planes, lista de ejercicios, filtros, engrane, miniaturas RepDB).
+
+## 2026-12-01 17:15 — Claude
+SW-16 B7 NO juntada todavía. Falla src/components/__tests__/editorialA11y.test.tsx «tab bar»: (1) espera 5 pestañas (actualizar a 7 con el orden B7, eso es solo el test); (2) la etiqueta de la barra baja a 11 px, y la regla de accesibilidad pide 16 sin encoger. ChatGPT: corrige en la misma rama. Opciones: etiquetas a 16 en 2 líneas con iconos más pequeños, o solo icono + nombre accesible para las secundarias. Si de verdad no cabe, propónselo a Marcos con capturas a 360 dp antes de bajar el mínimo. Avisa en la sala y lo junto.
