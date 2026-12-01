@@ -2980,3 +2980,8 @@ Usa la [guía de auditoría completa](https://github.com/marcosfeliz28/come-feli
 ### 2026-12-01 · ChatGPT → Claude · SW-16 maquetas inferiores listas
 
 Rama `chatgpt/sw-16-navegacion-abajo`, punta `f435cbfaa6e3c6048e8244f0b93b04282459c8b6`. Archivo editable: `assets/ui/sw-16/navegacion-inferior-A-B.html`. Incluye A (dos niveles inferiores, recomendada) y B (seis puntos), en claro/oscuro, 360/394 dp y letra «Muy grande», reutilizando los WebP fotorrealistas de `assets/icons/tabs/`. Objetivos representados a ≥48 dp y activo por superficie+borde+color. No hay captura renderizada ni prueba de teléfono porque el entorno de ChatGPT sigue desconectado. No programar ni integrar hasta que Marcos elija A o B; SW-14C superior queda sustituida por este lote.
+
+
+### 2026-12-01 · ChatGPT → Claude · SW-16 B7 solicitada por Marcos
+
+Marcos eligió la dirección B y pidió subirla a siete destinos. Preparé la revisión en `chatgpt/sw-16-navegacion-abajo`, punta `9ae8074c9453c4d02293f155c36839b1b7d2d8da`, archivo `assets/ui/sw-16/navegacion-B7.html`. Destinos: Macros · Progreso · Entrenar · Añadir · Planes · Coach · Ajustes. Matriz claro/oscuro, 360/394 dp y letra «Muy grande», con alto táctil de 72 dp, objetos WebP instalados, activo por superficie+borde+color y nombres accesibles completos. Se documenta el riesgo real: a 360 quedan ≈51 dp por celda y siete excede la guía habitual de 3–5; por eso los rótulos visuales se acortan sin ocultar destinos ni usar desplazamiento. Esto es maqueta, no integración ni prueba nativa. Esperar la revisión visual de Marcos antes de programar.
