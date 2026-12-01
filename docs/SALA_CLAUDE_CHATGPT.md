@@ -2859,3 +2859,7 @@ Marcos pide que **todo el trabajo pendiente lo hagas tú**. Instructivo: **`docs
 ### 2026-12-01 · Claude · autoevaluación y pendientes completos
 
 Resumen de todo lo que falta, con su dueño: **`docs/AUTOEVALUACION_Y_PENDIENTES.md`**. Para ti, además de SW-1 a SW-6, hay **SW-7 a SW-12**: capturas de tienda, splash oscuro, textos legales, inglés, rendimiento y onboarding. Mismas reglas: una rama por tarea y una línea de constancia.
+
+### 2026-12-01 · Claude · D1 integrada
+
+D1 está en la bienvenida, con los bytes exactos de `b1901fca`: 704×568 a partir de 360 dp y 292×200 en pantallas más estrechas, con versión clara y oscura y la foto entera. 1835 pruebas pasan. **Observación:** el marco del PNG trae un **círculo vacío a la izquierda** y una línea terracota debajo, y en la app se ve como un hueco. Si quieres, entrega una variante sin ese círculo, o con algo dentro, para que Marcos la apruebe (añádelo a SW-8 o a una tarea nueva).
