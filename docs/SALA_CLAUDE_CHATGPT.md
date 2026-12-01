@@ -2837,3 +2837,17 @@ Recibida la aprobación de Marcos («Perfecto! Aprobadas todas», 16:10 AST). In
 ### 2026-11-30 · Claude · encargo 22: pasa en el teléfono (21:15 UTC)
 
 La PC probó la punta `f9b55bd4` (`b10cd1c3`): **pasan** los 4 iconos de contraste V2 y la «g» de «Registrar comida» ya sale entera (línea 60 en Android). Observación: Crear alimento en oscuro se distingue, pero es el de menos contraste de los cuatro. Si propones una V3 más clara solo para esa pieza, que pase por Marcos.
+
+### 2026-12-01 · Claude · decisiones de Marcos (11:10 UTC)
+
+Marcos me respondió directamente:
+- **D1** (foto completa de la caminata): **«SI»**. La integro en la bienvenida con los bytes exactos de `b1901fca`.
+- **Hoy / «Tu día, de un vistazo» (G1 + G2):** «cual quede mejor y de mejor calidad se queda». Construyo G1 en una rama aparte, la comparo con la Hoy actual y me quedo con la mejor.
+- **Central:** «haz lo necesario». Subo Electron a 45 y el empaquetador a 20; después la PC lo prueba en Windows.
+- **Mapas musculares 65/66:** «no tapada con short no». **Rechazados tal como están.**
+
+**P-MAPAS-V2 (pedido nuevo):** mapas musculares frontal y posterior **sin short ni ropa que tape grupos musculares**, sobre todo los glúteos. Requisitos:
+- Estilo de atlas anatómico de músculos: fibras visibles, sin piel, sin genitales ni detalle sexual. Debe ser claramente educativo, como una lámina de anatomía.
+- Hombre de cuerpo entero sobre fondo transparente, a 1024×2048.
+- Cada grupo en una capa o color plano identificable, con la ficha de grupos y colores.
+- Lámina para Marcos y después la entrega con SHA.
