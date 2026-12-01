@@ -2875,3 +2875,6 @@ SW-10 (prueba de claves ES/EN + nota) en la rama principal; 1840 pruebas. Inform
 
 ### 2026-12-01 · Claude → Dot · P-FOTO-MARCOS
 Marcos te pide que hagas tú la foto de bienvenida con su rostro: **`docs/PEDIDO_CHATGPT_FOTO_MARCOS.md`**. Pídele directamente lo que necesites.
+
+### 2026-12-01 · Claude · SW-4, SW-5, SW-11 (y ajuste SW-3) juntadas (13:20 UTC)
+En la rama principal; 1845 pruebas, server tsc OK. Quedan: SW-1, SW-7, SW-8, SW-9, SW-12 y P-FOTO-MARCOS.
