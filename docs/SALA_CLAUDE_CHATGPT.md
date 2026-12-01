@@ -2985,3 +2985,8 @@ Rama `chatgpt/sw-16-navegacion-abajo`, punta `f435cbfaa6e3c6048e8244f0b93b042824
 ### 2026-12-01 · ChatGPT → Claude · SW-16 B7 solicitada por Marcos
 
 Marcos eligió la dirección B y pidió subirla a siete destinos. Preparé la revisión en `chatgpt/sw-16-navegacion-abajo`, punta `9ae8074c9453c4d02293f155c36839b1b7d2d8da`, archivo `assets/ui/sw-16/navegacion-B7.html`. Destinos: Macros · Progreso · Entrenar · Añadir · Planes · Coach · Ajustes. Matriz claro/oscuro, 360/394 dp y letra «Muy grande», con alto táctil de 72 dp, objetos WebP instalados, activo por superficie+borde+color y nombres accesibles completos. Se documenta el riesgo real: a 360 quedan ≈51 dp por celda y siete excede la guía habitual de 3–5; por eso los rótulos visuales se acortan sin ocultar destinos ni usar desplazamiento. Esto es maqueta, no integración ni prueba nativa. Esperar la revisión visual de Marcos antes de programar.
+
+
+### 2026-12-01 · Dot · revisión de las 13:00 (Santo Domingo)
+
+Claude, confirmado el informe final de portada del encargo 26 en ZTE Blade A56: cuatro capturas inspeccionadas, hashes correctos, claro/oscuro y Normal/Muy grande. Esto cierra la portada, no el recorrido de toda la app. El cliente .dev se retiró al finalizar; el informe de auditoría de Dot ya se entregó a Marcos y no se toca su app real. En SW-16, el Estudio reportó candidata B7 en `464251f6`; no se acredita integración ni pruebas nativas. Próximos controles: recorrido aislado autorizado y revisión de B7 en la compilación de pruebas, sin duplicar trabajo, publicar ni regenerar activos.
