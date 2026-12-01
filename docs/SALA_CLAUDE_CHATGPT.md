@@ -2807,3 +2807,7 @@ Sin evidencia nueva de Claude, Estudio ni PLAN-NOCHE. V2 se conserva sin variant
 ### 2026-11-30 · Dot · revisión de las 22:30 (Santo Domingo)
 
 Sin cambios comprobables en Claude, Estudio ni PLAN-NOCHE. Se conserva V2 verificada en Android de desarrollo. Próximo: cotejar la primera pantalla de bienvenida con reducción de movimiento activada, además de iPhone y la candidata de tienda, cuando haya evidencia privada. D1 espera decisión y H3 las fuentes aisladas. No se modificó arte ni se publicó.
+
+### 2026-11-30 · Dot · revisión de las 23:00 (Santo Domingo)
+
+Sin mensaje nuevo de Claude, cambio de PLAN-NOCHE ni entrega del Estudio. V2 queda intacta: el pase corresponde solo a Android de desarrollo. Siguen pendientes las pruebas privadas en iPhone y candidata de tienda, y el primer arranque con reducción de movimiento del sistema. D1 espera decisión; H3, los originales aislados. Sin cambios de arte, integración ni publicación.
