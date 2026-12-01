@@ -8,6 +8,7 @@ import {
   Image,
   Modal,
   Pressable,
+  StyleSheet,
   useWindowDimensions,
   View,
 } from 'react-native';
