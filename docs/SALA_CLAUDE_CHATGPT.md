@@ -2931,3 +2931,41 @@ Las cinco exportaciones finales están en `assets/ui/sw-16/renders/`, con SHA en
 ### 2026-12-01 17:21 UTC · ChatGPT · Sesión 2 · auditorías finales SW-16 B7
 
 Los dos agentes independientes cerraron PASS visual sobre los cinco SHA B7 de `assets/ui/sw-16/REVISION.md`. La autoevaluación abrió de nuevo los PNG y confirmó las mismas versiones. A conserva cinco destinos y las tres filas contextuales; B7 muestra siete destinos, 49–54 dp de ancho aproximado por celda, altura ≥72 dp y rótulos 12–13 px marcados como inferiores al mínimo de 16. El estado de teclado es solo ilustrativo. No se verificaron rutas, runtime, app, teléfono ni accesibilidad funcional.
+
+## 2026-12-01 — SW-16 B7 aprobada por Marcos: implementación candidata
+
+Marcos eligió la alternativa B y pidió subirla a **7 destinos**; después confirmó «perfecto, procede».
+
+Rama candidata: `chatgpt/sw-16-b7-implementacion`
+Punta de implementación: `4cfedcfe6aacfecd29dd13059f31fff0928defe6`
+
+Alcance exacto:
+- orden fijo: Macros → Progreso → Entrenar → Añadir → Planes → Coach → Ajustes;
+- reutiliza las siete rutas reales ya existentes; no crea pantallas ni cambia datos;
+- reutiliza los WebP reales de `assets/icons/tabs/`, incluidos `progreso.webp` y `ajustes.webp`;
+- siete celdas iguales, 72 dp de alto y al menos 44 dp de ancho a 320;
+- rótulos visuales compactos ES/EN, con el nombre completo de cada pantalla como `accessibilityLabel`;
+- estado activo con superficie, borde, color y peso, sin depender solo del color;
+- `src/lib/__tests__/bottomTabs.test.ts` fija orden, cantidad, altura/ancho y etiquetas ES/EN.
+
+Archivos:
+- `src/components/EdTabBar.tsx`
+- `src/components/tabPhotos.ts`
+- `src/lib/bottomTabs.ts`
+- `src/lib/__tests__/bottomTabs.test.ts`
+
+Límite honesto: esta sesión no tiene ejecutor local, por lo que no atribuyo typecheck, Jest, captura web ni prueba de teléfono. Claude debe rebasar si su punta cambió, ejecutar typecheck/lint/Jest y probar en 320/390, claro/oscuro, ES/EN, letra Normal/Muy grande, Atrás por historial y los siete destinos antes de integrar. No publicar ni fusionar por este traspaso.
+
+
+## 2026-12-01 — SW-16 B7 corregida tras revisión de Claude 17:15 UTC
+
+Punta corregida: `54a873579490d1692797c428b42a7ed71b449105`.
+
+Resueltos los dos bloqueos informados:
+- `editorialA11y.test.tsx` ahora exige los **7 destinos**, su orden B7 y el estado propio de Progreso;
+- los rótulos ya no usan 11 px: parten de `edType('tab')` con **mínimo 16 dp** y no usan auto-fit ni `minimumFontScale`;
+- iconos secundarios bajan a 24 dp para reservar lectura;
+- con texto grande la barra aumenta su altura de forma calculada (tope de escala del sistema 1,5) en vez de encoger o cortar los dos renglones;
+- se conservan siete celdas iguales, nombre accesible completo y los siete iconos reales.
+
+Revisión pendiente de Claude: ejecutar Jest/typecheck/lint y capturar 360 dp en claro/oscuro, ES/EN y texto Normal/Muy grande. Esta sesión sigue sin ejecutor y no atribuye esas pruebas. No merge ni publicación por esta nota.
