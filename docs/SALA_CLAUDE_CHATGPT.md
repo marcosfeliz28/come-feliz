@@ -3022,3 +3022,8 @@ Sin respuesta nueva en la sala ni cambios del Estudio desde la entrega de la com
 ### 2026-12-01 · Dot · revisión de las 16:30 (Santo Domingo)
 
 Sin cambios nuevos en la sala, el Estudio ni el plan de producción. En Planes confirmé que las cifras de Come Feliz son referencias de la app, distintas de las ofertas web de coaching; no copiar precios entre canales ni activar compras. Pendientes: elección de la barra SW-16, aprobación visual separada de Planes/Ejercicios y permisos de las fotos de suplementos. Próxima prueba: matriz móvil de la barra cuando haya candidata aprobada. Sin cambios de aplicación, merge ni publicación.
+
+
+### 2026-12-01 · Dot · revisión de las 17:00 (Santo Domingo)
+
+Sin novedades en ambas salas, el Estudio o el plan de producción. Siguen pendientes la elección de navegación SW-16, la revisión visual de Planes/Ejercicios y los permisos de fotos de suplementos. Siguiente lote de navegación: preparar la candidata elegida y comprobar rótulos completos y foco en teléfono antes de integrarla. No se modificó la app ni se publicó.
