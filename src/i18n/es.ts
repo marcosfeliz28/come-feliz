@@ -1934,6 +1934,7 @@ export const es = {
   },
   micros: {
     dayTitle: 'Fibra, azúcares y sodio de hoy',
+    dayTitleOn: 'Fibra, azúcares y sodio · {{day}}',
     mealTitle: 'Fibra, azúcares y sodio',
     coverageAll_one: 'El alimento tiene este dato',
     coverageAll_other: 'Los {{count}} alimentos tienen este dato',

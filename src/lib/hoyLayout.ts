@@ -94,3 +94,8 @@ export function shouldStackHoyHero(fontScale: number): boolean {
 
 /** Height (dp) of the photo block when the Hoy header is stacked: the photo keeps its look, the text takes what it needs. */
 export const HOY_HERO_STACKED_PHOTO_HEIGHT = 220;
+
+/** Key of the day micronutrients title: «de hoy» only on today; any other day uses the chosen day's own label. */
+export function microsTitleKey(age: number): 'micros.dayTitle' | 'micros.dayTitleOn' {
+  return age === 0 ? 'micros.dayTitle' : 'micros.dayTitleOn';
+}
