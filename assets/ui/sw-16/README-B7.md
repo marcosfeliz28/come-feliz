@@ -11,4 +11,6 @@ Destinos: **Macros · Progreso · Entrenar · Añadir · Planes · Coach · Ajus
 - El destino activo se distingue por superficie, borde y color.
 - No es barra deslizable y ningún destino queda oculto.
 
-Riesgo documentado: siete destinos exceden la recomendación habitual de 3–5 y dejan unos 51 dp por celda a 360. Esta es una maqueta previa a programación y prueba real.
+**Límite de producción:** siete destinos exceden la recomendación habitual de 3–5 y dejan ≈49 dp útiles por celda a 360 (≈54 dp a 394). Las etiquetas abreviadas de 12–13 px incumplen el mínimo de 16 px; esta variante solo documenta la petición de siete puntos y su costo visual. No integrar como está dibujada.
+
+La comparación revisable completa es `index.html`, con contenidos de muestra vacíos y una revisión de teclado. No reutilizar la maqueta histórica B7 con cifras de macros: sus valores no tienen fuente y fue reemplazada por la exportación editorial verificable.

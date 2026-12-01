@@ -48,13 +48,14 @@ def draw_phone(draw, x, y, width, height, option, theme, large, keyboard=False):
     text(draw,(x+width-18,y+7),"●●●  ▰",f(FONT_UI,10),c["muted"],"ra")
     draw.line((x,y+31,x+width,y+31),fill=c["line"],width=1)
     text(draw,(x+20,y+52),"Come Feliz",f(FONT_SERIF,21),c["ink"],"lm")
-    rr(draw,(x+width-63,y+36,x+width-20,y+78),13,c["surface"],c["line"],1)
-    cx=x+width-42; cy=y+56
-    draw.ellipse((cx-8,cy-8,cx+8,cy+8),outline=c["ink"],width=2)
-    draw.ellipse((cx-2.5,cy-2.5,cx+2.5,cy+2.5),fill=c["ink"])
-    for deg in range(0,360,45):
-        import math
-        a=math.radians(deg); draw.line((cx+10*math.cos(a),cy+10*math.sin(a),cx+13*math.cos(a),cy+13*math.sin(a)),fill=c["ink"],width=2)
+    if option=="A":
+        rr(draw,(x+width-63,y+36,x+width-20,y+78),13,c["surface"],c["line"],1)
+        cx=x+width-42; cy=y+56
+        draw.ellipse((cx-8,cy-8,cx+8,cy+8),outline=c["ink"],width=2)
+        draw.ellipse((cx-2.5,cy-2.5,cx+2.5,cy+2.5),fill=c["ink"])
+        for deg in range(0,360,45):
+            import math
+            a=math.radians(deg); draw.line((cx+10*math.cos(a),cy+10*math.sin(a),cx+13*math.cos(a),cy+13*math.sin(a)),fill=c["ink"],width=2)
     draw.line((x,y+89,x+width,y+89),fill=c["line"],width=1)
     left=x+21; right=x+width-21; maxw=right-left
     text(draw,(left,y+112),"MACROS · RESUMEN" if option=="A" else "MACROS",f(FONT_UI,11),c["muted"])
@@ -102,10 +103,12 @@ def draw_phone(draw, x, y, width, height, option, theme, large, keyboard=False):
                 text(draw,(xx+width/8,sy+38),"hábitos",f(FONT_UI,sizes[i],index=1),c["ink"],"mm")
             else: text(draw,(xx+width/8,sy+30),label,f(FONT_UI,sizes[i],index=1 if i==0 else 0),tc,"mm")
         draw.rounded_rectangle((x+width/8-11,navy-4,x+width/8+11,navy-2),radius=1,fill=c["accent"])
-    items=[("Macros","hoy"),("Ejercicios","ejercicios"),("Registrar","registrar"),("Planes","planes"),("Coach","coach")] if option=="A" else [("Macros","hoy"),("Progreso","progreso"),("Ejercicios","ejercicios"),("Registrar","registrar"),("Planes","planes"),("Coach","coach")]
+    items=[("Macros","hoy"),("Ejercicios","ejercicios"),("Registrar","registrar"),("Planes","planes"),("Coach","coach")] if option=="A" else [("Macros","hoy"),("Progre.","progreso"),("Entrena","ejercicios"),("Añadir","registrar"),("Planes","planes"),("Coach","coach"),("Ajustes","ajustes")]
     colw=width/len(items)
     for i,(label,asset) in enumerate(items):
         center=x+colw*(i+.5); img=Image.open(ASSETS/f"{asset}.webp").convert("RGBA").resize((31,31),Image.Resampling.LANCZOS)
+        if option=="B" and i==0:
+            rr(draw,(x+i*colw+1,navy+1,x+(i+1)*colw-1,navy+navh-1),9,c["accent_soft"],c["accent"],1)
         draw._image.paste(img,(int(center-15.5),int(navy+4)),img)
         fs=(13 if large else 12) if option=="B" else (17 if large else 16)
         ft=f(FONT_UI,fs,index=1 if i==0 else 0)
@@ -138,7 +141,7 @@ def render(theme,width,large,keyboard=False):
     draw_phone(d,outer,y,width,ph,"A",theme,large,keyboard)
     bx=outer+width+gap; draw_phone(d,bx,y,width,ph,"B",theme,large,keyboard)
     text(d,(outer,y+ph+22),"A · DOS NIVELES ABAJO   ·   recomendada",f(FONT_UI,15,index=1),c["ink"])
-    text(d,(bx,y+ph+22),"B · SEIS DESTINOS EN UNA FILA   ·   etiquetas pequeñas",f(FONT_UI,15,index=1),c["ink"])
+    text(d,(bx,y+ph+22),"B7 · SIETE DESTINOS EN UNA FILA   ·   etiquetas cortas",f(FONT_UI,15,index=1),c["ink"])
     gallery_y=y+ph+58
     text(d,(outer,gallery_y),"A · FILAS CONTEXTUALES RESTANTES",f(FONT_UI,13,index=1),c["muted"])
     rows=[("EJERCICIOS",["Inicio","Rutinas","Mapa","Historial"]),("PLANES",["Retos","A medida","Mis planes"]),("COACH",["Coach","Servicios","Mi resumen"])]
@@ -154,12 +157,12 @@ def render(theme,width,large,keyboard=False):
             text(d,(x0+cell_w/2,row_y+row_h/2),label,ft,c["ink"] if active else c["muted"],"mm")
             if active: d.rounded_rectangle((x0+cell_w/2-10,row_y+row_h-5,x0+cell_w/2+10,row_y+row_h-3),radius=1,fill=c["accent"])
     note_x=bx; note_y=gallery_y+4
-    text(d,(note_x,note_y),"B · LÍMITE DE ESPACIO",f(FONT_UI,13,index=1),c["muted"])
+    text(d,(note_x,note_y),"B7 · LÍMITE DE ESPACIO",f(FONT_UI,13,index=1),c["muted"])
     body=f(FONT_UI,16)
-    note_lines=wrap(d,"Seis destinos comparten el mismo ancho. La etiqueta más larga pierde lectura en una línea con texto ampliado.",body,width)
+    note_lines=wrap(d,"Siete destinos comparten el mismo ancho: 51 dp por celda a 360 dp. Las etiquetas compactas quedan bajo 16 px; se conserva el nombre completo como etiqueta accesible.",body,width)
     for i,line in enumerate(note_lines): text(d,(note_x,note_y+34+i*24),line,body,c["ink"])
     body2=f(FONT_UI,14)
-    note2=wrap(d,"Progreso queda visible; Macros y Coach siguen por resolver.",body2,width)
+    note2=wrap(d,"Ajustes gana una pestaña y el engranaje queda en A. B7 supera la recomendación habitual de 3–5 destinos.",body2,width)
     for i,line in enumerate(note2): text(d,(note_x,note_y+34+(len(note_lines)+1)*24+i*21),line,body2,c["muted"])
     out=OUT/f"sw16-{theme}-{width}-{'muy-grande' if large else 'normal'}{'-teclado' if keyboard else ''}.png"
     im.save(out,optimize=True)

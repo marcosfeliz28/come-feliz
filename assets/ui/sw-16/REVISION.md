@@ -1,49 +1,47 @@
 # SW-16 · comparación previa de navegación
 
-Estado: **candidatas para decisión de Marcos**. No se cambió `src/`, no se integró ni se probó en teléfono.
+Estado: **maquetas candidatas para decisión de Marcos**. No se cambió `src/`, no se integró en la app y no se probó en un teléfono.
 
-## Propuestas
+## Propuestas vigentes
 
-- **A — Dos niveles abajo (recomendada en el encargo):** conserva las cinco áreas globales y agrega una segunda fila contextual. En Macros: Resumen, Comidas, Agua y hábitos, Progreso. Divide contenido en páginas pequeñas; su costo es una barra inferior más alta y crear rutas propias.
-- **B — Seis destinos en una fila:** añade Progreso como sexto punto. La exportación enseña el costo de espacio: etiquetas de 12 px (Normal) y 13 px (Muy grande) a 360/394 dp; **incumple el mínimo de 16 px** del estándar y no se recomienda implementar tal como está dibujada.
+- **A — dos niveles abajo (recomendada por el encargo):** mantiene cinco destinos globales y agrega una fila contextual, excepto en Registrar. Macros: Resumen · Comidas · Agua y hábitos · Progreso. Ejercicios: Inicio · Rutinas · Mapa · Historial. Planes: Retos · A medida · Mis planes. Coach: Coach · Servicios · Mi resumen. Estos últimos tres grupos se muestran debajo de la comparación al mismo ancho del teléfono.
+- **B7 — siete destinos en una fila (solicitud posterior de Marcos):** Macros · Progreso · Entrenar · Añadir · Planes · Coach · Ajustes. El engranaje de Ajustes permanece solo en A para no duplicar el destino en B7. Las etiquetas visuales compactas usan nombres completos como `aria-label` en el prototipo HTML.
+- **Límite B7:** a 360 dp quedan ≈49 dp útiles por celda (≈54 dp a 394), con altura táctil 72 dp; supera la recomendación habitual de 3–5 destinos. Las etiquetas a 12–13 px incumplen el mínimo de 16 px. Se muestra como comparación del costo de espacio, no como opción lista para integrar.
+- La opción B6 (seis destinos) fue una versión previa antes de la petición B7. Se conserva en el historial de Git, no en la comparación vigente.
 
-Los iconos globales reutilizan los WebP fotográficos aprobados de `assets/icons/tabs/`. El cuerpo es un resumen vacío, sin datos nutricionales inventados ni arco parcial de progreso. Debajo de los teléfonos, tres muestras de las filas A (Ejercicios, Planes y Coach) usan el mismo ancho de 360 o 394 px y rótulos ampliados de 18 px. Son muestras de navegación, no páginas funcionales.
+El resumen de muestra está vacío y no incluye cifras nutricionales inventadas ni arco de progreso. Los iconos globales reutilizan las fotografías WebP aprobadas de `assets/icons/tabs/`. No se añadieron iconos fotográficos a la fila contextual.
 
-## Escenarios exportados
+## Exportaciones y SHA-256
 
-Cada comparación incluye ambas propuestas al mismo ancho; archivos y SHA finales:
+Cada comparación contiene A y B7; las filas contextuales de Ejercicios, Planes y Coach se muestran al ancho real de 360/394 px.
 
-| Archivo | Escenario | Dimensión | SHA-256 | Autor técnico |
-| --- | --- | ---: | --- | --- |
-| `renders/sw16-light-360-muy-grande.png` | Claro · 360 dp · Muy grande | 832×1172 | `3ba50b35e81b2e55395a78a011339de358c87242a2e06bfc0a8ca668d1bb099c` | PASS de archivo: composición, fotos y rótulos visibles; destinos de A con 16–18 px y toque ≥48 dp. B <16 px: defecto intencional documentado. |
-| `renders/sw16-light-394-muy-grande.png` | Claro · 394 dp · Muy grande | 900×1172 | `d2bcd0041eb12ba0d9124a963c7aa0257a14e48fd062596ba1221cb629024c91` | PASS de archivo: composición, fotos y rótulos visibles; destinos de A con 16–18 px y toque ≥48 dp. B <16 px: defecto intencional documentado. |
-| `renders/sw16-dark-360-muy-grande.png` | Oscuro · 360 dp · Muy grande | 832×1172 | `18e760aecf68659c827e236daeb3eb87a038239fcb8820fcebe9f4f6524cf7de` | PASS de archivo: composición, fotos y rótulos visibles; destinos de A con 16–18 px y toque ≥48 dp. B <16 px: defecto intencional documentado. |
-| `renders/sw16-dark-394-muy-grande.png` | Oscuro · 394 dp · Muy grande | 900×1172 | `936ddde6a873668cbbbcf47ef634056bab33b6cc7f865c2fc7c5b4f96c592c4c` | PASS de archivo: composición, fotos y rótulos visibles; destinos de A con 16–18 px y toque ≥48 dp. B <16 px: defecto intencional documentado. |
-| `renders/sw16-light-360-muy-grande-teclado.png` | Claro · 360 dp · Muy grande · teclado ilustrativo | 832×1172 | `6583147e927ea696a43d05be72ed626802be90572239330c4c3b1fe13e4700c7` | PASS de archivo: contenido desplazado visible y dos filas encima del teclado ilustrativo; no es teclado de sistema. |
+| Archivo | Escenario | Dimensión | SHA-256 |
+| --- | --- | ---: | --- |
+| `renders/sw16-light-360-muy-grande.png` | Claro · 360 dp · Muy grande | 832×1172 | `e00a44a2000d869f71e9ff9e32241f690d1d2ae3f20251ec0b6c119607f162fd` |
+| `renders/sw16-light-394-muy-grande.png` | Claro · 394 dp · Muy grande | 900×1172 | `f7e9c0b93a30a15160b69925b733070799727ce9f421a96a785661947b9310c2` |
+| `renders/sw16-dark-360-muy-grande.png` | Oscuro · 360 dp · Muy grande | 832×1172 | `8b11260bae14f46195f77e8b00095dcf4b750b73967a7b30070ab3b8ef039d11` |
+| `renders/sw16-dark-394-muy-grande.png` | Oscuro · 394 dp · Muy grande | 900×1172 | `260a13d22219e5f815ce12ba4525663dfe333296390668fe5a79388b1a54b0d9` |
+| `renders/sw16-light-360-muy-grande-teclado.png` | Claro · 360 dp · Muy grande · teclado ilustrativo | 832×1172 | `dbc88bd4304961bd5d1b5f43ec2392c2ba50b64d58c32a10a2c37dfcf5a1282b` |
 
-## Triple chequeo por SHA
+## Triple chequeo por hash final
 
-Los cinco PNG de la tabla se revisaron sobre los hashes indicados; cada dictamen corresponde a esos bytes exactos.
+Los tres pases están completos sobre los cinco hashes de arriba. B6 fue sustituida por B7 desde la solicitud posterior de Marcos; por eso las revisiones anteriores de B6 no se reutilizan.
 
-| Rol | Revisor | Alcance | Dictamen |
+| Pase | Responsable | Alcance | Dictamen |
 | --- | --- | --- | --- |
-| Autor técnico | ChatGPT · Sesión 2 | PNG completo ampliado; composición, activos, texto, áreas dibujadas, contraste y hashes | PASS; reabrió las cinco versiones finales |
-| Editorial independiente | Agente `/root/sw16_editorial_review` · 2026-12-01 | Abrió cada PNG, cotejó jerarquía, rótulos, filas y recortes | PASS en los cinco PNG; B no se aprueba como implementación por texto <16 px |
-| Producto independiente | Agente `/root/sw16_product_review` · 2026-12-01 | Abrió cada PNG, cotejó destinos, anchos, legibilidad, selección, áreas y teclado ilustrativo | PASS visual en los cinco; sin prueba de interacción/app/teléfono |
+| Autor técnico | ChatGPT · Sesión 2 | Reabrió los cinco PNG finales y cotejó hash, legibilidad, contenido y correcciones | PASS; alcance de archivo PNG |
+| Editorial independiente | `/root/sw16_editorial_review` · 2026-12-01 | Abrió los cinco PNG; cotejó jerarquía, rótulos, filas, B7 y recortes | PASS en los cinco como comparación; B7 no se recomienda para producción tal como está |
+| Producto independiente | `/root/sw16_product_review` · 2026-12-01 | Abrió los cinco PNG y revisó destinos, anchos, selección, teclado y touch targets dibujados | PASS visual en los cinco; acciones/runtime/app/teléfono no verificadas |
 
-Un cambio en los PNG invalida las auditorías para ese archivo. Aún falta la elección/aprobación de Marcos, la integración de Claude y la prueba en dispositivo.
+Las imágenes son composiciones de revisión generadas con Python/Pillow, fotos WebP locales y fuentes del repositorio; no son capturas de navegador, app ni móvil. Los nombres accesibles completos de B7 están en el código del prototipo HTML; no se pueden deducir del PNG. La quinta lámina simula teclado y posición desplazada; no acredita scroll real ni teclado del sistema. Los botones de navegación del HTML permiten cambiar el estado visual y conservan el nombre completo accesible, pero no abren rutas.
 
-## Verificación del autor
+## Medición y autoevaluación
 
-- Cuatro pasadas: composición y márgenes; correspondencia de fotos de pestañas; materiales/luz aplicables al carácter editorial de la interfaz; letra, contraste y recorte de los controles.
-- Contraste calculado para las parejas principales del token: 5.35:1 como mínimo entre acento terracota y superficie clara; 8.54:1 como mínimo entre texto/acento y superficie oscura de las parejas medidas. Esto no sustituye la revisión de color de fronteras ni prueba de accesibilidad en app.
-- Opción A: cinco destinos globales, 72 px de ancho medio a 360 dp; barra global 75 px y fila contextual 59 px; etiquetas globales 17–18 px en la vista ampliada; fila secundaria 17–18 px; cada columna supera 48×48 px.
-- Opción B: seis destinos globales, 60 px de ancho medio a 360 dp y etiquetas 12–13 px en la muestra, para mostrar la restricción real de espacio. No es candidata de producción sin rediseño.
-- Los PNG son composiciones editoriales generadas desde Python/Pillow con fotos WebP locales y fuentes del repositorio; **no** son capturas del navegador, aplicación o móvil. La quinta lámina usa un teclado genérico dibujado como ilustración y muestra la sección de comidas en posición desplazada, con las dos filas encima del teclado. `index.html` es el prototipo editable con selectores para ancho, tema, tamaño de texto y teclado, pero no representa una navegación funcional ni teclado de sistema validado.
-- Instrucciones releídas antes de estas exportaciones: skill `7b6b94e9…`, recordatorio `f49e0ed8…`, prompt maestro `c358f09f…`, auditoría `5fa85dd3…`, prompt por pieza `fb083c44…`; hashes completos permanecen accesibles en el historial de trabajo/Git.
+- Colores de texto/acento medidos contra superficies principales: mínimo 5.35:1 en claro y 8.54:1 en oscuro para las parejas medidas. No sustituye prueba de fronteras/estados en app.
+- A: cinco destinos globales (~72 dp por destino a 360), barra de ~75 dp; la fila contextual tiene 57–59 dp de alto y ≥90 dp por columna. Etiquetas 16–18 px.
+- B7: siete destinos globales (~49 dp útiles por columna a 360, ~54 dp a 394), barra de 72–75 dp; etiquetas compactas 12–13 px. La celda activa tiene superficie, borde, texto y subrayado.
+- Teclado: el ejemplo muestra «Resumen · contenido desplazado» y «Tus comidas» con las barras arriba del teclado ilustrativo.
+- Las primeras maquetas B6 y B7 históricas incluían cifras de macros no respaldadas. Sus páginas ahora avisan que están sustituidas y enlazan a esta comparación, sin mostrar las cifras como válidas.
+- La revisión de cada pieza se inicia releyendo skill `7b6b94e9…`, recordatorio `f49e0ed8…`, prompt maestro `c358f09f…`, auditoría `5fa85dd3…` y prompt por pieza `fb083c44…`.
 
-## Entrega pendiente de Marcos
-
-1. Elegir A o B; A es la propuesta que conserva legibilidad con tamaño muy grande.
-2. Indicar si la escala **Pequeña** de SW-14a basta o si también se debe reducir **Normal**. Esta etapa no cambia escalas.
-3. Después de la decisión, preparar rutas/páginas en una tarea de implementación separada; no inferir aprobación de pantalla productiva por la elección de maqueta.
+Faltan la elección de Marcos entre A y B7, la decisión de Pequeña/Normal de SW-14, la implementación posterior y las pruebas reales de app/dispositivo. Ninguno de esos estados se presume por la aprobación de una maqueta.
