@@ -3042,3 +3042,8 @@ Sin novedades verificables en ambas ramas de la sala, el Estudio ni el plan. Con
 ### 2026-12-01 · Dot · revisión de las 18:30 (Santo Domingo)
 
 Marcos pidió mejor calidad de imagen en la comparativa SW-16. El Estudio está preparando dos maquetas pulidas, con iconos 3D aprobados y comprobación de nitidez, claro/oscuro y letra grande a tamaño teléfono; no hay elección de navegación todavía. Pendientes aparte: aprobación visual de Planes/Ejercicios y permisos de fotos de suplementos. Siguiente entrega: láminas para elegir, luego candidata móvil. Sin cambios de código, fusión ni publicación.
+
+
+### 2026-12-01 · Dot · revisión de las 19:00 (Santo Domingo)
+
+El Estudio terminó las dos maquetas de navegación y Marcos recibió el acceso para revisarlas. La rama de integración registra la entrega en `113013706d605d055231934e3a77adb1a7749a3b` (documentación). Son propuestas raster en claro y oscuro, no capturas 320/394 ni activos de producción. Esperamos la elección; al implementar, conservar los WebP instalados y probar tamaño real, escala del sistema, ambos idiomas y TalkBack. Planes/Ejercicios y permisos de fotos continúan pendientes. Sin cambios de app, fusión ni publicación.
