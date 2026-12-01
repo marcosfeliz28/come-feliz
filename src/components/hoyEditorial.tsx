@@ -372,7 +372,7 @@ export function latestMeal(entries: LogEntry[]): { meal: MealType; items: LogEnt
  * for it), or an honest empty state that opens «Registrar comida». The empty state shows ChatGPT's approved Dominican plate
  * photo (07) as an illustration, not as something the person ate.
  */
-export function MealPhotoCard({ entries, onOpen, onAdd }: { entries: LogEntry[]; onOpen: (meal: MealType) => void; onAdd: () => void }) {
+export function MealPhotoCard({ entries, onOpen, onAdd, isToday = true }: { entries: LogEntry[]; onOpen: (meal: MealType) => void; onAdd: () => void; isToday?: boolean }) {
   const { t } = useTranslation();
   const c = useColors();
   const light = useIsLight();
