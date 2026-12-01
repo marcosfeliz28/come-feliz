@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, Pressable, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
+import { AccessibilityInfo, Pressable, useWindowDimensions, View, type ImageSourcePropType, type ScrollView } from 'react-native';
 import { Text } from '../../components/typography';
 
 import { AdBanner } from '../../components/AdBanner';
@@ -15,6 +15,7 @@ import { MilestoneCard, StreakLine } from '../../components/StreakCard';
 import { MacrosSwitch, SettingsGear } from '../../components/areaHeader';
 import { ED, EdBrand, EdIconButton, EdScreen, EdSectionTitle, EdTitle } from '../../components/editorial';
 import { BalanceCard, HoyHeroLight, MealPhotoCard, MoveRoutineCard, MovementCard, NutritionCard, TodayPlanCard, WaterCard } from '../../components/hoyEditorial';
+import { HeroButton, HOY_G1, HoyG1Top } from '../../components/hoyG1';
 import { TuDiaCard } from '../../components/TuDiaCard';
 import { DayHeader, MealRow, NextStepCard, WhatToEatCard } from '../../components/today';
 import { HIGGSFIELD_ICONS, TANDA3_OBJECTS } from '../../components/approvedObjects';
@@ -97,6 +98,9 @@ export default function TodayScreen() {
   const [water, setWaterState] = useState(0);
   const [weight, setWeight] = useState<WeightRow | null>(null);
   const [streak, setStreak] = useState<Streak | null>(null);
+  // G1: «Ver detalle del día» scrolls to the detail section.
+  const scrollRef = useRef<ScrollView>(null);
+  const detailY = useRef(0);
   const [ringView, setRingView] = useState<'kcal' | 'macros'>('kcal');
   /** The user said this day's log is complete (phase 6; used by the weekly summary). */
   const [complete, setComplete] = useState(false);
@@ -330,22 +334,27 @@ export default function TodayScreen() {
 
   // Summary, logging and water first; ideas, meals and the rest of the day after (side by side on
   // tablets and computers, one under the other on phones).
+  const tuDia = loaded ? (
+    <TuDiaCard
+      totals={totals}
+      goals={dayGoals}
+      empty={entries.length === 0}
+      view={ringView}
+      onToggleView={() => setRingView((v) => (v === 'kcal' ? 'macros' : 'kcal'))}
+      onEditGoal={() => router.push('/goals')}
+      hideNumbers={hideNumbers}
+      mealsLogged={MEAL_TYPES.filter((m) => entries.some((e) => e.meal === m)).length}
+      g1={HOY_G1}
+      onDetail={() => scrollRef.current?.scrollTo({ y: Math.max(0, detailY.current - 12), animated: !reducedMotion })}
+    />
+  ) : (
+    <View accessibilityLabel={t('common.loading')} style={{ height: 380, borderRadius: radius.xl, backgroundColor: c.surfaceAlt }} />
+  );
+
   const first = (
     <>
-      {loaded ? (
-        <TuDiaCard
-          totals={totals}
-          goals={dayGoals}
-          empty={entries.length === 0}
-          view={ringView}
-          onToggleView={() => setRingView((v) => (v === 'kcal' ? 'macros' : 'kcal'))}
-          onEditGoal={() => router.push('/goals')}
-          hideNumbers={hideNumbers}
-          mealsLogged={MEAL_TYPES.filter((m) => entries.some((e) => e.meal === m)).length}
-        />
-      ) : (
-        <View accessibilityLabel={t('common.loading')} style={{ height: 380, borderRadius: radius.xl, backgroundColor: c.surfaceAlt }} />
-      )}
+      {/* G1 shows the summary card at the top of the screen (HoyG1Top), not here. */}
+      {!HOY_G1 && tuDia}
 
       {/* A message from the coach only when there is a real one (board 1, third view). */}
       {age === 0 && coachMessage && (
@@ -454,8 +463,29 @@ export default function TodayScreen() {
 
   return (
     <View style={{ flex: 1 }}>
-      <EdScreen contentStyle={[wide ? { maxWidth: 1200 } : null, light ? { paddingTop: 0 } : null]}>
-        {light ? (
+      <EdScreen scrollRef={scrollRef} contentStyle={[wide ? { maxWidth: 1200 } : null, light || HOY_G1 ? { paddingTop: 0 } : null]}>
+        {HOY_G1 ? (
+          <>
+            <HoyG1Top
+              dayLabel={dayLabel}
+              right={
+                <View style={{ flexDirection: 'row', columnGap: 4 }}>
+                  {!light && <HeroButton icon="notifications-outline" label={t('editorial.openReminders')} onPress={() => router.push('/reminders')} />}
+                  <HeroButton icon="settings-outline" label={t('tabs.settings')} onPress={() => router.push('/settings')} />
+                </View>
+              }
+              onPrev={() => goTo(addDays(date, -1))}
+              onNext={() => goTo(addDays(date, 1))}
+              nextDisabled={date >= today}
+            >
+              {locked ? null : tuDia}
+            </HoyG1Top>
+            <View style={{ paddingHorizontal: ED.inset }}>
+              <Text style={{ color: c.text, fontSize: font.body }}>{age === 0 ? greeting : formatDateLong(date, locale)}</Text>
+            </View>
+            <MacrosSwitch value="today" />
+          </>
+        ) : light ? (
           <HoyHeroLight title={dayLabel} subtitle={age === 0 ? t('editorial.daySubtitle') : formatDateLong(date, locale)} right={<SettingsGear />} below={<MacrosSwitch value="today" />} />
         ) : (
           <>
@@ -506,13 +536,13 @@ export default function TodayScreen() {
                 onOpen={(meal) => router.push({ pathname: '/meal', params: { meal, date } })}
                 onAdd={() => openAdd(suggestedMeal())}
               />
-              {light && !hideNumbers && <BalanceCard totals={totals} goals={dayGoals} />}
+              {light && !HOY_G1 && !hideNumbers && <BalanceCard totals={totals} goals={dayGoals} />}
               <NutritionCard entries={entries} onMeal={(meal, logged) => (logged ? router.push({ pathname: '/meal', params: { meal, date } }) : openAdd(meal))} />
               <TodayPlanCard state={habits} date={date} error={habitsError} onToggle={toggleHabitToday} onOpenHabits={() => router.push('/habits')} label={label} />
             </View>
 
             {/* What the app already did on this screen, kept below the design: summary, ideas, meals and the day's tools. */}
-            <View style={{ paddingHorizontal: ED.margin, paddingTop: ED.group - ED.gap, gap: spacing.xl }}>
+            <View onLayout={(e) => (detailY.current = e.nativeEvent.layout.y)} style={{ paddingHorizontal: ED.margin, paddingTop: ED.group - ED.gap, gap: spacing.xl }}>
               <EdSectionTitle>
                 {t('editorial.detailTitle')}
               </EdSectionTitle>
