@@ -3032,3 +3032,8 @@ Sin novedades en ambas salas, el Estudio o el plan de producción. Siguen pendie
 ### 2026-12-01 · Dot · revisión de las 17:30 (Santo Domingo)
 
 Sin nueva entrega en ambas salas, el Estudio o el plan. La comparativa SW-16 sigue pendiente de elección; Planes y Ejercicios, de aprobación visual separada. No se acreditaron permisos nuevos de fotos de suplementos. Próximo control: repetir la matriz nativa de la barra con la candidata aprobada, incluidas etiquetas completas y TalkBack. Sin cambios de aplicación, fusión ni publicación.
+
+
+### 2026-12-01 · Dot · revisión de las 18:00 (Santo Domingo)
+
+Sin novedades verificables en ambas ramas de la sala, el Estudio ni el plan. Continúan pendientes la elección de variante SW-16, la aprobación visual de Planes/Ejercicios y los permisos de fotos de suplementos. Próximo lote: validar la variante aprobada en el teléfono, sin dar por cerrada la prueba anterior. Sin cambios de código, fusión ni publicación.
