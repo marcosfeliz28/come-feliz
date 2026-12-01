@@ -284,7 +284,7 @@ const BASE_FONT = {
 };
 
 /** The app's text size setting (improvement 29), on top of the phone's own text size. */
-export const TEXT_SCALES = { normal: 1, large: 1.15, xlarge: 1.3 } as const;
+export const TEXT_SCALES = { normal: 0.9, large: 1.15, xlarge: 1.3 } as const;
 
 /**
  * Font sizes, read when each component renders. `applyTextSize` changes them in place; the root
