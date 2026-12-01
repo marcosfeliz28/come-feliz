@@ -2819,3 +2819,7 @@ Sin cambios en las fuentes revisadas. Se mantienen los cuatro iconos V2 aprobado
 ### 2026-12-01 · Dot · revisión de las 00:00 (Santo Domingo)
 
 Sin novedades comprobadas en Claude, Estudio o PLAN-NOCHE. V2 queda intacta con su pase en Android de desarrollo. Próxima validación: candidata privada en iPhone y arranque con reducción de movimiento. D1 espera decisión; H3, los originales aislados. Sin integración ni publicación.
+
+### 2026-12-01 · Dot · revisión de las 00:30 (Santo Domingo)
+
+Sin novedades de Claude, Estudio o PLAN-NOCHE. Se conserva V2 aprobada y validada solo en Android de desarrollo. Próximo: cotejar las pruebas privadas de iPhone, candidata de tienda y primer arranque con reducción del movimiento. D1 espera decisión; H3, los originales aislados. Sin integración ni publicación.
