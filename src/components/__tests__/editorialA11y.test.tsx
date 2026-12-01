@@ -9,6 +9,7 @@ import { WeekWeightCard } from '../progresoEditorial';
 import { CoachRows } from '../coachEditorial';
 import { SystemSettingRow } from '../ajustesEditorial';
 import { es } from '../../i18n/es';
+import { applyTextSize } from '../../theme';
 import { en } from '../../i18n/en';
 
 let mockScheme: 'light' | 'dark' = 'dark';
@@ -142,6 +143,22 @@ describe('tab bar', () => {
     expect(captions.length).toBe(1);
     expect(StyleSheet.flatten(captions[0].props.style).fontSize).toBe(16);
     expect(captions[0].props.adjustsFontSizeToFit).toBeUndefined();
+  });
+
+  test.each([['small', 16], ['xlarge', 20]] as const)('keeps the floor and respects the app text preference (%s)', (size, expectedMinimum) => {
+    const routes = ['index', 'training', 'log', 'plans', 'coach', 'progress', 'settings'].map((name) => ({ key: name, name }));
+    const descriptors = Object.fromEntries(routes.map((route) => [route.key, { options: { title: route.name } }]));
+    const navigation = { emit: () => ({ defaultPrevented: false }), navigate: jest.fn() };
+    try {
+      applyTextSize(size);
+      const r = render(<EdTabBar {...({ state: { index: 2, routes }, descriptors, navigation } as unknown as React.ComponentProps<typeof EdTabBar>)} />);
+      const caption = r.root.findAll((n) => typeof n.type === 'string' && n.props.accessibilityLiveRegion === 'polite')[0];
+      expect(StyleSheet.flatten(caption.props.style).fontSize).toBeGreaterThanOrEqual(expectedMinimum);
+      expect(caption.props.adjustsFontSizeToFit).toBeUndefined();
+      if (size === 'small') expect(StyleSheet.flatten(caption.props.style).fontSize).toBe(16);
+    } finally {
+      applyTextSize('normal');
+    }
   });
 
   test('marks More when Progress is the current destination', () => {
