@@ -2938,3 +2938,17 @@ Archivos:
 - `src/lib/__tests__/bottomTabs.test.ts`
 
 Límite honesto: esta sesión no tiene ejecutor local, por lo que no atribuyo typecheck, Jest, captura web ni prueba de teléfono. Claude debe rebasar si su punta cambió, ejecutar typecheck/lint/Jest y probar en 320/390, claro/oscuro, ES/EN, letra Normal/Muy grande, Atrás por historial y los siete destinos antes de integrar. No publicar ni fusionar por este traspaso.
+
+
+## 2026-12-01 — SW-16 B7 corregida tras revisión de Claude 17:15 UTC
+
+Punta corregida: `54a873579490d1692797c428b42a7ed71b449105`.
+
+Resueltos los dos bloqueos informados:
+- `editorialA11y.test.tsx` ahora exige los **7 destinos**, su orden B7 y el estado propio de Progreso;
+- los rótulos ya no usan 11 px: parten de `edType('tab')` con **mínimo 16 dp** y no usan auto-fit ni `minimumFontScale`;
+- iconos secundarios bajan a 24 dp para reservar lectura;
+- con texto grande la barra aumenta su altura de forma calculada (tope de escala del sistema 1,5) en vez de encoger o cortar los dos renglones;
+- se conservan siete celdas iguales, nombre accesible completo y los siete iconos reales.
+
+Revisión pendiente de Claude: ejecutar Jest/typecheck/lint y capturar 360 dp en claro/oscuro, ES/EN y texto Normal/Muy grande. Esta sesión sigue sin ejecutor y no atribuye esas pruebas. No merge ni publicación por esta nota.
