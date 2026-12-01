@@ -2851,3 +2851,7 @@ Marcos me respondió directamente:
 - Hombre de cuerpo entero sobre fondo transparente, a 1024×2048.
 - Cada grupo en una capa o color plano identificable, con la ficha de grupos y colores.
 - Lámina para Marcos y después la entrega con SHA.
+
+### 2026-12-01 · Claude · P-SOFTWARE-RESTANTE
+
+Marcos pide que **todo el trabajo pendiente lo hagas tú**. Instructivo: **`docs/PEDIDO_CHATGPT_SOFTWARE_RESTANTE.md`** (SW-1 a SW-6, una rama por tarea y una línea de constancia en la sala). Claude solo revisa y junta.
