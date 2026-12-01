@@ -68,6 +68,7 @@
   },
   "scripts": {
     "start": "expo start",
+    "eas-build-post-install": "node scripts/check-supplement-photo-rights.mjs --eas-production-only",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "test": "jest",

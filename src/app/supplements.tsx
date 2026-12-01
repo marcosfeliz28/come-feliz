@@ -60,8 +60,9 @@ const IndexRow = memo(function IndexRow({ id, title, meta, a11y, first }: RowPro
 
 type TileProps = { category: SupplementCategory; name: string; count: number; a11y: string; selected: boolean; size: number; large: boolean; onPress: (c: SupplementCategory) => void };
 
-/** One category tile: its photograph (a rounded square), the name and how many entries it holds. A press filters the index. */
+/** One category tile: its product-package reference photo, category, context label and count. A press filters the index. */
 const CategoryTile = memo(function CategoryTile({ category, name, count, a11y, selected, size, large, onPress }: TileProps) {
+  const { t } = useTranslation();
   const c = useColors();
   const isLight = useIsLight();
   const photo = SUPPLEMENT_CATEGORY_PHOTOS[category];
@@ -69,7 +70,7 @@ const CategoryTile = memo(function CategoryTile({ category, name, count, a11y, s
     <Pressable
       onPress={() => onPress(category)}
       accessibilityRole="button"
-      accessibilityLabel={a11y}
+      accessibilityLabel={`${a11y}. ${t('supplements.ed.packageReference')}`}
       accessibilityState={{ selected }}
       {...webPressed(selected)}
       style={({ pressed }) => ({ width: size, opacity: pressed ? 0.8 : 1 })}
@@ -83,9 +84,10 @@ const CategoryTile = memo(function CategoryTile({ category, name, count, a11y, s
         />
         {selected ? <View pointerEvents="none" style={{ position: 'absolute', top: -6, left: -6, right: -6, bottom: -6, borderRadius: 16, borderWidth: 3, borderColor: c.edPeach }} /> : null}
       </View>
-      <View style={{ flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 7, paddingTop: 10, minHeight: 52 }}>
-        <Text style={{ flex: 1, minWidth: 0, color: selected ? c.edPeach : c.text, fontSize: sz(16), lineHeight: Math.round(sz(16) * 1.4), fontWeight: '600' }}>{name}</Text>
-        <Text style={{ color: c.edMuted, fontSize: sz(16), lineHeight: Math.round(sz(16) * 1.4), fontWeight: '500', fontVariant: ['tabular-nums'] }}>{count}</Text>
+      <View style={{ alignItems: 'center', gap: 2, paddingTop: 10, minHeight: 78 }}>
+        <Text style={{ width: '100%', color: selected ? c.edPeach : c.text, fontSize: sz(16), lineHeight: Math.round(sz(16) * 1.4), fontWeight: '600', textAlign: 'center' }}>{name}</Text>
+        <Meta style={{ fontSize: sz(14), lineHeight: Math.round(sz(14) * 1.35), textAlign: 'center' }}>{t('supplements.ed.packageReference')}</Meta>
+        <Text style={{ color: c.edMuted, fontSize: sz(16), lineHeight: Math.round(sz(16) * 1.4), fontWeight: '500', fontVariant: ['tabular-nums'], textAlign: 'center' }}>{count}</Text>
       </View>
     </Pressable>
   );
