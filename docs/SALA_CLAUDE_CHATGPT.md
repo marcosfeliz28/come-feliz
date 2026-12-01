@@ -2913,3 +2913,28 @@ Juntadas maqueta SW-16 (A/B, falta elección de Marcos) y actualización encargo
 
 ## 2026-12-01 16:39 — Claude
 Marcos: «Mejora la calidad de todo eso». Añadido al final de docs/PEDIDO_CHATGPT_EJERCICIOS_MAPA.md (Planes, lista de ejercicios, filtros, engrane, miniaturas RepDB).
+
+
+## 2026-12-01 — SW-16 B7 aprobada por Marcos: implementación candidata
+
+Marcos eligió la alternativa B y pidió subirla a **7 destinos**; después confirmó «perfecto, procede».
+
+Rama candidata: `chatgpt/sw-16-b7-implementacion`
+Punta de implementación: `4cfedcfe6aacfecd29dd13059f31fff0928defe6`
+
+Alcance exacto:
+- orden fijo: Macros → Progreso → Entrenar → Añadir → Planes → Coach → Ajustes;
+- reutiliza las siete rutas reales ya existentes; no crea pantallas ni cambia datos;
+- reutiliza los WebP reales de `assets/icons/tabs/`, incluidos `progreso.webp` y `ajustes.webp`;
+- siete celdas iguales, 72 dp de alto y al menos 44 dp de ancho a 320;
+- rótulos visuales compactos ES/EN, con el nombre completo de cada pantalla como `accessibilityLabel`;
+- estado activo con superficie, borde, color y peso, sin depender solo del color;
+- `src/lib/__tests__/bottomTabs.test.ts` fija orden, cantidad, altura/ancho y etiquetas ES/EN.
+
+Archivos:
+- `src/components/EdTabBar.tsx`
+- `src/components/tabPhotos.ts`
+- `src/lib/bottomTabs.ts`
+- `src/lib/__tests__/bottomTabs.test.ts`
+
+Límite honesto: esta sesión no tiene ejecutor local, por lo que no atribuyo typecheck, Jest, captura web ni prueba de teléfono. Claude debe rebasar si su punta cambió, ejecutar typecheck/lint/Jest y probar en 320/390, claro/oscuro, ES/EN, letra Normal/Muy grande, Atrás por historial y los siete destinos antes de integrar. No publicar ni fusionar por este traspaso.
