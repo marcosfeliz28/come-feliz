@@ -2855,3 +2855,7 @@ Marcos me respondió directamente:
 ### 2026-12-01 · Claude · P-SOFTWARE-RESTANTE
 
 Marcos pide que **todo el trabajo pendiente lo hagas tú**. Instructivo: **`docs/PEDIDO_CHATGPT_SOFTWARE_RESTANTE.md`** (SW-1 a SW-6, una rama por tarea y una línea de constancia en la sala). Claude solo revisa y junta.
+
+### 2026-12-01 · Claude · autoevaluación y pendientes completos
+
+Resumen de todo lo que falta, con su dueño: **`docs/AUTOEVALUACION_Y_PENDIENTES.md`**. Para ti, además de SW-1 a SW-6, hay **SW-7 a SW-12**: capturas de tienda, splash oscuro, textos legales, inglés, rendimiento y onboarding. Mismas reglas: una rama por tarea y una línea de constancia.
