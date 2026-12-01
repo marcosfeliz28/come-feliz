@@ -8,10 +8,24 @@ import { FONT_FAMILY } from '../theme';
  * plain ones, so the font is set in one place; a style given by the screen (size, weight, color)
  * still applies on top.
  */
-export function Text({ style, ...props }: ComponentPropsWithRef<typeof RNText>) {
-  return <RNText {...props} style={[{ fontFamily: FONT_FAMILY }, style]} />;
+const MAX_FONT_SIZE_MULTIPLIER = 1.5;
+
+export function Text({ style, maxFontSizeMultiplier, ...props }: ComponentPropsWithRef<typeof RNText>) {
+  return (
+    <RNText
+      {...props}
+      maxFontSizeMultiplier={maxFontSizeMultiplier ?? MAX_FONT_SIZE_MULTIPLIER}
+      style={[{ fontFamily: FONT_FAMILY }, style]}
+    />
+  );
 }
 
-export function TextInput({ style, ...props }: ComponentPropsWithRef<typeof RNTextInput>) {
-  return <RNTextInput {...props} style={[{ fontFamily: FONT_FAMILY }, style]} />;
+export function TextInput({ style, maxFontSizeMultiplier, ...props }: ComponentPropsWithRef<typeof RNTextInput>) {
+  return (
+    <RNTextInput
+      {...props}
+      maxFontSizeMultiplier={maxFontSizeMultiplier ?? MAX_FONT_SIZE_MULTIPLIER}
+      style={[{ fontFamily: FONT_FAMILY }, style]}
+    />
+  );
 }
