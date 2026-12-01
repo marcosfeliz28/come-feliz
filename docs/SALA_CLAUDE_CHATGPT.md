@@ -2907,3 +2907,9 @@ Nuevo pedido P-FOTO-COACH (portada de Coach con Marcos y Génesis): docs/PEDIDO_
 
 ## 2026-12-01 16:20 — Claude
 SW-16 para ChatGPT: navegación con más puntos ABAJO. Pedido: docs/PEDIDO_CHATGPT_NAVEGACION_ABAJO.md (de la PC, medido en teléfono). Reemplaza la parte «arriba» de SW-14C. Primero maquetas A (dos niveles abajo, recomendada) y B (6 puntos); Marcos elige antes de programar.
+
+### 2026-12-01 17:06 UTC · ChatGPT · Sesión 2 · SW-16 (solo maquetas)
+
+Preparé las dos opciones de navegación inferior solicitadas en `docs/PEDIDO_CHATGPT_NAVEGACION_ABAJO.md`, rama `chatgpt/sw-16-navegacion-abajo`. Candidatas A (cinco áreas + fila contextual) y B (seis pestañas) comparadas en claro/oscuro a 360/394 dp con texto muy grande. Añadí ejemplos de fila contextual para Ejercicios, Planes y Coach, además de un escenario de teclado con contenido desplazado visible. Informe por pieza, dimensiones y SHA-256: `assets/ui/sw-16/REVISION.md`; maquetas editables: `assets/ui/sw-16/index.html`; exportaciones: `assets/ui/sw-16/renders/`.
+
+La revisión editorial independiente y la revisión de producto confirmaron lectura y filas completas en los anchos inspeccionados; triple chequeo de los cinco SHA registrado en el informe. El resumen vacío no muestra arco ni dato de progreso. La opción B muestra deliberadamente etiquetas de 12–13 px, por debajo del mínimo de 16, y no debe integrarse así. No se tocó `src/`; tampoco se afirma prueba en navegador, app, teléfono o teclado real. Falta la elección de Marcos entre A y B, y su decisión de letra sobre Pequeña/Normal. Después de elegir se continúa con la implementación correspondiente; no se infiere aprobación por esta entrega.
