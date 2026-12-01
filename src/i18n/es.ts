@@ -1006,6 +1006,7 @@ export const es = {
     modeSimpleHint: 'Lo esencial para anotar y ver tu día. Puedes pasar a Avanzado cuando quieras.',
     modeAdvancedHint: 'Todo lo de Sencillo y además medidas, fotos de progreso y comparar semanas y meses.',
     textSizeTitle: 'Tamaño de la letra',
+    textSmall: 'Pequeña',
     textNormal: 'Normal',
     textLarge: 'Grande',
     textXLarge: 'Muy grande',
