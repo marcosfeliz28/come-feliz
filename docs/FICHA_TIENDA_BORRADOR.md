@@ -1,11 +1,17 @@
 # Ficha de tienda: borrador (Google Play y App Store)
 
 **Para:** Marcos Feliz. **Estado:** borrador para que lo apruebes; no se subió nada a ninguna tienda.
-**Fecha:** 30 de noviembre de 2026. **Rama leída:** `claude/expo-calorie-counter-app-8ltevm` (commit `9be6da3d`).
+**Fecha:** revisado el 1 de diciembre de 2026. **Rama leída:** `claude/expo-calorie-counter-app-8ltevm` (commit `f2ff36dc`).
 
-> **Cómo se hizo.** Todo sale de **leer el código y los documentos del proyecto**. No se compiló ninguna build de tienda,
-> no se ejecutó `npm run verify:store`, no se abrió la app en un teléfono ni se miró el tráfico de red. Donde algo no se
+> **Cómo se hizo.** Todo sale de **leer el código y los documentos del proyecto**. No se compiló ninguna build firmada de tienda,
+> pero sí se exportó Android desde cero y `verify:store` confirmó 0 marcadores RepDB en 1.062 archivos. No se abrió la app en un teléfono ni se miró el tráfico de red. Donde algo no se
 > pudo confirmar en el código lleva **[VERIFICAR]**. No hay ninguna clave en este documento.
+
+**Resultado de la revisión SW-4 (1 dic 2026):** se repasaron las 37 marcas pendientes originales. Se cerraron 6 con evidencia
+del código o de una exportación limpia: perfil imperial/métrico, visibilidad de suplementos, ausencia de SDK propios
+de analítica/fallos, enlaces web acotados, pantalla de porciones y control RepDB. Permanecen 31 marcas: decisiones de
+Marcos, validaciones legales o respuestas que solo pueden confirmarse en una build firmada, un teléfono o las consolas
+vigentes de Apple/Google. No se sustituyó ninguna de esas comprobaciones externas por una suposición.
 
 Reglas de marca aplicadas (de `docs/HANDOFF.md`, `CLAUDE.md` y `docs/TIENDAS_PREPARACION.md`, sección 5): Marcos Feliz es
 «Coach de fitness y de transformación» (`src/i18n/es.ts`, `coach.role`), nunca médico ni nutricionista; nada «garantizado»;
@@ -17,7 +23,7 @@ ninguna promesa de resultado ni de kilos; sin lenguaje médico; sin nombres de m
 
 La build de tienda es el perfil `production` de `eas.json`: solo lleva `EXPO_PUBLIC_API_URL` (ni
 `EXPO_PUBLIC_PLANS_PREVIEW` ni `EXPO_PUBLIC_INCLUDE_REPDB`). Con eso, `src/config.ts` da este estado
-(**[VERIFICAR]** con una build real y con `npm run verify:store`):
+(confirmado en una exportación Android limpia; falta contrastarlo con el AAB/IPA firmado):
 
 | Función | Estado en la build de tienda | Dónde se comprueba | ¿Va en la ficha? |
 |---|---|---|---|
@@ -32,7 +38,7 @@ La build de tienda es el perfil `production` de `eas.json`: solo lleva `EXPO_PUB
 | Chat cifrado con Marcos, formulario, «Mi plan», audio | **Apagado**: `/chat` muestra «Chat no disponible»; el micrófono ni entra en la build | `src/config.ts` `FEATURES.chat`; `src/app/chat.tsx`; `app.config.ts` (`COME_FELIZ_CHAT`, `RECORD_AUDIO` bloqueado) | No |
 | Mensajes del coach y su notificación | **Apagado** | `FEATURES.coachMessages` | No |
 | «Retos y planes» | **Visible como «Vista previa · contenido de ejemplo», compra no disponible** (`plansPreview` encendida, `plansStore` apagada) | `src/config.ts`; `es.ts` `plans.previewBadge`, `coachS2.buyOff`, `plans.hub.exampleNote` | **No**: no se anuncia nada que no se pueda comprar |
-| Semáforo de alimentos, catálogo de suplementos (512 fichas) | Existen en el código y los suplementos tienen una fila en Progreso (`src/app/(tabs)/progress.tsx`). **Sin aprobación profesional**. **[VERIFICAR]** si deben quedar visibles en la build de tienda: el revisor los verá aunque la ficha no los nombre | `docs/TIENDAS.md` («A propósito no se anuncia»); `docs/SALA_CLAUDE_CHATGPT.md` (suplementos sin aprobar); `docs/REVISION_SUPLEMENTOS_2026-11-29.md` | No |
+| Semáforo de alimentos, catálogo de suplementos (512 fichas) | Existen en el código y los suplementos están visibles desde Progreso en todas las variantes; no hay guarda de configuración en esa fila. **Sin aprobación profesional**. Decisión pendiente de Marcos: ocultarlos antes de tienda o aceptar que el revisor los verá aunque la ficha no los nombre | `src/app/(tabs)/progress.tsx` (ruta `/supplements`); `docs/TIENDAS.md` («A propósito no se anuncia»); `docs/REVISION_SUPLEMENTOS_2026-11-29.md` | No |
 | Planes Básico, Plus y Coach, paquete de 100 fotos | Compra real **solo si** hay claves de RevenueCat y productos creados. Sin ellas, la pantalla dice «No disponible en esta versión» | `src/lib/purchases.ts` (`if (!REVENUECAT.apiKey) return false`); `es.ts` `premium.status.unavailable` | **Solo en el bloque condicional** (§1.4) |
 | Foto con IA | Requiere plan Plus o Coach, `ANTHROPIC_API_KEY` en el servidor y el permiso de la persona | `src/lib/aiConsent.ts`, `src/lib/api.ts` (`analyzePhoto`), `docs/PAQUETE_TIENDA.md` §6.2 | **Solo en el bloque condicional** (§1.4) |
 | Anuncios (plan gratis) | Con los IDs de AdMob puestos en EAS; sin ellos, la build de tienda no muestra banner | `src/lib/ads.ts`, `app.config.ts` | Una línea, solo en el bloque condicional |
@@ -150,7 +156,7 @@ Come Feliz does not replace the advice of a doctor or dietitian. Nutrition value
 | «Modo Avanzado… fotos de progreso que se quedan solo en tu teléfono» | Las fotos no salen del teléfono salvo que la persona las comparta | `docs/PRIVACIDAD.md` §1; `es.ts` `privacyInfo.stay3` |
 | «sin cuenta» | Es cierto: la cuenta vinculada es opcional y solo sirve para recuperar compras | `es.ts` `account.body` |
 | «Resumen de tus últimos 7 días» | El historial gratis es de 7 días (`FREE_HISTORY_DAYS`) | `src/config.ts` |
-| «Libras y pies, o kilos y centímetros» | Opción del perfil | `es.ts` `profile` **[VERIFICAR]** en pantalla |
+| «Libras y pies, o kilos y centímetros» | Confirmado: el perfil ofrece `imperial` y `metric`, cambia los campos de estatura y muestra el peso en lb o kg | `src/components/ProfileForm.tsx`; `es.ts` `profile.imperial`, `profile.metric` |
 | Cierre de salud | Es el texto de la app (`onboarding.disclaimer`) más una frase de prudencia. Una sola vez, sin repetir | `es.ts` `onboarding.disclaimer` |
 
 Quitado a propósito respecto a `docs/TIENDAS.md`: «la forma más fácil», «te ayuda a llegar a ella» (suenan a promesa),
@@ -270,8 +276,8 @@ y `BILLING` en Android. El **micrófono no entra** en la build de tienda (`RECOR
 No hay ubicación, contactos, Salud (HealthKit) ni Face ID. **[VERIFICAR]** en el manifiesto de la primera build
 (Bundle Explorer de Play Console).
 
-**No hay analítica ni reporte de fallos propios** (ni Firebase, ni Sentry, ni Crashlytics): `docs/TIENDAS_PREPARACION.md`
-§3. **[VERIFICAR]** mirando `package.json` y el tráfico real de un teléfono.
+**No hay SDK propios de analítica ni reporte de fallos** (ni Firebase, ni Sentry, ni Crashlytics) en `package.json`,
+confirmado el 1 de diciembre. Falta comprobar el tráfico real de la build firmada en un teléfono.
 
 ### 3.3 Hoy está apagado: declarar cuando se encienda
 
@@ -368,7 +374,7 @@ categorías habituales y **todas las respuestas llevan [VERIFICAR] contra el for
 | Contenido generado por usuarios | **No** | La app no muestra contenido de otras personas (`docs/TIENDAS.md`, motivo 10) |
 | Mensajería o chat entre personas | **No en la 1.0** (chat apagado). **Sí cuando se encienda** (1 a 1 con el coach) | `src/config.ts` `FEATURES.chat` |
 | Publicidad | **Sí** (plan gratis) | `src/lib/ads.ts` |
-| Acceso web sin restricción | **No** (la app abre solo sus propias páginas legales y WhatsApp en la aplicación externa) | `src/lib/links.ts`; `src/app/coach-send.tsx`. **[VERIFICAR]** |
+| Acceso web sin restricción | **No** (la app no contiene navegador general: abre destinos concretos —páginas legales, WhatsApp y fuentes identificadas— en la aplicación externa) | `src/lib/links.ts`; `src/app/coach-send.tsx` |
 | Compras dentro de la app | **Sí** (solo cuando estén configuradas) | `src/config.ts` `REVENUECAT` |
 | Comparte la ubicación | **No** | No hay permiso de ubicación |
 | Controles parentales | **No** | — |
@@ -401,7 +407,7 @@ medidas del hueco que entregue ChatGPT en E2 antes de maquetar.
 | 1 | **Hoy** (pestaña Macros): anillo de calorías, barras de macros, comidas del día | «Tu día de un vistazo» (20) | "Your day at a glance" (20) | Datos de ejemplo. Sin banner de anuncios en la captura |
 | 2 | **Registrar → Buscar alimento**, con «mangú» escrito y los resultados de «Comida típica y básicos» | «Busca mangú, moro, sancocho» (27) | "Find Latin home cooking" (23) | `es.ts` `add.localResults` |
 | 3 | **Registrar por voz**, con el texto de ejemplo ya interpretado («Esto entendimos») | «Anota con tu voz» (16) | "Log with your voice" (19) | `es.ts` `voice.resultsTitle`. No mostrar el teclado con marcas |
-| 4 | **Ficha de un alimento** con sus porciones de casa (tazas, cucharadas) | «Porciones de casa» (17) | "Household portions" (18) | `es.ts` `portions`, `food`. **[VERIFICAR]** la pantalla exacta |
+| 4 | **Ficha de un alimento** (`/food`) con sus opciones de porción y «Mi porción» para guardar una medida casera | «Porciones de casa» (17) | "Household portions" (18) | Confirmado en `src/app/food.tsx` y `es.ts` `portions`, `food` |
 | 5 | **Progreso**: peso con tendencia y racha | «Cada paso cuenta» (16) | "Every step counts" (17) | «Cada paso cuenta» es el subtítulo de la propia app (`editorial.progressSubtitle`) |
 | 6 | **Qué sale de tu teléfono** (Ajustes → «Qué sale de tu teléfono») | «Tu diario es tuyo» (17) | "Your diary stays yours" (22) | `es.ts` `privacyInfo.title`; es la pantalla de §3.1 |
 
