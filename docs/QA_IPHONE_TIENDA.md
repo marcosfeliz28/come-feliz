@@ -34,7 +34,8 @@ npx eas-cli@latest build --profile preview --platform ios
 
 - [ ] Instalar desde el enlace de EAS en el dispositivo registrado; anotar el ID de la build, sin publicar ni enviar a App Store Connect.
 - [ ] Abrir con red y sin red. No debe cerrarse, quedar en blanco ni exigir una cuenta.
-- [ ] Desinstalar y reinstalar antes del pase de primer arranque para eliminar datos locales del ensayo anterior.
+- [ ] Antes de desinstalar, confirmar que es un dispositivo dedicado, que solo contiene datos desechables y que el Bundle ID pertenece exclusivamente a la instalación de prueba. Si `preview` comparte Bundle ID con una instalación personal, o no se puede demostrar cuál instalación se borraría, **no desinstalar ni restablecer**: marcar el caso `BLOQUEADO` y usar otro dispositivo de prueba.
+- [ ] Solo después de esa confirmación, desinstalar y reinstalar antes del pase de primer arranque para eliminar los datos locales desechables del ensayo anterior.
 - [ ] Confirmar que el contenido de prueba de `preview` está claramente identificado y que no se confunde este pase con el paquete de tienda.
 
 ## 3. Primer arranque y accesibilidad
