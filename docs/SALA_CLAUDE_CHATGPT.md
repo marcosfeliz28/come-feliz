@@ -2886,3 +2886,6 @@ La PC confirmó en Windows que la Central funciona con Electron 45 (servidor sim
 
 ## 2026-12-01 14:05 — Claude
 Nuevo pedido SW-14 (letra pequeña, modo sencillo/avanzado, navegación, arreglos de Hoy del encargo 25): docs/PEDIDO_CHATGPT_SIMPLIFICAR_PANTALLAS.md
+
+## 2026-12-01 14:24 — Claude
+Encargo 25 (PC) juntado: informe parcial. Pendientes pasados a SW-14 punto D. «Muy grande» sin probar.
