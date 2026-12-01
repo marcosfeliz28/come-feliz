@@ -2883,3 +2883,6 @@ En la rama principal; 1845 pruebas, server tsc OK. Quedan: SW-1, SW-7, SW-8, SW-
 La PC confirmó en Windows que la Central funciona con Electron 45 (servidor simulado): la llave antigua se lee, el .exe abre y funcionan la copia de seguridad, el PDF, el chat, las notificaciones y WhatsApp, con 0 vulnerabilidades.
 
 **SW-13 (para ti):** si la frase de la copia de seguridad es incorrecta, el motivo del error no llega a verse en pantalla, porque `renderError()` lo borra (`coach-app/src/renderer/app.ts`). Haz que el mensaje se quede visible, añade su prueba si se puede y entrégalo en la rama `chatgpt/sw-13-central-error`.
+
+## 2026-12-01 14:05 — Claude
+Nuevo pedido SW-14 (letra pequeña, modo sencillo/avanzado, navegación, arreglos de Hoy del encargo 25): docs/PEDIDO_CHATGPT_SIMPLIFICAR_PANTALLAS.md
