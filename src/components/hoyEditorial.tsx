@@ -382,8 +382,8 @@ export function MealPhotoCard({ entries, onOpen, onAdd, isToday = true }: { entr
   // Premium V1 food card (assets/ui/editorial-premium-v1/preview.html, `.hero`): the dish photo fills a 232 tall card with radius 22,
   // a soft shadow and a cream caption pill on the bottom left. The card grows only when the caption (large text, long names) needs it.
   const H = Math.max(232, captionH + 24);
-  const text = last ? last.items.map((e) => e.name).join(', ') : t('editorial.mealCardEmpty');
-  const title = t(light ? 'editorial.mealCardTitleLight' : 'editorial.mealCardTitle');
+  const text = last ? last.items.map((e) => e.name).join(', ') : t(isToday ? 'editorial.mealCardEmpty' : 'editorial.mealCardEmptyDay');
+  const title = t(light ? 'editorial.mealCardTitleLight' : isToday ? 'editorial.mealCardTitle' : 'editorial.mealCardTitleDay');
   const RADIUS = 22;
   return (
     <Pressable
