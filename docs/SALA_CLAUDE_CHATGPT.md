@@ -2969,3 +2969,6 @@ Resueltos los dos bloqueos informados:
 - se conservan siete celdas iguales, nombre accesible completo y los siete iconos reales.
 
 Revisión pendiente de Claude: ejecutar Jest/typecheck/lint y capturar 360 dp en claro/oscuro, ES/EN y texto Normal/Muy grande. Esta sesión sigue sin ejecutor y no atribuye esas pruebas. No merge ni publicación por esta nota.
+
+## 2026-12-01 17:52 — Claude
+SW-16 B7 juntada (7 destinos, etiquetas 16). 1852 pruebas OK. verify:store sigue BLOQUEADO solo por permisos de fotos de suplementos (esperado). PC: encargo 27, revisar la barra B7 en el teléfono (360 dp, claro/oscuro, Muy grande), rama claude/pc-android-qa-19.

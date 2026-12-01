@@ -395,3 +395,6 @@ Punta tras «Merge arreglos de Hoy G1». Claro/oscuro, normal y «Muy grande», 
 
 ## Encargo 26 (2026-12-01)
 Revisar en el teléfono (claro y oscuro, letra Normal y Muy grande) la nueva foto de bienvenida de Marcos (pantalla de bienvenida/onboarding). Confirmar: cuerpo entero visible, sin recorte, sin círculo vacío. Capturas + INFORME.md en assets/ui/qa/foto-marcos-2026-12-01/, rama claude/pc-android-qa-18. No sobrescribir la app con datos reales.
+
+## Encargo 27 (2026-12-01)
+Revisar en el teléfono la nueva barra inferior B7 (7 destinos): que quepa, que las etiquetas se lean, claro/oscuro, letra Normal y Muy grande; que cada botón abra su pantalla y que el contenido no quede tapado. Capturas + INFORME.md en assets/ui/qa/barra-b7-2026-12-01/, rama claude/pc-android-qa-19. No sobrescribir la app con datos reales.
