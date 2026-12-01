@@ -345,7 +345,7 @@ export function MovementCard({ sets, onOpen, stacked = false, isToday = true }: 
         </Pressable>
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-        <Text style={[{ flex: 1, color: c.text }, edType('body')]}>{t('editorial.movementToday')}</Text>
+        <Text style={[{ flex: 1, color: c.text }, edType('body')]}>{t(isToday ? 'editorial.movementToday' : 'editorial.movementDay')}</Text>
       </View>
       <MovementPhoto />
       <EdButton
