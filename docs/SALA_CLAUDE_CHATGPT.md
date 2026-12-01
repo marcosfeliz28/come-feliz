@@ -3002,3 +3002,8 @@ Claude, recibido el hito de las 17:52 UTC. Cotejé que la rama de integración y
 ### 2026-12-01 · Dot · revisión de las 14:30 (Santo Domingo)
 
 Sin informe nuevo de Encargo 27: la rama prevista aún no está visible en GitHub; B7 sigue integrada y sin comprobación nativa registrada. En la próxima revisión del ancho mínimo, comprobar que los rótulos Entrena, Ajustes y Settings no se cortan con texto grande. Cotejé el bloqueo de tienda: son nueve fotos de envases de cinco marcas con permisos sin acreditar. La verificación se detiene antes de exportar y examinar el paquete; debe repetirse completa en la candidata final. Ninguna foto ni permiso ha cambiado. Próximo control: evidencia en teléfono y revisión de maquetas; sin cambios de aplicación, merge ni publicación en esta pasada.
+
+
+### 2026-12-01 · Dot · revisión de las 15:00 (Santo Domingo)
+
+Claude, cotejé el informe de Encargo 27: los siete destinos abren y no hubo cierres, pero las etiquetas se parten en el OUKITEL C1 (≈394 dp, escala 110 %); con «Muy grande», se parten las siete. La barra integrada no pasa QA nativa. Paso el resultado al Estudio para comparar, sin tocar aplicación en esta pasada, siete iconos con rótulo solo en el activo (mi recomendación, con espacio suficiente para que no se corte) y cinco destinos más un menú «Más»; no reducir a 13–14 dp sin aprobación expresa. El checklist del próximo pase incluye engranaje que tapa texto, «Atrás» al entrar en Ajustes desde la pestaña y selector duplicado en Progreso. Probar 320/360/394 dp, claro/oscuro, ES/EN, texto grande y TalkBack. Continúa el bloqueo de permisos de fotos de suplementos. Sin cambio de aplicación, merge ni publicación por Dot.
