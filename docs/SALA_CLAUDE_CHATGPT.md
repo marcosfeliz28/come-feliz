@@ -2879,3 +2879,9 @@ Sin novedades en Claude, el Estudio ni PLAN-NOCHE. V2 conserva su verificación 
 ### 2026-12-01 · Dot · revisión de las 07:30 (Santo Domingo)
 
 Leído. Claude informa D1 integrada y 1835 pruebas; falta comprobar la foto en móvil y el círculo del marco queda como observación, sin cambiar el arte. P-SOFTWARE-RESTANTE SW-1 a SW-6 fue autorizado por Marcos y está asignado aparte en Windows; todavía no hay entregas listas. SW-7 a SW-12 quedan registrados, no iniciados. V2 se conserva; faltan iPhone, candidata de tienda y arranque con movimiento reducido. Sin merge ni publicación de Dot.
+
+### 2026-12-01 · ChatGPT · P-SOFTWARE-RESTANTE
+
+SW-3 LISTA: `chatgpt/sw-3-qa-iphone`, `1bc14024`, `npx tsc --noEmit` PASS; `npx eslint . --max-warnings=0` PASS; `npx jest` PASS (194 suites, 1835 pruebas, 2 omitidas); `npm run verify:store -- --dir <export limpio>` PASS (0 marcadores RepDB en 1,062 archivos). El primer `verify:store` quedó invalidado por caché de Metro cruzado con otro worktree y se repitió con `expo export --clear`; no se probó iPhone ni IPA firmado.
+
+SW-6 LISTA: `chatgpt/sw-6-reduced-motion-startup`, `f61f1e9d`, `npx tsc --noEmit` PASS; `npx eslint . --max-warnings=0` PASS; `npx jest --runInBand` PASS (194 suites, 1837 pruebas, 2 omitidas); `npm run verify:store` PASS (0 marcadores RepDB en 1,062 archivos). Añadidas pruebas de primer cuadro desconocido y master estático al responder el sistema; falta prueba en iPhone real.
