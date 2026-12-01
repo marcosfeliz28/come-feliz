@@ -545,6 +545,7 @@ export function TodayPlanCard({
   onToggle,
   onOpenHabits,
   label,
+  isToday = true,
 }: {
   state: HabitsState | null;
   date: string;
