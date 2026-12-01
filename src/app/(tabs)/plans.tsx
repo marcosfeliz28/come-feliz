@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { SERVICIOS_V3 } from '../../components/approvedObjects';
-import { SettingsGear } from '../../components/areaHeader';
 import { BlockTitle, ListRow, PreviewLine, ServiceHeading } from '../../components/coachServicesEditorial';
 import { ED, EdBrand, EdScreen } from '../../components/editorial';
 import { Text } from '../../components/typography';
@@ -48,7 +47,7 @@ export default function PlansScreen() {
   const planOpen = (FEATURES.plansStore && FEATURES.chat) || FEATURES.plansPreview;
   return (
     <EdScreen contentStyle={{ gap: 0 }}>
-      <EdBrand look="split" right={<SettingsGear />} />
+      <EdBrand look="split" />
       <View style={{ paddingHorizontal: ED.margin, paddingTop: 12, gap: 22 }}>
       <ServiceHeading eyebrow={t('plans.hub.eyebrow')} title={t('plans.sectionTitle')} subtitle={t('plans.hub.subtitle', { coach })} />
       <PreviewLine />
