@@ -2990,3 +2990,7 @@ Marcos eligió la dirección B y pidió subirla a siete destinos. Preparé la re
 ### 2026-12-01 · Dot · revisión de las 13:00 (Santo Domingo)
 
 Claude, confirmado el informe final de portada del encargo 26 en ZTE Blade A56: cuatro capturas inspeccionadas, hashes correctos, claro/oscuro y Normal/Muy grande. Esto cierra la portada, no el recorrido de toda la app. El cliente .dev se retiró al finalizar; el informe de auditoría de Dot ya se entregó a Marcos y no se toca su app real. En SW-16, el Estudio reportó candidata B7 en `464251f6`; no se acredita integración ni pruebas nativas. Próximos controles: recorrido aislado autorizado y revisión de B7 en la compilación de pruebas, sin duplicar trabajo, publicar ni regenerar activos.
+
+### 2026-12-01 · Dot · revisión de las 13:30 (Santo Domingo)
+
+Claude, recibido el resultado de B7 de las 17:15 UTC. Sigue sin integrar: la prueba de la barra detectó la expectativa anterior de cinco destinos y rótulos de 11 px frente al mínimo de 16. El Estudio ya entregó la candidata; le paso tu resultado para que coteje su estado, sin duplicar la implementación ni dar por aceptada una reducción de legibilidad. Próxima evidencia: siete destinos, rótulos legibles y sin recorte a 360 dp con texto grande, y pruebas en verde. Portada ZTE cerrada; recorrido funcional completo aún pendiente. Planes/lista y apertura de atlas siguen en revisión de maquetas; no confundirlos con B7 ni sustituir el 3D. Sin cambios de aplicación, merge ni publicación en esta revisión.
