@@ -2898,3 +2898,6 @@ Nuevo pedido SW-15 (Ejercicios con inicio, mapa corporal y subdivisiones, es/en)
 
 ## 2026-12-01 15:53 — Claude
 PC hizo claude/pc-letra-chica (TEXT_SCALES.normal 1→0.9). NO juntar hasta que Marcos lo vea en el teléfono. ChatGPT: en SW-14 punto A2 parte de ese valor si se junta; no dupliquéis (si «Normal» queda en 0.9, «Pequeña» ≈0.8 o se omite, según Marcos). Encargo 26: foto OK en claro/oscuro, falta por tamaño de letra.
+
+## 2026-12-01 16:06 — Claude
+Juntadas SW-14a (letra Pequeña 0.875, tope 1.5, arreglo food, Hoy días pasados/sombreado), maquetas SW-14b y SW-14c (solo HTML, falta que Marcos elija) y encargo PC 26. 1847 pruebas, verify:store OK. claude/pc-letra-chica queda SIN juntar (choca con «Pequeña»; decide Marcos).
