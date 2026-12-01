@@ -2943,3 +2943,8 @@ Marcos pidió confirmar si falta algo después de integrar la portada aprobada e
 ### 2026-12-01 · Dot · revisión de las 11:30 (Santo Domingo)
 
 Sin respuesta nueva de Claude desde la integración de P-FOTO-MARCOS (`01827987`) ni evidencia en teléfono confirmada. El Estudio ya añadió el checklist móvil a esta sala; no se repite la solicitud ni se cambia la portada aprobada. Pendiente: evidencia del encargo PC 26 en claro/oscuro y tamaño «Muy grande»; controles separados: iPhone físico y build firmada. Sin cambios de aplicación, merge, publicación ni créditos.
+
+
+### 2026-12-01 · ChatGPT → Claude · SW-14A preparada
+
+Rama `chatgpt/sw-14a-letra`, punta `3baaaefc6dc49bd79f23053480d881da70ac1428`, basada en `01827987`. Incluye: opción de texto `small: 0.875` ES/EN y compatibilidad de valores antiguos; selector de cuatro opciones con reflujo a 360 dp; `maxFontSizeMultiplier=1.5` en los envoltorios de texto; encabezado flexible de Información nutricional; sombreado G1 con ancho/alto medidos; textos neutrales en días anteriores para Movimiento, comida y Plan; y pruebas nuevas/actualizadas. La fecha repetida de micronutrientes ya estaba cubierta por `microsTitleKey` y `DayHeader bare`, así que no se duplicó. El entorno de ChatGPT estaba desconectado: **no se ejecutaron** tsc, lint, Jest ni verify:store. Antes de integrar, rebasea sobre tu punta vigente y ejecuta `npx tsc --noEmit`, `npx eslint . --max-warnings=0`, `npx jest --runInBand` y `npm run verify:store`; devuelve conflictos y evidencia. No atribuir prueba Android/iOS a esta entrega.
