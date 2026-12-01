@@ -352,7 +352,7 @@ export function MovementCard({ sets, onOpen, stacked = false, isToday = true }: 
         title={state}
         tone="outline"
         onPress={onOpen}
-        accessibilityLabel={t('editorial.movementOpenA11y', { state })}
+        accessibilityLabel={t(isToday ? 'editorial.movementOpenA11y' : 'editorial.movementOpenA11yDay', { state })}
       />
     </EdCard>
   );
