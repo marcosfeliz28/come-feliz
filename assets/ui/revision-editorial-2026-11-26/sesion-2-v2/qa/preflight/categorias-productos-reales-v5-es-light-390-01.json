@@ -1,0 +1,29 @@
+{
+  "piece": "categorias-productos-reales-v5-es-light-390",
+  "time": "2026-12-01T14:05:30.129803+00:00",
+  "specificBrief": "categorias; light; es; 390px; ready; . V5 añade junto a cada envase una etiqueta persistente Envase de referencia para no depender del aviso superior al desplazar. Comparar con el render exacto de V4; conservar nueve packshots, categorías, conteos, jerarquía, legibilidad 16 px y todos los estados reales.",
+  "readBeforeProduction": [
+    {
+      "file": ".agents/skills/come-feliz-editorial/SKILL.md",
+      "sha256": "7b6b94e93618bb39418f50075d05e41ec3722463bedd81669ae7e7b57e985cab",
+      "characters": 9110
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/PROMPT-POR-PIEZA.md",
+      "sha256": "fb083c44a01e53e93c7216ec7d5b116c1abae45277eb4d98e7c83ca1433b6195",
+      "characters": 2967
+    },
+    {
+      "file": "assets/ui/RECORDATORIO-DIRECCION-Y-CHEQUEO.md",
+      "sha256": "ccf4a454e292ed2177bbf38dd8a30273f422d09b14a4a6912936a1790af31ebc",
+      "characters": 9440
+    },
+    {
+      "file": "assets/ui/PROMPT_EDITORIAL_MAESTRO.md",
+      "sha256": "0177681ba61bceca6afe52c8de836078e2d34f12dad2a450df2cfd98cd665658",
+      "characters": 11292
+    }
+  ],
+  "method": "lectura completa automatizada + skill, prompt, recordatorio compartido y maestro completos devueltos al diseñador; dos revisores independientes posteriores",
+  "status": "preflight"
+}

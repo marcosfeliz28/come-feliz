@@ -1,0 +1,220 @@
+{
+  "status": "PASS V5 matrix",
+  "date": "2026-12-01",
+  "cases": 16,
+  "sourceHashes": {
+    "revision-v5.html": "82f4a9519aedce95660e3d992f59ae99b539e723228f2dcf75c88f8bc97f7d12",
+    "editorial-v5.css": "53fba1166817a61053389ef8be37b1c9ad7baca9beeb4109e0fe31f4d49699d5",
+    "modules/supplements-v5.js": "c018a8e086ece5b99d5af3e2e61516f4d0c8908f61b71369d7d7fbb346ce9528"
+  },
+  "results": [
+    {
+      "width": 320,
+      "theme": "light",
+      "lang": "es",
+      "scale": 1,
+      "products": 9,
+      "imageSizes": [
+        384
+      ],
+      "labels": "Envase de referencia",
+      "overflow": false,
+      "minText": 16
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "lang": "es",
+      "scale": 2,
+      "products": 9,
+      "imageSizes": [
+        1024
+      ],
+      "labels": "Envase de referencia",
+      "overflow": false,
+      "minText": 32
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "lang": "en",
+      "scale": 1,
+      "products": 9,
+      "imageSizes": [
+        384
+      ],
+      "labels": "Packaging reference",
+      "overflow": false,
+      "minText": 16
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "lang": "en",
+      "scale": 2,
+      "products": 9,
+      "imageSizes": [
+        1024
+      ],
+      "labels": "Packaging reference",
+      "overflow": false,
+      "minText": 32
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "lang": "es",
+      "scale": 1,
+      "products": 9,
+      "imageSizes": [
+        384
+      ],
+      "labels": "Envase de referencia",
+      "overflow": false,
+      "minText": 16
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "lang": "es",
+      "scale": 2,
+      "products": 9,
+      "imageSizes": [
+        1024
+      ],
+      "labels": "Envase de referencia",
+      "overflow": false,
+      "minText": 32
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "lang": "en",
+      "scale": 1,
+      "products": 9,
+      "imageSizes": [
+        384
+      ],
+      "labels": "Packaging reference",
+      "overflow": false,
+      "minText": 16
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "lang": "en",
+      "scale": 2,
+      "products": 9,
+      "imageSizes": [
+        1024
+      ],
+      "labels": "Packaging reference",
+      "overflow": false,
+      "minText": 32
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "lang": "es",
+      "scale": 1,
+      "products": 9,
+      "imageSizes": [
+        384
+      ],
+      "labels": "Envase de referencia",
+      "overflow": false,
+      "minText": 16
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "lang": "es",
+      "scale": 2,
+      "products": 9,
+      "imageSizes": [
+        1024
+      ],
+      "labels": "Envase de referencia",
+      "overflow": false,
+      "minText": 32
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "lang": "en",
+      "scale": 1,
+      "products": 9,
+      "imageSizes": [
+        384
+      ],
+      "labels": "Packaging reference",
+      "overflow": false,
+      "minText": 16
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "lang": "en",
+      "scale": 2,
+      "products": 9,
+      "imageSizes": [
+        1024
+      ],
+      "labels": "Packaging reference",
+      "overflow": false,
+      "minText": 32
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "lang": "es",
+      "scale": 1,
+      "products": 9,
+      "imageSizes": [
+        384
+      ],
+      "labels": "Envase de referencia",
+      "overflow": false,
+      "minText": 16
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "lang": "es",
+      "scale": 2,
+      "products": 9,
+      "imageSizes": [
+        1024
+      ],
+      "labels": "Envase de referencia",
+      "overflow": false,
+      "minText": 32
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "lang": "en",
+      "scale": 1,
+      "products": 9,
+      "imageSizes": [
+        384
+      ],
+      "labels": "Packaging reference",
+      "overflow": false,
+      "minText": 16
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "lang": "en",
+      "scale": 2,
+      "products": 9,
+      "imageSizes": [
+        1024
+      ],
+      "labels": "Packaging reference",
+      "overflow": false,
+      "minText": 32
+    }
+  ]
+}

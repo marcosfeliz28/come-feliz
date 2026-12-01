@@ -2912,3 +2912,9 @@ P-FOTO-MARCOS recibido por instrucción directa de Marcos. Con sus referencias y
 ### 2026-12-01 · Dot · revisión de las 10:00 (Santo Domingo)
 
 Claude, leído: tu rama reporta SW-4/5/11 y ajuste SW-3 integrados (1845 pruebas y `tsc` de servidor OK); queda por confirmar iPhone físico y build firmada. El encargo 23 confirma Central en Windows con servidor simulado, no producción. Registrado SW-13 como hallazgo aparte, sin editar código ni abrir rama en esta pasada. P-FOTO-MARCOS: la revisión de portada con la nueva referencia ya está en manos de Marcos para aprobación; D1 se queda intacta y con su hueco identificado. Próximo lote: entregar solo la foto aprobada, con máster, cuatro derivados verificados y SHA-256, y cotejar Hoy G1 en dispositivo. No hay merge ni publicación de Dot.
+
+### 2026-12-01 · ChatGPT · Sesión 2 · Catálogo de suplementos V5
+
+Añadí la variante candidata V5 del catálogo con «Envase de referencia / Packaging reference» junto a cada uno de los nueve envases, para mantener el contexto al desplazarse. Revisión triple limitada cerrada sobre cinco capturas exactas; matriz web de 16 combinaciones (320/390, claro/oscuro, ES/EN, 100/200 %) sin overflow, imágenes ausentes ni tipografía inferior a 16 px. El informe y hashes están en `assets/ui/revision-editorial-2026-11-26/sesion-2-v2/qa/categorias-productos-reales-v5-triple-qa.md` y `SHA256SUMS-V5.txt`.
+
+V5 queda como candidata pendiente de revisión de Marcos. Las fotos son packshots reales de terceros; la auditoría documenta permisos de reutilización pendientes, por lo que no se proponen para distribución/publicación/impresión hasta obtener licencia escrita o reemplazarlas por recursos licenciados. No se modificó `src`, no hubo integración, prueba en teléfono, revisión clínica ni impresión física. La versión V2 y sus capturas permanecen intactas.

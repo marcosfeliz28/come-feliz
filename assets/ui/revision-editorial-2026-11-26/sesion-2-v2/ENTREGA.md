@@ -69,3 +69,14 @@ Estos tamaños son cálculos con la imagen entera; cambiar DPI o ampliar no aña
 Revisión de Marcos; revisión profesional del contenido de salud; integración por Claude; pruebas en Expo/React Native, iOS/Android, teléfono, lector de pantalla, teclado móvil y Atrás nativo; prueba física y especificación de la imprenta. Los intentos anteriores de lint/typecheck quedaron bloqueados por falta de dependencias `expo`/`tsc`; no se reportan aprobados.
 
 La exigencia profesional se evalúa por precisión, lectura, materiales, ética y evidencia por archivo. El proceso no promete una garantía absoluta ni un aval académico.
+
+## Revisión posterior V5 · 1 dic 2026
+
+Se conserva V2 y sus capturas sin alteración. La variante V5 del Catálogo añade bajo cada uno de los nueve packshots la etiqueta «Envase de referencia / Packaging reference», para mantener el contexto visible al desplazarse. La etiqueta no cambia los productos, sus nombres ni los conteos. El pase triple independiente de V5 es limitado a prototipo web; la aprobación visual de Marcos sigue pendiente.
+
+- [Abrir prototipo V5](revision-v5.html).
+- [Captura V5 390 claro ES](renders/categorias-productos-reales-v5-es-light-390.png) · [390 oscuro ES](renders/categorias-productos-reales-v5-es-dark-390.png) · [320 oscuro EN](renders/categorias-productos-reales-v5-en-dark-320.png).
+- [320 claro ES, texto 200 %](renders/categorias-productos-reales-v5-es-light-320-text200.png) · [desplazado hasta las tarjetas](renders/categorias-productos-reales-v5-es-light-320-text200-grid.png).
+- [Triple chequeo y límites](qa/categorias-productos-reales-v5-triple-qa.md) · [matriz de 16 combinaciones](qa/categorias-productos-reales-v5-matrix.json) · [SHA-256 V5](SHA256SUMS-V5.txt).
+
+Las nueve imágenes de envases siguen bloqueadas para distribución, impresión, publicación o publicidad hasta confirmar licencia escrita aplicable o sustituirlas por recursos licenciados. La aprobación visual no elimina ese límite ni implica prueba clínica, app, teléfono o imprenta.

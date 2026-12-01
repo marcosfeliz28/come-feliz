@@ -1,0 +1,207 @@
+{
+  "version": "V4",
+  "retrieved_at_local_date": "2026-11-28",
+  "purpose": "One identifiable real packaged commercial product per supplement category. Examples are illustrative only; no sponsorship, affiliation, endorsement, recommendation, efficacy claim, or clinical validation is implied.",
+  "visual_processing": "Original source files preserved. Derivatives are centered, resampled to fit a 1024x1024 or 384x384 canvas and composited on a neutral gray #dedede packshot plane. No package text, logo, or product pixels are retouched.",
+  "rights_notice": "Official source pages verify product identity and origin, not reuse rights. Do not publish, advertise, print or distribute until the relevant license/permission is cleared.",
+  "products": [
+    {
+      "category": "proteinas",
+      "brand": "Optimum Nutrition",
+      "product": "Gold Standard 100% Whey, Extreme Milk Chocolate",
+      "official_product_page": "https://www.optimumnutrition.com/en-us/products/gold-standard-100-whey-protein-powder",
+      "image_source_url": "https://www.optimumnutrition.com/cdn/shop/files/US_GSW_2LB_EXTMLKCHOC_FOP.png?v=1784668210&width=2048",
+      "source_file": "source/proteinas.png",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_sha256": "ee55cb5a350940d312adf40e432a55575c007f60f9097cba29037902c750798a",
+      "display_files": [
+        "proteinas-384.webp",
+        "proteinas-1024.webp"
+      ],
+      "display_sha256": {
+        "proteinas-384.webp": "377e76943f03d9094e8031360f0a8440cfbe68761314a0f3aac40b108f6b028a",
+        "proteinas-1024.webp": "d89af4e60fe0a1d5ba63360c7af8e08e61738589c062c047c9a9fb4ce1d7f05a"
+      },
+      "rights": "Image obtained from manufacturer/official product CDN. Reuse license not verified; approval/permission required before publish, advertise, print or distribute."
+    },
+    {
+      "category": "aminoacidos",
+      "brand": "NOW Foods",
+      "product": "L-Arginine 500 mg Veg Capsules",
+      "official_product_page": "https://www.nowfoods.com/products/supplements/l-arginine-500-mg-veg-capsules",
+      "image_source_url": "https://www.nowfoods.com/sites/default/files/2023-07/0030_mainimage.png",
+      "source_file": "source/aminoacidos.png",
+      "source_dimensions": [
+        850,
+        1600
+      ],
+      "source_sha256": "2828c3802d164d156f9775da032a42acf75a8e691afc8fedd57c668cdd16526d",
+      "display_files": [
+        "aminoacidos-384.webp",
+        "aminoacidos-1024.webp"
+      ],
+      "display_sha256": {
+        "aminoacidos-384.webp": "3f1be5009c080277882754b69d46d69f71a3c0e210a706f05c8f217ebbd8d8ff",
+        "aminoacidos-1024.webp": "c483c19d16ea9fea0fa7af6036a7df71491e357a5931efce54193f40580f8812"
+      },
+      "rights": "Image obtained from manufacturer/official product CDN. Reuse license not verified; approval/permission required before publish, advertise, print or distribute."
+    },
+    {
+      "category": "vitaminas",
+      "brand": "Thorne",
+      "product": "Basic Nutrients 2/Day",
+      "official_product_page": "https://www.thorne.com/products/dp/basic-nutrients-2-day-vm2nc",
+      "image_source_url": "https://d1vo8zfysxy97v.cloudfront.net/media/product/vm2nc__v2037c3cc553f13dc133b49eedc399014f2770596.webp",
+      "source_file": "source/vitaminas.webp",
+      "source_dimensions": [
+        1000,
+        1000
+      ],
+      "source_sha256": "c16899303c7e59f6a230eea48b6a859bc55b00073e983e973b6faa1dae086764",
+      "display_files": [
+        "vitaminas-384.webp",
+        "vitaminas-1024.webp"
+      ],
+      "display_sha256": {
+        "vitaminas-384.webp": "c0d10e432076c1fd0098a418f3213a2e79fe75e267e8efdc7964065270709f28",
+        "vitaminas-1024.webp": "c871adb5b80ca37e4fe51ebed94cd5cf1e1f329ee3b8aa046c7e193fc3c29173"
+      },
+      "rights": "Image obtained from manufacturer/official product CDN. Reuse license not verified; approval/permission required before publish, advertise, print or distribute."
+    },
+    {
+      "category": "minerales",
+      "brand": "NOW Foods",
+      "product": "Magnesium Glycinate with BioPerine Veg Capsules",
+      "official_product_page": "https://nowfoods.com/products/supplements/magnesium-glycinate-bioperine-veg-capsules",
+      "image_source_url": "https://www.nowfoods.com/sites/default/files/styles/cloudzoom_image/public/2024-08/1284_v1.png?itok=deKZVbHJ",
+      "source_file": "source/minerales.png",
+      "source_dimensions": [
+        468,
+        880
+      ],
+      "source_sha256": "11527dcff19b8b2a72f7b8548ba9b601bee8ab4b247ae6d16a15cea5b9306f97",
+      "display_files": [
+        "minerales-384.webp",
+        "minerales-1024.webp"
+      ],
+      "display_sha256": {
+        "minerales-384.webp": "86158ae8c6bb57d520ab4ad3ba10ce570a8ed7b9fdad7b16661d2ea89143ee00",
+        "minerales-1024.webp": "17d5e64e5cdf9a68ced5bae084833538bf554452cfbd4661220d31d6bb347725"
+      },
+      "rights": "Image obtained from manufacturer/official product CDN. Reuse license not verified; approval/permission required before publish, advertise, print or distribute."
+    },
+    {
+      "category": "acidos-grasos",
+      "brand": "Klean Athlete",
+      "product": "Klean Omega, 60 Softgels",
+      "official_product_page": "https://www.kleanathlete.com/klean-omega-60.html",
+      "image_source_url": "https://www.kleanathlete.com/media/catalog/product/cache/daef1c54c66e7829da9c6bbcf101b5de/image/5704d7c0/klean-omega-ka201900-60.jpeg",
+      "source_file": "source/acidos-grasos.jpg",
+      "source_dimensions": [
+        800,
+        800
+      ],
+      "source_sha256": "5144a96a6a03547279396e3f9a311ae97d51b0258482615878d11ca2a82a089a",
+      "display_files": [
+        "acidos-grasos-384.webp",
+        "acidos-grasos-1024.webp"
+      ],
+      "display_sha256": {
+        "acidos-grasos-384.webp": "3f9a7bbe6d65d932a5a47456d84bb7594bb2dc64926a85ab206190760dbfc63e",
+        "acidos-grasos-1024.webp": "68586ed49687248f8ddc331fba68ea1a352c20f6d405eb86967a368b4e53aa74"
+      },
+      "rights": "Image obtained from manufacturer/official product CDN. Reuse license not verified; approval/permission required before publish, advertise, print or distribute."
+    },
+    {
+      "category": "rendimiento",
+      "brand": "Thorne",
+      "product": "Creatine",
+      "official_product_page": "https://thorne.com/products/dp/creatine",
+      "image_source_url": "https://d1vo8zfysxy97v.cloudfront.net/media/product/sf903__v5bc8a96f0c0e040e86e9c56e7221028880052c63.webp",
+      "source_file": "source/rendimiento.webp",
+      "source_dimensions": [
+        1000,
+        1000
+      ],
+      "source_sha256": "f4fde72351524050f531e2ef623a01a01243baaa9db602db1555f14820155910",
+      "display_files": [
+        "rendimiento-384.webp",
+        "rendimiento-1024.webp"
+      ],
+      "display_sha256": {
+        "rendimiento-384.webp": "4e1d4e5f98fe7a2947d896519e43a6e86511fa838c5ab9dab530cc534b1331e7",
+        "rendimiento-1024.webp": "181278d3b7c85812a881a8f1fe905f67bcbbe020d0a3fada4a0e57bf8b603efb"
+      },
+      "rights": "Image obtained from manufacturer/official product CDN. Reuse license not verified; approval/permission required before publish, advertise, print or distribute."
+    },
+    {
+      "category": "plantas",
+      "brand": "Nature's Way",
+      "product": "Ginger Root, 100 Vegan Capsules",
+      "official_product_page": "https://naturesway.com/products/ginger-root",
+      "image_source_url": "https://naturesway.com/cdn/shop/files/202610201239_5a79cfff-ecca-4c8b-ae6d-7896dc50251e.png?crop=center&height=1200&v=1792500152&width=1200",
+      "source_file": "source/plantas.png",
+      "source_dimensions": [
+        745,
+        1200
+      ],
+      "source_sha256": "c8392e2e4d049e7f9f9f472f2f0ce80e0220e2862851280e942b86bf2c73f270",
+      "display_files": [
+        "plantas-384.webp",
+        "plantas-1024.webp"
+      ],
+      "display_sha256": {
+        "plantas-384.webp": "3cafd5b0f28753923677ac7972216513c25d4052f8fe91d5141e17c297a01e1d",
+        "plantas-1024.webp": "b0e8720e0821a7f17be0bfb51ae6820b95d93a426cab1d82639dd6e6f8238149"
+      },
+      "rights": "Image obtained from manufacturer/official product CDN. Reuse license not verified; approval/permission required before publish, advertise, print or distribute."
+    },
+    {
+      "category": "probioticos",
+      "brand": "Klean Athlete",
+      "product": "Klean Probiotic, 60 Vegetarian Acid-Resistant Capsules",
+      "official_product_page": "https://kleanathlete.com/klean-probiotic-60.html",
+      "image_source_url": "https://www.kleanathlete.com/media/catalog/product/cache/daef1c54c66e7829da9c6bbcf101b5de/image/80567abd/klean-probiotic-ka202516-60.jpeg",
+      "source_file": "source/probioticos.jpg",
+      "source_dimensions": [
+        800,
+        800
+      ],
+      "source_sha256": "8f6eaa198b816b8b95c617ae9b80b763701857fbeeb83815b6d16a0d07cf2420",
+      "display_files": [
+        "probioticos-384.webp",
+        "probioticos-1024.webp"
+      ],
+      "display_sha256": {
+        "probioticos-384.webp": "eab13d88ae163886655f2bf10c35149282ac458e8d613b153dee46a61b60d98a",
+        "probioticos-1024.webp": "728a4611e23aad7204e07a790ba4cc3c13988a133819f872c7a72c58d5cf030b"
+      },
+      "rights": "Image obtained from manufacturer/official product CDN. Reuse license not verified; approval/permission required before publish, advertise, print or distribute."
+    },
+    {
+      "category": "otros",
+      "brand": "NOW Foods",
+      "product": "Psyllium Husk Caps 500 mg Veg Capsules",
+      "official_product_page": "https://nowfoods.com/products/supplements/psyllium-husk-caps-500-mg-veg-capsules",
+      "image_source_url": "https://www.nowfoods.com/sites/default/files/2023-09/5970_mainimage.png",
+      "source_file": "source/otros.png",
+      "source_dimensions": [
+        900,
+        1600
+      ],
+      "source_sha256": "54c45d226e7f63abe16cb59a6725ab39925bddde9e4f1d624a18dd1c8a463f7f",
+      "display_files": [
+        "otros-384.webp",
+        "otros-1024.webp"
+      ],
+      "display_sha256": {
+        "otros-384.webp": "23da00d71606a45fbf40a8366753d1f5f4816679ecf56a424799bca3b4b4d947",
+        "otros-1024.webp": "418c1822e8366a4e2eacc41eec25aed905941e632e474f544b6d8cb3af146c08"
+      },
+      "rights": "Image obtained from manufacturer/official product CDN. Reuse license not verified; approval/permission required before publish, advertise, print or distribute."
+    }
+  ]
+}

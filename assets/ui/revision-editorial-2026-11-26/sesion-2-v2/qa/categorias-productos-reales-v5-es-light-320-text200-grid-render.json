@@ -1,0 +1,51 @@
+{
+  "id": "categorias-productos-reales-v5-es-light-320-text200-grid",
+  "spec": {
+    "id": "categorias-productos-reales-v5-es-light-320-text200-grid",
+    "page": "categorias",
+    "theme": "light",
+    "lang": "es",
+    "width": 320,
+    "state": "ready",
+    "params": {
+      "textScale": "2"
+    },
+    "scroll": 1300,
+    "brief": "V5 320 px ES light texto 200 %, desplazado a la primera fila de categorías; inspeccionar etiqueta Envase de referencia, nombre y recuento sin recortes ni solapamientos."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/revision-v5.html?page=categorias&theme=light&lang=es&state=ready&textScale=2",
+  "time": "2026-12-01T14:08:54.954Z",
+  "dimensions": [
+    640,
+    1400
+  ],
+  "file": "renders/categorias-productos-reales-v5-es-light-320-text200-grid.png",
+  "sha256": "396756c567d5f5f4cfed7e5b2ad4d0d1b5aa91551a788b387c214b3617ceedac",
+  "sourceHashes": {
+    "core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+    "editorial-v5.css": "53fba1166817a61053389ef8be37b1c9ad7baca9beeb4109e0fe31f4d49699d5",
+    "modules/coach-services.js": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+    "modules/forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+    "modules/supplements-v5.js": "c018a8e086ece5b99d5af3e2e61516f4d0c8908f61b71369d7d7fbb346ce9528"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "italicFonts": null,
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Suplementos",
+    "contentHeight": 11975,
+    "viewportHeight": 624
+  },
+  "designerPass": "PASS; autor abrió y comparó PNG final completo",
+  "independentPass": {
+    "editorial": "PASS limitado — /root/review_supplements_editorial",
+    "product": "PASS limitado — /root/review_supplements_product"
+  },
+  "finalReverification": "PASS; PNG y fuentes V5 reabiertos, SHA cotejados",
+  "status": "candidate pending Marcos approval and product-image licenses"
+}

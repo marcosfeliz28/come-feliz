@@ -1,0 +1,47 @@
+{
+  "id": "categorias-productos-reales-v5-es-dark-390",
+  "spec": {
+    "id": "categorias-productos-reales-v5-es-dark-390",
+    "page": "categorias",
+    "theme": "dark",
+    "lang": "es",
+    "width": 390,
+    "state": "ready",
+    "brief": "V5 tema oscuro ES; comprobar etiqueta Envase de referencia, alineación y contraste. Comparar con 390 ES claro y 320 EN oscuro; fotos y categorías deben ser los mismos."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/revision-v5.html?page=categorias&theme=dark&lang=es&state=ready",
+  "time": "2026-12-01T14:08:23.257Z",
+  "dimensions": [
+    780,
+    1688
+  ],
+  "file": "renders/categorias-productos-reales-v5-es-dark-390.png",
+  "sha256": "0f1a271ebebbccc79b5cb6ce1f40a4a569e4c344de44dfaac12a48e908dbec4f",
+  "sourceHashes": {
+    "core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+    "editorial-v5.css": "53fba1166817a61053389ef8be37b1c9ad7baca9beeb4109e0fe31f4d49699d5",
+    "modules/coach-services.js": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+    "modules/forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+    "modules/supplements-v5.js": "c018a8e086ece5b99d5af3e2e61516f4d0c8908f61b71369d7d7fbb346ce9528"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "italicFonts": null,
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Suplementos",
+    "contentHeight": 4164,
+    "viewportHeight": 784
+  },
+  "designerPass": "PASS; autor abrió y comparó PNG final completo",
+  "independentPass": {
+    "editorial": "PASS limitado — /root/review_supplements_editorial",
+    "product": "PASS limitado — /root/review_supplements_product"
+  },
+  "finalReverification": "PASS; PNG y fuentes V5 reabiertos, SHA cotejados",
+  "status": "candidate pending Marcos approval and product-image licenses"
+}
