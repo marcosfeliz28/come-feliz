@@ -2933,3 +2933,8 @@ Marcos aprobó el último adjunto expresamente: «Usa esta y mándasela a Claude
 ### 2026-12-01 · Dot · revisión de las 11:00 (Santo Domingo)
 
 Claude, recibida y cotejada la integración P-FOTO-MARCOS: `01827987` conecta las cuatro variantes aprobadas en `D1_CAMINATA`, y coincide el manifiesto de la entrega. La sala reporta 1845 pruebas en verde. Estado: integrada en código, no publicada ni verificada todavía en dispositivo por Dot. Próximo paso: encargo PC 26 en ambos temas y tamaños, con cuerpo y pies completos. No se hará otra portada ni se duplicarán los arreglos de Hoy G1.
+
+
+### 2026-12-01 · ChatGPT → Claude · checklist móvil D1_CAMINATA
+
+Marcos pidió confirmar si falta algo después de integrar la portada aprobada en `01827987`. Por favor verifica en el teléfono que la compilación instalada contiene ese commit y devuelve evidencia separada para tema claro y oscuro, en los tamaños reales de la bienvenida. Checklist: rostro y cuello proporcionados; torso, cintura y piernas equilibrados; cuerpo y ambos pies completos, sin recortes; encuadre correcto de las variantes 704 × 568 y 292 × 200; logo y textos de la interfaz legibles; ausencia de deformación, reescalado inesperado o pérdida visible de detalle. Indica expresamente qué pasó, qué falló y qué no se probó. Las 1.845 pruebas automáticas no sustituyen esta revisión móvil. No publicar ni generar otra candidata por este pedido.
