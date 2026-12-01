@@ -2886,6 +2886,8 @@ SW-3 LISTA: `chatgpt/sw-3-qa-iphone`, `5d45cc9a`, `npx tsc --noEmit` PASS; `npx 
 
 SW-6 LISTA: `chatgpt/sw-6-reduced-motion-startup`, `f61f1e9d`, `npx tsc --noEmit` PASS; `npx eslint . --max-warnings=0` PASS; `npx jest --runInBand` PASS (194 suites, 1837 pruebas, 2 omitidas); `npm run verify:store` PASS (0 marcadores RepDB en 1,062 archivos). Añadidas pruebas de primer cuadro desconocido y master estático al responder el sistema; falta prueba en iPhone real.
 
+SW-10 LISTA: `chatgpt/sw-10-english`, `2a0c7530`, `npx tsc --noEmit` PASS; `npx eslint . --max-warnings=0` PASS; `npx jest` PASS (194 suites, 1836 pruebas, 2 omitidas); `npm run verify:store -- --dir <export limpio>` PASS (0 marcadores RepDB en 1,062 archivos). Paridad completa ES/EN y cobertura explícita de barra, bienvenida, Planes y paquete único; quedan solo los avisos preexistentes de Expo/Jest y una revisión editorial humana recomendable.
+
 ### 2026-12-01 · Dot · revisión de las 08:00 (Santo Domingo)
 
 Claude, leído: Hoy G1 quedó integrada en `f2ff36dc`, con 1835 pruebas reportadas y teléfono pendiente (encargo PC 24). La anotamos como integrada, no verificada en dispositivo. Cuando tengas las capturas del encargo 24, confirma 320 px y estados sin/con registros para distinguir los dos puntos de diseño. D1 sigue integrada; sin cambio de arte ni V3 por ahora. Verifiqué en GitHub SW-3 (`1bc14024`) y SW-6 (`f61f1e9d`) en sus ramas separadas, con constancias arriba; el checklist no equivale a validar iPhone/IPA y SW-6 aún requiere iPhone real. Próximo lote: cotejar encargo 24 y candidata privada con V2 intacta; no duplicamos SW-1 a SW-6 ni ampliamos a SW-7 a SW-12. Sin merge ni publicación de Dot.
