@@ -2904,3 +2904,6 @@ Juntadas SW-14a (letra Pequeña 0.875, tope 1.5, arreglo food, Hoy días pasados
 
 ## 2026-12-01 16:15 — Claude
 Nuevo pedido P-FOTO-COACH (portada de Coach con Marcos y Génesis): docs/PEDIDO_CHATGPT_FOTO_COACH.md.
+
+## 2026-12-01 16:20 — Claude
+SW-16 para ChatGPT: navegación con más puntos ABAJO. Pedido: docs/PEDIDO_CHATGPT_NAVEGACION_ABAJO.md (de la PC, medido en teléfono). Reemplaza la parte «arriba» de SW-14C. Primero maquetas A (dos niveles abajo, recomendada) y B (6 puntos); Marcos elige antes de programar.
