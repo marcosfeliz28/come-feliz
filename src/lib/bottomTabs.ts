@@ -1,37 +1,17 @@
-/** Approved SW-16 B7 bottom navigation (Marcos, 1 Dec 2026). */
-export const B7_TAB_ROUTES = ['index', 'progress', 'training', 'log', 'plans', 'coach', 'settings'] as const;
+/** SW-16 option 2, selected by Marcos on 1 Dec 2026. */
+export const DIRECT_TAB_ROUTES = ['index', 'training', 'log', 'plans', 'coach'] as const;
+export const MORE_TAB_ROUTES = ['progress', 'settings'] as const;
+export const ALL_TAB_ROUTES = [...DIRECT_TAB_ROUTES, ...MORE_TAB_ROUTES] as const;
 
-export type B7TabRoute = (typeof B7_TAB_ROUTES)[number];
+export type DirectTabRoute = (typeof DIRECT_TAB_ROUTES)[number];
+export type MoreTabRoute = (typeof MORE_TAB_ROUTES)[number];
+export type AppTabRoute = (typeof ALL_TAB_ROUTES)[number];
 
 /** Visible height before the phone safe-area inset. */
-export const B7_TAB_BAR_HEIGHT = 72;
+export const SW16_TAB_BAR_HEIGHT = 82;
 
-/**
- * Seven equal cells still leave at least 45.7 dp on a 320 dp phone.
- * Vertical height is 72 dp; the full accessible name remains on the tab.
- */
-export const B7_TAB_MIN_CELL_WIDTH = 44;
+/** Six controls (five destinations plus More) leave 53.3 dp on a 320 dp phone. */
+export const SW16_TAB_MIN_CELL_WIDTH = 44;
 
-const ES_SHORT: Readonly<Record<B7TabRoute, string>> = {
-  index: 'Macros',
-  progress: 'Progre.',
-  training: 'Entrena',
-  log: 'Añadir',
-  plans: 'Planes',
-  coach: 'Coach',
-  settings: 'Ajustes',
-};
-
-const EN_SHORT: Readonly<Record<B7TabRoute, string>> = {
-  index: 'Macros',
-  progress: 'Progr.',
-  training: 'Train',
-  log: 'Add',
-  plans: 'Plans',
-  coach: 'Coach',
-  settings: 'Settings',
-};
-
-export function b7TabLabel(route: B7TabRoute, locale: string): string {
-  return (locale.toLowerCase().startsWith('en') ? EN_SHORT : ES_SHORT)[route];
-}
+/** The full active destination name is the only visible label in the compact bar. */
+export const SW16_TAB_LABEL_SIZE = 16;
