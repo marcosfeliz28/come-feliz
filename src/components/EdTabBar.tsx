@@ -1,10 +1,10 @@
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { useTranslation } from 'react-i18next';
-import { Image, Pressable, View } from 'react-native';
+import { Image, Pressable, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { B7_TAB_BAR_HEIGHT, B7_TAB_MIN_CELL_WIDTH, B7_TAB_ROUTES, b7TabLabel } from '../lib/bottomTabs';
-import { useColors } from '../theme';
+import { edType, useColors } from '../theme';
 import { TabIcon } from './TabIcon';
 import { TAB_PHOTOS } from './tabPhotos';
 import { Text } from './typography';
@@ -18,6 +18,12 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
   const c = useColors();
   const { i18n } = useTranslation();
   const insets = useSafeAreaInsets();
+  const { fontScale } = useWindowDimensions();
+  // Never draw a label below 16 dp. Large phone text grows the bar instead of shrinking or clipping the labels.
+  const labelSize = Math.max(16, edType('tab').fontSize ?? 16);
+  const labelLineHeight = Math.ceil(labelSize * 1.2);
+  const systemScale = Math.min(Math.max(Number.isFinite(fontScale) ? fontScale : 1, 1), 1.5);
+  const barHeight = Math.max(B7_TAB_BAR_HEIGHT, Math.ceil(24 + 2 + labelLineHeight * 2 * systemScale + 4));
   const routes = B7_TAB_ROUTES.flatMap((name) => {
     const route = state.routes.find((candidate) => candidate.name === name);
     return route ? [route] : [];
@@ -29,7 +35,7 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
       accessibilityRole="tablist"
       style={{
         flexDirection: 'row',
-        minHeight: B7_TAB_BAR_HEIGHT + insets.bottom,
+        minHeight: barHeight + insets.bottom,
         backgroundColor: c.edTabBar,
         borderTopWidth: 1,
         borderTopColor: c.edBorder,
@@ -57,7 +63,7 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
             style={({ pressed }) => ({
               flex: 1,
               minWidth: B7_TAB_MIN_CELL_WIDTH,
-              height: B7_TAB_BAR_HEIGHT,
+              height: barHeight,
               marginHorizontal: 0,
               marginVertical: 2,
               paddingHorizontal: 1,
@@ -72,31 +78,31 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
             })}
           >
             {isLog ? (
-              <View style={{ width: 38, height: 34, alignItems: 'center', justifyContent: 'center' }}>
-                <Image source={TAB_PHOTOS.log} accessible={false} style={{ position: 'absolute', width: 34, height: 34 }} />
+              <View style={{ width: 32, height: 28, alignItems: 'center', justifyContent: 'center' }}>
+                <Image source={TAB_PHOTOS.log} accessible={false} style={{ position: 'absolute', width: 28, height: 28 }} />
                 <View
                   style={{
-                    width: 20,
-                    height: 20,
-                    borderRadius: 10,
+                    width: 18,
+                    height: 18,
+                    borderRadius: 9,
                     backgroundColor: focused ? c.edOnPeach : c.edPeach,
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}
                 >
-                  <TabIcon name="registrar" size={14} color={focused ? c.edPeach : c.edOnPeach} focused />
+                  <TabIcon name="registrar" size={12} color={focused ? c.edPeach : c.edOnPeach} focused />
                 </View>
               </View>
             ) : (
-              <Image source={TAB_PHOTOS[route.name]} accessible={false} style={{ width: 30, height: 30 }} />
+              <Image source={TAB_PHOTOS[route.name]} accessible={false} style={{ width: 24, height: 24 }} />
             )}
             <Text
               numberOfLines={2}
               maxFontSizeMultiplier={1.5}
               style={{
                 color: focused ? c.edOnPeach : c.text,
-                fontSize: 11,
-                lineHeight: 14,
+                fontSize: labelSize,
+                lineHeight: labelLineHeight,
                 fontWeight: focused ? '700' : '600',
                 letterSpacing: -0.2,
                 textAlign: 'center',
