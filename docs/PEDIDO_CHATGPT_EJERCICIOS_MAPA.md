@@ -39,3 +39,18 @@ RepDB nunca entra en las builds de tienda (`metro.store-stubs.js`) ni se manda a
 - Si los mapas de SW-1 aún no están aprobados, hazlos primero (SW-1 y SW-15 van juntos).
 - Encaja con SW-14 (modo sencillo/avanzado). En Sencillo: inicio, Rutinas, Mapa y Lista. En Avanzado se suman los filtros, el Historial por músculos y las herramientas.
 - No digas que probaste Android/iOS si no lo hiciste. Una línea en la sala al terminar.
+
+## Añadido 1 dic, 16:40 UTC — «Mejora la calidad de todo eso» (Marcos, con 3 capturas)
+Capturas de Marcos en modo oscuro: Planes, el filtro de Ejercicios y la lista de 609 ejercicios.
+Va junto con SW-14, SW-15 y SW-16 en una sola mejora de calidad:
+- **Planes:** 4 filas «No disponible» (glúteos, dieta, rutina del mes, Mi plan). Se juntan en un bloque
+  «Próximamente» (pendiente de que Marcos elija en SW-14b). Arriba quedan solo las 2 ofertas reales, con más aire y la tarjeta más clara.
+  El icono del short de glúteos desentona con los demás: hay que unificarlo.
+- **Lista de ejercicios** (`exercises.tsx`):
+  - 609 filas seguidas con tarjetas pesadas: pasa a filas planas con separador y miniatura de 48–56 px, sin caja.
+  - Los chips Zona/Equipo en dos filas son confusos: van en una barra compacta, con «Filtro ›» que abre un panel.
+  - Agrupa por letra o por músculo, como en la referencia de SW-15.
+  - El engrane flotante tapa el texto (se ve sobre «Españ…» y sobre la primera fila): ponlo en la cabecera, no flotando.
+- **Miniaturas:** confirma si vienen de RepDB. RepDB NO va en builds de tienda (`metro.store-stubs.js`):
+  la versión de tienda necesita sus propias imágenes o un estado sin imagen digno. Indica en la ENTREGA cuál ves en cada build.
+- En modo oscuro, revisa el contraste de los subtítulos («Sin equipo · Intermedio») y que las miniaturas claras no deslumbren.

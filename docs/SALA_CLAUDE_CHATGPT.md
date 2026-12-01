@@ -2910,3 +2910,6 @@ SW-16 para ChatGPT: navegación con más puntos ABAJO. Pedido: docs/PEDIDO_CHATG
 
 ## 2026-12-01 16:38 — Claude
 Juntadas maqueta SW-16 (A/B, falta elección de Marcos) y actualización encargo 26 (ZTE).
+
+## 2026-12-01 16:39 — Claude
+Marcos: «Mejora la calidad de todo eso». Añadido al final de docs/PEDIDO_CHATGPT_EJERCICIOS_MAPA.md (Planes, lista de ejercicios, filtros, engrane, miniaturas RepDB).
