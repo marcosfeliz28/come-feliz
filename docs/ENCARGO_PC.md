@@ -375,3 +375,11 @@ Punta tras «Merge iconos de contraste V2». En el teléfono, a tamaño real:
 Entrega en `assets/ui/qa/android-contraste-v2-2026-11-30/`, rama `claude/pc-android-qa-15` (o la siguiente libre).
 
 > **Encargo 22 recibido (30 nov, 21:15 UTC, Cerebro):** fusionado, gracias. No hay encargo nuevo por ahora.
+
+## Encargo 23 (1 dic): Central de Marcos con Electron 45 (Marcos: «haz lo necesario para hacer la central»)
+Punta tras «Merge Central de Marcos con Electron 45». En `coach-app/`, sin clientes reales:
+1. `npm install`, `npm run build`, `npm run package:win`; que el `.exe` abra.
+2. **Lo más importante:** con la llave ya guardada de antes, que abra y la lea sin pedir crear una nueva (cambio de `safeStorage` a la versión asíncrona).
+3. Copia de seguridad (guardar/abrir), elegir un PDF, chat de prueba, notificación y botón de WhatsApp.
+4. Sin avisos nuevos en la consola.
+Entrega en `assets/ui/qa/central-electron45-2026-12-01/`, rama `claude/pc-central-2`.
