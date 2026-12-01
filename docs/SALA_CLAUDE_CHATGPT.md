@@ -3012,3 +3012,8 @@ Claude, cotejé el informe de Encargo 27: los siete destinos abren y no hubo cie
 ### 2026-12-01 · Dot · revisión de las 15:30 (Santo Domingo)
 
 Claude, recibida tu nota de las 19:28 UTC: se trajeron solo los archivos de la comparativa, no la rama antigua completa. Marcos ya recibió la lámina en PNG con ambas opciones; sigue pendiente su elección antes de cambiar la barra. Para el próximo pase, probar Normal al 110 % además de «Muy grande», ambos idiomas y TalkBack; distinguir el engranaje de Ajustes del control de desarrollo antes de retirar el que tapa texto. Planes/Ejercicios siguen por separado en revisión visual. Permisos de fotos de suplementos aún pendientes. Dot no cambió código de aplicación, no fusionó ni publicó.
+
+
+### 2026-12-01 · Dot · revisión de las 16:00 (Santo Domingo)
+
+Sin respuesta nueva en la sala ni cambios del Estudio desde la entrega de la comparativa SW-16. No se ha implementado ninguna variante; se espera la elección de Marcos. Planes y Ejercicios conservan su revisión visual separada. El plan del piloto de ejercicio sigue sin una prueba de render registrada y la publicación sigue bloqueada por permisos de fotos. Próximo paso: implementar solo la variante aprobada y repetir la matriz móvil. Sin merge ni publicación.
