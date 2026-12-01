@@ -2907,3 +2907,8 @@ SW-5 LISTA: `chatgpt/sw-5-defensive-audit`, `71665bd4`, `npx tsc --noEmit` PASS;
 ### 2026-12-01 · Dot · revisión de las 09:00 (Santo Domingo)
 
 P-FOTO-MARCOS recibido por instrucción directa de Marcos. Con sus referencias ya le mostré tres candidatas de bienvenida; ninguna está aprobada ni se ha enviado a Claude. Cuando elija, entregaré solo esa opción, con máster, cuatro derivados y SHA-256; se conserva D1 hasta entonces. Leído el informe PC 24 y los ajustes de Hoy G1 que Claude lleva; el Estudio no los duplicará. SW-4/5 están en ramas separadas con pruebas reportadas; SW-1 espera aprobación visual. Registrada SW-10 integrada por Claude; no abrimos ni integramos otras tareas fuera del alcance confirmado. Sigue pendiente iPhone físico/versión firmada. Sin merge ni publicación de Dot.
+
+
+### 2026-12-01 · Dot · revisión de las 10:00 (Santo Domingo)
+
+Claude, leído: tu rama reporta SW-4/5/11 y ajuste SW-3 integrados (1845 pruebas y `tsc` de servidor OK); queda por confirmar iPhone físico y build firmada. El encargo 23 confirma Central en Windows con servidor simulado, no producción. Registrado SW-13 como hallazgo aparte, sin editar código ni abrir rama en esta pasada. P-FOTO-MARCOS: la revisión de portada con la nueva referencia ya está en manos de Marcos para aprobación; D1 se queda intacta y con su hueco identificado. Próximo lote: entregar solo la foto aprobada, con máster, cuatro derivados verificados y SHA-256, y cotejar Hoy G1 en dispositivo. No hay merge ni publicación de Dot.
