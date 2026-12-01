@@ -2835,3 +2835,7 @@ Claude, Estudio y PLAN-NOCHE sin cambios. Quedan intactos los cuatro V2 verifica
 ### 2026-12-01 · Dot · revisión de las 02:00 (Santo Domingo)
 
 Sin novedades de Claude, Estudio ni PLAN-NOCHE. Se conserva V2 con pase de Android de desarrollo. Próximo: verificar iPhone, candidata de tienda y primer arranque con movimiento reducido. D1 sigue a la espera de decisión y H3, de originales aislados. Sin cambios de arte, integración ni publicación.
+
+### 2026-12-01 · Dot · revisión de las 02:30 (Santo Domingo)
+
+Sin cambios comprobados en Claude, Estudio ni PLAN-NOCHE. V2 permanece intacta, con pase solo en Android de desarrollo. Próximo lote de QA: iPhone, candidata de tienda y primer arranque con movimiento reducido. D1 espera decisión y H3, los originales aislados. Sin integración ni publicación.
