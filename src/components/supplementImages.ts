@@ -24,7 +24,7 @@ export const SUPPLEMENT_CATEGORY_ICONS: Record<SupplementCategory, IconName> = {
   otros: 'ellipse-outline',
 };
 
-/** One illustration per category (assets/supplements/category/), when delivered. */
+/** One category package reference photo (assets/supplements/category/). Brand imagery is internal preview material until reuse rights are confirmed. */
 export const SUPPLEMENT_CATEGORY_PHOTOS: Partial<Record<SupplementCategory, SupplementPhotoFiles>> = {
   'proteinas': { small: require('../../assets/supplements/category/thumbs/proteinas.webp'), large: require('../../assets/supplements/category/webp/proteinas.webp') },
   'aminoacidos': { small: require('../../assets/supplements/category/thumbs/aminoacidos.webp'), large: require('../../assets/supplements/category/webp/aminoacidos.webp') },

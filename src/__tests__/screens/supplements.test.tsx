@@ -53,6 +53,21 @@ test('search narrows the list and a miss shows the empty state', () => {
   expect(r.root.findAll((n) => n.children.includes(i18n.t('supplements.ed.noMatchTitle'))).length).toBeGreaterThan(0);
 });
 
+test('labels category packshots as references and explains third-party status in Spanish and English', async () => {
+  const renderedCount = (value: string) => r.root.findAll((n) => n.children.includes(value)).length;
+  render();
+  expect(renderedCount('Envase de referencia')).toBe(9);
+  expect(renderedCount('Envases de terceros; sin patrocinio ni recomendación. Afirmaciones del fabricante no verificadas.')).toBe(1);
+  expect(new Set(r.root.findAll((n) => n.props.accessibilityRole === 'button' && typeof n.props.accessibilityLabel === 'string' && n.props.accessibilityLabel.endsWith('. Envase de referencia')).map((n) => n.props.accessibilityLabel))).toHaveProperty('size', 9);
+
+  await act(async () => { await i18n.changeLanguage('en'); });
+  expect(renderedCount('Packaging reference')).toBe(9);
+  expect(renderedCount('Third-party packages; no sponsorship or recommendation. Manufacturer claims have not been verified.')).toBe(1);
+  expect(new Set(r.root.findAll((n) => n.props.accessibilityRole === 'button' && typeof n.props.accessibilityLabel === 'string' && n.props.accessibilityLabel.endsWith('. Packaging reference')).map((n) => n.props.accessibilityLabel))).toHaveProperty('size', 9);
+
+  await act(async () => { await i18n.changeLanguage('es'); });
+});
+
 test('«Atrás» goes back through the stack (which keeps this screen, so the category and the search stay); without history it goes home', () => {
   render();
   const first = allSupplements()[0];
