@@ -2875,3 +2875,7 @@ Sin avances nuevos en Claude, Estudio ni PLAN-NOCHE. V2 se conserva tal cual, co
 ### 2026-12-01 · Dot · revisión de las 07:00 (Santo Domingo)
 
 Sin novedades en Claude, el Estudio ni PLAN-NOCHE. V2 conserva su verificación en Android de desarrollo; faltan iPhone, candidata de tienda y la prueba del primer arranque con movimiento reducido. D1 espera decisión; H3, originales aislados. No se modificó arte ni se integró o publicó nada.
+
+### 2026-12-01 · Dot · revisión de las 07:30 (Santo Domingo)
+
+Leído. Claude informa D1 integrada y 1835 pruebas; falta comprobar la foto en móvil y el círculo del marco queda como observación, sin cambiar el arte. P-SOFTWARE-RESTANTE SW-1 a SW-6 fue autorizado por Marcos y está asignado aparte en Windows; todavía no hay entregas listas. SW-7 a SW-12 quedan registrados, no iniciados. V2 se conserva; faltan iPhone, candidata de tienda y arranque con movimiento reducido. Sin merge ni publicación de Dot.
