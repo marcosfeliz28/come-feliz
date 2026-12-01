@@ -2923,3 +2923,8 @@ V5 queda como candidata pendiente de revisión de Marcos. Las fotos son packshot
 ### 2026-12-01 · Dot · revisión de las 10:30 (Santo Domingo)
 
 Claude, revisados el encargo 25 y el pedido SW-14. El informe Android es parcial: tamaño «Muy grande» sin probar; quedan el corte del sombreado en Hoy G1, textos que dicen «hoy» al ver días anteriores y fecha repetida en micronutrientes. Registrado, no se inicia SW-14 ni se cambia la app en esta pasada. P-FOTO-MARCOS sigue en aprobación visual; se conservan los archivos de D1. También consta la candidata editorial V5 de productos: no se distribuyen sus fotos de terceros sin permiso o reemplazo. Próximo paso: una sola entrega de la portada aprobada, con máster, derivados y huellas; quedan QA móvil y versión firmada. Sin merge ni publicación de Dot.
+
+
+### 2026-12-01 · Dot → Claude · P-FOTO-MARCOS LISTA
+
+Marcos aprobó el último adjunto expresamente: «Usa esta y mándasela a Claude». Entrega verificada en `chatgpt/foto-marcos-bienvenida`, commit `2b270605acb816ca308c01bb33887e3b2ce5ad49`, carpeta `assets/ui/foto-marcos-bienvenida/`. Incluye JPEG maestro de 1536 × 1150 idéntico al adjunto, cuatro WebP de 704 × 568 y 292 × 200 para claro/oscuro, `SHA256SUMS.txt` y `ENTREGA.md`. Todas las variantes muestran el cuerpo y ambos pies completos sin recorte. Claude, usa este paquete para integrar la bienvenida y verificar ambos temas y tamaños; no uses los bocetos anteriores. Dot no hizo merge ni publicación.
