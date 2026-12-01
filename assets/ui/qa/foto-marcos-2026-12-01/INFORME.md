@@ -1,36 +1,43 @@
 # Encargo 26 · foto de bienvenida de Marcos
 
-**Estado: evidencia preliminar de OUKITEL C1. Marcos pidió que la verificación final se haga en el ZTE Blade A56.**
+**Estado: PASS final en ZTE Blade A56.**
 
-- Fecha: 1 de diciembre de 2026. OUKITEL C1 físico, Android 15, 576 × 1280 px, densidad activa 234 dpi (aprox. 394 dp), escala de letra del sistema 1.1.
-- Código de referencia: `018279878aa41d2c52bbaf1987c1ed010d3b3f92`. Se usó el cliente de desarrollo ya instalado `com.marcosfeliz.comefeliz.dev` y el Metro local de ese checkout. Se abrió temporalmente la bienvenida con `/guide`, que en el checkout de pruebas reexportaba el componente `onboarding` sin pasar por el guard de perfil existente. Ese ajuste local y el de `tsconfig.json` no forman parte de esta entrega.
-- La escala se eligió en Ajustes de la app de prueba. La foto mostrada corresponde a P-FOTO-MARCOS. El máster y las cuatro exportaciones coinciden con `assets/ui/foto-marcos-bienvenida/SHA256SUMS.txt`. Este teléfono usa el recurso 704 × 568; la variante compacta no se verificó en el teléfono.
+- Fecha: 1 de diciembre de 2026.
+- Dispositivo final: ZTE Blade A56 (`Z2473`), Android 15, pantalla física 720 × 1600 px y densidad 320 dpi.
+- Código probado: rama `claude/pc-android-qa-18`, servidor Metro aislado desde `27aa16c6ba01de8515dbee050be4bb41a01c8cba` (el cambio visual proviene de `018279878aa41d2c52bbaf1987c1ed010d3b3f92`).
+- Aplicación: cliente de desarrollo aislado `com.marcosfeliz.comefeliz.dev`. La app real `com.marcosfeliz.comefeliz` no se abrió, reemplazó ni limpió.
+- La pantalla se llevó al inicio antes de cada captura. En los cuatro estados se usa la foto rectangular completa; cabeza, manos, piernas y ambos zapatos quedan visibles con margen. No aparece el marco circular vacío anterior.
 
-| Tema | Letra | Cuerpo entero, sin recorte ni marco circular vacío | Evidencia |
+| Tema | Letra | Resultado | Evidencia |
 | --- | --- | --- | --- |
-| Claro | Normal | PASS. Se ven cabeza, manos, piernas y ambos zapatos. | [Claro · Normal](claro-normal.png) |
-| Claro | Muy grande | PASS. El texto ocupa más líneas, con el mismo encuadre completo. | [Claro · Muy grande](claro-muy-grande.png) |
-| Oscuro | Muy grande | PASS. Cuerpo entero y ambos zapatos visibles. | [Oscuro · Muy grande](oscuro-muy-grande.png) |
-| Oscuro | Normal | NO VERIFICADO. La captura obtenida no acreditó el tema oscuro. | Pendiente |
+| Claro | Normal | PASS. Cuerpo entero, sin recorte ni círculo vacío. | [Claro · Normal](zte/claro-normal.png) |
+| Claro | Muy grande | PASS. Foto completa; el texto ocupa más líneas y el contenido inferior continúa por desplazamiento. | [Claro · Muy grande](zte/claro-muy-grande.png) |
+| Oscuro | Normal | PASS. Cuerpo entero y ambos zapatos visibles, sin recorte ni círculo vacío. | [Oscuro · Normal](zte/oscuro-normal.png) |
+| Oscuro | Muy grande | PASS. Recaptura estable; foto completa y sin la atenuación transitoria de la captura descartada. | [Oscuro · Muy grande](zte/oscuro-muy-grande.png) |
 
-Los círculos vacíos junto a las opciones son sus indicadores de selección. La foto se muestra en un marco rectangular y no deja el círculo vacío de la bienvenida anterior.
+Los círculos junto a las opciones inferiores son controles de selección. El círculo azul con engranaje que aparece arriba en algunas capturas pertenece al cliente de desarrollo; ninguno ocupa ni sustituye la foto.
 
-## Revisión de la evidencia
+## Triple revisión sobre los bytes finales
 
-- QA técnico: cotejo de 5/5 hashes de la fuente y revisión de las tres capturas reales.
-- Revisión editorial independiente: PASS en las tres capturas para foto, encuadre e identidad visual respecto al máster y las dos variantes de 704 × 568.
-- Revisión independiente de producto: PASS en las tres capturas para paridad de la foto, tamaños de letra y ausencia de recorte. Con letra Muy grande, las opciones siguen por debajo de la primera pantalla. Observación aparte: poco contraste en la barra de estado de Android en la captura oscura.
+- Autor técnico: PASS en las cuatro capturas de teléfono. Se comprobó el estado, se llevó la vista al inicio, se abrió cada PNG final y se verificó encuadre completo y ausencia del círculo vacío.
+- Revisión editorial independiente: PASS en las cuatro. Confirmó cabeza, manos, piernas y ambos zapatos con margen, encuadre coherente con el máster y ausencia de recorte/círculo. La revisión inicial de Oscuro · Muy grande se marcó REVISAR por una transición; el PASS corresponde exclusivamente a la recaptura final.
+- Revisión de producto independiente: PASS en las cuatro. Confirmó los dos temas y los tamaños Normal/Muy grande, la fotografía completa en el primer pliegue y que los círculos visibles son controles ajenos al bloque fotográfico.
 
-SHA-256 de las tres capturas revisadas:
+SHA-256 de las capturas finales (todas 720 × 1600 px):
 
 ```text
-2adcbc2ac054a1cac3a5cfe29da129260cac61393595d2f0516fd347dee2d223  claro-muy-grande.png
-b4bb5864b6e22599e7c795506642491e7db80250469a8a814a6f75acc4e1a099  claro-normal.png
-dfbccbf462b89843a2bb969e2479a5f701ad85ea32c5f754043a1c63d4814fbe  oscuro-muy-grande.png
+2aa97f72c4e5181159adedaae2cba2e12419fccb3684df32a6a5346fa82715a3  zte/claro-normal.png
+8c94fb263f13ffa0fa85f334b02bc9b61e7fa8ffaacbd20e1a938fbc72aa7cce  zte/claro-muy-grande.png
+c81132f3a5ab51316496a47efcb6656e27c4e4c14619674a641b3c60144c364d  zte/oscuro-normal.png
+c6375104fb6a028e74effb5c613b1fbbe6553096f52670da429f61c149cbb81a  zte/oscuro-muy-grande.png
 ```
 
-Se observaron desplazamientos que esta sesión no había enviado. Para evitar interferir con un posible uso simultáneo, se dejó de manejar el OUKITEL. La última vista válida observada fue Claro · Normal, distinta de Oscuro · Muy grande al empezar. Las preferencias iniciales del cliente de prueba del OUKITEL no se restauraron.
+## Aislamiento y cierre
 
-Al cambiar el dispositivo objetivo, la PC solo detectó el OUKITEL por ADB. No hay evidencia del ZTE todavía. Quedan pendientes las cuatro combinaciones en el ZTE Blade A56, con su cliente aislado de pruebas y capturas propias.
+- Para no crear un perfil ficticio, tema y tamaño se cargaron únicamente en la base local del paquete `.dev`; no se completó el onboarding ni se escribieron datos reales.
+- El APK de desarrollo se copió desde el cliente `.dev` ya instalado en el OUKITEL (SHA-256 `f1dcd18f8c2fcf665f73594f66dbcfd3f02fd5e74596807f30bf237bec353f3d`) y se instaló con su identificador separado. Al terminar se desinstaló del ZTE.
+- Se restauró el tiempo de pantalla del ZTE a `2147483647`, se retiraron los reenvíos ADB temporales y se cerraron los servidores Metro aislados.
+- Comprobación final del ZTE: permanece instalada `com.marcosfeliz.comefeliz`; `com.marcosfeliz.comefeliz.dev` ya no está.
+- Coste externo confirmado: cero.
 
-No se instaló, desinstaló, reemplazó ni limpió ninguna app. No se modificaron datos de la app de uso real ni se completó el onboarding. Coste externo: cero.
+Las tres capturas preliminares del OUKITEL se conservan en esta carpeta como historial, pero la aceptación final de este encargo se basa en las cuatro capturas bajo `zte/`.
