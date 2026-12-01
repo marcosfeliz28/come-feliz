@@ -107,7 +107,8 @@ fase C (necesitan el formulario).
 2. Los 6 productos creados en las dos tiendas y en RevenueCat (sin entitlement).
 3. ~~La clave de firma~~ **Hecho**: Claude la generó sin mostrarla. La privada está en el servidor como secreto
    `PLANS_SIGNING_KEY`; la pública, en `PLANS_PUBLIC_KEY` de `src/config.ts`. Para cambiarla:
-   `node server/scripts/plans-signing-key.mjs`, y después una versión nueva de la app.
+   `node server/scripts/plans-signing-key.mjs --private-out <ruta-segura>`, cargar el archivo sin mostrarlo,
+   borrarlo después, y después una versión nueva de la app.
 4. `PLANS_ENABLED = "true"` en `server/wrangler.jsonc`, y en la app `FEATURES.plansStore = true` con la clave
    pública; después, una versión nueva de la app.
 5. ~~El correo para las devoluciones y para pedir el borrado sin la app~~ **Hecho**: `marcos.feliz@gmail.com` (`CONTACT_EMAIL` y

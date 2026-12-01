@@ -84,7 +84,7 @@ Cada paso dice si crea algo. Ninguno toca datos de usuarios: todavía no hay.
 | B | Crear la base D1 `come-feliz` (gratis) y poner su `database_id` en `server/wrangler.jsonc` | Una base vacía | Sí |
 | C | Crear las tablas: migraciones 0001 a 0013 (`wrangler d1 migrations apply come-feliz --remote`) | Tablas vacías | Sí |
 | D | Publicar el Worker (`npx wrangler deploy`) | **Sí: el servidor queda en internet** | **Sí, con la palabra «despliega»** |
-| E | Secretos que Claude genera sin mostrarlos: `TOKEN_SECRET` (`openssl rand -hex 32`) y `PLANS_SIGNING_KEY` (`node server/scripts/plans-signing-key.mjs`). La clave pública va a `PLANS_PUBLIC_KEY` en `src/config.ts` | Secretos en Cloudflare | Va con el paso D |
+| E | Secretos que Claude genera sin mostrarlos: `TOKEN_SECRET` (`openssl rand -hex 32`) y `PLANS_SIGNING_KEY` (`node server/scripts/plans-signing-key.mjs --private-out <ruta-segura>`; cargar el archivo y borrarlo después). La clave pública va a `PLANS_PUBLIC_KEY` en `src/config.ts` | Secretos en Cloudflare | Va con el paso D |
 | F | Comprobar `/privacy`, `/terms`, `/support` y `/delete-account`, y que `/v1/plans/sync` responde `503 not_enabled` (la fase B sigue apagada) | No | — |
 | G | Anotar la dirección en `docs/PUBLICAR.md` y en `EXPO_PUBLIC_API_URL` para EAS (paso 10 de `PUBLICAR.md`) | No | — |
 
