@@ -10,7 +10,6 @@ import { CalorieChart, LineChart, MacroSplit, type ChartBar } from '../../compon
 import { CompareCard } from '../../components/CompareCard';
 import { LockedCard } from '../../components/LockedCard';
 import { WeeklySummaryCard } from '../../components/WeeklySummaryCard';
-import { MacrosSwitch } from '../../components/areaHeader';
 import { ED, EdScreen, EdSectionTitle } from '../../components/editorial';
 import { GoalsCard, NoRecordsCard, ProgressHero, useProgressLayout, WeekMovementCard, WeekWeightCard, type WeekWeight } from '../../components/progresoEditorial';
 import { HIGGSFIELD_EMPTY, HIGGSFIELD_OBJECTS, TANDA3_OBJECTS, TOOL_OBJECTS } from '../../components/approvedObjects';
@@ -169,7 +168,7 @@ export default function ProgressScreen() {
 
   return (
     <EdScreen contentStyle={{ paddingTop: 0 }}>
-      <ProgressHero title={t('progress.title')} subtitle={t('editorial.progressSubtitleLight')} below={<MacrosSwitch value="progress" />} />
+      <ProgressHero title={t('progress.title')} subtitle={t('editorial.progressSubtitleLight')} />
 
       {/* The approved design (26 Nov 2026) with real data only: weight and movement of the last 7 days. */}
       <View style={{ paddingHorizontal: margin, gap: 11, marginTop: 2 }}>
