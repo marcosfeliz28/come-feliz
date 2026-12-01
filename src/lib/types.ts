@@ -139,7 +139,7 @@ export const MEASUREMENT_KINDS = ['waist', 'hip', 'chest', 'arm', 'thigh', 'neck
 export type MeasurementKind = (typeof MEASUREMENT_KINDS)[number];
 
 /** Size of the app's text, on top of the phone's own text size (improvement 29). */
-export type TextSize = 'normal' | 'large' | 'xlarge';
+export type TextSize = 'small' | 'normal' | 'large' | 'xlarge';
 
 export type Profile = {
   name?: string;

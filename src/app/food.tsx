@@ -7,7 +7,7 @@ import { Text } from '../components/typography';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FoodArt, hasFoodPhoto } from '../components/FoodArt';
-import { Body, Button, Card, EmptyState, ErrorNote, Field, IconButton, InfoNote, Loading, Screen, Segmented, Small, useTextScale, WordFitText } from '../components/ui';
+import { Body, Button, Card, EmptyState, ErrorNote, Field, IconButton, InfoNote, Loading, Screen, SectionTitle, Segmented, Small, useTextScale, WordFitText } from '../components/ui';
 import {
   addEntry,
   cacheFood,
@@ -480,10 +480,9 @@ export default function FoodScreen() {
 
       {!hideNumbers && (
       <Card style={{ gap: spacing.md }}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
-          <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{t('food.nutrition')}</Text>
-          <Small>{t('food.forAmount', { grams: formatNumber(grams, locale) })}</Small>
-        </View>
+        <SectionTitle right={<Small>{t('food.forAmount', { grams: formatNumber(grams, locale) })}</Small>}>
+          {t('food.nutrition')}
+        </SectionTitle>
         <Text style={{ color: c.primary, fontSize: font.hero, fontWeight: '700' }}>
           {formatNumber(totals.kcal, locale)} <Text style={{ fontSize: font.body, color: c.textMuted }}>{t('common.kcal')}</Text>
         </Text>

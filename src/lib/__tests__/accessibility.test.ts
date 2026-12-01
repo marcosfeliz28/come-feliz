@@ -145,6 +145,9 @@ describe('the app’s text size setting', () => {
     const { display, ...sizes } = normal;
     expect(typeof display).toBe('string');
     expect(sizes).toEqual({ meta: 16, small: 16, body: 16, large: 18, title: 22, page: 28, hero: 36 });
+    applyTextSize('small');
+    expect(font.body).toBe(Math.round(16 * TEXT_SCALES.small));
+    expect(font.small).toBe(14);
     applyTextSize('large');
     expect(font.body).toBe(Math.round(16 * TEXT_SCALES.large));
     applyTextSize('xlarge');
@@ -155,6 +158,7 @@ describe('the app’s text size setting', () => {
   });
 
   it('stored values are checked: anything unknown is the default', () => {
+    expect(sanitizeTextSize('small')).toBe('small');
     expect(sanitizeTextSize('large')).toBe('large');
     expect(sanitizeTextSize('huge')).toBe('normal');
     expect(sanitizeMode('advanced')).toBe('advanced');

@@ -38,10 +38,10 @@ const SHADE = '#08130E';
 const SHADE_END = '#10201B';
 
 /** The sheet's `.hero-shade`: 180° from #08130E at 50 % to clear at 48 % and to #10201B at 87 % at the bottom. Decorative. */
-function HeroShade() {
+function HeroShade({ width, height }: { width: number; height: number }) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, '');
   return (
-    <Svg width="100%" height="100%" preserveAspectRatio="none" style={StyleSheet.absoluteFill} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+    <Svg width={width} height={height} preserveAspectRatio="none" style={StyleSheet.absoluteFill} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       <Defs>
         <LinearGradient id={id} x1="0" y1="0" x2="0" y2="1">
           <Stop offset="0" stopColor={SHADE} stopOpacity={0.5} />
@@ -159,7 +159,7 @@ export function HoyG1Top({
         }}
         style={{ minHeight, backgroundColor: HERO_GREEN, overflow: 'hidden', justifyContent: 'space-between', paddingTop: insets.top + (compact ? 12 : 16), paddingBottom: G1_SIZES.overlap + 12 }}>
         <Image source={G2_PHOTO} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" resizeMode="cover" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, width: box?.w ?? '100%', height: box?.h ?? minHeight }} />
-        <HeroShade />
+        <HeroShade width={box?.w ?? width} height={box?.h ?? minHeight} />
         <View style={{ flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', paddingLeft: compact ? 16 : 20, paddingRight: compact ? 12 : 16, columnGap: 8 }}>
           <Text
             accessibilityRole="header"

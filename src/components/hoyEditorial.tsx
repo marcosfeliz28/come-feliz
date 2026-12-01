@@ -309,7 +309,7 @@ function MovementPhoto() {
 }
 
 /** «Movimiento»: the exercise sets logged today (honest «Sin movimiento» when there are none). */
-export function MovementCard({ sets, onOpen, stacked = false }: { sets: number; onOpen: () => void; stacked?: boolean }) {
+export function MovementCard({ sets, onOpen, stacked = false, isToday = true }: { sets: number; onOpen: () => void; stacked?: boolean; isToday?: boolean }) {
   const { t } = useTranslation();
   const c = useColors();
   const light = useIsLight();
@@ -320,7 +320,7 @@ export function MovementCard({ sets, onOpen, stacked = false }: { sets: number; 
       <Pressable
         onPress={onOpen}
         accessibilityRole="button"
-        accessibilityLabel={t('editorial.movementOpenA11y', { state: text })}
+        accessibilityLabel={t(isToday ? 'editorial.movementOpenA11y' : 'editorial.movementOpenA11yDay', { state: text })}
         style={({ pressed }) => ({ ...(stacked ? { width: '100%' } : { flex: 1, flexBasis: 0, minWidth: 0 }), opacity: pressed ? 0.85 : 1 })}
       >
         <EdCard style={{ ...(stacked ? null : { flex: 1 }), padding: ED.padCompact, gap: 8 }}>
@@ -345,14 +345,14 @@ export function MovementCard({ sets, onOpen, stacked = false }: { sets: number; 
         </Pressable>
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-        <Text style={[{ flex: 1, color: c.text }, edType('body')]}>{t('editorial.movementToday')}</Text>
+        <Text style={[{ flex: 1, color: c.text }, edType('body')]}>{t(isToday ? 'editorial.movementToday' : 'editorial.movementDay')}</Text>
       </View>
       <MovementPhoto />
       <EdButton
         title={state}
         tone="outline"
         onPress={onOpen}
-        accessibilityLabel={t('editorial.movementOpenA11y', { state })}
+        accessibilityLabel={t(isToday ? 'editorial.movementOpenA11y' : 'editorial.movementOpenA11yDay', { state })}
       />
     </EdCard>
   );
@@ -372,7 +372,7 @@ export function latestMeal(entries: LogEntry[]): { meal: MealType; items: LogEnt
  * for it), or an honest empty state that opens «Registrar comida». The empty state shows ChatGPT's approved Dominican plate
  * photo (07) as an illustration, not as something the person ate.
  */
-export function MealPhotoCard({ entries, onOpen, onAdd }: { entries: LogEntry[]; onOpen: (meal: MealType) => void; onAdd: () => void }) {
+export function MealPhotoCard({ entries, onOpen, onAdd, isToday = true }: { entries: LogEntry[]; onOpen: (meal: MealType) => void; onAdd: () => void; isToday?: boolean }) {
   const { t } = useTranslation();
   const c = useColors();
   const light = useIsLight();
@@ -382,15 +382,15 @@ export function MealPhotoCard({ entries, onOpen, onAdd }: { entries: LogEntry[];
   // Premium V1 food card (assets/ui/editorial-premium-v1/preview.html, `.hero`): the dish photo fills a 232 tall card with radius 22,
   // a soft shadow and a cream caption pill on the bottom left. The card grows only when the caption (large text, long names) needs it.
   const H = Math.max(232, captionH + 24);
-  const text = last ? last.items.map((e) => e.name).join(', ') : t('editorial.mealCardEmpty');
-  const title = t(light ? 'editorial.mealCardTitleLight' : 'editorial.mealCardTitle');
+  const text = last ? last.items.map((e) => e.name).join(', ') : t(isToday ? 'editorial.mealCardEmpty' : 'editorial.mealCardEmptyDay');
+  const title = t(light ? 'editorial.mealCardTitleLight' : isToday ? 'editorial.mealCardTitle' : 'editorial.mealCardTitleDay');
   const RADIUS = 22;
   return (
     <Pressable
       onPress={() => (last ? onOpen(last.meal) : onAdd())}
       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
       accessibilityRole="button"
-      accessibilityLabel={last ? t('editorial.mealCardA11y', { text }) : `${title}. ${text}. ${t('editorial.mealCardEmptyAction')}`}
+      accessibilityLabel={last ? t(isToday ? 'editorial.mealCardA11y' : 'editorial.mealCardA11yDay', { text }) : `${title}. ${text}. ${t('editorial.mealCardEmptyAction')}`}
       style={({ pressed }) => ({ opacity: pressed ? 0.9 : 1 })}
       accessibilityHint={last ? undefined : t('editorial.mealCardEmptyAction')}
     >
@@ -545,6 +545,7 @@ export function TodayPlanCard({
   onToggle,
   onOpenHabits,
   label,
+  isToday = true,
 }: {
   state: HabitsState | null;
   date: string;
@@ -552,6 +553,7 @@ export function TodayPlanCard({
   onToggle: (habit: Habit) => void;
   onOpenHabits: () => void;
   label: (habit: Habit) => string;
+  isToday?: boolean;
 }) {
   const { t } = useTranslation();
   const c = useColors();
@@ -562,14 +564,14 @@ export function TodayPlanCard({
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
         <DecorImage source={TANDA3_OBJECTS.inv01.row} size={48} />
         <Text accessibilityRole="header" style={[{ color: c.edOnCream }, edType('cardTitle')]}>
-          {t('editorial.planTitle')}
+          {t(isToday ? 'editorial.planTitle' : 'editorial.planTitleDay')}
         </Text>
       </View>
       {error ? (
         <Text style={[{ color: c.edOnCream }, edType('body')]}>{t('editorial.planLoadError')}</Text>
       ) : habits.length === 0 ? (
         <View style={{ gap: 4 }}>
-          <Text style={[{ color: c.edOnCream }, edType('body')]}>{state ? t('editorial.planEmpty') : t('common.loading')}</Text>
+          <Text style={[{ color: c.edOnCream }, edType('body')]}>{state ? t(isToday ? 'editorial.planEmpty' : 'editorial.planEmptyDay') : t('common.loading')}</Text>
           {state && (
             <Pressable
               onPress={onOpenHabits}

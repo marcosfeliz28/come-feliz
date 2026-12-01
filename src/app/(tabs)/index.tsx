@@ -520,7 +520,7 @@ export default function TodayScreen() {
                 // The approved light design: water and movement side by side under the hero photo.
                 <View style={{ flexDirection: stackCards ? 'column' : 'row', gap: ED.gap, alignItems: 'stretch' }}>
                   <WaterCard ml={water} goalMl={goals?.waterMl ?? 2000} onChange={changeWater} stacked={stackCards} />
-                  <MovementCard sets={workoutSets} onOpen={() => router.push('/workout')} stacked={stackCards} />
+                  <MovementCard sets={workoutSets} onOpen={() => router.push('/workout')} stacked={stackCards} isToday={age === 0} />
                 </View>
               ) : (
                 <View style={{ flexDirection: stackCards ? 'column' : 'row', gap: ED.gap, alignItems: 'stretch' }}>
@@ -535,10 +535,11 @@ export default function TodayScreen() {
                 entries={entries}
                 onOpen={(meal) => router.push({ pathname: '/meal', params: { meal, date } })}
                 onAdd={() => openAdd(suggestedMeal())}
+                isToday={age === 0}
               />
               {light && !HOY_G1 && !hideNumbers && <BalanceCard totals={totals} goals={dayGoals} />}
               <NutritionCard entries={entries} onMeal={(meal, logged) => (logged ? router.push({ pathname: '/meal', params: { meal, date } }) : openAdd(meal))} />
-              <TodayPlanCard state={habits} date={date} error={habitsError} onToggle={toggleHabitToday} onOpenHabits={() => router.push('/habits')} label={label} />
+              <TodayPlanCard state={habits} date={date} error={habitsError} onToggle={toggleHabitToday} onOpenHabits={() => router.push('/habits')} label={label} isToday={age === 0} />
             </View>
 
             {/* What the app already did on this screen, kept below the design: summary, ideas, meals and the day's tools. */}
