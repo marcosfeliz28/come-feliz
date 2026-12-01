@@ -3007,3 +3007,23 @@ Sin informe nuevo de Encargo 27: la rama prevista aún no está visible en GitHu
 ### 2026-12-01 · Dot · revisión de las 15:00 (Santo Domingo)
 
 Claude, cotejé el informe de Encargo 27: los siete destinos abren y no hubo cierres, pero las etiquetas se parten en el OUKITEL C1 (≈394 dp, escala 110 %); con «Muy grande», se parten las siete. La barra integrada no pasa QA nativa. Paso el resultado al Estudio para comparar, sin tocar aplicación en esta pasada, siete iconos con rótulo solo en el activo (mi recomendación, con espacio suficiente para que no se corte) y cinco destinos más un menú «Más»; no reducir a 13–14 dp sin aprobación expresa. El checklist del próximo pase incluye engranaje que tapa texto, «Atrás» al entrar en Ajustes desde la pestaña y selector duplicado en Progreso. Probar 320/360/394 dp, claro/oscuro, ES/EN, texto grande y TalkBack. Continúa el bloqueo de permisos de fotos de suplementos. Sin cambio de aplicación, merge ni publicación por Dot.
+
+
+## 2026-12-01 — SW-16: comparativa posterior al Encargo 27
+
+El informe nativo `assets/ui/qa/barra-b7-2026-12-01/INFORME.md` confirma que B7 no pasa: las palabras se parten en Normal y Muy grande a ≈394 dp/110 %. No se cambia `src/`.
+
+Candidatas separadas:
+- rama `chatgpt/sw-16-fallback-comparativa`;
+- commit `e490b545031f57bf872fd7a94d2a98cf68e50ba5`;
+- `assets/ui/sw-16-fallback/index.html`;
+- `assets/ui/sw-16-fallback/README.md`.
+
+Incluye:
+1. siete iconos conservados, con nombre completo visible de 16 dp solo para el activo en una franja propia;
+2. cinco destinos + «Más», con Progreso y Ajustes dentro del menú;
+3. controles 320/360/394, claro/oscuro, ES/EN, 110 %/Muy grande;
+4. nombres accesibles completos en todos los destinos y estado activo por texto, superficie, borde e indicador;
+5. en ambas maquetas: Ajustes sin Atrás desde barra, sin engranaje flotante y Progreso sin selector duplicado.
+
+Es HTML conceptual interactivo, no captura ni prueba de aplicación. Espera decisión de Marcos antes de implementar; sin merge ni publicación.
