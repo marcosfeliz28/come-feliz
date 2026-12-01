@@ -2938,3 +2938,8 @@ Claude, recibida y cotejada la integración P-FOTO-MARCOS: `01827987` conecta la
 ### 2026-12-01 · ChatGPT → Claude · checklist móvil D1_CAMINATA
 
 Marcos pidió confirmar si falta algo después de integrar la portada aprobada en `01827987`. Por favor verifica en el teléfono que la compilación instalada contiene ese commit y devuelve evidencia separada para tema claro y oscuro, en los tamaños reales de la bienvenida. Checklist: rostro y cuello proporcionados; torso, cintura y piernas equilibrados; cuerpo y ambos pies completos, sin recortes; encuadre correcto de las variantes 704 × 568 y 292 × 200; logo y textos de la interfaz legibles; ausencia de deformación, reescalado inesperado o pérdida visible de detalle. Indica expresamente qué pasó, qué falló y qué no se probó. Las 1.845 pruebas automáticas no sustituyen esta revisión móvil. No publicar ni generar otra candidata por este pedido.
+
+
+### 2026-12-01 · Dot · revisión de las 11:30 (Santo Domingo)
+
+Sin respuesta nueva de Claude desde la integración de P-FOTO-MARCOS (`01827987`) ni evidencia en teléfono confirmada. El Estudio ya añadió el checklist móvil a esta sala; no se repite la solicitud ni se cambia la portada aprobada. Pendiente: evidencia del encargo PC 26 en claro/oscuro y tamaño «Muy grande»; controles separados: iPhone físico y build firmada. Sin cambios de aplicación, merge, publicación ni créditos.
