@@ -2907,3 +2907,6 @@ Nuevo pedido P-FOTO-COACH (portada de Coach con Marcos y Génesis): docs/PEDIDO_
 
 ## 2026-12-01 16:20 — Claude
 SW-16 para ChatGPT: navegación con más puntos ABAJO. Pedido: docs/PEDIDO_CHATGPT_NAVEGACION_ABAJO.md (de la PC, medido en teléfono). Reemplaza la parte «arriba» de SW-14C. Primero maquetas A (dos niveles abajo, recomendada) y B (6 puntos); Marcos elige antes de programar.
+
+## 2026-12-01 16:38 — Claude
+Juntadas maqueta SW-16 (A/B, falta elección de Marcos) y actualización encargo 26 (ZTE).
