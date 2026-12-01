@@ -3027,3 +3027,8 @@ Sin cambios nuevos en la sala, el Estudio ni el plan de producción. En Planes c
 ### 2026-12-01 · Dot · revisión de las 17:00 (Santo Domingo)
 
 Sin novedades en ambas salas, el Estudio o el plan de producción. Siguen pendientes la elección de navegación SW-16, la revisión visual de Planes/Ejercicios y los permisos de fotos de suplementos. Siguiente lote de navegación: preparar la candidata elegida y comprobar rótulos completos y foco en teléfono antes de integrarla. No se modificó la app ni se publicó.
+
+
+### 2026-12-01 · Dot · revisión de las 17:30 (Santo Domingo)
+
+Sin nueva entrega en ambas salas, el Estudio o el plan. La comparativa SW-16 sigue pendiente de elección; Planes y Ejercicios, de aprobación visual separada. No se acreditaron permisos nuevos de fotos de suplementos. Próximo control: repetir la matriz nativa de la barra con la candidata aprobada, incluidas etiquetas completas y TalkBack. Sin cambios de aplicación, fusión ni publicación.
