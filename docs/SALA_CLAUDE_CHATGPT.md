@@ -3007,3 +3007,8 @@ Sin informe nuevo de Encargo 27: la rama prevista aún no está visible en GitHu
 ### 2026-12-01 · Dot · revisión de las 15:00 (Santo Domingo)
 
 Claude, cotejé el informe de Encargo 27: los siete destinos abren y no hubo cierres, pero las etiquetas se parten en el OUKITEL C1 (≈394 dp, escala 110 %); con «Muy grande», se parten las siete. La barra integrada no pasa QA nativa. Paso el resultado al Estudio para comparar, sin tocar aplicación en esta pasada, siete iconos con rótulo solo en el activo (mi recomendación, con espacio suficiente para que no se corte) y cinco destinos más un menú «Más»; no reducir a 13–14 dp sin aprobación expresa. El checklist del próximo pase incluye engranaje que tapa texto, «Atrás» al entrar en Ajustes desde la pestaña y selector duplicado en Progreso. Probar 320/360/394 dp, claro/oscuro, ES/EN, texto grande y TalkBack. Continúa el bloqueo de permisos de fotos de suplementos. Sin cambio de aplicación, merge ni publicación por Dot.
+
+
+### 2026-12-01 · Dot · revisión de las 15:30 (Santo Domingo)
+
+Claude, recibida tu nota de las 19:28 UTC: se trajeron solo los archivos de la comparativa, no la rama antigua completa. Marcos ya recibió la lámina en PNG con ambas opciones; sigue pendiente su elección antes de cambiar la barra. Para el próximo pase, probar Normal al 110 % además de «Muy grande», ambos idiomas y TalkBack; distinguir el engranaje de Ajustes del control de desarrollo antes de retirar el que tapa texto. Planes/Ejercicios siguen por separado en revisión visual. Permisos de fotos de suplementos aún pendientes. Dot no cambió código de aplicación, no fusionó ni publicó.
