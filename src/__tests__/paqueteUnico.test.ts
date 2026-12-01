@@ -35,6 +35,8 @@ const rows = [...ficha.matchAll(/^\| (\S+) \| .* \| `([^`]+)` \| `([^`]+)` \| `(
 
 /** Contraste V2 (encargo 19): | `Archivo` | `Origen` | `SHA` | Bytes | Px | Uso | */
 const V2 = `${PKG}/contraste-v2`;
+/** D1 (bienvenida) has its own ficha and test: src/__tests__/d1Bienvenida.test.ts. */
+const D1 = `${PKG}/d1`;
 const v2Rows = [...fs.readFileSync(path.join(ROOT, V2, 'FICHA.md'), 'utf8').matchAll(/^\| `([^`]+)` \| `([^`]+)` \| `([0-9a-f]{64})` \| (\d+) \| (\d+) \| .* \|$/gm)].map((m) => ({
   file: `${V2}/${m[1]}`,
   source: m[2],
@@ -76,7 +78,7 @@ describe('P-PAQUETE-UNICO (30 Nov 2026)', () => {
   test('the package folder holds exactly the ficha files plus its own documents (no PDF, ZIP, scripts or masters)', () => {
     const found = walk(path.join(ROOT, PKG))
       .map((f) => path.relative(ROOT, f).split(path.sep).join('/'))
-      .filter((f) => !f.startsWith(`${V2}/`))
+      .filter((f) => !f.startsWith(`${V2}/`) && !f.startsWith(`${D1}/`))
       .filter((f) => !['FICHA.md', 'MANIFEST.json', 'SHA256SUMS.txt', 'APROBACION.md'].map((n) => `${PKG}/${n}`).includes(f))
       .sort();
     expect(found).toEqual(rows.filter((r) => r.file.startsWith(PKG)).map((r) => r.file).sort());
@@ -112,7 +114,8 @@ describe('P-PAQUETE-UNICO (30 Nov 2026)', () => {
   });
 
   test('the source never reaches into the package folder for anything the ficha does not list', () => {
-    const listed = new Set([...rows.map((r) => r.file), ...v2Rows.map((r) => r.file)]);
+    const d1Files = walk(path.join(ROOT, D1)).filter((f) => f.endsWith('.png')).map((f) => path.relative(ROOT, f).split(path.sep).join('/'));
+    const listed = new Set([...rows.map((r) => r.file), ...v2Rows.map((r) => r.file), ...d1Files]);
     const src = walk(path.join(ROOT, 'src')).filter((f) => /\.(ts|tsx)$/.test(f) && !f.endsWith('.test.ts') && !f.endsWith('.test.tsx'));
     for (const f of src) {
       const text = fs.readFileSync(f, 'utf8');
