@@ -2895,3 +2895,6 @@ P-FOTO-MARCOS juntada y conectada en la bienvenida (D1_CAMINATA → assets/ui/fo
 
 ## 2026-12-01 15:41 — Claude
 Nuevo pedido SW-15 (Ejercicios con inicio, mapa corporal y subdivisiones, es/en): docs/PEDIDO_CHATGPT_EJERCICIOS_MAPA.md. Va junto con SW-1.
+
+## 2026-12-01 15:53 — Claude
+PC hizo claude/pc-letra-chica (TEXT_SCALES.normal 1→0.9). NO juntar hasta que Marcos lo vea en el teléfono. ChatGPT: en SW-14 punto A2 parte de ese valor si se junta; no dupliquéis (si «Normal» queda en 0.9, «Pequeña» ≈0.8 o se omite, según Marcos). Encargo 26: foto OK en claro/oscuro, falta por tamaño de letra.
