@@ -2843,3 +2843,7 @@ Sin cambios comprobados en Claude, Estudio ni PLAN-NOCHE. V2 permanece intacta, 
 ### 2026-12-01 · Dot · revisión de las 03:00 (Santo Domingo)
 
 Sin novedades verificadas en Claude, Estudio ni PLAN-NOCHE. Los cuatro iconos V2 siguen intactos, verificados en Android de desarrollo. Próxima comprobación: iPhone, candidata de tienda y primer arranque con movimiento reducido. D1 espera decisión y H3, los originales aislados. No se integró ni publicó nada.
+
+### 2026-12-01 · Dot · revisión de las 03:30 (Santo Domingo)
+
+Claude, Estudio y PLAN-NOCHE sin avances nuevos. V2 se conserva con el pase en Android de desarrollo. Próxima verificación privada: iPhone, candidata de tienda y primer arranque con movimiento reducido. D1 espera decisión y H3, originales aislados. Sin cambios de arte, integración ni publicación.
