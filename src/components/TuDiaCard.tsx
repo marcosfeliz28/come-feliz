@@ -11,6 +11,7 @@ import { font, useColors, useIsLight } from '../theme';
 import type { DaySummaryCard } from './today';
 import { Text } from './typography';
 import { useTextScale } from './ui';
+import { G1_PALETTE, G1_SIZES } from './hoyG1';
 
 /**
  * Hoy «Tu día, de un vistazo» in the editorial design (ChatGPT's `assets/ui/editorial-premium-v1/hoy-dia/`: tu-dia.css, tu-dia.js and
@@ -18,7 +19,12 @@ import { useTextScale } from './ui';
  * number from the diary and the saved goals: nothing here is a sample. States: with data, empty (nothing logged is not a zero record)
  * and «Sin números» (meals in words, ring = meals logged / 4), each with its macro view of the ring.
  */
-type Props = ComponentProps<typeof DaySummaryCard>;
+type Props = ComponentProps<typeof DaySummaryCard> & {
+  /** G1 redesign (hoyG1.tsx): eyebrow, G1 colors and sizes, and the «Ver detalle del día» button. Off = the card as it was. */
+  g1?: boolean;
+  /** G1 only: the button under the macros; it takes the person to the detail of the day. */
+  onDetail?: () => void;
+};
 
 /* Values of the design's CSS that have no `ed*` token (macro colors, ring track, sheen), per scheme. Everything else comes from the tokens. */
 const DESIGN = {
@@ -80,16 +86,21 @@ function Pencil({ color }: { color: string }) {
   );
 }
 
-export function TuDiaCard({ totals, goals, empty, view, onToggleView, onEditGoal, hideNumbers = false, mealsLogged = 0 }: Props) {
+export function TuDiaCard({ totals, goals, empty, view, onToggleView, onEditGoal, hideNumbers = false, mealsLogged = 0, g1 = false, onDetail }: Props) {
   const { t } = useTranslation();
   const c = useColors();
   const light = useIsLight();
-  const d = light ? DESIGN.light : DESIGN.dark;
+  const base = light ? DESIGN.light : DESIGN.dark;
+  const gp = G1_PALETTE[light ? 'light' : 'dark'];
+  const pal = g1 ? gp : { ink: c.text, muted: c.edMuted, line: c.edBorder, card: c.edCard, accent: c.edPeach };
+  const d = g1 ? { ...base, track: gp.line, protein: gp.protein, carbs: gp.carbs, fat: gp.fat } : base;
   const locale = currentLocale();
   const scale = useTextScale();
   const { width } = useWindowDimensions();
   const reduced = useReducedMotion();
-  const layout = tuDiaLayout(width, scale);
+  const flow = tuDiaLayout(width, scale);
+  // G1 keeps the ring beside the figures down to 320 (its sheet reflows, it does not stack); only large text stacks.
+  const layout = g1 ? { ...flow, stacked: flow.large } : flow;
   const state = tuDiaState({ empty, hideNumbers });
   /** The app's text size setting; the phone's own size is applied by the Text component. Each size here scales exactly once. */
   const k = font.body / 16;
@@ -100,7 +111,8 @@ export function TuDiaCard({ totals, goals, empty, view, onToggleView, onEditGoal
     ...extra,
   });
   const tabular: TextStyle = { fontVariant: ['tabular-nums'] };
-  const ringBox = ringSizeFor(scale);
+  // G1 ring: 142 (116 on the narrow phones) at normal text; it grows with the text like the old one.
+  const ringBox = g1 ? Math.round((flow.compact ? G1_SIZES.ringCompact : G1_SIZES.ring) * Math.min(Math.max(scale, 1), 1.3)) : ringSizeFor(scale);
   const pad = layout.compact ? 16 : 20;
 
   const remaining = remainingOf(goals.kcal, totals.kcal);
@@ -116,16 +128,27 @@ export function TuDiaCard({ totals, goals, empty, view, onToggleView, onEditGoal
   ] as const;
   const progress = ringProgress(state, { kcal: totals.kcal, goalKcal: goals.kcal, mealsLogged });
 
-  const cardShadow = [`inset 0 1px 0 ${d.sheen}`, `0 2px 0 ${d.lip ?? c.edBorder}`, `0 13px 24px ${d.cardShadow}`].join(', ');
-  const ringShadow = [`inset 0 1px 2px ${d.sheen}`, `0 2px 0 ${c.edBorder}`, `0 6px 10px ${d.ringShadow}`].join(', ');
+  const cardShadow = [`inset 0 1px 0 ${d.sheen}`, `0 2px 0 ${d.lip ?? pal.line}`, `0 13px 24px ${d.cardShadow}`].join(', ');
+  const ringShadow = [`inset 0 1px 2px ${d.sheen}`, `0 2px 0 ${pal.line}`, `0 6px 10px ${d.ringShadow}`].join(', ');
 
-  const title = (
+  const titleText = (
     <Text
       accessibilityRole="header"
-      style={[{ color: c.text, fontFamily: font.display }, ty(layout.compact ? 25 : 27, 1.1, W.bold, { letterSpacing: Math.round((layout.compact ? 25 : 27) * k * -0.025 * 100) / 100 })]}
+      style={[{ color: pal.ink, fontFamily: font.display }, ty(layout.compact ? 25 : 27, 1.1, W.bold, { letterSpacing: Math.round((layout.compact ? 25 : 27) * k * -0.025 * 100) / 100 })]}
     >
       {t('diary.atAGlance')}
     </Text>
+  );
+
+  const title = g1 ? (
+    <View style={{ gap: 3 }}>
+      <Text style={[{ color: pal.accent }, ty(16, 1.2, W.bold, { letterSpacing: 16 * k * 0.06 })]}>
+        {t('diary.glanceEyebrow')}
+      </Text>
+      {titleText}
+    </View>
+  ) : (
+    titleText
   );
 
   /* Card: warm panel with a soft sheen from the top-left corner, a hairline and a 2 px lip (the CSS box-shadow). */
@@ -133,9 +156,9 @@ export function TuDiaCard({ totals, goals, empty, view, onToggleView, onEditGoal
     <View
       accessible={label ? true : undefined}
       accessibilityLabel={label}
-      style={{ borderRadius: 23, borderWidth: 1, borderColor: c.edBorder, backgroundColor: c.edCard, boxShadow: cardShadow }}
+      style={{ borderRadius: g1 ? (flow.compact ? G1_SIZES.radiusCompact : G1_SIZES.radius) : 23, borderWidth: 1, borderColor: pal.line, backgroundColor: pal.card, boxShadow: cardShadow }}
     >
-      <View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: 22, overflow: 'hidden' }]}>
+      <View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: g1 ? (flow.compact ? G1_SIZES.radiusCompact : G1_SIZES.radius) - 1 : 22, overflow: 'hidden' }]}>
         <Svg width="100%" height="100%" preserveAspectRatio="none">
           <Defs>
             <LinearGradient id="tdSheen" x1="0.29" y1="0" x2="0.71" y2="1">
@@ -172,17 +195,17 @@ export function TuDiaCard({ totals, goals, empty, view, onToggleView, onEditGoal
     return shell(
       <View style={{ alignItems: 'center', gap: 14, paddingHorizontal: 8, paddingTop: 4, paddingBottom: 2 }}>
         <View
-          style={{ width: ringBox, height: ringBox, borderRadius: ringBox / 2, alignItems: 'center', justifyContent: 'center', boxShadow: `0 2px 0 ${c.edBorder}, 0 6px 10px ${d.ringShadow}` }}
+          style={{ width: ringBox, height: ringBox, borderRadius: ringBox / 2, alignItems: 'center', justifyContent: 'center', boxShadow: `0 2px 0 ${pal.line}, 0 6px 10px ${d.ringShadow}` }}
         >
           <Svg width={ringBox} height={ringBox} viewBox={`0 0 ${TUDIA_RING} ${TUDIA_RING}`} style={StyleSheet.absoluteFill} pointerEvents="none">
-            <Arc r={68} stroke={RING_STROKE} progress={progress} color={c.edPeach} track={d.track} />
+            <Arc r={68} stroke={RING_STROKE} progress={progress} color={pal.accent} track={d.track} />
           </Svg>
           <View style={{ alignItems: 'center', gap: 3, paddingHorizontal: Math.round(10 * (ringBox / TUDIA_RING)), maxWidth: ringBox - 24 }}>
-            <Star size={Math.round(23 * k)} color={c.edPeach} />
-            <Text style={[{ color: c.text, textAlign: 'center' }, ty(16, 1.13, W.bold)]}>{words}</Text>
+            <Star size={Math.round(23 * k)} color={pal.accent} />
+            <Text style={[{ color: pal.ink, textAlign: 'center' }, ty(16, 1.13, W.bold)]}>{words}</Text>
           </View>
         </View>
-        <Text style={[{ color: c.edMuted, textAlign: 'center' }, ty(16, 1.35, W.regular)]}>{hint}</Text>
+        <Text style={[{ color: pal.muted, textAlign: 'center' }, ty(16, 1.35, W.regular)]}>{hint}</Text>
       </View>,
       `${words}. ${hint}`,
     );
@@ -210,8 +233,8 @@ export function TuDiaCard({ totals, goals, empty, view, onToggleView, onEditGoal
         borderRadius: ringBox / 2,
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: c.edCard,
-        boxShadow: pressed && !reduced ? `inset 0 2px 3px rgba(24,62,51,0.165), 0 1px 0 ${c.edBorder}` : ringShadow,
+        backgroundColor: pal.card,
+        boxShadow: pressed && !reduced ? `inset 0 2px 3px rgba(24,62,51,0.165), 0 1px 0 ${pal.line}` : ringShadow,
         // A 1 px press; with reduced motion nothing moves (the inner shadow alone shows it).
         transform: pressed && !reduced ? [{ translateY: 1 }] : [],
       })}
@@ -219,7 +242,7 @@ export function TuDiaCard({ totals, goals, empty, view, onToggleView, onEditGoal
       {sheenDisc}
       <Svg width={ringBox} height={ringBox} viewBox={`0 0 ${TUDIA_RING} ${TUDIA_RING}`} style={StyleSheet.absoluteFill} pointerEvents="none">
         {view === 'kcal' ? (
-          <Arc r={59} stroke={RING_STROKE} progress={progress} color={c.edPeach} track={d.track} />
+          <Arc r={59} stroke={RING_STROKE} progress={progress} color={pal.accent} track={d.track} />
         ) : (
           macros.map((m, i) => <Arc key={m.key} r={MACRO_RADII[i]} stroke={MACRO_STROKE} progress={shareOf(m.value, m.goal)} color={m.color} track={d.track} />)
         )}
@@ -227,20 +250,20 @@ export function TuDiaCard({ totals, goals, empty, view, onToggleView, onEditGoal
       {view === 'kcal' ? (
         <View style={{ width: centerWidth, alignItems: 'center', justifyContent: 'center' }}>
           {empty ? (
-            <Text style={[{ color: c.edMuted, textAlign: 'center' }, ty(16, 1.2, W.medium)]}>{t('diary.noEntriesShort')}</Text>
+            <Text style={[{ color: pal.muted, textAlign: 'center' }, ty(16, 1.2, W.medium)]}>{t('diary.noEntriesShort')}</Text>
           ) : (
             <>
-              <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={[{ color: c.text, maxWidth: centerWidth }, ty(32, 1, W.bold, { ...tabular, letterSpacing: Math.round(32 * k * -0.04 * 100) / 100 })]}>
+              <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={[{ color: pal.ink, maxWidth: centerWidth }, ty(32, 1, W.bold, { ...tabular, letterSpacing: Math.round(32 * k * -0.04 * 100) / 100 })]}>
                 {formatNumber(totals.kcal, locale)}
               </Text>
-              <Text style={[{ color: c.edMuted, marginTop: 3, textAlign: 'center' }, ty(16, 1.2, W.medium)]}>{t('common.kcal')}</Text>
+              <Text style={[{ color: pal.muted, marginTop: 3, textAlign: 'center' }, ty(16, 1.2, W.medium)]}>{t('common.kcal')}</Text>
             </>
           )}
         </View>
       ) : (
         <View style={{ width: macroWidth, alignItems: 'center', justifyContent: 'center' }}>
           {macros.map((m) => (
-            <Text key={m.key} style={[{ color: c.text, textAlign: 'center' }, ty(16, 1.1, W.semi)]}>
+            <Text key={m.key} style={[{ color: pal.ink, textAlign: 'center' }, ty(16, 1.1, W.semi)]}>
               {`${t(`diary.macroInitial.${m.key}`)} ${percentOf(m.value, m.goal)}%`}
             </Text>
           ))}
@@ -256,22 +279,22 @@ export function TuDiaCard({ totals, goals, empty, view, onToggleView, onEditGoal
       accessibilityLabel={t('diary.changeGoalA11y', { goal: formatNumber(goals.kcal, locale) })}
       style={({ pressed }) => ({ minHeight: GOAL_MIN_HEIGHT, paddingVertical: 4, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 4, opacity: pressed ? 0.6 : 1 })}
     >
-      <Text style={[{ color: c.edMuted, width: '100%' }, ty(16, 1.25, W.regular)]}>{t('diary.goal')}</Text>
-      <Text style={[{ color: c.text }, ty(18, 1.2, W.bold, tabular)]}>{goalText}</Text>
-      <Pencil color={c.edPeach} />
+      <Text style={[{ color: pal.muted, width: '100%' }, ty(16, 1.25, W.regular)]}>{t('diary.goal')}</Text>
+      <Text style={[{ color: pal.ink }, ty(18, 1.2, W.bold, tabular)]}>{goalText}</Text>
+      <Pencil color={pal.accent} />
     </Pressable>
   );
 
   const remainingBlock = empty ? null : (
     <View accessible accessibilityLabel={balance} accessibilityLiveRegion="polite">
-      <Text style={[{ color: c.edMuted, marginTop: layout.compact ? 0 : 3 }, ty(16, 1.3, W.medium)]}>
+      <Text style={[{ color: pal.muted, marginTop: layout.compact ? 0 : 3 }, ty(16, 1.3, W.medium)]}>
         {remaining.kind === 'left' ? t('diary.leftLabel') : t('diary.aboveLabel')}
       </Text>
-      <Text style={[{ color: c.text }, ty(layout.compact ? 19 : 21, 1.1, W.bold, tabular)]}>{`${formatNumber(remaining.amount, locale)} ${t('common.kcal')}`}</Text>
+      <Text style={[{ color: pal.ink }, ty(layout.compact ? 19 : 21, 1.1, W.bold, tabular)]}>{`${formatNumber(remaining.amount, locale)} ${t('common.kcal')}`}</Text>
     </View>
   );
 
-  const registered = empty ? null : <Text style={[{ color: c.edMuted }, ty(16, 1.2, W.medium)]}>{t('diary.registered')}</Text>;
+  const registered = empty ? null : <Text style={[{ color: pal.muted }, ty(16, 1.2, W.medium)]}>{t('diary.registered')}</Text>;
 
   const summary = layout.stacked ? (
     <View style={{ gap: 10 }}>
@@ -309,12 +332,12 @@ export function TuDiaCard({ totals, goals, empty, view, onToggleView, onEditGoal
       {summary}
       {empty ? (
         <View style={{ alignItems: 'center', paddingHorizontal: 8, paddingTop: 14, paddingBottom: 2 }}>
-          <Text style={[{ color: c.edMuted, textAlign: 'center' }, ty(16, 1.35, W.regular)]}>{t('diary.noEntriesYet')}</Text>
+          <Text style={[{ color: pal.muted, textAlign: 'center' }, ty(16, 1.35, W.regular)]}>{t('diary.noEntriesYet')}</Text>
         </View>
       ) : (
         <>
-          <View style={{ height: 1, backgroundColor: c.edBorder, marginVertical: 18 }} />
-          <View style={{ gap: 15 }}>
+          <View style={{ height: 1, backgroundColor: pal.line, marginVertical: 18 }} />
+          <View style={{ gap: g1 ? (flow.compact ? 10 : 13) : 15 }}>
             {macros.map((m) => {
               const v = Math.round(m.value);
               const g = Math.round(m.goal);
@@ -327,11 +350,11 @@ export function TuDiaCard({ totals, goals, empty, view, onToggleView, onEditGoal
                   style={{ gap: 6 }}
                 >
                   <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', columnGap: 10 }}>
-                    <Text style={[{ color: c.text, flexShrink: 1 }, ty(16, 1.25, W.semi)]}>{t(`macros.${m.key}`)}</Text>
-                    <Text style={[{ color: c.text }, ty(16, 1.25, W.bold, tabular)]}>{`${v} / ${g} g`}</Text>
+                    <Text style={[{ color: pal.ink, flexShrink: 1 }, ty(16, 1.25, W.semi)]}>{t(`macros.${m.key}`)}</Text>
+                    <Text style={[{ color: pal.ink }, ty(16, 1.25, W.bold, tabular)]}>{`${v} / ${g} g`}</Text>
                   </View>
                   {over ? <Text style={[{ color: c.warningText }, ty(16, 1.25, W.bold)]}>{t('diary.macroOver', { amount: v - g })}</Text> : null}
-                  <View style={{ height: 8, borderRadius: 99, backgroundColor: d.track, overflow: 'hidden' }}>
+                  <View style={{ height: g1 ? 9 : 8, borderRadius: 99, backgroundColor: d.track, overflow: 'hidden' }}>
                     <View style={{ width: `${shareOf(m.value, m.goal) * 100}%`, height: '100%', borderRadius: 99, backgroundColor: m.color }} />
                   </View>
                 </View>
@@ -340,6 +363,32 @@ export function TuDiaCard({ totals, goals, empty, view, onToggleView, onEditGoal
           </View>
         </>
       )}
+      {g1 && onDetail ? (
+        <Pressable
+          onPress={onDetail}
+          accessibilityRole="button"
+          accessibilityLabel={t('diary.seeDayDetail')}
+          style={({ pressed }) => ({
+            minHeight: 48,
+            marginTop: 16,
+            borderRadius: 16,
+            borderWidth: 1,
+            borderColor: pal.line,
+            backgroundColor: gp.bg,
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'center',
+            columnGap: 10,
+            paddingHorizontal: 12,
+            opacity: pressed ? 0.7 : 1,
+          })}
+        >
+          <Text style={[{ color: pal.ink, flexShrink: 1, textAlign: 'center' }, ty(16, 1.2, W.bold)]}>{t('diary.seeDayDetail')}</Text>
+          <Text accessibilityElementsHidden importantForAccessibility="no" style={[{ color: pal.accent }, ty(22, 1, W.regular)]}>
+            →
+          </Text>
+        </Pressable>
+      ) : null}
     </>,
   );
 }

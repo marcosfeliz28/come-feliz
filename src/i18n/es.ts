@@ -363,6 +363,8 @@ export const es = {
     ringKcal: 'Registradas {{eaten}} de {{goal}} kcal',
     ringHint: 'Toca para cambiar entre calorías y macros',
     atAGlance: 'Tu día, de un vistazo',
+    glanceEyebrow: 'RESUMEN NUTRICIONAL',
+    seeDayDetail: 'Ver detalle del día',
     registered: 'registradas',
     changeGoalA11y: 'Meta {{goal}} kcal. Toca para cambiarla',
     macroOver: '{{amount}} g sobre tu meta',

@@ -365,6 +365,8 @@ export const en: Translation = {
     ringKcal: 'Logged {{eaten}} of {{goal}} kcal',
     ringHint: 'Tap to switch between calories and macros',
     atAGlance: 'Your day at a glance',
+    glanceEyebrow: 'NUTRITION SUMMARY',
+    seeDayDetail: 'See the day in detail',
     registered: 'logged',
     changeGoalA11y: 'Goal {{goal}} kcal. Tap to change it',
     macroOver: '{{amount}} g above your goal',
