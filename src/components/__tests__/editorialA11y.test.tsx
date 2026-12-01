@@ -136,7 +136,7 @@ describe('tab bar', () => {
 
     const settings = r.root.findAll((n) => n.props.accessibilityRole === 'button' && n.props.accessibilityLabel === 'settings' && typeof n.props.onPress === 'function')[0];
     act(() => settings.props.onPress());
-    expect(navigation.navigate).toHaveBeenCalledWith('settings', undefined);
+    expect(navigation.navigate).toHaveBeenCalledWith('settings', { fromTabMenu: '1' });
 
     const captions = r.root.findAll((n) => typeof n.type === 'string' && n.props.accessibilityLiveRegion === 'polite');
     expect(captions.length).toBe(1);
