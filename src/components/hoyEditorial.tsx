@@ -309,7 +309,7 @@ function MovementPhoto() {
 }
 
 /** «Movimiento»: the exercise sets logged today (honest «Sin movimiento» when there are none). */
-export function MovementCard({ sets, onOpen, stacked = false }: { sets: number; onOpen: () => void; stacked?: boolean }) {
+export function MovementCard({ sets, onOpen, stacked = false, isToday = true }: { sets: number; onOpen: () => void; stacked?: boolean; isToday?: boolean }) {
   const { t } = useTranslation();
   const c = useColors();
   const light = useIsLight();
