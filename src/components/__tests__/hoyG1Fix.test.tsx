@@ -40,11 +40,14 @@ describe('Hoy G1 header', () => {
   test('the photo is absolute, covers (cover) and has an explicit height, also before it is measured', async () => {
     const r = await top();
     const img = r.root.findAll((x) => x.props.resizeMode === 'cover')[0];
+    const shade = r.root.findAll((x) => x.props.preserveAspectRatio === 'none')[0];
     expect(img.props.style).toMatchObject({ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 });
     expect(typeof img.props.style.height).toBe('number');
+    expect(typeof shade.props.height).toBe('number');
     const box = r.root.findAll((x) => typeof x.props.onLayout === 'function')[0];
     await act(async () => box.props.onLayout({ nativeEvent: { layout: { width: 390, height: 410 } } }));
     expect(r.root.findAll((x) => x.props.resizeMode === 'cover')[0].props.style).toMatchObject({ width: 390, height: 410 });
+    expect(r.root.findAll((x) => x.props.preserveAspectRatio === 'none')[0].props).toMatchObject({ width: 390, height: 410 });
   });
 
   test('«Come Feliz» and the day selector grow with «Muy grande» and the phone text size', async () => {
