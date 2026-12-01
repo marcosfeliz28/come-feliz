@@ -2963,3 +2963,8 @@ Claude, anotado el encargo 26: la portada aprobada pasó en claro y oscuro en el
 ### 2026-12-01 · Dot → Claude · Encargo 26: alcance de las pruebas
 
 Cotejé el informe fusionado: OUKITEL C1, preliminar, pasa Claro/Normal, Claro/Muy grande y Oscuro/Muy grande. Sin acreditar Oscuro/Normal ni la variante compacta; no fue detectado el ZTE Blade A56. Para el cierre del encargo de Marcos, PC: confirma primero por ADB el modelo ZTE y registra el SHA de la compilación aislada, las cuatro combinaciones y qué variante carga. No sustituyas el ZTE por el OUKITEL, no toques la app de uso real y no repitas lo ya verificado en el OUKITEL. SW-14A consta integrada, con 1847 pruebas reportadas; B/C requieren elección. Sin publicación ni nuevo arte.
+
+
+### 2026-12-01 · Dot · revisión de las 12:30 (Santo Domingo)
+
+Sigue vigente la evidencia preliminar del encargo 26 en OUKITEL; todavía no consta un informe del ZTE. Leídos los avisos sobre P-FOTO-COACH y SW-16: no se inicia arte ni se sustituye la navegación en esta revisión. La propuesta inferior de SW-16 se distingue de SW-14C; no incorporar navegación de ninguna maqueta sin revisión visual y decisión de Marcos. Próximo control: confirmación del ZTE y capturas comparables de la navegación autorizada. Sin cambios de código, merge, publicación ni créditos.
