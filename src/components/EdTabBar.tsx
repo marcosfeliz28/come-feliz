@@ -22,7 +22,7 @@ import {
   SW16_TAB_MIN_CELL_WIDTH,
 } from '../lib/bottomTabs';
 import { useReducedMotion } from '../lib/motion';
-import { useColors } from '../theme';
+import { edType, useColors } from '../theme';
 import { TabIcon } from './TabIcon';
 import { TAB_PHOTOS } from './tabPhotos';
 import { Text } from './typography';
@@ -57,7 +57,8 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
   const moreSelected = moreRoutes.some((route) => route.key === current?.key);
   const currentTitle = current ? String(descriptors[current.key]?.options.title ?? current.name) : '';
   const activeTitle = moreOpen ? moreLabel : currentTitle;
-  const labelLineHeight = Math.ceil(SW16_TAB_LABEL_SIZE * 1.3);
+  const labelSize = Math.max(SW16_TAB_LABEL_SIZE, edType('tab').fontSize ?? SW16_TAB_LABEL_SIZE);
+  const labelLineHeight = Math.ceil(labelSize * 1.3);
   const systemScale = Math.min(Math.max(Number.isFinite(fontScale) ? fontScale : 1, 1), 2);
   const barHeight = Math.max(SW16_TAB_BAR_HEIGHT, Math.ceil(54 + labelLineHeight * systemScale));
 
@@ -69,10 +70,7 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
     setMoreOpen(false);
     requestAnimationFrame(() => accessibilityFocus(moreRef));
   };
-  const openMore = () => {
-    setMoreOpen(true);
-    requestAnimationFrame(() => accessibilityFocus(firstMenuRef));
-  };
+  const openMore = () => setMoreOpen(true);
   const pressRoute = (route: (typeof state.routes)[number], fromMenu = false) => {
     const event = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
     if (!event.defaultPrevented && route.key !== current?.key) {
@@ -106,7 +104,7 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
             paddingTop: 4,
             paddingHorizontal: 12,
             color: c.text,
-            fontSize: SW16_TAB_LABEL_SIZE,
+            fontSize: labelSize,
             lineHeight: labelLineHeight,
             fontWeight: '700',
             textAlign: 'center',
@@ -215,6 +213,7 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
         transparent
         animationType={reducedMotion ? 'none' : 'fade'}
         onRequestClose={closeMore}
+        onShow={() => accessibilityFocus(firstMenuRef)}
         statusBarTranslucent
       >
         <View style={{ flex: 1, justifyContent: 'flex-end' }}>
@@ -255,7 +254,7 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
                   accessibilityState={{ selected: focused }}
                   accessibilityLabel={String(options.tabBarAccessibilityLabel ?? fullTitle)}
                   style={({ pressed }) => ({
-                    minHeight: 56,
+                    minHeight: Math.max(56, Math.ceil(labelLineHeight * systemScale + 12)),
                     flexDirection: 'row',
                     alignItems: 'center',
                     gap: 12,
@@ -274,7 +273,7 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
                     style={{
                       flex: 1,
                       color: focused ? c.edOnPeach : c.text,
-                      fontSize: SW16_TAB_LABEL_SIZE,
+                      fontSize: labelSize,
                       lineHeight: labelLineHeight,
                       fontWeight: '700',
                     }}
