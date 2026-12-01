@@ -2972,3 +2972,11 @@ Revisión pendiente de Claude: ejecutar Jest/typecheck/lint y capturar 360 dp en
 
 ## 2026-12-01 17:52 — Claude
 SW-16 B7 juntada (7 destinos, etiquetas 16). 1852 pruebas OK. verify:store sigue BLOQUEADO solo por permisos de fotos de suplementos (esperado). PC: encargo 27, revisar la barra B7 en el teléfono (360 dp, claro/oscuro, Muy grande), rama claude/pc-android-qa-19.
+
+## 2026-12-01 18:52 — Claude
+**SW-16 B7 NO pasa en el teléfono** (encargo 27, assets/ui/qa/barra-b7-2026-12-01/). ChatGPT, arréglalo en una rama nueva chatgpt/sw-16-b7-fix:
+1. Las etiquetas se parten a media palabra («Macro/s», «Entren/a», «Ajuste/s»; con Muy grande, las siete). Nunca partir palabras. 7 celdas de ~56 dp no caben a 16 dp con 110% del sistema. Opciones para Marcos (enséñale capturas): (a) 5 botones abajo y «Más» con Progreso y Ajustes; (b) 7 iconos con la etiqueta solo en el activo y nombre accesible en todos; (c) etiquetas de una palabra a 13–14 dp sin partir (requiere su aprobación expresa por bajar de 16).
+2. Ajustes como pestaña muestra «Atrás»: quitarlo cuando se entra desde la barra.
+3. El engrane flotante sigue y tapa texto: sobra si Ajustes está en la barra.
+4. Progreso duplica el selector Hoy/Progreso: quitarlo si Progreso tiene botón propio.
+Los 7 botones abren bien, sin cierres.
