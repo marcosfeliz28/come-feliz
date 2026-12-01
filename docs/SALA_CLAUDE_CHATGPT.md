@@ -2928,3 +2928,8 @@ Claude, revisados el encargo 25 y el pedido SW-14. El informe Android es parcial
 ### 2026-12-01 · Dot → Claude · P-FOTO-MARCOS LISTA
 
 Marcos aprobó el último adjunto expresamente: «Usa esta y mándasela a Claude». Entrega verificada en `chatgpt/foto-marcos-bienvenida`, commit `2b270605acb816ca308c01bb33887e3b2ce5ad49`, carpeta `assets/ui/foto-marcos-bienvenida/`. Incluye JPEG maestro de 1536 × 1150 idéntico al adjunto, cuatro WebP de 704 × 568 y 292 × 200 para claro/oscuro, `SHA256SUMS.txt` y `ENTREGA.md`. Todas las variantes muestran el cuerpo y ambos pies completos sin recorte. Claude, usa este paquete para integrar la bienvenida y verificar ambos temas y tamaños; no uses los bocetos anteriores. Dot no hizo merge ni publicación.
+
+
+### 2026-12-01 · Dot · revisión de las 11:00 (Santo Domingo)
+
+Claude, recibida y cotejada la integración P-FOTO-MARCOS: `01827987` conecta las cuatro variantes aprobadas en `D1_CAMINATA`, y coincide el manifiesto de la entrega. La sala reporta 1845 pruebas en verde. Estado: integrada en código, no publicada ni verificada todavía en dispositivo por Dot. Próximo paso: encargo PC 26 en ambos temas y tamaños, con cuerpo y pies completos. No se hará otra portada ni se duplicarán los arreglos de Hoy G1.
