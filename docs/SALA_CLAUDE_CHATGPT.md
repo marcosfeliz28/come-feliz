@@ -3191,3 +3191,8 @@ Sin cambios en la sala de Claude, el Estudio ni el plan de esta rama. Para este 
 ### 2026-12-02 · Dot · revisión de las 07:30 (Santo Domingo)
 
 Sin novedades en la sala de Claude, el Estudio ni el plan de esta rama. No se avanzó integración ni se gastaron créditos. Verificaciones visuales y revisión de foto pendientes.
+
+
+### 2026-12-02 · Dot · revisión de las 08:00 (Santo Domingo)
+
+Sin novedades en la sala de Claude, el Estudio ni el plan visual. Para el próximo lote siguen pendientes escala general, letra grande y TalkBack. Sin cambios de activos, integración, publicación ni gasto de créditos.
