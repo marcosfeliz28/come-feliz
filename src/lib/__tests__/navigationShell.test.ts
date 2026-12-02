@@ -1,5 +1,10 @@
 import { AREA_ROUTES, areaEntry, backOrHome, goHome, handleAndroidBack, sanitizeReturnTo } from '../navigation';
 
+/* eslint-disable @typescript-eslint/no-require-imports -- Node built-ins inspect the router entry source. */
+const fs = require('node:fs') as { existsSync(path: string): boolean; readFileSync(path: string, encoding: string): string };
+const path = require('node:path') as { join(...parts: string[]): string };
+/* eslint-enable @typescript-eslint/no-require-imports */
+
 describe('global Home navigation contract', () => {
   test('a guest enters contextual setup without mounting the private area', () => {
     expect(areaEntry('movement', false)).toEqual({
@@ -9,8 +14,34 @@ describe('global Home navigation contract', () => {
   });
 
   test('a returning person enters the requested area directly', () => {
-    expect(areaEntry('macros', true)).toBe('/today');
+    expect(areaEntry('macros', true)).toBe('/macros');
     expect(areaEntry('plans', true)).toBe('/plans');
+  });
+
+  test('guest-safe areas do not force setup, while personal areas do', () => {
+    expect(areaEntry('macros', false)).toBe('/macros');
+    expect(areaEntry('plans', false)).toEqual({
+      pathname: '/onboarding',
+      params: { returnTo: '/plans' },
+    });
+    expect(areaEntry('movement', false)).toEqual({
+      pathname: '/onboarding',
+      params: { returnTo: '/training' },
+    });
+    expect(areaEntry('coach', false)).toEqual({
+      pathname: '/onboarding',
+      params: { returnTo: '/coach' },
+    });
+  });
+
+  test('the direct /macros deep link exists outside profile-protected routes', () => {
+    const app = path.join(process.cwd(), 'src/app');
+    const root = fs.readFileSync(path.join(app, '_layout.tsx'), 'utf8');
+    const protectedBlocks = root.match(/<Stack\.Protected[\s\S]*?<\/Stack\.Protected>/g) ?? [];
+
+    expect(fs.existsSync(path.join(app, 'macros.tsx'))).toBe(true);
+    expect(protectedBlocks.length).toBeGreaterThan(0);
+    expect(protectedBlocks.every((block) => !block.includes('<Stack.Screen name="macros"'))).toBe(true);
   });
 
   test('returnTo accepts only shell routes', () => {

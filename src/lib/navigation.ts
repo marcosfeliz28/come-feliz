@@ -1,7 +1,7 @@
 export const HOME_ROUTE = '/' as const;
 
 export const AREA_ROUTES = {
-  macros: '/today',
+  macros: '/macros',
   movement: '/training',
   plans: '/plans',
   coach: '/coach',
@@ -14,6 +14,9 @@ export type AreaRoute = (typeof AREA_ROUTES)[AreaId];
 export type ReturnRoute = typeof HOME_ROUTE | AreaRoute | '/log';
 
 const RETURN_ROUTES = new Set<string>([HOME_ROUTE, ...Object.values(AREA_ROUTES), '/log']);
+// These entries can render a useful guest-safe surface without mounting personal records.
+// Macros Simple keeps estimates ephemeral; its Advanced entitlement remains an area-owned guard.
+const PUBLIC_AREAS = new Set<AreaId>(['macros']);
 
 function first(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;
@@ -28,7 +31,7 @@ export function sanitizeReturnTo(value: string | string[] | undefined): ReturnRo
 /** Guests enter setup without mounting a private area; returning people go straight to the area. */
 export function areaEntry(area: AreaId, hasProfile: boolean) {
   const returnTo = AREA_ROUTES[area];
-  return hasProfile ? returnTo : { pathname: '/onboarding' as const, params: { returnTo } };
+  return hasProfile || PUBLIC_AREAS.has(area) ? returnTo : { pathname: '/onboarding' as const, params: { returnTo } };
 }
 
 export type NavigationActions = {

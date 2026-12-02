@@ -84,3 +84,12 @@ test('each card puts its icon and heading in one row instead of stacking both bl
   expect(rows.every((row) => row.props.style.minHeight === 36)).toBe(true);
 });
 
+test('guest Inicio opens Macros Simple directly instead of onboarding', () => {
+  const macros = renderer.root.findAll(
+    (node) => node.props.accessibilityLabel === 'Comidas' && typeof node.props.onPress === 'function',
+  )[0];
+
+  act(() => macros.props.onPress());
+  expect(mockPush).toHaveBeenCalledWith('/macros');
+});
+
