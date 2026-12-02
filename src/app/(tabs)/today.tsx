@@ -54,7 +54,6 @@ import { useDayChange } from '../../lib/dayChange';
 import { useForeground } from '../../lib/foreground';
 import { useReducedMotion } from '../../lib/motion';
 import { sumTotals } from '../../lib/nutrition';
-import { takeStartRedirect } from '../../lib/plans';
 import { shouldShowWeightRow } from '../../lib/weighFrequency';
 import { hasFeature } from '../../lib/tiers';
 import { suggestedMeal } from '../../lib/meals';
@@ -185,12 +184,6 @@ export default function TodayScreen() {
       }
     }
   }, [date, setCelebration]);
-
-  // Where the app opens (Settings → «Al abrir la app»): «Retos y planes», once per launch.
-  const startTab = useApp((s) => s.startTab);
-  useEffect(() => {
-    if (takeStartRedirect(startTab, FEATURES.plansPreview)) router.navigate('/plans');
-  }, [startTab]);
 
   // A copied or saved meal was added (or undone) while this screen is open: show it.
   const reloadRef = useRef(reload);

@@ -1,11 +1,11 @@
 import '../i18n';
 
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import { DarkTheme, DefaultTheme, router, Stack, ThemeProvider, usePathname } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, View } from 'react-native';
+import { BackHandler, Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { Body, Button } from '../components/ui';
@@ -18,6 +18,7 @@ import { clearStaleExports } from '../lib/files';
 import { listenChatPushTaps, openLastChatPushTap } from '../lib/chatPush';
 import { useApp } from '../store/app';
 import { AppHeader } from '../components/AppHeader';
+import { handleAndroidBack } from '../lib/navigation';
 import { useReducedMotion } from '../lib/motion';
 import { FONT_FAMILY, palettes, spacing, useColors, useScheme } from '../theme';
 import { loadAppFonts } from '../theme/loadFonts';
@@ -30,6 +31,7 @@ export default function RootLayout() {
   const { t } = useTranslation();
   const scheme = useScheme();
   const c = useColors();
+  const pathname = usePathname();
   const ready = useApp((s) => s.ready);
   const hasProfile = useApp((s) => s.profile !== null);
   // Changing the text size remounts the navigator, so every screen renders with the new font sizes.
@@ -60,7 +62,19 @@ export default function RootLayout() {
     if (ready || error) SplashScreen.hideAsync().catch(() => {});
   }, [ready, error]);
 
-  useStartup(ready);
+  // Guest Home does not initialize purchases, reminders, plan sync or private drafts.
+  useStartup(ready && hasProfile);
+
+  useEffect(() => {
+    if (!ready || Platform.OS !== 'android') return;
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () =>
+      handleAndroidBack(pathname, {
+        canGoBack: () => router.canGoBack(),
+        replace: () => router.replace('/'),
+      }),
+    );
+    return () => subscription.remove();
+  }, [pathname, ready]);
 
   // Browser only: the address bar colour follows the light/dark scheme (the manifest has one fixed colour).
   useEffect(() => {
@@ -85,12 +99,12 @@ export default function RootLayout() {
   }, []);
 
   // The only listener of taps on «Marcos te respondió»: a tap while the app runs opens the chat (or the coach tab for a plan).
-  useEffect(() => (FEATURES.chat ? listenChatPushTaps() : undefined), []);
+  useEffect(() => (hasProfile && FEATURES.chat ? listenChatPushTaps() : undefined), [hasProfile]);
 
   // A tap that started the app from closed: once the app is ready, the same screen opens (src/lib/chatPush.ts).
   useEffect(() => {
-    if (ready && FEATURES.chat) void openLastChatPushTap();
-  }, [ready]);
+    if (ready && hasProfile && FEATURES.chat) void openLastChatPushTap();
+  }, [hasProfile, ready]);
 
   if (error) {
     return (
@@ -133,8 +147,10 @@ export default function RootLayout() {
             contentStyle: { backgroundColor: p.background },
           }}
         >
+          <Stack.Screen name="index" options={{ headerShown: false }} />
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="onboarding" options={{ headerShown: false }} />
           <Stack.Protected guard={hasProfile}>
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
             <Stack.Screen name="add" />
             <Stack.Screen name="food" options={{ title: '' }} />
             <Stack.Screen name="scan" options={{ title: t('scan.title') }} />
@@ -188,9 +204,6 @@ export default function RootLayout() {
             <Stack.Screen name="guide" options={{ headerShown: false }} />
             <Stack.Screen name="exercise" options={{ headerShown: false }} />
             <Stack.Screen name="exercises" options={{ headerShown: false }} />
-          </Stack.Protected>
-          <Stack.Protected guard={!hasProfile}>
-            <Stack.Screen name="onboarding" options={{ headerShown: false }} />
           </Stack.Protected>
         </Stack>
       </ThemeProvider>
