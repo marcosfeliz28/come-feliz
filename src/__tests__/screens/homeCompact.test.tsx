@@ -1,0 +1,86 @@
+import { act, create, type ReactTestRenderer } from 'react-test-renderer';
+
+import i18n from '../../i18n';
+import HomeScreen from '../../app/index';
+
+const mockPush = jest.fn();
+
+jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({ __esModule: true, default: () => 'light' }));
+jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
+  __esModule: true,
+  default: () => ({ width: 360, height: 800, scale: 2, fontScale: 1 }),
+}));
+jest.mock('react-native-safe-area-context', () => {
+  const mockReact = jest.requireActual<typeof import('react')>('react');
+  const { View } = jest.requireActual<typeof import('react-native')>('react-native');
+  return {
+    SafeAreaView: ({ children, ...props }: { children?: React.ReactNode }) => mockReact.createElement(View, props, children),
+    useSafeAreaInsets: () => ({ top: 33, bottom: 32, left: 0, right: 0 }),
+  };
+});
+jest.mock('expo-router', () => ({ router: { push: (...args: unknown[]) => mockPush(...args) } }));
+jest.mock('@expo/vector-icons', () => {
+  const mockReact = jest.requireActual<typeof import('react')>('react');
+  return { Ionicons: () => mockReact.createElement('Icon') };
+});
+jest.mock('../../store/app', () => ({ useApp: (selector: (state: { profile: null }) => unknown) => selector({ profile: null }) }));
+
+let renderer: ReactTestRenderer;
+
+beforeEach(() => {
+  i18n.changeLanguage('es');
+  act(() => {
+    renderer = create(<HomeScreen />);
+  });
+});
+
+afterEach(() => {
+  act(() => renderer.unmount());
+  jest.clearAllMocks();
+});
+
+test('Inicio keeps seven guest-safe area targets compact and tappable at 360 dp', () => {
+  const cards = renderer.root.findAll(
+    (node) =>
+      node.props.accessibilityRole === 'button' &&
+      typeof node.props.accessibilityLabel === 'string' &&
+      typeof node.props.style === 'function',
+  );
+
+  expect(cards.map((node) => node.props.accessibilityLabel)).toEqual([
+    'Comidas',
+    'Ejercicio',
+    'Planes',
+    'Coach',
+    'Biblioteca',
+    'Progreso',
+    'Ajustes',
+  ]);
+
+  for (const card of cards) {
+    const style = card.props.style({ pressed: false });
+    expect(style.width).toBe(159);
+    expect(style.minHeight).toBeGreaterThanOrEqual(48);
+    expect(style.minHeight).toBeLessThanOrEqual(96);
+    expect(style.padding).toBe(12);
+  }
+
+  expect(
+    renderer.root.findAllByProps({
+      children: 'No se muestran registros, medidas, mensajes ni planes privados en modo invitado.',
+    }).length,
+  ).toBeGreaterThan(0);
+});
+
+test('each card puts its icon and heading in one row instead of stacking both blocks', () => {
+  const card = renderer.root.findAll(
+    (node) => node.props.accessibilityLabel === 'Comidas' && typeof node.props.style === 'function',
+  )[0];
+  const rows = card.findAll(
+    (node) => node.props.style?.flexDirection === 'row' && node.props.style?.minHeight === 36,
+  );
+
+  expect(rows.length).toBeGreaterThan(0);
+  expect(rows.every((row) => row.props.style.minHeight === 36)).toBe(true);
+});
+

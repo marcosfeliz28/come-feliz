@@ -33,7 +33,8 @@ export default function HomeScreen() {
   const hasProfile = useApp((state) => state.profile !== null);
   const spanish = !(i18n.resolvedLanguage ?? i18n.language ?? 'es').toLowerCase().startsWith('en');
   const horizontal = width < 600 ? 16 : 20;
-  const gap = 12;
+  const compact = width < 600;
+  const gap = compact ? 10 : 12;
   const cardWidth = Math.min(330, (Math.min(width, CONTENT_MAX_WIDTH + horizontal * 2) - horizontal * 2 - gap) / 2);
 
   const open = (area: AreaId) => router.push(areaEntry(area, hasProfile) as Href);
@@ -49,17 +50,17 @@ export default function HomeScreen() {
           paddingHorizontal: horizontal,
           paddingTop: Math.max(8, insets.top ? 4 : 12),
           paddingBottom: Math.max(24, insets.bottom + 16),
-          gap: 14,
+          gap: compact ? 10 : 14,
         }}
       >
-        <View style={{ gap: 4 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44 }}>
-            <Ionicons name="leaf-outline" size={22} color={c.primary} />
+        <View style={{ gap: compact ? 2 : 4 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: compact ? 40 : 44 }}>
+            <Ionicons name="leaf-outline" size={compact ? 20 : 22} color={c.primary} />
             <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>
               Come Feliz
             </Text>
           </View>
-          <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.page - 4, lineHeight: font.page + 2, fontWeight: '700' }}>
+          <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.title, lineHeight: font.title + 7, fontWeight: '700' }}>
             {spanish ? '¿Qué quieres hacer?' : 'What would you like to do?'}
           </Text>
           <Text style={{ color: c.textMuted, fontSize: font.body, lineHeight: font.body + 6 }}>
@@ -85,9 +86,9 @@ export default function HomeScreen() {
                 accessibilityHint={copy.body}
                 style={({ pressed }) => ({
                   width: cardWidth,
-                  minHeight: 108,
-                  padding: 14,
-                  gap: 8,
+                  minHeight: compact ? 96 : 104,
+                  padding: compact ? 12 : 14,
+                  gap: compact ? 6 : 8,
                   borderRadius: radius.lg,
                   borderWidth: 1,
                   borderColor: c.border,
@@ -95,19 +96,23 @@ export default function HomeScreen() {
                   opacity: pressed ? 0.76 : 1,
                 })}
               >
-                <View
-                  style={{
-                    width: 40,
-                    height: 40,
-                    borderRadius: 20,
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    backgroundColor: c.primarySoft,
-                  }}
-                >
-                  <Ionicons name={area.icon} size={21} color={c.primary} />
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: compact ? 36 : 40 }}>
+                  <View
+                    style={{
+                      width: compact ? 36 : 40,
+                      height: compact ? 36 : 40,
+                      borderRadius: 20,
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      backgroundColor: c.primarySoft,
+                    }}
+                  >
+                    <Ionicons name={area.icon} size={compact ? 19 : 21} color={c.primary} />
+                  </View>
+                  <Text style={{ flex: 1, color: c.text, fontSize: font.large, lineHeight: font.large + 5, fontWeight: '700' }}>
+                    {copy.title}
+                  </Text>
                 </View>
-                <Text style={{ color: c.text, fontSize: font.large, lineHeight: font.large + 5, fontWeight: '700' }}>{copy.title}</Text>
                 <Text style={{ color: c.textMuted, fontSize: font.small, lineHeight: font.small + 5 }}>{copy.body}</Text>
               </Pressable>
             );
