@@ -17,15 +17,24 @@ const ADVANCED_NAV: readonly MacrosAreaNavItem<AdvancedView>[] = [
   { id: 'history', label: 'Historial', icon: 'bar-chart-outline' },
 ];
 
-export function MacrosAdvanced({ decision, goals }: { decision: AccessDecision; goals: Goals }) {
+export function MacrosAdvanced({ decision, goals }: { decision: AccessDecision; goals: Goals | null }) {
   const [view, setView] = useState<AdvancedView>('goals');
   const unlocked = decision.access === 'granted';
 
   return (
     <View style={{ gap: spacing.lg }}>
-      {!unlocked ? <LockedAdvanced decision={decision} /> : <AdvancedContent view={view} goals={goals} />}
+      {!unlocked ? <LockedAdvanced decision={decision} /> : goals ? <AdvancedContent view={view} goals={goals} /> : <AdvancedEmpty />}
       <MacrosAreaNav items={ADVANCED_NAV} value={view} onChange={setView} />
     </View>
+  );
+}
+
+function AdvancedEmpty() {
+  return (
+    <Card style={{ gap: spacing.md }}>
+      <SectionTitle>Primero crea una estimación</SectionTitle>
+      <Body muted>Avanzado no fabrica metas. Vuelve a Simple y calcula un resultado para esta sesión.</Body>
+    </Card>
   );
 }
 
