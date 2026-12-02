@@ -18,8 +18,10 @@ import { clearStaleExports } from '../lib/files';
 import { listenChatPushTaps, openLastChatPushTap } from '../lib/chatPush';
 import { useApp } from '../store/app';
 import { AppHeader } from '../components/AppHeader';
-import { handleAndroidBack } from '../lib/navigation';
+import { AppNavigationShell } from '../components/AppNavigationShell';
+import { handleAndroidBack, rootNavigatorKey } from '../lib/navigation';
 import { useReducedMotion } from '../lib/motion';
+import { useActiveSessionIdentity } from '../lib/useActiveSessionIdentity';
 import { FONT_FAMILY, palettes, spacing, useColors, useScheme } from '../theme';
 import { loadAppFonts } from '../theme/loadFonts';
 
@@ -34,8 +36,9 @@ export default function RootLayout() {
   const pathname = usePathname();
   const ready = useApp((s) => s.ready);
   const hasProfile = useApp((s) => s.profile !== null);
-  // Changing the text size remounts the navigator, so every screen renders with the new font sizes.
-  const textSize = useApp((s) => s.textSize);
+  const activeAppUserId = useActiveSessionIdentity(ready);
+  // Re-render text tokens without remounting the navigator or resetting the active route to its index.
+  useApp((s) => s.textSize);
   // The system's «reduce motion»: screens change at once, with no slide.
   const reducedMotion = useReducedMotion();
   const load = useApp((s) => s.load);
@@ -127,8 +130,9 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <ThemeProvider value={navTheme}>
         <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
-        <Stack
-          key={textSize}
+        <AppNavigationShell pathname={pathname} hasProfile={hasProfile}>
+          <Stack
+          key={rootNavigatorKey(activeAppUserId)}
           screenOptions={{
             headerTintColor: p.primary,
             headerTitleStyle: { color: p.text, fontFamily: FONT_FAMILY, fontWeight: '700' },
@@ -205,7 +209,8 @@ export default function RootLayout() {
             <Stack.Screen name="exercise" options={{ headerShown: false }} />
             <Stack.Screen name="exercises" options={{ headerShown: false }} />
           </Stack.Protected>
-        </Stack>
+          </Stack>
+        </AppNavigationShell>
       </ThemeProvider>
     </SafeAreaProvider>
   );

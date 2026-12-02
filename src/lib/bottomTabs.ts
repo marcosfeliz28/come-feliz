@@ -7,6 +7,40 @@ export type DirectTabRoute = (typeof DIRECT_TAB_ROUTES)[number];
 export type MoreTabRoute = (typeof MORE_TAB_ROUTES)[number];
 export type AppTabRoute = (typeof ALL_TAB_ROUTES)[number];
 
+/** Paths reached by the existing five-plus-More control; Macros is separate from the unique Home. */
+export const GLOBAL_TAB_PATHS: Readonly<Record<AppTabRoute, string>> = {
+  index: '/macros',
+  training: '/training',
+  log: '/log',
+  plans: '/plans',
+  coach: '/coach',
+  progress: '/progress',
+  settings: '/settings',
+};
+
+const GLOBAL_BAR_PATHS = new Set(['/', '/training', '/log', '/plans', '/coach', '/progress', '/settings']);
+
+export function showsGlobalTabBar(pathname: string): boolean {
+  return GLOBAL_BAR_PATHS.has(pathname);
+}
+
+export function activeGlobalTab(pathname: string): AppTabRoute | null {
+  if (pathname === '/training') return 'training';
+  if (pathname === '/log') return 'log';
+  if (pathname === '/plans') return 'plans';
+  if (pathname === '/coach') return 'coach';
+  if (pathname === '/progress') return 'progress';
+  if (pathname === '/settings') return 'settings';
+  return null;
+}
+
+/** Only Macros Simple is guest-safe in this package; all personal destinations keep onboarding. */
+export function globalTabDestination(route: AppTabRoute, hasProfile: boolean) {
+  const returnTo = GLOBAL_TAB_PATHS[route];
+  if (hasProfile || route === 'index') return returnTo;
+  return { pathname: '/onboarding' as const, params: { returnTo } };
+}
+
 /** Visible height before the phone safe-area inset. */
 export const SW16_TAB_BAR_HEIGHT = 82;
 

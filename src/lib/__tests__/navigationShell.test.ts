@@ -1,4 +1,4 @@
-import { AREA_ROUTES, areaEntry, backOrHome, goHome, handleAndroidBack, sanitizeReturnTo } from '../navigation';
+import { AREA_ROUTES, areaEntry, backOrHome, goHome, handleAndroidBack, rootNavigatorKey, sanitizeReturnTo } from '../navigation';
 
 /* eslint-disable @typescript-eslint/no-require-imports -- Node built-ins inspect the router entry source. */
 const fs = require('node:fs') as { existsSync(path: string): boolean; readFileSync(path: string, encoding: string): string };
@@ -6,6 +6,21 @@ const path = require('node:path') as { join(...parts: string[]): string };
 /* eslint-enable @typescript-eslint/no-require-imports */
 
 describe('global Home navigation contract', () => {
+  test('uses one unique slash route and keeps legacy Today on an explicit private path', () => {
+    const app = path.join(process.cwd(), 'src/app');
+    expect(fs.existsSync(path.join(app, 'index.tsx'))).toBe(true);
+    expect(fs.existsSync(path.join(app, '(tabs)', 'index.tsx'))).toBe(false);
+    expect(fs.existsSync(path.join(app, '(tabs)', 'today.tsx'))).toBe(true);
+  });
+
+  test('visual preferences cannot reset route history through the navigator key', () => {
+    const root = fs.readFileSync(path.join(process.cwd(), 'src/app/_layout.tsx'), 'utf8');
+    expect(rootNavigatorKey('app-user-1')).toBe('app-user-1');
+    expect(rootNavigatorKey(null)).toBe('no-session');
+    expect(root).toContain('key={rootNavigatorKey(activeAppUserId)}');
+    expect(root).not.toMatch(/key=.*textSize/);
+  });
+
   test('a guest enters contextual setup without mounting the private area', () => {
     expect(areaEntry('movement', false)).toEqual({
       pathname: '/onboarding',

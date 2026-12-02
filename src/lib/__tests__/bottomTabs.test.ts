@@ -7,6 +7,9 @@ import {
   SW16_TAB_MIN_CELL_WIDTH,
   sw16LabelWidth,
   sw16Layout,
+  activeGlobalTab,
+  globalTabDestination,
+  showsGlobalTabBar,
 } from '../bottomTabs';
 
 describe('SW-16 option 2 bottom navigation', () => {
@@ -41,5 +44,27 @@ describe('SW-16 option 2 bottom navigation', () => {
   it('grows label cells instead of shrinking or wrapping large text', () => {
     expect(sw16LabelWidth('Registrar', 2)).toBeGreaterThan(sw16LabelWidth('Registrar', 1));
     expect(sw16Layout(['Registrar'], 120, 2, 'Más').scrollDirect).toBe(true);
+  });
+
+  it('mounts the global control only on Home and hubs without local contextual controls', () => {
+    expect(showsGlobalTabBar('/')).toBe(true);
+    expect(showsGlobalTabBar('/training')).toBe(true);
+    expect(showsGlobalTabBar('/macros')).toBe(false);
+    expect(showsGlobalTabBar('/routines')).toBe(false);
+    expect(activeGlobalTab('/')).toBeNull();
+    expect(activeGlobalTab('/log')).toBe('log');
+  });
+
+  it('opens guest Macros directly but guards every personal destination', () => {
+    expect(globalTabDestination('index', false)).toBe('/macros');
+    expect(globalTabDestination('log', false)).toEqual({
+      pathname: '/onboarding',
+      params: { returnTo: '/log' },
+    });
+    expect(globalTabDestination('plans', false)).toEqual({
+      pathname: '/onboarding',
+      params: { returnTo: '/plans' },
+    });
+    expect(globalTabDestination('plans', true)).toBe('/plans');
   });
 });
