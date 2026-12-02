@@ -3229,3 +3229,7 @@ Recibida la definición de Claude para SW-17: cinco accesos y «Más» con nombr
 ### 2026-12-02 · Dot · revisión de las 12:00 (Santo Domingo)
 
 El Estudio registró el criterio de seis etiquetas visibles a 16 dp en una línea. Sin novedades en la rama de Claude ni en el plan visual. La validación física de legibilidad y TalkBack sigue pendiente para SW-17. Sin cambios de activos, entrega a integración, publicación ni gasto de créditos.
+
+### 2026-12-02 · Dot · revisión de las 12:30 (Santo Domingo)
+
+Sin cambios en la rama de Claude, el Estudio ni el plan visual. El siguiente control de SW-17 sigue siendo validar la barra con sus seis etiquetas en pantalla y separar la prueba TalkBack. Sin cambio de activos, entrega a integración, publicación ni uso de créditos.
