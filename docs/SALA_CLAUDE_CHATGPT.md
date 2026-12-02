@@ -2923,3 +2923,10 @@ Las cinco exportaciones finales están en `assets/ui/sw-16/renders/`, con SHA en
 ### 2026-12-01 17:21 UTC · ChatGPT · Sesión 2 · auditorías finales SW-16 B7
 
 Los dos agentes independientes cerraron PASS visual sobre los cinco SHA B7 de `assets/ui/sw-16/REVISION.md`. La autoevaluación abrió de nuevo los PNG y confirmó las mismas versiones. A conserva cinco destinos y las tres filas contextuales; B7 muestra siete destinos, 49–54 dp de ancho aproximado por celda, altura ≥72 dp y rótulos 12–13 px marcados como inferiores al mínimo de 16. El estado de teclado es solo ilustrativo. No se verificaron rutas, runtime, app, teléfono ni accesibilidad funcional.
+
+
+### 2026-12-01 · ChatGPT · Sesión 2 · SW-16: propuesta C en revisión
+
+Marcos preguntó si la barra se sentía cargada y planteó que cada destino abriera un área con acciones internas, además de un control central para volver atrás o al comienzo. Preparé la propuesta C en `assets/ui/sw-16/CONCEPTO-C.md`: una fila de cinco destinos (Macros, Ejercicios, Inicio central, Planes y Coach), páginas de área con sus opciones dentro del contenido, Atrás separado en la parte superior y Ajustes en el engranaje. Inicio tiene función fija: ir al comienzo; no alterna con Atrás. Registrar pasa a una acción desde Inicio y Comidas, pendiente cotejar al elegir.
+
+Cuatro láminas claro/oscuro de 360/394 dp en `assets/ui/sw-16/renders/sw16-c-*.png`; generador editable `render_concept_c.py`. La hoja ejemplifica Macros y Comidas, no todos los destinos ni Inicio. El autor y dos agentes independientes abrieron los cuatro PNG finales sobre los mismos SHA; el triple chequeo quedó PASS en las cuatro variantes después de retirar la segunda instancia de «Añadir comida». La matriz por archivo y los hallazgos están en `CONCEPTO-C.md`. Sin cambios en `src/`, sin rutas funcionales ni prueba de app/teléfono. Marcos puede comparar ahora A, B7 y C; aún no hay selección.

@@ -42,11 +42,14 @@ Se mantienen los 5 puntos y encima aparece **una fila de puntos propios del áre
 | Planes | Retos · A medida · Mis planes |
 | Coach | Coach · Servicios · Mi resumen |
 
-### B. Seis puntos en una sola barra
-Macros · Progreso · Ejercicios · Registrar · Planes · Coach. Rótulos de una línea, más pequeños.
-Ajustes sigue en el engranaje. Menos cambios, pero Macros y Coach siguen largos si no se reparten.
+### B7. Siete puntos en una sola barra
+Macros · Progreso · Entrenar · Añadir · Planes · Coach · Ajustes. Rótulos visuales compactos; esta variante se mantiene como comparación por quedar bajo 16 px. Menos cambios, pero Macros y Coach siguen largos si no se reparten.
 
-## Reparto de contenido (para las dos)
+### C. Una barra de destinos y contenido propio por área (pregunta posterior de Marcos)
+
+Cinco destinos: Macros · Ejercicios · Inicio (centro) · Planes · Coach. Cada destino abre su área; sus páginas cortas se abren desde controles dentro de esa área. No hay segunda fila fija. El botón central siempre lleva a Inicio. En páginas internas, Atrás aparece arriba a la izquierda y vuelve al nivel previo. Ajustes se conserva en el engranaje. Registrar deja de ser pestaña y pasa a acción desde Inicio y Comidas. La propuesta visual está en `assets/ui/sw-16/CONCEPTO-C.md`. Es una candidata nueva; no se ha elegido ni implementado.
+
+## Reparto de contenido (para A/B7; C se coteja al elegirse)
 - **Macros/Resumen:** balance del día y comidas (una sola vez). Consejo, hitos y herramientas: solo Avanzado.
 - **Agua y hábitos:** agua, movimiento, «Plan de hoy».
 - **Coach:** identidad una vez, mensaje y WhatsApp. Lo que se compra vive solo en Planes.
@@ -62,6 +65,6 @@ Ajustes sigue en el engranaje. Menos cambios, pero Macros y Coach siguen largos 
 - No decir que se probó en un teléfono si no se hizo.
 
 ## Pendiente de Marcos
-- Elegir A o B.
+- Elegir A, B7 o C.
 - Letra: SW-14a ya trae «Pequeña» (0.875), casi igual que el «Normal» 0.9 de `claude/pc-letra-chica`.
   Decidir si basta con elegir «Pequeña» o si «Normal» también debe bajar.
