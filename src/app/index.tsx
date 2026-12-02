@@ -7,7 +7,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Text } from '../components/typography';
 import { areaEntry, type AreaId } from '../lib/navigation';
 import { useApp } from '../store/app';
-import { CONTENT_MAX_WIDTH, font, radius, spacing, useColors } from '../theme';
+import { CONTENT_MAX_WIDTH, font, radius, useColors } from '../theme';
 
 type AreaCopy = {
   id: AreaId;

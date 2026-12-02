@@ -39,7 +39,7 @@ afterEach(() => {
   jest.clearAllMocks();
 });
 
-test('Inicio keeps seven guest-safe area targets compact and tappable at 360 dp', () => {
+test('Inicio keeps its six area targets compact and tappable at 360 dp', () => {
   const cards = renderer.root.findAll(
     (node) =>
       node.props.accessibilityRole === 'button' &&
@@ -52,7 +52,6 @@ test('Inicio keeps seven guest-safe area targets compact and tappable at 360 dp'
     'Ejercicio',
     'Planes',
     'Coach',
-    'Biblioteca',
     'Progreso',
     'Ajustes',
   ]);

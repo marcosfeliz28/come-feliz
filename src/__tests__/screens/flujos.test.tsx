@@ -6,7 +6,7 @@
 import { Appearance, Text, View } from 'react-native';
 import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
 
-import TodayScreen from '../../app/(tabs)/index';
+import TodayScreen from '../../app/(tabs)/today';
 import ProgressScreen from '../../app/(tabs)/progress';
 import SettingsScreen from '../../app/(tabs)/settings';
 import FoodScreen from '../../app/food';
