@@ -3288,3 +3288,7 @@ La verificación de Windows informa que el paquete completo pasó la suite autom
 ### 2026-12-02 · Dot · revisión de las 17:00 (Santo Domingo)
 
 Marcos ya recibió el ZIP completo solicitado: Inicio, navegación y Macros sobre `b9c7fa07`, candidato `3e18fbd0`. El parche del ZIP aplica limpio, reproduce el árbol del candidato y conserva «5 + Más», «Registrar» y las imágenes. No se ha enviado ese ZIP a Claude ni se ha probado esta versión exacta en el ZTE. Sin novedades en Claude, el Estudio o el plan; no integrar ni publicar desde esta rama.
+
+### 2026-12-02 · Dot · revisión de las 17:30 (Santo Domingo)
+
+Sin cambios en la sala de Claude, el Estudio ni el plan visual. El candidato `3e18fbd0` sigue entregado solo a Marcos. Próxima comprobación: revisión de Claude y prueba en el ZTE de esa versión exacta. Sin cambios de activos ni publicación.
