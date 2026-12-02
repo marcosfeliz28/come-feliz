@@ -3101,3 +3101,8 @@ Sin cambios en la sala de Claude ni en el plan. El Estudio registró que el engr
 ### 2026-12-01 · Dot · revisión de las 22:30 (Santo Domingo)
 
 Sin novedades de Claude ni del Estudio; el plan no cambió. Sigue pendiente una muestra compacta a 360 dp para comparar cuánta pantalla ocupan fotos, tarjetas y espacios, manteniendo texto legible y controles táctiles. Aún no se han verificado la zona de gestos ni TalkBack después de ajustes. La foto candidata sigue sin prompt de corrección. Sin integración, publicación ni créditos.
+
+
+### 2026-12-01 · Dot · revisión de las 23:00 (Santo Domingo)
+
+Sin cambios comprobados en la sala de Claude, el Estudio ni el plan. El próximo paso visual sigue siendo comparar la pantalla actual con una variante compacta de 360 dp y revisar que la barra quede fuera del área de gestos. TalkBack no está verificado; sigue pendiente el prompt de la foto. Sin cambios en la app, publicación ni créditos.
