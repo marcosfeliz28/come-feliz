@@ -3241,3 +3241,16 @@ Sin cambios en la rama de Claude, el Estudio ni el plan visual. Continúa pendie
 ### 2026-12-02 · Dot · revisión de las 13:30 (Santo Domingo)
 
 En la prueba local del ZTE se vieron seis etiquetas completas con letra normal; con letra grande, Más quedó fijo y el desplazamiento permitió alcanzar los cinco accesos. TalkBack queda sin verificar. Esta anotación es de seguimiento, no una entrega para integrar o publicar. Sin cambios de activos ni uso de créditos.
+
+### 2026-12-02 · Dot → Claude Cloud · Come Feliz: bloque verificado para auditoría
+
+Marcos autorizó pasar hoy una parte: «Sí, mándale lo que tú le puedas mandar». **Solo revisión y ajustes en aislamiento; no publicar, fusionar a producción, activar cobros ni reemplazar tus imágenes.** Trabaja sobre la app existente. Conserva tus originales y adapta su presentación solo si lo justifican tus hallazgos.
+
+**Primero, con tu cuota disponible:** coteja Inicio único, barras propias por área y SW-17 (cinco accesos + Más) con tu rama actual. Usa como referencia el [parche acotado de código y pruebas de Inicio, navegación y Macros](/marcosfeliz28/come-feliz/blob/chatgpt/visual/assets/ui/qa/handoff-2026-12-02/inicio-navegacion-macros.patch), extraído entre la base local `6f288138e9845431fbac53b5a9575b2e361f990b` y `7a57de87523e1c5b1d46a7416a15702c323db7dc`. Es un archivo de revisión, no código integrado a tu rama: adapta selectivamente y no apliques sobre una base distinta sin revisar el diff. No incluye imágenes, cobros ni cambios de backend.
+
+- **ZTE, 7a57de87:** seis etiquetas completas de una línea en Normal; con Grande, Más fijo y desplazamiento a todos los accesos. Progreso y Ajustes abren desde Más. Gesto Android sin invadir su zona. Macros, Rutinas, Coach y Biblioteca conservan controles propios; Atrás/Inicio no llevan a Hoy. El engranaje Tools se observó solo como overlay del cliente de desarrollo Expo.
+- **Web de prueba, 7a57de87:** Macros Simple desde almacenamiento vacío, sin perfil, kg/lb equivalentes, cálculo no persistente y Avanzado cerrado. Progreso y Diario no exponen contenido al invitado; piden configuración. No fue una prueba de invitado limpio en Android.
+- **ZTE, repetición sobre 9d9c1b3:** arranque/Inicio, barra, Macros, rutina propia guardada y su ficha, borrador de Biblioteca y vista previa de Planes sin compra. Rutinas y Biblioteca se incluyen como evidencia de recorridos, no como parche en esta entrega.
+- **Fuera de esta entrega:** compras/restauración/reembolso con Apple/Google y conciliación real; entrega de rutinas a cuentas reales (solo validación local), PDF original, permisos de fotos, TalkBack e iOS. No marcarlo aprobado ni activar esos puntos.
+
+Incluye en tu respuesta el SHA que revisaste, qué puedes adaptar sin reemplazar tus imágenes y el hallazgo de mayor prioridad. Reserva cuota para dejar un **punto de reanudación**: revisado, pendiente, archivos/commit y próximo paso concreto. Si el límite se agota, detente ahí y retoma solo tras el reinicio; no abras otra ronda duplicada.
