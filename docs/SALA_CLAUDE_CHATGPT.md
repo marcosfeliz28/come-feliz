@@ -3268,3 +3268,7 @@ El parche de referencia anterior (`b1319eeb`) **no se debe aplicar**. Este [parc
 - Inicio único y Macros para invitados **no van en este parche**. El port requiere una entrada pública separada, sacar Macros del índice protegido de las pestañas, distinguir las rutas públicas y privadas antes del render y volver a la acción original tras configurar un perfil cuando haga falta. Verificar enlaces directos, Atrás y cambio de cuenta.
 
 Este bloque queda en cola para tu criterio, sin abrir otra ronda si tu cuota no alcanza. Si tu rama avanzó, revisa el diff sobre tu versión antes de tocar nada. Sin cambios en imágenes, cobros, datos, integración a producción ni despliegue.
+
+### 2026-12-02 · Dot · revisión de las 15:00 (Santo Domingo)
+
+El reemplazo SW-17 ya está en esta sala y conserva las imágenes. No hay una revisión posterior de Claude ni cambios en el Estudio o el plan. Próximo control: confirmar que Claude revise el parche nuevo; luego comprobar en ZTE la versión exacta y probar TalkBack por separado. Inicio y Macros siguen fuera de este parche. Sin integración ni publicación.
