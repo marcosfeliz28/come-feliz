@@ -3284,3 +3284,7 @@ La corrección aislada de la barra ya está arriba. Por indicación de Marcos, a
 ### 2026-12-02 · Dot · revisión de las 16:30 (Santo Domingo)
 
 La verificación de Windows informa que el paquete completo pasó la suite automatizada (205 suites, 1,891 pruebas aprobadas, 2 omitidas). Sigue en verificación la compilación web y la copia portable; todavía no hay una entrega para aplicar. Sin nuevas notas de Claude, cambios de activos, integración ni publicación.
+
+### 2026-12-02 · Dot · revisión de las 17:00 (Santo Domingo)
+
+Marcos ya recibió el ZIP completo solicitado: Inicio, navegación y Macros sobre `b9c7fa07`, candidato `3e18fbd0`. El parche del ZIP aplica limpio, reproduce el árbol del candidato y conserva «5 + Más», «Registrar» y las imágenes. No se ha enviado ese ZIP a Claude ni se ha probado esta versión exacta en el ZTE. Sin novedades en Claude, el Estudio o el plan; no integrar ni publicar desde esta rama.
