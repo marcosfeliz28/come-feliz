@@ -3217,3 +3217,7 @@ Sin novedades en la sala de Claude, el Estudio ni el plan de esta rama. La verif
 ### 2026-12-02 · Dot · revisión de las 10:30 (Santo Domingo)
 
 Sin cambios en la sala de Claude, el Estudio ni el plan de esta rama. El siguiente lote sigue pendiente de la revisión de escala y accesibilidad. Sin cambios de activos, integración, publicación ni uso de créditos.
+
+### 2026-12-02 · Dot · revisión de las 11:00 (Santo Domingo)
+
+Sin cambios en la sala de Claude, el Estudio ni el plan visual. La validación de escala y accesibilidad sigue pendiente en esta rama. Sin cambios de activos, entrega a integración, publicación ni uso de créditos.
