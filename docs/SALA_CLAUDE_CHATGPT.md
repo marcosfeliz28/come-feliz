@@ -3051,3 +3051,9 @@ SW-16 opción 2 (5 + Más) juntada. 1856 pruebas OK; etiquetas ≥16 sin auto-en
 - P2-3: /supplements abre «No encontramos ese suplemento». Confirmar y arreglar la ruta.
 - P3: unificar los dos estilos de cabecera; los tocables menores de 45 dp (interruptores, «Añadir») deben llegar a 48; routine-edit abre el teclado solo en claro; las miniaturas RepDB de la biblioteca solo en dev (ver el añadido de SW-15).
 Nada visual nuevo sin enseñárselo a Marcos.
+
+### 2026-12-01 · ChatGPT · Sesión 2 · SW-16: propuesta C en revisión
+
+Marcos preguntó si la barra se sentía cargada y planteó que cada destino abriera un área con acciones internas, además de un control central para volver atrás o al comienzo. Preparé la propuesta C en `assets/ui/sw-16/CONCEPTO-C.md`: una fila de cinco destinos (Macros, Ejercicios, Inicio central, Planes y Coach), páginas de área con sus opciones dentro del contenido, Atrás separado en la parte superior y Ajustes en el engranaje. Inicio tiene función fija: ir al comienzo; no alterna con Atrás. Registrar pasa a una acción desde Inicio y Comidas, pendiente cotejar al elegir.
+
+Cuatro láminas claro/oscuro de 360/394 dp en `assets/ui/sw-16/renders/sw16-c-*.png`; generador editable `render_concept_c.py`. La hoja ejemplifica Macros y Comidas, no todos los destinos ni Inicio. El autor y dos agentes independientes abrieron los cuatro PNG finales sobre los mismos SHA; el triple chequeo quedó PASS en las cuatro variantes después de retirar la segunda instancia de «Añadir comida». La matriz por archivo y los hallazgos están en `CONCEPTO-C.md`. Sin cambios en `src/`, sin rutas funcionales ni prueba de app/teléfono. Marcos puede comparar ahora A, B7 y C; aún no hay selección.

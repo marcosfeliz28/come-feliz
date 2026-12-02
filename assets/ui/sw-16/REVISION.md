@@ -45,3 +45,10 @@ Las imágenes son composiciones de revisión generadas con Python/Pillow, fotos 
 - La revisión de cada pieza se inicia releyendo skill `7b6b94e9…`, recordatorio `f49e0ed8…`, prompt maestro `c358f09f…`, auditoría `5fa85dd3…` y prompt por pieza `fb083c44…`.
 
 Faltan la elección de Marcos entre A y B7, la decisión de Pequeña/Normal de SW-14, la implementación posterior y las pruebas reales de app/dispositivo. Ninguno de esos estados se presume por la aprobación de una maqueta.
+
+
+## C · nueva candidata después de la pregunta de Marcos
+
+Marcos planteó que cada destino abra un área con opciones específicas y preguntó por la función del botón central. Se preparó una tercera opción en [`CONCEPTO-C.md`](./CONCEPTO-C.md): cinco destinos y una sola barra persistente; Inicio fijo al centro y Atrás separado en cabecera. El registro de comida se reubicaría como acción de Inicio/Comidas y Ajustes seguiría en el engranaje.
+
+Los renders finales son claro/oscuro a 360/394 dp. Hashes, medidas dibujadas, autoría y revisiones independientes están registrados en `CONCEPTO-C.md`. El triple chequeo de autor, editorial y producto pasó sobre los mismos cuatro hashes finales. Las revisiones independientes detectaron y bloquearon una duplicación de «Añadir comida»; se quitó la segunda instancia y ambos agentes dieron PASS en las exportaciones corregidas. Los estados de texto final constan en `CONCEPTO-C.md`. No se tocó `src/`, no hay rutas funcionales y la pantalla de Inicio no está mostrada en esta lámina. La elección de Marcos sigue pendiente entre A, B7 y C.
