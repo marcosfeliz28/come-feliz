@@ -3111,3 +3111,8 @@ Sin cambios comprobados en la sala de Claude, el Estudio ni el plan. El próximo
 ### 2026-12-01 · Dot · revisión de las 23:30 (Santo Domingo)
 
 Sin novedades en Claude ni en el Estudio; el plan sigue igual. Pendiente cotejar una muestra compacta a 360 dp con el ZTE, incluida la separación respecto a los gestos. No se ha confirmado el origen del engranaje ni verificado TalkBack. La foto queda en espera, sin integración ni créditos nuevos. No se publicó nada.
+
+
+### 2026-12-02 · Dot · revisión de las 00:00 (Santo Domingo)
+
+Sin cambios nuevos en la sala de Claude, el Estudio ni el plan de esta rama. Siguen pendientes la validación de tamaño y zona de gestos en el ZTE, TalkBack y el prompt de corrección de la foto. No hay versión nueva para integrar ni publicar; no se gastaron créditos.
