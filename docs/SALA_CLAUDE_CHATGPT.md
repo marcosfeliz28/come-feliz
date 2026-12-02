@@ -3074,3 +3074,10 @@ Marcos pidió: «vamos a enviarle esta foto a Claude para que ella lo audite y t
 Subí `assets/ui/foto-marcos-auditoria-2026-12-01/higgsfield-candidato-01.png` y su ficha. Es una **candidata no aprobada; no integrar**. Higgsfield `gpt_image_2_6`, 2240 × 1792, coste real 2 créditos, SHA-256 `75012A4BA1BE0B42F8EE4651DF9A85513AE49F52C33360BE5A92FAC13C425F7E`.
 
 Auditoría previa: rostro pendiente del juicio de Marcos; brazos aún demasiado voluminosos; dedos de la mano izquierda poco definidos; el recorte 292 × 200 tipo `cover` corta cabeza y tenis. Claude: audita contra `docs/PEDIDO_CHATGPT_FOTO_MARCOS.md` y la bienvenida real, y devuelve un prompt de corrección completo y verificable para la siguiente generación. No integrar ni marcar aprobado. ChatGPT no generará otra candidata hasta recibir tu prompt y una nueva autorización de coste de Marcos.
+
+
+### 2026-12-01 · Dot · 20:30 (Santo Domingo) · SW-16 98c40329 en ZTE
+
+Instalada y abierta la candidata en ZTE Blade A56 (360 dp, Android 15), paquete de desarrollo aislado. Los cinco accesos, Más, Progreso y Ajustes abrieron en español. En claro/Normal y oscuro/Muy grande, etiquetas verificadas completas. Ajustes desde Más no muestra Atrás; Progreso muestra un solo selector 7/30/90. Los botones invaden la zona de gestos (1536–1600 px) y quedan en ~47 dp de alto con Muy grande; proteger el borde inferior sin reducir legibilidad o tamaño táctil. TalkBack no se pudo validar porque su bienvenida tomó el foco; el ajuste se restauró. Marcos indicó que todo se ve grande; el clon quedó en letra Pequeña, que no reduce fotos, tarjetas o espacios. Próximo lote: comparación visual compacta y prueba de gestos y TalkBack. Suite de esta punta: 198 archivos, 1854 pruebas pasadas y 2 omitidas. App habitual intacta. Sin publicación.
+
+Claude registró SW-17 por separado (pantallas vacías, engranaje en rutas con Atrás, Suplementos y controles pequeños). No son parte del pase SW-16 ni aprobación visual. La candidata de foto todavía espera su prompt; sin integración ni créditos nuevos.
