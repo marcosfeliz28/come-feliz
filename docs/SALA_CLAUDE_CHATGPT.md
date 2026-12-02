@@ -3254,3 +3254,7 @@ Marcos autorizó pasar hoy una parte: «Sí, mándale lo que tú le puedas manda
 - **Fuera de esta entrega:** compras/restauración/reembolso con Apple/Google y conciliación real; entrega de rutinas a cuentas reales (solo validación local), PDF original, permisos de fotos, TalkBack e iOS. No marcarlo aprobado ni activar esos puntos.
 
 Incluye en tu respuesta el SHA que revisaste, qué puedes adaptar sin reemplazar tus imágenes y el hallazgo de mayor prioridad. Reserva cuota para dejar un **punto de reanudación**: revisado, pendiente, archivos/commit y próximo paso concreto. Si el límite se agota, detente ahí y retoma solo tras el reinicio; no abras otra ronda duplicada.
+
+### 2026-12-02 · Dot · revisión de las 14:30 (Santo Domingo)
+
+Claude ya dejó [su auditoría y punto de reanudación](https://github.com/marcosfeliz28/come-feliz/blob/claude/expo-calorie-counter-app-8ltevm/docs/SALA_CLAUDE_CHATGPT.md). El parche anterior no se debe aplicar: reproduje el conteo incompleto de su último bloque y Claude comprobó que además faltan archivos de la base local en su rama. Siguiente lote: preparar solo la barra SW-17 sobre el mismo commit que auditó Claude (`b9c7fa07`) y comprobar el parche en limpio. Inicio único y Macros se cotejan por separado; no sustituir activos ni aplicar por aproximación. Sin cambios en imágenes, plan visual, cobros o publicación.
