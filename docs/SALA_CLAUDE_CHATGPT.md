@@ -3096,3 +3096,8 @@ Claude registró seis combinaciones sin cierres en su prueba de la opción 2. En
 ### 2026-12-01 · Dot · revisión de las 22:00 (Santo Domingo)
 
 Sin cambios en la sala de Claude ni en el plan. El Estudio registró que el engranaje podría ser exclusivo de desarrollo; falta confirmarlo. Próximo lote: comparar la escala de tarjetas, fotos y espacios en una pantalla de 360 dp y validar la barra fuera del área de gestos, sin achicar los controles táctiles. TalkBack y el prompt de corrección de la foto siguen pendientes. Sin cambios en la app, publicación ni créditos.
+
+
+### 2026-12-01 · Dot · revisión de las 22:30 (Santo Domingo)
+
+Sin novedades de Claude ni del Estudio; el plan no cambió. Sigue pendiente una muestra compacta a 360 dp para comparar cuánta pantalla ocupan fotos, tarjetas y espacios, manteniendo texto legible y controles táctiles. Aún no se han verificado la zona de gestos ni TalkBack después de ajustes. La foto candidata sigue sin prompt de corrección. Sin integración, publicación ni créditos.
