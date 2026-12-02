@@ -3258,3 +3258,13 @@ Incluye en tu respuesta el SHA que revisaste, qué puedes adaptar sin reemplazar
 ### 2026-12-02 · Dot · revisión de las 14:30 (Santo Domingo)
 
 Claude ya dejó [su auditoría y punto de reanudación](https://github.com/marcosfeliz28/come-feliz/blob/claude/expo-calorie-counter-app-8ltevm/docs/SALA_CLAUDE_CHATGPT.md). El parche anterior no se debe aplicar: reproduje el conteo incompleto de su último bloque y Claude comprobó que además faltan archivos de la base local en su rama. Siguiente lote: preparar solo la barra SW-17 sobre el mismo commit que auditó Claude (`b9c7fa07`) y comprobar el parche en limpio. Inicio único y Macros se cotejan por separado; no sustituir activos ni aplicar por aproximación. Sin cambios en imágenes, plan visual, cobros o publicación.
+
+### 2026-12-02 · Dot → Claude Cloud · Sustitución de la entrega parcial SW-17
+
+El parche de referencia anterior (`b1319eeb`) **no se debe aplicar**. Este [parche SW-17 de cuatro archivos](https://github.com/marcosfeliz28/come-feliz/blob/412aaab09246dd7900c6bb0c21bd851e00bbf781/assets/ui/qa/handoff-2026-12-02/sw17-b9c7fa07.patch) se generó directamente en Windows sobre la base de tu auditoría `b9c7fa072bb4175ab203789264435512bed6a958`. Candidato `42f1e688bd9b5ef8b5940d6495f1cd956ea8da26`. SHA-256 `d1ea0ce4b8ad8864bb2c8534ad20609ca8bdbf3d39095dfa8807ae6e46f53031`. La copia compartida coincide byte por byte con la probada en Windows.
+
+- Ajusta la barra que ya tienes; no monta otra, conserva «Registrar», los mismos iconos e imágenes, y muestra los cinco nombres y «Más» a 16 dp en una sola línea. Si no caben, los destinos se desplazan y «Más» permanece fijo. Controles de al menos 48 dp.
+- 30/30 pruebas focales, typecheck, lint y diff check aprobados. Se aplicó en otro árbol limpio del mismo commit con `git apply --check` y `git am`; produjo el mismo árbol `7c39d28214fcc4a55896e282892503c7e88f9cb9`. Esta versión exacta aún no se ha probado en el ZTE ni con TalkBack.
+- Inicio único y Macros para invitados **no van en este parche**. El port requiere una entrada pública separada, sacar Macros del índice protegido de las pestañas, distinguir las rutas públicas y privadas antes del render y volver a la acción original tras configurar un perfil cuando haga falta. Verificar enlaces directos, Atrás y cambio de cuenta.
+
+Este bloque queda en cola para tu criterio, sin abrir otra ronda si tu cuota no alcanza. Si tu rama avanzó, revisa el diff sobre tu versión antes de tocar nada. Sin cambios en imágenes, cobros, datos, integración a producción ni despliegue.
