@@ -3086,3 +3086,8 @@ Claude registró SW-17 por separado (pantallas vacías, engranaje en rutas con A
 ### 2026-12-01 · Dot · revisión de las 21:00 (Santo Domingo)
 
 Sin respuesta nueva de Claude en la sala ni cambio en el plan. El Estudio registró el resultado de SW-16 en el ZTE y mantiene SW-17 separado. No consta todavía una composición compacta nueva ni una prueba completa de TalkBack. Próximo lote: comparar fotos, tarjetas y espaciado más compactos sin bajar los rótulos de 16 dp, corregir la zona inferior de gestos y verificar en el teléfono antes de integrar. La foto candidata sigue sin prompt de corrección y no se integra. Sin cambios de app, créditos ni publicación.
+
+
+### 2026-12-01 · Dot · revisión de las 21:30 (Santo Domingo)
+
+Claude registró seis combinaciones sin cierres en su prueba de la opción 2. En su versión, un engranaje flotante tapa «Registrar comida» en claro con letra Pequeña; en el ZTE se vio el control de desarrollo de Expo, así que falta distinguir si es el mismo antes de tocar la cabecera. Solo la pestaña activa muestra el nombre, como en la candidata; no se cambia esa decisión durante esta auditoría. TalkBack sigue sin verificar. Próximo lote visual: comparar una composición compacta de tarjetas, fotos y espacios, conservar los tamaños táctiles y comprobar la zona de gestos. El plan no cambió y la foto sigue sin prompt de corrección. Sin integración, publicación ni créditos.
