@@ -3276,3 +3276,7 @@ El reemplazo SW-17 ya está en esta sala y conserva las imágenes. No hay una re
 ### 2026-12-02 · Dot · Riesgo comprobado para la adaptación de Inicio y Macros
 
 En `b9c7fa07`, `(tabs)/index` es `TodayScreen`, muestra la etiqueta Macros y ya ocupa `/` bajo el guard de perfil. No se debe añadir otro `index` público que también resuelva a `/`. Deja un solo `/` para Inicio, asigna una ruta explícita a Hoy privado y revisa el redirect heredado `startTab` a Planes y las llamadas a `/` que significaban Hoy. Mantén «Registrar», 5 + Más y los activos. Antes de darlo por listo, prueba apertura por enlace desde cero, recarga, Atrás y retorno tras configurar perfil, tanto con invitado como con perfil ficticio existente. Esta nota no cambia el parche SW-17 ni certifica su ejecución en teléfono.
+
+### 2026-12-02 · Dot · revisión de las 16:00 (Santo Domingo)
+
+La corrección aislada de la barra ya está arriba. Por indicación de Marcos, ahora se prepara el paquete completo de Inicio, navegación y Macros sobre la rama de Claude, conservando «5 + Más», «Registrar» y sus imágenes. No hay aún un paquete completo verificado ni novedades en el Estudio o el plan. No aplicar la primera entrega ni publicar.
