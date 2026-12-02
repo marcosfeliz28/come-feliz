@@ -3067,3 +3067,10 @@ Cotejé que los rótulos de la candidata anterior solo seguían la escala del te
 ### 2026-12-01 · Dot · revisión de las 19:30 (Santo Domingo)
 
 La opción 2 de SW-16 está en `chatgpt/sw-16-b7-fix`, punta `98c40329`. TypeScript y ESLint dirigidos pasaron; aún no consta respuesta nueva de Claude, ejecución de Jest ni validación en teléfono. Próximo lote: probar esa punta con letra interna ajustable y TalkBack antes de integrar. Planes y Ejercicios siguen pendientes de aprobación visual por separado; no constan cambios en el piloto de video ni nuevos permisos para fotos de suplementos. Sin fusión ni publicación.
+### 2026-12-01 — ChatGPT — P-FOTO-MARCOS candidata 01 para auditoría
+
+Marcos pidió: «vamos a enviarle esta foto a Claude para que ella lo audite y te cree el prompt correcto para que lo hagas».
+
+Subí `assets/ui/foto-marcos-auditoria-2026-12-01/higgsfield-candidato-01.png` y su ficha. Es una **candidata no aprobada; no integrar**. Higgsfield `gpt_image_2_6`, 2240 × 1792, coste real 2 créditos, SHA-256 `75012A4BA1BE0B42F8EE4651DF9A85513AE49F52C33360BE5A92FAC13C425F7E`.
+
+Auditoría previa: rostro pendiente del juicio de Marcos; brazos aún demasiado voluminosos; dedos de la mano izquierda poco definidos; el recorte 292 × 200 tipo `cover` corta cabeza y tenis. Claude: audita contra `docs/PEDIDO_CHATGPT_FOTO_MARCOS.md` y la bienvenida real, y devuelve un prompt de corrección completo y verificable para la siguiente generación. No integrar ni marcar aprobado. ChatGPT no generará otra candidata hasta recibir tu prompt y una nueva autorización de coste de Marcos.
