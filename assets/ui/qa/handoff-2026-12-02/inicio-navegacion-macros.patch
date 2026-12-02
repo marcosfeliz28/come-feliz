@@ -1,0 +1,1540 @@
+diff --git a/src/__tests__/screens/homeCompact.test.tsx b/src/__tests__/screens/homeCompact.test.tsx
+index 9e0551ed..f84be9f1 100644
+--- a/src/__tests__/screens/homeCompact.test.tsx
++++ b/src/__tests__/screens/homeCompact.test.tsx
+@@ -84,3 +84,12 @@ test('each card puts its icon and heading in one row instead of stacking both bl
+   expect(rows.every((row) => row.props.style.minHeight === 36)).toBe(true);
+ });
+ 
++test('guest Inicio opens Macros Simple directly instead of onboarding', () => {
++  const macros = renderer.root.findAll(
++    (node) => node.props.accessibilityLabel === 'Comidas' && typeof node.props.onPress === 'function',
++  )[0];
++
++  act(() => macros.props.onPress());
++  expect(mockPush).toHaveBeenCalledWith('/macros');
++});
++
+diff --git a/src/app/_layout.tsx b/src/app/_layout.tsx
+index 2856ecbe..d0ef79c5 100644
+--- a/src/app/_layout.tsx
++++ b/src/app/_layout.tsx
+@@ -18,6 +18,7 @@ import { clearStaleExports } from '../lib/files';
+ import { listenChatPushTaps, openLastChatPushTap } from '../lib/chatPush';
+ import { useApp } from '../store/app';
+ import { AppHeader } from '../components/AppHeader';
++import { AppNavigationShell } from '../components/AppNavigationShell';
+ import { handleAndroidBack, rootNavigatorKey } from '../lib/navigation';
+ import { useReducedMotion } from '../lib/motion';
+ import { useActiveSessionIdentity } from '../lib/useActiveSessionIdentity';
+@@ -132,26 +133,27 @@ export default function RootLayout() {
+     <SafeAreaProvider>
+       <ThemeProvider value={navTheme}>
+         <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+-        <Stack
+-          key={rootNavigatorKey(activeAppUserId)}
+-          screenOptions={{
+-            headerTintColor: p.primary,
+-            headerTitleStyle: { color: p.text, fontFamily: FONT_FAMILY, fontWeight: '700' },
+-            // The redesign boards' bar on every screen: «Come Feliz», back arrow and profile.
+-            header: ({ back, options }) => (
+-              <AppHeader
+-                back={!!back}
+-                title={typeof options.title === 'string' ? options.title : undefined}
+-                right={options.headerRight?.({ canGoBack: !!back, tintColor: p.primary })}
+-              />
+-            ),
+-            headerStyle: { backgroundColor: p.background },
+-            headerShadowVisible: false,
+-            headerBackTitle: t('common.back'),
+-            animation: reducedMotion ? 'none' : 'default',
+-            contentStyle: { backgroundColor: p.background },
+-          }}
+-        >
++        <AppNavigationShell pathname={pathname} hasProfile={hasProfile}>
++          <Stack
++            key={rootNavigatorKey(activeAppUserId)}
++            screenOptions={{
++              headerTintColor: p.primary,
++              headerTitleStyle: { color: p.text, fontFamily: FONT_FAMILY, fontWeight: '700' },
++              // The redesign boards' bar on every screen: «Come Feliz», back arrow and profile.
++              header: ({ back, options }) => (
++                <AppHeader
++                  back={!!back}
++                  title={typeof options.title === 'string' ? options.title : undefined}
++                  right={options.headerRight?.({ canGoBack: !!back, tintColor: p.primary })}
++                />
++              ),
++              headerStyle: { backgroundColor: p.background },
++              headerShadowVisible: false,
++              headerBackTitle: t('common.back'),
++              animation: reducedMotion ? 'none' : 'default',
++              contentStyle: { backgroundColor: p.background },
++            }}
++          >
+           <Stack.Screen name="index" options={{ headerShown: false }} />
+           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+           <Stack.Screen name="onboarding" options={{ headerShown: false }} />
+@@ -214,7 +216,8 @@ export default function RootLayout() {
+             <Stack.Screen name="coach-send" options={{ title: '' }} />
+             <Stack.Screen name="intake" options={{ headerShown: false }} />
+           </Stack.Protected>
+-        </Stack>
++          </Stack>
++        </AppNavigationShell>
+       </ThemeProvider>
+     </SafeAreaProvider>
+   );
+diff --git a/src/app/macros.tsx b/src/app/macros.tsx
+index 13ff945a..78d649ac 100644
+--- a/src/app/macros.tsx
++++ b/src/app/macros.tsx
+@@ -3,10 +3,10 @@ import { View } from 'react-native';
+ 
+ import { MacrosAdvanced } from '../components/macros/MacrosAdvanced';
+ import { MacrosSimple } from '../components/macros/MacrosSimple';
+-import { Body, Card, PageHeader, Screen, Segmented } from '../components/ui';
++import { PageHeader, Screen, Segmented } from '../components/ui';
+ import type { AccessDecision } from '../lib/accessContract';
+-import { estimateMacros } from '../lib/macrosEstimator';
+ import { calculateGoals } from '../lib/nutrition';
++import type { Goals } from '../lib/types';
+ import { useApp } from '../store/app';
+ import { spacing } from '../theme';
+ 
+@@ -19,30 +19,21 @@ const MACROS_ADVANCED_UNAVAILABLE: AccessDecision = Object.freeze({
+   needsRefresh: false,
+ });
+ 
+-/**
+- * Local entry for the Macros area. It does not add a global tab or reuse navigation from another
+- * feature area.
+- */
++/** Local entry for Macros. It never writes profile, goals or diary data. */
+ export default function MacrosScreen() {
+   const profile = useApp((state) => state.profile);
++  const storedGoals = useApp((state) => state.goals);
+   const [mode, setMode] = useState<MacrosMode>('simple');
++  const [ephemeralGoals, setEphemeralGoals] = useState<Goals | null>(null);
++  const existingGoals = storedGoals ?? (profile ? calculateGoals(profile) : null);
++  const advancedGoals = ephemeralGoals ?? existingGoals;
+ 
+-  if (!profile) {
+-    return (
+-      <Screen>
+-        <PageHeader eyebrow="Área Macros" title="Necesitamos tu perfil local" subtitle="No hace falta una cuenta, pero la calculadora necesita los datos corporales que la app guarda en este dispositivo." />
+-        <Card><Body muted>Completa el perfil local antes de calcular tus objetivos.</Body></Card>
+-      </Screen>
+-    );
+-  }
+-
+-  const goals = calculateGoals(profile);
+   return (
+     <Screen contentStyle={{ gap: spacing.lg }}>
+       <PageHeader
+         eyebrow="Área Macros"
+         title="Una guía clara, a tu ritmo"
+-        subtitle="Simple funciona sin cuenta. Avanzado se valida con un derecho separado y nunca obliga a entrar en un reto."
++        subtitle="Simple funciona sin cuenta. Avanzado conserva su acceso separado y nunca obliga a entrar en un reto."
+       />
+       <Segmented
+         value={mode}
+@@ -52,12 +43,12 @@ export default function MacrosScreen() {
+           { value: 'advanced', label: 'Avanzado · De pago' },
+         ]}
+       />
+-      <View>
+-        {mode === 'simple' ? (
+-          <MacrosSimple baseProfile={profile} initialGoals={goals} onEstimate={(draft) => estimateMacros(profile, draft)} />
+-        ) : (
+-          <MacrosAdvanced decision={MACROS_ADVANCED_UNAVAILABLE} goals={goals} />
+-        )}
++      {/* Both branches stay mounted so an ida/vuelta never discards the guest's ephemeral result. */}
++      <View style={mode === 'simple' ? undefined : { display: 'none' }}>
++        <MacrosSimple baseProfile={profile} initialGoals={existingGoals} onResult={setEphemeralGoals} />
++      </View>
++      <View style={mode === 'advanced' ? undefined : { display: 'none' }}>
++        <MacrosAdvanced decision={MACROS_ADVANCED_UNAVAILABLE} goals={advancedGoals} />
+       </View>
+     </Screen>
+   );
+diff --git a/src/components/AppHeader.tsx b/src/components/AppHeader.tsx
+index cedf8d6c..e55b62bb 100644
+--- a/src/components/AppHeader.tsx
++++ b/src/components/AppHeader.tsx
+@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
+ import { BRAND } from '../config';
+ import { backOrHome, goHome } from '../lib/navigation';
+ import { useApp } from '../store/app';
+-import { CONTENT_MAX_WIDTH, font, radius, screenPadding, spacing, useColors } from '../theme';
++import { CONTENT_MAX_WIDTH, font, radius, screenPadding, SHARED_SHELL_DENSITY, spacing, useColors } from '../theme';
+ import { Text } from './typography';
+ 
+ const TOUCH = 48;
+@@ -100,7 +100,14 @@ export function AppHeader({ back, right, title }: { back?: boolean; right?: Reac
+   const { width } = useWindowDimensions();
+   const pad = screenPadding(width);
+   return (
+-    <View style={{ backgroundColor: c.background, paddingTop: insets.top + spacing.sm, paddingBottom: spacing.xs, paddingHorizontal: pad }}>
++    <View
++      style={{
++        backgroundColor: c.background,
++        paddingTop: insets.top + SHARED_SHELL_DENSITY.headerTopGap,
++        paddingBottom: SHARED_SHELL_DENSITY.headerBottomGap,
++        paddingHorizontal: pad,
++      }}
++    >
+       <View style={{ width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center', gap: spacing.xs }}>
+         <BrandBar back={back} right={right} />
+         {title ? (
+diff --git a/src/components/AppNavigationShell.tsx b/src/components/AppNavigationShell.tsx
+new file mode 100644
+index 00000000..1e250db0
+--- /dev/null
++++ b/src/components/AppNavigationShell.tsx
+@@ -0,0 +1,13 @@
++import type { ReactNode } from 'react';
++import { View } from 'react-native';
++
++import { GlobalBottomNav } from './GlobalBottomNav';
++
++export function AppNavigationShell({ children, pathname, hasProfile }: { children: ReactNode; pathname: string; hasProfile: boolean }) {
++  return (
++    <View style={{ flex: 1 }}>
++      {children}
++      <GlobalBottomNav pathname={pathname} hasProfile={hasProfile} />
++    </View>
++  );
++}
+diff --git a/src/components/EdTabBar.tsx b/src/components/EdTabBar.tsx
+index 674f72dd..d66ea5f3 100644
+--- a/src/components/EdTabBar.tsx
++++ b/src/components/EdTabBar.tsx
+@@ -8,6 +8,7 @@ import {
+   Image,
+   Modal,
+   Pressable,
++  ScrollView,
+   StyleSheet,
+   useWindowDimensions,
+   View,
+@@ -19,24 +20,25 @@ import {
+   MORE_TAB_ROUTES,
+   SW16_TAB_BAR_HEIGHT,
+   SW16_TAB_LABEL_SIZE,
+-  SW16_TAB_MIN_CELL_WIDTH,
++  sw16Layout,
+ } from '../lib/bottomTabs';
+ import { useReducedMotion } from '../lib/motion';
+ import { edType, useColors } from '../theme';
++import { resolveSystemGestureClearance, SystemGestureSafeArea } from './SystemGestureSafeArea';
+ import { TabIcon } from './TabIcon';
+ import { TAB_PHOTOS } from './tabPhotos';
+ import { Text } from './typography';
+ 
+ /**
+  * SW-16 option 2 (selected by Marcos, 1 Dec 2026): five direct destinations plus More.
+- * Only the active destination has a visible full name; every icon keeps its full accessible name.
+- * More exposes Progress and Settings without crowding or abbreviating the 320 dp bar.
++ * All six controls keep a visible one-line name at 16 dp or larger. When 320 dp or large text
++ * cannot contain the direct destinations, only those five scroll; More remains fixed and visible.
+  */
+ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
+   const c = useColors();
+   const { i18n } = useTranslation();
+   const insets = useSafeAreaInsets();
+-  const { fontScale } = useWindowDimensions();
++  const { fontScale, width } = useWindowDimensions();
+   const [moreOpen, setMoreOpen] = useState(false);
+   const reducedMotion = useReducedMotion();
+   const moreRef = useRef<React.ElementRef<typeof Pressable> | null>(null);
+@@ -44,6 +46,7 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps)
+   const language = i18n.resolvedLanguage ?? i18n.language ?? 'es';
+   const spanish = !language.toLowerCase().startsWith('en');
+   const moreLabel = spanish ? 'Más opciones' : 'More options';
++  const moreVisibleLabel = spanish ? 'Más' : 'More';
+ 
+   const directRoutes = DIRECT_TAB_ROUTES.flatMap((name) => {
+     const route = state.routes.find((candidate) => candidate.name === name);
+@@ -55,12 +58,13 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps)
+   });
+   const current = state.routes[state.index];
+   const moreSelected = moreRoutes.some((route) => route.key === current?.key);
+-  const currentTitle = current ? String(descriptors[current.key]?.options.title ?? current.name) : '';
+-  const activeTitle = moreOpen ? moreLabel : currentTitle;
+   const labelSize = Math.max(SW16_TAB_LABEL_SIZE, edType('tab').fontSize ?? SW16_TAB_LABEL_SIZE);
+   const labelLineHeight = Math.ceil(labelSize * 1.3);
+   const systemScale = Math.min(Math.max(Number.isFinite(fontScale) ? fontScale : 1, 1), 2);
+   const barHeight = Math.max(SW16_TAB_BAR_HEIGHT, Math.ceil(54 + labelLineHeight * systemScale));
++  const directLabels = directRoutes.map((route) => String(descriptors[route.key]?.options.title ?? route.name));
++  const layout = sw16Layout(directLabels, width, systemScale, moreVisibleLabel, labelSize);
++  const gestureClearance = resolveSystemGestureClearance(insets).bottom;
+ 
+   const accessibilityFocus = (ref: React.RefObject<React.ElementRef<typeof Pressable> | null>) => {
+     const node = findNodeHandle(ref.current);
+@@ -85,35 +89,27 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps)
+ 
+   return (
+     <>
+-      <View
+-        accessibilityRole="tablist"
+-        style={{
+-          minHeight: barHeight + insets.bottom,
+-          backgroundColor: c.edTabBar,
+-          borderTopWidth: 1,
+-          borderTopColor: c.edBorder,
+-          paddingBottom: insets.bottom,
+-        }}
+-      >
+-        <Text
+-          numberOfLines={1}
+-          maxFontSizeMultiplier={2}
+-          accessibilityLiveRegion="polite"
++      <SystemGestureSafeArea clearanceColor={c.edTabBar}>
++        <View
++          accessibilityRole="tablist"
+           style={{
+-            minHeight: labelLineHeight * systemScale,
+-            paddingTop: 4,
+-            paddingHorizontal: 12,
+-            color: c.text,
+-            fontSize: labelSize,
+-            lineHeight: labelLineHeight,
+-            fontWeight: '700',
+-            textAlign: 'center',
++            minHeight: barHeight,
++            flexDirection: 'row',
++            backgroundColor: c.edTabBar,
++            borderTopWidth: 1,
++            borderTopColor: c.edBorder,
+           }}
+         >
+-          {activeTitle}
+-        </Text>
+-        <View style={{ flex: 1, flexDirection: 'row', alignItems: 'stretch' }}>
+-          {directRoutes.map((route) => {
++          <ScrollView
++            horizontal
++            scrollEnabled={layout.scrollDirect}
++            showsHorizontalScrollIndicator={false}
++            bounces={false}
++            style={{ flex: 1 }}
++            contentContainerStyle={{ flexGrow: layout.scrollDirect ? 0 : 1, alignItems: 'stretch' }}
++            accessibilityLabel={spanish ? 'Destinos principales' : 'Main destinations'}
++          >
++          {directRoutes.map((route, index) => {
+             const focused = route.key === current?.key;
+             const options = descriptors[route.key].options;
+             const fullTitle = String(options.title ?? route.name);
+@@ -127,11 +123,13 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps)
+                 accessibilityState={{ selected: focused }}
+                 accessibilityLabel={String(options.tabBarAccessibilityLabel ?? fullTitle)}
+                 style={({ pressed }) => ({
+-                  flex: 1,
+-                  minWidth: SW16_TAB_MIN_CELL_WIDTH,
++                  flexGrow: layout.scrollDirect ? 0 : 1,
++                  flexShrink: 0,
++                  flexBasis: layout.directWidths[index],
++                  minWidth: layout.directWidths[index],
+                   minHeight: 48,
+-                  marginHorizontal: 1,
+-                  marginVertical: 2,
++                  paddingHorizontal: 4,
++                  paddingVertical: 3,
+                   borderRadius: 14,
+                   borderWidth: focused ? 2 : 0,
+                   borderColor: focused ? c.edPeach : 'transparent',
+@@ -143,8 +141,8 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps)
+                 })}
+               >
+                 {isLog ? (
+-                  <View style={{ width: 38, height: 38, alignItems: 'center', justifyContent: 'center' }}>
+-                    <Image source={TAB_PHOTOS.log} accessible={false} style={{ position: 'absolute', width: 36, height: 36 }} />
++                    <View style={{ width: 34, height: 34, alignItems: 'center', justifyContent: 'center' }}>
++                    <Image source={TAB_PHOTOS.log} accessible={false} style={{ position: 'absolute', width: 32, height: 32 }} />
+                     <View
+                       style={{
+                         width: 20,
+@@ -159,11 +157,19 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps)
+                     </View>
+                   </View>
+                 ) : (
+-                  <Image source={TAB_PHOTOS[route.name]} accessible={false} style={{ width: 36, height: 36 }} />
++                  <Image source={TAB_PHOTOS[route.name]} accessible={false} style={{ width: 32, height: 32 }} />
+                 )}
++                <Text
++                  numberOfLines={1}
++                  maxFontSizeMultiplier={2}
++                  style={{ color: focused ? c.edOnPeach : c.text, fontSize: labelSize, lineHeight: labelLineHeight, fontWeight: focused ? '700' : '600', textAlign: 'center' }}
++                >
++                  {fullTitle}
++                </Text>
+               </Pressable>
+             );
+           })}
++          </ScrollView>
+           <Pressable
+             ref={moreRef}
+             onPress={moreOpen ? closeMore : openMore}
+@@ -171,11 +177,11 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps)
+             accessibilityState={{ expanded: moreOpen, selected: moreSelected }}
+             accessibilityLabel={moreLabel}
+             style={({ pressed }) => ({
+-              flex: 1,
+-              minWidth: SW16_TAB_MIN_CELL_WIDTH,
++              width: layout.moreWidth,
++              minWidth: layout.moreWidth,
+               minHeight: 48,
+-              marginHorizontal: 1,
+-              marginVertical: 2,
++              paddingHorizontal: 4,
++              paddingVertical: 3,
+               borderRadius: 14,
+               borderWidth: moreSelected || moreOpen ? 2 : 0,
+               borderColor: moreSelected || moreOpen ? c.edPeach : 'transparent',
+@@ -188,9 +194,9 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps)
+           >
+             <View
+               style={{
+-                width: 36,
+-                height: 36,
+-                borderRadius: 18,
++                width: 32,
++                height: 32,
++                borderRadius: 16,
+                 alignItems: 'center',
+                 justifyContent: 'center',
+                 backgroundColor: moreSelected || moreOpen ? c.edOnPeach : c.surfaceAlt,
+@@ -198,15 +204,22 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps)
+             >
+               <Ionicons
+                 name="ellipsis-horizontal"
+-                size={24}
++                size={22}
+                 color={moreSelected || moreOpen ? c.edPeach : c.text}
+                 accessibilityElementsHidden
+                 importantForAccessibility="no"
+               />
+             </View>
++            <Text
++              numberOfLines={1}
++              maxFontSizeMultiplier={2}
++              style={{ color: moreSelected || moreOpen ? c.edOnPeach : c.text, fontSize: labelSize, lineHeight: labelLineHeight, fontWeight: moreSelected || moreOpen ? '700' : '600', textAlign: 'center' }}
++            >
++              {moreVisibleLabel}
++            </Text>
+           </Pressable>
+         </View>
+-      </View>
++      </SystemGestureSafeArea>
+ 
+       <Modal
+         visible={moreOpen}
+@@ -227,7 +240,7 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps)
+             accessibilityViewIsModal
+             style={{
+               marginHorizontal: 12,
+-              marginBottom: barHeight + insets.bottom + 8,
++              marginBottom: barHeight + gestureClearance + 8,
+               padding: 8,
+               gap: 4,
+               borderRadius: 20,
+diff --git a/src/components/GlobalBottomNav.tsx b/src/components/GlobalBottomNav.tsx
+new file mode 100644
+index 00000000..d9ce0bb6
+--- /dev/null
++++ b/src/components/GlobalBottomNav.tsx
+@@ -0,0 +1,79 @@
++import type { BottomTabBarProps } from 'expo-router/js-tabs';
++import { router } from 'expo-router';
++import { useTranslation } from 'react-i18next';
++
++import {
++  ALL_TAB_ROUTES,
++  activeGlobalTab,
++  globalTabDestination,
++  showsGlobalTabBar,
++  type AppTabRoute,
++} from '../lib/bottomTabs';
++import { EdTabBar } from './EdTabBar';
++
++type GlobalBottomNavProps = {
++  pathname: string;
++  hasProfile: boolean;
++};
++
++/**
++ * Mounts SW-16 under the root Stack without turning area-owned routes into tabs.
++ * The synthetic tab state is intentional: route files and their history stay in
++ * the root Stack, while the global shell remains a small, route-gated control.
++ */
++export function GlobalBottomNav({ pathname, hasProfile }: GlobalBottomNavProps) {
++  const { t } = useTranslation();
++  if (!showsGlobalTabBar(pathname)) return null;
++
++  const active = activeGlobalTab(pathname);
++  const names = active ? ALL_TAB_ROUTES : (['home', ...ALL_TAB_ROUTES] as const);
++  const routes = names.map((name) => ({ key: `global-${name}`, name }));
++  const activeName = active ?? 'home';
++  const index = routes.findIndex((route) => route.name === activeName);
++  const title = (name: string) => {
++    if (name === 'home') return t('common.home');
++    if (name === 'index') return t('tabs.macros');
++    if (name === 'training') return t('tabs.exercises');
++    // «Añadir» is the compact label approved for SW-16; screen readers retain «Registrar».
++    if (name === 'log') return t('common.add');
++    return t(`tabs.${name}` as 'tabs.plans' | 'tabs.coach' | 'tabs.progress' | 'tabs.settings');
++  };
++  const descriptors = Object.fromEntries(
++    routes.map((route) => [
++      route.key,
++      {
++        options: {
++          title: title(route.name),
++          tabBarAccessibilityLabel: route.name === 'log' ? t('tabs.log') : title(route.name),
++        },
++      },
++    ]),
++  );
++  const navigation = {
++    emit: () => ({ defaultPrevented: false }),
++    navigate: (name: string, params?: Record<string, unknown>) => {
++      if ((ALL_TAB_ROUTES as readonly string[]).includes(name)) {
++        const destination = globalTabDestination(name as AppTabRoute, hasProfile);
++        if (typeof destination === 'string' && params) router.navigate({ pathname: destination, params } as never);
++        else router.navigate(destination as never);
++      }
++    },
++  };
++
++  const props = {
++    state: {
++      stale: false,
++      type: 'tab',
++      key: 'global-bottom-nav',
++      index: Math.max(0, index),
++      routeNames: routes.map((route) => route.name),
++      history: [],
++      routes,
++    },
++    descriptors,
++    navigation,
++    insets: { top: 0, right: 0, bottom: 0, left: 0 },
++  } as unknown as BottomTabBarProps;
++
++  return <EdTabBar {...props} />;
++}
+diff --git a/src/components/__tests__/GlobalBottomNav.test.tsx b/src/components/__tests__/GlobalBottomNav.test.tsx
+new file mode 100644
+index 00000000..47b15119
+--- /dev/null
++++ b/src/components/__tests__/GlobalBottomNav.test.tsx
+@@ -0,0 +1,80 @@
++import { act, create, type ReactTestRenderer } from 'react-test-renderer';
++import { View } from 'react-native';
++
++import { AppNavigationShell } from '../AppNavigationShell';
++import { GlobalBottomNav } from '../GlobalBottomNav';
++import i18n from '../../i18n';
++
++const mockNavigate = jest.fn();
++jest.mock('expo-router', () => ({ router: { navigate: (...args: unknown[]) => mockNavigate(...args) } }));
++jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({ __esModule: true, default: () => 'light' }));
++jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
++jest.mock('@expo/vector-icons', () => {
++  const React = jest.requireActual<typeof import('react')>('react');
++  return { Ionicons: () => React.createElement('Icon') };
++});
++
++function render(element: React.ReactElement): ReactTestRenderer {
++  let renderer!: ReactTestRenderer;
++  act(() => {
++    renderer = create(element);
++  });
++  return renderer;
++}
++
++afterEach(() => mockNavigate.mockClear());
++
++describe('global bottom navigation mount', () => {
++  it('is mounted by the navigation shell used by the root layout', () => {
++    const shell = render(<AppNavigationShell pathname="/" hasProfile={false}><View testID="scene" /></AppNavigationShell>);
++    expect(shell.root.findAll((node) => typeof node.type === 'string' && node.props.accessibilityRole === 'tab')).toHaveLength(5);
++    act(() => shell.unmount());
++  });
++
++  it('renders on Home but not inside areas with local controls', () => {
++    const home = render(<GlobalBottomNav pathname="/" hasProfile={false} />);
++    const direct = home.root.findAll((node) => typeof node.type === 'string' && node.props.accessibilityRole === 'tab');
++    expect(direct).toHaveLength(5);
++    expect(home.root.findAll((node) => typeof node.type === 'string' && node.props.accessibilityRole === 'button' && node.props.accessibilityState?.expanded === false)).toHaveLength(1);
++    act(() => home.unmount());
++
++    for (const pathname of ['/macros', '/routines', '/coach-area/coach', '/library']) {
++      const local = render(<GlobalBottomNav pathname={pathname} hasProfile />);
++      expect(local.toJSON()).toBeNull();
++      act(() => local.unmount());
++    }
++  });
++
++  it('opens guest-safe Macros directly and guards a personal destination', () => {
++    const home = render(<GlobalBottomNav pathname="/" hasProfile={false} />);
++    const direct = Array.from(
++      new Map(
++        home.root
++          .findAll((node) => node.props.accessibilityRole === 'tab' && typeof node.props.onPress === 'function' && typeof node.props.accessibilityLabel === 'string')
++          .map((node) => [node.props.accessibilityLabel as string, node]),
++      ).values(),
++    );
++    const macros = direct[0];
++    act(() => macros.props.onPress());
++    expect(mockNavigate).toHaveBeenLastCalledWith('/macros');
++
++    const exercise = direct[1];
++    act(() => exercise.props.onPress());
++    expect(mockNavigate).toHaveBeenLastCalledWith({ pathname: '/onboarding', params: { returnTo: '/training' } });
++    act(() => home.unmount());
++  });
++
++  it('keeps More fixed and forwards Settings with its menu context', () => {
++    const progress = render(<GlobalBottomNav pathname="/progress" hasProfile />);
++    const more = progress.root.findAll(
++      (node) => node.props.accessibilityState?.expanded === false && typeof node.props.onPress === 'function',
++    )[0];
++    act(() => more.props.onPress());
++    const settings = progress.root.findAll(
++      (node) => node.props.accessibilityLabel === i18n.t('tabs.settings') && typeof node.props.onPress === 'function',
++    )[0];
++    act(() => settings.props.onPress());
++    expect(mockNavigate).toHaveBeenLastCalledWith({ pathname: '/settings', params: { fromTabMenu: '1' } });
++    act(() => progress.unmount());
++  });
++});
+diff --git a/src/components/__tests__/editorialA11y.test.tsx b/src/components/__tests__/editorialA11y.test.tsx
+index 7ce85ba4..6f32a6e9 100644
+--- a/src/components/__tests__/editorialA11y.test.tsx
++++ b/src/components/__tests__/editorialA11y.test.tsx
+@@ -120,7 +120,7 @@ describe.each(['dark', 'light'] as const)('editorial a11y (%s)', (mode) => {
+ });
+ 
+ describe('tab bar', () => {
+-  test('shows five direct destinations plus More and opens Progress and Settings', () => {
++  test('shows five named direct destinations plus a fixed named More and opens Progress and Settings', () => {
+     mockScheme = 'dark';
+     const routes = ['index', 'training', 'log', 'plans', 'coach', 'progress', 'settings'].map((name) => ({ key: name, name }));
+     const descriptors = Object.fromEntries(routes.map((r) => [r.key, { options: { title: r.name } }]));
+@@ -130,6 +130,17 @@ describe('tab bar', () => {
+     const direct = r.root.findAll((n) => n.props.accessibilityRole === 'tab' && n.props.accessibilityState && typeof n.type === 'string');
+     expect(direct.map((tab) => tab.props.accessibilityState.selected)).toEqual([false, false, true, false, false]);
+     expect(direct.every((tab) => typeof tab.props.accessibilityLabel === 'string' && tab.props.accessibilityLabel.length > 0)).toBe(true);
++    const visibleNames = r.root
++      .findAll((n) => n.props.numberOfLines === 1 && n.props.maxFontSizeMultiplier === 2 && typeof n.props.children === 'string')
++      .map((n) => n.props.children as string);
++    expect(visibleNames).toEqual(expect.arrayContaining(['index', 'training', 'log', 'plans', 'coach', 'Más']));
++    expect(
++      r.root
++        .findAll((n) => n.props.numberOfLines === 1 && n.props.maxFontSizeMultiplier === 2)
++        .every((n) => (StyleSheet.flatten(n.props.style)?.fontSize ?? 0) >= 16),
++    ).toBe(true);
++    const clearance = r.root.findByProps({ testID: 'system-gesture-clearance' });
++    expect(StyleSheet.flatten(clearance.props.style).height).toBe(32);
+ 
+     const more = r.root.findAll((n) => n.props.accessibilityRole === 'button' && n.props.accessibilityLabel === 'Más opciones' && typeof n.props.onPress === 'function')[0];
+     expect(more.props.accessibilityState).toEqual({ expanded: false, selected: false });
+@@ -139,10 +150,6 @@ describe('tab bar', () => {
+     act(() => settings.props.onPress());
+     expect(navigation.navigate).toHaveBeenCalledWith('settings', { fromTabMenu: '1' });
+ 
+-    const captions = r.root.findAll((n) => typeof n.type === 'string' && n.props.accessibilityLiveRegion === 'polite');
+-    expect(captions.length).toBe(1);
+-    expect(StyleSheet.flatten(captions[0].props.style).fontSize).toBe(16);
+-    expect(captions[0].props.adjustsFontSizeToFit).toBeUndefined();
+   });
+ 
+   test.each([['small', 16], ['xlarge', 20]] as const)('keeps the floor and respects the app text preference (%s)', (size, expectedMinimum) => {
+@@ -152,10 +159,11 @@ describe('tab bar', () => {
+     try {
+       applyTextSize(size);
+       const r = render(<EdTabBar {...({ state: { index: 2, routes }, descriptors, navigation } as unknown as React.ComponentProps<typeof EdTabBar>)} />);
+-      const caption = r.root.findAll((n) => typeof n.type === 'string' && n.props.accessibilityLiveRegion === 'polite')[0];
+-      expect(StyleSheet.flatten(caption.props.style).fontSize).toBeGreaterThanOrEqual(expectedMinimum);
+-      expect(caption.props.adjustsFontSizeToFit).toBeUndefined();
+-      if (size === 'small') expect(StyleSheet.flatten(caption.props.style).fontSize).toBe(16);
++      const captions = r.root.findAll((n) => typeof n.type === 'string' && n.props.numberOfLines === 1 && n.props.maxFontSizeMultiplier === 2);
++      expect(captions).toHaveLength(6);
++      expect(captions.every((caption) => StyleSheet.flatten(caption.props.style).fontSize >= expectedMinimum)).toBe(true);
++      expect(captions.every((caption) => caption.props.adjustsFontSizeToFit === undefined)).toBe(true);
++      if (size === 'small') expect(captions.every((caption) => StyleSheet.flatten(caption.props.style).fontSize === 16)).toBe(true);
+     } finally {
+       applyTextSize('normal');
+     }
+diff --git a/src/components/macros/MacrosAdvanced.tsx b/src/components/macros/MacrosAdvanced.tsx
+index 8cc49b60..cf48fcf8 100644
+--- a/src/components/macros/MacrosAdvanced.tsx
++++ b/src/components/macros/MacrosAdvanced.tsx
+@@ -17,18 +17,27 @@ const ADVANCED_NAV: readonly MacrosAreaNavItem<AdvancedView>[] = [
+   { id: 'history', label: 'Historial', icon: 'bar-chart-outline' },
+ ];
+ 
+-export function MacrosAdvanced({ decision, goals }: { decision: AccessDecision; goals: Goals }) {
++export function MacrosAdvanced({ decision, goals }: { decision: AccessDecision; goals: Goals | null }) {
+   const [view, setView] = useState<AdvancedView>('goals');
+   const unlocked = decision.access === 'granted';
+ 
+   return (
+     <View style={{ gap: spacing.lg }}>
+-      {!unlocked ? <LockedAdvanced decision={decision} /> : <AdvancedContent view={view} goals={goals} />}
++      {!unlocked ? <LockedAdvanced decision={decision} /> : goals ? <AdvancedContent view={view} goals={goals} /> : <AdvancedEmpty />}
+       <MacrosAreaNav items={ADVANCED_NAV} value={view} onChange={setView} />
+     </View>
+   );
+ }
+ 
++function AdvancedEmpty() {
++  return (
++    <Card style={{ gap: spacing.md }}>
++      <SectionTitle>Primero crea una estimación</SectionTitle>
++      <Body muted>Avanzado no fabrica metas. Vuelve a Simple y calcula un resultado para esta sesión.</Body>
++    </Card>
++  );
++}
++
+ function LockedAdvanced({ decision }: { decision: AccessDecision }) {
+   const c = useColors();
+   const copy: Record<AccessDecision['reason'], string> = {
+diff --git a/src/components/macros/MacrosSimple.tsx b/src/components/macros/MacrosSimple.tsx
+index dac05c02..2792cb8e 100644
+--- a/src/components/macros/MacrosSimple.tsx
++++ b/src/components/macros/MacrosSimple.tsx
+@@ -1,13 +1,13 @@
+ import { useState } from 'react';
+-import { useTranslation } from 'react-i18next';
+ import { useWindowDimensions, View } from 'react-native';
+ 
+ import { macroPercents } from '../../lib/nutrition';
+-import type { MacrosEstimateDraft, MacrosEstimateResult } from '../../lib/macrosEstimator';
+-import type { ActivityLevel, GoalType, Goals, Profile } from '../../lib/types';
++import type { ActivityLevel, GoalType, Goals, Profile, Sex, UnitSystem } from '../../lib/types';
++import { ftInToCm, inputWeightToKg, kgToLb, parseDecimal } from '../../lib/units';
+ import { font, radius, spacing, useColors } from '../../theme';
+ import { Text } from '../typography';
+-import { Body, Button, Card, Field, OptionCard, SectionTitle, Small } from '../ui';
++import { Body, Button, Card, Field, OptionCard, SectionTitle, Segmented, Small } from '../ui';
++import { estimateGuestMacros, initialMacrosDraft, type MacrosSimpleDraft } from './guestMacros';
+ import { MacrosAreaNav, type MacrosAreaNavItem } from './MacrosAreaNav';
+ 
+ type SimpleView = 'estimate' | 'result' | 'help';
+@@ -19,9 +19,11 @@ const SIMPLE_NAV: readonly MacrosAreaNavItem<SimpleView>[] = [
+ ];
+ 
+ const ACTIVITIES: { value: ActivityLevel; title: string; subtitle: string }[] = [
++  { value: 'sedentary', title: 'Sedentaria', subtitle: 'Poco movimiento' },
+   { value: 'light', title: 'Suave', subtitle: 'Movimiento ligero' },
+   { value: 'moderate', title: 'Media', subtitle: 'Actividad frecuente' },
+   { value: 'active', title: 'Alta', subtitle: 'Entrenamiento intenso' },
++  { value: 'very_active', title: 'Muy alta', subtitle: 'Actividad muy exigente' },
+ ];
+ 
+ const GOALS: { value: GoalType; title: string }[] = [
+@@ -30,26 +32,64 @@ const GOALS: { value: GoalType; title: string }[] = [
+   { value: 'gain', title: 'Subir' },
+ ];
+ 
+-export function MacrosSimple({ baseProfile, initialGoals, onEstimate }: { baseProfile: Profile; initialGoals: Goals; onEstimate: (draft: MacrosEstimateDraft) => MacrosEstimateResult }) {
+-  const { t } = useTranslation();
++export function MacrosSimple({
++  baseProfile,
++  initialGoals,
++  onResult,
++}: {
++  baseProfile: Profile | null;
++  initialGoals: Goals | null;
++  onResult: (goals: Goals) => void;
++}) {
+   const c = useColors();
+   const { width, fontScale } = useWindowDimensions();
+   const [view, setView] = useState<SimpleView>('estimate');
+-  const [weight, setWeight] = useState(String(baseProfile.weightKg));
+-  const [activity, setActivity] = useState<ActivityLevel>(baseProfile.activity);
+-  const [goal, setGoal] = useState<GoalType>(baseProfile.goal);
+-  const [result, setResult] = useState<Goals>(initialGoals);
++  const [draft, setDraft] = useState<MacrosSimpleDraft>(() => initialMacrosDraft(baseProfile));
++  const [result, setResult] = useState<Goals | null>(initialGoals);
+   const [error, setError] = useState<string | null>(null);
++  const compact = width < 370 || fontScale > 1.15;
++  const set = <K extends keyof MacrosSimpleDraft>(key: K, value: MacrosSimpleDraft[K]) => setDraft((current) => ({ ...current, [key]: value }));
++
++  const switchUnits = (units: UnitSystem) => {
++    if (units === draft.units) return;
++    const parsedWeight = parseDecimal(draft.weight);
++    const weightKg = inputWeightToKg(parsedWeight, draft.units);
++    const heightCm = draft.units === 'metric'
++      ? parseDecimal(draft.heightCm)
++      : ftInToCm(parseDecimal(draft.heightFt), parseDecimal(draft.heightIn || '0'));
++    setDraft((current) => {
++      const next = { ...current, units };
++      if (Number.isFinite(weightKg)) next.weight = String(units === 'imperial' ? Math.round(kgToLb(weightKg) * 100000) / 100000 : Math.round(weightKg * 100) / 100);
++      if (Number.isFinite(heightCm)) {
++        const totalInches = heightCm / 2.54;
++        const heightFt = Math.floor(totalInches / 12);
++        next.heightCm = String(Math.round(heightCm * 10) / 10);
++        next.heightFt = String(heightFt);
++        next.heightIn = String(Math.round((totalInches - heightFt * 12) * 10000) / 10000);
++      }
++      if (current.weeklyRate.trim()) {
++        const rateKg = inputWeightToKg(parseDecimal(current.weeklyRate), current.units);
++        if (Number.isFinite(rateKg)) next.weeklyRate = String(Math.round((units === 'imperial' ? kgToLb(rateKg) : rateKg) * 100000) / 100000);
++      }
++      return next;
++    });
++  };
+ 
+   const calculate = () => {
+-    const parsed = Number(weight.replace(',', '.'));
+-    const outcome = onEstimate({ weightKg: parsed, activity, goal });
++    const outcome = estimateGuestMacros(draft, baseProfile);
+     if (!outcome.ok) {
+-      setError(outcome.reason === 'invalid_profile' ? 'Revise el peso. Debe coincidir con los límites del perfil.' : `La meta ${outcome.field} queda fuera de los límites aceptados.`);
++      setError(
++        outcome.reason === 'missing_fields'
++          ? 'Completa los datos marcados para obtener una estimación.'
++          : outcome.reason === 'invalid_profile'
++            ? 'Revisa edad, altura, peso y ritmo. Algún valor está fuera de los límites aceptados.'
++            : `La meta ${outcome.field} queda fuera de los límites aceptados.`,
++      );
+       return;
+     }
+     setError(null);
+     setResult(outcome.goals);
++    onResult(outcome.goals);
+     setView('result');
+   };
+ 
+@@ -58,40 +98,66 @@ export function MacrosSimple({ baseProfile, initialGoals, onEstimate }: { basePr
+       {view === 'estimate' && (
+         <>
+           <View style={{ gap: spacing.xs }}>
+-            <SectionTitle>Lo mínimo para empezar</SectionTitle>
+-            <Small>Sin cuenta. Se reutilizan edad, altura, sexo y ritmo guardados localmente en tu perfil.</Small>
++            <SectionTitle>Solo lo necesario para estimar</SectionTitle>
++            <Small>{baseProfile ? 'Usamos tus datos locales como punto de partida, sin modificarlos.' : 'Sin cuenta ni perfil. Esta sesión no se guarda.'}</Small>
+           </View>
+           <Card style={{ gap: spacing.lg }}>
++            <View style={{ gap: spacing.xs }}>
++              <Small style={{ fontWeight: '700' }}>Sexo usado por la fórmula</Small>
++              <Segmented<Sex | ''>
++                value={draft.sex}
++                onChange={(value) => set('sex', value)}
++                options={[{ value: 'female', label: 'Mujer' }, { value: 'male', label: 'Hombre' }]}
++              />
++            </View>
+             <Field
+-              label="Peso aproximado"
+-              suffix="kg"
+-              value={weight}
+-              onChangeText={setWeight}
+-              keyboardType="decimal-pad"
+-              inputMode="decimal"
+-              error={error}
+-              accessibilityHint={t('macrosArea.weightHint')}
+-            />
+-            <ChoiceGrid
+-              title="Actividad habitual"
+-              compact={width < 370 || fontScale > 1.15}
+-              options={ACTIVITIES}
+-              value={activity}
+-              onChange={setActivity}
++              label="Año de nacimiento"
++              value={draft.birthYear}
++              onChangeText={(value) => set('birthYear', value.replace(/\D/g, '').slice(0, 4))}
++              keyboardType="number-pad"
++              placeholder="Ej. 1990"
+             />
+-            <ChoiceGrid title="Tu intención ahora" compact options={GOALS} value={goal} onChange={setGoal} />
++            <View style={{ gap: spacing.xs }}>
++              <Small style={{ fontWeight: '700' }}>Unidades</Small>
++              <Segmented<UnitSystem>
++                value={draft.units}
++                onChange={switchUnits}
++                options={[{ value: 'metric', label: 'kg · cm' }, { value: 'imperial', label: 'lb · ft/in' }]}
++              />
++            </View>
++            {draft.units === 'metric' ? (
++              <Field label="Altura" suffix="cm" value={draft.heightCm} onChangeText={(value) => set('heightCm', value)} keyboardType="decimal-pad" />
++            ) : (
++              <View style={{ flexDirection: compact ? 'column' : 'row', gap: spacing.sm }}>
++                <Field label="Altura" suffix="ft" value={draft.heightFt} onChangeText={(value) => set('heightFt', value)} keyboardType="number-pad" containerStyle={{ flex: 1 }} />
++                <Field label="Altura" suffix="in" value={draft.heightIn} onChangeText={(value) => set('heightIn', value)} keyboardType="decimal-pad" containerStyle={{ flex: 1 }} />
++              </View>
++            )}
++            <Field label="Peso" suffix={draft.units === 'metric' ? 'kg' : 'lb'} value={draft.weight} onChangeText={(value) => set('weight', value)} keyboardType="decimal-pad" />
++            <ChoiceGrid title="Actividad habitual" compact options={ACTIVITIES} value={draft.activity} onChange={(value) => set('activity', value)} />
++            <ChoiceGrid title="Tu intención ahora" compact options={GOALS} value={draft.goal} onChange={(value) => set('goal', value)} />
++            {draft.goal && draft.goal !== 'maintain' ? (
++              <Field
++                label="Ritmo aproximado por semana"
++                suffix={draft.units === 'metric' ? 'kg' : 'lb'}
++                value={draft.weeklyRate}
++                onChangeText={(value) => set('weeklyRate', value)}
++                keyboardType="decimal-pad"
++              />
++            ) : null}
++            {error ? <Body style={{ color: c.danger }}>{error}</Body> : null}
+             <Button title="Calcular con la fórmula de Come Feliz" icon="calculator-outline" onPress={calculate} />
+           </Card>
+         </>
+       )}
+ 
+-      {view === 'result' && <MacrosResult goals={result} onAdjust={() => setView('estimate')} />}
++      {view === 'result' && (result ? <MacrosResult goals={result} onAdjust={() => setView('estimate')} /> : <EmptyResult onEstimate={() => setView('estimate')} />)}
+ 
+       {view === 'help' && (
+         <Card style={{ gap: spacing.md, backgroundColor: c.primarySoft }}>
+           <SectionTitle>Simple sigue siendo gratis</SectionTitle>
+-          <Body muted>Esta estimación usa la misma calculadora y las mismas validaciones que el perfil de Come Feliz. No crea una cuenta, no inicia un reto y no activa compras.</Body>
+-          <Small>Avanzado añade objetivos, distribución e historial. No sustituye ni bloquea esta vista.</Small>
++          <Body muted>Esta estimación usa la calculadora y validaciones existentes. No crea una cuenta, no modifica el perfil, no escribe metas y no registra comidas.</Body>
++          <Small>Avanzado conserva su derecho separado. Si está permitido, recibe este resultado solo durante la sesión.</Small>
+         </Card>
+       )}
+ 
+@@ -100,25 +166,19 @@ export function MacrosSimple({ baseProfile, initialGoals, onEstimate }: { basePr
+   );
+ }
+ 
+-function ChoiceGrid<T extends string>({
+-  title,
+-  options,
+-  value,
+-  onChange,
+-  compact,
+-}: {
++function ChoiceGrid<T extends string>({ title, options, value, onChange, compact }: {
+   title: string;
+   options: { value: T; title: string; subtitle?: string }[];
+-  value: T;
++  value: T | '';
+   onChange: (value: T) => void;
+   compact: boolean;
+ }) {
+   return (
+     <View accessibilityRole="radiogroup" style={{ gap: spacing.sm }}>
+       <Small style={{ fontWeight: '700' }}>{title}</Small>
+-      <View style={{ flexDirection: compact ? 'column' : 'row', gap: spacing.sm }}>
++      <View style={{ flexDirection: compact ? 'column' : 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+         {options.map((option) => (
+-          <View key={option.value} style={{ flex: 1 }}>
++          <View key={option.value} style={{ flexGrow: 1, flexBasis: compact ? '100%' : 120 }}>
+             <OptionCard title={option.title} subtitle={option.subtitle} selected={value === option.value} onPress={() => onChange(option.value)} />
+           </View>
+         ))}
+@@ -127,6 +187,16 @@ function ChoiceGrid<T extends string>({
+   );
+ }
+ 
++function EmptyResult({ onEstimate }: { onEstimate: () => void }) {
++  return (
++    <Card style={{ gap: spacing.md }}>
++      <SectionTitle>Aún no hay una estimación</SectionTitle>
++      <Body muted>Completa los datos indispensables. No se mostrará ni guardará un resultado inventado.</Body>
++      <Button title="Ir a estimar" onPress={onEstimate} />
++    </Card>
++  );
++}
++
+ function MacrosResult({ goals, onAdjust }: { goals: Goals; onAdjust: () => void }) {
+   const c = useColors();
+   const percentages = macroPercents(goals);
+@@ -144,7 +214,7 @@ function MacrosResult({ goals, onAdjust }: { goals: Goals; onAdjust: () => void
+         <MacroMetric label="Carbohidratos" value={goals.carbs} percent={percentages.carbs} color={c.carbs} />
+         <MacroMetric label="Grasa" value={goals.fat} percent={percentages.fat} color={c.fat} />
+       </View>
+-      <Small>Estimación, no consejo médico. Los datos todavía no se guardan desde esta entrada aislada.</Small>
++      <Small>Estimación, no consejo médico. Este acceso no guarda perfil, metas ni diario.</Small>
+       <Button title="Ajustar datos" variant="secondary" onPress={onAdjust} />
+     </Card>
+   );
+diff --git a/src/components/macros/__tests__/MacrosScreen.test.tsx b/src/components/macros/__tests__/MacrosScreen.test.tsx
+new file mode 100644
+index 00000000..88642409
+--- /dev/null
++++ b/src/components/macros/__tests__/MacrosScreen.test.tsx
+@@ -0,0 +1,89 @@
++import React from 'react';
++import { View } from 'react-native';
++import { act, create, type ReactTestRenderer } from 'react-test-renderer';
++
++import MacrosScreen from '../../../app/macros';
++
++const mockGoals = { kcal: 2100, protein: 150, carbs: 220, fat: 70, waterMl: 2500, custom: false };
++let mockStoreState: { profile: null | Record<string, unknown>; goals: null | typeof mockGoals } = { profile: null, goals: null };
++
++jest.mock('../../../store/app', () => ({
++  useApp: (selector: (state: typeof mockStoreState) => unknown) => selector(mockStoreState),
++}));
++
++jest.mock('../../ui', () => ({
++  ...(() => {
++    const mockReact = jest.requireActual<typeof import('react')>('react');
++    const { Pressable: MockPressable, View: MockView } = jest.requireActual<typeof import('react-native')>('react-native');
++    return {
++      PageHeader: () => mockReact.createElement(MockView),
++      Screen: ({ children }: { children: React.ReactNode }) => mockReact.createElement(MockView, null, children),
++      Segmented: ({ options, onChange }: { options: { value: string; label: string }[]; onChange: (value: string) => void }) =>
++        mockReact.createElement(MockView, null, options.map((option) => mockReact.createElement(MockPressable, {
++          key: option.value,
++          accessibilityLabel: option.label,
++          onPress: () => onChange(option.value),
++        }))),
++    };
++  })(),
++}));
++
++jest.mock('../MacrosSimple', () => ({
++  MacrosSimple: ({ baseProfile, initialGoals, onResult }: { baseProfile: null | Record<string, unknown>; initialGoals: typeof mockGoals | null; onResult: (value: typeof mockGoals) => void }) => {
++    const mockReact = jest.requireActual<typeof import('react')>('react');
++    const { Pressable: MockPressable, Text: MockText, View: MockView } = jest.requireActual<typeof import('react-native')>('react-native');
++    return mockReact.createElement(MockView, null,
++      mockReact.createElement(MockText, null, baseProfile === null ? 'guest-ready' : 'profile-ready'),
++      mockReact.createElement(MockText, null, `initial-${initialGoals?.kcal ?? 'empty'}`),
++      mockReact.createElement(MockPressable, { accessibilityLabel: 'calculate', onPress: () => onResult(mockGoals) }),
++    );
++  },
++}));
++
++beforeEach(() => {
++  mockStoreState = { profile: null, goals: null };
++});
++
++jest.mock('../MacrosAdvanced', () => ({
++  MacrosAdvanced: ({ goals: value }: { goals: typeof mockGoals | null }) => {
++    const mockReact = jest.requireActual<typeof import('react')>('react');
++    const { Text: MockText } = jest.requireActual<typeof import('react-native')>('react-native');
++    return mockReact.createElement(MockText, null, `advanced-${value?.kcal ?? 'empty'}`);
++  },
++}));
++
++test('guest result survives Simple → Advanced → Simple without profile writes', () => {
++  let renderer: ReactTestRenderer;
++  act(() => { renderer = create(<MacrosScreen />); });
++
++  expect(renderer!.root.findAllByProps({ children: 'guest-ready' }).length).toBeGreaterThan(0);
++  act(() => renderer!.root.findByProps({ accessibilityLabel: 'calculate' }).props.onPress());
++  expect(renderer!.root.findAllByProps({ children: 'advanced-2100' }).length).toBeGreaterThan(0);
++
++  act(() => renderer!.root.findByProps({ accessibilityLabel: 'Avanzado · De pago' }).props.onPress());
++  const wrappersAfterAdvance = renderer!.root.findAll((node) => node.type === View && node.props.style?.display === 'none');
++  expect(wrappersAfterAdvance).toHaveLength(1);
++
++  act(() => renderer!.root.findByProps({ accessibilityLabel: 'Simple · Gratis' }).props.onPress());
++  expect(renderer!.root.findAllByProps({ children: 'advanced-2100' }).length).toBeGreaterThan(0);
++
++  act(() => renderer!.unmount());
++});
++
++test('an existing custom goal is preserved instead of being recalculated', () => {
++  mockStoreState = {
++    profile: {
++      sex: 'female', birthYear: 1990, heightCm: 165, weightKg: 68, activity: 'light',
++      goal: 'maintain', weeklyRateKg: 0, units: 'metric', macroStyle: 'balanced',
++    },
++    goals: { ...mockGoals, kcal: 1999, custom: true },
++  };
++  let renderer: ReactTestRenderer;
++  act(() => { renderer = create(<MacrosScreen />); });
++
++  expect(renderer!.root.findAllByProps({ children: 'profile-ready' }).length).toBeGreaterThan(0);
++  expect(renderer!.root.findAllByProps({ children: 'initial-1999' }).length).toBeGreaterThan(0);
++  expect(renderer!.root.findAllByProps({ children: 'advanced-1999' }).length).toBeGreaterThan(0);
++
++  act(() => renderer!.unmount());
++});
+diff --git a/src/components/macros/__tests__/guestMacros.test.ts b/src/components/macros/__tests__/guestMacros.test.ts
+new file mode 100644
+index 00000000..8506661c
+--- /dev/null
++++ b/src/components/macros/__tests__/guestMacros.test.ts
+@@ -0,0 +1,89 @@
++import { calculateGoals } from '../../../lib/nutrition';
++import type { Profile } from '../../../lib/types';
++import { kgToLb } from '../../../lib/units';
++import { estimateGuestMacros, initialMacrosDraft, type MacrosSimpleDraft } from '../guestMacros';
++
++const now = new Date('2026-12-02T12:00:00.000Z');
++
++const metric: MacrosSimpleDraft = {
++  sex: 'male',
++  birthYear: '1996',
++  units: 'metric',
++  heightCm: '180',
++  heightFt: '',
++  heightIn: '',
++  weight: '80',
++  activity: 'moderate',
++  goal: 'maintain',
++  weeklyRate: '',
++};
++
++test('guest starts without invented personal data and incomplete input does not calculate', () => {
++  const draft = initialMacrosDraft(null);
++  expect(draft).toMatchObject({ sex: '', birthYear: '', heightCm: '', weight: '', activity: '', goal: '' });
++  expect(estimateGuestMacros(draft, null, now)).toEqual({ ok: false, reason: 'missing_fields' });
++});
++
++test('kg and lb paths produce the same reviewed calculation', () => {
++  const metricResult = estimateGuestMacros(metric, null, now);
++  const imperialResult = estimateGuestMacros({
++    ...metric,
++    units: 'imperial',
++    heightCm: '',
++    heightFt: '5',
++    heightIn: String(180 / 2.54 - 60),
++    weight: String(kgToLb(80)),
++  }, null, now);
++
++  expect(metricResult.ok).toBe(true);
++  expect(imperialResult.ok).toBe(true);
++  if (metricResult.ok && imperialResult.ok) {
++    expect(imperialResult.profile.weightKg).toBe(metricResult.profile.weightKg);
++    expect(imperialResult.profile.heightCm).toBe(metricResult.profile.heightCm);
++    expect(imperialResult.goals).toEqual(metricResult.goals);
++  }
++});
++
++test('an existing profile is read as-is and its calculator result stays consistent', () => {
++  const profile: Profile = {
++    name: 'Local',
++    sex: 'female',
++    birthYear: 1990,
++    heightCm: 165,
++    weightKg: 68,
++    activity: 'light',
++    goal: 'maintain',
++    weeklyRateKg: 0,
++    units: 'metric',
++    macroStyle: 'balanced',
++  };
++  const result = estimateGuestMacros(initialMacrosDraft(profile), profile, now);
++
++  expect(result.ok).toBe(true);
++  if (result.ok) {
++    expect(result.profile).toEqual(profile);
++    expect(result.goals).toEqual(calculateGoals(profile, now));
++  }
++});
++
++test('an imperial existing profile round-trips without changing its stored body values', () => {
++  const profile: Profile = {
++    sex: 'male',
++    birthYear: 1988,
++    heightCm: 182.4,
++    weightKg: 80.13,
++    activity: 'active',
++    goal: 'maintain',
++    weeklyRateKg: 0,
++    units: 'imperial',
++    macroStyle: 'high_protein',
++  };
++  const result = estimateGuestMacros(initialMacrosDraft(profile), profile, now);
++
++  expect(result.ok).toBe(true);
++  if (result.ok) {
++    expect(result.profile.heightCm).toBe(profile.heightCm);
++    expect(result.profile.weightKg).toBe(profile.weightKg);
++    expect(result.goals).toEqual(calculateGoals(profile, now));
++  }
++});
+diff --git a/src/components/macros/guestMacros.ts b/src/components/macros/guestMacros.ts
+new file mode 100644
+index 00000000..9bf6b58b
+--- /dev/null
++++ b/src/components/macros/guestMacros.ts
+@@ -0,0 +1,79 @@
++import { estimateMacros, type MacrosEstimateResult } from '../../lib/macrosEstimator';
++import { DEFAULT_MACRO_STYLE } from '../../lib/nutrition';
++import type { ActivityLevel, GoalType, Profile, Sex, UnitSystem } from '../../lib/types';
++import { ftInToCm, inputWeightToKg, kgToLb, parseDecimal } from '../../lib/units';
++
++export type MacrosSimpleDraft = {
++  sex: Sex | '';
++  birthYear: string;
++  units: UnitSystem;
++  heightCm: string;
++  heightFt: string;
++  heightIn: string;
++  weight: string;
++  activity: ActivityLevel | '';
++  goal: GoalType | '';
++  weeklyRate: string;
++};
++
++export type GuestMacrosResult = MacrosEstimateResult | { ok: false; reason: 'missing_fields' };
++
++/** Guests start empty so the calculator never invents personal data. */
++export function initialMacrosDraft(profile: Profile | null): MacrosSimpleDraft {
++  if (!profile) {
++    return {
++      sex: '', birthYear: '', units: 'metric', heightCm: '', heightFt: '', heightIn: '',
++      weight: '', activity: '', goal: '', weeklyRate: '',
++    };
++  }
++
++  const totalInches = profile.heightCm / 2.54;
++  const heightFt = Math.floor(totalInches / 12);
++  return {
++    sex: profile.sex,
++    birthYear: String(profile.birthYear),
++    units: profile.units,
++    heightCm: String(Math.round(profile.heightCm * 10) / 10),
++    heightFt: String(heightFt),
++    heightIn: String(Math.round((totalInches - heightFt * 12) * 10000) / 10000),
++    weight: String(profile.units === 'imperial' ? Math.round(kgToLb(profile.weightKg) * 100000) / 100000 : profile.weightKg),
++    activity: profile.activity,
++    goal: profile.goal,
++    weeklyRate: profile.goal === 'maintain'
++      ? ''
++      : String(Math.round((profile.units === 'imperial' ? kgToLb(profile.weeklyRateKg) : profile.weeklyRateKg) * 100000) / 100000),
++  };
++}
++
++/** Builds an ephemeral profile, then delegates validation and math to the reviewed calculator. */
++export function estimateGuestMacros(draft: MacrosSimpleDraft, existingProfile: Profile | null, now = new Date()): GuestMacrosResult {
++  if (!draft.sex || !draft.activity || !draft.goal || !draft.birthYear.trim() || !draft.weight.trim()) {
++    return { ok: false, reason: 'missing_fields' };
++  }
++
++  const birthYear = Number(draft.birthYear);
++  const heightCm = draft.units === 'metric'
++    ? parseDecimal(draft.heightCm)
++    : ftInToCm(parseDecimal(draft.heightFt), parseDecimal(draft.heightIn || '0'));
++  const weightKg = inputWeightToKg(parseDecimal(draft.weight), draft.units);
++  const weeklyRateKg = draft.goal === 'maintain' ? 0 : inputWeightToKg(parseDecimal(draft.weeklyRate), draft.units);
++
++  if (!Number.isInteger(birthYear) || !Number.isFinite(heightCm) || !Number.isFinite(weightKg) || !Number.isFinite(weeklyRateKg)) {
++    return { ok: false, reason: 'missing_fields' };
++  }
++
++  const baseProfile: Profile = {
++    ...(existingProfile?.name ? { name: existingProfile.name } : {}),
++    sex: draft.sex,
++    birthYear,
++    heightCm: Math.round(heightCm * 10) / 10,
++    weightKg: Math.round(weightKg * 100) / 100,
++    activity: draft.activity,
++    goal: draft.goal,
++    weeklyRateKg: Math.round(weeklyRateKg * 100) / 100,
++    units: draft.units,
++    macroStyle: existingProfile?.macroStyle ?? DEFAULT_MACRO_STYLE,
++  };
++
++  return estimateMacros(baseProfile, { weightKg: baseProfile.weightKg, activity: baseProfile.activity, goal: baseProfile.goal }, now);
++}
+diff --git a/src/components/ui.tsx b/src/components/ui.tsx
+index 282d6354..0c1cbf99 100644
+--- a/src/components/ui.tsx
++++ b/src/components/ui.tsx
+@@ -24,7 +24,7 @@ import {
+ import { relief } from '../lib/relief';
+ import { fitWordSize } from '../lib/textFit';
+ import { webPressed } from '../lib/webA11y';
+-import { CONTENT_MAX_WIDTH, font, radius, screenPadding, spacing, useColors, useIsLight } from '../theme';
++import { CONTENT_MAX_WIDTH, font, radius, screenPadding, SHARED_SHELL_DENSITY, spacing, useColors, useIsLight } from '../theme';
+ import { EMPTY_OBJECT_SIZE, type EmptyObject } from './approvedObjects';
+ import { Text, TextInput } from './typography';
+ 
+@@ -40,12 +40,12 @@ export function useTextScale(): number {
+  * A white thumb on every platform. Android and the web otherwise pick their own accent color
+  * (teal on the web), which is not in the app's palette. `activeThumbColor` is read only on the web.
+  */
+-/** The switch is drawn 40 x 20; this widens what answers to a touch to 44 x 44 (native; the web DOM keeps its drawn size). */
+-export const SWITCH_HIT_SLOP = { top: 12, bottom: 12, left: 2, right: 2 };
++/** The switch is drawn 40 x 20; this widens what answers to a touch to 48 x 48 on native. */
++export const SWITCH_HIT_SLOP = { top: 14, bottom: 14, left: 4, right: 4 };
+ export const SWITCH_THUMB = { thumbColor: '#FFFFFF', activeThumbColor: '#FFFFFF' } as { thumbColor: string };
+ 
+ /**
+- * A scrolling screen: 20 of side padding (16 on 320-wide phones), 24 between sections, and the
++ * A scrolling screen: 20 of side padding (16 on 320-wide phones), 16 between sections, and the
+  * content centered and kept to a phone-like width on tablets and computers.
+  */
+ export function Screen({ children, contentStyle, ...rest }: ScrollViewProps & { contentStyle?: StyleProp<ViewStyle> }) {
+@@ -56,7 +56,14 @@ export function Screen({ children, contentStyle, ...rest }: ScrollViewProps & {
+     <ScrollView
+       style={{ flex: 1, backgroundColor: c.background }}
+       contentContainerStyle={[
+-        { padding: pad, paddingBottom: spacing.xxl * 2, gap: spacing.xl, width: '100%', maxWidth: CONTENT_MAX_WIDTH + pad * 2, alignSelf: 'center' },
++        {
++          padding: pad,
++          paddingBottom: spacing.xxl * 2,
++          gap: SHARED_SHELL_DENSITY.sectionGap,
++          width: '100%',
++          maxWidth: CONTENT_MAX_WIDTH + pad * 2,
++          alignSelf: 'center',
++        },
+         contentStyle,
+       ]}
+       keyboardShouldPersistTaps="handled"
+@@ -75,7 +82,7 @@ export function Card({ children, style, leadCell }: { children: ReactNode; style
+         {
+           backgroundColor: c.surface,
+           borderRadius: radius.xl,
+-          padding: spacing.lg + 4,
++          padding: SHARED_SHELL_DENSITY.cardPadding,
+           borderWidth: StyleSheet.hairlineWidth,
+           borderColor: c.border,
+         },
+diff --git a/src/lib/__tests__/bottomTabs.test.ts b/src/lib/__tests__/bottomTabs.test.ts
+index f5d87058..5c309fd8 100644
+--- a/src/lib/__tests__/bottomTabs.test.ts
++++ b/src/lib/__tests__/bottomTabs.test.ts
+@@ -5,6 +5,10 @@ import {
+   SW16_TAB_BAR_HEIGHT,
+   SW16_TAB_LABEL_SIZE,
+   SW16_TAB_MIN_CELL_WIDTH,
++  activeGlobalTab,
++  globalTabDestination,
++  showsGlobalTabBar,
++  sw16Layout,
+ } from '../bottomTabs';
+ 
+ describe('SW-16 option 2 bottom navigation', () => {
+@@ -15,12 +19,37 @@ describe('SW-16 option 2 bottom navigation', () => {
+     expect(new Set(ALL_TAB_ROUTES).size).toBe(7);
+   });
+ 
+-  it('keeps six controls at least 44 dp wide on a 320 dp phone', () => {
++  it('keeps six controls at least 48 dp wide on a 320 dp phone without an oversized bar', () => {
+     expect(320 / (DIRECT_TAB_ROUTES.length + 1)).toBeGreaterThanOrEqual(SW16_TAB_MIN_CELL_WIDTH);
+-    expect(SW16_TAB_BAR_HEIGHT).toBeGreaterThanOrEqual(82);
++    expect(SW16_TAB_MIN_CELL_WIDTH).toBeGreaterThanOrEqual(48);
++    expect(SW16_TAB_BAR_HEIGHT).toBe(76);
+   });
+ 
+-  it('never reduces the visible active name below 16 dp', () => {
++  it('never reduces any visible control name below 16 dp', () => {
+     expect(SW16_TAB_LABEL_SIZE).toBeGreaterThanOrEqual(16);
+   });
++
++  it('shows all six names at the ZTE normal width and scrolls direct names at 320 or large text', () => {
++    const labels = ['Macros', 'Ejercicios', 'Añadir', 'Planes', 'Coach'];
++    const zte = sw16Layout(labels, 360, 1);
++    expect(zte.scrollDirect).toBe(false);
++    expect(zte.directWidths.every((width) => width >= 48)).toBe(true);
++    expect(zte.moreWidth).toBeGreaterThanOrEqual(48);
++
++    expect(sw16Layout(labels, 320, 1).scrollDirect).toBe(true);
++    expect(sw16Layout(labels, 390, 2).scrollDirect).toBe(true);
++    expect(sw16Layout(labels, 360, 1, 'Más', 20).scrollDirect).toBe(true);
++  });
++
++  it('keeps Home separate, hides the global shell in local areas and preserves guest guards', () => {
++    expect(activeGlobalTab('/')).toBeNull();
++    expect(showsGlobalTabBar('/')).toBe(true);
++    for (const local of ['/macros', '/routines', '/routine-run', '/coach-area/coach', '/library']) {
++      expect(showsGlobalTabBar(local)).toBe(false);
++    }
++    expect(globalTabDestination('index', false)).toBe('/macros');
++    expect(globalTabDestination('plans', false)).toBe('/plans');
++    expect(globalTabDestination('training', false)).toEqual({ pathname: '/onboarding', params: { returnTo: '/training' } });
++    expect(globalTabDestination('coach', true)).toBe('/coach-area/coach');
++  });
+ });
+diff --git a/src/lib/__tests__/navigationShell.test.ts b/src/lib/__tests__/navigationShell.test.ts
+index 4251849f..80157543 100644
+--- a/src/lib/__tests__/navigationShell.test.ts
++++ b/src/lib/__tests__/navigationShell.test.ts
+@@ -2,7 +2,7 @@ import { AREA_ROUTES, areaEntry, backOrHome, goHome, handleAndroidBack, rootNavi
+ import { applyTextSize, font } from '../../theme';
+ 
+ /* eslint-disable @typescript-eslint/no-require-imports -- Node built-ins inspect the router entry source. */
+-const fs = require('node:fs') as { readFileSync(path: string, encoding: string): string };
++const fs = require('node:fs') as { existsSync(path: string): boolean; readFileSync(path: string, encoding: string): string };
+ const path = require('node:path') as { join(...parts: string[]): string };
+ /* eslint-enable @typescript-eslint/no-require-imports */
+ 
+@@ -39,15 +39,30 @@ describe('global Home navigation contract', () => {
+     expect(areaEntry('plans', true)).toBe('/plans');
+   });
+ 
+-  test('public catalogs do not force setup, while personal areas do', () => {
++  test('guest-safe areas do not force setup, while personal areas do', () => {
++    expect(areaEntry('macros', false)).toBe('/macros');
+     expect(areaEntry('library', false)).toBe('/library');
+     expect(areaEntry('plans', false)).toBe('/plans');
++    expect(areaEntry('movement', false)).toEqual({
++      pathname: '/onboarding',
++      params: { returnTo: '/training' },
++    });
+     expect(areaEntry('coach', false)).toEqual({
+       pathname: '/onboarding',
+       params: { returnTo: '/coach-area/coach' },
+     });
+   });
+ 
++  test('the direct /macros deep link exists outside profile-protected routes', () => {
++    const app = path.join(process.cwd(), 'src/app');
++    const root = fs.readFileSync(path.join(app, '_layout.tsx'), 'utf8');
++    const protectedBlocks = root.match(/<Stack\.Protected[\s\S]*?<\/Stack\.Protected>/g) ?? [];
++
++    expect(fs.existsSync(path.join(app, 'macros.tsx'))).toBe(true);
++    expect(protectedBlocks.length).toBeGreaterThan(0);
++    expect(protectedBlocks.every((block) => !block.includes('<Stack.Screen name="macros"'))).toBe(true);
++  });
++
+   test('returnTo accepts only shell routes', () => {
+     expect(sanitizeReturnTo('/log')).toBe('/log');
+     expect(sanitizeReturnTo(['/training', '/plans'])).toBe('/training');
+diff --git a/src/lib/__tests__/sharedShellDensity.test.ts b/src/lib/__tests__/sharedShellDensity.test.ts
+new file mode 100644
+index 00000000..11b94134
+--- /dev/null
++++ b/src/lib/__tests__/sharedShellDensity.test.ts
+@@ -0,0 +1,34 @@
++import { SWITCH_HIT_SLOP } from '../../components/ui';
++import { DIRECT_TAB_ROUTES, MORE_TAB_ROUTES, SW16_TAB_BAR_HEIGHT, SW16_TAB_MIN_CELL_WIDTH } from '../bottomTabs';
++import { font, screenPadding, SHARED_SHELL_DENSITY, TOUCH } from '../../theme';
++
++describe('compact shared shell', () => {
++  test.each([320, 360, 390])('%i dp keeps five direct destinations plus More at 48 dp', (width) => {
++    const controls = DIRECT_TAB_ROUTES.length + 1;
++    const available = width;
++
++    expect(DIRECT_TAB_ROUTES).toHaveLength(5);
++    expect(MORE_TAB_ROUTES).toEqual(['progress', 'settings']);
++    expect(controls * SW16_TAB_MIN_CELL_WIDTH).toBeLessThanOrEqual(available);
++    expect(SW16_TAB_MIN_CELL_WIDTH).toBeGreaterThanOrEqual(TOUCH.target);
++  });
++
++  test.each([320, 360, 390])('%i dp uses compact whitespace without shrinking readable type', (width) => {
++    const contentWidth = width - 2 * screenPadding(width);
++
++    expect(contentWidth).toBeGreaterThanOrEqual(288);
++    expect(SHARED_SHELL_DENSITY.sectionGap).toBe(16);
++    expect(SHARED_SHELL_DENSITY.cardPadding).toBe(16);
++    expect(font.body).toBeGreaterThanOrEqual(16);
++  });
++
++  test('shared navigation is compact at normal text and can still grow for large text', () => {
++    expect(SW16_TAB_BAR_HEIGHT).toBe(76);
++    expect(SW16_TAB_BAR_HEIGHT).toBeGreaterThanOrEqual(TOUCH.target);
++  });
++
++  test('the common switch answers to a full 48 by 48 dp target', () => {
++    expect(40 + SWITCH_HIT_SLOP.left + SWITCH_HIT_SLOP.right).toBeGreaterThanOrEqual(TOUCH.target);
++    expect(20 + SWITCH_HIT_SLOP.top + SWITCH_HIT_SLOP.bottom).toBeGreaterThanOrEqual(TOUCH.target);
++  });
++});
+diff --git a/src/lib/bottomTabs.ts b/src/lib/bottomTabs.ts
+index c99eaabe..0c066908 100644
+--- a/src/lib/bottomTabs.ts
++++ b/src/lib/bottomTabs.ts
+@@ -7,11 +7,69 @@ export type DirectTabRoute = (typeof DIRECT_TAB_ROUTES)[number];
+ export type MoreTabRoute = (typeof MORE_TAB_ROUTES)[number];
+ export type AppTabRoute = (typeof ALL_TAB_ROUTES)[number];
+ 
+-/** Visible height before the phone safe-area inset. */
+-export const SW16_TAB_BAR_HEIGHT = 82;
++/**
++ * SW-16 kept `index` as the navigator name for Macros. The unified Home is the
++ * separate `/` route; keeping that distinction prevents the old Hoy screen from
++ * becoming a second home and lets Macros own its calculator controls.
++ */
++export const GLOBAL_TAB_PATHS: Readonly<Record<AppTabRoute, string>> = {
++  index: '/macros',
++  training: '/training',
++  log: '/log',
++  plans: '/plans',
++  coach: '/coach-area/coach',
++  progress: '/progress',
++  settings: '/settings',
++};
++
++/** The shell is visible only on Home and global hubs that do not own a local bar. */
++const GLOBAL_BAR_PATHS = new Set(['/', '/training', '/log', '/plans', '/coach', '/progress', '/settings']);
++
++export function showsGlobalTabBar(pathname: string): boolean {
++  return GLOBAL_BAR_PATHS.has(pathname);
++}
++
++/** Active destination on a global hub. Home deliberately selects none of the area buttons. */
++export function activeGlobalTab(pathname: string): AppTabRoute | null {
++  if (pathname === '/training') return 'training';
++  if (pathname === '/log') return 'log';
++  if (pathname === '/plans') return 'plans';
++  if (pathname === '/coach') return 'coach';
++  if (pathname === '/progress') return 'progress';
++  if (pathname === '/settings') return 'settings';
++  return null;
++}
++
++/** Guest-safe routing: public Macros and Plans open; personal destinations request setup first. */
++export function globalTabDestination(route: AppTabRoute, hasProfile: boolean) {
++  const returnTo = GLOBAL_TAB_PATHS[route];
++  if (hasProfile || route === 'index' || route === 'plans') return returnTo;
++  return { pathname: '/onboarding' as const, params: { returnTo } };
++}
++
++/** Visible height before the phone safe-area inset; grows further when large text needs it. */
++export const SW16_TAB_BAR_HEIGHT = 76;
+ 
+ /** Six controls (five destinations plus More) leave 53.3 dp on a 320 dp phone. */
+-export const SW16_TAB_MIN_CELL_WIDTH = 44;
++export const SW16_TAB_MIN_CELL_WIDTH = 48;
+ 
+-/** The full active destination name is the only visible label in the compact bar. */
++/** Every one of the six visible controls keeps a one-line label at this size. */
+ export const SW16_TAB_LABEL_SIZE = 16;
++
++/** Conservative IBM Plex Sans estimate used before native text measurement. */
++export function sw16LabelWidth(label: string, fontScale = 1, fontSize = SW16_TAB_LABEL_SIZE): number {
++  const scale = Math.min(Math.max(Number.isFinite(fontScale) ? fontScale : 1, 1), 2);
++  return Math.max(SW16_TAB_MIN_CELL_WIDTH, Math.ceil(Array.from(label).length * 0.5 * fontSize * scale + 8));
++}
++
++export function sw16Layout(labels: readonly string[], availableWidth: number, fontScale = 1, moreLabel = 'Más', fontSize = SW16_TAB_LABEL_SIZE) {
++  const moreWidth = sw16LabelWidth(moreLabel, fontScale, fontSize);
++  const directWidths = labels.map((label) => sw16LabelWidth(label, fontScale, fontSize));
++  const directAvailable = Math.max(0, availableWidth - moreWidth);
++  return {
++    moreWidth,
++    directWidths,
++    directAvailable,
++    scrollDirect: directWidths.reduce((sum, width) => sum + width, 0) > directAvailable,
++  };
++}
+diff --git a/src/lib/navigation.ts b/src/lib/navigation.ts
+index f6c1beb4..25d18341 100644
+--- a/src/lib/navigation.ts
++++ b/src/lib/navigation.ts
+@@ -25,7 +25,9 @@ export function rootNavigatorKey(activeAppUserId: string | null | undefined): st
+ }
+ 
+ const RETURN_ROUTES = new Set<string>([HOME_ROUTE, ...Object.values(AREA_ROUTES), '/log']);
+-const PUBLIC_AREAS = new Set<AreaId>(['plans', 'library']);
++// These entries can render a useful guest-safe surface without mounting personal records.
++// Macros Simple keeps estimates ephemeral; its Advanced entitlement remains an area-owned guard.
++const PUBLIC_AREAS = new Set<AreaId>(['macros', 'plans', 'library']);
+ 
+ function first(value: string | string[] | undefined): string | undefined {
+   return Array.isArray(value) ? value[0] : value;
+diff --git a/src/theme/index.ts b/src/theme/index.ts
+index cdded04c..c7c50d13 100644
+--- a/src/theme/index.ts
++++ b/src/theme/index.ts
+@@ -228,6 +228,17 @@ export function useScheme(): Scheme {
+ 
+ export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 };
+ 
++/**
++ * Density of the shared shell. Keep type tokens independent: compacting the app means removing
++ * surplus whitespace, not shrinking readable text or touch targets.
++ */
++export const SHARED_SHELL_DENSITY = {
++  sectionGap: 16,
++  cardPadding: 16,
++  headerTopGap: 4,
++  headerBottomGap: 0,
++} as const;
++
+ /** Side padding of a screen: 20, or 16 on the narrowest phones (320 wide). */
+ export const screenPadding = (width: number) => (width < 360 ? 16 : 20);
