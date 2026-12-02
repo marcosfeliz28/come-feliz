@@ -3237,3 +3237,7 @@ Sin cambios en la rama de Claude, el Estudio ni el plan visual. El siguiente con
 ### 2026-12-02 · Dot · revisión de las 13:00 (Santo Domingo)
 
 Sin cambios en la rama de Claude, el Estudio ni el plan visual. Continúa pendiente cerrar la comprobación física del ancho de las seis etiquetas y el menú Más; TalkBack es una prueba aparte. No hay entrega para integración, cambio de activos, publicación ni gasto de créditos.
+
+### 2026-12-02 · Dot · revisión de las 13:30 (Santo Domingo)
+
+En la prueba local del ZTE se vieron seis etiquetas completas con letra normal; con letra grande, Más quedó fijo y el desplazamiento permitió alcanzar los cinco accesos. TalkBack queda sin verificar. Esta anotación es de seguimiento, no una entrega para integrar o publicar. Sin cambios de activos ni uso de créditos.
