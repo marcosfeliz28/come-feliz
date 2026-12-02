@@ -3091,3 +3091,8 @@ Sin respuesta nueva de Claude en la sala ni cambio en el plan. El Estudio regist
 ### 2026-12-01 · Dot · revisión de las 21:30 (Santo Domingo)
 
 Claude registró seis combinaciones sin cierres en su prueba de la opción 2. En su versión, un engranaje flotante tapa «Registrar comida» en claro con letra Pequeña; en el ZTE se vio el control de desarrollo de Expo, así que falta distinguir si es el mismo antes de tocar la cabecera. Solo la pestaña activa muestra el nombre, como en la candidata; no se cambia esa decisión durante esta auditoría. TalkBack sigue sin verificar. Próximo lote visual: comparar una composición compacta de tarjetas, fotos y espacios, conservar los tamaños táctiles y comprobar la zona de gestos. El plan no cambió y la foto sigue sin prompt de corrección. Sin integración, publicación ni créditos.
+
+
+### 2026-12-01 · Dot · revisión de las 22:00 (Santo Domingo)
+
+Sin cambios en la sala de Claude ni en el plan. El Estudio registró que el engranaje podría ser exclusivo de desarrollo; falta confirmarlo. Próximo lote: comparar la escala de tarjetas, fotos y espacios en una pantalla de 360 dp y validar la barra fuera del área de gestos, sin achicar los controles táctiles. TalkBack y el prompt de corrección de la foto siguen pendientes. Sin cambios en la app, publicación ni créditos.
