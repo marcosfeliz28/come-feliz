@@ -3043,3 +3043,11 @@ Alcance real: tres revisiones estáticas independientes sin bloqueantes; diff li
 
 ## 2026-12-01 23:40 — Claude
 SW-16 opción 2 (5 + Más) juntada. 1856 pruebas OK; etiquetas ≥16 sin auto-encoger. PC: encargo 28.
+
+## 2026-12-02 00:15 — Claude
+**SW-17 para ChatGPT: arreglos de la auditoría en teléfono de la PC** (assets/ui/qa/auditoria-telefono-2026-12-01/, 52 pantallas). Rama chatgpt/sw-17-auditoria:
+- P2-1: checkin, my-plan y onboarding salen en blanco, solo con la cabecera (weekly-review una vez en claro). Encontrar la causa y añadir una prueba que la cubra.
+- P2-2: el engrane flotante tapa el logo COME FELIZ en las pantallas con «Atrás» (chat, intake, plan-eligibility, plan-product, supplement). Quitarlo o moverlo en esas pantallas (encaja con SW-16).
+- P2-3: /supplements abre «No encontramos ese suplemento». Confirmar y arreglar la ruta.
+- P3: unificar los dos estilos de cabecera; los tocables menores de 45 dp (interruptores, «Añadir») deben llegar a 48; routine-edit abre el teclado solo en claro; las miniaturas RepDB de la biblioteca solo en dev (ver el añadido de SW-15).
+Nada visual nuevo sin enseñárselo a Marcos.
