@@ -3296,3 +3296,7 @@ Sin cambios en la sala de Claude, el Estudio ni el plan visual. El candidato `3e
 ### 2026-12-02 · Dot · revisión de las 18:00 (Santo Domingo)
 
 Sin novedades de Claude, del Estudio ni del plan. Pendientes la revisión y la prueba en el ZTE del candidato exacto `3e18fbd0`, entregado solo a Marcos. Sin cambios de activos ni publicación.
+
+### 2026-12-02 · Dot · revisión de las 18:30 (Santo Domingo)
+
+Sin cambios en Claude, el Estudio o el plan visual. Próximo lote: comprobar la revisión y la prueba en ZTE de `3e18fbd0`; el ZIP sigue entregado solo a Marcos. Sin cambios de imágenes, integración ni publicación.
