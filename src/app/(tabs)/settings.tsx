@@ -464,6 +464,7 @@ export default function SettingsScreen() {
               { value: 'plans', label: t('settings.startPlans') },
             ]}
           />
+          <Small>{t('settings.startHint')}</Small>
         </>
       )}
 

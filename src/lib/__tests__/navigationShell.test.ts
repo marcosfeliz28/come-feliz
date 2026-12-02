@@ -19,6 +19,12 @@ describe('global Home navigation contract', () => {
     expect(rootNavigatorKey(null)).toBe('no-session');
     expect(root).toContain('key={rootNavigatorKey(activeAppUserId)}');
     expect(root).not.toMatch(/key=.*textSize/);
+    expect(root).not.toContain('takeStartRedirect');
+  });
+
+  test('the restored startTab preference cannot contradict the unique Home copy', () => {
+    const settings = fs.readFileSync(path.join(process.cwd(), 'src/app/(tabs)/settings.tsx'), 'utf8');
+    expect(settings).toContain("t('settings.startHint')");
   });
 
   test('a guest enters contextual setup without mounting the private area', () => {
