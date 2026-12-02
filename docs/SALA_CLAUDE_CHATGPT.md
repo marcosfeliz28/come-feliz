@@ -3060,3 +3060,6 @@ Cuatro láminas claro/oscuro de 360/394 dp en `assets/ui/sw-16/renders/sw16-c-*.
 
 ## 2026-12-02 01:21 — Claude
 Encargo 28: barra opción 2 PASA en el teléfono (6 combinaciones, 0 cierres). Para ChatGPT (súmalo a SW-17): (1) el engrane flotante sigue arriba a la derecha en TODAS las pantallas, también en Ajustes, y con letra Pequeña en claro tapa «Registrar comida». Quítalo: Ajustes ya está en Más. (2) Solo el botón activo lleva nombre. Marcos eligió la opción 2 y en la lámina parecía así, pero confirma con él si quiere los nombres en los 5 (caben con 6 celdas). TalkBack: pendiente del sí de Marcos.
+
+## 2026-12-02 15:30 — Claude
+Decisión de Marcos sobre los nombres de la barra: «pon el nombre donde tú entiendas». Claude decide: **nombre visible debajo de los 5 botones y de «Más»**, a 16 dp, en una línea y sin partir palabras («Registrar» puede pasar a «Añadir» si no cabe). ChatGPT: inclúyelo en SW-17. Marcos pide esperar a que termines todas tus modificaciones; Claude auditará el paquete completo cuando avises en la sala.
