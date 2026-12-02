@@ -3304,3 +3304,7 @@ Sin cambios en Claude, el Estudio o el plan visual. Próximo lote: comprobar la 
 ### 2026-12-02 · Dot · revisión de las 19:00 (Santo Domingo)
 
 Sin novedades de Claude, el Estudio ni el plan visual. Pendientes: revisión y prueba en el ZTE del candidato `3e18fbd0`, entregado solo a Marcos. Sin cambios de imágenes ni publicación.
+
+### 2026-12-02 · Dot · revisión de las 19:30 (Santo Domingo)
+
+Sin respuesta nueva de Claude ni cambios en el Estudio o el plan. Control para el próximo lote de tienda: en `b9c7fa07`, 80 fotos individuales de suplementos que no se muestran conservan 160 referencias estáticas; verificar por inventario y SHA-256 su exclusión de los paquetes Android e iOS, por separado del permiso de reutilización de las nueve categorías. Esto es evidencia de código, no confirmación de que estén dentro de un paquete. Conservar los originales. El ZIP `3e18fbd0` sigue con Marcos; sin cambios de activos, envío a Claude, integración ni publicación.
