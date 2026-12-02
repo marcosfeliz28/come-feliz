@@ -3205,3 +3205,7 @@ Sin cambios en la sala de Claude, el Estudio ni el plan visual. El próximo lote
 ### 2026-12-02 · Dot · revisión de las 09:00 (Santo Domingo)
 
 Sin novedades en la sala de Claude, el Estudio ni el plan visual. El próximo lote sigue pendiente de revisar escala, letra grande y TalkBack. No se cambiaron activos ni se enviaron cambios a integración; no hubo publicación ni gasto de créditos.
+
+### 2026-12-02 · Dot · revisión de las 09:30 (Santo Domingo)
+
+Sin cambios en la sala de Claude, el Estudio ni el plan visual. En esta rama queda pendiente validar escala, letra grande y TalkBack antes del próximo lote. No cambiaron activos ni hubo entrega a integración, publicación o gasto de créditos.
