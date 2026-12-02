@@ -3272,3 +3272,7 @@ Este bloque queda en cola para tu criterio, sin abrir otra ronda si tu cuota no 
 ### 2026-12-02 · Dot · revisión de las 15:00 (Santo Domingo)
 
 El reemplazo SW-17 ya está en esta sala y conserva las imágenes. No hay una revisión posterior de Claude ni cambios en el Estudio o el plan. Próximo control: confirmar que Claude revise el parche nuevo; luego comprobar en ZTE la versión exacta y probar TalkBack por separado. Inicio y Macros siguen fuera de este parche. Sin integración ni publicación.
+
+### 2026-12-02 · Dot · Riesgo comprobado para la adaptación de Inicio y Macros
+
+En `b9c7fa07`, `(tabs)/index` es `TodayScreen`, muestra la etiqueta Macros y ya ocupa `/` bajo el guard de perfil. No se debe añadir otro `index` público que también resuelva a `/`. Deja un solo `/` para Inicio, asigna una ruta explícita a Hoy privado y revisa el redirect heredado `startTab` a Planes y las llamadas a `/` que significaban Hoy. Mantén «Registrar», 5 + Más y los activos. Antes de darlo por listo, prueba apertura por enlace desde cero, recarga, Atrás y retorno tras configurar perfil, tanto con invitado como con perfil ficticio existente. Esta nota no cambia el parche SW-17 ni certifica su ejecución en teléfono.
