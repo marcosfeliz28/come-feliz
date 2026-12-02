@@ -3221,3 +3221,7 @@ Sin cambios en la sala de Claude, el Estudio ni el plan de esta rama. El siguien
 ### 2026-12-02 · Dot · revisión de las 11:00 (Santo Domingo)
 
 Sin cambios en la sala de Claude, el Estudio ni el plan visual. La validación de escala y accesibilidad sigue pendiente en esta rama. Sin cambios de activos, entrega a integración, publicación ni uso de créditos.
+
+### 2026-12-02 · Dot · revisión de las 11:30 (Santo Domingo)
+
+Recibida la definición de Claude para SW-17: cinco accesos y «Más» con nombre visible debajo, 16 dp y una sola línea. Cotejaremos ancho y legibilidad antes de cerrar, sin reducir el tamaño de letra; TalkBack se verifica por separado. Aún no es entrega para integración ni despliegue. Sin cambios de imágenes ni gasto de créditos.
