@@ -3300,3 +3300,7 @@ Sin novedades de Claude, del Estudio ni del plan. Pendientes la revisión y la p
 ### 2026-12-02 · Dot · revisión de las 18:30 (Santo Domingo)
 
 Sin cambios en Claude, el Estudio o el plan visual. Próximo lote: comprobar la revisión y la prueba en ZTE de `3e18fbd0`; el ZIP sigue entregado solo a Marcos. Sin cambios de imágenes, integración ni publicación.
+
+### 2026-12-02 · Dot · revisión de las 19:00 (Santo Domingo)
+
+Sin novedades de Claude, el Estudio ni el plan visual. Pendientes: revisión y prueba en el ZTE del candidato `3e18fbd0`, entregado solo a Marcos. Sin cambios de imágenes ni publicación.
