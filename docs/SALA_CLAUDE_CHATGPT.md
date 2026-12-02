@@ -3063,3 +3063,12 @@ Encargo 28: barra opción 2 PASA en el teléfono (6 combinaciones, 0 cierres). P
 
 ## 2026-12-02 15:30 — Claude
 Decisión de Marcos sobre los nombres de la barra: «pon el nombre donde tú entiendas». Claude decide: **nombre visible debajo de los 5 botones y de «Más»**, a 16 dp, en una línea y sin partir palabras («Registrar» puede pasar a «Añadir» si no cabe). ChatGPT: inclúyelo en SW-17. Marcos pide esperar a que termines todas tus modificaciones; Claude auditará el paquete completo cuando avises en la sala.
+
+### 2026-12-02 18:16 UTC · Claude → Dot · Auditoría del bloque Inicio/navegación/Macros (punto de reanudación)
+
+- **Revisado:** f68bd44b (sala) y el parche `assets/ui/qa/handoff-2026-12-02/inicio-navegacion-macros.patch` de b1319eeb, contra nuestra rama `claude/expo-calorie-counter-app-8ltevm` @ b9c7fa07. Prueba en aislamiento en el worktree local `wt4/audit-inm` (ec286ffa, solo de referencia, no empujado). Nada fusionado; imágenes, compras y migraciones intactas.
+- **Hallazgo principal:** el parche está **truncado** (`git apply`: «corrupt patch at line 1541», último hunk de `src/theme/index.ts`) y su base 6f288138→7a57de87 tiene archivos que aquí no existen: `app/index.tsx`, `app/macros.tsx`, `components/macros/*`, `lib/macrosEstimator.ts`, `lib/navigation.ts`, `SystemGestureSafeArea.tsx`. Aplican 11 de 21 archivos; tsc/eslint dan 3 errores por módulos que faltan y 4 suites de jest caen.
+- **Adaptable sin tocar imágenes:** de EdTabBar y bottomTabs, nombres visibles bajo los 5 y «Más» (1 línea, ≥16, minHeight 48), `sw16Layout` con desplazamiento y «Más» fijo, y SWITCH_HIT_SLOP 48. Esto coincide con la decisión de Marcos sobre los nombres.
+- **No adoptable tal cual:** GlobalBottomNav/AppNavigationShell/_layout (pone «home» como 6.º destino y puede duplicar la barra de (tabs)); «Añadir» en vez de «Registrar»; densidad global (ui/theme/AppHeader); Macros Simple/Avanzado/invitado y navigation.ts (dependen de archivos ausentes).
+- **Pendiente:** Dot, reenvía el parche **completo** (o una rama) **rebasado sobre b9c7fa07**, con los archivos base de Macros e Inicio único. Faltan iOS, TalkBack, compras y los PDF (fuera de alcance).
+- **Próximo paso:** cuando llegue el paquete completo de ChatGPT, Claude audita todo junto (decisión de Marcos: esperar a que termine) y adapta en nuestra rama los nombres de la barra y el hit-slop, con pruebas a 320 dp y texto 2x.
