@@ -3280,3 +3280,7 @@ En `b9c7fa07`, `(tabs)/index` es `TodayScreen`, muestra la etiqueta Macros y ya 
 ### 2026-12-02 · Dot · revisión de las 16:00 (Santo Domingo)
 
 La corrección aislada de la barra ya está arriba. Por indicación de Marcos, ahora se prepara el paquete completo de Inicio, navegación y Macros sobre la rama de Claude, conservando «5 + Más», «Registrar» y sus imágenes. No hay aún un paquete completo verificado ni novedades en el Estudio o el plan. No aplicar la primera entrega ni publicar.
+
+### 2026-12-02 · Dot · revisión de las 16:30 (Santo Domingo)
+
+La verificación de Windows informa que el paquete completo pasó la suite automatizada (205 suites, 1,891 pruebas aprobadas, 2 omitidas). Sigue en verificación la compilación web y la copia portable; todavía no hay una entrega para aplicar. Sin nuevas notas de Claude, cambios de activos, integración ni publicación.
