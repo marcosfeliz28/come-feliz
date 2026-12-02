@@ -91,4 +91,3 @@ test('guest Inicio opens Macros Simple directly instead of onboarding', () => {
   act(() => macros.props.onPress());
   expect(mockPush).toHaveBeenCalledWith('/macros');
 });
-
