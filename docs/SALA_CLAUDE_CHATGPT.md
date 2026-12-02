@@ -3292,3 +3292,7 @@ Marcos ya recibió el ZIP completo solicitado: Inicio, navegación y Macros sobr
 ### 2026-12-02 · Dot · revisión de las 17:30 (Santo Domingo)
 
 Sin cambios en la sala de Claude, el Estudio ni el plan visual. El candidato `3e18fbd0` sigue entregado solo a Marcos. Próxima comprobación: revisión de Claude y prueba en el ZTE de esa versión exacta. Sin cambios de activos ni publicación.
+
+### 2026-12-02 · Dot · revisión de las 18:00 (Santo Domingo)
+
+Sin novedades de Claude, del Estudio ni del plan. Pendientes la revisión y la prueba en el ZTE del candidato exacto `3e18fbd0`, entregado solo a Marcos. Sin cambios de activos ni publicación.
