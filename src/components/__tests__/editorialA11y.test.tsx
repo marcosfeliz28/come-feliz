@@ -120,7 +120,7 @@ describe.each(['dark', 'light'] as const)('editorial a11y (%s)', (mode) => {
 });
 
 describe('tab bar', () => {
-  test('shows five direct destinations plus More and opens Progress and Settings', () => {
+    test('shows five labelled direct destinations plus fixed More and opens Progress and Settings', () => {
     mockScheme = 'dark';
     const routes = ['index', 'training', 'log', 'plans', 'coach', 'progress', 'settings'].map((name) => ({ key: name, name }));
     const descriptors = Object.fromEntries(routes.map((r) => [r.key, { options: { title: r.name } }]));
@@ -131,18 +131,31 @@ describe('tab bar', () => {
     expect(direct.map((tab) => tab.props.accessibilityState.selected)).toEqual([false, false, true, false, false]);
     expect(direct.every((tab) => typeof tab.props.accessibilityLabel === 'string' && tab.props.accessibilityLabel.length > 0)).toBe(true);
 
+      for (const title of ['index', 'training', 'log', 'plans', 'coach']) {
+        const visibleLabel = r.root.findAll(
+          (n) => typeof n.type === 'string' && n.props.children === title && n.props.numberOfLines === 1,
+        )[0];
+        expect(StyleSheet.flatten(visibleLabel.props.style).fontSize).toBe(16);
+        expect(visibleLabel.props.adjustsFontSizeToFit).toBeUndefined();
+      }
+
     const more = r.root.findAll((n) => n.props.accessibilityRole === 'button' && n.props.accessibilityLabel === 'Más opciones' && typeof n.props.onPress === 'function')[0];
     expect(more.props.accessibilityState).toEqual({ expanded: false, selected: false });
+      const moreVisible = r.root.findAll(
+        (n) => typeof n.type === 'string' && n.props.children === 'Más' && n.props.numberOfLines === 1,
+      )[0];
+      expect(StyleSheet.flatten(moreVisible.props.style).fontSize).toBe(16);
+      const horizontalRail = r.root.findAll(
+        (n) => n.props.horizontal === true && n.props.showsHorizontalScrollIndicator === false,
+      )[0];
+      expect(horizontalRail.findAll((n) => n.props.accessibilityLabel === 'Más opciones')).toHaveLength(0);
     act(() => more.props.onPress());
 
     const settings = r.root.findAll((n) => n.props.accessibilityRole === 'button' && n.props.accessibilityLabel === 'settings' && typeof n.props.onPress === 'function')[0];
     act(() => settings.props.onPress());
     expect(navigation.navigate).toHaveBeenCalledWith('settings', { fromTabMenu: '1' });
 
-    const captions = r.root.findAll((n) => typeof n.type === 'string' && n.props.accessibilityLiveRegion === 'polite');
-    expect(captions.length).toBe(1);
-    expect(StyleSheet.flatten(captions[0].props.style).fontSize).toBe(16);
-    expect(captions[0].props.adjustsFontSizeToFit).toBeUndefined();
+      expect(horizontalRail).toBeTruthy();
   });
 
   test.each([['small', 16], ['xlarge', 20]] as const)('keeps the floor and respects the app text preference (%s)', (size, expectedMinimum) => {
@@ -152,10 +165,15 @@ describe('tab bar', () => {
     try {
       applyTextSize(size);
       const r = render(<EdTabBar {...({ state: { index: 2, routes }, descriptors, navigation } as unknown as React.ComponentProps<typeof EdTabBar>)} />);
-      const caption = r.root.findAll((n) => typeof n.type === 'string' && n.props.accessibilityLiveRegion === 'polite')[0];
-      expect(StyleSheet.flatten(caption.props.style).fontSize).toBeGreaterThanOrEqual(expectedMinimum);
-      expect(caption.props.adjustsFontSizeToFit).toBeUndefined();
-      if (size === 'small') expect(StyleSheet.flatten(caption.props.style).fontSize).toBe(16);
+        const visibleLabels = r.root.findAll(
+          (n) => typeof n.type === 'string' && n.props.numberOfLines === 1 && ['index', 'training', 'log', 'plans', 'coach', 'Más'].includes(String(n.props.children)),
+        );
+        expect(visibleLabels).toHaveLength(6);
+        expect(visibleLabels.every((label) => StyleSheet.flatten(label.props.style).fontSize >= expectedMinimum)).toBe(true);
+        expect(visibleLabels.every((label) => label.props.adjustsFontSizeToFit === undefined)).toBe(true);
+        if (size === 'small') {
+          expect(visibleLabels.every((label) => StyleSheet.flatten(label.props.style).fontSize === 16)).toBe(true);
+        }
     } finally {
       applyTextSize('normal');
     }
