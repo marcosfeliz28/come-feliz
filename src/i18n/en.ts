@@ -31,6 +31,10 @@ export const en: Translation = {
     perWeek: '{{amount}} per week',
     confirm: 'Confirm',
   },
+  macrosArea: {
+    sections: 'Sections within Macros',
+    weightHint: 'Between 30 and 300 kilograms, following the app’s existing validation',
+  },
   meals: {
     breakfast: 'Breakfast',
     lunch: 'Lunch',

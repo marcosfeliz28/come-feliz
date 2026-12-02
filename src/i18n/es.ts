@@ -29,6 +29,10 @@ export const es = {
     perWeek: '{{amount}} por semana',
     confirm: 'Confirmar',
   },
+  macrosArea: {
+    sections: 'Secciones dentro de Macros',
+    weightHint: 'Entre 30 y 300 kilogramos, según la validación existente de la app',
+  },
   meals: {
     breakfast: 'Desayuno',
     lunch: 'Almuerzo',
