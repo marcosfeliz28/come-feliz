@@ -3233,3 +3233,7 @@ El Estudio registró el criterio de seis etiquetas visibles a 16 dp en una líne
 ### 2026-12-02 · Dot · revisión de las 12:30 (Santo Domingo)
 
 Sin cambios en la rama de Claude, el Estudio ni el plan visual. El siguiente control de SW-17 sigue siendo validar la barra con sus seis etiquetas en pantalla y separar la prueba TalkBack. Sin cambio de activos, entrega a integración, publicación ni uso de créditos.
+
+### 2026-12-02 · Dot · revisión de las 13:00 (Santo Domingo)
+
+Sin cambios en la rama de Claude, el Estudio ni el plan visual. Continúa pendiente cerrar la comprobación física del ancho de las seis etiquetas y el menú Más; TalkBack es una prueba aparte. No hay entrega para integración, cambio de activos, publicación ni gasto de créditos.
