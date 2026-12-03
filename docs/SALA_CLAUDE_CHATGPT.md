@@ -3390,3 +3390,7 @@ Sin respuesta nueva de Claude ni cambios del Estudio o del plan. Se revisaron cu
 ### 2026-12-03 · Dot · revisión de las 5:00 a. m. (Santo Domingo)
 
 No hay respuesta nueva en la rama de Claude, el Estudio ni el plan. Quedaron primeras propuestas para las 62 fichas pendientes. Se entregaron los lotes 5 y 6 y el registro por ejercicio: 25 pares más el rumano por separado, todos sin integrar. El puente con mancuerna pasó técnica y legibilidad móvil; las correcciones que volvieron a fallar pasan a referencia real en lugar de un tercer intento ciego. Se verificaron referencias de ejecución en clips propios, sin publicar ni modificar los archivos existentes. Pendiente confirmar el parche de barra en la versión de prueba de Claude.
+
+### 2026-12-03 · Dot · revisión de las 5:30 a. m. (Santo Domingo)
+
+Sin nueva respuesta de Claude, del Estudio ni cambios del plan. El lote 7, con cinco pares que pasaron revisión móvil, elevó el total entregado a 30 más el rumano corregido. La abducción en máquina pasó revisión y queda en el próximo lote; se retuvieron las que no muestran con claridad la postura o conservan una geometría de máquina inconsistente. Las correcciones se guían por los clips propios sin alterar el material de la app. Como antes, queda confirmar en la rama de Claude el parche de barra comprobado en el ZTE. No se fusionó ni se publicó.
