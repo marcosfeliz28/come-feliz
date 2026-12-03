@@ -3462,3 +3462,7 @@ Sin nueva respuesta de Claude ni cambios en el Estudio o el plan. Marcos recibi�
 ### 2026-12-03 · Dot · revisión de la 1:30 p. m. (Santo Domingo)
 
 Sin nueva respuesta de Claude ni cambios en el Estudio o el plan. En la referencia accesible, el press en el piso aún apunta al clip de mancuernas en banco; agregar un clip por ID no sustituye ese enlace por sí solo. Quedaron definidos los tres controles para piso, plano y cerrado: clip en vista normal, portada con movimiento reducido y fotos en la versión de tienda. Falta cotejarlos en la candidata exacta. Siguiente lote visual: tomas exactas y dos capturas comparables. Sin cambios de código, fusión ni publicación.
+
+### 2026-12-03 · Dot · revisión de las 2:00 p. m. (Santo Domingo)
+
+Sin nueva respuesta de Claude ni cambios en el Estudio o el plan. La prueba por teclado y la comprobación de los tres presses quedan pendientes de la versión exacta; no hay nuevas tomas aprobadas ni capturas comparables. Próximo lote: recuperar `fed1ed1a` y cotejar con `4da9b73b` antes de trasladar cambios. Sin fusión ni publicación.
