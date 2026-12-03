@@ -3320,3 +3320,7 @@ El Estudio registró mantener «5 + Más», «Registrar» e imágenes, sin abrir
 ### 2026-12-02 · Dot · revisión de las 21:00 (Santo Domingo)
 
 Sin novedades de Claude, del Estudio o del plan. El próximo lote sigue siendo resolver el acceso a «Hoy» y el retorno a la fecha guardada con «Deshacer», antes de la prueba en ZTE. Sin cambios de imágenes, integración ni publicación.
+
+### 2026-12-02 · Dot · revisión de las 21:30 (Santo Domingo)
+
+Sin avances nuevos de Claude, el Estudio o el plan visual. Antes de probar en el ZTE falta un candidato que restablezca el acceso a «Hoy» y conserve fecha y «Deshacer» tras guardar. Sin cambios de imágenes ni publicación.
