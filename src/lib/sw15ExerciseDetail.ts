@@ -31,10 +31,35 @@ export const SW15_LEVELS: Record<OwnLevel, { boxes: number; label: LocalizedText
   avanzado: { boxes: 3, label: { es: 'Avanzado', en: 'Advanced' } },
 };
 
-type Pose = { source: ImageSourcePropType; alt: LocalizedText };
+type Pose = { source: ImageSourcePropType; alt: LocalizedText; aspectRatio: number };
 type ApprovedPair = { start: Pose; end: Pose };
 /** Written per exact canonical exercise, only after editorial approval of the two final images. */
-const APPROVED_POSES: Readonly<Partial<Record<string, ApprovedPair>>> = {};
+const APPROVED_POSES: Readonly<Partial<Record<string, ApprovedPair>>> = {
+  squat: {
+    start: {
+      source: require('../../assets/exercises/sw15-approved/squat-start.webp'),
+      alt: { es: 'Sentadilla al aire, inicio: de pie con ambos pies apoyados.', en: 'Bodyweight squat, start: standing with both feet planted.' },
+      aspectRatio: 1012 / 1348,
+    },
+    end: {
+      source: require('../../assets/exercises/sw15-approved/squat-end.webp'),
+      alt: { es: 'Sentadilla al aire, fin de la bajada: caderas y rodillas flexionadas.', en: 'Bodyweight squat, bottom position: hips and knees bent.' },
+      aspectRatio: 1012 / 1348,
+    },
+  },
+  'peso-muerto-con-barra': {
+    start: {
+      source: require('../../assets/exercises/sw15-approved/conventional-deadlift-start.webp'),
+      alt: { es: 'Peso muerto con barra, inicio: barra en el suelo, sujeta con ambas manos.', en: 'Barbell deadlift, start: the bar rests on the floor and is gripped with both hands.' },
+      aspectRatio: 1012 / 1348,
+    },
+    end: {
+      source: require('../../assets/exercises/sw15-approved/conventional-deadlift-end.webp'),
+      alt: { es: 'Peso muerto con barra, fin de la subida: de pie con la barra junto a los muslos.', en: 'Barbell deadlift, top position: standing with the bar close to the thighs.' },
+      aspectRatio: 1012 / 1348,
+    },
+  },
+};
 export function sw15ApprovedPoses(id: unknown): ApprovedPair | null {
   const canonical = sw15ExerciseId(id);
   return canonical ? APPROVED_POSES[canonical] ?? null : null;

@@ -32,7 +32,7 @@ export function Sw15ExerciseMedia({ id, label, locale }: { id: string; label: st
             <Card key={position} style={{ flex: 1, minWidth: 0, gap: spacing.sm }}>
               <SectionTitle>{title}</SectionTitle>
               {pose && !failed[position] ? (
-                <Image source={pose.source} onError={() => setFailed((old) => ({ ...old, [position]: true }))} accessible accessibilityLabel={pose.alt[locale]} resizeMode="contain" style={{ width: '100%', height: 'auto', aspectRatio: 1, borderRadius: 10, backgroundColor: colors.surfaceAlt }} />
+                <Image source={pose.source} onError={() => setFailed((old) => ({ ...old, [position]: true }))} accessible accessibilityLabel={pose.alt[locale]} resizeMode="contain" style={{ width: '100%', height: 'auto', aspectRatio: pose.aspectRatio, borderRadius: 10, backgroundColor: colors.surfaceAlt }} />
               ) : (
                 <View style={{ minHeight: 56, justifyContent: 'center', padding: spacing.sm, borderWidth: 1, borderColor: colors.border, borderRadius: 8, backgroundColor: colors.surfaceAlt }}>
                   <Small>{unavailable}</Small>

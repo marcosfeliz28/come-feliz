@@ -19,7 +19,6 @@ const mockRouter = {
   dismissTo: jest.fn(), canGoBack: () => true,
 };
 const mockFavoriteValues = new Map<string, unknown>();
-let mockApprovePair = false;
 jest.mock('expo-router', () => {
   const R = jest.requireActual<typeof import('react')>('react');
   return {
@@ -64,13 +63,6 @@ jest.mock('../../db/repo', () => {
 });
 jest.mock('../../components/SetLog', () => ({ SetLog: () => null }));
 jest.mock('../../components/Atlas3D', () => ({ Atlas3D: () => null }));
-jest.mock('../../lib/sw15ExerciseDetail', () => ({
-  ...jest.requireActual('../../lib/sw15ExerciseDetail'),
-  sw15ApprovedPoses: () => mockApprovePair ? {
-    start: { source: { uri: 'file:///inactive-fixture-start.webp' }, alt: { es: 'Foto de posición inicial', en: 'Starting position photo' } },
-    end: { source: { uri: 'file:///inactive-fixture-end.webp' }, alt: { es: 'Foto de posición final', en: 'Ending position photo' } },
-  } : null,
-}));
 
 const squat = 'squat';
 const deadlift = 'peso-muerto-rumano-con-mancuernas';
@@ -114,7 +106,6 @@ function lastDetailRoute() {
 beforeEach(async () => {
   jest.clearAllMocks();
   mockFavoriteValues.clear();
-  mockApprovePair = false;
   for (const key of Object.keys(mockParams)) delete mockParams[key];
   useApp.setState({ profile: { sex: 'male', birthYear: 1990, heightCm: 175, weightKg: 80, activity: 'moderate', goal: 'maintain', weeklyRateKg: 0, units: 'metric' } });
   await i18n.changeLanguage('es');
@@ -240,28 +231,46 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     expect([...mockFavoriteValues.values()]).toEqual([[]]);
   });
 
+  it('muestra dos poses reales de sentadilla al abrir su alias y dos del peso muerto con barra', async () => {
+    Object.assign(mockParams, { id: 'sentadilla-al-aire' });
+    await mount(<WorkoutExerciseScreen />);
+    expect(view().findAll(node => node.props.accessibilityLabel === 'Sentadilla al aire, inicio: de pie con ambos pies apoyados.').length).toBeGreaterThan(0);
+    expect(view().findAll(node => node.props.accessibilityLabel === 'Sentadilla al aire, fin de la bajada: caderas y rodillas flexionadas.').length).toBeGreaterThan(0);
+    expect(screenText()).not.toContain('Imagen no disponible');
+
+    Object.assign(mockParams, { id: 'peso-muerto-con-barra' });
+    await mount(<WorkoutExerciseScreen />);
+    expect(view().findAll(node => node.props.accessibilityLabel === 'Peso muerto con barra, inicio: barra en el suelo, sujeta con ambas manos.').length).toBeGreaterThan(0);
+    expect(view().findAll(node => node.props.accessibilityLabel === 'Peso muerto con barra, fin de la subida: de pie con la barra junto a los muslos.').length).toBeGreaterThan(0);
+    expect(screenText()).not.toContain('Imagen no disponible');
+    await act(async () => { await i18n.changeLanguage('en'); });
+    expect(view().findAll(node => node.props.accessibilityLabel === 'Barbell deadlift, start: the bar rests on the floor and is gripped with both hands.').length).toBeGreaterThan(0);
+  });
+
   it('si falla la foto inicial, conserva la final y marca solo la inicial como no disponible', async () => {
-    mockApprovePair = true;
     Object.assign(mockParams, { id: squat });
     await mount(<WorkoutExerciseScreen />);
-    const initial = view().findAll(node => node.props.accessibilityLabel === 'Foto de posición inicial' && typeof node.props.onError === 'function').at(-1);
+    const startAlt = 'Sentadilla al aire, inicio: de pie con ambos pies apoyados.';
+    const endAlt = 'Sentadilla al aire, fin de la bajada: caderas y rodillas flexionadas.';
+    const initial = view().findAll(node => node.props.accessibilityLabel === startAlt && typeof node.props.onError === 'function').at(-1);
     expect(initial).toBeDefined();
     await act(async () => { initial!.props.onError({ nativeEvent: { error: 'fixture disappeared' } }); });
     expect(screenText()).toContain('Imagen no disponible');
-    expect(view().findAll(node => node.props.accessibilityLabel === 'Foto de posición inicial')).toHaveLength(0);
-    expect(view().findAll(node => node.props.accessibilityLabel === 'Foto de posición final').length).toBeGreaterThan(0);
+    expect(view().findAll(node => node.props.accessibilityLabel === startAlt)).toHaveLength(0);
+    expect(view().findAll(node => node.props.accessibilityLabel === endAlt).length).toBeGreaterThan(0);
   });
 
-  it('rechaza ID desconocido y muestra mensajes de imagen ausente sin usar arte RepDB', async () => {
+  it('rechaza ID desconocido y mantiene las dos poses del rumano no aprobado como ausentes', async () => {
     Object.assign(mockParams, { id: 'sw15-qa-no-existe' });
     await mount(<WorkoutExerciseScreen />);
     expect(screenText()).toContain(i18n.t('workout.notFound'));
-    Object.assign(mockParams, { id: squat });
+    Object.assign(mockParams, { id: 'peso-muerto-rumano-con-mancuernas' });
     await mount(<WorkoutExerciseScreen />);
-    expect(screenText()).toContain('Imagen no disponible');
+    expect(screenText().match(/Imagen no disponible/g)).toHaveLength(2);
+    expect(view().findAll(node => typeof node.props.onError === 'function' && /Sentadilla al aire|Peso muerto con barra/.test(String(node.props.accessibilityLabel)))).toHaveLength(0);
     expect(screenText()).not.toMatch(/RepDB free tier|Exercise data by RepDB/);
     await act(async () => { await i18n.changeLanguage('en'); });
-    expect(screenText()).toContain('Image unavailable');
+    expect(screenText().match(/Image unavailable/g)).toHaveLength(2);
   });
 });
 

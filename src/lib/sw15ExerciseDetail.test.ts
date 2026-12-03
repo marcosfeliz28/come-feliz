@@ -19,9 +19,23 @@ describe('SW-15 detail boundaries', () => {
     expect(resolveSw15ExerciseNeighbors('squat', new Array(101).fill('squat').join(','))).toEqual({ ids: [], previous: null, next: null });
   });
 
-  test('does not substitute quarantined or unapproved exercise media', () => {
-    expect(sw15ApprovedPoses('sentadilla-al-aire')).toBeNull();
-    expect(sw15ApprovedPoses('peso-muerto-con-barra')).toBeNull();
+  test('uses precisely the approved own squat alias and barbell deadlift pairs', () => {
+    const squat = sw15ApprovedPoses('squat');
+    expect(squat).toBeTruthy();
+    expect(sw15ApprovedPoses('sentadilla-al-aire')).toBe(squat);
+    expect(squat?.start).toMatchObject({ source: expect.anything(), alt: expect.objectContaining({ en: expect.stringMatching(/standing with both feet/i) }) });
+    expect(squat?.end).toMatchObject({ source: expect.anything(), alt: expect.objectContaining({ en: expect.stringMatching(/hips and knees bent/i) }) });
+
+    const barbell = sw15ApprovedPoses('peso-muerto-con-barra');
+    expect(barbell?.start).toMatchObject({ source: expect.anything(), alt: expect.objectContaining({ en: expect.stringMatching(/bar rests on the floor/i) }) });
+    expect(barbell?.end).toMatchObject({ source: expect.anything(), alt: expect.objectContaining({ en: expect.stringMatching(/bar close to the thighs/i) }) });
+    expect(barbell).not.toBe(squat);
+  });
+
+  test('does not substitute for the unapproved Romanian deadlift, lunge or unknown media', () => {
+    expect(sw15ApprovedPoses('peso-muerto-rumano-con-mancuernas')).toBeNull();
+    expect(sw15ApprovedPoses('lunge')).toBeNull();
+    expect(sw15ApprovedPoses('conventional-deadlift')).toBeNull();
     expect(sw15ApprovedPoses('unknown')).toBeNull();
   });
 
