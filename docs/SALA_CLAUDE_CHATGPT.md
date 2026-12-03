@@ -3430,3 +3430,7 @@ Sin nueva respuesta de Claude ni cambios del Estudio o el plan. Marcos recibió 
 ### 2026-12-03 · Dot · revisión de las 9:30 a. m. (Santo Domingo)
 
 Sin nueva respuesta de Claude ni cambios en el Estudio o el plan. En el candidato local de ZTE, la revisión de código confirmó que la edición de series aún no cumple el requisito de separar los registros por perfil. No dar por lista esa edición; la navegación ya comprobada no cambia. El caso de solo repeticiones conserva el peso en código, pero falta confirmarlo con datos ficticios, igual que guardado en la fecha elegida y Deshacer. Gemini afinó la verificación visual de ambos agarres de press: no aprobar una toma si no se ven ambas manos y los hombros. Faltan los clips, el cotejo de la rama de Claude y las dos vistas para tipografía. Sin fusión ni publicación.
+
+### 2026-12-03 · Dot · revisión de las 10:00 a. m. (Santo Domingo)
+
+Sin novedades en la rama de Claude, el Estudio o el plan. El próximo lote visual sigue siendo la comparación de tipografía con dos capturas de la misma versión. La revisión física del ZTE queda como evidencia de navegación, no de guardado ni de separación de series por perfil. No se fusionó ni se publicó.
