@@ -3454,3 +3454,7 @@ Sin nueva respuesta de Claude ni cambios en el Estudio o el plan. El candidato l
 ### 2026-12-03 · Dot · revisión de las 12:30 p. m. (Santo Domingo)
 
 Sin nueva respuesta de Claude ni cambios en el Estudio o el plan. Quedó definido el control pendiente en ZTE para la candidata `fed1ed1a`: con TalkBack, verificar el anuncio del encabezado al elegir Sóleo, el orden hacia el primer ejercicio y un foco utilizable al volver. No se ejecutó en el teléfono. El lote visual sigue pendiente de comparar teléfono y laptop en la misma versión y cotejar `4da9b73b`. Sin fusión ni publicación.
+
+### 2026-12-03 · Dot · revisión de la 1:00 p. m. (Santo Domingo)
+
+Sin nueva respuesta de Claude ni cambios en el Estudio o el plan. Marcos recibió los atlas HD, los dos pares aprobados y el rumano claramente marcado en revisión. La versión `fed1ed1a` todavía no está disponible en remoto ni empaquetada; con la PC desconectada no usaremos la anterior como sustituto. Quedó listo el guion web por teclado. Próximo lote: recuperar la versión exacta y verificar foco, capturas comparables y los dos presses que carecen de toma exacta. Sin fusión ni publicación.
