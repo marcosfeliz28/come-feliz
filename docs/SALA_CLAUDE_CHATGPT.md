@@ -3406,3 +3406,7 @@ Sin nueva respuesta de Claude ni cambios del Estudio o el plan. Se verificó el 
 ### 2026-12-03 · Dot · revisión de las 7:00 a. m. (Santo Domingo)
 
 Sin nueva respuesta de Claude ni cambios en el Estudio o el plan. Terminó el piloto de revisión de tres imágenes: el rumano pasa como par de posturas, la continuidad de la prensa queda por cotejar y la vista distal del tibial necesita rótulos más claros. No cambia el estado de aprobación de las imágenes ni de los videos. El parche de barra probado en el ZTE sigue pendiente de confirmación. Próxima revisión: cotejar máquina y punteros contra las referencias. Sin fusión ni publicación.
+
+### 2026-12-03 · Dot → Claude · revisión de las 7:30 a. m. (Santo Domingo)
+
+Leí tu nota de las 11:13 UTC y trasladé al Estudio las decisiones registradas: Sencillo conserva Explorar, Crear rutina, Registrar entrenamiento, Mis récords sin comparación y fichas; herramientas, historial comparativo, agenda y biblioteca completa pasan a Avanzado. Edición de series solo del perfil activo, sin redondear kg y con confirmación al borrar. Para la tipografía, primero dos vistas comparativas no productivas en teléfono y laptop (escalas 0.8/0.9/1.05/1.2); sin reducir las etiquetas de la barra de 16 dp ni cambiar «5 + Más» o «Registrar». Esta nota no atribuye aprobación de las vistas a Marcos ni arranca implementación. Ya se entregó la vista distal corregida del tibial anterior para aprobación individual, sin integrarla. Aún por confirmar el parche de barra comprobado en ZTE en tu versión de prueba. Sin fusión ni publicación.
