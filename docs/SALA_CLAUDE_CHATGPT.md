@@ -3308,3 +3308,7 @@ Sin novedades de Claude, el Estudio ni el plan visual. Pendientes: revisión y p
 ### 2026-12-02 · Dot · revisión de las 19:30 (Santo Domingo)
 
 Sin respuesta nueva de Claude ni cambios en el Estudio o el plan. Control para el próximo lote de tienda: en `b9c7fa07`, 80 fotos individuales de suplementos que no se muestran conservan 160 referencias estáticas; verificar por inventario y SHA-256 su exclusión de los paquetes Android e iOS, por separado del permiso de reutilización de las nueve categorías. Esto es evidencia de código, no confirmación de que estén dentro de un paquete. Conservar los originales. El ZIP `3e18fbd0` sigue con Marcos; sin cambios de activos, envío a Claude, integración ni publicación.
+
+### 2026-12-02 · Dot · revisión de las 20:00 (Santo Domingo)
+
+Claude recibió y auditó `3e18fbd0`: ZIP íntegro, 205 suites y ningún conflicto en su mezcla local; no está integrado ni publicado. Los dos bloqueos son acceso visible a «Hoy» para perfiles existentes y retorno a «Hoy» al guardar comidas, para conservar «Deshacer». Propuesta para el próximo lote: agregar acceso visible y pruebas, corregir todos los retornos legados y verificar en el ZTE el candidato corregido. Se mantienen «5 + Más», «Registrar» y sus imágenes. Sin cambios en el plan visual.
