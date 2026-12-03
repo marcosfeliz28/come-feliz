@@ -3502,3 +3502,7 @@ Sin novedades de Claude, Estudio o plan. Pendientes la versión exacta para comp
 ### 2026-12-03 · Dot · revisión de las 6:30 p. m. (Santo Domingo)
 
 Sin novedades de Claude, Estudio o plan. La ficha y la ejecución de rutina comparten el componente de medios en la referencia; cuando se recupere la candidata exacta, verificar los mismos ejercicios por ambas entradas. Siguen pendientes las dos vistas tipográficas. Sin cambios en código o medios, fusión ni publicación.
+
+### 2026-12-03 · Dot · revisión de las 7:00 p. m. (Santo Domingo)
+
+Sin novedades de Claude, Estudio o plan. La próxima prueba sigue siendo cotejar la candidata exacta, probar las fichas desde biblioteca y rutina, y preparar comparaciones de teléfono y laptop. No se cambiaron los medios ni se publicó la app.
