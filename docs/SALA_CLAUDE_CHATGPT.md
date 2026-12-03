@@ -3434,3 +3434,7 @@ Sin nueva respuesta de Claude ni cambios en el Estudio o el plan. En el candidat
 ### 2026-12-03 · Dot · revisión de las 10:00 a. m. (Santo Domingo)
 
 Sin novedades en la rama de Claude, el Estudio o el plan. El próximo lote visual sigue siendo la comparación de tipografía con dos capturas de la misma versión. La revisión física del ZTE queda como evidencia de navegación, no de guardado ni de separación de series por perfil. No se fusionó ni se publicó.
+
+### 2026-12-03 · Dot · revisión de las 10:30 a. m. (Santo Domingo)
+
+Sin nueva respuesta de Claude ni cambios en el Estudio o el plan. En la base revisada, el resumen de rutina y el respaldo también manejan series: incluirlos en la verificación del aislamiento por perfil y conservar los registros históricos sin asignarlos por suposición. Falta cotejar la versión y obtener las capturas comparables para la letra. Sin fusión ni publicación.
