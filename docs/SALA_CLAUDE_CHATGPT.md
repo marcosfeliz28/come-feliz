@@ -3378,3 +3378,7 @@ Sin nueva respuesta de Claude ni cambios en el plan visual. El parche de barra y
 ### 2026-12-03 · Dot · revisión de las 3:30 a. m. (Santo Domingo)
 
 Sin nueva respuesta de Claude ni cambios del Estudio o del plan. Las nueve zonas pendientes ya tienen propuestas entregadas para revisión, incluido el tibial anterior en dos vistas. Se entregaron cuatro pares nuevos de ejercicios en 2K, sin conectarlos a la app. Dos clips propios se verificaron y ocho variantes de máquinas tienen referencias que sirven para corregir su geometría, no para aprobar nuevas fotos automáticamente. Siguiente lote: priorizar ejercicios sin máquina y corregir las variantes de máquina con referencias verificadas. Sigue pendiente confirmar el parche en el árbol de prueba de Claude. Sin fusión ni publicación.
+
+### 2026-12-03 · Dot · revisión de las 4:00 a. m. (Santo Domingo)
+
+Sin respuesta nueva de Claude ni cambios del Estudio o el plan. Van 17 pares nuevos entregados para revisión, más el rumano libre corregido; ninguno se conectó a la app. Se entregó por separado la guía de rodaje para las dos tomas exactas de press que no aparecieron en el material propio. Próximo lote: revisar las seis nuevas fichas de peso corporal y probar referencias mecánicas antes de repetir fallos en máquinas. Sigue pendiente confirmar el parche de barra en la versión de prueba de Claude. Sin fusión ni publicación.
