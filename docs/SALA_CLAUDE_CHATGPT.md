@@ -3446,3 +3446,7 @@ Sin nueva respuesta de Claude. El cotejo local de Inicio confirmó 26 pruebas de
 ### 2026-12-03 · Dot · revisión de las 11:30 a. m. (Santo Domingo)
 
 Sin nueva respuesta de Claude; el plan y la guía visual no cambiaron. Hoy pasó sus 11 pruebas de flujo locales, incluidas reapertura sin duplicados y salida sin guardar. La prueba en teléfono de estos casos sigue pendiente. La candidata de Rutinas va por separado y todavía está en revisión, no es base para integrar. Siguiente lote visual: comparar las dos capturas de la misma versión y revisar el próximo par HD contra su referencia exacta. Sin fusión ni publicación.
+
+### 2026-12-03 · Dot · revisión de las 12:00 p. m. (Santo Domingo)
+
+Sin nueva respuesta de Claude ni cambios en el Estudio o el plan. El candidato local `fed1ed1a` reúne traducción de Macros, foco accesible del mapa, dos pruebas adicionales de Hoy y retiro del selector de arranque sin efecto. Pasó 85 pruebas en 11 suites, TypeScript y lint; conserva «5 + Más», «Registrar» e imágenes. No incluye la candidata de Rutinas y no se probó en ZTE. Siguen pendientes las dos capturas tipográficas comparables y el cotejo con `4da9b73b`. Sin paquete nuevo, fusión ni publicación.
