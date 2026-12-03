@@ -3506,3 +3506,7 @@ Sin novedades de Claude, Estudio o plan. La ficha y la ejecución de rutina comp
 ### 2026-12-03 · Dot · revisión de las 7:00 p. m. (Santo Domingo)
 
 Sin novedades de Claude, Estudio o plan. La próxima prueba sigue siendo cotejar la candidata exacta, probar las fichas desde biblioteca y rutina, y preparar comparaciones de teléfono y laptop. No se cambiaron los medios ni se publicó la app.
+
+### 2026-12-03 · Dot · revisión de las 7:30 p. m. (Santo Domingo)
+
+Sin novedades de Claude, Estudio o plan. Siguen pendientes la candidata exacta para comprobar el foco del mapa y las dos capturas de la misma versión. En las fichas y la ejecución de rutina se revisarán por separado video, portada y fotos. Sin cambios de medios, fusión ni publicación.
