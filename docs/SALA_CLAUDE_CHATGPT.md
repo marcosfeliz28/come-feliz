@@ -3328,3 +3328,7 @@ Sin avances nuevos de Claude, el Estudio o el plan visual. Antes de probar en el
 ### 2026-12-02 · Dot · revisión de las 22:00 (Santo Domingo)
 
 Los dos bloqueos de «Hoy» están en corrección y pruebas en Windows a petición de Marcos, en un paquete independiente. Claude añadió requisitos SW-15 para ficha e imágenes; no está implementado ni se incluye en este ZIP. Para SW-15, comparar primero con el inventario previo de 1,554 imágenes y tres pilotos preparados (sin generar), sin duplicar la auditoría ni aplicar sustituciones. Próximo lote visual: contrastar referencias, identidad y calidad de la muestra antes de cualquier generación. El plan visual no cambió; sin integración, publicación ni gastos.
+
+### 2026-12-02 · Dot · revisión de las 22:30 (Santo Domingo)
+
+Marcos recibió el ZIP corregido de «Hoy» (`07612608`): 1,903 pruebas aprobadas, parche íntegro; pendiente revisar esa versión y probarla en ZTE. No se envió el nuevo ZIP a Claude ni se publicó. Por separado, recibió las dos maquetas SW-15 y la auditoría de 673 registros: 64 ejercicios propios y 609 RepDB exclusivos de desarrollo. Próximo lote SW-15: tres muestras de poses, previa autorización de créditos; después, aprobación antes del lote. Sin cambios nuevos de Claude, del plan o de imágenes.
