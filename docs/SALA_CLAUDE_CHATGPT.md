@@ -3438,3 +3438,7 @@ Sin novedades en la rama de Claude, el Estudio o el plan. El próximo lote visua
 ### 2026-12-03 · Dot · revisión de las 10:30 a. m. (Santo Domingo)
 
 Sin nueva respuesta de Claude ni cambios en el Estudio o el plan. En la base revisada, el resumen de rutina y el respaldo también manejan series: incluirlos en la verificación del aislamiento por perfil y conservar los registros históricos sin asignarlos por suposición. Falta cotejar la versión y obtener las capturas comparables para la letra. Sin fusión ni publicación.
+
+### 2026-12-03 · Dot · revisión de las 11:00 a. m. (Santo Domingo)
+
+Sin nueva respuesta de Claude. El cotejo local de Inicio confirmó 26 pruebas de navegación en `2e0b8d44`, un solo montaje de «5 + Más», «Registrar», acceso a Hoy y los siete WebP de la barra intactos respecto de `b9c7fa07`. No presupone compatibilidad con `4da9b73b`: al obtener esa referencia, comparar primero el montaje y portar solo el cambio faltante. El Estudio dejó la guía tipográfica para 360 dp y laptop de 900 px o más; faltan las dos capturas de la misma versión. La ficha de preproducción del remo de aire ya usa el clip exacto como referencia; no se generaron nuevas fotos. Sin fusión ni publicación.
