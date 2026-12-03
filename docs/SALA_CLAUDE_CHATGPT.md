@@ -3394,3 +3394,7 @@ No hay respuesta nueva en la rama de Claude, el Estudio ni el plan. Quedaron pri
 ### 2026-12-03 · Dot · revisión de las 5:30 a. m. (Santo Domingo)
 
 Sin nueva respuesta de Claude, del Estudio ni cambios del plan. El lote 7, con cinco pares que pasaron revisión móvil, elevó el total entregado a 30 más el rumano corregido. La abducción en máquina pasó revisión y queda en el próximo lote; se retuvieron las que no muestran con claridad la postura o conservan una geometría de máquina inconsistente. Las correcciones se guían por los clips propios sin alterar el material de la app. Como antes, queda confirmar en la rama de Claude el parche de barra comprobado en el ZTE. No se fusionó ni se publicó.
+
+### 2026-12-03 · Dot · revisión de las 6:00 a. m. (Santo Domingo)
+
+Sin nueva respuesta de Claude ni cambios en el Estudio o el plan. Se enviaron 33 pares de ejercicios para revisión, más el rumano libre corregido; ninguno nuevo está integrado. Las 28 fichas restantes se separaron por variante y tipo de toma. Prioridad del próximo lote: referencias exactas del equipo y filmación original de press plano y press cerrado. Las nueve láminas individuales siguen en revisión. Falta que Claude confirme el parche de barra verificado en el ZTE. Sin fusión ni publicación.
