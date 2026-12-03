@@ -1,0 +1,168 @@
+diff --git a/src/components/EdTabBar.tsx b/src/components/EdTabBar.tsx
+index f10aa915..4809acea 100644
+--- a/src/components/EdTabBar.tsx
++++ b/src/components/EdTabBar.tsx
+@@ -7,6 +7,7 @@ import {
+   findNodeHandle,
+   Image,
+   Modal,
++  Platform,
+   Pressable,
+   ScrollView,
+   StyleSheet,
+@@ -20,6 +21,7 @@ import {
+   MORE_TAB_ROUTES,
+   SW16_TAB_BAR_HEIGHT,
+   SW16_TAB_LABEL_SIZE,
++  sw16BottomPadding,
+   sw16Layout,
+ } from '../lib/bottomTabs';
+ import { useReducedMotion } from '../lib/motion';
+@@ -62,7 +64,8 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps)
+   const systemScale = Math.min(Math.max(Number.isFinite(fontScale) ? fontScale : 1, 1), 2);
+   const barHeight = Math.max(SW16_TAB_BAR_HEIGHT, Math.ceil(54 + labelLineHeight * systemScale));
+   const directLabels = directRoutes.map((route) => String(descriptors[route.key]?.options.title ?? route.name));
+-  const layout = sw16Layout(directLabels, width, systemScale, moreVisibleLabel, labelSize);
++  const bottomPadding = sw16BottomPadding(Platform.OS, insets.bottom);
++  const layout = sw16Layout(directLabels, width - insets.left - insets.right, systemScale, moreVisibleLabel, labelSize);
+ 
+   const accessibilityFocus = (ref: React.RefObject<React.ElementRef<typeof Pressable> | null>) => {
+     const node = findNodeHandle(ref.current);
+@@ -90,11 +93,13 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps)
+       <View
+         accessibilityRole="tablist"
+         style={{
+-          minHeight: barHeight + insets.bottom,
++          minHeight: barHeight + bottomPadding,
+           backgroundColor: c.edTabBar,
+           borderTopWidth: 1,
+           borderTopColor: c.edBorder,
+-          paddingBottom: insets.bottom,
++          paddingBottom: bottomPadding,
++          paddingLeft: insets.left,
++          paddingRight: insets.right,
+         }}
+       >
+         <View style={{ flex: 1, flexDirection: 'row', alignItems: 'stretch' }}>
+@@ -125,12 +130,8 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps)
+                     flexBasis: layout.directWidths[index],
+                     minWidth: layout.directWidths[index],
+                     minHeight: 48,
+-                    marginHorizontal: 1,
+                     marginVertical: 2,
+-                    paddingHorizontal: 8,
+                     borderRadius: 14,
+-                    borderWidth: focused ? 2 : 0,
+-                    borderColor: focused ? c.edPeach : 'transparent',
+                     backgroundColor: focused ? c.edPeach : 'transparent',
+                     alignItems: 'center',
+                     justifyContent: 'center',
+@@ -183,12 +184,8 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps)
+               width: layout.moreWidth,
+               minWidth: layout.moreWidth,
+               minHeight: 48,
+-              marginHorizontal: 1,
+               marginVertical: 2,
+-              paddingHorizontal: 8,
+               borderRadius: 14,
+-              borderWidth: moreSelected || moreOpen ? 2 : 0,
+-              borderColor: moreSelected || moreOpen ? c.edPeach : 'transparent',
+               backgroundColor: moreSelected || moreOpen ? c.edPeach : 'transparent',
+               alignItems: 'center',
+               justifyContent: 'center',
+@@ -249,7 +246,7 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps)
+             accessibilityViewIsModal
+             style={{
+               marginHorizontal: 12,
+-              marginBottom: barHeight + insets.bottom + 8,
++              marginBottom: barHeight + bottomPadding + 8,
+               padding: 8,
+               gap: 4,
+               borderRadius: 20,
+diff --git a/src/lib/__tests__/bottomTabs.test.ts b/src/lib/__tests__/bottomTabs.test.ts
+index e2d22950..a19b5a09 100644
+--- a/src/lib/__tests__/bottomTabs.test.ts
++++ b/src/lib/__tests__/bottomTabs.test.ts
+@@ -5,6 +5,7 @@ import {
+   SW16_TAB_BAR_HEIGHT,
+   SW16_TAB_LABEL_SIZE,
+   SW16_TAB_MIN_CELL_WIDTH,
++  sw16BottomPadding,
+   sw16LabelWidth,
+   sw16Layout,
+   activeGlobalTab,
+@@ -41,6 +42,33 @@ describe('SW-16 option 2 bottom navigation', () => {
+     expect(wide.scrollDirect).toBe(false);
+   });
+ 
++  it.each([
++    { language: 'es', labels: ['Macros', 'Ejercicios', 'Registrar', 'Planes', 'Coach'], more: 'Más' },
++    { language: 'en', labels: ['Macros', 'Exercises', 'Log', 'Plans', 'Coach'], more: 'More' },
++  ])('fits the full $language tab bar at 360 dp / text scale 1 without shrinking labels', ({ labels, more }) => {
++    const layout = sw16Layout(labels, 360, 1, more);
++    const widths = [...layout.directWidths, layout.moreWidth];
++    expect(widths).toHaveLength(6);
++    expect(widths.every((width) => width >= 48)).toBe(true);
++    expect(widths.reduce((total, width) => total + width, 0)).toBeLessThanOrEqual(360);
++    expect(layout.scrollDirect).toBe(false);
++    expect(sw16Layout(labels, 360, 1.35, more).scrollDirect).toBe(true);
++    expect(sw16Layout(labels, 390, 2, more).scrollDirect).toBe(true);
++  });
++
++  it('keeps direct taps above the Android gesture floor without double-adding reported bottom insets', () => {
++    const zteViewportDp = 800;
++    for (const reportedInset of [0, 1, 24, 32]) {
++      const padding = sw16BottomPadding('android', reportedInset);
++      expect(padding).toBe(32);
++      expect(zteViewportDp - padding).toBeLessThanOrEqual(768);
++    }
++    expect(sw16BottomPadding('android', 48)).toBe(48);
++    expect(sw16BottomPadding('ios', 34)).toBe(34);
++    expect(sw16BottomPadding('web', 0)).toBe(0);
++    expect(sw16BottomPadding('android', NaN)).toBe(32);
++  });
++
+   it('grows label cells instead of shrinking or wrapping large text', () => {
+     expect(sw16LabelWidth('Registrar', 2)).toBeGreaterThan(sw16LabelWidth('Registrar', 1));
+     expect(sw16Layout(['Registrar'], 120, 2, 'Más').scrollDirect).toBe(true);
+diff --git a/src/lib/bottomTabs.ts b/src/lib/bottomTabs.ts
+index ca984d67..3db84693 100644
+--- a/src/lib/bottomTabs.ts
++++ b/src/lib/bottomTabs.ts
+@@ -50,10 +50,34 @@ export const SW16_TAB_MIN_CELL_WIDTH = 48;
+ /** Every destination name remains visible at the product accessibility floor. */
+ export const SW16_TAB_LABEL_SIZE = 16;
+ 
+-/** Conservative IBM Plex Sans estimate used before native text measurement. */
++/** Measured from the shipped IBM Plex Sans variable font at 16 dp, weight 700. */
++const LABEL_WIDTH_AT_16: Readonly<Partial<Record<string, number>>> = {
++  Macros: 53.75,
++  Ejercicios: 72.25,
++  Registrar: 69.25,
++  Planes: 50.75,
++  Coach: 46.25,
++  Más: 30,
++  Exercises: 72,
++  Log: 26.25,
++  Plans: 41.75,
++  More: 37.5,
++};
++
+ export function sw16LabelWidth(label: string, fontScale = 1, fontSize = SW16_TAB_LABEL_SIZE): number {
+   const scale = Math.min(Math.max(Number.isFinite(fontScale) ? fontScale : 1, 1), 2);
+-  return Math.max(SW16_TAB_MIN_CELL_WIDTH, Math.ceil(Array.from(label).length * 0.5 * fontSize * scale + 8));
++  const size = Math.max(SW16_TAB_LABEL_SIZE, Number.isFinite(fontSize) ? fontSize : SW16_TAB_LABEL_SIZE);
++  const measured = Object.prototype.hasOwnProperty.call(LABEL_WIDTH_AT_16, label) ? LABEL_WIDTH_AT_16[label] : undefined;
++  const textWidth = measured === undefined ? Array.from(label).length * 0.6 * size : measured * size / SW16_TAB_LABEL_SIZE;
++  return Math.max(SW16_TAB_MIN_CELL_WIDTH, Math.ceil(textWidth * scale + 2));
++}
++
++/** Android OEM gesture regions can extend past the reported safe inset (observed on ZTE). */
++export const SW16_ANDROID_GESTURE_FLOOR = 32;
++
++export function sw16BottomPadding(platform: string, bottomInset: number): number {
++  const inset = Math.max(0, Number.isFinite(bottomInset) ? bottomInset : 0);
++  return platform === 'android' ? Math.max(inset, SW16_ANDROID_GESTURE_FLOOR) : inset;
+ }
+ 
+ export function sw16Layout(

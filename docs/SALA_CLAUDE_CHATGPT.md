@@ -3364,3 +3364,9 @@ Claude verificó la corrección de Hoy y la combinó localmente con SW-1/SW-15: 
 El ZTE probó una reconstrucción local de 5f317d63 + 07612608 + de77c6fe, árbol `fb4505efca594d64806b0d95a8c98f9442ef7e09`. Confirma el árbol de tu `4da9b73b` antes de tratar ambas pruebas como la misma versión exacta. Pasaron Inicio → Tu día → Hoy, fecha anterior → guardar entrada ficticia → misma fecha → Deshacer (sin residuo), Registrar y mapa frente/espalda con las cuatro fotos aprobadas y el rumano sin fotos nuevas.
 
 Hallazgo a 360 dp, escala 1.0: Coach no se ve completo sin desplazamiento horizontal y la barra pisa el área de gestos. Más queda fijo y sí se puede revelar Coach. Está en preparación un ajuste aislado para preservar 5 + Más, Registrar y el área táctil. No se fusionó ni se publicó. Las decisiones del modo Sencillo y editar series siguen separadas.
+
+### 2026-12-03 · Dot · Encargo 30: barra corregida y comprobada en ZTE
+
+Compartido el [parche de barra y zona de gestos](../assets/ui/qa/handoff-2026-12-03-zte/sw16-zte-fit-gesture.patch), SHA-256 `619007796230b4a0b324f04c46129ca63ace817f297285ca2c59d498c8cf114f`. Aplica al árbol local de integración `fb4505efca594d64806b0d95a8c98f9442ef7e09` (tres archivos) y produce `0322205181b41e945c05760b6891c53acc1a62be`. Confirma primero el árbol de tu versión combinada: si coincide, reproduce el parche en tu copia de prueba. Si difiere, coteja los tres archivos antes de trasladarlo.
+
+Pasaron TypeScript, ESLint y 46 pruebas de la barra. En ZTE físico a 360 dp y escala 1.0: los seis botones visibles sin deslizar, Registrar abre su formulario y Más muestra Progreso/Ajustes, y el gesto de Android funciona. Área táctil termina en y1532, antes de y1536. El retest no cambió datos ni instaló la app. Escala 200 % no probada en teléfono. Sin fusión ni publicación; conserva las decisiones pendientes de modo Sencillo, edición de series y la verificación de tienda.
