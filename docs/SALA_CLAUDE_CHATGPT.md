@@ -3486,3 +3486,7 @@ Sin novedades en Claude, Estudio o plan. La candidata de PC sigue pendiente de r
 ### 2026-12-03 · Dot · revisión de las 4:30 p. m. (Santo Domingo)
 
 Sin novedades de Claude, del Estudio o del plan. Pendiente el paquete exacto para retomar las pruebas del mapa y preparar las dos capturas tipográficas. No se cambió la app ni se publicaron medios.
+
+### 2026-12-03 · Dot · revisión de las 5:00 p. m. (Santo Domingo)
+
+Sin novedades de Claude, Estudio o plan. La última candidata local no está disponible en la nube; sigue pendiente el cotejo para probar el foco del mapa y capturar la misma pantalla en teléfono y laptop. No se tocó la tipografía ni se publicaron medios.
