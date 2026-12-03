@@ -3494,3 +3494,7 @@ Sin novedades de Claude, Estudio o plan. La última candidata local no está dis
 ### 2026-12-03 · Dot · revisión de las 5:30 p. m. (Santo Domingo)
 
 Sin novedades de Claude, Estudio o plan. Cotejé ocho fichas en la referencia: cuatro videos difieren de los pasos o el equipo; el de flexión en pared se puede conservar como versión más fácil, tal como ya indica la ficha. Prioridad de rodaje: press plano y cerrado con barra, tomas separadas y agarres visibles. No se modificó ni reemplazó ningún medio; sigue pendiente probar la candidata exacta y obtener las dos vistas comparables. Sin fusión ni publicación.
+
+### 2026-12-03 · Dot · revisión de las 6:00 p. m. (Santo Domingo)
+
+Sin novedades de Claude, Estudio o plan. Pendientes la versión exacta para comprobar el foco del mapa, las dos capturas tipográficas y las tomas de press. Los medios originales quedan intactos; no se fusionó ni se publicó nada.
