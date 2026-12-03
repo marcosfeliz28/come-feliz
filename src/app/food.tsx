@@ -24,6 +24,7 @@ import {
 } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { dateParam } from '../lib/dates';
+import { todayRoute } from '../lib/diaryNavigation';
 import { parseReference } from '../lib/dataSources';
 import { foodArtFor } from '../lib/foodArt';
 import { foodPhotoFor, type FoodPhotoMatch } from '../lib/foodPhotoMatch';
@@ -238,7 +239,7 @@ export default function FoodScreen() {
         touchData();
         // Back to Today (on the same day), with a confirmation that can undo exactly this entry.
         setUndo({ message: t('food.addedTo', { name: food.name, meal: t(`meals.${meal}`) }), ids: [id] });
-        router.dismissTo('/');
+        router.dismissTo(todayRoute(params.date));
       }
     } finally {
       savingRef.current = false;

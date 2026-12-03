@@ -4,6 +4,7 @@ import i18n from '../../i18n';
 import HomeScreen from '../../app/index';
 
 const mockPush = jest.fn();
+let mockProfile: object | null = null;
 
 jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({ __esModule: true, default: () => 'light' }));
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
@@ -23,12 +24,13 @@ jest.mock('@expo/vector-icons', () => {
   const mockReact = jest.requireActual<typeof import('react')>('react');
   return { Ionicons: () => mockReact.createElement('Icon') };
 });
-jest.mock('../../store/app', () => ({ useApp: (selector: (state: { profile: null }) => unknown) => selector({ profile: null }) }));
+jest.mock('../../store/app', () => ({ useApp: (selector: (state: { profile: object | null }) => unknown) => selector({ profile: mockProfile }) }));
 
 let renderer: ReactTestRenderer;
 
 beforeEach(() => {
   i18n.changeLanguage('es');
+  mockProfile = null;
   act(() => {
     renderer = create(<HomeScreen />);
   });
@@ -90,4 +92,21 @@ test('guest Inicio opens Macros Simple directly instead of onboarding', () => {
 
   act(() => macros.props.onPress());
   expect(mockPush).toHaveBeenCalledWith('/macros');
+});
+
+test('a returning person has a visible Tu día entry while a guest does not', () => {
+  expect(renderer.root.findAllByProps({ accessibilityLabel: 'Tu día' })).toHaveLength(0);
+
+  act(() => {
+    mockProfile = {};
+    renderer.update(<HomeScreen />);
+  });
+
+  const today = renderer.root.findByProps({ accessibilityLabel: 'Tu día' });
+  expect(today.props.accessibilityRole).toBe('button');
+  const style = today.props.style({ pressed: false });
+  expect(style.minHeight).toBeGreaterThanOrEqual(48);
+
+  act(() => today.props.onPress());
+  expect(mockPush).toHaveBeenCalledWith('/today');
 });

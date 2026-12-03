@@ -74,6 +74,39 @@ export default function HomeScreen() {
           </Text>
         </View>
 
+        {hasProfile ? (
+          <Pressable
+            onPress={() => router.push('/today')}
+            accessibilityRole="button"
+            accessibilityLabel={spanish ? 'Tu día' : 'Your day'}
+            accessibilityHint={spanish ? 'Abre tus comidas y registros del día.' : "Opens today's meals and log."}
+            style={({ pressed }) => ({
+              minHeight: 56,
+              paddingHorizontal: compact ? 12 : 14,
+              paddingVertical: 10,
+              borderRadius: radius.lg,
+              borderWidth: 1,
+              borderColor: c.primary,
+              backgroundColor: pressed ? c.primarySoft : c.surface,
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 10,
+              opacity: pressed ? 0.76 : 1,
+            })}
+          >
+            <Ionicons name="today-outline" size={22} color={c.primary} />
+            <View style={{ flex: 1, gap: 2 }}>
+              <Text style={{ color: c.text, fontSize: font.large, lineHeight: font.large + 5, fontWeight: '700' }}>
+                {spanish ? 'Tu día' : 'Your day'}
+              </Text>
+              <Text style={{ color: c.textMuted, fontSize: font.small, lineHeight: font.small + 5 }}>
+                {spanish ? 'Tus comidas, agua y registro diario.' : 'Your meals, water and daily log.'}
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color={c.primary} />
+          </Pressable>
+        ) : null}
+
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap }}>
           {AREAS.map((area) => {
             const copy = spanish ? area.es : area.en;

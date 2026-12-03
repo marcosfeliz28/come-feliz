@@ -10,6 +10,7 @@ import { Body, Button, Card, EmptyState, ErrorNote, IconButton, Screen, Small } 
 import { deleteSavedMeal, listSavedMeals, logSavedMeal, type SavedMeal } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { dateParam } from '../lib/dates';
+import { todayRoute } from '../lib/diaryNavigation';
 import { loadKeepingData } from '../lib/loadGuard';
 import { formatNumber } from '../lib/format';
 import { isMealType } from '../lib/meals';
@@ -47,7 +48,7 @@ export default function SavedMealsScreen() {
       const ids = await logSavedMeal(saved.id, date, meal);
       setUndo({ message: t('savedMeals.done', { name: saved.name, meal: t(`meals.${meal}`) }), ids });
       touchData();
-      router.dismissTo('/');
+      router.dismissTo(todayRoute(date));
     } finally {
       setBusy(null);
     }
