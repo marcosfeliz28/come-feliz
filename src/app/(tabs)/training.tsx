@@ -14,6 +14,9 @@ import { font, useColors } from '../../theme';
 
 type Tile = { key: string; href: Href; icon: keyof typeof Ionicons.glyphMap; advanced?: boolean };
 
+const tileKey = 'areas.training.explore.tiles.';
+const stepKey = 'areas.training.explore.steps.';
+
 const destinations: readonly Tile[] = [
   { key: 'routines', href: '/routines', icon: 'list-outline' },
   { key: 'exercises', href: '/workout-library', icon: 'barbell-outline' },
@@ -46,7 +49,7 @@ export default function TrainingScreen() {
         <ServiceHeading eyebrow={t('areas.training.eyebrow')} title={t('areas.training.explore.title')} subtitle={t('areas.training.explore.subtitle')} />
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
           {destinations.filter((tile) => advanced || !tile.advanced).map((tile) => {
-            const title = t('areas.training.explore.tiles.' + tile.key);
+            const title = t(tileKey + tile.key);
             return (
               <Pressable
                 key={tile.key}
@@ -70,8 +73,8 @@ export default function TrainingScreen() {
           <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: font.title }}>{t('areas.training.explore.guide')}</DisplayText>
           {steps.map((tile, index) => (
             <ListRow key={tile.key} first={index === 0} icon="planes"
-              title={String(index + 1) + '. ' + t('areas.training.explore.tiles.' + tile.key)}
-              text={t('areas.training.explore.steps.' + tile.key)}
+              title={String(index + 1) + '. ' + t(tileKey + tile.key)}
+              text={t(stepKey + tile.key)}
               end="arrow" onPress={() => router.push(tile.href)} />
           ))}
         </View>

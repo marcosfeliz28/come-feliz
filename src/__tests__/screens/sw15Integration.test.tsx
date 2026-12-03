@@ -2,9 +2,12 @@ import type { ReactElement } from 'react';
 import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
 
 import TrainingScreen from '../../app/(tabs)/training';
+import WorkoutScreen from '../../app/workout';
 import WorkoutExerciseScreen from '../../app/workout-exercise';
 import WorkoutLibraryScreen from '../../app/workout-library';
 import WorkoutMapScreen from '../../app/workout-map';
+import { Atlas3D } from '../../components/Atlas3D';
+import { ZoneDetailScreen } from '../../components/zoneDetailEditorial';
 import i18n from '../../i18n';
 import { DIRECT_TAB_ROUTES, MORE_TAB_ROUTES } from '../../lib/bottomTabs';
 import { ownExercise, ownExercises } from '../../lib/ownExercises';
@@ -60,6 +63,7 @@ jest.mock('../../db/repo', () => {
   });
 });
 jest.mock('../../components/SetLog', () => ({ SetLog: () => null }));
+jest.mock('../../components/Atlas3D', () => ({ Atlas3D: () => null }));
 jest.mock('../../lib/sw15ExerciseDetail', () => ({
   ...jest.requireActual('../../lib/sw15ExerciseDetail'),
   sw15ApprovedPoses: () => mockApprovePair ? {
@@ -130,6 +134,26 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     expect(DIRECT_TAB_ROUTES).toEqual(['index', 'training', 'log', 'plans', 'coach']);
     expect(MORE_TAB_ROUTES).toEqual(['progress', 'settings']);
     expect(i18n.t('tabs.log')).toBe('Registrar');
+  });
+
+  it('SW-1 entra al mismo mapa HD desde Entrenar sin desactivar la selección del atlas 3D existente', async () => {
+    await mount(<WorkoutScreen />);
+    await press('Mapa muscular HD (2D)');
+    expect(mockRouter.push).toHaveBeenLastCalledWith({ pathname: '/workout-map', params: { side: 'front' } });
+
+    await press(i18n.t('workout.viewByMuscle'));
+    const atlas = view().findByType(Atlas3D);
+    expect(atlas.props.side).toBe('front');
+    await act(async () => { atlas.props.onSelect('quads'); });
+    expect(view().findByType(ZoneDetailScreen).props.zone).toBe('quads');
+    await press(i18n.t('common.back'));
+    await press(i18n.t('workout.side.back'));
+    expect(view().findByType(Atlas3D).props.side).toBe('back');
+    expect(view().findByType(Atlas3D).props.selected).not.toBe('quads');
+
+    await act(async () => { await i18n.changeLanguage('en'); });
+    await press('HD muscle map (2D)');
+    expect(mockRouter.push).toHaveBeenLastCalledWith({ pathname: '/workout-map', params: { side: 'back' } });
   });
 
   it('la lista abre la ficha propia con su contexto aunque RepDB se sustituya por el catálogo vacío', async () => {

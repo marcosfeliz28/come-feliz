@@ -7,7 +7,7 @@ import { Sw15ExerciseLibraryRow } from '../components/Sw15ExerciseLibraryRow';
 import { Text } from '../components/typography';
 import { Button, Chip, EmptyState, Field, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { currentLocale } from '../i18n';
-import { OWN_GEAR, OWN_LEVELS } from '../lib/ownExercises';
+import { OWN_GEAR, OWN_LEVELS, type OwnGear } from '../lib/ownExercises';
 import { readSw15ExerciseFavorites } from '../lib/sw15ExerciseDetailFavorites';
 import {
   groupSw15Library,
@@ -19,6 +19,17 @@ import {
 } from '../lib/sw15Library';
 import { useApp } from '../store/app';
 import { radius, spacing, useColors } from '../theme';
+
+const gearTranslationKeys = {
+  ninguno: 'workout.gear.ninguno',
+  mancuerna: 'workout.gear.mancuerna',
+  barra: 'workout.gear.barra',
+  maquina: 'workout.gear.maquina',
+  banda: 'workout.gear.banda',
+  banco: 'workout.gear.banco',
+  polea: 'workout.gear.polea',
+  kettlebell: 'workout.gear.kettlebell',
+} as const satisfies Record<OwnGear, string>;
 
 const labels = {
   es: {
@@ -192,7 +203,7 @@ export default function WorkoutLibraryScreen() {
                 key={exercise.id}
                 exercise={exercise}
                 name={exercise.name[locale]}
-                details={t('workout.gear.' + exercise.gear) + ' · ' + copy.levels[exercise.level]}
+                details={t(gearTranslationKeys[exercise.gear]) + ' · ' + copy.levels[exercise.level]}
                 openLabel={copy.open + ' ' + exercise.name[locale]}
                 onPress={() => router.push({ pathname: '/workout-exercise', params: sw15LibraryDetailParams(entries, exercise.id) })}
               />
@@ -213,7 +224,7 @@ export default function WorkoutLibraryScreen() {
                 <Text accessibilityRole="header">{copy.gear}</Text>
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs }}>
                   <Chip label={copy.all} accessibilityLabel={copy.gear + ': ' + copy.all} selected={draft.gear === null} onPress={() => setDraft({ ...draft, gear: null })} />
-                  {OWN_GEAR.map((gear) => <Chip key={gear} label={t('workout.gear.' + gear)} selected={draft.gear === gear} onPress={() => setDraft({ ...draft, gear })} />)}
+                  {OWN_GEAR.map((gear) => <Chip key={gear} label={t(gearTranslationKeys[gear])} selected={draft.gear === gear} onPress={() => setDraft({ ...draft, gear })} />)}
                 </View>
                 <Text accessibilityRole="header">{copy.level}</Text>
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs }}>
