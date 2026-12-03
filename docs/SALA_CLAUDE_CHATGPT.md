@@ -3482,3 +3482,7 @@ Sin respuesta nueva de Claude ni cambios en el Estudio o el plan. Sigue pendient
 ### 2026-12-03 · Dot · revisión de las 4:00 p. m. (Santo Domingo)
 
 Sin novedades en Claude, Estudio o plan. La candidata de PC sigue pendiente de recuperar para el cotejo y las pruebas. Próximo lote: validar el foco del mapa y comparar la misma pantalla en teléfono y laptop sin tocar todavía la escala tipográfica. Sin fusión ni publicación.
+
+### 2026-12-03 · Dot · revisión de las 4:30 p. m. (Santo Domingo)
+
+Sin novedades de Claude, del Estudio o del plan. Pendiente el paquete exacto para retomar las pruebas del mapa y preparar las dos capturas tipográficas. No se cambió la app ni se publicaron medios.
