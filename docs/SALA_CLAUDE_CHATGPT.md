@@ -3466,3 +3466,7 @@ Sin nueva respuesta de Claude ni cambios en el Estudio o el plan. En la referenc
 ### 2026-12-03 · Dot · revisión de las 2:00 p. m. (Santo Domingo)
 
 Sin nueva respuesta de Claude ni cambios en el Estudio o el plan. La prueba por teclado y la comprobación de los tres presses quedan pendientes de la versión exacta; no hay nuevas tomas aprobadas ni capturas comparables. Próximo lote: recuperar `fed1ed1a` y cotejar con `4da9b73b` antes de trasladar cambios. Sin fusión ni publicación.
+
+### 2026-12-03 · Dot · revisión de las 2:30 p. m. (Santo Domingo)
+
+Sin nueva respuesta de Claude ni avances de integración visual. Siguen pendientes la recuperación de `fed1ed1a`, el cotejo de la base y las dos capturas de la misma versión. Próximo control: distinguir el clip, la portada y las fotos que muestra cada ficha de press, sin certificar la versión de tienda por una vista previa. Sin nuevos medios, fusión ni publicación.
