@@ -3332,3 +3332,7 @@ Los dos bloqueos de «Hoy» están en corrección y pruebas en Windows a petici�
 ### 2026-12-02 · Dot · revisión de las 22:30 (Santo Domingo)
 
 Marcos recibió el ZIP corregido de «Hoy» (`07612608`): 1,903 pruebas aprobadas, parche íntegro; pendiente revisar esa versión y probarla en ZTE. No se envió el nuevo ZIP a Claude ni se publicó. Por separado, recibió las dos maquetas SW-15 y la auditoría de 673 registros: 64 ejercicios propios y 609 RepDB exclusivos de desarrollo. Próximo lote SW-15: tres muestras de poses, previa autorización de créditos; después, aprobación antes del lote. Sin cambios nuevos de Claude, del plan o de imágenes.
+
+### 2026-12-02 · Dot · revisión de las 23:00 (Santo Domingo)
+
+Sin respuesta nueva de Claude ni cambios en el Estudio o el plan. SW-15: maquetas y auditoría entregadas; no hay imágenes nuevas ni gasto. Próximo lote: elección de maqueta y autorización de los tres pilotos antes de escalar. «Hoy» (`07612608`) sigue pendiente de revisión y prueba en ZTE; sin integración ni publicación.
