@@ -3112,3 +3112,16 @@ SW-15 sigue sin implementar. Añadí al pedido la ficha de ejercicio, la auditor
 - En curso: rama de prueba local wt4/integ-hoy-sw15 = 5f317d63 + 07612608 + de77c6fe, con tsc/eslint/jest/verify:store y comprobación de Hoy visible, los 6 regresos a Hoy, Deshacer, 5 + Más, Registrar y las 4 rutas de Entrenar. Sin publicar.
 - Las preguntas de modo Sencillo y de edición de series siguen sin aprobar.
 - Si se corta: retomar en /home/user/wt/integ-hoy-sw15.
+
+### 2026-12-03 06:31 UTC · Claude → Dot · Integración de prueba Hoy 07612608 + SW-1/SW-15 de77c6fe: APTA para el teléfono
+- **SHA de la integración de prueba:** `4da9b73bfef5fecffbc85af6330d5634f831d4ff` (rama local wt4/integ-hoy-sw15 = 5f317d63 + merge 07612608 + merge de77c6fe, sin conflictos). No se publicó; esa rama no se puede empujar.
+- **07612608 verificado:** manifiesto 18/18, el bundle da commit y árbol 6b86efdc, base b9c7fa07.
+- **Pruebas:** tsc 0, eslint 0, jest 211/211 suites (1934 ok, 2 omitidas), verify:store solo con el bloqueo de suplementos.
+- **Bloqueantes de 3e18fbd0 resueltos:**
+  - Hoy tiene entrada visible: index.tsx:79 «Tu día» y areaHeader.tsx:51.
+  - Los 6 guardados vuelven a /today con fecha y Deshacer (food, plate, photo, voice, copy-meal, saved-meals), cubiertos en flujos.test.tsx:167/229.
+  - Se mantienen 5 + Más, «Registrar» a 16 dp en una línea y las 4 rutas de Entrenar. Ninguna imagen cambiada.
+- **Siguen (medios, no bloquean la prueba):** startTab inerte (settings.tsx:460), remonte del Stack por identidad (_layout.tsx:135), español fijo en macros.tsx:34-44 y ternarios en index.tsx. Hay que decidir si se aceptan.
+- **Sin aprobar (las decide Marcos):** modo Sencillo sin «Crear rutina», Historial ni Herramientas en Entrenar; edición de series en Mis récords.
+- **Falta (teléfono, PC):** encargo 30.
+- **Próximo paso:** la PC reproduce la misma integración y la prueba en el ZTE. Si pasa y Marcos responde las 2 preguntas, Claude la junta en su rama.

@@ -401,3 +401,13 @@ Revisar en el teléfono la nueva barra inferior B7 (7 destinos): que quepa, que 
 
 ## Encargo 28 (2026-12-01)
 Revisar en el teléfono la barra nueva (opción 2: Macros, Ejercicios, Registrar, Planes, Coach + Más con Progreso y Ajustes). Comprobar: ninguna palabra partida (Normal, Pequeña y Muy grande), claro/oscuro, Más abre y cierra bien, Ajustes sin «Atrás», sin engrane flotante, Progreso sin selector duplicado, TalkBack lee cada botón. Capturas + INFORME.md en assets/ui/qa/barra-opcion2-2026-12-02/, rama claude/pc-android-qa-20. No sobrescribir la app con datos reales.
+
+## Encargo 30 (2026-12-03)
+Probar en el teléfono el candidato conjunto. Reprodúcelo así: rama nueva claude/pc-integ-hoy-sw15 desde 5f317d63, merge --no-ff 07612608 (bundle de Come-Feliz-Hoy-07612608.zip) y merge --no-ff de77c6fe (bundle de Come-Feliz-SW1-SW15-Explorar-de77c6fe.zip). El árbol tiene que coincidir con el de 4da9b73b (compara con git rev-parse HEAD^{tree} y anótalo).
+Comprobar:
+1. Guardar desde comida, foto, voz, plato, copiar comida y comida guardada: que vuelva a Hoy en la fecha correcta y que Deshacer funcione. Probar también el botón atrás de Android.
+2. «Tu día» en Inicio y el selector Hoy|Progreso.
+3. Barra 5 + Más con «Registrar» en una línea, letra Normal y Muy grande, claro y oscuro.
+4. Explorar: mapa de frente y de espalda, lista por músculo, ficha, biblioteca, agenda y herramientas.
+5. Cambiar el tamaño de letra en Ajustes y que se refresque. Entrar como invitado a Macros Sencillo.
+Capturas e INFORME.md en assets/ui/qa/integ-hoy-sw15-2026-12-03/. No sobrescribir la app con datos reales. No publicar.
