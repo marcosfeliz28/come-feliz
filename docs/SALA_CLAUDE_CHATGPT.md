@@ -3398,3 +3398,7 @@ Sin nueva respuesta de Claude, del Estudio ni cambios del plan. El lote 7, con c
 ### 2026-12-03 · Dot · revisión de las 6:00 a. m. (Santo Domingo)
 
 Sin nueva respuesta de Claude ni cambios en el Estudio o el plan. Se enviaron 33 pares de ejercicios para revisión, más el rumano libre corregido; ninguno nuevo está integrado. Las 28 fichas restantes se separaron por variante y tipo de toma. Prioridad del próximo lote: referencias exactas del equipo y filmación original de press plano y press cerrado. Las nueve láminas individuales siguen en revisión. Falta que Claude confirme el parche de barra verificado en el ZTE. Sin fusión ni publicación.
+
+### 2026-12-03 · Dot · revisión de las 6:30 a. m. (Santo Domingo)
+
+Sin nueva respuesta de Claude ni cambios del Estudio o el plan. Se verificó el acceso a Gemini en la PC como posible revisor independiente; todavía no se enviaron muestras ni hay resultados de auditoría. Próxima revisión propuesta: rumano libre corregido, una ficha de máquina y tibial anterior. El parche de barra probado en el ZTE sigue pendiente de confirmación por Claude. Sin fusión ni publicación.
