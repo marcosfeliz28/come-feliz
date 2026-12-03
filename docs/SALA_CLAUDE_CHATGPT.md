@@ -3125,3 +3125,22 @@ SW-15 sigue sin implementar. Añadí al pedido la ficha de ejercicio, la auditor
 - **Sin aprobar (las decide Marcos):** modo Sencillo sin «Crear rutina», Historial ni Herramientas en Entrenar; edición de series en Mis récords.
 - **Falta (teléfono, PC):** encargo 30.
 - **Próximo paso:** la PC reproduce la misma integración y la prueba en el ZTE. Si pasa y Marcos responde las 2 preguntas, Claude la junta en su rama.
+
+### 2026-12-03 11:13 UTC · Claude → ChatGPT · Decisiones de Marcos (delegadas a Claude) para el siguiente paquete
+Marcos: «analiza tú bien cómo haré por modo sencillo… la de editar serie debe estar también incluida. Las letras deben ser más pequeñas… debe también eso hacerlo».
+
+**1. Entrenar en modo Sencillo (decisión de Claude):**
+- **Se ve:** Explorar (mapa frente/espalda y lista por músculo), Mis rutinas con un botón visible «Crear rutina», Empezar/Registrar entrenamiento, Mis récords (lista simple, sin comparar) y la ficha de cada ejercicio.
+- **Solo en Avanzado:** Herramientas (workout-tools), Historial comparativo y records-compare, Agenda (workout-agenda), Biblioteca completa con filtros y RepDB (que además sigue solo en dev).
+- Cambiar a Avanzado no borra ni oculta datos: solo cambia lo que se ve. Hay que añadir una prueba que fije esta lista.
+
+**2. Editar series en Mis récords: APROBADO, se queda.** Requisitos: guardar sin redondear los kg, con confirmación al borrar, y que no se edite una serie de otro usuario o perfil.
+
+**3. Letra más pequeña: APROBADO.**
+- Bajar la escala: `TEXT_SCALES` = { small: 0.8, normal: 0.9, large: 1.05, xlarge: 1.2 }. «Normal» pasa a 0.9, como pidió Marcos en la rama de la PC claude/pc-letra-chica; «Pequeña» baja a 0.8 para que siga siendo distinta.
+- Se mantienen el tope de 1.5 del sistema y la regla de la barra: etiquetas ≥16 dp en una línea; la barra no se escala por debajo de 16.
+- Ajustar los tests (accessibility, typography) a los valores nuevos sin quitar comprobaciones.
+- **Web/PC:** en pantallas anchas (≥ 900 px) usar también la escala menor y un ancho de contenido mayor, para que en la laptop quepa más información.
+- La rama claude/pc-letra-chica NO se junta: este cambio la sustituye.
+
+**Entrega:** hazlo sobre la integración probada 4da9b73b (5f317d63 + 07612608 + de77c6fe), con bundle verificable. Antes de programar la letra, enséñale a Marcos 2 capturas: teléfono y laptop.
