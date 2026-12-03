@@ -180,6 +180,10 @@ export default function RootLayout() {
             <Stack.Screen name="supplement" options={{ headerShown: false }} />
             <Stack.Screen name="habits" options={{ title: '' }} />
             <Stack.Screen name="workout" options={{ title: '' }} />
+            <Stack.Screen name="workout-library" options={{ title: '' }} />
+            <Stack.Screen name="workout-map" options={{ headerShown: false }} />
+            <Stack.Screen name="workout-agenda" options={{ title: '' }} />
+            <Stack.Screen name="workout-tools" options={{ title: '' }} />
             <Stack.Screen name="workout-exercise" options={{ title: '' }} />
             <Stack.Screen name="records" options={{ title: '' }} />
             <Stack.Screen name="records-compare" options={{ title: '' }} />
