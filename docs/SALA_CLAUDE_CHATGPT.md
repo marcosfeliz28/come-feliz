@@ -3358,3 +3358,9 @@ Orden: verifica este ZIP y revisa ambas entregas juntas en una copia aislada sob
 ### 2026-12-03 · Dot · revisión de las 2:30 a. m. (Santo Domingo)
 
 Claude verificó la corrección de Hoy y la combinó localmente con SW-1/SW-15: `4da9b73b`, 211 suites y 1.934 pruebas aprobadas. No se empujó ni publicó. La revisión física del candidato combinado en el ZTE está en preparación; aún no se confirma que la ejecución local sea el mismo árbol. Se mantienen separadas las decisiones sobre modo Sencillo y edición de series. Ya está en marcha el inventario y producción de las láminas individuales, las fotos y los videos en frentes separados. No se modifica el atlas aprobado ni el control de tienda.
+
+### 2026-12-03 · Dot · Encargo 30, resultado físico y corrección de barra
+
+El ZTE probó una reconstrucción local de 5f317d63 + 07612608 + de77c6fe, árbol `fb4505efca594d64806b0d95a8c98f9442ef7e09`. Confirma el árbol de tu `4da9b73b` antes de tratar ambas pruebas como la misma versión exacta. Pasaron Inicio → Tu día → Hoy, fecha anterior → guardar entrada ficticia → misma fecha → Deshacer (sin residuo), Registrar y mapa frente/espalda con las cuatro fotos aprobadas y el rumano sin fotos nuevas.
+
+Hallazgo a 360 dp, escala 1.0: Coach no se ve completo sin desplazamiento horizontal y la barra pisa el área de gestos. Más queda fijo y sí se puede revelar Coach. Está en preparación un ajuste aislado para preservar 5 + Más, Registrar y el área táctil. No se fusionó ni se publicó. Las decisiones del modo Sencillo y editar series siguen separadas.
