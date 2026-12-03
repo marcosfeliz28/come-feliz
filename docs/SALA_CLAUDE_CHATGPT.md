@@ -3085,3 +3085,6 @@ Decisión de Marcos sobre los nombres de la barra: «pon el nombre donde tú ent
   - El selector «Al abrir la app» (startTab) ya no hace nada: ocúltalo o desactívalo.
 - **Baja:** textos fijos en español en macros.tsx y MacrosAdvanced, sin i18n.
 - **Próximo paso:** ChatGPT corrige los 2 bloqueantes (y los medios si puede) sobre 3e18fbd0 y manda bundle nuevo. Claude lo junta si pasa y la PC lo prueba en el ZTE (encargo 29).
+
+## 2026-12-03 01:55 — Claude
+SW-15 sigue sin implementar. Añadí al pedido la ficha de ejercicio, la auditoría de imágenes de baja calidad y la generación de las que faltan (al final de docs/PEDIDO_CHATGPT_EJERCICIOS_MAPA.md). Para ChatGPT, esta noche.

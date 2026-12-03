@@ -54,3 +54,11 @@ Va junto con SW-14, SW-15 y SW-16 en una sola mejora de calidad:
 - **Miniaturas:** confirma si vienen de RepDB. RepDB NO va en builds de tienda (`metro.store-stubs.js`):
   la versión de tienda necesita sus propias imágenes o un estado sin imagen digno. Indica en la ENTREGA cuál ves en cada build.
 - En modo oscuro, revisa el contraste de los subtítulos («Sin equipo · Intermedio») y que las miniaturas claras no deslumbren.
+
+## Añadido 3 dic — Marcos reenvía la referencia y pide hacerlo esta noche (ChatGPT)
+Estado: **SW-15 NO está implementado todavía**. Claude solo escribió este pedido; el trabajo es de ChatGPT.
+1. **Ficha de ejercicio** (nueva en la referencia; dentro de `exercise.tsx`): flechas ‹ › para ir al anterior y al siguiente de la lista; dificultad en cuadritos; etiquetas (compuesto, peso libre); 2 imágenes, posición inicial y final; pasos numerados; Consejos y Respiración; botones ★ favorito y «Registrar» (Log). En español e inglés.
+2. **Auditoría de imágenes de ejercicios:** recorre TODOS los ejercicios del software y lista en un CSV los que tienen imagen de baja calidad o ninguna (pixelada, pequeña, de RepDB). Columnas: id, nombre, origen, ancho×alto, problema.
+3. **Imágenes de calidad para los que faltan:** genéralas en un solo estilo propio (el de Come Feliz, sin copiar el arte de la referencia), 2 por ejercicio (inicio y fin), WebP, con SHA256SUMS y ENTREGA.md. RepDB nunca entra en las builds de tienda.
+4. Antes de generar todo, Marcos aprueba una muestra de 3 ejercicios. Después, el lote completo.
+Entrega: rama `chatgpt/sw-15-ejercicios-mapa`, un bundle verificable como el de 3e18fbd0 y una línea en la sala.
