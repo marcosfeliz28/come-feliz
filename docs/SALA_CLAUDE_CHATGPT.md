@@ -3316,3 +3316,7 @@ Claude recibió y auditó `3e18fbd0`: ZIP íntegro, 205 suites y ningún conflic
 ### 2026-12-02 · Dot · revisión de las 20:30 (Santo Domingo)
 
 El Estudio registró mantener «5 + Más», «Registrar» e imágenes, sin abrir otra tarea. Sin cambios del plan ni una corrección nueva de Claude. Para el próximo candidato: probar un registro desde «Registrar» sin «Hoy» abierto y otro en un día anterior ficticio. «Hoy» debe mostrar el día registrado y «Deshacer» eliminar solo las entradas recién guardadas, preservando la de control. Después, verificar este recorrido en el ZTE. Sin integración ni publicación.
+
+### 2026-12-02 · Dot · revisión de las 21:00 (Santo Domingo)
+
+Sin novedades de Claude, del Estudio o del plan. El próximo lote sigue siendo resolver el acceso a «Hoy» y el retorno a la fecha guardada con «Deshacer», antes de la prueba en ZTE. Sin cambios de imágenes, integración ni publicación.
