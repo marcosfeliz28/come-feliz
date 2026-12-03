@@ -1,0 +1,61 @@
+import { Ionicons } from '@expo/vector-icons';
+import { Image, Pressable, View } from 'react-native';
+
+import { ESPALDA_V21_THUMBS } from '../data/espaldaV21Thumbs';
+import type { OwnExercise } from '../lib/ownExercises';
+import { font, spacing, useColors } from '../theme';
+import { Text } from './typography';
+
+export function Sw15ExerciseLibraryRow({
+  exercise,
+  name,
+  details,
+  openLabel,
+  onPress,
+}: {
+  exercise: OwnExercise;
+  name: string;
+  details: string;
+  openLabel: string;
+  onPress: () => void;
+}) {
+  const c = useColors();
+  // Only use the existing individually approved Espalda photos with an exact own-catalog binding.
+  // «superman» in that map was bound to a preview ID; do not borrow it from a different namespace.
+  const image = exercise.id === 'superman' ? undefined : ESPALDA_V21_THUMBS[exercise.id];
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={openLabel}
+      accessibilityHint={details}
+      onPress={onPress}
+      style={({ pressed }) => ({
+        minHeight: 72,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: spacing.md,
+        paddingVertical: 10,
+        borderBottomWidth: 1,
+        borderBottomColor: c.border,
+        backgroundColor: pressed ? c.surfaceAlt : c.background,
+      })}
+    >
+      <View
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        style={{ width: 52, height: 52, borderRadius: 12, justifyContent: 'center', alignItems: 'center', overflow: 'hidden', backgroundColor: c.primarySoft }}
+      >
+        {image ? (
+          <Image source={image} accessible={false} resizeMode="cover" style={{ width: 52, height: 52 }} />
+        ) : (
+          <Ionicons name="barbell-outline" size={22} color={c.primary} accessible={false} />
+        )}
+      </View>
+      <View style={{ flex: 1, gap: 3 }}>
+        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{name}</Text>
+        <Text style={{ color: c.textMuted, fontSize: Math.max(16, font.small), lineHeight: Math.max(20, font.small + 4) }}>{details}</Text>
+      </View>
+      <Ionicons name="chevron-forward" size={18} color={c.primary} accessible={false} />
+    </Pressable>
+  );
+}

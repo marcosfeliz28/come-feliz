@@ -60,6 +60,51 @@ export const es = {
   },
   areas: {
     training: {
+      "explore": {
+        details: "Ver ficha del ejercicio",
+        "title": "Explorar",
+        "subtitle": "Elige una rutina, busca un ejercicio o empieza por el músculo que quieres trabajar.",
+        "guide": "Tu entrenamiento, paso a paso",
+        "tiles": {
+          "routines": "Rutinas",
+          "exercises": "Ejercicios",
+          "map": "Mapa corporal",
+          "agenda": "Agenda",
+          "history": "Historial",
+          "progress": "Progreso",
+          "tools": "Herramientas",
+          "log": "Registra"
+        },
+        "steps": {
+          "routines": "Crea una rutina o elige una que ya tengas.",
+          "agenda": "Asigna una rutina a un día.",
+          "log": "Abre la rutina del día y anota tus series.",
+          "history": "Revisa lo que has registrado."
+        }
+      },
+      "agenda": {
+        "title": "Agenda de entrenamiento",
+        "subtitle": "Asigna una rutina a un día. El registro de series queda separado de la agenda.",
+        "noRoutine": "Sin rutina",
+        "unavailable": "Rutina no disponible",
+        "today": "Hoy",
+        "planned": "Rutina programada",
+        "choose": "Elige una rutina para este día",
+        "remove": "Quitar rutina de este día",
+        "start": "Empezar rutina de hoy",
+        "localOnly": "La agenda requiere una identidad activa en la app. No se guardaron cambios.",
+        "empty": "Crea una rutina para ponerla en la agenda.",
+        "create": "Ir a Rutinas",
+        "previous": "Semana anterior",
+        "next": "Semana siguiente"
+      },
+      "tools": {
+        "title": "Herramientas de entrenamiento",
+        "subtitle": "Revisa tus series y compara sesiones de un mismo ejercicio.",
+        "compare": "Comparar sesiones",
+        "records": "Ver historial",
+        "progress": "Ver progreso"
+      },
       eyebrow: 'Entrenamiento',
       subtitle: 'Para tus planes o para entrenar por tu cuenta.',
       browseTitle: 'Ver ejercicios',

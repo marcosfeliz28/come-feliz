@@ -62,6 +62,51 @@ export const en: Translation = {
   },
   areas: {
     training: {
+      "explore": {
+        details: "See exercise details",
+        "title": "Explore",
+        "subtitle": "Pick a routine, find an exercise, or start with the muscle you want to train.",
+        "guide": "Your training, step by step",
+        "tiles": {
+          "routines": "Routines",
+          "exercises": "Exercises",
+          "map": "Body map",
+          "agenda": "Schedule",
+          "history": "History",
+          "progress": "Progress",
+          "tools": "Tools",
+          "log": "Log a workout"
+        },
+        "steps": {
+          "routines": "Create a routine or choose one you already have.",
+          "agenda": "Assign a routine to a day.",
+          "log": "Open today's routine and log your sets.",
+          "history": "Review what you have recorded."
+        }
+      },
+      "agenda": {
+        "title": "Workout schedule",
+        "subtitle": "Assign a routine to a day. Set logs stay separate from your schedule.",
+        "noRoutine": "No routine",
+        "unavailable": "Routine unavailable",
+        "today": "Today",
+        "planned": "Scheduled routine",
+        "choose": "Pick a routine for this day",
+        "remove": "Remove routine from this day",
+        "start": "Start today's routine",
+        "localOnly": "The schedule needs an active identity in the app. No changes were saved.",
+        "empty": "Create a routine to put it on the schedule.",
+        "create": "Go to Routines",
+        "previous": "Previous week",
+        "next": "Next week"
+      },
+      "tools": {
+        "title": "Training tools",
+        "subtitle": "Review sets and compare sessions for the same exercise.",
+        "compare": "Compare sessions",
+        "records": "View history",
+        "progress": "View progress"
+      },
       eyebrow: 'Training',
       subtitle: 'For your plans or to train on your own.',
       browseTitle: 'See exercises',

@@ -1,0 +1,248 @@
+import type { ReactElement } from 'react';
+import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
+
+import TrainingScreen from '../../app/(tabs)/training';
+import WorkoutExerciseScreen from '../../app/workout-exercise';
+import WorkoutLibraryScreen from '../../app/workout-library';
+import WorkoutMapScreen from '../../app/workout-map';
+import i18n from '../../i18n';
+import { DIRECT_TAB_ROUTES, MORE_TAB_ROUTES } from '../../lib/bottomTabs';
+import { ownExercise, ownExercises } from '../../lib/ownExercises';
+import { useApp } from '../../store/app';
+
+const mockParams: Record<string, string> = {};
+const mockRouter = {
+  push: jest.fn(), back: jest.fn(), replace: jest.fn(), navigate: jest.fn(), setParams: jest.fn(),
+  dismissTo: jest.fn(), canGoBack: () => true,
+};
+const mockFavoriteValues = new Map<string, unknown>();
+let mockApprovePair = false;
+jest.mock('expo-router', () => {
+  const R = jest.requireActual<typeof import('react')>('react');
+  return {
+    get router() { return mockRouter; },
+    useRouter: () => mockRouter,
+    Stack: { Screen: () => null },
+    Link: ({ children }: { children: ReactElement }) => children,
+    useLocalSearchParams: () => mockParams,
+    useGlobalSearchParams: () => mockParams,
+    useFocusEffect: (cb: () => void) => R.useEffect(cb, [cb]),
+    useNavigation: () => ({ addListener: () => () => undefined }),
+  };
+});
+jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 24, bottom: 24, left: 0, right: 0 }) }));
+jest.mock('react-native-reanimated', () => ({ getUseOfValueInStyleWarning: () => null }));
+jest.mock('expo-video', () => ({ useVideoPlayer: () => ({}), VideoView: () => null }));
+jest.mock('@expo/vector-icons', () => {
+  const R = jest.requireActual<typeof import('react')>('react');
+  const icon = () => R.createElement('Icon');
+  return { Ionicons: icon, MaterialCommunityIcons: icon };
+});
+jest.mock('../../data/exercises.json', () => ({ exercises: [] }));
+jest.mock('../../lib/accountState', () => ({
+  getActiveAppUserId: async () => 'qa-sw15',
+  getLinkedAccount: jest.fn(async () => null),
+  subscribeLinkedAccount: jest.fn(() => () => undefined),
+}));
+jest.mock('../../lib/routineStore', () => ({ readRoutines: jest.fn(async () => []) }));
+jest.mock('../../db/repo', () => {
+  const methods = new Map();
+  return new Proxy({
+    kvGet: jest.fn(async (key: string) => mockFavoriteValues.get(key)),
+    kvSet: jest.fn(async (key: string, value: unknown) => { mockFavoriteValues.set(key, value); }),
+  }, {
+    get(target, name: string) {
+      if (typeof name !== 'string' || name === '__esModule' || name === 'then') return undefined;
+      if (Object.prototype.hasOwnProperty.call(target, name)) return target[name as keyof typeof target];
+      if (!methods.has(name)) methods.set(name, jest.fn(async () => []));
+      return methods.get(name);
+    },
+  });
+});
+jest.mock('../../components/SetLog', () => ({ SetLog: () => null }));
+jest.mock('../../lib/sw15ExerciseDetail', () => ({
+  ...jest.requireActual('../../lib/sw15ExerciseDetail'),
+  sw15ApprovedPoses: () => mockApprovePair ? {
+    start: { source: { uri: 'file:///inactive-fixture-start.webp' }, alt: { es: 'Foto de posición inicial', en: 'Starting position photo' } },
+    end: { source: { uri: 'file:///inactive-fixture-end.webp' }, alt: { es: 'Foto de posición final', en: 'Ending position photo' } },
+  } : null,
+}));
+
+const squat = 'squat';
+const deadlift = 'peso-muerto-rumano-con-mancuernas';
+
+const visibleText = (node: ReactTestInstance | string): string =>
+  typeof node === 'string' ? node : node.children.map(visibleText).join('');
+
+let screen: ReactTestRenderer | undefined;
+const view = () => screen!.root;
+const screenText = () => view().findAll(n => (n.type as unknown) === 'Text').map(visibleText).join('\n');
+
+async function mount(component: ReactElement) {
+  if (screen) await act(async () => screen?.unmount());
+  await act(async () => { screen = create(component); });
+}
+
+function control(label: string | RegExp) {
+  const accepts = (name: string) => typeof label === 'string' ? name === label : label.test(name);
+  const enabled = view().findAll(node => typeof node.props.onPress === 'function' && !node.props.disabled);
+  const node = enabled.find(el => accepts(el.props.accessibilityLabel ?? '')) ??
+    enabled.filter(el => accepts(visibleText(el))).at(-1);
+  if (!node) throw new Error('No enabled control: ' + String(label));
+  return node;
+}
+
+async function press(label: string | RegExp) {
+  await act(async () => { await control(label).props.onPress(); });
+}
+
+function lastDetailRoute() {
+  expect(mockRouter.push).toHaveBeenCalled();
+  const call = mockRouter.push.mock.lastCall![0];
+  expect(call).toEqual(expect.objectContaining({ pathname: '/workout-exercise', params: expect.objectContaining({ id: expect.any(String), exerciseIds: expect.any(String) }) }));
+  expect(ownExercise(call.params.id)).toBeDefined();
+  const ids = call.params.exerciseIds.split(',');
+  expect(ids).toContain(call.params.id);
+  expect(ids.every((id: string) => ownExercise(id))).toBe(true);
+  return call.params;
+}
+
+beforeEach(async () => {
+  jest.clearAllMocks();
+  mockFavoriteValues.clear();
+  mockApprovePair = false;
+  for (const key of Object.keys(mockParams)) delete mockParams[key];
+  useApp.setState({ profile: { sex: 'male', birthYear: 1990, heightCm: 175, weightKg: 80, activity: 'moderate', goal: 'maintain', weeklyRateKg: 0, units: 'metric' } });
+  await i18n.changeLanguage('es');
+});
+afterEach(async () => {
+  if (screen) await act(async () => screen?.unmount());
+  screen = undefined;
+});
+
+describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
+  it('Entrenar abre la lista y el mapa propios sin reconfigurar 5 + Más ni Registrar', async () => {
+    await mount(<TrainingScreen />);
+    await press('Ejercicios');
+    expect(mockRouter.push).toHaveBeenLastCalledWith('/workout-library');
+    await press('Mapa corporal');
+    expect(mockRouter.push).toHaveBeenLastCalledWith('/workout-map');
+    expect(DIRECT_TAB_ROUTES).toEqual(['index', 'training', 'log', 'plans', 'coach']);
+    expect(MORE_TAB_ROUTES).toEqual(['progress', 'settings']);
+    expect(i18n.t('tabs.log')).toBe('Registrar');
+  });
+
+  it('la lista abre la ficha propia con su contexto aunque RepDB se sustituya por el catálogo vacío', async () => {
+    await mount(<WorkoutLibraryScreen />);
+    await press('Abrir ficha de ' + ownExercise(squat)!.name.es);
+    const params = lastDetailRoute();
+    expect(params.id).toBe(squat);
+    expect(screenText()).not.toMatch(/RepDB free tier|Exercise data by RepDB/);
+    Object.assign(mockParams, params);
+    await mount(<WorkoutExerciseScreen />);
+    expect(screenText()).toContain(ownExercise(squat)!.name.es);
+    // Mounting a detail must not replace the screen from which it was opened.
+    expect(mockRouter.replace).not.toHaveBeenCalled();
+  });
+
+  it('el mapa cambia lado e idioma y pasa a la ficha solo IDs propios de la zona elegida', async () => {
+    await mount(<WorkoutMapScreen />);
+    await press('Espalda');
+    expect(control('Trapecio')).toBeDefined();
+    await press('Frente');
+    await press('Pectoral');
+    const exerciseControl = view().findAll(node => typeof node.props.onPress === 'function' && !node.props.disabled)
+      .find(node => typeof node.props.accessibilityLabel === 'string' &&
+        node.props.accessibilityLabel !== 'Pectoral' && ownExerciseLabel(node.props.accessibilityLabel));
+    expect(exerciseControl).toBeDefined();
+    await act(async () => { await exerciseControl!.props.onPress(); });
+    const params = lastDetailRoute();
+    expect(params).toMatchObject({ context: 'map', side: 'front', zone: 'pectoral' });
+    await act(async () => { await i18n.changeLanguage('en'); });
+    expect(control('Back')).toBeDefined();
+    expect(screenText()).toContain('Body map');
+    expect(screenText()).toMatch(/Related exercises[^\n]*Chest|Related exercises[^\n]*Pectorals?/i);
+    await press('Back');
+    expect(mockRouter.back).toHaveBeenCalledTimes(1);
+  });
+
+  it('el Sóleo elegido de frente redirige a Espalda y conserva la zona exacta', async () => {
+    await mount(<WorkoutMapScreen />);
+    await press('Sóleo');
+    expect(control('Trapecio')).toBeDefined();
+    expect(screenText()).toMatch(/Ejercicios relacionados[^\n]*Sóleo/);
+    const result = view().findAll(node => typeof node.props.onPress === 'function' && !node.props.disabled)
+      .find(node => typeof node.props.accessibilityLabel === 'string' && ownExerciseLabel(node.props.accessibilityLabel));
+    expect(result).toBeDefined();
+    await act(async () => { await result!.props.onPress(); });
+    expect(lastDetailRoute()).toMatchObject({ context: 'map', side: 'back', zone: 'soleo' });
+  });
+
+  it('la ficha recorre el orden de origen y conserva los parámetros del mapa, sin suplantar Registrar', async () => {
+    Object.assign(mockParams, { id: squat, exerciseIds: squat + ',' + deadlift, source: 'free', context: 'map', side: 'front', zone: 'cuadriceps', discipline: 'strength' });
+    await mount(<WorkoutExerciseScreen />);
+    expect(control('Registrar')).toBeDefined();
+    await press('Ejercicio siguiente');
+    const route = mockRouter.replace.mock.lastCall?.[0];
+    expect(mockRouter.push).not.toHaveBeenCalled();
+    expect(route).toEqual(expect.objectContaining({ pathname: '/workout-exercise', params: expect.objectContaining({ id: deadlift, exerciseIds: squat + ',' + deadlift, context: 'map', side: 'front', zone: 'cuadriceps', discipline: 'strength' }) }));
+    await act(async () => { await i18n.changeLanguage('en'); });
+    expect(control('Log')).toBeDefined();
+    expect(control('Add to favorites')).toBeDefined();
+    await press('View body map');
+    expect(mockRouter.navigate).toHaveBeenLastCalledWith({ pathname: '/workout-map', params: { side: 'front', zone: 'cuadriceps', discipline: 'strength' } });
+  });
+
+  it('busca sin coincidencias y ofrece un vacío propio de favoritos', async () => {
+    await mount(<WorkoutLibraryScreen />);
+    const field = view().findAll(node => node.props.accessibilityLabel === 'Nombre del ejercicio o músculo' &&
+      typeof node.props.onChangeText === 'function').at(-1);
+    expect(field).toBeDefined();
+    await act(async () => { field!.props.onChangeText('zzz ninguna coincidencia 1823'); });
+    expect(screenText()).toContain('No hay ejercicios que coincidan con esta búsqueda.');
+    await press('Favoritos');
+    expect(screenText()).toContain('Aún no hay favoritos.');
+  });
+
+  it('guarda y recupera favorito del ejercicio propio, sin escribir registros de entrenamiento', async () => {
+    Object.assign(mockParams, { id: squat });
+    await mount(<WorkoutExerciseScreen />);
+    await press('Añadir a favoritos');
+    expect(control('Quitar de favoritos')).toBeDefined();
+    expect([...mockFavoriteValues.values()]).toContainEqual([squat]);
+    await mount(<WorkoutExerciseScreen />);
+    expect(control('Quitar de favoritos')).toBeDefined();
+    await press('Quitar de favoritos');
+    expect([...mockFavoriteValues.values()]).toEqual([[]]);
+  });
+
+  it('si falla la foto inicial, conserva la final y marca solo la inicial como no disponible', async () => {
+    mockApprovePair = true;
+    Object.assign(mockParams, { id: squat });
+    await mount(<WorkoutExerciseScreen />);
+    const initial = view().findAll(node => node.props.accessibilityLabel === 'Foto de posición inicial' && typeof node.props.onError === 'function').at(-1);
+    expect(initial).toBeDefined();
+    await act(async () => { initial!.props.onError({ nativeEvent: { error: 'fixture disappeared' } }); });
+    expect(screenText()).toContain('Imagen no disponible');
+    expect(view().findAll(node => node.props.accessibilityLabel === 'Foto de posición inicial')).toHaveLength(0);
+    expect(view().findAll(node => node.props.accessibilityLabel === 'Foto de posición final').length).toBeGreaterThan(0);
+  });
+
+  it('rechaza ID desconocido y muestra mensajes de imagen ausente sin usar arte RepDB', async () => {
+    Object.assign(mockParams, { id: 'sw15-qa-no-existe' });
+    await mount(<WorkoutExerciseScreen />);
+    expect(screenText()).toContain(i18n.t('workout.notFound'));
+    Object.assign(mockParams, { id: squat });
+    await mount(<WorkoutExerciseScreen />);
+    expect(screenText()).toContain('Imagen no disponible');
+    expect(screenText()).not.toMatch(/RepDB free tier|Exercise data by RepDB/);
+    await act(async () => { await i18n.changeLanguage('en'); });
+    expect(screenText()).toContain('Image unavailable');
+  });
+});
+
+function ownExerciseLabel(label: string) {
+  // Own IDs and localized names come from the actual fixture catalog; fixtures are not created here.
+  const rows = ownExercises();
+  return rows.some(entry => label.includes(entry.name.es));
+}

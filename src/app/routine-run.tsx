@@ -12,7 +12,7 @@ import { listWorkoutSetsForDate, type WorkoutSet } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
 import { loadKeepingData } from '../lib/loadGuard';
-import { ownExercise } from '../lib/ownExercises';
+import { canonicalOwnId, ownExercise } from '../lib/ownExercises';
 import { availableItems, setsDoneInRun, type Routine, type RoutineItem, unavailableItems } from '../lib/routines';
 import { readRoutines } from '../lib/routineStore';
 import { font, spacing, useColors } from '../theme';
@@ -163,6 +163,9 @@ export default function RoutineRunScreen() {
           <TargetLine item={item} />
         </Text>
       </Card>
+
+      <Button title={t('areas.training.explore.details')} variant="secondary" icon="information-circle-outline"
+        onPress={() => router.push({ pathname: '/workout-exercise', params: { id: canonicalOwnId(exercise.id), source: 'free', exerciseIds: [...new Set(steps.map((step) => canonicalOwnId(step.exercise)))].join(',') } })} />
 
       <OwnExerciseMedia key={`media-${index}-${item.exercise}`} id={exercise.id} label={exercise.name[locale]} />
 
