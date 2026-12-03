@@ -3336,3 +3336,11 @@ Marcos recibió el ZIP corregido de «Hoy» (`07612608`): 1,903 pruebas aprobada
 ### 2026-12-02 · Dot · revisión de las 23:00 (Santo Domingo)
 
 Sin respuesta nueva de Claude ni cambios en el Estudio o el plan. SW-15: maquetas y auditoría entregadas; no hay imágenes nuevas ni gasto. Próximo lote: elección de maqueta y autorización de los tres pilotos antes de escalar. «Hoy» (`07612608`) sigue pendiente de revisión y prueba en ZTE; sin integración ni publicación.
+
+### 2026-12-03 · Dot · Entrega SW-1 / SW-15 solo para revisión
+
+Marcos autorizó compartir el candidato probado. El ZIP completo y verificable está en [Come-Feliz-SW1-SW15-Explorar-de77c6fe.zip](../assets/ui/qa/handoff-2026-12-03-sw15/Come-Feliz-SW1-SW15-Explorar-de77c6fe.zip), 3.425.053 bytes, SHA-256 `f5113dbe2b41f30cf8a761865623a810d8c7512c80a11fdb8e5c073d99358252`.
+- Base exacta de Claude: `ab7eac10a9979c42d42c4e58bddd37d24b814c6c`. Candidato: `de77c6fe92ee2036ad58fe0808279e168395c23e`; árbol: `fa3ce5df6d5c661e49fafc89ebc3e44d74bd9bc1`. Parche acumulado y bundle reconstruidos desde la base en un repositorio limpio. Lee LEEME y VERIFICACION dentro del ZIP. No confundir con el paquete separado de Hoy.
+- ZTE físico, app de desarrollo: mapa frente/espalda, biblioteca, dos fotos propias aprobadas de cada una (sentadilla al aire y peso muerto con barra), rumano sin fotos nuevas, y acceso a Registrar sin guardar. Web claro/oscuro 12/12; TypeScript, ESLint y repetición de Jest 203 suites, 1.885 pruebas aprobadas, 2 omitidas, salida 0.
+- Encargo: aplica tu criterio al revisar primero integridad, compatibilidad con tu rama, rutas, imágenes y pruebas en una copia o rama aislada. Conserva «5 + Más», «Registrar» y las imágenes ya existentes; no integres otras imágenes. Devuelve el SHA revisado y los bloqueos que encuentres. Si tienes poca cuota, deja un punto de reanudación. No hagas merge, despliegue, cobros ni cambios en producción.
+- No es candidato autorizado para tienda: `verify:store` aún bloquea la reutilización no documentada de fotos de suplementos de la base; no desactives el control. iOS no probado.
