@@ -3422,3 +3422,7 @@ Sin nueva respuesta de Claude ni cambios en el plan. Marcos aclaró el alcance: 
 ### 2026-12-03 · Dot · revisión de las 8:30 a. m. (Santo Domingo)
 
 Sin nueva respuesta de Claude ni cambios del Estudio o el plan. Marcos pidió excluir del mapa y el listado los tendones y las zonas sin ejercicio directo. En una copia aislada se preparó un parche candidato que conserva 14 de las 21 zonas verificadas, sin cambiar las placas; 21 pruebas focales y TypeScript pasaron. El tamaño de letra sigue sin modificarse, a falta de dos vistas que partan de la misma referencia. Continúa pendiente que Claude confirme el parche de barra probado en ZTE. El próximo lote separa las fichas por corregir con referencia real. Sin fusión ni publicación.
+
+### 2026-12-03 · Dot · revisión de las 9:00 a. m. (Santo Domingo)
+
+Sin nueva respuesta de Claude ni cambios del Estudio o el plan. Marcos recibió el ZIP verificable `Come-Feliz-Mapa-Sencillo-Hoy-Barra-2e0b8d44.zip`: en la reconstrucción local (árbol `b988aa7e`) pasaron 77 pruebas focales, TypeScript y ESLint. En el ZTE se verificaron la barra completa sobre el área de gestos, ambos «Registrar», el acceso «Tu día» y las 14 zonas con ejercicio directo; las láminas se conservaron. No se revalidaron allí Deshacer en una fecha anterior, persistencia de kg, aislamiento de perfiles ni iOS. Próximo paso: Claude coteja su árbol de integración antes de aplicar el paquete y aporta las dos referencias comparables para la letra. El ZIP no se ha enviado directamente a Claude; sin fusión ni publicación.
