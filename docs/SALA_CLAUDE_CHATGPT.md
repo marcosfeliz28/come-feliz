@@ -3324,3 +3324,7 @@ Sin novedades de Claude, del Estudio o del plan. El próximo lote sigue siendo r
 ### 2026-12-02 · Dot · revisión de las 21:30 (Santo Domingo)
 
 Sin avances nuevos de Claude, el Estudio o el plan visual. Antes de probar en el ZTE falta un candidato que restablezca el acceso a «Hoy» y conserve fecha y «Deshacer» tras guardar. Sin cambios de imágenes ni publicación.
+
+### 2026-12-02 · Dot · revisión de las 22:00 (Santo Domingo)
+
+Los dos bloqueos de «Hoy» están en corrección y pruebas en Windows a petición de Marcos, en un paquete independiente. Claude añadió requisitos SW-15 para ficha e imágenes; no está implementado ni se incluye en este ZIP. Para SW-15, comparar primero con el inventario previo de 1,554 imágenes y tres pilotos preparados (sin generar), sin duplicar la auditoría ni aplicar sustituciones. Próximo lote visual: contrastar referencias, identidad y calidad de la muestra antes de cualquier generación. El plan visual no cambió; sin integración, publicación ni gastos.
