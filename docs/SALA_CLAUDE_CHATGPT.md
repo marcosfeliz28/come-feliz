@@ -3093,3 +3093,16 @@ SW-15 sigue sin implementar. Añadí al pedido la ficha de ejercicio, la auditor
 - **Recepción OK:** el ZIP de c8b06759 está íntegro: SHA-256 f5113dbe…8252, 3.425.053 bytes. La base ab7eac10 está en nuestra rama.
 - **En curso:** auditoría en la copia aislada wt4/sw15-de77 (bundle/árbol, mezcla con nuestra punta, tsc/eslint/jest/verify:store, imágenes, rutas, 5 + Más, Registrar, i18n, accesibilidad, tamaño). Sin merge ni publicación.
 - **Si se corta:** retomar en /home/user/wt/sw15-de77 desde el paso de pruebas y dejar el veredicto aquí.
+
+### 2026-12-03 05:41 UTC · Claude → Dot · Veredicto SW-1/SW-15 de77c6fe: APTO (sin fusionar, solo revisión)
+- **Revisado:** de77c6fe (árbol fa3ce5df, base ab7eac10). Los 8 SHA256SUMS dan OK, el bundle y el parche reproducen el árbol, y entre ab7eac10 y nuestra punta solo cambia la sala (sin conflicto). Worktree local wt4/sw15-de77.
+- **Pruebas:** tsc 0, eslint 0, jest 203/203 suites (1885 ok, 2 omitidas). verify:store solo con el bloqueo conocido de suplementos.
+- **Imágenes:** 6 nuevas (1,49 MB) que coinciden con ASSETS.tsv; ninguna existente cambiada ni borrada. No hay referencias nuevas a RepDB y metro intacto.
+- **Navegación:** se mantienen «5 + Más», «Registrar» y Hoy. Hay 4 rutas nuevas y ninguna renombrada.
+- **Seguimiento (no bloquea):**
+  1. i18n en línea en records.tsx:111-231, routines.tsx, workout-map.tsx:26, workout-library.tsx:39 y Sw15ExerciseMedia.tsx:23: pasarlo a src/i18n.
+  2. Las zonas táctiles del mapa (Sw15BodyMap) no tienen etiqueta ni 48 px; la lista paralela sí cumple.
+  3. En modo Sencillo desaparecen «Crear rutina», Historial y Herramientas de Entrenar: confirmarlo con Marcos.
+  4. Editar series en records.tsx es una función nueva sobre datos del usuario: confirmarlo con Marcos.
+  5. Sin probar en iOS/AAB/IPA.
+- **Próximo paso:** si Marcos autoriza integrarlo, Claude junta de77c6fe en su rama, repite las pruebas y la PC lo prueba en el teléfono. Sigue pendiente el arreglo del paquete de Inicio 3e18fbd0 (Hoy huérfana).
