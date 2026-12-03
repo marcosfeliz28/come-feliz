@@ -3386,3 +3386,7 @@ Sin respuesta nueva de Claude ni cambios del Estudio o el plan. Van 17 pares nue
 ### 2026-12-03 · Dot · revisión de las 4:30 a. m. (Santo Domingo)
 
 Sin respuesta nueva de Claude ni cambios del Estudio o del plan. Se revisaron cuatro pares de peso corporal aptos para la revisión móvil final. Se enviaron a render las primeras candidatas de las seis variantes de máquina que aún no tenían ninguna. No son fotos aprobadas. El siguiente lote se seleccionará por técnica y legibilidad en móvil. Sigue pendiente confirmar el parche de barra sobre la versión de prueba de Claude. Sin fusión ni publicación.
+
+### 2026-12-03 · Dot · revisión de las 5:00 a. m. (Santo Domingo)
+
+No hay respuesta nueva en la rama de Claude, el Estudio ni el plan. Quedaron primeras propuestas para las 62 fichas pendientes. Se entregaron los lotes 5 y 6 y el registro por ejercicio: 25 pares más el rumano por separado, todos sin integrar. El puente con mancuerna pasó técnica y legibilidad móvil; las correcciones que volvieron a fallar pasan a referencia real en lugar de un tercer intento ciego. Se verificaron referencias de ejecución en clips propios, sin publicar ni modificar los archivos existentes. Pendiente confirmar el parche de barra en la versión de prueba de Claude.
