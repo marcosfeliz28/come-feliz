@@ -31,6 +31,10 @@ export const en: Translation = {
     perWeek: '{{amount}} per week',
     confirm: 'Confirm',
   },
+  macrosArea: {
+    sections: 'Sections within Macros',
+    weightHint: 'Between 30 and 300 kilograms, following the app’s existing validation',
+  },
   meals: {
     breakfast: 'Breakfast',
     lunch: 'Lunch',
@@ -1030,9 +1034,10 @@ export const en: Translation = {
     reduceMotionOn: 'On',
     reduceMotionOff: 'Off',
     reduceMotionHint: 'System follows your phone’s setting. On limits animations and transitions.',
-    startTitle: 'When the app opens',
+    startTitle: 'Legacy preference',
     startToday: 'Today',
     startPlans: 'Plans',
+    startHint: 'The app always opens Home. This value is kept when restoring older backups.',
     title: 'Settings',
     plan: 'Your plan',
     profile: 'Profile',

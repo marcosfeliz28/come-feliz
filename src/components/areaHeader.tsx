@@ -48,7 +48,7 @@ export function MacrosSwitch({ value }: { value: 'today' | 'progress' }) {
       <Segmented<'today' | 'progress'>
         value={value}
         onChange={(next) => {
-          if (next !== value) router.navigate(next === 'today' ? '/' : '/progress');
+          if (next !== value) router.navigate(next === 'today' ? '/today' : '/progress');
         }}
         options={[
           { value: 'today', label: t('tabs.today') },

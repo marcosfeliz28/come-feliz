@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { Text } from '../components/typography';
@@ -6,17 +7,16 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { LogoCEntrance } from '../components/LogoCEntrance';
 import { PAQUETE_OBJECTS } from '../components/paqueteUnico';
-import { PlansWelcome } from '../components/PlansWelcome';
 import { TopInsetCover } from '../components/TopInsetCover';
 import { ActivityFields, AboutYouFields, GoalFields, GoalsProblemNote, MacroStyleFields, useProfileForm } from '../components/ProfileForm';
 import { Body, Button, Card, OptionCard, Small, Title } from '../components/ui';
-import { BRAND, FEATURES } from '../config';
+import { BRAND } from '../config';
 import { setWeight } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
 import { formatNumber } from '../lib/format';
 import { calculateGoals, MAX_PROTEIN_G, macroPercents, proteinCap } from '../lib/nutrition';
-import type { StartTab } from '../lib/plans';
+import { sanitizeReturnTo } from '../lib/navigation';
 import type { AppMode } from '../lib/types';
 import { useApp } from '../store/app';
 import { font, spacing, useColors } from '../theme';
@@ -28,12 +28,12 @@ export default function OnboardingScreen() {
   const c = useColors();
   const insets = useSafeAreaInsets();
   const locale = currentLocale();
+  const params = useLocalSearchParams<{ returnTo?: string | string[] }>();
+  const returnTo = sanitizeReturnTo(params.returnTo);
+  const existingProfile = useApp((s) => s.profile);
   const saveProfile = useApp((s) => s.saveProfile);
   const setMode = useApp((s) => s.setMode);
   const setStartTab = useApp((s) => s.setStartTab);
-  // The two paths of the first screen (proposal v2, section 1): only where the plans preview is on.
-  const [path, setPath] = useState<StartTab | null>(FEATURES.plansPreview ? null : 'today');
-  const [pathError, setPathError] = useState(false);
   const [mode, chooseMode] = useState<AppMode>('simple');
   const form = useProfileForm();
   const [step, setStep] = useState(0);
@@ -44,10 +44,6 @@ export default function OnboardingScreen() {
   const percents = goals ? macroPercents(goals) : null;
 
   const next = () => {
-    if (step === 0 && !path) {
-      setPathError(true);
-      return;
-    }
     if (step === 1 && !form.aboutValid) {
       form.setShowErrors(true);
       return;
@@ -62,9 +58,10 @@ export default function OnboardingScreen() {
     try {
       await setWeight(todayKey(), profile.weightKg);
       await setMode(mode);
-      await setStartTab(path ?? 'today');
-      // Saving the profile switches the navigator to the main tabs.
+      // Keep the legacy preference for backup compatibility; Inicio no longer auto-redirects.
+      await setStartTab(returnTo === '/plans' ? 'plans' : 'today');
       await saveProfile(profile);
+      router.replace(returnTo);
     } finally {
       setSaving(false);
     }
@@ -72,20 +69,8 @@ export default function OnboardingScreen() {
 
   const f = (n: number) => formatNumber(n, locale);
 
-  // With the plans preview, the first screen is the two paths in the area's own style.
-  if (step === 0 && FEATURES.plansPreview) {
-    return (
-      <PlansWelcome
-        path={path}
-        showError={pathError}
-        onPick={(p) => {
-          setPath(p);
-          setPathError(false);
-        }}
-        onStart={next}
-      />
-    );
-  }
+  // Existing people never see setup again, including through an old /onboarding deep link.
+  if (existingProfile) return <Redirect href={returnTo} />;
 
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.background }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>

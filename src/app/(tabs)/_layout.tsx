@@ -1,32 +1,36 @@
-import { Tabs } from 'expo-router/js-tabs';
-import { useTranslation } from 'react-i18next';
+import { Redirect, Stack, usePathname } from 'expo-router';
 
-import { EdTabBar } from '../../components/EdTabBar';
-import { FONT_FAMILY, useColors } from '../../theme';
+import { sanitizeReturnTo } from '../../lib/navigation';
+import { useApp } from '../../store/app';
+import { useColors } from '../../theme';
 
-export default function TabsLayout() {
-  const { t } = useTranslation();
+/**
+ * Area screens share a stack, not a global bottom bar. Each area owns its local controls.
+ * Guests are redirected before an area screen mounts, so no private diary, plan or message data renders.
+ */
+export default function AreaStackLayout() {
   const c = useColors();
+  const pathname = usePathname();
+  const hasProfile = useApp((state) => state.profile !== null);
+
+  if (!hasProfile) {
+    return <Redirect href={{ pathname: '/onboarding', params: { returnTo: sanitizeReturnTo(pathname) } }} />;
+  }
+
   return (
-    <Tabs
-      // Back from Progreso or Ajustes returns to the area they were opened from.
-      backBehavior="history"
-      tabBar={(props) => <EdTabBar {...props} />}
+    <Stack
       screenOptions={{
         headerShown: false,
-        headerStyle: { backgroundColor: c.background },
-        headerTitleStyle: { color: c.text, fontFamily: FONT_FAMILY, fontWeight: '700' },
-        headerShadowVisible: false,
-        sceneStyle: { backgroundColor: c.edBackground },
+        contentStyle: { backgroundColor: c.edBackground },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: t('tabs.macros') }} />
-      <Tabs.Screen name="training" options={{ title: t('tabs.exercises') }} />
-      <Tabs.Screen name="log" options={{ title: t('tabs.log') }} />
-      <Tabs.Screen name="plans" options={{ title: t('tabs.plans') }} />
-      <Tabs.Screen name="coach" options={{ title: t('tabs.coach') }} />
-      <Tabs.Screen name="progress" options={{ title: t('tabs.progress') }} />
-      <Tabs.Screen name="settings" options={{ title: t('tabs.settings') }} />
-    </Tabs>
+      <Stack.Screen name="today" />
+      <Stack.Screen name="training" />
+      <Stack.Screen name="log" />
+      <Stack.Screen name="plans" />
+      <Stack.Screen name="coach" />
+      <Stack.Screen name="progress" />
+      <Stack.Screen name="settings" />
+    </Stack>
   );
 }

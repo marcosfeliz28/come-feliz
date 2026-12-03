@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, Pressable, useWindowDimensions, View, type ImageSourcePropType, type ScrollView } from 'react-native';
@@ -43,7 +43,7 @@ import {
 import { currentLocale } from '../../i18n';
 import { microsTitleKey, shouldStackHoyCards } from '../../lib/hoyLayout';
 import { currentCoachMessage, dismissCoachMessage, tipOfDay, type LiveMessage } from '../../lib/coachMessages';
-import { addDays, daysBetween, todayKey } from '../../lib/dates';
+import { addDays, dateParam, daysBetween, todayKey } from '../../lib/dates';
 import { HABITS_KV, sanitizeHabits, toggleHabit, type Habit, type HabitsState } from '../../lib/habits';
 import type { Fast } from '../../lib/fasting';
 import { sanitizeGoals } from '../../lib/validate';
@@ -54,7 +54,6 @@ import { useDayChange } from '../../lib/dayChange';
 import { useForeground } from '../../lib/foreground';
 import { useReducedMotion } from '../../lib/motion';
 import { sumTotals } from '../../lib/nutrition';
-import { takeStartRedirect } from '../../lib/plans';
 import { shouldShowWeightRow } from '../../lib/weighFrequency';
 import { hasFeature } from '../../lib/tiers';
 import { suggestedMeal } from '../../lib/meals';
@@ -91,8 +90,10 @@ export default function TodayScreen() {
   /** A message the coach sent from his panel (none while the server part is off). */
   const [coachMessage, setCoachMessage] = useState<LiveMessage | null>(null);
   const reducedMotion = useReducedMotion();
+  const params = useLocalSearchParams<{ date?: string }>();
+  const requestedDate = dateParam(params.date);
 
-  const [date, setDate] = useState(todayKey());
+  const [date, setDate] = useState(requestedDate);
   const [entries, setEntries] = useState<LogEntry[]>([]);
   const [water, setWaterState] = useState(0);
   const [weight, setWeight] = useState<WeightRow | null>(null);
@@ -186,12 +187,6 @@ export default function TodayScreen() {
     }
   }, [date, setCelebration]);
 
-  // Where the app opens (Settings → «Al abrir la app»): «Retos y planes», once per launch.
-  const startTab = useApp((s) => s.startTab);
-  useEffect(() => {
-    if (takeStartRedirect(startTab, FEATURES.plansPreview)) router.navigate('/plans');
-  }, [startTab]);
-
   // A copied or saved meal was added (or undone) while this screen is open: show it.
   const reloadRef = useRef(reload);
   useEffect(() => {
@@ -203,7 +198,7 @@ export default function TodayScreen() {
 
   // True while the user is looking at "today": after midnight the screen moves to the new day.
   // A past day chosen on purpose is kept.
-  const followToday = useRef(true);
+  const followToday = useRef(requestedDate === todayKey());
   const goTo = (key: string) => {
     followToday.current = key === todayKey();
     setDate(key);
@@ -212,6 +207,21 @@ export default function TodayScreen() {
     const now = todayKey();
     setDate((d) => (followToday.current || d > now ? now : d));
   }, []);
+
+  // Saving can return to an already-mounted Today screen. Follow the route's day in both that
+  // case and a fresh mount, so the new entries and their undo offer are visible together.
+  useEffect(() => {
+    const next = dateParam(params.date);
+    let active = true;
+    queueMicrotask(() => {
+      if (!active) return;
+      followToday.current = next === todayKey();
+      setDate(next);
+    });
+    return () => {
+      active = false;
+    };
+  }, [params.date]);
 
   useFocusEffect(
     useCallback(() => {

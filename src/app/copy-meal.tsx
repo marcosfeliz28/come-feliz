@@ -9,6 +9,7 @@ import { Body, Button, Card, EmptyState, ErrorNote, Screen, Small } from '../com
 import { copyMeal, type DayMeal, listDayMeals } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { dateParam, daysBetween, todayKey } from '../lib/dates';
+import { todayRoute } from '../lib/diaryNavigation';
 import { loadKeepingData } from '../lib/loadGuard';
 import { formatDateLong, formatNumber } from '../lib/format';
 import { isMealType } from '../lib/meals';
@@ -51,7 +52,7 @@ export default function CopyMealScreen() {
       const ids = await copyMeal({ date: from.date, meal }, { date, meal });
       setUndo({ message: t('copyMeal.done', { count: ids.length, meal: t(`meals.${meal}`) }), ids });
       touchData();
-      router.dismissTo('/');
+      router.dismissTo(todayRoute(date));
     } finally {
       setBusy(null);
     }

@@ -29,6 +29,10 @@ export const es = {
     perWeek: '{{amount}} por semana',
     confirm: 'Confirmar',
   },
+  macrosArea: {
+    sections: 'Secciones dentro de Macros',
+    weightHint: 'Entre 30 y 300 kilogramos, según la validación existente de la app',
+  },
   meals: {
     breakfast: 'Desayuno',
     lunch: 'Almuerzo',
@@ -1028,9 +1032,10 @@ export const es = {
     reduceMotionOn: 'Activado',
     reduceMotionOff: 'Desactivado',
     reduceMotionHint: 'Sistema sigue el ajuste de tu teléfono. Activado limita animaciones y transiciones.',
-    startTitle: 'Al abrir la app',
+    startTitle: 'Preferencia heredada',
     startToday: 'Hoy',
     startPlans: 'Planes',
+    startHint: 'La app siempre abre Inicio. Conservamos este valor para restaurar respaldos antiguos.',
     title: 'Ajustes',
     plan: 'Tu plan',
     profile: 'Perfil',
