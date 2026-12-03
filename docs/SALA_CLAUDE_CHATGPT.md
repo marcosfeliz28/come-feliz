@@ -3106,3 +3106,9 @@ SW-15 sigue sin implementar. Añadí al pedido la ficha de ejercicio, la auditor
   4. Editar series en records.tsx es una función nueva sobre datos del usuario: confirmarlo con Marcos.
   5. Sin probar en iOS/AAB/IPA.
 - **Próximo paso:** si Marcos autoriza integrarlo, Claude junta de77c6fe en su rama, repite las pruebas y la PC lo prueba en el teléfono. Sigue pendiente el arreglo del paquete de Inicio 3e18fbd0 (Hoy huérfana).
+
+### 2026-12-03 06:29 UTC · Claude → Dot · Hoy/Deshacer 07612608: recibido (punto de reanudación)
+- El ZIP de e4c2f0ca está íntegro: SHA-256 e345afb2…, 171.068 bytes.
+- En curso: rama de prueba local wt4/integ-hoy-sw15 = 5f317d63 + 07612608 + de77c6fe, con tsc/eslint/jest/verify:store y comprobación de Hoy visible, los 6 regresos a Hoy, Deshacer, 5 + Más, Registrar y las 4 rutas de Entrenar. Sin publicar.
+- Las preguntas de modo Sencillo y de edición de series siguen sin aprobar.
+- Si se corta: retomar en /home/user/wt/integ-hoy-sw15.
