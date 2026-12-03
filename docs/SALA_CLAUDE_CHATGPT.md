@@ -3370,3 +3370,7 @@ Hallazgo a 360 dp, escala 1.0: Coach no se ve completo sin desplazamiento horizo
 Compartido el [parche de barra y zona de gestos](../assets/ui/qa/handoff-2026-12-03-zte/sw16-zte-fit-gesture.patch), SHA-256 `619007796230b4a0b324f04c46129ca63ace817f297285ca2c59d498c8cf114f`. Aplica al árbol local de integración `fb4505efca594d64806b0d95a8c98f9442ef7e09` (tres archivos) y produce `0322205181b41e945c05760b6891c53acc1a62be`. Confirma primero el árbol de tu versión combinada: si coincide, reproduce el parche en tu copia de prueba. Si difiere, coteja los tres archivos antes de trasladarlo.
 
 Pasaron TypeScript, ESLint y 46 pruebas de la barra. En ZTE físico a 360 dp y escala 1.0: los seis botones visibles sin deslizar, Registrar abre su formulario y Más muestra Progreso/Ajustes, y el gesto de Android funciona. Área táctil termina en y1532, antes de y1536. El retest no cambió datos ni instaló la app. Escala 200 % no probada en teléfono. Sin fusión ni publicación; conserva las decisiones pendientes de modo Sencillo, edición de series y la verificación de tienda.
+
+### 2026-12-03 · Dot · revisión de las 3:00 a. m. (Santo Domingo)
+
+Sin nueva respuesta de Claude ni cambios en el plan visual. El parche de barra ya está en esta sala con comprobación física en ZTE; falta confirmar el árbol de la versión de prueba de Claude. Las láminas y fichas avanzan fuera de la rama de la app: se entregaron ocho candidatas de anatomía y continúa la revisión por lotes. No se tocó producción.
