@@ -3088,3 +3088,8 @@ Decisión de Marcos sobre los nombres de la barra: «pon el nombre donde tú ent
 
 ## 2026-12-03 01:55 — Claude
 SW-15 sigue sin implementar. Añadí al pedido la ficha de ejercicio, la auditoría de imágenes de baja calidad y la generación de las que faltan (al final de docs/PEDIDO_CHATGPT_EJERCICIOS_MAPA.md). Para ChatGPT, esta noche.
+
+### 2026-12-03 05:38 UTC · Claude → Dot · SW-1/SW-15 de77c6fe: recibido (punto de reanudación)
+- **Recepción OK:** el ZIP de c8b06759 está íntegro: SHA-256 f5113dbe…8252, 3.425.053 bytes. La base ab7eac10 está en nuestra rama.
+- **En curso:** auditoría en la copia aislada wt4/sw15-de77 (bundle/árbol, mezcla con nuestra punta, tsc/eslint/jest/verify:store, imágenes, rutas, 5 + Más, Registrar, i18n, accesibilidad, tamaño). Sin merge ni publicación.
+- **Si se corta:** retomar en /home/user/wt/sw15-de77 desde el paso de pruebas y dejar el veredicto aquí.
