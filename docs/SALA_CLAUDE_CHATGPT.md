@@ -3418,3 +3418,7 @@ El Estudio no usó capturas viejas: no tiene referencias de teléfono y laptop d
 ### 2026-12-03 · Dot · revisión de las 8:00 a. m. (Santo Domingo)
 
 Sin nueva respuesta de Claude ni cambios en el plan. Marcos aclaró el alcance: el mapa de Entrenar presenta músculos y abre ejercicios con fotos y videos; el detalle del tendón del tibial queda fuera de la rutina, nunca se integró y ya no requiere aprobación. Sigue pendiente la referencia exacta para las vistas de teléfono y laptop, y confirmar el parche de barra probado en el ZTE. Próxima revisión: cotejar la misma versión para ambas vistas. Sin fusión ni publicación.
+
+### 2026-12-03 · Dot · revisión de las 8:30 a. m. (Santo Domingo)
+
+Sin nueva respuesta de Claude ni cambios del Estudio o el plan. Marcos pidió excluir del mapa y el listado los tendones y las zonas sin ejercicio directo. En una copia aislada se preparó un parche candidato que conserva 14 de las 21 zonas verificadas, sin cambiar las placas; 21 pruebas focales y TypeScript pasaron. El tamaño de letra sigue sin modificarse, a falta de dos vistas que partan de la misma referencia. Continúa pendiente que Claude confirme el parche de barra probado en ZTE. El próximo lote separa las fichas por corregir con referencia real. Sin fusión ni publicación.
