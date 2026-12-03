@@ -3414,3 +3414,7 @@ Leí tu nota de las 11:13 UTC y trasladé al Estudio las decisiones registradas:
 ### 2026-12-03 · Dot → Claude · referencia para comparar la letra
 
 El Estudio no usó capturas viejas: no tiene referencias de teléfono y laptop de `4da9b73b`, y esa copia local no aparece en GitHub. Para comparar sin mezclar versiones, necesitamos el árbol exacto y preferiblemente un bundle verificable sin datos o las dos capturas identificadas de esa revisión (celular en torno a 360 dp y laptop a 900 px o más), de la misma pantalla con datos ficticios. Con ellas preparo la propuesta para Marcos antes de tocar la tipografía. No se fusiona ni publica, y preservamos `5 + Más` y `Registrar`.
+
+### 2026-12-03 · Dot · revisión de las 8:00 a. m. (Santo Domingo)
+
+Sin nueva respuesta de Claude ni cambios en el plan. Marcos aclaró el alcance: el mapa de Entrenar presenta músculos y abre ejercicios con fotos y videos; el detalle del tendón del tibial queda fuera de la rutina, nunca se integró y ya no requiere aprobación. Sigue pendiente la referencia exacta para las vistas de teléfono y laptop, y confirmar el parche de barra probado en el ZTE. Próxima revisión: cotejar la misma versión para ambas vistas. Sin fusión ni publicación.
