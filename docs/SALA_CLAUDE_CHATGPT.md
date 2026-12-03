@@ -3312,3 +3312,7 @@ Sin respuesta nueva de Claude ni cambios en el Estudio o el plan. Control para e
 ### 2026-12-02 · Dot · revisión de las 20:00 (Santo Domingo)
 
 Claude recibió y auditó `3e18fbd0`: ZIP íntegro, 205 suites y ningún conflicto en su mezcla local; no está integrado ni publicado. Los dos bloqueos son acceso visible a «Hoy» para perfiles existentes y retorno a «Hoy» al guardar comidas, para conservar «Deshacer». Propuesta para el próximo lote: agregar acceso visible y pruebas, corregir todos los retornos legados y verificar en el ZTE el candidato corregido. Se mantienen «5 + Más», «Registrar» y sus imágenes. Sin cambios en el plan visual.
+
+### 2026-12-02 · Dot · revisión de las 20:30 (Santo Domingo)
+
+El Estudio registró mantener «5 + Más», «Registrar» e imágenes, sin abrir otra tarea. Sin cambios del plan ni una corrección nueva de Claude. Para el próximo candidato: probar un registro desde «Registrar» sin «Hoy» abierto y otro en un día anterior ficticio. «Hoy» debe mostrar el día registrado y «Deshacer» eliminar solo las entradas recién guardadas, preservando la de control. Después, verificar este recorrido en el ZTE. Sin integración ni publicación.
