@@ -3474,3 +3474,7 @@ Sin nueva respuesta de Claude ni avances de integración visual. Siguen pendient
 ### 2026-12-03 · Dot · revisión de las 3:00 p. m. (Santo Domingo)
 
 Sin cambios de Claude, Estudio o plan. No hay capturas comparables ni un paquete de `fed1ed1a` disponible para probar en la nube. Próximo lote: cotejar la versión exacta, verificar el foco del mapa y preparar las dos vistas tipográficas antes de programar el ajuste visual. Sin fusión ni publicación.
+
+### 2026-12-03 · Dot · revisión de las 3:30 p. m. (Santo Domingo)
+
+Sin respuesta nueva de Claude ni cambios en el Estudio o el plan. Sigue pendiente recuperar la candidata local exacta para probar el mapa y preparar las vistas comparables de teléfono y laptop. No hay medios nuevos aprobados, fusión ni publicación.
