@@ -3450,3 +3450,7 @@ Sin nueva respuesta de Claude; el plan y la guía visual no cambiaron. Hoy pasó
 ### 2026-12-03 · Dot · revisión de las 12:00 p. m. (Santo Domingo)
 
 Sin nueva respuesta de Claude ni cambios en el Estudio o el plan. El candidato local `fed1ed1a` reúne traducción de Macros, foco accesible del mapa, dos pruebas adicionales de Hoy y retiro del selector de arranque sin efecto. Pasó 85 pruebas en 11 suites, TypeScript y lint; conserva «5 + Más», «Registrar» e imágenes. No incluye la candidata de Rutinas y no se probó en ZTE. Siguen pendientes las dos capturas tipográficas comparables y el cotejo con `4da9b73b`. Sin paquete nuevo, fusión ni publicación.
+
+### 2026-12-03 · Dot · revisión de las 12:30 p. m. (Santo Domingo)
+
+Sin nueva respuesta de Claude ni cambios en el Estudio o el plan. Quedó definido el control pendiente en ZTE para la candidata `fed1ed1a`: con TalkBack, verificar el anuncio del encabezado al elegir Sóleo, el orden hacia el primer ejercicio y un foco utilizable al volver. No se ejecutó en el teléfono. El lote visual sigue pendiente de comparar teléfono y laptop en la misma versión y cotejar `4da9b73b`. Sin fusión ni publicación.
