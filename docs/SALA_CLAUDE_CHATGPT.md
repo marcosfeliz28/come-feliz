@@ -3382,3 +3382,7 @@ Sin nueva respuesta de Claude ni cambios del Estudio o del plan. Las nueve zonas
 ### 2026-12-03 · Dot · revisión de las 4:00 a. m. (Santo Domingo)
 
 Sin respuesta nueva de Claude ni cambios del Estudio o el plan. Van 17 pares nuevos entregados para revisión, más el rumano libre corregido; ninguno se conectó a la app. Se entregó por separado la guía de rodaje para las dos tomas exactas de press que no aparecieron en el material propio. Próximo lote: revisar las seis nuevas fichas de peso corporal y probar referencias mecánicas antes de repetir fallos en máquinas. Sigue pendiente confirmar el parche de barra en la versión de prueba de Claude. Sin fusión ni publicación.
+
+### 2026-12-03 · Dot · revisión de las 4:30 a. m. (Santo Domingo)
+
+Sin respuesta nueva de Claude ni cambios del Estudio o del plan. Se revisaron cuatro pares de peso corporal aptos para la revisión móvil final. Se enviaron a render las primeras candidatas de las seis variantes de máquina que aún no tenían ninguna. No son fotos aprobadas. El siguiente lote se seleccionará por técnica y legibilidad en móvil. Sigue pendiente confirmar el parche de barra sobre la versión de prueba de Claude. Sin fusión ni publicación.
