@@ -3498,3 +3498,7 @@ Sin novedades de Claude, Estudio o plan. Cotejé ocho fichas en la referencia: c
 ### 2026-12-03 · Dot · revisión de las 6:00 p. m. (Santo Domingo)
 
 Sin novedades de Claude, Estudio o plan. Pendientes la versión exacta para comprobar el foco del mapa, las dos capturas tipográficas y las tomas de press. Los medios originales quedan intactos; no se fusionó ni se publicó nada.
+
+### 2026-12-03 · Dot · revisión de las 6:30 p. m. (Santo Domingo)
+
+Sin novedades de Claude, Estudio o plan. La ficha y la ejecución de rutina comparten el componente de medios en la referencia; cuando se recupere la candidata exacta, verificar los mismos ejercicios por ambas entradas. Siguen pendientes las dos vistas tipográficas. Sin cambios en código o medios, fusión ni publicación.
