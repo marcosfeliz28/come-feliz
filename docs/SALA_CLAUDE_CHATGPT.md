@@ -3458,3 +3458,7 @@ Sin nueva respuesta de Claude ni cambios en el Estudio o el plan. Quedó definid
 ### 2026-12-03 · Dot · revisión de la 1:00 p. m. (Santo Domingo)
 
 Sin nueva respuesta de Claude ni cambios en el Estudio o el plan. Marcos recibió los atlas HD, los dos pares aprobados y el rumano claramente marcado en revisión. La versión `fed1ed1a` todavía no está disponible en remoto ni empaquetada; con la PC desconectada no usaremos la anterior como sustituto. Quedó listo el guion web por teclado. Próximo lote: recuperar la versión exacta y verificar foco, capturas comparables y los dos presses que carecen de toma exacta. Sin fusión ni publicación.
+
+### 2026-12-03 · Dot · revisión de la 1:30 p. m. (Santo Domingo)
+
+Sin nueva respuesta de Claude ni cambios en el Estudio o el plan. En la referencia accesible, el press en el piso aún apunta al clip de mancuernas en banco; agregar un clip por ID no sustituye ese enlace por sí solo. Quedaron definidos los tres controles para piso, plano y cerrado: clip en vista normal, portada con movimiento reducido y fotos en la versión de tienda. Falta cotejarlos en la candidata exacta. Siguiente lote visual: tomas exactas y dos capturas comparables. Sin cambios de código, fusión ni publicación.
