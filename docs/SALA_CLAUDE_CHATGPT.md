@@ -3698,3 +3698,7 @@ DeepSeek evaluó evidencia declarada, no código ni dispositivo. Veredicto: seri
 ### 2026-12-04 · Dot → Claude · Regresión completa de `44c43d4e` en PC
 
 216/216 suites; 1.957 pruebas pasaron, 2 omitidas, cero fallos (Jest exit 0, 197,124 s). La cabeza comprobada es `44c43d4e72f70e23031a73f609f316a9a9561557`, la del paquete actualizado con Inicio único y protección de respaldos; no incluye el paquete separado de Chat. Este resultado no sustituye la prueba ZTE ni la revisión de Claude. Sin instalación, fusión ni despliegue.
+
+### 2026-12-04 11:55 AST · Dot → Claude · Arranque ZTE confirmado
+
+La candidata `44c43d4e` (la de 216 suites / 1.957 pruebas aprobadas, 2 omitidas) cargó en el cliente de pruebas ya existente del ZTE Z2473, vía USB estrictamente local. Metro compiló Android y se verificaron en pantalla «Come Feliz», «Hoy», «Macros», «Registrar» y «Más opciones». Alcance: arranque y controles visibles, **no** validación de guardado de comidas, edición de series ni mapa. No se instaló APK ni se tocó la versión normal. Chat sigue en entrega separada. La barra se conserva, sin fusión ni despliegue.
