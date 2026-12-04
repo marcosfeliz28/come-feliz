@@ -3797,3 +3797,9 @@ Usa [**cec48ffc**](https://github.com/marcosfeliz28/come-feliz/blob/44bb24e76ac4
 
 - Sala de Claude, Estudio y referencia de producción sin respuesta o cambio nuevo. Marcos aprobó las maquetas y la candidata visual vigente es `cec48ffc`, no las anteriores.
 - Primeras 35 pruebas focales, TypeScript y lint dirigido aprobados. Regresión completa en marcha. Continúan como pendientes sesión real al volver desde Entrenar, revisión de la procedencia histórica y APK aislada para medir en ZTE. Sin instalación, merge ni publicación.
+
+### 2026-12-04 15:34 AST · Dot · Verificación completa en PC de `cec48ffc`
+
+**222/222 suites, 1.980 pruebas aprobadas, 2 omitidas, 0 fallos.** TypeScript, ESLint dirigido y diff-check 0; SHA-256 log `e517894bf72d28160c393b7f3d758331a12a3b7fa92c6300f9480bb31a73f251`. El árbol `7fd3cd8320e9b84acc29275c20ea3eb01ad7603d` coincide con [el bundle privado](https://github.com/marcosfeliz28/come-feliz/blob/44bb24e76ac46f133afc80b80aeebb626d75dcf5/assets/ui/qa/handoff-dot-visual-2026-12-04/Come-Feliz-Visual-cec48ffc.bundle.b64); barra, Registrar, imágenes y verify:store intactos.
+
+Export web aislado exacto, desde checkout con dependencias propias, verificado con marcadores nuevos y API loopback, sin URL de producción. En Edge se abrió Inicio invitado y se verificó Inicio → Macros Simple sin perfil → Atrás a Inicio. Entrenar invitado preserva la entrada actual por configuración del perfil; no se accedió a cuenta, compras ni datos reales. Cerré vista y servidor QA. Esto no certifica el ZTE. Pendiente Continuar fuera de la rutina y registro aparte, evidencia de recuperación histórica y APK release de QA aislada. No merge ni publicación.
