@@ -81,14 +81,16 @@ afterEach(async () => {
 
 it('keeps the same live run beneath the bridge across logging and pops only once to continue', async () => {
   await mount();
-  await press('Registrar aparte');
+  const log = find('Registrar aparte')[0].props.onPress;
+  await act(async () => { log(); log(); });
   expect(mockPush).toHaveBeenCalledWith({ pathname: '/workout-library', params: { intent: 'log' } });
   mockState = { index: 3, routes: [tabs, run, bridge, library] };
   await act(async () => mockListeners.get('blur')?.());
   expect(find('Continuar rutina')).toHaveLength(0);
   mockState = { index: 2, routes: [tabs, run, bridge] };
   await act(async () => mockListeners.get('focus')?.());
-  await press('Continuar rutina');
+  const resume = find('Continuar rutina')[0].props.onPress;
+  await act(async () => { resume(); resume(); });
   expect(mockGoBack).toHaveBeenCalledTimes(1);
   expect(mockPush).toHaveBeenCalledTimes(1);
   expect(mockDismissTo).not.toHaveBeenCalled();
@@ -101,6 +103,7 @@ it.each(['forged-ticket', 'not-adjacent', 'wrong-route-key', 'run-unmounted'] as
   if (kind === 'run-unmounted') unmark();
   await mount();
   expect(find('Continuar rutina')).toHaveLength(0);
+  expect(find('Registrar aparte')).toHaveLength(0);
   await press('Ir a Entrenar');
   expect(mockDismissTo).toHaveBeenCalledWith('/(tabs)/training');
   expect(mockGoBack).not.toHaveBeenCalled();

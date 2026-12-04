@@ -13,7 +13,7 @@ export default function TrainingInProgressScreen() {
   const ticketValue = useLocalSearchParams<{ ticket?: string }>().ticket;
   const ticket = typeof ticketValue === 'string' ? ticketValue : '';
   const [ready, setReady] = useState(false);
-  const continuing = useRef(false);
+  const changingRoute = useRef(false);
 
   useEffect(() => {
     if (!navigation || !key || !ticket) return;
@@ -30,24 +30,25 @@ export default function TrainingInProgressScreen() {
       setReady(!!state && verifyTrainingBridge(state, key, ticket, owner, epoch, true));
     };
     void refresh();
-    const onFocus = navigation.addListener('focus', () => { void refresh(); });
+    const onFocus = navigation.addListener('focus', () => { changingRoute.current = false; void refresh(); });
     const onBlur = navigation.addListener('blur', () => { check++; setReady(false); });
     const account = subscribeAccountTransition(() => { void refresh(); });
     return () => { mounted = false; onFocus(); onBlur(); account(); };
   }, [navigation, key, ticket]);
 
   const fallback = () => router.dismissTo('/(tabs)/training');
-  const continueRun = async () => {
-    if (!navigation || !key || continuing.current) return;
-    continuing.current = true;
+  const changeRoute = async (action: 'continue' | 'log') => {
+    if (!navigation || !key || changingRoute.current) return;
+    changingRoute.current = true;
     const epoch = getAccountTransitionVersion();
     const owner = await getActiveAppUserId().catch(() => null);
     const state = navigation.getState();
     // Ignore stale presses after another route has already covered this bridge.
-    if (!state || state.routes[state.index]?.key !== key) { continuing.current = false; return; }
+    if (!state || state.routes[state.index]?.key !== key) { changingRoute.current = false; return; }
     if (!owner || isAccountTransitioning() || epoch !== getAccountTransitionVersion() ||
       !verifyTrainingBridge(state, key, ticket, owner, epoch)) return fallback();
-    navigation.goBack();
+    if (action === 'continue') navigation.goBack();
+    else router.push({ pathname: '/workout-library', params: { intent: 'log' } });
   };
 
   return (
@@ -55,12 +56,14 @@ export default function TrainingInProgressScreen() {
       <Stack.Screen options={{ title: '' }} />
       <PageHeader title={es ? 'Entrenar' : 'Train'} />
       {ready ? (
-        <Button title={es ? 'Continuar rutina' : 'Continue routine'} icon="play-outline" onPress={() => { void continueRun(); }} />
+        <Button title={es ? 'Continuar rutina' : 'Continue routine'} icon="play-outline" onPress={() => { void changeRoute('continue'); }} />
       ) : (
         <Button title={es ? 'Ir a Entrenar' : 'Go to Train'} onPress={fallback} />
       )}
-      <Button variant="secondary" title={es ? 'Registrar aparte' : 'Log separately'} icon="create-outline"
-        onPress={() => router.push({ pathname: '/workout-library', params: { intent: 'log' } })} />
+      {ready && (
+        <Button variant="secondary" title={es ? 'Registrar aparte' : 'Log separately'} icon="create-outline"
+          onPress={() => { void changeRoute('log'); }} />
+      )}
     </Screen>
   );
 }

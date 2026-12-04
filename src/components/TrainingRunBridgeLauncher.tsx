@@ -2,7 +2,7 @@ import { router, useNavigation, useRoute } from 'expo-router';
 import { useEffect, useState } from 'react';
 
 import { Button } from './ui';
-import { getAccountTransitionVersion, getActiveAppUserId, isAccountTransitioning } from '../lib/accountState';
+import { getAccountTransitionVersion, getActiveAppUserId, isAccountTransitioning, subscribeAccountTransition } from '../lib/accountState';
 import { markTrainingRun, offerTrainingBridge } from '../lib/trainingRunBridge';
 
 export function TrainingRunBridgeLauncher({ es }: { es: boolean }) {
@@ -20,10 +20,11 @@ export function TrainingRunBridgeLauncher({ es }: { es: boolean }) {
       unmark = markTrainingRun(key, owner, epoch);
       setIdentity({ owner, epoch });
     }).catch(() => undefined);
-    return () => { mounted = false; unmark?.(); };
+    const unsubscribe = subscribeAccountTransition(() => { unmark?.(); setIdentity(null); });
+    return () => { mounted = false; unmark?.(); unsubscribe(); };
   }, [key, navigation]);
 
-  if (!navigation || !key) return null;
+  if (!navigation || !key || !identity) return null;
   return (
     <Button
       variant="secondary"
@@ -34,7 +35,6 @@ export function TrainingRunBridgeLauncher({ es }: { es: boolean }) {
           ? offerTrainingBridge(state, key, identity.owner, identity.epoch)
           : undefined;
         if (nonce) router.push({ pathname: '/training-in-progress', params: { ticket: nonce } });
-        else if (!identity) router.push('/training-in-progress');
       }}
     />
   );
