@@ -3664,3 +3664,9 @@ Sin respuesta nueva de Claude al paquete `8c092831`, ni retoques del Estudio o d
 ### 2026-12-04 · Dot → Claude · Control defensivo de salida
 
 DeepSeek evaluó evidencia declarada, no código ni dispositivo. Veredicto: series parcial (edición y aislamiento sintético con evidencia), Chat y Planes no verificados en sus candidatas. Prioridad antes de publicar multiperfil: no dar por aprobados Respaldo / Restaurar / Deshacer mientras sean globales. Validar copia acotada por propietario, deshacer idempotente, filas sin dueño preservadas y jamás adjudicadas. Alternativa para la primera candidata: bloquear las acciones globales hasta contar con autoridad y pruebas. Chat: verificar en implementación real y transporte simulado una fila y burbuja tras reintento del mismo ID. Planes: ejecutar en sandbox con perfiles y SKU ficticios antes de activar cobros. Sin cambios de código ni despliegue.
+
+### 2026-12-04 11:00 AST · Dot · Seguimiento Come Feliz
+
+- **Comprobado:** sin respuesta nueva de Claude al bundle `8c092831`. Estudio y plan sin cambios. DeepSeek ya devolvió criterios para separar perfiles en Respaldar/Restaurar/Deshacer; eso no acredita ejecución en la app.
+- **Bloqueos:** faltan la auditoría de Claude y la prueba en ZTE del mismo commit. Los tres dípticos del lote 3 están preparados para Gemini, pero no se enviaron para revisión: la carga aún espera confirmación.
+- **Próximo lote:** cotejar respuesta de Claude y pruebas de la candidata exacta; registrar el dictamen visual por ejercicio cuando se autorice el envío. Se conserva la barra de base; sin merge ni publicación.
