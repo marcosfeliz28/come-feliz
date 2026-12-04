@@ -8,32 +8,39 @@ import { ListRow, ServiceHeading } from '../../components/coachServicesEditorial
 import { DisplayText, ED, EdBrand, EdScreen } from '../../components/editorial';
 import { Text } from '../../components/typography';
 import { BRAND, FEATURES } from '../../config';
+import { currentLocale } from '../../i18n';
 import { libraryAvailable, libraryExercises } from '../../lib/exerciseLibrary';
 import { useAdvanced } from '../../store/app';
 import { font, useColors } from '../../theme';
 
-type Tile = { key: string; href: Href; icon: keyof typeof Ionicons.glyphMap; advanced?: boolean };
+type Tile = { key: string; href: Href; icon: keyof typeof Ionicons.glyphMap };
 
 const tileKey = 'areas.training.explore.tiles.';
 const stepKey = 'areas.training.explore.steps.';
 const logDestination = { key: 'log', href: { pathname: '/workout-library', params: { intent: 'log' } }, icon: 'create-outline' } as const satisfies Tile;
 
+const routineDestination = { key: 'routines', href: '/routines', icon: 'list-outline' } as const satisfies Tile;
+const exerciseDestination = { key: 'exercises', href: '/workout-library', icon: 'barbell-outline' } as const satisfies Tile;
+const mapDestination = { key: 'map', href: '/workout-map', icon: 'body-outline' } as const satisfies Tile;
+const recordsDestination = { key: 'records', href: '/records', icon: 'trophy-outline' } as const satisfies Tile;
+
 const destinations: readonly Tile[] = [
-  { key: 'routines', href: '/routines', icon: 'list-outline' },
-  { key: 'exercises', href: '/workout-library', icon: 'barbell-outline' },
-  { key: 'map', href: '/workout-map', icon: 'body-outline' },
+  routineDestination,
+  exerciseDestination,
+  mapDestination,
   { key: 'create', href: '/routine-edit', icon: 'add-outline' },
   logDestination,
-  { key: 'records', href: '/records', icon: 'trophy-outline' },
-  { key: 'agenda', href: '/workout-agenda', icon: 'calendar-outline', advanced: true },
-  { key: 'progress', href: '/progress', icon: 'analytics-outline', advanced: true },
-  { key: 'tools', href: '/workout-tools', icon: 'construct-outline', advanced: true },
+  recordsDestination,
+  { key: 'agenda', href: '/workout-agenda', icon: 'calendar-outline' },
+  { key: 'progress', href: '/progress', icon: 'analytics-outline' },
+  { key: 'tools', href: '/workout-tools', icon: 'construct-outline' },
 ];
 
 export default function TrainingScreen() {
   const { t } = useTranslation();
   const c = useColors();
   const advanced = useAdvanced();
+  const es = currentLocale() === 'es';
   const { width, fontScale } = useWindowDimensions();
   const largeType = fontScale > 1.4 || font.body >= 22;
   const columns = width >= 320 && !largeType ? 2 : 1;
@@ -45,37 +52,62 @@ export default function TrainingScreen() {
     { key: 'records', href: '/records' } as const,
   ];
 
+  const renderTile = (tile: Tile, priority = false, fullWidth = false) => {
+    const logging = tile.key === 'log';
+    const title = !advanced && tile.key === 'routines'
+      ? (es ? 'Mis rutinas' : 'My routines')
+      : !advanced && tile.key === 'exercises'
+        ? (es ? 'Lista de ejercicios' : 'Exercise list')
+        : t(tileKey + tile.key);
+    const hint = logging ? t(stepKey + 'log') : undefined;
+
+    return (
+      <Pressable
+        key={tile.key}
+        accessibilityRole="button"
+        accessibilityLabel={title}
+        accessibilityHint={hint}
+        onPress={() => router.push(tile.href)}
+        style={({ pressed }) => ({
+          width: fullWidth || priority || columns === 1 ? '100%' : '47%',
+          flexGrow: 1, minHeight: priority || advanced ? 76 : 48,
+          borderWidth: 1, borderRadius: ED.cardRadius,
+          borderColor: priority ? c.primary : c.border, backgroundColor: c.edCard,
+          padding: 12, gap: 6, justifyContent: 'center', opacity: pressed ? 0.7 : 1,
+        })}
+      >
+        <Ionicons name={tile.icon} size={20} color={c.primary} accessible={false} />
+        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
+        {hint && <Text style={{ color: c.text, fontSize: font.body }}>{hint}</Text>}
+      </Pressable>
+    );
+  };
+
   return (
     <EdScreen contentStyle={{ paddingBottom: ED.group }}>
       <EdBrand look="split" />
       <View style={{ paddingHorizontal: ED.margin, paddingTop: 12, gap: 22 }}>
         <ServiceHeading eyebrow={t('areas.training.eyebrow')} title={t('areas.training.explore.title')} subtitle={t('areas.training.explore.subtitle')} />
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-          {destinations.filter((tile) => advanced || !tile.advanced).map((tile) => {
-            const logging = tile.key === 'log';
-            const title = t(tileKey + tile.key);
-            const loggingHint = t(stepKey + 'log');
-            return (
-              <Pressable
-                key={tile.key}
-                accessibilityRole="button"
-                accessibilityLabel={title}
-                accessibilityHint={logging ? loggingHint : undefined}
-                onPress={() => router.push(tile.href)}
-                style={({ pressed }) => ({
-                  width: columns === 2 ? '47%' : '100%',
-                  flexGrow: 1, minHeight: 76, borderWidth: 1, borderRadius: ED.cardRadius,
-                  borderColor: c.border, backgroundColor: c.edCard, padding: 12, gap: 6,
-                  justifyContent: 'center', opacity: pressed ? 0.7 : 1,
-                })}
-              >
-                <Ionicons name={tile.icon} size={20} color={c.primary} accessible={false} />
-                <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
-                {logging && <Text style={{ color: c.text, fontSize: font.body }}>{loggingHint}</Text>}
-              </Pressable>
-            );
-          })}
-        </View>
+        {advanced ? (
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+            {destinations.map((tile) => renderTile(tile))}
+          </View>
+        ) : (
+          <View style={{ gap: 16 }}>
+            {renderTile(routineDestination, true)}
+            <View style={{ gap: 8 }}>
+              <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: font.body }}>
+                {es ? 'Explorar' : 'Explore'}
+              </DisplayText>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+                {renderTile(mapDestination)}
+                {renderTile(exerciseDestination)}
+              </View>
+            </View>
+            {renderTile(logDestination, false, true)}
+            {renderTile(recordsDestination, false, true)}
+          </View>
+        )}
         {advanced && <View style={{ gap: 6 }}>
           <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: font.title }}>{t('areas.training.explore.guide')}</DisplayText>
           {steps.map((tile, index) => (

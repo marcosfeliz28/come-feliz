@@ -98,6 +98,10 @@ export default function RoutinesScreen() {
         subtitle={addExercise ? t('routines.addIntro', { name: addExercise.name[locale] }) : t('routines.intro')}
       />
 
+      {!addExercise && !advanced && (
+        <Button title={t('routines.new')} icon="add" disabled={full} onPress={() => router.push('/routine-edit')} />
+      )}
+
       {!addExercise && (
         <>
           <Segmented
@@ -185,9 +189,9 @@ export default function RoutinesScreen() {
           disabled={full}
           onPress={() => router.push({ pathname: '/routine-edit', params: { add: addExercise.id } })}
         />
-      ) : (
+      ) : advanced ? (
         <Button title={t('routines.new')} icon="add" disabled={full} onPress={() => router.push('/routine-edit')} />
-      )}
+      ) : null}
       {full && <Small>{t('routines.full', { max: ROUTINE_LIMITS.routines })}</Small>}
       <Small>{t('routines.privacy')}</Small>
     </Screen>
