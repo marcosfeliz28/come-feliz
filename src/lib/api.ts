@@ -4,7 +4,7 @@ import { API_URL } from '../config';
 import type { AiReportPayload } from './aiReport';
 import type { ChatWireMessage } from './chatClient';
 import type { SealedBox } from './e2e';
-import { dropSession, getSessionToken, type SessionResponse } from './session';
+import { dropSession, getSessionToken, sessionBelongsTo, type SessionResponse } from './session';
 import type { Locale } from './types';
 
 /** Client for the Cloudflare Worker. Contract: docs/API.md */
@@ -90,14 +90,16 @@ async function sessionToken(): Promise<string> {
  * POST with `Authorization: Bearer <session>`. If the server says the session expired or is invalid,
  * gets a new one and retries once (safe for analyze-photo: the retry reuses its Idempotency-Key).
  */
-async function authorized<T>(path: string, body: unknown, headers: Record<string, string>, timeoutMs: number): Promise<T> {
+async function authorized<T>(path: string, body: unknown, headers: Record<string, string>, timeoutMs: number, owner?: string): Promise<T> {
   const token = await sessionToken();
+  if (owner !== undefined && !sessionBelongsTo(token, owner)) throw new ApiError('account_changed', 401);
   try {
     return await request<T>(path, body, { ...headers, Authorization: `Bearer ${token}` }, timeoutMs);
   } catch (error) {
     if (!(error instanceof ApiError) || (error.code !== 'session_expired' && error.code !== 'session_invalid')) throw error;
     dropSession(token);
     const fresh = await sessionToken();
+    if (owner !== undefined && !sessionBelongsTo(fresh, owner)) throw new ApiError('account_changed', 401);
     return request<T>(path, body, { ...headers, Authorization: `Bearer ${fresh}` }, timeoutMs);
   }
 }
@@ -280,8 +282,8 @@ export function chatRegisterKey(publicKey: string): Promise<{ ok: boolean }> {
   return authorized('/v1/chat/key', { publicKey }, {}, 15_000);
 }
 
-export function chatSend(id: string, kind: 'text' | 'audio', box: SealedBox): Promise<{ seq: number; createdAt: number }> {
-  return authorized('/v1/chat/send', { id, kind, box }, {}, 30_000);
+export function chatSend(id: string, kind: 'text' | 'audio', box: SealedBox, owner?: string): Promise<{ seq: number; createdAt: number }> {
+  return authorized('/v1/chat/send', { id, kind, box }, {}, 30_000, owner);
 }
 
 export function chatList(after: number, window?: { latest?: boolean; before?: number }): Promise<{ messages: ChatWireMessage[]; more: boolean }> {

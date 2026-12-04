@@ -20,7 +20,7 @@ export type ChatDeps = {
   keys: () => Promise<BoxKeys>;
   info: () => Promise<{ coachBoxKey: string; myKey: string | null }>;
   registerKey: (publicKey: string) => Promise<unknown>;
-  send: (id: string, kind: 'text' | 'audio', box: SealedBox) => Promise<{ seq: number; createdAt: number }>;
+  send: (id: string, kind: 'text' | 'audio', box: SealedBox, expectedOwner?: string) => Promise<{ seq: number; createdAt: number }>;
   /** `after`: forward from a cursor (more = newer exist). `latest` / `before`: the newest page / the page before a message, oldest first (more = older exist). */
   list: (after: number, window?: { latest?: boolean; before?: number }) => Promise<{ messages: ChatWireMessage[]; more: boolean }>;
   read: (upTo: number) => Promise<unknown>;
@@ -118,8 +118,18 @@ export function mergeChat(a: readonly ChatMessage[], b: readonly ChatMessage[]):
 
 const newId = (random: Random) => toBase64Url(random(18));
 
+export type PendingChatText = { id: string; box: SealedBox; owner?: string };
+
+export function prepareChatText(deps: ChatDeps, s: ChatSession, text: string, owner?: string): PendingChatText {
+  return { id: newId(deps.random), box: seal(encodeText(text), s.me, [s.coachKey, s.me.publicKey], deps.random), owner };
+}
+
+export function sendPendingChatText(deps: ChatDeps, pending: PendingChatText) {
+  return deps.send(pending.id, 'text', pending.box, pending.owner);
+}
+
 export function sendChatText(deps: ChatDeps, s: ChatSession, text: string) {
-  return deps.send(newId(deps.random), 'text', seal(encodeText(text), s.me, [s.coachKey, s.me.publicKey], deps.random));
+  return sendPendingChatText(deps, prepareChatText(deps, s, text));
 }
 
 export function sendChatAudio(deps: ChatDeps, s: ChatSession, audio: AudioPayload) {

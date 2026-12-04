@@ -14,7 +14,7 @@ export type SessionFetcher = (body: SessionRequest) => Promise<SessionResponse>;
 export const SESSION_MESSAGE_PREFIX = 'come-feliz/session/v1';
 const REFRESH_MARGIN_MS = 5 * 60 * 1000;
 
-let current: { token: string; expiresAt: number } | null = null;
+let current: { token: string; expiresAt: number; appUserId: string } | null = null;
 let pending: Promise<string | null> | null = null;
 /** Bumped by `resetSession`, so a request started for the previous id doesn't become `current`. */
 let generation = 0;
@@ -86,7 +86,7 @@ async function createSession(fetchSession: SessionFetcher): Promise<string | nul
     const signature = toBase64Url(identity.sign(sessionMessage(appUserId, timestamp)));
     try {
       const res = await fetchSession({ appUserId, publicKey: identity.publicKey, timestamp, signature });
-      if (gen === generation) current = { token: res.token, expiresAt: Date.parse(res.expiresAt) };
+      if (gen === generation) current = { token: res.token, expiresAt: Date.parse(res.expiresAt), appUserId };
       return res.token;
     } catch (error) {
       // Removed from the account (unlinked or revoked from another phone, or the account was deleted):
@@ -125,6 +125,10 @@ export function getSessionToken(fetchSession: SessionFetcher): Promise<string | 
     pending = request;
   }
   return pending;
+}
+
+export function sessionBelongsTo(token: string, appUserId: string): boolean {
+  return current?.token === token && current.appUserId === appUserId;
 }
 
 /** Forgets `token` after the server rejected it, so the next call gets a new one. */
