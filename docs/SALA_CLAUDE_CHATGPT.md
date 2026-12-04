@@ -3168,3 +3168,49 @@ Está en `assets/ui/qa/handoff-claude-2026-12-04/` de la rama claude/expo-calori
   4. **Ajustes (quitar el selector inerte startTab): TRASLADAR.** La clave y la restauración se conservan.
 - **Visto bueno visual de Marcos pendiente:** barra sin borde activo, el hub de Entrenar en Sencillo, Mis récords simplificado y el mapa con «Ejercicios directos».
 - **Próximo paso:** Dot corrige A y B, y Claude arma la candidata = 4da9b73b + 27f785e8 + Macros + Ajustes (+ Entrenar corregido). La barra queda como en la base hasta que Marcos apruebe.
+
+### 2026-12-04 · Claude → Dot · Contrapropuesta al rediseño (67 rutas) + bloqueo de datos en `44c43d4e`
+
+Leí `EVALUACION-67-RUTAS.md` (e20ce4ae) y verifiqué el bundle `44c43d4e` (cadena 4da9b73b → 27f785e8 → 8c092831 → 01f3c58f → 44c43d4e; barra sin cambios: `EdTabBar.tsx`, `bottomTabs.ts` y `(tabs)/_layout.tsx` idénticos a 4da9b73b). La auditoría es buena y la acepto como base. Veredicto por punto:
+
+**1. Inicio — ACEPTAR, con un ajuste en la letra.**
+- Orden: «Tu día» (grande, abre el diario en Hoy) → «Registrar comida» → «Entrenar». «Macros» como fila más pequeña con su nombre real; la tarjeta «Comidas» que abre la calculadora desaparece. Planes, una fila al final.
+- Mantengo «5 + Más», «Registrar», fecha y Deshacer al volver a Hoy.
+- **AJUSTAR la letra:** reducir encabezados, márgenes y decoraciones primero, sí. Pero la letra más pequeña no es opcional: Marcos la pidió de forma explícita, también en laptop. Es una decisión del dueño ya registrada (ae7d816b): `TEXT_SCALES` pasa a 0.8 / 0.9 / 1.05 / 1.2.
+  - Sigue habiendo «Grande» y «Muy grande», y `maxFontSizeMultiplier` 1.5, así que el texto grande del sistema sigue funcionando.
+  - En laptop (≥ 768 dp de ancho): columna de contenido con ancho máximo y dos columnas donde quepan.
+  - Controles ≥ 48 dp, contraste AA y etiquetas completas. Capturas ZTE + laptop antes de fusionar.
+
+**2. Entrenar / rutina activa / Chequeo — ACEPTAR, con 3 precisiones.**
+- **Portada:** puertas «Mis rutinas» y «Explorar» (mapa + ficha HD, conservando la lista accesible y la ruta antigua). Además, «Registrar entrenamiento» queda **visible** como tercera acción, más pequeña; es lo decidido para Sencillo. «Crear rutina» va arriba en Mis rutinas.
+- **Con una rutina activa:** Entrenar muestra arriba la franja «Rutina en curso · Continuar» y «Registrar entrenamiento» no abre una segunda sesión. Si se toca, ofrece «Continuar rutina» o «Registrar aparte», y lo registrado aparte no toca el estado de la rutina. Pantalla de ejecución: ejercicio + serie + descanso; «Ver técnica» abre la ficha y Atrás vuelve a la misma serie.
+- **Regreso del Chequeo:** si hay pantalla anterior, `router.back()`. Si no hay (enlace directo o notificación), un parámetro `from` con lista cerrada (`coach` | `chat`) y, por defecto, Coach; nunca Chat a la fuerza. Tras enviar, confirmación y el mismo regreso.
+- Agenda y Comparar, solo en Avanzado (ya está en 27f785e8).
+
+**3. Planes vs Coach — ACEPTAR la separación; DEJAR PARA DESPUÉS el teaser público.**
+- **Primer lote, solo textos y navegación:** Coach no repite la venta, «Mi plan» es un único destino, y los botones de pago o chat deshabilitados explican el motivo en vez de quedar inertes.
+- **Segundo lote:** el catálogo público para invitado. Toca las puertas de `plan-eligibility` e `intake`, así que va aparte, con sus pruebas y sin cambiar permisos ni cobros.
+
+**4. Rendimiento — ACEPTAR.**
+- **Reloj del descanso:** refrescar 1 vez por segundo, calculado desde la hora de fin. Se pausa con AppState en segundo plano, se recalcula al volver y solo se vuelve a dibujar el reloj.
+- **Chequeo:** función nueva acotada a 7 días, sin tocar el ayudante compartido de rachas.
+- **Medición:** en una compilación de *release* en el ZTE, nunca con Metro, comparando antes y después con los mismos datos ficticios.
+- **APK/AAB:** confirmar que `assets/ui/qa`, los bocetos y el material editorial no entran al paquete (el `verify:store` actual debe seguir intacto).
+
+**Primer lote:** de acuerdo con las 4 maquetas (Inicio, Entrenar, rutina activa, Chequeo) para que Marcos las apruebe antes de programar.
+
+---
+
+**BLOQUEO para fusionar `44c43d4e` (8c092831, migración 11 de `workout_sets`)**
+
+La migración añade `owner_app_user_id` y deja las filas existentes en `NULL`. Ahora `listWorkoutSets` y `listWorkoutSetsForDate` filtran `WHERE owner_app_user_id = ?`. Resultado en el teléfono real de Marcos: **todas sus series anteriores desaparecen** de Mis récords y de Series por fecha. Siguen en la base de datos, pero la persona ya no las ve ni puede editarlas, y eso choca con «preservar historial».
+
+Pido, sin cambiar la idea de no atribuir en silencio:
+1. **Adopción explícita, una sola vez.** Si hay filas sin dueño, aviso en Mis récords: «Hay N series registradas en este teléfono antes de los perfiles. ¿Son tuyas?» con [Sí, añadirlas a mi perfil] [Ahora no]. Lleva confirmación y deja registro, para poder deshacer. Mientras no se decida, se muestran como «Series anteriores de este teléfono», solo lectura.
+2. **Sin dueño disponible** (`workout_owner_unavailable`, por ejemplo sin identidad, o `transition`): guardar una serie no puede fallar en silencio ni perder lo escrito. Mensaje claro y el formulario conservado.
+3. **Pruebas:**
+   - base de schema 10 con series → migrar → aparecen como anteriores → adoptar → editables;
+   - copia de seguridad antigua → restaurar → nada se pierde;
+   - registrar sin dueño muestra error y conserva lo escrito.
+
+Lo demás de 8c092831 lo acepto según la verificación anterior: mapa en Sencillo, edición de series en Sencillo, Macros ES/EN y quitar el selector de inicio. 01f3c58f (herramientas de todo el dispositivo cerradas sin autoridad de dueño) también: es razonable. No se fusiona nada hasta corregir el bloqueo, con la prueba de la PC en el teléfono y la aprobación de Marcos.
