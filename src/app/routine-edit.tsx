@@ -10,7 +10,7 @@ import { Button, Card, EmptyState, ErrorNote, Field, IconButton, ListRow, Loadin
 import { currentLocale } from '../i18n';
 import { exerciseThumb } from '../lib/exerciseThumb';
 import { loadKeepingData } from '../lib/loadGuard';
-import { ownExercise, searchOwn } from '../lib/ownExercises';
+import { canonicalOwnId, ownExercise, searchOwn } from '../lib/ownExercises';
 import { draftProblem, addRoutine, moveItem, ROUTINE_LIMITS, type Routine, type RoutineDraft, type RoutineItem, updateRoutine } from '../lib/routines';
 import { newRoutineId, readRoutines, writeRoutines } from '../lib/routineStore';
 import { timedUnit } from '../lib/workoutDisplay';
@@ -77,6 +77,7 @@ export default function RoutineEditScreen() {
   const [notFound, setNotFound] = useState(false);
   const [name, setName] = useState('');
   const [drafts, setDrafts] = useState<Draft[]>([]);
+  const [addNotice, setAddNotice] = useState<'duplicate' | 'full' | null>(null);
   const [query, setQuery] = useState('');
   const [errorKey, setErrorKey] = useState<string | null>(null);
 
@@ -95,8 +96,12 @@ export default function RoutineEditScreen() {
         setRoutines(list);
         setName(current?.name ?? '');
         const existing = (current?.items ?? []).map(toDraft);
-        const added = addId && ownExercise(addId) ? [newDraft(addId)] : [];
-        setDrafts([...existing, ...added]);
+        const selected = addId ? ownExercise(addId) : undefined;
+        const canonical = selected ? canonicalOwnId(selected.id) : null;
+        const alreadyThere = canonical !== null && existing.some((item) => ownExercise(item.exercise) && canonicalOwnId(item.exercise) === canonical);
+        const fullForAdd = canonical !== null && existing.length >= ROUTINE_LIMITS.items;
+        setAddNotice(alreadyThere ? 'duplicate' : fullForAdd ? 'full' : null);
+        setDrafts(canonical && !alreadyThere && !fullForAdd ? [...existing, newDraft(canonical)] : existing);
       },
       setLoadError,
       () => alive.current,
@@ -185,6 +190,13 @@ export default function RoutineEditScreen() {
 
       <Card style={{ gap: spacing.md }}>
         <SectionTitle>{t('routines.items')}</SectionTitle>
+        {addNotice && (
+          <Text accessibilityLiveRegion="polite" style={{ color: c.text, fontSize: font.small }}>
+            {addNotice === 'duplicate'
+              ? (locale === 'es' ? 'Este ejercicio ya está en la rutina.' : 'This exercise is already in the routine.')
+              : t('routines.itemsFull')}
+          </Text>
+        )}
         {drafts.length === 0 && <Small>{t('routines.noItems')}</Small>}
         {drafts.map((d, i) => {
           const exercise = ownExercise(d.exercise);

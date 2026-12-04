@@ -1,0 +1,89 @@
+import { act, create, type ReactTestRenderer } from 'react-test-renderer';
+import RoutineEditScreen from '../../app/routine-edit';
+import { ROUTINE_LIMITS, type Routine } from '../../lib/routines';
+
+const mockParams: { id?: string; add?: string } = {};
+let mockLocale: 'es' | 'en';
+let mockRoutines: Routine[];
+const mockWrite = jest.fn(async (_routines: Routine[]) => undefined);
+jest.mock('expo-router', () => ({
+  router: { back: jest.fn() }, Stack: { Screen: () => null },
+  useLocalSearchParams: () => mockParams,
+}));
+jest.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
+jest.mock('../../i18n', () => ({ currentLocale: () => mockLocale }));
+jest.mock('../../store/app', () => ({ useApp: () => jest.fn() }));
+jest.mock('../../lib/routineStore', () => ({
+  readRoutines: async () => mockRoutines,
+  writeRoutines: (routines: Routine[]) => mockWrite(routines),
+  newRoutineId: (() => { let id = 0; return () => String(++id); })(),
+}));
+jest.mock('../../lib/exerciseThumb', () => ({ exerciseThumb: () => undefined }));
+jest.mock('../../lib/workoutDisplay', () => ({ timedUnit: () => null }));
+jest.mock('../../components/ExerciseThumb', () => ({ ExerciseThumb: () => null }));
+jest.mock('../../theme', () => ({ font: {}, spacing: {}, useColors: () => ({}) }));
+jest.mock('../../lib/ownExercises', () => {
+  const canonicalOwnId = (id: string) => id === 'sentadilla-al-aire' ? 'squat' : id;
+  return {
+    canonicalOwnId,
+    ownExercise: (id: string) => ({
+      id: canonicalOwnId(id),
+      name: { es: canonicalOwnId(id), en: canonicalOwnId(id) },
+    }),
+    searchOwn: () => [],
+  };
+});
+jest.mock('../../components/typography', () => ({ Text: jest.requireActual('react-native').Text }));
+jest.mock('../../components/ui', () => {
+  const { createElement } = jest.requireActual<typeof import('react')>('react');
+  const { Text, View, Pressable, TextInput } = jest.requireActual<typeof import('react-native')>('react-native');
+  return {
+    Button: ({ title, onPress }: { title: string; onPress: () => void }) =>
+      createElement(Pressable, { accessibilityLabel: title, onPress }, createElement(Text, null, title)),
+    Field: ({ label, value }: { label: string; value: string }) => createElement(TextInput, { testID: label, value }),
+    Card: View, Screen: View, Small: Text, SectionTitle: Text, ListRow: View,
+    IconButton: View, EmptyState: View, ErrorNote: View, PageHeader: () => null, Loading: () => null,
+  };
+});
+
+let tree: ReactTestRenderer;
+const existing = { exercise: 'sentadilla-al-aire', sets: 4, reps: 7 };
+beforeEach(() => {
+  mockParams.id = 'qa-routine';
+  mockParams.add = 'squat';
+  mockLocale = 'es';
+  mockRoutines = [{ id: 'qa-routine', name: 'QA', items: [existing], createdAt: 1, updatedAt: 1 }];
+  mockWrite.mockClear();
+});
+afterEach(async () => { await act(async () => tree?.unmount()); });
+
+const open = async () => { await act(async () => { tree = create(<RoutineEditScreen />); }); };
+const sets = () => tree.root.findAll((node) => typeof node.type === 'string' && node.props.testID === 'routines.setsLabel');
+
+it.each([
+  ['es', 'Este ejercicio ya está en la rutina.'],
+  ['en', 'This exercise is already in the routine.'],
+] as const)('does not stage a second copy via an alias (%s)', async (locale, notice) => {
+  mockLocale = locale;
+  await open();
+  expect(JSON.stringify(tree.toJSON())).toContain(notice);
+  expect(sets()).toHaveLength(1);
+  expect(sets()[0].props.value).toBe('4');
+  expect(mockWrite).not.toHaveBeenCalled();
+});
+
+it('keeps a full editable routine within the item limit', async () => {
+  mockParams.add = 'bench';
+  mockRoutines[0].items = Array.from({ length: ROUTINE_LIMITS.items }, () => existing);
+  await open();
+  expect(JSON.stringify(tree.toJSON())).toContain('routines.itemsFull');
+  expect(sets()).toHaveLength(ROUTINE_LIMITS.items);
+  expect(mockWrite).not.toHaveBeenCalled();
+});
+
+it('stages a new exercise but does not save without confirmation', async () => {
+  mockParams.add = 'bench';
+  await open();
+  expect(sets().map((item) => item.props.value)).toEqual(['4', '3']);
+  expect(mockWrite).not.toHaveBeenCalled();
+});
