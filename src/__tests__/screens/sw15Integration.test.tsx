@@ -307,6 +307,32 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     }
   });
 
+
+  it.each(['es', 'en'] as const)('shows the exact direct row count, singular, and filtered zero in %s', async (locale) => {
+    await i18n.changeLanguage(locale);
+    await mount(<WorkoutMapScreen />);
+    const count = () => view().findAll(n => n.props.testID === 'sw15-results-count').at(-1);
+    expect(count()).toBeUndefined();
+    const region = sw15ActiveRegions('front').find((item) => item.id === 'pectoral')!;
+    await press(region[locale]);
+    const expected = sw15RegionExercises(region.id, 'all', locale);
+    expect(expected.length).toBeGreaterThan(1);
+    expect(visibleText(count()!)).toBe(expected.length + (locale === 'es' ? ' ejercicios directos' : ' targeted exercises'));
+    const catalogLabels = new Set(ownExercises().map((exercise) => exercise.name[locale]));
+    const tileLabels = [...new Set(view().findAll(n => typeof n.props.onPress === 'function')
+      .map(n => n.props.accessibilityLabel).filter((label): label is string => typeof label === 'string' && catalogLabels.has(label)))];
+    expect(tileLabels).toEqual(expected.map((exercise) => exercise.name[locale]));
+    const quad = sw15ActiveRegions('front').find((item) => item.id === 'cuadriceps')!;
+    await press(quad[locale]);
+    expect(visibleText(count()!)).toBe(locale === 'es' ? '1 ejercicio directo' : '1 targeted exercise');
+    await press('Cardio');
+    expect(visibleText(count()!)).toBe(locale === 'es' ? '0 ejercicios directos' : '0 targeted exercises');
+    expect(screenText()).toContain(locale === 'es'
+      ? 'Todavía no hay ejercicios verificados para esta zona y filtro.'
+      : 'There are no verified exercises for this area and filter yet.');
+    expect(() => control(ownExercise('extension-de-rodilla')!.name[locale])).toThrow();
+  });
+
   it('el Sóleo elegido de frente redirige a Espalda y conserva la zona exacta', async () => {
     await mount(<WorkoutMapScreen />);
     await press('Sóleo');

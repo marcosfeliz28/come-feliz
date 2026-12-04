@@ -30,6 +30,7 @@ const COPY = {
     related: 'Ejercicios directos', approximate: 'Zona orientativa; el dibujo no aísla este músculo.',
     noHits: 'Todavía no hay ejercicios verificados para esta zona y filtro.', select: 'Elige una zona para ver sus ejercicios.',
     viewResults: 'Ver ejercicios directos',
+    resultCount: (count: number) => count + (count === 1 ? ' ejercicio directo' : ' ejercicios directos'),
   },
   en: {
     title: 'Body map', back: 'Back', views: 'Atlas view', front: 'Front', rear: 'Rear',
@@ -39,6 +40,7 @@ const COPY = {
     related: 'Targeted exercises', approximate: 'Approximate area; the artwork does not isolate this muscle.',
     noHits: 'There are no verified exercises for this area and filter yet.', select: 'Choose an area to see its exercises.',
     viewResults: 'See targeted exercises',
+    resultCount: (count: number) => count + (count === 1 ? ' targeted exercise' : ' targeted exercises'),
   },
 } as const;
 
@@ -89,8 +91,16 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
   const insets = useSafeAreaInsets();
 
   const region = sw15Region(side, id);
-  const exercises = useMemo(() => region ? sw15RegionExercises(region.id, discipline, locale) : [], [discipline, locale, region]);
-  const exerciseIds = [...new Set(exercises.map((item) => canonicalOwnId(item.id)))].join(',');
+  const exercises = useMemo(() => {
+    if (!region) return [];
+    const unique = new Map<string, ReturnType<typeof sw15RegionExercises>[number]>();
+    for (const exercise of sw15RegionExercises(region.id, discipline, locale)) {
+      const key = canonicalOwnId(exercise.id);
+      if (!unique.has(key)) unique.set(key, exercise);
+    }
+    return [...unique.values()];
+  }, [discipline, locale, region]);
+  const exerciseIds = exercises.map((item) => canonicalOwnId(item.id)).join(',');
   const chooseSide = (value: Sw15Side, zone?: string) => {
     if (value === side && !zone) return;
     setFocusRequest(undefined);
@@ -160,7 +170,7 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
         </View>
       </View>
       <View style={section}>
-        <Sw15BodyMap side={side} selected={region} onSelect={(selected) => { setFocusRequest(undefined); setId(selected.id); }} />
+        <Sw15BodyMap side={side} selected={region} onSelect={(selected) => { setId(selected.id); setFocusRequest({ zone: selected.id }); }} />
         {region && (
           <Pressable accessibilityRole="button" onPress={showResults} style={{ minHeight: 48, justifyContent: 'center', paddingHorizontal: 8 }}>
             <Text accessibilityLiveRegion="polite" style={{ color: c.edMint, fontSize: font.body, fontWeight: '700', textAlign: 'center' }}>
@@ -210,11 +220,16 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
         >
           <Text accessible={false} style={heading}>{w.related}{region ? ' · ' + region[locale] : ''}</Text>
         </View>
+        {region && (
+          <Text testID="sw15-results-count" accessibilityLiveRegion="polite" style={{ color: c.edMint, fontSize: font.body, fontWeight: '700' }}>
+            {w.resultCount(exercises.length)}
+          </Text>
+        )}
         {region && SW15_APPROXIMATE.some((key) => key === region.id) && (
           <Text style={{ color: c.edMuted, fontSize: font.body }}>{w.approximate}</Text>
         )}
         {exercises.length === 0 && (
-          <Text accessibilityLiveRegion="polite" style={{ color: c.edMuted, fontSize: font.body }}>{region ? w.noHits : w.select}</Text>
+          <Text accessibilityLiveRegion={region ? undefined : 'polite'} style={{ color: c.edMuted, fontSize: font.body }}>{region ? w.noHits : w.select}</Text>
         )}
         {exercises.map((exercise) => (
           <Pressable
