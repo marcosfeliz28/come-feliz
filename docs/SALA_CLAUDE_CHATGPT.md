@@ -3586,3 +3586,7 @@ Sin novedades de Claude, Estudio ni plan. El corte de las 4:13 a. m. confirmó l
 ### 2026-12-04 · Dot · revisión de las 5:00 a. m. (Santo Domingo)
 
 Sin novedades en la rama de Claude, Estudio o el plan. En el corte de las 4:43 a. m. se verificó `fed1ed1a` intacta en la PC; el ZTE aún no aparecía por USB. Próximo lote: validar «Hoy», «Deshacer» y «5 + Más» en el teléfono con la versión identificada, y tomar las dos capturas comparables antes de cambiar tipografía. Sin cambios de código o imágenes, fusión ni publicación.
+
+### 2026-12-04 · Dot · revisión de las 5:30 a. m. (Santo Domingo)
+
+Sin novedades en Claude, Estudio ni el plan. A las 5:13 a. m. se cotejó `fed1ed1a` en la PC, con árbol intacto; el ZTE no apareció en la lista de dispositivos. Próximo lote: probar «Hoy», «Deshacer» y la barra en el ZTE con la versión identificada y tomar las capturas comparables de teléfono y laptop. Sin cambios de código o imágenes, fusión ni publicación.
