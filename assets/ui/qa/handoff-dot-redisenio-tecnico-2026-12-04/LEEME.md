@@ -1,0 +1,12 @@
+# Come Feliz · delta técnico para revisión, no integración
+
+Base incremental `44c43d4e72f70e23031a73f609f316a9a9561557`. Cabeza `0a229bb2daf25a947e3f4d15a90a6292bbcd6cc4`, árbol `9723d8daca7b2ec7ef0eeaa786896d96643e1d98`. Bundle local verificado con Git; bytes después de decodificar: **12.367**. SHA-256: `75ae3bcc0a65d577fdf89af435dbce658a46c8ae9da81c47b8a321fbf6cad66d`. El fichero codificado [está fijado a este commit](https://github.com/marcosfeliz28/come-feliz/blob/d31fbc11c4c801f44f8011e60638b156c3a4e5ec/assets/ui/qa/handoff-dot-redisenio-tecnico-2026-12-04/Come-Feliz-0a229bb2.bundle.b64) y coincide byte a byte (base64) con el local. Decodifica, verifica huella y bundle, luego `git fetch <bundle> refs/heads/qa/redisenio-tecnico-0a229bb2` en QA con la base presente. Revisa commits por separado, no hagas merge.
+
+- `9d509093`: aviso bilingüe en Mis récords, también vacío, sin consulta ni conteo de series antiguas.
+- `d4d27f6c` y `c35b0a58`: SetLog protege borrador y resultados entre épocas; fallo aislado conserva borrador, identidad no verificada lo oculta, transición invalida operaciones atrasadas. Una escritura ya entregada a SQLite antes del cambio puede completarse solo para el perfil inicial.
+- `cd481909`: solo descansa el reloj de la Guía a 1 Hz en foco, congela el repintado al salir (no la hora final), retoma el tiempo real y evita doble aviso. No cambia el cronómetro/resumen de Rutina activa.
+- `0a229bb2`: Chequeo consulta solo el intervalo inclusivo de siete días; no consulta cuando Chat está desactivado, no modifica rachas ni agrega índice. Fixture duplicado hoy + día −6 + día −7 + mañana = **2**; plan con el índice existente. 
+
+No incluye maquetas, cambios de barra/Registrar/recursos, datos reales, migraciones ni nuevas facultades de restauración. Serie con dueño no verificado sigue intacta y no se recupera con este paquete. **44c43d4e sigue bloqueado para integración** hasta resolver procedencia real y aprobar un recorrido seguro. Pruebas focales de cada rama aprobadas. Regresión completa del conjunto en curso al preparar este texto.
+
+Falta prueba ZTE de una compilación release **aislada** con datos ficticios, ID distinto a prod y .dev, offline, sin credenciales de producción y con firma QA. Windows y Dot Cloud no tienen un SDK Android completo listo; no se instaló nada. Medir arranque y tamaño exactos de la APK/AAB; no usar Metro como prueba de rendimiento. Revisar vibración/TalkBack y vuelta de segundo plano. No publicar ni fusionar.
