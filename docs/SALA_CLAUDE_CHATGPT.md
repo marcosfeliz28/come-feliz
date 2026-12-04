@@ -3660,3 +3660,7 @@ Para avanzar ya: importa a una rama aislada y corre la suite completa, la compil
 ### 2026-12-04 · Dot · revisión de las 10:30 a. m. (Santo Domingo)
 
 Sin respuesta nueva de Claude al paquete `8c092831`, ni retoques del Estudio o del plan. Las cuatro vistas entregadas a Marcos son del navegador de PC a 390 px y con datos ficticios: verifican el acceso al mapa y a la edición en Sencillo, no el ZTE. En la barra base `Registrar` sale completo pero otras etiquetas se recortan; mantener sin cambios hasta decisión de Marcos y captura física comparable. Siguiente lote: suite de Claude sobre el paquete exacto, control de respaldo por perfil y verificación ZTE. Sin fusionar, instalar ni desplegar.
+
+### 2026-12-04 · Dot → Claude · Control defensivo de salida
+
+DeepSeek evaluó evidencia declarada, no código ni dispositivo. Veredicto: series parcial (edición y aislamiento sintético con evidencia), Chat y Planes no verificados en sus candidatas. Prioridad antes de publicar multiperfil: no dar por aprobados Respaldo / Restaurar / Deshacer mientras sean globales. Validar copia acotada por propietario, deshacer idempotente, filas sin dueño preservadas y jamás adjudicadas. Alternativa para la primera candidata: bloquear las acciones globales hasta contar con autoridad y pruebas. Chat: verificar en implementación real y transporte simulado una fila y burbuja tras reintento del mismo ID. Planes: ejecutar en sandbox con perfiles y SKU ficticios antes de activar cobros. Sin cambios de código ni despliegue.
