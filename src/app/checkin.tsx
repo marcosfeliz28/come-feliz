@@ -6,14 +6,14 @@ import { Text } from '../components/typography';
 
 import { Button, Card, ErrorNote, Field, InfoNote, PageHeader, Screen, Segmented, Small } from '../components/ui';
 import { BRAND, FEATURES } from '../config';
-import { latestWeight, listLoggedDays } from '../db/repo';
+import { countCheckInLoggedDays, latestWeight } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { getLinkedAccount } from '../lib/accountState';
 import { ApiError } from '../lib/api';
 import { chatDeps } from '../lib/chatDeps';
 import { sendChatText, startChat } from '../lib/chatClient';
 import { CHECKIN_LIMITS, checkInText, weekStart, type CheckIn } from '../lib/checkin';
-import { addDays, todayKey } from '../lib/dates';
+import { todayKey } from '../lib/dates';
 import { formatDateLong, formatNumber } from '../lib/format';
 import { displayWeight, weightUnit } from '../lib/units';
 import { useApp } from '../store/app';
@@ -43,12 +43,13 @@ export default function CheckInScreen() {
   const week = weekStart(today);
 
   useEffect(() => {
+    if (!FEATURES.chat) return;
     latestWeight()
       .then((w) => setWeight(w ? { kg: w.kg, date: w.date } : null))
       .catch(() => {});
     // The last 7 days, today included: what the client can see in their own diary.
-    listLoggedDays(today)
-      .then((days) => setDaysLogged(days.filter((d) => d > addDays(today, -7)).length))
+    countCheckInLoggedDays(today)
+      .then(setDaysLogged)
       .catch(() => {});
   }, [today]);
 

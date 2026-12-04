@@ -70,6 +70,7 @@ import { runMigrations } from '../../db/migrate';
 import {
   addEntries,
   copyMeal,
+  countCheckInLoggedDays,
   deleteEntries,
   deleteSavedMeal,
   getDayComplete,
@@ -279,5 +280,34 @@ describe('backups with the new tables', () => {
     expect(inspectBackup(backup)).toMatchObject({ ok: false, detail: 'saved_meal_items: saved_meal_id' });
     db.close();
     mockState.db = null;
+  });
+});
+
+describe('weekly Check-in diary count', () => {
+  it('returns zero for an empty week and ignores dates outside it', async () => {
+    await phone();
+    await addEntries([entry('2026-11-23', 'lunch', 'Too old', 50), entry('2026-12-01', 'lunch', 'Tomorrow', 50)]);
+    await expect(countCheckInLoggedDays('2026-11-30')).resolves.toBe(0);
+  });
+
+  it('counts today, yesterday and day -6 once each across a month boundary', async () => {
+    await phone();
+    await addEntries([
+      entry('2026-11-27', 'lunch', 'Day -7', 50),
+      entry('2026-11-28', 'lunch', 'Day -6', 50),
+      entry('2026-12-04', 'lunch', 'Today', 50),
+      entry('2026-12-04', 'dinner', 'Same date', 50),
+      entry('2026-12-05', 'lunch', 'Tomorrow', 50),
+    ]);
+    await expect(countCheckInLoggedDays('2026-12-04')).resolves.toBe(2);
+    await addEntries([entry('2026-12-03', 'lunch', 'Yesterday', 50)]);
+    await expect(countCheckInLoggedDays('2026-12-04')).resolves.toBe(3);
+  });
+
+  it('counts all seven days, including across the new year', async () => {
+    await phone();
+    await addEntries(['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31',
+      '2027-01-01', '2027-01-02', '2027-01-03'].map((date) => entry(date, 'lunch', date, 50)));
+    await expect(countCheckInLoggedDays('2027-01-03')).resolves.toBe(7);
   });
 });

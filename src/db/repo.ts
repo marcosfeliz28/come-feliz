@@ -1,3 +1,4 @@
+import { addDays } from '../lib/dates';
 import type { Fast } from '../lib/fasting';
 import { APP_USER_ID_RE, getAccountTransitionVersion, isAccountTransitioning } from '../lib/accountState';
 import type { FoodItem, LogEntry, MacroTotals, MealType, MeasurementKind } from '../lib/types';
@@ -282,6 +283,17 @@ export async function listLoggedDays(until: string): Promise<string[]> {
     until,
   );
   return rows.map((r) => r.date);
+}
+
+/** Count days with a diary entry in the seven local calendar days ending on today. */
+export async function countCheckInLoggedDays(today: string): Promise<number> {
+  const db = await getDb();
+  const row = await db.getFirstAsync<{ n: number }>(
+    'SELECT COUNT(DISTINCT date) AS n FROM entries WHERE date BETWEEN ? AND ?',
+    addDays(today, -6),
+    today,
+  );
+  return row?.n ?? 0;
 }
 
 /* ---------- food cache & favorites ---------- */
