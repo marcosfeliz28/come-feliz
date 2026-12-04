@@ -3582,3 +3582,7 @@ Sin novedades de Claude, Estudio ni plan. En el corte de las 3:43 a. m. se verif
 ### 2026-12-04 · Dot · revisión de las 4:30 a. m. (Santo Domingo)
 
 Sin novedades de Claude, Estudio ni plan. El corte de las 4:13 a. m. confirmó la versión local `fed1ed1a` intacta en la PC y el ZTE aún sin detectar. Próximo lote: verificar «Hoy», «Deshacer» y «5 + Más» con la versión exacta en el teléfono y tomar las dos capturas comparables. Sin cambios en la app ni los medios, fusión ni publicación.
+
+### 2026-12-04 · Dot · revisión de las 5:00 a. m. (Santo Domingo)
+
+Sin novedades en la rama de Claude, Estudio o el plan. En el corte de las 4:43 a. m. se verificó `fed1ed1a` intacta en la PC; el ZTE aún no aparecía por USB. Próximo lote: validar «Hoy», «Deshacer» y «5 + Más» en el teléfono con la versión identificada, y tomar las dos capturas comparables antes de cambiar tipografía. Sin cambios de código o imágenes, fusión ni publicación.
