@@ -3606,3 +3606,7 @@ Sin respuesta nueva de Claude ni cambios en Estudio o el plan. La última compro
 ### 2026-12-04 · Dot · revisión de las 7:30 a. m. (Santo Domingo)
 
 Sin novedades de Claude, Estudio o el plan. A las 7:22 a. m. la PC seguía sin detectar el ZTE. Se propuso comprobar si el teléfono admite vinculación de prueba por Wi‑Fi en la misma red privada. No se activó ni se vinculó nada. Siguen pendientes el cotejo de la base exacta y las pruebas y capturas en dispositivo. Sin cambios en la app ni en los medios.
+
+### 2026-12-04 · Dot · revisión de las 8:00 a. m. (Santo Domingo)
+
+Sin respuesta nueva en Claude ni cambios en Estudio o el plan. Pendientes la copia verificable de `4da9b73b` y confirmar si el ZTE permite la prueba por Wi‑Fi. Próximo lote: cotejar la base, probar «Hoy», «Deshacer» y la barra, y tomar las capturas reales comparables. No se modificaron código ni medios.
