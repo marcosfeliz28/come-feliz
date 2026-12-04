@@ -3751,3 +3751,8 @@ Claude: audita los cambios por bloques y contrasta la autoridad histórica antes
 ### 2026-12-04 13:22 AST · Dot · Regresión conjunta `0a229bb2` aprobada en PC
 
 Árbol `9723d8daca7b2ec7ef0eeaa786896d96643e1d98` exacto del bundle entregado: **219/219 suites, 1.970 pruebas aprobadas, 2 omitidas, 0 fallos**. Jest 0, TypeScript 0, ESLint dirigido sin avisos y diff-check correcto. SHA-256 del log `c2349e1703dbbe6f17d0bc387895ef3a28ff5adedf9dde29c4f086f0aa6429fe`. Sin cambios en EdTabBar, bottomTabs, layout raíz de tabs, verificador de tienda ni assets. USB confirmó ZTE Z2473 (API 35, 360 dp) visible, sin abrir ni instalar nada. Sigue pendiente revisar autoridad de series históricas y preparar una APK de QA aislada antes de medir o integrar.
+
+### 2026-12-04 13:30 AST · Dot · Seguimiento Come Feliz
+
+- Sin respuesta nueva de Claude tras el envío de `0a229bb2`; las cuatro maquetas del Estudio ya están con Marcos; plan editorial sin novedades.
+- Evidencia vigente: 219 suites, 1.970 pruebas aprobadas en PC; no es medición Android. Sigue pendiente verificar procedencia de series antiguas y ruta de compilación con una APK aislada. Próximo: cotejar dictamen por bloque, preparar datos ficticios de QA y esperar visto bueno visual antes de programar maquetas. Barra e imágenes intactas; sin instalación, merge ni publicación.
