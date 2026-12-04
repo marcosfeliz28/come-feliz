@@ -22,7 +22,7 @@ import { Button, Card, ErrorNote, Field, IconButton, Loading, SectionTitle } fro
 /** What one set holds: weight and reps, or a time for the timed exercises. */
 type SetValues = { kg: number | null; reps: number | null; seconds: number | null };
 
-export type SetLogSaved = { setNo: number; records: string[] };
+export type SetLogSaved = { id: number; date: string; setNo: number; records: string[] };
 
 /**
  * The set log of one exercise: the last session's sets, today's sets and the form to log another. Used by
@@ -202,7 +202,7 @@ export function SetLog({ exercise, source, onSaved }: { exercise: OwnExercise; s
     setSavedNo(null);
     setRecords([]);
     try {
-      await addWorkoutSet({ date: day, exercise: id, setNo, ...input, source }, expectedOwner);
+      const savedId = await addWorkoutSet({ date: day, exercise: id, setNo, ...input, source }, expectedOwner);
       if (!stillCurrent(ticket, epoch, expectedOwner)) return;
       setWeightText('');
       setRepsText('');
@@ -212,7 +212,7 @@ export function SetLog({ exercise, source, onSaved }: { exercise: OwnExercise; s
       await load();
       if (!stillCurrent(ticket, epoch, expectedOwner)) return;
       touchData();
-      onSaved?.({ setNo, records: won });
+      onSaved?.({ id: savedId, date: day, setNo, records: won });
     } catch (error) {
       if (!stillCurrent(ticket, epoch, expectedOwner)) return;
       setInputError(error instanceof Error && error.message === 'workout_owner_unavailable' ? ownerNote : t('workout.saveError'));

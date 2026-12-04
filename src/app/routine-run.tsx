@@ -10,10 +10,9 @@ import { Text } from '../components/typography';
 import { Button, Card, EmptyState, ErrorNote, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { listWorkoutSetsForDate, type WorkoutSet } from '../db/repo';
 import { currentLocale } from '../i18n';
-import { todayKey } from '../lib/dates';
 import { loadKeepingData } from '../lib/loadGuard';
 import { canonicalOwnId, ownExercise } from '../lib/ownExercises';
-import { availableItems, setsDoneInRun, type Routine, type RoutineItem, unavailableItems } from '../lib/routines';
+import { availableItems, type Routine, type RoutineItem, unavailableItems } from '../lib/routines';
 import { readRoutines } from '../lib/routineStore';
 import { font, spacing, useColors } from '../theme';
 
@@ -46,7 +45,8 @@ export default function RoutineRunScreen() {
   const [records, setRecords] = useState<RunRecord[]>([]);
   const [finished, setFinished] = useState(false);
   const [daySets, setDaySets] = useState<WorkoutSet[] | null>(null);
-  const [startedAt] = useState(() => Date.now());
+  // Only successful SetLog writes from this mounted run are part of its summary.
+  const runSets = useRef(new Map<number, { step: number; date: string }>());
   const [techniqueOpen, setTechniqueOpen] = useState(false);
   const [savedByStep, setSavedByStep] = useState<Record<number, number>>({});
   const [restUntil, setRestUntil] = useState<number | null>(null);
@@ -70,7 +70,12 @@ export default function RoutineRunScreen() {
   // The day's sets for the summary, read when the run ends. A failed read is not «0 sets done».
   const [setsError, setSetsError] = useState(false);
   const loadSets = useCallback(() => {
-    void loadKeepingData(() => listWorkoutSetsForDate(todayKey()), setDaySets, setSetsError, () => alive.current);
+    const tracked = new Map(runSets.current);
+    void loadKeepingData(async () => {
+      const dates = [...new Set([...tracked.values()].map((set) => set.date))];
+      const rows = (await Promise.all(dates.map((date) => listWorkoutSetsForDate(date)))).flat();
+      return rows.filter((set) => tracked.get(set.id)?.date === set.date);
+    }, setDaySets, setSetsError, () => alive.current);
   }, []);
   useEffect(() => {
     if (finished) loadSets();
@@ -110,7 +115,7 @@ export default function RoutineRunScreen() {
           {setsError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={loadSets} />}
           {!setsError && steps.map((item, i) => {
             const name = ownExercise(item.exercise)?.name[locale] ?? item.exercise;
-            const done = setsDoneInRun(daySets ?? [], item.exercise, startedAt);
+            const done = (daySets ?? []).filter((set) => runSets.current.get(set.id)?.step === i).length;
             return (
               <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
                 <ExerciseThumb id={item.exercise} />
@@ -188,7 +193,9 @@ export default function RoutineRunScreen() {
         key={`${index}-${item.exercise}`}
         exercise={exercise}
         source="free"
-        onSaved={({ records: won }) => {
+        onSaved={({ id: savedId, date, records: won }) => {
+          if (runSets.current.has(savedId)) return;
+          runSets.current.set(savedId, { step: index, date });
           setSavedByStep((counts) => ({ ...counts, [index]: (counts[index] ?? 0) + 1 }));
           setRestUntil(Date.now() + 60000);
           if (won.length) setRecords((list) => [...list, ...won.map((text) => ({ name: exercise.name[locale], text }))]);

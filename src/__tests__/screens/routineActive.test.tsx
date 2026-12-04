@@ -9,9 +9,11 @@ jest.mock('expo-router', () => ({
   Stack: { Screen: () => null },
   useLocalSearchParams: () => ({ id: 'qa-routine' }),
 }));
-jest.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
+jest.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string, params?: { done?: number }) => key === 'routines.run.doneOf' ? `Total QA: ${params?.done}` : key }) }));
 jest.mock('../../i18n', () => ({ currentLocale: () => 'es' }));
-jest.mock('../../db/repo', () => ({ listWorkoutSetsForDate: jest.fn(async () => []) }));
+jest.mock('../../db/repo', () => ({
+  listWorkoutSetsForDate: jest.fn(async (date: string) => [{ id: 71, date, exercise: 'squat' }, { id: 98, date, exercise: 'squat' }]),
+}));
 jest.mock('../../lib/routineStore', () => ({
   readRoutines: jest.fn(async () => [{ id: 'qa-routine', name: 'QA', items: [{ exercise: 'squat', sets: 3, reps: 10 }] }]),
 }));
@@ -38,12 +40,12 @@ jest.mock('../../components/ui', () => {
 jest.mock('../../components/SetLog', () => {
   const { createElement, useState } = jest.requireActual<typeof import('react')>('react');
   const { View, TextInput, Pressable } = jest.requireActual<typeof import('react-native')>('react-native');
-  function SetLog({ onSaved }: { onSaved: (payload: { records: string[] }) => void }) {
+  function SetLog({ onSaved }: { onSaved: (payload: { id: number; date: string; records: string[] }) => void }) {
     const [draft, setDraft] = useState('');
     mockSetLogRender();
     return createElement(View, null,
       createElement(TextInput, { testID: 'series-qa-draft', value: draft, onChangeText: setDraft }),
-      createElement(Pressable, { accessibilityLabel: 'qa-save', onPress: () => onSaved({ records: [] }) }),
+      createElement(Pressable, { accessibilityLabel: 'qa-save', onPress: () => onSaved({ id: 71, date: '2026-12-04', records: [] }) }),
     );
   }
   return { SetLog };
@@ -83,6 +85,9 @@ it('conserva el borrador al alternar técnica, conserva la ficha y controla el d
     expect(JSON.stringify(tree!.toJSON())).toContain('Descanso · 1:14');
     await press('Saltar');
     expect(button('Saltar')).toBeUndefined();
+    await press('routines.run.finish');
+    expect(JSON.stringify(tree!.toJSON())).toContain('Total QA: 1');
+    expect(JSON.stringify(tree!.toJSON())).not.toContain('Total QA: 2');
   } finally {
     await act(async () => { tree?.unmount(); });
     AppState.currentState = originalState;
