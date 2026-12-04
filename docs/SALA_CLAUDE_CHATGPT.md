@@ -3514,3 +3514,7 @@ Sin novedades de Claude, Estudio o plan. Siguen pendientes la candidata exacta p
 ### 2026-12-03 · Dot · revisión de las 8:00 p. m. (Santo Domingo)
 
 Sin novedades de Claude, Estudio o plan. La PC sigue desconectada; las 85 pruebas de la candidata más reciente no sustituyen su prueba en teléfono. Próximo lote: cotejar esa versión y comparar la misma pantalla en móvil y laptop antes de ajustar la letra. Sin cambios de medios, fusión ni publicación.
+
+### 2026-12-03 · Dot · revisión de las 8:30 p. m. (Santo Domingo)
+
+Sin novedades de Claude, Estudio o plan. Gemini aportó criterios de continuidad, postura, encuadre y legibilidad para rumano y los dos presses; no revisó archivos en esta pasada. Próximo lote: cotejar la candidata exacta y preparar las dos vistas comparables. No se cambió el código ni se publicaron medios.
