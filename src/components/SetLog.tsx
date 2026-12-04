@@ -46,6 +46,8 @@ export function SetLog({ exercise, source, onSaved }: { exercise: OwnExercise; s
   const [loadError, setLoadError] = useState<'owner' | 'load' | null>(null);
   const [saving, setSaving] = useState(false);
   const owner = useRef<string | null>(null);
+  const verified = useRef(false);
+  const ownerEpoch = useRef<number | null>(null);
   const generation = useRef(0);
   const reading = useRef(0);
   const operation = useRef<symbol | null>(null);
@@ -64,6 +66,8 @@ export function SetLog({ exercise, source, onSaved }: { exercise: OwnExercise; s
 
   const clearPrivate = useCallback(() => {
     owner.current = null;
+    ownerEpoch.current = null;
+    verified.current = false;
     invalidate();
     setSets(null);
     setLoadError(null);
@@ -78,27 +82,34 @@ export function SetLog({ exercise, source, onSaved }: { exercise: OwnExercise; s
 
   const load = useCallback(async () => {
     if (isAccountTransitioning()) return;
-    const seq = ++reading.current;
     const epoch = getAccountTransitionVersion();
+    if (ownerEpoch.current !== null && ownerEpoch.current !== epoch) clearPrivate();
+    const seq = ++reading.current;
     const current = () => seq === reading.current && epoch === getAccountTransitionVersion() && !isAccountTransitioning();
+    let ownerResolved = false;
     try {
       const active = await getWorkoutJournalOwner();
       if (!current()) return;
-      if (!active) { setLoadError('owner'); return; }
+      if (!active) { verified.current = false; setLoadError('owner'); return; }
       if (owner.current && owner.current !== active) {
         clearPrivate();
         setLoadError('owner');
         return;
       }
+      ownerResolved = true;
       const rows = await listWorkoutSets(id);
       if (!current()) return;
       owner.current = active;
+      verified.current = true;
+      ownerEpoch.current = epoch;
       setToday(todayKey());
       setSets(rows.filter((row) => row.ownerAppUserId === active));
       setLoadError(null);
     } catch (error) {
       if (!current()) return;
-      setLoadError(error instanceof Error && error.message === 'workout_owner_unavailable' ? 'owner' : 'load');
+      const unavailable = error instanceof Error && error.message === 'workout_owner_unavailable';
+      if (!ownerResolved || unavailable) verified.current = false;
+      setLoadError(verified.current ? 'load' : 'owner');
     }
   }, [id, clearPrivate]);
 
@@ -118,7 +129,7 @@ export function SetLog({ exercise, source, onSaved }: { exercise: OwnExercise; s
   const ownerNote = locale === 'es'
     ? 'No pudimos verificar el perfil de entrenamiento. Inténtalo de nuevo.'
     : 'We could not verify your training profile. Try again.';
-  if (!sets) {
+  if (!sets || loadError === 'owner') {
     return loadError
       ? <ErrorNote text={loadError === 'owner' ? ownerNote : t('common.loadError')} onRetry={() => void load()} retryLabel={t('common.retry')} />
       : <Loading />;
@@ -157,7 +168,7 @@ export function SetLog({ exercise, source, onSaved }: { exercise: OwnExercise; s
 
   const add = async () => {
     const expectedOwner = owner.current;
-    if (!expectedOwner || operation.current || isAccountTransitioning()) return;
+    if (!expectedOwner || !verified.current || ownerEpoch.current !== getAccountTransitionVersion() || operation.current || isAccountTransitioning()) return;
     const ticket = generation.current;
     const epoch = getAccountTransitionVersion();
     // The day is read now, at saving: the set goes to the day it is logged, even after midnight.
@@ -214,14 +225,14 @@ export function SetLog({ exercise, source, onSaved }: { exercise: OwnExercise; s
     const expectedOwner = owner.current;
     const ticket = generation.current;
     const epoch = getAccountTransitionVersion();
-    if (!expectedOwner || s.ownerAppUserId !== expectedOwner || !stillCurrent(ticket, epoch, expectedOwner)) return;
+    if (!expectedOwner || !verified.current || ownerEpoch.current !== epoch || s.ownerAppUserId !== expectedOwner || !stillCurrent(ticket, epoch, expectedOwner)) return;
     Alert.alert(t('workout.deleteConfirm'), t('workout.setNo', { n: s.setNo }), [
       { text: t('common.cancel'), style: 'cancel' },
       {
         text: t('common.delete'),
         style: 'destructive',
         onPress: async () => {
-          if (!stillCurrent(ticket, epoch, expectedOwner)) return;
+          if (!verified.current || !stillCurrent(ticket, epoch, expectedOwner)) return;
           try {
             await deleteWorkoutSet(s.id, expectedOwner);
             if (!stillCurrent(ticket, epoch, expectedOwner)) return;
@@ -237,7 +248,7 @@ export function SetLog({ exercise, source, onSaved }: { exercise: OwnExercise; s
 
   return (
     <>
-      {loadError && <ErrorNote text={loadError === 'owner' ? ownerNote : t('common.loadError')} onRetry={() => void load()} retryLabel={t('common.retry')} />}
+      {loadError && <ErrorNote text={t('common.loadError')} onRetry={() => void load()} retryLabel={t('common.retry')} />}
       <Card style={{ gap: spacing.sm }}>
         <SectionTitle>{t('workout.lastTime')}</SectionTitle>
         {previous.length === 0 ? (

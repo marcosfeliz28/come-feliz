@@ -3,14 +3,17 @@ import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import { SetLog } from '../../components/SetLog';
 import { Button, ErrorNote, Field } from '../../components/ui';
 import i18n from '../../i18n';
+import { todayKey } from '../../lib/dates';
+import type { WorkoutSet } from '../../db/repo';
 import { ownExercise } from '../../lib/ownExercises';
 
 let mockOwner: string | null;
 let mockEpoch = 0;
+let mockFocus: (() => void) | undefined;
 let mockSwitching = false;
 let mockTransition: ((phase: 'begin' | 'end') => void) | undefined;
 const mockAdd = jest.fn<Promise<number>, [unknown, string?]>();
-const mockList = jest.fn(async (_exercise: string) => []);
+const mockList = jest.fn(async (_exercise: string): Promise<WorkoutSet[]> => []);
 const mockSaved = jest.fn();
 jest.mock('../../db/repo', () => ({
   listWorkoutSets: (id: string) => mockList(id),
@@ -31,7 +34,7 @@ jest.mock('../../store/app', () => ({
 }));
 jest.mock('expo-router', () => {
   const react = jest.requireActual<typeof import('react')>('react');
-  return { useFocusEffect: (cb: () => void) => react.useEffect(cb, [cb]) };
+  return { useFocusEffect: (cb: () => void) => react.useEffect(() => { mockFocus = cb; cb(); }, [cb]) };
 });
 jest.mock('@expo/vector-icons', () => ({ Ionicons: () => null, MaterialCommunityIcons: () => null }));
 jest.mock('react-native-reanimated', () => ({ getUseOfValueInStyleWarning: () => null }));
@@ -43,7 +46,7 @@ beforeEach(async () => {
   mockEpoch = 0;
   mockSwitching = false;
   mockAdd.mockReset().mockResolvedValue(1);
-  mockList.mockClear();
+  mockList.mockReset().mockResolvedValue([]);
   mockSaved.mockClear();
 });
 afterEach(async () => {
@@ -98,4 +101,25 @@ it('does not query series without an owner and offers retry instead of showing a
   expect(state.props.text).toBe('We could not verify your training profile. Try again.');
   await act(async () => { mockOwner = 'fixture-a'; await state.props.onRetry(); });
   expect(fields()).toHaveLength(2);
+});
+
+it.each(['missing', 'unavailable'] as const)('hides loaded series and capture during an unverified refresh (%s)', async (kind) => {
+  const row: WorkoutSet = { id: 1, ownerAppUserId: 'fixture-a', date: todayKey(), exercise: 'squat', setNo: 1, kg: 63.5, reps: 8, seconds: null, source: 'free', createdAt: 1 };
+  mockList.mockResolvedValue([row]);
+  await mount();
+  await fill();
+  expect(JSON.stringify(view!.toJSON())).toMatch(/63[.,]5 kg/);
+  const obsoleteSave = view!.root.findAllByType(Button).find((b) => b.props.title === i18n.t('workout.addSet'))!.props.onPress;
+  if (kind === 'missing') mockOwner = null;
+  else mockList.mockRejectedValueOnce(new Error('workout_owner_unavailable'));
+  await act(async () => { mockFocus?.(); });
+  expect(fields()).toHaveLength(0);
+  expect(view!.root.findAllByType(Button).some((b) => b.props.title === i18n.t('workout.addSet'))).toBe(false);
+  expect(JSON.stringify(view!.toJSON())).not.toMatch(/63[.,]5 kg/);
+  await act(async () => { obsoleteSave(); });
+  expect(mockAdd).not.toHaveBeenCalled();
+
+  const retry = view!.root.findByType(ErrorNote).props.onRetry;
+  await act(async () => { mockOwner = 'fixture-a'; await retry(); });
+  expect(fields().map((f) => f.props.value)).toEqual(['60,25', '8']);
 });
