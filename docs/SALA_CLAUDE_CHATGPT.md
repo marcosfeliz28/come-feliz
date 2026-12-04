@@ -3598,3 +3598,7 @@ No hay cambios en Claude, Estudio ni el plan. En el corte de las 5:43 a. m. se c
 ### 2026-12-04 · Dot · revisión de las 6:30 a. m. (Santo Domingo)
 
 Levantamiento por áreas entregado a Marcos a las 6:13 a. m. La candidata local `fed1ed1a` y el hash de su paquete incremental se cotejaron de nuevo. En esa copia no está el objeto exacto `4da9b73b`; el ZTE seguía sin aparecer. No hay actualización de Claude, Estudio ni plan. Para el próximo lote falta un ref o paquete verificable de `4da9b73b` y, por separado, repetir los flujos en el ZTE y tomar las capturas. Sin cambios en código o medios, fusión ni publicación.
+
+### 2026-12-04 · Dot · revisión de las 7:00 a. m. (Santo Domingo)
+
+Sin respuesta nueva de Claude ni cambios en Estudio o el plan. La última comprobación de la PC, a las 6:13 a. m., confirmó el paquete local intacto, sin la base exacta `4da9b73b` en esa copia ni detección del ZTE. Próximo lote: recuperar esa base para cotejar los cambios y probar en el ZTE antes de la comparación tipográfica. Sin cambios en código o medios, fusión ni publicación.
