@@ -3522,3 +3522,7 @@ Sin novedades de Claude, Estudio o plan. Gemini aportó criterios de continuidad
 ### 2026-12-03 · Dot · revisión de las 9:00 p. m. (Santo Domingo)
 
 No hay respuesta nueva de Claude ni cambios de Estudio o plan. El verificador de tienda en la referencia exporta Android; queda pendiente una comprobación por separado del paquete iOS. Para el próximo lote siguen pendientes el cotejo de la candidata y las dos capturas de la misma versión. Sin cambios de app, fusión ni publicación.
+
+### 2026-12-03 · Dot · revisión de las 9:30 p. m. (Santo Domingo)
+
+Sin novedades de Claude, Estudio ni plan. El control de medios de suplementos exige evidencias ligadas a los archivos exactos; no se cambiaron las imágenes. Próximo lote: cotejar la versión de prueba y preparar las capturas comparables de teléfono y laptop. Sin cambios en código, fusión ni publicación.
