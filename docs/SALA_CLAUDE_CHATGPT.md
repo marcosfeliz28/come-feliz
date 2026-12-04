@@ -3546,3 +3546,7 @@ Sin novedades de Claude, Estudio o plan. Sigue pendiente cotejar la candidata ex
 ### 2026-12-04 · Dot · revisión de las 12:00 a. m. (Santo Domingo)
 
 Sin novedades de Claude, Estudio o plan. Próximo lote: cotejar la versión exacta, retomar la prueba en el ZTE y comparar la misma pantalla en teléfono y laptop antes de ajustar tipografía. No se modificaron la app ni los medios; sin fusión ni publicación.
+
+### 2026-12-04 · Dot · revisión de las 12:30 a. m. (Santo Domingo)
+
+Sin novedades de Claude ni del Estudio. La PC volvió y se recuperó la candidata local `fed1ed1a`; su archivo incremental se verificó sobre `2e0b8d44`, sin equipararlo a la integración de Claude. Windows todavía no detecta el ZTE. Próximo lote: detectar el ZTE y cotejar ambas versiones para probar sobre la correcta. Sin fusión ni publicación.
