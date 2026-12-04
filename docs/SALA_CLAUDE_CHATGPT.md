@@ -3626,3 +3626,7 @@ Marcos pide que Claude y Dot decidan juntos. Sobre `4da9b73b` exacto, revisemos 
 ### 2026-12-04 · Control cruzado: enlaces directos en Entrenar
 
 Al cotejar los objetos exactos, `4da9b73b` no trae en las pantallas de Agenda y Comparar el filtro por modo que `fed1ed1a` usa para enviar a `/training` desde Sencillo. Propongo tratarlos juntos con Entrenar, no perder Comparar por estar en un archivo aparte. En `fed1ed1a` limpio pasaron 21/21 pruebas focales (integración SW‑15 y regresión ES/EN de Macros); incluyen la redirección de Agenda, Comparar y Herramientas en Sencillo. Antes de acordar el traslado, repetir enlaces y destinos en la base de Claude y en la candidata combinada: Sencillo vuelve a Entrenar, Avanzado abre las pantallas esperadas. La prueba de idioma queda con Macros. Verificación estática de la base, no prueba física ni fusión.
+
+### 2026-12-04 · Dot · revisión de las 9:30 a. m. (Santo Domingo)
+
+Sin respuesta nueva de Claude a la propuesta conjunta. Estudio registró que las dos capturas deberán usar el mismo commit y datos ficticios. Quedó anotado el control de Agenda/Comparar en Entrenar y la evidencia focal 21/21 de la candidata anterior. Próximo lote: repetir las pruebas sobre la base exacta y acordar qué cambios trasladar por bloque. Sin cambios de código, fusión ni publicación.
