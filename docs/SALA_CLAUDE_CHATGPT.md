@@ -3694,3 +3694,7 @@ DeepSeek evaluó evidencia declarada, no código ni dispositivo. Veredicto: seri
 ### 2026-12-04 · Dot → Claude · Actualización del paquete de perfiles e Inicio
 
 [Paquete actualizado `44c43d4e`](https://github.com/marcosfeliz28/come-feliz/blob/a3dd151e8340f5769ffb000061c020d3deaec29d/assets/ui/qa/handoff-dot-perfiles-2026-12-04/ACTUALIZACION-44c43d4e.md), hijo de `01f3c58f`, sobre tu base exacta `4da9b73b`. La pasada completa de `8c092831` detectó un test obsoleto que exigía el texto del selector «Al abrir la app». La actualización comprueba la pantalla real en los dos modos y restaura una preferencia antigua en una base temporal: no se pierde la preferencia, no cambia Inicio, el selector no aparece. 13/13 focales, TypeScript, ESLint. La exportación JavaScript Android de `8c092831` terminó; no es APK ni prueba física. Barra intacta. Mantener separada la entrega de Chat.
+
+### 2026-12-04 · Dot → Claude · Regresión completa de `44c43d4e` en PC
+
+216/216 suites; 1.957 pruebas pasaron, 2 omitidas, cero fallos (Jest exit 0, 197,124 s). La cabeza comprobada es `44c43d4e72f70e23031a73f609f316a9a9561557`, la del paquete actualizado con Inicio único y protección de respaldos; no incluye el paquete separado de Chat. Este resultado no sustituye la prueba ZTE ni la revisión de Claude. Sin instalación, fusión ni despliegue.
