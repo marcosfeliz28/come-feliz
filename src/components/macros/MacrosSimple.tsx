@@ -1,7 +1,9 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useWindowDimensions, View } from 'react-native';
 
 import { macroPercents } from '../../lib/nutrition';
+import { currentLocale } from '../../i18n';
 import type { ActivityLevel, GoalType, Goals, Profile, Sex, UnitSystem } from '../../lib/types';
 import { ftInToCm, inputWeightToKg, kgToLb, parseDecimal } from '../../lib/units';
 import { font, radius, spacing, useColors } from '../../theme';
@@ -12,25 +14,31 @@ import { MacrosAreaNav, type MacrosAreaNavItem } from './MacrosAreaNav';
 
 type SimpleView = 'estimate' | 'result' | 'help';
 
-const SIMPLE_NAV: readonly MacrosAreaNavItem<SimpleView>[] = [
-  { id: 'estimate', label: 'Estimar', icon: 'calculator-outline' },
-  { id: 'result', label: 'Resultado', icon: 'pie-chart-outline' },
-  { id: 'help', label: 'Ayuda', icon: 'help-circle-outline' },
-];
+function simpleNav(t: ReturnType<typeof useTranslation>['t']): readonly MacrosAreaNavItem<SimpleView>[] {
+  return [
+    { id: 'estimate', label: t('macrosArea.estimateTab'), icon: 'calculator-outline' },
+    { id: 'result', label: t('macrosArea.resultTab'), icon: 'pie-chart-outline' },
+    { id: 'help', label: t('macrosArea.helpTab'), icon: 'help-circle-outline' },
+  ];
+}
 
-const ACTIVITIES: { value: ActivityLevel; title: string; subtitle: string }[] = [
-  { value: 'sedentary', title: 'Sedentaria', subtitle: 'Poco movimiento' },
-  { value: 'light', title: 'Suave', subtitle: 'Movimiento ligero' },
-  { value: 'moderate', title: 'Media', subtitle: 'Actividad frecuente' },
-  { value: 'active', title: 'Alta', subtitle: 'Entrenamiento intenso' },
-  { value: 'very_active', title: 'Muy alta', subtitle: 'Actividad muy exigente' },
-];
+function activities(t: ReturnType<typeof useTranslation>['t']): { value: ActivityLevel; title: string; subtitle: string }[] {
+  return [
+    { value: 'sedentary', title: t('macrosArea.sedentary'), subtitle: t('macrosArea.sedentaryHint') },
+    { value: 'light', title: t('macrosArea.light'), subtitle: t('macrosArea.lightHint') },
+    { value: 'moderate', title: t('macrosArea.moderate'), subtitle: t('macrosArea.moderateHint') },
+    { value: 'active', title: t('macrosArea.active'), subtitle: t('macrosArea.activeHint') },
+    { value: 'very_active', title: t('macrosArea.veryActive'), subtitle: t('macrosArea.veryActiveHint') },
+  ];
+}
 
-const GOALS: { value: GoalType; title: string }[] = [
-  { value: 'lose', title: 'Bajar' },
-  { value: 'maintain', title: 'Mantener' },
-  { value: 'gain', title: 'Subir' },
-];
+function goalChoices(t: ReturnType<typeof useTranslation>['t']): { value: GoalType; title: string }[] {
+  return [
+    { value: 'lose', title: t('macrosArea.lose') },
+    { value: 'maintain', title: t('macrosArea.maintain') },
+    { value: 'gain', title: t('macrosArea.gain') },
+  ];
+}
 
 export function MacrosSimple({
   baseProfile,
@@ -41,12 +49,13 @@ export function MacrosSimple({
   initialGoals: Goals | null;
   onResult: (goals: Goals) => void;
 }) {
+  const { t } = useTranslation();
   const c = useColors();
   const { width, fontScale } = useWindowDimensions();
   const [view, setView] = useState<SimpleView>('estimate');
   const [draft, setDraft] = useState<MacrosSimpleDraft>(() => initialMacrosDraft(baseProfile));
   const [result, setResult] = useState<Goals | null>(initialGoals);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<Exclude<ReturnType<typeof estimateGuestMacros>, { ok: true }> | null>(null);
   const compact = width < 370 || fontScale > 1.15;
   const set = <K extends keyof MacrosSimpleDraft>(key: K, value: MacrosSimpleDraft[K]) => setDraft((current) => ({ ...current, [key]: value }));
 
@@ -78,13 +87,7 @@ export function MacrosSimple({
   const calculate = () => {
     const outcome = estimateGuestMacros(draft, baseProfile);
     if (!outcome.ok) {
-      setError(
-        outcome.reason === 'missing_fields'
-          ? 'Completa los datos marcados para obtener una estimación.'
-          : outcome.reason === 'invalid_profile'
-            ? 'Revisa edad, altura, peso y ritmo. Algún valor está fuera de los límites aceptados.'
-            : `La meta ${outcome.field} queda fuera de los límites aceptados.`,
-      );
+      setError(outcome);
       return;
     }
     setError(null);
@@ -98,27 +101,27 @@ export function MacrosSimple({
       {view === 'estimate' && (
         <>
           <View style={{ gap: spacing.xs }}>
-            <SectionTitle>Solo lo necesario para estimar</SectionTitle>
-            <Small>{baseProfile ? 'Usamos tus datos locales como punto de partida, sin modificarlos.' : 'Sin cuenta ni perfil. Esta sesión no se guarda.'}</Small>
+            <SectionTitle>{t('macrosArea.estimateTitle')}</SectionTitle>
+            <Small>{baseProfile ? t('macrosArea.existingProfile') : t('macrosArea.guestProfile')}</Small>
           </View>
           <Card style={{ gap: spacing.lg }}>
             <View style={{ gap: spacing.xs }}>
-              <Small style={{ fontWeight: '700' }}>Sexo usado por la fórmula</Small>
+              <Small style={{ fontWeight: '700' }}>{t('macrosArea.formulaSex')}</Small>
               <Segmented<Sex | ''>
                 value={draft.sex}
                 onChange={(value) => set('sex', value)}
-                options={[{ value: 'female', label: 'Mujer' }, { value: 'male', label: 'Hombre' }]}
+                options={[{ value: 'female', label: t('macrosArea.female') }, { value: 'male', label: t('macrosArea.male') }]}
               />
             </View>
             <Field
-              label="Año de nacimiento"
+              label={t('macrosArea.birthYear')}
               value={draft.birthYear}
               onChangeText={(value) => set('birthYear', value.replace(/\D/g, '').slice(0, 4))}
               keyboardType="number-pad"
-              placeholder="Ej. 1990"
+              placeholder={t('macrosArea.birthYearExample')}
             />
             <View style={{ gap: spacing.xs }}>
-              <Small style={{ fontWeight: '700' }}>Unidades</Small>
+              <Small style={{ fontWeight: '700' }}>{t('macrosArea.units')}</Small>
               <Segmented<UnitSystem>
                 value={draft.units}
                 onChange={switchUnits}
@@ -126,27 +129,31 @@ export function MacrosSimple({
               />
             </View>
             {draft.units === 'metric' ? (
-              <Field label="Altura" suffix="cm" value={draft.heightCm} onChangeText={(value) => set('heightCm', value)} keyboardType="decimal-pad" />
+              <Field label={t('macrosArea.height')} suffix="cm" value={draft.heightCm} onChangeText={(value) => set('heightCm', value)} keyboardType="decimal-pad" />
             ) : (
               <View style={{ flexDirection: compact ? 'column' : 'row', gap: spacing.sm }}>
-                <Field label="Altura" suffix="ft" value={draft.heightFt} onChangeText={(value) => set('heightFt', value)} keyboardType="number-pad" containerStyle={{ flex: 1 }} />
-                <Field label="Altura" suffix="in" value={draft.heightIn} onChangeText={(value) => set('heightIn', value)} keyboardType="decimal-pad" containerStyle={{ flex: 1 }} />
+                <Field label={t('macrosArea.height')} suffix="ft" value={draft.heightFt} onChangeText={(value) => set('heightFt', value)} keyboardType="number-pad" containerStyle={{ flex: 1 }} />
+                <Field label={t('macrosArea.height')} suffix="in" value={draft.heightIn} onChangeText={(value) => set('heightIn', value)} keyboardType="decimal-pad" containerStyle={{ flex: 1 }} />
               </View>
             )}
-            <Field label="Peso" suffix={draft.units === 'metric' ? 'kg' : 'lb'} value={draft.weight} onChangeText={(value) => set('weight', value)} keyboardType="decimal-pad" />
-            <ChoiceGrid title="Actividad habitual" compact options={ACTIVITIES} value={draft.activity} onChange={(value) => set('activity', value)} />
-            <ChoiceGrid title="Tu intención ahora" compact options={GOALS} value={draft.goal} onChange={(value) => set('goal', value)} />
+            <Field label={t('macrosArea.weight')} suffix={draft.units === 'metric' ? 'kg' : 'lb'} value={draft.weight} onChangeText={(value) => set('weight', value)} keyboardType="decimal-pad" />
+            <ChoiceGrid title={t('macrosArea.activity')} compact options={activities(t)} value={draft.activity} onChange={(value) => set('activity', value)} />
+            <ChoiceGrid title={t('macrosArea.goal')} compact options={goalChoices(t)} value={draft.goal} onChange={(value) => set('goal', value)} />
             {draft.goal && draft.goal !== 'maintain' ? (
               <Field
-                label="Ritmo aproximado por semana"
+                label={t('macrosArea.weeklyRate')}
                 suffix={draft.units === 'metric' ? 'kg' : 'lb'}
                 value={draft.weeklyRate}
                 onChangeText={(value) => set('weeklyRate', value)}
                 keyboardType="decimal-pad"
               />
             ) : null}
-            {error ? <Body style={{ color: c.danger }}>{error}</Body> : null}
-            <Button title="Calcular con la fórmula de Come Feliz" icon="calculator-outline" onPress={calculate} />
+            {error ? <Body style={{ color: c.danger }}>{error.reason === 'missing_fields'
+              ? t('macrosArea.missingFields')
+              : error.reason === 'invalid_profile'
+                ? t('macrosArea.invalidProfile')
+                : t('macrosArea.invalidGoal', { field: t(error.field === 'kcal' ? 'macros.calories' : 'macros.' + error.field).toLocaleLowerCase() })}</Body> : null}
+            <Button title={t('macrosArea.calculate')} icon="calculator-outline" onPress={calculate} />
           </Card>
         </>
       )}
@@ -155,13 +162,13 @@ export function MacrosSimple({
 
       {view === 'help' && (
         <Card style={{ gap: spacing.md, backgroundColor: c.primarySoft }}>
-          <SectionTitle>Simple sigue siendo gratis</SectionTitle>
-          <Body muted>Esta estimación usa la calculadora y validaciones existentes. No crea una cuenta, no modifica el perfil, no escribe metas y no registra comidas.</Body>
-          <Small>Avanzado conserva su derecho separado. Si está permitido, recibe este resultado solo durante la sesión.</Small>
+          <SectionTitle>{t('macrosArea.helpTitle')}</SectionTitle>
+          <Body muted>{t('macrosArea.helpPrivacy')}</Body>
+          <Small>{t('macrosArea.helpAccess')}</Small>
         </Card>
       )}
 
-      <MacrosAreaNav items={SIMPLE_NAV} value={view} onChange={setView} />
+      <MacrosAreaNav items={simpleNav(t)} value={view} onChange={setView} />
     </View>
   );
 }
@@ -188,34 +195,36 @@ function ChoiceGrid<T extends string>({ title, options, value, onChange, compact
 }
 
 function EmptyResult({ onEstimate }: { onEstimate: () => void }) {
+  const { t } = useTranslation();
   return (
     <Card style={{ gap: spacing.md }}>
-      <SectionTitle>Aún no hay una estimación</SectionTitle>
-      <Body muted>Completa los datos indispensables. No se mostrará ni guardará un resultado inventado.</Body>
-      <Button title="Ir a estimar" onPress={onEstimate} />
+      <SectionTitle>{t('macrosArea.emptyTitle')}</SectionTitle>
+      <Body muted>{t('macrosArea.emptyCopy')}</Body>
+      <Button title={t('macrosArea.emptyAction')} onPress={onEstimate} />
     </Card>
   );
 }
 
 function MacrosResult({ goals, onAdjust }: { goals: Goals; onAdjust: () => void }) {
+  const { t } = useTranslation();
   const c = useColors();
   const percentages = macroPercents(goals);
   return (
     <Card style={{ gap: spacing.lg }}>
       <View>
-        <Small style={{ color: c.primary, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 1 }}>Punto de partida</Small>
+        <Small style={{ color: c.primary, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 1 }}>{t('macrosArea.resultTitle')}</Small>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', gap: spacing.sm, marginTop: spacing.xs }}>
-          <Text accessibilityRole="header" style={{ color: c.text, fontSize: 38, fontWeight: '700' }}>{goals.kcal.toLocaleString('es-DO')}</Text>
-          <Text style={{ color: c.textMuted, fontSize: font.small }}>kcal / día</Text>
+          <Text accessibilityRole="header" style={{ color: c.text, fontSize: 38, fontWeight: '700' }}>{goals.kcal.toLocaleString(currentLocale() === 'en' ? 'en-US' : 'es-DO')}</Text>
+          <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('macrosArea.dailyKcal')}</Text>
         </View>
       </View>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-        <MacroMetric label="Proteína" value={goals.protein} percent={percentages.protein} color={c.protein} />
-        <MacroMetric label="Carbohidratos" value={goals.carbs} percent={percentages.carbs} color={c.carbs} />
-        <MacroMetric label="Grasa" value={goals.fat} percent={percentages.fat} color={c.fat} />
+        <MacroMetric label={t('macros.protein')} value={goals.protein} percent={percentages.protein} color={c.protein} />
+        <MacroMetric label={t('macros.carbs')} value={goals.carbs} percent={percentages.carbs} color={c.carbs} />
+        <MacroMetric label={t('macros.fat')} value={goals.fat} percent={percentages.fat} color={c.fat} />
       </View>
-      <Small>Estimación, no consejo médico. Este acceso no guarda perfil, metas ni diario.</Small>
-      <Button title="Ajustar datos" variant="secondary" onPress={onAdjust} />
+      <Small>{t('macrosArea.resultNotice')}</Small>
+      <Button title={t('macrosArea.adjust')} variant="secondary" onPress={onAdjust} />
     </Card>
   );
 }

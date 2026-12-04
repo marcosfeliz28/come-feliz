@@ -1,7 +1,7 @@
 import { Image, View } from 'react-native';
 import Svg, { Circle, Line, Path } from 'react-native-svg';
 
-import { SW15_REGIONS, type Sw15Region, type Sw15Side } from '../data/sw15Atlas';
+import { sw15ActiveRegions, type Sw15Region, type Sw15Side } from '../data/sw15Atlas';
 
 const FRAMES = {
   front: require('../../assets/own-exercises/sw15-atlas/atlas-frente.webp'),
@@ -19,7 +19,7 @@ type Props = {
  * normalised coordinates of each approved 1:2 canvas. The accessible list is the parallel hit surface.
  */
 export function Sw15BodyMap({ side, selected, onSelect }: Props) {
-  const drawable = SW15_REGIONS[side].filter((region) => region.path);
+  const drawable = sw15ActiveRegions(side).filter((region) => region.path);
   const highlight = selected?.x !== undefined && selected.y !== undefined && selected.path ? selected : undefined;
   return (
     <View

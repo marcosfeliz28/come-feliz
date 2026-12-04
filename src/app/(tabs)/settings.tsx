@@ -26,7 +26,6 @@ import { formatDateFull, formatNumber } from '../../lib/format';
 import { libraryAvailable, REPDB_CREDIT, REPDB_URL } from '../../lib/exerciseLibrary';
 import { openPage } from '../../lib/links';
 import { runRestore } from '../../lib/restoreFlow';
-import type { StartTab } from '../../lib/plans';
 import type { AppMode, TextSize } from '../../lib/types';
 import type { WeighFrequency } from '../../lib/weighFrequency';
 import { useApp, useTier } from '../../store/app';
@@ -56,8 +55,6 @@ export default function SettingsScreen() {
   const setHideNumbers = useApp((s) => s.setHideNumbers);
   const weighFrequency = useApp((s) => s.weighFrequency);
   const setWeighFrequency = useApp((s) => s.setWeighFrequency);
-  const startTab = useApp((s) => s.startTab);
-  const setStartTab = useApp((s) => s.setStartTab);
   const appearance = useApp((s) => s.appearance);
   const setAppearance = useApp((s) => s.setAppearance);
   const reduceMotionSetting = useApp((s) => s.reduceMotion);
@@ -452,21 +449,6 @@ export default function SettingsScreen() {
         ]}
       />
       <Small>{t(mode === 'advanced' ? 'settings.modeAdvancedHint' : 'settings.modeSimpleHint')}</Small>
-
-      {FEATURES.plansPreview && (
-        <>
-          <SectionTitle>{t('settings.startTitle')}</SectionTitle>
-          <Segmented<StartTab>
-            value={startTab}
-            onChange={setStartTab}
-            options={[
-              { value: 'today', label: t('settings.startToday') },
-              { value: 'plans', label: t('settings.startPlans') },
-            ]}
-          />
-          <Small>{t('settings.startHint')}</Small>
-        </>
-      )}
 
       <SectionTitle>{t('settings.appearanceTitle')}</SectionTitle>
       <Segmented<AppearanceSetting>

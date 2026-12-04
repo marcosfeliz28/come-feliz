@@ -7,7 +7,7 @@ const routine = (...exercises: string[]): Routine => ({
   items: exercises.map((exercise) => ({ exercise, sets: 1, reps: 10 })),
 });
 const set = (id: number, date: string, exercise: string): WorkoutSet => ({
-  id, date, exercise, setNo: 1, source: 'free', createdAt: 0, kg: null, seconds: null, reps: 10,
+  id, ownerAppUserId: null, date, exercise, setNo: 1, source: 'free', createdAt: 0, kg: null, seconds: null, reps: 10,
 });
 
 describe('SW-15 routines and workout history', () => {

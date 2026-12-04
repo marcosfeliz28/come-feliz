@@ -1,6 +1,8 @@
 import type { Fast } from '../lib/fasting';
+import { APP_USER_ID_RE, getAccountTransitionVersion, isAccountTransitioning } from '../lib/accountState';
 import type { FoodItem, LogEntry, MacroTotals, MealType, MeasurementKind } from '../lib/types';
 import { sanitizeFoodItem } from '../lib/validate';
+import { getWorkoutJournalOwner } from '../lib/workoutJournalOwner';
 import type { SQLiteDatabase } from 'expo-sqlite';
 
 import { getDb, runInTransaction, withWriteLock } from './index';
@@ -941,6 +943,8 @@ export type WorkoutSource = 'free' | 'guide' | 'plan';
 
 export type WorkoutSet = {
   id: number;
+  /** Active app identity that logged the set; null only for preserved rows from before schema 11. */
+  ownerAppUserId: string | null;
   /** 'YYYY-MM-DD', local. */
   date: string;
   /** Id of the exercise, e.g. 'squat'. */
@@ -956,10 +960,11 @@ export type WorkoutSet = {
   createdAt: number;
 };
 
-export type NewWorkoutSet = Omit<WorkoutSet, 'id' | 'createdAt'>;
+export type NewWorkoutSet = Omit<WorkoutSet, 'id' | 'createdAt' | 'ownerAppUserId'>;
 
 type WorkoutSetRow = {
   id: number;
+  owner_app_user_id: string | null;
   date: string;
   exercise: string;
   set_no: number;
@@ -972,6 +977,7 @@ type WorkoutSetRow = {
 
 const toWorkoutSet = (r: WorkoutSetRow): WorkoutSet => ({
   id: r.id,
+  ownerAppUserId: r.owner_app_user_id,
   date: r.date,
   exercise: r.exercise,
   setNo: r.set_no,
@@ -982,12 +988,28 @@ const toWorkoutSet = (r: WorkoutSetRow): WorkoutSet => ({
   createdAt: r.created_at,
 });
 
-const WORKOUT_SET_COLUMNS = 'id, date, exercise, set_no, kg, reps, seconds, source, created_at';
+const WORKOUT_SET_COLUMNS = 'id, owner_app_user_id, date, exercise, set_no, kg, reps, seconds, source, created_at';
+
+/**
+ * Resolve at the operation boundary so an account switch cannot reuse the previous account's scope.
+ * Account state only calls the repo's kv functions when these operations run; it does not read them
+ * during module initialisation, so the live ES-module bindings keep this dependency safe.
+ */
+async function requireWorkoutOwner(expectedOwner?: string): Promise<string> {
+  if (isAccountTransitioning()) throw new Error('workout_owner_transition');
+  const version = getAccountTransitionVersion();
+  const owner = await getWorkoutJournalOwner();
+  if (isAccountTransitioning() || getAccountTransitionVersion() !== version) throw new Error('workout_owner_transition');
+  if (!owner || !APP_USER_ID_RE.test(owner)) throw new Error('workout_owner_unavailable');
+  if (expectedOwner !== undefined && owner !== expectedOwner) throw new Error('workout_owner_changed');
+  return owner;
+}
 
 export function addWorkoutSet(s: NewWorkoutSet): Promise<number> {
-  return write(async (db) => {
+  return requireWorkoutOwner().then((owner) => write(async (db) => {
     const res = await db.runAsync(
-      'INSERT INTO workout_sets (date, exercise, set_no, kg, reps, seconds, source, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+      'INSERT INTO workout_sets (owner_app_user_id, date, exercise, set_no, kg, reps, seconds, source, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      owner,
       s.date,
       s.exercise,
       s.setNo,
@@ -998,11 +1020,11 @@ export function addWorkoutSet(s: NewWorkoutSet): Promise<number> {
       Date.now(),
     );
     return res.lastInsertRowId;
-  });
+  }));
 }
 
 /** Changes the given fields of a set; the others, and its creation time, stay as they are. */
-export function updateWorkoutSet(id: number, patch: Partial<NewWorkoutSet>): Promise<void> {
+export function updateWorkoutSet(id: number, patch: Partial<NewWorkoutSet>, expectedOwner?: string): Promise<void> {
   const columns: Record<keyof NewWorkoutSet, string> = {
     date: 'date',
     exercise: 'exercise',
@@ -1014,26 +1036,31 @@ export function updateWorkoutSet(id: number, patch: Partial<NewWorkoutSet>): Pro
   };
   const keys = (Object.keys(columns) as (keyof NewWorkoutSet)[]).filter((k) => patch[k] !== undefined);
   if (keys.length === 0) return Promise.resolve();
-  return write(async (db) => {
-    await db.runAsync(
-      `UPDATE workout_sets SET ${keys.map((k) => `${columns[k]} = ?`).join(', ')} WHERE id = ?`,
+  return requireWorkoutOwner(expectedOwner).then((owner) => write(async (db) => {
+    const result = await db.runAsync(
+      `UPDATE workout_sets SET ${keys.map((k) => `${columns[k]} = ?`).join(', ')} WHERE id = ? AND owner_app_user_id = ?`,
       ...keys.map((k) => patch[k] as string | number | null),
       id,
+      owner,
     );
-  });
+    if (result.changes !== 1) throw new Error('workout_set_not_owned');
+  }));
 }
 
-export function deleteWorkoutSet(id: number): Promise<void> {
-  return write(async (db) => {
-    await db.runAsync('DELETE FROM workout_sets WHERE id = ?', id);
-  });
+export function deleteWorkoutSet(id: number, expectedOwner?: string): Promise<void> {
+  return requireWorkoutOwner(expectedOwner).then((owner) => write(async (db) => {
+    const result = await db.runAsync('DELETE FROM workout_sets WHERE id = ? AND owner_app_user_id = ?', id, owner);
+    if (result.changes !== 1) throw new Error('workout_set_not_owned');
+  }));
 }
 
 /** Every set of an exercise, oldest first (by date, then set number). */
 export async function listWorkoutSets(exercise: string): Promise<WorkoutSet[]> {
+  const owner = await requireWorkoutOwner();
   const db = await getDb();
   const rows = await db.getAllAsync<WorkoutSetRow>(
-    `SELECT ${WORKOUT_SET_COLUMNS} FROM workout_sets WHERE exercise = ? ORDER BY date, set_no, id`,
+    `SELECT ${WORKOUT_SET_COLUMNS} FROM workout_sets WHERE owner_app_user_id = ? AND exercise = ? ORDER BY date, set_no, id`,
+    owner,
     exercise,
   );
   return rows.map(toWorkoutSet);
@@ -1041,9 +1068,11 @@ export async function listWorkoutSets(exercise: string): Promise<WorkoutSet[]> {
 
 /** The sets logged on one day, grouped by exercise and in set order. */
 export async function listWorkoutSetsForDate(date: string): Promise<WorkoutSet[]> {
+  const owner = await requireWorkoutOwner();
   const db = await getDb();
   const rows = await db.getAllAsync<WorkoutSetRow>(
-    `SELECT ${WORKOUT_SET_COLUMNS} FROM workout_sets WHERE date = ? ORDER BY exercise, set_no, id`,
+    `SELECT ${WORKOUT_SET_COLUMNS} FROM workout_sets WHERE owner_app_user_id = ? AND date = ? ORDER BY exercise, set_no, id`,
+    owner,
     date,
   );
   return rows.map(toWorkoutSet);

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { MacrosAdvanced } from '../components/macros/MacrosAdvanced';
@@ -21,6 +22,7 @@ const MACROS_ADVANCED_UNAVAILABLE: AccessDecision = Object.freeze({
 
 /** Local entry for Macros. It never writes profile, goals or diary data. */
 export default function MacrosScreen() {
+  const { t } = useTranslation();
   const profile = useApp((state) => state.profile);
   const storedGoals = useApp((state) => state.goals);
   const [mode, setMode] = useState<MacrosMode>('simple');
@@ -31,16 +33,16 @@ export default function MacrosScreen() {
   return (
     <Screen contentStyle={{ gap: spacing.lg }}>
       <PageHeader
-        eyebrow="Área Macros"
-        title="Una guía clara, a tu ritmo"
-        subtitle="Simple funciona sin cuenta. Avanzado conserva su acceso separado y nunca obliga a entrar en un reto."
+        eyebrow={t('macrosArea.entryEyebrow')}
+        title={t('macrosArea.entryTitle')}
+        subtitle={t('macrosArea.entrySubtitle')}
       />
       <Segmented
         value={mode}
         onChange={setMode}
         options={[
-          { value: 'simple', label: 'Simple · Gratis' },
-          { value: 'advanced', label: 'Avanzado · De pago' },
+          { value: 'simple', label: t('macrosArea.entrySimple') },
+          { value: 'advanced', label: t('macrosArea.entryAdvanced') },
         ]}
       />
       {/* Both branches stay mounted so an ida/vuelta never discards the guest's ephemeral result. */}

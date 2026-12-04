@@ -14,6 +14,8 @@ import {
   unlinkAccountRequest,
 } from './api';
 import {
+  beginAccountTransition,
+  endAccountTransition,
   type AccountProvider,
   getActiveAppUserId,
   getLinkedAccount,
@@ -225,15 +227,20 @@ async function nativeSignIn(provider: AccountProvider, nonce: string, keepGoogle
  * server says this phone uses outside the account (unlink, delete, revoke).
  */
 async function applyLinkedAccount(account: LinkedAccount | null, standaloneId?: string): Promise<void> {
-  const before = await getActiveAppUserId();
-  if (standaloneId) await setStandaloneAppUserId(standaloneId);
-  await setLinkedAccount(account);
-  const after = await getActiveAppUserId();
-  if (before === after) return;
-  resetSession();
-  await syncPurchasesUser();
-  await refreshPurchases();
-  await refreshCredits(true);
+  beginAccountTransition();
+  try {
+    const before = await getActiveAppUserId();
+    if (standaloneId) await setStandaloneAppUserId(standaloneId);
+    await setLinkedAccount(account);
+    const after = await getActiveAppUserId();
+    if (before === after) return;
+    resetSession();
+    await syncPurchasesUser();
+    await refreshPurchases();
+    await refreshCredits(true);
+  } finally {
+    endAccountTransition();
+  }
 }
 
 async function run(flow: () => Promise<AccountResult>): Promise<AccountResult> {

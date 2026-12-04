@@ -1,4 +1,4 @@
-import { router, Stack, useFocusEffect } from 'expo-router';
+import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal, ScrollView, View } from 'react-native';
@@ -90,6 +90,8 @@ export default function WorkoutLibraryScreen() {
   const { t } = useTranslation();
   const locale = currentLocale();
   const copy = labels[locale];
+  const logging = useLocalSearchParams<{ intent?: string }>().intent === 'log';
+  const title = logging ? t('areas.training.explore.tiles.log') : copy.title;
   const c = useColors();
   const advanced = useApp((state) => state.mode === 'advanced');
   const profile = useApp((state) => state.profile);
@@ -143,15 +145,15 @@ export default function WorkoutLibraryScreen() {
   const favoritePending = mode === 'favorites' && favoriteState !== 'ok';
   return (
     <>
-      <Stack.Screen options={{ title: copy.title, headerShown: false }} />
+      <Stack.Screen options={{ title, headerShown: false }} />
       <Screen contentStyle={{ gap: spacing.lg }}>
         <View style={{ alignItems: 'flex-start' }}>
           <Button title={copy.back} icon="arrow-back" variant="secondary" onPress={back} />
         </View>
-        <PageHeader title={copy.title} subtitle={copy.subtitle} />
+        <PageHeader title={title} subtitle={logging ? t('areas.training.explore.logChoose') : copy.subtitle} />
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
           <Chip label={copy.favorites} icon="star-outline" selected={mode === 'favorites'} onPress={() => setMode('favorites')} />
-          <Chip label={copy.map} icon="body-outline" selected={false} onPress={() => router.push('/workout-map')} />
+          {!logging && <Chip label={copy.map} icon="body-outline" selected={false} onPress={() => router.push('/workout-map')} />}
           <Chip label={copy.search} icon="search-outline" selected={mode === 'search'} onPress={() => setMode('search')} />
         </View>
         {mode === 'search' && (
@@ -204,8 +206,8 @@ export default function WorkoutLibraryScreen() {
                 exercise={exercise}
                 name={exercise.name[locale]}
                 details={t(gearTranslationKeys[exercise.gear]) + ' · ' + copy.levels[exercise.level]}
-                openLabel={copy.open + ' ' + exercise.name[locale]}
-                onPress={() => router.push({ pathname: '/workout-exercise', params: sw15LibraryDetailParams(entries, exercise.id) })}
+                openLabel={logging ? t('areas.training.explore.logExercise', { exercise: exercise.name[locale] }) : copy.open + ' ' + exercise.name[locale]}
+                onPress={() => router.push({ pathname: '/workout-exercise', params: { ...sw15LibraryDetailParams(entries, exercise.id), ...(logging ? { intent: 'log' } : {}) } })}
               />
             ))}
           </View>

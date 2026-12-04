@@ -450,6 +450,8 @@ export const BACKUP_TABLE_SCHEMAS = {
   // Schema version 10 (registro de series): the sets of each exercise, with their weight and reps or time.
   workout_sets: z.object({
     id: zInt,
+    // Missing in backups before schema 11. Preserve those rows as explicitly unowned; never infer an owner.
+    owner_app_user_id: z.string().regex(/^cf_[A-Za-z0-9_-]{43}$/).nullable().optional().transform((v) => v ?? null),
     date: zDate,
     exercise: z.string().min(1).max(80),
     set_no: z.number().int().min(1).max(MAX_SETS_PER_DAY),

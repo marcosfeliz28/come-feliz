@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { getActiveAppUserId, subscribeLinkedAccount } from './accountState';
+import { getActiveAppUserId, isAccountTransitioning, subscribeAccountTransition, subscribeLinkedAccount } from './accountState';
 
 /**
  * Resolves the identity that scopes local and remote private data. `undefined` means the check is
@@ -18,6 +18,10 @@ export function useActiveSessionIdentity(enabled = true): string | null | undefi
     let generation = 0;
     const refresh = () => {
       const current = ++generation;
+      if (isAccountTransitioning()) {
+        setAppUserId(undefined);
+        return;
+      }
       void getActiveAppUserId()
         .then((value) => {
           if (alive && current === generation) setAppUserId(value);
@@ -28,11 +32,18 @@ export function useActiveSessionIdentity(enabled = true): string | null | undefi
         });
     };
     refresh();
-    const unsubscribe = subscribeLinkedAccount(refresh);
+    const unsubscribeLinked = subscribeLinkedAccount(refresh);
+    const unsubscribeTransition = subscribeAccountTransition((phase) => {
+      if (phase === 'begin') {
+        generation += 1;
+        setAppUserId(undefined);
+      } else refresh();
+    });
     return () => {
       alive = false;
       generation += 1;
-      unsubscribe();
+      unsubscribeLinked();
+      unsubscribeTransition();
     };
   }, [enabled]);
 

@@ -1,7 +1,9 @@
 import type { ReactElement } from 'react';
+import { Platform, View } from 'react-native';
 import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
 
 import TrainingScreen from '../../app/(tabs)/training';
+import RecordsScreen from '../../app/records';
 import RecordsCompareScreen from '../../app/records-compare';
 import WorkoutAgenda from '../../app/workout-agenda';
 import WorkoutTools from '../../app/workout-tools';
@@ -12,6 +14,7 @@ import WorkoutMapScreen from '../../app/workout-map';
 import { Atlas3D } from '../../components/Atlas3D';
 import { ZoneDetailScreen } from '../../components/zoneDetailEditorial';
 import i18n from '../../i18n';
+import { sw15ActiveRegions, sw15RegionExercises } from '../../data/sw15Atlas';
 import { DIRECT_TAB_ROUTES, MORE_TAB_ROUTES } from '../../lib/bottomTabs';
 import { ownExercise, ownExercises } from '../../lib/ownExercises';
 import { useApp } from '../../store/app';
@@ -21,6 +24,7 @@ const mockRouter = {
   push: jest.fn(), back: jest.fn(), replace: jest.fn(), navigate: jest.fn(), setParams: jest.fn(),
   dismissTo: jest.fn(), canGoBack: () => true,
 };
+const mockListWorkoutSets = jest.fn(async (_exercise: string) => [] as unknown[]);
 const mockFavoriteValues = new Map<string, unknown>();
 jest.mock('expo-router', () => {
   const R = jest.requireActual<typeof import('react')>('react');
@@ -47,6 +51,8 @@ jest.mock('@expo/vector-icons', () => {
 jest.mock('../../data/exercises.json', () => ({ exercises: [] }));
 jest.mock('../../lib/accountState', () => ({
   getActiveAppUserId: async () => 'qa-sw15',
+  isAccountTransitioning: () => false,
+  subscribeAccountTransition: () => () => undefined,
   getLinkedAccount: jest.fn(async () => null),
   subscribeLinkedAccount: jest.fn(() => () => undefined),
 }));
@@ -54,6 +60,7 @@ jest.mock('../../lib/routineStore', () => ({ readRoutines: jest.fn(async () => [
 jest.mock('../../db/repo', () => {
   const methods = new Map();
   return new Proxy({
+    get listWorkoutSets() { return mockListWorkoutSets; },
     kvGet: jest.fn(async (key: string) => mockFavoriteValues.get(key)),
     kvSet: jest.fn(async (key: string, value: unknown) => { mockFavoriteValues.set(key, value); }),
   }, {
@@ -65,7 +72,7 @@ jest.mock('../../db/repo', () => {
     },
   });
 });
-jest.mock('../../components/SetLog', () => ({ SetLog: () => null }));
+jest.mock('../../components/SetLog', () => ({ SetLog: () => jest.requireActual<typeof import('react')>('react').createElement('MockSetLog') }));
 jest.mock('../../components/Atlas3D', () => ({ Atlas3D: () => null }));
 
 const squat = 'squat';
@@ -110,8 +117,10 @@ function lastDetailRoute() {
 beforeEach(async () => {
   jest.clearAllMocks();
   mockFavoriteValues.clear();
+  mockListWorkoutSets.mockImplementation(async (exercise) => exercise === 'squat' ? [{ id: 1, ownerAppUserId: 'qa-sw15', exercise, date: '2026-01-01', setNo: 1, kg: 37.5, reps: 8, seconds: null, source: 'free', createdAt: 1 }] : []);
+  useApp.setState({ mode: 'simple' });
   for (const key of Object.keys(mockParams)) delete mockParams[key];
-  useApp.setState({ mode: 'simple', profile: { sex: 'male', birthYear: 1990, heightCm: 175, weightKg: 80, activity: 'moderate', goal: 'maintain', weeklyRateKg: 0, units: 'metric' } });
+  useApp.setState({ profile: { sex: 'male', birthYear: 1990, heightCm: 175, weightKg: 80, activity: 'moderate', goal: 'maintain', weeklyRateKg: 0, units: 'metric' } });
   await i18n.changeLanguage('es');
 });
 afterEach(async () => {
@@ -122,13 +131,67 @@ afterEach(async () => {
 describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
   it('Entrenar abre la lista y el mapa propios sin reconfigurar 5 + Más ni Registrar', async () => {
     await mount(<TrainingScreen />);
-    await press('Ejercicios');
+    await press('Explorar');
     expect(mockRouter.push).toHaveBeenLastCalledWith('/workout-library');
+    await mount(<WorkoutLibraryScreen />);
     await press('Mapa corporal');
     expect(mockRouter.push).toHaveBeenLastCalledWith('/workout-map');
     expect(DIRECT_TAB_ROUTES).toEqual(['index', 'training', 'log', 'plans', 'coach']);
     expect(MORE_TAB_ROUTES).toEqual(['progress', 'settings']);
     expect(i18n.t('tabs.log')).toBe('Registrar');
+  });
+
+  it('Sencillo ofrece Crear rutina, Registrar entrenamiento y Mis récords sin Agenda ni Herramientas', async () => {
+    await mount(<TrainingScreen />);
+    await press('Crear rutina');
+    expect(mockRouter.push).toHaveBeenLastCalledWith('/routine-edit');
+    await press('Registrar entrenamiento');
+    expect(mockRouter.push).toHaveBeenLastCalledWith({ pathname: '/workout-library', params: { intent: 'log' } });
+    await press('Mis récords');
+    expect(mockRouter.push).toHaveBeenLastCalledWith('/records');
+    await press(i18n.t('areas.training.explore.tiles.map'));
+    expect(mockRouter.push).toHaveBeenLastCalledWith('/workout-map');
+    expect(screenText()).not.toMatch(/Agenda|Herramientas/);
+    mockParams.intent = 'log';
+    await mount(<WorkoutLibraryScreen />);
+    expect(screenText()).toContain('Elige el ejercicio que quieres registrar.');
+    await press(i18n.t('areas.training.explore.logExercise', { exercise: ownExercise(squat)!.name.es }));
+    const detailParams = lastDetailRoute();
+    expect(detailParams).toEqual(expect.objectContaining({ id: squat, intent: 'log' }));
+    Object.assign(mockParams, detailParams);
+    await mount(<WorkoutExerciseScreen />);
+    expect(view().findAll(n => (n.type as unknown) === 'MockSetLog')).toHaveLength(1);
+    delete mockParams.intent;
+    await mount(<WorkoutExerciseScreen />);
+    expect(view().findAll(n => (n.type as unknown) === 'MockSetLog')).toHaveLength(0);
+  });
+
+  it('Mis récords en Sencillo abre la ficha de una fila y no muestra Comparar', async () => {
+    await mount(<RecordsScreen />);
+    expect(screenText()).not.toMatch(/Comparar|Fechas|Historial de entrenamiento/);
+    await press(/^Sentadilla/);
+    expect(mockRouter.push).toHaveBeenLastCalledWith({ pathname: '/workout-exercise', params: { id: squat } });
+  });
+
+  it('Sencillo redirige enlaces directos de Agenda, Comparar y Herramientas', async () => {
+    for (const Route of [WorkoutAgenda, RecordsCompareScreen, WorkoutTools]) {
+      await mount(<Route />);
+      const redirects = view().findAll(n => (n.type as unknown) === 'Redirect');
+      expect(redirects).toHaveLength(1);
+      expect(redirects[0].props.href).toBe('/training');
+    }
+  });
+
+  it('Avanzado en inglés añade Agenda y Herramientas y conserva Log workout', async () => {
+    useApp.setState({ mode: 'advanced' });
+    await i18n.changeLanguage('en');
+    await mount(<TrainingScreen />);
+    await press('Log workout');
+    expect(mockRouter.push).toHaveBeenLastCalledWith({ pathname: '/workout-library', params: { intent: 'log' } });
+    await press(i18n.t('areas.training.explore.tiles.agenda'));
+    expect(mockRouter.push).toHaveBeenLastCalledWith('/workout-agenda');
+    await press(i18n.t('areas.training.explore.tiles.tools'));
+    expect(mockRouter.push).toHaveBeenLastCalledWith('/workout-tools');
   });
 
   it('SW-1 entra al mismo mapa HD desde Entrenar sin desactivar la selección del atlas 3D existente', async () => {
@@ -167,7 +230,7 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
   it('el mapa cambia lado e idioma y pasa a la ficha solo IDs propios de la zona elegida', async () => {
     await mount(<WorkoutMapScreen />);
     await press('Espalda');
-    expect(control('Trapecio')).toBeDefined();
+    expect(() => control('Trapecio')).toThrow();
     await press('Frente');
     await press('Pectoral');
     const exerciseControl = view().findAll(node => typeof node.props.onPress === 'function' && !node.props.disabled)
@@ -180,16 +243,64 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     await act(async () => { await i18n.changeLanguage('en'); });
     expect(control('Back')).toBeDefined();
     expect(screenText()).toContain('Body map');
-    expect(screenText()).toMatch(/Related exercises[^\n]*Chest|Related exercises[^\n]*Pectorals?/i);
+    expect(screenText()).toMatch(/Targeted exercises[^\n]*Chest|Targeted exercises[^\n]*Pectorals?/i);
     await press('Back');
     expect(mockRouter.back).toHaveBeenCalledTimes(1);
+  });
+
+  it('solo deja zonas con IDs principales verificados y no usa secundarios', () => {
+    expect(sw15ActiveRegions('front').map((r) => r.id)).toEqual(['pectoral', 'biceps', 'oblicuos', 'abdomen', 'cuadriceps', 'soleo']);
+    expect(sw15ActiveRegions('back').map((r) => r.id)).toEqual(['deltoide-lateral', 'deltoide-posterior', 'triceps', 'dorsal', 'gluteos', 'abductores', 'isquiotibiales', 'pantorrillas']);
+    expect(sw15RegionExercises('deltoide-frontal', 'all', 'es')).toEqual([]);
+    expect(sw15RegionExercises('tibial', 'all', 'es')).toEqual([]);
+    expect(sw15RegionExercises('soleo', 'all', 'es').map((e) => e.id)).toEqual(['pantorrilla-en-maquina-sentado']);
+    expect(sw15RegionExercises('abductores', 'all', 'es').map((e) => e.id)).toEqual(['abduccion-en-maquina']);
+  });
+
+  it.each([['front', 'tibial', 'Tibial anterior'], ['back', 'trapecio', 'Trapecio']])('ignora una zona inactiva por enlace y no ofrece resultados (%s)', async (side, zone, name) => {
+    Object.assign(mockParams, { side, zone });
+    await mount(<WorkoutMapScreen />);
+    expect(() => control(name)).toThrow();
+    expect(screenText()).toContain('Elige una zona para ver sus ejercicios.');
+    expect(mockRouter.push).not.toHaveBeenCalled();
+  });
+
+  it('envía el foco a la cabecera sólo por activación explícita, también tras remitir el Sóleo', async () => {
+    const frame = jest.spyOn(globalThis, 'requestAnimationFrame').mockReturnValue(71);
+    const focus = jest.spyOn(View.prototype, 'focus').mockImplementation(() => {});
+    const originalOS = Platform.OS;
+    Platform.OS = 'web';
+    const heading = () => view().findAllByProps({ testID: 'sw15-results-heading' }).at(-1)!;
+    try {
+      await act(async () => {
+        screen = create(<WorkoutMapScreen />);
+      });
+      expect(focus).not.toHaveBeenCalled();
+      await press('Pectoral');
+      await act(async () => { frame.mock.calls.at(-1)![0](0); });
+      expect(heading().props.accessibilityLabel).toBe('Ejercicios directos · Pectoral');
+      expect(heading().props.tabIndex).toBe(-1);
+      expect(focus).toHaveBeenCalledTimes(1);
+      focus.mockClear();
+      await press('Sóleo');
+      await act(async () => { frame.mock.calls.at(-1)![0](0); });
+      expect(heading().props.accessibilityLabel).toBe('Ejercicios directos · Sóleo');
+      expect(focus).toHaveBeenCalledTimes(1);
+      await press('Atrás');
+      expect(mockRouter.back).toHaveBeenCalledTimes(1);
+      expect(focus).toHaveBeenCalledTimes(1);
+    } finally {
+      Platform.OS = originalOS;
+      frame.mockRestore();
+      focus.mockRestore();
+    }
   });
 
   it('el Sóleo elegido de frente redirige a Espalda y conserva la zona exacta', async () => {
     await mount(<WorkoutMapScreen />);
     await press('Sóleo');
-    expect(control('Trapecio')).toBeDefined();
-    expect(screenText()).toMatch(/Ejercicios relacionados[^\n]*Sóleo/);
+    expect(() => control('Trapecio')).toThrow();
+    expect(screenText()).toMatch(/Ejercicios directos[^\n]*Sóleo/);
     const result = view().findAll(node => typeof node.props.onPress === 'function' && !node.props.disabled)
       .find(node => typeof node.props.accessibilityLabel === 'string' && ownExerciseLabel(node.props.accessibilityLabel));
     expect(result).toBeDefined();
@@ -283,19 +394,3 @@ function ownExerciseLabel(label: string) {
   const rows = ownExercises();
   return rows.some(entry => label.includes(entry.name.es));
 }
-
-describe('Rutas exclusivas de Entrenar avanzado', () => {
-  it.each([
-    ['Agenda', WorkoutAgenda],
-    ['Comparar', RecordsCompareScreen],
-    ['Herramientas', WorkoutTools],
-  ] as const)('%s redirige a Entrenar en Sencillo y abre en Avanzado', async (_name, Route) => {
-    await mount(<Route />);
-    const redirects = () => view().findAll(n => (n.type as unknown) === 'Redirect');
-    expect(redirects()).toHaveLength(1);
-    expect(redirects()[0].props.href).toBe('/training');
-    await act(async () => { useApp.setState({ mode: 'advanced' }); });
-    expect(redirects()).toHaveLength(0);
-    expect(screenText()).not.toBe('');
-  });
-});

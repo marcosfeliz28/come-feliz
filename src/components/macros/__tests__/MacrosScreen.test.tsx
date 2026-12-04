@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 
 import MacrosScreen from '../../../app/macros';
+import i18n from '../../../i18n';
 
 const mockGoals = { kcal: 2100, protein: 150, carbs: 220, fat: 70, waterMl: 2500, custom: false };
 let mockStoreState: { profile: null | Record<string, unknown>; goals: null | typeof mockGoals } = { profile: null, goals: null };
@@ -16,7 +17,7 @@ jest.mock('../../ui', () => ({
     const mockReact = jest.requireActual<typeof import('react')>('react');
     const { Pressable: MockPressable, View: MockView } = jest.requireActual<typeof import('react-native')>('react-native');
     return {
-      PageHeader: () => mockReact.createElement(MockView),
+      PageHeader: (props: { eyebrow: string; title: string; subtitle: string }) => mockReact.createElement('MockPageHeader', props),
       Screen: ({ children }: { children: React.ReactNode }) => mockReact.createElement(MockView, null, children),
       Segmented: ({ options, onChange }: { options: { value: string; label: string }[]; onChange: (value: string) => void }) =>
         mockReact.createElement(MockView, null, options.map((option) => mockReact.createElement(MockPressable, {
@@ -40,7 +41,8 @@ jest.mock('../MacrosSimple', () => ({
   },
 }));
 
-beforeEach(() => {
+beforeEach(async () => {
+  await i18n.changeLanguage('es');
   mockStoreState = { profile: null, goals: null };
 });
 
@@ -86,4 +88,27 @@ test('an existing custom goal is preserved instead of being recalculated', () =>
   expect(renderer!.root.findAllByProps({ children: 'advanced-1999' }).length).toBeGreaterThan(0);
 
   act(() => renderer!.unmount());
+});
+
+test('the Macros entry updates its copy and preserves the guest result when changing language', async () => {
+  let renderer!: ReactTestRenderer;
+  act(() => { renderer = create(<MacrosScreen />); });
+  try {
+    expect(renderer.root.findAllByProps({ eyebrow: 'Área Macros', title: 'Una guía clara, a tu ritmo' })).not.toHaveLength(0);
+    expect(renderer.root.findAllByProps({ subtitle: 'Simple funciona sin cuenta. Avanzado conserva su acceso separado y nunca obliga a entrar en un reto.' })).not.toHaveLength(0);
+    act(() => renderer.root.findByProps({ accessibilityLabel: 'calculate' }).props.onPress());
+    act(() => renderer.root.findByProps({ accessibilityLabel: 'Avanzado · De pago' }).props.onPress());
+
+    await act(async () => { await i18n.changeLanguage('en'); });
+
+    expect(renderer.root.findAllByProps({ eyebrow: 'Macros', title: 'Clear guidance, at your pace' })).not.toHaveLength(0);
+    expect(renderer.root.findAllByProps({ subtitle: 'Simple works without an account. Advanced has separate access, and you never have to join a challenge.' })).not.toHaveLength(0);
+    expect(renderer.root.findByProps({ accessibilityLabel: 'Advanced · Paid' })).toBeDefined();
+    expect(renderer.root.findAllByProps({ children: 'advanced-2100' }).length).toBeGreaterThan(0);
+    act(() => renderer.root.findByProps({ accessibilityLabel: 'Simple · Free' }).props.onPress());
+    expect(renderer.root.findAllByProps({ children: 'guest-ready' }).length).toBeGreaterThan(0);
+    expect(renderer.root.findAllByProps({ accessibilityLabel: 'Avanzado · De pago' })).toHaveLength(0);
+  } finally {
+    act(() => renderer.unmount());
+  }
 });

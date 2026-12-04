@@ -16,13 +16,16 @@ type Tile = { key: string; href: Href; icon: keyof typeof Ionicons.glyphMap; adv
 
 const tileKey = 'areas.training.explore.tiles.';
 const stepKey = 'areas.training.explore.steps.';
+const logDestination = { key: 'log', href: { pathname: '/workout-library', params: { intent: 'log' } }, icon: 'create-outline' } as const satisfies Tile;
 
 const destinations: readonly Tile[] = [
   { key: 'routines', href: '/routines', icon: 'list-outline' },
   { key: 'exercises', href: '/workout-library', icon: 'barbell-outline' },
   { key: 'map', href: '/workout-map', icon: 'body-outline' },
-  { key: 'agenda', href: '/workout-agenda', icon: 'calendar-outline' },
-  { key: 'history', href: '/records', icon: 'time-outline', advanced: true },
+  { key: 'create', href: '/routine-edit', icon: 'add-outline' },
+  logDestination,
+  { key: 'records', href: '/records', icon: 'trophy-outline' },
+  { key: 'agenda', href: '/workout-agenda', icon: 'calendar-outline', advanced: true },
   { key: 'progress', href: '/progress', icon: 'analytics-outline', advanced: true },
   { key: 'tools', href: '/workout-tools', icon: 'construct-outline', advanced: true },
 ];
@@ -36,10 +39,10 @@ export default function TrainingScreen() {
   const columns = width >= 320 && !largeType ? 2 : 1;
   const coach = BRAND.coachName.split(' ')[0];
   const steps = [
-    destinations[0],
-    destinations[3],
-    { key: 'log', href: '/workout-agenda', icon: 'create-outline' } as const,
-    ...(advanced ? [destinations[4]] : []),
+    { key: 'routines', href: '/routines' } as const,
+    { key: 'agenda', href: '/workout-agenda' } as const,
+    logDestination,
+    { key: 'records', href: '/records' } as const,
   ];
 
   return (
@@ -49,12 +52,15 @@ export default function TrainingScreen() {
         <ServiceHeading eyebrow={t('areas.training.eyebrow')} title={t('areas.training.explore.title')} subtitle={t('areas.training.explore.subtitle')} />
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
           {destinations.filter((tile) => advanced || !tile.advanced).map((tile) => {
+            const logging = tile.key === 'log';
             const title = t(tileKey + tile.key);
+            const loggingHint = t(stepKey + 'log');
             return (
               <Pressable
                 key={tile.key}
                 accessibilityRole="button"
                 accessibilityLabel={title}
+                accessibilityHint={logging ? loggingHint : undefined}
                 onPress={() => router.push(tile.href)}
                 style={({ pressed }) => ({
                   width: columns === 2 ? '47%' : '100%',
@@ -65,11 +71,12 @@ export default function TrainingScreen() {
               >
                 <Ionicons name={tile.icon} size={20} color={c.primary} accessible={false} />
                 <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
+                {logging && <Text style={{ color: c.text, fontSize: font.body }}>{loggingHint}</Text>}
               </Pressable>
             );
           })}
         </View>
-        <View style={{ gap: 6 }}>
+        {advanced && <View style={{ gap: 6 }}>
           <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: font.title }}>{t('areas.training.explore.guide')}</DisplayText>
           {steps.map((tile, index) => (
             <ListRow key={tile.key} first={index === 0} icon="planes"
@@ -77,7 +84,7 @@ export default function TrainingScreen() {
               text={t(stepKey + tile.key)}
               end="arrow" onPress={() => router.push(tile.href)} />
           ))}
-        </View>
+        </View>}
         <View>
           <ListRow
             icon="mensajes" photo={HIGGSFIELD_OBJECTS.workout} title={t('areas.training.coachTitle', { coach })}

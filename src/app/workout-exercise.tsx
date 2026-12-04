@@ -90,7 +90,8 @@ export default function WorkoutExerciseScreen() {
   const { t } = useTranslation();
   const locale = currentLocale();
   const copy = COPY[locale];
-  const params = useLocalSearchParams<{ id?: string; source?: string; exerciseIds?: string; context?: string; side?: string; zone?: string; discipline?: string }>();
+  const params = useLocalSearchParams<{ id?: string; source?: string; exerciseIds?: string; context?: string; intent?: string; side?: string; zone?: string; discipline?: string }>();
+  const logging = params.intent === 'log';
   const id = sw15ExerciseId(params.id);
   const exercise = id ? ownExercise(id) : undefined;
   const source: WorkoutSource = SOURCES.find((s) => s === params.source) ?? 'free';
@@ -104,7 +105,7 @@ export default function WorkoutExerciseScreen() {
     if (!next || next === id) return;
     // Keep a single detail entry in the stack; native Back returns to the original list.
     const mapContext = origin ? { context: 'map', ...origin } : {};
-    router.replace({ pathname: '/workout-exercise', params: { ...mapContext, id: next, source, exerciseIds: neighbors.ids.join(',') } });
+    router.replace({ pathname: '/workout-exercise', params: { ...mapContext, ...(logging ? { intent: 'log' } : {}), id: next, source, exerciseIds: neighbors.ids.join(',') } });
   };
 
   const openMap = () => {
@@ -116,7 +117,7 @@ export default function WorkoutExerciseScreen() {
     <Screen>
       <Stack.Screen options={{ title: '', headerBackTitle: copy.back }} />
       {exercise ? (
-        <ExerciseDetail key={exercise.id} exercise={exercise} source={source} neighbors={neighbors} openNeighbor={openNeighbor} openMap={openMap} />
+        <ExerciseDetail key={exercise.id + (logging ? ':log' : '')} exercise={exercise} initiallyShowLog={logging} source={source} neighbors={neighbors} openNeighbor={openNeighbor} openMap={openMap} />
       ) : (
         <EmptyState icon="barbell-outline" text={t('workout.notFound')} />
       )}
@@ -125,9 +126,10 @@ export default function WorkoutExerciseScreen() {
 }
 
 function ExerciseDetail({
-  exercise, source, neighbors, openNeighbor, openMap,
+  exercise, source, neighbors, openNeighbor, openMap, initiallyShowLog,
 }: {
   exercise: OwnExercise;
+  initiallyShowLog: boolean;
   source: WorkoutSource;
   neighbors: ReturnType<typeof resolveSw15ExerciseNeighbors>;
   openNeighbor: (next: string | null) => void;
@@ -137,7 +139,7 @@ function ExerciseDetail({
   const c = useColors();
   const locale = currentLocale();
   const copy = COPY[locale];
-  const [showLog, setShowLog] = useState(false);
+  const [showLog, setShowLog] = useState(initiallyShowLog);
   const { state: favorites, toggle } = useExerciseFavorite();
   const isFavorite = favorites.ids.includes(exercise.id);
   const favoriteLabel = isFavorite ? copy.removeFavorite : copy.addFavorite;
@@ -146,10 +148,30 @@ function ExerciseDetail({
   const level = SW15_LEVELS[exercise.level];
   const tags = [t(`workout.gear.${exercise.gear}`), ...editorial.tags.map((tag) => tag[locale])];
 
+  const logButton = (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ expanded: showLog }}
+      onPress={() => setShowLog((open) => !open)}
+      style={({ pressed }) => ({
+        minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm,
+        paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: 12,
+        backgroundColor: c.primary, opacity: pressed ? 0.86 : 1,
+      })}
+    >
+      <Ionicons name={showLog ? 'chevron-up-outline' : 'create-outline'} color={c.onPrimary} size={22} accessible={false} />
+      <Text style={{ color: c.onPrimary, fontSize: font.body, fontWeight: '700', flexShrink: 1 }}>{showLog ? copy.closeLog : copy.log}</Text>
+    </Pressable>
+  );
+
   return (
     <>
       <View style={{ gap: spacing.md }}>
         <PageHeader eyebrow={t(`workout.zone.${exercise.zone}`)} title={exercise.name[locale]} />
+        {initiallyShowLog && <View style={{ gap: spacing.sm }}>
+          {logButton}
+          {showLog && <SetLog exercise={exercise} source={source} />}
+        </View>}
         {neighbors.ids.length > 1 && (
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
             <Button title={copy.previous} variant="secondary" icon="chevron-back-outline" disabled={!neighbors.previous} onPress={() => openNeighbor(neighbors.previous)} />
@@ -234,22 +256,10 @@ function ExerciseDetail({
           <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600', flexShrink: 1 }}>{favoriteLabel}</Text>
         </Pressable>
         {favorites.error ? <Small>{copy.favoriteError}</Small> : !favorites.owner && !favorites.pending && <Small>{copy.favoriteUnavailable}</Small>}
-        <Pressable
-          accessibilityRole="button"
-          accessibilityState={{ expanded: showLog }}
-          onPress={() => setShowLog((open) => !open)}
-          style={({ pressed }) => ({
-            minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm,
-            paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: 12,
-            backgroundColor: c.primary, opacity: pressed ? 0.86 : 1,
-          })}
-        >
-          <Ionicons name={showLog ? 'chevron-up-outline' : 'create-outline'} color={c.onPrimary} size={22} accessible={false} />
-          <Text style={{ color: c.onPrimary, fontSize: font.body, fontWeight: '700', flexShrink: 1 }}>{showLog ? copy.closeLog : copy.log}</Text>
-        </Pressable>
+        {!initiallyShowLog && logButton}
       </View>
 
-      {showLog && <SetLog exercise={exercise} source={source} />}
+      {!initiallyShowLog && showLog && <SetLog exercise={exercise} source={source} />}
 
       <Button
         title={t('workout.addToRoutine')}

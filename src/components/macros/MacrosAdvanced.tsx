@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { currentLocale } from '../../i18n';
 import type { AccessDecision } from '../../lib/accessContract';
 import { macroPercents } from '../../lib/nutrition';
 import type { Goals } from '../../lib/types';
@@ -11,95 +13,101 @@ import { MacrosAreaNav, type MacrosAreaNavItem } from './MacrosAreaNav';
 
 type AdvancedView = 'goals' | 'distribution' | 'history';
 
-const ADVANCED_NAV: readonly MacrosAreaNavItem<AdvancedView>[] = [
-  { id: 'goals', label: 'Objetivos', icon: 'flag-outline' },
-  { id: 'distribution', label: 'Distribución', icon: 'options-outline' },
-  { id: 'history', label: 'Historial', icon: 'bar-chart-outline' },
-];
+function advancedNav(t: ReturnType<typeof useTranslation>['t']): readonly MacrosAreaNavItem<AdvancedView>[] {
+  return [
+    { id: 'goals', label: t('macrosArea.goalsTab'), icon: 'flag-outline' },
+    { id: 'distribution', label: t('macrosArea.distributionTab'), icon: 'options-outline' },
+    { id: 'history', label: t('macrosArea.historyTab'), icon: 'bar-chart-outline' },
+  ];
+}
 
 export function MacrosAdvanced({ decision, goals }: { decision: AccessDecision; goals: Goals | null }) {
+  const { t } = useTranslation();
   const [view, setView] = useState<AdvancedView>('goals');
   const unlocked = decision.access === 'granted';
 
   return (
     <View style={{ gap: spacing.lg }}>
       {!unlocked ? <LockedAdvanced decision={decision} /> : goals ? <AdvancedContent view={view} goals={goals} /> : <AdvancedEmpty />}
-      <MacrosAreaNav items={ADVANCED_NAV} value={view} onChange={setView} />
+      <MacrosAreaNav items={advancedNav(t)} value={view} onChange={setView} />
     </View>
   );
 }
 
 function AdvancedEmpty() {
+  const { t } = useTranslation();
   return (
     <Card style={{ gap: spacing.md }}>
-      <SectionTitle>Primero crea una estimación</SectionTitle>
-      <Body muted>Avanzado no fabrica metas. Vuelve a Simple y calcula un resultado para esta sesión.</Body>
+      <SectionTitle>{t('macrosArea.advancedEmpty')}</SectionTitle>
+      <Body muted>{t('macrosArea.advancedEmptyCopy')}</Body>
     </Card>
   );
 }
 
 function LockedAdvanced({ decision }: { decision: AccessDecision }) {
+  const { t } = useTranslation();
   const c = useColors();
   const copy: Record<AccessDecision['reason'], string> = {
-    local_capability: 'Capacidad local.',
-    provider_verified: 'Acceso verificado.',
-    cached_last_verified: 'Usando la última verificación guardada.',
-    not_owned: 'Avanzado todavía no está disponible para esta identidad.',
-    provider_pending: 'La tienda aún procesa la operación. Simple permanece disponible.',
-    account_mismatch: 'El derecho pertenece a otra identidad. No se transfiere automáticamente.',
-    offline_unverified: 'Conéctate una vez para verificar un derecho existente. Simple funciona sin conexión.',
-    invalid_snapshot: 'El estado de acceso no es válido y no se usará.',
-    revoked: 'El proveedor revocó el acceso. Simple permanece disponible.',
-    refunded: 'La tienda informó un reembolso. Simple permanece disponible.',
-    expired: 'El derecho venció. Simple permanece disponible.',
+    local_capability: t('macrosArea.access_local_capability'),
+    provider_verified: t('macrosArea.access_provider_verified'),
+    cached_last_verified: t('macrosArea.access_cached_last_verified'),
+    not_owned: t('macrosArea.access_not_owned'),
+    provider_pending: t('macrosArea.access_provider_pending'),
+    account_mismatch: t('macrosArea.access_account_mismatch'),
+    offline_unverified: t('macrosArea.access_offline_unverified'),
+    invalid_snapshot: t('macrosArea.access_invalid_snapshot'),
+    revoked: t('macrosArea.access_revoked'),
+    refunded: t('macrosArea.access_refunded'),
+    expired: t('macrosArea.access_expired'),
   };
   return (
     <Card style={{ gap: spacing.md }}>
       <View style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: c.primarySoft }}>
         <Text style={{ color: c.primary, fontSize: 24 }}>◇</Text>
       </View>
-      <SectionTitle>Objetivos, distribución e historial</SectionTitle>
+      <SectionTitle>{t('macrosArea.lockedTitle')}</SectionTitle>
       <Body muted>{copy[decision.reason]}</Body>
       <View style={{ gap: spacing.xs }}>
-        <Small>• Ajusta objetivos sin cambiar Simple.</Small>
-        <Small>• Revisa la distribución de energía.</Small>
-        <Small>• Compara períodos desde un historial local.</Small>
+        <Small>{t('macrosArea.lockedGoals')}</Small>
+        <Small>{t('macrosArea.lockedDistribution')}</Small>
+        <Small>{t('macrosArea.lockedHistory')}</Small>
       </View>
       <View style={{ padding: spacing.md, borderRadius: radius.md, backgroundColor: c.surfaceAlt }}>
-        <Small style={{ fontWeight: '700' }}>Compras desactivadas en este parche. Precio, producto y modelo comercial siguen sin decidir.</Small>
+        <Small style={{ fontWeight: '700' }}>{t('macrosArea.purchasesOff')}</Small>
       </View>
     </Card>
   );
 }
 
 function AdvancedContent({ view, goals }: { view: AdvancedView; goals: Goals }) {
+  const { t } = useTranslation();
   const c = useColors();
   const split = macroPercents(goals);
   if (view === 'goals') {
     return (
       <Card style={{ gap: spacing.lg }}>
-        <View><Small style={{ color: c.primary, fontWeight: '800' }}>OBJETIVOS</Small><SectionTitle>Tu punto de referencia</SectionTitle></View>
-        <Text style={{ color: c.text, fontSize: 38, fontWeight: '800' }}>{goals.kcal.toLocaleString('es-DO')}</Text>
-        <Small>kcal diarias calculadas por la lógica existente de Come Feliz.</Small>
-        <Small>La edición persistente queda fuera de este parche aislado.</Small>
+        <View><Small style={{ color: c.primary, fontWeight: '800' }}>{t('macrosArea.goalsHeading')}</Small><SectionTitle>{t('macrosArea.goalsReference')}</SectionTitle></View>
+        <Text style={{ color: c.text, fontSize: 38, fontWeight: '800' }}>{goals.kcal.toLocaleString(currentLocale() === 'en' ? 'en-US' : 'es-DO')}</Text>
+        <Small>{t('macrosArea.goalsDaily')}</Small>
+        <Small>{t('macrosArea.goalsEditing')}</Small>
       </Card>
     );
   }
   if (view === 'distribution') {
     return (
       <Card style={{ gap: spacing.lg }}>
-        <View><Small style={{ color: c.primary, fontWeight: '800' }}>DISTRIBUCIÓN</Small><SectionTitle>Cómo se reparten</SectionTitle></View>
-        <DistributionLine label="Proteína" percent={split.protein} color={c.protein} />
-        <DistributionLine label="Carbohidratos" percent={split.carbs} color={c.carbs} />
-        <DistributionLine label="Grasa" percent={split.fat} color={c.fat} />
-        <Small>Esta vista lee el resultado de la calculadora; no recalcula ni modifica porcentajes.</Small>
+        <View><Small style={{ color: c.primary, fontWeight: '800' }}>{t('macrosArea.distributionHeading')}</Small><SectionTitle>{t('macrosArea.distributionBreakdown')}</SectionTitle></View>
+        <DistributionLine label={t('macros.protein')} percent={split.protein} color={c.protein} />
+        <DistributionLine label={t('macros.carbs')} percent={split.carbs} color={c.carbs} />
+        <DistributionLine label={t('macros.fat')} percent={split.fat} color={c.fat} />
+        <Small>{t('macrosArea.distributionReadOnly')}</Small>
       </Card>
     );
   }
   return (
     <Card style={{ gap: spacing.lg }}>
-      <View><Small style={{ color: c.primary, fontWeight: '800' }}>HISTORIAL</Small><SectionTitle>Aún no hay registros</SectionTitle></View>
-      <Body muted>El historial se mostrará cuando exista una fuente persistente aprobada. Esta candidata no fabrica datos.</Body>
+      <View><Small style={{ color: c.primary, fontWeight: '800' }}>{t('macrosArea.historyHeading')}</Small><SectionTitle>{t('macrosArea.historyEmpty')}</SectionTitle></View>
+      <Body muted>{t('macrosArea.historyEmptyCopy')}</Body>
     </Card>
   );
 }

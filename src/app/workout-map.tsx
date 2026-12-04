@@ -1,8 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, findNodeHandle, Platform, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Sw15BodyMap } from '../components/Sw15BodyMap';
@@ -10,7 +10,7 @@ import { Text } from '../components/typography';
 import {
   SW15_APPROXIMATE,
   SW15_DISCIPLINES,
-  SW15_REGIONS,
+  sw15ActiveRegions,
   sw15Discipline,
   sw15Region,
   sw15RegionExercises,
@@ -27,18 +27,18 @@ const COPY = {
     discipline: 'Filtrar por disciplina', all: 'Todas', strength: 'Pesas', cardio: 'Cardio', stretch: 'Estiramiento', plyometric: 'Pliometría',
     followsBack: 'Esta región se muestra en la vista de espalda.',
     hint: 'Selecciona una región en la figura o en la lista.', areas: 'Zonas musculares',
-    related: 'Ejercicios relacionados', approximate: 'Zona orientativa; el dibujo no aísla este músculo.',
+    related: 'Ejercicios directos', approximate: 'Zona orientativa; el dibujo no aísla este músculo.',
     noHits: 'Todavía no hay ejercicios verificados para esta zona y filtro.', select: 'Elige una zona para ver sus ejercicios.',
-    viewResults: 'Ver ejercicios relacionados',
+    viewResults: 'Ver ejercicios directos',
   },
   en: {
     title: 'Body map', back: 'Back', views: 'Atlas view', front: 'Front', rear: 'Rear',
     discipline: 'Filter by type', all: 'All', strength: 'Weights', cardio: 'Cardio', stretch: 'Stretching', plyometric: 'Plyometrics',
     followsBack: 'This region is shown in the rear view.',
     hint: 'Select an area on the image or in the list.', areas: 'Muscle areas',
-    related: 'Related exercises', approximate: 'Approximate area; the artwork does not isolate this muscle.',
+    related: 'Targeted exercises', approximate: 'Approximate area; the artwork does not isolate this muscle.',
     noHits: 'There are no verified exercises for this area and filter yet.', select: 'Choose an area to see its exercises.',
-    viewResults: 'See related exercises',
+    viewResults: 'See targeted exercises',
   },
 } as const;
 
@@ -80,7 +80,9 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
   const w = COPY[locale];
   const { width } = useWindowDimensions();
   const scroll = useRef<ScrollView>(null);
-  const listY = useRef(0);
+  const listY = useRef<number | undefined>(undefined);
+  const resultsHeading = useRef<View>(null);
+  const [focusRequest, setFocusRequest] = useState<{ zone: string }>();
   const [side, setSide] = useState(initialSide);
   const [discipline, setDiscipline] = useState(initialDiscipline);
   const [id, setId] = useState(initialId);
@@ -91,10 +93,29 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
   const exerciseIds = [...new Set(exercises.map((item) => canonicalOwnId(item.id)))].join(',');
   const chooseSide = (value: Sw15Side, zone?: string) => {
     if (value === side && !zone) return;
+    setFocusRequest(undefined);
     setSide(value);
     setId(zone);
   };
-  const showResults = () => scroll.current?.scrollTo({ y: listY.current + 8, animated: false });
+  // The request is tied to an explicit activation, never to render/deep-link/Back itself.
+  // Schedule after commitment: the Sóleo referral replaces the front list and its focused row.
+  const regionId = region?.id;
+  useEffect(() => {
+    if (!focusRequest || focusRequest.zone !== regionId) return;
+    const frame = requestAnimationFrame(() => {
+      const heading = resultsHeading.current;
+      if (listY.current !== undefined) scroll.current?.scrollTo({ y: listY.current, animated: false });
+      if (!heading) return;
+      if (Platform.OS === 'web') {
+        heading.focus?.();
+      } else {
+        const tag = findNodeHandle(heading);
+        if (tag != null) AccessibilityInfo.setAccessibilityFocus(tag);
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [focusRequest, regionId]);
+  const showResults = () => { if (regionId) setFocusRequest({ zone: regionId }); };
   const back = () => {
     if (router.canGoBack()) router.back();
     else router.replace('/workout');
@@ -139,7 +160,7 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
         </View>
       </View>
       <View style={section}>
-        <Sw15BodyMap side={side} selected={region} onSelect={(selected) => setId(selected.id)} />
+        <Sw15BodyMap side={side} selected={region} onSelect={(selected) => { setFocusRequest(undefined); setId(selected.id); }} />
         {region && (
           <Pressable accessibilityRole="button" onPress={showResults} style={{ minHeight: 48, justifyContent: 'center', paddingHorizontal: 8 }}>
             <Text accessibilityLiveRegion="polite" style={{ color: c.edMint, fontSize: font.body, fontWeight: '700', textAlign: 'center' }}>
@@ -150,7 +171,7 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
       </View>
       <View style={section}>
         <Text accessibilityRole="header" style={heading}>{w.areas}</Text>
-        {SW15_REGIONS[side].map((area) => (
+        {sw15ActiveRegions(side).map((area) => (
           <Pressable
             key={area.id}
             accessibilityRole="button"
@@ -160,11 +181,11 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
             onPress={() => {
               if (area.redirect === 'back') {
                 chooseSide('back', area.id);
-                scroll.current?.scrollTo({ y: 0, animated: false });
+                setFocusRequest({ zone: area.id });
                 return;
               }
               setId(area.id);
-              requestAnimationFrame(showResults);
+              setFocusRequest({ zone: area.id });
             }}
             style={({ pressed }) => ({
               minHeight: 48, justifyContent: 'center', paddingVertical: 8, paddingHorizontal: 10,
@@ -179,7 +200,16 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
         ))}
       </View>
       <View onLayout={(event) => { listY.current = event.nativeEvent.layout.y; }} style={section}>
-        <Text accessibilityRole="header" style={heading}>{w.related}{region ? ' · ' + region[locale] : ''}</Text>
+        <View
+          ref={resultsHeading}
+          testID="sw15-results-heading"
+          accessible
+          accessibilityRole="header"
+          accessibilityLabel={w.related + (region ? ' · ' + region[locale] : '')}
+          {...(Platform.OS === 'web' ? { tabIndex: -1 as const } : {})}
+        >
+          <Text accessible={false} style={heading}>{w.related}{region ? ' · ' + region[locale] : ''}</Text>
+        </View>
         {region && SW15_APPROXIMATE.some((key) => key === region.id) && (
           <Text style={{ color: c.edMuted, fontSize: font.body }}>{w.approximate}</Text>
         )}
