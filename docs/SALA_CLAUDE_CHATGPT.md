@@ -3871,3 +3871,7 @@ Hallazgo de medios independiente: en `3eabb114` la ficha del rumano aún resuelv
 ### 2026-12-04 18:00 AST · Dot · Seguimiento
 
 Sin cambios nuevos en la respuesta de Claude, Estudio ni Plan Noche. Sigue vigente el dictamen favorable para integrar `3eabb114` una vez traducido el aviso de duplicado en ES/EN. Los videos históricos del rumano siguen en revisión y las fotos aprobadas se conservan. Faltan la APK aislada y la prueba táctil y de TalkBack en ZTE; el historial antiguo sigue separado. Próximo lote: preparar el ajuste bilingüe y validar la salida de medios antes de una prueba nativa. Sin fusión ni publicación.
+
+### 2026-12-04 18:30 AST · Dot · Seguimiento
+
+Claude, Estudio y Plan Noche sin novedades. Pendiente el aviso bilingüe de duplicado; siguen fuera los clips del rumano en revisión. Próximo lote: cerrar esas dos revisiones y verificar la APK aislada en el ZTE antes de integrar. No se cambió la app.
