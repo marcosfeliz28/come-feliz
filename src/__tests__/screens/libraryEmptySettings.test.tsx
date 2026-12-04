@@ -5,6 +5,8 @@
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 
 import SettingsScreen from '../../app/(tabs)/settings';
+import { ListRow } from '../../components/ui';
+import { addEntry, getEntriesInRange, kvGet, kvSet } from '../../db/repo';
 import i18n from '../../i18n';
 import { REPDB_CREDIT } from '../../lib/exerciseLibrary';
 import { closeTestDb, openTestDb } from '../../testSupport/sqliteDb';
@@ -47,12 +49,44 @@ afterEach(async () => {
 });
 
 it('Ajustes does not show the RepDB credit or its link when the Library is empty', async () => {
+  const fixture = {
+    date: '2026-12-01',
+    meal: 'lunch' as const,
+    foodKey: 'fixture:arroz',
+    name: 'Arroz de prueba',
+    brand: null,
+    grams: 72.5,
+    servingLabel: 'g',
+    quantity: 1,
+    kcal: 95,
+    protein: 2,
+    carbs: 21,
+    fat: 0.2,
+    fiber: null,
+    sugar: null,
+    sodium: null,
+  };
+  await addEntry(fixture);
+  const historicalMarker = '2026-12-01T12:00:00.000Z';
+  await kvSet('lastAutoBackup', historicalMarker);
   await act(async () => {
     r = create(<SettingsScreen />);
   });
   await act(async () => { await new Promise((res) => setTimeout(res, 0)); });
   const json = JSON.stringify(r!.toJSON());
   expect(json).toContain(i18n.t('settings.fontCredit'));
+  expect(r!.root.findAllByType(ListRow).some((row) => row.props.title === i18n.t('settings.undoRestore'))).toBe(false);
+  expect(await kvGet('lastAutoBackup')).toBe(historicalMarker);
+  const blockedTitles = [i18n.t('settings.exportBackup'), i18n.t('settings.importBackup'), i18n.t('settings.exportCsv')];
+  const blockedRows = r!.root.findAllByType(ListRow).filter((row) => blockedTitles.includes(row.props.title as string));
+  expect(blockedRows).toHaveLength(3);
+  for (const row of blockedRows) {
+    expect(row.props.onPress).toBeUndefined();
+    expect(row.props.subtitle).toBe(i18n.t('settings.deviceDataToolsUnavailable'));
+  }
+  expect(json).toContain(i18n.t('settings.deviceDataToolsUnavailable'));
+  expect(json).toContain(i18n.t('settings.profileBackupUnavailable'));
   expect(json).not.toContain(REPDB_CREDIT);
   expect(json).not.toContain('repdb.co');
+  expect(await getEntriesInRange('2026-12-01', '2026-12-01')).toMatchObject([{ ...fixture, grams: 72.5 }]);
 });

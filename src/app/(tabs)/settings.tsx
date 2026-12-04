@@ -20,6 +20,7 @@ import { adPrivacyOptionsRequired, showAdPrivacyOptions } from '../../lib/ads';
 import { aiConsentIsCurrent } from '../../lib/aiConsent';
 import { createBackup, entriesToCsv, inspectBackup } from '../../lib/backup';
 import { setCoachPush } from '../../lib/coachMessages';
+import { deviceDataToolsPolicy } from '../../lib/deviceDataPolicy';
 import { todayKey } from '../../lib/dates';
 import { commitAutoBackup, discardAutoBackup, pickJsonFile, readAutoBackup, saveAutoBackup, shareTextFile } from '../../lib/files';
 import { formatDateFull, formatNumber } from '../../lib/format';
@@ -78,11 +79,14 @@ export default function SettingsScreen() {
   const [showAdPrivacy, setShowAdPrivacy] = useState(false);
   const [hasUndo, setHasUndo] = useState(false);
   const [aiConsented, setAiConsented] = useState(false);
+  const deviceDataPolicy = deviceDataToolsPolicy();
 
   // Re-checked on every visit: consent can change after the first launch.
   const refreshState = useCallback(() => {
     adPrivacyOptionsRequired().then((required) => setShowAdPrivacy(required));
-    kvGet<unknown>('lastAutoBackup').then((v) => setHasUndo(typeof v === 'string'));
+    if (deviceDataToolsPolicy().available) {
+      kvGet<unknown>('lastAutoBackup').then((v) => setHasUndo(typeof v === 'string'));
+    }
     kvGet<unknown>('aiConsent').then((v) => setAiConsented(aiConsentIsCurrent(v)));
     kvGet<unknown>('coachPush').then((v) => setCoachPushState(v === true));
   }, [setShowAdPrivacy, setHasUndo, setAiConsented]);
@@ -116,13 +120,16 @@ export default function SettingsScreen() {
   };
 
   const exportBackup = async () => {
+    if (!deviceDataToolsPolicy().available) return;
     try {
       const backup = await createBackup();
-      const share = () =>
-        shareTextFile(`comefeliz-respaldo-${todayKey()}.json`, JSON.stringify(backup), 'application/json', t('settings.exportBackup')).catch((e) => {
+      const share = () => {
+        if (!deviceDataToolsPolicy().available) return;
+        return shareTextFile(`comefeliz-respaldo-${todayKey()}.json`, JSON.stringify(backup), 'application/json', t('settings.exportBackup')).catch((e) => {
           console.warn(e);
           Alert.alert(t('settings.shareError'));
         });
+      };
       // The same check a restore makes: a file the app could not load back is never shared silently.
       const check = inspectBackup(backup);
       if (!check.ok) {
@@ -141,6 +148,7 @@ export default function SettingsScreen() {
 
   /** Validates the file completely, shows what it contains and only then replaces the data. */
   const confirmAndRestore = async (data: unknown, source: 'file' | 'undo') => {
+    if (!deviceDataToolsPolicy().available) return;
     const inspection = inspectBackup(data);
     if (!inspection.ok) {
       Alert.alert(inspection.reason === 'too_new' ? t('settings.importTooNew') : t('settings.importError'));
@@ -170,6 +178,7 @@ export default function SettingsScreen() {
         text: t('common.confirm'),
         style: 'destructive',
         onPress: async () => {
+          if (!deviceDataToolsPolicy().available) return;
           try {
             // Keeps a copy of the current data first, so this restore can be undone; an undo too, so the
             // days logged since the restore are never lost without a copy (audit, 3 October 2026).
@@ -197,6 +206,7 @@ export default function SettingsScreen() {
   };
 
   const importBackup = async () => {
+    if (!deviceDataToolsPolicy().available) return;
     let data: unknown;
     try {
       const text = await pickJsonFile();
@@ -210,6 +220,7 @@ export default function SettingsScreen() {
   };
 
   const undoRestore = async () => {
+    if (!deviceDataToolsPolicy().available) return;
     try {
       const text = await readAutoBackup();
       if (!text) return;
@@ -220,8 +231,10 @@ export default function SettingsScreen() {
   };
 
   const exportCsv = async () => {
+    if (!deviceDataToolsPolicy().available) return;
     try {
       const entries = await getEntriesInRange('0000-01-01', '9999-12-31');
+      if (!deviceDataToolsPolicy().available) return;
       const csv = entriesToCsv(entries, t('settings.csvHeaders', { returnObjects: true }) as string[], (m) =>
         t(`meals.${m}`),
       );
@@ -508,18 +521,42 @@ export default function SettingsScreen() {
       <SectionTitle>{t('settings.data')}</SectionTitle>
       <Small>{t('settings.dataHint')}</Small>
       <Card leadCell style={{ paddingVertical: spacing.xs }}>
-        <ListRow icon="cloud-upload-outline" image={HIGGSFIELD_OBJECTS.backupUp} title={t('settings.exportBackup')} onPress={exportBackup} />
+        <ListRow
+          icon="cloud-upload-outline"
+          image={HIGGSFIELD_OBJECTS.backupUp}
+          title={t('settings.exportBackup')}
+          subtitle={t('settings.deviceDataToolsUnavailable')}
+          onPress={deviceDataPolicy.available ? exportBackup : undefined}
+        />
         <Divider />
-        <ListRow icon="cloud-download-outline" image={HIGGSFIELD_OBJECTS.backupDown} title={t('settings.importBackup')} onPress={importBackup} />
+        <ListRow
+          icon="cloud-download-outline"
+          image={HIGGSFIELD_OBJECTS.backupDown}
+          title={t('settings.importBackup')}
+          subtitle={t('settings.deviceDataToolsUnavailable')}
+          onPress={deviceDataPolicy.available ? importBackup : undefined}
+        />
         {hasUndo && (
           <>
             <Divider />
-            <ListRow icon="arrow-undo-outline" title={t('settings.undoRestore')} onPress={undoRestore} />
+            <ListRow
+              icon="arrow-undo-outline"
+              title={t('settings.undoRestore')}
+              subtitle={t('settings.deviceDataToolsUnavailable')}
+              onPress={deviceDataPolicy.available ? undoRestore : undefined}
+            />
           </>
         )}
         <Divider />
-        <ListRow icon="document-text-outline" title={t('settings.exportCsv')} onPress={exportCsv} />
+        <ListRow
+          icon="document-text-outline"
+          title={t('settings.exportCsv')}
+          subtitle={t('settings.deviceDataToolsUnavailable')}
+          onPress={deviceDataPolicy.available ? exportCsv : undefined}
+        />
       </Card>
+      <Small>{t('settings.deviceDataToolsUnavailable')}</Small>
+      <Small>{t('settings.profileBackupUnavailable')}</Small>
       <Small>{t('settings.backupNotIncluded')}</Small>
       </View>
 

@@ -1,20 +1,19 @@
 import { deleteDatabaseAsync, openDatabaseAsync, type SQLiteDatabase } from 'expo-sqlite';
 import { Platform } from 'react-native';
 
-import { getDb } from '../db';
 import { ORPHAN_CHECKS, ORPHAN_CLEANUP_SQL } from '../db/integrity';
 import { runMigrations, userVersion } from '../db/migrate';
 import { MIGRATIONS, SCHEMA_VERSION } from '../db/schema';
-import { createBackup, inspectBackup } from './backup';
+import { deviceDataToolAvailable } from './deviceDataPolicy';
 
 /**
  * Technical checks of the phone's database that the automated tests can't make, because they run on
  * Node's SQLite and not on expo-sqlite in a real Android or iPhone build (docs/AUDITORIA.md,
  * «Integridad de SQLite»). Everything that writes runs on a separate scratch file that is deleted at
- * the end; the user's own data is only READ (integrity, orphans, and whether a backup of it would be
- * valid). The result is plain text the user can share with the developer.
+ * the end. Device-wide reads are not run without verified device-owner authority. The result is plain
+ * text the user can share with the developer; skipped checks contain no data-derived detail.
  */
-export type DiagnosticCheck = { id: string; ok: boolean; detail: string };
+export type DiagnosticCheck = { id: string; ok: boolean; detail: string; skipped?: true };
 
 const SCRATCH = 'comefeliz-diagnostics.db';
 
@@ -30,6 +29,17 @@ async function orphanCounts(db: SQLiteDatabase): Promise<Record<string, number>>
 }
 
 const noOrphans = (counts: Record<string, number>) => Object.values(counts).every((n) => n === 0);
+
+const blockedDeviceChecks = (): DiagnosticCheck[] => {
+  const checks: DiagnosticCheck[] = [];
+  if (!deviceDataToolAvailable('diagnostics_device_integrity')) {
+    checks.push({ id: 'your_data_integrity', ok: false, skipped: true, detail: 'device_owner_unverified' });
+  }
+  if (!deviceDataToolAvailable('diagnostics_backup_check')) {
+    checks.push({ id: 'your_backup_is_valid', ok: false, skipped: true, detail: 'device_owner_unverified' });
+  }
+  return checks;
+};
 
 /** One check: its function returns the detail, or throws (failed). */
 async function check(id: string, run: () => Promise<{ ok: boolean; detail: string }>): Promise<DiagnosticCheck> {
@@ -47,7 +57,7 @@ export async function runDatabaseDiagnostics(): Promise<DiagnosticCheck[]> {
   try {
     db = await openDatabaseAsync(SCRATCH);
   } catch (error) {
-    return [{ id: 'scratch_database', ok: false, detail: `error: ${message(error)}` }];
+    return [{ id: 'scratch_database', ok: false, detail: `error: ${message(error)}` }, ...blockedDeviceChecks()];
   }
   try {
     await db.execAsync('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
@@ -172,31 +182,18 @@ export async function runDatabaseDiagnostics(): Promise<DiagnosticCheck[]> {
     await deleteDatabaseAsync(SCRATCH).catch(() => undefined);
   }
 
-  // The user's own database: read only.
-  results.push(
-    await check('your_data_integrity', async () => {
-      const real = await getDb();
-      const integrity = (await real.getFirstAsync<{ integrity_check: string }>('PRAGMA integrity_check'))?.integrity_check ?? '?';
-      const counts = await orphanCounts(real);
-      const version = await userVersion(real);
-      return {
-        ok: integrity === 'ok' && noOrphans(counts) && version === SCHEMA_VERSION,
-        detail: `integrity=${integrity} user_version=${version} orphans=${JSON.stringify(counts)}`,
-      };
-    }),
-  );
-  results.push(
-    await check('your_backup_is_valid', async () => {
-      const inspection = inspectBackup(await createBackup());
-      return inspection.ok
-        ? { ok: true, detail: `rows=${JSON.stringify(inspection.counts)}` }
-        : { ok: false, detail: `invalid: ${inspection.reason}${inspection.detail ? ` (${inspection.detail})` : ""}` };
-    }),
-  );
+  results.push(...blockedDeviceChecks());
   return results;
 }
 
-/** The checks as text to share (no personal data: counts and technical states only). */
+/** Text shares safe technical states; blocked device checks are named but never include data-derived detail. */
 export function diagnosticsText(lines: { title: string; checks: DiagnosticCheck[] }[], header: string): string {
-  return [header, ...lines.flatMap(({ title, checks }) => [``, title, ...checks.map((c) => `${c.ok ? 'OK ' : 'FALLA'} ${c.id}: ${c.detail}`)])].join('\n');
+  return [
+    header,
+    ...lines.flatMap(({ title, checks }) => [
+      ``,
+      title,
+      ...checks.map((c) => `${c.skipped ? 'NO EJECUTADO' : c.ok ? 'OK ' : 'FALLA'} ${c.id}: ${c.detail}`),
+    ]),
+  ].join('\n');
 }

@@ -59,12 +59,12 @@ export default function DiagnosticsScreen() {
             {checks.map((check) => (
               <View key={check.id} style={{ gap: 2 }}>
                 <Text
-                  accessibilityLabel={t(check.ok ? 'diagnostics.checkOk' : 'diagnostics.checkFail', { id: check.id })}
-                  style={{ color: check.ok ? c.success : c.danger, fontSize: font.body, fontWeight: '700' }}
+                  accessibilityLabel={t(check.skipped ? 'diagnostics.checkSkipped' : check.ok ? 'diagnostics.checkOk' : 'diagnostics.checkFail', { id: check.id })}
+                  style={{ color: check.skipped ? c.textMuted : check.ok ? c.success : c.danger, fontSize: font.body, fontWeight: '700' }}
                 >
-                  {`${check.ok ? '✓' : '✗'} ${check.id}`}
+                  {`${check.skipped ? '—' : check.ok ? '✓' : '✗'} ${check.id}`}
                 </Text>
-                <Small>{check.detail}</Small>
+                <Small>{check.skipped ? t('diagnostics.skippedOwner') : check.detail}</Small>
               </View>
             ))}
           </Card>

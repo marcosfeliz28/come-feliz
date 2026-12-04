@@ -2,8 +2,8 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- Node built-ins (the app's tsconfig has no Node types); the platform changes per test */
 /*
  * src/lib/diagnostics.ts on real SQLite (node:sqlite) behind an expo-sqlite-shaped adapter: the scratch database
- * checks (migrations, rollback, exclusive transactions, deletes, orphan clean-up), the read-only checks of the
- * user's own data (integrity, orphans, backup validity), and every way a check can fail without throwing.
+ * checks (migrations, rollback, exclusive transactions, deletes, orphan clean-up), the conservative barrier
+ * around device-wide data, and every way a safe scratch check can fail without throwing.
  */
 type Raw = {
   exec: (sql: string) => void;
@@ -21,10 +21,9 @@ const mockState = {
   openFails: false,
   hangPlainWrites: false,
   failPlainWrites: false,
-  backup: { ok: true } as { ok: boolean; reason?: string; detail?: string; counts?: Record<string, number> },
-  createBackupFails: false,
-  createBackupThrowsText: false,
 };
+const mockGetDb = jest.fn();
+const mockCreateBackup = jest.fn();
 
 function adapter(raw: Raw, plain: { hang?: () => boolean; fail?: () => boolean } = {}) {
   const tx = {
@@ -79,14 +78,10 @@ function load(os = 'ios'): Diag {
         return adapter(mockState.scratch, { hang: () => mockState.hangPlainWrites, fail: () => mockState.failPlainWrites });
       },
     }));
-    jest.doMock('../../db', () => ({ getDb: async () => adapter(mockState.user!) }));
+    jest.doMock('../../db', () => ({ getDb: mockGetDb }));
     jest.doMock('../backup', () => ({
-      createBackup: async () => {
-        if (mockState.createBackupThrowsText) throw 'plain string failure';
-        if (mockState.createBackupFails) throw new Error('read failed');
-        return {};
-      },
-      inspectBackup: () => mockState.backup,
+      createBackup: mockCreateBackup,
+      inspectBackup: jest.fn(),
     }));
     mod = require('../diagnostics') as Diag;
   });
@@ -111,20 +106,19 @@ beforeEach(async () => {
   mockState.openFails = false;
   mockState.hangPlainWrites = false;
   mockState.failPlainWrites = false;
-  mockState.createBackupFails = false;
-  mockState.createBackupThrowsText = false;
-  mockState.backup = { ok: true, counts: { entries: 0 } };
   mockState.user = await migratedUserDb();
+  mockGetDb.mockImplementation(async () => adapter(mockState.user!));
+  mockCreateBackup.mockResolvedValue({});
 });
 
 describe('runDatabaseDiagnostics on a healthy phone', () => {
-  it('every check passes, with the scratch file deleted before and after', async () => {
+  it('safe scratch checks pass while device-wide checks are not run', async () => {
     const checks = await load().runDatabaseDiagnostics();
     expect(checks.map((c) => c.id)).toEqual([
       'migrations', 'migration_failure_rolls_back', 'exclusive_transaction', 'foreign_keys_in_exclusive_transaction',
       'delete_recipe_and_food', 'orphan_cleanup', 'write_while_exclusive', 'your_data_integrity', 'your_backup_is_valid',
     ]);
-    expect(checks.filter((c) => !c.ok)).toEqual([]);
+    expect(checks.filter((c) => !c.ok && !c.skipped)).toEqual([]);
     expect(mockDelete).toHaveBeenCalledTimes(2);
     expect(mockDelete).toHaveBeenCalledWith('comefeliz-diagnostics.db');
     const r = byId(checks);
@@ -132,16 +126,20 @@ describe('runDatabaseDiagnostics on a healthy phone', () => {
     expect(r.migration_failure_rolls_back!.detail).toContain('diag_column=false');
     expect(r.exclusive_transaction!.detail).toBe('rows=diag:commit');
     expect(r.write_while_exclusive!.detail).toBe('waited and wrote');
-    expect(r.your_data_integrity!.detail).toContain('integrity=ok');
-    expect(r.your_backup_is_valid!.detail).toBe('rows={"entries":0}');
+    expect(r.your_data_integrity).toEqual({ id: 'your_data_integrity', ok: false, skipped: true, detail: 'device_owner_unverified' });
+    expect(r.your_backup_is_valid).toEqual({ id: 'your_backup_is_valid', ok: false, skipped: true, detail: 'device_owner_unverified' });
+    expect(mockGetDb).not.toHaveBeenCalled();
+    expect(mockCreateBackup).not.toHaveBeenCalled();
   });
 
   it('on the web the checks use plain transactions instead of exclusive ones', async () => {
     const r = byId(await load('web').runDatabaseDiagnostics());
     expect(Object.keys(r)).toHaveLength(9);
-    for (const id of ['migrations', 'migration_failure_rolls_back', 'exclusive_transaction', 'delete_recipe_and_food', 'your_data_integrity', 'your_backup_is_valid']) {
+    for (const id of ['migrations', 'migration_failure_rolls_back', 'exclusive_transaction', 'delete_recipe_and_food']) {
       expect(r[id]).toMatchObject({ ok: true });
     }
+    expect(r.your_data_integrity).toMatchObject({ ok: false, skipped: true });
+    expect(r.your_backup_is_valid).toMatchObject({ ok: false, skipped: true });
   });
 
   it('a deleteDatabaseAsync that fails is ignored', async () => {
@@ -155,10 +153,14 @@ describe('runDatabaseDiagnostics when something is wrong', () => {
   it('the scratch database cannot be opened: one failed check with a short message, the user data is not touched', async () => {
     mockState.openFails = true;
     const checks = await load().runDatabaseDiagnostics();
-    expect(checks).toHaveLength(1);
+    expect(checks).toHaveLength(3);
     expect(checks[0]).toMatchObject({ id: 'scratch_database', ok: false });
     expect(checks[0]!.detail.startsWith('error: cannot open scratch file')).toBe(true);
     expect(checks[0]!.detail.length).toBeLessThanOrEqual('error: '.length + 160);
+    expect(checks.slice(1)).toEqual([
+      { id: 'your_data_integrity', ok: false, skipped: true, detail: 'device_owner_unverified' },
+      { id: 'your_backup_is_valid', ok: false, skipped: true, detail: 'device_owner_unverified' },
+    ]);
   });
 
   it('a second write that never gets an answer is reported after one second (informational, still ok)', async () => {
@@ -185,56 +187,35 @@ describe('runDatabaseDiagnostics when something is wrong', () => {
     expect(r.write_while_exclusive!.detail).toBe('failed: database is locked');
   });
 
-  it('the user data with an orphan row, an old schema or a damaged table fails its check without throwing', async () => {
-    mockState.user!.exec('PRAGMA foreign_keys = OFF');
-    mockState.user!.exec("INSERT INTO recipe_items (recipe_id, food_key, name, grams, kcal, protein, carbs, fat) VALUES (999, 'local:x', 'x', 1, 1, 0, 0, 0)");
-    let r = byId(await load().runDatabaseDiagnostics());
-    expect(r.your_data_integrity!.ok).toBe(false);
-    expect(r.your_data_integrity!.detail).toContain('"recipe_items":1');
-
-    mockState.user = await migratedUserDb();
-    mockState.user.exec('PRAGMA user_version = 1');
-    r = byId(await load().runDatabaseDiagnostics());
-    expect(r.your_data_integrity!.ok).toBe(false);
-    expect(r.your_data_integrity!.detail).toContain('user_version=1');
-
-    mockState.user = new DatabaseSync(':memory:');
-    r = byId(await load().runDatabaseDiagnostics());
-    expect(r.your_data_integrity).toMatchObject({ ok: false });
-    expect(r.your_data_integrity!.detail.startsWith('error:')).toBe(true);
-  });
-
-  it('a backup that is not valid says why; one that cannot even be made is an error', async () => {
-    mockState.backup = { ok: false, reason: 'invalid', detail: 'entries[3]' };
-    let r = byId(await load().runDatabaseDiagnostics());
-    expect(r.your_backup_is_valid).toEqual({ id: 'your_backup_is_valid', ok: false, detail: 'invalid: invalid (entries[3])' });
-    mockState.backup = { ok: false, reason: 'not_backup' };
-    r = byId(await load().runDatabaseDiagnostics());
-    expect(r.your_backup_is_valid!.detail).toBe('invalid: not_backup');
-    mockState.createBackupFails = true;
-    r = byId(await load().runDatabaseDiagnostics());
-    expect(r.your_backup_is_valid).toEqual({ id: 'your_backup_is_valid', ok: false, detail: 'error: read failed' });
-  });
-
-  it('an error that is not an Error object is shown as text', async () => {
-    mockState.createBackupThrowsText = true;
+  it('does not read, back up or change a fictitious user database', async () => {
+    mockState.user!.exec("INSERT INTO kv (key, value) VALUES ('fixture:profile', '{\"weightKg\":72.5}')");
+    const before = mockState.user!.prepare("SELECT value FROM kv WHERE key = 'fixture:profile'").get();
     const r = byId(await load().runDatabaseDiagnostics());
-    expect(r.your_backup_is_valid!.detail).toBe('error: plain string failure');
+    const after = mockState.user!.prepare("SELECT value FROM kv WHERE key = 'fixture:profile'").get();
+    expect(after).toEqual(before);
+    expect(r.your_data_integrity).toMatchObject({ skipped: true, detail: 'device_owner_unverified' });
+    expect(r.your_backup_is_valid).toMatchObject({ skipped: true, detail: 'device_owner_unverified' });
+    expect(mockGetDb).not.toHaveBeenCalled();
+    expect(mockCreateBackup).not.toHaveBeenCalled();
   });
 });
 
 describe('diagnosticsText', () => {
-  it('the header, then each titled group with OK / FALLA lines (counts and states only)', () => {
+  it('the header then safe results, with blocked checks explicitly not run', () => {
     const { diagnosticsText } = load();
     expect(
       diagnosticsText(
         [
-          { title: 'Base de datos', checks: [{ id: 'migrations', ok: true, detail: 'user_version=9' }, { id: 'orphan', ok: false, detail: 'rows=1' }] },
+          { title: 'Base de datos', checks: [
+            { id: 'migrations', ok: true, detail: 'user_version=9' },
+            { id: 'orphan', ok: false, detail: 'rows=1' },
+            { id: 'your_data_integrity', ok: false, skipped: true, detail: 'device_owner_unverified' },
+          ] },
           { title: 'Vacío', checks: [] },
         ],
         'Come Feliz 1.0',
       ),
-    ).toBe('Come Feliz 1.0\n\nBase de datos\nOK  migrations: user_version=9\nFALLA orphan: rows=1\n\nVacío');
+    ).toBe('Come Feliz 1.0\n\nBase de datos\nOK  migrations: user_version=9\nFALLA orphan: rows=1\nNO EJECUTADO your_data_integrity: device_owner_unverified\n\nVacío');
   });
 
   it('no groups: only the header', () => {
