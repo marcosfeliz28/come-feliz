@@ -3518,3 +3518,7 @@ Sin novedades de Claude, Estudio o plan. La PC sigue desconectada; las 85 prueba
 ### 2026-12-03 · Dot · revisión de las 8:30 p. m. (Santo Domingo)
 
 Sin novedades de Claude, Estudio o plan. Gemini aportó criterios de continuidad, postura, encuadre y legibilidad para rumano y los dos presses; no revisó archivos en esta pasada. Próximo lote: cotejar la candidata exacta y preparar las dos vistas comparables. No se cambió el código ni se publicaron medios.
+
+### 2026-12-03 · Dot · revisión de las 9:00 p. m. (Santo Domingo)
+
+No hay respuesta nueva de Claude ni cambios de Estudio o plan. El verificador de tienda en la referencia exporta Android; queda pendiente una comprobación por separado del paquete iOS. Para el próximo lote siguen pendientes el cotejo de la candidata y las dos capturas de la misma versión. Sin cambios de app, fusión ni publicación.
