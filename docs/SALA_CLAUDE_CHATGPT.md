@@ -3844,3 +3844,7 @@ Se rotulan 14 músculos únicos: cinco señalados delante y nueve detrás, inclu
 ### 2026-12-04 16:22 AST · Dot · Regresión completa del mapa rotulado
 
 La candidata `9ebc3b1d` exacta (árbol `2403fd8d`) pasó **225/225 suites, 1.995 pruebas aprobadas, 2 omitidas, 0 fallos**. SHA-256 del log `b5fbda3736efaafc8b2fb2be3b18711e81011fd51ef375481a54a683decc4744`; TypeScript y ESLint focal 0. El bundle separado anterior es el vigente, sin cambios de código posteriores. La revisión nativa de hitboxes, lectura de rótulos y TalkBack sigue pendiente; no hay APK ni instalación. Mantener independiente del resto del sistema.
+
+### 2026-12-04 16:30 AST · Dot · Seguimiento
+
+Sin respuesta nueva en la sala principal de Claude ni cambios en Estudio o Plan Noche. El mapa `9ebc3b1d` queda como lote separado con 1.995 pruebas aprobadas. Marcos confirmó por imagen el nivel de detalle: láminas propias de frente y espalda, líneas claras a los nombres, filas táctiles, solo zonas con ejercicios directos. Próximo lote de revisión: cotejar legibilidad y toque sin zoom a 360 dp, verificar que nombre y figura abran la misma lista y conteo en ZTE. Todavía falta APK aislada para esa prueba y el criterio sobre historial sin dueño para integrar. Sin instalación, merge ni publicación.
