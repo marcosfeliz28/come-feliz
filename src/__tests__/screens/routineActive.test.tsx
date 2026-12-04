@@ -3,6 +3,7 @@ import { AppState } from 'react-native';
 import RoutineRunScreen from '../../app/routine-run';
 
 const mockPush = jest.fn();
+const mockSetLogRender = jest.fn();
 jest.mock('expo-router', () => ({
   router: { push: (...args: unknown[]) => mockPush(...args), replace: jest.fn() },
   Stack: { Screen: () => null },
@@ -39,6 +40,7 @@ jest.mock('../../components/SetLog', () => {
   const { View, TextInput, Pressable } = jest.requireActual<typeof import('react-native')>('react-native');
   function SetLog({ onSaved }: { onSaved: (payload: { records: string[] }) => void }) {
     const [draft, setDraft] = useState('');
+    mockSetLogRender();
     return createElement(View, null,
       createElement(TextInput, { testID: 'series-qa-draft', value: draft, onChangeText: setDraft }),
       createElement(Pressable, { accessibilityLabel: 'qa-save', onPress: () => onSaved({ records: [] }) }),
@@ -75,7 +77,9 @@ it('conserva el borrador al alternar técnica, conserva la ficha y controla el d
     expect(JSON.stringify(tree!.toJSON())).toContain('Descanso · 1:00');
     await press('Añadir 15 segundos');
     expect(JSON.stringify(tree!.toJSON())).toContain('Descanso · 1:15');
+    mockSetLogRender.mockClear();
     await act(async () => { jest.advanceTimersByTime(1000); });
+    expect(mockSetLogRender).not.toHaveBeenCalled();
     expect(JSON.stringify(tree!.toJSON())).toContain('Descanso · 1:14');
     await press('Saltar');
     expect(button('Saltar')).toBeUndefined();

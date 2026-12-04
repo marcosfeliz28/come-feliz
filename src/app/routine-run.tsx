@@ -50,38 +50,9 @@ export default function RoutineRunScreen() {
   const [techniqueOpen, setTechniqueOpen] = useState(false);
   const [savedByStep, setSavedByStep] = useState<Record<number, number>>({});
   const [restUntil, setRestUntil] = useState<number | null>(null);
-  const [now, setNow] = useState(() => Date.now());
-  const restSeconds = restUntil === null ? 0 : Math.max(0, Math.ceil((restUntil - now) / 1000));
   const runCopy = locale === 'es'
     ? { open: 'Ver técnica', close: 'Volver a la serie', saved: 'Series registradas aquí', rest: 'Descanso', skip: 'Saltar', more: 'Añadir 15 segundos', ended: 'Descanso terminado' }
     : { open: 'View technique', close: 'Return to set', saved: 'Sets logged here', rest: 'Rest', skip: 'Skip', more: 'Add 15 seconds', ended: 'Rest complete' };
-  const restDoneLabel = useRef(runCopy.ended);
-  useEffect(() => { restDoneLabel.current = runCopy.ended; }, [runCopy.ended]);
-  const announcedDeadline = useRef<number | null>(null);
-  useEffect(() => {
-    if (restUntil === null) return;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const stop = () => { if (timer !== undefined) clearTimeout(timer); };
-    const tick = () => {
-      const current = Date.now();
-      setNow(current);
-      const left = restUntil - current;
-      if (left > 0) {
-        timer = setTimeout(tick, left % 1000 || 1000);
-      } else if (announcedDeadline.current !== restUntil) {
-        announcedDeadline.current = restUntil;
-        AccessibilityInfo.announceForAccessibility(restDoneLabel.current);
-      }
-    };
-    const subscription = AppState.addEventListener('change', (state) => {
-      stop();
-      if (state === 'active') tick();
-    });
-    if (AppState.currentState === 'active' || AppState.currentState == null) tick();
-    return () => { stop(); subscription.remove(); };
-  }, [restUntil]);
-
-
   /** Reading the routine failed (not «it does not exist»): the note offers to try again. */
   const [loadError, setLoadError] = useState(false);
   const alive = useRef(true);
@@ -199,18 +170,9 @@ export default function RoutineRunScreen() {
       </Card>
 
       <Small>{`${runCopy.saved}: ${savedByStep[index] ?? 0} / ${item.sets}`}</Small>
-      {restUntil !== null && restSeconds > 0 && (
-        <Card style={{ gap: spacing.sm }}>
-          <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>
-            {`${runCopy.rest} · ${Math.floor(restSeconds / 60)}:${String(restSeconds % 60).padStart(2, '0')}`}
-          </Text>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-            <Button title="+15 s" accessibilityLabel={runCopy.more} variant="secondary"
-              onPress={() => setRestUntil((until) => until === null ? null : Math.max(Date.now(), until) + 15000)} />
-            <Button title={runCopy.skip} variant="secondary" onPress={() => setRestUntil(null)} />
-          </View>
-        </Card>
-      )}
+      {restUntil !== null && <RoutineRestClock restUntil={restUntil} labels={runCopy}
+        onExtend={() => setRestUntil((until) => until === null ? null : Math.max(Date.now(), until) + 15000)}
+        onSkip={() => setRestUntil(null)} />}
 
       <Button title={techniqueOpen ? runCopy.close : runCopy.open} variant="secondary" icon="information-circle-outline"
         onPress={() => setTechniqueOpen((open) => !open)} />
@@ -228,9 +190,7 @@ export default function RoutineRunScreen() {
         source="free"
         onSaved={({ records: won }) => {
           setSavedByStep((counts) => ({ ...counts, [index]: (counts[index] ?? 0) + 1 }));
-          const current = Date.now();
-          setNow(current);
-          setRestUntil(current + 60000);
+          setRestUntil(Date.now() + 60000);
           if (won.length) setRecords((list) => [...list, ...won.map((text) => ({ name: exercise.name[locale], text }))]);
         }}
       />
@@ -253,5 +213,56 @@ export default function RoutineRunScreen() {
         </View>
       </View>
     </Screen>
+  );
+}
+
+/** Only this subtree redraws on the second boundary, never the series editor. */
+function RoutineRestClock({ restUntil, labels, onExtend, onSkip }: {
+  restUntil: number;
+  labels: { rest: string; more: string; skip: string; ended: string };
+  onExtend: () => void;
+  onSkip: () => void;
+}) {
+  const c = useColors();
+  const [now, setNow] = useState(() => Date.now());
+  const restSeconds = Math.max(0, Math.ceil((restUntil - now) / 1000));
+  const restDoneLabel = useRef(labels.ended);
+  useEffect(() => { restDoneLabel.current = labels.ended; }, [labels.ended]);
+  const announcedDeadline = useRef<number | null>(null);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const stop = () => { if (timer !== undefined) clearTimeout(timer); };
+    const tick = () => {
+      const current = Date.now();
+      setNow(current);
+      const left = restUntil - current;
+      if (left > 0) {
+        timer = setTimeout(tick, left % 1000 || 1000);
+      } else if (announcedDeadline.current !== restUntil) {
+        announcedDeadline.current = restUntil;
+        AccessibilityInfo.announceForAccessibility(restDoneLabel.current);
+      }
+    };
+    const subscription = AppState.addEventListener('change', (state) => {
+      stop();
+      if (state === 'active') tick();
+    });
+    if (AppState.currentState === 'active' || AppState.currentState == null) tick();
+    return () => { stop(); subscription.remove(); };
+  }, [restUntil]);
+
+
+  if (restSeconds === 0) return null;
+  return (
+    <Card style={{ gap: spacing.sm }}>
+      <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>
+        {`${labels.rest} · ${Math.floor(restSeconds / 60)}:${String(restSeconds % 60).padStart(2, '0')}`}
+      </Text>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+        <Button title="+15 s" accessibilityLabel={labels.more} variant="secondary"
+          onPress={onExtend} />
+        <Button title={labels.skip} variant="secondary" onPress={onSkip} />
+      </View>
+    </Card>
   );
 }
