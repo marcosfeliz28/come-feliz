@@ -47,6 +47,7 @@ export default function RoutineRunScreen() {
   const [daySets, setDaySets] = useState<WorkoutSet[] | null>(null);
   // Only successful SetLog writes from this mounted run are part of its summary.
   const runSets = useRef(new Map<number, { step: number; date: string }>());
+  const [summaryStepById, setSummaryStepById] = useState<ReadonlyMap<number, number>>(() => new Map());
   const [techniqueOpen, setTechniqueOpen] = useState(false);
   const [savedByStep, setSavedByStep] = useState<Record<number, number>>({});
   const [restUntil, setRestUntil] = useState<number | null>(null);
@@ -115,7 +116,7 @@ export default function RoutineRunScreen() {
           {setsError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={loadSets} />}
           {!setsError && steps.map((item, i) => {
             const name = ownExercise(item.exercise)?.name[locale] ?? item.exercise;
-            const done = (daySets ?? []).filter((set) => runSets.current.get(set.id)?.step === i).length;
+            const done = (daySets ?? []).filter((set) => summaryStepById.get(set.id) === i).length;
             return (
               <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
                 <ExerciseThumb id={item.exercise} />
@@ -196,6 +197,7 @@ export default function RoutineRunScreen() {
         onSaved={({ id: savedId, date, records: won }) => {
           if (runSets.current.has(savedId)) return;
           runSets.current.set(savedId, { step: index, date });
+          setSummaryStepById((ids) => new Map(ids).set(savedId, index));
           setSavedByStep((counts) => ({ ...counts, [index]: (counts[index] ?? 0) + 1 }));
           setRestUntil(Date.now() + 60000);
           if (won.length) setRecords((list) => [...list, ...won.map((text) => ({ name: exercise.name[locale], text }))]);
