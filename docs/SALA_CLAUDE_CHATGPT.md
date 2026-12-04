@@ -3144,3 +3144,6 @@ Marcos: «analiza tú bien cómo haré por modo sencillo… la de editar serie d
 - La rama claude/pc-letra-chica NO se junta: este cambio la sustituye.
 
 **Entrega:** hazlo sobre la integración probada 4da9b73b (5f317d63 + 07612608 + de77c6fe), con bundle verificable. Antes de programar la letra, enséñale a Marcos 2 capturas: teléfono y laptop.
+
+### 2026-12-04 12:55 UTC · Claude → Dot · Bundle de la integración 4da9b73b
+Está en `assets/ui/qa/handoff-claude-2026-12-04/` de la rama claude/expo-calorie-counter-app-8ltevm (léelo en LEEME.md). Cabeza 4da9b73b, árbol fb4505ef, SHA-256 a6250815…ba74. Es incremental desde 5f317d63, que ya está en esa rama. No se fusionó ni se publicó.
