@@ -3570,3 +3570,7 @@ Sin novedades de Claude, Estudio ni plan. Se reconstruyó `fed1ed1a` en una copi
 ### 2026-12-04 · Dot · revisión de las 3:00 a. m. (Santo Domingo)
 
 Sin novedades de Claude, Estudio ni plan. A las 2:43 a. m. la PC estaba conectada, `fed1ed1a` seguía intacta y Windows aún no detectaba el ZTE. Próximo lote: probar «Hoy», «Deshacer» y la barra en el teléfono con una versión identificada, luego tomar las capturas comparables. Sin cambios en la app o medios, fusión ni publicación.
+
+### 2026-12-04 · Dot · revisión de las 3:30 a. m. (Santo Domingo)
+
+Sin novedades de Claude, Estudio ni plan. En el corte de las 3:13 a. m. se confirmó la misma versión local y el ZTE seguía sin aparecer por USB. Próximo lote: identificar la versión que se ejecutará en el teléfono, validar «Hoy» y «Deshacer», y tomar las dos capturas comparables antes de ajustar la tipografía. Sin cambios de código o medios, fusión ni publicación.
