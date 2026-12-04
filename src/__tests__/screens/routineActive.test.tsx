@@ -1,0 +1,87 @@
+import { act, create, type ReactTestRenderer } from 'react-test-renderer';
+import { AppState } from 'react-native';
+import RoutineRunScreen from '../../app/routine-run';
+
+const mockPush = jest.fn();
+jest.mock('expo-router', () => ({
+  router: { push: (...args: unknown[]) => mockPush(...args), replace: jest.fn() },
+  Stack: { Screen: () => null },
+  useLocalSearchParams: () => ({ id: 'qa-routine' }),
+}));
+jest.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
+jest.mock('../../i18n', () => ({ currentLocale: () => 'es' }));
+jest.mock('../../db/repo', () => ({ listWorkoutSetsForDate: jest.fn(async () => []) }));
+jest.mock('../../lib/routineStore', () => ({
+  readRoutines: jest.fn(async () => [{ id: 'qa-routine', name: 'QA', items: [{ exercise: 'squat', sets: 3, reps: 10 }] }]),
+}));
+jest.mock('../../lib/ownExercises', () => ({
+  canonicalOwnId: (id: string) => id,
+  ownExercise: (id: string) => ({ id, name: { es: 'Sentadilla', en: 'Squat' } }),
+}));
+jest.mock('../../components/ExerciseThumb', () => ({ ExerciseThumb: () => null }));
+jest.mock('../../components/OwnExerciseMedia', () => ({ OwnExerciseMedia: () => null }));
+jest.mock('../../theme', () => ({
+  font: {}, spacing: {}, useColors: () => ({}),
+}));
+jest.mock('../../components/typography', () => ({ Text: jest.requireActual('react-native').Text }));
+jest.mock('../../components/ui', () => {
+  const { createElement } = jest.requireActual<typeof import('react')>('react');
+  const { Text, View, Pressable } = jest.requireActual<typeof import('react-native')>('react-native');
+  return {
+    Button: ({ title, accessibilityLabel, onPress }: { title: string; accessibilityLabel?: string; onPress: () => void }) =>
+      createElement(Pressable, { accessibilityLabel: accessibilityLabel ?? title, onPress }, createElement(Text, null, title)),
+    Card: View, Screen: View, Small: Text, SectionTitle: Text,
+    EmptyState: View, ErrorNote: View, PageHeader: () => null, Loading: () => null,
+  };
+});
+jest.mock('../../components/SetLog', () => {
+  const { createElement, useState } = jest.requireActual<typeof import('react')>('react');
+  const { View, TextInput, Pressable } = jest.requireActual<typeof import('react-native')>('react-native');
+  function SetLog({ onSaved }: { onSaved: (payload: { records: string[] }) => void }) {
+    const [draft, setDraft] = useState('');
+    return createElement(View, null,
+      createElement(TextInput, { testID: 'series-qa-draft', value: draft, onChangeText: setDraft }),
+      createElement(Pressable, { accessibilityLabel: 'qa-save', onPress: () => onSaved({ records: [] }) }),
+    );
+  }
+  return { SetLog };
+});
+
+it('conserva el borrador al alternar técnica, conserva la ficha y controla el descanso', async () => {
+  const originalState = AppState.currentState;
+  AppState.currentState = 'active';
+  jest.useFakeTimers();
+  jest.setSystemTime(new Date('2026-12-04T18:00:00Z'));
+  let tree: ReactTestRenderer | undefined;
+  try {
+    await act(async () => { tree = create(<RoutineRunScreen />); });
+    const draft = () => tree!.root.findAllByProps({ testID: 'series-qa-draft' }).at(-1)!;
+    const button = (label: string) => tree!.root.findAllByProps({ accessibilityLabel: label }).find((node) => typeof node.props.onPress === 'function');
+    const press = async (label: string) => {
+      const control = button(label);
+      expect(control).toBeDefined();
+      await act(async () => control!.props.onPress());
+    };
+    await act(async () => draft().props.onChangeText('37.5'));
+    await press('Ver técnica');
+    expect(draft().props.value).toBe('37.5');
+    await press('areas.training.explore.details');
+    expect(mockPush).toHaveBeenCalledWith(expect.objectContaining({
+      pathname: '/workout-exercise', params: expect.objectContaining({ id: 'squat', source: 'free' }),
+    }));
+    await press('Volver a la serie');
+    expect(draft().props.value).toBe('37.5');
+    await press('qa-save');
+    expect(JSON.stringify(tree!.toJSON())).toContain('Descanso · 1:00');
+    await press('Añadir 15 segundos');
+    expect(JSON.stringify(tree!.toJSON())).toContain('Descanso · 1:15');
+    await act(async () => { jest.advanceTimersByTime(1000); });
+    expect(JSON.stringify(tree!.toJSON())).toContain('Descanso · 1:14');
+    await press('Saltar');
+    expect(button('Saltar')).toBeUndefined();
+  } finally {
+    await act(async () => { tree?.unmount(); });
+    AppState.currentState = originalState;
+    jest.useRealTimers();
+  }
+});
