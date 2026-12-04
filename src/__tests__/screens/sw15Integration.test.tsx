@@ -2,6 +2,9 @@ import type { ReactElement } from 'react';
 import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
 
 import TrainingScreen from '../../app/(tabs)/training';
+import RecordsCompareScreen from '../../app/records-compare';
+import WorkoutAgenda from '../../app/workout-agenda';
+import WorkoutTools from '../../app/workout-tools';
 import WorkoutScreen from '../../app/workout';
 import WorkoutExerciseScreen from '../../app/workout-exercise';
 import WorkoutLibraryScreen from '../../app/workout-library';
@@ -24,6 +27,7 @@ jest.mock('expo-router', () => {
   return {
     get router() { return mockRouter; },
     useRouter: () => mockRouter,
+    Redirect: ({ href }: { href: string }) => R.createElement('Redirect', { href }),
     Stack: { Screen: () => null },
     Link: ({ children }: { children: ReactElement }) => children,
     useLocalSearchParams: () => mockParams,
@@ -107,7 +111,7 @@ beforeEach(async () => {
   jest.clearAllMocks();
   mockFavoriteValues.clear();
   for (const key of Object.keys(mockParams)) delete mockParams[key];
-  useApp.setState({ profile: { sex: 'male', birthYear: 1990, heightCm: 175, weightKg: 80, activity: 'moderate', goal: 'maintain', weeklyRateKg: 0, units: 'metric' } });
+  useApp.setState({ mode: 'simple', profile: { sex: 'male', birthYear: 1990, heightCm: 175, weightKg: 80, activity: 'moderate', goal: 'maintain', weeklyRateKg: 0, units: 'metric' } });
   await i18n.changeLanguage('es');
 });
 afterEach(async () => {
@@ -279,3 +283,19 @@ function ownExerciseLabel(label: string) {
   const rows = ownExercises();
   return rows.some(entry => label.includes(entry.name.es));
 }
+
+describe('Rutas exclusivas de Entrenar avanzado', () => {
+  it.each([
+    ['Agenda', WorkoutAgenda],
+    ['Comparar', RecordsCompareScreen],
+    ['Herramientas', WorkoutTools],
+  ] as const)('%s redirige a Entrenar en Sencillo y abre en Avanzado', async (_name, Route) => {
+    await mount(<Route />);
+    const redirects = () => view().findAll(n => (n.type as unknown) === 'Redirect');
+    expect(redirects()).toHaveLength(1);
+    expect(redirects()[0].props.href).toBe('/training');
+    await act(async () => { useApp.setState({ mode: 'advanced' }); });
+    expect(redirects()).toHaveLength(0);
+    expect(screenText()).not.toBe('');
+  });
+});

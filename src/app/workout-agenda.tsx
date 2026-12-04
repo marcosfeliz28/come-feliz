@@ -1,4 +1,4 @@
-import { router, Stack, useFocusEffect } from 'expo-router';
+import { Redirect, router, Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
@@ -11,12 +11,17 @@ import { addDays, fromDateKey, todayKey } from '../lib/dates';
 import { readRoutines } from '../lib/routineStore';
 import type { Routine } from '../lib/routines';
 import { readSw15Agenda, writeSw15AgendaDay, type Agenda } from '../lib/sw15Agenda';
+import { useAdvanced } from '../store/app';
 import { font, spacing, useColors } from '../theme';
 
 const ns = 'areas.training.agenda.';
 type Data = { owner: string | null; entries: Agenda; routines: Routine[] };
 
 export default function WorkoutAgenda() {
+  return useAdvanced() ? <AgendaContent /> : <Redirect href="/training" />;
+}
+
+function AgendaContent() {
   const { t } = useTranslation();
   const c = useColors();
   const now = todayKey();

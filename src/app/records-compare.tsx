@@ -1,4 +1,4 @@
-import { Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { Redirect, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -14,7 +14,7 @@ import { compareRecords, METRICS, type MetricKey } from '../lib/compareRecords';
 import { ownExercises, type OwnExercise } from '../lib/ownExercises';
 import { weightUnit } from '../lib/units';
 import { displayKg, timedUnit, timedValue } from '../lib/workoutDisplay';
-import { useApp } from '../store/app';
+import { useAdvanced, useApp } from '../store/app';
 import { font, spacing, useColors } from '../theme';
 
 type WithSets = { exercise: OwnExercise; sets: WorkoutSet[] };
@@ -24,6 +24,10 @@ type WithSets = { exercise: OwnExercise; sets: WorkoutSet[] };
  * does not have is «sin registro», never zero, and a difference is only shown when both sessions have the value.
  */
 export default function RecordsCompareScreen() {
+  return useAdvanced() ? <ComparisonContent /> : <Redirect href="/training" />;
+}
+
+function ComparisonContent() {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
