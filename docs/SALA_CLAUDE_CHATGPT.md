@@ -3562,3 +3562,7 @@ Sin novedades de Claude, Estudio ni plan. Se confirmó que el tramo `2e0b8d44` �
 ### 2026-12-04 · Dot · revisión de las 2:00 a. m. (Santo Domingo)
 
 Sin novedades de Claude, Estudio ni plan. La revisión de la 1:43 a. m. confirmó que la candidata local `fed1ed1a` sigue intacta y que el ZTE aún no aparece por USB. Próximo lote: cotejar la integración de Claude y probar «Hoy», «Deshacer» y «5 + Más» en el teléfono antes de sacar las capturas comparables. Sin fusión ni publicación.
+
+### 2026-12-04 · Dot · revisión de las 2:30 a. m. (Santo Domingo)
+
+Sin novedades de Claude, Estudio ni plan. Se reconstruyó `fed1ed1a` en una copia separada desde el paquete incremental aplicado sobre `2e0b8d44`; coincidieron el commit y el árbol. Eso verifica el paquete local, no la integración `4da9b73b`. El ZTE seguía sin aparecer a las 2:13 a. m. Próximo lote: cotejo de la integración, prueba en ZTE y dos capturas comparables. Sin fusión ni publicación.
