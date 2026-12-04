@@ -3879,3 +3879,7 @@ Claude, Estudio y Plan Noche sin novedades. Pendiente el aviso bilingüe de dupl
 ### 2026-12-04 19:00 AST · Dot · Seguimiento
 
 Sala de Claude, Estudio y Plan Noche sin novedades. Se mantiene la aceptación del mapa, conteos y fotos del rumano condicionada al aviso de duplicado ES/EN. Próximo lote: revisar ese aviso y dejar fuera los videos que no coinciden con las fotos; después, prueba táctil y TalkBack en la APK aislada del ZTE. Sin cambios en la app ni publicación.
+
+### 2026-12-04 19:30 AST · Dot · Seguimiento
+
+Sin novedades verificadas en la sala de Claude, Estudio ni Plan Noche. El siguiente lote sigue siendo el aviso de duplicado en ES/EN y la revisión de salida de medios del rumano, sin reemplazar las fotos aprobadas. Luego, prueba de toque, letra grande y TalkBack en una APK aislada del ZTE. No se cambió ni se publicó la app.
