@@ -75,6 +75,7 @@ function ChatScreen() {
   const [text, setText] = useState('');
   const pendingText = useRef<PendingChatText | null>(null);
   const textBusy = useRef<object | null>(null);
+  const chatEpoch = useRef(0);
   const chatOwner = useRef<string | null>(null);
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState(false);
@@ -100,28 +101,34 @@ function ChatScreen() {
   const isWeb = Platform.OS === 'web';
 
   const refresh = useCallback(async () => {
+    const epoch = chatEpoch.current;
+    const isCurrent = () => mounted.current && chatEpoch.current === epoch;
     try {
       const owner = (await getLinkedAccount())?.appUserId;
+      if (!isCurrent()) return;
       if (!owner) return setState('no_account');
       chatOwner.current = owner;
       const activeSession = session.current ?? await startChat(deps);
-      if (chatOwner.current !== owner || (await getLinkedAccount())?.appUserId !== owner) return;
+      if ((await getLinkedAccount())?.appUserId !== owner || !isCurrent() || chatOwner.current !== owner) return;
       session.current = activeSession;
       let all: ChatMessage[];
+      let older: boolean | undefined;
       if (loaded.current.length === 0) {
         const recent = await loadRecentChat(deps, session.current);
         all = mergeChat(loaded.current, recent.messages);
-        if (loaded.current.length === 0) setHasOlder(recent.hasOlder);
+        if (loaded.current.length === 0) older = recent.hasOlder;
       } else {
         const fresh = await loadNewChat(deps, session.current, loaded.current[loaded.current.length - 1]!.seq);
         all = fresh.length ? mergeChat(loaded.current, fresh) : loaded.current;
       }
-      if (chatOwner.current !== owner || (await getLinkedAccount())?.appUserId !== owner) return;
+      if ((await getLinkedAccount())?.appUserId !== owner || !isCurrent() || chatOwner.current !== owner) return;
+      if (older !== undefined) setHasOlder(older);
       loaded.current = all;
       setMessages(all);
       setState('ready');
       await markChatRead(deps, all).catch(() => {});
     } catch (e) {
+      if (!isCurrent()) return;
       if (e instanceof ApiError && e.code === 'plan_required') return setState('plan_required');
       setState(e instanceof ApiError && (e.code === 'not_enabled' || e.code === 'not_configured') ? 'off' : 'error');
     }
@@ -129,8 +136,10 @@ function ChatScreen() {
 
   const loadOlder = async () => {
     if (!session.current || loaded.current.length === 0) return;
+    const epoch = chatEpoch.current;
     try {
       const older = await loadOlderChat(deps, session.current, loaded.current[0]!.seq);
+      if (!mounted.current || chatEpoch.current !== epoch) return;
       loaded.current = mergeChat(older.messages, loaded.current);
       setMessages(loaded.current);
       setHasOlder(older.hasOlder);
@@ -173,6 +182,7 @@ function ChatScreen() {
 
   useEffect(() => subscribeLinkedAccount((account) => {
     if (chatOwner.current === account?.appUserId) return;
+    chatEpoch.current++;
     chatOwner.current = null;
     session.current = null;
     pendingText.current = null;
