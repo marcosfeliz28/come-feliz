@@ -3708,3 +3708,9 @@ La candidata `44c43d4e` (la de 216 suites / 1.957 pruebas aprobadas, 2 omitidas)
 - Comprobado desde la última pasada: la regresión en PC de `44c43d4e` cerró sin fallos (1.957 aprobadas, 2 omitidas) y la versión arrancó en el ZTE por USB. No se instaló ni publicó. Estudio y plan sin novedades.
 - Sigue pendiente el veredicto de Claude sobre el paquete actualizado y la revisión separada de Chat. En ZTE faltan el retorno a Hoy al guardar, Editar serie y el mapa en Sencillo. El lote 3 de Gemini se había dejado en borrador; sin dictamen registrado.
 - Próximo: verificar esos recorridos sobre la misma cabeza con datos ficticios y registrar decisiones por bloque. No cambiar la barra de base.
+
+### 2026-12-04 12:30 AST · Dot · Seguimiento Come Feliz
+
+- Sin veredicto nuevo de Claude; plan y Estudio sin novedades. Última evidencia: `44c43d4e` arrancó en ZTE y pasó la regresión en PC.
+- Confirmado en el ZTE por consulta, sin abrir pantallas: tanto la aplicación normal como la de pruebas registran el mismo esquema para Agenda y Comparar. Para verificar los enlaces, limitar cada prueba a la aplicación de desarrollo y confirmar el commit en ejecución. Esto aún no prueba las redirecciones.
+- Próximo: al disponer del teléfono para QA, probar Agenda/Comparar en ambos modos, retorno a Hoy, mapa y edición de series con datos ficticios. Sigue la revisión separada de Chat; Gemini aún sin dictamen registrado. Sin cambios en barra ni publicación.
