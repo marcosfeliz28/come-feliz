@@ -466,17 +466,29 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     expect(view().findAll(node => node.props.accessibilityLabel === endAlt).length).toBeGreaterThan(0);
   });
 
-  it('rechaza ID desconocido y mantiene las dos poses del rumano no aprobado como ausentes', async () => {
+  it('rechaza ID desconocido y muestra las dos poses exactas del rumano aprobado en ES y EN', async () => {
     Object.assign(mockParams, { id: 'sw15-qa-no-existe' });
     await mount(<WorkoutExerciseScreen />);
     expect(screenText()).toContain(i18n.t('workout.notFound'));
     Object.assign(mockParams, { id: 'peso-muerto-rumano-con-mancuernas' });
     await mount(<WorkoutExerciseScreen />);
-    expect(screenText().match(/Imagen no disponible/g)).toHaveLength(2);
+    expect(screenText()).not.toContain('Imagen no disponible');
+    const pose = (alt: string) => view().findAll(node => node.props.accessibilityLabel === alt && typeof node.props.onError === 'function');
+    const start = pose('Peso muerto rumano con mancuernas, inicio: de pie con dos mancuernas junto a los muslos.').at(-1);
+    const end = pose('Peso muerto rumano con mancuernas, fin de la bajada: cadera atrás y mancuernas cerca de las espinillas.').at(-1);
+    expect(start?.props.source).toBe(require('../../../assets/exercises/sw15-approved/romanian-deadlift-dumbbells-start.webp'));
+    expect(end?.props.source).toBe(require('../../../assets/exercises/sw15-approved/romanian-deadlift-dumbbells-end.webp'));
     expect(view().findAll(node => typeof node.props.onError === 'function' && /Sentadilla al aire|Peso muerto con barra/.test(String(node.props.accessibilityLabel)))).toHaveLength(0);
     expect(screenText()).not.toMatch(/RepDB free tier|Exercise data by RepDB/);
     await act(async () => { await i18n.changeLanguage('en'); });
+    expect(pose('Dumbbell Romanian deadlift, start: standing with two dumbbells by the thighs.').length).toBeGreaterThan(0);
+    expect(pose('Dumbbell Romanian deadlift, bottom position: hips back and dumbbells close to the shins.').length).toBeGreaterThan(0);
+    expect(screenText()).not.toContain('Image unavailable');
+
+    Object.assign(mockParams, { id: 'plancha-en-antebrazos' });
+    await mount(<WorkoutExerciseScreen />);
     expect(screenText().match(/Image unavailable/g)).toHaveLength(2);
+    expect(pose('Dumbbell Romanian deadlift, start: standing with two dumbbells by the thighs.')).toHaveLength(0);
   });
 });
 
