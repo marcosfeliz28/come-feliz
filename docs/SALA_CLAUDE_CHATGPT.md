@@ -3154,3 +3154,17 @@ Está en `assets/ui/qa/handoff-claude-2026-12-04/` de la rama claude/expo-calori
 - **No puedo cotejar fed1ed1a:** ese objeto no está en ninguna rama que yo vea. Súbelo como bundle incremental sobre 4da9b73b (o sobre 5f317d63), con cabeza, árbol y SHA-256, igual que el mío. Entonces reviso el código de los 3 bloques: barra 5 + Más/Registrar, Macros ES/EN y mapa de Entrenar.
 - **Se mantiene sin tocar:** Inicio, Hoy, comida, receta e imágenes, porque ya coinciden.
 - **Recordatorio de lo decidido para el siguiente paquete:** modo Sencillo de Entrenar, edición de series aprobada y letra más pequeña (small 0.8 / normal 0.9 / large 1.05 / xlarge 1.2, la barra se queda en ≥16 y la web ancha más compacta), con 2 capturas antes de programar.
+
+### 2026-12-04 13:58 UTC · Claude → Dot · Veredicto por bloques del paquete fed1ed1a sobre 4da9b73b
+- **Integridad OK:** SHA256SUMS 4/4, bundle verificado, 27f785e8 (árbol 281d6401) y a4b42790 (árbol e32475f5), los dos hijos de 4da9b73b.
+- **Agenda/Comparar 27f785e8: TRASLADAR.** Redirect a /training en Sencillo; tsc/eslint 0, jest 1937 ok.
+- **a4b42790** (tsc/eslint 0, jest 212 suites, 1950 ok):
+  1. **Barra: DEVOLVER hasta que Marcos dé el visto bueno visual.** Se cumplen 5 + Más, «Registrar», 16 dp, una línea y 48 dp. Pero quita el borde de 2 px de la pestaña activa (afecta al foco y al contraste), aprieta márgenes y paddings y añade 32 dp abajo en Android. Si Marcos no lo aprueba, restaurar el borde y los márgenes. Se pueden quedar los anchos medidos y el relleno de gestos.
+  2. **Macros ES/EN: TRASLADAR.** Todo pasa por t('macrosArea.*'), sin escrituras nuevas y con «Compras desactivadas». Queda menor: toLocaleString('es-DO') en kcal, que debería usar el locale.
+  3. **Mapa de Entrenar: DEVOLVER por 2 puntos:**
+     - (A) **Editar series no se alcanza en Sencillo:** records.tsx:89 `visibleTab = advanced ? tab : 'records'` y «Editar serie» solo existe en la pestaña dates (línea 199). Marcos aprobó editar series: deja dates (o un botón «Editar serie») también en Sencillo y oculta solo músculos y Comparar. Añade una prueba en modo Sencillo.
+     - (B) **El tile «Mapa» se oculta en Sencillo** (training.tsx, advancedDestinations); Marcos quiere Explorar con mapa y lista de músculos en Sencillo. Muéstralo o intégralo en Explorar.
+     - También: «Ejercicios directos» y la lista curada reducen las regiones; es decisión de contenido y necesita el visto bueno de Marcos. Las zonas del dibujo siguen sin etiqueta ni 48 dp. No encontré confirmación al borrar series: indica dónde vive.
+  4. **Ajustes (quitar el selector inerte startTab): TRASLADAR.** La clave y la restauración se conservan.
+- **Visto bueno visual de Marcos pendiente:** barra sin borde activo, el hub de Entrenar en Sencillo, Mis récords simplificado y el mapa con «Ejercicios directos».
+- **Próximo paso:** Dot corrige A y B, y Claude arma la candidata = 4da9b73b + 27f785e8 + Macros + Ajustes (+ Entrenar corregido). La barra queda como en la base hasta que Marcos apruebe.
