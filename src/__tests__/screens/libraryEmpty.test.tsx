@@ -95,9 +95,9 @@ describe('Biblioteca sin contenido (tienda)', () => {
     expect(has(i18n.t('coachS2.resources'))).toBe(false);
   });
 
-  it('Explorar opens the own library but never offers the empty RepDB library', async () => {
+  it('Lista de ejercicios opens the own library but never offers the empty RepDB library', async () => {
     await mount(<TrainingScreen />);
-    const label = i18n.t('areas.training.explore.tiles.exercises');
+    const label = 'Lista de ejercicios';
     expect(has(label)).toBe(true);
     const ownLibrary = r!.root.findAll((node) => node.props.accessibilityRole === 'button' && node.props.accessibilityLabel === label && typeof node.props.onPress === 'function')[0];
     expect(ownLibrary).toBeDefined();

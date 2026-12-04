@@ -3,6 +3,7 @@ import { Platform, View } from 'react-native';
 import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
 
 import TrainingScreen from '../../app/(tabs)/training';
+import RoutinesScreen from '../../app/routines';
 import RecordsScreen from '../../app/records';
 import RecordsCompareScreen from '../../app/records-compare';
 import WorkoutAgenda from '../../app/workout-agenda';
@@ -131,7 +132,7 @@ afterEach(async () => {
 describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
   it('Entrenar abre la lista y el mapa propios sin reconfigurar 5 + Más ni Registrar', async () => {
     await mount(<TrainingScreen />);
-    await press('Explorar');
+    await press('Lista de ejercicios');
     expect(mockRouter.push).toHaveBeenLastCalledWith('/workout-library');
     await mount(<WorkoutLibraryScreen />);
     await press('Mapa corporal');
@@ -143,8 +144,9 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
 
   it('Sencillo ofrece Crear rutina, Registrar entrenamiento y Mis récords sin Agenda ni Herramientas', async () => {
     await mount(<TrainingScreen />);
-    await press('Crear rutina');
-    expect(mockRouter.push).toHaveBeenLastCalledWith('/routine-edit');
+    expect(screenText()).not.toContain('Crear rutina');
+    await press('Mis rutinas');
+    expect(mockRouter.push).toHaveBeenLastCalledWith('/routines');
     await press('Registrar entrenamiento');
     expect(mockRouter.push).toHaveBeenLastCalledWith({ pathname: '/workout-library', params: { intent: 'log' } });
     await press('Mis récords');
@@ -152,6 +154,15 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     await press(i18n.t('areas.training.explore.tiles.map'));
     expect(mockRouter.push).toHaveBeenLastCalledWith('/workout-map');
     expect(screenText()).not.toMatch(/Agenda|Herramientas/);
+    await mount(<RoutinesScreen />);
+    const routineText = screenText();
+    const createLabel = i18n.t('routines.new');
+    const emptyText = i18n.t('routines.empty');
+    expect(routineText).toContain(createLabel);
+    expect(routineText).toContain(emptyText);
+    expect(routineText.indexOf(createLabel)).toBeLessThan(routineText.indexOf(emptyText));
+    await press(createLabel);
+    expect(mockRouter.push).toHaveBeenLastCalledWith('/routine-edit');
     mockParams.intent = 'log';
     await mount(<WorkoutLibraryScreen />);
     expect(screenText()).toContain('Elige el ejercicio que quieres registrar.');
