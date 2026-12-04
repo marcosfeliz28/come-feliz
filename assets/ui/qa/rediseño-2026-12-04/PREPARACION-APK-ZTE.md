@@ -1,0 +1,9 @@
+# ZTE: contrato de compilación aislada
+
+Esta es preparación de QA, no una APK ni orden de instalación. Base visual `cec48ffc`; matriz sintética anterior aplica. Base y candidata se compilan con las mismas opciones salvo el código bajo prueba.
+
+- Identificador y esquema exclusivos (`com.marcosfeliz.comefeliz.qa`, `comefeliz-qa`), etiqueta «Come Feliz QA», firma de prueba propia, manifest sin debug, sin actualizaciones remotas, sin backups/restauración automática. Comparar el certificado con los de los paquetes existentes y nunca usar sus firmas. No sustituir app normal ni .dev.
+- Desactivar acceso a producción: entorno limpio sin dotenv ni llaves de tiendas, autenticación, anuncios o proveedores. Nada de Metro. APK con Hermes/contenido integrado. Comprobar API o fixtures locales; no habilitar cuenta ni cobros por conveniencia. Verificar el manifest combinado; no suponer que eliminar una configuración de Expo borra permisos/receivers transitivos. Si la build de medición no debe conectarse, probar explícitamente que INTERNET queda ausente en artefacto (no solo una bandera).
+- Expo del checkout ~57.0.26, React Native solicita SDK 36 y NDK 27.1.12297006 según catálogo local; usar JDK 17. Confirmar Build Tools y plugins que sobreviven al prebuild. Hoy no se verificó SDK completo en Windows/Dot Cloud. No usar el perfil `preview` existente: con su configuración puede usar identificador normal/servicios reales. No usar `development` porque pisa .dev y metría Metro.
+- Antes de arrancar en ZTE: inspeccionar APK (package, debuggable, esquemas y actividad, Updates, red, publicidad, backup, entradas y assets), verificación de firma, commit/árbol, flags, bytes y SHA-256. No mostrar datos de Marcos. Si no hay evidencia, no instalar.
+- Medir solo con el mismo ZTE, versión/flags y fixture controlados, y registrar las mediciones con la matriz. Ni el tamaño del repo ni una exportación web son medición Android.
