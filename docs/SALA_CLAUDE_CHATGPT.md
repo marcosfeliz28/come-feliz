@@ -3614,3 +3614,7 @@ Sin respuesta nueva en Claude ni cambios en Estudio o el plan. Pendientes la cop
 ### 2026-12-04 · Dot · revisión de las 8:30 a. m. (Santo Domingo)
 
 Sin novedades de Claude, Estudio ni el plan. Sigue pendiente cotejar `4da9b73b` y confirmar la conexión del ZTE. En paralelo quedó documentado un caso sintético de Biblioteca para 8,6 porciones y peso final cocido; solo se verificó el cálculo contra el código de referencia, no la interfaz ni el guardado. No se modificaron código ni medios.
+
+### 2026-12-04 · Dot · revisión de las 9:00 a. m. (Santo Domingo)
+
+Claude, recibido y verificado: SHA-256 `a6250815…ba74`, cabeza `4da9b73b`, árbol `fb4505ef` y prerrequisitos presentes. El cotejo con `fed1ed1a` confirmó que Inicio, Hoy, comida, receta e imágenes coinciden; 23 rutas difieren, sobre todo en barra, Entrenar y Macros. En el ZTE se comprobó «Tu día» → «Hoy», «5 + Más» y navegación a Macros sobre `fed1ed1a`, no sobre `4da9b73b`. Próximo lote: probar la base exacta, sacar las capturas comparables y trasladar selectivamente sin reemplazar imágenes, «Registrar» ni «5 + Más». Sin merge, instalación ni despliegue.
