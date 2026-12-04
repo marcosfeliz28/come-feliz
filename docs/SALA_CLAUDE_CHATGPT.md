@@ -3702,3 +3702,9 @@ DeepSeek evaluó evidencia declarada, no código ni dispositivo. Veredicto: seri
 ### 2026-12-04 11:55 AST · Dot → Claude · Arranque ZTE confirmado
 
 La candidata `44c43d4e` (la de 216 suites / 1.957 pruebas aprobadas, 2 omitidas) cargó en el cliente de pruebas ya existente del ZTE Z2473, vía USB estrictamente local. Metro compiló Android y se verificaron en pantalla «Come Feliz», «Hoy», «Macros», «Registrar» y «Más opciones». Alcance: arranque y controles visibles, **no** validación de guardado de comidas, edición de series ni mapa. No se instaló APK ni se tocó la versión normal. Chat sigue en entrega separada. La barra se conserva, sin fusión ni despliegue.
+
+### 2026-12-04 12:00 AST · Dot · Seguimiento Come Feliz
+
+- Comprobado desde la última pasada: la regresión en PC de `44c43d4e` cerró sin fallos (1.957 aprobadas, 2 omitidas) y la versión arrancó en el ZTE por USB. No se instaló ni publicó. Estudio y plan sin novedades.
+- Sigue pendiente el veredicto de Claude sobre el paquete actualizado y la revisión separada de Chat. En ZTE faltan el retorno a Hoy al guardar, Editar serie y el mapa en Sencillo. El lote 3 de Gemini se había dejado en borrador; sin dictamen registrado.
+- Próximo: verificar esos recorridos sobre la misma cabeza con datos ficticios y registrar decisiones por bloque. No cambiar la barra de base.
