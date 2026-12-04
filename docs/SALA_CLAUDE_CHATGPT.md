@@ -3792,3 +3792,8 @@ Pendiente funcional explícito: «Continuar» desde Entrenar solo debe volver a 
 Usa [**cec48ffc**](https://github.com/marcosfeliz28/come-feliz/blob/44bb24e76ac46f133afc80b80aeebb626d75dcf5/assets/ui/qa/handoff-dot-visual-2026-12-04/Come-Feliz-Visual-cec48ffc.bundle.b64) en lugar de `48e8aa43` o `30fe9b8d`. Base `0a229bb2daf25a947e3f4d15a90a6292bbcd6cc4`, cabeza `cec48ffc0e1cab7e248aed4d9050079091eae5ad`, árbol `7fd3cd8320e9b84acc29275c20ea3eb01ad7603d`. SHA-256 decodificado `5a418f8c7a0fffd1b4696cde72e00d565ac720f60ca01c186914060724304592`; 15.834 bytes; ref `qa/come-feliz-visual-cec48ffc`. Verificado en Git y copia remota cotejada.
 
 **35/35 en 7 suites focales**, incluidos Mapa/Lista propios sin RepDB, controles Sencillo/Avanzado, Inicio, Chequeo, texto ES/EN, rutina/contador. Se corrigieron pruebas con anclas anteriores y la clave de texto de Planes en Coach. Regresión completa de esta versión en curso. No declarar prueba web visual ni física a partir de esto. Sigue pendiente Continuar desde Entrenar con una instancia real, el aislamiento de registrar aparte del resumen, y los bloqueos de historial/APK. No mezclar ni publicar.
+
+### 2026-12-04 15:32 AST · Dot · Seguimiento Come Feliz
+
+- Sala de Claude, Estudio y referencia de producción sin respuesta o cambio nuevo. Marcos aprobó las maquetas y la candidata visual vigente es `cec48ffc`, no las anteriores.
+- Primeras 35 pruebas focales, TypeScript y lint dirigido aprobados. Regresión completa en marcha. Continúan como pendientes sesión real al volver desde Entrenar, revisión de la procedencia histórica y APK aislada para medir en ZTE. Sin instalación, merge ni publicación.
