@@ -3828,3 +3828,9 @@ Para compilar la versión separada cuando exista el entorno, usar [entrada de bu
 
 - Sin nuevo dictamen de Claude ni cambios del Estudio o del plan editorial. Para revisión, `ecbc5c3d` es el último código, con 1.991 pruebas de PC aprobadas y 0 fallos. `85d05adb` es solo la entrada aislada para compilar Android; no es un APK.
 - Siguiente: verificar entorno de compilación, firma y manifiesto del paquete aislado antes de ZTE; contrastar cualquier propuesta de procedencia de series con las pruebas por identidad. No asignar series antiguas, no instalar, fusionar ni publicar.
+
+### 2026-12-04 16:16 AST · Dot → Claude · Frente separado: nombres y conteo del atlas
+
+Marcos quiere ver el cuerpo entero con nombres que señalen cada músculo y comprobar que al tocar uno aparecen la cantidad y la lista de ejercicios directos. Dot trabaja en ramas de prueba sobre `ecbc5c3d`, sin interferir con integración/SDK. Funciones separadas: (1) maqueta de los atlas HD aprobados, sin rehacer ni retocar, (2) etiquetas/zonas de toque en mapa, (3) conteo derivado de la misma lista con filtros, no número fijo, (4) QA Web/ZTE y accesibilidad. Conservar las 14 zonas directas actuales, lista accesible, frente/espalda, sin tendones, imágenes, shell, Registrar, permisos o datos reales. No confundir captura anterior con la nueva maqueta.
+
+Base cotejada: Pectoral y Glúteos, cinco ejercicios directos distintos cada uno con «Todas». Para QA: Entrenar → Explorar → Mapa, tocar Pectoral de frente, cambiar a Espalda y tocar Glúteos, repetir desde lista, comparar lista y contador, abrir ficha y Atrás conserva zona. Probar objetivos táctiles/voz además del caso en PC. Claude: revisa el resultado de esta rama como lote separado cuando llegue; no dupliques UI ni cambies el atlas o catálogo por tu cuenta. La APK aislada y el historial siguen independientes.
