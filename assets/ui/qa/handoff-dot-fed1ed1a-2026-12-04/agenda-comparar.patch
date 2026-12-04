@@ -1,0 +1,109 @@
+diff --git a/src/__tests__/screens/sw15Integration.test.tsx b/src/__tests__/screens/sw15Integration.test.tsx
+index 2cb13e3be357569b39f8f58b2ce03b6bc3bd95ef..9325650d6ee6ced11bfd2b4723ed0dbc25d32dad 100644
+--- a/src/__tests__/screens/sw15Integration.test.tsx
++++ b/src/__tests__/screens/sw15Integration.test.tsx
+@@ -2,6 +2,9 @@ import type { ReactElement } from 'react';
+ import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
+ 
+ import TrainingScreen from '../../app/(tabs)/training';
++import RecordsCompareScreen from '../../app/records-compare';
++import WorkoutAgenda from '../../app/workout-agenda';
++import WorkoutTools from '../../app/workout-tools';
+ import WorkoutScreen from '../../app/workout';
+ import WorkoutExerciseScreen from '../../app/workout-exercise';
+ import WorkoutLibraryScreen from '../../app/workout-library';
+@@ -24,6 +27,7 @@ jest.mock('expo-router', () => {
+   return {
+     get router() { return mockRouter; },
+     useRouter: () => mockRouter,
++    Redirect: ({ href }: { href: string }) => R.createElement('Redirect', { href }),
+     Stack: { Screen: () => null },
+     Link: ({ children }: { children: ReactElement }) => children,
+     useLocalSearchParams: () => mockParams,
+@@ -107,7 +111,7 @@ beforeEach(async () => {
+   jest.clearAllMocks();
+   mockFavoriteValues.clear();
+   for (const key of Object.keys(mockParams)) delete mockParams[key];
+-  useApp.setState({ profile: { sex: 'male', birthYear: 1990, heightCm: 175, weightKg: 80, activity: 'moderate', goal: 'maintain', weeklyRateKg: 0, units: 'metric' } });
++  useApp.setState({ mode: 'simple', profile: { sex: 'male', birthYear: 1990, heightCm: 175, weightKg: 80, activity: 'moderate', goal: 'maintain', weeklyRateKg: 0, units: 'metric' } });
+   await i18n.changeLanguage('es');
+ });
+ afterEach(async () => {
+@@ -279,3 +283,19 @@ function ownExerciseLabel(label: string) {
+   const rows = ownExercises();
+   return rows.some(entry => label.includes(entry.name.es));
+ }
++
++describe('Rutas exclusivas de Entrenar avanzado', () => {
++  it.each([
++    ['Agenda', WorkoutAgenda],
++    ['Comparar', RecordsCompareScreen],
++    ['Herramientas', WorkoutTools],
++  ] as const)('%s redirige a Entrenar en Sencillo y abre en Avanzado', async (_name, Route) => {
++    await mount(<Route />);
++    const redirects = () => view().findAll(n => (n.type as unknown) === 'Redirect');
++    expect(redirects()).toHaveLength(1);
++    expect(redirects()[0].props.href).toBe('/training');
++    await act(async () => { useApp.setState({ mode: 'advanced' }); });
++    expect(redirects()).toHaveLength(0);
++    expect(screenText()).not.toBe('');
++  });
++});
+diff --git a/src/app/records-compare.tsx b/src/app/records-compare.tsx
+index a56fbccac47b575d94dd957e4753dc02b702c3f2..69312b15ef0b7c4c086c91db612d08d0f29759c5 100644
+--- a/src/app/records-compare.tsx
++++ b/src/app/records-compare.tsx
+@@ -1,4 +1,4 @@
+-import { Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
++import { Redirect, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+ import { useCallback, useState } from 'react';
+ import { useTranslation } from 'react-i18next';
+ import { View } from 'react-native';
+@@ -14,7 +14,7 @@ import { compareRecords, METRICS, type MetricKey } from '../lib/compareRecords';
+ import { ownExercises, type OwnExercise } from '../lib/ownExercises';
+ import { weightUnit } from '../lib/units';
+ import { displayKg, timedUnit, timedValue } from '../lib/workoutDisplay';
+-import { useApp } from '../store/app';
++import { useAdvanced, useApp } from '../store/app';
+ import { font, spacing, useColors } from '../theme';
+ 
+ type WithSets = { exercise: OwnExercise; sets: WorkoutSet[] };
+@@ -24,6 +24,10 @@ type WithSets = { exercise: OwnExercise; sets: WorkoutSet[] };
+  * does not have is «sin registro», never zero, and a difference is only shown when both sessions have the value.
+  */
+ export default function RecordsCompareScreen() {
++  return useAdvanced() ? <ComparisonContent /> : <Redirect href="/training" />;
++}
++
++function ComparisonContent() {
+   const { t } = useTranslation();
+   const c = useColors();
+   const locale = currentLocale();
+diff --git a/src/app/workout-agenda.tsx b/src/app/workout-agenda.tsx
+index 605fef7152b7672d5c0268017a0b9fef111ce5b9..3dc7359429ae639b1f266b32fb3305ba695c5bb0 100644
+--- a/src/app/workout-agenda.tsx
++++ b/src/app/workout-agenda.tsx
+@@ -1,4 +1,4 @@
+-import { router, Stack, useFocusEffect } from 'expo-router';
++import { Redirect, router, Stack, useFocusEffect } from 'expo-router';
+ import { useCallback, useRef, useState } from 'react';
+ import { useTranslation } from 'react-i18next';
+ import { Pressable, View } from 'react-native';
+@@ -11,12 +11,17 @@ import { addDays, fromDateKey, todayKey } from '../lib/dates';
+ import { readRoutines } from '../lib/routineStore';
+ import type { Routine } from '../lib/routines';
+ import { readSw15Agenda, writeSw15AgendaDay, type Agenda } from '../lib/sw15Agenda';
++import { useAdvanced } from '../store/app';
+ import { font, spacing, useColors } from '../theme';
+ 
+ const ns = 'areas.training.agenda.';
+ type Data = { owner: string | null; entries: Agenda; routines: Routine[] };
+ 
+ export default function WorkoutAgenda() {
++  return useAdvanced() ? <AgendaContent /> : <Redirect href="/training" />;
++}
++
++function AgendaContent() {
+   const { t } = useTranslation();
+   const c = useColors();
+   const now = todayKey();
