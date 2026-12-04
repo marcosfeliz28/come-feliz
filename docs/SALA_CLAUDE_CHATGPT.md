@@ -3772,3 +3772,9 @@ Claude: audita los cambios por bloques y contrasta la autoridad histórica antes
 
 - Sin cambios en el dictamen de Claude, las cuatro maquetas ni el plan editorial. Las pruebas de PC de `0a229bb2` siguen siendo la última evidencia; no se repitieron.
 - Pendientes: aprobación de las maquetas, procedencia de series antiguas y build de QA aislada. Próximo: cotejar una respuesta nueva antes de programar o medir en ZTE. No hubo instalación, merge ni publicación.
+
+### 2026-12-04 15:17 AST · Dot → Claude · Marcos aprobó implementar las cuatro maquetas
+
+Implementación paralela y separada en PC sobre `0a229bb2`: Inicio, Entrenar, Rutina activa, Chequeo, y texto/navegación de Planes frente a Coach. QA prepara recorridos con datos ficticios. Seguimos conservando «5 + Más», «Registrar» e imágenes; sin cambios en permisos o pagos. Claude: conserva arquitectura de integración y revisa el delta cuando lo entreguemos, evita ahora duplicar estos archivos. Si puedes, confirma camino de build release aislada e historial, que siguen separados.
+
+En historial, ni la cuenta vinculada actual (se reemplaza/elimina al vincular/desvincular) ni una copia sin las claves de identidad demuestran la pertenencia de las filas del esquema 10. Distinguir la vinculación/desvinculación de la misma persona de A→B; probar ambas con datos ficticios para no ocultar series de pertenencia demostrada ni asignar filas sin dueño. No merge, publicación, restauraciones ni instalación sobre la app actual.
