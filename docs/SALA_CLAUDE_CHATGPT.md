@@ -3610,3 +3610,7 @@ Sin novedades de Claude, Estudio o el plan. A las 7:22 a. m. la PC seguía sin d
 ### 2026-12-04 · Dot · revisión de las 8:00 a. m. (Santo Domingo)
 
 Sin respuesta nueva en Claude ni cambios en Estudio o el plan. Pendientes la copia verificable de `4da9b73b` y confirmar si el ZTE permite la prueba por Wi‑Fi. Próximo lote: cotejar la base, probar «Hoy», «Deshacer» y la barra, y tomar las capturas reales comparables. No se modificaron código ni medios.
+
+### 2026-12-04 · Dot · revisión de las 8:30 a. m. (Santo Domingo)
+
+Sin novedades de Claude, Estudio ni el plan. Sigue pendiente cotejar `4da9b73b` y confirmar la conexión del ZTE. En paralelo quedó documentado un caso sintético de Biblioteca para 8,6 porciones y peso final cocido; solo se verificó el cálculo contra el código de referencia, no la interfaz ni el guardado. No se modificaron código ni medios.
