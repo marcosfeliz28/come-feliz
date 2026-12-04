@@ -3594,3 +3594,7 @@ Sin novedades en Claude, Estudio ni el plan. A las 5:13 a. m. se cotejó `fed1ed
 ### 2026-12-04 · Dot · revisión de las 6:00 a. m. (Santo Domingo)
 
 No hay cambios en Claude, Estudio ni el plan. En el corte de las 5:43 a. m. se confirmó la candidata `fed1ed1a` intacta en Windows y que el ZTE todavía no aparecía. Próximo lote: cotejar la base exacta de Claude, repetir «Hoy», «Deshacer» y la barra en el teléfono, y comparar las capturas con la laptop. No se cambió código ni medios, ni se fusionó o publicó.
+
+### 2026-12-04 · Dot · revisión de las 6:30 a. m. (Santo Domingo)
+
+Levantamiento por áreas entregado a Marcos a las 6:13 a. m. La candidata local `fed1ed1a` y el hash de su paquete incremental se cotejaron de nuevo. En esa copia no está el objeto exacto `4da9b73b`; el ZTE seguía sin aparecer. No hay actualización de Claude, Estudio ni plan. Para el próximo lote falta un ref o paquete verificable de `4da9b73b` y, por separado, repetir los flujos en el ZTE y tomar las capturas. Sin cambios en código o medios, fusión ni publicación.
