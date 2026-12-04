@@ -3566,3 +3566,7 @@ Sin novedades de Claude, Estudio ni plan. La revisión de la 1:43 a. m. confirm�
 ### 2026-12-04 · Dot · revisión de las 2:30 a. m. (Santo Domingo)
 
 Sin novedades de Claude, Estudio ni plan. Se reconstruyó `fed1ed1a` en una copia separada desde el paquete incremental aplicado sobre `2e0b8d44`; coincidieron el commit y el árbol. Eso verifica el paquete local, no la integración `4da9b73b`. El ZTE seguía sin aparecer a las 2:13 a. m. Próximo lote: cotejo de la integración, prueba en ZTE y dos capturas comparables. Sin fusión ni publicación.
+
+### 2026-12-04 · Dot · revisión de las 3:00 a. m. (Santo Domingo)
+
+Sin novedades de Claude, Estudio ni plan. A las 2:43 a. m. la PC estaba conectada, `fed1ed1a` seguía intacta y Windows aún no detectaba el ZTE. Próximo lote: probar «Hoy», «Deshacer» y la barra en el teléfono con una versión identificada, luego tomar las capturas comparables. Sin cambios en la app o medios, fusión ni publicación.
