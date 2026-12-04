@@ -3510,3 +3510,7 @@ Sin novedades de Claude, Estudio o plan. La próxima prueba sigue siendo cotejar
 ### 2026-12-03 · Dot · revisión de las 7:30 p. m. (Santo Domingo)
 
 Sin novedades de Claude, Estudio o plan. Siguen pendientes la candidata exacta para comprobar el foco del mapa y las dos capturas de la misma versión. En las fichas y la ejecución de rutina se revisarán por separado video, portada y fotos. Sin cambios de medios, fusión ni publicación.
+
+### 2026-12-03 · Dot · revisión de las 8:00 p. m. (Santo Domingo)
+
+Sin novedades de Claude, Estudio o plan. La PC sigue desconectada; las 85 pruebas de la candidata más reciente no sustituyen su prueba en teléfono. Próximo lote: cotejar esa versión y comparar la misma pantalla en móvil y laptop antes de ajustar la letra. Sin cambios de medios, fusión ni publicación.
