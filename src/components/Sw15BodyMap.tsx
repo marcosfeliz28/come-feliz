@@ -22,6 +22,17 @@ type Props = {
 // These are bilateral shapes in the approved atlas; use the nearer side of the actual shape.
 const RIGHT = new Set(['biceps', 'abdomen', 'cuadriceps', 'deltoide-posterior', 'dorsal', 'abductores', 'isquiotibiales']);
 
+export function sw15LabelHeight(regions: readonly Sw15Region[], figureHeight: number, rowHeight: number): number {
+  let left = 0;
+  let right = 0;
+  for (const region of regions) {
+    if (region.x === undefined || region.y === undefined) continue;
+    if (RIGHT.has(region.id)) right++;
+    else left++;
+  }
+  return Math.max(figureHeight, rowHeight * Math.max(5, left, right));
+}
+
 export function sw15LabelLayout(regions: readonly Sw15Region[], height: number, rowHeight: number) {
   return [false, true].flatMap((right) => {
     const labels = regions.filter((r) => r.x !== undefined && r.y !== undefined && RIGHT.has(r.id) === right)
@@ -49,14 +60,13 @@ export function Sw15BodyMap({ side, selected, onSelect }: Props) {
   const gutter = Math.max(80, Math.ceil(76 * Math.min(fontScale, 1.5)));
   const drawLabels = width >= 100 + gutter * 2;
   const figure = Math.min(210, drawLabels ? width - gutter * 2 : width || 210);
-  const height = Math.max(figure * 2, drawLabels ? rowHeight * 5 : 0);
-  const topFigure = (height - figure * 2) / 2;
-  const leftFigure = (width - figure) / 2;
   const drawable = sw15ActiveRegions(side).filter((region) => region.path);
   const soleus = side === 'back' ? sw15Region('back', 'soleo') : undefined;
-  const labels = drawLabels
-    ? sw15LabelLayout(soleus ? [...drawable, soleus] : drawable, height, rowHeight)
-    : [];
+  const candidates = soleus ? [...drawable, soleus] : drawable;
+  const height = drawLabels ? sw15LabelHeight(candidates, figure * 2, rowHeight) : figure * 2;
+  const topFigure = (height - figure * 2) / 2;
+  const leftFigure = (width - figure) / 2;
+  const labels = drawLabels ? sw15LabelLayout(candidates, height, rowHeight) : [];
   const highlight = selected?.x !== undefined && selected.y !== undefined && selected.path ? selected : undefined;
   return (
     <View onLayout={({ nativeEvent }) => setWidth(nativeEvent.layout.width)}
