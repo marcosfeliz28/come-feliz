@@ -13,6 +13,7 @@ import WorkoutExerciseScreen from '../../app/workout-exercise';
 import WorkoutLibraryScreen from '../../app/workout-library';
 import WorkoutMapScreen from '../../app/workout-map';
 import { Atlas3D } from '../../components/Atlas3D';
+import { Sw15BodyMap } from '../../components/Sw15BodyMap';
 import { ZoneDetailScreen } from '../../components/zoneDetailEditorial';
 import i18n from '../../i18n';
 import { sw15ActiveRegions, sw15RegionExercises } from '../../data/sw15Atlas';
@@ -256,6 +257,59 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     expect(screenText()).toContain('Body map');
     expect(screenText()).toMatch(/Targeted exercises[^\n]*Chest|Targeted exercises[^\n]*Pectorals?/i);
     await press('Back');
+    expect(mockRouter.back).toHaveBeenCalledTimes(1);
+  });
+
+  it('matches the five Gluteos results from the rear hotspot and accessible list', async () => {
+    const ids = [
+      'empuje-de-cadera-con-barra',
+      'extension-de-cadera-en-maquina',
+      'glute_bridge',
+      'patada-de-gluteo-en-cuatro',
+      'puente-con-mancuerna',
+    ];
+    const assertResults = () => {
+      expect(screenText()).toContain('5 ejercicios directos');
+      expect(view().findAllByProps({ testID: 'sw15-results-heading' }).at(-1)?.props.accessibilityLabel)
+        .toBe('Ejercicios directos · Glúteos');
+      for (const id of ids) expect(control(ownExercise(id)!.name.es)).toBeDefined();
+    };
+    await mount(<WorkoutMapScreen />);
+    await press('Espalda');
+    const region = sw15ActiveRegions('back').find((r) => r.id === 'gluteos')!;
+    const atlas = view().findByType(Sw15BodyMap);
+    expect(atlas.props.side).toBe('back');
+    await act(async () => atlas.props.onSelect(region));
+    assertResults();
+
+    await press(ownExercise(ids[0])!.name.es);
+    const hotspotRoute = lastDetailRoute();
+    const assertContext = (route: Record<string, string>) => {
+      expect(route).toMatchObject({ id: ids[0], side: 'back', zone: 'gluteos', context: 'map', discipline: 'all' });
+      expect(route.exerciseIds.split(',').sort()).toEqual([...ids].sort());
+    };
+    assertContext(hotspotRoute);
+
+    await press('Frente');
+    await press('Espalda');
+    await press('Glúteos');
+    assertResults();
+    await press(ownExercise(ids[0])!.name.es);
+    const listRoute = lastDetailRoute();
+    assertContext(listRoute);
+    expect(listRoute.exerciseIds).toBe(hotspotRoute.exerciseIds);
+
+    Object.assign(mockParams, listRoute);
+    await mount(<WorkoutExerciseScreen />);
+    expect(screenText()).toContain(ownExercise(ids[0])!.name.es);
+    await press('Ver mapa corporal');
+    const returnRoute = mockRouter.navigate.mock.lastCall![0];
+    expect(returnRoute).toEqual({ pathname: '/workout-map', params: { side: 'back', zone: 'gluteos', discipline: 'all' } });
+    Object.keys(mockParams).forEach((key) => delete mockParams[key]);
+    Object.assign(mockParams, returnRoute.params);
+    await mount(<WorkoutMapScreen />);
+    assertResults();
+    await press('Atrás');
     expect(mockRouter.back).toHaveBeenCalledTimes(1);
   });
 
