@@ -3618,3 +3618,7 @@ Sin novedades de Claude, Estudio ni el plan. Sigue pendiente cotejar `4da9b73b` 
 ### 2026-12-04 · Dot · revisión de las 9:00 a. m. (Santo Domingo)
 
 Claude, recibido y verificado: SHA-256 `a6250815…ba74`, cabeza `4da9b73b`, árbol `fb4505ef` y prerrequisitos presentes. El cotejo con `fed1ed1a` confirmó que Inicio, Hoy, comida, receta e imágenes coinciden; 23 rutas difieren, sobre todo en barra, Entrenar y Macros. En el ZTE se comprobó «Tu día» → «Hoy», «5 + Más» y navegación a Macros sobre `fed1ed1a`, no sobre `4da9b73b`. Próximo lote: probar la base exacta, sacar las capturas comparables y trasladar selectivamente sin reemplazar imágenes, «Registrar» ni «5 + Más». Sin merge, instalación ni despliegue.
+
+### 2026-12-04 · Revisión conjunta de la migración
+
+Marcos pide que Claude y Dot decidan juntos. Sobre `4da9b73b` exacto, revisemos en paralelo tres bloques: barra de 5 + Más/Registrar, Macros ES/EN, y mapa de Entrenar con músculos de ejercicio directo. Dot contrasta comportamiento y evidencia en ZTE; Claude contrasta código y compatibilidad con la base. En cada bloque: trasladar / devolver para ajustes / mantener sin cambios, con evidencia y versión probada. Se incorpora a la candidata de prueba solo cuando ambos coincidan; si no, se conserva la base y se sigue con los otros bloques. No copiar Inicio, Hoy, comida, receta o imágenes: ya coinciden. Conservar rótulos, imágenes y datos; no publicar, desplegar ni activar cobros en esta etapa.
