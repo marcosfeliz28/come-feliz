@@ -1,0 +1,2681 @@
+diff --git a/src/__tests__/screens/recordsSimpleEditing.test.tsx b/src/__tests__/screens/recordsSimpleEditing.test.tsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..1f10307b0c0867fe442a0dc53ce4cd233167590a
+--- /dev/null
++++ b/src/__tests__/screens/recordsSimpleEditing.test.tsx
+@@ -0,0 +1,86 @@
++import { act, create, type ReactTestRenderer } from 'react-test-renderer';
++
++import Records from '../../app/records';
++import { Button, Field, Segmented } from '../../components/ui';
++import i18n from '../../i18n';
++
++let mockOwner = 'fixture-a';
++let mockTransitioning = false;
++let mockTransition: ((phase: 'begin' | 'end') => void) | undefined;
++const mockUpdate = jest.fn(async (..._args: unknown[]) => {});
++const mockDelete = jest.fn(async (..._args: unknown[]) => {});
++const mockRows = [
++  { id: 1, ownerAppUserId: 'fixture-a' },
++  { id: 2, ownerAppUserId: 'fixture-b' },
++  { id: 3, ownerAppUserId: null },
++].map((row) => ({ ...row, exercise: 'squat', date: '2026-01-01', setNo: 1, kg: 60.123456789, reps: 8, seconds: null }));
++
++jest.mock('../../lib/accountState', () => ({
++  getActiveAppUserId: async () => mockOwner,
++  isAccountTransitioning: () => mockTransitioning,
++  subscribeAccountTransition: (listener: typeof mockTransition) => {
++    mockTransition = listener;
++    return () => { mockTransition = undefined; };
++  },
++}));
++jest.mock('../../db/repo', () => ({
++  listWorkoutSets: async (id: string) => id === 'squat' ? mockRows : [],
++  updateWorkoutSet: (...args: unknown[]) => mockUpdate(...args),
++  deleteWorkoutSet: (...args: unknown[]) => mockDelete(...args),
++}));
++jest.mock('../../store/app', () => ({
++  useApp: (selector: (value: unknown) => unknown) => selector({ profile: { units: 'imperial' }, mode: 'simple', touchData: jest.fn() }),
++}));
++jest.mock('expo-router', () => {
++  const react = jest.requireActual<typeof import('react')>('react');
++  return { router: { push: jest.fn() }, Stack: { Screen: () => null }, useFocusEffect: (cb: () => void) => react.useEffect(cb, [cb]) };
++});
++jest.mock('@expo/vector-icons', () => ({ Ionicons: () => null, MaterialCommunityIcons: () => null }));
++jest.mock('react-native-reanimated', () => ({ getUseOfValueInStyleWarning: () => null }));
++jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
++
++it('edits only the owned set in Simple, preserves the exact kg, and requires deletion confirmation', async () => {
++  await i18n.changeLanguage('es');
++  let screen!: ReactTestRenderer;
++  await act(async () => { screen = create(<Records />); });
++  const buttons = (title: string) => screen.root.findAllByType(Button).filter((x) => x.props.title === title);
++  const press = async (title: string) => act(async () => { await buttons(title)[0].props.onPress(); });
++  const openDay = async () => {
++    const day = screen.root.findAllByType(Button).find((x) => x.props.icon === 'calendar-outline')!;
++    await act(async () => { day.props.onPress(); });
++  };
++  try {
++    const tabs = screen.root.findByType(Segmented);
++    expect(tabs.props.options.map((x: { value: string }) => x.value)).toEqual(['dates', 'records']);
++    expect(tabs.props.value).toBe('records');
++    expect(buttons(i18n.t('compareRecords.open'))).toHaveLength(0);
++    await act(async () => { tabs.props.onChange('dates'); });
++    await openDay();
++    expect(buttons('Editar serie')).toHaveLength(1);
++    await press('Editar serie');
++    const reps = screen.root.findAllByType(Field).find((x) => x.props.label === i18n.t('workout.repsLabel'))!;
++    await act(async () => { reps.props.onChangeText('9'); });
++    await press('Guardar cambios');
++    expect(mockUpdate).toHaveBeenCalledWith(1, { reps: 9 }, 'fixture-a');
++
++    await press('Eliminar serie');
++    expect(mockDelete).not.toHaveBeenCalled();
++    await press(i18n.t('common.cancel'));
++    expect(mockDelete).not.toHaveBeenCalled();
++    await press('Eliminar serie');
++    await press(i18n.t('common.delete'));
++    expect(mockDelete).toHaveBeenCalledWith(1, 'fixture-a');
++
++    await press('Editar serie');
++    await act(async () => { mockTransitioning = true; mockTransition?.('begin'); });
++    expect(buttons('Guardar cambios')).toHaveLength(0);
++    await act(async () => { mockOwner = 'fixture-b'; mockTransitioning = false; mockTransition?.('end'); });
++    await openDay();
++    expect(buttons('Editar serie')).toHaveLength(1);
++    await press('Eliminar serie');
++    await press(i18n.t('common.delete'));
++    expect(mockDelete).toHaveBeenLastCalledWith(2, 'fixture-b');
++  } finally {
++    await act(async () => screen.unmount());
++  }
++});
+diff --git a/src/__tests__/screens/sw15Integration.test.tsx b/src/__tests__/screens/sw15Integration.test.tsx
+index 2cb13e3be357569b39f8f58b2ce03b6bc3bd95ef..df540a18bba4294839eb1cf1c0a29db180d55700 100644
+--- a/src/__tests__/screens/sw15Integration.test.tsx
++++ b/src/__tests__/screens/sw15Integration.test.tsx
+@@ -1,7 +1,12 @@
+ import type { ReactElement } from 'react';
++import { Platform, View } from 'react-native';
+ import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
+ 
+ import TrainingScreen from '../../app/(tabs)/training';
++import RecordsScreen from '../../app/records';
++import RecordsCompareScreen from '../../app/records-compare';
++import WorkoutAgenda from '../../app/workout-agenda';
++import WorkoutTools from '../../app/workout-tools';
+ import WorkoutScreen from '../../app/workout';
+ import WorkoutExerciseScreen from '../../app/workout-exercise';
+ import WorkoutLibraryScreen from '../../app/workout-library';
+@@ -9,6 +14,7 @@ import WorkoutMapScreen from '../../app/workout-map';
+ import { Atlas3D } from '../../components/Atlas3D';
+ import { ZoneDetailScreen } from '../../components/zoneDetailEditorial';
+ import i18n from '../../i18n';
++import { sw15ActiveRegions, sw15RegionExercises } from '../../data/sw15Atlas';
+ import { DIRECT_TAB_ROUTES, MORE_TAB_ROUTES } from '../../lib/bottomTabs';
+ import { ownExercise, ownExercises } from '../../lib/ownExercises';
+ import { useApp } from '../../store/app';
+@@ -18,12 +24,14 @@ const mockRouter = {
+   push: jest.fn(), back: jest.fn(), replace: jest.fn(), navigate: jest.fn(), setParams: jest.fn(),
+   dismissTo: jest.fn(), canGoBack: () => true,
+ };
++const mockListWorkoutSets = jest.fn(async (_exercise: string) => [] as unknown[]);
+ const mockFavoriteValues = new Map<string, unknown>();
+ jest.mock('expo-router', () => {
+   const R = jest.requireActual<typeof import('react')>('react');
+   return {
+     get router() { return mockRouter; },
+     useRouter: () => mockRouter,
++    Redirect: ({ href }: { href: string }) => R.createElement('Redirect', { href }),
+     Stack: { Screen: () => null },
+     Link: ({ children }: { children: ReactElement }) => children,
+     useLocalSearchParams: () => mockParams,
+@@ -43,6 +51,8 @@ jest.mock('@expo/vector-icons', () => {
+ jest.mock('../../data/exercises.json', () => ({ exercises: [] }));
+ jest.mock('../../lib/accountState', () => ({
+   getActiveAppUserId: async () => 'qa-sw15',
++  isAccountTransitioning: () => false,
++  subscribeAccountTransition: () => () => undefined,
+   getLinkedAccount: jest.fn(async () => null),
+   subscribeLinkedAccount: jest.fn(() => () => undefined),
+ }));
+@@ -50,6 +60,7 @@ jest.mock('../../lib/routineStore', () => ({ readRoutines: jest.fn(async () => [
+ jest.mock('../../db/repo', () => {
+   const methods = new Map();
+   return new Proxy({
++    get listWorkoutSets() { return mockListWorkoutSets; },
+     kvGet: jest.fn(async (key: string) => mockFavoriteValues.get(key)),
+     kvSet: jest.fn(async (key: string, value: unknown) => { mockFavoriteValues.set(key, value); }),
+   }, {
+@@ -61,7 +72,7 @@ jest.mock('../../db/repo', () => {
+     },
+   });
+ });
+-jest.mock('../../components/SetLog', () => ({ SetLog: () => null }));
++jest.mock('../../components/SetLog', () => ({ SetLog: () => jest.requireActual<typeof import('react')>('react').createElement('MockSetLog') }));
+ jest.mock('../../components/Atlas3D', () => ({ Atlas3D: () => null }));
+ 
+ const squat = 'squat';
+@@ -106,6 +117,8 @@ function lastDetailRoute() {
+ beforeEach(async () => {
+   jest.clearAllMocks();
+   mockFavoriteValues.clear();
++  mockListWorkoutSets.mockImplementation(async (exercise) => exercise === 'squat' ? [{ id: 1, ownerAppUserId: 'qa-sw15', exercise, date: '2026-01-01', setNo: 1, kg: 37.5, reps: 8, seconds: null, source: 'free', createdAt: 1 }] : []);
++  useApp.setState({ mode: 'simple' });
+   for (const key of Object.keys(mockParams)) delete mockParams[key];
+   useApp.setState({ profile: { sex: 'male', birthYear: 1990, heightCm: 175, weightKg: 80, activity: 'moderate', goal: 'maintain', weeklyRateKg: 0, units: 'metric' } });
+   await i18n.changeLanguage('es');
+@@ -118,8 +131,9 @@ afterEach(async () => {
+ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
+   it('Entrenar abre la lista y el mapa propios sin reconfigurar 5 + Más ni Registrar', async () => {
+     await mount(<TrainingScreen />);
+-    await press('Ejercicios');
++    await press('Explorar');
+     expect(mockRouter.push).toHaveBeenLastCalledWith('/workout-library');
++    await mount(<WorkoutLibraryScreen />);
+     await press('Mapa corporal');
+     expect(mockRouter.push).toHaveBeenLastCalledWith('/workout-map');
+     expect(DIRECT_TAB_ROUTES).toEqual(['index', 'training', 'log', 'plans', 'coach']);
+@@ -127,6 +141,59 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
+     expect(i18n.t('tabs.log')).toBe('Registrar');
+   });
+ 
++  it('Sencillo ofrece Crear rutina, Registrar entrenamiento y Mis récords sin Agenda ni Herramientas', async () => {
++    await mount(<TrainingScreen />);
++    await press('Crear rutina');
++    expect(mockRouter.push).toHaveBeenLastCalledWith('/routine-edit');
++    await press('Registrar entrenamiento');
++    expect(mockRouter.push).toHaveBeenLastCalledWith({ pathname: '/workout-library', params: { intent: 'log' } });
++    await press('Mis récords');
++    expect(mockRouter.push).toHaveBeenLastCalledWith('/records');
++    await press(i18n.t('areas.training.explore.tiles.map'));
++    expect(mockRouter.push).toHaveBeenLastCalledWith('/workout-map');
++    expect(screenText()).not.toMatch(/Agenda|Herramientas/);
++    mockParams.intent = 'log';
++    await mount(<WorkoutLibraryScreen />);
++    expect(screenText()).toContain('Elige el ejercicio que quieres registrar.');
++    await press(i18n.t('areas.training.explore.logExercise', { exercise: ownExercise(squat)!.name.es }));
++    const detailParams = lastDetailRoute();
++    expect(detailParams).toEqual(expect.objectContaining({ id: squat, intent: 'log' }));
++    Object.assign(mockParams, detailParams);
++    await mount(<WorkoutExerciseScreen />);
++    expect(view().findAll(n => (n.type as unknown) === 'MockSetLog')).toHaveLength(1);
++    delete mockParams.intent;
++    await mount(<WorkoutExerciseScreen />);
++    expect(view().findAll(n => (n.type as unknown) === 'MockSetLog')).toHaveLength(0);
++  });
++
++  it('Mis récords en Sencillo abre la ficha de una fila y no muestra Comparar', async () => {
++    await mount(<RecordsScreen />);
++    expect(screenText()).not.toMatch(/Comparar|Fechas|Historial de entrenamiento/);
++    await press(/^Sentadilla/);
++    expect(mockRouter.push).toHaveBeenLastCalledWith({ pathname: '/workout-exercise', params: { id: squat } });
++  });
++
++  it('Sencillo redirige enlaces directos de Agenda, Comparar y Herramientas', async () => {
++    for (const Route of [WorkoutAgenda, RecordsCompareScreen, WorkoutTools]) {
++      await mount(<Route />);
++      const redirects = view().findAll(n => (n.type as unknown) === 'Redirect');
++      expect(redirects).toHaveLength(1);
++      expect(redirects[0].props.href).toBe('/training');
++    }
++  });
++
++  it('Avanzado en inglés añade Agenda y Herramientas y conserva Log workout', async () => {
++    useApp.setState({ mode: 'advanced' });
++    await i18n.changeLanguage('en');
++    await mount(<TrainingScreen />);
++    await press('Log workout');
++    expect(mockRouter.push).toHaveBeenLastCalledWith({ pathname: '/workout-library', params: { intent: 'log' } });
++    await press(i18n.t('areas.training.explore.tiles.agenda'));
++    expect(mockRouter.push).toHaveBeenLastCalledWith('/workout-agenda');
++    await press(i18n.t('areas.training.explore.tiles.tools'));
++    expect(mockRouter.push).toHaveBeenLastCalledWith('/workout-tools');
++  });
++
+   it('SW-1 entra al mismo mapa HD desde Entrenar sin desactivar la selección del atlas 3D existente', async () => {
+     await mount(<WorkoutScreen />);
+     await press('Mapa muscular HD (2D)');
+@@ -163,7 +230,7 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
+   it('el mapa cambia lado e idioma y pasa a la ficha solo IDs propios de la zona elegida', async () => {
+     await mount(<WorkoutMapScreen />);
+     await press('Espalda');
+-    expect(control('Trapecio')).toBeDefined();
++    expect(() => control('Trapecio')).toThrow();
+     await press('Frente');
+     await press('Pectoral');
+     const exerciseControl = view().findAll(node => typeof node.props.onPress === 'function' && !node.props.disabled)
+@@ -176,16 +243,64 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
+     await act(async () => { await i18n.changeLanguage('en'); });
+     expect(control('Back')).toBeDefined();
+     expect(screenText()).toContain('Body map');
+-    expect(screenText()).toMatch(/Related exercises[^\n]*Chest|Related exercises[^\n]*Pectorals?/i);
++    expect(screenText()).toMatch(/Targeted exercises[^\n]*Chest|Targeted exercises[^\n]*Pectorals?/i);
+     await press('Back');
+     expect(mockRouter.back).toHaveBeenCalledTimes(1);
+   });
+ 
++  it('solo deja zonas con IDs principales verificados y no usa secundarios', () => {
++    expect(sw15ActiveRegions('front').map((r) => r.id)).toEqual(['pectoral', 'biceps', 'oblicuos', 'abdomen', 'cuadriceps', 'soleo']);
++    expect(sw15ActiveRegions('back').map((r) => r.id)).toEqual(['deltoide-lateral', 'deltoide-posterior', 'triceps', 'dorsal', 'gluteos', 'abductores', 'isquiotibiales', 'pantorrillas']);
++    expect(sw15RegionExercises('deltoide-frontal', 'all', 'es')).toEqual([]);
++    expect(sw15RegionExercises('tibial', 'all', 'es')).toEqual([]);
++    expect(sw15RegionExercises('soleo', 'all', 'es').map((e) => e.id)).toEqual(['pantorrilla-en-maquina-sentado']);
++    expect(sw15RegionExercises('abductores', 'all', 'es').map((e) => e.id)).toEqual(['abduccion-en-maquina']);
++  });
++
++  it.each([['front', 'tibial', 'Tibial anterior'], ['back', 'trapecio', 'Trapecio']])('ignora una zona inactiva por enlace y no ofrece resultados (%s)', async (side, zone, name) => {
++    Object.assign(mockParams, { side, zone });
++    await mount(<WorkoutMapScreen />);
++    expect(() => control(name)).toThrow();
++    expect(screenText()).toContain('Elige una zona para ver sus ejercicios.');
++    expect(mockRouter.push).not.toHaveBeenCalled();
++  });
++
++  it('envía el foco a la cabecera sólo por activación explícita, también tras remitir el Sóleo', async () => {
++    const frame = jest.spyOn(globalThis, 'requestAnimationFrame').mockReturnValue(71);
++    const focus = jest.spyOn(View.prototype, 'focus').mockImplementation(() => {});
++    const originalOS = Platform.OS;
++    Platform.OS = 'web';
++    const heading = () => view().findAllByProps({ testID: 'sw15-results-heading' }).at(-1)!;
++    try {
++      await act(async () => {
++        screen = create(<WorkoutMapScreen />);
++      });
++      expect(focus).not.toHaveBeenCalled();
++      await press('Pectoral');
++      await act(async () => { frame.mock.calls.at(-1)![0](0); });
++      expect(heading().props.accessibilityLabel).toBe('Ejercicios directos · Pectoral');
++      expect(heading().props.tabIndex).toBe(-1);
++      expect(focus).toHaveBeenCalledTimes(1);
++      focus.mockClear();
++      await press('Sóleo');
++      await act(async () => { frame.mock.calls.at(-1)![0](0); });
++      expect(heading().props.accessibilityLabel).toBe('Ejercicios directos · Sóleo');
++      expect(focus).toHaveBeenCalledTimes(1);
++      await press('Atrás');
++      expect(mockRouter.back).toHaveBeenCalledTimes(1);
++      expect(focus).toHaveBeenCalledTimes(1);
++    } finally {
++      Platform.OS = originalOS;
++      frame.mockRestore();
++      focus.mockRestore();
++    }
++  });
++
+   it('el Sóleo elegido de frente redirige a Espalda y conserva la zona exacta', async () => {
+     await mount(<WorkoutMapScreen />);
+     await press('Sóleo');
+-    expect(control('Trapecio')).toBeDefined();
+-    expect(screenText()).toMatch(/Ejercicios relacionados[^\n]*Sóleo/);
++    expect(() => control('Trapecio')).toThrow();
++    expect(screenText()).toMatch(/Ejercicios directos[^\n]*Sóleo/);
+     const result = view().findAll(node => typeof node.props.onPress === 'function' && !node.props.disabled)
+       .find(node => typeof node.props.accessibilityLabel === 'string' && ownExerciseLabel(node.props.accessibilityLabel));
+     expect(result).toBeDefined();
+diff --git a/src/app/(tabs)/settings.tsx b/src/app/(tabs)/settings.tsx
+index 868fa6269dca3d0a355c1f213da1e6be7d9be79a..a6e214ee27f58f1691f29e652906ff8f3afdcfc5 100644
+--- a/src/app/(tabs)/settings.tsx
++++ b/src/app/(tabs)/settings.tsx
+@@ -26,7 +26,6 @@ import { formatDateFull, formatNumber } from '../../lib/format';
+ import { libraryAvailable, REPDB_CREDIT, REPDB_URL } from '../../lib/exerciseLibrary';
+ import { openPage } from '../../lib/links';
+ import { runRestore } from '../../lib/restoreFlow';
+-import type { StartTab } from '../../lib/plans';
+ import type { AppMode, TextSize } from '../../lib/types';
+ import type { WeighFrequency } from '../../lib/weighFrequency';
+ import { useApp, useTier } from '../../store/app';
+@@ -56,8 +55,6 @@ export default function SettingsScreen() {
+   const setHideNumbers = useApp((s) => s.setHideNumbers);
+   const weighFrequency = useApp((s) => s.weighFrequency);
+   const setWeighFrequency = useApp((s) => s.setWeighFrequency);
+-  const startTab = useApp((s) => s.startTab);
+-  const setStartTab = useApp((s) => s.setStartTab);
+   const appearance = useApp((s) => s.appearance);
+   const setAppearance = useApp((s) => s.setAppearance);
+   const reduceMotionSetting = useApp((s) => s.reduceMotion);
+@@ -453,21 +450,6 @@ export default function SettingsScreen() {
+       />
+       <Small>{t(mode === 'advanced' ? 'settings.modeAdvancedHint' : 'settings.modeSimpleHint')}</Small>
+ 
+-      {FEATURES.plansPreview && (
+-        <>
+-          <SectionTitle>{t('settings.startTitle')}</SectionTitle>
+-          <Segmented<StartTab>
+-            value={startTab}
+-            onChange={setStartTab}
+-            options={[
+-              { value: 'today', label: t('settings.startToday') },
+-              { value: 'plans', label: t('settings.startPlans') },
+-            ]}
+-          />
+-          <Small>{t('settings.startHint')}</Small>
+-        </>
+-      )}
+-
+       <SectionTitle>{t('settings.appearanceTitle')}</SectionTitle>
+       <Segmented<AppearanceSetting>
+         value={appearance}
+diff --git a/src/app/(tabs)/training.tsx b/src/app/(tabs)/training.tsx
+index c4d353d076483a7edfd140c1d69ea3ed0602652d..78e25f037b5ab643c8a830baf254fe9b8f8f7dd9 100644
+--- a/src/app/(tabs)/training.tsx
++++ b/src/app/(tabs)/training.tsx
+@@ -16,13 +16,16 @@ type Tile = { key: string; href: Href; icon: keyof typeof Ionicons.glyphMap; adv
+ 
+ const tileKey = 'areas.training.explore.tiles.';
+ const stepKey = 'areas.training.explore.steps.';
++const logDestination = { key: 'log', href: { pathname: '/workout-library', params: { intent: 'log' } }, icon: 'create-outline' } as const satisfies Tile;
+ 
+ const destinations: readonly Tile[] = [
+   { key: 'routines', href: '/routines', icon: 'list-outline' },
+   { key: 'exercises', href: '/workout-library', icon: 'barbell-outline' },
+   { key: 'map', href: '/workout-map', icon: 'body-outline' },
+-  { key: 'agenda', href: '/workout-agenda', icon: 'calendar-outline' },
+-  { key: 'history', href: '/records', icon: 'time-outline', advanced: true },
++  { key: 'create', href: '/routine-edit', icon: 'add-outline' },
++  logDestination,
++  { key: 'records', href: '/records', icon: 'trophy-outline' },
++  { key: 'agenda', href: '/workout-agenda', icon: 'calendar-outline', advanced: true },
+   { key: 'progress', href: '/progress', icon: 'analytics-outline', advanced: true },
+   { key: 'tools', href: '/workout-tools', icon: 'construct-outline', advanced: true },
+ ];
+@@ -36,10 +39,10 @@ export default function TrainingScreen() {
+   const columns = width >= 320 && !largeType ? 2 : 1;
+   const coach = BRAND.coachName.split(' ')[0];
+   const steps = [
+-    destinations[0],
+-    destinations[3],
+-    { key: 'log', href: '/workout-agenda', icon: 'create-outline' } as const,
+-    ...(advanced ? [destinations[4]] : []),
++    { key: 'routines', href: '/routines' } as const,
++    { key: 'agenda', href: '/workout-agenda' } as const,
++    logDestination,
++    { key: 'records', href: '/records' } as const,
+   ];
+ 
+   return (
+@@ -49,12 +52,15 @@ export default function TrainingScreen() {
+         <ServiceHeading eyebrow={t('areas.training.eyebrow')} title={t('areas.training.explore.title')} subtitle={t('areas.training.explore.subtitle')} />
+         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+           {destinations.filter((tile) => advanced || !tile.advanced).map((tile) => {
++            const logging = tile.key === 'log';
+             const title = t(tileKey + tile.key);
++            const loggingHint = t(stepKey + 'log');
+             return (
+               <Pressable
+                 key={tile.key}
+                 accessibilityRole="button"
+                 accessibilityLabel={title}
++                accessibilityHint={logging ? loggingHint : undefined}
+                 onPress={() => router.push(tile.href)}
+                 style={({ pressed }) => ({
+                   width: columns === 2 ? '47%' : '100%',
+@@ -65,11 +71,12 @@ export default function TrainingScreen() {
+               >
+                 <Ionicons name={tile.icon} size={20} color={c.primary} accessible={false} />
+                 <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
++                {logging && <Text style={{ color: c.text, fontSize: font.body }}>{loggingHint}</Text>}
+               </Pressable>
+             );
+           })}
+         </View>
+-        <View style={{ gap: 6 }}>
++        {advanced && <View style={{ gap: 6 }}>
+           <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: font.title }}>{t('areas.training.explore.guide')}</DisplayText>
+           {steps.map((tile, index) => (
+             <ListRow key={tile.key} first={index === 0} icon="planes"
+@@ -77,7 +84,7 @@ export default function TrainingScreen() {
+               text={t(stepKey + tile.key)}
+               end="arrow" onPress={() => router.push(tile.href)} />
+           ))}
+-        </View>
++        </View>}
+         <View>
+           <ListRow
+             icon="mensajes" photo={HIGGSFIELD_OBJECTS.workout} title={t('areas.training.coachTitle', { coach })}
+diff --git a/src/app/macros.tsx b/src/app/macros.tsx
+index 78d649ac297fdb51068ead36245b54f645d08ecf..3db4bb9d6832287f2ac66ec3abdaa2aa531a05c0 100644
+--- a/src/app/macros.tsx
++++ b/src/app/macros.tsx
+@@ -1,4 +1,5 @@
+ import { useState } from 'react';
++import { useTranslation } from 'react-i18next';
+ import { View } from 'react-native';
+ 
+ import { MacrosAdvanced } from '../components/macros/MacrosAdvanced';
+@@ -21,6 +22,7 @@ const MACROS_ADVANCED_UNAVAILABLE: AccessDecision = Object.freeze({
+ 
+ /** Local entry for Macros. It never writes profile, goals or diary data. */
+ export default function MacrosScreen() {
++  const { t } = useTranslation();
+   const profile = useApp((state) => state.profile);
+   const storedGoals = useApp((state) => state.goals);
+   const [mode, setMode] = useState<MacrosMode>('simple');
+@@ -31,16 +33,16 @@ export default function MacrosScreen() {
+   return (
+     <Screen contentStyle={{ gap: spacing.lg }}>
+       <PageHeader
+-        eyebrow="Área Macros"
+-        title="Una guía clara, a tu ritmo"
+-        subtitle="Simple funciona sin cuenta. Avanzado conserva su acceso separado y nunca obliga a entrar en un reto."
++        eyebrow={t('macrosArea.entryEyebrow')}
++        title={t('macrosArea.entryTitle')}
++        subtitle={t('macrosArea.entrySubtitle')}
+       />
+       <Segmented
+         value={mode}
+         onChange={setMode}
+         options={[
+-          { value: 'simple', label: 'Simple · Gratis' },
+-          { value: 'advanced', label: 'Avanzado · De pago' },
++          { value: 'simple', label: t('macrosArea.entrySimple') },
++          { value: 'advanced', label: t('macrosArea.entryAdvanced') },
+         ]}
+       />
+       {/* Both branches stay mounted so an ida/vuelta never discards the guest's ephemeral result. */}
+diff --git a/src/app/records-compare.tsx b/src/app/records-compare.tsx
+index a56fbccac47b575d94dd957e4753dc02b702c3f2..69312b15ef0b7c4c086c91db612d08d0f29759c5 100644
+--- a/src/app/records-compare.tsx
++++ b/src/app/records-compare.tsx
+@@ -1,4 +1,4 @@
+-import { Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
++import { Redirect, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+ import { useCallback, useState } from 'react';
+ import { useTranslation } from 'react-i18next';
+ import { View } from 'react-native';
+@@ -14,7 +14,7 @@ import { compareRecords, METRICS, type MetricKey } from '../lib/compareRecords';
+ import { ownExercises, type OwnExercise } from '../lib/ownExercises';
+ import { weightUnit } from '../lib/units';
+ import { displayKg, timedUnit, timedValue } from '../lib/workoutDisplay';
+-import { useApp } from '../store/app';
++import { useAdvanced, useApp } from '../store/app';
+ import { font, spacing, useColors } from '../theme';
+ 
+ type WithSets = { exercise: OwnExercise; sets: WorkoutSet[] };
+@@ -24,6 +24,10 @@ type WithSets = { exercise: OwnExercise; sets: WorkoutSet[] };
+  * does not have is «sin registro», never zero, and a difference is only shown when both sessions have the value.
+  */
+ export default function RecordsCompareScreen() {
++  return useAdvanced() ? <ComparisonContent /> : <Redirect href="/training" />;
++}
++
++function ComparisonContent() {
+   const { t } = useTranslation();
+   const c = useColors();
+   const locale = currentLocale();
+diff --git a/src/app/records.tsx b/src/app/records.tsx
+index 236bd6175aec952a49911da6d35bea7d65fbf2e3..a68bc17421a47e16789c1716e151273a01d0c661 100644
+--- a/src/app/records.tsx
++++ b/src/app/records.tsx
+@@ -1,13 +1,14 @@
+ import { router, Stack, useFocusEffect } from 'expo-router';
+-import { useCallback, useState } from 'react';
++import { useCallback, useRef, useState } from 'react';
+ import { useTranslation } from 'react-i18next';
+ import { Pressable, Share, View } from 'react-native';
+ 
+ import { Text } from '../components/typography';
+ import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
+ import { Button, Card, Chip, EmptyState, ErrorNote, Field, Loading, PageHeader, Screen, SectionTitle, Segmented, Small } from '../components/ui';
+-import { listWorkoutSets, updateWorkoutSet, type WorkoutSet } from '../db/repo';
++import { deleteWorkoutSet, listWorkoutSets, updateWorkoutSet, type WorkoutSet } from '../db/repo';
+ import { currentLocale } from '../i18n';
++import { isAccountTransitioning, subscribeAccountTransition } from '../lib/accountState';
+ import { MUSCLE_INFO } from '../lib/muscles';
+ import { historyMuscles, historyYears, workoutDays } from '../lib/sw15RoutineHistory';
+ import { formatDateLong, formatNumber } from '../lib/format';
+@@ -15,6 +16,7 @@ import { CHALLENGE_EQUIVALENTS, ownExercise, ownExercises, type OwnExercise } fr
+ import { weightUnit } from '../lib/units';
+ import { displayKg, timedInputToSeconds, timedUnit, timedValue } from '../lib/workoutDisplay';
+ import { personalRecords, validateSetInput, type PersonalRecords } from '../lib/workoutLog';
++import { getWorkoutJournalOwner } from '../lib/workoutJournalOwner';
+ import { useApp } from '../store/app';
+ import { font, spacing, useColors } from '../theme';
+ 
+@@ -36,35 +38,63 @@ export default function RecordsScreen() {
+   const es = locale === 'es';
+   const advanced = useApp((s) => s.mode === 'advanced');
+   const touchData = useApp((s) => s.touchData);
+-  const [tab, setTab] = useState<'dates' | 'muscles' | 'records'>('dates');
++  const [tab, setTab] = useState<'dates' | 'muscles' | 'records'>(() => advanced ? 'dates' : 'records');
+   const [year, setYear] = useState<string | null>(null);
+   const [expanded, setExpanded] = useState<string | null>(null);
+   const [edit, setEdit] = useState<{ set: WorkoutSet; weight: string; reps: string; time: string } | null>(null);
+   const [editBusy, setEditBusy] = useState(false);
+   const [editError, setEditError] = useState<string | null>(null);
++  const [owner, setOwner] = useState<string | null>(null);
++  const [deleteId, setDeleteId] = useState<number | null>(null);
++  const generation = useRef(0);
++  const mutation = useRef<symbol | null>(null);
+   const [shareError, setShareError] = useState(false);
+ 
+   const load = useCallback(async () => {
++    if (isAccountTransitioning()) return;
++    const ticket = ++generation.current;
+     try {
++      const activeOwner = await getWorkoutJournalOwner();
++      if (!activeOwner) {
++        if (ticket === generation.current) { setOwner(null); setRows([]); setFailed(false); }
++        return;
++      }
+       const withSets: Row[] = [];
+       // SQLite startup and operation queues have historically failed on many concurrent reads on SDK 57.
+       for (const exercise of ownExercises()) {
++        if (ticket !== generation.current) return;
+         const sets = await listWorkoutSets(exercise.id);
+         const priorId = CHALLENGE_EQUIVALENTS[exercise.id];
+         if (priorId) sets.push(...await listWorkoutSets(priorId));
+-        if (sets.length > 0) withSets.push({ exercise, sets, records: personalRecords(sets) });
++        const owned = sets.filter((set) => set.ownerAppUserId === activeOwner);
++        if (owned.length > 0) withSets.push({ exercise, sets: owned, records: personalRecords(owned) });
+       }
++      if ((await getWorkoutJournalOwner()) !== activeOwner || ticket !== generation.current) return;
++      setOwner(activeOwner);
+       setRows(withSets.sort((a, b) => a.exercise.name[locale].localeCompare(b.exercise.name[locale], locale)));
+       setFailed(false);
+     } catch (error) {
+       console.warn('Records not loaded', error);
+-      setFailed(true);
++      if (ticket === generation.current) setFailed(true);
+     }
+   }, [locale]);
+ 
+   useFocusEffect(
+     useCallback(() => {
+       void load();
++      const unsubscribe = subscribeAccountTransition((phase) => {
++        mutation.current = null;
++        ++generation.current;
++        setOwner(null);
++        setRows(null);
++        setEdit(null);
++        setEditBusy(false);
++        setEditError(null);
++        setDeleteId(null);
++        setExpanded(null);
++        if (phase === 'end') void load();
++      });
++      return () => { ++generation.current; unsubscribe(); };
+     }, [load]),
+   );
+ 
+@@ -91,7 +121,10 @@ export default function RecordsScreen() {
+   const years = historyYears(allSets);
+   const dates = workoutDays(allSets, year);
+   const byMuscle = historyMuscles(allSets, year);
++  const canChange = (set: WorkoutSet) => Boolean(owner && set.ownerAppUserId === owner && !isAccountTransitioning());
+   const startEdit = (set: WorkoutSet) => {
++    if (!canChange(set)) return;
++    setDeleteId(null);
+     const timed = timedUnit(ownExercise(set.exercise)?.id ?? set.exercise) ?? 'seconds';
+     setEdit({
+       set,
+@@ -102,7 +135,8 @@ export default function RecordsScreen() {
+     setEditError(null);
+   };
+   const saveEdit = async () => {
+-    if (!edit || editBusy) return;
++    if (!edit || mutation.current || !canChange(edit.set)) return;
++    const ticket = generation.current;
+     const id = ownExercise(edit.set.exercise)?.id ?? edit.set.exercise;
+     const seconds = timedInputToSeconds(edit.time, timedUnit(id) ?? 'seconds');
+     const weights = validateSetInput(edit.weight, edit.reps, unit);
+@@ -111,27 +145,51 @@ export default function RecordsScreen() {
+       setEditError(es ? 'Revisa los valores de la serie.' : 'Check the set values.');
+       return;
+     }
++    const operation = Symbol();
++    mutation.current = operation;
+     setEditBusy(true);
+     try {
++      if ((await getWorkoutJournalOwner()) !== edit.set.ownerAppUserId || ticket !== generation.current) return;
+       if (edit.set.seconds !== null) {
+-        if (seconds !== edit.set.seconds) await updateWorkoutSet(edit.set.id, { seconds });
++        if (seconds !== edit.set.seconds) await updateWorkoutSet(edit.set.id, { seconds }, edit.set.ownerAppUserId ?? undefined);
+       } else {
+         // Do not round-trip the stored kilograms through a rounded display value unless the field changed.
+         const initialWeight = edit.set.kg === null ? '' : String(displayKg(edit.set.kg, units));
+         if (weights) await updateWorkoutSet(edit.set.id, {
+           ...(edit.weight === initialWeight ? {} : { kg: weights.kg }),
+           ...(weights.reps === edit.set.reps ? {} : { reps: weights.reps }),
+-        });
++        }, edit.set.ownerAppUserId ?? undefined);
+       }
++      if (ticket !== generation.current) return;
+       setEdit(null);
+       touchData();
+       await load();
+     } catch {
+-      setEditError(es ? 'No se guardaron los cambios. Vuelve a intentarlo.' : 'Changes were not saved. Try again.');
++      if (ticket === generation.current) setEditError(es ? 'No se guardaron los cambios. Vuelve a intentarlo.' : 'Changes were not saved. Try again.');
+     } finally {
+-      setEditBusy(false);
++      if (mutation.current === operation) { mutation.current = null; setEditBusy(false); }
+     }
+   };
++  const confirmDelete = async (set: WorkoutSet) => {
++    if (mutation.current || deleteId !== set.id || !canChange(set)) return;
++    const ticket = generation.current;
++    const operation = Symbol();
++    mutation.current = operation;
++    setEditBusy(true);
++    try {
++      if ((await getWorkoutJournalOwner()) !== set.ownerAppUserId || ticket !== generation.current) return;
++      await deleteWorkoutSet(set.id, set.ownerAppUserId ?? undefined);
++      if (ticket !== generation.current) return;
++      setDeleteId(null);
++      touchData();
++      await load();
++    } catch {
++      if (ticket === generation.current) setEditError(es ? 'No se pudo eliminar la serie.' : 'Could not delete the set.');
++    } finally {
++      if (mutation.current === operation) { mutation.current = null; setEditBusy(false); }
++    }
++  };
++  const resetSeriesControls = () => { setEdit(null); setDeleteId(null); setEditError(null); };
+   const setLine = (set: WorkoutSet) => {
+     const id = ownExercise(set.exercise)?.id ?? set.exercise;
+     return [
+@@ -154,12 +212,12 @@ export default function RecordsScreen() {
+   return (
+     <Screen>
+       <Stack.Screen options={{ title: '' }} />
+-      <PageHeader title={es ? 'Historial de entrenamiento' : 'Workout history'} />
++      <PageHeader title={advanced ? (es ? 'Historial de entrenamiento' : 'Workout history') : t('workout.myRecords')} />
+       <Segmented
+         value={visibleTab}
+-        onChange={(next) => { setTab(next); setExpanded(null); setEdit(null); }}
++        onChange={(next) => { setTab(next); setExpanded(null); resetSeriesControls(); }}
+         options={[
+-          { value: 'dates' as const, label: es ? 'Fechas' : 'Dates' },
++          { value: 'dates' as const, label: es ? 'Series por fecha' : 'Sets by date' },
+           ...(advanced ? [{ value: 'muscles' as const, label: es ? 'Músculos' : 'Muscles' }] : []),
+           { value: 'records' as const, label: es ? 'Récords' : 'Records' },
+         ]}
+@@ -171,9 +229,9 @@ export default function RecordsScreen() {
+             <>
+               <SectionTitle>{es ? 'Año' : 'Year'}</SectionTitle>
+               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+-                <Chip label={es ? 'Todos los años' : 'All years'} onPress={() => { setYear(null); setEdit(null); }} selected={year === null} />
++                <Chip label={es ? 'Todos los años' : 'All years'} onPress={() => { setYear(null); resetSeriesControls(); }} selected={year === null} />
+                 {years.map((value) => (
+-                  <Chip key={value} label={value} onPress={() => { setYear(value); setEdit(null); }} selected={year === value} />
++                  <Chip key={value} label={value} onPress={() => { setYear(value); resetSeriesControls(); }} selected={year === value} />
+                 ))}
+               </View>
+             </>
+@@ -184,7 +242,7 @@ export default function RecordsScreen() {
+               dates.map(([date, sets]) => (
+                 <Card key={date} style={{ gap: spacing.sm }}>
+                   <Button title={formatDateLong(date, locale)} variant="secondary" icon="calendar-outline"
+-                    onPress={() => { setExpanded(expanded === date ? null : date); setEdit(null); }} />
++                    onPress={() => { setExpanded(expanded === date ? null : date); resetSeriesControls(); }} />
+                   <Small>{sets.length + (es ? ' series' : ' sets')}</Small>
+                   {expanded === date && (
+                     <>
+@@ -196,7 +254,21 @@ export default function RecordsScreen() {
+                           <View key={set.id} style={{ gap: spacing.sm }}>
+                             <Text style={{ color: c.text, fontSize: font.body }}>{name + ' · ' + t('workout.setNo', { n: set.setNo })}</Text>
+                             <Small>{setLine(set)}</Small>
+-                            <Button small title={es ? 'Editar serie' : 'Edit set'} icon="create-outline" variant="secondary" disabled={editBusy} onPress={() => startEdit(set)} />
++                            {canChange(set) && (
++                              <>
++                                <Button small title={es ? 'Editar serie' : 'Edit set'} icon="create-outline" variant="secondary" disabled={editBusy} onPress={() => startEdit(set)} />
++                                <Button small title={es ? 'Eliminar serie' : 'Delete set'} icon="trash-outline" variant="secondary" disabled={editBusy}
++                                  onPress={() => { resetSeriesControls(); setDeleteId(set.id); }} />
++                                {deleteId === set.id && (
++                                  <>
++                                    <Small>{t('workout.deleteConfirm')}</Small>
++                                    {editError && <Text accessibilityLiveRegion="polite" style={{ color: c.danger }}>{editError}</Text>}
++                                    <Button title={t('common.delete')} disabled={editBusy} onPress={() => void confirmDelete(set)} />
++                                    <Button title={t('common.cancel')} disabled={editBusy} variant="secondary" onPress={resetSeriesControls} />
++                                  </>
++                                )}
++                              </>
++                            )}
+                             {edit?.set.id === set.id && (
+                               <>
+                                 {set.seconds !== null ? (
+@@ -242,7 +314,7 @@ export default function RecordsScreen() {
+       {visibleTab === 'records' && (
+         <>
+ 
+-          <Button title={t('compareRecords.open')} variant="secondary" icon="swap-horizontal-outline" onPress={() => router.push('/records-compare')} />
++          {advanced && <Button title={t('compareRecords.open')} variant="secondary" icon="swap-horizontal-outline" onPress={() => router.push('/records-compare')} />}
+           <Button title={t('routines.title')} variant="secondary" icon="list-outline" onPress={() => router.push('/routines')} />
+ 
+           {rows.length === 0 ? (
+diff --git a/src/app/workout-agenda.tsx b/src/app/workout-agenda.tsx
+index 605fef7152b7672d5c0268017a0b9fef111ce5b9..3dc7359429ae639b1f266b32fb3305ba695c5bb0 100644
+--- a/src/app/workout-agenda.tsx
++++ b/src/app/workout-agenda.tsx
+@@ -1,4 +1,4 @@
+-import { router, Stack, useFocusEffect } from 'expo-router';
++import { Redirect, router, Stack, useFocusEffect } from 'expo-router';
+ import { useCallback, useRef, useState } from 'react';
+ import { useTranslation } from 'react-i18next';
+ import { Pressable, View } from 'react-native';
+@@ -11,12 +11,17 @@ import { addDays, fromDateKey, todayKey } from '../lib/dates';
+ import { readRoutines } from '../lib/routineStore';
+ import type { Routine } from '../lib/routines';
+ import { readSw15Agenda, writeSw15AgendaDay, type Agenda } from '../lib/sw15Agenda';
++import { useAdvanced } from '../store/app';
+ import { font, spacing, useColors } from '../theme';
+ 
+ const ns = 'areas.training.agenda.';
+ type Data = { owner: string | null; entries: Agenda; routines: Routine[] };
+ 
+ export default function WorkoutAgenda() {
++  return useAdvanced() ? <AgendaContent /> : <Redirect href="/training" />;
++}
++
++function AgendaContent() {
+   const { t } = useTranslation();
+   const c = useColors();
+   const now = todayKey();
+diff --git a/src/app/workout-exercise.tsx b/src/app/workout-exercise.tsx
+index bcef1a46bb9634238624d1ee84ba4cbf4bafb6ad..79a3843e24b502528414dca40b064cf428540342 100644
+--- a/src/app/workout-exercise.tsx
++++ b/src/app/workout-exercise.tsx
+@@ -90,7 +90,8 @@ export default function WorkoutExerciseScreen() {
+   const { t } = useTranslation();
+   const locale = currentLocale();
+   const copy = COPY[locale];
+-  const params = useLocalSearchParams<{ id?: string; source?: string; exerciseIds?: string; context?: string; side?: string; zone?: string; discipline?: string }>();
++  const params = useLocalSearchParams<{ id?: string; source?: string; exerciseIds?: string; context?: string; intent?: string; side?: string; zone?: string; discipline?: string }>();
++  const logging = params.intent === 'log';
+   const id = sw15ExerciseId(params.id);
+   const exercise = id ? ownExercise(id) : undefined;
+   const source: WorkoutSource = SOURCES.find((s) => s === params.source) ?? 'free';
+@@ -104,7 +105,7 @@ export default function WorkoutExerciseScreen() {
+     if (!next || next === id) return;
+     // Keep a single detail entry in the stack; native Back returns to the original list.
+     const mapContext = origin ? { context: 'map', ...origin } : {};
+-    router.replace({ pathname: '/workout-exercise', params: { ...mapContext, id: next, source, exerciseIds: neighbors.ids.join(',') } });
++    router.replace({ pathname: '/workout-exercise', params: { ...mapContext, ...(logging ? { intent: 'log' } : {}), id: next, source, exerciseIds: neighbors.ids.join(',') } });
+   };
+ 
+   const openMap = () => {
+@@ -116,7 +117,7 @@ export default function WorkoutExerciseScreen() {
+     <Screen>
+       <Stack.Screen options={{ title: '', headerBackTitle: copy.back }} />
+       {exercise ? (
+-        <ExerciseDetail key={exercise.id} exercise={exercise} source={source} neighbors={neighbors} openNeighbor={openNeighbor} openMap={openMap} />
++        <ExerciseDetail key={exercise.id + (logging ? ':log' : '')} exercise={exercise} initiallyShowLog={logging} source={source} neighbors={neighbors} openNeighbor={openNeighbor} openMap={openMap} />
+       ) : (
+         <EmptyState icon="barbell-outline" text={t('workout.notFound')} />
+       )}
+@@ -125,9 +126,10 @@ export default function WorkoutExerciseScreen() {
+ }
+ 
+ function ExerciseDetail({
+-  exercise, source, neighbors, openNeighbor, openMap,
++  exercise, source, neighbors, openNeighbor, openMap, initiallyShowLog,
+ }: {
+   exercise: OwnExercise;
++  initiallyShowLog: boolean;
+   source: WorkoutSource;
+   neighbors: ReturnType<typeof resolveSw15ExerciseNeighbors>;
+   openNeighbor: (next: string | null) => void;
+@@ -137,7 +139,7 @@ function ExerciseDetail({
+   const c = useColors();
+   const locale = currentLocale();
+   const copy = COPY[locale];
+-  const [showLog, setShowLog] = useState(false);
++  const [showLog, setShowLog] = useState(initiallyShowLog);
+   const { state: favorites, toggle } = useExerciseFavorite();
+   const isFavorite = favorites.ids.includes(exercise.id);
+   const favoriteLabel = isFavorite ? copy.removeFavorite : copy.addFavorite;
+@@ -146,10 +148,30 @@ function ExerciseDetail({
+   const level = SW15_LEVELS[exercise.level];
+   const tags = [t(`workout.gear.${exercise.gear}`), ...editorial.tags.map((tag) => tag[locale])];
+ 
++  const logButton = (
++    <Pressable
++      accessibilityRole="button"
++      accessibilityState={{ expanded: showLog }}
++      onPress={() => setShowLog((open) => !open)}
++      style={({ pressed }) => ({
++        minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm,
++        paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: 12,
++        backgroundColor: c.primary, opacity: pressed ? 0.86 : 1,
++      })}
++    >
++      <Ionicons name={showLog ? 'chevron-up-outline' : 'create-outline'} color={c.onPrimary} size={22} accessible={false} />
++      <Text style={{ color: c.onPrimary, fontSize: font.body, fontWeight: '700', flexShrink: 1 }}>{showLog ? copy.closeLog : copy.log}</Text>
++    </Pressable>
++  );
++
+   return (
+     <>
+       <View style={{ gap: spacing.md }}>
+         <PageHeader eyebrow={t(`workout.zone.${exercise.zone}`)} title={exercise.name[locale]} />
++        {initiallyShowLog && <View style={{ gap: spacing.sm }}>
++          {logButton}
++          {showLog && <SetLog exercise={exercise} source={source} />}
++        </View>}
+         {neighbors.ids.length > 1 && (
+           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+             <Button title={copy.previous} variant="secondary" icon="chevron-back-outline" disabled={!neighbors.previous} onPress={() => openNeighbor(neighbors.previous)} />
+@@ -234,22 +256,10 @@ function ExerciseDetail({
+           <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600', flexShrink: 1 }}>{favoriteLabel}</Text>
+         </Pressable>
+         {favorites.error ? <Small>{copy.favoriteError}</Small> : !favorites.owner && !favorites.pending && <Small>{copy.favoriteUnavailable}</Small>}
+-        <Pressable
+-          accessibilityRole="button"
+-          accessibilityState={{ expanded: showLog }}
+-          onPress={() => setShowLog((open) => !open)}
+-          style={({ pressed }) => ({
+-            minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm,
+-            paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: 12,
+-            backgroundColor: c.primary, opacity: pressed ? 0.86 : 1,
+-          })}
+-        >
+-          <Ionicons name={showLog ? 'chevron-up-outline' : 'create-outline'} color={c.onPrimary} size={22} accessible={false} />
+-          <Text style={{ color: c.onPrimary, fontSize: font.body, fontWeight: '700', flexShrink: 1 }}>{showLog ? copy.closeLog : copy.log}</Text>
+-        </Pressable>
++        {!initiallyShowLog && logButton}
+       </View>
+ 
+-      {showLog && <SetLog exercise={exercise} source={source} />}
++      {!initiallyShowLog && showLog && <SetLog exercise={exercise} source={source} />}
+ 
+       <Button
+         title={t('workout.addToRoutine')}
+diff --git a/src/app/workout-library.tsx b/src/app/workout-library.tsx
+index c83686c45de9dd3cd579487b350d2da6f5d02cb3..366a85a119975846ccc2c854a1c2f2df4945354a 100644
+--- a/src/app/workout-library.tsx
++++ b/src/app/workout-library.tsx
+@@ -1,4 +1,4 @@
+-import { router, Stack, useFocusEffect } from 'expo-router';
++import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+ import { useCallback, useMemo, useRef, useState } from 'react';
+ import { useTranslation } from 'react-i18next';
+ import { Modal, ScrollView, View } from 'react-native';
+@@ -90,6 +90,8 @@ export default function WorkoutLibraryScreen() {
+   const { t } = useTranslation();
+   const locale = currentLocale();
+   const copy = labels[locale];
++  const logging = useLocalSearchParams<{ intent?: string }>().intent === 'log';
++  const title = logging ? t('areas.training.explore.tiles.log') : copy.title;
+   const c = useColors();
+   const advanced = useApp((state) => state.mode === 'advanced');
+   const profile = useApp((state) => state.profile);
+@@ -143,15 +145,15 @@ export default function WorkoutLibraryScreen() {
+   const favoritePending = mode === 'favorites' && favoriteState !== 'ok';
+   return (
+     <>
+-      <Stack.Screen options={{ title: copy.title, headerShown: false }} />
++      <Stack.Screen options={{ title, headerShown: false }} />
+       <Screen contentStyle={{ gap: spacing.lg }}>
+         <View style={{ alignItems: 'flex-start' }}>
+           <Button title={copy.back} icon="arrow-back" variant="secondary" onPress={back} />
+         </View>
+-        <PageHeader title={copy.title} subtitle={copy.subtitle} />
++        <PageHeader title={title} subtitle={logging ? t('areas.training.explore.logChoose') : copy.subtitle} />
+         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+           <Chip label={copy.favorites} icon="star-outline" selected={mode === 'favorites'} onPress={() => setMode('favorites')} />
+-          <Chip label={copy.map} icon="body-outline" selected={false} onPress={() => router.push('/workout-map')} />
++          {!logging && <Chip label={copy.map} icon="body-outline" selected={false} onPress={() => router.push('/workout-map')} />}
+           <Chip label={copy.search} icon="search-outline" selected={mode === 'search'} onPress={() => setMode('search')} />
+         </View>
+         {mode === 'search' && (
+@@ -204,8 +206,8 @@ export default function WorkoutLibraryScreen() {
+                 exercise={exercise}
+                 name={exercise.name[locale]}
+                 details={t(gearTranslationKeys[exercise.gear]) + ' · ' + copy.levels[exercise.level]}
+-                openLabel={copy.open + ' ' + exercise.name[locale]}
+-                onPress={() => router.push({ pathname: '/workout-exercise', params: sw15LibraryDetailParams(entries, exercise.id) })}
++                openLabel={logging ? t('areas.training.explore.logExercise', { exercise: exercise.name[locale] }) : copy.open + ' ' + exercise.name[locale]}
++                onPress={() => router.push({ pathname: '/workout-exercise', params: { ...sw15LibraryDetailParams(entries, exercise.id), ...(logging ? { intent: 'log' } : {}) } })}
+               />
+             ))}
+           </View>
+diff --git a/src/app/workout-map.tsx b/src/app/workout-map.tsx
+index 40492c087bc091eb7e5b9f336166ada6c0cce16e..85fd8367ebc2d0b38600215d5652d7bc3e241e94 100644
+--- a/src/app/workout-map.tsx
++++ b/src/app/workout-map.tsx
+@@ -1,8 +1,8 @@
+ import { Ionicons } from '@expo/vector-icons';
+ import { router, Stack, useLocalSearchParams } from 'expo-router';
+-import { useMemo, useRef, useState } from 'react';
++import { useEffect, useMemo, useRef, useState } from 'react';
+ import { useTranslation } from 'react-i18next';
+-import { Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
++import { AccessibilityInfo, findNodeHandle, Platform, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
+ import { useSafeAreaInsets } from 'react-native-safe-area-context';
+ 
+ import { Sw15BodyMap } from '../components/Sw15BodyMap';
+@@ -10,7 +10,7 @@ import { Text } from '../components/typography';
+ import {
+   SW15_APPROXIMATE,
+   SW15_DISCIPLINES,
+-  SW15_REGIONS,
++  sw15ActiveRegions,
+   sw15Discipline,
+   sw15Region,
+   sw15RegionExercises,
+@@ -27,18 +27,18 @@ const COPY = {
+     discipline: 'Filtrar por disciplina', all: 'Todas', strength: 'Pesas', cardio: 'Cardio', stretch: 'Estiramiento', plyometric: 'Pliometría',
+     followsBack: 'Esta región se muestra en la vista de espalda.',
+     hint: 'Selecciona una región en la figura o en la lista.', areas: 'Zonas musculares',
+-    related: 'Ejercicios relacionados', approximate: 'Zona orientativa; el dibujo no aísla este músculo.',
++    related: 'Ejercicios directos', approximate: 'Zona orientativa; el dibujo no aísla este músculo.',
+     noHits: 'Todavía no hay ejercicios verificados para esta zona y filtro.', select: 'Elige una zona para ver sus ejercicios.',
+-    viewResults: 'Ver ejercicios relacionados',
++    viewResults: 'Ver ejercicios directos',
+   },
+   en: {
+     title: 'Body map', back: 'Back', views: 'Atlas view', front: 'Front', rear: 'Rear',
+     discipline: 'Filter by type', all: 'All', strength: 'Weights', cardio: 'Cardio', stretch: 'Stretching', plyometric: 'Plyometrics',
+     followsBack: 'This region is shown in the rear view.',
+     hint: 'Select an area on the image or in the list.', areas: 'Muscle areas',
+-    related: 'Related exercises', approximate: 'Approximate area; the artwork does not isolate this muscle.',
++    related: 'Targeted exercises', approximate: 'Approximate area; the artwork does not isolate this muscle.',
+     noHits: 'There are no verified exercises for this area and filter yet.', select: 'Choose an area to see its exercises.',
+-    viewResults: 'See related exercises',
++    viewResults: 'See targeted exercises',
+   },
+ } as const;
+ 
+@@ -80,7 +80,9 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
+   const w = COPY[locale];
+   const { width } = useWindowDimensions();
+   const scroll = useRef<ScrollView>(null);
+-  const listY = useRef(0);
++  const listY = useRef<number | undefined>(undefined);
++  const resultsHeading = useRef<View>(null);
++  const [focusRequest, setFocusRequest] = useState<{ zone: string }>();
+   const [side, setSide] = useState(initialSide);
+   const [discipline, setDiscipline] = useState(initialDiscipline);
+   const [id, setId] = useState(initialId);
+@@ -91,10 +93,29 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
+   const exerciseIds = [...new Set(exercises.map((item) => canonicalOwnId(item.id)))].join(',');
+   const chooseSide = (value: Sw15Side, zone?: string) => {
+     if (value === side && !zone) return;
++    setFocusRequest(undefined);
+     setSide(value);
+     setId(zone);
+   };
+-  const showResults = () => scroll.current?.scrollTo({ y: listY.current + 8, animated: false });
++  // The request is tied to an explicit activation, never to render/deep-link/Back itself.
++  // Schedule after commitment: the Sóleo referral replaces the front list and its focused row.
++  const regionId = region?.id;
++  useEffect(() => {
++    if (!focusRequest || focusRequest.zone !== regionId) return;
++    const frame = requestAnimationFrame(() => {
++      const heading = resultsHeading.current;
++      if (listY.current !== undefined) scroll.current?.scrollTo({ y: listY.current, animated: false });
++      if (!heading) return;
++      if (Platform.OS === 'web') {
++        heading.focus?.();
++      } else {
++        const tag = findNodeHandle(heading);
++        if (tag != null) AccessibilityInfo.setAccessibilityFocus(tag);
++      }
++    });
++    return () => cancelAnimationFrame(frame);
++  }, [focusRequest, regionId]);
++  const showResults = () => { if (regionId) setFocusRequest({ zone: regionId }); };
+   const back = () => {
+     if (router.canGoBack()) router.back();
+     else router.replace('/workout');
+@@ -139,7 +160,7 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
+         </View>
+       </View>
+       <View style={section}>
+-        <Sw15BodyMap side={side} selected={region} onSelect={(selected) => setId(selected.id)} />
++        <Sw15BodyMap side={side} selected={region} onSelect={(selected) => { setFocusRequest(undefined); setId(selected.id); }} />
+         {region && (
+           <Pressable accessibilityRole="button" onPress={showResults} style={{ minHeight: 48, justifyContent: 'center', paddingHorizontal: 8 }}>
+             <Text accessibilityLiveRegion="polite" style={{ color: c.edMint, fontSize: font.body, fontWeight: '700', textAlign: 'center' }}>
+@@ -150,7 +171,7 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
+       </View>
+       <View style={section}>
+         <Text accessibilityRole="header" style={heading}>{w.areas}</Text>
+-        {SW15_REGIONS[side].map((area) => (
++        {sw15ActiveRegions(side).map((area) => (
+           <Pressable
+             key={area.id}
+             accessibilityRole="button"
+@@ -160,11 +181,11 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
+             onPress={() => {
+               if (area.redirect === 'back') {
+                 chooseSide('back', area.id);
+-                scroll.current?.scrollTo({ y: 0, animated: false });
++                setFocusRequest({ zone: area.id });
+                 return;
+               }
+               setId(area.id);
+-              requestAnimationFrame(showResults);
++              setFocusRequest({ zone: area.id });
+             }}
+             style={({ pressed }) => ({
+               minHeight: 48, justifyContent: 'center', paddingVertical: 8, paddingHorizontal: 10,
+@@ -179,7 +200,16 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
+         ))}
+       </View>
+       <View onLayout={(event) => { listY.current = event.nativeEvent.layout.y; }} style={section}>
+-        <Text accessibilityRole="header" style={heading}>{w.related}{region ? ' · ' + region[locale] : ''}</Text>
++        <View
++          ref={resultsHeading}
++          testID="sw15-results-heading"
++          accessible
++          accessibilityRole="header"
++          accessibilityLabel={w.related + (region ? ' · ' + region[locale] : '')}
++          {...(Platform.OS === 'web' ? { tabIndex: -1 as const } : {})}
++        >
++          <Text accessible={false} style={heading}>{w.related}{region ? ' · ' + region[locale] : ''}</Text>
++        </View>
+         {region && SW15_APPROXIMATE.some((key) => key === region.id) && (
+           <Text style={{ color: c.edMuted, fontSize: font.body }}>{w.approximate}</Text>
+         )}
+diff --git a/src/components/Sw15BodyMap.tsx b/src/components/Sw15BodyMap.tsx
+index 0cdd28d22160452a3a47348ebd3c234ea907f0ff..524c8139839ffcac5fefc902a3cf7153bbdd945e 100644
+--- a/src/components/Sw15BodyMap.tsx
++++ b/src/components/Sw15BodyMap.tsx
+@@ -1,7 +1,7 @@
+ import { Image, View } from 'react-native';
+ import Svg, { Circle, Line, Path } from 'react-native-svg';
+ 
+-import { SW15_REGIONS, type Sw15Region, type Sw15Side } from '../data/sw15Atlas';
++import { sw15ActiveRegions, type Sw15Region, type Sw15Side } from '../data/sw15Atlas';
+ 
+ const FRAMES = {
+   front: require('../../assets/own-exercises/sw15-atlas/atlas-frente.webp'),
+@@ -19,7 +19,7 @@ type Props = {
+  * normalised coordinates of each approved 1:2 canvas. The accessible list is the parallel hit surface.
+  */
+ export function Sw15BodyMap({ side, selected, onSelect }: Props) {
+-  const drawable = SW15_REGIONS[side].filter((region) => region.path);
++  const drawable = sw15ActiveRegions(side).filter((region) => region.path);
+   const highlight = selected?.x !== undefined && selected.y !== undefined && selected.path ? selected : undefined;
+   return (
+     <View
+diff --git a/src/components/macros/MacrosAdvanced.tsx b/src/components/macros/MacrosAdvanced.tsx
+index cf48fcf8144ddd9cb39a49a64966bdd4156e9587..46a0d4c0dc48663b7ebe84361636c3a880c23bce 100644
+--- a/src/components/macros/MacrosAdvanced.tsx
++++ b/src/components/macros/MacrosAdvanced.tsx
+@@ -1,6 +1,8 @@
+ import { useState } from 'react';
++import { useTranslation } from 'react-i18next';
+ import { View } from 'react-native';
+ 
++import { currentLocale } from '../../i18n';
+ import type { AccessDecision } from '../../lib/accessContract';
+ import { macroPercents } from '../../lib/nutrition';
+ import type { Goals } from '../../lib/types';
+@@ -11,95 +13,101 @@ import { MacrosAreaNav, type MacrosAreaNavItem } from './MacrosAreaNav';
+ 
+ type AdvancedView = 'goals' | 'distribution' | 'history';
+ 
+-const ADVANCED_NAV: readonly MacrosAreaNavItem<AdvancedView>[] = [
+-  { id: 'goals', label: 'Objetivos', icon: 'flag-outline' },
+-  { id: 'distribution', label: 'Distribución', icon: 'options-outline' },
+-  { id: 'history', label: 'Historial', icon: 'bar-chart-outline' },
+-];
++function advancedNav(t: ReturnType<typeof useTranslation>['t']): readonly MacrosAreaNavItem<AdvancedView>[] {
++  return [
++    { id: 'goals', label: t('macrosArea.goalsTab'), icon: 'flag-outline' },
++    { id: 'distribution', label: t('macrosArea.distributionTab'), icon: 'options-outline' },
++    { id: 'history', label: t('macrosArea.historyTab'), icon: 'bar-chart-outline' },
++  ];
++}
+ 
+ export function MacrosAdvanced({ decision, goals }: { decision: AccessDecision; goals: Goals | null }) {
++  const { t } = useTranslation();
+   const [view, setView] = useState<AdvancedView>('goals');
+   const unlocked = decision.access === 'granted';
+ 
+   return (
+     <View style={{ gap: spacing.lg }}>
+       {!unlocked ? <LockedAdvanced decision={decision} /> : goals ? <AdvancedContent view={view} goals={goals} /> : <AdvancedEmpty />}
+-      <MacrosAreaNav items={ADVANCED_NAV} value={view} onChange={setView} />
++      <MacrosAreaNav items={advancedNav(t)} value={view} onChange={setView} />
+     </View>
+   );
+ }
+ 
+ function AdvancedEmpty() {
++  const { t } = useTranslation();
+   return (
+     <Card style={{ gap: spacing.md }}>
+-      <SectionTitle>Primero crea una estimación</SectionTitle>
+-      <Body muted>Avanzado no fabrica metas. Vuelve a Simple y calcula un resultado para esta sesión.</Body>
++      <SectionTitle>{t('macrosArea.advancedEmpty')}</SectionTitle>
++      <Body muted>{t('macrosArea.advancedEmptyCopy')}</Body>
+     </Card>
+   );
+ }
+ 
+ function LockedAdvanced({ decision }: { decision: AccessDecision }) {
++  const { t } = useTranslation();
+   const c = useColors();
+   const copy: Record<AccessDecision['reason'], string> = {
+-    local_capability: 'Capacidad local.',
+-    provider_verified: 'Acceso verificado.',
+-    cached_last_verified: 'Usando la última verificación guardada.',
+-    not_owned: 'Avanzado todavía no está disponible para esta identidad.',
+-    provider_pending: 'La tienda aún procesa la operación. Simple permanece disponible.',
+-    account_mismatch: 'El derecho pertenece a otra identidad. No se transfiere automáticamente.',
+-    offline_unverified: 'Conéctate una vez para verificar un derecho existente. Simple funciona sin conexión.',
+-    invalid_snapshot: 'El estado de acceso no es válido y no se usará.',
+-    revoked: 'El proveedor revocó el acceso. Simple permanece disponible.',
+-    refunded: 'La tienda informó un reembolso. Simple permanece disponible.',
+-    expired: 'El derecho venció. Simple permanece disponible.',
++    local_capability: t('macrosArea.access_local_capability'),
++    provider_verified: t('macrosArea.access_provider_verified'),
++    cached_last_verified: t('macrosArea.access_cached_last_verified'),
++    not_owned: t('macrosArea.access_not_owned'),
++    provider_pending: t('macrosArea.access_provider_pending'),
++    account_mismatch: t('macrosArea.access_account_mismatch'),
++    offline_unverified: t('macrosArea.access_offline_unverified'),
++    invalid_snapshot: t('macrosArea.access_invalid_snapshot'),
++    revoked: t('macrosArea.access_revoked'),
++    refunded: t('macrosArea.access_refunded'),
++    expired: t('macrosArea.access_expired'),
+   };
+   return (
+     <Card style={{ gap: spacing.md }}>
+       <View style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: c.primarySoft }}>
+         <Text style={{ color: c.primary, fontSize: 24 }}>◇</Text>
+       </View>
+-      <SectionTitle>Objetivos, distribución e historial</SectionTitle>
++      <SectionTitle>{t('macrosArea.lockedTitle')}</SectionTitle>
+       <Body muted>{copy[decision.reason]}</Body>
+       <View style={{ gap: spacing.xs }}>
+-        <Small>• Ajusta objetivos sin cambiar Simple.</Small>
+-        <Small>• Revisa la distribución de energía.</Small>
+-        <Small>• Compara períodos desde un historial local.</Small>
++        <Small>{t('macrosArea.lockedGoals')}</Small>
++        <Small>{t('macrosArea.lockedDistribution')}</Small>
++        <Small>{t('macrosArea.lockedHistory')}</Small>
+       </View>
+       <View style={{ padding: spacing.md, borderRadius: radius.md, backgroundColor: c.surfaceAlt }}>
+-        <Small style={{ fontWeight: '700' }}>Compras desactivadas en este parche. Precio, producto y modelo comercial siguen sin decidir.</Small>
++        <Small style={{ fontWeight: '700' }}>{t('macrosArea.purchasesOff')}</Small>
+       </View>
+     </Card>
+   );
+ }
+ 
+ function AdvancedContent({ view, goals }: { view: AdvancedView; goals: Goals }) {
++  const { t } = useTranslation();
+   const c = useColors();
+   const split = macroPercents(goals);
+   if (view === 'goals') {
+     return (
+       <Card style={{ gap: spacing.lg }}>
+-        <View><Small style={{ color: c.primary, fontWeight: '800' }}>OBJETIVOS</Small><SectionTitle>Tu punto de referencia</SectionTitle></View>
+-        <Text style={{ color: c.text, fontSize: 38, fontWeight: '800' }}>{goals.kcal.toLocaleString('es-DO')}</Text>
+-        <Small>kcal diarias calculadas por la lógica existente de Come Feliz.</Small>
+-        <Small>La edición persistente queda fuera de este parche aislado.</Small>
++        <View><Small style={{ color: c.primary, fontWeight: '800' }}>{t('macrosArea.goalsHeading')}</Small><SectionTitle>{t('macrosArea.goalsReference')}</SectionTitle></View>
++        <Text style={{ color: c.text, fontSize: 38, fontWeight: '800' }}>{goals.kcal.toLocaleString(currentLocale() === 'en' ? 'en-US' : 'es-DO')}</Text>
++        <Small>{t('macrosArea.goalsDaily')}</Small>
++        <Small>{t('macrosArea.goalsEditing')}</Small>
+       </Card>
+     );
+   }
+   if (view === 'distribution') {
+     return (
+       <Card style={{ gap: spacing.lg }}>
+-        <View><Small style={{ color: c.primary, fontWeight: '800' }}>DISTRIBUCIÓN</Small><SectionTitle>Cómo se reparten</SectionTitle></View>
+-        <DistributionLine label="Proteína" percent={split.protein} color={c.protein} />
+-        <DistributionLine label="Carbohidratos" percent={split.carbs} color={c.carbs} />
+-        <DistributionLine label="Grasa" percent={split.fat} color={c.fat} />
+-        <Small>Esta vista lee el resultado de la calculadora; no recalcula ni modifica porcentajes.</Small>
++        <View><Small style={{ color: c.primary, fontWeight: '800' }}>{t('macrosArea.distributionHeading')}</Small><SectionTitle>{t('macrosArea.distributionBreakdown')}</SectionTitle></View>
++        <DistributionLine label={t('macros.protein')} percent={split.protein} color={c.protein} />
++        <DistributionLine label={t('macros.carbs')} percent={split.carbs} color={c.carbs} />
++        <DistributionLine label={t('macros.fat')} percent={split.fat} color={c.fat} />
++        <Small>{t('macrosArea.distributionReadOnly')}</Small>
+       </Card>
+     );
+   }
+   return (
+     <Card style={{ gap: spacing.lg }}>
+-      <View><Small style={{ color: c.primary, fontWeight: '800' }}>HISTORIAL</Small><SectionTitle>Aún no hay registros</SectionTitle></View>
+-      <Body muted>El historial se mostrará cuando exista una fuente persistente aprobada. Esta candidata no fabrica datos.</Body>
++      <View><Small style={{ color: c.primary, fontWeight: '800' }}>{t('macrosArea.historyHeading')}</Small><SectionTitle>{t('macrosArea.historyEmpty')}</SectionTitle></View>
++      <Body muted>{t('macrosArea.historyEmptyCopy')}</Body>
+     </Card>
+   );
+ }
+diff --git a/src/components/macros/MacrosSimple.tsx b/src/components/macros/MacrosSimple.tsx
+index 2792cb8edfe9ce9567f038ed0dde555554374e5e..f94b1142aeac0b872c92144b2647204eb5c4af76 100644
+--- a/src/components/macros/MacrosSimple.tsx
++++ b/src/components/macros/MacrosSimple.tsx
+@@ -1,7 +1,9 @@
+ import { useState } from 'react';
++import { useTranslation } from 'react-i18next';
+ import { useWindowDimensions, View } from 'react-native';
+ 
+ import { macroPercents } from '../../lib/nutrition';
++import { currentLocale } from '../../i18n';
+ import type { ActivityLevel, GoalType, Goals, Profile, Sex, UnitSystem } from '../../lib/types';
+ import { ftInToCm, inputWeightToKg, kgToLb, parseDecimal } from '../../lib/units';
+ import { font, radius, spacing, useColors } from '../../theme';
+@@ -12,25 +14,31 @@ import { MacrosAreaNav, type MacrosAreaNavItem } from './MacrosAreaNav';
+ 
+ type SimpleView = 'estimate' | 'result' | 'help';
+ 
+-const SIMPLE_NAV: readonly MacrosAreaNavItem<SimpleView>[] = [
+-  { id: 'estimate', label: 'Estimar', icon: 'calculator-outline' },
+-  { id: 'result', label: 'Resultado', icon: 'pie-chart-outline' },
+-  { id: 'help', label: 'Ayuda', icon: 'help-circle-outline' },
+-];
+-
+-const ACTIVITIES: { value: ActivityLevel; title: string; subtitle: string }[] = [
+-  { value: 'sedentary', title: 'Sedentaria', subtitle: 'Poco movimiento' },
+-  { value: 'light', title: 'Suave', subtitle: 'Movimiento ligero' },
+-  { value: 'moderate', title: 'Media', subtitle: 'Actividad frecuente' },
+-  { value: 'active', title: 'Alta', subtitle: 'Entrenamiento intenso' },
+-  { value: 'very_active', title: 'Muy alta', subtitle: 'Actividad muy exigente' },
+-];
+-
+-const GOALS: { value: GoalType; title: string }[] = [
+-  { value: 'lose', title: 'Bajar' },
+-  { value: 'maintain', title: 'Mantener' },
+-  { value: 'gain', title: 'Subir' },
+-];
++function simpleNav(t: ReturnType<typeof useTranslation>['t']): readonly MacrosAreaNavItem<SimpleView>[] {
++  return [
++    { id: 'estimate', label: t('macrosArea.estimateTab'), icon: 'calculator-outline' },
++    { id: 'result', label: t('macrosArea.resultTab'), icon: 'pie-chart-outline' },
++    { id: 'help', label: t('macrosArea.helpTab'), icon: 'help-circle-outline' },
++  ];
++}
++
++function activities(t: ReturnType<typeof useTranslation>['t']): { value: ActivityLevel; title: string; subtitle: string }[] {
++  return [
++    { value: 'sedentary', title: t('macrosArea.sedentary'), subtitle: t('macrosArea.sedentaryHint') },
++    { value: 'light', title: t('macrosArea.light'), subtitle: t('macrosArea.lightHint') },
++    { value: 'moderate', title: t('macrosArea.moderate'), subtitle: t('macrosArea.moderateHint') },
++    { value: 'active', title: t('macrosArea.active'), subtitle: t('macrosArea.activeHint') },
++    { value: 'very_active', title: t('macrosArea.veryActive'), subtitle: t('macrosArea.veryActiveHint') },
++  ];
++}
++
++function goalChoices(t: ReturnType<typeof useTranslation>['t']): { value: GoalType; title: string }[] {
++  return [
++    { value: 'lose', title: t('macrosArea.lose') },
++    { value: 'maintain', title: t('macrosArea.maintain') },
++    { value: 'gain', title: t('macrosArea.gain') },
++  ];
++}
+ 
+ export function MacrosSimple({
+   baseProfile,
+@@ -41,12 +49,13 @@ export function MacrosSimple({
+   initialGoals: Goals | null;
+   onResult: (goals: Goals) => void;
+ }) {
++  const { t } = useTranslation();
+   const c = useColors();
+   const { width, fontScale } = useWindowDimensions();
+   const [view, setView] = useState<SimpleView>('estimate');
+   const [draft, setDraft] = useState<MacrosSimpleDraft>(() => initialMacrosDraft(baseProfile));
+   const [result, setResult] = useState<Goals | null>(initialGoals);
+-  const [error, setError] = useState<string | null>(null);
++  const [error, setError] = useState<Exclude<ReturnType<typeof estimateGuestMacros>, { ok: true }> | null>(null);
+   const compact = width < 370 || fontScale > 1.15;
+   const set = <K extends keyof MacrosSimpleDraft>(key: K, value: MacrosSimpleDraft[K]) => setDraft((current) => ({ ...current, [key]: value }));
+ 
+@@ -78,13 +87,7 @@ export function MacrosSimple({
+   const calculate = () => {
+     const outcome = estimateGuestMacros(draft, baseProfile);
+     if (!outcome.ok) {
+-      setError(
+-        outcome.reason === 'missing_fields'
+-          ? 'Completa los datos marcados para obtener una estimación.'
+-          : outcome.reason === 'invalid_profile'
+-            ? 'Revisa edad, altura, peso y ritmo. Algún valor está fuera de los límites aceptados.'
+-            : `La meta ${outcome.field} queda fuera de los límites aceptados.`,
+-      );
++      setError(outcome);
+       return;
+     }
+     setError(null);
+@@ -98,27 +101,27 @@ export function MacrosSimple({
+       {view === 'estimate' && (
+         <>
+           <View style={{ gap: spacing.xs }}>
+-            <SectionTitle>Solo lo necesario para estimar</SectionTitle>
+-            <Small>{baseProfile ? 'Usamos tus datos locales como punto de partida, sin modificarlos.' : 'Sin cuenta ni perfil. Esta sesión no se guarda.'}</Small>
++            <SectionTitle>{t('macrosArea.estimateTitle')}</SectionTitle>
++            <Small>{baseProfile ? t('macrosArea.existingProfile') : t('macrosArea.guestProfile')}</Small>
+           </View>
+           <Card style={{ gap: spacing.lg }}>
+             <View style={{ gap: spacing.xs }}>
+-              <Small style={{ fontWeight: '700' }}>Sexo usado por la fórmula</Small>
++              <Small style={{ fontWeight: '700' }}>{t('macrosArea.formulaSex')}</Small>
+               <Segmented<Sex | ''>
+                 value={draft.sex}
+                 onChange={(value) => set('sex', value)}
+-                options={[{ value: 'female', label: 'Mujer' }, { value: 'male', label: 'Hombre' }]}
++                options={[{ value: 'female', label: t('macrosArea.female') }, { value: 'male', label: t('macrosArea.male') }]}
+               />
+             </View>
+             <Field
+-              label="Año de nacimiento"
++              label={t('macrosArea.birthYear')}
+               value={draft.birthYear}
+               onChangeText={(value) => set('birthYear', value.replace(/\D/g, '').slice(0, 4))}
+               keyboardType="number-pad"
+-              placeholder="Ej. 1990"
++              placeholder={t('macrosArea.birthYearExample')}
+             />
+             <View style={{ gap: spacing.xs }}>
+-              <Small style={{ fontWeight: '700' }}>Unidades</Small>
++              <Small style={{ fontWeight: '700' }}>{t('macrosArea.units')}</Small>
+               <Segmented<UnitSystem>
+                 value={draft.units}
+                 onChange={switchUnits}
+@@ -126,27 +129,31 @@ export function MacrosSimple({
+               />
+             </View>
+             {draft.units === 'metric' ? (
+-              <Field label="Altura" suffix="cm" value={draft.heightCm} onChangeText={(value) => set('heightCm', value)} keyboardType="decimal-pad" />
++              <Field label={t('macrosArea.height')} suffix="cm" value={draft.heightCm} onChangeText={(value) => set('heightCm', value)} keyboardType="decimal-pad" />
+             ) : (
+               <View style={{ flexDirection: compact ? 'column' : 'row', gap: spacing.sm }}>
+-                <Field label="Altura" suffix="ft" value={draft.heightFt} onChangeText={(value) => set('heightFt', value)} keyboardType="number-pad" containerStyle={{ flex: 1 }} />
+-                <Field label="Altura" suffix="in" value={draft.heightIn} onChangeText={(value) => set('heightIn', value)} keyboardType="decimal-pad" containerStyle={{ flex: 1 }} />
++                <Field label={t('macrosArea.height')} suffix="ft" value={draft.heightFt} onChangeText={(value) => set('heightFt', value)} keyboardType="number-pad" containerStyle={{ flex: 1 }} />
++                <Field label={t('macrosArea.height')} suffix="in" value={draft.heightIn} onChangeText={(value) => set('heightIn', value)} keyboardType="decimal-pad" containerStyle={{ flex: 1 }} />
+               </View>
+             )}
+-            <Field label="Peso" suffix={draft.units === 'metric' ? 'kg' : 'lb'} value={draft.weight} onChangeText={(value) => set('weight', value)} keyboardType="decimal-pad" />
+-            <ChoiceGrid title="Actividad habitual" compact options={ACTIVITIES} value={draft.activity} onChange={(value) => set('activity', value)} />
+-            <ChoiceGrid title="Tu intención ahora" compact options={GOALS} value={draft.goal} onChange={(value) => set('goal', value)} />
++            <Field label={t('macrosArea.weight')} suffix={draft.units === 'metric' ? 'kg' : 'lb'} value={draft.weight} onChangeText={(value) => set('weight', value)} keyboardType="decimal-pad" />
++            <ChoiceGrid title={t('macrosArea.activity')} compact options={activities(t)} value={draft.activity} onChange={(value) => set('activity', value)} />
++            <ChoiceGrid title={t('macrosArea.goal')} compact options={goalChoices(t)} value={draft.goal} onChange={(value) => set('goal', value)} />
+             {draft.goal && draft.goal !== 'maintain' ? (
+               <Field
+-                label="Ritmo aproximado por semana"
++                label={t('macrosArea.weeklyRate')}
+                 suffix={draft.units === 'metric' ? 'kg' : 'lb'}
+                 value={draft.weeklyRate}
+                 onChangeText={(value) => set('weeklyRate', value)}
+                 keyboardType="decimal-pad"
+               />
+             ) : null}
+-            {error ? <Body style={{ color: c.danger }}>{error}</Body> : null}
+-            <Button title="Calcular con la fórmula de Come Feliz" icon="calculator-outline" onPress={calculate} />
++            {error ? <Body style={{ color: c.danger }}>{error.reason === 'missing_fields'
++              ? t('macrosArea.missingFields')
++              : error.reason === 'invalid_profile'
++                ? t('macrosArea.invalidProfile')
++                : t('macrosArea.invalidGoal', { field: t(error.field === 'kcal' ? 'macros.calories' : 'macros.' + error.field).toLocaleLowerCase() })}</Body> : null}
++            <Button title={t('macrosArea.calculate')} icon="calculator-outline" onPress={calculate} />
+           </Card>
+         </>
+       )}
+@@ -155,13 +162,13 @@ export function MacrosSimple({
+ 
+       {view === 'help' && (
+         <Card style={{ gap: spacing.md, backgroundColor: c.primarySoft }}>
+-          <SectionTitle>Simple sigue siendo gratis</SectionTitle>
+-          <Body muted>Esta estimación usa la calculadora y validaciones existentes. No crea una cuenta, no modifica el perfil, no escribe metas y no registra comidas.</Body>
+-          <Small>Avanzado conserva su derecho separado. Si está permitido, recibe este resultado solo durante la sesión.</Small>
++          <SectionTitle>{t('macrosArea.helpTitle')}</SectionTitle>
++          <Body muted>{t('macrosArea.helpPrivacy')}</Body>
++          <Small>{t('macrosArea.helpAccess')}</Small>
+         </Card>
+       )}
+ 
+-      <MacrosAreaNav items={SIMPLE_NAV} value={view} onChange={setView} />
++      <MacrosAreaNav items={simpleNav(t)} value={view} onChange={setView} />
+     </View>
+   );
+ }
+@@ -188,34 +195,36 @@ function ChoiceGrid<T extends string>({ title, options, value, onChange, compact
+ }
+ 
+ function EmptyResult({ onEstimate }: { onEstimate: () => void }) {
++  const { t } = useTranslation();
+   return (
+     <Card style={{ gap: spacing.md }}>
+-      <SectionTitle>Aún no hay una estimación</SectionTitle>
+-      <Body muted>Completa los datos indispensables. No se mostrará ni guardará un resultado inventado.</Body>
+-      <Button title="Ir a estimar" onPress={onEstimate} />
++      <SectionTitle>{t('macrosArea.emptyTitle')}</SectionTitle>
++      <Body muted>{t('macrosArea.emptyCopy')}</Body>
++      <Button title={t('macrosArea.emptyAction')} onPress={onEstimate} />
+     </Card>
+   );
+ }
+ 
+ function MacrosResult({ goals, onAdjust }: { goals: Goals; onAdjust: () => void }) {
++  const { t } = useTranslation();
+   const c = useColors();
+   const percentages = macroPercents(goals);
+   return (
+     <Card style={{ gap: spacing.lg }}>
+       <View>
+-        <Small style={{ color: c.primary, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 1 }}>Punto de partida</Small>
++        <Small style={{ color: c.primary, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 1 }}>{t('macrosArea.resultTitle')}</Small>
+         <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', gap: spacing.sm, marginTop: spacing.xs }}>
+-          <Text accessibilityRole="header" style={{ color: c.text, fontSize: 38, fontWeight: '700' }}>{goals.kcal.toLocaleString('es-DO')}</Text>
+-          <Text style={{ color: c.textMuted, fontSize: font.small }}>kcal / día</Text>
++          <Text accessibilityRole="header" style={{ color: c.text, fontSize: 38, fontWeight: '700' }}>{goals.kcal.toLocaleString(currentLocale() === 'en' ? 'en-US' : 'es-DO')}</Text>
++          <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('macrosArea.dailyKcal')}</Text>
+         </View>
+       </View>
+       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+-        <MacroMetric label="Proteína" value={goals.protein} percent={percentages.protein} color={c.protein} />
+-        <MacroMetric label="Carbohidratos" value={goals.carbs} percent={percentages.carbs} color={c.carbs} />
+-        <MacroMetric label="Grasa" value={goals.fat} percent={percentages.fat} color={c.fat} />
++        <MacroMetric label={t('macros.protein')} value={goals.protein} percent={percentages.protein} color={c.protein} />
++        <MacroMetric label={t('macros.carbs')} value={goals.carbs} percent={percentages.carbs} color={c.carbs} />
++        <MacroMetric label={t('macros.fat')} value={goals.fat} percent={percentages.fat} color={c.fat} />
+       </View>
+-      <Small>Estimación, no consejo médico. Este acceso no guarda perfil, metas ni diario.</Small>
+-      <Button title="Ajustar datos" variant="secondary" onPress={onAdjust} />
++      <Small>{t('macrosArea.resultNotice')}</Small>
++      <Button title={t('macrosArea.adjust')} variant="secondary" onPress={onAdjust} />
+     </Card>
+   );
+ }
+diff --git a/src/components/macros/__tests__/MacrosScreen.test.tsx b/src/components/macros/__tests__/MacrosScreen.test.tsx
+index 8864240958628c7dff431a9154ea6a52fd04921c..6610b29127e33619a964f066e3db8e3624e4ddb6 100644
+--- a/src/components/macros/__tests__/MacrosScreen.test.tsx
++++ b/src/components/macros/__tests__/MacrosScreen.test.tsx
+@@ -3,6 +3,7 @@ import { View } from 'react-native';
+ import { act, create, type ReactTestRenderer } from 'react-test-renderer';
+ 
+ import MacrosScreen from '../../../app/macros';
++import i18n from '../../../i18n';
+ 
+ const mockGoals = { kcal: 2100, protein: 150, carbs: 220, fat: 70, waterMl: 2500, custom: false };
+ let mockStoreState: { profile: null | Record<string, unknown>; goals: null | typeof mockGoals } = { profile: null, goals: null };
+@@ -16,7 +17,7 @@ jest.mock('../../ui', () => ({
+     const mockReact = jest.requireActual<typeof import('react')>('react');
+     const { Pressable: MockPressable, View: MockView } = jest.requireActual<typeof import('react-native')>('react-native');
+     return {
+-      PageHeader: () => mockReact.createElement(MockView),
++      PageHeader: (props: { eyebrow: string; title: string; subtitle: string }) => mockReact.createElement('MockPageHeader', props),
+       Screen: ({ children }: { children: React.ReactNode }) => mockReact.createElement(MockView, null, children),
+       Segmented: ({ options, onChange }: { options: { value: string; label: string }[]; onChange: (value: string) => void }) =>
+         mockReact.createElement(MockView, null, options.map((option) => mockReact.createElement(MockPressable, {
+@@ -40,7 +41,8 @@ jest.mock('../MacrosSimple', () => ({
+   },
+ }));
+ 
+-beforeEach(() => {
++beforeEach(async () => {
++  await i18n.changeLanguage('es');
+   mockStoreState = { profile: null, goals: null };
+ });
+ 
+@@ -87,3 +89,26 @@ test('an existing custom goal is preserved instead of being recalculated', () =>
+ 
+   act(() => renderer!.unmount());
+ });
++
++test('the Macros entry updates its copy and preserves the guest result when changing language', async () => {
++  let renderer!: ReactTestRenderer;
++  act(() => { renderer = create(<MacrosScreen />); });
++  try {
++    expect(renderer.root.findAllByProps({ eyebrow: 'Área Macros', title: 'Una guía clara, a tu ritmo' })).not.toHaveLength(0);
++    expect(renderer.root.findAllByProps({ subtitle: 'Simple funciona sin cuenta. Avanzado conserva su acceso separado y nunca obliga a entrar en un reto.' })).not.toHaveLength(0);
++    act(() => renderer.root.findByProps({ accessibilityLabel: 'calculate' }).props.onPress());
++    act(() => renderer.root.findByProps({ accessibilityLabel: 'Avanzado · De pago' }).props.onPress());
++
++    await act(async () => { await i18n.changeLanguage('en'); });
++
++    expect(renderer.root.findAllByProps({ eyebrow: 'Macros', title: 'Clear guidance, at your pace' })).not.toHaveLength(0);
++    expect(renderer.root.findAllByProps({ subtitle: 'Simple works without an account. Advanced has separate access, and you never have to join a challenge.' })).not.toHaveLength(0);
++    expect(renderer.root.findByProps({ accessibilityLabel: 'Advanced · Paid' })).toBeDefined();
++    expect(renderer.root.findAllByProps({ children: 'advanced-2100' }).length).toBeGreaterThan(0);
++    act(() => renderer.root.findByProps({ accessibilityLabel: 'Simple · Free' }).props.onPress());
++    expect(renderer.root.findAllByProps({ children: 'guest-ready' }).length).toBeGreaterThan(0);
++    expect(renderer.root.findAllByProps({ accessibilityLabel: 'Avanzado · De pago' })).toHaveLength(0);
++  } finally {
++    act(() => renderer.unmount());
++  }
++});
+diff --git a/src/components/macros/__tests__/macrosVisibleLocale.test.tsx b/src/components/macros/__tests__/macrosVisibleLocale.test.tsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..61501b87214de113b023df76c2df84801285d915
+--- /dev/null
++++ b/src/components/macros/__tests__/macrosVisibleLocale.test.tsx
+@@ -0,0 +1,74 @@
++import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
++
++import i18n from '../../../i18n';
++import { Button, Field, OptionCard, Segmented } from '../../ui';
++import { MacrosAdvanced } from '../MacrosAdvanced';
++import { MacrosAreaNav } from '../MacrosAreaNav';
++import { MacrosSimple } from '../MacrosSimple';
++
++jest.mock('@expo/vector-icons', () => ({ Ionicons: () => null, MaterialCommunityIcons: () => null }));
++jest.mock('react-native-reanimated', () => ({ getUseOfValueInStyleWarning: () => null }));
++jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
++
++const visibleText = (node: ReactTestInstance | string): string =>
++  typeof node === 'string' ? node : node.children.map(visibleText).join('');
++
++describe('Macros visible language', () => {
++  beforeEach(async () => { await i18n.changeLanguage('es'); });
++  afterEach(async () => { await i18n.changeLanguage('es'); });
++
++  it('translates a live guest form, its existing validation error and result without recalculating', async () => {
++    const onResult = jest.fn();
++    let renderer!: ReactTestRenderer;
++    await act(async () => { renderer = create(<MacrosSimple baseProfile={null} initialGoals={null} onResult={onResult} />); });
++    try {
++      const button = (title: string) => renderer.root.findAllByType(Button).find((item) => item.props.title === title)!;
++      await act(async () => button('Calcular con la fórmula de Come Feliz').props.onPress());
++      expect(visibleText(renderer.root)).toContain('Completa los datos marcados');
++      await act(async () => { await i18n.changeLanguage('en'); });
++      expect(visibleText(renderer.root)).toContain('Fill in the marked fields');
++      expect(visibleText(renderer.root)).not.toContain('Completa los datos marcados');
++      expect(renderer.root.findByType(MacrosAreaNav).props.items.map((item: { label: string }) => item.label)).toEqual(['Estimate', 'Result', 'Help']);
++      const field = (label: string) => renderer.root.findAllByType(Field).find((item) => item.props.label === label)!;
++      const option = (title: string) => renderer.root.findAllByType(OptionCard).find((item) => item.props.title === title)!;
++      const sex = renderer.root.findAllByType(Segmented).find((item) => item.props.options[0].value === 'female')!;
++      await act(async () => {
++        sex.props.onChange('male');
++        field('Birth year').props.onChangeText('1990');
++        field('Height').props.onChangeText('175');
++        field('Weight').props.onChangeText('70');
++        option('Moderate').props.onPress();
++        option('Maintain weight').props.onPress();
++      });
++      await act(async () => button('Calculate with the Come Feliz formula').props.onPress());
++      expect(onResult).toHaveBeenCalledTimes(1);
++      expect(onResult.mock.calls[0][0]).toEqual(expect.objectContaining({ kcal: expect.any(Number) }));
++      expect(visibleText(renderer.root)).toContain('Starting point');
++      expect(visibleText(renderer.root)).toContain('kcal / day');
++      await act(async () => { await i18n.changeLanguage('es'); });
++      expect(visibleText(renderer.root)).toContain('Punto de partida');
++      expect(visibleText(renderer.root)).toContain('kcal / día');
++      expect(onResult).toHaveBeenCalledTimes(1);
++    } finally {
++      await act(async () => renderer.unmount());
++    }
++  });
++
++  it('translates the actual Advanced access notice and tabs without exposing purchases', async () => {
++    let renderer!: ReactTestRenderer;
++    await act(async () => {
++      renderer = create(<MacrosAdvanced goals={null} decision={{ access: 'denied', reason: 'not_owned', verification: 'none', needsRefresh: false }} />);
++    });
++    try {
++      expect(visibleText(renderer.root)).toContain('Compras desactivadas');
++      await act(async () => { await i18n.changeLanguage('en'); });
++      expect(visibleText(renderer.root)).toContain('Advanced is not yet available for this profile.');
++      expect(visibleText(renderer.root)).toContain('Purchases are disabled');
++      expect(visibleText(renderer.root)).not.toContain('Compras desactivadas');
++      expect(renderer.root.findByType(MacrosAreaNav).props.items.map((item: { label: string }) => item.label)).toEqual(['Goals', 'Distribution', 'History']);
++      expect(renderer.root.findAllByType(Button)).toHaveLength(0);
++    } finally {
++      await act(async () => renderer.unmount());
++    }
++  });
++});
+diff --git a/src/data/sw15Atlas.ts b/src/data/sw15Atlas.ts
+index 0ddf6e69d324ab5b1c818ba1428b533d21d661fc..435f23ae6e81785b5481eb99345036d6f06d0f11 100644
+--- a/src/data/sw15Atlas.ts
++++ b/src/data/sw15Atlas.ts
+@@ -14,7 +14,7 @@ export const SW15_DISCIPLINES = ['all', 'strength', 'cardio', 'stretch', 'plyome
+ export type Sw15Discipline = (typeof SW15_DISCIPLINES)[number];
+ 
+ export function sw15Region(side: Sw15Side, id: unknown): Sw15Region | undefined {
+-  if (typeof id !== 'string') return undefined;
++  if (typeof id !== 'string' || !sw15IsActive(id)) return undefined;
+   const direct = SW15_REGIONS[side].find((region) => region.id === id);
+   if (direct) return direct;
+   // Sóleo is named in the front list but is only visually outlined on the approved rear view.
+@@ -42,10 +42,39 @@ const LABELS: Readonly<Record<string, RegExp>> = {
+   'deltoide-posterior': /\bdeltoides? posteriores?\b/,
+   triceps: /\btriceps\b/,
+   dorsal: /\b(dorsal|dorsales)\b/,
++  abductores: /\bgluteos? (medio|menor)\b/,
+   gluteos: /\bgluteos?\b/,
+   isquiotibiales: /\b(isquiotibiales?|femorales?)\b/,
+   pantorrillas: /\b(pantorrillas?|gemelos?|soleos?|gastrocnemios?)\b/,
+ };
++/** Reviewed direct objectives from the canonical exercise title, explicit muscle label and motion.
++ * Being a stabilizer or listed as a supporting muscle is insufficient. */
++const DIRECT: Readonly<Record<string, readonly string[]>> = {
++  pectoral: ['apertura-en-maquina', 'press-de-pecho-en-el-piso', 'press-de-pecho-en-maquina', 'press-plano-con-barra', 'pushup'],
++  biceps: ['curl-con-barra', 'curl-con-mancuernas', 'curl-en-maquina'],
++  oblicuos: ['plancha-lateral-corta', 'rotacion-de-torso-en-maquina', 'toques-de-talon'],
++  abdomen: ['abdominal-en-maquina', 'bicho-muerto', 'plank', 'rodar-barra-desde-rodillas'],
++  cuadriceps: ['extension-de-rodilla'],
++  soleo: ['pantorrilla-en-maquina-sentado'],
++  'deltoide-lateral': ['elevacion-lateral-con-mancuernas'],
++  'deltoide-posterior': ['apertura-posterior-con-mancuernas', 'apertura-posterior-en-maquina'],
++  triceps: ['extension-de-triceps-con-mancuerna', 'extension-de-triceps-en-maquina', 'press-cerrado-con-barra'],
++  dorsal: ['dominada-asistida', 'jalon-al-pecho-en-maquina'],
++  gluteos: ['empuje-de-cadera-con-barra', 'extension-de-cadera-en-maquina', 'glute_bridge', 'patada-de-gluteo-en-cuatro', 'puente-con-mancuerna'],
++  // Opens the knees against machine resistance, with explicit gluteus medius/minimus labels.
++  abductores: ['abduccion-en-maquina'],
++  isquiotibiales: ['curl-femoral-sentado', 'peso-muerto-rumano-con-mancuernas', 'peso-muerto-rumano-en-smith'],
++  pantorrillas: ['elevacion-de-talones-de-pie', 'pantorrilla-en-maquina-de-pie', 'pantorrilla-en-maquina-sentado', 'estiramiento-de-pantorrilla-en-pared'],
++};
++
++export function sw15IsActive(id: string): boolean {
++  return sw15RegionExercises(id, 'all', 'es').length > 0;
++}
++
++export function sw15ActiveRegions(side: Sw15Side): Sw15Region[] {
++  return SW15_REGIONS[side].filter((region) => sw15IsActive(region.id));
++}
++
+ const CARDIO = new Set(['walk', 'jumping_jack', 'remo-en-maquina-de-aire']);
+ const STRENGTH_ZONES: ReadonlySet<OwnZone> = new Set(OWN_ZONES.filter((z) => z !== 'stretch' && z !== 'full_body'));
+ /** Discipline is evidenced by explicit IDs or the recorded stretch / resistance-library zone. Unknown is not plyometric. */
+@@ -59,7 +88,7 @@ function belongsToDiscipline(exercise: OwnExercise, discipline: Sw15Discipline):
+   }
+ }
+ 
+-/** Results are "related": the source does not grade primary versus secondary muscle involvement. */
++/** Only curated direct objectives, and only while their exact ID and matching label remain in the own catalog. */
+ export function sw15RegionExercises(
+   regionId: string,
+   discipline: Sw15Discipline,
+@@ -67,8 +96,9 @@ export function sw15RegionExercises(
+   catalog: readonly OwnExercise[] = ownExercises(),
+ ): OwnExercise[] {
+   const label = LABELS[regionId];
+-  if (!(label instanceof RegExp)) return [];
++  const ids = Object.hasOwn(DIRECT, regionId) ? DIRECT[regionId] : undefined;
++  if (!ids || !(label instanceof RegExp)) return [];
+   return catalog
+-    .filter((exercise) => exercise.muscles.some((muscle) => label.test(normalizeText(muscle))) && belongsToDiscipline(exercise, discipline))
++    .filter((exercise) => ids.includes(exercise.id) && exercise.muscles.some((muscle) => label.test(normalizeText(muscle))) && belongsToDiscipline(exercise, discipline))
+     .sort((a, b) => a.name[locale].localeCompare(b.name[locale], locale) || a.id.localeCompare(b.id));
+ }
+diff --git a/src/db/repo.ts b/src/db/repo.ts
+index 59949bf751f219d74040a46ca74c05a8a231ae10..353f0b07387b7e51beda191281d5106c4b115bf7 100644
+--- a/src/db/repo.ts
++++ b/src/db/repo.ts
+@@ -1,6 +1,8 @@
+ import type { Fast } from '../lib/fasting';
++import { APP_USER_ID_RE, getAccountTransitionVersion, isAccountTransitioning } from '../lib/accountState';
+ import type { FoodItem, LogEntry, MacroTotals, MealType, MeasurementKind } from '../lib/types';
+ import { sanitizeFoodItem } from '../lib/validate';
++import { getWorkoutJournalOwner } from '../lib/workoutJournalOwner';
+ import type { SQLiteDatabase } from 'expo-sqlite';
+ 
+ import { getDb, runInTransaction, withWriteLock } from './index';
+@@ -941,6 +943,8 @@ export type WorkoutSource = 'free' | 'guide' | 'plan';
+ 
+ export type WorkoutSet = {
+   id: number;
++  /** Active app identity that logged the set; null only for preserved rows from before schema 11. */
++  ownerAppUserId: string | null;
+   /** 'YYYY-MM-DD', local. */
+   date: string;
+   /** Id of the exercise, e.g. 'squat'. */
+@@ -956,10 +960,11 @@ export type WorkoutSet = {
+   createdAt: number;
+ };
+ 
+-export type NewWorkoutSet = Omit<WorkoutSet, 'id' | 'createdAt'>;
++export type NewWorkoutSet = Omit<WorkoutSet, 'id' | 'createdAt' | 'ownerAppUserId'>;
+ 
+ type WorkoutSetRow = {
+   id: number;
++  owner_app_user_id: string | null;
+   date: string;
+   exercise: string;
+   set_no: number;
+@@ -972,6 +977,7 @@ type WorkoutSetRow = {
+ 
+ const toWorkoutSet = (r: WorkoutSetRow): WorkoutSet => ({
+   id: r.id,
++  ownerAppUserId: r.owner_app_user_id,
+   date: r.date,
+   exercise: r.exercise,
+   setNo: r.set_no,
+@@ -982,12 +988,28 @@ const toWorkoutSet = (r: WorkoutSetRow): WorkoutSet => ({
+   createdAt: r.created_at,
+ });
+ 
+-const WORKOUT_SET_COLUMNS = 'id, date, exercise, set_no, kg, reps, seconds, source, created_at';
++const WORKOUT_SET_COLUMNS = 'id, owner_app_user_id, date, exercise, set_no, kg, reps, seconds, source, created_at';
++
++/**
++ * Resolve at the operation boundary so an account switch cannot reuse the previous account's scope.
++ * Account state only calls the repo's kv functions when these operations run; it does not read them
++ * during module initialisation, so the live ES-module bindings keep this dependency safe.
++ */
++async function requireWorkoutOwner(expectedOwner?: string): Promise<string> {
++  if (isAccountTransitioning()) throw new Error('workout_owner_transition');
++  const version = getAccountTransitionVersion();
++  const owner = await getWorkoutJournalOwner();
++  if (isAccountTransitioning() || getAccountTransitionVersion() !== version) throw new Error('workout_owner_transition');
++  if (!owner || !APP_USER_ID_RE.test(owner)) throw new Error('workout_owner_unavailable');
++  if (expectedOwner !== undefined && owner !== expectedOwner) throw new Error('workout_owner_changed');
++  return owner;
++}
+ 
+ export function addWorkoutSet(s: NewWorkoutSet): Promise<number> {
+-  return write(async (db) => {
++  return requireWorkoutOwner().then((owner) => write(async (db) => {
+     const res = await db.runAsync(
+-      'INSERT INTO workout_sets (date, exercise, set_no, kg, reps, seconds, source, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
++      'INSERT INTO workout_sets (owner_app_user_id, date, exercise, set_no, kg, reps, seconds, source, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
++      owner,
+       s.date,
+       s.exercise,
+       s.setNo,
+@@ -998,11 +1020,11 @@ export function addWorkoutSet(s: NewWorkoutSet): Promise<number> {
+       Date.now(),
+     );
+     return res.lastInsertRowId;
+-  });
++  }));
+ }
+ 
+ /** Changes the given fields of a set; the others, and its creation time, stay as they are. */
+-export function updateWorkoutSet(id: number, patch: Partial<NewWorkoutSet>): Promise<void> {
++export function updateWorkoutSet(id: number, patch: Partial<NewWorkoutSet>, expectedOwner?: string): Promise<void> {
+   const columns: Record<keyof NewWorkoutSet, string> = {
+     date: 'date',
+     exercise: 'exercise',
+@@ -1014,26 +1036,31 @@ export function updateWorkoutSet(id: number, patch: Partial<NewWorkoutSet>): Pro
+   };
+   const keys = (Object.keys(columns) as (keyof NewWorkoutSet)[]).filter((k) => patch[k] !== undefined);
+   if (keys.length === 0) return Promise.resolve();
+-  return write(async (db) => {
+-    await db.runAsync(
+-      `UPDATE workout_sets SET ${keys.map((k) => `${columns[k]} = ?`).join(', ')} WHERE id = ?`,
++  return requireWorkoutOwner(expectedOwner).then((owner) => write(async (db) => {
++    const result = await db.runAsync(
++      `UPDATE workout_sets SET ${keys.map((k) => `${columns[k]} = ?`).join(', ')} WHERE id = ? AND owner_app_user_id = ?`,
+       ...keys.map((k) => patch[k] as string | number | null),
+       id,
++      owner,
+     );
+-  });
++    if (result.changes !== 1) throw new Error('workout_set_not_owned');
++  }));
+ }
+ 
+-export function deleteWorkoutSet(id: number): Promise<void> {
+-  return write(async (db) => {
+-    await db.runAsync('DELETE FROM workout_sets WHERE id = ?', id);
+-  });
++export function deleteWorkoutSet(id: number, expectedOwner?: string): Promise<void> {
++  return requireWorkoutOwner(expectedOwner).then((owner) => write(async (db) => {
++    const result = await db.runAsync('DELETE FROM workout_sets WHERE id = ? AND owner_app_user_id = ?', id, owner);
++    if (result.changes !== 1) throw new Error('workout_set_not_owned');
++  }));
+ }
+ 
+ /** Every set of an exercise, oldest first (by date, then set number). */
+ export async function listWorkoutSets(exercise: string): Promise<WorkoutSet[]> {
++  const owner = await requireWorkoutOwner();
+   const db = await getDb();
+   const rows = await db.getAllAsync<WorkoutSetRow>(
+-    `SELECT ${WORKOUT_SET_COLUMNS} FROM workout_sets WHERE exercise = ? ORDER BY date, set_no, id`,
++    `SELECT ${WORKOUT_SET_COLUMNS} FROM workout_sets WHERE owner_app_user_id = ? AND exercise = ? ORDER BY date, set_no, id`,
++    owner,
+     exercise,
+   );
+   return rows.map(toWorkoutSet);
+@@ -1041,9 +1068,11 @@ export async function listWorkoutSets(exercise: string): Promise<WorkoutSet[]> {
+ 
+ /** The sets logged on one day, grouped by exercise and in set order. */
+ export async function listWorkoutSetsForDate(date: string): Promise<WorkoutSet[]> {
++  const owner = await requireWorkoutOwner();
+   const db = await getDb();
+   const rows = await db.getAllAsync<WorkoutSetRow>(
+-    `SELECT ${WORKOUT_SET_COLUMNS} FROM workout_sets WHERE date = ? ORDER BY exercise, set_no, id`,
++    `SELECT ${WORKOUT_SET_COLUMNS} FROM workout_sets WHERE owner_app_user_id = ? AND date = ? ORDER BY exercise, set_no, id`,
++    owner,
+     date,
+   );
+   return rows.map(toWorkoutSet);
+diff --git a/src/db/schema.ts b/src/db/schema.ts
+index bced423aa7298373902503103b094d7764293210..a1031fba160aba3444687e556a576a0f4497ac5d 100644
+--- a/src/db/schema.ts
++++ b/src/db/schema.ts
+@@ -233,6 +233,13 @@ export const MIGRATIONS: string[] = [
+   );
+   CREATE INDEX IF NOT EXISTS idx_workout_sets_ex ON workout_sets(exercise, date);
+   `,
++  // 11 (series by active app profile): old rows deliberately stay unowned. They remain in the database
++  // and in backups, but are never silently attributed to whichever account happens to be active later.
++  `
++  ALTER TABLE workout_sets ADD COLUMN owner_app_user_id TEXT;
++  CREATE INDEX IF NOT EXISTS idx_workout_sets_owner_ex
++    ON workout_sets(owner_app_user_id, exercise, date);
++  `,
+ ];
+ 
+ export const SCHEMA_VERSION = MIGRATIONS.length;
+diff --git a/src/i18n/en.ts b/src/i18n/en.ts
+index 444d923880138bd31822d446809dad23ece927d2..47c38123cd1b677df74b978dc75627ac55041755 100644
+--- a/src/i18n/en.ts
++++ b/src/i18n/en.ts
+@@ -32,6 +32,86 @@ export const en: Translation = {
+     confirm: 'Confirm',
+   },
+   macrosArea: {
++    entryEyebrow: "Macros",
++    entryTitle: "Clear guidance, at your pace",
++    entrySubtitle: "Simple works without an account. Advanced has separate access, and you never have to join a challenge.",
++    entrySimple: "Simple · Free",
++    entryAdvanced: "Advanced · Paid",
++    estimateTab: "Estimate",
++    resultTab: "Result",
++    helpTab: "Help",
++    sedentary: "Sedentary",
++    sedentaryHint: "Little movement",
++    light: "Light",
++    lightHint: "Light movement",
++    moderate: "Moderate",
++    moderateHint: "Frequent activity",
++    active: "High",
++    activeHint: "Intense training",
++    veryActive: "Very high",
++    veryActiveHint: "Very demanding activity",
++    lose: "Lose weight",
++    maintain: "Maintain weight",
++    gain: "Gain weight",
++    estimateTitle: "Just what we need for an estimate",
++    existingProfile: "We use your local data as a starting point without changing it.",
++    guestProfile: "No account or profile needed. This session is not saved.",
++    formulaSex: "Sex used by the formula",
++    female: "Female",
++    male: "Male",
++    birthYear: "Birth year",
++    birthYearExample: "E.g. 1990",
++    units: "Units",
++    height: "Height",
++    weight: "Weight",
++    activity: "Usual activity",
++    goal: "Your current goal",
++    weeklyRate: "Approximate change per week",
++    calculate: "Calculate with the Come Feliz formula",
++    helpTitle: "Simple is still free",
++    helpPrivacy: "This estimate uses the existing calculator and checks. It does not create an account, change your profile, set goals, or log meals.",
++    helpAccess: "Advanced has separate access. If available to you, it can use this result for this session only.",
++    emptyTitle: "No estimate yet",
++    emptyCopy: "Fill in the required details to see an estimate. No result will be shown or saved until then.",
++    emptyAction: "Go to Estimate",
++    resultTitle: "Starting point",
++    dailyKcal: "kcal / day",
++    resultNotice: "This is an estimate, not medical advice. This tool does not save your profile, goals, or food diary.",
++    adjust: "Adjust details",
++    missingFields: "Fill in the marked fields to get an estimate.",
++    invalidProfile: "Check age, height, weight, and weekly rate. One of these values is outside the accepted limits.",
++    invalidGoal: "The {{field}} goal is outside the accepted limits.",
++    goalsTab: "Goals",
++    distributionTab: "Distribution",
++    historyTab: "History",
++    advancedEmpty: "Get an estimate first",
++    advancedEmptyCopy: "Advanced does not invent goals. Go back to Simple to get an estimate for this session.",
++    lockedTitle: "Goals, distribution, and history",
++    lockedGoals: "• Adjust goals without changing Simple.",
++    lockedDistribution: "• Review your calorie breakdown.",
++    lockedHistory: "• Compare time periods using your local history.",
++    purchasesOff: "Purchases are disabled in this version. Pricing and purchase options have not been decided.",
++    goalsHeading: "GOALS",
++    goalsReference: "Your starting targets",
++    goalsDaily: "Daily calories calculated using the Come Feliz formula.",
++    goalsEditing: "Changes to goals are not saved in this version.",
++    distributionHeading: "DISTRIBUTION",
++    distributionBreakdown: "Your macro breakdown",
++    distributionReadOnly: "This view shows the calculator result without recalculating or changing the percentages.",
++    historyHeading: "HISTORY",
++    historyEmpty: "No records yet",
++    historyEmptyCopy: "History will appear when approved saved records are available. This version does not invent data.",
++    access_local_capability: "Available locally.",
++    access_provider_verified: "Access verified.",
++    access_cached_last_verified: "Using the last saved verification.",
++    access_not_owned: "Advanced is not yet available for this profile.",
++    access_provider_pending: "The store is still processing the request. Simple is still available.",
++    access_account_mismatch: "Access belongs to another profile and does not transfer automatically.",
++    access_offline_unverified: "Connect once to verify existing access. Simple works offline.",
++    access_invalid_snapshot: "This access status is not valid and will not be used.",
++    access_revoked: "The provider revoked access. Simple is still available.",
++    access_refunded: "The store reported a refund. Simple is still available.",
++    access_expired: "Access has expired. Simple is still available.",
+     sections: 'Sections within Macros',
+     weightHint: 'Between 30 and 300 kilograms, following the app’s existing validation',
+   },
+@@ -68,23 +148,29 @@ export const en: Translation = {
+     training: {
+       "explore": {
+         details: "See exercise details",
+-        "title": "Explore",
++        logChoose: "Choose the exercise you want to log.",
++        logExercise: "Log sets for {{exercise}}",
++        "title": "Training",
+         "subtitle": "Pick a routine, find an exercise, or start with the muscle you want to train.",
+         "guide": "Your training, step by step",
+         "tiles": {
+           "routines": "Routines",
+-          "exercises": "Exercises",
++          "exercises": "Explore",
++          "create": "Create routine",
++          "records": "My records",
+           "map": "Body map",
+           "agenda": "Schedule",
+           "history": "History",
+           "progress": "Progress",
+           "tools": "Tools",
+-          "log": "Log a workout"
++          "log": "Log workout"
+         },
+         "steps": {
+           "routines": "Create a routine or choose one you already have.",
+           "agenda": "Assign a routine to a day.",
+-          "log": "Open today's routine and log your sets.",
++          "log": "Choose an exercise and log your sets.",
++          "create": "Build a routine with your exercises.",
++          "records": "See your personal bests.",
+           "history": "Review what you have recorded."
+         }
+       },
+diff --git a/src/i18n/es.ts b/src/i18n/es.ts
+index 9a86f4ec797a1e7d90ec6c96db2144f2f57a336b..39a46af2309b4c28af037fab40bd8d0ad387eecf 100644
+--- a/src/i18n/es.ts
++++ b/src/i18n/es.ts
+@@ -30,6 +30,86 @@ export const es = {
+     confirm: 'Confirmar',
+   },
+   macrosArea: {
++    entryEyebrow: "Área Macros",
++    entryTitle: "Una guía clara, a tu ritmo",
++    entrySubtitle: "Simple funciona sin cuenta. Avanzado conserva su acceso separado y nunca obliga a entrar en un reto.",
++    entrySimple: "Simple · Gratis",
++    entryAdvanced: "Avanzado · De pago",
++    estimateTab: "Estimar",
++    resultTab: "Resultado",
++    helpTab: "Ayuda",
++    sedentary: "Sedentaria",
++    sedentaryHint: "Poco movimiento",
++    light: "Suave",
++    lightHint: "Movimiento ligero",
++    moderate: "Media",
++    moderateHint: "Actividad frecuente",
++    active: "Alta",
++    activeHint: "Entrenamiento intenso",
++    veryActive: "Muy alta",
++    veryActiveHint: "Actividad muy exigente",
++    lose: "Bajar",
++    maintain: "Mantener",
++    gain: "Subir",
++    estimateTitle: "Solo lo necesario para estimar",
++    existingProfile: "Usamos tus datos locales como punto de partida, sin modificarlos.",
++    guestProfile: "Sin cuenta ni perfil. Esta sesión no se guarda.",
++    formulaSex: "Sexo usado por la fórmula",
++    female: "Mujer",
++    male: "Hombre",
++    birthYear: "Año de nacimiento",
++    birthYearExample: "Ej. 1990",
++    units: "Unidades",
++    height: "Altura",
++    weight: "Peso",
++    activity: "Actividad habitual",
++    goal: "Tu intención ahora",
++    weeklyRate: "Ritmo aproximado por semana",
++    calculate: "Calcular con la fórmula de Come Feliz",
++    helpTitle: "Simple sigue siendo gratis",
++    helpPrivacy: "Esta estimación usa la calculadora y validaciones existentes. No crea una cuenta, no modifica el perfil, no escribe metas y no registra comidas.",
++    helpAccess: "Avanzado conserva su derecho separado. Si está permitido, recibe este resultado solo durante la sesión.",
++    emptyTitle: "Aún no hay una estimación",
++    emptyCopy: "Completa los datos indispensables. No se mostrará ni guardará un resultado inventado.",
++    emptyAction: "Ir a estimar",
++    resultTitle: "Punto de partida",
++    dailyKcal: "kcal / día",
++    resultNotice: "Estimación, no consejo médico. Este acceso no guarda perfil, metas ni diario.",
++    adjust: "Ajustar datos",
++    missingFields: "Completa los datos marcados para obtener una estimación.",
++    invalidProfile: "Revisa edad, altura, peso y ritmo. Algún valor está fuera de los límites aceptados.",
++    invalidGoal: "La meta de {{field}} queda fuera de los límites aceptados.",
++    goalsTab: "Objetivos",
++    distributionTab: "Distribución",
++    historyTab: "Historial",
++    advancedEmpty: "Primero crea una estimación",
++    advancedEmptyCopy: "Avanzado no fabrica metas. Vuelve a Simple y calcula un resultado para esta sesión.",
++    lockedTitle: "Objetivos, distribución e historial",
++    lockedGoals: "• Ajusta objetivos sin cambiar Simple.",
++    lockedDistribution: "• Revisa la distribución de energía.",
++    lockedHistory: "• Compara períodos desde un historial local.",
++    purchasesOff: "Compras desactivadas en este parche. Precio, producto y modelo comercial siguen sin decidir.",
++    goalsHeading: "OBJETIVOS",
++    goalsReference: "Tu punto de referencia",
++    goalsDaily: "kcal diarias calculadas por la lógica existente de Come Feliz.",
++    goalsEditing: "La edición persistente queda fuera de este parche aislado.",
++    distributionHeading: "DISTRIBUCIÓN",
++    distributionBreakdown: "Cómo se reparten",
++    distributionReadOnly: "Esta vista lee el resultado de la calculadora; no recalcula ni modifica porcentajes.",
++    historyHeading: "HISTORIAL",
++    historyEmpty: "Aún no hay registros",
++    historyEmptyCopy: "El historial se mostrará cuando exista una fuente persistente aprobada. Esta candidata no fabrica datos.",
++    access_local_capability: "Capacidad local.",
++    access_provider_verified: "Acceso verificado.",
++    access_cached_last_verified: "Usando la última verificación guardada.",
++    access_not_owned: "Avanzado todavía no está disponible para esta identidad.",
++    access_provider_pending: "La tienda aún procesa la operación. Simple permanece disponible.",
++    access_account_mismatch: "El derecho pertenece a otra identidad. No se transfiere automáticamente.",
++    access_offline_unverified: "Conéctate una vez para verificar un derecho existente. Simple funciona sin conexión.",
++    access_invalid_snapshot: "El estado de acceso no es válido y no se usará.",
++    access_revoked: "El proveedor revocó el acceso. Simple permanece disponible.",
++    access_refunded: "La tienda informó un reembolso. Simple permanece disponible.",
++    access_expired: "El derecho venció. Simple permanece disponible.",
+     sections: 'Secciones dentro de Macros',
+     weightHint: 'Entre 30 y 300 kilogramos, según la validación existente de la app',
+   },
+@@ -66,23 +146,29 @@ export const es = {
+     training: {
+       "explore": {
+         details: "Ver ficha del ejercicio",
+-        "title": "Explorar",
++        logChoose: "Elige el ejercicio que quieres registrar.",
++        logExercise: "Registrar series de {{exercise}}",
++        "title": "Entrenar",
+         "subtitle": "Elige una rutina, busca un ejercicio o empieza por el músculo que quieres trabajar.",
+         "guide": "Tu entrenamiento, paso a paso",
+         "tiles": {
+           "routines": "Rutinas",
+-          "exercises": "Ejercicios",
++          "exercises": "Explorar",
++          "create": "Crear rutina",
++          "records": "Mis récords",
+           "map": "Mapa corporal",
+           "agenda": "Agenda",
+           "history": "Historial",
+           "progress": "Progreso",
+           "tools": "Herramientas",
+-          "log": "Registra"
++          "log": "Registrar entrenamiento"
+         },
+         "steps": {
+           "routines": "Crea una rutina o elige una que ya tengas.",
+           "agenda": "Asigna una rutina a un día.",
+-          "log": "Abre la rutina del día y anota tus series.",
++          "log": "Elige un ejercicio y registra tus series.",
++          "create": "Arma una rutina con tus ejercicios.",
++          "records": "Consulta tus mejores marcas.",
+           "history": "Revisa lo que has registrado."
+         }
+       },
+diff --git a/src/lib/__tests__/account.test.ts b/src/lib/__tests__/account.test.ts
+index eb6f98ce8dd843b1b5db024e7a49023667eb86e5..ff955ed23152617a7a34eb69a11d70f9f4e1bb12 100644
+--- a/src/lib/__tests__/account.test.ts
++++ b/src/lib/__tests__/account.test.ts
+@@ -314,9 +314,30 @@ describe('active app user id (sessions and RevenueCat)', () => {
+     await m.purchases.syncPurchasesUser();
+     expect(mockRc.logIn.mock.calls).toEqual([[X]]);
+   });
++
++  it('announces the complete local account transition before exposing the new identity', async () => {
++    const m = await start();
++    const phases: string[] = [];
++    m.state.subscribeAccountTransition((phase) => phases.push(phase));
++    const before = m.state.getAccountTransitionVersion();
++    await m.state.setLinkedAccount({ appUserId: X, provider: 'apple', linkedAt: '' });
++    expect(phases).toEqual(['begin', 'end']);
++    expect(m.state.isAccountTransitioning()).toBe(false);
++    expect(m.state.getAccountTransitionVersion()).toBe(before + 1);
++    expect(await m.state.getActiveAppUserId()).toBe(X);
++  });
+ });
+ 
+ describe('linkAccount', () => {
++  it('keeps one continuous transition around the complete linked-account switch', async () => {
++    const m = await start();
++    const phases: string[] = [];
++    m.state.subscribeAccountTransition((phase) => phases.push(phase));
++    expect((await m.account.linkAccount('apple')).status).toBe('linked');
++    expect(phases).toEqual(['begin', 'end']);
++    expect(m.state.isAccountTransitioning()).toBe(false);
++  });
++
+   it('Apple, switched: nonce → Apple sign-in with that nonce and no scopes → link → sessions, RevenueCat and credits move to X', async () => {
+     const m = await start();
+     const result = await m.account.linkAccount('apple');
+diff --git a/src/lib/__tests__/compareRecords.test.ts b/src/lib/__tests__/compareRecords.test.ts
+index 2377736144572714469948758d3064217bbeba52..4e403abd0b02bbc77289c2c864276418fb6d0bc9 100644
+--- a/src/lib/__tests__/compareRecords.test.ts
++++ b/src/lib/__tests__/compareRecords.test.ts
+@@ -4,6 +4,7 @@ import { compareRecords, pickSessions, summarizeSession } from '../compareRecord
+ let nextId = 1;
+ const set = (date: string, setNo: number, kg: number | null, reps: number | null, seconds: number | null = null): WorkoutSet => ({
+   id: nextId++,
++  ownerAppUserId: null,
+   date,
+   exercise: 'squat',
+   setNo,
+diff --git a/src/lib/__tests__/sw15RoutineHistory.test.ts b/src/lib/__tests__/sw15RoutineHistory.test.ts
+index 110cd386b51720d8e2b463ab434dbb27e6faa331..39510628a80953031ff6936456ec1ca9bf7235cc 100644
+--- a/src/lib/__tests__/sw15RoutineHistory.test.ts
++++ b/src/lib/__tests__/sw15RoutineHistory.test.ts
+@@ -7,7 +7,7 @@ const routine = (...exercises: string[]): Routine => ({
+   items: exercises.map((exercise) => ({ exercise, sets: 1, reps: 10 })),
+ });
+ const set = (id: number, date: string, exercise: string): WorkoutSet => ({
+-  id, date, exercise, setNo: 1, source: 'free', createdAt: 0, kg: null, seconds: null, reps: 10,
++  id, ownerAppUserId: null, date, exercise, setNo: 1, source: 'free', createdAt: 0, kg: null, seconds: null, reps: 10,
+ });
+ 
+ describe('SW-15 routines and workout history', () => {
+diff --git a/src/lib/__tests__/workoutDisplay.test.ts b/src/lib/__tests__/workoutDisplay.test.ts
+index 3d068bf004a5e0463910c3101a67056f37ac5aa2..b0509574ff3c1f230c30fdb0ce9ef15cb6512e5b 100644
+--- a/src/lib/__tests__/workoutDisplay.test.ts
++++ b/src/lib/__tests__/workoutDisplay.test.ts
+@@ -3,6 +3,7 @@ import { displayKg, groupSets, TIMED_EXERCISES, timedInputToSeconds, timedUnit,
+ 
+ const set = (setNo: number, kg: number | null, reps: number | null, seconds: number | null = null): WorkoutSet => ({
+   id: setNo,
++  ownerAppUserId: null,
+   date: '2026-11-24',
+   exercise: 'squat',
+   setNo,
+diff --git a/src/lib/__tests__/workoutJournalOwner.test.ts b/src/lib/__tests__/workoutJournalOwner.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..ff4bc5b304e2e87ab7362623da4eb0278fac2d66
+--- /dev/null
++++ b/src/lib/__tests__/workoutJournalOwner.test.ts
+@@ -0,0 +1,24 @@
++import { localWorkoutJournalOwner } from '../workoutJournalOwner';
++
++function storage() {
++  const values = new Map<string, string>();
++  return {
++    getItem: (key: string) => values.get(key) ?? null,
++    setItem: (key: string, value: string) => { values.set(key, value); },
++  };
++}
++const first = 'cf_' + 'A'.repeat(43);
++const second = 'cf_' + 'B'.repeat(43);
++
++it('keeps an opaque web owner across reads and never reuses it for another browser store', () => {
++  const browserA = storage();
++  expect(localWorkoutJournalOwner(browserA, () => first)).toBe(first);
++  expect(localWorkoutJournalOwner(browserA, () => second)).toBe(first);
++  expect(localWorkoutJournalOwner(storage(), () => second)).toBe(second);
++});
++
++it('does not accept malformed or unpersisted owners', () => {
++  expect(localWorkoutJournalOwner(storage(), () => 'not-an-id')).toBeNull();
++  expect(localWorkoutJournalOwner({ getItem: () => null, setItem: () => { throw new Error('blocked'); } }, () => first)).toBeNull();
++  expect(localWorkoutJournalOwner({ getItem: () => 'broken', setItem: jest.fn() }, () => first)).toBeNull();
++});
+diff --git a/src/lib/__tests__/workoutLog.test.ts b/src/lib/__tests__/workoutLog.test.ts
+index 7d87628d5ce18c77b7d126bd4ce248c029dd2774..c96674e32cd0f66e28ca96b02e3b5835e1d4db08 100644
+--- a/src/lib/__tests__/workoutLog.test.ts
++++ b/src/lib/__tests__/workoutLog.test.ts
+@@ -3,6 +3,7 @@ import { estimatedOneRm, isNewRecord, lastSession, personalRecords, validateSetI
+ 
+ const set = (over: Partial<WorkoutSet>): WorkoutSet => ({
+   id: 1,
++  ownerAppUserId: null,
+   date: '2026-11-01',
+   exercise: 'squat',
+   setNo: 1,
+diff --git a/src/lib/__tests__/workoutSets.sqlite.test.ts b/src/lib/__tests__/workoutSets.sqlite.test.ts
+index cc0083ad0d5dc19d83cd744f7ca9d5e190cc211b..276a81e804b8368a97e8824299c9cc4e45c01fdc 100644
+--- a/src/lib/__tests__/workoutSets.sqlite.test.ts
++++ b/src/lib/__tests__/workoutSets.sqlite.test.ts
+@@ -21,6 +21,12 @@ type Db = {
+ };
+ 
+ const mockState: { db: Db | null } = { db: null };
++const OWNER_A = `cf_${'A'.repeat(43)}`;
++const OWNER_B = `cf_${'B'.repeat(43)}`;
++let mockOwner: string | null = OWNER_A;
++let mockTransitioning = false;
++let mockTransitionVersion = 0;
++let mockOwnerReadHook: (() => void) | null = null;
+ 
+ /** The expo-sqlite methods the app uses, on a node:sqlite connection. */
+ function mockAsTx(db: Db) {
+@@ -55,11 +61,21 @@ jest.mock('../../db', () => ({
+   runInTransaction: (task: (tx: ReturnType<typeof mockAsTx>) => Promise<void>) => mockInTransaction(mockState.db!, task),
+ }));
+ 
++jest.mock('../accountState', () => ({
++  APP_USER_ID_RE: /^cf_[A-Za-z0-9_-]{43}$/,
++  getActiveAppUserId: async () => {
++    mockOwnerReadHook?.();
++    return mockOwner;
++  },
++  getAccountTransitionVersion: () => mockTransitionVersion,
++  isAccountTransitioning: () => mockTransitioning,
++}));
++
+ /* eslint-disable import/first -- jest.mock must come before the imports it affects */
+ import { runMigrations } from '../../db/migrate';
+ import { addWorkoutSet, deleteWorkoutSet, listWorkoutSets, listWorkoutSetsForDate, updateWorkoutSet } from '../../db/repo';
+ import { MIGRATIONS, SCHEMA_VERSION } from '../../db/schema';
+-import { createBackup, inspectBackup } from '../backup';
++import { createBackup, inspectBackup, restoreBackup } from '../backup';
+ 
+ // eslint-disable-next-line @typescript-eslint/no-require-imports
+ const { DatabaseSync } = require('node:sqlite') as { DatabaseSync: new (file: string, opts?: object) => Db };
+@@ -72,6 +88,10 @@ const columns = (db: Db, table: string) => db.prepare(`PRAGMA table_info(${table
+ 
+ beforeEach(() => {
+   dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cf-workout-'));
++  mockOwner = OWNER_A;
++  mockTransitioning = false;
++  mockTransitionVersion = 0;
++  mockOwnerReadHook = null;
+ });
+ afterEach(() => {
+   mockState.db?.close();
+@@ -96,8 +116,8 @@ const squat = (date: string, setNo: number, kg: number | null, reps: number | nu
+   source: 'free' as const,
+ });
+ 
+-describe('migration 10: workout_sets', () => {
+-  it('a phone on version 9 gets the table and keeps its data', async () => {
++describe('migrations 10-11: workout_sets and owner scope', () => {
++  it('a phone on version 9 gets the table and owner column and keeps its data', async () => {
+     const db = openFile();
+     await migrate(db, MIGRATIONS.slice(0, 9));
+     db.exec("INSERT INTO water (date, ml) VALUES ('2026-10-01', 750)");
+@@ -112,10 +132,23 @@ describe('migration 10: workout_sets', () => {
+       'seconds',
+       'source',
+       'created_at',
++      'owner_app_user_id',
+     ]);
+     expect(db.prepare('SELECT ml FROM water').all()).toEqual([{ ml: 750 }]);
+     db.close();
+   });
++
++  it('preserves pre-owner rows as unowned instead of assigning the active profile', async () => {
++    const db = openFile();
++    await migrate(db, MIGRATIONS.slice(0, 10));
++    db.exec("INSERT INTO workout_sets (date, exercise, set_no, kg, reps, seconds, source, created_at) VALUES ('2026-11-01', 'squat', 1, 81.375, 6, NULL, 'free', 10)");
++    expect(await migrate(db)).toBe(SCHEMA_VERSION);
++    expect(db.prepare('SELECT kg, owner_app_user_id FROM workout_sets').all()).toEqual([{ kg: 81.375, owner_app_user_id: null }]);
++    mockState.db = db;
++    expect(await listWorkoutSets('squat')).toEqual([]);
++    db.close();
++    mockState.db = null;
++  });
+ });
+ 
+ describe('workout sets on SQLite', () => {
+@@ -134,7 +167,7 @@ describe('workout sets on SQLite', () => {
+       ['2026-11-05', 1, null, 15],
+       ['2026-11-05', 2, 70, 8],
+     ]);
+-    expect(history[0]).toMatchObject({ id: b, exercise: 'squat', seconds: null, source: 'free' });
++    expect(history[0]).toMatchObject({ id: b, ownerAppUserId: OWNER_A, exercise: 'squat', seconds: null, source: 'free' });
+     expect(history[0].createdAt).toBeGreaterThan(0);
+ 
+     const day = await listWorkoutSetsForDate('2026-11-05');
+@@ -143,14 +176,66 @@ describe('workout sets on SQLite', () => {
+     mockState.db = null;
+   });
+ 
+-  it('updates only the fields given and keeps the creation time', async () => {
++  it('edits only its own set and preserves the exact stored weight when weight is not patched', async () => {
+     const db = await phone();
+-    const id = await addWorkoutSet(squat('2026-11-05', 1, 60, 8));
++    const id = await addWorkoutSet(squat('2026-11-05', 1, 60.123456789, 8));
+     const before = (await listWorkoutSets('squat'))[0];
+-    await updateWorkoutSet(id, { kg: null, seconds: 45 });
++    await updateWorkoutSet(id, { reps: 9 });
+     await updateWorkoutSet(id, {});
+     const after = (await listWorkoutSets('squat'))[0];
+-    expect(after).toEqual({ ...before, kg: null, seconds: 45 });
++    expect(after).toEqual({ ...before, kg: 60.123456789, reps: 9 });
++    expect(db.prepare('SELECT kg FROM workout_sets WHERE id = ?').get(id)).toEqual({ kg: 60.123456789 });
++    db.close();
++    mockState.db = null;
++  });
++
++  it('isolates reads and rejects update/delete after an account switch', async () => {
++    const db = await phone();
++    const a = await addWorkoutSet(squat('2026-11-05', 1, 72.25, 8));
++    mockOwner = OWNER_B;
++    const b = await addWorkoutSet(squat('2026-11-05', 1, 51.5, 12));
++    expect((await listWorkoutSets('squat')).map((s) => [s.id, s.kg])).toEqual([[b, 51.5]]);
++    await expect(updateWorkoutSet(a, { reps: 99 })).rejects.toThrow('workout_set_not_owned');
++    await expect(deleteWorkoutSet(a)).rejects.toThrow('workout_set_not_owned');
++    mockOwner = OWNER_A;
++    expect((await listWorkoutSets('squat')).map((s) => [s.id, s.kg, s.reps])).toEqual([[a, 72.25, 8]]);
++    db.close();
++    mockState.db = null;
++  });
++
++  it('fails closed when no active identity can be established', async () => {
++    const db = await phone();
++    mockOwner = null;
++    await expect(addWorkoutSet(squat('2026-11-05', 1, 60, 8))).rejects.toThrow('workout_owner_unavailable');
++    await expect(listWorkoutSets('squat')).rejects.toThrow('workout_owner_unavailable');
++    expect(db.prepare('SELECT COUNT(*) AS n FROM workout_sets').get()).toEqual({ n: 0 });
++    db.close();
++    mockState.db = null;
++  });
++
++  it('blocks an edit from the first instant of an account transition', async () => {
++    const db = await phone();
++    const id = await addWorkoutSet(squat('2026-11-05', 1, 67.25, 8));
++    mockTransitioning = true;
++    mockTransitionVersion += 1;
++    await expect(updateWorkoutSet(id, { reps: 9 })).rejects.toThrow('workout_owner_transition');
++    expect(db.prepare('SELECT reps FROM workout_sets WHERE id = ?').get(id)).toEqual({ reps: 8 });
++    mockTransitioning = false;
++    await updateWorkoutSet(id, { reps: 9 });
++    expect(db.prepare('SELECT reps FROM workout_sets WHERE id = ?').get(id)).toEqual({ reps: 9 });
++    db.close();
++    mockState.db = null;
++  });
++
++  it('rejects an edit if a complete profile transition occurs while identity is resolving', async () => {
++    const db = await phone();
++    const id = await addWorkoutSet(squat('2026-11-05', 1, 67.25, 8));
++    mockOwnerReadHook = () => {
++      mockOwnerReadHook = null;
++      mockTransitionVersion += 1;
++    };
++    await expect(updateWorkoutSet(id, { reps: 10 })).rejects.toThrow('workout_owner_transition');
++    expect(db.prepare('SELECT reps FROM workout_sets WHERE id = ?').get(id)).toEqual({ reps: 8 });
+     db.close();
+     mockState.db = null;
+   });
+@@ -167,16 +252,24 @@ describe('workout sets on SQLite', () => {
+ });
+ 
+ describe('backups and migration 10', () => {
+-  it('sets travel in backups; a version 9 backup restores none; a bad set is refused', async () => {
++  it('owned and legacy sets travel without reassignment; older backups restore legacy rows unowned', async () => {
+     const db = await phone();
+     await addWorkoutSet(squat('2026-11-05', 1, 60, 8));
+     await addWorkoutSet(squat('2026-11-05', 2, null, 12));
++    db.exec("INSERT INTO workout_sets (owner_app_user_id, date, exercise, set_no, kg, reps, seconds, source, created_at) VALUES (NULL, '2026-11-04', 'squat', 1, 55.75, 10, NULL, 'free', 9)");
+     const backup = (await createBackup()) as unknown as {
+       schemaVersion: number;
+       tables: Record<string, Record<string, unknown>[]>;
+     };
+     expect(backup.schemaVersion).toBe(SCHEMA_VERSION);
+-    expect(backup.tables.workout_sets).toHaveLength(2);
++    expect(backup.tables.workout_sets).toHaveLength(3);
++    expect(backup.tables.workout_sets.map((row) => row.owner_app_user_id)).toEqual([OWNER_A, OWNER_A, null]);
++
++    const v10 = JSON.parse(JSON.stringify(backup));
++    v10.schemaVersion = 10;
++    for (const row of v10.tables.workout_sets) delete row.owner_app_user_id;
++    const inspectedV10 = inspectBackup(v10);
++    expect(inspectedV10.ok && inspectedV10.backup.tables.workout_sets.every((row) => row.owner_app_user_id === null)).toBe(true);
+ 
+     const v9 = JSON.parse(JSON.stringify(backup));
+     v9.schemaVersion = 9;
+@@ -189,6 +282,26 @@ describe('backups and migration 10', () => {
+     expect(inspectBackup(badSource)).toMatchObject({ ok: false, detail: 'workout_sets[0].source' });
+     const badSetNo = { ...backup, tables: { ...backup.tables, workout_sets: [{ ...backup.tables.workout_sets[0], set_no: 0 }] } };
+     expect(inspectBackup(badSetNo)).toMatchObject({ ok: false, detail: 'workout_sets[0].set_no' });
++    const badOwner = { ...backup, tables: { ...backup.tables, workout_sets: [{ ...backup.tables.workout_sets[0], owner_app_user_id: 'profile-1' }] } };
++    expect(inspectBackup(badOwner)).toMatchObject({ ok: false, detail: 'workout_sets[0].owner_app_user_id' });
++    db.close();
++    mockState.db = null;
++  });
++
++  it('restores owner and legacy scope exactly without adopting rows into the active account', async () => {
++    const db = await phone();
++    const owned = await addWorkoutSet(squat('2026-11-05', 1, 64.875, 7));
++    db.exec("INSERT INTO workout_sets (owner_app_user_id, date, exercise, set_no, kg, reps, seconds, source, created_at) VALUES (NULL, '2026-11-04', 'squat', 1, 55.125, 10, NULL, 'free', 9)");
++    mockOwner = OWNER_B;
++    const otherOwned = await addWorkoutSet(squat('2026-11-05', 1, 48.625, 12));
++    const backup = await createBackup();
++    await addWorkoutSet(squat('2026-11-06', 1, 50, 12));
++    await restoreBackup(backup);
++    expect((await listWorkoutSets('squat')).map((set) => [set.id, set.kg, set.ownerAppUserId])).toEqual([[otherOwned, 48.625, OWNER_B]]);
++    mockOwner = OWNER_A;
++    expect((await listWorkoutSets('squat')).map((set) => [set.id, set.kg, set.ownerAppUserId])).toEqual([[owned, 64.875, OWNER_A]]);
++    expect(db.prepare('SELECT kg, owner_app_user_id FROM workout_sets WHERE owner_app_user_id IS NULL').all())
++      .toEqual([{ kg: 55.125, owner_app_user_id: null }]);
+     db.close();
+     mockState.db = null;
+   });
+diff --git a/src/lib/account.ts b/src/lib/account.ts
+index 53f3bd27f0527380c78e38e325a422397be462a7..cf20e49473a7a3940ed95bda38df0bbc20a18fe6 100644
+--- a/src/lib/account.ts
++++ b/src/lib/account.ts
+@@ -14,6 +14,8 @@ import {
+   unlinkAccountRequest,
+ } from './api';
+ import {
++  beginAccountTransition,
++  endAccountTransition,
+   type AccountProvider,
+   getActiveAppUserId,
+   getLinkedAccount,
+@@ -225,15 +227,20 @@ async function nativeSignIn(provider: AccountProvider, nonce: string, keepGoogle
+  * server says this phone uses outside the account (unlink, delete, revoke).
+  */
+ async function applyLinkedAccount(account: LinkedAccount | null, standaloneId?: string): Promise<void> {
+-  const before = await getActiveAppUserId();
+-  if (standaloneId) await setStandaloneAppUserId(standaloneId);
+-  await setLinkedAccount(account);
+-  const after = await getActiveAppUserId();
+-  if (before === after) return;
+-  resetSession();
+-  await syncPurchasesUser();
+-  await refreshPurchases();
+-  await refreshCredits(true);
++  beginAccountTransition();
++  try {
++    const before = await getActiveAppUserId();
++    if (standaloneId) await setStandaloneAppUserId(standaloneId);
++    await setLinkedAccount(account);
++    const after = await getActiveAppUserId();
++    if (before === after) return;
++    resetSession();
++    await syncPurchasesUser();
++    await refreshPurchases();
++    await refreshCredits(true);
++  } finally {
++    endAccountTransition();
++  }
+ }
+ 
+ async function run(flow: () => Promise<AccountResult>): Promise<AccountResult> {
+diff --git a/src/lib/accountState.ts b/src/lib/accountState.ts
+index cd8aa5f3b0540bc92657b4328565038620e8d34e..56c1cbf90523b5b193dda7a5b17aae35b73549f7 100644
+--- a/src/lib/accountState.ts
++++ b/src/lib/accountState.ts
+@@ -19,6 +19,61 @@ export const APP_USER_ID_RE = /^cf_[A-Za-z0-9_-]{43}$/;
+ let loaded: Promise<LinkedAccount | null> | null = null;
+ let standalone: Promise<string | null> | null = null;
+ const listeners = new Set<(account: LinkedAccount | null) => void>();
++export type AccountTransitionPhase = 'begin' | 'end';
++const transitionListeners = new Set<(phase: AccountTransitionPhase) => void>();
++let transitioning = false;
++let transitionVersion = 0;
++let transitionDepth = 0;
++
++function notifyTransition(phase: AccountTransitionPhase): void {
++  transitionListeners.forEach((listener) => {
++    try {
++      listener(phase);
++    } catch (error) {
++      console.warn('Account transition listener failed', error);
++    }
++  });
++}
++
++function notifyLinkedAccount(account: LinkedAccount | null): void {
++  listeners.forEach((listener) => {
++    try {
++      listener(account);
++    } catch (error) {
++      console.warn('Linked account listener failed', error);
++    }
++  });
++}
++
++export function beginAccountTransition(): void {
++  transitionDepth += 1;
++  if (transitionDepth !== 1) return;
++  transitionVersion += 1;
++  transitioning = true;
++  notifyTransition('begin');
++}
++
++export function endAccountTransition(): void {
++  if (transitionDepth === 0) return;
++  transitionDepth -= 1;
++  if (transitionDepth !== 0) return;
++  transitioning = false;
++  notifyTransition('end');
++}
++
++export function isAccountTransitioning(): boolean {
++  return transitioning;
++}
++
++/** Monotonic in-memory epoch: catches a complete begin/end transition across an awaited operation. */
++export function getAccountTransitionVersion(): number {
++  return transitionVersion;
++}
++
++export function subscribeAccountTransition(listener: (phase: AccountTransitionPhase) => void): () => void {
++  transitionListeners.add(listener);
++  return () => transitionListeners.delete(listener);
++}
+ 
+ export function parseLinkedAccount(value: unknown): LinkedAccount | null {
+   if (!value || typeof value !== 'object') return null;
+@@ -44,12 +99,14 @@ export function getLinkedAccount(): Promise<LinkedAccount | null> {
+ 
+ /** Saves (or clears) the linked account and tells the subscribers. */
+ export async function setLinkedAccount(account: LinkedAccount | null): Promise<void> {
+-  loaded = Promise.resolve(account);
++  beginAccountTransition();
+   try {
++    loaded = Promise.resolve(account);
+     if (account) await kvSet(LINKED_ACCOUNT_KV, account);
+     else await kvDelete(LINKED_ACCOUNT_KV);
+   } finally {
+-    listeners.forEach((listener) => listener(account));
++    notifyLinkedAccount(account);
++    endAccountTransition();
+   }
+ }
+ 
+@@ -85,13 +142,15 @@ export async function setStandaloneAppUserId(appUserId: string): Promise<void> {
+   const before = await getStandaloneOverride();
+   const value = appUserId === identity.appUserId ? null : appUserId;
+   if (value === before) return;
+-  standalone = Promise.resolve(value);
++  beginAccountTransition();
+   try {
++    standalone = Promise.resolve(value);
+     if (value) await kvSet(STANDALONE_ID_KV, value);
+     else await kvDelete(STANDALONE_ID_KV);
+   } finally {
+     const linked = await getLinkedAccount();
+-    if (!linked) listeners.forEach((listener) => listener(null));
++    if (!linked) notifyLinkedAccount(null);
++    endAccountTransition();
+   }
+ }
+ 
+diff --git a/src/lib/useActiveSessionIdentity.ts b/src/lib/useActiveSessionIdentity.ts
+index ba17f193bda828f4c95ab31d25201f8d1da1feb5..ded0e13383c036e434dae175a1f77e78d2455643 100644
+--- a/src/lib/useActiveSessionIdentity.ts
++++ b/src/lib/useActiveSessionIdentity.ts
+@@ -1,6 +1,6 @@
+ import { useEffect, useState } from 'react';
+ 
+-import { getActiveAppUserId, subscribeLinkedAccount } from './accountState';
++import { getActiveAppUserId, isAccountTransitioning, subscribeAccountTransition, subscribeLinkedAccount } from './accountState';
+ 
+ /**
+  * Resolves the identity that scopes local and remote private data. `undefined` means the check is
+@@ -18,6 +18,10 @@ export function useActiveSessionIdentity(enabled = true): string | null | undefi
+     let generation = 0;
+     const refresh = () => {
+       const current = ++generation;
++      if (isAccountTransitioning()) {
++        setAppUserId(undefined);
++        return;
++      }
+       void getActiveAppUserId()
+         .then((value) => {
+           if (alive && current === generation) setAppUserId(value);
+@@ -28,11 +32,18 @@ export function useActiveSessionIdentity(enabled = true): string | null | undefi
+         });
+     };
+     refresh();
+-    const unsubscribe = subscribeLinkedAccount(refresh);
++    const unsubscribeLinked = subscribeLinkedAccount(refresh);
++    const unsubscribeTransition = subscribeAccountTransition((phase) => {
++      if (phase === 'begin') {
++        generation += 1;
++        setAppUserId(undefined);
++      } else refresh();
++    });
+     return () => {
+       alive = false;
+       generation += 1;
+-      unsubscribe();
++      unsubscribeLinked();
++      unsubscribeTransition();
+     };
+   }, [enabled]);
+ 
+diff --git a/src/lib/validate.ts b/src/lib/validate.ts
+index 5817026cf0ac674cac90987b8f2cda54fde448c0..60f461888a934a9d3154f2f705b6c5d08eab1a5d 100644
+--- a/src/lib/validate.ts
++++ b/src/lib/validate.ts
+@@ -450,6 +450,8 @@ export const BACKUP_TABLE_SCHEMAS = {
+   // Schema version 10 (registro de series): the sets of each exercise, with their weight and reps or time.
+   workout_sets: z.object({
+     id: zInt,
++    // Missing in backups before schema 11. Preserve those rows as explicitly unowned; never infer an owner.
++    owner_app_user_id: z.string().regex(/^cf_[A-Za-z0-9_-]{43}$/).nullable().optional().transform((v) => v ?? null),
+     date: zDate,
+     exercise: z.string().min(1).max(80),
+     set_no: z.number().int().min(1).max(MAX_SETS_PER_DAY),
+diff --git a/src/lib/workoutJournalOwner.ts b/src/lib/workoutJournalOwner.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..78371ad5ad27a175840a802537d6b579e3ae9571
+--- /dev/null
++++ b/src/lib/workoutJournalOwner.ts
+@@ -0,0 +1,36 @@
++import { Platform } from 'react-native';
++
++import { APP_USER_ID_RE, getActiveAppUserId } from './accountState';
++
++const STORAGE_KEY = 'come-feliz.workout-journal-owner.v1';
++
++/** Web has no secure device identity. Give only this local journal an opaque owner. */
++export function localWorkoutJournalOwner(
++  storage: Pick<Storage, 'getItem' | 'setItem'>,
++  random: () => string,
++): string | null {
++  try {
++    const existing = storage.getItem(STORAGE_KEY);
++    if (existing !== null) return APP_USER_ID_RE.test(existing) ? existing : null;
++    const created = random();
++    if (!APP_USER_ID_RE.test(created)) return null;
++    storage.setItem(STORAGE_KEY, created);
++    return storage.getItem(STORAGE_KEY) === created ? created : null;
++  } catch {
++    return null;
++  }
++}
++
++export async function getWorkoutJournalOwner(): Promise<string | null> {
++  if (Platform.OS !== 'web') return getActiveAppUserId();
++  if (typeof window === 'undefined') return null;
++  try {
++    return localWorkoutJournalOwner(window.localStorage, () => {
++      const bytes = window.crypto.getRandomValues(new Uint8Array(32));
++      const token = window.btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
++      return 'cf_' + token;
++    });
++  } catch {
++    return null;
++  }
++}
