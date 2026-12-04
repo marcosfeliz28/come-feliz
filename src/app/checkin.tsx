@@ -1,5 +1,5 @@
-import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Switch, View } from 'react-native';
 import { Text } from '../components/typography';
@@ -28,6 +28,13 @@ type Feeling = CheckIn['feeling'];
  */
 export default function CheckInScreen() {
   const { t } = useTranslation();
+  const { from } = useLocalSearchParams<{ from?: string | string[] }>();
+  const goBack = () => {
+    if (router.canGoBack()) router.back();
+    else router.replace(from === 'chat' ? '/chat' : '/coach');
+  };
+  const sendLock = useRef(false);
+  const [confirming, setConfirming] = useState(false);
   const c = useColors();
   const locale = currentLocale();
   const units = useApp((s) => s.profile?.units ?? 'metric');
@@ -58,6 +65,8 @@ export default function CheckInScreen() {
   const shownWeight = (kg: number) => `${formatNumber(displayWeight(kg, units), locale, 1)} ${weightUnit(units)}`;
 
   const send = async () => {
+    if (sendLock.current) return;
+    sendLock.current = true;
     setState('sending');
     try {
       if (!(await getLinkedAccount())) return setState('no_account');
@@ -85,6 +94,8 @@ export default function CheckInScreen() {
       setState('sent');
     } catch (e) {
       setState(e instanceof ApiError && (e.code === 'not_enabled' || e.code === 'not_configured') ? 'off' : 'error');
+    } finally {
+      sendLock.current = false;
     }
   };
 
@@ -92,13 +103,14 @@ export default function CheckInScreen() {
     return (
       <Screen>
         <PageHeader title={t('checkin.sentTitle')} subtitle={t('checkin.sentText', { coach: BRAND.coachName })} />
-        <Button title={t('checkin.toChat')} icon="chatbubbles-outline" onPress={() => router.replace('/chat')} />
+        <Button title={t('common.back')} icon="arrow-back-outline" onPress={goBack} />
       </Screen>
     );
   }
 
   return (
     <Screen>
+      <Button title={t('common.back')} icon="arrow-back-outline" onPress={goBack} variant="secondary" />
       <PageHeader eyebrow={t('checkin.eyebrow')} title={t('checkin.title')} subtitle={t('checkin.subtitle', { date: formatDateLong(week, locale), coach: BRAND.coachName })} />
       <InfoNote icon="lock-closed-outline" text={t('checkin.private', { coach: BRAND.coachName })} />
 
@@ -134,7 +146,18 @@ export default function CheckInScreen() {
       {state === 'no_account' && <InfoNote text={t('chat.needAccount')} />}
       {state === 'off' && <InfoNote text={t('chat.off')} />}
       {state === 'error' && <ErrorNote text={t('chat.sendError')} />}
-      <Button title={t('checkin.send', { coach: BRAND.coachName })} icon="send-outline" onPress={send} loading={state === 'sending'} />
+      {confirming ? (
+        <Card style={{ gap: spacing.sm }}>
+          <InfoNote icon="lock-closed-outline" text={t('checkin.private', { coach: BRAND.coachName })} />
+          <Button title={t('checkin.send', { coach: BRAND.coachName })} icon="send-outline" onPress={() => {
+            setConfirming(false);
+            void send();
+          }} />
+          <Button title={t('common.cancel')} variant="secondary" onPress={() => setConfirming(false)} />
+        </Card>
+      ) : (
+        <Button title={t('checkin.send', { coach: BRAND.coachName })} icon="send-outline" onPress={() => setConfirming(true)} loading={state === 'sending'} />
+      )}
     </Screen>
   );
 }

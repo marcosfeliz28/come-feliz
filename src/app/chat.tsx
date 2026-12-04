@@ -335,7 +335,7 @@ function ChatScreen() {
       onRetryLoad={() => void refresh()}
       onGoSettings={() => router.push('/settings')}
       onWhatsApp={() => void Linking.openURL(`https://wa.me/${BRAND.whatsappNumber.replace(/\D/g, '')}`)}
-      onCheckin={() => router.push('/checkin')}
+      onCheckin={() => router.push({ pathname: '/checkin', params: { from: 'chat' } })}
       onTogglePush={(on) => void toggleChatPush(on)}
       onRecord={() => void startRecording()}
       onStopSend={() => void stopAndSend()}

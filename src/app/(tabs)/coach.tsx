@@ -9,7 +9,6 @@ import { HIGGSFIELD_ICONS, TANDA3_OBJECTS } from '../../components/approvedObjec
 import { PAQUETE_OBJECTS } from '../../components/paqueteUnico';
 import { CoachHero, CoachIdentity, CoachRows, ServicesButton } from '../../components/coachEditorial';
 import { ED, EdScreen, EdSectionTitle } from '../../components/editorial';
-import { PlansBanner } from '../../components/PlansBanner';
 import { Avatar, Button, DecorImage, ErrorNote, SectionTitle, StatusPill } from '../../components/ui';
 import { BRAND, FEATURES } from '../../config';
 import { listBoughtServices, type PlanService } from '../../db/planRepo';
@@ -57,13 +56,12 @@ export default function CoachScreen() {
     <EdScreen contentStyle={{ paddingTop: 0 }}>
       <CoachHero title={t('tabs.coach')} subtitle={t('editorial.coachSubtitleLight')} />
 
-      {/* The approved v2 designs (26 Nov 2026). Retos stays «Pronto»; Mensajes opens the «Chat no disponible» screen while the chat is off. */}
+      {/* Coach is for follow-up; catalog browsing stays in Planes. */}
       <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>
         <CoachIdentity />
         <CoachRows
           rows={[
-            { icon: 'planes', photo: TANDA3_OBJECTS.inv25.row, title: t('editorial.coachPlansTitle'), text: t('coachS2.plansText'), onPress: () => router.push(plansDestination(unlocked, FEATURES)) },
-            { icon: 'retos', photo: TANDA3_OBJECTS.inv26.row, title: t('editorial.coachChallenges'), text: t('coachS2.challengesText'), onPress: null },
+            { icon: 'planes', photo: TANDA3_OBJECTS.inv25.row, title: t('tabs.plans'), text: t('areas.coach.planCatalogHint', { defaultValue: locale.startsWith('en') ? 'Browse available options in Plans.' : 'Consulta las opciones disponibles en Planes.' }), onPress: () => router.push(plansDestination(unlocked, FEATURES)) },
             { icon: 'mensajes', photo: HIGGSFIELD_ICONS.mensajes, title: t('editorial.coachMessages'), text: t('coachS2.messagesText'), onPress: messagesHref ? () => router.push(messagesHref) : null },
           ]}
         />
@@ -87,7 +85,6 @@ export default function CoachScreen() {
         </View>
       </View>
 
-      {FEATURES.plansPreview && <PlansBanner />}
 
       <PersonalPlans />
 
@@ -99,7 +96,7 @@ export default function CoachScreen() {
       </View>
 
       {FEATURES.chat && <Button title={t('chat.title', { coach: BRAND.coachName })} icon="chatbubbles-outline" onPress={() => router.push('/chat')} />}
-      {FEATURES.chat && <Button title={t('checkin.open')} icon="clipboard-outline" variant="secondary" onPress={() => router.push('/checkin')} />}
+      {FEATURES.chat && <Button title={t('checkin.open')} icon="clipboard-outline" variant="secondary" onPress={() => router.push({ pathname: '/checkin', params: { from: 'coach' } })} />}
       {FEATURES.chat && <Button title={t('myPlan.title')} icon="clipboard-outline" image={PAQUETE_OBJECTS.planPdf.row} variant="secondary" onPress={() => router.push('/my-plan')} />}
 
       {unlocked ? (

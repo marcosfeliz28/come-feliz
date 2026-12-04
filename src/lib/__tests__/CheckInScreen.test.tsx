@@ -8,9 +8,17 @@ jest.mock('../../config', () => ({ FEATURES: { chat: false }, BRAND: { coachName
 jest.mock('../../db/repo', () => ({ countCheckInLoggedDays: jest.fn(), latestWeight: jest.fn() }));
 jest.mock('../../store/app', () => ({ useApp: () => 'metric' }));
 jest.mock('../../lib/chatDeps', () => ({ chatDeps: {} }));
-jest.mock('../../lib/chatClient', () => ({}));
-jest.mock('../../lib/accountState', () => ({}));
-jest.mock('expo-router', () => ({ router: {} }));
+const mockSendChatText = jest.fn();
+jest.mock('../../lib/chatClient', () => ({ startChat: async () => ({}), sendChatText: (...args: unknown[]) => mockSendChatText(...args) }));
+jest.mock('../../lib/accountState', () => ({ getLinkedAccount: async () => ({appUserId: 'fixture'}) }));
+const mockBack = jest.fn();
+const mockReplace = jest.fn();
+let mockHistory = false;
+let mockFrom: string | string[] | undefined;
+jest.mock('expo-router', () => ({
+  router: { canGoBack: () => mockHistory, back: () => mockBack(), replace: (href: unknown) => mockReplace(href) },
+  useLocalSearchParams: () => ({from: mockFrom}),
+}));
 jest.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 jest.mock('../../i18n', () => ({ currentLocale: () => 'es' }));
 jest.mock('../../lib/dates', () => ({
@@ -22,6 +30,9 @@ let screen: ReactTestRenderer;
 afterEach(async () => {
   await act(async () => screen?.unmount());
   jest.clearAllMocks();
+  mockHistory = false;
+  mockFrom = undefined;
+  Object.assign(FEATURES, { chat: false });
 });
 
 it('does not read the diary or weight when Chat is disabled', async () => {
@@ -39,3 +50,33 @@ it('requests the seven-day diary count and still reads weight when Chat is enabl
   expect(countCheckInLoggedDays).toHaveBeenCalledWith('2026-12-04');
   expect(latestWeight).toHaveBeenCalledTimes(1);
 }, 30000);
+const press = async (title: string) => {
+  const node = screen.root.findAllByProps({title}).find((item) => typeof item.props.onPress === 'function');
+  if (!node) throw Error('Button not found: ' + title);
+  await act(async () => { node.props.onPress(); });
+};
+
+it('confirms without sending immediately and returns to Chat after success without history', async () => {
+  Object.assign(FEATURES, { chat: true });
+  mockFrom = 'chat';
+  await act(async () => { screen = create(<CheckInScreen />); });
+  await press('checkin.send');
+  expect(mockSendChatText).not.toHaveBeenCalled();
+  await press('common.cancel');
+  expect(mockSendChatText).not.toHaveBeenCalled();
+  await press('checkin.send');
+  await press('checkin.send');
+  expect(mockSendChatText).toHaveBeenCalledTimes(1);
+  await press('common.back');
+  expect(mockReplace).toHaveBeenCalledWith('/chat');
+});
+
+it('uses real back history before consulting a potentially duplicated origin parameter', async () => {
+  Object.assign(FEATURES, { chat: true });
+  mockHistory = true;
+  mockFrom = ['chat', 'coach'];
+  await act(async () => { screen = create(<CheckInScreen />); });
+  await press('common.back');
+  expect(mockBack).toHaveBeenCalledTimes(1);
+  expect(mockReplace).not.toHaveBeenCalled();
+});

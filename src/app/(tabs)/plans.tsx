@@ -22,7 +22,7 @@ import { edType, useColors } from '../../theme';
  * product yet: they are shown as unavailable and do not open (no price is made up). No plan asks to count macros.
  */
 export default function PlansScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const c = useColors();
   const coach = BRAND.coachName.split(' ')[0];
   const [example, setExample] = useState<PlanService | null>(null);
@@ -43,6 +43,9 @@ export default function PlansScreen() {
     }, [load]),
   );
 
+  const en = i18n.language.startsWith('en');
+  const notOffered = en ? 'Not offered in the app yet.' : 'Aún no se ofrece en la app.';
+  const planFeatureOff = en ? 'This section is not active yet.' : 'Esta sección aún no está activa.';
   const preview = FEATURES.plansPreview;
   const planOpen = (FEATURES.plansStore && FEATURES.chat) || FEATURES.plansPreview;
   return (
@@ -60,7 +63,7 @@ export default function PlansScreen() {
           photo={SERVICIOS_V3.trofeo}
           photoTile
           title={t('plans.guideTitle')}
-          text={t('coachS2.guideRow')}
+          text={preview ? t('coachS2.guideRow') : planFeatureOff}
           end={preview ? 'arrow' : t('plans.hub.unavailable')}
           onPress={preview ? () => router.push({ pathname: '/plan-product', params: { kind: 'guide' } }) : null}
         />
@@ -71,18 +74,18 @@ export default function PlansScreen() {
           photo={SERVICIOS_V3.checklist}
           photoTile
           title={t('plans.planTitle')}
-          text={t('coachS2.planRow', { coach })}
+          text={planOpen ? t('coachS2.planRow', { coach }) : planFeatureOff}
           end={planOpen ? 'arrow' : t('plans.hub.unavailable')}
           onPress={planOpen ? () => router.push({ pathname: '/plan-product', params: { kind: 'plan', weeks: '8' } }) : null}
         />
-        <ListRow first={false} icon="planes" photo={SERVICIOS_V3.gluteos} photoBare title={t('plans.hub.glutesTitle')} text={t('coachS2.glutesRow')} end={t('plans.hub.unavailable')} />
-        <ListRow first={false} icon="planes" title={t('areas.plans.dietTitle')} text={t('areas.plans.dietText')} end={t('plans.hub.unavailable')} />
-        <ListRow first={false} icon="planes" title={t('areas.plans.routineTitle')} text={t('areas.plans.routineText')} end={t('plans.hub.unavailable')} />
+        <ListRow first={false} icon="planes" photo={SERVICIOS_V3.gluteos} photoBare title={t('plans.hub.glutesTitle')} text={t('coachS2.glutesRow') + ' ' + notOffered} end={t('plans.hub.unavailable')} />
+        <ListRow first={false} icon="planes" title={t('areas.plans.dietTitle')} text={t('areas.plans.dietText') + ' ' + notOffered} end={t('plans.hub.unavailable')} />
+        <ListRow first={false} icon="planes" title={t('areas.plans.routineTitle')} text={t('areas.plans.routineText') + ' ' + notOffered} end={t('plans.hub.unavailable')} />
         <ListRow
           first={false}
           icon="mensajes"
           title={t('myPlan.title')}
-          text={t('areas.plans.mineText', { coach })}
+          text={FEATURES.chat ? t('areas.plans.mineText', { coach }) : planFeatureOff}
           end={FEATURES.chat ? 'arrow' : t('plans.hub.unavailable')}
           onPress={FEATURES.chat ? () => router.push('/my-plan') : null}
         />
