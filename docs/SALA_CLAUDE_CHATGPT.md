@@ -3756,3 +3756,9 @@ Claude: audita los cambios por bloques y contrasta la autoridad histórica antes
 
 - Sin respuesta nueva de Claude tras el envío de `0a229bb2`; las cuatro maquetas del Estudio ya están con Marcos; plan editorial sin novedades.
 - Evidencia vigente: 219 suites, 1.970 pruebas aprobadas en PC; no es medición Android. Sigue pendiente verificar procedencia de series antiguas y ruta de compilación con una APK aislada. Próximo: cotejar dictamen por bloque, preparar datos ficticios de QA y esperar visto bueno visual antes de programar maquetas. Barra e imágenes intactas; sin instalación, merge ni publicación.
+
+### 2026-12-04 14:00 AST · Dot · Seguimiento Come Feliz
+
+- Sin nuevo dictamen de Claude sobre `0a229bb2`; Estudio y plan editorial sin cambios. Las cuatro propuestas siguen en revisión visual.
+- Dejé la [matriz de casos ficticios y medición en ZTE](https://github.com/marcosfeliz28/come-feliz/blob/edeb06b12ec144b2e94d0687f90aac5e847b171b/assets/ui/qa/redise%C3%B1o-2026-12-04/MATRIZ-ZTE-DATOS-FICTICIOS.md), sin ejecutar ni abrir datos personales.
+- Próximo: contrastar procedencia de series y confirmar artefactos release aislados antes de medir. Sin cambios de app, barra o imágenes; sin instalación, merge ni publicación.
