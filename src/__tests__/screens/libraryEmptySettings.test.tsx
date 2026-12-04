@@ -5,8 +5,10 @@
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 
 import SettingsScreen from '../../app/(tabs)/settings';
-import { ListRow } from '../../components/ui';
+import { ListRow, Segmented } from '../../components/ui';
 import { addEntry, getEntriesInRange, kvGet, kvSet } from '../../db/repo';
+import { createBackup, restoreBackup } from '../../lib/backup';
+import { useApp } from '../../store/app';
 import i18n from '../../i18n';
 import { REPDB_CREDIT } from '../../lib/exerciseLibrary';
 import { closeTestDb, openTestDb } from '../../testSupport/sqliteDb';
@@ -89,4 +91,27 @@ it('Ajustes does not show the RepDB credit or its link when the Library is empty
   expect(json).not.toContain(REPDB_CREDIT);
   expect(json).not.toContain('repdb.co');
   expect(await getEntriesInRange('2026-12-01', '2026-12-01')).toMatchObject([{ ...fixture, grams: 72.5 }]);
+});
+
+it('does not offer an obsolete startup selector in either mode even after restoring the legacy preference', async () => {
+  const initial = useApp.getState();
+  try {
+    await kvSet('startTab', 'plans');
+    const legacyBackup = await createBackup();
+    await kvSet('startTab', 'today');
+    await restoreBackup(legacyBackup);
+    expect(await kvGet('startTab')).toBe('plans');
+
+    await act(async () => { r = create(<SettingsScreen />); });
+    for (const mode of ['simple', 'advanced'] as const) {
+      await act(async () => { useApp.setState({ mode, startTab: 'plans' }); });
+      expect(JSON.stringify(r!.toJSON())).not.toContain(i18n.t('settings.startTitle'));
+      const controls = r!.root.findAllByType(Segmented);
+      expect(controls.some((control) => control.props.options.some((option: { value: unknown }) => option.value === 'plans'))).toBe(false);
+      expect(controls.some((control) => control.props.value === mode)).toBe(true);
+      expect(await kvGet('startTab')).toBe('plans');
+    }
+  } finally {
+    await act(async () => { useApp.setState(initial); });
+  }
 });

@@ -22,9 +22,13 @@ describe('global Home navigation contract', () => {
     expect(root).not.toContain('takeStartRedirect');
   });
 
-  test('the restored startTab preference cannot contradict the unique Home copy', () => {
-    const settings = fs.readFileSync(path.join(process.cwd(), 'src/app/(tabs)/settings.tsx'), 'utf8');
-    expect(settings).toContain("t('settings.startHint')");
+  test('an old startup preference never replaces the unique Home destination', () => {
+    const store = fs.readFileSync(path.join(process.cwd(), 'src/store/app.ts'), 'utf8');
+    const dismissTo = jest.fn();
+    goHome({ dismissTo });
+    expect(dismissTo).toHaveBeenCalledWith('/');
+    expect(store).toContain("kvGet<unknown>('startTab')");
+    expect(store).toContain("kvSet('startTab', startTab)");
   });
 
   test('a guest enters contextual setup without mounting the private area', () => {
