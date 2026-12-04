@@ -190,6 +190,7 @@ export default function RootLayout() {
             <Stack.Screen name="routines" options={{ title: '' }} />
             <Stack.Screen name="routine-edit" options={{ title: '' }} />
             <Stack.Screen name="routine-run" options={{ title: '' }} />
+            <Stack.Screen name="training-in-progress" options={{ title: '' }} />
             <Stack.Screen name="checkin" options={{ title: '' }} />
             <Stack.Screen name="pending-photos" options={{ title: '' }} />
             <Stack.Screen name="fasting" options={{ title: '' }} />

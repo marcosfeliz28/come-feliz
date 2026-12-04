@@ -6,6 +6,7 @@ import { AccessibilityInfo, AppState, View } from 'react-native';
 import { ExerciseThumb } from '../components/ExerciseThumb';
 import { OwnExerciseMedia } from '../components/OwnExerciseMedia';
 import { SetLog } from '../components/SetLog';
+import { TrainingRunBridgeLauncher } from '../components/TrainingRunBridgeLauncher';
 import { Text } from '../components/typography';
 import { Button, Card, EmptyState, ErrorNote, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { listWorkoutSetsForDate, type WorkoutSet } from '../db/repo';
@@ -167,6 +168,7 @@ export default function RoutineRunScreen() {
         title={exercise.name[locale]}
         subtitle={routine.name}
       />
+      <TrainingRunBridgeLauncher es={locale === 'es'} />
       {skippedNotice}
 
       <Card style={{ backgroundColor: c.surfaceAlt, borderLeftWidth: 4, borderLeftColor: c.brand }}>

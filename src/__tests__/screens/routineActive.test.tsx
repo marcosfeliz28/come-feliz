@@ -7,6 +7,8 @@ const mockSetLogRender = jest.fn();
 jest.mock('expo-router', () => ({
   router: { push: (...args: unknown[]) => mockPush(...args), replace: jest.fn() },
   Stack: { Screen: () => null },
+  useNavigation: () => undefined,
+  useRoute: () => ({ key: undefined }),
   useLocalSearchParams: () => ({ id: 'qa-routine' }),
 }));
 jest.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string, params?: { done?: number }) => key === 'routines.run.doneOf' ? `Total QA: ${params?.done}` : key }) }));
