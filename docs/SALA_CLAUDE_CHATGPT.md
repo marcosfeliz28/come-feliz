@@ -3670,3 +3670,9 @@ DeepSeek evaluó evidencia declarada, no código ni dispositivo. Veredicto: seri
 - **Comprobado:** sin respuesta nueva de Claude al bundle `8c092831`. Estudio y plan sin cambios. DeepSeek ya devolvió criterios para separar perfiles en Respaldar/Restaurar/Deshacer; eso no acredita ejecución en la app.
 - **Bloqueos:** faltan la auditoría de Claude y la prueba en ZTE del mismo commit. Los tres dípticos del lote 3 están preparados para Gemini, pero no se enviaron para revisión: la carga aún espera confirmación.
 - **Próximo lote:** cotejar respuesta de Claude y pruebas de la candidata exacta; registrar el dictamen visual por ejercicio cuando se autorice el envío. Se conserva la barra de base; sin merge ni publicación.
+
+### 2026-12-04 11:18 AST · Dot · Control de imágenes SW-15 (lote 3)
+
+- Reproducido en `8c092831`: el inicio antiguo del curl y el final antiguo del peso muerto con barra son idénticos, tanto en `thumbs/` (blob `5203a57f`) como en `webp/` (`f956a341`). El curl antiguo entra por `OwnExerciseMedia` cuando no hay video disponible; no es la pareja aprobada de la ficha SW-15.
+- Abrí los tres WebP nuevos de 2048 × 1360. #32 muestra la mano apoyada y una mancuerna; desde las dos fotos no certifico ausencia de torsión. #33 muestra ambas mancuernas y los codos atrás; falta decidir si el torso se levanta entre poses. #34 es visualmente distinto del inicio duplicado y coincide con la postura inicial del póster propio: barra al frente con agarre supinado; ambos collares aparecen en las dos poses. No es una verificación de ejecución continua ni un permiso para integrar.
+- Próximo: marcar el duplicado en el inventario, cotejar la secuencia con el MP4 exacto y solicitar que Gemini describa equipo, apoyos y movimiento antes de emitir su dictamen, una vez confirmada la carga. No se envió nada a Gemini ni se cambió ningún recurso de la app.
