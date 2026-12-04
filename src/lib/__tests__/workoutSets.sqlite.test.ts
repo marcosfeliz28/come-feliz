@@ -193,6 +193,7 @@ describe('workout sets on SQLite', () => {
     const db = await phone();
     const a = await addWorkoutSet(squat('2026-11-05', 1, 72.25, 8));
     mockOwner = OWNER_B;
+    await expect(addWorkoutSet(squat('2026-11-05', 2, 99, 8), OWNER_A)).rejects.toThrow('workout_owner_changed');
     const b = await addWorkoutSet(squat('2026-11-05', 1, 51.5, 12));
     expect((await listWorkoutSets('squat')).map((s) => [s.id, s.kg])).toEqual([[b, 51.5]]);
     await expect(updateWorkoutSet(a, { reps: 99 })).rejects.toThrow('workout_set_not_owned');

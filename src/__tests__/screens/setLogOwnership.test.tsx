@@ -1,0 +1,101 @@
+import { act, create, type ReactTestRenderer } from 'react-test-renderer';
+
+import { SetLog } from '../../components/SetLog';
+import { Button, ErrorNote, Field } from '../../components/ui';
+import i18n from '../../i18n';
+import { ownExercise } from '../../lib/ownExercises';
+
+let mockOwner: string | null;
+let mockEpoch = 0;
+let mockSwitching = false;
+let mockTransition: ((phase: 'begin' | 'end') => void) | undefined;
+const mockAdd = jest.fn<Promise<number>, [unknown, string?]>();
+const mockList = jest.fn(async (_exercise: string) => []);
+const mockSaved = jest.fn();
+jest.mock('../../db/repo', () => ({
+  listWorkoutSets: (id: string) => mockList(id),
+  addWorkoutSet: (set: unknown, owner?: string) => mockAdd(set, owner),
+  deleteWorkoutSet: jest.fn(),
+}));
+jest.mock('../../lib/accountState', () => ({
+  getAccountTransitionVersion: () => mockEpoch,
+  isAccountTransitioning: () => mockSwitching,
+  subscribeAccountTransition: (cb: typeof mockTransition) => {
+    mockTransition = cb;
+    return () => { mockTransition = undefined; };
+  },
+}));
+jest.mock('../../lib/workoutJournalOwner', () => ({ getWorkoutJournalOwner: async () => mockOwner }));
+jest.mock('../../store/app', () => ({
+  useApp: (selector: (value: unknown) => unknown) => selector({ profile: { units: 'metric' }, touchData: jest.fn() }),
+}));
+jest.mock('expo-router', () => {
+  const react = jest.requireActual<typeof import('react')>('react');
+  return { useFocusEffect: (cb: () => void) => react.useEffect(cb, [cb]) };
+});
+jest.mock('@expo/vector-icons', () => ({ Ionicons: () => null, MaterialCommunityIcons: () => null }));
+jest.mock('react-native-reanimated', () => ({ getUseOfValueInStyleWarning: () => null }));
+
+let view: ReactTestRenderer | undefined;
+beforeEach(async () => {
+  await i18n.changeLanguage('es');
+  mockOwner = 'fixture-a';
+  mockEpoch = 0;
+  mockSwitching = false;
+  mockAdd.mockReset().mockResolvedValue(1);
+  mockList.mockClear();
+  mockSaved.mockClear();
+});
+afterEach(async () => {
+  await act(async () => { view?.unmount(); });
+  view = undefined;
+});
+const mount = async () => act(async () => { view = create(<SetLog exercise={ownExercise('squat')!} source="free" onSaved={mockSaved} />); });
+const fields = () => view!.root.findAllByType(Field);
+const save = () => view!.root.findAllByType(Button).find((b) => b.props.title === i18n.t('workout.addSet'))!.props.onPress();
+const fill = async () => act(async () => {
+  fields()[0].props.onChangeText('60,25');
+  fields()[1].props.onChangeText('8');
+});
+
+it('keeps the typed draft and reports a localized inline failure if ownership becomes unavailable without a switch', async () => {
+  mockAdd.mockRejectedValueOnce(new Error('workout_owner_unavailable'));
+  await mount();
+  await fill();
+  await act(async () => { save(); });
+  expect(JSON.stringify(view!.toJSON())).toContain('No pudimos verificar el perfil de entrenamiento.');
+  expect(fields().map((f) => f.props.value)).toEqual(['60,25', '8']);
+  expect(mockSaved).not.toHaveBeenCalled();
+  await act(async () => { save(); });
+  expect(mockAdd).toHaveBeenLastCalledWith(expect.objectContaining({ kg: 60.25, reps: 8 }), 'fixture-a');
+  expect(fields().map((f) => f.props.value)).toEqual(['', '']);
+  expect(mockSaved).toHaveBeenCalledTimes(1);
+});
+
+it('drops the draft and ignores a late save result across a complete account switch', async () => {
+  let finish!: (id: number) => void;
+  mockAdd.mockReturnValueOnce(new Promise<number>((resolve) => { finish = resolve; }));
+  await mount();
+  await fill();
+  await act(async () => { save(); save(); });
+  expect(mockAdd).toHaveBeenCalledTimes(1);
+  await act(async () => { mockEpoch++; mockSwitching = true; mockTransition?.('begin'); });
+  expect(fields()).toHaveLength(0);
+  await act(async () => { mockOwner = 'fixture-b'; mockSwitching = false; mockTransition?.('end'); });
+  expect(fields().map((field) => field.props.value)).toEqual(['', '']);
+  await act(async () => { finish(42); });
+  expect(mockSaved).not.toHaveBeenCalled();
+  expect(mockAdd).toHaveBeenCalledTimes(1);
+});
+
+it('does not query series without an owner and offers retry instead of showing a form', async () => {
+  mockOwner = null;
+  await i18n.changeLanguage('en');
+  await mount();
+  expect(mockList).not.toHaveBeenCalled();
+  expect(fields()).toHaveLength(0);
+  const state = view!.root.findByType(ErrorNote);
+  expect(state.props.text).toBe('We could not verify your training profile. Try again.');
+  await act(async () => { mockOwner = 'fixture-a'; await state.props.onRetry(); });
+  expect(fields()).toHaveLength(2);
+});

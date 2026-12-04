@@ -1005,8 +1005,10 @@ async function requireWorkoutOwner(expectedOwner?: string): Promise<string> {
   return owner;
 }
 
-export function addWorkoutSet(s: NewWorkoutSet): Promise<number> {
-  return requireWorkoutOwner().then((owner) => write(async (db) => {
+export function addWorkoutSet(s: NewWorkoutSet, expectedOwner?: string): Promise<number> {
+  const version = getAccountTransitionVersion();
+  return requireWorkoutOwner(expectedOwner).then((owner) => write(async (db) => {
+    if (isAccountTransitioning() || getAccountTransitionVersion() !== version) throw new Error('workout_owner_transition');
     const res = await db.runAsync(
       'INSERT INTO workout_sets (owner_app_user_id, date, exercise, set_no, kg, reps, seconds, source, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
       owner,
