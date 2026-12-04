@@ -1,7 +1,7 @@
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 
 import Records from '../../app/records';
-import { Button, Field, Segmented } from '../../components/ui';
+import { Button, EmptyState, Field, Segmented, Small } from '../../components/ui';
 import i18n from '../../i18n';
 
 let mockOwner = 'fixture-a';
@@ -53,6 +53,7 @@ it('edits only the owned set in Simple, preserves the exact kg, and requires del
     const tabs = screen.root.findByType(Segmented);
     expect(tabs.props.options.map((x: { value: string }) => x.value)).toEqual(['dates', 'records']);
     expect(tabs.props.value).toBe('records');
+    expect(screen.root.findAllByType(Small).some((node) => node.props.children === i18n.t('workout.records.legacySetsNotice'))).toBe(true);
     expect(buttons(i18n.t('compareRecords.open'))).toHaveLength(0);
     await act(async () => { tabs.props.onChange('dates'); });
     await openDay();
@@ -82,5 +83,25 @@ it('edits only the owned set in Simple, preserves the exact kg, and requires del
     expect(mockDelete).toHaveBeenLastCalledWith(2, 'fixture-b');
   } finally {
     await act(async () => screen.unmount());
+  }
+});
+
+it.each(['es', 'en'])('shows the explanatory notice in the empty state (%s)', async (language) => {
+  const previousOwner = mockOwner;
+  const previousLanguage = i18n.language;
+  mockOwner = 'fixture-no-records';
+  let screen: ReactTestRenderer | undefined;
+  try {
+    await i18n.changeLanguage(language);
+    await act(async () => { screen = create(<Records />); });
+    expect(screen!.root.findByType(EmptyState).props.text).toBe(i18n.t('workout.records.empty'));
+    const notices = screen!.root.findAllByType(Small).map((node) => node.props.children);
+    expect(notices).toContain(language === 'es'
+      ? 'Las series registradas antes de que existieran los perfiles se conservan. Las que no tienen un perfil verificado no se muestran ni se pueden editar.'
+      : 'Sets logged before profiles were introduced are kept. Sets without a verified profile are not shown and cannot be edited.');
+  } finally {
+    await act(async () => { screen?.unmount(); });
+    mockOwner = previousOwner;
+    await i18n.changeLanguage(previousLanguage);
   }
 });

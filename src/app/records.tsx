@@ -213,6 +213,7 @@ export default function RecordsScreen() {
     <Screen>
       <Stack.Screen options={{ title: '' }} />
       <PageHeader title={advanced ? (es ? 'Historial de entrenamiento' : 'Workout history') : t('workout.myRecords')} />
+      <Small>{t('workout.records.legacySetsNotice')}</Small>
       <Segmented
         value={visibleTab}
         onChange={(next) => { setTab(next); setExpanded(null); resetSeriesControls(); }}

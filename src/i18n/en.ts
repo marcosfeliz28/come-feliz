@@ -1752,6 +1752,7 @@ export const en: Translation = {
       bestReps: 'Most reps',
       bestTime: 'Longest time',
       oneRm: 'Estimated 1RM',
+      legacySetsNotice: 'Sets logged before profiles were introduced are kept. Sets without a verified profile are not shown and cannot be edited.',
       oneRmNote: 'Calculated with Epley’s formula from your sets. It is not an actual strength test.',
       weightReps: '{{weight}} {{unit}} × {{reps}}',
       weightOnly: '{{weight}} {{unit}}',

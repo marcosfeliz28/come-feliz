@@ -1750,6 +1750,7 @@ export const es = {
       bestReps: 'Más repeticiones',
       bestTime: 'Más tiempo',
       oneRm: '1RM estimado',
+      legacySetsNotice: 'Las series registradas antes de que existieran los perfiles se conservan. Las que no tienen un perfil verificado no se muestran ni se pueden editar.',
       oneRmNote: 'Cálculo con la fórmula de Epley a partir de tus series. No es una prueba real de fuerza.',
       weightReps: '{{weight}} {{unit}} × {{reps}}',
       weightOnly: '{{weight}} {{unit}}',
