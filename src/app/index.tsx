@@ -9,16 +9,19 @@ import { areaEntry, type AreaId } from '../lib/navigation';
 import { useApp } from '../store/app';
 import { CONTENT_MAX_WIDTH, font, radius, useColors } from '../theme';
 
-type AreaCopy = {
-  id: AreaId;
+type HomeAction = {
+  id: AreaId | 'log';
   icon: keyof typeof Ionicons.glyphMap;
   es: { title: string; body: string };
   en: { title: string; body: string };
 };
 
-const AREAS: AreaCopy[] = [
-  { id: 'macros', icon: 'restaurant-outline', es: { title: 'Comidas', body: 'Tu día, macros y registro.' }, en: { title: 'Food', body: 'Your day, macros and log.' } },
-  { id: 'movement', icon: 'barbell-outline', es: { title: 'Ejercicio', body: 'Biblioteca y rutinas.' }, en: { title: 'Exercise', body: 'Library and routines.' } },
+const PRIMARY: HomeAction[] = [
+  { id: 'log', icon: 'restaurant-outline', es: { title: 'Registrar comida', body: 'Añade alimentos a tu diario.' }, en: { title: 'Log food', body: 'Add foods to your diary.' } },
+  { id: 'movement', icon: 'barbell-outline', es: { title: 'Entrenar', body: 'Ejercicios y rutinas.' }, en: { title: 'Train', body: 'Exercises and routines.' } },
+  { id: 'macros', icon: 'calculator-outline', es: { title: 'Macros', body: 'Calcula tus metas de nutrición.' }, en: { title: 'Macros', body: 'Calculate your nutrition targets.' } },
+];
+const SECONDARY: HomeAction[] = [
   { id: 'plans', icon: 'map-outline', es: { title: 'Planes', body: 'Explora y abre tus planes.' }, en: { title: 'Plans', body: 'Explore and open your plans.' } },
   { id: 'coach', icon: 'chatbubbles-outline', es: { title: 'Coach', body: 'Mensajes y revisiones.' }, en: { title: 'Coach', body: 'Messages and reviews.' } },
   { id: 'progress', icon: 'trending-up-outline', es: { title: 'Progreso', body: 'Evolución y medidas.' }, en: { title: 'Progress', body: 'Trends and measurements.' } },
@@ -34,10 +37,46 @@ export default function HomeScreen() {
   const spanish = !(i18n.resolvedLanguage ?? i18n.language ?? 'es').toLowerCase().startsWith('en');
   const horizontal = width < 600 ? 16 : 20;
   const compact = width < 600;
-  const gap = compact ? 10 : 12;
-  const cardWidth = Math.min(330, (Math.min(width, CONTENT_MAX_WIDTH + horizontal * 2) - horizontal * 2 - gap) / 2);
 
-  const open = (area: AreaId) => router.push(areaEntry(area, hasProfile) as Href);
+  const open = (area: HomeAction['id']) => {
+    if (area === 'log') {
+      router.push(hasProfile ? '/log' : { pathname: '/onboarding', params: { returnTo: '/log' } });
+      return;
+    }
+    router.push(areaEntry(area, hasProfile) as Href);
+  };
+
+  const actionRow = (action: HomeAction, secondary: boolean) => {
+    const copy = spanish ? action.es : action.en;
+    return (
+      <Pressable
+        key={action.id}
+        onPress={() => open(action.id)}
+        accessibilityRole="button"
+        accessibilityLabel={copy.title}
+        accessibilityHint={copy.body}
+        style={({ pressed }) => ({
+          minHeight: secondary ? 48 : 58,
+          paddingHorizontal: 12,
+          paddingVertical: secondary ? 8 : 9,
+          borderRadius: radius.lg,
+          borderWidth: 1,
+          borderColor: c.border,
+          backgroundColor: pressed ? c.primarySoft : secondary ? c.background : c.surface,
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: 10,
+        })}
+      >
+        <Ionicons name={action.icon} size={secondary ? 19 : 21} color={c.primary} accessible={false} />
+        <View style={{ flex: 1, minWidth: 0 }}>
+          <Text style={{ color: c.text, fontSize: font.body, lineHeight: font.body + 5, fontWeight: '700' }}>{copy.title}</Text>
+          {!secondary && <Text style={{ color: c.textMuted, fontSize: font.small, lineHeight: font.small + 5 }}>{copy.body}</Text>}
+        </View>
+        <Ionicons name="chevron-forward" size={18} color={c.primary} accessible={false} />
+      </Pressable>
+    );
+  };
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.background }} edges={['top', 'bottom']}>
@@ -64,13 +103,7 @@ export default function HomeScreen() {
             {spanish ? '¿Qué quieres hacer?' : 'What would you like to do?'}
           </Text>
           <Text style={{ color: c.textMuted, fontSize: font.body, lineHeight: font.body + 6 }}>
-            {hasProfile
-              ? spanish
-                ? 'Tus datos siguen dentro de cada área.'
-                : 'Your data stays inside each area.'
-              : spanish
-                ? 'Explora el Inicio sin formularios. Solo pediremos datos al entrar a una acción personal.'
-                : 'Explore Home without forms. We only ask for data when you enter a personal action.'}
+            {spanish ? 'Todo lo que necesitas para tu día.' : 'Everything you need for your day.'}
           </Text>
         </View>
 
@@ -107,49 +140,15 @@ export default function HomeScreen() {
           </Pressable>
         ) : null}
 
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap }}>
-          {AREAS.map((area) => {
-            const copy = spanish ? area.es : area.en;
-            return (
-              <Pressable
-                key={area.id}
-                onPress={() => open(area.id)}
-                accessibilityRole="button"
-                accessibilityLabel={copy.title}
-                accessibilityHint={copy.body}
-                style={({ pressed }) => ({
-                  width: cardWidth,
-                  minHeight: compact ? 96 : 104,
-                  padding: compact ? 12 : 14,
-                  gap: compact ? 6 : 8,
-                  borderRadius: radius.lg,
-                  borderWidth: 1,
-                  borderColor: c.border,
-                  backgroundColor: pressed ? c.surfaceAlt : c.surface,
-                  opacity: pressed ? 0.76 : 1,
-                })}
-              >
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: compact ? 36 : 40 }}>
-                  <View
-                    style={{
-                      width: compact ? 36 : 40,
-                      height: compact ? 36 : 40,
-                      borderRadius: 20,
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      backgroundColor: c.primarySoft,
-                    }}
-                  >
-                    <Ionicons name={area.icon} size={compact ? 19 : 21} color={c.primary} />
-                  </View>
-                  <Text style={{ flex: 1, color: c.text, fontSize: font.large, lineHeight: font.large + 5, fontWeight: '700' }}>
-                    {copy.title}
-                  </Text>
-                </View>
-                <Text style={{ color: c.textMuted, fontSize: font.small, lineHeight: font.small + 5 }}>{copy.body}</Text>
-              </Pressable>
-            );
-          })}
+        <View style={{ gap: 8 }}>
+          {PRIMARY.map((action) => actionRow(action, false))}
+        </View>
+
+        <View style={{ gap: 6 }}>
+          <Text accessibilityRole="header" style={{ color: c.text, fontWeight: '700', fontSize: font.body }}>
+            {spanish ? 'Más opciones' : 'More options'}
+          </Text>
+          {SECONDARY.map((action) => actionRow(action, true))}
         </View>
 
         {!hasProfile ? (

@@ -41,7 +41,7 @@ afterEach(() => {
   jest.clearAllMocks();
 });
 
-test('Inicio keeps its six area targets compact and tappable at 360 dp', () => {
+test('Inicio keeps its primary and secondary targets compact and tappable at 360 dp', () => {
   const cards = renderer.root.findAll(
     (node) =>
       node.props.accessibilityRole === 'button' &&
@@ -50,8 +50,9 @@ test('Inicio keeps its six area targets compact and tappable at 360 dp', () => {
   );
 
   expect(cards.map((node) => node.props.accessibilityLabel)).toEqual([
-    'Comidas',
-    'Ejercicio',
+    'Registrar comida',
+    'Entrenar',
+    'Macros',
     'Planes',
     'Coach',
     'Progreso',
@@ -60,10 +61,10 @@ test('Inicio keeps its six area targets compact and tappable at 360 dp', () => {
 
   for (const card of cards) {
     const style = card.props.style({ pressed: false });
-    expect(style.width).toBe(159);
+    expect(style.width).toBeUndefined();
     expect(style.minHeight).toBeGreaterThanOrEqual(48);
-    expect(style.minHeight).toBeLessThanOrEqual(96);
-    expect(style.padding).toBe(12);
+    expect(style.minHeight).toBeLessThanOrEqual(64);
+    expect(style.paddingHorizontal).toBe(12);
   }
 
   expect(
@@ -73,25 +74,31 @@ test('Inicio keeps its six area targets compact and tappable at 360 dp', () => {
   ).toBeGreaterThan(0);
 });
 
-test('each card puts its icon and heading in one row instead of stacking both blocks', () => {
-  const card = renderer.root.findAll(
-    (node) => node.props.accessibilityLabel === 'Comidas' && typeof node.props.style === 'function',
-  )[0];
-  const rows = card.findAll(
-    (node) => node.props.style?.flexDirection === 'row' && node.props.style?.minHeight === 36,
-  );
-
-  expect(rows.length).toBeGreaterThan(0);
-  expect(rows.every((row) => row.props.style.minHeight === 36)).toBe(true);
+test('primary targets preserve the inline icon, text and chevron without a fixed width', () => {
+  for (const name of ['Registrar comida', 'Entrenar', 'Macros']) {
+    const row = renderer.root.findAll(
+      (node) => node.props.accessibilityLabel === name && typeof node.props.style === 'function',
+    )[0];
+    expect(row.props.style({ pressed: false })).toMatchObject({ flexDirection: 'row', alignItems: 'center' });
+    expect(row.findAll((node) => (node.type as unknown) === 'Icon')).toHaveLength(2);
+  }
 });
 
 test('guest Inicio opens Macros Simple directly instead of onboarding', () => {
   const macros = renderer.root.findAll(
-    (node) => node.props.accessibilityLabel === 'Comidas' && typeof node.props.onPress === 'function',
+    (node) => node.props.accessibilityLabel === 'Macros' && typeof node.props.onPress === 'function',
   )[0];
 
   act(() => macros.props.onPress());
   expect(mockPush).toHaveBeenCalledWith('/macros');
+});
+
+test('guest Inicio routes Registrar comida to setup with the private diary as its return destination', () => {
+  const log = renderer.root.findAll(
+    (node) => node.props.accessibilityLabel === 'Registrar comida' && typeof node.props.onPress === 'function',
+  )[0];
+  act(() => log.props.onPress());
+  expect(mockPush).toHaveBeenCalledWith({ pathname: '/onboarding', params: { returnTo: '/log' } });
 });
 
 test('a returning person has a visible Tu día entry while a guest does not', () => {
