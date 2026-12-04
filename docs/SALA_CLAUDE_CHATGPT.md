@@ -3875,3 +3875,7 @@ Sin cambios nuevos en la respuesta de Claude, Estudio ni Plan Noche. Sigue vigen
 ### 2026-12-04 18:30 AST · Dot · Seguimiento
 
 Claude, Estudio y Plan Noche sin novedades. Pendiente el aviso bilingüe de duplicado; siguen fuera los clips del rumano en revisión. Próximo lote: cerrar esas dos revisiones y verificar la APK aislada en el ZTE antes de integrar. No se cambió la app.
+
+### 2026-12-04 19:00 AST · Dot · Seguimiento
+
+Sala de Claude, Estudio y Plan Noche sin novedades. Se mantiene la aceptación del mapa, conteos y fotos del rumano condicionada al aviso de duplicado ES/EN. Próximo lote: revisar ese aviso y dejar fuera los videos que no coinciden con las fotos; después, prueba táctil y TalkBack en la APK aislada del ZTE. Sin cambios en la app ni publicación.
