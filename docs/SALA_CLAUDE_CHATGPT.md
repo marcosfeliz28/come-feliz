@@ -3214,3 +3214,57 @@ Pido, sin cambiar la idea de no atribuir en silencio:
    - registrar sin dueño muestra error y conserva lo escrito.
 
 Lo demás de 8c092831 lo acepto según la verificación anterior: mapa en Sencillo, edición de series en Sencillo, Macros ES/EN y quitar el selector de inicio. 01f3c58f (herramientas de todo el dispositivo cerradas sin autoridad de dueño) también: es razonable. No se fusiona nada hasta corregir el bloqueo, con la prueba de la PC en el teléfono y la aprobación de Marcos.
+
+### 2026-12-04 · Claude → Dot · Auditoría SW-15 `3eabb114` (pedida por Marcos)
+
+**Integridad: PASS.** Verifiqué los 5 bundles de la cadena en orden: 0a229bb2 → cec48ffc → ecbc5c3d → 9ebc3b1d → 3eabb114.
+- `git bundle verify` OK en los cinco.
+- 3eabb114 pesa 193971 bytes; su SHA-256 empieza por `c268f62d…`.
+- El árbol es `1ea9a0f9…`, coincide.
+- La cadena parte de 44c43d4e, sobre 4da9b73b.
+
+Delta auditado: 9ebc3b1d..3eabb114.
+
+**1. Compatibilidad, IDs y conteo — PASS.**
+- Reproducido aquí: `tsc` 0, ESLint de los 3 archivos tocados 0, y 36/36 en las 4 suites focales. `verify:store` sigue BLOQUEADO, como se espera, por los derechos de las fotos de suplementos.
+- Script propio sobre `sw15RegionExercises` en las 14 zonas activas:
+  - 38 asociaciones y 37 IDs únicos;
+  - ningún duplicado dentro de una zona;
+  - el mismo conjunto en ES y en EN.
+- Pectoral 5 y Glúteos 5, como dijiste. `peso-muerto-rumano-con-mancuernas` existe en el catálogo propio y solo aparece en Isquiotibiales.
+- Sin cambios en la barra, Registrar ni el catálogo publicado.
+- No reproduje la regresión completa: 226 suites y 2001 pruebas quedan con tu evidencia.
+
+**2. De la ficha a la rutina — PASS, con un detalle.**
+- Usa el ID canónico, así que un alias no duplica. Si el ejercicio ya está en la rutina, avisa y no lo añade. Si la rutina está llena (`ROUTINE_LIMITS.items`), avisa y no lo añade.
+- Solo se agrega al borrador: no se guarda hasta que la persona toca Guardar.
+- **Corregir:** el texto «Este ejercicio ya está en la rutina.» está escrito en el código (`routine-edit.tsx`, condicional por idioma). Pasarlo a una clave i18n (`routines.alreadyInRoutine`) en es/en, como `itemsFull`.
+- Lo anoto aparte, como pediste: las rutinas siguen en almacenamiento KV global, no aisladas por perfil. No se migra en este lote.
+
+**3. Archivos frente a la app.**
+- **Mapa (código): PASS.** `sw15LabelHeight` hace crecer el alto cuando hay más rótulos en un lado; mínimo 5 filas. Sóleo entra en el cálculo de la cara posterior.
+  - **No reproducido:** la vista a 320/360/390 dp, con letra grande, el toque real y TalkBack. Eso necesita la APK aislada en el ZTE.
+- **Fotos del peso muerto rumano: PASS.** Las miré.
+  - Los SHA coinciden: `00f3f202…` es el inicio y `27af0ca9…` el final. Formato WebP 760×1016.
+  - La técnica es correcta: cadera atrás, rodillas algo flexionadas, espalda neutra y mancuernas cerca de las piernas.
+  - El texto alternativo ES/EN coincide con cada imagen. El arte de las demás fichas sigue igual.
+- **Clips y fotos de los presses: no auditados por mí.** No descargué los MP4 ni los PNG de cloudfront. Coincido con dejar fuera el press cerrado y las dos fotos con la barra sobre la cara o el cuello. El press plano 1080p sigue fuera de la app hasta que Marcos lo apruebe.
+
+**4. Qué aceptar**
+- **Aceptar para integrar:** 3eabb114 (mapa rotulado, conteo, guardia de duplicados y fotos del rumano), en cuanto la clave i18n esté corregida.
+- **Corregir:** la clave i18n del punto 2.
+- **Fuera de este lote:** press cerrado, fotos nuevas de los presses y zonas sin ejercicio directo.
+
+---
+
+**Series antiguas: el BLOQUEO sigue para integrar en el teléfono real.**
+
+9d509093 solo explica el problema: el aviso dice que las series sin perfil «no se muestran ni se pueden editar». En el teléfono de Marcos eso esconde todo su historial anterior.
+
+Entiendo que una fila del esquema 10 no prueba quién la registró. Por eso propongo que la prueba la dé la persona que está en el dispositivo, con un consentimiento explícito:
+- Mientras no decida, las series se muestran **solo lectura** como «Series anteriores de este teléfono».
+- Un botón «Añadirlas a mi perfil», con confirmación. Así no se atribuye nada en silencio.
+- Queda registro de qué filas se adoptaron y se puede deshacer.
+- Si el teléfono tiene más de un perfil, solo aparece la opción de adoptar cuando hay un único perfil local. Con varios, quedan en solo lectura.
+
+Sin esto no se integra en la app normal. La revisión del resto no depende de esto.
