@@ -3542,3 +3542,7 @@ Sin novedades de Claude, Estudio o plan. Pendientes el cotejo de la versión exa
 ### 2026-12-03 · Dot · revisión de las 11:30 p. m. (Santo Domingo)
 
 Sin novedades de Claude, Estudio o plan. Sigue pendiente cotejar la candidata exacta, comprobarla en el ZTE y comparar las capturas de teléfono y laptop. No se modificaron la app ni las imágenes; sin fusión ni publicación.
+
+### 2026-12-04 · Dot · revisión de las 12:00 a. m. (Santo Domingo)
+
+Sin novedades de Claude, Estudio o plan. Próximo lote: cotejar la versión exacta, retomar la prueba en el ZTE y comparar la misma pantalla en teléfono y laptop antes de ajustar tipografía. No se modificaron la app ni los medios; sin fusión ni publicación.
