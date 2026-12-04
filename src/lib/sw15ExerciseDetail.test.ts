@@ -32,8 +32,23 @@ describe('SW-15 detail boundaries', () => {
     expect(barbell).not.toBe(squat);
   });
 
-  test('does not substitute for the unapproved Romanian deadlift, lunge or unknown media', () => {
-    expect(sw15ApprovedPoses('peso-muerto-rumano-con-mancuernas')).toBeNull();
+  test('registers the two shots for the exact dumbbell Romanian deadlift, with bilingual pose descriptions', () => {
+    const pair = sw15ApprovedPoses('peso-muerto-rumano-con-mancuernas');
+    expect(pair?.start).toEqual({
+      source: require('../../assets/exercises/sw15-approved/romanian-deadlift-dumbbells-start.webp'),
+      alt: { es: expect.stringMatching(/de pie/), en: expect.stringMatching(/standing/) },
+      aspectRatio: 760 / 1016,
+    });
+    expect(pair?.end).toEqual({
+      source: require('../../assets/exercises/sw15-approved/romanian-deadlift-dumbbells-end.webp'),
+      alt: { es: expect.stringMatching(/cadera atrás/), en: expect.stringMatching(/hips back/) },
+      aspectRatio: 760 / 1016,
+    });
+    expect(sw15ApprovedPoses('peso-muerto-con-barra')).not.toBe(pair);
+    expect(sw15ApprovedPoses('peso-muerto-rumano-en-smith')).toBeNull();
+  });
+
+  test('does not substitute for lunge or unknown media', () => {
     expect(sw15ApprovedPoses('lunge')).toBeNull();
     expect(sw15ApprovedPoses('conventional-deadlift')).toBeNull();
     expect(sw15ApprovedPoses('unknown')).toBeNull();

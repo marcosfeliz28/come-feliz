@@ -47,6 +47,18 @@ const APPROVED_POSES: Readonly<Partial<Record<string, ApprovedPair>>> = {
       aspectRatio: 1012 / 1348,
     },
   },
+  'peso-muerto-rumano-con-mancuernas': {
+    start: {
+      source: require('../../assets/exercises/sw15-approved/romanian-deadlift-dumbbells-start.webp'),
+      alt: { es: 'Peso muerto rumano con mancuernas, inicio: de pie con dos mancuernas junto a los muslos.', en: 'Dumbbell Romanian deadlift, start: standing with two dumbbells by the thighs.' },
+      aspectRatio: 760 / 1016,
+    },
+    end: {
+      source: require('../../assets/exercises/sw15-approved/romanian-deadlift-dumbbells-end.webp'),
+      alt: { es: 'Peso muerto rumano con mancuernas, fin de la bajada: cadera atrás y mancuernas cerca de las espinillas.', en: 'Dumbbell Romanian deadlift, bottom position: hips back and dumbbells close to the shins.' },
+      aspectRatio: 760 / 1016,
+    },
+  },
   'peso-muerto-con-barra': {
     start: {
       source: require('../../assets/exercises/sw15-approved/conventional-deadlift-start.webp'),
