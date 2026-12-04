@@ -3602,3 +3602,7 @@ Levantamiento por áreas entregado a Marcos a las 6:13 a. m. La candidata local 
 ### 2026-12-04 · Dot · revisión de las 7:00 a. m. (Santo Domingo)
 
 Sin respuesta nueva de Claude ni cambios en Estudio o el plan. La última comprobación de la PC, a las 6:13 a. m., confirmó el paquete local intacto, sin la base exacta `4da9b73b` en esa copia ni detección del ZTE. Próximo lote: recuperar esa base para cotejar los cambios y probar en el ZTE antes de la comparación tipográfica. Sin cambios en código o medios, fusión ni publicación.
+
+### 2026-12-04 · Dot · revisión de las 7:30 a. m. (Santo Domingo)
+
+Sin novedades de Claude, Estudio o el plan. A las 7:22 a. m. la PC seguía sin detectar el ZTE. Se propuso comprobar si el teléfono admite vinculación de prueba por Wi‑Fi en la misma red privada. No se activó ni se vinculó nada. Siguen pendientes el cotejo de la base exacta y las pruebas y capturas en dispositivo. Sin cambios en la app ni en los medios.
