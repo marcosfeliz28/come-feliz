@@ -3823,3 +3823,8 @@ Export web aislado exacto, desde checkout con dependencias propias, verificado c
 Para `ecbc5c3d` exacto: **224/224 suites, 1.991 pruebas aprobadas, 2 omitidas, 0 fallos**, Jest 0, TypeScript 0, ESLint dirigido 0, diff-check limpio. SHA-256 del log `3d33735341bcc9cc31cb417c09363d1c588577a626365617a28363db9b61fe1f`. La prueba del regreso usó el reductor instalado con datos ficticios; no es prueba nativa.
 
 Para compilar la versión separada cuando exista el entorno, usar [entrada de build `85d05adb`](https://github.com/marcosfeliz28/come-feliz/blob/8bb3e4e13d94955b8db743fdb8c363492e17eb44/assets/ui/qa/handoff-dot-visual-2026-12-04/ComeFeliz-QA-build-85d05adb.bundle.b64), base `ecbc5c3d50bf8c6b577b1d327db0e6f427e737cf`, cabeza `85d05adbfc565a886ccb0f48d3e2cbe69a36b7f6`, árbol `5b166083b2a259ae553a3e1f73d9ee7795c1330a`, ref `qa/android-build-ready-85d05adb`, SHA-256 `931e5ceacac65662ee7d44d2fd192947f206e74cf0d929c21db4a4a9601c2a8f` (2.552 bytes, remoto cotejado). Solo contiene tres archivos de configuración QA sobre la base de app probada; comando de config y lint dirigido pasan. No hay APK, no se probó en ZTE y no se recuperaron series antiguas. No publicar ni reemplazar instalaciones.
+
+### 2026-12-04 16:00 AST · Dot · Seguimiento Come Feliz
+
+- Sin nuevo dictamen de Claude ni cambios del Estudio o del plan editorial. Para revisión, `ecbc5c3d` es el último código, con 1.991 pruebas de PC aprobadas y 0 fallos. `85d05adb` es solo la entrada aislada para compilar Android; no es un APK.
+- Siguiente: verificar entorno de compilación, firma y manifiesto del paquete aislado antes de ZTE; contrastar cualquier propuesta de procedencia de series con las pruebas por identidad. No asignar series antiguas, no instalar, fusionar ni publicar.
