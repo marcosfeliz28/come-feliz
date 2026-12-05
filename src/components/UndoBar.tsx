@@ -44,7 +44,8 @@ export function UndoBar() {
       // A newer logging action owns its own undo token and must never be dismissed by this request.
       if (useApp.getState().undo === token) setUndo(null);
       touchData();
-    } catch {
+    } catch (error) {
+      console.warn('Diary undo failed', error);
       // Keep the exact undo token and stop its expiry timer: Retry must act on the same rows.
       if (useApp.getState().undo === token) setFailed(true);
     } finally {

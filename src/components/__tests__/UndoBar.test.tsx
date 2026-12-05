@@ -25,6 +25,7 @@ let view: ReactTestRenderer | null = null;
 
 beforeEach(() => {
   jest.clearAllMocks();
+  jest.spyOn(console, 'warn').mockImplementation(() => undefined);
   useApp.setState(initialState, true);
   useApp.setState({ undo: { message: 'Arroz añadido', ids: [303] }, dataVersion: 0 });
 });
@@ -32,6 +33,7 @@ afterEach(() => {
   act(() => view?.unmount());
   view = null;
   jest.useRealTimers();
+  jest.restoreAllMocks();
 });
 
 const pressUndo = async () => {
