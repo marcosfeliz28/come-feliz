@@ -245,6 +245,11 @@ export function directZoneFromAtlas(muscle: Muscle, side: 'front' | 'back'): Dir
   return choices.length === 1 ? choices[0] : null;
 }
 
+/** A 3D muscle is retained in navigation only when it belongs to the approved 14-area layer. */
+export function directAtlasMuscleOrNull(muscle: Muscle, side: 'front' | 'back'): Muscle | null {
+  return directZonesFromAtlas(muscle, side).length > 0 ? muscle : null;
+}
+
 /** Existing approved editorial details reachable from an exact direct area. */
 export const DIRECT_ZONE_TO_EDITORIAL_MUSCLE: Readonly<Partial<Record<DirectMuscleZone, Muscle>>> = {
   pectoral: 'pectorals',
