@@ -4101,3 +4101,7 @@ Sala canónica, Plan de Noche y Estudio sin novedades. Los APK QA registrados di
 ### 2026-12-05 19:00 AST · Dot · Seguimiento
 
 Sin novedades en sala canónica, Plan de Noche o Estudio. Siguen pendientes los pares de inicio y final y la comparación de los APK exactos; no hay evidencia nueva que justifique regenerar imágenes o incorporar videos. Próximo lote: validar los pares por ID y revisar el peso por categoría antes de empaquetar medios. Sin fusión ni publicación.
+
+### 2026-12-05 19:30 AST · Dot · Seguimiento
+
+Sala canónica, Plan de Noche y Estudio sin cambios. El validador está listo; las 33 fichas aún necesitan pares separados. Próximo lote: cotejar fases por ID y esperar los dos APK exactos para identificar qué aumentó su peso, sin recompilar. No se cambió el arte aprobado ni se integró, fusionó o publicó nada.
