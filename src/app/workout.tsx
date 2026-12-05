@@ -20,8 +20,10 @@ import {
   DIRECT_MUSCLE_ZONE_INFO,
   DIRECT_MUSCLE_ZONES_BY_SIDE,
   DIRECT_ZONE_TO_ATLAS,
+  DIRECT_ZONE_TO_BODY_ZONE,
   directExercisesForZone,
   directZoneFromAtlas,
+  directZoneFromBodyZone,
   type DirectMuscleZone,
 } from '../lib/directMuscleMap';
 import { MUSCLE_INFO } from '../lib/muscles';
@@ -217,7 +219,8 @@ export default function WorkoutScreen() {
                 lang={locale}
                 onSelect={(m) => {
                   const next = directZoneFromAtlas(m, side);
-                  if (next) setDirectZone(next);
+                  // An atlas area without an exact direct destination clears the old list; never leave stale rows visible.
+                  setDirectZone(next);
                   setSelection((s) => ({
                     ...s,
                     names: 'muscles',
@@ -250,7 +253,14 @@ export default function WorkoutScreen() {
               )}
             </>
           ) : (
-            <BodyMap side={side} selected={selection.zone} onSelect={(zone) => setSelection((s) => selectZone(s, zone))} />
+            <BodyMap
+              side={side}
+              selected={directZone ? DIRECT_ZONE_TO_BODY_ZONE[directZone] : selection.zone}
+              onSelect={(zone) => {
+                setDirectZone(zone ? directZoneFromBodyZone(zone, side) : null);
+                setSelection((s) => selectZone(s, zone));
+              }}
+            />
           )}
         </Card>
       )}
