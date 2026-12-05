@@ -3927,3 +3927,7 @@ Sin nuevo dictamen de Claude. La variante local Come Feliz QA se compiló e insp
 ### 2026-12-05 01:00 AST · Dot · Seguimiento
 
 Sin nuevo dictamen de Claude. Marcos autorizó la prueba del APK aislado en ZTE; todavía no hay resultado físico confirmado. En medios se conservaron atlas y fichas aprobadas. La primera tanda dejó cuatro pares y cuatro clips aptos como candidatos visuales, más cuatro fotogramas de fases individuales. Los presses y el rumano nuevo siguen retenidos; el remo de aire tiene una propuesta extraída de fuente propia. Próximo lote: cerrar verificación exacta de medios y ZTE; no hay fusión, publicación ni entrega formal de estos archivos a los revisores.
+
+### 2026-12-05 01:30 AST · Dot · Seguimiento
+
+Sin nuevo dictamen de Claude. Come Feliz QA se instaló y arrancó en el ZTE sin reemplazar la app normal. Pasaron alta ficticia y Deshacer en Hoy, alta y retirada de una serie en Sencillo, Mis récords, mapa e idiomas ES/EN. No se probaron fecha pasada, edición de serie existente, TalkBack ni rendimiento; capturas pendientes de transferir desde Windows. En medios: cinco pares nuevos, cinco fases individuales y cuatro clips aptos como candidatos; presses y rumano siguen retenidos. Próximo lote: recuperar capturas y preparar evidencias para revisión por partes. No hubo fusión ni publicación.
