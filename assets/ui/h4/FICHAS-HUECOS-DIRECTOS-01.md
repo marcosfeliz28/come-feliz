@@ -1,4 +1,4 @@
-# H4 · Tres fichas editoriales para huecos directos
+# H4 · Tres zonas editoriales para huecos directos
 
 Fecha: 2026-12-05  
 Estado: **propuesta editorial; no está en el catálogo ni activa en la app**.
@@ -7,21 +7,24 @@ Estado: **propuesta editorial; no está en el catálogo ni activa en la app**.
 
 - Se preserva el atlas actual.
 - No se reclasifican los seis movimientos compuestos del pase anterior.
-- Estas tres opciones no duplican los ejercicios propios vigentes de sóleo, deltoide lateral o abductores.
-- La selección usa una guía primaria de la biblioteca de ejercicios de ACE por movimiento.
+- El estiramiento de sóleo queda clasificado únicamente como movilidad complementaria y no cubre el hueco de fuerza.
+- La alternativa de fuerza para sóleo no duplica la elevación sentada en máquina vigente, pero permanece en **REVISIÓN**.
+- Las opciones de deltoide lateral y abductores no duplican los ejercicios propios vigentes.
 - Ninguna ficha se considera instalada, probada en app o aprobada técnicamente.
 - Antes de incorporarlas, el nombre, el objetivo muscular y los medios deben revisarse por una persona cualificada.
+- Los conteos activos se mantienen intactos: **38 asociaciones directas y 32 huecos hasta cinco por zona**.
 
-## 01 · Sóleo
+## 01A · Sóleo · movilidad complementaria
 
 **ID candidato:** `estiramiento-de-soleo-sentado`  
 **ES:** Estiramiento de sóleo sentado  
 **EN:** Seated soleus stretch  
 **Equipo:** banda elástica o tubo de resistencia  
 **Zona del atlas:** `soleo`  
-**Disciplina:** estiramiento
+**Disciplina:** movilidad / estiramiento  
+**Estado de asociación:** **NO CUENTA HACIA FUERZA NI MODIFICA EL MAPA ACTIVO**
 
-**Objetivo directo documentado:** ACE indica que la variante con la rodilla ligeramente flexionada dirige el estiramiento al sóleo.
+**Objetivo documentado:** ACE indica que la variante con la rodilla ligeramente flexionada dirige el estiramiento al sóleo. Es una referencia de movilidad, no una alternativa para completar la cobertura de fuerza.
 
 **Fases de ejecución**
 
@@ -36,7 +39,7 @@ Estado: **propuesta editorial; no está en el catálogo ni activa en la app**.
 - Tronco vertical, pie neutro y banda anclada de forma segura.
 - La ficha no promete tratamiento, rehabilitación ni prevención de lesiones.
 
-**Medio exacto faltante**
+**Medio exacto faltante, solo si se aprueba como movilidad**
 
 - `estiramiento-de-soleo-sentado-inicio.webp`: plano lateral 16:9, rodilla ligeramente flexionada, banda alrededor del antepié.
 - `estiramiento-de-soleo-sentado-final.webp`: misma cámara; dorsiflexión controlada, sin rebote.
@@ -47,16 +50,62 @@ https://www.acefitness.org/resources/everyone/exercise-library/214/seated-calf-s
 
 ---
 
+## 01B · Sóleo · fuerza cargada no sentada
+
+**ID candidato:** `elevacion-de-talon-unilateral-con-rodilla-flexionada`  
+**ES:** Elevación unilateral de talón con rodilla flexionada  
+**EN:** Single-leg bent-knee heel raise  
+**Equipo:** mochila con carga progresiva y apoyo estable  
+**Zona del atlas:** `soleo`  
+**Disciplina:** fuerza  
+**Estado de asociación:** **REVISIÓN; NO SUMA AL CONTEO ACTIVO**
+
+**Objetivo directo documentado:** un ensayo publicado en *British Journal of Sports Medicine* utilizó elevaciones unilaterales de talón de pie con la rodilla flexionada para aumentar la activación del sóleo; la resistencia empezaba con el peso corporal y progresaba mediante una mochila lastrada. Esto la distingue de la elevación sentada en máquina ya presente en la matriz.
+
+**Por qué permanece en revisión**
+
+- La evidencia procede de un protocolo para tendinopatía aquí usado solo para acreditar posición, carga y progresión, no para hacer una recomendación clínica.
+- Falta confirmar que el catálogo general acepta esta variante como ejercicio propio y no como progresión terapéutica.
+- No se asigna al mapa hasta la revisión técnica de nombre, seguridad y población objetivo.
+
+**Fases de ejecución propuestas para revisión**
+
+1. **Inicio:** de pie sobre la pierna de trabajo, apoyo de una mano en una superficie estable, rodilla flexionada y pie orientado al frente; mochila ajustada al tronco.
+2. **Elevación:** conservar la flexión de rodilla y elevar el talón mediante flexión plantar, sin impulsar el cuerpo con la mano de apoyo.
+3. **Descenso:** bajar el talón con control manteniendo la rodilla flexionada y la alineación de pie, rodilla y cadera.
+
+**Criterio técnico editorial**
+
+- La rodilla debe permanecer flexionada durante toda la repetición; no alternar entre sentadilla y extensión.
+- La mochila queda centrada y asegurada; no cuelga ni desplaza el tronco.
+- El apoyo sirve para equilibrio, no para descargar la pierna.
+- La cámara debe mostrar pie, talón, rodilla, cadera y carga completa.
+- No se presenta como tratamiento ni se prescribe dolor, volumen o carga.
+
+**Medio exacto faltante, condicionado a revisión**
+
+- `elevacion-de-talon-unilateral-con-rodilla-flexionada-inicio.webp`: vista lateral 16:9, talón apoyado, rodilla flexionada, mochila y apoyo visibles.
+- `elevacion-de-talon-unilateral-con-rodilla-flexionada-final.webp`: misma cámara y ángulo de rodilla; talón elevado sin perder alineación.
+- `elevacion-de-talon-unilateral-con-rodilla-flexionada.mp4`: una repetición completa, descenso controlado y sin cambio de encuadre.
+
+**Fuente primaria:** *British Journal of Sports Medicine*, “Efficacy of heel lifts versus calf muscle eccentric exercise for mid-portion Achilles tendinopathy (HEALTHY): a randomised trial”  
+https://bjsm.bmj.com/content/55/9/486
+
+**Apoyo institucional para la familia de movimiento:** Hospital for Special Surgery enumera la elevación de pantorrilla con rodilla flexionada dentro de un plan de fuerza.  
+https://news.hss.edu/try-these-5-calf-exercises-to-help-prevent-injury/
+
+---
+
 ## 02 · Deltoide lateral
 
 **ID candidato:** `elevacion-lateral-unilateral-en-polea`  
 **ES:** Elevación lateral unilateral en polea  
 **EN:** Single-arm cable lateral raise  
-**Equipo:** polea baja y agarre individual  
+**Equipo:** polea colocada aproximadamente a la altura de la cintura y agarre individual  
 **Zona del atlas:** `deltoide-lateral`  
 **Disciplina:** fuerza
 
-**Objetivo directo documentado:** ACE clasifica el movimiento como ejercicio de hombros y describe una elevación lateral unilateral con cable.
+**Objetivo directo documentado:** ACE clasifica el movimiento como ejercicio de hombros y describe una elevación lateral unilateral con la polea situada aproximadamente a la altura de la cintura.
 
 **Fases de ejecución**
 
@@ -117,7 +166,11 @@ https://www.acefitness.org/resources/everyone/exercise-library/38/side-lying-hip
 
 ## Resultado de este pase
 
-- Tres fichas editoriales documentadas.
+- Tres zonas editoriales documentadas.
+- El estiramiento de sóleo queda fuera del conteo de fuerza.
+- La alternativa cargada y no sentada para sóleo queda en **REVISIÓN**, sin asociación activa.
+- La altura de la polea se armoniza con la referencia: aproximadamente a la cintura.
+- Conteos preservados: **38 asociaciones directas y 32 huecos**.
 - Cero imágenes o videos generados.
 - Cero cambios al catálogo, al atlas o a la lógica de la app.
-- Pendiente: revisión técnica, producción de los seis WebP y tres MP4 exactos, y aprobación antes de cualquier activación.
+- Pendiente: revisión técnica, definición de asociaciones y producción de medios solo después de aprobación.
