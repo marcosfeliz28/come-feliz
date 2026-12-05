@@ -132,6 +132,15 @@ export const DIRECT_MUSCLE_ZONES_BY_SIDE: Record<'front' | 'back', readonly Dire
   back: DIRECT_MUSCLE_ZONES.filter((id) => DIRECT_MUSCLE_ZONE_INFO[id].side === 'back'),
 };
 
+export function directMapActive(
+  view: 'zones' | 'muscle',
+  searching: boolean,
+  catalogMode: boolean,
+  names: 'zones' | 'muscles',
+): boolean {
+  return view === 'muscle' && !searching && !catalogMode && names === 'muscles';
+}
+
 export const DIRECT_MAP_COPY: Record<Locale, { title: string; choose: string; count: (n: number) => string }> = {
   es: { title: 'Zona muscular', choose: 'Selecciona una zona para ver sus ejercicios.', count: (n) => `${n} ejercicios directos` },
   en: { title: 'Muscle area', choose: 'Choose an area to see its exercises.', count: (n) => `${n} direct exercises` },
