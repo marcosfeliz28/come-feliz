@@ -6,6 +6,11 @@ Este paquete deriva ocho fases de cuatro composiciones WebP cuyo ID y variante s
 cotejaron contra el catálogo de la base privada exacta
 `f0a23a6522370f687e7657c37e965c15e76e2be9`.
 
+La rama conserva manifiesto, preview y scripts reproducibles; no duplica los
+binarios de imagen. Los ocho WebP y la hoja de contacto están en el ZIP privado
+`Come-Feliz-SW15-Fotos-Exactas-Review-2026-12-05.zip`; su SHA-256 se registra
+fuera del propio ZIP para evitar una referencia circular.
+
 No reemplaza arte aprobado, no modifica `OwnExerciseMedia`,
 `ownExerciseStills`, el registro de VIDEO ni el mapa muscular. Tampoco acredita
 integración o prueba de la app. La revisión realizada aquí fue de archivo y de
@@ -14,7 +19,7 @@ la aprobación de Marcos y cualquier prueba en app/teléfono.
 
 ## Contenido incluido
 
-- 4 pares completos, 8 WebP de `1016x1360`.
+- 4 pares completos, 8 WebP de `1016x1360` en el ZIP privado o reproducibles con el script.
 - `preview.html`: vista local reproducible, sin red.
 - `manifest.json`: procedencia, hashes y alcance por archivo.
 - `audit.csv`: separación de QA técnico, editorial, producto e integración.
