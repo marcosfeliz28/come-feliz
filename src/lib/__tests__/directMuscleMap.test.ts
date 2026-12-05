@@ -4,6 +4,8 @@ import {
   DIRECT_MUSCLE_ZONES_BY_SIDE,
   directExercisesForZone,
   directZoneFromAtlas,
+  directZoneFromBodyZone,
+  DIRECT_ZONE_TO_BODY_ZONE,
 } from '../directMuscleMap';
 import { ownExercise, ownExercises } from '../ownExercises';
 
@@ -51,5 +53,17 @@ describe('SW-15 direct muscle map', () => {
     expect(directZoneFromAtlas('deltoids', 'back')).toBe('deltoide-posterior');
     expect(directZoneFromAtlas('forearms', 'front')).toBeNull();
     expect(directZoneFromAtlas('lowerBack', 'back')).toBeNull();
+  });
+
+  it('connects broad 2D shapes to a direct default and leaves finer areas to accessible labels', () => {
+    expect(directZoneFromBodyZone('chest', 'front')).toBe('pectoral');
+    expect(directZoneFromBodyZone('core', 'front')).toBe('abdomen');
+    expect(directZoneFromBodyZone('calves', 'front')).toBe('soleo');
+    expect(directZoneFromBodyZone('back', 'back')).toBe('dorsal');
+    expect(directZoneFromBodyZone('glutes', 'back')).toBe('gluteos');
+    expect(directZoneFromBodyZone('calves', 'back')).toBe('pantorrillas');
+    expect(directZoneFromBodyZone('shoulders', 'front')).toBeNull();
+    expect(DIRECT_ZONE_TO_BODY_ZONE.oblicuos).toBe('core');
+    expect(DIRECT_ZONE_TO_BODY_ZONE.abductores).toBe('glutes');
   });
 });
