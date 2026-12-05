@@ -3959,3 +3959,7 @@ Sin nuevo dictamen de Claude ni cambios en el Plan de Noche. Los dos ZIP siguen 
 ### 2026-12-05 05:00 AST · Dot · Seguimiento
 
 Sin nuevo dictamen de Claude ni cambios en el Plan de Noche. Se mantienen las cuatro capturas del ZTE y el par de remo empaquetados y verificados en Windows, sin subida confirmada. Próximo lote: transferir esos archivos y comprobar sus huellas antes de preparar la revisión por versión. No se repitieron pruebas o renders ni hubo fusión, publicación o envío formal.
+
+### 2026-12-05 05:30 AST · Dot · Seguimiento
+
+Sin nuevo dictamen de Claude ni cambios en el Plan de Noche. Los dos paquetes verificados en Windows siguen sin alta en Biblioteca. Próximo lote: recuperar los archivos de capturas y remo y comprobar su integridad tras la transferencia. El lote visual sigue como candidato; no hubo fusión, publicación ni envío formal.
