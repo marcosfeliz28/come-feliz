@@ -6,6 +6,8 @@ import {
   directMapActive,
   directZoneFromAtlas,
   directZoneFromBodyZone,
+  directZonesFromAtlas,
+  directZonesFromBodyZone,
   DIRECT_ZONE_TO_BODY_ZONE,
 } from '../directMuscleMap';
 import { ownExercise, ownExercises } from '../ownExercises';
@@ -15,7 +17,7 @@ describe('SW-15 direct muscle map', () => {
     expect(DIRECT_MUSCLE_ZONES).toHaveLength(14);
     expect(DIRECT_MUSCLE_ZONES_BY_SIDE.front).toHaveLength(6);
     expect(DIRECT_MUSCLE_ZONES_BY_SIDE.back).toHaveLength(8);
-    expect(new Set(DIRECT_MUSCLE_ZONES)).toHaveSize(14);
+    expect(new Set(DIRECT_MUSCLE_ZONES).size).toBe(14);
   });
 
   it('keeps 70 store-safe direct associations: exactly five per area', () => {
@@ -51,13 +53,17 @@ describe('SW-15 direct muscle map', () => {
   it('adapts only atlas areas with a legitimate direct destination', () => {
     expect(directZoneFromAtlas('calves', 'front')).toBe('soleo');
     expect(directZoneFromAtlas('calves', 'back')).toBe('pantorrillas');
-    expect(directZoneFromAtlas('deltoids', 'back')).toBe('deltoide-posterior');
+    expect(directZoneFromAtlas('deltoids', 'back')).toBeNull();
+    expect(directZonesFromAtlas('deltoids', 'back')).toEqual(['deltoide-lateral', 'deltoide-posterior']);
+    expect(directZonesFromAtlas('glutes', 'back')).toEqual(['gluteos', 'abductores']);
     expect(directZoneFromAtlas('forearms', 'front')).toBeNull();
     expect(directZoneFromAtlas('lowerBack', 'back')).toBeNull();
   });
 
   it('keeps full-catalog navigation separate from a saved muscle preference', () => {
     expect(directMapActive('muscle', false, false, 'muscles')).toBe(true);
+    expect(directMapActive('muscle', false, false, 'zones', true)).toBe(true);
+    expect(directMapActive('muscle', false, false, 'zones', false)).toBe(false);
     expect(directMapActive('muscle', false, true, 'muscles')).toBe(false);
     expect(directMapActive('muscle', true, false, 'muscles')).toBe(false);
     expect(directMapActive('zones', false, false, 'muscles')).toBe(false);
@@ -65,10 +71,13 @@ describe('SW-15 direct muscle map', () => {
 
   it('connects broad 2D shapes to a direct default and leaves finer areas to accessible labels', () => {
     expect(directZoneFromBodyZone('chest', 'front')).toBe('pectoral');
-    expect(directZoneFromBodyZone('core', 'front')).toBe('abdomen');
+    expect(directZoneFromBodyZone('core', 'front')).toBeNull();
+    expect(directZonesFromBodyZone('core', 'front')).toEqual(['abdomen', 'oblicuos']);
     expect(directZoneFromBodyZone('calves', 'front')).toBe('soleo');
     expect(directZoneFromBodyZone('back', 'back')).toBe('dorsal');
-    expect(directZoneFromBodyZone('glutes', 'back')).toBe('gluteos');
+    expect(directZoneFromBodyZone('glutes', 'back')).toBeNull();
+    expect(directZonesFromBodyZone('glutes', 'back')).toEqual(['gluteos', 'abductores']);
+    expect(directZonesFromBodyZone('shoulders', 'back')).toEqual(['deltoide-lateral', 'deltoide-posterior']);
     expect(directZoneFromBodyZone('calves', 'back')).toBe('pantorrillas');
     expect(directZoneFromBodyZone('shoulders', 'front')).toBeNull();
     expect(DIRECT_ZONE_TO_BODY_ZONE.oblicuos).toBe('core');
