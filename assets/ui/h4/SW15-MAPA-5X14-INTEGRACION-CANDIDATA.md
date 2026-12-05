@@ -68,8 +68,9 @@ Validación estática contra los bytes de la rama:
 - El atlas 3D conserva su geometría. No inventa submallas para Glúteos/Abductores ni para las dos porciones del deltoides; muestra el mismo selector exacto.
 - Un área 2D/3D sin destino directo borra la selección anterior, evitando filas obsoletas.
 - «Explorar catálogo general» usa estado de navegación independiente: muestra la biblioteca completa aunque la preferencia guardada sea «Músculos».
-- Los detalles editoriales aprobados continúan accesibles desde las tarjetas y desde un botón explícito al seleccionar una zona compatible. Antebrazos y Lumbares conservan la ruta histórica cuando se usa la vista técnica.
+- Los detalles editoriales aprobados continúan accesibles desde las tarjetas y desde un botón explícito al seleccionar una zona compatible.
+- Antebrazos y Lumbares están fuera de las 14 áreas directas: tocarlos en el atlas limpia zona, músculo y selector; no abre un detalle legado no aprobado.
 
 ## Pruebas pendientes
 
-El revisor ejecutó el parser/módulo aislado: 93/93 fichas aceptadas y 70/70 IDs resueltos. La regresión usa matchers nativos del Jest del proyecto; no depende de `jest-extended`. No se ejecutaron TypeScript completo, Jest completo, APK, teléfono ni TalkBack en este entorno. Claude debe ejecutar `tsc`, lint, Jest y la ruta real en ambos idiomas antes de integrar. Debe comprobar selección desde atlas/lista, conteo, filtro de equipo, apertura y regreso desde cada ficha. Esta candidata no acredita compatibilidad con una implementación distinta de la base exacta indicada.
+El revisor ejecutó el parser/módulo aislado: 93/93 fichas aceptadas y 70/70 IDs resueltos. La regresión usa matchers nativos del Jest del proyecto; no depende de `jest-extended`. Incluye Forearms y Lower back como geometrías sin ruta directa ni detalle heredado. No se ejecutaron TypeScript completo, Jest completo, APK, teléfono ni TalkBack en este entorno. Claude debe ejecutar `tsc`, lint, Jest y la ruta real en ambos idiomas antes de integrar. Debe comprobar selección desde atlas/lista, conteo, filtro de equipo, apertura y regreso desde cada ficha. Esta candidata no acredita compatibilidad con una implementación distinta de la base exacta indicada.
