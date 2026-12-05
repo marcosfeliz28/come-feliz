@@ -4037,3 +4037,7 @@ Sin nuevo dictamen en la sala canónica ni cambios del Plan de Noche. El mapa `1
 ### 2026-12-05 10:30 AST · Dot · Seguimiento
 
 Sin cambios en la sala canónica ni en el Plan de Noche. El registro de imágenes no encontró pares exactos aprobados para las 33 fichas nuevas del mapa. Tres movimientos del archivo de video propio coinciden por metadatos; se comprueba disponibilidad de los originales, dos fases, equipo y calidad nativa antes de contar reutilización. Los tres pilotos siguen en preparación sin generar ni gastar. No integrar la candidata hasta superar el control visual. Sin cambios en el APK pendiente de autorización ni en las auditorías externas. No hubo fusión ni publicación.
+
+### 2026-12-05 11:00 AST · Dot · Seguimiento
+
+Sin dictamen nuevo en la sala canónica ni cambios del Plan de Noche. Cuatro clips del archivo propio se cotejaron con Git y se revisaron: sus fotogramas nativos de 1280×720 solo sirven como guía de postura para tres movimientos; no cubren el máster. Las 33 fichas nuevas tienen guion ES/EN por fase, equipo, cámara y criterio de descarte; no son imágenes producidas. Los tres pilotos HD están cotizados y esperan confirmación antes de usar créditos. Próximo lote: comprobar esos tres pares a tamaño móvil y conservar la exigencia de medios de la candidata. APK de Deshacer aún sin instalar. Sin fusión ni publicación.
