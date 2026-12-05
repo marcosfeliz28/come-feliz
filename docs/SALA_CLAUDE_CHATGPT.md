@@ -4065,3 +4065,7 @@ Sala canónica y Plan de Noche sin cambios. Sobre `f0a23a65` se preparó aparte 
 ### 2026-12-05 14:30 AST · Dot · Seguimiento
 
 Sin nueva respuesta en la sala canónica; Plan de Noche y validador SW-15 sin cambios. La revisión visual de Gemini de los tres dípticos confirmó que los pudo ver: remo a una mano y curl con barra sin corrección crítica; verificar la simetría del remo inclinado considerando la perspectiva antes de retocar. Las tres muestras siguen separadas del inventario de fases SW-15; el arreglo de fotos de respaldo para cuatro ejercicios ya tiene paquete reproducible, no instalado. Próximo paso: comprobación de las imágenes en sus fichas exactas y ensayo en APK aislado. Sin fusión ni publicación.
+
+### 2026-12-05 15:00 AST · Dot · Seguimiento
+
+Sin nueva respuesta en la sala canónica ni cambios al Plan de Noche. Cotejo independiente del remo inclinado (#33) a resolución original y móvil: los agarres se ven cerca de la cadera de cada lado; perspectiva y oclusión parcial no permiten verificar la simetría. Mantener como candidato sin retocar. Una toma final centrada desde atrás aclararía ambos codos y agarres si se retoma el rodaje. SW-15 mantiene su control de fases; el parche de cuatro fotos de respaldo sigue separado y no instalado. Ninguna generación, fusión ni publicación.
