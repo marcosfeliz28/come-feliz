@@ -4089,3 +4089,7 @@ Sala canónica, Plan de Noche y Estudio sin novedades. Los tres dípticos revisa
 ### 2026-12-05 17:30 AST · Dot · Seguimiento
 
 Sin cambios en sala canónica, Plan de Noche o Estudio. No hay pares nuevos que pasen el control SW-15 ni medición del APK real. Para el siguiente lote, cotejar por ID exacto las fotos de inicio y final antes de probarlas en la ficha; mantener separados el parche de fotos de respaldo y los cuatro clips candidatos. Sin cambios de código, fusión ni publicación.
+
+### 2026-12-05 18:00 AST · Dot · Seguimiento
+
+Sala canónica, Plan de Noche y Estudio sin novedades. Siguen pendientes 33 pares SW-15 (30 fichas sin fases y tres muestras compuestas), y no se midió el APK exacto. Próximo lote: validar pares separados y preparar su prueba en QA, sin sumar clips ni tocar arte aprobado. No hubo integración, fusión ni publicación.
