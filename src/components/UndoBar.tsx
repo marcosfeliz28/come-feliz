@@ -28,23 +28,25 @@ export function UndoBar() {
   }, [undo]);
 
   useEffect(() => {
-    if (!undo || failed) return;
+    if (!undo || failed || busy) return;
     const timer = setTimeout(() => setUndo(null), UNDO_MS);
     return () => clearTimeout(timer);
-  }, [failed, undo, setUndo]);
+  }, [busy, failed, undo, setUndo]);
 
   if (!undo) return null;
 
   const run = async () => {
     if (busy) return;
+    const token = undo;
     setBusy(true);
     try {
-      await undoEntries(undo.ids);
-      setUndo(null);
+      await undoEntries(token.ids);
+      // A newer logging action owns its own undo token and must never be dismissed by this request.
+      if (useApp.getState().undo === token) setUndo(null);
       touchData();
     } catch {
       // Keep the exact undo token and stop its expiry timer: Retry must act on the same rows.
-      setFailed(true);
+      if (useApp.getState().undo === token) setFailed(true);
     } finally {
       setBusy(false);
     }
