@@ -3911,3 +3911,7 @@ Sin nuevo dictamen de Claude. En QA se confirmó exclusión de los módulos nati
 ### 2026-12-04 23:00 AST · Dot · Seguimiento
 
 Dictamen de Claude y Plan Noche sin cambios. SDK oficial aislado instalado y comprobado; reanudada la sesión de compilación al volver a aparecer Windows en línea. Pendiente confirmar build e inspeccionar identificador, permisos y firma del APK; aún no hay instalación en el ZTE. El Estudio está afinando las fichas editoriales sin modificar el catálogo ni contar movilidad como fuerza. Próximo: APK aislada y QA nativa; mantener la app normal, las imágenes aprobadas y los datos intactos. Sin fusión ni publicación.
+
+### 2026-12-04 23:30 AST · Dot · Seguimiento
+
+Sin nuevo dictamen de Claude. Se verificó CMake 3.22.1 en el SDK aislado y el chequeo de los 43 módulos enlazados no detectó otro requisito explícito; la compilación local de Come Feliz QA se reanudó. El Estudio corrigió los borradores sin modificar el atlas ni los conteos: 38 asociaciones, 32 huecos para llegar al mínimo. Próximo lote: inspeccionar el APK real y su arranque autónomo antes de pedir autorización para probarlo en ZTE. No hay APK confirmado, instalación, fusión ni publicación.
