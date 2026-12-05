@@ -3,6 +3,7 @@ import {
   DIRECT_MUSCLE_ZONES,
   DIRECT_MUSCLE_ZONES_BY_SIDE,
   directExercisesForZone,
+  directMapActive,
   directZoneFromAtlas,
   directZoneFromBodyZone,
   DIRECT_ZONE_TO_BODY_ZONE,
@@ -53,6 +54,13 @@ describe('SW-15 direct muscle map', () => {
     expect(directZoneFromAtlas('deltoids', 'back')).toBe('deltoide-posterior');
     expect(directZoneFromAtlas('forearms', 'front')).toBeNull();
     expect(directZoneFromAtlas('lowerBack', 'back')).toBeNull();
+  });
+
+  it('keeps full-catalog navigation separate from a saved muscle preference', () => {
+    expect(directMapActive('muscle', false, false, 'muscles')).toBe(true);
+    expect(directMapActive('muscle', false, true, 'muscles')).toBe(false);
+    expect(directMapActive('muscle', true, false, 'muscles')).toBe(false);
+    expect(directMapActive('zones', false, false, 'muscles')).toBe(false);
   });
 
   it('connects broad 2D shapes to a direct default and leaves finer areas to accessible labels', () => {
