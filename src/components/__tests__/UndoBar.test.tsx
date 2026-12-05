@@ -31,6 +31,7 @@ beforeEach(() => {
 afterEach(() => {
   act(() => view?.unmount());
   view = null;
+  jest.useRealTimers();
 });
 
 const pressUndo = async () => {
@@ -52,6 +53,35 @@ describe('UndoBar verified result', () => {
     expect(mockedUndo).toHaveBeenCalledWith([303]);
     expect(useApp.getState().undo).toBeNull();
     expect(useApp.getState().dataVersion).toBe(1);
+  });
+
+  it('does not let the offer expire while the exact delete is still pending', async () => {
+    jest.useFakeTimers();
+    let finish!: () => void;
+    mockedUndo.mockImplementationOnce(() => new Promise<void>((resolve) => {
+      finish = resolve;
+    }));
+    await act(async () => {
+      view = create(<UndoBar />);
+    });
+
+    const button = view!.root.find((node) => node.props.accessibilityRole === 'button');
+    let pending!: Promise<void>;
+    await act(async () => {
+      pending = button.props.onPress();
+      await Promise.resolve();
+    });
+    act(() => {
+      jest.advanceTimersByTime(15_000);
+    });
+
+    expect(useApp.getState().undo).toEqual({ message: 'Arroz añadido', ids: [303] });
+
+    await act(async () => {
+      finish();
+      await pending;
+    });
+    expect(useApp.getState().undo).toBeNull();
   });
 
   it('keeps the same token and exposes Retry when deletion fails', async () => {
