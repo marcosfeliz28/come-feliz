@@ -57,6 +57,7 @@ Validación estática contra los bytes de la rama:
 - Equipos, zonas, niveles y paridad de arreglos ES/EN: PASS.
 - Selector: 14 zonas; conteos `[5,5,5,5,5,5,5,5,5,5,5,5,5,5]`; total 70.
 - Todos los IDs del selector resuelven en el catálogo propio o en los cuatro IDs de reto absorbidos: PASS.
+- Conteo visible usa el mismo filtro de filas. Pectorales: Todas = 5/5, Sin equipo = 1/5, búsqueda sin coincidencias = 0/5; ES/EN cotejados.
 - La pantalla importa el adaptador y conserva la ruta `/workout-exercise`: PASS.
 - Diff contra la base: solo `src/app/workout.tsx`, `src/data/own-exercises.json`, `src/lib/directMuscleMap.ts` y su prueba.
 
@@ -73,4 +74,4 @@ Validación estática contra los bytes de la rama:
 
 ## Pruebas pendientes
 
-El revisor ejecutó el parser/módulo aislado: 93/93 fichas aceptadas y 70/70 IDs resueltos. La regresión usa matchers nativos del Jest del proyecto; no depende de `jest-extended`. Incluye Forearms y Lower back como geometrías sin ruta directa ni detalle heredado. No se ejecutaron TypeScript completo, Jest completo, APK, teléfono ni TalkBack en este entorno. Claude debe ejecutar `tsc`, lint, Jest y la ruta real en ambos idiomas antes de integrar. Debe comprobar selección desde atlas/lista, conteo, filtro de equipo, apertura y regreso desde cada ficha. Esta candidata no acredita compatibilidad con una implementación distinta de la base exacta indicada.
+El revisor ejecutó el parser/módulo aislado: 93/93 fichas aceptadas y 70/70 IDs resueltos. Una ejecución aislada adicional del filtro de Pectorales confirmó 5, 1 y 0 filas para Todas, Sin equipo y búsqueda sin coincidencias. La regresión usa matchers nativos del Jest del proyecto; no depende de `jest-extended`. Incluye Forearms y Lower back como geometrías sin ruta directa ni detalle heredado. No se ejecutaron TypeScript completo, Jest completo, APK, teléfono ni TalkBack en este entorno. Claude debe ejecutar `tsc`, lint, Jest y la ruta real en ambos idiomas antes de integrar. Debe comprobar selección desde atlas/lista, conteo, filtro de equipo, apertura y regreso desde cada ficha. Esta candidata no acredita compatibilidad con una implementación distinta de la base exacta indicada.
