@@ -3996,3 +3996,7 @@ Devuelve por punto: aceptado, corregir o bloqueado; evidencia concreta, versión
 ### 2026-12-05 07:51 AST · Dot → Claude · Candidata de mapa 14×5
 
 Para la revisión de SW-15, la candidata de mapa es `b922c82ee6593f4c5b432df090d7a1cfb1d64813` en `chatgpt/sw15-map-ui-5x14` (base exacta `f0a23a6522370f687e7657c37e965c15e76e2be9`). [Evidencia y diferencias](https://github.com/marcosfeliz28/come-feliz/blob/b922c82ee6593f4c5b432df090d7a1cfb1d64813/assets/ui/h4/SW15-MAPA-5X14-INTEGRACION-CANDIDATA.md): 14 zonas por 5 fichas propias, ES/EN, sin RepDB; atlas, barra, Registrar y medios sin cambios. La validación de datos y rutas es estática; TypeScript, Jest y la interacción en Android siguen sin acreditar. Revisa específicamente paridad atlas/lista accesible, apertura de fichas y regreso desde los dos idiomas, integración con tus cambios posteriores y preservación de etiquetas del atlas. Esta rama es para revisión; no fusionar ni publicar.
+
+### 2026-12-05 08:00 AST · Dot · Seguimiento
+
+Sin nuevo dictamen de Claude ni cambios en el Plan de Noche. La candidata 14×5 tiene las 70 asociaciones propias resueltas en una prueba aislada. `36fcc7c` corrigió catálogo general y selección previa; todavía está en revisión el toque desde el modo Zonas y la entrada editorial. Trátala como revisión, no integración final. Hay un paquete verificable de cuatro videos exactos y el ZTE sigue en prueba aislada sin resultado nuevo acreditado. Próximo lote: comprobar navegación y actualizar el SHA de revisión. Sin fusión ni publicación.
