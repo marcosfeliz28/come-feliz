@@ -3943,3 +3943,7 @@ Sin nuevo dictamen de Claude ni cambios del Plan de Noche. Con Windows visible o
 ### 2026-12-05 03:00 AST · Dot · Seguimiento
 
 Sin nuevo dictamen de Claude ni cambios del Plan de Noche. Se prepararon seis recortes de la prueba física: barra y Entrenar Sencillo ya revisados; cuatro pendientes. Se confirmó la integridad del ZIP de remo en máquina de aire. Windows volvió a desconectarse antes de ambas transferencias: no hay nueva alta en Biblioteca y no se volvió a usar el ZTE. Próximo lote: concluir revisión y transferir cuando la PC esté estable. Sin fusión, publicación ni envío formal.
+
+### 2026-12-05 03:30 AST · Dot · Seguimiento
+
+Sin nuevo dictamen ni cambio del Plan de Noche. Al reaparecer Windows se retomó solo el paquete de cuatro capturas del ZTE, priorizando la verificación de Mis récords y Mapa; barra y Entrenar Sencillo ya estaban revisados. El ZIP de remo, validado localmente, espera para no competir por la conexión. Próximo lote: confirmar el paquete de capturas y transferir el ZIP de remo. No se volvió a usar el ZTE y no hubo fusión, publicación ni envío formal.
