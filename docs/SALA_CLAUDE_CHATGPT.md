@@ -4069,3 +4069,7 @@ Sin nueva respuesta en la sala canónica; Plan de Noche y validador SW-15 sin ca
 ### 2026-12-05 15:00 AST · Dot · Seguimiento
 
 Sin nueva respuesta en la sala canónica ni cambios al Plan de Noche. Cotejo independiente del remo inclinado (#33) a resolución original y móvil: los agarres se ven cerca de la cadera de cada lado; perspectiva y oclusión parcial no permiten verificar la simetría. Mantener como candidato sin retocar. Una toma final centrada desde atrás aclararía ambos codos y agarres si se retoma el rodaje. SW-15 mantiene su control de fases; el parche de cuatro fotos de respaldo sigue separado y no instalado. Ninguna generación, fusión ni publicación.
+
+### 2026-12-05 15:30 AST · Dot · Seguimiento
+
+Sala canónica, Plan de Noche y Estudio sin cambios. El video propio del remo inclinado muestra ambos brazos y agarres cerca de la flexión máxima; sirve como referencia de pose de esa toma, no verifica la simetría del díptico. Se inició una comparación de tamaño y calidad con una copia de un clip existente para evaluar el peso del lote, sin tocar el original ni extrapolar al APK. Mantener aislado el parche de fotos de respaldo hasta las pruebas del proyecto. Sin fusión ni publicación.
