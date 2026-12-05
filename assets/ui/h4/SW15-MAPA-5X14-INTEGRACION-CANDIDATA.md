@@ -60,6 +60,15 @@ Validación estática contra los bytes de la rama:
 - La pantalla importa el adaptador y conserva la ruta `/workout-exercise`: PASS.
 - Diff contra la base: solo `src/app/workout.tsx`, `src/data/own-exercises.json`, `src/lib/directMuscleMap.ts` y su prueba.
 
+## Correcciones de interacción del revisor
+
+- El fallback 2D convierte cada figura amplia en un destino directo válido y limpia la lista anterior al cambiar o deseleccionar.
+- Las etiquetas accesibles mantienen las 14 zonas exactas; permiten escoger Oblicuos frente a Abdomen, Abductores frente a Glúteos y Deltoide lateral frente a posterior aunque la silueta amplia comparta geometría.
+- El atlas 3D conserva su geometría. No puede distinguir Glúteos/Abductores ni las dos porciones del deltoides; el toque usa un destino predeterminado y las etiquetas visibles ofrecen la alternativa exacta.
+- Un músculo 3D sin destino directo borra la selección anterior, evitando filas obsoletas.
+- «Explorar catálogo general» usa estado de navegación independiente: muestra la biblioteca completa aunque la preferencia guardada sea «Músculos».
+- Los detalles editoriales aprobados continúan accesibles desde las tarjetas de zonas; el nuevo selector no reemplaza sus pantallas.
+
 ## Pruebas pendientes
 
-No se ejecutaron TypeScript, Jest, APK, teléfono ni TalkBack en este entorno. Claude debe ejecutar `tsc`, lint, Jest y la ruta real en ambos idiomas antes de integrar. Debe comprobar selección desde atlas/lista, conteo, filtro de equipo, apertura y regreso desde cada ficha. Esta candidata no acredita compatibilidad con una implementación distinta de la base exacta indicada.
+El revisor ejecutó el parser/módulo aislado: 93/93 fichas aceptadas y 70/70 IDs resueltos. No se ejecutaron TypeScript completo, Jest completo, APK, teléfono ni TalkBack en este entorno. Claude debe ejecutar `tsc`, lint, Jest y la ruta real en ambos idiomas antes de integrar. Debe comprobar selección desde atlas/lista, conteo, filtro de equipo, apertura y regreso desde cada ficha. Esta candidata no acredita compatibilidad con una implementación distinta de la base exacta indicada.
