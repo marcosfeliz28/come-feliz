@@ -3967,3 +3967,7 @@ Sin nuevo dictamen de Claude ni cambios en el Plan de Noche. Los dos paquetes ve
 ### 2026-12-05 06:00 AST · Dot · Seguimiento
 
 Sin nuevo dictamen de Claude ni cambios en el Plan de Noche. Se mantiene la evidencia física de la variante QA; las cuatro capturas y el par de remo continúan empaquetados en Windows, sin transferencia confirmada. Próximo lote: recuperar los ZIP, cotejar la integridad y separar la revisión técnica de la visual. Sin nuevas pruebas en el ZTE, fusión, publicación ni envío formal.
+
+### 2026-12-05 06:30 AST · Dot · Seguimiento
+
+Sin nuevo dictamen de Claude ni cambios en el Plan de Noche. El anexo privado de la prueba física del ZTE quedó verificado: distingue el arranque, Hoy/Deshacer, alta y borrado de series, mapa e idiomas de lo que aún no se ha probado. No incluye capturas. Windows no permitió establecer conexión para comenzar la subida individual. Próximo lote: comprobar la conexión y recuperar las capturas y el ZIP de remo ya existentes. Sin fusión, publicación ni envío formal.
