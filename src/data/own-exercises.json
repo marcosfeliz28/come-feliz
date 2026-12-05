@@ -3420,5 +3420,103 @@
     "musculos_en": [
       "Rectus abdominis"
     ]
+  },
+  {
+    "id": "cf-sw15-chest-supported-db-row",
+    "nombre": "Remo con dos mancuernas y pecho apoyado",
+    "nombre_en": "Chest-supported two-dumbbell row",
+    "zona": "back",
+    "musculos": [
+      "Dorsal ancho",
+      "Romboides"
+    ],
+    "equipo": "mancuerna",
+    "nivel": "intermedio",
+    "pasos": [
+      "Ajusta un banco inclinado estable. Apoya el pecho sobre el respaldo, planta ambos pies y deja que las mancuernas cuelguen a cada lado.",
+      "Lleva los codos hacia atrás y cerca del torso hasta que las mancuernas queden junto a las costillas. Mantén el pecho apoyado.",
+      "Baja las mancuernas con control hasta extender los brazos, sin cambiar la posición del pecho."
+    ],
+    "errores": [
+      "Despegar el pecho del banco para ganar recorrido.",
+      "Encoger los hombros o abrir demasiado los codos."
+    ],
+    "pasos_en": [
+      "Set a stable incline bench. Rest your chest on the backrest, plant both feet and let the dumbbells hang at your sides.",
+      "Drive your elbows back and close to your torso until the dumbbells are beside your ribs. Keep your chest supported.",
+      "Lower the dumbbells under control until your arms straighten, without shifting your chest."
+    ],
+    "errores_en": [
+      "Lifting your chest off the bench to gain range.",
+      "Shrugging your shoulders or flaring your elbows too far."
+    ],
+    "musculos_en": [
+      "Latissimus dorsi",
+      "Rhomboids"
+    ]
+  },
+  {
+    "id": "cf-sw15-leg-curl",
+    "nombre": "Curl femoral tumbado boca abajo en máquina",
+    "nombre_en": "Prone machine leg curl",
+    "zona": "legs",
+    "musculos": [
+      "Isquiotibiales"
+    ],
+    "equipo": "maquina",
+    "nivel": "principiante",
+    "pasos": [
+      "Túmbate boca abajo en una máquina de curl. Alinea las rodillas con el eje de giro y acomoda el rodillo por encima de los talones.",
+      "Mantén las caderas apoyadas y flexiona ambas rodillas para acercar los talones a los glúteos, sin despegar la pelvis.",
+      "Extiende lentamente las rodillas y vuelve a la posición inicial sin dejar caer la carga."
+    ],
+    "errores": [
+      "Levantar las caderas o arquear la espalda para completar la flexión.",
+      "Empezar con un tirón o dejar caer la carga al extender las piernas."
+    ],
+    "pasos_en": [
+      "Lie face down on a leg-curl machine. Line up your knees with the pivot and position the roller just above your heels.",
+      "Keep your hips on the pad and bend both knees to draw your heels toward your glutes without lifting your pelvis.",
+      "Slowly straighten your knees and return to the start without letting the weight drop."
+    ],
+    "errores_en": [
+      "Lifting your hips or arching your back to finish the curl.",
+      "Jerking the weight at the start or letting it drop as you straighten your legs."
+    ],
+    "musculos_en": [
+      "Hamstrings"
+    ]
+  },
+  {
+    "id": "cf-sw15-banded-standing-curl",
+    "nombre": "Curl femoral de pie a una pierna con minibanda",
+    "nombre_en": "Standing single-leg hamstring curl with a miniband",
+    "zona": "legs",
+    "musculos": [
+      "Isquiotibiales"
+    ],
+    "equipo": "banda",
+    "nivel": "principiante",
+    "pasos": [
+      "Coloca una minibanda alrededor de los tobillos. Ponte de pie con una mano sobre un apoyo firme y carga el peso en una pierna.",
+      "Con los muslos casi paralelos, dobla la rodilla libre y lleva el talón hacia atrás sin mover la cadera.",
+      "Baja lentamente hasta recuperar la posición inicial. Haz lo mismo con la otra pierna."
+    ],
+    "errores": [
+      "Llevar el muslo hacia atrás o inclinar el tronco para subir más.",
+      "Girar la pelvis o perder el apoyo del pie que queda en el suelo."
+    ],
+    "pasos_en": [
+      "Loop a miniband around your ankles. Stand with one hand on a stable support and shift your weight onto one leg.",
+      "Keep your thighs nearly parallel, bend the free knee and bring your heel back without moving your hip.",
+      "Lower slowly to the start. Repeat on the other leg."
+    ],
+    "errores_en": [
+      "Moving your thigh back or leaning to lift the heel higher.",
+      "Twisting your pelvis or letting your supporting foot lose contact with the floor."
+    ],
+    "musculos_en": [
+      "Hamstrings"
+    ]
   }
 ]
