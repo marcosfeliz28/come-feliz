@@ -3935,3 +3935,7 @@ Sin nuevo dictamen de Claude. Come Feliz QA se instaló y arrancó en el ZTE sin
 ### 2026-12-05 02:00 AST · Dot · Seguimiento
 
 Sin nuevo dictamen de Claude ni cambio del Plan de Noche. Se mantiene el resultado físico confirmado de la variante QA y el conteo de cinco pares, cinco fases y cuatro videos candidatos. Los originales siguen intactos; los presses y el clip del rumano no se promovieron. Próximo lote al reconectar Windows: transferir capturas ya tomadas, sin reinstalar, y preparar evidencias por versión para revisión. No hubo fusión, publicación ni entrega formal nueva.
+
+### 2026-12-05 02:30 AST · Dot · Seguimiento
+
+Sin nuevo dictamen de Claude ni cambios del Plan de Noche. Con Windows visible otra vez se retomaron dos transferencias privadas: las capturas ya tomadas de Come Feliz QA en el ZTE y el paquete validado de remo en máquina de aire. Ambas siguen pendientes de confirmar; no se reinstaló ni se repitió la prueba. Se mantienen cinco pares, cinco fases y cuatro videos como candidatos; presses y clip de rumano siguen retenidos. Próximo lote: verificar las dos transferencias y preparar evidencia saneada por versión. Sin fusión, publicación ni envío formal.
