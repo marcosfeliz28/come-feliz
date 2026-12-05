@@ -15,6 +15,15 @@ import { FEATURES } from '../config';
 import { ESPALDA_V21_THUMBS } from '../data/espaldaV21Thumbs';
 import { currentLocale } from '../i18n';
 import { exerciseThumb } from '../lib/exerciseThumb';
+import {
+  DIRECT_MAP_COPY,
+  DIRECT_MUSCLE_ZONE_INFO,
+  DIRECT_MUSCLE_ZONES_BY_SIDE,
+  DIRECT_ZONE_TO_ATLAS,
+  directExercisesForZone,
+  directZoneFromAtlas,
+  type DirectMuscleZone,
+} from '../lib/directMuscleMap';
 import { MUSCLE_INFO } from '../lib/muscles';
 import { filterOwnList, OWN_GEAR, type OwnGear, ownExercises } from '../lib/ownExercises';
 import { DETAIL_FOR_CARD, detailForMuscle, exercisesForZone, TRAINING_ZONES, type TrainingZone } from '../lib/trainingZones';
@@ -25,7 +34,6 @@ import {
   exploreCatalog,
   initialSelection,
   MUSCLE_NAMES_KV,
-  muscleChoices,
   type MuscleNames,
   sanitizeMuscleNames,
   type Selection,
@@ -55,6 +63,8 @@ export default function WorkoutScreen() {
   // Photo cards by body zone are the main view; the body map («Ver por músculo») stays one tap away.
   const [view, setView] = useState<'zones' | 'muscle'>('zones');
   const [card, setCard] = useState<TrainingZone | null>(null);
+  // Exact SW-15 direct area. It is separate from the legacy simple-zone selection so the approved atlas geometry stays untouched.
+  const [directZone, setDirectZone] = useState<DirectMuscleZone | null>(null);
   const searching = query.trim().length > 0;
   // Entrenar V2.1: the direct Espalda card lists its exercises as one-column photo rows (every id that has an approved photo).
   const photoList = view === 'zones' && card === 'back' && !searching;
@@ -84,18 +94,27 @@ export default function WorkoutScreen() {
         gear,
         locale,
       });
+    if (view === 'muscle' && selection.names === 'muscles')
+      return filterOwnList(directExercises, { query: '', gear, locale });
     return mapExercises;
-  }, [searching, view, card, query, gear, locale, mapExercises]);
-  const muscleEmpty = !searching && view === 'muscle' && mapEmpty;
+  }, [searching, view, card, query, gear, locale, mapExercises, selection.names, directExercises]);
+  const directMode = view === 'muscle' && !searching && selection.names === 'muscles';
+  const directExercises = useMemo(
+    () => (directZone ? directExercisesForZone(ownExercises(), directZone) : []),
+    [directZone],
+  );
+  const muscleEmpty = !searching && view === 'muscle' && (directMode ? directZone !== null && directExercises.length === 0 : mapEmpty);
 
   const changeMode = (next: MuscleNames) => {
     setSelection((s) => changeNames(s, next));
+    setDirectZone(null);
     kvSet(MUSCLE_NAMES_KV, next).catch(() => {});
   };
 
   // A zone or muscle picked on one side can't stay selected after switching to the other side's list.
   const changeSideTo = (next: BodySide) => {
     setSide(next);
+    setDirectZone(null);
     setSelection((s) => changeSide(s, next));
   };
 
@@ -197,16 +216,18 @@ export default function WorkoutScreen() {
             <>
               <Atlas3D
                 side={side}
-                selected={selection.muscle}
+                selected={directZone ? DIRECT_ZONE_TO_ATLAS[directZone] : selection.muscle}
                 lang={locale}
-                onSelect={(m) =>
+                onSelect={(m) => {
+                  const next = directZoneFromAtlas(m, side);
+                  if (next) setDirectZone(next);
                   setSelection((s) => ({
                     ...s,
                     names: 'muscles',
                     zone: MUSCLE_INFO[m].zone,
                     muscle: m,
-                  }))
-                }
+                  }));
+                }}
                 onUnavailable={() => setAtlasOk(false)}
               />
               {/* With the 3D on, the same choice is always listed under it, for screen readers (the 3D view is not read). */}
@@ -237,21 +258,31 @@ export default function WorkoutScreen() {
         </Card>
       )}
 
-      {view === 'muscle' && !searching && selection.names === 'muscles' && (
+      {directMode && (
         <Card style={{ gap: spacing.md }}>
-          <SectionTitle>{t('workout.musclesTitle')}</SectionTitle>
+          <SectionTitle>{DIRECT_MAP_COPY[locale].title}</SectionTitle>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-            {muscleChoices(side, selection.zone).map((m) => (
-              <Chip
-                key={m}
-                label={MUSCLE_INFO[m].technical[locale]}
-                accessibilityLabel={MUSCLE_INFO[m].technical[locale]}
-                selected={selection.muscle === m}
-                icon={selection.muscle === m ? 'checkmark' : undefined}
-                onPress={() => setSelection((s) => selectMuscle(s, m))}
-              />
-            ))}
+            {DIRECT_MUSCLE_ZONES_BY_SIDE[side].map((zone) => {
+              const info = DIRECT_MUSCLE_ZONE_INFO[zone];
+              const count = directExercisesForZone(ownExercises(), zone).length;
+              const selected = directZone === zone;
+              return (
+                <Chip
+                  key={zone}
+                  label={info.label[locale]}
+                  accessibilityLabel={`${info.label[locale]}. ${DIRECT_MAP_COPY[locale].count(count)}`}
+                  selected={selected}
+                  icon={selected ? 'checkmark' : undefined}
+                  onPress={() => setDirectZone(selected ? null : zone)}
+                />
+              );
+            })}
           </View>
+          {directZone ? (
+            <Small>{DIRECT_MAP_COPY[locale].count(directExercises.length)}</Small>
+          ) : (
+            <Small>{DIRECT_MAP_COPY[locale].choose}</Small>
+          )}
         </Card>
       )}
 
@@ -280,7 +311,7 @@ export default function WorkoutScreen() {
         </Card>
       )}
 
-      {showGrid ? null : muscleEmpty ? (
+      {showGrid ? null : directMode && !directZone ? null : muscleEmpty ? (
         <EmptyState icon="barbell-outline" object={HIGGSFIELD_EMPTY.workout} text={t('workout.muscleEmpty')} />
       ) : exercises.length === 0 ? (
         <EmptyState icon="search-outline" text={t('workout.noResults')} />
