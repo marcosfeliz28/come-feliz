@@ -1,0 +1,105 @@
+{
+  "schema": "come-feliz.sw15-review.v1",
+  "created_at": "2026-12-05T00:00:00Z",
+  "status": "CANDIDATE_REVIEW_ONLY",
+  "base": {
+    "repository": "marcosfeliz28/come-feliz",
+    "commit": "f0a23a6522370f687e7657c37e965c15e76e2be9",
+    "requested_route": "Sw15ExerciseMedia",
+    "requested_route_found": false,
+    "actual_media_entrypoint": "src/components/OwnExerciseMedia.tsx",
+    "app_integration": false
+  },
+  "sources": [
+    {
+      "name": "Come-Feliz-Candidatos-Visuales-2026-12-05-R2.zip",
+      "library_file_id": "libfile_fde3_f-b1fb5f233d1c8191ba13c819513fddf0_00021c7591648191a2873caeaff1ea36",
+      "sha256": "ef0e756188567556abfb9f82d158c1e6640df2a32b5ab2e8abaaeabef271d36b"
+    },
+    {
+      "name": "Come-Feliz-Correcciones-Smith-y-Movilidad-2026-12-05.zip",
+      "library_file_id": "libfile_fde3_f-1d4e41330b6c8191b4cf7609184cd802_00021c7591648191a2873caeaff1ea36",
+      "sha256": "a26255d4dd2bfe10d314e0f94e24de1c449fa66e8495529bb2cadfdc311e55f9"
+    }
+  ],
+  "transform": {
+    "engine": "ImageMagick convert",
+    "source_dimensions": [2048, 1360],
+    "left_crop": "1016x1360+0+0",
+    "right_crop": "1016x1360+1032+0",
+    "excluded_center_columns": "x=1016..1031",
+    "output_dimensions": [1016, 1360],
+    "encoding": "webp-lossless",
+    "generation": false,
+    "retouch": false,
+    "resize": false
+  },
+  "pairs": [
+    {
+      "id": "pantorrilla-en-maquina-sentado",
+      "catalog_variant": "máquina sentada",
+      "source_file": "pantorrilla-en-maquina-sentado.webp",
+      "source_sha256": "2de49714300c0b440c9a09f01ff88e1a8c7145c8065edff3bc57f6b73d95c038",
+      "phase_evidence": "inicio con talones bajos; final con flexión plantar y talones elevados; asiento y máquina conservan identidad",
+      "files": {
+        "inicio": {"path": "media/pantorrilla-en-maquina-sentado-inicio.webp", "sha256": "1e9626e858b96690658841c3e8e05b26999a3b48f2a436f4b0265e3841358a4b"},
+        "final": {"path": "media/pantorrilla-en-maquina-sentado-final.webp", "sha256": "b94b35ac968331900e56247e1e51b9a975fae5c9004d5d74d7b9b019a5754cd0"}
+      },
+      "status": "CANDIDATE_REVIEW_ONLY"
+    },
+    {
+      "id": "curl-martillo",
+      "catalog_variant": "mancuernas, agarre neutro",
+      "source_file": "curl-martillo.webp",
+      "source_sha256": "8cad0eae03ef394c7aa25e82cb33b85ddfd92ed65a497c287dc695c75a5498fd",
+      "phase_evidence": "inicio con brazos extendidos; final con codos flexionados y agarre neutro; mismo atleta y equipo",
+      "files": {
+        "inicio": {"path": "media/curl-martillo-inicio.webp", "sha256": "23ca62d168a0e4b67ec0bae2af7663c5f087c43ef0a81e0a6022898e21fecbc7"},
+        "final": {"path": "media/curl-martillo-final.webp", "sha256": "cad83a236ffc0b4a70081c623147464d929712af14da55cfd1f5f53207cbe7a9"}
+      },
+      "status": "CANDIDATE_REVIEW_ONLY"
+    },
+    {
+      "id": "extension-de-triceps-con-mancuerna",
+      "catalog_variant": "sentado, una mancuerna con ambas manos",
+      "source_file": "extension-de-triceps-con-mancuerna.webp",
+      "source_sha256": "21d5cc75cf5b1d5afb05bb4070f51739ae1e49a159cdc22c1699ea786f0df5e3",
+      "phase_evidence": "inicio con codos flexionados detrás de la cabeza; final con extensión sobre la cabeza; misma mancuerna y banco",
+      "files": {
+        "inicio": {"path": "media/extension-de-triceps-con-mancuerna-inicio.webp", "sha256": "368610812860937f160171165f9d1e22b29ff02528694499cac583ac3520b563"},
+        "final": {"path": "media/extension-de-triceps-con-mancuerna-final.webp", "sha256": "e1d1dec199056a775d7c8fbfbba6b5b2468f6cd89fd7e8cd6e91de8fd85a6f3b"}
+      },
+      "status": "CANDIDATE_REVIEW_ONLY"
+    },
+    {
+      "id": "estiramiento-de-pecho-en-marco",
+      "catalog_variant": "movilidad en marco, sin mapa de fuerza",
+      "source_file": "estiramiento-de-pecho-en-marco.webp",
+      "source_sha256": "bc21824dc389e606befca8f9a38f1e4eec66b43b74ef42d8813b7dfac37a6416",
+      "phase_evidence": "inicio erguido con antebrazo en el marco; final con paso corto al frente; mismo marco y apoyo",
+      "files": {
+        "inicio": {"path": "media/estiramiento-de-pecho-en-marco-inicio.webp", "sha256": "ee2c36bb2e61d9a8f0c3abd7bb231c8a4c151374c154c471c1712182121660bc"},
+        "final": {"path": "media/estiramiento-de-pecho-en-marco-final.webp", "sha256": "e2a2ec7b2dee4628211273fe53a9e6ed13e7c647cc5a74dbd910d71eaea0ce42"}
+      },
+      "status": "CANDIDATE_REVIEW_ONLY"
+    }
+  ],
+  "excluded": [
+    {"id": "remo-en-maquina-con-apoyo", "reason": "RETAIN: continuidad del selector/pila pendiente"},
+    {"id": "levantarse-del-piso-sin-salto", "reason": "RETAIN: fase aislada y mecánica pendiente"},
+    {"id": "zancada-hacia-atras", "reason": "RETAIN: fase aislada y mecánica pendiente"},
+    {"id": "peso-muerto-rumano-en-smith", "reason": "RETAIN: fase baja aislada; no es par"},
+    {"id": "plancha-lateral-corta", "reason": "fase aislada; no es ficha completa"},
+    {"id": "toques-de-talon", "reason": "fase aislada; no es ficha completa"}
+  ],
+  "review": {
+    "technical_author": "PASS_ARCHIVO",
+    "technical_evidence": "hashes, dimensiones, crops y hoja de contacto a 320 px verificados",
+    "editorial_independent": "NO_VERIFICADO",
+    "product_independent": "NO_VERIFICADO",
+    "marcos_approval": "NO_VERIFICADO",
+    "app_integration": "NO",
+    "device_test": "NO"
+  }
+}
+

@@ -1,0 +1,6 @@
+id,variant,source_sha256,phase_coverage,technical_file_review,editorial_independent,product_independent,marcos_approval,app_integration,device_test,decision
+pantorrilla-en-maquina-sentado,"máquina sentada",2de49714300c0b440c9a09f01ff88e1a8c7145c8065edff3bc57f6b73d95c038,inicio+final,PASS_ARCHIVO,NO_VERIFICADO,NO_VERIFICADO,NO_VERIFICADO,NO,NO,CANDIDATE_REVIEW_ONLY
+curl-martillo,"mancuernas; agarre neutro",8cad0eae03ef394c7aa25e82cb33b85ddfd92ed65a497c287dc695c75a5498fd,inicio+final,PASS_ARCHIVO,NO_VERIFICADO,NO_VERIFICADO,NO_VERIFICADO,NO,NO,CANDIDATE_REVIEW_ONLY
+extension-de-triceps-con-mancuerna,"sentado; una mancuerna; ambas manos",21d5cc75cf5b1d5afb05bb4070f51739ae1e49a159cdc22c1699ea786f0df5e3,inicio+final,PASS_ARCHIVO,NO_VERIFICADO,NO_VERIFICADO,NO_VERIFICADO,NO,NO,CANDIDATE_REVIEW_ONLY
+estiramiento-de-pecho-en-marco,"movilidad; marco; sin mapa de fuerza",bc21824dc389e606befca8f9a38f1e4eec66b43b74ef42d8813b7dfac37a6416,inicio+final,PASS_ARCHIVO,NO_VERIFICADO,NO_VERIFICADO,NO_VERIFICADO,NO,NO,CANDIDATE_REVIEW_ONLY
+
