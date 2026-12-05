@@ -23,6 +23,7 @@ import {
   DIRECT_ZONE_TO_BODY_ZONE,
   DIRECT_ZONE_TO_EDITORIAL_MUSCLE,
   directAtlasMuscleOrNull,
+  directExerciseCountsForZone,
   directExercisesForZone,
   directMapActive,
   directZonesFromAtlas,
@@ -105,6 +106,13 @@ export default function WorkoutScreen() {
   const directExercises = useMemo(
     () => (directZone ? directExercisesForZone(ownExercises(), directZone) : []),
     [directZone],
+  );
+  const directSelectedCounts = useMemo(
+    () =>
+      directZone
+        ? directExerciseCountsForZone(ownExercises(), directZone, { query, gear, locale })
+        : null,
+    [directZone, query, gear, locale],
   );
   // What the list shows: the search over the whole library, a photo card's zone, or the body map's choice.
   const exercises = useMemo(() => {
@@ -329,13 +337,13 @@ export default function WorkoutScreen() {
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
             {visibleDirectZones.map((zone) => {
               const info = DIRECT_MUSCLE_ZONE_INFO[zone];
-              const count = directExercisesForZone(ownExercises(), zone).length;
+              const counts = directExerciseCountsForZone(ownExercises(), zone, { query, gear, locale });
               const selected = directZone === zone;
               return (
                 <Chip
                   key={zone}
                   label={info.label[locale]}
-                  accessibilityLabel={`${info.label[locale]}. ${DIRECT_MAP_COPY[locale].count(count)}`}
+                  accessibilityLabel={`${info.label[locale]}. ${DIRECT_MAP_COPY[locale].count(counts.shown, counts.total)}`}
                   selected={selected}
                   icon={selected ? 'checkmark' : undefined}
                   onPress={() => {
@@ -348,7 +356,11 @@ export default function WorkoutScreen() {
           </View>
           {directZone ? (
             <>
-              <Small>{DIRECT_MAP_COPY[locale].count(directExercises.length)}</Small>
+              <Small>
+                {directSelectedCounts
+                  ? DIRECT_MAP_COPY[locale].count(directSelectedCounts.shown, directSelectedCounts.total)
+                  : DIRECT_MAP_COPY[locale].count(0, 0)}
+              </Small>
               {directEditorialDetail && (
                 <Button
                   title={locale === 'es' ? 'Ver detalle editorial de la zona' : 'View editorial area details'}
