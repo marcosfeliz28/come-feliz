@@ -57,6 +57,30 @@ describe('UndoBar verified result', () => {
     expect(useApp.getState().dataVersion).toBe(1);
   });
 
+  it('does not let an already queued expiry from offer A dismiss newer offer B', async () => {
+    const callbacks: Array<() => void> = [];
+    jest.spyOn(global, 'setTimeout').mockImplementation(((callback: () => void) => {
+      callbacks.push(callback);
+      return callbacks.length;
+    }) as typeof setTimeout);
+    jest.spyOn(global, 'clearTimeout').mockImplementation(() => undefined);
+
+    await act(async () => {
+      view = create(<UndoBar />);
+    });
+    const expireA = callbacks[0];
+    const offerB = { message: 'Lentejas añadidas', ids: [404] };
+
+    act(() => {
+      useApp.getState().setUndo(offerB);
+    });
+    act(() => {
+      expireA();
+    });
+
+    expect(useApp.getState().undo).toBe(offerB);
+  });
+
   it('does not let the offer expire while the exact delete is still pending', async () => {
     jest.useFakeTimers();
     let finish!: () => void;

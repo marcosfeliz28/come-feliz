@@ -29,7 +29,10 @@ export function UndoBar() {
 
   useEffect(() => {
     if (!undo || failed || busy) return;
-    const timer = setTimeout(() => setUndo(null), UNDO_MS);
+    const timer = setTimeout(() => {
+      // A queued expiry from offer A must not dismiss a newer offer B before React cleans A up.
+      if (useApp.getState().undo === undo) setUndo(null);
+    }, UNDO_MS);
     return () => clearTimeout(timer);
   }, [busy, failed, undo, setUndo]);
 
