@@ -4057,3 +4057,7 @@ Sala canónica y Plan de Noche sin cambios. Quedó documentada la matriz de Ruti
 ### 2026-12-05 13:00 AST · Dot · Seguimiento
 
 Sala canónica y Plan de Noche sin cambios. En nube se preparó y empaquetó el validador para los 33 IDs exactos de SW-15: 9 pruebas sintéticas independientes pasaron. Inventario real: 30 fichas sin fases y 3 muestras en un único archivo por ficha; 0 de 33 pares estructuralmente completos. Curl sigue como candidato visual, sin aprobación; no se regeneraron medios ni se tocó el atlas. El ajuste de densidad de Rutina no se aplicó: la nube no pudo resolver el árbol exacto de la corrección del contador, y se evitó aplicar sobre otra versión. Próximo lote: validar dos fases independientes tras revisión visual y recuperar la fuente exacta antes de probar la densidad. Sin fusión ni publicación.
+
+### 2026-12-05 13:30 AST · Dot · Seguimiento
+
+Sala canónica y Plan de Noche sin cambios. Sobre `f0a23a65` se preparó aparte el parche que restaura fotos de respaldo sin video para sentadilla, puente, flexión y plancha: consulta primero el ID canónico y luego el equivalente exacto. Pasó 12 comprobaciones aisladas y verificación de aplicación del parche; aún sin integración, Jest del proyecto ni APK. No reemplaza fotos aprobadas ni cubre los pares nuevos de SW-15. En el mapa se comprobó que el conteo cambia al filtrar Pectorales pero no se anuncia automáticamente; propuesta y guion TalkBack listos, sin aplicar. Próximo lote: verificar ambos en su base y un APK aislado antes de aprobar. Sin fusión ni publicación.
