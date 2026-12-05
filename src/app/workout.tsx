@@ -38,7 +38,6 @@ import {
   sanitizeMuscleNames,
   type Selection,
   selectionResults,
-  selectMuscle,
   selectZone,
 } from '../lib/workoutSelection';
 import { spacing, useColors } from '../theme';
