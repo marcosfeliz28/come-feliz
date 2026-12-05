@@ -4093,3 +4093,7 @@ Sin cambios en sala canónica, Plan de Noche o Estudio. No hay pares nuevos que 
 ### 2026-12-05 18:00 AST · Dot · Seguimiento
 
 Sala canónica, Plan de Noche y Estudio sin novedades. Siguen pendientes 33 pares SW-15 (30 fichas sin fases y tres muestras compuestas), y no se midió el APK exacto. Próximo lote: validar pares separados y preparar su prueba en QA, sin sumar clips ni tocar arte aprobado. No hubo integración, fusión ni publicación.
+
+### 2026-12-05 18:30 AST · Dot · Seguimiento
+
+Sala canónica, Plan de Noche y Estudio sin novedades. Los APK QA registrados difieren en 61.556.405 bytes (+29%); aún no se conoce la causa. Próximo paso: cotejar los dos archivos por huella y comparar bibliotecas, recursos y medios sin recompilar. Los pares SW-15 siguen pendientes. Sin fusión ni publicación.
