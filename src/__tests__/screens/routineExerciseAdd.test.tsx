@@ -23,9 +23,11 @@ jest.mock('react-i18next', () => ({
 jest.mock('../../i18n', () => ({ currentLocale: () => mockLocale }));
 jest.mock('../../store/app', () => ({ useApp: () => jest.fn() }));
 jest.mock('../../lib/routineStore', () => ({
-  readRoutines: async () => mockRoutines,
-  writeRoutines: (routines: Routine[]) => mockWrite(routines),
   newRoutineId: (() => { let id = 0; return () => String(++id); })(),
+}));
+jest.mock('../../lib/personalRoutineUi', () => ({
+  openPersonalRoutineUiSession: async () => ({ ownerAppUserId: 'synthetic-owner', permit: {}, routines: mockRoutines }),
+  savePersonalRoutineUiSession: (_session: unknown, routines: Routine[]) => mockWrite(routines),
 }));
 jest.mock('../../lib/exerciseThumb', () => ({ exerciseThumb: () => undefined }));
 jest.mock('../../lib/workoutDisplay', () => ({ timedUnit: () => null }));

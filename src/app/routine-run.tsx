@@ -13,8 +13,8 @@ import { listWorkoutSetsForDate, type WorkoutSet } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { loadKeepingData } from '../lib/loadGuard';
 import { canonicalOwnId, ownExercise } from '../lib/ownExercises';
+import { readPersonalRoutinesForUi } from '../lib/personalRoutineUi';
 import { availableItems, type Routine, type RoutineItem, unavailableItems } from '../lib/routines';
-import { readRoutines } from '../lib/routineStore';
 import { font, spacing, useColors } from '../theme';
 
 /** What the person records in one routine: the records beaten, with the exercise they belong to. */
@@ -59,7 +59,7 @@ export default function RoutineRunScreen() {
   const [loadError, setLoadError] = useState(false);
   const alive = useRef(true);
   const load = useCallback(() => {
-    void loadKeepingData(readRoutines, (list) => setRoutine(list.find((r) => r.id === id) ?? null), setLoadError, () => alive.current);
+    void loadKeepingData(readPersonalRoutinesForUi, (list) => setRoutine(list.find((r) => r.id === id) ?? null), setLoadError, () => alive.current);
   }, [id]);
   useEffect(() => {
     alive.current = true;

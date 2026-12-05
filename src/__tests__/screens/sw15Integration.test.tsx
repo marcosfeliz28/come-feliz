@@ -59,7 +59,11 @@ jest.mock('../../lib/accountState', () => ({
   getLinkedAccount: jest.fn(async () => null),
   subscribeLinkedAccount: jest.fn(() => () => undefined),
 }));
-jest.mock('../../lib/routineStore', () => ({ readRoutines: jest.fn(async () => []) }));
+jest.mock('../../lib/personalRoutineUi', () => ({
+  openPersonalRoutineUiSession: jest.fn(async () => ({ ownerAppUserId: 'synthetic-owner', permit: {}, routines: [] })),
+  savePersonalRoutineUiSession: jest.fn(async () => undefined),
+  readPersonalRoutinesForUi: jest.fn(async () => []),
+}));
 jest.mock('../../db/repo', () => {
   const methods = new Map();
   return new Proxy({

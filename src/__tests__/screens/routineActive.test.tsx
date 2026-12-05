@@ -16,8 +16,8 @@ jest.mock('../../i18n', () => ({ currentLocale: () => 'es' }));
 jest.mock('../../db/repo', () => ({
   listWorkoutSetsForDate: jest.fn(async (date: string) => [{ id: 71, date, exercise: 'squat' }, { id: 98, date, exercise: 'squat' }]),
 }));
-jest.mock('../../lib/routineStore', () => ({
-  readRoutines: jest.fn(async () => [{ id: 'qa-routine', name: 'QA', items: [{ exercise: 'squat', sets: 3, reps: 10 }] }]),
+jest.mock('../../lib/personalRoutineUi', () => ({
+  readPersonalRoutinesForUi: jest.fn(async () => [{ id: 'qa-routine', name: 'QA', items: [{ exercise: 'squat', sets: 3, reps: 10 }] }]),
 }));
 jest.mock('../../lib/ownExercises', () => ({
   canonicalOwnId: (id: string) => id,
