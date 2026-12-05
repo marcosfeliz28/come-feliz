@@ -2,6 +2,7 @@ import {
   DIRECT_MUSCLE_ZONE_INFO,
   DIRECT_MUSCLE_ZONES,
   DIRECT_MUSCLE_ZONES_BY_SIDE,
+  directAtlasMuscleOrNull,
   directExercisesForZone,
   directMapActive,
   directZoneFromAtlas,
@@ -59,7 +60,12 @@ describe('SW-15 direct muscle map', () => {
     expect(directZoneFromAtlas('glutes', 'back')).toBeNull();
     expect(directZonesFromAtlas('glutes', 'back')).toEqual(['gluteos', 'abductores']);
     expect(directZoneFromAtlas('forearms', 'front')).toBeNull();
+    expect(directZonesFromAtlas('forearms', 'front')).toEqual([]);
+    expect(directAtlasMuscleOrNull('forearms', 'front')).toBeNull();
     expect(directZoneFromAtlas('lowerBack', 'back')).toBeNull();
+    expect(directZonesFromAtlas('lowerBack', 'back')).toEqual([]);
+    expect(directAtlasMuscleOrNull('lowerBack', 'back')).toBeNull();
+    expect(directAtlasMuscleOrNull('pectorals', 'front')).toBe('pectorals');
   });
 
   it('keeps full-catalog navigation separate from a saved muscle preference', () => {
