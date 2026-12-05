@@ -3518,5 +3518,39 @@
     "musculos_en": [
       "Hamstrings"
     ]
+  },
+  {
+    "id": "cf-sw15-side-lying-hip-abduction",
+    "nombre": "Abducción de cadera acostado de lado",
+    "nombre_en": "Bodyweight side-lying hip abduction",
+    "zona": "glutes",
+    "musculos": [
+      "Glúteo medio",
+      "Glúteo menor"
+    ],
+    "equipo": "ninguno",
+    "nivel": "principiante",
+    "pasos": [
+      "Acuéstate de lado. Flexiona la pierna de abajo para estabilizarte y deja extendida la de arriba, en línea con el tronco.",
+      "Eleva la pierna de arriba hacia el lado sin doblar la rodilla. Mantén la pelvis estable y los dedos del pie mirando al frente.",
+      "Baja con control hasta que la pierna vuelva a quedar alineada con el cuerpo. Repite y cambia de lado."
+    ],
+    "errores": [
+      "Rodar la pelvis hacia atrás o levantar la cintura para subir más.",
+      "Llevar el pie hacia adelante o girar los dedos hacia el techo."
+    ],
+    "pasos_en": [
+      "Lie on your side. Bend the bottom leg for stability and keep the top leg straight and in line with your torso.",
+      "Raise the top leg sideways without bending the knee. Keep your pelvis steady and your toes pointing forward.",
+      "Lower slowly until your leg is in line with your body again. Repeat, then switch sides."
+    ],
+    "errores_en": [
+      "Rolling your pelvis backward or hiking your hip to lift higher.",
+      "Swinging your foot forward or turning your toes toward the ceiling."
+    ],
+    "musculos_en": [
+      "Gluteus medius",
+      "Gluteus minimus"
+    ]
   }
 ]
