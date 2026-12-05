@@ -21,15 +21,16 @@ import {
   DIRECT_MUSCLE_ZONES_BY_SIDE,
   DIRECT_ZONE_TO_ATLAS,
   DIRECT_ZONE_TO_BODY_ZONE,
+  DIRECT_ZONE_TO_EDITORIAL_MUSCLE,
   directExercisesForZone,
   directMapActive,
-  directZoneFromAtlas,
-  directZoneFromBodyZone,
+  directZonesFromAtlas,
+  directZonesFromBodyZone,
   type DirectMuscleZone,
 } from '../lib/directMuscleMap';
 import { MUSCLE_INFO } from '../lib/muscles';
-import { filterOwnList, OWN_GEAR, type OwnGear, ownExercises } from '../lib/ownExercises';
-import { DETAIL_FOR_CARD, exercisesForZone, TRAINING_ZONES, type TrainingZone } from '../lib/trainingZones';
+import { filterOwnList, OWN_GEAR, type OwnGear, type OwnZone, ownExercises } from '../lib/ownExercises';
+import { DETAIL_FOR_CARD, detailForMuscle, exercisesForZone, TRAINING_ZONES, type DetailZone, type TrainingZone } from '../lib/trainingZones';
 import {
   backToZones,
   changeNames,
@@ -67,6 +68,9 @@ export default function WorkoutScreen() {
   const [card, setCard] = useState<TrainingZone | null>(null);
   // Exact SW-15 direct area. It is separate from the legacy simple-zone selection so the approved atlas geometry stays untouched.
   const [directZone, setDirectZone] = useState<DirectMuscleZone | null>(null);
+  // A broad 2D/3D area can require an exact choice; this never rewrites the saved naming preference.
+  const [directFocus, setDirectFocus] = useState<readonly DirectMuscleZone[] | null>(null);
+  const [directDetail, setDirectDetail] = useState<DetailZone | null>(null);
   // Explicit navigation state: the full catalog must not inherit the saved muscle-name preference.
   const [catalogMode, setCatalogMode] = useState(false);
   const searching = query.trim().length > 0;
@@ -89,7 +93,14 @@ export default function WorkoutScreen() {
     const all = ownExercises();
     return Object.fromEntries(TRAINING_ZONES.map((z) => [z, exercisesForZone(all, z).length])) as Record<TrainingZone, number>;
   }, []);
-  const directMode = directMapActive(view, searching, catalogMode, selection.names);
+  const directMode = directMapActive(
+    view,
+    searching,
+    catalogMode,
+    selection.names,
+    directZone !== null || directFocus !== null,
+  );
+  const visibleDirectZones = directFocus ?? DIRECT_MUSCLE_ZONES_BY_SIDE[side];
   const directExercises = useMemo(
     () => (directZone ? directExercisesForZone(ownExercises(), directZone) : []),
     [directZone],
@@ -103,15 +114,40 @@ export default function WorkoutScreen() {
         gear,
         locale,
       });
-    if (view === 'muscle' && selection.names === 'muscles')
+    if (view === 'muscle' && directMode)
       return filterOwnList(directExercises, { query: '', gear, locale });
     return mapExercises;
-  }, [searching, catalogMode, view, card, query, gear, locale, mapExercises, selection.names, directExercises]);
+  }, [searching, catalogMode, view, card, query, gear, locale, mapExercises, directMode, directExercises]);
   const muscleEmpty = !searching && view === 'muscle' && (directMode ? directZone !== null && directExercises.length === 0 : mapEmpty);
+  const directEditorialDetail = directZone
+    ? detailForMuscle(DIRECT_ZONE_TO_EDITORIAL_MUSCLE[directZone] ?? null)
+    : null;
+
+  const focusDirectChoices = (choices: readonly DirectMuscleZone[]) => {
+    setDirectFocus(choices.length > 1 ? choices : null);
+    setDirectZone(choices.length === 1 ? choices[0] : null);
+    setDirectDetail(null);
+  };
+
+  const selectBroadZone = (zone: OwnZone | null) => {
+    focusDirectChoices(zone ? directZonesFromBodyZone(zone, side) : []);
+    setSelection((s) => selectZone(s, zone));
+  };
+
+  const selectAtlasArea = (muscle: Parameters<typeof directZonesFromAtlas>[0]) => {
+    focusDirectChoices(directZonesFromAtlas(muscle, side));
+    setSelection((s) => ({
+      ...s,
+      zone: MUSCLE_INFO[muscle].zone,
+      muscle,
+    }));
+  };
 
   const changeMode = (next: MuscleNames) => {
     setSelection((s) => changeNames(s, next));
     setDirectZone(null);
+    setDirectFocus(null);
+    setDirectDetail(null);
     setCatalogMode(false);
     kvSet(MUSCLE_NAMES_KV, next).catch(() => {});
   };
@@ -120,6 +156,8 @@ export default function WorkoutScreen() {
   const changeSideTo = (next: BodySide) => {
     setSide(next);
     setDirectZone(null);
+    setDirectFocus(null);
+    setDirectDetail(null);
     setCatalogMode(false);
     setSelection((s) => changeSide(s, next));
   };
@@ -127,24 +165,33 @@ export default function WorkoutScreen() {
   // Approved designs 12 to 17: these zones have their own editorial detail screen (a photo card of the same zone, or a muscle
   // picked in «Ver por músculo»); the rest (Cuádriceps, Espalda baja, Brazos...) keep this one until theirs are approved.
   const detail =
-    searching
+    directDetail ??
+    (searching
       ? null
       : view === 'zones'
         ? card
           ? (DETAIL_FOR_CARD[card] ?? null)
           : null
-        : null;
+        : selection.names === 'muscles' && !directZone && !directFocus
+          ? detailForMuscle(selection.muscle)
+          : null);
   if (detail) {
     return (
       <>
         <Stack.Screen options={{ title: '', headerShown: false }} />
         <ZoneDetailScreen
           zone={detail}
-          onBack={() => (view === 'zones' ? setCard(null) : setSelection(backToZones))}
+          onBack={() => {
+            if (directDetail) setDirectDetail(null);
+            else if (view === 'zones') setCard(null);
+            else setSelection(backToZones);
+          }}
           onBrowseCatalog={() => {
             // The full list: no zone, muscle, equipment or search. It is the muscle view's own list, so stay there.
             setSelection(exploreCatalog);
             setDirectZone(null);
+            setDirectFocus(null);
+            setDirectDetail(null);
             setCatalogMode(true);
             setGear(null);
             setQuery('');
@@ -188,11 +235,12 @@ export default function WorkoutScreen() {
           onPress={() => {
             if (catalogMode) {
               setCatalogMode(false);
-              setDirectZone(null);
             } else {
               setView(view === 'zones' ? 'muscle' : 'zones');
-              setDirectZone(null);
             }
+            setDirectZone(null);
+            setDirectFocus(null);
+            setDirectDetail(null);
             setCard(null);
           }}
         />
@@ -231,15 +279,8 @@ export default function WorkoutScreen() {
                 selected={directZone ? DIRECT_ZONE_TO_ATLAS[directZone] : selection.muscle}
                 lang={locale}
                 onSelect={(m) => {
-                  const next = directZoneFromAtlas(m, side);
-                  // An atlas area without an exact direct destination clears the old list; never leave stale rows visible.
-                  setDirectZone(next);
-                  setSelection((s) => ({
-                    ...s,
-                    names: 'muscles',
-                    zone: MUSCLE_INFO[m].zone,
-                    muscle: m,
-                  }));
+                  // Keep the approved geometry. Ambiguous atlas areas focus a short exact selector instead of inventing sub-meshes.
+                  selectAtlasArea(m);
                 }}
                 onUnavailable={() => setAtlasOk(false)}
               />
@@ -259,7 +300,7 @@ export default function WorkoutScreen() {
                       accessibilityLabel={t(`workout.zone.${zone}`)}
                       selected={selection.zone === zone}
                       icon={selection.zone === zone ? 'checkmark' : undefined}
-                      onPress={() => setSelection((s) => selectZone(s, s.zone === zone ? null : zone))}
+                      onPress={() => selectBroadZone(selection.zone === zone ? null : zone)}
                     />
                   ))}
                 </View>
@@ -269,10 +310,7 @@ export default function WorkoutScreen() {
             <BodyMap
               side={side}
               selected={directZone ? DIRECT_ZONE_TO_BODY_ZONE[directZone] : selection.zone}
-              onSelect={(zone) => {
-                setDirectZone(zone ? directZoneFromBodyZone(zone, side) : null);
-                setSelection((s) => selectZone(s, zone));
-              }}
+              onSelect={selectBroadZone}
             />
           )}
         </Card>
@@ -282,7 +320,7 @@ export default function WorkoutScreen() {
         <Card style={{ gap: spacing.md }}>
           <SectionTitle>{DIRECT_MAP_COPY[locale].title}</SectionTitle>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-            {DIRECT_MUSCLE_ZONES_BY_SIDE[side].map((zone) => {
+            {visibleDirectZones.map((zone) => {
               const info = DIRECT_MUSCLE_ZONE_INFO[zone];
               const count = directExercisesForZone(ownExercises(), zone).length;
               const selected = directZone === zone;
@@ -293,13 +331,26 @@ export default function WorkoutScreen() {
                   accessibilityLabel={`${info.label[locale]}. ${DIRECT_MAP_COPY[locale].count(count)}`}
                   selected={selected}
                   icon={selected ? 'checkmark' : undefined}
-                  onPress={() => setDirectZone(selected ? null : zone)}
+                  onPress={() => {
+                    setDirectZone(selected ? null : zone);
+                    setDirectDetail(null);
+                  }}
                 />
               );
             })}
           </View>
           {directZone ? (
-            <Small>{DIRECT_MAP_COPY[locale].count(directExercises.length)}</Small>
+            <>
+              <Small>{DIRECT_MAP_COPY[locale].count(directExercises.length)}</Small>
+              {directEditorialDetail && (
+                <Button
+                  title={locale === 'es' ? 'Ver detalle editorial de la zona' : 'View editorial area details'}
+                  variant="secondary"
+                  icon="reader-outline"
+                  onPress={() => setDirectDetail(directEditorialDetail)}
+                />
+              )}
+            </>
           ) : (
             <Small>{DIRECT_MAP_COPY[locale].choose}</Small>
           )}
