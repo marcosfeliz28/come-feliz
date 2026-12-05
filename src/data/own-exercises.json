@@ -2458,5 +2458,967 @@
     "series_sugeridas": "2 x 15-20 segundos por lado",
     "series_sugeridas_en": "2 x 15-20 seconds per side",
     "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "cf-sw15-cable-curl",
+    "nombre": "Curl de bíceps en polea baja",
+    "nombre_en": "Low cable biceps curl",
+    "zona": "arms",
+    "musculos": [
+      "Bíceps braquial",
+      "Braquial"
+    ],
+    "equipo": "polea",
+    "nivel": "principiante",
+    "pasos": [
+      "Coloca un agarre recto en la polea baja; sujétalo con las palmas hacia arriba y ponte de pie frente a la torre.",
+      "Flexiona los codos para acercar el agarre mientras mantienes los brazos junto al tronco.",
+      "Baja despacio hasta volver a la posición inicial con el cable bajo tensión."
+    ],
+    "errores": [
+      "Inclinar el tronco hacia atrás para iniciar el tirón.",
+      "Dejar que los codos se desplacen hacia delante al subir."
+    ],
+    "pasos_en": [
+      "Attach a straight handle to the low pulley, hold it palms up, and stand facing the tower.",
+      "Bend your elbows to draw the handle upward while keeping your upper arms close to your torso.",
+      "Lower slowly to the start with the cable under tension."
+    ],
+    "errores_en": [
+      "Leaning back to start the pull.",
+      "Letting the elbows drift forward during the lift."
+    ],
+    "musculos_en": [
+      "Biceps brachii",
+      "Brachialis"
+    ]
+  },
+  {
+    "id": "cf-sw15-concentration-curl",
+    "nombre": "Curl de concentración con mancuerna",
+    "nombre_en": "Dumbbell concentration curl",
+    "zona": "arms",
+    "musculos": [
+      "Bíceps braquial",
+      "Braquial"
+    ],
+    "equipo": "mancuerna",
+    "nivel": "principiante",
+    "pasos": [
+      "Siéntate en un banco, separa los pies y apoya el brazo de trabajo contra la cara interna del muslo.",
+      "Con la palma hacia arriba, flexiona el codo sin levantar el brazo del apoyo.",
+      "Baja con control y completa la serie antes de cambiar de lado."
+    ],
+    "errores": [
+      "Girar el tronco para ganar impulso.",
+      "Doblar la muñeca en vez de mantenerla alineada con el antebrazo."
+    ],
+    "pasos_en": [
+      "Sit on a bench with your feet apart and brace the working upper arm against your inner thigh.",
+      "With your palm facing up, bend your elbow without lifting the upper arm off the support.",
+      "Lower under control and complete the set before switching sides."
+    ],
+    "errores_en": [
+      "Twisting your torso for momentum.",
+      "Bending the wrist instead of keeping it aligned with the forearm."
+    ],
+    "musculos_en": [
+      "Biceps brachii",
+      "Brachialis"
+    ]
+  },
+  {
+    "id": "cf-sw15-cable-pallof-press",
+    "nombre": "Press Pallof en polea",
+    "nombre_en": "Cable Pallof press",
+    "zona": "core",
+    "musculos": [
+      "Oblicuos",
+      "Transverso del abdomen"
+    ],
+    "equipo": "polea",
+    "nivel": "principiante",
+    "pasos": [
+      "Coloca el cable a la altura del pecho, ponte de lado a la polea y sujeta el agarre con ambas manos.",
+      "Extiende los brazos hacia delante sin dejar que el cable gire tu pecho ni tu pelvis.",
+      "Devuelve las manos al pecho; repite y luego cambia de lado."
+    ],
+    "errores": [
+      "Girar hacia la torre durante la extensión.",
+      "Aceptar una carga que obliga a arquear la espalda o mover los pies."
+    ],
+    "pasos_en": [
+      "Set the cable at chest height, stand side-on to the pulley, and hold the handle with both hands.",
+      "Press your hands forward without letting the cable turn your chest or pelvis.",
+      "Bring your hands back to your chest; repeat, then switch sides."
+    ],
+    "errores_en": [
+      "Turning toward the tower as your arms extend.",
+      "Using a load that makes you arch your back or move your feet."
+    ],
+    "musculos_en": [
+      "Obliques",
+      "Transversus abdominis"
+    ]
+  },
+  {
+    "id": "cf-sw15-dumbbell-side-bend",
+    "nombre": "Flexión lateral con mancuerna",
+    "nombre_en": "Dumbbell side bend",
+    "zona": "core",
+    "musculos": [
+      "Oblicuos"
+    ],
+    "equipo": "mancuerna",
+    "nivel": "principiante",
+    "pasos": [
+      "De pie, con los pies firmes, sostén una sola mancuerna junto al muslo.",
+      "Inclina el torso un poco hacia la mancuerna sin girar los hombros ni desplazar la cadera.",
+      "Vuelve a la vertical con control y cambia de lado al terminar."
+    ],
+    "errores": [
+      "Usar una mancuerna en cada mano como contrapeso.",
+      "Combinar la inclinación lateral con un giro o un rebote."
+    ],
+    "pasos_en": [
+      "Stand with both feet firmly planted and hold one dumbbell beside your thigh.",
+      "Lean your torso slightly toward the dumbbell without turning your shoulders or shifting your hips.",
+      "Return to upright under control and switch sides when finished."
+    ],
+    "errores_en": [
+      "Using a dumbbell in each hand as a counterbalance.",
+      "Adding a twist or bounce to the side bend."
+    ],
+    "musculos_en": [
+      "Obliques"
+    ]
+  },
+  {
+    "id": "cf-sw15-reverse-nordic-curl",
+    "nombre": "Nórdico inverso",
+    "nombre_en": "Reverse Nordic curl",
+    "zona": "legs",
+    "musculos": [
+      "Cuádriceps"
+    ],
+    "equipo": "ninguno",
+    "nivel": "intermedio",
+    "pasos": [
+      "Arrodíllate sobre una superficie acolchada con los muslos y el tronco alineados.",
+      "Inclina hacia atrás el conjunto de hombros, cadera y muslos, usando solo el rango que puedas controlar.",
+      "Empuja el suelo con las piernas para regresar a la vertical sin sentarte sobre los talones."
+    ],
+    "errores": [
+      "Doblarte en la cadera para fingir una inclinación mayor.",
+      "Dejarte caer hacia atrás y regresar con rebote."
+    ],
+    "pasos_en": [
+      "Kneel on a padded surface with your thighs and torso aligned.",
+      "Lean your shoulders, hips, and thighs back together, using only a range you can control.",
+      "Drive your legs into the floor to return upright without sitting on your heels."
+    ],
+    "errores_en": [
+      "Hinging at the hips to create the appearance of a deeper lean.",
+      "Dropping backward and bouncing to return."
+    ],
+    "musculos_en": [
+      "Quadriceps"
+    ]
+  },
+  {
+    "id": "cf-sw15-step-ups",
+    "nombre": "Subida a banco sin carga",
+    "nombre_en": "Bodyweight step-up",
+    "zona": "legs",
+    "musculos": [
+      "Cuádriceps",
+      "Glúteo mayor"
+    ],
+    "equipo": "banco",
+    "nivel": "principiante",
+    "pasos": [
+      "Ponte frente a un banco bajo y estable; coloca el pie entero de una pierna sobre el apoyo.",
+      "Sube impulsándote con la pierna que está en el banco y termina erguido sin saltar.",
+      "Desciende con control y repite; trabaja ambos lados."
+    ],
+    "errores": [
+      "Rebotar con el pie que queda en el suelo para iniciar.",
+      "Usar un banco inestable o dejar parte del pie fuera del apoyo."
+    ],
+    "pasos_en": [
+      "Face a low, stable bench and place the entire foot of one leg on it.",
+      "Step up using the leg on the bench and finish upright without jumping.",
+      "Step down under control and repeat; train both sides."
+    ],
+    "errores_en": [
+      "Bouncing off the foot on the floor to start.",
+      "Using an unstable bench or leaving part of the foot off the support."
+    ],
+    "musculos_en": [
+      "Quadriceps",
+      "Gluteus maximus"
+    ]
+  },
+  {
+    "id": "cf-sw15-front-squat",
+    "nombre": "Sentadilla frontal con barra",
+    "nombre_en": "Barbell front squat",
+    "zona": "legs",
+    "musculos": [
+      "Cuádriceps",
+      "Glúteo mayor"
+    ],
+    "equipo": "barra",
+    "nivel": "avanzado",
+    "pasos": [
+      "Desde un rack, apoya la barra sobre la parte frontal de los hombros, con los codos orientados al frente.",
+      "Flexiona caderas y rodillas manteniendo los pies apoyados y el tronco firme, hasta una profundidad controlada.",
+      "Empuja el suelo para levantarte sin que los codos caigan ni se desplace la barra."
+    ],
+    "errores": [
+      "Cargar el peso de la barra en las muñecas en lugar de los hombros.",
+      "Dejar que se levanten los talones o que se pierda el apoyo frontal."
+    ],
+    "pasos_en": [
+      "From a rack, set the bar across the front of your shoulders with your elbows pointing forward.",
+      "Bend at the hips and knees, keeping your feet planted and your trunk braced, to a controlled depth.",
+      "Drive through the floor to stand without letting your elbows drop or the bar shift."
+    ],
+    "errores_en": [
+      "Bearing the bar's weight on your wrists rather than your shoulders.",
+      "Letting your heels lift or losing the bar's support at the front."
+    ],
+    "musculos_en": [
+      "Quadriceps",
+      "Gluteus maximus"
+    ]
+  },
+  {
+    "id": "cf-sw15-hack-squat",
+    "nombre": "Sentadilla en máquina hack",
+    "nombre_en": "Hack squat machine squat",
+    "zona": "legs",
+    "musculos": [
+      "Cuádriceps",
+      "Glúteo mayor"
+    ],
+    "equipo": "maquina",
+    "nivel": "intermedio",
+    "pasos": [
+      "Ajusta los topes, apoya la espalda y coloca ambos pies firmes sobre la plataforma.",
+      "Libera el carro y baja flexionando las rodillas hasta donde mantengas la espalda apoyada y los pies firmes.",
+      "Empuja la plataforma para subir con control y bloquea el equipo antes de salir."
+    ],
+    "errores": [
+      "Rebotar contra el fondo del recorrido.",
+      "Bajar hasta despegar la pelvis del respaldo o perder apoyo en la plataforma."
+    ],
+    "pasos_en": [
+      "Set the safety stops, support your back, and plant both feet on the platform.",
+      "Release the sled and lower by bending your knees as far as you can keep your back supported and feet planted.",
+      "Press through the platform to return under control and secure the machine before stepping out."
+    ],
+    "errores_en": [
+      "Bouncing at the bottom of the movement.",
+      "Lowering until your pelvis lifts from the pad or you lose footing."
+    ],
+    "musculos_en": [
+      "Quadriceps",
+      "Gluteus maximus"
+    ]
+  },
+  {
+    "id": "cf-sw15-dumbbell-calf-raise",
+    "nombre": "Elevación de talones de pie con mancuernas",
+    "nombre_en": "Standing dumbbell calf raise",
+    "zona": "calves",
+    "musculos": [
+      "Sóleo",
+      "Gastrocnemios"
+    ],
+    "equipo": "mancuerna",
+    "nivel": "principiante",
+    "pasos": [
+      "Ponte de pie sobre suelo plano y firme con una mancuerna en cada mano.",
+      "Eleva los talones distribuyendo el apoyo por la parte delantera de ambos pies, sin impulsarte con las rodillas.",
+      "Baja despacio hasta apoyar los talones y recuperar el equilibrio."
+    ],
+    "errores": [
+      "Rebotar con las rodillas para subir más rápido.",
+      "Dejar que los tobillos se inclinen hacia los bordes de los pies."
+    ],
+    "pasos_en": [
+      "Stand on a firm, level surface with a dumbbell in each hand.",
+      "Lift your heels with pressure across the front of both feet, without using a knee drive.",
+      "Lower slowly until your heels touch down and you regain balance."
+    ],
+    "errores_en": [
+      "Bouncing through your knees to lift faster.",
+      "Letting your ankles roll toward the edges of your feet."
+    ],
+    "musculos_en": [
+      "Soleus",
+      "Gastrocnemius"
+    ]
+  },
+  {
+    "id": "cf-sw15-hack-squat-calf-raise",
+    "nombre": "Elevación de talones en máquina hack",
+    "nombre_en": "Hack squat machine calf raise",
+    "zona": "calves",
+    "musculos": [
+      "Sóleo",
+      "Gastrocnemios"
+    ],
+    "equipo": "maquina",
+    "nivel": "intermedio",
+    "pasos": [
+      "Usa solo una máquina hack cuya plataforma permita apoyo seguro del antepié; comprueba los topes y apoya el tronco en el respaldo.",
+      "Mantén casi fijo el ángulo de las rodillas y empuja con el antepié para elevar los talones.",
+      "Baja despacio con el mismo apoyo y vuelve a asegurar el carro al terminar."
+    ],
+    "errores": [
+      "Colocar tan poco pie sobre la plataforma que pueda resbalar.",
+      "Convertir la elevación de talones en una sentadilla moviendo las rodillas repetidamente."
+    ],
+    "pasos_en": [
+      "Use only a hack squat machine whose platform securely supports the forefoot; check the safety stops and rest your trunk against the pad.",
+      "Keep your knee angle almost fixed and press through your forefoot to raise your heels.",
+      "Lower slowly with the same footing and secure the sled when you finish."
+    ],
+    "errores_en": [
+      "Placing so little of your foot on the platform that it could slip.",
+      "Turning the calf raise into a squat by repeatedly bending your knees."
+    ],
+    "musculos_en": [
+      "Soleus",
+      "Gastrocnemius"
+    ]
+  },
+  {
+    "id": "cf-sw15-seated-single-leg-dumbbell-calf-raise",
+    "nombre": "Elevación de talón sentado a una pierna con mancuerna",
+    "nombre_en": "Seated single-leg dumbbell calf raise",
+    "zona": "calves",
+    "musculos": [
+      "Sóleo",
+      "Gastrocnemios"
+    ],
+    "equipo": "mancuerna",
+    "nivel": "principiante",
+    "pasos": [
+      "Siéntate en un banco firme con una rodilla flexionada y el pie de trabajo alineado, con el talón en el suelo.",
+      "Estabiliza una mancuerna ligera sobre el extremo del muslo, cerca de la rodilla; eleva el talón manteniendo fijo el antepié.",
+      "Desciende con control y sin rebote. Completa la serie antes de alternar la pierna."
+    ],
+    "errores": [
+      "Dejar que se deslice la mancuerna o colocarla en la mitad del muslo.",
+      "Empujar con la otra pierna o balancear la rodilla para levantar la carga."
+    ],
+    "pasos_en": [
+      "Sit on a sturdy bench with the working knee bent, the foot facing forward, and the heel resting on the floor.",
+      "Steady a light dumbbell on the end of the thigh near the knee, then lift your heel while keeping the forefoot planted.",
+      "Lower under control without bouncing. Finish the set before changing legs."
+    ],
+    "errores_en": [
+      "Letting the dumbbell shift or placing it halfway up the thigh.",
+      "Pushing with the other leg or rocking the knee to move the load."
+    ],
+    "musculos_en": [
+      "Soleus",
+      "Gastrocnemius"
+    ]
+  },
+  {
+    "id": "cf-sw15-machine-calf-raise",
+    "nombre": "Elevación de talones en máquina de pie",
+    "nombre_en": "Standing machine calf raise",
+    "zona": "calves",
+    "musculos": [
+      "Sóleo",
+      "Gastrocnemios"
+    ],
+    "equipo": "maquina",
+    "nivel": "intermedio",
+    "pasos": [
+      "Ajusta la máquina de pie para apoyar los hombros y coloca ambos antepiés firmes en la plataforma.",
+      "Eleva los talones sin cambiar el ángulo de las rodillas ni perder el apoyo de los hombros.",
+      "Baja hasta donde controles el movimiento y evita que la carga golpee al final del recorrido."
+    ],
+    "errores": [
+      "Doblar y extender las rodillas para mover los discos.",
+      "Girar los pies o dejar caer la carga al bajar."
+    ],
+    "pasos_en": [
+      "Adjust the standing machine so your shoulders meet the pads and place both forefeet securely on the platform.",
+      "Raise your heels without changing your knee angle or losing contact with the shoulder pads.",
+      "Lower through a range you can control without letting the load slam at the end."
+    ],
+    "errores_en": [
+      "Bending and straightening the knees to move the load.",
+      "Turning your feet or dropping the load on the descent."
+    ],
+    "musculos_en": [
+      "Soleus",
+      "Gastrocnemius"
+    ]
+  },
+  {
+    "id": "cf-sw15-cable-lateral-raise",
+    "nombre": "Elevación lateral a una mano en polea",
+    "nombre_en": "Single-arm cable lateral raise",
+    "zona": "shoulders",
+    "musculos": [
+      "Deltoides lateral"
+    ],
+    "equipo": "polea",
+    "nivel": "intermedio",
+    "pasos": [
+      "Ponte de lado a la polea baja y toma la empuñadura con la mano más alejada de la máquina.",
+      "Con una ligera flexión del codo, eleva el brazo hacia el lado hasta cerca de la altura del hombro, sin inclinar el tronco.",
+      "Baja despacio hasta la posición inicial y repite antes de cambiar de lado."
+    ],
+    "errores": [
+      "Inclinar el cuerpo o dar un tirón para arrancar.",
+      "Encoger el hombro al elevar el brazo."
+    ],
+    "pasos_en": [
+      "Stand side-on to a low pulley and take the handle in the hand farthest from the machine.",
+      "With a slight bend in the elbow, lift the arm out to the side to about shoulder height without leaning.",
+      "Lower slowly to the starting position and finish your reps before switching sides."
+    ],
+    "errores_en": [
+      "Leaning or jerking to start the lift.",
+      "Shrugging the shoulder as the arm rises."
+    ],
+    "musculos_en": [
+      "Lateral deltoid"
+    ]
+  },
+  {
+    "id": "cf-sw15-plate-loaded-lateral-raise",
+    "nombre": "Elevación lateral en máquina de discos",
+    "nombre_en": "Plate-loaded machine lateral raise",
+    "zona": "shoulders",
+    "musculos": [
+      "Deltoides lateral"
+    ],
+    "equipo": "maquina",
+    "nivel": "principiante",
+    "pasos": [
+      "Ajusta el asiento y coloca los brazos en los apoyos de la máquina, según su diseño.",
+      "Separa los brazos controladamente con los codos ligeramente flexionados y sin levantar los hombros.",
+      "Vuelve al inicio sin dejar caer la carga ni despegar el tronco del respaldo, si lo hay."
+    ],
+    "errores": [
+      "Compensar con un balanceo del tronco.",
+      "Dejar que la carga caiga al final de la bajada."
+    ],
+    "pasos_en": [
+      "Adjust the seat and position your arms on the machine supports as designed.",
+      "Raise the arms out to the sides under control with elbows slightly bent and shoulders relaxed.",
+      "Return to the start without dropping the load or lifting off the backrest, if provided."
+    ],
+    "errores_en": [
+      "Rocking the torso to move the load.",
+      "Letting the weight drop at the bottom."
+    ],
+    "musculos_en": [
+      "Lateral deltoid"
+    ]
+  },
+  {
+    "id": "cf-sw15-seated-dumbbell-lateral-raise",
+    "nombre": "Elevación lateral sentado con mancuernas",
+    "nombre_en": "Seated dumbbell lateral raise",
+    "zona": "shoulders",
+    "musculos": [
+      "Deltoides lateral"
+    ],
+    "equipo": "mancuerna",
+    "nivel": "principiante",
+    "pasos": [
+      "Siéntate en un banco estable con los pies apoyados y una mancuerna a cada lado.",
+      "Eleva las mancuernas hacia los lados con los codos ligeramente flexionados hasta un rango cómodo cercano a la altura de los hombros.",
+      "Baja suavemente y deja el tronco quieto antes de repetir."
+    ],
+    "errores": [
+      "Inclinarse hacia atrás para levantar más peso.",
+      "Encoger los hombros al final de la subida."
+    ],
+    "pasos_en": [
+      "Sit on a stable bench with your feet planted and a dumbbell at each side.",
+      "Raise the dumbbells out to the sides with a slight elbow bend, stopping at a comfortable height near shoulder level.",
+      "Lower smoothly and keep the torso still before the next rep."
+    ],
+    "errores_en": [
+      "Leaning back to lift a heavier weight.",
+      "Shrugging at the top."
+    ],
+    "musculos_en": [
+      "Lateral deltoid"
+    ]
+  },
+  {
+    "id": "cf-sw15-side-lying-lateral-raise",
+    "nombre": "Elevación lateral con mancuerna acostado de lado",
+    "nombre_en": "Side-lying dumbbell lateral raise",
+    "zona": "shoulders",
+    "musculos": [
+      "Deltoides lateral"
+    ],
+    "equipo": "mancuerna",
+    "nivel": "intermedio",
+    "pasos": [
+      "Acuéstate de lado con el tronco estable y sostén una mancuerna ligera en la mano del brazo superior.",
+      "Con el codo ligeramente flexionado, separa el brazo del costado y eleva la mancuerna hacia el techo hasta un punto cómodo.",
+      "Baja con control, sin rotar el torso, y cambia de lado al terminar."
+    ],
+    "errores": [
+      "Girar el tronco para ampliar el recorrido.",
+      "Dejar caer la mancuerna al volver al inicio."
+    ],
+    "pasos_en": [
+      "Lie on your side with your torso steady and hold a light dumbbell in your top hand.",
+      "Keeping the elbow slightly bent, move the arm away from your side and lift the dumbbell toward the ceiling to a comfortable point.",
+      "Lower under control without rolling the torso, then switch sides after the set."
+    ],
+    "errores_en": [
+      "Rolling the torso to extend the range.",
+      "Letting the dumbbell drop on the way back."
+    ],
+    "musculos_en": [
+      "Lateral deltoid"
+    ]
+  },
+  {
+    "id": "cf-sw15-band-pull-apart",
+    "nombre": "Apertura horizontal con banda",
+    "nombre_en": "Band pull-apart",
+    "zona": "shoulders",
+    "musculos": [
+      "Deltoides posterior",
+      "Romboides"
+    ],
+    "equipo": "banda",
+    "nivel": "principiante",
+    "pasos": [
+      "Sostén la banda delante del pecho con las manos separadas y una flexión suave de los codos.",
+      "Separa las manos hacia los lados, manteniendo la banda a la altura del pecho y el torso estable.",
+      "Deja que las manos vuelvan al frente lentamente, sin soltar la tensión de golpe."
+    ],
+    "errores": [
+      "Arquear la espalda para separar más las manos.",
+      "Doblar cada vez más los codos y convertir el movimiento en un remo."
+    ],
+    "pasos_en": [
+      "Hold the band in front of your chest with hands apart and elbows softly bent.",
+      "Pull the hands out to the sides while keeping the band at chest height and the torso steady.",
+      "Return the hands slowly to the front without snapping the band back."
+    ],
+    "errores_en": [
+      "Arching the back to pull the hands farther apart.",
+      "Bending the elbows progressively and turning the movement into a row."
+    ],
+    "musculos_en": [
+      "Posterior deltoid",
+      "Rhomboids"
+    ]
+  },
+  {
+    "id": "cf-sw15-barbell-rear-delt-row",
+    "nombre": "Remo inclinado con barra y codos abiertos",
+    "nombre_en": "Bent-over barbell rear-delt row",
+    "zona": "shoulders",
+    "musculos": [
+      "Deltoides posterior",
+      "Romboides"
+    ],
+    "equipo": "barra",
+    "nivel": "intermedio",
+    "pasos": [
+      "Toma la barra con las palmas hacia abajo, flexiona un poco las rodillas e inclina el tronco desde la cadera.",
+      "Lleva la barra hacia la parte alta de las costillas, guiando el movimiento con los codos abiertos y el tronco quieto.",
+      "Baja la barra con control hasta extender los brazos sin cambiar la inclinación."
+    ],
+    "errores": [
+      "Enderezar el tronco para impulsar la barra.",
+      "Pegar los codos al cuerpo y tirar hacia la cintura."
+    ],
+    "pasos_en": [
+      "Take an overhand grip, soften your knees and hinge forward at the hips.",
+      "Pull the bar toward your upper ribs, leading with the elbows out to the sides while keeping your torso still.",
+      "Lower the bar under control until the arms extend without changing your torso angle."
+    ],
+    "errores_en": [
+      "Rising upright to drive the bar up.",
+      "Tucking the elbows and pulling toward the waist."
+    ],
+    "musculos_en": [
+      "Posterior deltoid",
+      "Rhomboids"
+    ]
+  },
+  {
+    "id": "cf-sw15-face-pull",
+    "nombre": "Tirón al rostro con cuerda en polea",
+    "nombre_en": "Cable rope face pull",
+    "zona": "shoulders",
+    "musculos": [
+      "Deltoides posterior",
+      "Romboides"
+    ],
+    "equipo": "polea",
+    "nivel": "intermedio",
+    "pasos": [
+      "Coloca la cuerda cerca de la altura del rostro y retrocede hasta tensar el cable con los brazos al frente.",
+      "Tira de los extremos de la cuerda hacia ambos lados del rostro, con los codos abiertos y el tronco estable.",
+      "Extiende los brazos despacio para volver al inicio sin que la polea te arrastre hacia delante."
+    ],
+    "errores": [
+      "Echarse hacia atrás para mover más carga.",
+      "Encoger los hombros o llevar la cuerda hacia el pecho."
+    ],
+    "pasos_en": [
+      "Set the rope near face height and step back until the cable is taut with your arms in front.",
+      "Pull the rope ends toward either side of your face with elbows out and torso steady.",
+      "Slowly extend the arms to return without letting the cable pull you forward."
+    ],
+    "errores_en": [
+      "Leaning back to move more weight.",
+      "Shrugging or pulling the rope down toward the chest."
+    ],
+    "musculos_en": [
+      "Posterior deltoid",
+      "Rhomboids"
+    ]
+  },
+  {
+    "id": "cf-sw15-cable-tricep-kickback",
+    "nombre": "Extensión de tríceps hacia atrás en polea",
+    "nombre_en": "Cable triceps kickback",
+    "zona": "arms",
+    "musculos": [
+      "Tríceps braquial"
+    ],
+    "equipo": "polea",
+    "nivel": "intermedio",
+    "pasos": [
+      "Frente a una polea baja, toma la empuñadura con una mano e inclina el tronco desde la cadera.",
+      "Con el brazo superior junto al torso y el codo flexionado al inicio, estira el codo para llevar la mano hacia atrás.",
+      "Dobla el codo despacio para volver sin mover el hombro y cambia de lado al terminar."
+    ],
+    "errores": [
+      "Balancear el brazo entero para mover la carga.",
+      "Torcer el tronco al extender el codo."
+    ],
+    "pasos_en": [
+      "Face a low pulley, take the handle with one hand and hinge forward at the hips.",
+      "Keep the upper arm beside your torso and start with a bent elbow; straighten the elbow to move your hand back.",
+      "Bend the elbow slowly to return without moving the shoulder, then switch sides after the set."
+    ],
+    "errores_en": [
+      "Swinging the entire arm to move the load.",
+      "Twisting the torso as you straighten the elbow."
+    ],
+    "musculos_en": [
+      "Triceps brachii"
+    ]
+  },
+  {
+    "id": "cf-sw15-bench-dips",
+    "nombre": "Fondos con manos en banco",
+    "nombre_en": "Bench dips",
+    "zona": "arms",
+    "musculos": [
+      "Tríceps braquial"
+    ],
+    "equipo": "banco",
+    "nivel": "intermedio",
+    "pasos": [
+      "Coloca las manos al borde de un banco firme, con los pies apoyados y las rodillas flexionadas.",
+      "Adelanta la cadera apenas fuera del banco y flexiona los codos para bajar solo dentro de un rango cómodo.",
+      "Empuja sobre las manos para estirar los codos y subir sin alejar más la cadera del banco."
+    ],
+    "errores": [
+      "Bajar demasiado o continuar si el hombro molesta.",
+      "Dejar que los hombros se hundan o que la cadera se aleje del banco."
+    ],
+    "pasos_en": [
+      "Place your hands on the edge of a stable bench, with feet planted and knees bent.",
+      "Move your hips just off the bench and bend the elbows, lowering only within a comfortable range.",
+      "Press through your hands to extend the elbows and rise without drifting farther from the bench."
+    ],
+    "errores_en": [
+      "Lowering too far or continuing through shoulder discomfort.",
+      "Letting the shoulders sink or the hips drift away from the bench."
+    ],
+    "musculos_en": [
+      "Triceps brachii"
+    ]
+  },
+  {
+    "id": "cf-sw15-straight-arm-pulldown",
+    "nombre": "Jalón en polea con brazos casi rectos",
+    "nombre_en": "Straight-arm cable pulldown",
+    "zona": "back",
+    "musculos": [
+      "Dorsal ancho"
+    ],
+    "equipo": "polea",
+    "nivel": "intermedio",
+    "pasos": [
+      "Ponte frente a una polea alta y sujeta un accesorio recto con ambas manos. Da un paso atrás y flexiona un poco cadera y rodillas.",
+      "Con los codos ligeramente flexionados y quietos, guía las manos hacia los muslos sin echarte hacia atrás.",
+      "Deja que las manos suban despacio hasta sentir tensión, sin que la polea arrastre el tronco."
+    ],
+    "errores": [
+      "Doblar y estirar los codos para empujar el accesorio.",
+      "Arquear la zona lumbar para acabar el recorrido."
+    ],
+    "pasos_en": [
+      "Face a high pulley and hold a straight attachment with both hands. Step back and bend slightly at the hips and knees.",
+      "Keep a slight, fixed bend in the elbows and guide your hands toward your thighs without leaning back.",
+      "Let your hands rise slowly until you feel tension, without letting the cable pull your torso forward."
+    ],
+    "errores_en": [
+      "Bending and straightening the elbows to push the attachment.",
+      "Arching your lower back to finish the movement."
+    ],
+    "musculos_en": [
+      "Latissimus dorsi"
+    ]
+  },
+  {
+    "id": "cf-sw15-one-arm-lat-pulldown",
+    "nombre": "Jalón unilateral en polea alta",
+    "nombre_en": "One-arm cable lat pulldown",
+    "zona": "back",
+    "musculos": [
+      "Dorsal ancho",
+      "Bíceps braquial"
+    ],
+    "equipo": "polea",
+    "nivel": "intermedio",
+    "pasos": [
+      "Siéntate frente a una polea alta con una empuñadura individual. Planta los pies y coloca el brazo de trabajo arriba.",
+      "Lleva el codo hacia el costado sin girar el pecho; detén el tirón cuando el brazo llegue junto al tronco.",
+      "Devuelve la empuñadura hacia arriba con control y repite con el otro lado."
+    ],
+    "errores": [
+      "Inclinarte o girar el cuerpo para ayudar al tirón.",
+      "Soltar el peso en el regreso."
+    ],
+    "pasos_en": [
+      "Sit facing a high pulley with a single handle. Plant your feet and reach overhead with the working arm.",
+      "Draw your elbow toward your side without turning your chest; stop when your upper arm reaches your torso.",
+      "Guide the handle back overhead and repeat on the other side."
+    ],
+    "errores_en": [
+      "Leaning or twisting to help the pull.",
+      "Letting the weight drop on the return."
+    ],
+    "musculos_en": [
+      "Latissimus dorsi",
+      "Biceps brachii"
+    ]
+  },
+  {
+    "id": "cf-sw15-banded-fire-hydrant",
+    "nombre": "Elevación lateral de rodilla en cuadrupedia con banda",
+    "nombre_en": "Banded quadruped hip abduction",
+    "zona": "glutes",
+    "musculos": [
+      "Glúteo medio"
+    ],
+    "equipo": "banda",
+    "nivel": "principiante",
+    "pasos": [
+      "Coloca una minibanda por encima de las rodillas. Apoya manos bajo hombros y rodillas bajo caderas.",
+      "Eleva una rodilla hacia su lado, manteniéndola flexionada y con el pecho y la pelvis orientados al suelo.",
+      "Devuelve la rodilla despacio a su posición y repite por el otro lado."
+    ],
+    "errores": [
+      "Girar la pelvis para levantar la rodilla más alto.",
+      "Hundirte en el hombro de apoyo o arquear la espalda."
+    ],
+    "pasos_en": [
+      "Place a miniband above your knees. Set your hands below your shoulders and your knees below your hips.",
+      "Lift one knee to the side, keeping it bent and your chest and pelvis facing the floor.",
+      "Slowly return your knee to the starting position and repeat on the other side."
+    ],
+    "errores_en": [
+      "Rotating your pelvis to raise the knee higher.",
+      "Sinking into the supporting shoulder or arching your back."
+    ],
+    "musculos_en": [
+      "Gluteus medius"
+    ]
+  },
+  {
+    "id": "cf-sw15-banded-lateral-walk",
+    "nombre": "Pasos laterales con minibanda por encima de las rodillas",
+    "nombre_en": "Lateral steps with an above-knee miniband",
+    "zona": "glutes",
+    "musculos": [
+      "Glúteo medio"
+    ],
+    "equipo": "banda",
+    "nivel": "principiante",
+    "pasos": [
+      "Pon la minibanda por encima de las rodillas. Separa los pies, orienta las puntas al frente y flexiona un poco cadera y rodillas.",
+      "Da un paso corto a un lado. Acerca el otro pie sin juntarlo por completo ni perder la tensión.",
+      "Repite varios pasos y vuelve en sentido contrario con el mismo control."
+    ],
+    "errores": [
+      "Dejar que las rodillas se metan hacia adentro.",
+      "Juntar o arrastrar los pies hasta perder la tensión."
+    ],
+    "pasos_en": [
+      "Put a miniband above your knees. Set your feet apart and forward, with a slight bend at the hips and knees.",
+      "Take a short side step. Bring the trailing foot in without fully closing your stance or losing band tension.",
+      "Repeat for several steps, then go back the other way with the same control."
+    ],
+    "errores_en": [
+      "Letting your knees collapse inward.",
+      "Bringing your feet together or dragging them until the band goes slack."
+    ],
+    "musculos_en": [
+      "Gluteus medius"
+    ]
+  },
+  {
+    "id": "cf-sw15-banded-standing-hip-abduction",
+    "nombre": "Abducción de cadera de pie con minibanda",
+    "nombre_en": "Standing hip abduction with a miniband",
+    "zona": "glutes",
+    "musculos": [
+      "Glúteo medio",
+      "Glúteo menor"
+    ],
+    "equipo": "banda",
+    "nivel": "principiante",
+    "pasos": [
+      "Pon una minibanda por encima de las rodillas. Ponte de pie junto a un apoyo estable y carga el peso sobre una pierna.",
+      "Separa la otra pierna hacia el lado con un recorrido corto. Mantén la pelvis nivelada y la punta del pie al frente.",
+      "Vuelve lento hasta recuperar el ancho inicial sin soltar la tensión; cambia de lado."
+    ],
+    "errores": [
+      "Inclinar el tronco o levantar un lado de la pelvis.",
+      "Girar la punta del pie hacia afuera para ampliar el recorrido."
+    ],
+    "pasos_en": [
+      "Place a miniband above your knees. Stand beside a stable support and shift your weight onto one leg.",
+      "Move your other leg a short distance to the side. Keep your pelvis level and your toes pointing forward.",
+      "Return slowly to your starting stance without releasing the band tension, then switch sides."
+    ],
+    "errores_en": [
+      "Leaning your torso or hiking up one side of your pelvis.",
+      "Turning your toes outward to increase your range."
+    ],
+    "musculos_en": [
+      "Gluteus medius",
+      "Gluteus minimus"
+    ]
+  },
+  {
+    "id": "cf-sw15-single-leg-calf-raise",
+    "nombre": "Elevación de talón de pie a una pierna",
+    "nombre_en": "Standing single-leg calf raise",
+    "zona": "calves",
+    "musculos": [
+      "Gastrocnemio",
+      "Sóleo"
+    ],
+    "equipo": "ninguno",
+    "nivel": "principiante",
+    "pasos": [
+      "Ponte de pie sobre un pie, cerca de una pared si necesitas equilibrio. Mantén la rodilla extendida sin bloquearla.",
+      "Presiona el antepié contra el suelo y sube el talón sin inclinar el tobillo hacia un lado.",
+      "Baja el talón lentamente al suelo, recupera el apoyo y repite con la otra pierna."
+    ],
+    "errores": [
+      "Dar un rebote para subir el talón.",
+      "Doblar la rodilla o dejar que el pie ruede hacia afuera."
+    ],
+    "pasos_en": [
+      "Stand on one foot, near a wall if you need balance. Keep your knee straight without locking it.",
+      "Press your forefoot into the floor and raise your heel without letting your ankle roll to either side.",
+      "Lower your heel slowly to the floor, reset your footing and repeat with the other leg."
+    ],
+    "errores_en": [
+      "Bouncing to raise your heel.",
+      "Bending your knee or rolling onto the outside of your foot."
+    ],
+    "musculos_en": [
+      "Gastrocnemius",
+      "Soleus"
+    ]
+  },
+  {
+    "id": "cf-sw15-smith-machine-calf-raise",
+    "nombre": "Elevación de talones de pie en máquina Smith",
+    "nombre_en": "Standing Smith machine calf raise",
+    "zona": "calves",
+    "musculos": [
+      "Gastrocnemio",
+      "Sóleo"
+    ],
+    "equipo": "maquina",
+    "nivel": "intermedio",
+    "pasos": [
+      "Ajusta la barra y los topes de la Smith para trabajar de pie. Apoya la barra sobre la parte alta de la espalda y planta los pies en el suelo.",
+      "Con las rodillas casi rectas, empuja el antepié contra el suelo y eleva ambos talones sin inclinarte.",
+      "Baja los talones despacio y vuelve a asegurar la barra al terminar."
+    ],
+    "errores": [
+      "Colocar la barra sobre el cuello en vez de apoyarla en la parte alta de la espalda.",
+      "Rebotar o convertir la elevación en una flexión de rodillas."
+    ],
+    "pasos_en": [
+      "Set the Smith bar and safety stops for a standing position. Rest the bar on your upper back and plant your feet on the floor.",
+      "Keep your knees nearly straight, press the balls of your feet into the floor and raise both heels without leaning.",
+      "Lower your heels slowly and secure the bar again when finished."
+    ],
+    "errores_en": [
+      "Resting the bar on your neck rather than across your upper back.",
+      "Bouncing or turning the raise into a knee bend."
+    ],
+    "musculos_en": [
+      "Gastrocnemius",
+      "Soleus"
+    ]
+  },
+  {
+    "id": "cf-sw15-reverse-crunches",
+    "nombre": "Crunch inverso en el suelo",
+    "nombre_en": "Floor reverse crunch",
+    "zona": "core",
+    "musculos": [
+      "Recto abdominal"
+    ],
+    "equipo": "ninguno",
+    "nivel": "principiante",
+    "pasos": [
+      "Acuéstate boca arriba, con los brazos a los lados, las rodillas dobladas y los pies separados del suelo.",
+      "Acerca la pelvis a las costillas para despegar un poco la cadera. Mantén las rodillas dobladas y los hombros apoyados.",
+      "Baja la pelvis despacio hasta apoyarla; vuelve a empezar sin balancear las piernas."
+    ],
+    "errores": [
+      "Lanzar las rodillas hacia la cara para levantar la cadera por impulso.",
+      "Arquear la zona lumbar al bajar o empujar con la cabeza."
+    ],
+    "pasos_en": [
+      "Lie on your back with your arms by your sides, knees bent and feet off the floor.",
+      "Curl your pelvis toward your ribs so your hips lift slightly. Keep your knees bent and your shoulders down.",
+      "Lower your pelvis slowly to the floor; begin the next rep without swinging your legs."
+    ],
+    "errores_en": [
+      "Throwing your knees toward your face to lift your hips with momentum.",
+      "Arching your lower back as you lower or pushing with your head."
+    ],
+    "musculos_en": [
+      "Rectus abdominis"
+    ]
   }
 ]
