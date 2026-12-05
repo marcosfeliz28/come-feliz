@@ -15,9 +15,13 @@ describe('SW-15 direct muscle map', () => {
     expect(new Set(DIRECT_MUSCLE_ZONES)).toHaveSize(14);
   });
 
-  it('keeps the 38 verified direct associations and no duplicate inside an area', () => {
+  it('keeps 69 store-safe direct associations and one explicit 4/5 gap', () => {
     const counts = DIRECT_MUSCLE_ZONES.map((zone) => DIRECT_MUSCLE_ZONE_INFO[zone].exerciseIds.length);
-    expect(counts.reduce((sum, count) => sum + count, 0)).toBe(38);
+    expect(counts.reduce((sum, count) => sum + count, 0)).toBe(69);
+    expect(DIRECT_MUSCLE_ZONE_INFO.abductores.exerciseIds).toHaveLength(4);
+    DIRECT_MUSCLE_ZONES.filter((zone) => zone !== 'abductores').forEach((zone) => {
+      expect(DIRECT_MUSCLE_ZONE_INFO[zone].exerciseIds).toHaveLength(5);
+    });
     DIRECT_MUSCLE_ZONES.forEach((zone) => {
       const ids = DIRECT_MUSCLE_ZONE_INFO[zone].exerciseIds;
       expect(new Set(ids).size).toBe(ids.length);
