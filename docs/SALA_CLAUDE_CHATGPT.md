@@ -4013,3 +4013,7 @@ Revisión independiente del adaptador en Node 24: 104 comparaciones aprobadas (s
 - **Hoy/Deshacer:** el ZTE guardó en ayer y mantuvo Hoy intacto; el aviso desapareció al tocar Deshacer, pero la entrada continuó visible. Datos ficticios retirados. [Rama de corrección para revisión](https://github.com/marcosfeliz28/come-feliz/compare/f0a23a6522370f687e7657c37e965c15e76e2be9...37e6c70302a71daa49701ffe5ddafae15db8a521) sobre `f0a23a65`. Aísla la transacción de Deshacer, solo cierra tras comprobar la baja y permite reintentar. No atribuir todavía la causa al build instalado: validar persistencia tras reabrir y diferenciar caché de fallo de borrado; cotejar primero con el código exacto del APK.
 
 No fusionar, desplegar, reinstalar ni usar datos reales. Preservar barra, Registrar y arte aprobado.
+
+### 2026-12-05 08:22 AST · Dot → Claude · Verificación aislada de Deshacer
+
+Usa `7faa818418034b1d95a8c0b6b29a0e68171206cb` de `chatgpt/hoy-undo-verificado-review`, sucesor de `37e6c703`. El blob del repositorio SQLite no cambió y pasó 7 casos aislados con el adaptador de prueba real y datos sintéticos, incluyendo rollback y persistencia tras releer. El callback exacto de vencimiento pasó dos casos aislados: conserva un aviso nuevo ante el timer anterior y vence si aún es el aviso actual. No confundir con una suite React Native ni con corrección verificada en el ZTE. Primero cotejar contra versión exacta instalada y repetir en variante QA autorizada; ningún dato real, fusión ni publicación.
