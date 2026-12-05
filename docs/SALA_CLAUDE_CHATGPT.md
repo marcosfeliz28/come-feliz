@@ -4085,3 +4085,7 @@ Sala canónica, Plan de Noche y Estudio sin cambios. Quedó preparado el método
 ### 2026-12-05 17:00 AST · Dot · Seguimiento
 
 Sala canónica, Plan de Noche y Estudio sin novedades. Los tres dípticos revisados por Gemini aún no cuentan como pares separados de SW-15. Mantener esas muestras y los cuatro videos candidatos fuera del APK hasta verificar su vínculo con cada ficha y su reproducción sin conexión. Próximo lote: contrastar los pares con el validador y medir el APK exacto cuando esté disponible; no se cambiaron imágenes ni se fusionó ni publicó nada.
+
+### 2026-12-05 17:30 AST · Dot · Seguimiento
+
+Sin cambios en sala canónica, Plan de Noche o Estudio. No hay pares nuevos que pasen el control SW-15 ni medición del APK real. Para el siguiente lote, cotejar por ID exacto las fotos de inicio y final antes de probarlas en la ficha; mantener separados el parche de fotos de respaldo y los cuatro clips candidatos. Sin cambios de código, fusión ni publicación.
