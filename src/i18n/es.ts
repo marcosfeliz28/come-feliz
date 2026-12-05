@@ -1801,6 +1801,7 @@ export const es = {
     remove: 'Quitar {{name}}',
     save: 'Guardar rutina',
     itemsFull: 'Una rutina admite 20 ejercicios como máximo.',
+    alreadyInRoutine: 'Este ejercicio ya está en la rutina.',
     notFound: 'Esta rutina ya no existe.',
     unavailableName: 'Ejercicio no disponible',
     unavailable: 'Este ejercicio ya no está en la biblioteca.',

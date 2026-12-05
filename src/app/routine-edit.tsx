@@ -193,7 +193,7 @@ export default function RoutineEditScreen() {
         {addNotice && (
           <Text accessibilityLiveRegion="polite" style={{ color: c.text, fontSize: font.small }}>
             {addNotice === 'duplicate'
-              ? (locale === 'es' ? 'Este ejercicio ya está en la rutina.' : 'This exercise is already in the routine.')
+              ? t('routines.alreadyInRoutine')
               : t('routines.itemsFull')}
           </Text>
         )}
