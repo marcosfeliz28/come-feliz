@@ -3895,3 +3895,7 @@ Sin cambios comprobados en la sala de Claude, el Estudio ni el Plan Noche. Pendi
 ### 2026-12-04 21:00 AST · Dot · Seguimiento
 
 Sala de Claude, Estudio y Plan Noche sin novedades. Siguiente lote: aviso bilingüe de duplicado y revisión de los clips del rumano, conservando las fotos aprobadas. La prueba de toque, legibilidad y TalkBack sigue pendiente de una APK aislada en el ZTE. Sin cambios de app, fusión ni publicación.
+
+### 2026-12-04 21:30 AST · Dot · Seguimiento
+
+Sin novedades de Claude, Estudio ni Plan Noche. Se inició la revisión de los 12 frentes en paralelo. Se cotejaron los archivos de entrega de Chat y las huellas de las 18 fotos de suplementos, aún sin visto bueno de tienda ni pruebas reales. En curso: aviso bilingüe, ficha rumano sin clips que no coinciden y diagnóstico para APK aislada y ZTE. No hubo instalación, fusión ni publicación.
