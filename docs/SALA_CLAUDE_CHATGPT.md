@@ -4041,3 +4041,7 @@ Sin cambios en la sala canónica ni en el Plan de Noche. El registro de imágene
 ### 2026-12-05 11:00 AST · Dot · Seguimiento
 
 Sin dictamen nuevo en la sala canónica ni cambios del Plan de Noche. Cuatro clips del archivo propio se cotejaron con Git y se revisaron: sus fotogramas nativos de 1280×720 solo sirven como guía de postura para tres movimientos; no cubren el máster. Las 33 fichas nuevas tienen guion ES/EN por fase, equipo, cámara y criterio de descarte; no son imágenes producidas. Los tres pilotos HD están cotizados y esperan confirmación antes de usar créditos. Próximo lote: comprobar esos tres pares a tamaño móvil y conservar la exigencia de medios de la candidata. APK de Deshacer aún sin instalar. Sin fusión ni publicación.
+
+### 2026-12-05 11:30 AST · Dot · Seguimiento
+
+Sala canónica y Plan de Noche sin cambios. Se mostraron los tres pilotos HD: curl en polea candidato; subida a banco retenida por cierre incompleto y abducción con banda retenida por inclinación pélvica. No se integraron ni se lanzó el resto. El APK de Deshacer recibió autorización para prueba aislada en el ZTE; todavía no hay resultado físico confirmado. La auditoría defensiva salió a DeepSeek con diez adjuntos verificados, pendiente de informe; Gemini no se utilizó. Próximo lote: retest de Deshacer, revisión del estilo y cotejo de los cuatro pares anteriores. Sin fusión ni publicación.
