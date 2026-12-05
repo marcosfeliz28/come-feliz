@@ -1,0 +1,1361 @@
+{
+  "schema_version": 1,
+  "status": "editorial_candidate_not_activated",
+  "created_at": "2026-12-05",
+  "base": {
+    "handoff_commit": "5eb645534833b62702775e1b4252810e8e881913",
+    "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486",
+    "claude_branch_head": "f0a23a6522370f687e7657c37e965c15e76e2be9",
+    "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+    "own_catalog_blob": "b8f945dde536f27ce37d08f385887a6732c82dd5",
+    "implementation_reference_reported": "3eabb114"
+  },
+  "rules": [
+    "exactly_5_ids_per_zone_after_validation",
+    "no_duplicate_id_within_zone",
+    "proposed_additions_require_category_strength",
+    "proposed_additions_require_explicit_primary_match",
+    "stretching_is_never_labeled_strength",
+    "atlas_geometry_unchanged"
+  ],
+  "zones": [
+    {
+      "zone_id": "pectoral",
+      "side": "front",
+      "label": {
+        "es": "Pectorales",
+        "en": "Chest"
+      },
+      "accepted_primary_tags": [
+        "pectoralis_major"
+      ],
+      "current_direct": [
+        {
+          "id": "apertura-en-maquina",
+          "name": {
+            "es": "Apertura de pecho en máquina",
+            "en": "Machine chest fly"
+          },
+          "equipment": "maquina",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        },
+        {
+          "id": "pushup",
+          "name": {
+            "es": "Flexiones",
+            "en": "Push-up"
+          },
+          "equipment": "none",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        },
+        {
+          "id": "press-de-pecho-en-el-piso",
+          "name": {
+            "es": "Press de pecho en el piso",
+            "en": "Dumbbell floor press"
+          },
+          "equipment": "mancuerna",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        },
+        {
+          "id": "press-de-pecho-en-maquina",
+          "name": {
+            "es": "Press de pecho en máquina",
+            "en": "Machine chest press"
+          },
+          "equipment": "maquina",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        },
+        {
+          "id": "press-plano-con-barra",
+          "name": {
+            "es": "Press plano con barra",
+            "en": "Barbell bench press"
+          },
+          "equipment": "barra",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        }
+      ],
+      "proposed_additions": [],
+      "total_after_validation": 5
+    },
+    {
+      "zone_id": "biceps",
+      "side": "front",
+      "label": {
+        "es": "Bíceps",
+        "en": "Biceps"
+      },
+      "accepted_primary_tags": [
+        "biceps_brachii"
+      ],
+      "current_direct": [
+        {
+          "id": "curl-con-barra",
+          "name": {
+            "es": "Curl de bíceps con barra",
+            "en": "Barbell biceps curl"
+          },
+          "equipment": "barra",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        },
+        {
+          "id": "curl-con-mancuernas",
+          "name": {
+            "es": "Curl de bíceps con mancuernas",
+            "en": "Dumbbell biceps curl"
+          },
+          "equipment": "mancuerna",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        },
+        {
+          "id": "curl-en-maquina",
+          "name": {
+            "es": "Curl de bíceps en máquina",
+            "en": "Machine biceps curl"
+          },
+          "equipment": "maquina",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        }
+      ],
+      "proposed_additions": [
+        {
+          "id": "cable-curl",
+          "name": {
+            "es": "Curl con cable",
+            "en": "Cable Curl"
+          },
+          "equipment": "cable",
+          "category": "strength",
+          "primary": [
+            "biceps_brachii"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "biceps_brachii"
+            ]
+          }
+        },
+        {
+          "id": "concentration-curl",
+          "name": {
+            "es": "Curl de concentración",
+            "en": "Concentration Curl"
+          },
+          "equipment": "dumbbell",
+          "category": "strength",
+          "primary": [
+            "biceps_brachii"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "biceps_brachii"
+            ]
+          }
+        }
+      ],
+      "total_after_validation": 5
+    },
+    {
+      "zone_id": "oblicuos",
+      "side": "front",
+      "label": {
+        "es": "Oblicuos",
+        "en": "Obliques"
+      },
+      "accepted_primary_tags": [
+        "obliques"
+      ],
+      "current_direct": [
+        {
+          "id": "plancha-lateral-corta",
+          "name": {
+            "es": "Plancha lateral con rodillas apoyadas",
+            "en": "Bent-knee side plank"
+          },
+          "equipment": "ninguno",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        },
+        {
+          "id": "rotacion-de-torso-en-maquina",
+          "name": {
+            "es": "Rotación de torso en máquina",
+            "en": "Machine torso rotation"
+          },
+          "equipment": "maquina",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        },
+        {
+          "id": "toques-de-talon",
+          "name": {
+            "es": "Toques de talón",
+            "en": "Alternating heel taps"
+          },
+          "equipment": "ninguno",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        }
+      ],
+      "proposed_additions": [
+        {
+          "id": "cable-pallof-press",
+          "name": {
+            "es": "Press Pallof en polea",
+            "en": "Cable Pallof Press"
+          },
+          "equipment": "cable",
+          "category": "strength",
+          "primary": [
+            "obliques",
+            "transverse_abdominis"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "obliques"
+            ]
+          }
+        },
+        {
+          "id": "dumbbell-side-bend",
+          "name": {
+            "es": "Flexión lateral con mancuerna",
+            "en": "Dumbbell Side Bend"
+          },
+          "equipment": "dumbbell",
+          "category": "strength",
+          "primary": [
+            "obliques"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "obliques"
+            ]
+          }
+        }
+      ],
+      "total_after_validation": 5
+    },
+    {
+      "zone_id": "abdomen",
+      "side": "front",
+      "label": {
+        "es": "Abdomen",
+        "en": "Abs"
+      },
+      "accepted_primary_tags": [
+        "rectus_abdominis",
+        "transverse_abdominis"
+      ],
+      "current_direct": [
+        {
+          "id": "abdominal-en-maquina",
+          "name": {
+            "es": "Abdominal en máquina",
+            "en": "Machine crunch"
+          },
+          "equipment": "maquina",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        },
+        {
+          "id": "bicho-muerto",
+          "name": {
+            "es": "Bicho muerto",
+            "en": "Dead bug"
+          },
+          "equipment": "ninguno",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        },
+        {
+          "id": "plank",
+          "name": {
+            "es": "Plancha",
+            "en": "Plank"
+          },
+          "equipment": "none",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        },
+        {
+          "id": "rodar-barra-desde-rodillas",
+          "name": {
+            "es": "Rodar barra desde las rodillas",
+            "en": "Kneeling barbell rollout"
+          },
+          "equipment": "barra",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        }
+      ],
+      "proposed_additions": [
+        {
+          "id": "hanging-leg-raise",
+          "name": {
+            "es": "Elevación de piernas colgado",
+            "en": "Hanging Leg Raise"
+          },
+          "equipment": "pull_up_bar",
+          "category": "strength",
+          "primary": [
+            "hip_flexors",
+            "rectus_abdominis"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "rectus_abdominis"
+            ]
+          }
+        }
+      ],
+      "total_after_validation": 5
+    },
+    {
+      "zone_id": "cuadriceps",
+      "side": "front",
+      "label": {
+        "es": "Cuádriceps",
+        "en": "Quads"
+      },
+      "accepted_primary_tags": [
+        "quadriceps"
+      ],
+      "current_direct": [
+        {
+          "id": "extension-de-rodilla",
+          "name": {
+            "es": "Extensión de rodilla en máquina",
+            "en": "Leg extension"
+          },
+          "equipment": "maquina",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        }
+      ],
+      "proposed_additions": [
+        {
+          "id": "reverse-nordic-curl",
+          "name": {
+            "es": "Curl nórdico inverso",
+            "en": "Reverse Nordic Curl"
+          },
+          "equipment": "none",
+          "category": "strength",
+          "primary": [
+            "quadriceps"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "quadriceps"
+            ]
+          }
+        },
+        {
+          "id": "step-ups",
+          "name": {
+            "es": "Subidas al banco (step-up)",
+            "en": "Step Ups"
+          },
+          "equipment": "none",
+          "category": "strength",
+          "primary": [
+            "gluteus_maximus",
+            "quadriceps"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "quadriceps"
+            ]
+          }
+        },
+        {
+          "id": "front-squat",
+          "name": {
+            "es": "Sentadilla frontal",
+            "en": "Front Squat"
+          },
+          "equipment": "barbell",
+          "category": "strength",
+          "primary": [
+            "gluteus_maximus",
+            "quadriceps"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "quadriceps"
+            ]
+          }
+        },
+        {
+          "id": "hack-squat",
+          "name": {
+            "es": "Sentadilla hack",
+            "en": "Hack Squat"
+          },
+          "equipment": "hack_squat",
+          "category": "strength",
+          "primary": [
+            "gluteus_maximus",
+            "quadriceps"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "quadriceps"
+            ]
+          }
+        }
+      ],
+      "total_after_validation": 5
+    },
+    {
+      "zone_id": "soleo",
+      "side": "front",
+      "label": {
+        "es": "Sóleo",
+        "en": "Soleus"
+      },
+      "accepted_primary_tags": [
+        "soleus"
+      ],
+      "current_direct": [
+        {
+          "id": "pantorrilla-en-maquina-sentado",
+          "name": {
+            "es": "Pantorrilla en máquina sentado",
+            "en": "Seated machine calf raise"
+          },
+          "equipment": "maquina",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        }
+      ],
+      "proposed_additions": [
+        {
+          "id": "dumbbell-calf-raise",
+          "name": {
+            "es": "Elevación de talones con mancuernas",
+            "en": "Dumbbell Calf Raise"
+          },
+          "equipment": "dumbbell",
+          "category": "strength",
+          "primary": [
+            "gastrocnemius",
+            "soleus"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "soleus"
+            ]
+          }
+        },
+        {
+          "id": "hack-squat-calf-raise",
+          "name": {
+            "es": "Elevación de talones en máquina hack",
+            "en": "Hack Squat Calf Raise"
+          },
+          "equipment": "hack_squat",
+          "category": "strength",
+          "primary": [
+            "gastrocnemius",
+            "soleus"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "soleus"
+            ]
+          }
+        },
+        {
+          "id": "heel-to-toe-walk",
+          "name": {
+            "es": "Marcha en tándem",
+            "en": "Heel-to-Toe Walk"
+          },
+          "equipment": "none",
+          "category": "strength",
+          "primary": [
+            "gluteus_medius",
+            "soleus"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "soleus"
+            ]
+          }
+        },
+        {
+          "id": "machine-calf-raise",
+          "name": {
+            "es": "Elevación de pantorrillas en máquina",
+            "en": "Machine Calf Raise"
+          },
+          "equipment": "standing_calf_raise_machine",
+          "category": "strength",
+          "primary": [
+            "gastrocnemius",
+            "soleus"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "soleus"
+            ]
+          }
+        }
+      ],
+      "total_after_validation": 5
+    },
+    {
+      "zone_id": "deltoide-lateral",
+      "side": "back",
+      "label": {
+        "es": "Deltoide lateral",
+        "en": "Side delts"
+      },
+      "accepted_primary_tags": [
+        "lateral_deltoid"
+      ],
+      "current_direct": [
+        {
+          "id": "elevacion-lateral-con-mancuernas",
+          "name": {
+            "es": "Elevación lateral con mancuernas",
+            "en": "Dumbbell lateral raise"
+          },
+          "equipment": "mancuerna",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        }
+      ],
+      "proposed_additions": [
+        {
+          "id": "cable-lateral-raise",
+          "name": {
+            "es": "Elevación lateral en polea",
+            "en": "Cable Lateral Raise"
+          },
+          "equipment": "cable",
+          "category": "strength",
+          "primary": [
+            "lateral_deltoid"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "lateral_deltoid"
+            ]
+          }
+        },
+        {
+          "id": "plate-loaded-lateral-raise",
+          "name": {
+            "es": "Elevación lateral en máquina de discos",
+            "en": "Plate-Loaded Lateral Raise"
+          },
+          "equipment": "plate_loaded_lateral_raise_machine",
+          "category": "strength",
+          "primary": [
+            "lateral_deltoid"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "lateral_deltoid"
+            ]
+          }
+        },
+        {
+          "id": "seated-dumbbell-lateral-raise",
+          "name": {
+            "es": "Elevación lateral con mancuerna sentado",
+            "en": "Seated Dumbbell Lateral Raise"
+          },
+          "equipment": "dumbbell",
+          "category": "strength",
+          "primary": [
+            "lateral_deltoid"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "lateral_deltoid"
+            ]
+          }
+        },
+        {
+          "id": "side-lying-lateral-raise",
+          "name": {
+            "es": "Elevación lateral tumbado de lado",
+            "en": "Side-Lying Lateral Raise"
+          },
+          "equipment": "dumbbell",
+          "category": "strength",
+          "primary": [
+            "lateral_deltoid"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "lateral_deltoid"
+            ]
+          }
+        }
+      ],
+      "total_after_validation": 5
+    },
+    {
+      "zone_id": "deltoide-posterior",
+      "side": "back",
+      "label": {
+        "es": "Deltoide posterior",
+        "en": "Rear delts"
+      },
+      "accepted_primary_tags": [
+        "posterior_deltoid"
+      ],
+      "current_direct": [
+        {
+          "id": "apertura-posterior-con-mancuernas",
+          "name": {
+            "es": "Apertura posterior con mancuernas",
+            "en": "Dumbbell reverse fly"
+          },
+          "equipment": "mancuerna",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        },
+        {
+          "id": "apertura-posterior-en-maquina",
+          "name": {
+            "es": "Apertura posterior en máquina",
+            "en": "Reverse pec deck"
+          },
+          "equipment": "maquina",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        }
+      ],
+      "proposed_additions": [
+        {
+          "id": "band-pull-apart",
+          "name": {
+            "es": "Separación de banda elástica",
+            "en": "Band Pull Apart"
+          },
+          "equipment": "resistance_band",
+          "category": "strength",
+          "primary": [
+            "posterior_deltoid"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "posterior_deltoid"
+            ]
+          }
+        },
+        {
+          "id": "barbell-rear-delt-row",
+          "name": {
+            "es": "Remo con barra para deltoides posterior",
+            "en": "Barbell Rear Delt Row"
+          },
+          "equipment": "barbell",
+          "category": "strength",
+          "primary": [
+            "posterior_deltoid"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "posterior_deltoid"
+            ]
+          }
+        },
+        {
+          "id": "face-pull",
+          "name": {
+            "es": "Face pull en polea",
+            "en": "Cable Face Pull"
+          },
+          "equipment": "cable",
+          "category": "strength",
+          "primary": [
+            "posterior_deltoid",
+            "rhomboids"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "posterior_deltoid"
+            ]
+          }
+        }
+      ],
+      "total_after_validation": 5
+    },
+    {
+      "zone_id": "triceps",
+      "side": "back",
+      "label": {
+        "es": "Tríceps",
+        "en": "Triceps"
+      },
+      "accepted_primary_tags": [
+        "triceps_brachii"
+      ],
+      "current_direct": [
+        {
+          "id": "extension-de-triceps-con-mancuerna",
+          "name": {
+            "es": "Extensión de tríceps con mancuerna",
+            "en": "Dumbbell overhead triceps extension"
+          },
+          "equipment": "mancuerna",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        },
+        {
+          "id": "extension-de-triceps-en-maquina",
+          "name": {
+            "es": "Extensión de tríceps en máquina",
+            "en": "Machine triceps extension"
+          },
+          "equipment": "maquina",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        },
+        {
+          "id": "press-cerrado-con-barra",
+          "name": {
+            "es": "Press cerrado con barra",
+            "en": "Close-grip barbell bench press"
+          },
+          "equipment": "barra",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        }
+      ],
+      "proposed_additions": [
+        {
+          "id": "cable-tricep-kickback",
+          "name": {
+            "es": "Patada de tríceps con cable",
+            "en": "Cable Tricep Kickback"
+          },
+          "equipment": "cable",
+          "category": "strength",
+          "primary": [
+            "triceps_brachii"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "triceps_brachii"
+            ]
+          }
+        },
+        {
+          "id": "bench-dips",
+          "name": {
+            "es": "Fondos en banco",
+            "en": "Bench Dips"
+          },
+          "equipment": "none",
+          "category": "strength",
+          "primary": [
+            "triceps_brachii"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "triceps_brachii"
+            ]
+          }
+        }
+      ],
+      "total_after_validation": 5
+    },
+    {
+      "zone_id": "dorsal",
+      "side": "back",
+      "label": {
+        "es": "Dorsales",
+        "en": "Lats"
+      },
+      "accepted_primary_tags": [
+        "latissimus_dorsi"
+      ],
+      "current_direct": [
+        {
+          "id": "dominada-asistida",
+          "name": {
+            "es": "Dominada asistida en máquina",
+            "en": "Machine-assisted pull-up"
+          },
+          "equipment": "maquina",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        },
+        {
+          "id": "jalon-al-pecho-en-maquina",
+          "name": {
+            "es": "Jalón al pecho en máquina",
+            "en": "Machine lat pulldown"
+          },
+          "equipment": "maquina",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        }
+      ],
+      "proposed_additions": [
+        {
+          "id": "straight-arm-pulldown",
+          "name": {
+            "es": "Jalón con brazos rectos",
+            "en": "Straight-Arm Pulldown"
+          },
+          "equipment": "cable",
+          "category": "strength",
+          "primary": [
+            "latissimus_dorsi"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "latissimus_dorsi"
+            ]
+          }
+        },
+        {
+          "id": "one-arm-lat-pulldown",
+          "name": {
+            "es": "Jalón al pecho con un brazo",
+            "en": "One-Arm Lat Pulldown"
+          },
+          "equipment": "cable",
+          "category": "strength",
+          "primary": [
+            "latissimus_dorsi"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "latissimus_dorsi"
+            ]
+          }
+        },
+        {
+          "id": "chin-ups",
+          "name": {
+            "es": "Dominadas en supinación",
+            "en": "Chin-Ups"
+          },
+          "equipment": "pull_up_bar",
+          "category": "strength",
+          "primary": [
+            "biceps_brachii",
+            "latissimus_dorsi"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "latissimus_dorsi"
+            ]
+          }
+        }
+      ],
+      "total_after_validation": 5
+    },
+    {
+      "zone_id": "gluteos",
+      "side": "back",
+      "label": {
+        "es": "Glúteos",
+        "en": "Glutes"
+      },
+      "accepted_primary_tags": [
+        "gluteus_maximus"
+      ],
+      "current_direct": [
+        {
+          "id": "empuje-de-cadera-con-barra",
+          "name": {
+            "es": "Empuje de cadera con barra",
+            "en": "Barbell hip thrust"
+          },
+          "equipment": "barra",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        },
+        {
+          "id": "extension-de-cadera-en-maquina",
+          "name": {
+            "es": "Extensión de cadera en máquina",
+            "en": "Machine hip extension"
+          },
+          "equipment": "maquina",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        },
+        {
+          "id": "patada-de-gluteo-en-cuatro",
+          "name": {
+            "es": "Patada de glúteo en cuatro apoyos",
+            "en": "Quadruped hip extension"
+          },
+          "equipment": "ninguno",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        },
+        {
+          "id": "puente-con-mancuerna",
+          "name": {
+            "es": "Puente con mancuerna",
+            "en": "Dumbbell glute bridge"
+          },
+          "equipment": "mancuerna",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        },
+        {
+          "id": "glute_bridge",
+          "name": {
+            "es": "Puente de glúteos",
+            "en": "Glute bridge"
+          },
+          "equipment": "none",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        }
+      ],
+      "proposed_additions": [],
+      "total_after_validation": 5
+    },
+    {
+      "zone_id": "abductores",
+      "side": "back",
+      "label": {
+        "es": "Abductores de cadera",
+        "en": "Hip abductors"
+      },
+      "accepted_primary_tags": [
+        "abductors",
+        "gluteus_medius"
+      ],
+      "current_direct": [
+        {
+          "id": "abduccion-en-maquina",
+          "name": {
+            "es": "Abducción de cadera en máquina",
+            "en": "Machine hip abduction"
+          },
+          "equipment": "maquina",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        }
+      ],
+      "proposed_additions": [
+        {
+          "id": "banded-clamshell",
+          "name": {
+            "es": "Almeja con banda",
+            "en": "Banded Clamshell"
+          },
+          "equipment": "loop_band",
+          "category": "strength",
+          "primary": [
+            "gluteus_medius"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "gluteus_medius"
+            ]
+          }
+        },
+        {
+          "id": "banded-fire-hydrant",
+          "name": {
+            "es": "Hidrante de fuego con banda",
+            "en": "Banded Fire Hydrant"
+          },
+          "equipment": "loop_band",
+          "category": "strength",
+          "primary": [
+            "gluteus_medius"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "gluteus_medius"
+            ]
+          }
+        },
+        {
+          "id": "banded-lateral-walk",
+          "name": {
+            "es": "Caminata lateral con banda",
+            "en": "Banded Lateral Walk"
+          },
+          "equipment": "loop_band",
+          "category": "strength",
+          "primary": [
+            "gluteus_medius"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "gluteus_medius"
+            ]
+          }
+        },
+        {
+          "id": "banded-standing-hip-abduction",
+          "name": {
+            "es": "Abducción de cadera de pie con banda",
+            "en": "Banded Standing Hip Abduction"
+          },
+          "equipment": "loop_band",
+          "category": "strength",
+          "primary": [
+            "gluteus_medius"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "gluteus_medius"
+            ]
+          }
+        }
+      ],
+      "total_after_validation": 5
+    },
+    {
+      "zone_id": "isquiotibiales",
+      "side": "back",
+      "label": {
+        "es": "Isquiotibiales",
+        "en": "Hamstrings"
+      },
+      "accepted_primary_tags": [
+        "hamstrings"
+      ],
+      "current_direct": [
+        {
+          "id": "curl-femoral-sentado",
+          "name": {
+            "es": "Curl femoral sentado",
+            "en": "Seated leg curl"
+          },
+          "equipment": "maquina",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        },
+        {
+          "id": "peso-muerto-rumano-con-mancuernas",
+          "name": {
+            "es": "Peso muerto rumano con mancuernas",
+            "en": "Dumbbell Romanian deadlift"
+          },
+          "equipment": "mancuerna",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        },
+        {
+          "id": "peso-muerto-rumano-en-smith",
+          "name": {
+            "es": "Peso muerto rumano en máquina guiada",
+            "en": "Smith machine Romanian deadlift"
+          },
+          "equipment": "maquina",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        }
+      ],
+      "proposed_additions": [
+        {
+          "id": "ball-leg-curl",
+          "name": {
+            "es": "Curl de piernas con pelota de estabilidad",
+            "en": "Stability Ball Leg Curl"
+          },
+          "equipment": "stability_ball",
+          "category": "strength",
+          "primary": [
+            "hamstrings"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "hamstrings"
+            ]
+          }
+        },
+        {
+          "id": "nordic-hamstring-curl",
+          "name": {
+            "es": "Curl nórdico de isquiotibiales",
+            "en": "Nordic Hamstring Curl"
+          },
+          "equipment": "glute_ham_developer",
+          "category": "strength",
+          "primary": [
+            "hamstrings"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "hamstrings"
+            ]
+          }
+        }
+      ],
+      "total_after_validation": 5
+    },
+    {
+      "zone_id": "pantorrillas",
+      "side": "back",
+      "label": {
+        "es": "Pantorrillas",
+        "en": "Calves"
+      },
+      "accepted_primary_tags": [
+        "gastrocnemius",
+        "soleus"
+      ],
+      "current_direct": [
+        {
+          "id": "elevacion-de-talones-de-pie",
+          "name": {
+            "es": "Elevación de talones de pie",
+            "en": "Standing calf raise"
+          },
+          "equipment": "ninguno",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        },
+        {
+          "id": "estiramiento-de-pantorrilla-en-pared",
+          "name": {
+            "es": "Estiramiento de pantorrilla en pared",
+            "en": "Wall calf stretch"
+          },
+          "equipment": "ninguno",
+          "category": "stretching",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        },
+        {
+          "id": "pantorrilla-en-maquina-de-pie",
+          "name": {
+            "es": "Pantorrilla en máquina de pie",
+            "en": "Standing machine calf raise"
+          },
+          "equipment": "maquina",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        },
+        {
+          "id": "pantorrilla-en-maquina-sentado",
+          "name": {
+            "es": "Pantorrilla en máquina sentado",
+            "en": "Seated machine calf raise"
+          },
+          "equipment": "maquina",
+          "category": "strength",
+          "evidence": {
+            "source": "SW15_matrix_direct_verified",
+            "matrix_blob": "b847dec05e6536a4e1702a2189318f1c53b49486"
+          }
+        }
+      ],
+      "proposed_additions": [
+        {
+          "id": "single-leg-calf-raise",
+          "name": {
+            "es": "Elevación de pantorrilla a una pierna",
+            "en": "Single Leg Calf Raise"
+          },
+          "equipment": "none",
+          "category": "strength",
+          "primary": [
+            "gastrocnemius"
+          ],
+          "evidence": {
+            "source": "src/data/exercises.json primary[]",
+            "catalog_blob": "cd9f709526d116318befa0ca1d103d67ba3aa6e2",
+            "matched_target": [
+              "gastrocnemius"
+            ]
+          }
+        }
+      ],
+      "total_after_validation": 5
+    }
+  ]
+}
