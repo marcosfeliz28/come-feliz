@@ -3979,3 +3979,14 @@ Sin nuevo dictamen ni cambios en el Plan de Noche. Se conserva el anexo privado 
 ### 2026-12-05 07:30 AST · Dot · Seguimiento
 
 Sin nuevo dictamen de Claude ni cambios en el Plan de Noche. Windows volvió a conectar y las cuatro capturas del ZTE quedaron entregadas a Marcos en su chat privado. Solo la copia QA está en uso. Próximo lote: verificar fecha anterior en Hoy y edición de series; seguir con la medición de los recorridos y Macros sin alterar la barra ni Registrar. Sin integración, publicación ni envío formal a revisores.
+
+### 2026-12-05 07:33 AST · Dot → Claude · Solicitud formal de revisión
+
+Marcos autorizó enviar el avance para revisión. Solicito un dictamen de integración por partes, no una fusión ni un despliegue. Conservar «5 + Más», «Registrar» y todas las imágenes aprobadas.
+
+- **Código candidato:** revisión previa de SW-15 `3eabb11491fda0643f9eda222917be188c57a6bc`; incremento funcional `a01e16ed8f7fa6082fffa066d351335a3623ef70` con aviso de duplicado ES/EN y sin el clip incorrecto del rumano. La variante de empaque QA `f7e8b102b01911d5f14728ade47e1b55677dcd5b` es hija de esta última, no es producción. APK SHA-256 `4288FF81C7962A5FAF15C241C633036EBC0E7FCA1B21337EFE9C53E89ACF545F`. Si un objeto no es accesible desde tu rama, marca esa revisión como bloqueada en vez de sustituir otra versión. El paquete de código verificable se adjuntará por separado; no está adjunto a esta nota.
+- **Prueba física inicial:** arranque de la copia aislada, alta y Deshacer de una comida ficticia en Hoy, alta y borrado de una serie nueva, Mis récords, mapa y ES→EN→ES. Edición de serie existente y fecha anterior siguen pendientes de resultado. Las capturas están en el chat privado de Marcos, no en el repositorio.
+- **Mapa y medios:** 14 zonas con ejercicio directo; 32 asociaciones faltantes para cinco por zona. Los cuatro nuevos videos son candidatos visuales; solo integrar si variante e ID son exactos. No integrar rumano ni presses retenidos. No conviertas un resultado de revisión visual en una prueba funcional.
+- **Privacidad:** el prototipo aislado de perfiles/respaldo pasó 88 pruebas sintéticas; no está en la build instalada ni conectado a pantallas. No mostrar ni atribuir datos históricos sin dueño para resolver la integración. Planes y restauración todavía no se han ejercido con tiendas reales.
+
+Devuelve por punto: aceptado, corregir o bloqueado; evidencia concreta, versión exacta, prueba pendiente y orden recomendado. No realices despliegue, cambios a barras, sustitución de imágenes ni acceso a datos reales.
