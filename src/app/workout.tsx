@@ -22,6 +22,7 @@ import {
   DIRECT_ZONE_TO_ATLAS,
   DIRECT_ZONE_TO_BODY_ZONE,
   DIRECT_ZONE_TO_EDITORIAL_MUSCLE,
+  directAtlasMuscleOrNull,
   directExercisesForZone,
   directMapActive,
   directZonesFromAtlas,
@@ -135,12 +136,14 @@ export default function WorkoutScreen() {
   };
 
   const selectAtlasArea = (muscle: Parameters<typeof directZonesFromAtlas>[0]) => {
-    focusDirectChoices(directZonesFromAtlas(muscle, side));
-    setSelection((s) => ({
-      ...s,
-      zone: MUSCLE_INFO[muscle].zone,
-      muscle,
-    }));
+    const choices = directZonesFromAtlas(muscle, side);
+    const mappedMuscle = directAtlasMuscleOrNull(muscle, side);
+    focusDirectChoices(choices);
+    setSelection((s) =>
+      mappedMuscle
+        ? { ...s, zone: MUSCLE_INFO[mappedMuscle].zone, muscle: mappedMuscle }
+        : { ...s, zone: null, muscle: null },
+    );
   };
 
   const changeMode = (next: MuscleNames) => {
@@ -172,7 +175,11 @@ export default function WorkoutScreen() {
         ? card
           ? (DETAIL_FOR_CARD[card] ?? null)
           : null
-        : selection.names === 'muscles' && !directZone && !directFocus
+        : selection.names === 'muscles' &&
+            !directZone &&
+            !directFocus &&
+            selection.muscle &&
+            directAtlasMuscleOrNull(selection.muscle, side) !== null
           ? detailForMuscle(selection.muscle)
           : null);
   if (detail) {
