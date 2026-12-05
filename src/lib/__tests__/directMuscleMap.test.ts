@@ -9,6 +9,7 @@ import {
   directZonesFromAtlas,
   directZonesFromBodyZone,
   DIRECT_ZONE_TO_BODY_ZONE,
+  DIRECT_ZONE_TO_EDITORIAL_MUSCLE,
 } from '../directMuscleMap';
 import { ownExercise, ownExercises } from '../ownExercises';
 
@@ -55,6 +56,7 @@ describe('SW-15 direct muscle map', () => {
     expect(directZoneFromAtlas('calves', 'back')).toBe('pantorrillas');
     expect(directZoneFromAtlas('deltoids', 'back')).toBeNull();
     expect(directZonesFromAtlas('deltoids', 'back')).toEqual(['deltoide-lateral', 'deltoide-posterior']);
+    expect(directZoneFromAtlas('glutes', 'back')).toBeNull();
     expect(directZonesFromAtlas('glutes', 'back')).toEqual(['gluteos', 'abductores']);
     expect(directZoneFromAtlas('forearms', 'front')).toBeNull();
     expect(directZoneFromAtlas('lowerBack', 'back')).toBeNull();
@@ -69,6 +71,14 @@ describe('SW-15 direct muscle map', () => {
     expect(directMapActive('zones', false, false, 'muscles')).toBe(false);
   });
 
+  it('preserves explicit access to every compatible approved editorial detail', () => {
+    expect(Object.keys(DIRECT_ZONE_TO_EDITORIAL_MUSCLE)).toHaveLength(13);
+    expect(DIRECT_ZONE_TO_EDITORIAL_MUSCLE.pectoral).toBe('pectorals');
+    expect(DIRECT_ZONE_TO_EDITORIAL_MUSCLE.oblicuos).toBe('obliques');
+    expect(DIRECT_ZONE_TO_EDITORIAL_MUSCLE['deltoide-lateral']).toBe('deltoids');
+    expect(DIRECT_ZONE_TO_EDITORIAL_MUSCLE.abductores).toBeUndefined();
+  });
+
   it('connects broad 2D shapes to a direct default and leaves finer areas to accessible labels', () => {
     expect(directZoneFromBodyZone('chest', 'front')).toBe('pectoral');
     expect(directZoneFromBodyZone('core', 'front')).toBeNull();
@@ -77,6 +87,7 @@ describe('SW-15 direct muscle map', () => {
     expect(directZoneFromBodyZone('back', 'back')).toBe('dorsal');
     expect(directZoneFromBodyZone('glutes', 'back')).toBeNull();
     expect(directZonesFromBodyZone('glutes', 'back')).toEqual(['gluteos', 'abductores']);
+    expect(directZoneFromBodyZone('shoulders', 'back')).toBeNull();
     expect(directZonesFromBodyZone('shoulders', 'back')).toEqual(['deltoide-lateral', 'deltoide-posterior']);
     expect(directZoneFromBodyZone('calves', 'back')).toBe('pantorrillas');
     expect(directZoneFromBodyZone('shoulders', 'front')).toBeNull();
