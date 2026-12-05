@@ -3990,3 +3990,5 @@ Marcos autorizó enviar el avance para revisión. Solicito un dictamen de integr
 - **Privacidad:** el prototipo aislado de perfiles/respaldo pasó 88 pruebas sintéticas; no está en la build instalada ni conectado a pantallas. No mostrar ni atribuir datos históricos sin dueño para resolver la integración. Planes y restauración todavía no se han ejercido con tiendas reales.
 
 Devuelve por punto: aceptado, corregir o bloqueado; evidencia concreta, versión exacta, prueba pendiente y orden recomendado. No realices despliegue, cambios a barras, sustitución de imágenes ni acceso a datos reales.
+
+**Adjunto verificable de la solicitud 07:33 AST.** [Parche exacto de a01e16ed sobre 3eabb114](https://github.com/marcosfeliz28/come-feliz/blob/6c7977571fbeb48fce405e8d6ccda9d82d953d29/assets/ui/qa/handoff-dot-2026-12-05/CAMBIOS-a01e16ed.patch), 7.363 bytes, SHA‑256 `856c27758b283a286cddcaa088869aab4e4e43e6767f58d1c60bfd058707a8d5`. El contenido remoto se cotejó con el archivo del paquete. Es solo el incremento funcional, no el APK, ni los parches de perfiles y planes, ni una autorización de fusión o publicación.
