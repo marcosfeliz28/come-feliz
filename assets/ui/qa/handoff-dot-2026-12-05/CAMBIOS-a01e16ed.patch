@@ -1,0 +1,134 @@
+diff --git a/src/__tests__/screens/routineExerciseAdd.test.tsx b/src/__tests__/screens/routineExerciseAdd.test.tsx
+index 7f276201..0e81ffd0 100644
+--- a/src/__tests__/screens/routineExerciseAdd.test.tsx
++++ b/src/__tests__/screens/routineExerciseAdd.test.tsx
+@@ -10,7 +10,16 @@ jest.mock('expo-router', () => ({
+   router: { back: jest.fn() }, Stack: { Screen: () => null },
+   useLocalSearchParams: () => mockParams,
+ }));
+-jest.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
++jest.mock('react-i18next', () => ({
++  useTranslation: () => ({
++    t: (key: string) => {
++      if (key !== 'routines.alreadyInRoutine') return key;
++      const { es } = jest.requireActual<typeof import('../../i18n/es')>('../../i18n/es');
++      const { en } = jest.requireActual<typeof import('../../i18n/en')>('../../i18n/en');
++      return (mockLocale === 'es' ? es : en).routines.alreadyInRoutine;
++    },
++  }),
++}));
+ jest.mock('../../i18n', () => ({ currentLocale: () => mockLocale }));
+ jest.mock('../../store/app', () => ({ useApp: () => jest.fn() }));
+ jest.mock('../../lib/routineStore', () => ({
+diff --git a/src/__tests__/screens/sw15Integration.test.tsx b/src/__tests__/screens/sw15Integration.test.tsx
+index 69eb7dde..a0ebb1bd 100644
+--- a/src/__tests__/screens/sw15Integration.test.tsx
++++ b/src/__tests__/screens/sw15Integration.test.tsx
+@@ -12,6 +12,7 @@ import WorkoutScreen from '../../app/workout';
+ import WorkoutExerciseScreen from '../../app/workout-exercise';
+ import WorkoutLibraryScreen from '../../app/workout-library';
+ import WorkoutMapScreen from '../../app/workout-map';
++import { ExerciseDemo } from '../../components/ExerciseDemo';
+ import { Atlas3D } from '../../components/Atlas3D';
+ import { Sw15BodyMap } from '../../components/Sw15BodyMap';
+ import { ZoneDetailScreen } from '../../components/zoneDetailEditorial';
+@@ -77,6 +78,17 @@ jest.mock('../../db/repo', () => {
+ jest.mock('../../components/SetLog', () => ({ SetLog: () => jest.requireActual<typeof import('react')>('react').createElement('MockSetLog') }));
+ jest.mock('../../components/Atlas3D', () => ({ Atlas3D: () => null }));
+ 
++jest.mock('../../lib/exerciseVideos', () => {
++  const actual = jest.requireActual<typeof import('../../lib/exerciseVideos')>('../../lib/exerciseVideos');
++  return {
++    ...actual,
++    ownExerciseVideo: (id: string, character: Parameters<typeof actual.ownExerciseVideo>[1]) =>
++      id === 'peso-muerto-rumano-con-mancuernas' || id === 'squat'
++        ? { video: 1, still: 2 }
++        : actual.ownExerciseVideo(id, character),
++  };
++});
++
+ const squat = 'squat';
+ const deadlift = 'peso-muerto-rumano-con-mancuernas';
+ 
+@@ -473,6 +485,8 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
+     Object.assign(mockParams, { id: 'peso-muerto-rumano-con-mancuernas' });
+     await mount(<WorkoutExerciseScreen />);
+     expect(screenText()).not.toContain('Imagen no disponible');
++    expect(screenText()).toContain('Video en revisión');
++    expect(view().findAllByType(ExerciseDemo)).toHaveLength(0);
+     const pose = (alt: string) => view().findAll(node => node.props.accessibilityLabel === alt && typeof node.props.onError === 'function');
+     const start = pose('Peso muerto rumano con mancuernas, inicio: de pie con dos mancuernas junto a los muslos.').at(-1);
+     const end = pose('Peso muerto rumano con mancuernas, fin de la bajada: cadera atrás y mancuernas cerca de las espinillas.').at(-1);
+@@ -484,6 +498,12 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
+     expect(pose('Dumbbell Romanian deadlift, start: standing with two dumbbells by the thighs.').length).toBeGreaterThan(0);
+     expect(pose('Dumbbell Romanian deadlift, bottom position: hips back and dumbbells close to the shins.').length).toBeGreaterThan(0);
+     expect(screenText()).not.toContain('Image unavailable');
++    expect(screenText()).toContain('Video under review');
++    expect(view().findAllByType(ExerciseDemo)).toHaveLength(0);
++
++    Object.assign(mockParams, { id: squat });
++    await mount(<WorkoutExerciseScreen />);
++    expect(view().findAllByType(ExerciseDemo)).toHaveLength(1);
+ 
+     Object.assign(mockParams, { id: 'plancha-en-antebrazos' });
+     await mount(<WorkoutExerciseScreen />);
+diff --git a/src/app/routine-edit.tsx b/src/app/routine-edit.tsx
+index b9ff32b4..58ae440b 100644
+--- a/src/app/routine-edit.tsx
++++ b/src/app/routine-edit.tsx
+@@ -193,7 +193,7 @@ export default function RoutineEditScreen() {
+         {addNotice && (
+           <Text accessibilityLiveRegion="polite" style={{ color: c.text, fontSize: font.small }}>
+             {addNotice === 'duplicate'
+-              ? (locale === 'es' ? 'Este ejercicio ya está en la rutina.' : 'This exercise is already in the routine.')
++              ? t('routines.alreadyInRoutine')
+               : t('routines.itemsFull')}
+           </Text>
+         )}
+diff --git a/src/components/Sw15ExerciseMedia.tsx b/src/components/Sw15ExerciseMedia.tsx
+index b38d60b3..94291842 100644
+--- a/src/components/Sw15ExerciseMedia.tsx
++++ b/src/components/Sw15ExerciseMedia.tsx
+@@ -17,7 +17,9 @@ export function Sw15ExerciseMedia({ id, label, locale }: { id: string; label: st
+   const compact = width < 350 || fontScale >= 1.45;
+   const motionReduced = useReducedMotion();
+   const demo = useDemoSlot();
+-  const media = ownExerciseVideo(id, DEFAULT_CHARACTER);
++  // The historical clip does not match the approved dumbbell demonstration.
++  const videoUnderReview = id === 'peso-muerto-rumano-con-mancuernas';
++  const media = videoUnderReview ? null : ownExerciseVideo(id, DEFAULT_CHARACTER);
+   const pair = sw15ApprovedPoses(id);
+   const [failed, setFailed] = useState<Partial<Record<'start' | 'end', boolean>>>({});
+   const unavailable = locale === 'es' ? 'Imagen no disponible' : 'Image unavailable';
+@@ -42,6 +44,7 @@ export function Sw15ExerciseMedia({ id, label, locale }: { id: string; label: st
+           );
+         })}
+       </View>
++      {videoUnderReview && <Small>{locale === 'es' ? 'Video en revisión' : 'Video under review'}</Small>}
+       {media && !motionReduced && (
+         <Card style={{ gap: spacing.sm }}>
+           <ExerciseDemo media={media} label={label} active={demo.active === id} onPlay={() => demo.play(id)} onStop={demo.stop} />
+diff --git a/src/i18n/en.ts b/src/i18n/en.ts
+index 49a73ce8..8c37430e 100644
+--- a/src/i18n/en.ts
++++ b/src/i18n/en.ts
+@@ -1803,6 +1803,7 @@ export const en: Translation = {
+     remove: 'Remove {{name}}',
+     save: 'Save routine',
+     itemsFull: 'A routine holds up to 20 exercises.',
++    alreadyInRoutine: 'This exercise is already in the routine.',
+     notFound: 'This routine no longer exists.',
+     unavailableName: 'Unavailable exercise',
+     unavailable: 'This exercise is no longer in the library.',
+diff --git a/src/i18n/es.ts b/src/i18n/es.ts
+index b052433f..da999ef2 100644
+--- a/src/i18n/es.ts
++++ b/src/i18n/es.ts
+@@ -1801,6 +1801,7 @@ export const es = {
+     remove: 'Quitar {{name}}',
+     save: 'Guardar rutina',
+     itemsFull: 'Una rutina admite 20 ejercicios como máximo.',
++    alreadyInRoutine: 'Este ejercicio ya está en la rutina.',
+     notFound: 'Esta rutina ya no existe.',
+     unavailableName: 'Ejercicio no disponible',
+     unavailable: 'Este ejercicio ya no está en la biblioteca.',
