@@ -213,6 +213,21 @@ describe('restoreBackup', () => {
     await restoreBackup(withDraft);
     expect(mockStatements.some((s) => s.sql.startsWith('INSERT') && s.params.includes('recipeDraft:new'))).toBe(false);
   });
+
+  it('ignores owner-scoped routine rows from a device backup and preserves the local family', async () => {
+    const withOwnerStore = validBackup();
+    withOwnerStore.tables.kv.push({ key: 'personalRoutines:v1:cf_synthetic_A', value: 'not-a-profile-backup-contract' });
+
+    const inspection = inspectBackup(withOwnerStore);
+    expect(inspection).toMatchObject({ ok: true, ignored: { profile_scoped_kv: 1 } });
+    expect(inspection.ok && inspection.backup.tables.kv.some((row) => row.key === 'personalRoutines:v1:cf_synthetic_A')).toBe(false);
+
+    await restoreBackup(withOwnerStore);
+    expect(mockStatements.some((s) => s.sql.startsWith('INSERT') && s.params.includes('personalRoutines:v1:cf_synthetic_A'))).toBe(false);
+    const kvDelete = mockStatements.find((s) => s.sql.startsWith('DELETE FROM kv'));
+    expect(kvDelete?.sql).toContain('substr(key, 1, ?) = ?');
+    expect(kvDelete?.params).toEqual(expect.arrayContaining([20, 'personalRoutines:v1:']));
+  });
 });
 
 describe('the unsaved plate («Arma tu plato»)', () => {
@@ -292,6 +307,15 @@ describe('createBackup', () => {
       { key: 'aiConsent', value: '{}' },
       { key: 'recipeDraft:new', value: '{}' },
       { key: 'recipeDraft:4', value: '{}' },
+    ];
+    const backup = await createBackup();
+    expect(backup.tables.kv.map((r) => r.key)).toEqual(['profile']);
+  });
+
+  it('leaves owner-scoped personal routines on the device', async () => {
+    mockDb.tables.kv = [
+      { key: 'profile', value: '{}' },
+      { key: 'personalRoutines:v1:cf_synthetic_A', value: '{"version":1}' },
     ];
     const backup = await createBackup();
     expect(backup.tables.kv.map((r) => r.key)).toEqual(['profile']);

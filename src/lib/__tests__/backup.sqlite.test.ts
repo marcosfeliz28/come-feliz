@@ -176,6 +176,35 @@ describe('backup and restore on real SQLite', () => {
     expect(b.food_cache).toEqual([{ food_key: 'off:local', data: '{}', updated_at: 2 }]);
   });
 
+  it('keeps local owner-scoped routines and refuses that family from a device-backup file', async () => {
+    const source = open('a.db');
+    seed(source, 'A');
+    source.prepare('INSERT INTO kv (key, value) VALUES (?, ?)').run(
+      'personalRoutines:v1:cf_synthetic_source',
+      '{"version":1,"scope":"personal","ownerAppUserId":"cf_synthetic_source","routines":[]}',
+    );
+    mockState.db = source;
+    const file = (await exportJson()) as { tables: Record<string, Record<string, unknown>[]> };
+    expect(file.tables.kv.some((row) => row.key === 'personalRoutines:v1:cf_synthetic_source')).toBe(false);
+
+    file.tables.kv.push({
+      key: 'personalRoutines:v1:cf_synthetic_import',
+      value: '{"version":1,"scope":"personal","ownerAppUserId":"cf_synthetic_import","routines":[]}',
+    });
+    const inspection = inspectBackup(file);
+    expect(inspection).toMatchObject({ ok: true, ignored: { profile_scoped_kv: 1 } });
+    expect(inspection.ok && inspection.backup.tables.kv.some((row) => String(row.key).startsWith('personalRoutines:v1:'))).toBe(false);
+
+    const target = open('b.db');
+    const localValue = '{"version":1,"scope":"personal","ownerAppUserId":"cf_synthetic_local","routines":[{"id":"local"}]}';
+    target.prepare('INSERT INTO kv (key, value) VALUES (?, ?)').run('personalRoutines:v1:cf_synthetic_local', localValue);
+    mockState.db = target;
+    await restoreBackup(file);
+
+    expect(target.prepare('SELECT value FROM kv WHERE key = ?').get('personalRoutines:v1:cf_synthetic_local')).toEqual({ value: localValue });
+    expect(target.prepare('SELECT value FROM kv WHERE key = ?').get('personalRoutines:v1:cf_synthetic_import')).toBeUndefined();
+  });
+
   it('carries «Apariencia» and «Reducir movimiento» in a backup, and an older backup without them restores', async () => {
     const source = open('a.db');
     seed(source, 'A');

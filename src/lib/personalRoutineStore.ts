@@ -6,14 +6,16 @@ import {
   type AccountIdentityEpoch,
 } from './accountIdentityEpoch';
 import { APP_USER_ID_RE } from './accountState';
+import { personalRoutineStorageKey } from './personalRoutineStorageScope';
 import { sanitizeRoutines, type Routine, type RoutineItem } from './routines';
+
+export { personalRoutineStorageKey } from './personalRoutineStorageScope';
 
 export const PERSONAL_ROUTINE_OWNER_UNAVAILABLE = 'personal_routine_owner_unavailable';
 export const PERSONAL_ROUTINE_OWNER_CHANGED = 'personal_routine_owner_changed';
 export const PERSONAL_ROUTINE_PAYLOAD_INVALID = 'personal_routine_payload_invalid';
 export const PERSONAL_ROUTINE_PROVENANCE_UNSUPPORTED = 'personal_routine_provenance_unsupported';
 
-const KEY_PREFIX = 'personalRoutines:v1:';
 const UPSERT = 'INSERT INTO kv (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value';
 
 /** The caller supplies the authenticated app identity; this store never infers one from profile data. */
@@ -29,8 +31,6 @@ type PersonalRoutineEnvelope = {
   ownerAppUserId: string;
   routines: Routine[];
 };
-
-export const personalRoutineStorageKey = (ownerAppUserId: string): string => `${KEY_PREFIX}${ownerAppUserId}`;
 
 async function activeOwnerSnapshot(ownerSource: PersonalRoutineOwnerSource): Promise<OwnerSnapshot> {
   const epoch = readAccountIdentityEpoch();
