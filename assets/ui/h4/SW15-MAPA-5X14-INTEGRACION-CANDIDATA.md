@@ -19,12 +19,12 @@
 | Métrica | Resultado |
 |---|---:|
 | Zonas visibles | 14 (6 frente / 8 espalda) |
-| Zonas con cinco ejercicios directos y ficha propia | 13 |
-| Zona pendiente | Abductores: 4/5 |
-| Rutas propias activas | 69 |
+| Zonas con cinco ejercicios directos y ficha propia | 14 |
+| Zona pendiente | ninguna |
+| Rutas propias activas | 70 |
 | IDs sin resolver | 0 |
 | Duplicados dentro de zona | 0 |
-| Entradas nuevas originales ES/EN | 32 |
+| Entradas nuevas originales ES/EN | 33 |
 | RepDB activado o copiado | 0 |
 | Atlas modificado | no |
 
@@ -37,6 +37,7 @@ Pantorrillas muestra cinco ejercicios de fuerza. El estiramiento de pared sigue 
 - `shoulders-triceps.json`: SHA-256 `b1d139ae8a1720400288b68f7b7b3d54de191c41d887755994e67f9846793a15`
 - `posterior.json`: SHA-256 `598723d2d559d2105ab668aada3579b5ea16727d8039c21b30d3ebb7126a777d`
 - `posterior-alternativas.json`: SHA-256 `c46bc7dea4c4efc6b809e81d9fa217b78cceeecc718c53e0eb34c50433864532`
+- `abductores-final.json`: SHA-256 `e071e731e666ede939acfd0bda9847b1ec5032cabe2eb962903514392b978c0b`; evidencia de revisión PMID 19574661 y 22488226
 
 ## Retenciones deliberadas
 
@@ -46,15 +47,15 @@ No se activaron cinco candidatos originales porque la ficha o el equipo no pasab
 - `chin-ups`: se sustituyó por `cf-sw15-chest-supported-db-row`.
 - `ball-leg-curl`: se sustituyó por `cf-sw15-leg-curl`.
 - `nordic-hamstring-curl`: se sustituyó por `cf-sw15-banded-standing-curl`.
-- `banded-clamshell`: retenido; falta una quinta asociación de abductores con motor principal y ficha inequívoca.
+- `banded-clamshell`: sustituido por la ficha original `cf-sw15-side-lying-hip-abduction`; no se activó clamshell.
 
 ## Pruebas ejecutadas
 
 Validación estática contra los bytes de la rama:
 
-- JSON propio: 92 entradas, 0 IDs duplicados y 0 rechazos de esquema detectados.
+- JSON propio: 93 entradas, 0 IDs duplicados y 0 rechazos de esquema detectados.
 - Equipos, zonas, niveles y paridad de arreglos ES/EN: PASS.
-- Selector: 14 zonas; conteos `[5,5,5,5,5,5,5,5,5,5,5,4,5,5]`; total 69.
+- Selector: 14 zonas; conteos `[5,5,5,5,5,5,5,5,5,5,5,5,5,5]`; total 70.
 - Todos los IDs del selector resuelven en el catálogo propio o en los cuatro IDs de reto absorbidos: PASS.
 - La pantalla importa el adaptador y conserva la ruta `/workout-exercise`: PASS.
 - Diff contra la base: solo `src/app/workout.tsx`, `src/data/own-exercises.json`, `src/lib/directMuscleMap.ts` y su prueba.
