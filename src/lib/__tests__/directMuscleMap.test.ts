@@ -1,8 +1,10 @@
 import {
+  DIRECT_MAP_COPY,
   DIRECT_MUSCLE_ZONE_INFO,
   DIRECT_MUSCLE_ZONES,
   DIRECT_MUSCLE_ZONES_BY_SIDE,
   directAtlasMuscleOrNull,
+  directExerciseCountsForZone,
   directExercisesForZone,
   directMapActive,
   directZoneFromAtlas,
@@ -41,6 +43,24 @@ describe('SW-15 direct muscle map', () => {
       expect(directExercisesForZone(catalog, zone).map((exercise) => exercise.id)).toEqual(ids);
       ids.forEach((id) => expect(ownExercise(id)).toBeDefined());
     });
+  });
+
+  it('counts exactly the rows shown after gear and search filters in ES and EN', () => {
+    const catalog = ownExercises();
+    const allEs = directExerciseCountsForZone(catalog, 'pectoral', { query: '', gear: null, locale: 'es' });
+    const bodyweightEn = directExerciseCountsForZone(catalog, 'pectoral', { query: '', gear: 'ninguno', locale: 'en' });
+    const noneEs = directExerciseCountsForZone(catalog, 'pectoral', {
+      query: 'sin-coincidencias-sw15',
+      gear: null,
+      locale: 'es',
+    });
+
+    expect(allEs).toEqual({ shown: 5, total: 5 });
+    expect(bodyweightEn).toEqual({ shown: 1, total: 5 });
+    expect(noneEs).toEqual({ shown: 0, total: 5 });
+    expect(DIRECT_MAP_COPY.es.count(allEs.shown, allEs.total)).toBe('5 ejercicios directos');
+    expect(DIRECT_MAP_COPY.en.count(bodyweightEn.shown, bodyweightEn.total)).toBe('1 of 5 exercises');
+    expect(DIRECT_MAP_COPY.es.count(noneEs.shown, noneEs.total)).toBe('0 de 5 ejercicios');
   });
 
   it('uses the reviewed challenge routes for the three merged aliases', () => {
