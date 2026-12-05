@@ -42,12 +42,16 @@ jest.mock('../../components/ui', () => {
 jest.mock('../../components/SetLog', () => {
   const { createElement, useState } = jest.requireActual<typeof import('react')>('react');
   const { View, TextInput, Pressable } = jest.requireActual<typeof import('react-native')>('react-native');
-  function SetLog({ onSaved }: { onSaved: (payload: { id: number; date: string; records: string[] }) => void }) {
+  function SetLog({ onSaved, onDeleted }: {
+    onSaved: (payload: { id: number; date: string; records: string[] }) => void;
+    onDeleted: (payload: { id: number; date: string }) => void;
+  }) {
     const [draft, setDraft] = useState('');
     mockSetLogRender();
     return createElement(View, null,
       createElement(TextInput, { testID: 'series-qa-draft', value: draft, onChangeText: setDraft }),
       createElement(Pressable, { accessibilityLabel: 'qa-save', onPress: () => onSaved({ id: 71, date: '2026-12-04', records: [] }) }),
+      createElement(Pressable, { accessibilityLabel: 'qa-delete', onPress: () => onDeleted({ id: 71, date: '2026-12-04' }) }),
     );
   }
   return { SetLog };
@@ -78,18 +82,21 @@ it('conserva el borrador al alternar técnica, conserva la ficha y controla el d
     await press('Volver a la serie');
     expect(draft().props.value).toBe('37.5');
     await press('qa-save');
+    expect(JSON.stringify(tree!.toJSON())).toContain('1 / 3');
     expect(JSON.stringify(tree!.toJSON())).toContain('Descanso · 1:00');
     await press('Añadir 15 segundos');
     expect(JSON.stringify(tree!.toJSON())).toContain('Descanso · 1:15');
     mockSetLogRender.mockClear();
     await act(async () => { jest.advanceTimersByTime(1000); });
     expect(mockSetLogRender).not.toHaveBeenCalled();
+    await press('qa-delete');
+    expect(JSON.stringify(tree!.toJSON())).toContain('0 / 3');
     expect(JSON.stringify(tree!.toJSON())).toContain('Descanso · 1:14');
     await press('Saltar');
     expect(button('Saltar')).toBeUndefined();
     await press('routines.run.finish');
-    expect(JSON.stringify(tree!.toJSON())).toContain('Total QA: 1');
-    expect(JSON.stringify(tree!.toJSON())).not.toContain('Total QA: 2');
+    expect(JSON.stringify(tree!.toJSON())).toContain('Total QA: 0');
+    expect(JSON.stringify(tree!.toJSON())).not.toContain('Total QA: 1');
   } finally {
     await act(async () => { tree?.unmount(); });
     AppState.currentState = originalState;

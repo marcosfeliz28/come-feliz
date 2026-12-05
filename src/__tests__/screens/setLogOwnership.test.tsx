@@ -1,7 +1,8 @@
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
+import { Alert } from 'react-native';
 
 import { SetLog } from '../../components/SetLog';
-import { Button, ErrorNote, Field } from '../../components/ui';
+import { Button, ErrorNote, Field, IconButton } from '../../components/ui';
 import i18n from '../../i18n';
 import { todayKey } from '../../lib/dates';
 import type { WorkoutSet } from '../../db/repo';
@@ -13,12 +14,14 @@ let mockFocus: (() => void) | undefined;
 let mockSwitching = false;
 let mockTransition: ((phase: 'begin' | 'end') => void) | undefined;
 const mockAdd = jest.fn<Promise<number>, [unknown, string?]>();
+const mockDelete = jest.fn<Promise<void>, [number, string?]>();
 const mockList = jest.fn(async (_exercise: string): Promise<WorkoutSet[]> => []);
 const mockSaved = jest.fn();
+const mockDeleted = jest.fn();
 jest.mock('../../db/repo', () => ({
   listWorkoutSets: (id: string) => mockList(id),
   addWorkoutSet: (set: unknown, owner?: string) => mockAdd(set, owner),
-  deleteWorkoutSet: jest.fn(),
+  deleteWorkoutSet: (id: number, owner?: string) => mockDelete(id, owner),
 }));
 jest.mock('../../lib/accountState', () => ({
   getAccountTransitionVersion: () => mockEpoch,
@@ -46,14 +49,16 @@ beforeEach(async () => {
   mockEpoch = 0;
   mockSwitching = false;
   mockAdd.mockReset().mockResolvedValue(1);
+  mockDelete.mockReset().mockResolvedValue();
   mockList.mockReset().mockResolvedValue([]);
   mockSaved.mockClear();
+  mockDeleted.mockClear();
 });
 afterEach(async () => {
   await act(async () => { view?.unmount(); });
   view = undefined;
 });
-const mount = async () => act(async () => { view = create(<SetLog exercise={ownExercise('squat')!} source="free" onSaved={mockSaved} />); });
+const mount = async () => act(async () => { view = create(<SetLog exercise={ownExercise('squat')!} source="free" onSaved={mockSaved} onDeleted={mockDeleted} />); });
 const fields = () => view!.root.findAllByType(Field);
 const save = () => view!.root.findAllByType(Button).find((b) => b.props.title === i18n.t('workout.addSet'))!.props.onPress();
 const fill = async () => act(async () => {
@@ -73,6 +78,23 @@ it('keeps the typed draft and reports a localized inline failure if ownership be
   expect(mockAdd).toHaveBeenLastCalledWith(expect.objectContaining({ kg: 60.25, reps: 8 }), 'fixture-a');
   expect(fields().map((f) => f.props.value)).toEqual(['', '']);
   expect(mockSaved).toHaveBeenCalledTimes(1);
+});
+
+it('notifies the exact persisted set only after its owned deletion succeeds', async () => {
+  const row: WorkoutSet = { id: 17, ownerAppUserId: 'fixture-a', date: todayKey(), exercise: 'squat', setNo: 1, kg: 60, reps: 8, seconds: null, source: 'free', createdAt: 1 };
+  mockList.mockResolvedValue([row]);
+  const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+  try {
+    await mount();
+    await act(async () => { view!.root.findByType(IconButton).props.onPress(); });
+    const actions = alert.mock.calls[0]?.[2] as { style?: string; onPress?: () => Promise<void> }[];
+    const confirm = actions.find((action) => action.style === 'destructive');
+    await act(async () => { await confirm?.onPress?.(); });
+    expect(mockDelete).toHaveBeenCalledWith(17, 'fixture-a');
+    expect(mockDeleted).toHaveBeenCalledWith({ id: 17, date: todayKey() });
+  } finally {
+    alert.mockRestore();
+  }
 });
 
 it('drops the draft and ignores a late save result across a complete account switch', async () => {

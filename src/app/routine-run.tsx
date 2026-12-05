@@ -50,7 +50,6 @@ export default function RoutineRunScreen() {
   const runSets = useRef(new Map<number, { step: number; date: string }>());
   const [summaryStepById, setSummaryStepById] = useState<ReadonlyMap<number, number>>(() => new Map());
   const [techniqueOpen, setTechniqueOpen] = useState(false);
-  const [savedByStep, setSavedByStep] = useState<Record<number, number>>({});
   const [restUntil, setRestUntil] = useState<number | null>(null);
   const runCopy = locale === 'es'
     ? { open: 'Ver técnica', close: 'Volver a la serie', saved: 'Series registradas aquí', rest: 'Descanso', skip: 'Saltar', more: 'Añadir 15 segundos', ended: 'Descanso terminado' }
@@ -159,6 +158,7 @@ export default function RoutineRunScreen() {
   }
 
   const last = index === steps.length - 1;
+  const savedHere = [...summaryStepById.values()].filter((step) => step === index).length;
 
   return (
     <Screen>
@@ -177,7 +177,7 @@ export default function RoutineRunScreen() {
         </Text>
       </Card>
 
-      <Small>{`${runCopy.saved}: ${savedByStep[index] ?? 0} / ${item.sets}`}</Small>
+      <Small>{`${runCopy.saved}: ${savedHere} / ${item.sets}`}</Small>
       {restUntil !== null && <RoutineRestClock restUntil={restUntil} labels={runCopy}
         onExtend={() => setRestUntil((until) => until === null ? null : Math.max(Date.now(), until) + 15000)}
         onSkip={() => setRestUntil(null)} />}
@@ -200,9 +200,17 @@ export default function RoutineRunScreen() {
           if (runSets.current.has(savedId)) return;
           runSets.current.set(savedId, { step: index, date });
           setSummaryStepById((ids) => new Map(ids).set(savedId, index));
-          setSavedByStep((counts) => ({ ...counts, [index]: (counts[index] ?? 0) + 1 }));
           setRestUntil(Date.now() + 60000);
           if (won.length) setRecords((list) => [...list, ...won.map((text) => ({ name: exercise.name[locale], text }))]);
+        }}
+        onDeleted={({ id: deletedId }) => {
+          if (!runSets.current.delete(deletedId)) return;
+          setSummaryStepById((ids) => {
+            if (!ids.has(deletedId)) return ids;
+            const next = new Map(ids);
+            next.delete(deletedId);
+            return next;
+          });
         }}
       />
 

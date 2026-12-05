@@ -23,13 +23,19 @@ import { Button, Card, ErrorNote, Field, IconButton, Loading, SectionTitle } fro
 type SetValues = { kg: number | null; reps: number | null; seconds: number | null };
 
 export type SetLogSaved = { id: number; date: string; setNo: number; records: string[] };
+export type SetLogDeleted = { id: number; date: string };
 
 /**
  * The set log of one exercise: the last session's sets, today's sets and the form to log another. Used by
  * «Entrenar» (workout-exercise) and by a routine (routine-run). The weight is typed and shown in the person's unit
  * (pounds when imperial) and stored in kg.
  */
-export function SetLog({ exercise, source, onSaved }: { exercise: OwnExercise; source: WorkoutSource; onSaved?: (saved: SetLogSaved) => void }) {
+export function SetLog({ exercise, source, onSaved, onDeleted }: {
+  exercise: OwnExercise;
+  source: WorkoutSource;
+  onSaved?: (saved: SetLogSaved) => void;
+  onDeleted?: (deleted: SetLogDeleted) => void;
+}) {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
@@ -236,6 +242,7 @@ export function SetLog({ exercise, source, onSaved }: { exercise: OwnExercise; s
           try {
             await deleteWorkoutSet(s.id, expectedOwner);
             if (!stillCurrent(ticket, epoch, expectedOwner)) return;
+            onDeleted?.({ id: s.id, date: s.date });
             await load();
             if (stillCurrent(ticket, epoch, expectedOwner)) touchData();
           } catch {
