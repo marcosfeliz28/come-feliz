@@ -137,8 +137,9 @@ export function directMapActive(
   searching: boolean,
   catalogMode: boolean,
   names: 'zones' | 'muscles',
+  hasFocusedArea = false,
 ): boolean {
-  return view === 'muscle' && !searching && !catalogMode && names === 'muscles';
+  return view === 'muscle' && !searching && !catalogMode && (names === 'muscles' || hasFocusedArea);
 }
 
 export const DIRECT_MAP_COPY: Record<Locale, { title: string; choose: string; count: (n: number) => string }> = {
@@ -193,41 +194,70 @@ export const DIRECT_ZONE_TO_BODY_ZONE: Record<DirectMuscleZone, OwnZone> = {
  * The 2D drawing has six broad shapes per side. A touch opens a legitimate direct default;
  * the adjacent 14 labels expose the finer alternatives that the unchanged drawing cannot distinguish.
  */
-export function directZoneFromBodyZone(zone: OwnZone, side: 'front' | 'back'): DirectMuscleZone | null {
+export function directZonesFromBodyZone(zone: OwnZone, side: 'front' | 'back'): readonly DirectMuscleZone[] {
   if (side === 'front') {
     switch (zone) {
-      case 'chest': return 'pectoral';
-      case 'arms': return 'biceps';
-      case 'core': return 'abdomen';
-      case 'legs': return 'cuadriceps';
-      case 'calves': return 'soleo';
-      default: return null;
+      case 'chest': return ['pectoral'];
+      case 'arms': return ['biceps'];
+      case 'core': return ['abdomen', 'oblicuos'];
+      case 'legs': return ['cuadriceps'];
+      case 'calves': return ['soleo'];
+      default: return [];
     }
   }
   switch (zone) {
-    case 'back': return 'dorsal';
-    case 'shoulders': return 'deltoide-posterior';
-    case 'arms': return 'triceps';
-    case 'glutes': return 'gluteos';
-    case 'legs': return 'isquiotibiales';
-    case 'calves': return 'pantorrillas';
-    default: return null;
+    case 'back': return ['dorsal'];
+    case 'shoulders': return ['deltoide-lateral', 'deltoide-posterior'];
+    case 'arms': return ['triceps'];
+    case 'glutes': return ['gluteos', 'abductores'];
+    case 'legs': return ['isquiotibiales'];
+    case 'calves': return ['pantorrillas'];
+    default: return [];
   }
 }
 
-export function directZoneFromAtlas(muscle: Muscle, side: 'front' | 'back'): DirectMuscleZone | null {
+/** Auto-select only a broad area with exactly one legitimate direct destination. */
+export function directZoneFromBodyZone(zone: OwnZone, side: 'front' | 'back'): DirectMuscleZone | null {
+  const choices = directZonesFromBodyZone(zone, side);
+  return choices.length === 1 ? choices[0] : null;
+}
+
+export function directZonesFromAtlas(muscle: Muscle, side: 'front' | 'back'): readonly DirectMuscleZone[] {
   switch (muscle) {
-    case 'pectorals': return 'pectoral';
-    case 'biceps': return 'biceps';
-    case 'obliques': return 'oblicuos';
-    case 'abs': return 'abdomen';
-    case 'quads': return 'cuadriceps';
-    case 'calves': return side === 'front' ? 'soleo' : 'pantorrillas';
-    case 'deltoids': return side === 'back' ? 'deltoide-posterior' : null;
-    case 'triceps': return 'triceps';
-    case 'lats': return 'dorsal';
-    case 'glutes': return 'gluteos';
-    case 'hamstrings': return 'isquiotibiales';
-    default: return null;
+    case 'pectorals': return ['pectoral'];
+    case 'biceps': return ['biceps'];
+    case 'obliques': return ['oblicuos'];
+    case 'abs': return ['abdomen'];
+    case 'quads': return ['cuadriceps'];
+    case 'calves': return [side === 'front' ? 'soleo' : 'pantorrillas'];
+    case 'deltoids': return side === 'back' ? ['deltoide-lateral', 'deltoide-posterior'] : [];
+    case 'triceps': return ['triceps'];
+    case 'lats': return ['dorsal'];
+    case 'glutes': return ['gluteos', 'abductores'];
+    case 'hamstrings': return ['isquiotibiales'];
+    default: return [];
   }
 }
+
+/** Auto-select only an atlas area with exactly one legitimate direct destination. */
+export function directZoneFromAtlas(muscle: Muscle, side: 'front' | 'back'): DirectMuscleZone | null {
+  const choices = directZonesFromAtlas(muscle, side);
+  return choices.length === 1 ? choices[0] : null;
+}
+
+/** Existing approved editorial details reachable from an exact direct area. */
+export const DIRECT_ZONE_TO_EDITORIAL_MUSCLE: Readonly<Partial<Record<DirectMuscleZone, Muscle>>> = {
+  pectoral: 'pectorals',
+  biceps: 'biceps',
+  oblicuos: 'obliques',
+  abdomen: 'abs',
+  cuadriceps: 'quads',
+  soleo: 'calves',
+  'deltoide-lateral': 'deltoids',
+  'deltoide-posterior': 'deltoids',
+  triceps: 'triceps',
+  dorsal: 'lats',
+  gluteos: 'glutes',
+  isquiotibiales: 'hamstrings',
+  pantorrillas: 'calves',
+};
