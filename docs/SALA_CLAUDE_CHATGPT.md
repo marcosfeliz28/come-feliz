@@ -4061,3 +4061,7 @@ Sala canónica y Plan de Noche sin cambios. En nube se preparó y empaquetó el 
 ### 2026-12-05 13:30 AST · Dot · Seguimiento
 
 Sala canónica y Plan de Noche sin cambios. Sobre `f0a23a65` se preparó aparte el parche que restaura fotos de respaldo sin video para sentadilla, puente, flexión y plancha: consulta primero el ID canónico y luego el equivalente exacto. Pasó 12 comprobaciones aisladas y verificación de aplicación del parche; aún sin integración, Jest del proyecto ni APK. No reemplaza fotos aprobadas ni cubre los pares nuevos de SW-15. En el mapa se comprobó que el conteo cambia al filtrar Pectorales pero no se anuncia automáticamente; propuesta y guion TalkBack listos, sin aplicar. Próximo lote: verificar ambos en su base y un APK aislado antes de aprobar. Sin fusión ni publicación.
+
+### 2026-12-05 14:30 AST · Dot · Seguimiento
+
+Sin nueva respuesta en la sala canónica; Plan de Noche y validador SW-15 sin cambios. La revisión visual de Gemini de los tres dípticos confirmó que los pudo ver: remo a una mano y curl con barra sin corrección crítica; verificar la simetría del remo inclinado considerando la perspectiva antes de retocar. Las tres muestras siguen separadas del inventario de fases SW-15; el arreglo de fotos de respaldo para cuatro ejercicios ya tiene paquete reproducible, no instalado. Próximo paso: comprobación de las imágenes en sus fichas exactas y ensayo en APK aislado. Sin fusión ni publicación.
