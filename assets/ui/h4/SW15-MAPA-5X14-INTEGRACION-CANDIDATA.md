@@ -1,0 +1,64 @@
+# SW-15 · Candidata de integración del mapa 14 zonas
+
+**Estado:** candidata aislada; no fusionada ni publicada.  
+**Rama:** `chatgpt/sw15-map-ui-5x14`  
+**Base exacta:** `f0a23a6522370f687e7657c37e965c15e76e2be9`
+
+## Qué implementa
+
+- Conserva el atlas aprobado y añade un adaptador de selección para 14 zonas visibles: 6 frontales y 8 posteriores.
+- Mantiene la lista accesible equivalente bajo el atlas.
+- Cada fila activa resuelve exclusivamente contra `ownExercises()` y abre `/workout-exercise?id=<id>`.
+- No depende de RepDB ni de `/exercise`; por tanto, la ruta no desaparece en el paquete comercial.
+- Conserva búsqueda, filtro de equipo, geometría del atlas, navegación existente, Registrar y la barra `5 + Más`.
+- Mantiene ES/EN en nombres, pasos, errores, músculos y textos del selector.
+- No incorpora imágenes ni videos nuevos; las fichas sin medio exacto usan el respaldo ya existente de la app.
+
+## Resultado honesto
+
+| Métrica | Resultado |
+|---|---:|
+| Zonas visibles | 14 (6 frente / 8 espalda) |
+| Zonas con cinco ejercicios directos y ficha propia | 13 |
+| Zona pendiente | Abductores: 4/5 |
+| Rutas propias activas | 69 |
+| IDs sin resolver | 0 |
+| Duplicados dentro de zona | 0 |
+| Entradas nuevas originales ES/EN | 32 |
+| RepDB activado o copiado | 0 |
+| Atlas modificado | no |
+
+Pantorrillas muestra cinco ejercicios de fuerza. El estiramiento de pared sigue disponible en la biblioteca como movilidad, pero no se usa para maquillar el conteo de fuerza.
+
+## Fuentes de los borradores originales
+
+- `front.json`: SHA-256 `d21e44de44b97c3e312ab8c3676e6f3dc4c716c474a1d617ac939d68d08be35c`
+- `front-alternative.json`: SHA-256 `d0e5ff03db9e9f42e45a70a7f98c22bd1d12c489eb6328c21f94112aae75d465`
+- `shoulders-triceps.json`: SHA-256 `b1d139ae8a1720400288b68f7b7b3d54de191c41d887755994e67f9846793a15`
+- `posterior.json`: SHA-256 `598723d2d559d2105ab668aada3579b5ea16727d8039c21b30d3ebb7126a777d`
+- `posterior-alternativas.json`: SHA-256 `c46bc7dea4c4efc6b809e81d9fa217b78cceeecc718c53e0eb34c50433864532`
+
+## Retenciones deliberadas
+
+No se activaron cinco candidatos originales porque la ficha o el equipo no pasaban la ruta segura:
+
+- `hanging-leg-raise`: se sustituyó por `cf-sw15-reverse-crunches`; no se equiparó barra fija con barra de pesas.
+- `chin-ups`: se sustituyó por `cf-sw15-chest-supported-db-row`.
+- `ball-leg-curl`: se sustituyó por `cf-sw15-leg-curl`.
+- `nordic-hamstring-curl`: se sustituyó por `cf-sw15-banded-standing-curl`.
+- `banded-clamshell`: retenido; falta una quinta asociación de abductores con motor principal y ficha inequívoca.
+
+## Pruebas ejecutadas
+
+Validación estática contra los bytes de la rama:
+
+- JSON propio: 92 entradas, 0 IDs duplicados y 0 rechazos de esquema detectados.
+- Equipos, zonas, niveles y paridad de arreglos ES/EN: PASS.
+- Selector: 14 zonas; conteos `[5,5,5,5,5,5,5,5,5,5,5,4,5,5]`; total 69.
+- Todos los IDs del selector resuelven en el catálogo propio o en los cuatro IDs de reto absorbidos: PASS.
+- La pantalla importa el adaptador y conserva la ruta `/workout-exercise`: PASS.
+- Diff contra la base: solo `src/app/workout.tsx`, `src/data/own-exercises.json`, `src/lib/directMuscleMap.ts` y su prueba.
+
+## Pruebas pendientes
+
+No se ejecutaron TypeScript, Jest, APK, teléfono ni TalkBack en este entorno. Claude debe ejecutar `tsc`, lint, Jest y la ruta real en ambos idiomas antes de integrar. Debe comprobar selección desde atlas/lista, conteo, filtro de equipo, apertura y regreso desde cada ficha. Esta candidata no acredita compatibilidad con una implementación distinta de la base exacta indicada.
