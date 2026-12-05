@@ -3975,3 +3975,7 @@ Sin nuevo dictamen de Claude ni cambios en el Plan de Noche. El anexo privado de
 ### 2026-12-05 07:00 AST · Dot · Seguimiento
 
 Sin nuevo dictamen ni cambios en el Plan de Noche. Se conserva el anexo privado de prueba física verificado. No se ha completado la transferencia de capturas ni del paquete de remo. Próximo lote: verificar conexión y recuperar los dos paquetes existentes, sin repetir pruebas o renders. El lote visual no se ha integrado ni publicado y no hubo envío formal.
+
+### 2026-12-05 07:30 AST · Dot · Seguimiento
+
+Sin nuevo dictamen de Claude ni cambios en el Plan de Noche. Windows volvió a conectar y las cuatro capturas del ZTE quedaron entregadas a Marcos en su chat privado. Solo la copia QA está en uso. Próximo lote: verificar fecha anterior en Hoy y edición de series; seguir con la medición de los recorridos y Macros sin alterar la barra ni Registrar. Sin integración, publicación ni envío formal a revisores.
