@@ -4081,3 +4081,7 @@ Sala canónica, Plan de Noche y Estudio sin cambios. Prueba en copia del empuje 
 ### 2026-12-05 16:30 AST · Dot · Seguimiento
 
 Sala canónica, Plan de Noche y Estudio sin cambios. Quedó preparado el método de solo lectura para medir archivos de video y bibliotecas nativas por arquitectura en un APK. La prueba ficticia atribuyó correctamente 300 bytes de diferencia a su MP4, sin confundir bibliotecas ni empaquetado. El APK exacto no está en la nube; no hay medición real ni ahorro de APK comprobado. Próximo paso: medir únicamente el binario verificado y, para cualquier compilación de una arquitectura, confirmar primero la lista del ZTE. Sin fusión ni publicación.
+
+### 2026-12-05 17:00 AST · Dot · Seguimiento
+
+Sala canónica, Plan de Noche y Estudio sin novedades. Los tres dípticos revisados por Gemini aún no cuentan como pares separados de SW-15. Mantener esas muestras y los cuatro videos candidatos fuera del APK hasta verificar su vínculo con cada ficha y su reproducción sin conexión. Próximo lote: contrastar los pares con el validador y medir el APK exacto cuando esté disponible; no se cambiaron imágenes ni se fusionó ni publicó nada.
