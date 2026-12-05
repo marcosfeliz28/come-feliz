@@ -1,6 +1,6 @@
 import type { Muscle } from './muscles';
 import type { Locale } from './types';
-import type { OwnExercise } from './ownExercises';
+import type { OwnExercise, OwnZone } from './ownExercises';
 
 /**
  * The 14 selectable areas approved for the SW-15 body map. This layer uses only Come Feliz's
@@ -162,6 +162,49 @@ export const DIRECT_ZONE_TO_ATLAS: Record<DirectMuscleZone, Muscle> = {
   isquiotibiales: 'hamstrings',
   pantorrillas: 'calves',
 };
+
+export const DIRECT_ZONE_TO_BODY_ZONE: Record<DirectMuscleZone, OwnZone> = {
+  pectoral: 'chest',
+  biceps: 'arms',
+  oblicuos: 'core',
+  abdomen: 'core',
+  cuadriceps: 'legs',
+  soleo: 'calves',
+  'deltoide-lateral': 'shoulders',
+  'deltoide-posterior': 'shoulders',
+  triceps: 'arms',
+  dorsal: 'back',
+  gluteos: 'glutes',
+  abductores: 'glutes',
+  isquiotibiales: 'legs',
+  pantorrillas: 'calves',
+};
+
+/**
+ * The 2D drawing has six broad shapes per side. A touch opens a legitimate direct default;
+ * the adjacent 14 labels expose the finer alternatives that the unchanged drawing cannot distinguish.
+ */
+export function directZoneFromBodyZone(zone: OwnZone, side: 'front' | 'back'): DirectMuscleZone | null {
+  if (side === 'front') {
+    switch (zone) {
+      case 'chest': return 'pectoral';
+      case 'arms': return 'biceps';
+      case 'core': return 'abdomen';
+      case 'legs': return 'cuadriceps';
+      case 'calves': return 'soleo';
+      default: return null;
+    }
+  }
+  switch (zone) {
+    case 'back': return 'dorsal';
+    case 'shoulders': return 'deltoide-posterior';
+    case 'arms': return 'triceps';
+    case 'glutes': return 'gluteos';
+    case 'legs': return 'isquiotibiales';
+    case 'calves': return 'pantorrillas';
+    default: return null;
+  }
+}
 
 export function directZoneFromAtlas(muscle: Muscle, side: 'front' | 'back'): DirectMuscleZone | null {
   switch (muscle) {
