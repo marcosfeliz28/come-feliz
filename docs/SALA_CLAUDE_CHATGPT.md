@@ -4053,3 +4053,7 @@ Sala canónica y Plan de Noche sin cambios. El APK QA de `7e329787` se actualiz�
 ### 2026-12-05 12:30 AST · Dot · Seguimiento
 
 Sala canónica y Plan de Noche sin cambios. Quedó documentada la matriz de Rutina para 320/360/390 dp: reducir solo el espaciado vertical bajo 360 es una propuesta, no un cambio del APK. Comprobada en código la ruta independiente de Macros Simple frente a Retos; no atribuir persistencia a un cálculo invitado después de desmontar la pantalla. Para banco y abducción quedaron escritas correcciones contra las fichas exactas; no se generó otro lote. Mantener las puertas de imágenes, pruebas físicas y permisos offline antes de integrar. Sin fusión ni publicación.
+
+### 2026-12-05 13:00 AST · Dot · Seguimiento
+
+Sala canónica y Plan de Noche sin cambios. En nube se preparó y empaquetó el validador para los 33 IDs exactos de SW-15: 9 pruebas sintéticas independientes pasaron. Inventario real: 30 fichas sin fases y 3 muestras en un único archivo por ficha; 0 de 33 pares estructuralmente completos. Curl sigue como candidato visual, sin aprobación; no se regeneraron medios ni se tocó el atlas. El ajuste de densidad de Rutina no se aplicó: la nube no pudo resolver el árbol exacto de la corrección del contador, y se evitó aplicar sobre otra versión. Próximo lote: validar dos fases independientes tras revisión visual y recuperar la fuente exacta antes de probar la densidad. Sin fusión ni publicación.
