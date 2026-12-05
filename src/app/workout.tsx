@@ -84,6 +84,11 @@ export default function WorkoutScreen() {
     const all = ownExercises();
     return Object.fromEntries(TRAINING_ZONES.map((z) => [z, exercisesForZone(all, z).length])) as Record<TrainingZone, number>;
   }, []);
+  const directMode = view === 'muscle' && !searching && selection.names === 'muscles';
+  const directExercises = useMemo(
+    () => (directZone ? directExercisesForZone(ownExercises(), directZone) : []),
+    [directZone],
+  );
   // What the list shows: the search over the whole library, a photo card's zone, or the body map's choice.
   const exercises = useMemo(() => {
     if (searching) return filterOwnList(ownExercises(), { query, gear, locale });
@@ -97,11 +102,6 @@ export default function WorkoutScreen() {
       return filterOwnList(directExercises, { query: '', gear, locale });
     return mapExercises;
   }, [searching, view, card, query, gear, locale, mapExercises, selection.names, directExercises]);
-  const directMode = view === 'muscle' && !searching && selection.names === 'muscles';
-  const directExercises = useMemo(
-    () => (directZone ? directExercisesForZone(ownExercises(), directZone) : []),
-    [directZone],
-  );
   const muscleEmpty = !searching && view === 'muscle' && (directMode ? directZone !== null && directExercises.length === 0 : mapEmpty);
 
   const changeMode = (next: MuscleNames) => {
@@ -126,7 +126,7 @@ export default function WorkoutScreen() {
         ? card
           ? (DETAIL_FOR_CARD[card] ?? null)
           : null
-        : selection.names === 'muscles'
+        : selection.names === 'muscles' && !directZone
           ? detailForMuscle(selection.muscle)
           : null;
   if (detail) {
