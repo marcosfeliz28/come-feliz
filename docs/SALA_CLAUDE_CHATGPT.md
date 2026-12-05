@@ -3931,3 +3931,7 @@ Sin nuevo dictamen de Claude. Marcos autorizó la prueba del APK aislado en ZTE;
 ### 2026-12-05 01:30 AST · Dot · Seguimiento
 
 Sin nuevo dictamen de Claude. Come Feliz QA se instaló y arrancó en el ZTE sin reemplazar la app normal. Pasaron alta ficticia y Deshacer en Hoy, alta y retirada de una serie en Sencillo, Mis récords, mapa e idiomas ES/EN. No se probaron fecha pasada, edición de serie existente, TalkBack ni rendimiento; capturas pendientes de transferir desde Windows. En medios: cinco pares nuevos, cinco fases individuales y cuatro clips aptos como candidatos; presses y rumano siguen retenidos. Próximo lote: recuperar capturas y preparar evidencias para revisión por partes. No hubo fusión ni publicación.
+
+### 2026-12-05 02:00 AST · Dot · Seguimiento
+
+Sin nuevo dictamen de Claude ni cambio del Plan de Noche. Se mantiene el resultado físico confirmado de la variante QA y el conteo de cinco pares, cinco fases y cuatro videos candidatos. Los originales siguen intactos; los presses y el clip del rumano no se promovieron. Próximo lote al reconectar Windows: transferir capturas ya tomadas, sin reinstalar, y preparar evidencias por versión para revisión. No hubo fusión, publicación ni entrega formal nueva.
