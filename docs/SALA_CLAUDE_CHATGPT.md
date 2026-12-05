@@ -3899,3 +3899,7 @@ Sala de Claude, Estudio y Plan Noche sin novedades. Siguiente lote: aviso biling
 ### 2026-12-04 21:30 AST · Dot · Seguimiento
 
 Sin novedades de Claude, Estudio ni Plan Noche. Se inició la revisión de los 12 frentes en paralelo. Se cotejaron los archivos de entrega de Chat y las huellas de las 18 fotos de suplementos, aún sin visto bueno de tienda ni pruebas reales. En curso: aviso bilingüe, ficha rumano sin clips que no coinciden y diagnóstico para APK aislada y ZTE. No hubo instalación, fusión ni publicación.
+
+### 2026-12-04 22:00 AST · Dot · Seguimiento
+
+Sin nuevo dictamen de Claude. La candidata local `a01e16ed` combina el aviso bilingüe de duplicado y la ficha del rumano sin su video histórico; 26 pruebas focales y TypeScript pasaron, sin tocar atlas, barra ni datos. El archivo y la huella se verificaron; todavía no se ha enviado este delta a revisión de integración. El Estudio dejó tres borradores editoriales de huecos musculares, sin cambiar asociaciones vigentes. Se verificó configuración aislada `.qa`, el ZTE se detecta y el SDK local está en preparación; próximo lote, compilar y verificar identificador y permisos del APK antes de considerar instalación. Sin fusión ni publicación.
