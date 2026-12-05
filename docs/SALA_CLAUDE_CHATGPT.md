@@ -4077,3 +4077,7 @@ Sala canónica, Plan de Noche y Estudio sin cambios. El video propio del remo in
 ### 2026-12-05 16:00 AST · Dot · Seguimiento
 
 Sala canónica, Plan de Noche y Estudio sin cambios. Prueba en copia del empuje de cadera: 3.051.616 a 1.104.108 bytes (64% menos), misma resolución 1920×1080, 25 fps y 5,2 s. Las muestras a tamaño móvil conservaron legibilidad; no se midió un APK. Original intacto y evidencia guardada. Las otras tres copias están pendientes de autorización; mantener las fuentes y no adoptar el prototipo sin probar reproducción aislada. Sin fusión ni publicación.
+
+### 2026-12-05 16:30 AST · Dot · Seguimiento
+
+Sala canónica, Plan de Noche y Estudio sin cambios. Quedó preparado el método de solo lectura para medir archivos de video y bibliotecas nativas por arquitectura en un APK. La prueba ficticia atribuyó correctamente 300 bytes de diferencia a su MP4, sin confundir bibliotecas ni empaquetado. El APK exacto no está en la nube; no hay medición real ni ahorro de APK comprobado. Próximo paso: medir únicamente el binario verificado y, para cualquier compilación de una arquitectura, confirmar primero la lista del ZTE. Sin fusión ni publicación.
