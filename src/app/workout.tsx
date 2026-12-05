@@ -26,7 +26,7 @@ import {
 } from '../lib/directMuscleMap';
 import { MUSCLE_INFO } from '../lib/muscles';
 import { filterOwnList, OWN_GEAR, type OwnGear, ownExercises } from '../lib/ownExercises';
-import { DETAIL_FOR_CARD, detailForMuscle, exercisesForZone, TRAINING_ZONES, type TrainingZone } from '../lib/trainingZones';
+import { DETAIL_FOR_CARD, exercisesForZone, TRAINING_ZONES, type TrainingZone } from '../lib/trainingZones';
 import {
   backToZones,
   changeNames,
@@ -126,9 +126,7 @@ export default function WorkoutScreen() {
         ? card
           ? (DETAIL_FOR_CARD[card] ?? null)
           : null
-        : selection.names === 'muscles' && !directZone
-          ? detailForMuscle(selection.muscle)
-          : null;
+        : null;
   if (detail) {
     return (
       <>
