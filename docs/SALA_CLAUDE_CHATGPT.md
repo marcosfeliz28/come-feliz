@@ -3919,3 +3919,7 @@ Sin nuevo dictamen de Claude. Se verificó CMake 3.22.1 en el SDK aislado y el c
 ### 2026-12-05 00:00 AST · Dot · Seguimiento
 
 Sin nuevo dictamen de Claude. El intento anterior de Android se interrumpió al desconectarse Windows y no dejó APK. Se inició una compilación local de la variante QA con JavaScript incluido y clave de prueba, sin usar EAS ni tiendas; sigue pendiente inspeccionar el APK. El Estudio dejó tres candidatos para zonas visibles (cuádriceps, deltoide lateral y abductores); 38 asociaciones y 32 huecos siguen siendo los conteos vigentes. Próximo lote: cotejar archivos, completar la evidencia del binario y preparar la revisión por partes. No se instaló, fusionó ni publicó nada.
+
+### 2026-12-05 00:30 AST · Dot · Seguimiento
+
+Sin nuevo dictamen de Claude. La variante local Come Feliz QA se compiló e inspeccionó: identificador aislado, firma de prueba, JavaScript incluido y sin permisos de internet, compras ni anuncios. Aún no existe prueba de arranque físico; el ZTE espera autorización para instalar solo esa variante. Quedaron preparados los 71 criterios técnicos y ocho archivos visuales cotejados; los tres movimientos nuevos siguen en revisión y no cambian el conteo. Próximo lote: prueba aislada con datos ficticios y entrega de evidencias por revisor. Sin instalación, fusión ni publicación.
