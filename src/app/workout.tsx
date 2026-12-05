@@ -22,6 +22,7 @@ import {
   DIRECT_ZONE_TO_ATLAS,
   DIRECT_ZONE_TO_BODY_ZONE,
   directExercisesForZone,
+  directMapActive,
   directZoneFromAtlas,
   directZoneFromBodyZone,
   type DirectMuscleZone,
@@ -88,7 +89,7 @@ export default function WorkoutScreen() {
     const all = ownExercises();
     return Object.fromEntries(TRAINING_ZONES.map((z) => [z, exercisesForZone(all, z).length])) as Record<TrainingZone, number>;
   }, []);
-  const directMode = view === 'muscle' && !searching && !catalogMode && selection.names === 'muscles';
+  const directMode = directMapActive(view, searching, catalogMode, selection.names);
   const directExercises = useMemo(
     () => (directZone ? directExercisesForZone(ownExercises(), directZone) : []),
     [directZone],
