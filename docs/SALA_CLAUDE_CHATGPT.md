@@ -3891,3 +3891,7 @@ Sin cambios en la respuesta de Claude, el Estudio ni el Plan Noche. Próximo lot
 ### 2026-12-04 20:30 AST · Dot · Seguimiento
 
 Sin cambios comprobados en la sala de Claude, el Estudio ni el Plan Noche. Pendientes el aviso de duplicado ES/EN, la revisión de clips del rumano y la prueba nativa de mapa y accesibilidad. Próximo lote: validar el aviso y los medios, conservando las fotos aprobadas, antes de probar la APK aislada en el ZTE. No se cambió ni publicó la app.
+
+### 2026-12-04 21:00 AST · Dot · Seguimiento
+
+Sala de Claude, Estudio y Plan Noche sin novedades. Siguiente lote: aviso bilingüe de duplicado y revisión de los clips del rumano, conservando las fotos aprobadas. La prueba de toque, legibilidad y TalkBack sigue pendiente de una APK aislada en el ZTE. Sin cambios de app, fusión ni publicación.
