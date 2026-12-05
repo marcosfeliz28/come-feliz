@@ -5,8 +5,8 @@ import type { OwnExercise } from './ownExercises';
 /**
  * The 14 selectable areas approved for the SW-15 body map. This layer uses only Come Feliz's
  * store-safe own exercise ids; RepDB data is deliberately excluded because it does not ship in
- * commercial builds. The 32 catalog candidates remain outside this active map until original
- * bilingual entries are reviewed and installed.
+ * commercial builds. Only reviewed original bilingual entries are added. Four blocked candidates
+ * remain outside this active map; no RepDB text, drawing or route is used.
  */
 export const DIRECT_MUSCLE_ZONES = [
   'pectoral',
@@ -35,8 +35,8 @@ export type DirectMuscleZoneInfo = {
 };
 
 /**
- * Verified direct associations from MATRIZ-21-ZONAS-ES-EN.csv
- * (blob b847dec05e6536a4e1702a2189318f1c53b49486).
+ * Base associations come from MATRIZ-21-ZONAS-ES-EN.csv (blob
+ * b847dec05e6536a4e1702a2189318f1c53b49486); additions are original ES/EN Come Feliz entries.
  * Challenge ids pushup/plank/glute_bridge resolve to their reviewed own-library equivalents.
  */
 export const DIRECT_MUSCLE_ZONE_INFO: Record<DirectMuscleZone, DirectMuscleZoneInfo> = {
@@ -50,55 +50,55 @@ export const DIRECT_MUSCLE_ZONE_INFO: Record<DirectMuscleZone, DirectMuscleZoneI
     id: 'biceps',
     side: 'front',
     label: { es: 'Bíceps', en: 'Biceps' },
-    exerciseIds: ['curl-con-barra', 'curl-con-mancuernas', 'curl-en-maquina'],
+    exerciseIds: ['curl-con-barra', 'curl-con-mancuernas', 'curl-en-maquina', 'cf-sw15-cable-curl', 'cf-sw15-concentration-curl'],
   },
   oblicuos: {
     id: 'oblicuos',
     side: 'front',
     label: { es: 'Oblicuos', en: 'Obliques' },
-    exerciseIds: ['plancha-lateral-corta', 'rotacion-de-torso-en-maquina', 'toques-de-talon'],
+    exerciseIds: ['plancha-lateral-corta', 'rotacion-de-torso-en-maquina', 'toques-de-talon', 'cf-sw15-cable-pallof-press', 'cf-sw15-dumbbell-side-bend'],
   },
   abdomen: {
     id: 'abdomen',
     side: 'front',
     label: { es: 'Abdomen', en: 'Abs' },
-    exerciseIds: ['abdominal-en-maquina', 'bicho-muerto', 'plank', 'rodar-barra-desde-rodillas'],
+    exerciseIds: ['abdominal-en-maquina', 'bicho-muerto', 'plank', 'rodar-barra-desde-rodillas', 'cf-sw15-reverse-crunches'],
   },
   cuadriceps: {
     id: 'cuadriceps',
     side: 'front',
     label: { es: 'Cuádriceps', en: 'Quads' },
-    exerciseIds: ['extension-de-rodilla'],
+    exerciseIds: ['extension-de-rodilla', 'cf-sw15-reverse-nordic-curl', 'cf-sw15-step-ups', 'cf-sw15-front-squat', 'cf-sw15-hack-squat'],
   },
   soleo: {
     id: 'soleo',
     side: 'front',
     label: { es: 'Sóleo', en: 'Soleus' },
-    exerciseIds: ['pantorrilla-en-maquina-sentado'],
+    exerciseIds: ['pantorrilla-en-maquina-sentado', 'cf-sw15-dumbbell-calf-raise', 'cf-sw15-hack-squat-calf-raise', 'cf-sw15-seated-single-leg-dumbbell-calf-raise', 'cf-sw15-machine-calf-raise'],
   },
   'deltoide-lateral': {
     id: 'deltoide-lateral',
     side: 'back',
     label: { es: 'Deltoide lateral', en: 'Side delts' },
-    exerciseIds: ['elevacion-lateral-con-mancuernas'],
+    exerciseIds: ['elevacion-lateral-con-mancuernas', 'cf-sw15-cable-lateral-raise', 'cf-sw15-plate-loaded-lateral-raise', 'cf-sw15-seated-dumbbell-lateral-raise', 'cf-sw15-side-lying-lateral-raise'],
   },
   'deltoide-posterior': {
     id: 'deltoide-posterior',
     side: 'back',
     label: { es: 'Deltoide posterior', en: 'Rear delts' },
-    exerciseIds: ['apertura-posterior-con-mancuernas', 'apertura-posterior-en-maquina'],
+    exerciseIds: ['apertura-posterior-con-mancuernas', 'apertura-posterior-en-maquina', 'cf-sw15-band-pull-apart', 'cf-sw15-barbell-rear-delt-row', 'cf-sw15-face-pull'],
   },
   triceps: {
     id: 'triceps',
     side: 'back',
     label: { es: 'Tríceps', en: 'Triceps' },
-    exerciseIds: ['extension-de-triceps-con-mancuerna', 'extension-de-triceps-en-maquina', 'press-cerrado-con-barra'],
+    exerciseIds: ['extension-de-triceps-con-mancuerna', 'extension-de-triceps-en-maquina', 'press-cerrado-con-barra', 'cf-sw15-cable-tricep-kickback', 'cf-sw15-bench-dips'],
   },
   dorsal: {
     id: 'dorsal',
     side: 'back',
     label: { es: 'Dorsales', en: 'Lats' },
-    exerciseIds: ['dominada-asistida', 'jalon-al-pecho-en-maquina'],
+    exerciseIds: ['dominada-asistida', 'jalon-al-pecho-en-maquina', 'cf-sw15-straight-arm-pulldown', 'cf-sw15-one-arm-lat-pulldown', 'cf-sw15-chest-supported-db-row'],
   },
   gluteos: {
     id: 'gluteos',
@@ -110,19 +110,20 @@ export const DIRECT_MUSCLE_ZONE_INFO: Record<DirectMuscleZone, DirectMuscleZoneI
     id: 'abductores',
     side: 'back',
     label: { es: 'Abductores de cadera', en: 'Hip abductors' },
-    exerciseIds: ['abduccion-en-maquina'],
+    exerciseIds: ['abduccion-en-maquina', 'cf-sw15-banded-fire-hydrant', 'cf-sw15-banded-lateral-walk', 'cf-sw15-banded-standing-hip-abduction'],
   },
   isquiotibiales: {
     id: 'isquiotibiales',
     side: 'back',
     label: { es: 'Isquiotibiales', en: 'Hamstrings' },
-    exerciseIds: ['curl-femoral-sentado', 'peso-muerto-rumano-con-mancuernas', 'peso-muerto-rumano-en-smith'],
+    exerciseIds: ['curl-femoral-sentado', 'peso-muerto-rumano-con-mancuernas', 'peso-muerto-rumano-en-smith', 'cf-sw15-leg-curl', 'cf-sw15-banded-standing-curl'],
   },
   pantorrillas: {
     id: 'pantorrillas',
     side: 'back',
     label: { es: 'Pantorrillas', en: 'Calves' },
-    exerciseIds: ['elevacion-de-talones-de-pie', 'estiramiento-de-pantorrilla-en-pared', 'pantorrilla-en-maquina-de-pie', 'pantorrilla-en-maquina-sentado'],
+    // The wall stretch remains in the library as mobility, outside this five-strength list.
+    exerciseIds: ['elevacion-de-talones-de-pie', 'pantorrilla-en-maquina-de-pie', 'pantorrilla-en-maquina-sentado', 'cf-sw15-single-leg-calf-raise', 'cf-sw15-smith-machine-calf-raise'],
   },
 };
 
