@@ -3903,3 +3903,7 @@ Sin novedades de Claude, Estudio ni Plan Noche. Se inició la revisión de los 1
 ### 2026-12-04 22:00 AST · Dot · Seguimiento
 
 Sin nuevo dictamen de Claude. La candidata local `a01e16ed` combina el aviso bilingüe de duplicado y la ficha del rumano sin su video histórico; 26 pruebas focales y TypeScript pasaron, sin tocar atlas, barra ni datos. El archivo y la huella se verificaron; todavía no se ha enviado este delta a revisión de integración. El Estudio dejó tres borradores editoriales de huecos musculares, sin cambiar asociaciones vigentes. Se verificó configuración aislada `.qa`, el ZTE se detecta y el SDK local está en preparación; próximo lote, compilar y verificar identificador y permisos del APK antes de considerar instalación. Sin fusión ni publicación.
+
+### 2026-12-04 22:30 AST · Dot · Seguimiento
+
+Sin nuevo dictamen de Claude. En QA se confirmó exclusión de los módulos nativos de compras y anuncios, y pasó la evaluación de arranque JavaScript; esto aún no es un APK. El SDK local sigue preparándose. En `a01e16ed` se verificaron también 11 pruebas dirigidas de fecha de Hoy y Deshacer; son pruebas con datos ficticios, no del ZTE. Estudio conserva las tres fichas editoriales sin incorporarlas al mapa. Próximo lote: terminar SDK, compilar copia aislada e inspeccionar el binario. Sin fusión, instalación ni publicación.
