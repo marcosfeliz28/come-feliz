@@ -1,6 +1,6 @@
 import type { Muscle } from './muscles';
 import type { Locale } from './types';
-import type { OwnExercise, OwnZone } from './ownExercises';
+import { filterOwnList, type OwnExercise, type OwnGear, type OwnZone } from './ownExercises';
 
 /**
  * The 14 selectable areas approved for the SW-15 body map. This layer uses only Come Feliz's
@@ -142,9 +142,20 @@ export function directMapActive(
   return view === 'muscle' && !searching && !catalogMode && (names === 'muscles' || hasFocusedArea);
 }
 
-export const DIRECT_MAP_COPY: Record<Locale, { title: string; choose: string; count: (n: number) => string }> = {
-  es: { title: 'Zona muscular', choose: 'Selecciona una zona para ver sus ejercicios.', count: (n) => `${n} ejercicios directos` },
-  en: { title: 'Muscle area', choose: 'Choose an area to see its exercises.', count: (n) => `${n} direct exercises` },
+export const DIRECT_MAP_COPY: Record<
+  Locale,
+  { title: string; choose: string; count: (shown: number, total: number) => string }
+> = {
+  es: {
+    title: 'Zona muscular',
+    choose: 'Selecciona una zona para ver sus ejercicios.',
+    count: (shown, total) => (shown === total ? `${total} ejercicios directos` : `${shown} de ${total} ejercicios`),
+  },
+  en: {
+    title: 'Muscle area',
+    choose: 'Choose an area to see its exercises.',
+    count: (shown, total) => (shown === total ? `${total} direct exercises` : `${shown} of ${total} exercises`),
+  },
 };
 
 export function directExercisesForZone(all: readonly OwnExercise[], zone: DirectMuscleZone): OwnExercise[] {
@@ -153,6 +164,18 @@ export function directExercisesForZone(all: readonly OwnExercise[], zone: Direct
     const exercise = byId.get(id);
     return exercise ? [exercise] : [];
   });
+}
+
+export function directExerciseCountsForZone(
+  all: readonly OwnExercise[],
+  zone: DirectMuscleZone,
+  filters: { query: string; gear: OwnGear | null; locale: Locale },
+): { shown: number; total: number } {
+  const direct = directExercisesForZone(all, zone);
+  return {
+    shown: filterOwnList(direct, filters).length,
+    total: direct.length,
+  };
 }
 
 /** The approved atlas remains unchanged; this adapter only selects the nearest exact list area. */
