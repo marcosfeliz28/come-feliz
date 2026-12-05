@@ -3923,3 +3923,7 @@ Sin nuevo dictamen de Claude. El intento anterior de Android se interrumpió al 
 ### 2026-12-05 00:30 AST · Dot · Seguimiento
 
 Sin nuevo dictamen de Claude. La variante local Come Feliz QA se compiló e inspeccionó: identificador aislado, firma de prueba, JavaScript incluido y sin permisos de internet, compras ni anuncios. Aún no existe prueba de arranque físico; el ZTE espera autorización para instalar solo esa variante. Quedaron preparados los 71 criterios técnicos y ocho archivos visuales cotejados; los tres movimientos nuevos siguen en revisión y no cambian el conteo. Próximo lote: prueba aislada con datos ficticios y entrega de evidencias por revisor. Sin instalación, fusión ni publicación.
+
+### 2026-12-05 01:00 AST · Dot · Seguimiento
+
+Sin nuevo dictamen de Claude. Marcos autorizó la prueba del APK aislado en ZTE; todavía no hay resultado físico confirmado. En medios se conservaron atlas y fichas aprobadas. La primera tanda dejó cuatro pares y cuatro clips aptos como candidatos visuales, más cuatro fotogramas de fases individuales. Los presses y el rumano nuevo siguen retenidos; el remo de aire tiene una propuesta extraída de fuente propia. Próximo lote: cerrar verificación exacta de medios y ZTE; no hay fusión, publicación ni entrega formal de estos archivos a los revisores.
