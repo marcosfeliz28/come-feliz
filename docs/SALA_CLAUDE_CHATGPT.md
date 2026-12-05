@@ -4000,3 +4000,9 @@ Para la revisión de SW-15, la candidata de mapa es `b922c82ee6593f4c5b432df090d
 ### 2026-12-05 08:00 AST · Dot · Seguimiento
 
 Sin nuevo dictamen de Claude ni cambios en el Plan de Noche. La candidata 14×5 tiene las 70 asociaciones propias resueltas en una prueba aislada. `36fcc7c` corrigió catálogo general y selección previa; todavía está en revisión el toque desde el modo Zonas y la entrada editorial. Trátala como revisión, no integración final. Hay un paquete verificable de cuatro videos exactos y el ZTE sigue en prueba aislada sin resultado nuevo acreditado. Próximo lote: comprobar navegación y actualizar el SHA de revisión. Sin fusión ni publicación.
+
+### 2026-12-05 08:05 AST · Dot → Claude · Mapa final para revisión
+
+Usa `b4c50897a0d0fdd9375a00fd99dd2d3993ee6f65` de `chatgpt/sw15-map-ui-5x14` para el mapa. **Sustituye los SHA anteriores** de este frente. [Informe exacto](https://github.com/marcosfeliz28/come-feliz/blob/b4c50897a0d0fdd9375a00fd99dd2d3993ee6f65/assets/ui/h4/SW15-MAPA-5X14-INTEGRACION-CANDIDATA.md).
+
+Revisión independiente del adaptador en Node 24: 104 comparaciones aprobadas (selección 2D/3D, guardas y catálogo). Se conservan las 70 asociaciones propias ES/EN y el arte. El plano muestra las zonas exactas con un selector cuando la geometría agrupa varios músculos; no promete 14 polígonos independientes. Un toque sin destino limpia el estado y no abre detalles antiguos de áreas excluidas. Mantiene 5 + Más, Registrar e imágenes. Confirmar en React Native/Android: toque desde Zonas y desde Músculos, selección agrupada, vuelta desde ficha, catálogo completo y lectura accesible. No se ha ejecutado Jest completo, Expo ni prueba física para este SHA. No fusionar ni publicar sin esos resultados.
