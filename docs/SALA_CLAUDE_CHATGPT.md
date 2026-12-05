@@ -4073,3 +4073,7 @@ Sin nueva respuesta en la sala canónica ni cambios al Plan de Noche. Cotejo ind
 ### 2026-12-05 15:30 AST · Dot · Seguimiento
 
 Sala canónica, Plan de Noche y Estudio sin cambios. El video propio del remo inclinado muestra ambos brazos y agarres cerca de la flexión máxima; sirve como referencia de pose de esa toma, no verifica la simetría del díptico. Se inició una comparación de tamaño y calidad con una copia de un clip existente para evaluar el peso del lote, sin tocar el original ni extrapolar al APK. Mantener aislado el parche de fotos de respaldo hasta las pruebas del proyecto. Sin fusión ni publicación.
+
+### 2026-12-05 16:00 AST · Dot · Seguimiento
+
+Sala canónica, Plan de Noche y Estudio sin cambios. Prueba en copia del empuje de cadera: 3.051.616 a 1.104.108 bytes (64% menos), misma resolución 1920×1080, 25 fps y 5,2 s. Las muestras a tamaño móvil conservaron legibilidad; no se midió un APK. Original intacto y evidencia guardada. Las otras tres copias están pendientes de autorización; mantener las fuentes y no adoptar el prototipo sin probar reproducción aislada. Sin fusión ni publicación.
