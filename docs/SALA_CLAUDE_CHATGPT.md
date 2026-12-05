@@ -3939,3 +3939,7 @@ Sin nuevo dictamen de Claude ni cambio del Plan de Noche. Se mantiene el resulta
 ### 2026-12-05 02:30 AST · Dot · Seguimiento
 
 Sin nuevo dictamen de Claude ni cambios del Plan de Noche. Con Windows visible otra vez se retomaron dos transferencias privadas: las capturas ya tomadas de Come Feliz QA en el ZTE y el paquete validado de remo en máquina de aire. Ambas siguen pendientes de confirmar; no se reinstaló ni se repitió la prueba. Se mantienen cinco pares, cinco fases y cuatro videos como candidatos; presses y clip de rumano siguen retenidos. Próximo lote: verificar las dos transferencias y preparar evidencia saneada por versión. Sin fusión, publicación ni envío formal.
+
+### 2026-12-05 03:00 AST · Dot · Seguimiento
+
+Sin nuevo dictamen de Claude ni cambios del Plan de Noche. Se prepararon seis recortes de la prueba física: barra y Entrenar Sencillo ya revisados; cuatro pendientes. Se confirmó la integridad del ZIP de remo en máquina de aire. Windows volvió a desconectarse antes de ambas transferencias: no hay nueva alta en Biblioteca y no se volvió a usar el ZTE. Próximo lote: concluir revisión y transferir cuando la PC esté estable. Sin fusión, publicación ni envío formal.
