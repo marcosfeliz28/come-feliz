@@ -66,6 +66,8 @@ export default function WorkoutScreen() {
   const [card, setCard] = useState<TrainingZone | null>(null);
   // Exact SW-15 direct area. It is separate from the legacy simple-zone selection so the approved atlas geometry stays untouched.
   const [directZone, setDirectZone] = useState<DirectMuscleZone | null>(null);
+  // Explicit navigation state: the full catalog must not inherit the saved muscle-name preference.
+  const [catalogMode, setCatalogMode] = useState(false);
   const searching = query.trim().length > 0;
   // Entrenar V2.1: the direct Espalda card lists its exercises as one-column photo rows (every id that has an approved photo).
   const photoList = view === 'zones' && card === 'back' && !searching;
@@ -86,14 +88,14 @@ export default function WorkoutScreen() {
     const all = ownExercises();
     return Object.fromEntries(TRAINING_ZONES.map((z) => [z, exercisesForZone(all, z).length])) as Record<TrainingZone, number>;
   }, []);
-  const directMode = view === 'muscle' && !searching && selection.names === 'muscles';
+  const directMode = view === 'muscle' && !searching && !catalogMode && selection.names === 'muscles';
   const directExercises = useMemo(
     () => (directZone ? directExercisesForZone(ownExercises(), directZone) : []),
     [directZone],
   );
   // What the list shows: the search over the whole library, a photo card's zone, or the body map's choice.
   const exercises = useMemo(() => {
-    if (searching) return filterOwnList(ownExercises(), { query, gear, locale });
+    if (searching || catalogMode) return filterOwnList(ownExercises(), { query, gear, locale });
     if (view === 'zones' && card)
       return filterOwnList(exercisesForZone(ownExercises(), card), {
         query: '',
@@ -103,12 +105,13 @@ export default function WorkoutScreen() {
     if (view === 'muscle' && selection.names === 'muscles')
       return filterOwnList(directExercises, { query: '', gear, locale });
     return mapExercises;
-  }, [searching, view, card, query, gear, locale, mapExercises, selection.names, directExercises]);
+  }, [searching, catalogMode, view, card, query, gear, locale, mapExercises, selection.names, directExercises]);
   const muscleEmpty = !searching && view === 'muscle' && (directMode ? directZone !== null && directExercises.length === 0 : mapEmpty);
 
   const changeMode = (next: MuscleNames) => {
     setSelection((s) => changeNames(s, next));
     setDirectZone(null);
+    setCatalogMode(false);
     kvSet(MUSCLE_NAMES_KV, next).catch(() => {});
   };
 
@@ -116,6 +119,7 @@ export default function WorkoutScreen() {
   const changeSideTo = (next: BodySide) => {
     setSide(next);
     setDirectZone(null);
+    setCatalogMode(false);
     setSelection((s) => changeSide(s, next));
   };
 
@@ -139,6 +143,8 @@ export default function WorkoutScreen() {
           onBrowseCatalog={() => {
             // The full list: no zone, muscle, equipment or search. It is the muscle view's own list, so stay there.
             setSelection(exploreCatalog);
+            setDirectZone(null);
+            setCatalogMode(true);
             setGear(null);
             setQuery('');
             setCard(null);
@@ -175,17 +181,23 @@ export default function WorkoutScreen() {
 
       {!searching && (
         <Button
-          title={view === 'zones' ? t('workout.viewByMuscle') : t('workout.viewByZones')}
+          title={catalogMode ? t('workout.viewByMuscle') : view === 'zones' ? t('workout.viewByMuscle') : t('workout.viewByZones')}
           variant="secondary"
           icon={view === 'zones' ? 'body-outline' : 'grid-outline'}
           onPress={() => {
-            setView(view === 'zones' ? 'muscle' : 'zones');
+            if (catalogMode) {
+              setCatalogMode(false);
+              setDirectZone(null);
+            } else {
+              setView(view === 'zones' ? 'muscle' : 'zones');
+              setDirectZone(null);
+            }
             setCard(null);
           }}
         />
       )}
 
-      {view === 'muscle' && !searching && (
+      {view === 'muscle' && !searching && !catalogMode && (
         <Card
           style={{
             borderTopWidth: 4,
