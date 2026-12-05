@@ -5,8 +5,8 @@ import type { OwnExercise } from './ownExercises';
 /**
  * The 14 selectable areas approved for the SW-15 body map. This layer uses only Come Feliz's
  * store-safe own exercise ids; RepDB data is deliberately excluded because it does not ship in
- * commercial builds. Only reviewed original bilingual entries are added. Four blocked candidates
- * remain outside this active map; no RepDB text, drawing or route is used.
+ * commercial builds. Only reviewed original bilingual entries are added; no RepDB text, drawing
+ * or route is used.
  */
 export const DIRECT_MUSCLE_ZONES = [
   'pectoral',
@@ -110,7 +110,7 @@ export const DIRECT_MUSCLE_ZONE_INFO: Record<DirectMuscleZone, DirectMuscleZoneI
     id: 'abductores',
     side: 'back',
     label: { es: 'Abductores de cadera', en: 'Hip abductors' },
-    exerciseIds: ['abduccion-en-maquina', 'cf-sw15-banded-fire-hydrant', 'cf-sw15-banded-lateral-walk', 'cf-sw15-banded-standing-hip-abduction'],
+    exerciseIds: ['abduccion-en-maquina', 'cf-sw15-banded-fire-hydrant', 'cf-sw15-banded-lateral-walk', 'cf-sw15-banded-standing-hip-abduction', 'cf-sw15-side-lying-hip-abduction'],
   },
   isquiotibiales: {
     id: 'isquiotibiales',
