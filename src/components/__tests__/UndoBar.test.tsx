@@ -59,11 +59,11 @@ describe('UndoBar verified result', () => {
 
   it('does not let an already queued expiry from offer A dismiss newer offer B', async () => {
     const callbacks: Array<() => void> = [];
-    jest.spyOn(global, 'setTimeout').mockImplementation(((callback: () => void) => {
+    jest.spyOn(globalThis, 'setTimeout').mockImplementation(((callback: () => void) => {
       callbacks.push(callback);
       return callbacks.length;
     }) as typeof setTimeout);
-    jest.spyOn(global, 'clearTimeout').mockImplementation(() => undefined);
+    jest.spyOn(globalThis, 'clearTimeout').mockImplementation(() => undefined);
 
     await act(async () => {
       view = create(<UndoBar />);
