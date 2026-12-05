@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import { Text } from './typography';
 
-import { deleteEntries } from '../db/repo';
+import { undoEntries } from '../db/repo';
 import { useApp } from '../store/app';
 import { font, radius, spacing, useColors } from '../theme';
 
@@ -21,12 +21,17 @@ export function UndoBar() {
   const setUndo = useApp((s) => s.setUndo);
   const touchData = useApp((s) => s.touchData);
   const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    if (!undo) return;
+    setFailed(false);
+  }, [undo]);
+
+  useEffect(() => {
+    if (!undo || failed) return;
     const timer = setTimeout(() => setUndo(null), UNDO_MS);
     return () => clearTimeout(timer);
-  }, [undo, setUndo]);
+  }, [failed, undo, setUndo]);
 
   if (!undo) return null;
 
@@ -34,9 +39,12 @@ export function UndoBar() {
     if (busy) return;
     setBusy(true);
     try {
-      await deleteEntries(undo.ids);
+      await undoEntries(undo.ids);
       setUndo(null);
       touchData();
+    } catch {
+      // Keep the exact undo token and stop its expiry timer: Retry must act on the same rows.
+      setFailed(true);
     } finally {
       setBusy(false);
     }
@@ -58,7 +66,9 @@ export function UndoBar() {
         backgroundColor: c.text,
       }}
     >
-      <Text style={{ flex: 1, color: c.background, fontSize: font.body }}>{undo.message}</Text>
+      <Text style={{ flex: 1, color: c.background, fontSize: font.body }}>
+        {failed ? t('common.error') : undo.message}
+      </Text>
       {/* The bar's own text color, bold and underlined: readable on the dark bar in both themes (the
           terracotta was 2.7:1; audit, 3 October 2026), and a 44 px target. */}
       <Pressable
@@ -69,7 +79,9 @@ export function UndoBar() {
         disabled={busy}
         style={{ minHeight: 48, minWidth: 48, justifyContent: 'center', paddingHorizontal: spacing.sm }}
       >
-        <Text style={{ color: c.background, fontSize: font.body, fontWeight: '700', textDecorationLine: 'underline' }}>{t('common.undo')}</Text>
+        <Text style={{ color: c.background, fontSize: font.body, fontWeight: '700', textDecorationLine: 'underline' }}>
+          {t(failed ? 'common.retry' : 'common.undo')}
+        </Text>
       </Pressable>
     </View>
   );

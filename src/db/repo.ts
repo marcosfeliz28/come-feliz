@@ -128,10 +128,48 @@ export async function addEntries(entries: NewEntry[]): Promise<number[]> {
   return ids;
 }
 
-/** Deletes several entries at once (all or nothing): undoing a copy or a saved meal. */
+/** Deletes several entries at once (all or nothing). Existing callers keep their normal semantics. */
 export function deleteEntries(ids: number[]): Promise<void> {
   return runInTransaction(async (tx) => {
     for (const id of ids) await tx.runAsync('DELETE FROM entries WHERE id = ?', id);
+  });
+}
+
+/**
+ * Undo only the exact rows just inserted by a logging action.
+ *
+ * Unlike a general delete, undo must never report success when SQLite changed no row: otherwise the
+ * offer disappears while the food remains. The preflight also keeps a stale or malformed undo token
+ * from deleting a partial set. Any failure rolls the transaction back and lets the UI offer Retry.
+ */
+export function undoEntries(ids: number[]): Promise<void> {
+  const exactIds = [...new Set(ids)];
+  if (
+    exactIds.length === 0 ||
+    exactIds.length !== ids.length ||
+    exactIds.some((id) => !Number.isSafeInteger(id) || id <= 0)
+  ) {
+    return Promise.reject(new Error('undo_invalid_entry_ids'));
+  }
+
+  return runInTransaction(async (tx) => {
+    const placeholders = exactIds.map(() => '?').join(', ');
+    const before = await tx.getAllAsync<{ id: number }>(
+      `SELECT id FROM entries WHERE id IN (${placeholders})`,
+      ...exactIds,
+    );
+    if (before.length !== exactIds.length) throw new Error('undo_entries_missing');
+
+    for (const id of exactIds) {
+      const result = await tx.runAsync('DELETE FROM entries WHERE id = ?', id);
+      if (result.changes !== 1) throw new Error('undo_delete_failed');
+    }
+
+    const remaining = await tx.getAllAsync<{ id: number }>(
+      `SELECT id FROM entries WHERE id IN (${placeholders})`,
+      ...exactIds,
+    );
+    if (remaining.length !== 0) throw new Error('undo_delete_failed');
   });
 }
 
