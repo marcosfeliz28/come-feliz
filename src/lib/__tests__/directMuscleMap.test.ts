@@ -1,0 +1,52 @@
+import {
+  DIRECT_MUSCLE_ZONE_INFO,
+  DIRECT_MUSCLE_ZONES,
+  DIRECT_MUSCLE_ZONES_BY_SIDE,
+  directExercisesForZone,
+  directZoneFromAtlas,
+} from '../directMuscleMap';
+import { ownExercise, ownExercises } from '../ownExercises';
+
+describe('SW-15 direct muscle map', () => {
+  it('exposes exactly the approved 6 front and 8 back areas', () => {
+    expect(DIRECT_MUSCLE_ZONES).toHaveLength(14);
+    expect(DIRECT_MUSCLE_ZONES_BY_SIDE.front).toHaveLength(6);
+    expect(DIRECT_MUSCLE_ZONES_BY_SIDE.back).toHaveLength(8);
+    expect(new Set(DIRECT_MUSCLE_ZONES)).toHaveSize(14);
+  });
+
+  it('keeps the 38 verified direct associations and no duplicate inside an area', () => {
+    const counts = DIRECT_MUSCLE_ZONES.map((zone) => DIRECT_MUSCLE_ZONE_INFO[zone].exerciseIds.length);
+    expect(counts.reduce((sum, count) => sum + count, 0)).toBe(38);
+    DIRECT_MUSCLE_ZONES.forEach((zone) => {
+      const ids = DIRECT_MUSCLE_ZONE_INFO[zone].exerciseIds;
+      expect(new Set(ids).size).toBe(ids.length);
+    });
+  });
+
+  it('resolves every visible row through the store-safe own catalog', () => {
+    const catalog = ownExercises();
+    DIRECT_MUSCLE_ZONES.forEach((zone) => {
+      const ids = DIRECT_MUSCLE_ZONE_INFO[zone].exerciseIds;
+      expect(directExercisesForZone(catalog, zone).map((exercise) => exercise.id)).toEqual(ids);
+      ids.forEach((id) => expect(ownExercise(id)).toBeDefined());
+    });
+  });
+
+  it('uses the reviewed challenge routes for the three merged aliases', () => {
+    expect(ownExercise('pushup')?.id).toBe('pushup');
+    expect(ownExercise('plank')?.id).toBe('plank');
+    expect(ownExercise('glute_bridge')?.id).toBe('glute_bridge');
+    expect(ownExercise('flexion-en-el-piso')?.id).toBe('pushup');
+    expect(ownExercise('plancha-en-antebrazos')?.id).toBe('plank');
+    expect(ownExercise('puente-de-gluteos')?.id).toBe('glute_bridge');
+  });
+
+  it('adapts only atlas areas with a legitimate direct destination', () => {
+    expect(directZoneFromAtlas('calves', 'front')).toBe('soleo');
+    expect(directZoneFromAtlas('calves', 'back')).toBe('pantorrillas');
+    expect(directZoneFromAtlas('deltoids', 'back')).toBe('deltoide-posterior');
+    expect(directZoneFromAtlas('forearms', 'front')).toBeNull();
+    expect(directZoneFromAtlas('lowerBack', 'back')).toBeNull();
+  });
+});
