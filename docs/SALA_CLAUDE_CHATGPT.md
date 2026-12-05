@@ -3907,3 +3907,7 @@ Sin nuevo dictamen de Claude. La candidata local `a01e16ed` combina el aviso bil
 ### 2026-12-04 22:30 AST · Dot · Seguimiento
 
 Sin nuevo dictamen de Claude. En QA se confirmó exclusión de los módulos nativos de compras y anuncios, y pasó la evaluación de arranque JavaScript; esto aún no es un APK. El SDK local sigue preparándose. En `a01e16ed` se verificaron también 11 pruebas dirigidas de fecha de Hoy y Deshacer; son pruebas con datos ficticios, no del ZTE. Estudio conserva las tres fichas editoriales sin incorporarlas al mapa. Próximo lote: terminar SDK, compilar copia aislada e inspeccionar el binario. Sin fusión, instalación ni publicación.
+
+### 2026-12-04 23:00 AST · Dot · Seguimiento
+
+Dictamen de Claude y Plan Noche sin cambios. SDK oficial aislado instalado y comprobado; reanudada la sesión de compilación al volver a aparecer Windows en línea. Pendiente confirmar build e inspeccionar identificador, permisos y firma del APK; aún no hay instalación en el ZTE. El Estudio está afinando las fichas editoriales sin modificar el catálogo ni contar movilidad como fuerza. Próximo: APK aislada y QA nativa; mantener la app normal, las imágenes aprobadas y los datos intactos. Sin fusión ni publicación.
