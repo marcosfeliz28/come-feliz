@@ -56,6 +56,18 @@ export function sw16LabelWidth(label: string, fontScale = 1, fontSize = SW16_TAB
   return Math.max(SW16_TAB_MIN_CELL_WIDTH, Math.ceil(Array.from(label).length * 0.5 * fontSize * scale + 8));
 }
 
+/** Horizontal padding of each bar cell (EdTabBar `paddingHorizontal: 8` on both sides). */
+export const SW16_TAB_CELL_PADDING = 8;
+
+/**
+ * Width of the fixed More cell. Its text must never be ellipsized («M…» at Grande and Muy grande, QA 35): it counts the
+ * cell's padding and a wider per-letter estimate («M» is wide). «Más»/«More» at 16 dp and scale 1 stay at 48.
+ */
+export function sw16MoreWidth(label: string, fontScale = 1, fontSize = SW16_TAB_LABEL_SIZE): number {
+  const scale = Math.min(Math.max(Number.isFinite(fontScale) ? fontScale : 1, 1), 2);
+  return Math.max(SW16_TAB_MIN_CELL_WIDTH, Math.ceil(Array.from(label).length * 0.62 * fontSize * scale + 2 * SW16_TAB_CELL_PADDING));
+}
+
 export function sw16Layout(
   labels: readonly string[],
   availableWidth: number,
@@ -63,7 +75,7 @@ export function sw16Layout(
   moreLabel = 'Más',
   fontSize = SW16_TAB_LABEL_SIZE,
 ) {
-  const moreWidth = sw16LabelWidth(moreLabel, fontScale, fontSize);
+  const moreWidth = sw16MoreWidth(moreLabel, fontScale, fontSize);
   const directWidths = labels.map((label) => sw16LabelWidth(label, fontScale, fontSize));
   const directAvailable = Math.max(0, availableWidth - moreWidth);
   return {
@@ -72,4 +84,22 @@ export function sw16Layout(
     directAvailable,
     scrollDirect: directWidths.reduce((sum, width) => sum + width, 0) > directAvailable,
   };
+}
+
+/**
+ * The bar's label size: the app text preference (`preferred`) only as far as the five direct names and More still fit
+ * without scrolling, never below the 16 dp floor. At Normal (16) nothing changes; at Grande/Muy grande on a phone the
+ * labels stay at 16 instead of pushing destinations off the rail (QA 35: only Macros, Ejercicios, Registrar and «M…»).
+ */
+export function sw16BarLabelSize(
+  labels: readonly string[],
+  availableWidth: number,
+  fontScale = 1,
+  moreLabel = 'Más',
+  preferred = SW16_TAB_LABEL_SIZE,
+): number {
+  for (let size = Math.floor(preferred); size > SW16_TAB_LABEL_SIZE; size -= 1) {
+    if (!sw16Layout(labels, availableWidth, fontScale, moreLabel, size).scrollDirect) return size;
+  }
+  return SW16_TAB_LABEL_SIZE;
 }

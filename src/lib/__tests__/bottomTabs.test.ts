@@ -3,10 +3,13 @@ import {
   DIRECT_TAB_ROUTES,
   MORE_TAB_ROUTES,
   SW16_TAB_BAR_HEIGHT,
+  SW16_TAB_CELL_PADDING,
   SW16_TAB_LABEL_SIZE,
   SW16_TAB_MIN_CELL_WIDTH,
+  sw16BarLabelSize,
   sw16LabelWidth,
   sw16Layout,
+  sw16MoreWidth,
   activeGlobalTab,
   globalTabDestination,
   showsGlobalTabBar,
@@ -66,5 +69,28 @@ describe('SW-16 option 2 bottom navigation', () => {
       params: { returnTo: '/plans' },
     });
     expect(globalTabDestination('plans', true)).toBe('/plans');
+  });
+});
+
+describe('SW-16 bar label size and More width (QA 35: «M…» and lost tabs at Muy grande)', () => {
+  const labels = ['Macros', 'Ejercicios', 'Registrar', 'Planes', 'Coach'];
+
+  it('keeps 16 at Normal and on a phone at Grande/Muy grande, grows only where everything fits', () => {
+    expect(sw16BarLabelSize(labels, 360, 1, 'Más', 16)).toBe(16);
+    expect(sw16BarLabelSize(labels, 360, 1, 'Más', 18)).toBe(16);
+    expect(sw16BarLabelSize(labels, 360, 1, 'Más', 21)).toBe(16);
+    const wide = sw16BarLabelSize(labels, 900, 1, 'Más', 21);
+    expect(wide).toBe(21);
+    const middle = sw16BarLabelSize(labels, 520, 1, 'Más', 21);
+    expect(middle).toBeGreaterThanOrEqual(16);
+    expect(middle).toBeLessThanOrEqual(21);
+    if (middle > 16) expect(sw16Layout(labels, 520, 1, 'Más', middle).scrollDirect).toBe(false);
+  });
+
+  it('More keeps 48 dp at Normal and counts its padding when the text grows', () => {
+    expect(sw16MoreWidth('Más')).toBe(48);
+    expect(sw16Layout(labels, 360, 1, 'Más').moreWidth).toBe(48);
+    expect(sw16MoreWidth('Más', 1, 21)).toBeGreaterThanOrEqual(Math.ceil(3 * 0.6 * 21 + 2 * SW16_TAB_CELL_PADDING));
+    expect(sw16MoreWidth('Más', 2)).toBeGreaterThan(sw16MoreWidth('Más', 1));
   });
 });

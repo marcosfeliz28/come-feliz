@@ -20,6 +20,7 @@ import {
   MORE_TAB_ROUTES,
   SW16_TAB_BAR_HEIGHT,
   SW16_TAB_LABEL_SIZE,
+  sw16BarLabelSize,
   sw16Layout,
 } from '../lib/bottomTabs';
 import { useReducedMotion } from '../lib/motion';
@@ -60,9 +61,13 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
   const labelSize = Math.max(SW16_TAB_LABEL_SIZE, edType('tab').fontSize ?? SW16_TAB_LABEL_SIZE);
   const labelLineHeight = Math.ceil(labelSize * 1.3);
   const systemScale = Math.min(Math.max(Number.isFinite(fontScale) ? fontScale : 1, 1), 2);
-  const barHeight = Math.max(SW16_TAB_BAR_HEIGHT, Math.ceil(54 + labelLineHeight * systemScale));
   const directLabels = directRoutes.map((route) => String(descriptors[route.key]?.options.title ?? route.name));
-  const layout = sw16Layout(directLabels, width, systemScale, moreVisibleLabel, labelSize);
+  // The bar follows the app text preference only while all destinations still fit (16 at Normal, so unchanged there);
+  // the More menu below keeps the full preferred size.
+  const barLabelSize = sw16BarLabelSize(directLabels, width, systemScale, moreVisibleLabel, labelSize);
+  const barLabelLineHeight = Math.ceil(barLabelSize * 1.3);
+  const layout = sw16Layout(directLabels, width, systemScale, moreVisibleLabel, barLabelSize);
+  const barHeight = Math.max(SW16_TAB_BAR_HEIGHT, Math.ceil(54 + barLabelLineHeight * systemScale));
 
   const accessibilityFocus = (ref: React.RefObject<React.ElementRef<typeof Pressable> | null>) => {
     const node = findNodeHandle(ref.current);
@@ -162,8 +167,8 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
                     maxFontSizeMultiplier={2}
                     style={{
                       color: focused ? c.edOnPeach : c.text,
-                      fontSize: labelSize,
-                      lineHeight: labelLineHeight,
+                      fontSize: barLabelSize,
+                      lineHeight: barLabelLineHeight,
                       fontWeight: '700',
                     }}
                   >
@@ -219,8 +224,8 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
               maxFontSizeMultiplier={2}
               style={{
                 color: moreSelected || moreOpen ? c.edOnPeach : c.text,
-                fontSize: labelSize,
-                lineHeight: labelLineHeight,
+                fontSize: barLabelSize,
+                lineHeight: barLabelLineHeight,
                 fontWeight: '700',
               }}
             >
