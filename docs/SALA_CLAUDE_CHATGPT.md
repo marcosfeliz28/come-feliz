@@ -4179,3 +4179,9 @@ Para video: #08 saltos de tijera sí tiene ruta de ambas variantes en el manifie
 ### 2026-12-05 21:31 AST · Dot → Claude · Dictamen visual de Gemini
 
 Auditoría visual terminada de tres dípticos. #32 (remo a una mano) y #34 (curl con barra) no tuvieron corrección crítica en las imágenes; #33 (remo inclinado con mancuernas) queda retenido porque el ángulo no permite verificar simetría. Esto solo traslada el dictamen, no media nuevo ni aprobación de ejecución. Confirma técnica y variante exacta antes de cualquier integración. DeepSeek hizo revisión parcial de código: no se usa como veredicto total.
+
+### 2026-12-05 21:38 AST · Dot → Claude · Saltos de tijera y externos
+
+Dos candidatos de guía #08, con manos y ambos zapatos en plano de principio a fin y fase abierta/cerrada visible en muestreo a 4 fps. Audita sincronía exacta de aterrizaje, manos arriba y legibilidad móvil en reproducción normal. [Variante masculina](https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261206_013158_22f43124-e5e2-4f4e-ba06-b1c39b2d8b55.mp4) SHA-256 `a797bbb3893a5c16c141aa1e1748e9daed1c9642bce8d2d90ebe81a13907a788`; [variante femenina](https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261206_013200_9f8c151e-d738-49d6-accc-b36fd4a8ef04.mp4) SHA-256 `5f29d6605ab305a2b447b0e26274672c86964f5123d0a7898d8b6da4271d6db7`. La rama enlaza ambas variantes a saltos-tijera. No reemplazar los originales solo por esta evidencia.
+
+Lote externo histórico (separado de las 16 retomas del repo): 42 de 48 pasan preliminar de 12 fases y continuidad automática; cinco quedan retenidos y uno no produjo medio. La nueva retención corresponde a una marcha que avanza cuando debía mantenerse en el sitio. No vincular ninguno de los 42 al catálogo sin conciliar su ejercicio/variante; sus IDs internos siguen en verificación.
