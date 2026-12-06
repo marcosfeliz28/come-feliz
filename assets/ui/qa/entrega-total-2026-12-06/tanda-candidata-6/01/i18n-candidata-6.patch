@@ -1,0 +1,388 @@
+From 3ecd551de39f32550ef8fc4bd07a4a3791cc05f7 Mon Sep 17 00:00:00 2001
+From: Come Feliz QA <come-feliz-qa@users.noreply.github.com>
+Date: Sun, 6 Dec 2026 17:20:16 -0400
+Subject: [PATCH] Move training screen copy into ES and EN dictionaries
+
+---
+ src/__tests__/screens/routineActive.test.tsx | 11 +++++-
+ src/app/records.tsx                          | 39 +++++++++----------
+ src/app/routine-run.tsx                      | 12 ++++--
+ src/app/routines.tsx                         | 30 +++++++-------
+ src/components/Sw15ExerciseMedia.tsx         |  2 +-
+ src/i18n/en.ts                               | 41 ++++++++++++++++++++
+ src/i18n/es.ts                               | 41 ++++++++++++++++++++
+ 7 files changed, 138 insertions(+), 38 deletions(-)
+
+diff --git a/src/__tests__/screens/routineActive.test.tsx b/src/__tests__/screens/routineActive.test.tsx
+index 7e52c707..b1764766 100644
+--- a/src/__tests__/screens/routineActive.test.tsx
++++ b/src/__tests__/screens/routineActive.test.tsx
+@@ -37,7 +37,16 @@ jest.mock('expo-router', () => ({
+   useRoute: () => ({ key: undefined }),
+   useLocalSearchParams: () => ({ id: 'qa-routine' }),
+ }));
+-jest.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string, params?: { done?: number }) => key === 'routines.run.doneOf' ? `Total QA: ${params?.done}` : key }) }));
++jest.mock('react-i18next', () => ({
++  useTranslation: () => ({
++    t: (key: string, params?: { done?: number }) => {
++      if (key === 'routines.run.doneOf') return `Total QA: ${params?.done}`;
++      const { es } = jest.requireActual<typeof import('../../i18n/es')>('../../i18n/es');
++      const name = key.startsWith('trainingCopy.') ? key.slice('trainingCopy.'.length) : '';
++      return name in es.trainingCopy ? es.trainingCopy[name as keyof typeof es.trainingCopy] : key;
++    },
++  }),
++}));
+ jest.mock('../../i18n', () => ({ currentLocale: () => 'es' }));
+ jest.mock('../../db/repo', () => ({
+   listWorkoutSetsForDate: jest.fn(async (date: string) => [{ id: 71, date, exercise: 'squat' }, { id: 98, date, exercise: 'squat' }]),
+diff --git a/src/app/records.tsx b/src/app/records.tsx
+index 277c3a0e..061f0611 100644
+--- a/src/app/records.tsx
++++ b/src/app/records.tsx
+@@ -63,7 +63,6 @@ export default function RecordsScreen() {
+   const [rows, setRows] = useState<Row[] | null>(null);
+   const [failed, setFailed] = useState(false);
+ 
+-  const es = locale === 'es';
+   const advanced = useApp((s) => s.mode === 'advanced');
+   const touchData = useApp((s) => s.touchData);
+   const [tab, setTab] = useState<'dates' | 'muscles' | 'records'>(() => advanced ? 'dates' : 'records');
+@@ -186,7 +185,7 @@ export default function RecordsScreen() {
+     const weights = validateSetInput(edit.weight, edit.reps, unit);
+     const patch = edit.set.seconds !== null ? (seconds === null ? null : { seconds }) : weights;
+     if (patch === null) {
+-      setEditError(es ? 'Revisa los valores de la serie.' : 'Check the set values.');
++      setEditError(t('trainingCopy.invalidSet'));
+       return;
+     }
+     const operation = Symbol();
+@@ -209,7 +208,7 @@ export default function RecordsScreen() {
+       touchData();
+       await load();
+     } catch {
+-      if (ticket === generation.current) setEditError(es ? 'No se guardaron los cambios. Vuelve a intentarlo.' : 'Changes were not saved. Try again.');
++      if (ticket === generation.current) setEditError(t('trainingCopy.setNotSaved'));
+     } finally {
+       if (mutation.current === operation) { mutation.current = null; setEditBusy(false); }
+     }
+@@ -228,7 +227,7 @@ export default function RecordsScreen() {
+       touchData();
+       await load();
+     } catch {
+-      if (ticket === generation.current) setEditError(es ? 'No se pudo eliminar la serie.' : 'Could not delete the set.');
++      if (ticket === generation.current) setEditError(t('trainingCopy.setNotDeleted'));
+     } finally {
+       if (mutation.current === operation) { mutation.current = null; setEditBusy(false); }
+     }
+@@ -308,7 +307,7 @@ export default function RecordsScreen() {
+   return (
+     <Screen>
+       <Stack.Screen options={{ title: '' }} />
+-      <PageHeader title={advanced ? (es ? 'Historial de entrenamiento' : 'Workout history') : t('workout.myRecords')} />
++      <PageHeader title={advanced ? (t('trainingCopy.history')) : t('workout.myRecords')} />
+       <Small>{t('workout.records.legacySetsNotice')}</Small>
+       {(legacy.length > 0 || legacyResult !== null) && (
+         <Card style={{ gap: spacing.sm, borderLeftWidth: 4, borderLeftColor: c.textMuted }}>
+@@ -374,36 +373,36 @@ export default function RecordsScreen() {
+         value={visibleTab}
+         onChange={(next) => { setTab(next); setExpanded(null); resetSeriesControls(); }}
+         options={[
+-          { value: 'dates' as const, label: es ? 'Series por fecha' : 'Sets by date' },
+-          ...(advanced ? [{ value: 'muscles' as const, label: es ? 'Músculos' : 'Muscles' }] : []),
+-          { value: 'records' as const, label: es ? 'Récords' : 'Records' },
++          { value: 'dates' as const, label: t('trainingCopy.byDate') },
++          ...(advanced ? [{ value: 'muscles' as const, label: t('trainingCopy.muscles') }] : []),
++          { value: 'records' as const, label: t('trainingCopy.records') },
+         ]}
+       />
+       {visibleTab !== 'records' && (
+         <>
+-          <Button title={es ? 'Registrar entrenamiento' : 'Log workout'} icon="add" onPress={() => router.push('/workout')} />
++          <Button title={t('trainingCopy.logWorkout')} icon="add" onPress={() => router.push('/workout')} />
+           {years.length > 0 && (
+             <>
+-              <SectionTitle>{es ? 'Año' : 'Year'}</SectionTitle>
++              <SectionTitle>{t('trainingCopy.year')}</SectionTitle>
+               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+-                <Chip label={es ? 'Todos los años' : 'All years'} onPress={() => { setYear(null); resetSeriesControls(); }} selected={year === null} />
++                <Chip label={t('trainingCopy.allYears')} onPress={() => { setYear(null); resetSeriesControls(); }} selected={year === null} />
+                 {years.map((value) => (
+                   <Chip key={value} label={value} onPress={() => { setYear(value); resetSeriesControls(); }} selected={year === value} />
+                 ))}
+               </View>
+             </>
+           )}
+-          {shareError && <Small>{es ? 'No se pudo abrir la opción para compartir.' : 'Could not open sharing.'}</Small>}
++          {shareError && <Small>{t('trainingCopy.shareError')}</Small>}
+           {visibleTab === 'dates' ? (
+-            dates.length === 0 ? <EmptyState icon="calendar-outline" text={es ? 'No hay entrenamientos en estas fechas.' : 'No workouts on these dates.'} /> : (
++            dates.length === 0 ? <EmptyState icon="calendar-outline" text={t('trainingCopy.noDates')} /> : (
+               dates.map(([date, sets]) => (
+                 <Card key={date} style={{ gap: spacing.sm }}>
+                   <Button title={formatDateLong(date, locale)} variant="secondary" icon="calendar-outline"
+                     onPress={() => { setExpanded(expanded === date ? null : date); resetSeriesControls(); }} />
+-                  <Small>{sets.length + (es ? ' series' : ' sets')}</Small>
++                  <Small>{t('trainingCopy.setCount', { n: sets.length })}</Small>
+                   {expanded === date && (
+                     <>
+-                      <Button title={es ? 'Compartir día' : 'Share day'} variant="secondary" icon="share-outline" onPress={() => void shareDate(date, sets)} />
++                      <Button title={t('trainingCopy.shareDay')} variant="secondary" icon="share-outline" onPress={() => void shareDate(date, sets)} />
+                       {sets.map((set) => {
+                         const name = ownExercise(set.exercise)?.name[locale] ?? set.exercise;
+                         const timed = timedUnit(ownExercise(set.exercise)?.id ?? set.exercise) ?? 'seconds';
+@@ -413,8 +412,8 @@ export default function RecordsScreen() {
+                             <Small>{setLine(set)}</Small>
+                             {canChange(set) && (
+                               <>
+-                                <Button small title={es ? 'Editar serie' : 'Edit set'} icon="create-outline" variant="secondary" disabled={editBusy} onPress={() => startEdit(set)} />
+-                                <Button small title={es ? 'Eliminar serie' : 'Delete set'} icon="trash-outline" variant="secondary" disabled={editBusy}
++                                <Button small title={t('trainingCopy.editSet')} icon="create-outline" variant="secondary" disabled={editBusy} onPress={() => startEdit(set)} />
++                                <Button small title={t('trainingCopy.deleteSet')} icon="trash-outline" variant="secondary" disabled={editBusy}
+                                   onPress={() => { resetSeriesControls(); setDeleteId(set.id); }} />
+                                 {deleteId === set.id && (
+                                   <>
+@@ -440,7 +439,7 @@ export default function RecordsScreen() {
+                                   </>
+                                 )}
+                                 {editError && <Text accessibilityLiveRegion="polite" style={{ color: c.danger }}>{editError}</Text>}
+-                                <Button title={es ? 'Guardar cambios' : 'Save changes'} disabled={editBusy} onPress={() => void saveEdit()} />
++                                <Button title={t('trainingCopy.saveChanges')} disabled={editBusy} onPress={() => void saveEdit()} />
+                                 <Button title={t('common.cancel')} disabled={editBusy} variant="secondary" onPress={() => setEdit(null)} />
+                               </>
+                             )}
+@@ -453,11 +452,11 @@ export default function RecordsScreen() {
+               ))
+             )
+           ) : (
+-            byMuscle.length === 0 ? <EmptyState icon="body-outline" text={es ? 'No hay series con músculos identificados.' : 'No sets have identified muscles.'} /> : (
++            byMuscle.length === 0 ? <EmptyState icon="body-outline" text={t('trainingCopy.noMuscles')} /> : (
+               byMuscle.map(([muscle, sets]) => (
+                 <Card key={muscle} style={{ gap: spacing.sm }}>
+                   <SectionTitle>{MUSCLE_INFO[muscle].technical[locale]}</SectionTitle>
+-                  <Small>{sets.length + (es ? ' series' : ' sets')}</Small>
++                  <Small>{t('trainingCopy.setCount', { n: sets.length })}</Small>
+                   {[...new Set(sets.map(({ exercise }) => ownExercise(exercise)?.id ?? exercise))].map((id) => (
+                     <Button key={id} title={ownExercise(id)?.name[locale] ?? id} variant="secondary"
+                       onPress={() => router.push({ pathname: '/workout-exercise', params: { id } })} />
+diff --git a/src/app/routine-run.tsx b/src/app/routine-run.tsx
+index 8160f830..205fd9e0 100644
+--- a/src/app/routine-run.tsx
++++ b/src/app/routine-run.tsx
+@@ -59,9 +59,15 @@ function RoutineRunForAccount({ version }: { version: number }) {
+   const [summaryStepById, setSummaryStepById] = useState<ReadonlyMap<number, number>>(() => new Map());
+   const [techniqueOpen, setTechniqueOpen] = useState(false);
+   const [restUntil, setRestUntil] = useState<number | null>(null);
+-  const runCopy = locale === 'es'
+-    ? { open: 'Ver técnica', close: 'Volver a la serie', saved: 'Series registradas aquí', rest: 'Descanso', skip: 'Saltar', more: 'Añadir 15 segundos', ended: 'Descanso terminado' }
+-    : { open: 'View technique', close: 'Return to set', saved: 'Sets logged here', rest: 'Rest', skip: 'Skip', more: 'Add 15 seconds', ended: 'Rest complete' };
++  const runCopy = {
++    open: t('trainingCopy.techniqueOpen'),
++    close: t('trainingCopy.techniqueClose'),
++    saved: t('trainingCopy.setsLogged'),
++    rest: t('trainingCopy.rest'),
++    skip: t('trainingCopy.skipRest'),
++    more: t('trainingCopy.extendRest'),
++    ended: t('trainingCopy.restDone'),
++  };
+   /** Reading the routine failed (not «it does not exist»): the note offers to try again. */
+   const [loadError, setLoadError] = useState(false);
+   const alive = useRef(true);
+diff --git a/src/app/routines.tsx b/src/app/routines.tsx
+index ce0f79fa..f881da3f 100644
+--- a/src/app/routines.tsx
++++ b/src/app/routines.tsx
+@@ -28,13 +28,15 @@ export default function RoutinesScreen() {
+   const { t } = useTranslation();
+   const c = useColors();
+   const locale = currentLocale();
+-  const es = locale === 'es';
+   const advanced = useApp((s) => s.mode === 'advanced');
+   const [scope, setScope] = useState<'mine' | 'all'>('mine');
+   const [type, setType] = useState<RoutineType | null>(null);
+-  const typeLabel: Record<RoutineType, string> = es
+-    ? { strength: 'Fuerza / pesas', cardio: 'Cardio', stretch: 'Estiramiento', plyometric: 'Pliometría' }
+-    : { strength: 'Strength / weights', cardio: 'Cardio', stretch: 'Stretching', plyometric: 'Plyometrics' };
++  const typeLabel: Record<RoutineType, string> = {
++    strength: t('trainingCopy.strength'),
++    cardio: t('trainingCopy.cardio'),
++    stretch: t('trainingCopy.stretch'),
++    plyometric: t('trainingCopy.plyometric'),
++  };
+   const touchData = useApp((s) => s.touchData);
+   const params = useLocalSearchParams<{ add?: string }>();
+   const addId = typeof params.add === 'string' ? params.add : null;
+@@ -112,9 +114,11 @@ export default function RoutinesScreen() {
+ 
+   const summary = (r: Routine) => t('routines.summary', { count: r.items.length });
+   const visible = !advanced || type === null ? routines : routines.filter((routine) => routineCategories(routine).includes(type));
+-  const levels = es
+-    ? { principiante: 'Principiante', intermedio: 'Intermedio', avanzado: 'Avanzado' }
+-    : { principiante: 'Beginner', intermedio: 'Intermediate', avanzado: 'Advanced' };
++  const levels = {
++    principiante: t('trainingCopy.beginner'),
++    intermedio: t('trainingCopy.intermediate'),
++    avanzado: t('trainingCopy.advanced'),
++  };
+ 
+   return (
+     <Screen>
+@@ -145,20 +149,20 @@ export default function RoutinesScreen() {
+             value={scope}
+             onChange={setScope}
+             options={[
+-              { value: 'mine', label: es ? 'Mías' : 'Mine' },
+-              { value: 'all', label: es ? 'Todas' : 'All' },
++              { value: 'mine', label: t('trainingCopy.mine') },
++              { value: 'all', label: t('trainingCopy.all') },
+             ]}
+           />
+           {scope === 'all' && (
+             FEATURES.chat ? (
+               <Button title={t('myPlan.title')} icon="list-outline" variant="secondary" onPress={() => router.push('/my-plan')} />
+             ) : (
+-              <Small>{es ? 'Aquí aparecen las rutinas disponibles en este dispositivo.' : 'These are the routines available on this device.'}</Small>
++              <Small>{t('trainingCopy.availableOnDevice')}</Small>
+             )
+           )}
+           {advanced && routines.length > 0 && (
+             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+-              <Chip label={es ? 'Todos los tipos' : 'All types'} selected={type === null} onPress={() => setType(null)} />
++              <Chip label={t('trainingCopy.allTypes')} selected={type === null} onPress={() => setType(null)} />
+               {ROUTINE_TYPES.map((key) => (
+                 <Chip key={key} label={typeLabel[key]} selected={type === key} onPress={() => setType(key)} />
+               ))}
+@@ -188,12 +192,12 @@ export default function RoutinesScreen() {
+           ))}
+         </Card>
+       ) : visible.length === 0 ? (
+-        <EmptyState icon="list-outline" text={es ? 'No hay rutinas de este tipo.' : 'No routines of this type.'} />
++        <EmptyState icon="list-outline" text={t('trainingCopy.noType')} />
+       ) : (
+         visible.map((r) => {
+           const categories = routineCategories(r).map((category) => typeLabel[category]);
+           const level = commonRoutineExerciseLevel(r);
+-          const metadata = [...categories, ...(level ? [(es ? 'Nivel de los ejercicios' : 'Exercise level') + ': ' + levels[level]] : [])];
++          const metadata = [...categories, ...(level ? [(t('trainingCopy.exerciseLevel')) + ': ' + levels[level]] : [])];
+           return (
+             <Card key={r.id} style={{ borderLeftWidth: 4, borderLeftColor: c.brand, gap: spacing.sm }}>
+               <View style={{ gap: 2 }}>
+diff --git a/src/components/Sw15ExerciseMedia.tsx b/src/components/Sw15ExerciseMedia.tsx
+index 2d42872a..91d12a61 100644
+--- a/src/components/Sw15ExerciseMedia.tsx
++++ b/src/components/Sw15ExerciseMedia.tsx
+@@ -22,7 +22,7 @@ export function Sw15ExerciseMedia({ id, label, locale }: { id: string; label: st
+   const media = videoUnderReview ? null : ownExerciseVideo(id, DEFAULT_CHARACTER);
+   const pair = sw15ExercisePoses(id);
+   const [failed, setFailed] = useState<Partial<Record<'start' | 'end', boolean>>>({});
+-  const unavailable = locale === 'es' ? 'Imagen no disponible' : 'Image unavailable';
++  const unavailable = t('trainingCopy.imageUnavailable');
+ 
+   return (
+     <View style={{ gap: spacing.md }}>
+diff --git a/src/i18n/en.ts b/src/i18n/en.ts
+index fb458325..e24c95d6 100644
+--- a/src/i18n/en.ts
++++ b/src/i18n/en.ts
+@@ -1820,6 +1820,47 @@ export const en: Translation = {
+     myRoutines: 'My routines',
+     addToRoutine: 'Add to a routine',
+   },
++  trainingCopy: {
++    invalidSet: 'Check the set values.',
++    setNotSaved: 'Changes were not saved. Try again.',
++    setNotDeleted: 'Could not delete the set.',
++    history: 'Workout history',
++    byDate: 'Sets by date',
++    muscles: 'Muscles',
++    records: 'Records',
++    logWorkout: 'Log workout',
++    year: 'Year',
++    allYears: 'All years',
++    shareError: 'Could not open sharing.',
++    noDates: 'No workouts on these dates.',
++    setCount: '{{n}} sets',
++    shareDay: 'Share day',
++    editSet: 'Edit set',
++    deleteSet: 'Delete set',
++    saveChanges: 'Save changes',
++    noMuscles: 'No sets have identified muscles.',
++    strength: 'Strength / weights',
++    cardio: 'Cardio',
++    stretch: 'Stretching',
++    plyometric: 'Plyometrics',
++    beginner: 'Beginner',
++    intermediate: 'Intermediate',
++    advanced: 'Advanced',
++    mine: 'Mine',
++    all: 'All',
++    availableOnDevice: 'These are the routines available on this device.',
++    allTypes: 'All types',
++    noType: 'No routines of this type.',
++    exerciseLevel: 'Exercise level',
++    techniqueOpen: 'View technique',
++    techniqueClose: 'Return to set',
++    setsLogged: 'Sets logged here',
++    rest: 'Rest',
++    skipRest: 'Skip',
++    extendRest: 'Add 15 seconds',
++    restDone: 'Rest complete',
++    imageUnavailable: 'Image unavailable',
++  },
+   routines: {
+     eyebrow: 'Your training',
+     title: 'My routines',
+diff --git a/src/i18n/es.ts b/src/i18n/es.ts
+index e71214cf..282b47f2 100644
+--- a/src/i18n/es.ts
++++ b/src/i18n/es.ts
+@@ -1818,6 +1818,47 @@ export const es = {
+     myRoutines: 'Mis rutinas',
+     addToRoutine: 'Añadir a una rutina',
+   },
++  trainingCopy: {
++    invalidSet: 'Revisa los valores de la serie.',
++    setNotSaved: 'No se guardaron los cambios. Vuelve a intentarlo.',
++    setNotDeleted: 'No se pudo eliminar la serie.',
++    history: 'Historial de entrenamiento',
++    byDate: 'Series por fecha',
++    muscles: 'Músculos',
++    records: 'Récords',
++    logWorkout: 'Registrar entrenamiento',
++    year: 'Año',
++    allYears: 'Todos los años',
++    shareError: 'No se pudo abrir la opción para compartir.',
++    noDates: 'No hay entrenamientos en estas fechas.',
++    setCount: '{{n}} series',
++    shareDay: 'Compartir día',
++    editSet: 'Editar serie',
++    deleteSet: 'Eliminar serie',
++    saveChanges: 'Guardar cambios',
++    noMuscles: 'No hay series con músculos identificados.',
++    strength: 'Fuerza / pesas',
++    cardio: 'Cardio',
++    stretch: 'Estiramiento',
++    plyometric: 'Pliometría',
++    beginner: 'Principiante',
++    intermediate: 'Intermedio',
++    advanced: 'Avanzado',
++    mine: 'Mías',
++    all: 'Todas',
++    availableOnDevice: 'Aquí aparecen las rutinas disponibles en este dispositivo.',
++    allTypes: 'Todos los tipos',
++    noType: 'No hay rutinas de este tipo.',
++    exerciseLevel: 'Nivel de los ejercicios',
++    techniqueOpen: 'Ver técnica',
++    techniqueClose: 'Volver a la serie',
++    setsLogged: 'Series registradas aquí',
++    rest: 'Descanso',
++    skipRest: 'Saltar',
++    extendRest: 'Añadir 15 segundos',
++    restDone: 'Descanso terminado',
++    imageUnavailable: 'Imagen no disponible',
++  },
+   routines: {
+     eyebrow: 'Tu entrenamiento',
+     title: 'Mis rutinas',
+-- 
+2.56.0.windows.2
+
