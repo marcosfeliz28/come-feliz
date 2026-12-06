@@ -68,6 +68,8 @@ jest.mock('../../db/repo', () => {
   const methods = new Map();
   return new Proxy({
     get listWorkoutSets() { return mockListWorkoutSets; },
+    // «Mis récords» reads all the profile's sets in one query: the same fixture rows, every exercise.
+    listOwnWorkoutSets: jest.fn(async () => mockListWorkoutSets('squat')),
     kvGet: jest.fn(async (key: string) => mockFavoriteValues.get(key)),
     kvSet: jest.fn(async (key: string, value: unknown) => { mockFavoriteValues.set(key, value); }),
   }, {
