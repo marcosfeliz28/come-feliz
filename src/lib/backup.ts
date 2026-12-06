@@ -2,7 +2,13 @@ import { runInTransaction, SCHEMA_VERSION } from '../db';
 import type { LogEntry } from './types';
 import { PLATE_DRAFT_KV_KEY } from './plateDraft';
 import { PERSONAL_ROUTINE_STORAGE_KEY_PREFIX } from './personalRoutineStorageScope';
-import { LEGACY_ROUTINE_ADOPTIONS_KV, LEGACY_ROUTINES_KV, legacyRoutinesFromBackup, mergeIntoLegacyRoutines } from './legacyRoutines';
+import {
+  LEGACY_ROUTINE_ADOPTIONS_KV,
+  LEGACY_ROUTINES_KV,
+  legacyRoutinesFromBackup,
+  mergeIntoLegacyRoutines,
+  routineFingerprint,
+} from './legacyRoutines';
 import type { Routine } from './routines';
 import { BACKUP_COLUMNS, BACKUP_TABLES, checkBackupTables, RECIPE_DRAFT_KV_PREFIX, WORKOUT_SET_ADOPTIONS_KV } from './validate';
 
@@ -205,8 +211,18 @@ async function mergeUnownedSets(tx: Tx, rows: readonly Record<string, unknown>[]
   }
 }
 
-/** Adds the file's routines to the old list (kv `routines`) after the ones already there; never removes one. */
+/**
+ * Adds the file's routines to the old list (kv `routines`) after the ones already there; never removes one. A routine
+ * that one of this phone's profiles already has (any personal store) is not added: restoring this phone's own backup
+ * leaves the old list as it was.
+ */
 async function mergeLegacyRoutines(tx: Tx, incoming: readonly Routine[]): Promise<void> {
+  if (incoming.length === 0) return;
+  const stores = await tx.getAllAsync<{ value: string }>(
+    `SELECT value FROM kv WHERE ${PERSONAL_ROUTINE_KV_PREFIXES.map(() => 'substr(key, 1, ?) = ?').join(' OR ')}`,
+    ...PERSONAL_ROUTINE_KV_PREFIXES.flatMap((prefix) => [prefix.length, prefix]),
+  );
+  const known = new Set(legacyRoutinesFromBackup(null, stores.map((store) => parseJson(store.value))).map(routineFingerprint));
   const row = await tx.getFirstAsync<{ value: string }>('SELECT value FROM kv WHERE key = ?', LEGACY_ROUTINES_KV);
   let local: unknown = null;
   if (row) {
@@ -214,7 +230,7 @@ async function mergeLegacyRoutines(tx: Tx, incoming: readonly Routine[]): Promis
     // A stored value that cannot be read is left exactly as it is.
     if (local === null) return;
   }
-  const merged = mergeIntoLegacyRoutines(local, incoming);
+  const merged = mergeIntoLegacyRoutines(local, incoming, undefined, known);
   if (!merged) return;
   await tx.runAsync(
     'INSERT INTO kv (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value',

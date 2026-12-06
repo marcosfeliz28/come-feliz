@@ -118,6 +118,22 @@ it('lists old routines read-only, adds them only after confirming the count, and
   expect(buttons(i18n.t('routines.start'))).toHaveLength(1);
 });
 
+it('at the limit, the confirmation states what will really be added and what stays', async () => {
+  mockMine = Array.from({ length: 29 }, (_, i) => routine(`m${i}`, `Mía ${i}`));
+  await mount();
+  expect(buttons('Añadirlas a mis rutinas')[0].props.accessibilityLabel).toBe('Añadir 1 rutina anterior a mis rutinas');
+  await press('Añadirlas a mis rutinas');
+  expect(text()).toContain('¿Añadir 1 rutina a tus rutinas?');
+  expect(text()).toContain('1 no cabe ahora (máximo 30 rutinas): se queda aquí.');
+});
+
+it('with a full list there is nothing to confirm, only how to make room', async () => {
+  mockMine = Array.from({ length: 30 }, (_, i) => routine(`m${i}`, `Mía ${i}`));
+  await mount();
+  expect(buttons('Añadirlas a mis rutinas')).toHaveLength(0);
+  expect(text()).toContain('Ya tienes 30 rutinas. Borra alguna para poder añadir estas.');
+});
+
 it('cancel keeps everything as it was', async () => {
   await mount();
   await press('Añadirlas a mis rutinas');

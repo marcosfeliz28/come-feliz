@@ -152,18 +152,20 @@ export const newLegacyCopyId = () => `${Date.now().toString(36)}-${Math.random()
 
 /**
  * What a device backup restore leaves in the old list: everything already on this phone, exactly as stored, followed by
- * the file's routines that are not already there (by fingerprint), each with a new id if its id is taken. Null when
+ * the file's routines that are not already there (by fingerprint) nor in `known` (the fingerprints of the routines this
+ * phone's profiles already have), each with a new id if its id is taken. Null when
  * nothing is added (then the stored value is not rewritten) or when the stored value is not a list (it is left alone).
  */
 export function mergeIntoLegacyRoutines(
   localRaw: unknown,
   incoming: readonly Routine[],
   newId: () => string = newLegacyCopyId,
+  known: ReadonlySet<string> = new Set(),
 ): unknown[] | null {
   if (incoming.length === 0) return null;
   if (localRaw !== null && localRaw !== undefined && !Array.isArray(localRaw)) return null;
   const local: unknown[] = Array.isArray(localRaw) ? [...localRaw] : [];
-  const fingerprints = new Set(readLegacyRoutineList(local).map((l) => routineFingerprint(l.routine)));
+  const fingerprints = new Set([...known, ...readLegacyRoutineList(local).map((l) => routineFingerprint(l.routine))]);
   const ids = new Set(local.filter(isObj).map((r) => r.id).filter((id): id is string => typeof id === 'string'));
   let added = 0;
   for (const routine of incoming) {

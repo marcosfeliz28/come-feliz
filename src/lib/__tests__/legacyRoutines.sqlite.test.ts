@@ -312,7 +312,8 @@ describe('device backups never attribute sets or routines', () => {
     const own = await createBackup();
     await restoreBackup(own);
     expect(await listUnownedWorkoutSets()).toEqual([]);
-    // A's own routines came back into the old list, but they are A's already: nothing is offered.
+    // A's own routines are A's already: they are not added to the old list, and nothing is offered.
+    expect(rawKv(db, 'routines')).toBe('[]');
     expect(await readPendingLegacyRoutines(await mine())).toEqual([]);
 
     let copy = '';
@@ -321,6 +322,10 @@ describe('device backups never attribute sets or routines', () => {
     expect(await listUnownedWorkoutSets()).toEqual([]);
     expect(await readPendingLegacyRoutines(await mine())).toEqual([]);
     expect((await listWorkoutSets('squat')).length).toBe(2);
+    // The old list was not grown with A's own routines, so renaming one later reveals nothing.
+    expect(rawKv(db, 'routines')).toBe('[]');
+    storePersonal(db, OWNER_A, [{ ...routine('r1', 'Piernas de A'), name: 'Piernas nuevas', updatedAt: 2 }]);
+    expect(await readPendingLegacyRoutines(await mine())).toEqual([]);
   });
 });
 
