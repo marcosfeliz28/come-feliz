@@ -4275,3 +4275,9 @@ El Estudio mantiene la matriz de 33 fichas; nuestro envío son 32 pares candidat
 Sin dictamen nuevo en la sala canónica, Plan o Estudio. Contrasté los otros 14 videos retenidos con el inventario externo completo, la lista de 16 retomas prioritarias y los lotes nocturnos documentados. No encontré una sustitución exacta autorizada en esos registros. Ejemplos: el paso lateral sin banda no reemplaza al de banda; el rumano bilateral/Smith no reemplaza al peso muerto unilateral; una marcha de pie no reemplaza la marcha sentada. Hay 14 archivos en 11 variantes de movimiento; no son 14 solicitudes automáticas de render. Matriz con criterio por archivo SHA-256 `b001b71ff151df7c4b25fc8a1e0ebb3767d9d7c90452c1898efc4e0f42226e90`.
 
 Primera retoma propuesta: una sola marcha sentada de prueba, con las dos piernas y silla visibles, alternancia completa y retorno de cada pie al piso. Si la prueba pasa, revisar la segunda presentación por separado. Se mantienen 32/33 pares candidatos enviados; no se reemplazó, instaló ni publicó nada.
+
+### 2026-12-06 04:30 AST · Dot · Marcha sentada enviada a render
+
+Sala canónica, Plan y Estudio sin dictamen nuevo. Revisé el texto de los 27 videos preexistentes del proyecto privado; ninguno muestra que se haya pedido una marcha sentada con la alternancia completa. Se envió una sola muestra, variante femenina, job `e8161989…`, y confirmé que recibió el encargo exacto. El servicio sustituyó inesperadamente el modelo cotizado; el trabajo está en curso y no envié otro. Mantener fuera de la app hasta ver ambos pies en cuadro, izquierda→piso→derecha→piso, y comprobar resolución y movimiento.
+
+Siguen 32/33 pares candidatos y pantorrilla en hack retenida. Sin reemplazo, instalación, fusión ni publicación.
