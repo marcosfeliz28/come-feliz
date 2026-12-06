@@ -23,21 +23,19 @@ describe('QA PDF entry', () => {
     expect(await controller.open('android', null)).toEqual({ status: 'disabled' });
     expect(port.materialize).not.toHaveBeenCalled();
   });
-  it('retains file until Activity return, blocks double taps, allows reopening', async () => {
+  it('keeps the copied file after launch, blocks double taps while launching, allows reopening', async () => {
     const { port, release, controller } = setup();
-    let back!: () => void;
-    port.launchView = jest.fn(() => new Promise<void>((resolve) => { back = resolve; }));
+    let launched!: () => void;
+    port.launchView = jest.fn(() => new Promise<void>((resolve) => { launched = resolve; }));
     const first = controller.open('android', qa);
     await Promise.resolve();
-    expect(release).not.toHaveBeenCalled();
     expect(await controller.open('android', qa)).toEqual({ status: 'busy' });
-    back();
-    expect(await first).toEqual({ status: 'returned' });
-    expect(release).toHaveBeenCalledTimes(1);
+    launched();
+    expect(await first).toEqual({ status: 'opened' });
     port.launchView = jest.fn(async () => undefined);
-    expect(await controller.open('android', qa)).toEqual({ status: 'returned' });
+    expect(await controller.open('android', qa)).toEqual({ status: 'opened' });
     expect(port.materialize).toHaveBeenCalledTimes(2);
-    expect(release).toHaveBeenCalledTimes(2);
+    expect(release).not.toHaveBeenCalled();
   });
   it('cleans on missing viewer and permits retry, preserving fixture selection', async () => {
     const { port, release, controller } = setup();
@@ -45,7 +43,7 @@ describe('QA PDF entry', () => {
     expect((await controller.open('android', qa)).status).toBe('unavailable');
     expect(release).toHaveBeenCalledTimes(1);
     port.launchView = jest.fn(async () => undefined);
-    expect((await controller.open('android', qa)).status).toBe('returned');
+    expect((await controller.open('android', qa)).status).toBe('opened');
     expect(port.materialize).toHaveBeenLastCalledWith(expect.objectContaining({ id: 'library-fixture-v1' }));
   });
 });

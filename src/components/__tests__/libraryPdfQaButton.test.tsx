@@ -28,7 +28,7 @@ function busy(tree: ReactTestRenderer) {
 }
 
 describe('LibraryPdfQaButton (D1)', () => {
-  it('drops «ocupado» without any alert once the port settles after an unknown viewer result', async () => {
+  it('drops «ocupado» without any alert once the launch settles, and keeps the copied file', async () => {
     const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
     let settle!: () => void;
     mockLaunch = () => new Promise<void>((resolve) => { settle = resolve; });
@@ -36,9 +36,9 @@ describe('LibraryPdfQaButton (D1)', () => {
     await act(async () => { tree = create(<LibraryPdfQaButton loadPort={async () => port} />); });
     await act(async () => { button(tree).props.onPress(); });
     expect(busy(tree)).toBe(true);
-    await act(async () => { settle(); }); // What the adapter does on foreground return or timeout.
+    await act(async () => { settle(); }); // New-task launch: Android answers RESULT_CANCELED at once.
     expect(busy(tree)).toBe(false);
-    expect(mockRelease).toHaveBeenCalledTimes(1);
+    expect(mockRelease).not.toHaveBeenCalled();
     expect(alert).not.toHaveBeenCalled();
   });
 
@@ -50,6 +50,7 @@ describe('LibraryPdfQaButton (D1)', () => {
     await act(async () => { tree = create(<LibraryPdfQaButton loadPort={async () => port} />); });
     await act(async () => { button(tree).props.onPress(); });
     expect(busy(tree)).toBe(false);
-    expect(alert).toHaveBeenCalledWith('diagnostics.pdfQaViewerOpen');
+    // The sentence is the alert message, not its title (Android cut the title: «Ciérralo y vue…», QA 35).
+    expect(alert).toHaveBeenCalledWith('diagnostics.pdfQaOpen', 'diagnostics.pdfQaViewerOpen');
   });
 });

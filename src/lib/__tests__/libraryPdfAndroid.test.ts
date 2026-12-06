@@ -1,5 +1,5 @@
 import { resolveLibraryPdf } from '../libraryPdf';
-import { materializeBundledLibraryPdf } from '../libraryPdfAndroid';
+import { LIBRARY_PDF_STALE_MS, materializeBundledLibraryPdf, pruneStaleLibraryPdfCopies } from '../libraryPdfAndroid';
 
 const mockFromModule = jest.fn();
 const mockCopy = jest.fn();
@@ -20,7 +20,7 @@ beforeEach(() => {
   mockTarget.exists = false;
   mockTarget.contentUri = 'content://app/cache/synthetic.pdf';
   mockTarget.delete.mockImplementation(() => { mockTarget.exists = false; });
-  mockDirectory.mockReturnValue({ exists: true });
+  mockDirectory.mockReturnValue({ exists: true, list: () => [] });
   mockCopy.mockImplementation(async () => { mockTarget.exists = true; });
 });
 
@@ -43,7 +43,30 @@ it.each(['content://other.app/fixture.pdf', 'ftp://example.invalid/fixture.pdf',
   },
 );
 
-it('copies only local fixture and deletes its private copy upon release', async () => {
+it('prunes only copies older than an hour before a new launch, never the recent ones', async () => {
+  const now = 10 * LIBRARY_PDF_STALE_MS;
+  const stale = { lastModified: now - LIBRARY_PDF_STALE_MS - 1, delete: jest.fn() };
+  const recent = { lastModified: now - 60_000, delete: jest.fn() };
+  const unknown = { lastModified: null, delete: jest.fn() };
+  const locked = { lastModified: 0, delete: jest.fn(() => { throw new Error('busy'); }) };
+  const after = { lastModified: 0, delete: jest.fn() };
+  pruneStaleLibraryPdfCopies({ list: () => [stale, recent, unknown, locked, after] } as never, now);
+  expect(stale.delete).toHaveBeenCalledTimes(1);
+  expect(recent.delete).not.toHaveBeenCalled();
+  expect(unknown.delete).not.toHaveBeenCalled();
+  expect(after.delete).toHaveBeenCalledTimes(1);
+  expect(() => pruneStaleLibraryPdfCopies({ list: () => { throw new Error('gone'); } } as never, now)).not.toThrow();
+});
+
+it('materialize prunes the existing cache folder first', async () => {
+  const old = { lastModified: 1, delete: jest.fn() };
+  mockDirectory.mockReturnValue({ exists: true, list: () => [old] });
+  mockFromModule.mockReturnValue({ uri: 'assets_library_libraryfixturev1', localUri: 'file:///embedded/asset.pdf' });
+  await materializeBundledLibraryPdf(fixture);
+  expect(old.delete).toHaveBeenCalledTimes(1);
+});
+
+it('copies only local fixture and deletes its private copy upon release (failure path)', async () => {
   mockFromModule.mockReturnValue({ uri: 'assets_library_libraryfixturev1', localUri: 'file:///embedded/asset.pdf' });
   const lease = await materializeBundledLibraryPdf(fixture);
   expect(lease.contentUri).toBe(mockTarget.contentUri);

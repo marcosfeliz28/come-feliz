@@ -1,5 +1,6 @@
 import {
   ANDROID_VIEW_ACTION,
+  FLAG_ACTIVITY_NEW_TASK,
   FLAG_GRANT_READ_URI_PERMISSION,
   LIBRARY_PDF_MIME,
   openLibraryPdf,
@@ -33,26 +34,15 @@ describe('Library PDF contract', () => {
       action: ANDROID_VIEW_ACTION,
       data: 'content://comefeliz.qa/library/fixture.pdf',
       type: LIBRARY_PDF_MIME,
-      flags: FLAG_GRANT_READ_URI_PERMISSION,
+      flags: FLAG_ACTIVITY_NEW_TASK | FLAG_GRANT_READ_URI_PERMISSION,
     });
+    expect(FLAG_ACTIVITY_NEW_TASK | FLAG_GRANT_READ_URI_PERMISSION).toBe(0x10000001);
   });
 
-  it('does not clean the lease while the external viewer may still be reading', async () => {
+  it('never deletes the copy after a launch: the viewer reads it after the call returns', async () => {
     const { port, release } = fakePort();
-    const result = await openLibraryPdf('library-fixture-v1', port);
+    expect(await openLibraryPdf('library-fixture-v1', port)).toEqual({ status: 'opened' });
     expect(release).not.toHaveBeenCalled();
-    expect(result.status).toBe('opened');
-    if (result.status === 'opened') await result.release();
-    expect(release).toHaveBeenCalledTimes(1);
-  });
-
-  it('releases at most once', async () => {
-    const { port, release } = fakePort();
-    const result = await openLibraryPdf('library-fixture-v1', port);
-    if (result.status !== 'opened') throw new Error('expected opened');
-    await result.release();
-    await result.release();
-    expect(release).toHaveBeenCalledTimes(1);
   });
 
   it('fails closed for a non-content URI', async () => {

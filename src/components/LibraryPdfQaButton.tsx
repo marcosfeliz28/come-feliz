@@ -25,12 +25,13 @@ export function LibraryPdfQaButton({ loadPort = loadAndroidPort }: { loadPort?: 
         controller.current = createLibraryPdfQaController(await loadPort());
       }
       const result = await controller.current.open(Platform.OS, applicationId);
-      if (result.status === 'unavailable') Alert.alert(t('diagnostics.pdfQaUnavailable'));
-      else if (result.status === 'not_allowed') Alert.alert(t('diagnostics.pdfQaNotAllowed'));
-      else if (result.status === 'viewer_busy') Alert.alert(t('diagnostics.pdfQaViewerOpen'));
-      // 'returned' (also when the viewer's result is unknown: foreground return or timeout): just re-enable.
+      // The text goes in the message: an Android alert title is cut to one or two lines («Ciérralo y vue…», QA 35).
+      if (result.status === 'unavailable') Alert.alert(t('diagnostics.pdfQaOpen'), t('diagnostics.pdfQaUnavailable'));
+      else if (result.status === 'not_allowed') Alert.alert(t('diagnostics.pdfQaOpen'), t('diagnostics.pdfQaNotAllowed'));
+      else if (result.status === 'viewer_busy') Alert.alert(t('diagnostics.pdfQaOpen'), t('diagnostics.pdfQaViewerOpen'));
+      // 'opened': the viewer (or the system chooser) is in its own task; just re-enable.
     } catch {
-      Alert.alert(t('diagnostics.pdfQaFailed'));
+      Alert.alert(t('diagnostics.pdfQaOpen'), t('diagnostics.pdfQaFailed'));
     } finally {
       pending.current = false;
       setBusy(false);

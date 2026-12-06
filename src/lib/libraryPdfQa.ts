@@ -4,7 +4,7 @@ export function libraryPdfQaEnabled(platform: string, applicationId: string | nu
   return platform === 'android' && applicationId === 'com.marcosfeliz.comefeliz.qa';
 }
 
-/** One controller per mounted button; the native port resolves on Activity return, on foreground return or on timeout. */
+/** One controller per mounted button; the native launch settles at once (new-task launch, src/lib/libraryPdf.ts). */
 export function createLibraryPdfQaController(port: LibraryPdfPort) {
   let busy = false;
   return {
@@ -13,12 +13,7 @@ export function createLibraryPdfQaController(port: LibraryPdfPort) {
       if (busy) return { status: 'busy' as const };
       busy = true;
       try {
-        const result = await openLibraryPdf('library-fixture-v1', port);
-        if (result.status === 'opened') {
-          await result.release();
-          return { status: 'returned' as const };
-        }
-        return result;
+        return await openLibraryPdf('library-fixture-v1', port);
       } finally {
         busy = false;
       }
