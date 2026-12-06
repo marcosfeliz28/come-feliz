@@ -471,3 +471,14 @@ Antes de empezar, **reconecta el Wi-Fi del ZTE a mano** (no volvió solo despué
 4. **Reto:** abre sentadilla, puente de glúteos, flexión y plancha; cada una muestra su foto de inicio y su foto final.
 5. **Arranque** otra vez, y Entrenar → Mapa (repaso).
 No pruebes el modo avión. Sube `docs/QA_ENCARGO_35.md` a `claude/pc-android-qa-20`.
+
+## Encargo 36 (2026-12-06): candidata-6 — repetir lo que falló en el 35
+
+Trae `assets/ui/qa/candidata-6/`, haz `npm ci`, compila **solo** QA sin parches e instala encima de la QA anterior. Sin modo avión.
+**PASA / FALLA** con captura:
+1. **PDF con Firefox, 2 veces seguidas:** tras cada intento vuelves a la app y el botón responde, sin el mensaje «El visor del PDF anterior sigue abierto». Después, ábrelo con Drive: se ve «Fixture sintetico Come Feliz».
+2. **Fotos:** las fichas de puente de glúteos, flexión y plancha muestran foto de inicio y foto final; la sentadilla sigue con las suyas.
+3. **`exercise?id=…`** (como lo abriste en el 35): no queda en blanco, sale el aviso y el botón «Ver la ficha de …».
+4. **Barra:** con letra Normal, captura (debe verse igual que antes). Con Grande y Muy grande, «Más» se lee entero y no hay pestañas cortadas a medias.
+5. **Repaso:** arranque, buscar alimento con internet, Entrenar → Mapa.
+Sube `docs/QA_ENCARGO_36.md` a `claude/pc-android-qa-20`.
