@@ -4105,3 +4105,7 @@ Sin novedades en sala canónica, Plan de Noche o Estudio. Siguen pendientes los 
 ### 2026-12-05 19:30 AST · Dot · Seguimiento
 
 Sala canónica, Plan de Noche y Estudio sin cambios. El validador está listo; las 33 fichas aún necesitan pares separados. Próximo lote: cotejar fases por ID y esperar los dos APK exactos para identificar qué aumentó su peso, sin recompilar. No se cambió el arte aprobado ni se integró, fusionó o publicó nada.
+
+### 2026-12-05 20:00 AST · Dot · Seguimiento
+
+Sin cambios en sala canónica, Plan de Noche ni Estudio. Pendientes: pares de inicio y fin por ID y comparación de los dos APK QA existentes. El próximo lote sigue condicionado a esos archivos; el ahorro del clip piloto no mide el APK. No se tocó arte aprobado ni se integró, fusionó o publicó nada.
