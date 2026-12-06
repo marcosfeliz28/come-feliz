@@ -158,7 +158,9 @@ describe('tab bar', () => {
       expect(horizontalRail).toBeTruthy();
   });
 
-  test.each([['small', 16], ['xlarge', 20]] as const)('keeps the floor and respects the app text preference (%s)', (size, expectedMinimum) => {
+  // QA 35: the bar follows the app text preference only while every destination surely fits (edTabBarLargeText.test.tsx);
+  // otherwise it keeps the 16 dp floor. The More menu keeps the preferred size.
+  test.each([['small', 16], ['xlarge', 16]] as const)('keeps the floor whatever the app text preference (%s)', (size, expectedMinimum) => {
     const routes = ['index', 'training', 'log', 'plans', 'coach', 'progress', 'settings'].map((name) => ({ key: name, name }));
     const descriptors = Object.fromEntries(routes.map((route) => [route.key, { options: { title: route.name } }]));
     const navigation = { emit: () => ({ defaultPrevented: false }), navigate: jest.fn() };

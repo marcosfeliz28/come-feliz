@@ -60,12 +60,14 @@ export function sw16LabelWidth(label: string, fontScale = 1, fontSize = SW16_TAB
 export const SW16_TAB_CELL_PADDING = 8;
 
 /**
- * Width of the fixed More cell. Its text must never be ellipsized («M…» at Grande and Muy grande, QA 35): it counts the
- * cell's padding and a wider per-letter estimate («M» is wide). «Más»/«More» at 16 dp and scale 1 stay at 48.
+ * Width of the fixed More cell. Its text must never be ellipsized («M…» at Grande and Muy grande, QA 35): above the
+ * 16 dp / scale 1 baseline it grows with a wider per-letter estimate («M» is wide). At that baseline it is exactly the
+ * previous width (48 dp for «Más» and «More»), so Normal does not move.
  */
 export function sw16MoreWidth(label: string, fontScale = 1, fontSize = SW16_TAB_LABEL_SIZE): number {
   const scale = Math.min(Math.max(Number.isFinite(fontScale) ? fontScale : 1, 1), 2);
-  return Math.max(SW16_TAB_MIN_CELL_WIDTH, Math.ceil(Array.from(label).length * 0.62 * fontSize * scale + 2 * SW16_TAB_CELL_PADDING));
+  const growth = Math.max(0, fontSize * scale - SW16_TAB_LABEL_SIZE);
+  return sw16LabelWidth(label, fontScale, fontSize) + Math.ceil(Array.from(label).length * 0.62 * growth);
 }
 
 export function sw16Layout(
@@ -87,9 +89,11 @@ export function sw16Layout(
 }
 
 /**
- * The bar's label size: the app text preference (`preferred`) only as far as the five direct names and More still fit
+ * The bar's label size: the app text preference (`preferred`) only as far as the five direct names and More surely fit
  * without scrolling, never below the 16 dp floor. At Normal (16) nothing changes; at Grande/Muy grande on a phone the
  * labels stay at 16 instead of pushing destinations off the rail (QA 35: only Macros, Ejercicios, Registrar and «M…»).
+ * The fit check is deliberately conservative (0.6 em a letter, 16 dp padding and 2 dp margin a cell): sw16Layout's estimate
+ * undercounts real cells, and a size it wrongly called «fits» would turn the rail's scrolling off and clip Coach.
  */
 export function sw16BarLabelSize(
   labels: readonly string[],
@@ -98,8 +102,13 @@ export function sw16BarLabelSize(
   moreLabel = 'Más',
   preferred = SW16_TAB_LABEL_SIZE,
 ): number {
+  const scale = Math.min(Math.max(Number.isFinite(fontScale) ? fontScale : 1, 1), 2);
+  const cells = [...labels, moreLabel];
+  const surelyFits = (size: number) =>
+    cells.reduce((sum, label) => sum + Math.ceil(Array.from(label).length * 0.6 * size * scale) + 2 * SW16_TAB_CELL_PADDING + 2, 0) <= availableWidth
+    && !sw16Layout(labels, availableWidth, fontScale, moreLabel, size).scrollDirect;
   for (let size = Math.floor(preferred); size > SW16_TAB_LABEL_SIZE; size -= 1) {
-    if (!sw16Layout(labels, availableWidth, fontScale, moreLabel, size).scrollDirect) return size;
+    if (surelyFits(size)) return size;
   }
   return SW16_TAB_LABEL_SIZE;
 }
