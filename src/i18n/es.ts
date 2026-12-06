@@ -1303,6 +1303,10 @@ export const es = {
     checkSkipped: 'No ejecutado: {{id}}',
     skippedWeb: 'No ejecutado: en la versión web esta comprobación no está disponible.',
     share: 'Compartir resultado',
+    pdfQaOpen: 'Abrir PDF de prueba (QA)',
+    pdfQaUnavailable: 'No hay un lector de PDF disponible. Instala uno e inténtalo de nuevo.',
+    pdfQaNotAllowed: 'Este documento no está autorizado para abrirse desde Biblioteca.',
+    pdfQaFailed: 'No se pudo abrir el PDF de prueba.',
   },
   foodPhoto: {
     note: 'Imagen ilustrativa. La porción y los valores nutricionales corresponden a tu registro.',

@@ -3,7 +3,6 @@ export const ANDROID_VIEW_ACTION = 'android.intent.action.VIEW' as const;
 export const FLAG_GRANT_READ_URI_PERMISSION = 1;
 
 export type LibraryPdfId = 'library-fixture-v1';
-export type LibraryPdfLocale = 'es' | 'en';
 
 export type LibraryPdfDescriptor = {
   id: LibraryPdfId;
@@ -31,8 +30,8 @@ export type LibraryPdfPort = {
 
 export type LibraryPdfOpenResult =
   | { status: 'opened'; release: () => Promise<void> }
-  | { status: 'not_allowed'; message: string }
-  | { status: 'unavailable'; message: string };
+  | { status: 'not_allowed' }
+  | { status: 'unavailable' };
 
 const CATALOG: Record<LibraryPdfId, LibraryPdfDescriptor> = {
   'library-fixture-v1': {
@@ -42,17 +41,6 @@ const CATALOG: Record<LibraryPdfId, LibraryPdfDescriptor> = {
     mimeType: LIBRARY_PDF_MIME,
   },
 };
-
-const MESSAGES = {
-  es: {
-    notAllowed: 'Este documento no está autorizado para abrirse desde Biblioteca.',
-    unavailable: 'No hay un lector de PDF disponible. Instala uno e inténtalo de nuevo.',
-  },
-  en: {
-    notAllowed: 'This document is not allowed to open from Library.',
-    unavailable: 'No PDF reader is available. Install one and try again.',
-  },
-} as const;
 
 export function resolveLibraryPdf(id: string): LibraryPdfDescriptor | null {
   return Object.prototype.hasOwnProperty.call(CATALOG, id) ? CATALOG[id as LibraryPdfId] : null;
@@ -67,13 +55,13 @@ function once(action: () => Promise<void>): () => Promise<void> {
   };
 }
 
+/** Returns a status only; the UI owns the localized text (src/i18n, diagnostics.pdfQa*). */
 export async function openLibraryPdf(
   id: string,
-  locale: LibraryPdfLocale,
   port: LibraryPdfPort,
 ): Promise<LibraryPdfOpenResult> {
   const descriptor = resolveLibraryPdf(id);
-  if (!descriptor) return { status: 'not_allowed', message: MESSAGES[locale].notAllowed };
+  if (!descriptor) return { status: 'not_allowed' };
 
   let lease: LibraryPdfLease | null = null;
   try {
@@ -95,6 +83,6 @@ export async function openLibraryPdf(
     if (lease) {
       try { await once(lease.release)(); } catch { /* Cleanup failure must not reject the UI action. */ }
     }
-    return { status: 'unavailable', message: MESSAGES[locale].unavailable };
+    return { status: 'unavailable' };
   }
 }

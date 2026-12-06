@@ -26,7 +26,7 @@ describe('Library PDF contract', () => {
 
   it('launches ACTION_VIEW with a read-only content URI and exact MIME', async () => {
     const { port } = fakePort();
-    const result = await openLibraryPdf('library-fixture-v1', 'es', port);
+    const result = await openLibraryPdf('library-fixture-v1', port);
 
     expect(result.status).toBe('opened');
     expect(port.launchView).toHaveBeenCalledWith({
@@ -39,7 +39,7 @@ describe('Library PDF contract', () => {
 
   it('does not clean the lease while the external viewer may still be reading', async () => {
     const { port, release } = fakePort();
-    const result = await openLibraryPdf('library-fixture-v1', 'es', port);
+    const result = await openLibraryPdf('library-fixture-v1', port);
     expect(release).not.toHaveBeenCalled();
     expect(result.status).toBe('opened');
     if (result.status === 'opened') await result.release();
@@ -48,7 +48,7 @@ describe('Library PDF contract', () => {
 
   it('releases at most once', async () => {
     const { port, release } = fakePort();
-    const result = await openLibraryPdf('library-fixture-v1', 'es', port);
+    const result = await openLibraryPdf('library-fixture-v1', port);
     if (result.status !== 'opened') throw new Error('expected opened');
     await result.release();
     await result.release();
@@ -60,9 +60,8 @@ describe('Library PDF contract', () => {
     const { port } = fakePort({
       materialize: jest.fn(async () => ({ contentUri: 'file:///cache/fixture.pdf', release })),
     });
-    expect(await openLibraryPdf('library-fixture-v1', 'es', port)).toEqual({
+    expect(await openLibraryPdf('library-fixture-v1', port)).toEqual({
       status: 'unavailable',
-      message: 'No hay un lector de PDF disponible. Instala uno e inténtalo de nuevo.',
     });
     expect(port.launchView).not.toHaveBeenCalled();
     expect(release).toHaveBeenCalledTimes(1);
@@ -74,23 +73,20 @@ describe('Library PDF contract', () => {
         throw new Error('ActivityNotFoundException');
       }),
     });
-    const result = await openLibraryPdf('library-fixture-v1', 'en', port);
+    const result = await openLibraryPdf('library-fixture-v1', port);
     expect(result).toEqual({
       status: 'unavailable',
-      message: 'No PDF reader is available. Install one and try again.',
     });
     expect(release).toHaveBeenCalledTimes(1);
   });
 
   it('returns localized allowlist failures', async () => {
     const { port } = fakePort();
-    expect(await openLibraryPdf('unknown', 'es', port)).toEqual({
+    expect(await openLibraryPdf('unknown', port)).toEqual({
       status: 'not_allowed',
-      message: 'Este documento no está autorizado para abrirse desde Biblioteca.',
     });
-    expect(await openLibraryPdf('unknown', 'en', port)).toEqual({
+    expect(await openLibraryPdf('unknown', port)).toEqual({
       status: 'not_allowed',
-      message: 'This document is not allowed to open from Library.',
     });
     expect(port.materialize).not.toHaveBeenCalled();
   });

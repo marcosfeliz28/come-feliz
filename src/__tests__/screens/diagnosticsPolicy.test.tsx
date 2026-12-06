@@ -80,7 +80,7 @@ it.each([
     await i18n.changeLanguage('en');
     await act(async () => { renderer = create(<DiagnosticsScreen />); });
     const json = JSON.stringify(renderer!.toJSON());
-    expect(json.includes('Open test PDF (QA)')).toBe(visible);
+    expect(json.includes(i18n.t('diagnostics.pdfQaOpen'))).toBe(visible);
   } finally {
     Platform.OS = previous;
     mockApplicationId = 'com.marcosfeliz.comefeliz';

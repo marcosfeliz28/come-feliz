@@ -24,6 +24,6 @@ describe('PDF package closure', () => {
   it('registers PDF with Metro without adding a route or public entry', () => {
     expect(fs.readFileSync(path.join(root, 'metro.config.js'), 'utf8')).toContain("assetExts.push('pdf')");
     expect(fs.existsSync(path.join(root, 'src/app/library-pdf.tsx'))).toBe(false);
-    expect(fs.readFileSync(path.join(root, 'src/app/diagnostics.tsx'), 'utf8')).toContain('<LibraryPdfQaButton locale=');
+    expect(fs.readFileSync(path.join(root, 'src/app/diagnostics.tsx'), 'utf8')).toContain('<LibraryPdfQaButton />');
   });
 });

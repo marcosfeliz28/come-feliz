@@ -20,32 +20,32 @@ describe('QA PDF entry', () => {
   });
   it('does not invoke native operations when disabled', async () => {
     const { controller, port } = setup();
-    expect(await controller.open('android', null, 'en')).toEqual({ status: 'disabled' });
+    expect(await controller.open('android', null)).toEqual({ status: 'disabled' });
     expect(port.materialize).not.toHaveBeenCalled();
   });
   it('retains file until Activity return, blocks double taps, allows reopening', async () => {
     const { port, release, controller } = setup();
     let back!: () => void;
     port.launchView = jest.fn(() => new Promise<void>((resolve) => { back = resolve; }));
-    const first = controller.open('android', qa, 'es');
+    const first = controller.open('android', qa);
     await Promise.resolve();
     expect(release).not.toHaveBeenCalled();
-    expect(await controller.open('android', qa, 'es')).toEqual({ status: 'busy' });
+    expect(await controller.open('android', qa)).toEqual({ status: 'busy' });
     back();
     expect(await first).toEqual({ status: 'returned' });
     expect(release).toHaveBeenCalledTimes(1);
     port.launchView = jest.fn(async () => undefined);
-    expect(await controller.open('android', qa, 'en')).toEqual({ status: 'returned' });
+    expect(await controller.open('android', qa)).toEqual({ status: 'returned' });
     expect(port.materialize).toHaveBeenCalledTimes(2);
     expect(release).toHaveBeenCalledTimes(2);
   });
   it('cleans on missing viewer and permits retry, preserving fixture selection', async () => {
     const { port, release, controller } = setup();
     port.launchView = jest.fn(async () => { throw new Error('ActivityNotFoundException'); });
-    expect((await controller.open('android', qa, 'en')).status).toBe('unavailable');
+    expect((await controller.open('android', qa)).status).toBe('unavailable');
     expect(release).toHaveBeenCalledTimes(1);
     port.launchView = jest.fn(async () => undefined);
-    expect((await controller.open('android', qa, 'en')).status).toBe('returned');
+    expect((await controller.open('android', qa)).status).toBe('returned');
     expect(port.materialize).toHaveBeenLastCalledWith(expect.objectContaining({ id: 'library-fixture-v1' }));
   });
 });

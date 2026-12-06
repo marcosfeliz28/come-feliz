@@ -1305,6 +1305,10 @@ export const en: Translation = {
     checkSkipped: 'Not run: {{id}}',
     skippedWeb: 'Not run: this check is not available in the web version.',
     share: 'Share result',
+    pdfQaOpen: 'Open test PDF (QA)',
+    pdfQaUnavailable: 'No PDF reader is available. Install one and try again.',
+    pdfQaNotAllowed: 'This document is not allowed to open from Library.',
+    pdfQaFailed: 'The test PDF could not be opened.',
   },
   foodPhoto: {
     note: 'Illustrative picture. The portion and the nutrition values are those of your log.',

@@ -17,7 +17,7 @@ import { font, spacing, useColors } from '../theme';
  * session. Nothing is sent: the user can share the text with the developer.
  */
 export default function DiagnosticsScreen() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const c = useColors();
   const [checks, setChecks] = useState<DiagnosticCheck[] | null>(null);
   const [ads, setAds] = useState<string[]>([]);
@@ -79,7 +79,7 @@ export default function DiagnosticsScreen() {
           <Button title={t('diagnostics.share')} icon="share-outline" variant="secondary" onPress={share} />
         </>
       )}
-      <LibraryPdfQaButton locale={i18n?.language?.startsWith('en') ? 'en' : 'es'} />
+      <LibraryPdfQaButton />
       <Small>{header}</Small>
     </Screen>
   );
