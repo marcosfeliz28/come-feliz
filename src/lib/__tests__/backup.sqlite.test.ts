@@ -176,65 +176,91 @@ describe('backup and restore on real SQLite', () => {
     expect(b.food_cache).toEqual([{ food_key: 'off:local', data: '{}', updated_at: 2 }]);
   });
 
-  it('keeps local owner-scoped routines and refuses that family from a device-backup file', async () => {
+  it('carries personal routines, brings them back only as «Rutinas anteriores», and keeps every local store', async () => {
     const source = open('a.db');
     seed(source, 'A');
+    const sourceStore = {
+      version: 1,
+      scope: 'personal',
+      ownerAppUserId: 'cf_synthetic_source',
+      routines: [{ id: 'r1', name: 'Piernas', items: [{ exercise: 'squat', sets: 3, reps: 10 }], createdAt: 1, updatedAt: 1 }],
+    };
+    source.prepare('INSERT INTO kv (key, value) VALUES (?, ?)').run('personalRoutines:v1:cf_synthetic_source', JSON.stringify(sourceStore));
     source.prepare('INSERT INTO kv (key, value) VALUES (?, ?)').run(
-      'personalRoutines:v1:cf_synthetic_source',
-      '{"version":1,"scope":"personal","ownerAppUserId":"cf_synthetic_source","routines":[]}',
+      'routines',
+      JSON.stringify([{ id: 'old', name: 'Brazos', items: [{ exercise: 'push-up', sets: 2, reps: 12 }], createdAt: 1, updatedAt: 1 }]),
     );
     mockState.db = source;
     const file = (await exportJson()) as { tables: Record<string, Record<string, unknown>[]> };
-    expect(file.tables.kv.some((row) => row.key === 'personalRoutines:v1:cf_synthetic_source')).toBe(false);
+    expect(file.tables.kv.some((row) => row.key === 'personalRoutines:v1:cf_synthetic_source')).toBe(true);
 
-    file.tables.kv.push({
-      key: 'personalRoutines:v1:cf_synthetic_import',
-      value: '{"version":1,"scope":"personal","ownerAppUserId":"cf_synthetic_import","routines":[]}',
-    });
     const inspection = inspectBackup(file);
-    expect(inspection).toMatchObject({ ok: true, ignored: { profile_scoped_kv: 1 } });
+    expect(inspection).toMatchObject({ ok: true, counts: { routines: 2 } });
     expect(inspection.ok && inspection.backup.tables.kv.some((row) => String(row.key).startsWith('personalRoutines:v1:'))).toBe(false);
 
     const target = open('b.db');
     const localValue = '{"version":1,"scope":"personal","ownerAppUserId":"cf_synthetic_local","routines":[{"id":"local"}]}';
     target.prepare('INSERT INTO kv (key, value) VALUES (?, ?)').run('personalRoutines:v1:cf_synthetic_local', localValue);
+    const localOld = [{ id: 'old', name: 'Espalda', items: [{ exercise: 'row', sets: 3, reps: 8 }], createdAt: 5, updatedAt: 5, extra: 'kept' }];
+    target.prepare('INSERT INTO kv (key, value) VALUES (?, ?)').run('routines', JSON.stringify(localOld));
     mockState.db = target;
     await restoreBackup(file);
 
+    // Every local store stays exactly; none is created from the file (whoever it names).
     expect(target.prepare('SELECT value FROM kv WHERE key = ?').get('personalRoutines:v1:cf_synthetic_local')).toEqual({ value: localValue });
-    expect(target.prepare('SELECT value FROM kv WHERE key = ?').get('personalRoutines:v1:cf_synthetic_import')).toBeUndefined();
+    expect(target.prepare("SELECT key FROM kv WHERE key LIKE 'personalRoutines:v1:%'").all()).toEqual([{ key: 'personalRoutines:v1:cf_synthetic_local' }]);
+    // The old list keeps what it had, exactly, and gains the file's routines with free ids.
+    const old = JSON.parse(String(target.prepare("SELECT value FROM kv WHERE key = 'routines'").get()?.value)) as Record<string, unknown>[];
+    expect(old[0]).toEqual(localOld[0]);
+    expect(old.slice(1).map((r) => r.name)).toEqual(['Brazos', 'Piernas']);
+    expect(old[1].id).not.toBe('old');
+    expect(new Set(old.map((r) => r.id)).size).toBe(3);
+
+    // Restoring the same file again adds nothing.
+    await restoreBackup(file);
+    expect(JSON.parse(String(target.prepare("SELECT value FROM kv WHERE key = 'routines'").get()?.value))).toEqual(old);
   });
 
-  it('keeps local workout history and refuses owned or unowned rows from a device-backup file', async () => {
+  it('merges workout history as unowned sets, never deleting, changing or duplicating local ones', async () => {
+    const OWNER = `cf_${'A'.repeat(43)}`;
     const source = open('a.db');
     seed(source, 'A');
     source.prepare(
       `INSERT INTO workout_sets
        (id, owner_app_user_id, date, exercise, set_no, kg, reps, seconds, source, created_at)
-       VALUES (1, NULL, '2026-11-01', 'legacy-source', 1, 20, 8, NULL, 'free', 1)`,
-    ).run();
+       VALUES (1, NULL, '2026-11-01', 'squat', 1, 20.25, 8, NULL, 'free', 1),
+              (2, ?, '2026-11-02', 'squat', 1, 30, 6, NULL, 'guide', 2),
+              (3, ?, '2026-11-03', 'plank', 1, NULL, NULL, 45, 'free', 3)`,
+    ).run(OWNER, OWNER);
     mockState.db = source;
     const file = (await exportJson()) as { schemaVersion: number; tables: Record<string, Record<string, unknown>[]> };
-    expect(file.tables.workout_sets).toEqual([]);
-
-    file.tables.workout_sets.push(
-      { id: 2, owner_app_user_id: null, date: '2026-11-02', exercise: 'legacy-import', set_no: 1, kg: 25, reps: 7, seconds: null, source: 'free', created_at: 2 },
-      { id: 3, owner_app_user_id: `cf_${'A'.repeat(43)}`, date: '2026-11-03', exercise: 'owned-import', set_no: 1, kg: 30, reps: 6, seconds: null, source: 'free', created_at: 3 },
-    );
-    expect(inspectBackup(file)).toMatchObject({ ok: true, ignored: { profile_scoped_tables: 2 } });
+    // The backup carries every set, with its owner column.
+    expect(file.tables.workout_sets.map((r) => [r.id, r.owner_app_user_id])).toEqual([[1, null], [2, OWNER], [3, OWNER]]);
+    expect(inspectBackup(file)).toMatchObject({ ok: true, counts: { workout_sets: 3 } });
 
     const target = open('b.db');
     target.prepare(
       `INSERT INTO workout_sets
        (id, owner_app_user_id, date, exercise, set_no, kg, reps, seconds, source, created_at)
-       VALUES (9, NULL, '2026-10-01', 'legacy-local', 1, 17.5, 10, NULL, 'free', 9)`,
-    ).run();
+       VALUES (1, ?, '2026-11-02', 'squat', 1, 30, 6, NULL, 'guide', 2),
+              (9, NULL, '2026-10-01', 'squat', 1, 17.5, 10, NULL, 'free', 9)`,
+    ).run(`cf_${'B'.repeat(43)}`);
     const before = target.prepare('SELECT * FROM workout_sets ORDER BY id').all();
     mockState.db = target;
     await restoreBackup(file);
 
-    expect(target.prepare('SELECT * FROM workout_sets ORDER BY id').all()).toEqual(before);
-    expect(target.prepare('SELECT * FROM workout_sets WHERE id IN (2, 3)').all()).toEqual([]);
+    const after = target.prepare('SELECT * FROM workout_sets ORDER BY id').all();
+    // Local rows untouched (the one equal to file row 2 is not duplicated, whoever owns it).
+    expect(after.slice(0, 2)).toEqual(before);
+    // The rest come in unowned, with this phone's ids, keeping their values, source and creation time.
+    expect(after.slice(2).map((r) => [r.owner_app_user_id, r.date, r.exercise, r.kg, r.reps, r.seconds, r.source, r.created_at])).toEqual([
+      [null, '2026-11-01', 'squat', 20.25, 8, null, 'free', 1],
+      [null, '2026-11-03', 'plank', null, null, 45, 'free', 3],
+    ]);
+    expect(after.slice(2).every((r) => (r.id as number) > 9)).toBe(true);
+    // A second import of the same file adds nothing.
+    await restoreBackup(file);
+    expect(target.prepare('SELECT * FROM workout_sets ORDER BY id').all()).toEqual(after);
   });
 
   it('carries «Apariencia» and «Reducir movimiento» in a backup, and an older backup without them restores', async () => {

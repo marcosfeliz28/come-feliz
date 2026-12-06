@@ -287,8 +287,9 @@ describe('multi-profile guard', () => {
 });
 
 describe('backups', () => {
-  // Device backups leave workout_sets on the phone (src/lib/backup.ts PROFILE_BACKUP_REQUIRED_TABLES), so the adoption
-  // record that names their ids stays on the phone too: neither exported, imported nor wiped by a restore.
+  // Device backups carry workout_sets, but a restore only adds the file's sets as unowned and never touches local rows
+  // (src/lib/backup.ts MERGED_UNOWNED_TABLES), so the adoption record that names local ids stays on the phone too:
+  // neither exported, imported nor wiped by a restore.
   it('a restore leaves the adopted sets and their adoption record as they were, so undo still works', async () => {
     const db = await updatedPhone();
     const legacy = (await listUnownedWorkoutSets()).map((s) => s.id);
@@ -307,19 +308,23 @@ describe('backups', () => {
     mockState.db = null;
   });
 
-  it('an old (schema 10) backup neither disowns adopted sets nor drops their adoption record', async () => {
+  it('an old (schema 10) backup brings its sets unowned, and neither disowns adopted sets nor drops their record', async () => {
     const db = await updatedPhone();
     const legacy = (await listUnownedWorkoutSets()).map((s) => s.id);
     const v10 = JSON.parse(JSON.stringify(await createBackup())) as { schemaVersion: number; tables: Record<string, Record<string, unknown>[]> };
     v10.schemaVersion = 10;
     v10.tables.workout_sets = [{ id: 1, date: '2026-01-01', exercise: 'squat', set_no: 1, kg: 50, reps: 8, seconds: null, source: 'free', created_at: 1 }];
     await adoptUnownedWorkoutSets(legacy, OWNER_A);
-    expect(inspectBackup(v10)).toMatchObject({ ok: true, ignored: { profile_scoped_tables: 1 } });
+    expect(inspectBackup(v10)).toMatchObject({ ok: true, counts: { workout_sets: 1 } });
     await restoreBackup(v10);
-    expect(await listUnownedWorkoutSets()).toEqual([]);
+    // The file's set comes in unowned with a new id; the adopted ones stay adopted.
+    const fromFile = await listUnownedWorkoutSets();
+    expect(fromFile.map((s) => [s.date, s.kg, s.ownerAppUserId])).toEqual([['2026-01-01', 50, null]]);
+    expect(legacy).not.toContain(fromFile[0].id);
     expect((await listWorkoutSets('squat')).map((s) => s.id)).toEqual(legacy);
     expect(await kvGet(WORKOUT_SET_ADOPTIONS_KV)).not.toBeNull();
     expect(await undoWorkoutSetAdoption(OWNER_A)).toBe(3);
+    expect((await listUnownedWorkoutSets()).length).toBe(4);
     db.close();
     mockState.db = null;
   });

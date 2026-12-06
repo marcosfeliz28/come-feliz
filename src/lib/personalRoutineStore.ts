@@ -132,3 +132,56 @@ export async function writePersonalRoutines(
     await assertOwnerCurrent(ownerSource, permit);
   });
 }
+
+type Tx = Parameters<Parameters<typeof runInTransaction>[0]>[0];
+
+/** Whether a stored envelope is one this store reads completely: writing over anything else would lose data. */
+function storedEnvelopeReadable(raw: unknown, ownerAppUserId: string): boolean {
+  if (raw === null || raw === undefined) return true;
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return false;
+  const envelope = raw as Partial<PersonalRoutineEnvelope>;
+  if (envelope.version !== 1 || envelope.scope !== 'personal' || envelope.ownerAppUserId !== ownerAppUserId) return false;
+  if (hasUnsupportedProvenance(envelope.routines)) return false;
+  return isExactPersonalPayload(envelope.routines, sanitizeRoutines(envelope.routines));
+}
+
+/**
+ * Reads the permit owner's routines and writes the list `mutate` returns, in ONE transaction under the same owner
+ * checks as `writePersonalRoutines`; `mutate` may write other kv rows of the same change with `tx` (an adoption record).
+ * `next: null` writes nothing. A stored value this store cannot read completely is never overwritten.
+ */
+export async function mutatePersonalRoutines<T>(
+  ownerSource: PersonalRoutineOwnerSource,
+  permit: PersonalRoutinePermit,
+  mutate: (current: Routine[], tx: Tx) => Promise<{ next: Routine[] | null; result: T }>,
+): Promise<T> {
+  await assertOwnerCurrent(ownerSource, permit);
+  const key = personalRoutineStorageKey(permit.ownerAppUserId);
+  let result: T | undefined;
+  await runInTransaction(async (tx) => {
+    await assertOwnerCurrent(ownerSource, permit);
+    const row = await tx.getFirstAsync<{ value: string }>('SELECT value FROM kv WHERE key = ?', key);
+    let raw: unknown = null;
+    if (row) {
+      try {
+        raw = JSON.parse(row.value);
+      } catch {
+        throw new Error(PERSONAL_ROUTINE_PAYLOAD_INVALID);
+      }
+    }
+    if (!storedEnvelopeReadable(raw, permit.ownerAppUserId)) throw new Error(PERSONAL_ROUTINE_PAYLOAD_INVALID);
+    const current = sanitizeEnvelope(raw, permit.ownerAppUserId);
+    const outcome = await mutate(current, tx);
+    if (outcome.next) {
+      if (hasUnsupportedProvenance(outcome.next)) throw new Error(PERSONAL_ROUTINE_PROVENANCE_UNSUPPORTED);
+      const clean = sanitizeRoutines(outcome.next);
+      if (!isExactPersonalPayload(outcome.next, clean)) throw new Error(PERSONAL_ROUTINE_PAYLOAD_INVALID);
+      const envelope: PersonalRoutineEnvelope = { version: 1, scope: 'personal', ownerAppUserId: permit.ownerAppUserId, routines: clean };
+      await tx.runAsync(UPSERT, key, JSON.stringify(envelope));
+    }
+    result = outcome.result;
+    // If identity changes while SQLite is awaiting, throwing here rolls the whole change back.
+    await assertOwnerCurrent(ownerSource, permit);
+  });
+  return result as T;
+}

@@ -253,7 +253,7 @@ describe('workout sets on SQLite', () => {
 });
 
 describe('device backups and migration 10', () => {
-  it('keeps owned and legacy sets out of device backups and ignores that table from incoming files', async () => {
+  it('carries owned and unowned sets in device backups, and brings sets of old (schema 10) files in unowned', async () => {
     const db = await phone();
     await addWorkoutSet(squat('2026-11-05', 1, 60, 8));
     await addWorkoutSet(squat('2026-11-05', 2, null, 12));
@@ -263,29 +263,31 @@ describe('device backups and migration 10', () => {
       tables: Record<string, Record<string, unknown>[]>;
     };
     expect(backup.schemaVersion).toBe(SCHEMA_VERSION);
-    expect(backup.tables.workout_sets).toEqual([]);
+    expect(backup.tables.workout_sets.map((r) => [r.kg, r.owner_app_user_id])).toEqual([[60, OWNER_A], [null, OWNER_A], [55.75, null]]);
 
     const v10 = JSON.parse(JSON.stringify(backup));
     v10.schemaVersion = 10;
     v10.tables.workout_sets = [
-      { id: 91, date: '2026-11-01', exercise: 'legacy-import', set_no: 1, kg: 55, reps: 8, seconds: null, source: 'free', created_at: 1 },
+      { id: 91, date: '2026-11-01', exercise: 'squat', set_no: 1, kg: 55, reps: 8, seconds: null, source: 'free', created_at: 1 },
     ];
     const inspectedV10 = inspectBackup(v10);
-    expect(inspectedV10).toMatchObject({ ok: true, ignored: { profile_scoped_tables: 1 } });
-    expect(inspectedV10.ok && inspectedV10.backup.tables.workout_sets).toEqual([]);
+    expect(inspectedV10).toMatchObject({ ok: true, counts: { workout_sets: 1 } });
+    await restoreBackup(v10);
+    expect(db.prepare("SELECT owner_app_user_id AS owner, kg FROM workout_sets WHERE date = '2026-11-01'").all()).toEqual([{ owner: null, kg: 55 }]);
 
     const v9 = JSON.parse(JSON.stringify(backup));
     v9.schemaVersion = 9;
     delete v9.tables.workout_sets;
     expect(inspectBackup(v9)).toMatchObject({ ok: true, counts: { workout_sets: 0 } });
 
-    const unauthoritative = { ...backup, tables: { ...backup.tables, workout_sets: [{ arbitrary: 'not interpreted' }] } };
-    expect(inspectBackup(unauthoritative)).toMatchObject({ ok: true, ignored: { profile_scoped_tables: 1 } });
+    // Rows are validated again: junk is refused, not interpreted.
+    const junk = { ...backup, tables: { ...backup.tables, workout_sets: [{ arbitrary: 'not interpreted' }] } };
+    expect(inspectBackup(junk)).toMatchObject({ ok: false, reason: 'invalid' });
     db.close();
     mockState.db = null;
   });
 
-  it('a device restore preserves every local owner scope and does not adopt or delete legacy rows', async () => {
+  it('a device restore preserves every local owner scope, does not adopt or delete legacy rows and duplicates none', async () => {
     const db = await phone();
     const owned = await addWorkoutSet(squat('2026-11-05', 1, 64.875, 7));
     db.exec("INSERT INTO workout_sets (owner_app_user_id, date, exercise, set_no, kg, reps, seconds, source, created_at) VALUES (NULL, '2026-11-04', 'squat', 1, 55.125, 10, NULL, 'free', 9)");

@@ -2,6 +2,8 @@ import { runInTransaction, SCHEMA_VERSION } from '../db';
 import type { LogEntry } from './types';
 import { PLATE_DRAFT_KV_KEY } from './plateDraft';
 import { PERSONAL_ROUTINE_STORAGE_KEY_PREFIX } from './personalRoutineStorageScope';
+import { LEGACY_ROUTINE_ADOPTIONS_KV, LEGACY_ROUTINES_KV, legacyRoutinesFromBackup, mergeIntoLegacyRoutines } from './legacyRoutines';
+import type { Routine } from './routines';
 import { BACKUP_COLUMNS, BACKUP_TABLES, checkBackupTables, RECIPE_DRAFT_KV_PREFIX, WORKOUT_SET_ADOPTIONS_KV } from './validate';
 
 /** Tables included in a backup, in insert order (parents before children). */
@@ -34,39 +36,40 @@ export const DEVICE_ONLY_KV = new Set([
 ]);
 
 /**
- * Owner-scoped stores need their own authenticated profile-backup contract. A device backup must
- * neither export them nor accept them from a file, and a device restore must leave local values
- * untouched. Keep this list explicit so future owner-scoped stores cannot join the global backup
- * accidentally.
+ * Each profile's own routines (`personalRoutines:v1:<id>`). A device backup carries them so they are protected, but a
+ * file is no proof of a profile: on import their routines go to the old list (kv `routines`, «Rutinas anteriores»),
+ * never into a profile's store, and a restore leaves every local store as it is.
  */
-export const PROFILE_BACKUP_REQUIRED_KV_PREFIXES = [PERSONAL_ROUTINE_STORAGE_KEY_PREFIX] as const;
+export const PERSONAL_ROUTINE_KV_PREFIXES = [PERSONAL_ROUTINE_STORAGE_KEY_PREFIX] as const;
 
 /**
- * Exact owner-scoped kv keys. The adoption record of the sets from before profiles names `workout_sets` row ids, so it
- * must stay with those rows: on this phone, out of device backups. Imported from a file it would name ids of another
- * phone or moment and «Deshacer» could put sets the person logged themselves back as unowned; wiped by a restore it
- * would lose the undo of an adoption whose rows stay local.
+ * Exact kv keys that stay on this phone. The adoption records of the old sets and routines name this phone's row ids
+ * and routine copies: imported from a file they would name ids of another phone or moment and «Deshacer» could take
+ * back something the person made themselves; wiped by a restore they would lose the undo of an adoption whose rows and
+ * copies stay local. Neither exported, imported, nor touched by a restore.
  */
-export const PROFILE_BACKUP_REQUIRED_KV_KEYS: ReadonlySet<string> = new Set([WORKOUT_SET_ADOPTIONS_KV]);
+export const PROFILE_BACKUP_REQUIRED_KV_KEYS: ReadonlySet<string> = new Set([WORKOUT_SET_ADOPTIONS_KV, LEGACY_ROUTINE_ADOPTIONS_KV]);
 
 /**
- * Tables whose rows are scoped to an authenticated profile. Device backups must not move these
- * rows: that would either expose another profile's history or give an unowned legacy row a new
- * context. They remain in SQLite, untouched, until a profile-backup contract can authenticate the
- * owner explicitly.
+ * Tables merged instead of replaced. `workout_sets` travels in device backups (all rows, with their owner column) so
+ * the workout history is protected, but a file is no proof of a profile: a restore inserts every set of the file as
+ * unowned («Series anteriores», to add explicitly in «Mis récords»), skips sets this phone already has (same date,
+ * exercise, set number, kg, reps, seconds and creation time, whoever owns them) and never deletes or changes a local set.
  */
-export const PROFILE_BACKUP_REQUIRED_TABLES = new Set(['workout_sets']);
+export const MERGED_UNOWNED_TABLES: ReadonlySet<string> = new Set(['workout_sets']);
 
-const profileBackupRequired = (key: unknown): key is string =>
-  typeof key === 'string' &&
-  (PROFILE_BACKUP_REQUIRED_KV_KEYS.has(key) || PROFILE_BACKUP_REQUIRED_KV_PREFIXES.some((prefix) => key.startsWith(prefix)));
+const isPersonalRoutineKey = (key: unknown): key is string =>
+  typeof key === 'string' && PERSONAL_ROUTINE_KV_PREFIXES.some((prefix) => key.startsWith(prefix));
 
 /** Unsaved recipe drafts and the unsaved plate are never exported, and a restore drops them (their ids and days may not match). */
 const notExported = (key: unknown) =>
   DEVICE_ONLY_KV.has(String(key)) ||
-  profileBackupRequired(key) ||
+  PROFILE_BACKUP_REQUIRED_KV_KEYS.has(String(key)) ||
   String(key).startsWith(RECIPE_DRAFT_KV_PREFIX) ||
   String(key) === PLATE_DRAFT_KV_KEY;
+
+/** Kv rows of a file a restore never writes as they are: the old routines and personal stores are merged instead. */
+const notRestoredAsIs = (key: unknown) => notExported(key) || isPersonalRoutineKey(key) || key === LEGACY_ROUTINES_KV;
 
 export type BackupFile = {
   app: 'come-feliz';
@@ -80,10 +83,6 @@ type Tx = Parameters<Parameters<typeof runInTransaction>[0]>[0];
 async function readTables(tx: Tx): Promise<BackupFile['tables']> {
   const tables: BackupFile['tables'] = {};
   for (const table of TABLES) {
-    if (PROFILE_BACKUP_REQUIRED_TABLES.has(table)) {
-      tables[table] = [];
-      continue;
-    }
     let rows = await tx.getAllAsync<Record<string, unknown>>(`SELECT * FROM ${table}`);
     if (table === 'kv') rows = rows.filter((r) => !notExported(r.key));
     tables[table] = rows;
@@ -119,8 +118,24 @@ export function isBackupFile(data: unknown): data is BackupFile {
 }
 
 export type BackupInspection =
-  | { ok: true; backup: BackupFile; counts: Record<string, number>; ignored: Record<string, number> }
+  | {
+      ok: true;
+      backup: BackupFile;
+      /** Rows per table; also `routines`: the routines the file brings for «Rutinas anteriores». */
+      counts: Record<string, number>;
+      ignored: Record<string, number>;
+      /** The file's old routines and personal routines, merged into the old list by a restore. */
+      legacyRoutines: Routine[];
+    }
   | { ok: false; reason: 'not_backup' | 'too_new' | 'invalid'; detail?: string };
+
+const parseJson = (value: unknown): unknown => {
+  try {
+    return typeof value === 'string' ? JSON.parse(value) : null;
+  } catch {
+    return null;
+  }
+};
 
 /** Validates a parsed backup completely without touching the database. */
 export function inspectBackup(data: unknown): BackupInspection {
@@ -130,30 +145,35 @@ export function inspectBackup(data: unknown): BackupInspection {
   if (data.schemaVersion > SCHEMA_VERSION) return { ok: false, reason: 'too_new' };
   const rawTables = data.tables as Record<string, unknown>;
   const rawKv = rawTables.kv;
-  const profileScopedTableRows = Object.fromEntries(
-    [...PROFILE_BACKUP_REQUIRED_TABLES].map((table) => [table, Array.isArray(rawTables[table]) ? rawTables[table].length : 0]),
-  );
-  const profileScopedRows = Array.isArray(rawKv)
-    ? rawKv.filter((row) => !!row && typeof row === 'object' && profileBackupRequired((row as { key?: unknown }).key))
-    : [];
-  // These rows intentionally do not enter the general KV validator: without a profile-backup
-  // contract, even a well-formed owner payload is not authority to import it.
-  const tablesWithoutProfileKv =
-    profileScopedRows.length > 0
-      ? { ...rawTables, kv: (rawKv as unknown[]).filter((row) => !profileScopedRows.includes(row)) }
+  const isRow = (row: unknown): row is { key?: unknown; value?: unknown } => !!row && typeof row === 'object';
+  // Adoption records of another phone or moment are never taken; personal stores are read only for their routines.
+  // Neither enters the general KV validator: a file is no authority over them.
+  const recordRows = Array.isArray(rawKv) ? rawKv.filter((row) => isRow(row) && PROFILE_BACKUP_REQUIRED_KV_KEYS.has(String(row.key))) : [];
+  const personalRows = Array.isArray(rawKv) ? rawKv.filter((row) => isRow(row) && isPersonalRoutineKey(row.key)) : [];
+  const tablesForCheck =
+    recordRows.length + personalRows.length > 0
+      ? { ...rawTables, kv: (rawKv as unknown[]).filter((row) => !recordRows.includes(row) && !personalRows.includes(row)) }
       : rawTables;
-  const tablesForDeviceBackup = { ...tablesWithoutProfileKv };
-  for (const table of PROFILE_BACKUP_REQUIRED_TABLES) {
-    if (Array.isArray(tablesForDeviceBackup[table])) tablesForDeviceBackup[table] = [];
-  }
-  const check = checkBackupTables(tablesForDeviceBackup, data.schemaVersion);
+  const check = checkBackupTables(tablesForCheck, data.schemaVersion);
   if (!check.ok) return { ok: false, reason: 'invalid', detail: check.reason };
-  const tables: BackupFile['tables'] = { ...check.rows, food_cache: check.favoriteFoods };
+  const legacyRow = check.rows.kv.find((row) => row.key === LEGACY_ROUTINES_KV);
+  const envelopes = personalRows.map((row) => parseJson((row as { value?: unknown }).value));
+  const legacyRoutines = legacyRoutinesFromBackup(legacyRow ? parseJson(legacyRow.value) : null, envelopes);
+  // The checked backup carries the routines it brings as one old list (no personal store), so inspecting it again
+  // (restoreBackupKeepingCopy does) gives the same result.
+  const kv = check.rows.kv.filter((row) => row.key !== LEGACY_ROUTINES_KV);
+  if (legacyRoutines.length > 0) kv.push({ key: LEGACY_ROUTINES_KV, value: JSON.stringify(legacyRoutines) });
+  const tables: BackupFile['tables'] = { ...check.rows, kv, food_cache: check.favoriteFoods };
   const ignored = { ...check.ignored };
-  if (profileScopedRows.length > 0) ignored.profile_scoped_kv = profileScopedRows.length;
-  const ignoredProfileRows = Object.values(profileScopedTableRows).reduce((sum, count) => sum + count, 0);
-  if (ignoredProfileRows > 0) ignored.profile_scoped_tables = ignoredProfileRows;
-  return { ok: true, backup: { ...data, tables }, counts: check.counts, ignored };
+  const unreadable = recordRows.length + envelopes.filter((e) => e === null).length;
+  if (unreadable > 0) ignored.profile_scoped_kv = unreadable;
+  return {
+    ok: true,
+    backup: { ...data, tables },
+    counts: { ...check.counts, routines: legacyRoutines.length },
+    ignored,
+    legacyRoutines,
+  };
 }
 
 /**
@@ -164,17 +184,54 @@ export function inspectBackup(data: unknown): BackupInspection {
 export async function restoreBackup(data: unknown): Promise<void> {
   const inspection = inspectBackup(data);
   if (!inspection.ok) throw new Error(`invalid_backup:${inspection.reason}`);
-  await runInTransaction((tx) => replaceAll(tx, inspection.backup.tables));
+  await runInTransaction((tx) => replaceAll(tx, inspection.backup.tables, inspection.legacyRoutines));
 }
 
-async function replaceAll(tx: Tx, tables: BackupFile['tables']): Promise<void> {
+/** Inserts the file's sets as unowned, skipping those this phone already has (any owner). Never deletes or updates. */
+async function mergeUnownedSets(tx: Tx, rows: readonly Record<string, unknown>[]): Promise<void> {
+  const key = ['date', 'exercise', 'set_no', 'kg', 'reps', 'seconds', 'created_at'] as const;
+  const where = key.map((column) => `${column} IS ?`).join(' AND ');
+  for (const row of rows) {
+    const values = key.map((column) => row[column] as string | number | null);
+    if (await tx.getFirstAsync(`SELECT 1 AS found FROM workout_sets WHERE ${where} LIMIT 1`, ...values)) continue;
+    // No id (this phone gives its own) and no owner, whatever the file says: a file is no proof of a profile.
+    await tx.runAsync(
+      `INSERT INTO workout_sets (owner_app_user_id, date, exercise, set_no, kg, reps, seconds, source, created_at)
+       VALUES (NULL, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      ...(['date', 'exercise', 'set_no', 'kg', 'reps', 'seconds', 'source', 'created_at'] as const).map(
+        (column) => row[column] as string | number | null,
+      ),
+    );
+  }
+}
+
+/** Adds the file's routines to the old list (kv `routines`) after the ones already there; never removes one. */
+async function mergeLegacyRoutines(tx: Tx, incoming: readonly Routine[]): Promise<void> {
+  const row = await tx.getFirstAsync<{ value: string }>('SELECT value FROM kv WHERE key = ?', LEGACY_ROUTINES_KV);
+  let local: unknown = null;
+  if (row) {
+    local = parseJson(row.value);
+    // A stored value that cannot be read is left exactly as it is.
+    if (local === null) return;
+  }
+  const merged = mergeIntoLegacyRoutines(local, incoming);
+  if (!merged) return;
+  await tx.runAsync(
+    'INSERT INTO kv (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value',
+    LEGACY_ROUTINES_KV,
+    JSON.stringify(merged),
+  );
+}
+
+async function replaceAll(tx: Tx, tables: BackupFile['tables'], legacyRoutines: readonly Routine[]): Promise<void> {
   {
     for (const table of [...TABLES].reverse()) {
-      if (PROFILE_BACKUP_REQUIRED_TABLES.has(table)) continue;
+      if (MERGED_UNOWNED_TABLES.has(table)) continue;
       if (table === 'kv') {
-        const keep = [...DEVICE_ONLY_KV, ...PROFILE_BACKUP_REQUIRED_KV_KEYS];
-        const preserveOwnerScoped = PROFILE_BACKUP_REQUIRED_KV_PREFIXES.map(() => 'substr(key, 1, ?) = ?').join(' OR ');
-        const prefixParams = PROFILE_BACKUP_REQUIRED_KV_PREFIXES.flatMap((prefix) => [prefix.length, prefix]);
+        // Kept: this device's settings, the adoption records, the old routines (merged below) and every personal store.
+        const keep = [...DEVICE_ONLY_KV, ...PROFILE_BACKUP_REQUIRED_KV_KEYS, LEGACY_ROUTINES_KV];
+        const preserveOwnerScoped = PERSONAL_ROUTINE_KV_PREFIXES.map(() => 'substr(key, 1, ?) = ?').join(' OR ');
+        const prefixParams = PERSONAL_ROUTINE_KV_PREFIXES.flatMap((prefix) => [prefix.length, prefix]);
         await tx.runAsync(
           `DELETE FROM kv WHERE key NOT IN (${keep.map(() => '?').join(',')}) AND NOT (${preserveOwnerScoped})`,
           ...keep,
@@ -185,24 +242,26 @@ async function replaceAll(tx: Tx, tables: BackupFile['tables']): Promise<void> {
       }
     }
     for (const table of TABLES) {
-      if (PROFILE_BACKUP_REQUIRED_TABLES.has(table)) continue;
+      if (MERGED_UNOWNED_TABLES.has(table)) continue;
       // Column names come from our own schema, never from the file. Plain INSERT: after the
       // deletes above, any conflict means the file is inconsistent, and it aborts the restore.
       const columns = BACKUP_COLUMNS[table];
       const sql = `INSERT INTO ${table} (${columns.join(', ')}) VALUES (${columns.map(() => '?').join(', ')})`;
       for (const row of tables[table] ?? []) {
-        if (table === 'kv' && notExported(row.key)) continue;
+        if (table === 'kv' && notRestoredAsIs(row.key)) continue;
         await tx.runAsync(sql, ...columns.map((c) => row[c] as string | number | null));
       }
     }
     // Before committing: every row landed and no reference is broken.
     for (const table of TABLES) {
-      if (table === 'kv' || PROFILE_BACKUP_REQUIRED_TABLES.has(table)) continue;
+      if (table === 'kv' || MERGED_UNOWNED_TABLES.has(table)) continue;
       const row = await tx.getFirstAsync<{ n: number }>(`SELECT COUNT(*) AS n FROM ${table}`);
       if (row?.n !== (tables[table]?.length ?? 0)) throw new Error(`restore_check:${table}`);
     }
     const broken = await tx.getAllAsync('PRAGMA foreign_key_check');
     if (broken.length > 0) throw new Error('restore_check:foreign_keys');
+    await mergeUnownedSets(tx, tables.workout_sets ?? []);
+    await mergeLegacyRoutines(tx, legacyRoutines);
     // The favourite foods only the cache holds (already checked by inspectBackup). A copy this phone
     // already has stays: it may be newer.
     for (const row of tables.food_cache ?? []) {
@@ -244,7 +303,7 @@ export async function restoreBackupKeepingCopy(
         await keepCopy(JSON.stringify(current));
         undoAvailable = true;
       }
-      await replaceAll(tx, inspection.backup.tables);
+      await replaceAll(tx, inspection.backup.tables, inspection.legacyRoutines);
     });
   } catch (e) {
     if (staged) {

@@ -101,8 +101,8 @@ it.each(['es', 'en'])('shows the explanatory notice in the empty state (%s)', as
     expect(screen!.root.findByType(EmptyState).props.text).toBe(i18n.t('workout.records.empty'));
     const notices = screen!.root.findAllByType(Small).map((node) => node.props.children);
     expect(notices).toContain(language === 'es'
-      ? 'Las series que anotaste antes de que existieran los perfiles se conservan. Si hay alguna, la ves aparte, en «Series anteriores de este teléfono», y no cuenta en tus récords.'
-      : 'Sets you logged before profiles were introduced are kept. If there are any, they appear separately under “Earlier sets on this phone” and do not count toward your records.');
+      ? 'Las series que anotaste antes de que existieran los perfiles, y las que llegan de un respaldo, se conservan. Si hay alguna, la ves aparte, en «Series anteriores de este teléfono», y no cuenta en tus récords.'
+      : 'Sets you logged before profiles were introduced, and sets that come from a backup, are kept. If there are any, they appear separately under “Earlier sets on this phone” and do not count toward your records.');
   } finally {
     await act(async () => { screen?.unmount(); });
     mockOwner = previousOwner;

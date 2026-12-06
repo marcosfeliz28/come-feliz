@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 
 import { ExerciseThumb } from '../components/ExerciseThumb';
+import { LegacyRoutinesCard } from '../components/LegacyRoutinesCard';
 import { Text } from '../components/typography';
 import { Button, Card, Chip, EmptyState, ErrorNote, IconButton, ListRow, Loading, PageHeader, Screen, Segmented, Small } from '../components/ui';
 import { FEATURES } from '../config';
@@ -19,7 +20,8 @@ import { font, spacing, useColors } from '../theme';
 
 /**
  * «Mis rutinas»: the list of the person's routines. Start one («Empezar»), edit, duplicate or delete it. Opened from
- * «Añadir a una rutina» (with `add`), it only picks the routine the exercise goes into.
+ * «Añadir a una rutina» (with `add`), it only picks the routine the exercise goes into. The old routines (kv `routines`)
+ * are shown apart, read-only, until the person adds them (components/LegacyRoutinesCard.tsx).
  */
 export default function RoutinesScreen() {
   const { t } = useTranslation();
@@ -132,6 +134,10 @@ export default function RoutinesScreen() {
             </View>
           )}
         </>
+      )}
+
+      {!addExercise && session && (
+        <LegacyRoutinesCard key={session.ownerAppUserId} session={session} onChanged={() => { touchData(); void load(); }} />
       )}
 
       {routines.length === 0 ? (

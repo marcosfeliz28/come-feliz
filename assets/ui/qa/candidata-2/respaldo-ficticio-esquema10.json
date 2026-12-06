@@ -1,0 +1,104 @@
+{
+  "app": "come-feliz",
+  "schemaVersion": 10,
+  "exportedAt": "2026-01-08T10:00:00.000Z",
+  "_aviso": "RESPALDO FICTICIO PARA QA (candidata 2). Datos inventados, sin datos personales reales. Formato de respaldo antiguo (esquema 10, sin columna de perfil en las series). Restaurarlo reemplaza el diario y los ajustes del teléfono de prueba.",
+  "tables": {
+    "kv": [
+      {
+        "key": "profile",
+        "value": "{\"sex\":\"female\",\"birthYear\":1990,\"heightCm\":165,\"weightKg\":70,\"activity\":\"light\",\"goal\":\"maintain\",\"weeklyRateKg\":0.5,\"units\":\"metric\"}"
+      },
+      {
+        "key": "goals",
+        "value": "{\"kcal\":1910,\"protein\":210,\"carbs\":124,\"fat\":64,\"waterMl\":2450,\"custom\":false}"
+      },
+      {
+        "key": "routines",
+        "value": "[{\"id\":\"ficticia-1\",\"name\":\"Rutina de prueba (ficticia)\",\"items\":[{\"exercise\":\"sentadilla-goblet\",\"sets\":3,\"reps\":10},{\"exercise\":\"remo-a-una-mano\",\"sets\":3,\"reps\":12}],\"createdAt\":1767268800000,\"updatedAt\":1767268800000}]"
+      }
+    ],
+    "entries": [],
+    "custom_foods": [],
+    "recipes": [],
+    "recipe_items": [],
+    "favorites": [],
+    "water": [],
+    "weights": [],
+    "saved_meals": [],
+    "saved_meal_items": [],
+    "day_status": [],
+    "measurements": [],
+    "custom_portions": [],
+    "fasts": [],
+    "workout_sets": [
+      {
+        "id": 1,
+        "date": "2026-01-05",
+        "exercise": "sentadilla-goblet",
+        "set_no": 1,
+        "kg": 12,
+        "reps": 10,
+        "seconds": null,
+        "source": "free",
+        "created_at": 1767603600000
+      },
+      {
+        "id": 2,
+        "date": "2026-01-05",
+        "exercise": "sentadilla-goblet",
+        "set_no": 2,
+        "kg": 12,
+        "reps": 9,
+        "seconds": null,
+        "source": "free",
+        "created_at": 1767603720000
+      },
+      {
+        "id": 3,
+        "date": "2026-01-05",
+        "exercise": "remo-a-una-mano",
+        "set_no": 1,
+        "kg": 8,
+        "reps": 12,
+        "seconds": null,
+        "source": "free",
+        "created_at": 1767603840000
+      },
+      {
+        "id": 4,
+        "date": "2026-01-08",
+        "exercise": "sentadilla-goblet",
+        "set_no": 1,
+        "kg": 14,
+        "reps": 8,
+        "seconds": null,
+        "source": "free",
+        "created_at": 1767862800000
+      },
+      {
+        "id": 5,
+        "date": "2026-01-08",
+        "exercise": "remo-a-una-mano",
+        "set_no": 1,
+        "kg": 10,
+        "reps": 10,
+        "seconds": null,
+        "source": "free",
+        "created_at": 1767862920000
+      },
+      {
+        "id": 6,
+        "date": "2026-01-08",
+        "exercise": "remo-a-una-mano",
+        "set_no": 2,
+        "kg": 10,
+        "reps": 9,
+        "seconds": null,
+        "source": "free",
+        "created_at": 1767863040000
+      }
+    ],
+    "food_cache": []
+  }
+}

@@ -1,8 +1,10 @@
 import { canonicalOwnId, ownExercise } from './ownExercises';
 
 /*
- * «Mis rutinas»: the person's own routines, a list of exercises with sets and reps (or seconds). Kept on the phone
- * (kv `routines`, included in the backup) and never sent anywhere. Pure: the screens read and write the kv.
+ * «Mis rutinas»: the person's own routines, a list of exercises with sets and reps (or seconds). Kept on the phone and
+ * never sent anywhere. Pure: the stores read and write the kv. Each profile's routines live in its own store
+ * (src/lib/personalRoutineStore.ts); the historical kv `routines` holds the routines from before profiles and those
+ * brought in by a device backup, shown apart as «Rutinas anteriores» until the person adds them (src/lib/legacyRoutines.ts).
  *
  * An exercise that is no longer in the library is NOT deleted: its item is kept with its id, and it is «no disponible»
  * (see isAvailable). The editor shows it with a notice and a button to remove it, and only the person removes it; the
@@ -82,11 +84,16 @@ function cleanItem(item: RoutineItem): RoutineItem {
  * valid item or no name). An exercise no longer in the library is kept. At most 30 routines and 20 items each.
  */
 export function sanitizeRoutines(raw: unknown): Routine[] {
+  return sanitizeRoutineList(raw, ROUTINE_LIMITS.routines);
+}
+
+/** `sanitizeRoutines` with another limit on the number of routines (the list of «Rutinas anteriores» is not capped at 30). */
+export function sanitizeRoutineList(raw: unknown, maxRoutines: number): Routine[] {
   if (!Array.isArray(raw)) return [];
   const out: Routine[] = [];
   const ids = new Set<string>();
   for (const r of raw) {
-    if (out.length >= ROUTINE_LIMITS.routines) break;
+    if (out.length >= maxRoutines) break;
     if (!r || typeof r !== 'object') continue;
     const o = r as Record<string, unknown>;
     const id = typeof o.id === 'string' && o.id.length > 0 && o.id.length <= 64 && !ids.has(o.id) ? o.id : null;

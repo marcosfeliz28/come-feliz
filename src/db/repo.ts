@@ -4,6 +4,7 @@ import { APP_USER_ID_RE, getAccountTransitionVersion, isAccountTransitioning } f
 import type { FoodItem, LogEntry, MacroTotals, MealType, MeasurementKind } from '../lib/types';
 import { sanitizeFoodItem, sanitizeWorkoutSetAdoptions, WORKOUT_SET_ADOPTIONS_KV, type WorkoutSetAdoptions } from '../lib/validate';
 import { getWorkoutJournalOwner } from '../lib/workoutJournalOwner';
+import { PERSONAL_ROUTINE_STORAGE_KEY_PREFIX } from '../lib/personalRoutineStorageScope';
 import type { SQLiteDatabase } from 'expo-sqlite';
 
 import { getDb, runInTransaction, withWriteLock } from './index';
@@ -1134,8 +1135,8 @@ export async function listWorkoutSetsForDate(date: string): Promise<WorkoutSet[]
 /* ---------- sets from before profiles (owner_app_user_id IS NULL) ---------- */
 
 /**
- * Sets saved before profiles existed (schema 11). They stay on the phone (device backups leave them there), are shown apart and read-only
- * in «Mis récords», and are never attributed to a profile unless the person adds them explicitly
+ * Sets with no profile: saved before profiles existed (schema 11), or brought in by a device backup (a restore always
+ * inserts sets unowned, src/lib/backup.ts). They are shown apart and read-only in «Mis récords», and are never attributed to a profile unless the person adds them explicitly
  * (`adoptUnownedWorkoutSets`). Reading them needs no verified profile: they belong to none.
  */
 export async function listUnownedWorkoutSets(): Promise<WorkoutSet[]> {
@@ -1147,8 +1148,9 @@ export async function listUnownedWorkoutSets(): Promise<WorkoutSet[]> {
 }
 
 /**
- * Whether this phone holds data of a profile other than `owner`: sets it logged, or a challenge/plan (or its marks)
- * saved under its account id. Then the old sets are not offered for adoption (src/lib/legacyWorkoutSets.ts).
+ * Whether this phone holds data of a profile other than `owner`: sets it logged, a challenge/plan (or its marks) saved
+ * under its account id, or its own routines (`personalRoutines:v1:<id>`). Then neither the old sets nor the old routines
+ * are offered for adoption (src/lib/legacyWorkoutSets.ts).
  */
 export async function hasLocalDataOfOtherProfiles(owner: string): Promise<boolean> {
   const db = await getDb();
@@ -1156,8 +1158,11 @@ export async function hasLocalDataOfOtherProfiles(owner: string): Promise<boolea
     `SELECT
        (SELECT COUNT(*) FROM workout_sets WHERE owner_app_user_id IS NOT NULL AND owner_app_user_id <> ?1)
      + (SELECT COUNT(*) FROM plan_services WHERE account IS NOT NULL AND account <> ?1)
-     + (SELECT COUNT(*) FROM plan_events WHERE account IS NOT NULL AND account <> ?1) AS n`,
+     + (SELECT COUNT(*) FROM plan_events WHERE account IS NOT NULL AND account <> ?1)
+     + (SELECT COUNT(*) FROM kv WHERE substr(key, 1, ?2) = ?3 AND key <> ?3 || ?1) AS n`,
     owner,
+    PERSONAL_ROUTINE_STORAGE_KEY_PREFIX.length,
+    PERSONAL_ROUTINE_STORAGE_KEY_PREFIX,
   );
   return (row?.n ?? 0) > 0;
 }

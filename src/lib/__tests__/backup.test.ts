@@ -23,7 +23,10 @@ const mockTx = {
     }
     return { lastInsertRowId: 0, changes: 1 };
   }),
-  getFirstAsync: jest.fn(async (sql: string) => ({ n: mockCounts[/FROM (\w+)/.exec(sql)?.[1] ?? ''] ?? 0 })),
+  getFirstAsync: jest.fn(async (sql: string) =>
+    // No local set matches (dedupe lookup) and no old routine list is stored here.
+    sql.startsWith('SELECT 1 AS found') || sql.startsWith('SELECT value FROM kv') ? null : { n: mockCounts[/FROM (\w+)/.exec(sql)?.[1] ?? ''] ?? 0 },
+  ),
   getAllAsync: jest.fn(async (sql: string) =>
     sql.startsWith('PRAGMA foreign_key_check') ? mockDb.brokenRefs : (mockDb.tables[/FROM (\w+)/.exec(sql)?.[1] ?? ''] ?? []),
   ),
@@ -214,22 +217,23 @@ describe('restoreBackup', () => {
     expect(mockStatements.some((s) => s.sql.startsWith('INSERT') && s.params.includes('recipeDraft:new'))).toBe(false);
   });
 
-  it('ignores owner-scoped routine rows from a device backup and preserves the local family', async () => {
+  it('never writes a personal routine store from a file, and preserves the local family', async () => {
     const withOwnerStore = validBackup();
     withOwnerStore.tables.kv.push({ key: 'personalRoutines:v1:cf_synthetic_A', value: 'not-a-profile-backup-contract' });
 
     const inspection = inspectBackup(withOwnerStore);
-    expect(inspection).toMatchObject({ ok: true, ignored: { profile_scoped_kv: 1 } });
+    // An unreadable store is counted as not taken; a readable one only brings its routines to «Rutinas anteriores».
+    expect(inspection).toMatchObject({ ok: true, ignored: { profile_scoped_kv: 1 }, legacyRoutines: [] });
     expect(inspection.ok && inspection.backup.tables.kv.some((row) => row.key === 'personalRoutines:v1:cf_synthetic_A')).toBe(false);
 
     await restoreBackup(withOwnerStore);
     expect(mockStatements.some((s) => s.sql.startsWith('INSERT') && s.params.includes('personalRoutines:v1:cf_synthetic_A'))).toBe(false);
     const kvDelete = mockStatements.find((s) => s.sql.startsWith('DELETE FROM kv'));
     expect(kvDelete?.sql).toContain('substr(key, 1, ?) = ?');
-    expect(kvDelete?.params).toEqual(expect.arrayContaining([20, 'personalRoutines:v1:']));
+    expect(kvDelete?.params).toEqual(expect.arrayContaining([20, 'personalRoutines:v1:', 'routines', 'workoutSetAdoptions', 'legacyRoutineAdoptions']));
   });
 
-  it('does not import or replace owner-scoped and unowned workout history from a device backup', async () => {
+  it('merges workout history from a file as unowned sets, never deleting or replacing local ones', async () => {
     const file = validBackup() as ReturnType<typeof validBackup> & { tables: Record<string, Record<string, unknown>[]> };
     file.tables.workout_sets = [
       { id: 1, owner_app_user_id: null, date: '2026-11-01', exercise: 'legacy', set_no: 1, kg: 20, reps: 8, seconds: null, source: 'free', created_at: 1 },
@@ -237,13 +241,17 @@ describe('restoreBackup', () => {
     ];
 
     const inspection = inspectBackup(file);
-    expect(inspection).toMatchObject({ ok: true, ignored: { profile_scoped_tables: 2 } });
-    expect(inspection.ok && inspection.backup.tables.workout_sets).toEqual([]);
+    expect(inspection).toMatchObject({ ok: true, counts: { workout_sets: 2 } });
 
     await restoreBackup(file);
-    expect(mockStatements.some((s) => s.sql === 'DELETE FROM workout_sets')).toBe(false);
-    expect(mockStatements.some((s) => s.sql.includes('INTO workout_sets'))).toBe(false);
-    expect(mockTx.getFirstAsync).not.toHaveBeenCalledWith(expect.stringContaining('FROM workout_sets'));
+    expect(mockStatements.some((s) => s.sql.includes('DELETE FROM workout_sets') || s.sql.includes('UPDATE workout_sets'))).toBe(false);
+    const inserts = mockStatements.filter((s) => s.sql.includes('INTO workout_sets'));
+    expect(inserts).toHaveLength(2);
+    for (const insert of inserts) {
+      // No id column, and the owner is a literal NULL: the file's owner is never a parameter.
+      expect(insert.sql).toMatch(/\(owner_app_user_id, date, exercise, set_no, kg, reps, seconds, source, created_at\)\s+VALUES \(NULL,/);
+      expect(insert.params).not.toContain(`cf_${'A'.repeat(43)}`);
+    }
   });
 });
 
@@ -329,23 +337,27 @@ describe('createBackup', () => {
     expect(backup.tables.kv.map((r) => r.key)).toEqual(['profile']);
   });
 
-  it('leaves owner-scoped personal routines on the device', async () => {
+  it('carries personal routine stores, but never the device-local adoption records', async () => {
     mockDb.tables.kv = [
       { key: 'profile', value: '{}' },
       { key: 'personalRoutines:v1:cf_synthetic_A', value: '{"version":1}' },
+      { key: 'workoutSetAdoptions', value: '{"batches":[]}' },
+      { key: 'legacyRoutineAdoptions', value: '{"batches":[]}' },
     ];
     const backup = await createBackup();
-    expect(backup.tables.kv.map((r) => r.key)).toEqual(['profile']);
+    expect(backup.tables.kv.map((r) => r.key)).toEqual(['profile', 'personalRoutines:v1:cf_synthetic_A']);
   });
 
-  it('does not read workout history into a device backup', async () => {
+  it('carries the whole workout history, with the owner column', async () => {
     mockDb.tables.workout_sets = [
       { id: 1, owner_app_user_id: null },
       { id: 2, owner_app_user_id: `cf_${'A'.repeat(43)}` },
     ];
     const backup = await createBackup();
-    expect(backup.tables.workout_sets).toEqual([]);
-    expect(mockTx.getAllAsync).not.toHaveBeenCalledWith('SELECT * FROM workout_sets');
+    expect(backup.tables.workout_sets).toEqual([
+      { id: 1, owner_app_user_id: null },
+      { id: 2, owner_app_user_id: `cf_${'A'.repeat(43)}` },
+    ]);
   });
 });
 
