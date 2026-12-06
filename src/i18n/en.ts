@@ -1833,6 +1833,7 @@ export const en: Translation = {
     remove: 'Remove {{name}}',
     save: 'Save routine',
     itemsFull: 'A routine holds up to 20 exercises.',
+    alreadyInRoutine: 'This exercise is already in the routine.',
     notFound: 'This routine no longer exists.',
     unavailableName: 'Unavailable exercise',
     unavailable: 'This exercise is no longer in the library.',
