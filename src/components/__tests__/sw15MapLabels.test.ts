@@ -1,4 +1,4 @@
-import { sw15LabelHeight, sw15LabelLayout } from '../Sw15BodyMap';
+import { sw15LabelHeight, sw15LabelLayout, sw15LabelMetrics } from '../Sw15BodyMap';
 import { SW15_REGIONS } from '../../data/sw15Atlas';
 
 it('keeps all direct atlas labels clear in two gutters around the narrow figure', () => {
@@ -36,4 +36,20 @@ it('expands label gutters before a later catalog release activates the remaining
       }
     }
   }
+});
+
+it.each([320, 360, 390])('keeps labeled gutters at %d px with normal and enlarged type', (width) => {
+  for (const fontScale of [1, 1.5]) {
+    const metrics = sw15LabelMetrics(width, fontScale);
+    expect(metrics.drawLabels).toBe(true);
+    expect(metrics.gutter).toBeGreaterThanOrEqual(96);
+    expect(metrics.figure).toBeGreaterThanOrEqual(80);
+    expect(metrics.figure + metrics.gutter * 2).toBeLessThanOrEqual(width);
+  }
+});
+
+it('keeps the full rear hamstring names for visible and accessible labels', () => {
+  const hamstrings = SW15_REGIONS.back.find((item) => item.id === 'isquiotibiales')!;
+  expect(hamstrings.es).toBe('Isquiotibiales');
+  expect(hamstrings.en).toBe('Hamstrings');
 });
