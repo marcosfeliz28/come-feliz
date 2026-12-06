@@ -22,7 +22,7 @@ export function Sw15ExerciseMedia({ id, label, locale }: { id: string; label: st
   const media = videoUnderReview ? null : ownExerciseVideo(id, DEFAULT_CHARACTER);
   const pair = sw15ExercisePoses(id);
   const [failed, setFailed] = useState<Partial<Record<'start' | 'end', boolean>>>({});
-  const unavailable = locale === 'es' ? 'Imagen no disponible' : 'Image unavailable';
+  const unavailable = t('trainingCopy.imageUnavailable');
 
   return (
     <View style={{ gap: spacing.md }}>

@@ -59,9 +59,15 @@ function RoutineRunForAccount({ version }: { version: number }) {
   const [summaryStepById, setSummaryStepById] = useState<ReadonlyMap<number, number>>(() => new Map());
   const [techniqueOpen, setTechniqueOpen] = useState(false);
   const [restUntil, setRestUntil] = useState<number | null>(null);
-  const runCopy = locale === 'es'
-    ? { open: 'Ver técnica', close: 'Volver a la serie', saved: 'Series registradas aquí', rest: 'Descanso', skip: 'Saltar', more: 'Añadir 15 segundos', ended: 'Descanso terminado' }
-    : { open: 'View technique', close: 'Return to set', saved: 'Sets logged here', rest: 'Rest', skip: 'Skip', more: 'Add 15 seconds', ended: 'Rest complete' };
+  const runCopy = {
+    open: t('trainingCopy.techniqueOpen'),
+    close: t('trainingCopy.techniqueClose'),
+    saved: t('trainingCopy.setsLogged'),
+    rest: t('trainingCopy.rest'),
+    skip: t('trainingCopy.skipRest'),
+    more: t('trainingCopy.extendRest'),
+    ended: t('trainingCopy.restDone'),
+  };
   /** Reading the routine failed (not «it does not exist»): the note offers to try again. */
   const [loadError, setLoadError] = useState(false);
   const alive = useRef(true);

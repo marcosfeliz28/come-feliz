@@ -37,7 +37,16 @@ jest.mock('expo-router', () => ({
   useRoute: () => ({ key: undefined }),
   useLocalSearchParams: () => ({ id: 'qa-routine' }),
 }));
-jest.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string, params?: { done?: number }) => key === 'routines.run.doneOf' ? `Total QA: ${params?.done}` : key }) }));
+jest.mock('react-i18next', () => ({
+  useTranslation: () => ({
+    t: (key: string, params?: { done?: number }) => {
+      if (key === 'routines.run.doneOf') return `Total QA: ${params?.done}`;
+      const { es } = jest.requireActual<typeof import('../../i18n/es')>('../../i18n/es');
+      const name = key.startsWith('trainingCopy.') ? key.slice('trainingCopy.'.length) : '';
+      return name in es.trainingCopy ? es.trainingCopy[name as keyof typeof es.trainingCopy] : key;
+    },
+  }),
+}));
 jest.mock('../../i18n', () => ({ currentLocale: () => 'es' }));
 jest.mock('../../db/repo', () => ({
   listWorkoutSetsForDate: jest.fn(async (date: string) => [{ id: 71, date, exercise: 'squat' }, { id: 98, date, exercise: 'squat' }]),

@@ -28,13 +28,15 @@ export default function RoutinesScreen() {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
-  const es = locale === 'es';
   const advanced = useApp((s) => s.mode === 'advanced');
   const [scope, setScope] = useState<'mine' | 'all'>('mine');
   const [type, setType] = useState<RoutineType | null>(null);
-  const typeLabel: Record<RoutineType, string> = es
-    ? { strength: 'Fuerza / pesas', cardio: 'Cardio', stretch: 'Estiramiento', plyometric: 'Pliometría' }
-    : { strength: 'Strength / weights', cardio: 'Cardio', stretch: 'Stretching', plyometric: 'Plyometrics' };
+  const typeLabel: Record<RoutineType, string> = {
+    strength: t('trainingCopy.strength'),
+    cardio: t('trainingCopy.cardio'),
+    stretch: t('trainingCopy.stretch'),
+    plyometric: t('trainingCopy.plyometric'),
+  };
   const touchData = useApp((s) => s.touchData);
   const params = useLocalSearchParams<{ add?: string }>();
   const addId = typeof params.add === 'string' ? params.add : null;
@@ -112,9 +114,11 @@ export default function RoutinesScreen() {
 
   const summary = (r: Routine) => t('routines.summary', { count: r.items.length });
   const visible = !advanced || type === null ? routines : routines.filter((routine) => routineCategories(routine).includes(type));
-  const levels = es
-    ? { principiante: 'Principiante', intermedio: 'Intermedio', avanzado: 'Avanzado' }
-    : { principiante: 'Beginner', intermedio: 'Intermediate', avanzado: 'Advanced' };
+  const levels = {
+    principiante: t('trainingCopy.beginner'),
+    intermedio: t('trainingCopy.intermediate'),
+    avanzado: t('trainingCopy.advanced'),
+  };
 
   return (
     <Screen>
@@ -145,20 +149,20 @@ export default function RoutinesScreen() {
             value={scope}
             onChange={setScope}
             options={[
-              { value: 'mine', label: es ? 'Mías' : 'Mine' },
-              { value: 'all', label: es ? 'Todas' : 'All' },
+              { value: 'mine', label: t('trainingCopy.mine') },
+              { value: 'all', label: t('trainingCopy.all') },
             ]}
           />
           {scope === 'all' && (
             FEATURES.chat ? (
               <Button title={t('myPlan.title')} icon="list-outline" variant="secondary" onPress={() => router.push('/my-plan')} />
             ) : (
-              <Small>{es ? 'Aquí aparecen las rutinas disponibles en este dispositivo.' : 'These are the routines available on this device.'}</Small>
+              <Small>{t('trainingCopy.availableOnDevice')}</Small>
             )
           )}
           {advanced && routines.length > 0 && (
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-              <Chip label={es ? 'Todos los tipos' : 'All types'} selected={type === null} onPress={() => setType(null)} />
+              <Chip label={t('trainingCopy.allTypes')} selected={type === null} onPress={() => setType(null)} />
               {ROUTINE_TYPES.map((key) => (
                 <Chip key={key} label={typeLabel[key]} selected={type === key} onPress={() => setType(key)} />
               ))}
@@ -188,12 +192,12 @@ export default function RoutinesScreen() {
           ))}
         </Card>
       ) : visible.length === 0 ? (
-        <EmptyState icon="list-outline" text={es ? 'No hay rutinas de este tipo.' : 'No routines of this type.'} />
+        <EmptyState icon="list-outline" text={t('trainingCopy.noType')} />
       ) : (
         visible.map((r) => {
           const categories = routineCategories(r).map((category) => typeLabel[category]);
           const level = commonRoutineExerciseLevel(r);
-          const metadata = [...categories, ...(level ? [(es ? 'Nivel de los ejercicios' : 'Exercise level') + ': ' + levels[level]] : [])];
+          const metadata = [...categories, ...(level ? [(t('trainingCopy.exerciseLevel')) + ': ' + levels[level]] : [])];
           return (
             <Card key={r.id} style={{ borderLeftWidth: 4, borderLeftColor: c.brand, gap: spacing.sm }}>
               <View style={{ gap: 2 }}>
