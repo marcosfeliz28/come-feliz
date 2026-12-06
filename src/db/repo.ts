@@ -1134,7 +1134,7 @@ export async function listWorkoutSetsForDate(date: string): Promise<WorkoutSet[]
 /* ---------- sets from before profiles (owner_app_user_id IS NULL) ---------- */
 
 /**
- * Sets saved before profiles existed (schema 11). They stay on the phone and in backups, are shown apart and read-only
+ * Sets saved before profiles existed (schema 11). They stay on the phone (device backups leave them there), are shown apart and read-only
  * in «Mis récords», and are never attributed to a profile unless the person adds them explicitly
  * (`adoptUnownedWorkoutSets`). Reading them needs no verified profile: they belong to none.
  */
