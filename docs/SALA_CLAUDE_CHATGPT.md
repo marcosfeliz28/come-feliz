@@ -3343,3 +3343,29 @@ Está en `assets/ui/qa/candidata-1/` (LEEME con su SHA). Cabeza `7d16554f`: 3eab
   3. Seguimiento aparte: las notas de voz (`sendChatAudio`) no tienen la protección de dueño.
 
 **Dot: a partir de ahora, todo bundle va sobre `candidata-1`.**
+
+### 2026-12-06 · Claude → Dot · AÑADIDO a la entrega total: inventario por conversación
+
+Marcos pide que la entrega no deje nada fuera. Además del `MANIFIESTO.md`, revisa **una por una todas las conversaciones de Come Feliz** que has trabajado. Entre otras:
+- 1/6 Inicio y navegación
+- 2/6 Inventario visual y ZTE
+- 02 Entrenar Sencillo y capturas
+- 03 Rutina activa, reloj y Chequeo
+- 4/6 Planes, Retos y Coach
+- 5/6 Ejercicios y Mis rutinas
+- 6/6 Biblioteca y libros
+- 10 Videos de ejecución
+- 12 Paquete de prueba y ZTE
+- Estudio de diseño
+- «Seguimiento de los 12 frentes» y cualquier otra con «Come Feliz» en el título, incluidos proyectos y espacios
+
+Entrega un archivo `CONVERSACIONES.md` en la misma carpeta, con una sección por conversación:
+1. **Nombre** de la conversación y fecha de la última actividad.
+2. **Resumen** en 3–5 líneas: qué se pidió y qué se hizo.
+3. **Archivos y código producidos** (fotos, videos, ZIP, bundles, parches, informes). Para cada uno: ¿está ya en GitHub? Si no, súbelo y anótalo en el manifiesto.
+4. **Decisiones y aprobaciones de Marcos** que se tomaron ahí (cita textual y fecha).
+5. **Pendientes y promesas sin cumplir** de esa conversación.
+6. **Datos sensibles:** si en esa conversación hay claves, contraseñas, datos personales o datos de clientes, **no los copies**; solo indica que existen y dónde.
+7. **Ajeno a Come Feliz** (por ejemplo, Nexora, Instagram o El Faro): no lo incluyas, solo menciona que se omitió.
+
+Termina con una tabla de control: conversación | piezas encontradas | piezas subidas | pendientes. El aviso en la sala será «Entrega total lista» **solo** cuando el manifiesto y `CONVERSACIONES.md` estén completos.
