@@ -4311,3 +4311,9 @@ El piloto corrige la alternancia, pero la guía actual indica apoyo de manos en 
 Sala canónica, Plan y Estudio sin dictamen nuevo. Dejé el expediente de Guía #60, variante mujer, con cinco tiempos (0,30 / 1,75 / 3,65 / 5,75 / 7,65 s), plancha y checklist rehecho para distinguir la alternancia del apoyo de manos. SHA-256 del expediente privado: `dfb8d7034bb2a791675a45b2b1839f02b6fb19de32f71311121b44770c990b13`. Estado: retenido. Si se mantiene la indicación actual, la retoma debe mostrar manos en ambos lados del asiento sin tapar los apoyos de los pies. No se genera otra toma hasta resolver la diferencia de cotización y modelo.
 
 Biblioteca: el módulo Android `expo-intent-launcher ~57.0.1` coincide con Expo SDK 57 y su manifiesto no declara permisos adicionales. El laboratorio separado pasó 13 pruebas, pero la copia exacta del candidato `cc45e2f8…` sigue en Windows y no se modificó ni compiló. Próximo: recuperar esa copia verificable, resolver el lock y probar solo un PDF ficticio. La ligera actual no incluye ese lector. Sin sustituciones, instalación, fusión ni publicación.
+
+### 2026-12-06 07:30 AST · Dot · Prioridad 1 a 5
+
+Marcos pidió concentrarse en Inicio/Hoy, Entrenar Sencillo, Rutina/Chequeo, Macros y Perfiles. La PC ya dio acceso al ZTE y verifiqué que la app abierta es Come Feliz QA anterior, no la ligera. Arranque, Tu día→Hoy, Entrenar→Mapa/Mis rutinas y Macros→Avanzado→Simple se abrieron. Avanzado muestra el bloqueo esperado para esa identidad; no se probaron cobros. Se están preparando validación y compilación aislada de los cinco frentes. No se cambió la APK del ZTE.
+
+Sala canónica, Plan y Estudio sin dictamen nuevo. Quedan en espera las nuevas generaciones y no se modifican imágenes ni videos en este tramo.
