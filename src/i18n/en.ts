@@ -1313,6 +1313,7 @@ export const en: Translation = {
     pdfQaUnavailable: 'No PDF reader is available. Install one and try again.',
     pdfQaNotAllowed: 'This document is not allowed to open from Library.',
     pdfQaFailed: 'The test PDF could not be opened.',
+    pdfQaViewerOpen: 'The previous PDF viewer is still open. Close it and try again.',
   },
   foodPhoto: {
     note: 'Illustrative picture. The portion and the nutrition values are those of your log.',

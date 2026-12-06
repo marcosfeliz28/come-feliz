@@ -4,7 +4,7 @@ export function libraryPdfQaEnabled(platform: string, applicationId: string | nu
   return platform === 'android' && applicationId === 'com.marcosfeliz.comefeliz.qa';
 }
 
-/** One controller per mounted button; the native port resolves only after Activity return. */
+/** One controller per mounted button; the native port resolves on Activity return, on foreground return or on timeout. */
 export function createLibraryPdfQaController(port: LibraryPdfPort) {
   let busy = false;
   return {

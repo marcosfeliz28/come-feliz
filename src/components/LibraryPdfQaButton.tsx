@@ -3,11 +3,14 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Platform } from 'react-native';
 
+import type { LibraryPdfPort } from '../lib/libraryPdf';
 import { createLibraryPdfQaController, libraryPdfQaEnabled } from '../lib/libraryPdfQa';
 import { Button } from './ui';
 
-/** Integration slot for Biblioteca/diagnostics; never adds a public route. */
-export function LibraryPdfQaButton() {
+const loadAndroidPort = async (): Promise<LibraryPdfPort> => (await import('../lib/libraryPdfIntent')).androidLibraryPdfPort;
+
+/** Integration slot for Biblioteca/diagnostics; never adds a public route. `loadPort` is for tests only. */
+export function LibraryPdfQaButton({ loadPort = loadAndroidPort }: { loadPort?: () => Promise<LibraryPdfPort> } = {}) {
   const { t } = useTranslation();
   const controller = useRef<ReturnType<typeof createLibraryPdfQaController> | null>(null);
   const pending = useRef(false);
@@ -19,12 +22,13 @@ export function LibraryPdfQaButton() {
     setBusy(true);
     try {
       if (!controller.current) {
-        const { androidLibraryPdfPort } = await import('../lib/libraryPdfIntent');
-        controller.current = createLibraryPdfQaController(androidLibraryPdfPort);
+        controller.current = createLibraryPdfQaController(await loadPort());
       }
       const result = await controller.current.open(Platform.OS, applicationId);
       if (result.status === 'unavailable') Alert.alert(t('diagnostics.pdfQaUnavailable'));
       else if (result.status === 'not_allowed') Alert.alert(t('diagnostics.pdfQaNotAllowed'));
+      else if (result.status === 'viewer_busy') Alert.alert(t('diagnostics.pdfQaViewerOpen'));
+      // 'returned' (also when the viewer's result is unknown: foreground return or timeout): just re-enable.
     } catch {
       Alert.alert(t('diagnostics.pdfQaFailed'));
     } finally {

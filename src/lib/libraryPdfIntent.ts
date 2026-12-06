@@ -1,16 +1,33 @@
 import { startActivityAsync } from 'expo-intent-launcher';
+import { AppState } from 'react-native';
 
-import type { LibraryPdfIntent, LibraryPdfPort } from './libraryPdf';
+import { awaitActivityReturn, type ActivityReturnDeps } from './activityReturn';
+import { LibraryPdfViewerBusyError, type LibraryPdfIntent, type LibraryPdfPort } from './libraryPdf';
 import { materializeBundledLibraryPdf } from './libraryPdfAndroid';
 
-export async function launchLibraryPdfView(intent: LibraryPdfIntent): Promise<void> {
+const ALREADY_STARTED = 'E_ACTIVITY_ALREADY_STARTED';
+
+export async function launchLibraryPdfView(
+  intent: LibraryPdfIntent,
+  deps: ActivityReturnDeps = { appState: AppState },
+): Promise<void> {
   // startActivityAsync uses startActivityForResult: it settles on Activity return,
-  // not at launch. Canceled is an ordinary Back/return, not a missing viewer.
-  await startActivityAsync(intent.action, {
-    data: intent.data,
-    type: intent.type,
-    flags: intent.flags,
-  });
+  // not at launch, and some viewers (Firefox on a ZTE, QA) return late or never.
+  // So this also settles when the app is back in front or after a timeout
+  // (awaitActivityReturn). Canceled is an ordinary Back/return, not a missing viewer.
+  try {
+    await awaitActivityReturn(
+      () => startActivityAsync(intent.action, {
+        data: intent.data,
+        type: intent.type,
+        flags: intent.flags,
+      }),
+      deps,
+    );
+  } catch (error) {
+    if ((error as { code?: unknown } | null)?.code === ALREADY_STARTED) throw new LibraryPdfViewerBusyError();
+    throw error;
+  }
 }
 
 export const androidLibraryPdfPort: LibraryPdfPort = {

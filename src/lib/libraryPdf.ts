@@ -31,7 +31,19 @@ export type LibraryPdfPort = {
 export type LibraryPdfOpenResult =
   | { status: 'opened'; release: () => Promise<void> }
   | { status: 'not_allowed' }
+  | { status: 'viewer_busy' }
   | { status: 'unavailable' };
+
+/**
+ * The native launcher still holds the result slot of an earlier viewer that never returned (Android keeps it
+ * until that Activity finishes). Not a missing viewer: the UI asks to close the open one instead.
+ */
+export class LibraryPdfViewerBusyError extends Error {
+  constructor() {
+    super('library_pdf_viewer_busy');
+    this.name = 'LibraryPdfViewerBusyError';
+  }
+}
 
 const CATALOG: Record<LibraryPdfId, LibraryPdfDescriptor> = {
   'library-fixture-v1': {
@@ -76,13 +88,14 @@ export async function openLibraryPdf(
       flags: FLAG_GRANT_READ_URI_PERMISSION,
     });
 
-    // The consumer owns the lease. The Android adapter resolves only when the
-    // viewer returns; at that point the QA controller releases the file.
+    // The consumer owns the lease. The Android adapter resolves when the viewer
+    // returns, when the app is back in the foreground or after a timeout with the
+    // app in front (src/lib/activityReturn.ts); then the QA controller releases the file.
     return { status: 'opened', release };
-  } catch {
+  } catch (error) {
     if (lease) {
       try { await once(lease.release)(); } catch { /* Cleanup failure must not reject the UI action. */ }
     }
-    return { status: 'unavailable' };
+    return { status: error instanceof LibraryPdfViewerBusyError ? 'viewer_busy' : 'unavailable' };
   }
 }

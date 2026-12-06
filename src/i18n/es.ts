@@ -1311,6 +1311,7 @@ export const es = {
     pdfQaUnavailable: 'No hay un lector de PDF disponible. Instala uno e inténtalo de nuevo.',
     pdfQaNotAllowed: 'Este documento no está autorizado para abrirse desde Biblioteca.',
     pdfQaFailed: 'No se pudo abrir el PDF de prueba.',
+    pdfQaViewerOpen: 'El visor del PDF anterior sigue abierto. Ciérralo y vuelve a intentarlo.',
   },
   foodPhoto: {
     note: 'Imagen ilustrativa. La porción y los valores nutricionales corresponden a tu registro.',
