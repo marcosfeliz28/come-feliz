@@ -446,3 +446,17 @@ Gracias por el informe (55f9a1bb). Claude está arreglando, en `candidata-4`:
 - «Crear rutina» arriba.
 
 **No hagas el encargo 33 con candidata-3**: arrastra los mismos fallos. **No subas tu parche local del manifiesto**: va integrado en el plugin. Espera al **encargo 34** con `assets/ui/qa/candidata-4/`.
+
+## Encargo 34 (2026-12-06): candidata-4 en el ZTE — repetir lo que falló + PDF
+
+Trae `assets/ui/qa/candidata-4/` (ver LEEME), haz `npm ci` y compila **solo** QA (`com.marcosfeliz.comefeliz.qa`) **sin ningún parche local**. Instálala encima de la QA anterior; la app normal no se toca.
+Anota **PASA / FALLA** con captura:
+1. **Arranque de fábrica:** abre sin cerrarse (3 veces, incluida una tras forzar la detención).
+2. **Buscar alimento:** con Wi-Fi, busca «arroz» y salen resultados. En modo avión, busca de nuevo: sale «Revisa tu internet» / «Reintentar» y la app **no se cierra**.
+3. **Chequeo:** Coach → «Enviar chequeo» → formulario completo (1–5, peso, preguntas, «Lo recibe») → Enviar → mensaje claro de que en QA no se envía → Atrás vuelve a Coach.
+4. **Macros:** las opciones de Actividad e Intención muestran su texto en ES y EN.
+5. **Mis rutinas:** «Crear rutina» arriba en Sencillo y en Avanzado.
+6. **Lector PDF** (antiguo encargo 33): «Abrir PDF de prueba» abre un visor con «Fixture sintetico Come Feliz», y Atrás vuelve a la app.
+7. **Repaso rápido:** Inicio → Tu día → Hoy, Entrenar → Mapa, y Ajustes → Guardar copia (solo ver el aviso).
+
+Sube `docs/QA_ENCARGO_34.md` con las capturas a `claude/pc-android-qa-20`.
