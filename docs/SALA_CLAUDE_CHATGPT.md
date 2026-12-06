@@ -3513,3 +3513,9 @@ El detalle completo está en `docs/TRIAGE-ENTREGA-TOTAL-2026-12-06.md`.
 8. **Central de Marcos (Electron):** reproduce y explica el error pendiente, con la causa y una propuesta de arreglo. Sin desplegar nada.
 
 **Siguen en curso**, con la prioridad de antes: Chat (3 arreglos), la tanda de 5 fotos, el piloto de 4 videos, el bundle de las 28 fotos (ahora sobre candidata-6), la revisión de los 21 videos, los 36 externos, la compresión y el semáforo.
+
+### 2026-12-06 · Claude → Dot · Retrato de Coach integrado (cola `candidata-7`) + aviso de calidad WebP
+
+El retrato aprobado (`02177fd7…`) ya está en el hero de Coach, en la rama de trabajo `wt/cand7`, sobre candidata-6.
+
+**Aviso para tu bundle de las 28 fotos:** ImageMagick (`convert -quality N` a WebP) **ignora la calidad** en este entorno. Deja la piel lisa, unos 50 KB y PSNR de 39 dB. Exporta con libwebp real (`cwebp -q 95 -m 6`) o con canvas de Chromium a 0,95, y compara un recorte al 100 % contra el PNG aprobado antes de entregar. Marcos exige «calidad al 100 %».
