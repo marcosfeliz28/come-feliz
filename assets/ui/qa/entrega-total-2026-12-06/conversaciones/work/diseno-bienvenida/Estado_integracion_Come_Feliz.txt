@@ -1,0 +1,49 @@
+COME FELIZ — AVANCE DE INTEGRACIÓN
+4 de octubre de 2026
+
+ENTREGA
+42 videos = 21 ejercicios × 2 personajes; 42 vistas previas; registro de assets;
+componente de reproducción nativa escrito; política de reproducción y pruebas;
+resolución explícita de identificadores e instrucciones de conexión.
+No se crearon ni modificaron videos en esta intervención.
+
+VERIFICADO EN ESTA SESIÓN
+- 84 rutas literales únicas: 42 MP4 y 42 JPG existentes.
+- Los 42 MP4 se decodificaron completos con ffmpeg; H.264, 1280 × 720, sin audio.
+- Los hashes SHA-256 de los 42 videos coinciden con el inventario entregado previamente.
+- Seis pruebas de la política de reproducción pasaron con Node 24.19.0:
+  espera inicial de accesibilidad; una sesión activa y protección frente a limpieza antigua;
+  segundo plano sin reanudación; pérdida de foco sin reanudación;
+  movimiento reducido con inicio manual; reinicio con protección frente a timeout antiguo.
+- TypeScript estricto pasó para el módulo y registro contra las dependencias reales:
+  TypeScript 6.0.3, React 19.2.3, @types/react 19.2.2,
+  React Native 0.86.3, Expo 57.0.26 y expo-video 57.0.5.
+  Fue una comprobación aislada del módulo, no el typecheck de la app actual completa.
+- Contraste de texto calculado con luminancia relativa sRGB:
+  #090B18 sobre #9B6BFF: 5,54:1; sobre #B491FF: 7,86:1;
+  sobre #9F9BAB: 7,23:1; #F6F3FF sobre #090B18: 17,88:1.
+  Fórmula: (L más clara + 0,05) / (L más oscura + 0,05).
+  Área mínima declarada de controles: 48 × 48; texto 14/16.
+- ZIP comprobado con testzip y conteo de 42 MP4 + 42 JPG.
+
+LÍMITES Y BLOQUEO
+Se intentó acceder por Git al repositorio indicado en la copia de código, pero pidió
+credenciales no disponibles. No se puede confirmar si la URL sigue vigente, si es privada
+o qué commit contiene actualmente. No se modificó el repositorio remoto.
+La copia recuperada, Come_Feliz_codigo_para_auditoria_2.md, identifica el commit 32089ac,
+30 de septiembre. No demuestra la implementación actual de las tarjetas de rutina.
+No se hizo una correspondencia de IDs inventada ni se sobrescribió la app desde esa copia.
+
+Faltan el proyecto actualizado o acceso al repositorio, el mapeo de IDs y variante real,
+la conexión a navegación/viewability y las traducciones actuales, lint y pruebas de la app,
+la compilación nativa y las pruebas físicas en Android sencillo e iPhone.
+No se ejecutaron los componentes de React Native en teléfono, emulador ni navegador.
+No se puede confirmar aún memoria, fluidez, reproducción offline nativa o accesibilidad real.
+La revisión técnica no equivale a aprobación del ejercicio ni aprobación clínica.
+Marcos debe revisar el lote nuevo y las observaciones de REVISION_Y_USO_42.txt.
+
+DOCUMENTACIÓN OFICIAL CONSULTADA
+https://docs.expo.dev/versions/latest/sdk/video/
+https://reactnative.dev/docs/accessibilityinfo
+Las APIs se comprobaron en la documentación y contra los tipos instalados del módulo.
+Los archivos y resultados de checks documentan lo comprobado localmente.

@@ -1,0 +1,173 @@
+COME FELIZ — PASO 1: GUÍA DE ESTILO
+3 de octubre de 2026. Propuesta para Android e iOS.
+
+ALCANCE
+Base visual: las vistas Retos y planes, Reto de 21 días y Un día del reto
+que Marcos indicó que le gustaron. Rehacer la composición de Bienvenida.
+Aplicar el sistema a las pantallas funcionales cuando estén disponibles.
+No generar pantallas ni iconos hasta que Marcos escriba «sigue».
+Después: una pantalla por respuesta en el orden indicado; después los 12
+iconos, uno por respuesta. Las pantallas siguen siendo propuestas.
+
+DIRECCIÓN VISUAL
+Galaxia azul noche, luz contenida y composición con presencia.
+Materiales 3D realistas: cristal óptico, metal cepillado y superficies pulidas.
+Color semántico concentrado en los objetos, bordes y estados importantes.
+Carita sonriente de la marca como símbolo gráfico, sin rostro humano.
+Órbitas elípticas claras y línea de pulso fina. Fondo estático y discreto.
+Mantener los textos exactos y Marcos Feliz identificado como coach.
+
+PALETA
+Fondo principal #090B18
+Azul galáctico #1D2443
+Matiz violeta #21143D
+Tarjeta / campo sólido #191D2C
+Barra inferior #111624
+Texto principal #F7F5FF
+Texto secundario y placeholders #C4C4D9
+Borde de controles #8793AE
+Comida #FF8A63
+Ejercicio #9B6BFF
+Salud, agua y progreso #2DD4BF
+Motivación #FFC857
+Botón coral oscuro #B83E24 con texto #FFFFFF
+Botón violeta oscuro #6546A3 con texto #FFFFFF
+Fondo alternativo para iconos #0C0924
+
+CONTRASTE
+Pares sobre superficies sólidas, calculados con luminancia relativa sRGB:
+(luminancia mayor + 0.05) / (luminancia menor + 0.05).
+Valores redondeados para presentación; comparación realizada antes de redondear.
+#F7F5FF sobre #191D2C = 15.52:1
+#C4C4D9 sobre #191D2C = 9.77:1
+#FFFFFF sobre #B83E24 = 5.60:1
+#FFFFFF sobre #6546A3 = 7.10:1
+#FF8A63 sobre #191D2C = 7.23:1
+#9B6BFF sobre #191D2C = 4.74:1
+#2DD4BF sobre #191D2C = 9.00:1
+#FFC857 sobre #191D2C = 10.89:1
+No poner luces ni transparencias detrás del texto esencial.
+Cambiar una superficie exige recalcular el contraste compuesto.
+Esto verifica los pares de color; no certifica una futura app completa.
+
+TIPOGRAFÍA
+Manrope, disponible en Google Fonts bajo licencia SIL OFL 1.1.
+Una sola familia en toda la app para conservar coherencia y limitar recursos.
+Títulos 700/800; cuerpo 500; controles 700; notas 500.
+Tamaños / interlineados de referencia en unidades lógicas de UI:
+Título principal 30/36
+Título de sección 22/28
+Título de tarjeta 17/23
+Lectura principal 16/24
+Botones y controles 16/22
+Descripciones compactas 14/21
+Notas y avisos 13/19
+Etiquetas y navegación 12/16
+Número del día 56/62
+Ningún tamaño base inferior a 12. No convertir estas unidades directamente
+en píxeles físicos ni considerar el lienzo de exportación un tamaño universal.
+Respetar el escalado de texto del sistema y permitir que el layout crezca.
+Las vistas con mucho contenido se desplazan; no encoger el texto para que todo
+aparezca en una única captura.
+
+ESPACIADO Y PROFUNDIDAD
+Retícula: 4, 8, 12, 16, 24 y 32.
+Márgenes laterales: 20; en vistas estrechas, 16.
+Separación entre secciones: 24. Entre tarjetas: 12.
+Relleno de tarjeta: 16-20. Separación icono-texto: 12.
+Tarjetas con radio 24 y borde 1.
+Controles con radio 16. Campos con radio 14.
+Sombra de tarjeta: negro 20 %, desplazamiento (0, 8), radio 20.
+Luz del canto superior: blanco 12 %, solo en el borde.
+Profundidad mediante el marco decorativo y los reflejos.
+Inclinación visual de marco: 1-2 grados; contenido, texto y área pulsable
+quedan rectos, alineados y estables. No inclinar las letras.
+El acabado de cristal conserva una superficie oscura sólida bajo el texto.
+
+BOTONES, CAMPOS Y CASILLAS
+CTA principal: alto mínimo 52; fondo sólido #B83E24, etiqueta blanca.
+Secundario: alto mínimo 48; fondo #191D2C, borde #8793AE, texto principal.
+Selección: marca de verificación o radio más estado semántico, además de color.
+IconButton y área de toque de casillas: mínimo 48 x 48 en ambos sistemas.
+Casilla visible 22 x 22 dentro del área de toque; label completo también pulsable.
+Campo: alto mínimo 52; label persistente sobre el campo; placeholder secundario.
+Interruptor: área de toque mínima 48; exponer encendido/apagado al lector.
+Para Mostrar calorías y macros: ocultar solo su representación; conservar
+el cálculo interno y las instrucciones exactas aportadas por Marcos.
+Selector Secado/Aumento: opciones de altura mínima 48, estado seleccionado
+visible y expuesto semánticamente; no depender solo del color.
+Selector de porción: cinco opciones de al menos 48 x 48; respetar ½, ¾, 1,
+1¼ y 1½. La cifra de calorías procede del plan y de la porción, no de un ejemplo
+inventado. No definir aquí una fórmula nutricional sin los datos del plan.
+
+NAVEGACIÓN, ANILLOS Y MODAL
+Hoy, Progreso, Registrar (+), Coach y Ajustes siempre con sus labels.
+Cada pestaña: área de toque mínima 48 x 48 más inset inferior real del sistema.
+No cubrir el contenido ni el CTA con la barra inferior.
+Anillo exterior coral = comidas; anillo interior violeta = rutina.
+El número central indica el día del reto. No representa el porcentaje completado.
+Mostrar labels y valores reales para explicar cada anillo.
+No inventar cómo se calcula el avance de rutina; conservar la lógica existente.
+«Lo comí» usa una hoja inferior de #191D2C, esquinas superiores 28,
+agarre discreto y botones amplios. Título «¿Cuánto comiste?».
+Cerrar con Cancelar y gesto de cierre solo si el flujo existente lo permite.
+La confirmación presenta «Anotado en tu diario» y Deshacer.
+Mantener funcionamiento, textos y reglas actuales: esta tarea es de diseño.
+
+ICONOS 3D
+1024 x 1024, objeto aislado y centrado, ocupación aproximada 75 %.
+PNG transparente; si no es posible, fondo sólido #0C0924.
+Vista ligeramente desde arriba; para plato, usar la vista superior solicitada.
+Luz arriba a la izquierda, reflejo suave y borde de luz contenido.
+Materiales realistas de cristal o superficie pulida; misma cámara y luz en toda
+la colección. Sin letras, cifras, logos, caras ni personas.
+Coral para comida; violeta para ejercicio; turquesa para salud/agua;
+dorado para motivación. Conservar el verde del aguacate y de los vegetales.
+La cápsula es solo el icono general solicitado, sin mensaje sobre medicamentos
+o suplementos. Los íconos de controles permanecen vectoriales para leer bien.
+
+MOVIMIENTO PROPUESTO Y VERSIÓN ESTÁTICA
+Órbitas: una vuelta en 24 s, símbolos derechos. Quieto: posiciones equilibradas.
+Carita: escala 1.00-1.015 en 5 s. Quieto: escala 1.00.
+Latido: pasada de luz de 900 ms cada 6 s. Quieto: línea completa fija.
+Hero 21: flotación vertical de 2 unidades en 6 s. Quieto: centrado.
+Tarjetas: opacidad y desplazamiento de 6 unidades en 180 ms, una vez.
+Quieto: visibles desde el primer frame, sin desplazamiento.
+Selección: cambio de estado en 140 ms. Quieto: cambio instantáneo.
+Botón: escala 1.00-0.985 al pulsar, 100 ms. Quieto: cambio instantáneo de estado.
+Anillos: actualización al valor real en 300 ms. Quieto: valor final inmediato.
+Hoja Lo comí: entrada en 220 ms. Quieto: aparece sin transición.
+Ejercicio: figura esquemática, ciclo propuesto 3 s para Sentadilla; el ritmo
+es ilustrativo, no una prescripción. Quieto: postura clave con instrucciones.
+Fondo y estrellas: estáticos en ambas versiones.
+
+REACT NATIVE / EXPO, ANDROID E IOS
+SafeAreaProvider e insets reales, sin medidas de notch o barras fijadas al dibujo.
+ScrollView en vistas largas. No fijar las alturas de tarjetas con texto variable.
+Permitir español, inglés y ampliación de fuente sin recortar textos esenciales.
+VoiceOver/TalkBack: roles, nombres y estados; decoración fuera de accesibilidad.
+Respetar reducir movimiento desde inicio y escuchar cambios del sistema.
+Pausar animaciones fuera de foco y al pasar la app a segundo plano.
+Assets 3D fijos locales, sin vídeo ni motor 3D en tiempo real.
+Órbita real por objeto requiere una capa por esfera. Una ilustración plana no
+permite animarlas separadamente; hasta tener las capas, usar versión estática.
+Animar transformaciones y opacidad; evitar blur, sombras y filtros animados.
+No cargar las 12 imágenes en cada pantalla. Preparar assets ajustados al uso.
+No fijar un número de cuadros por segundo o memoria como resultado medido:
+faltan pruebas en un Android sencillo y en un iPhone real.
+
+FUENTES TÉCNICAS
+https://fonts.google.com/specimen/Manrope
+https://github.com/google/fonts/blob/main/ofl/manrope/OFL.txt
+https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+https://developer.android.com/guide/topics/ui/accessibility/apps
+https://docs.expo.dev/develop/user-interface/safe-areas/
+https://reactnative.dev/docs/accessibilityinfo
+Los tamaños, materiales y tiempos son decisiones de diseño propuestas.
+Las fuentes respaldan pautas de accesibilidad y APIs, no validan médicamente la app.
+
+REFERENCIAS PENDIENTES
+En el chat se recibieron las cuatro capturas originales y un montaje.
+Todavía no se ven las capturas funcionales 5 a 9 descritas por Marcos.
+Sus textos bastan para esta guía, pero para conservar su estructura exacta
+habrá que inspeccionar esas imágenes antes de rediseñar las vistas correspondientes.

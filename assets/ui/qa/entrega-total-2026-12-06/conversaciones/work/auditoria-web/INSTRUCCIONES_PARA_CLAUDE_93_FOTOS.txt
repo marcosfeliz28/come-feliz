@@ -1,0 +1,86 @@
+COME FELIZ — ENTREGA Y CONTINUACIÓN PARA CLAUDE
+Fecha: 2 de octubre de 2026
+
+Estado del pedido de 153 fotos: 93 aprobadas y 60 pendientes.
+Hay 94 alimentos con generación completada: uno no pasó la revisión.
+Las primeras cuatro tandas están completas (20 cada una). La quinta contiene
+13 aprobadas de 20. La sexta, séptima y octava todavía no tienen fotos aprobadas.
+No confundir estas 93 adicionales con las 21 entregadas anteriormente.
+
+ENTREGA
+Usa los ZIP Para_Claude para integrar las versiones WebP de 1024 y 384 píxeles.
+Los originales son PNG nativos de 1024 × 1024, ajuste 1K y calidad máxima de
+Higgsfield GPT Image 2.5. Los ZIP de originales se dividen en partes independientes
+porque 20 PNG nativos exceden 20 MB. No se recortaron, retocaron ni reescalaron
+los originales. Extrae todas las partes de cada tanda a una misma carpeta.
+Cada parte contiene fotos completas y PROCEDENCIA.json; no hay que unir bytes.
+PAQUETES.json identifica nombres exactos, tamaños, cantidades y SHA-256 de los ZIP.
+
+CORRECCIONES
+Se repitieron pescado frito (cola completa), yautía hervida (textura de yautía),
+casabe (madera sin plato) y tamal (hoja seca de maíz). Los originales anteriores
+quedaron descartados. La proteína en polvo b-whey.png también se descartó porque
+faltaba el cacito; requiere una nueva generación, y NO está en los ZIP aprobados.
+
+PENDIENTES
+PENDIENTES_60.json contiene índices originales, nombres exactos, descripciones y
+parámetros completos para continuar. El índice 97 requiere repetición; los otros
+59 no se generaron. No marcar estas tandas como completadas ni crear sustitutos.
+No volver a generar los 93 índices aprobados, salvo rechazo posterior justificado.
+Saldo confirmado: 3 créditos. Cada generación con los ajustes pedidos requiere
+5 créditos; estimación para 60 pendientes: 300 créditos, sin nuevas repeticiones.
+Higgsfield rechazó peticiones por saldo insuficiente. No se compró ningún plan.
+Información del proveedor: https://higgsfield.ai/mcp-pricing
+
+AL CONTINUAR EN HIGGSFIELD
+Comprobar primero el saldo y la disponibilidad de GPT Image 2.5. Mantener 1:1,
+resolution=1k, quality=max, count=1 y la referencia de estilo documentada.
+Ejecutar primero los 7 pendientes de la tanda 5, después tandas 6, 7 y 8.
+Leer las herramientas y skills disponibles; no inventar nombres ni capacidades.
+Generar un archivo por alimento. Registrar el job_id antes de intentar reenvíos;
+no reenviar una petición con estado desconocido. Esperar las generaciones activas,
+revisar todos los alimentos, rechazar errores y actualizar las procedencias.
+Las excepciones de hoja, tabla, vaso o cacito prevalecen sobre el estilo común.
+Mantener PNG exactos; preparar WebP como derivados separados. Verificar hashes,
+dimensiones, lectura de las imágenes y ZIP; repartir originales en partes <20 MB.
+
+INTEGRACIÓN
+Las instrucciones siguientes se aplican únicamente a las 93 fotos aprobadas.
+Para los 60 pendientes, conservar el respaldo actual hasta recibir una foto válida.
+
+CLAUDE — INTEGRAR FOTOS ESPECÍFICAS DE COME FELIZ
+
+Las imágenes son sintéticas ilustrativas, generadas con Higgsfield GPT Image 2.5,
+ajuste 1K y calidad máxima. Consulta sus dimensiones efectivas en PROCEDENCIA.json.
+Los PNG originales mantienen exactamente los bytes recibidos del proveedor.
+Los ZIP de originales se dividen en partes independientes de menos de 20 MB.
+Cada parte contiene fotos completas: no son fragmentos que debas recomponer.
+
+1. Lee PROCEDENCIA.json y manifest.json. Comprueba cada archivo con sus dimensiones,
+   tamaño y SHA-256 antes de integrarlo. Usa los nombres exactos de esta tanda.
+2. Revisa el repositorio real, AGENTS.md, CLAUDE.md y package.json. Copia las imágenes
+   optimizadas según sus convenciones y fusiona src/components/foodPhotos.ts sin
+   borrar su lógica. integration/foodPhotos.reference.ts es una referencia de imports.
+3. Asigna cada clave a su alimento revisado por ID real del catálogo, no mediante
+   subcadenas vagas. La foto específica tiene prioridad sobre la foto de grupo.
+   integration/ASIGNACIONES.json da la clave, nombre y recurso; resuelve IDs reales.
+4. Comparte el mapeo en Hoy, búsqueda, ficha, Tu plato e ideas. Mantén dibujos como
+   respaldo por recurso ausente, carga fallida o alimento desconocido.
+5. Los 13.500 alimentos generales citados en el pedido no están cubiertos por estas
+   tandas. No afirmes cobertura universal ni sustituyas sus dibujos automáticamente.
+6. Fotos visualmente parecidas (atún en agua o aceite, yogur entero o descremado,
+   carne 80/20) no certifican su composición. Nutrientes, alérgenos, ingredientes
+   y porciones provienen exclusivamente del registro del alimento, nunca de la foto.
+   Aviso visible: “Imagen ilustrativa. La porción y los valores nutricionales
+   corresponden a tu registro”. No deduzcas una valoración de salud por su aspecto.
+7. Listas: miniaturas WebP de 384. Fichas: WebP de 1024, reservando aspect-ratio y
+   dimensiones para evitar saltos. No deformes imágenes ni cortes el sujeto.
+   Evita cargar PNG originales en listas. Foco, contraste y alt deben ser accesibles.
+8. Conserva el avatar MF. Añade el anexo a docs/AUDITORIA.md sin borrar lo anterior.
+   Anota el origen por archivo, fecha real de integración y comprobaciones ejecutadas.
+9. Usa skills de frontend, accesibilidad y pruebas si están disponibles, leyendo sus
+   instrucciones. No inventes plugins ni resultados. Las fotos ya están generadas.
+10. Ejecuta build y checks del proyecto; verifica fotos, fallback y persistencia de
+    nutrientes, modo móvil y modo sin conexión según su soporte real. Entrega capturas
+    implementadas y lista de archivos modificados. No presentes recursos preparados
+    como una integración ya realizada. No publiques sin autorización correspondiente.

@@ -1,0 +1,93 @@
+CLAUDE — INTEGRAR LAS 21 FOTOS DE COME FELIZ
+
+Entrega actualizada: 2 de octubre de 2026. Conserva las primeras 18 fotos y añade
+huevo-frito.jpg, huevo-revuelto.jpg y aceite.jpg. Las tres nuevas se generaron con
+Higgsfield, modelo GPT Image 2.5, calidad máxima y resolución 4K solicitada.
+Los tres originales nuevos miden efectivamente 2880 × 2880 píxeles: la etiqueta
+“4K” del proveedor no significa aquí un archivo de 4096 píxeles por lado.
+Consulta las dimensiones efectivas de cada original en manifest.json. Las primeras
+18 conservan sus originales de 1254 × 1254. No atribuyas 4K a toda la colección.
+Son imágenes sintéticas ilustrativas; no son fotografías de porciones medidas.
+
+1. CONTEXTO Y ARCHIVOS
+Lee LEEME.txt, manifest.json y docs/FOTOS_PARA_CHATGPT_21_RECIBIDO.md. Revisa
+AGENTS.md, CLAUDE.md, package.json y src/components/foodPhotos.ts del repositorio.
+Las instrucciones de este archivo aclaran dos ambigüedades del briefing recibido:
+la cuchara está permitida exclusivamente en aceite; la foto de aceite no representa
+literalmente mantequilla o margarina, ni el revuelto representa una tortilla.
+No regeneres las fotos ni cambies el perfil nutricional para adaptarlo a ellas.
+
+2. RECURSOS
+Copia assets/food-photos/ al proyecto según sus convenciones. Hay 21 JPG de
+1024 × 1024, 21 WebP de 1024 × 1024 y 21 miniaturas WebP de 384 × 384.
+Mantén exactamente los nombres del catálogo. Usa WebP y miniaturas cuando
+el stack los admita; evita descargar simultáneamente todas las variantes.
+Come_Feliz_21_Fotos_Originales.zip conserva los 21 PNG originales, sin retoques.
+
+3. MAPEO ESPECÍFICO ANTES DEL GRUPO
+Fusiona integration/foodPhotos.reference.ts con src/components/foodPhotos.ts;
+adapta las rutas de imports, contratos y tipos. No sobrescribas lógica existente.
+Elige por identificador real y metadatos curados del catálogo; no por coincidencias
+vagas de texto. Prioridad: foto específica curada > preparación exacta > categoría
+ilustrativa autorizada > dibujo existente. Revisa asignaciones genéricas antiguas
+de huevos para que no tapen huevo frito o revuelto.
+
+- Huevo hervido: huevos.jpg.
+- Huevo frito: huevo-frito.jpg.
+- Huevo revuelto / revoltillo: huevo-revuelto.jpg.
+- Aceite vegetal: aceite.jpg.
+- Tortilla de huevo / omelet: conservar dibujo, salvo foto específica aprobada.
+- Mantequilla / margarina: conservar dibujo; si se usa aceite en un resumen de
+  categoría amplia, decir explícitamente “Imagen ilustrativa de grasas añadidas”.
+- Otros huevos sin preparación conocida: dibujo o foto de grupo expresamente
+  curada y rotulada como ilustrativa; no fingir que todos son huevos hervidos.
+
+Aplica una única selección compartida en Hoy, búsqueda, ficha, Tu plato e ideas.
+Una foto de mango no es manzana; pollo no es pavo; mangú no es papa. Permite
+la ilustración de categoría solo cuando el contexto y su aviso la hagan clara.
+Mantén los dibujos como respaldo por archivo ausente, error o categoría desconocida.
+
+4. VERACIDAD Y PRIVACIDAD
+La imagen no determina gramos, calorías, macros, vitaminas, minerales, ingredientes,
+alérgenos ni salud. Mantén esos datos ligados al registro nutricional y porción real.
+Texto visible sugerido: “Imagen ilustrativa. La porción y los valores nutricionales
+corresponden a tu registro”. Si muestra otro alimento del grupo, indica el grupo.
+Conserva el avatar MF: no se ha creado ni aprobado un retrato real de Marcos.
+
+5. PRESENTACIÓN Y RENDIMIENTO
+Miniaturas cuadradas sin deformación; reserva width/height o aspect-ratio para
+evitar saltos. En cabeceras anchas usa contain o un recorte probado que conserve
+el sujeto. Carga diferida fuera de la primera pantalla y decoding asíncrono donde
+sea compatible. No empaquetes PNG de alta resolución en las listas móviles.
+No cambies el estilo global ni las pantallas fuera del alcance de integrar fotos.
+
+6. ACCESIBILIDAD
+Si la foto repite un nombre visible y es decorativa, alt vacío. Si aporta contenido,
+describe lo visible, sin llamar mantequilla a una foto de aceite. El aviso ilustrativo
+debe ser legible y no vivir exclusivamente en alt. Conserva foco y contraste.
+
+7. AUDITORÍA
+Añade integration/ANEXO_AUDITORIA.txt a docs/AUDITORIA.md sin borrar lo anterior.
+Registra la procedencia por archivo: 18 ChatGPT, 3 Higgsfield. Anota solo los archivos
+realmente integrados y las pruebas ejecutadas. El paquete documenta recursos
+preparados, no una modificación ya desplegada de la aplicación.
+
+8. SKILLS Y PLUGINS
+Usa skills de frontend, accesibilidad y pruebas si están disponibles; lee sus
+instrucciones antes de aplicarlas. No inventes nombres ni capacidades instaladas.
+Higgsfield ya produjo los tres nuevos recursos: no hace falta volver a generarlos.
+Canva solo sería opcional para un catálogo editable; esta integración no lo necesita.
+
+9. VALIDACIÓN EN EL REPOSITORIO REAL
+Verifica las 21 rutas, miniaturas, fallback y selección específica en todas las vistas.
+Prueba móvil con densidad alta, carga lenta y errores de imagen. Comprueba modo
+sin conexión solo según su soporte real, incluyendo caché o empaquetado de recursos.
+Comprueba que cambiar una foto no altere porción, nutrientes, categoría nutricional
+ni el registro guardado. Ejecuta build y checks del repositorio; añade pruebas
+significativas del mapeo si la lógica cambia. Entrega capturas reales, resultados
+y lista de archivos modificados. No inventes integración ni resultados de pruebas.
+Esta entrega no autoriza por sí sola publicar o desplegar la app.
+
+Si no tienes el repositorio, puedes preparar el cambio, pero necesitas su checkout
+para integrar y comprobar las pantallas. No presentes los mockups como capturas
+de una implementación. No declares terminada la integración antes de verificarla.

@@ -1,0 +1,37 @@
+diff --git a/src/components/macros/__tests__/MacrosScreen.test.tsx b/src/components/macros/__tests__/MacrosScreen.test.tsx
+index 6610b29127e33619a964f066e3db8e3624e4ddb6..7706b162c639cfe44b04c756243b6e3da4a8e787 100644
+--- a/src/components/macros/__tests__/MacrosScreen.test.tsx
++++ b/src/components/macros/__tests__/MacrosScreen.test.tsx
+@@ -112,3 +112,32 @@ test('the Macros entry updates its copy and preserves the guest result when chan
+     act(() => renderer.unmount());
+   }
+ });
++
++test('guest result survives Simple -> Advanced -> Simple and ES -> EN -> ES together', async () => {
++  let renderer!: ReactTestRenderer;
++  act(() => { renderer = create(<MacrosScreen />); });
++  try {
++    expect(renderer.root.findAllByProps({ children: 'guest-ready' })).not.toHaveLength(0);
++    act(() => renderer.root.findByProps({ accessibilityLabel: 'calculate' }).props.onPress());
++    expect(renderer.root.findAllByProps({ children: 'advanced-2100' })).not.toHaveLength(0);
++
++    act(() => renderer.root.findByProps({ accessibilityLabel: 'Avanzado · De pago' }).props.onPress());
++    expect(renderer.root.findAllByProps({ children: 'advanced-2100' })).not.toHaveLength(0);
++
++    await act(async () => { await i18n.changeLanguage('en'); });
++    expect(renderer.root.findByProps({ accessibilityLabel: 'Advanced · Paid' })).toBeDefined();
++    expect(renderer.root.findAllByProps({ children: 'advanced-2100' })).not.toHaveLength(0);
++
++    act(() => renderer.root.findByProps({ accessibilityLabel: 'Simple · Free' }).props.onPress());
++    const hiddenAfterSimple = renderer.root.findAll((node) => node.type === View && node.props.style?.display === 'none');
++    expect(hiddenAfterSimple).toHaveLength(1);
++    expect(hiddenAfterSimple[0].findAllByProps({ children: 'advanced-2100' })).not.toHaveLength(0);
++
++    await act(async () => { await i18n.changeLanguage('es'); });
++    expect(renderer.root.findByProps({ accessibilityLabel: 'Avanzado · De pago' })).toBeDefined();
++    expect(hiddenAfterSimple[0].findAllByProps({ children: 'advanced-2100' })).not.toHaveLength(0);
++    expect(mockStoreState).toEqual({ profile: null, goals: null });
++  } finally {
++    act(() => renderer.unmount());
++  }
++});

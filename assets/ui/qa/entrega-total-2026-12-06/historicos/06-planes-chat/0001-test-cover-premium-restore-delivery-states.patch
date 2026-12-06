@@ -1,0 +1,160 @@
+From f1c3c9de075e15e6d3ac01530f0547173c3436df Mon Sep 17 00:00:00 2001
+From: Come Feliz Internal Verify <internal-verify@localhost>
+Date: Sat, 5 Dec 2026 08:34:34 -0400
+Subject: [PATCH] test: cover premium restore delivery states
+
+---
+ .../screens/premiumRestoreDelivery.test.tsx   | 141 ++++++++++++++++++
+ 1 file changed, 141 insertions(+)
+ create mode 100644 src/__tests__/screens/premiumRestoreDelivery.test.tsx
+
+diff --git a/src/__tests__/screens/premiumRestoreDelivery.test.tsx b/src/__tests__/screens/premiumRestoreDelivery.test.tsx
+new file mode 100644
+index 00000000..12723597
+--- /dev/null
++++ b/src/__tests__/screens/premiumRestoreDelivery.test.tsx
+@@ -0,0 +1,141 @@
++import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
++
++import PremiumScreen from '../../app/premium';
++import i18n from '../../i18n';
++
++const mockPush = jest.fn();
++const mockRestore = jest.fn();
++const mockSyncPlans = jest.fn();
++const mockRefreshDelivery = jest.fn();
++const mockReadRoutineLibrary = jest.fn();
++let mockAccount: { appUserId: string } | null = { appUserId: 'account-a' };
++
++jest.mock('expo-router', () => ({
++  router: { push: (...args: unknown[]) => mockPush(...args) },
++}));
++jest.mock('react-native-safe-area-context', () => ({
++  useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
++}));
++jest.mock('@expo/vector-icons', () => {
++  const mockReact = jest.requireActual<typeof import('react')>('react');
++  return { Ionicons: () => mockReact.createElement('Icon') };
++});
++jest.mock('../../config', () => {
++  const actual = jest.requireActual<typeof import('../../config')>('../../config');
++  return { ...actual, FEATURES: { ...actual.FEATURES, plansStore: true } };
++});
++jest.mock('../../store/app', () => ({
++  useTier: () => 'free',
++  useApp: (selector: (state: { purchasedTier: 'free' }) => unknown) => selector({ purchasedTier: 'free' }),
++}));
++jest.mock('../../lib/accountState', () => ({
++  getLinkedAccount: async () => mockAccount,
++}));
++jest.mock('../../lib/purchases', () => ({
++  PAID_TIERS: ['basic', 'plus', 'coach'],
++  loadProducts: async () => ({}),
++  purchase: jest.fn(),
++  purchasesAvailable: () => true,
++  restore: (...args: unknown[]) => mockRestore(...args),
++}));
++jest.mock('../../lib/planSyncRunner', () => ({
++  syncPlans: (...args: unknown[]) => mockSyncPlans(...args),
++}));
++jest.mock('../../lib/routineDeliveryRefresh', () => ({
++  refreshRoutineDeliveriesAfterPurchaseCheck: (...args: unknown[]) => mockRefreshDelivery(...args),
++}));
++jest.mock('../../lib/routineStore', () => ({
++  readRoutineLibrary: (...args: unknown[]) => mockReadRoutineLibrary(...args),
++}));
++jest.mock('../../lib/credits', () => ({ refreshCredits: jest.fn() }));
++jest.mock('../../lib/links', () => ({ openPage: jest.fn() }));
++
++type Deferred<T> = { promise: Promise<T>; resolve: (value: T) => void };
++const deferred = <T,>(): Deferred<T> => {
++  let resolve!: (value: T) => void;
++  const promise = new Promise<T>((done) => { resolve = done; });
++  return { promise, resolve };
++};
++
++let renderer: ReactTestRenderer | null = null;
++const textOf = (node: ReactTestInstance | string): string =>
++  typeof node === 'string' ? node : node.children.map((child) => textOf(child)).join('');
++const screenText = () => renderer!.root.findAll((node) => (node.type as unknown) === 'Text').map(textOf).join('\n');
++const buttons = () => renderer!.root.findAll((node) => node.props.accessibilityRole === 'button' && typeof node.props.onPress === 'function');
++const button = (title: string) => buttons().find((node) => node.findAll((child) => textOf(child) === title).length > 0)!;
++const flush = () => act(async () => { await Promise.resolve(); await Promise.resolve(); });
++
++async function mount(language: 'es' | 'en' = 'es') {
++  await i18n.changeLanguage(language);
++  await act(async () => { renderer = create(<PremiumScreen />); });
++  await flush();
++}
++
++beforeEach(() => {
++  mockPush.mockReset();
++  mockRestore.mockReset().mockResolvedValue({ tier: 'basic', coachUntil: null });
++  mockSyncPlans.mockReset().mockResolvedValue({ status: 'ok', purchasesChecked: true, at: 1 });
++  mockRefreshDelivery.mockReset().mockResolvedValue({ status: 'verified', ownerAppUserId: 'account-a' });
++  mockReadRoutineLibrary.mockReset().mockResolvedValue({
++    ownerAppUserId: 'account-a',
++    routines: [{ id: 'routine-1', name: 'Fixture', items: [], origin: { kind: 'plan', grantId: 'grant-1' }, createdAt: 1, updatedAt: 1 }],
++  });
++  mockAccount = { appUserId: 'account-a' };
++});
++
++afterEach(() => {
++  if (renderer) act(() => renderer!.unmount());
++  renderer = null;
++});
++
++afterAll(() => i18n.changeLanguage('es'));
++
++test('shows restore loading, then a pending reconciliation without claiming a delivered routine', async () => {
++  const restoring = deferred<{ tier: 'basic'; coachUntil: null }>();
++  mockRestore.mockReturnValueOnce(restoring.promise);
++  mockSyncPlans.mockResolvedValueOnce({ status: 'ok', purchasesChecked: false, at: 1 });
++  await mount('es');
++
++  let restorePromise!: Promise<void>;
++  act(() => { restorePromise = button('Restaurar compras').props.onPress(); });
++  expect(buttons().some((node) => node.props.accessibilityState?.busy === true)).toBe(true);
++
++  await act(async () => { restoring.resolve({ tier: 'basic', coachUntil: null }); await restorePromise; });
++  expect(screenText()).toContain('Restauraci\u00f3n pendiente');
++  expect(screenText()).toContain('todav\u00eda no confirma la compra o el reembolso');
++  expect(button('Verificar de nuevo')).toBeDefined();
++  expect(screenText()).not.toContain('Rutina disponible');
++  expect(mockRefreshDelivery).not.toHaveBeenCalled();
++});
++
++test('renders account-changed guidance and routes its CTA to the account screen', async () => {
++  mockRestore.mockImplementationOnce(async () => {
++    mockAccount = { appUserId: 'account-b' };
++    return { tier: 'basic', coachUntil: null };
++  });
++  await mount('es');
++
++  await act(async () => { await button('Restaurar compras').props.onPress(); });
++  expect(screenText()).toContain('Cambiaste de cuenta');
++  expect(screenText()).toContain('Vuelve a la cuenta con la que comenzaste');
++  await act(async () => { button('Ir a cuenta').props.onPress(); });
++  expect(mockPush).toHaveBeenCalledWith('/settings');
++  expect(mockSyncPlans).not.toHaveBeenCalled();
++});
++
++test.each([
++  ['es', 'Restaurar compras', 'Rutina disponible', 'Abrir rutina'],
++  ['en', 'Restore purchases', 'Routine available', 'Open routine'],
++] as const)('renders the ready state in %s and opens only the reconciled routine/grant pair', async (language, restoreLabel, title, actionLabel) => {
++  await mount(language);
++
++  await act(async () => { await button(restoreLabel).props.onPress(); });
++  expect(screenText()).toContain(title);
++  await act(async () => { button(actionLabel).props.onPress(); });
++  expect(mockPush).toHaveBeenCalledWith({
++    pathname: '/coach-area/routine',
++    params: { routineId: 'routine-1', grantId: 'grant-1', returnTo: '/coach-area/plans' },
++  });
++  expect(mockSyncPlans).toHaveBeenCalledTimes(1);
++  expect(mockRefreshDelivery).toHaveBeenCalledTimes(1);
++});
+-- 
+2.56.0.windows.2
+

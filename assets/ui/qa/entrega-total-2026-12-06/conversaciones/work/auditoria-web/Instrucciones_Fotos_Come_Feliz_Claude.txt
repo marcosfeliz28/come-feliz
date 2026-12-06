@@ -1,0 +1,67 @@
+CLAUDE — INTEGRAR LAS 18 FOTOS DE COME FELIZ
+
+Las fotografías ya están generadas. Usa estos archivos; no necesitas volver a generarlas.
+Fecha de creación: 2 de octubre de 2026. Procedencia: generación de imágenes de ChatGPT.
+Son imágenes sintéticas de estilo fotográfico, no fotografías de platos reales medidos.
+
+1. Lee LEEME.txt, manifest.json y el briefing original incluido en docs/. Revisa AGENTS.md,
+CLAUDE.md, package.json y src/components/foodPhotos.ts del repositorio. Conserva sus contratos,
+convenciones de imports y categorías; el ejemplo .ts del paquete es una referencia sin integración.
+
+2. Copia assets/food-photos/ al directorio adecuado del proyecto. Los 18 JPG llevan exactamente
+los nombres del briefing: plato, arroz, habichuelas, pollo, huevos, pescado, carne, ensalada,
+viveres, tostones, avena, fruta, sopa, pan, lacteos, bebida, cafe y dulce, con extensión .jpg.
+Cada JPG mide 1024 × 1024. También hay WebP de 1024 y miniaturas de 384 para las listas.
+Usa un solo formato principal en producción según el stack; no precargues las tres versiones.
+Los PNG originales se entregan por separado y conservan la resolución nativa y sus bytes.
+
+3. Agrega los recursos a src/components/foodPhotos.ts con imports compatibles con el bundler
+real. integration/foodPhotos.reference.ts muestra las 18 entradas y descripciones; adaptar
+las rutas antes de usarlo. No sobreescribas el archivo completo si contiene lógica útil.
+Preserva los dibujos como fallback para archivo ausente, carga fallida o categoría desconocida.
+La carga fallida no debe provocar un bucle ni modificar el registro de comida.
+
+4. Conecta la selección de imagen por categoría visual curada a Hoy, búsqueda, ficha,
+Tu plato e ideas. La bandera muestra un plato mixto; habichuelas muestra legumbres rojas,
+pollo muestra pollo guisado, fruta muestra mango y viveres muestra mangú. Cuando la categoría
+incluya otros alimentos (por ejemplo lentejas, pavo, camarones, batata o manzana), identifica
+la foto como ilustrativa del grupo. No declares que es una foto exacta de ese alimento.
+Si esa asociación resulta confusa en una ficha específica, conserva el dibujo genérico.
+No deduzcas categorías con reglas vagas sobre subcadenas sin revisar los datos existentes.
+
+5. La foto no representa gramos, ingredientes, alérgenos, vitaminas, minerales, macros,
+calorías ni una valoración de salud. Mantén el cálculo nutricional exclusivamente en su
+modelo de datos y porción. Texto sugerido en Ver fuente y ¿Qué como ahora?:
+“Imagen ilustrativa de la categoría. La porción y los valores nutricionales corresponden
+a tu registro.” En una ficha donde la foto represente otro alimento, aclara también el grupo.
+
+6. Presentación: relación 1:1 para miniaturas, sin deformar; conserva bordes y el sujeto.
+En una cabecera ancha prueba object-fit: contain o un recorte controlado que no pierda
+el alimento; no estires una imagen cuadrada. Reserva width/height o aspect-ratio para
+evitar saltos de layout. Carga diferida fuera de la primera pantalla y decoding asíncrono
+donde sean compatibles. Precarga solo la imagen principal realmente necesaria.
+
+7. Accesibilidad: si el nombre de la comida ya acompaña una foto decorativa, usa alt vacío.
+Si la imagen aporta información independiente, describe el alimento visible, no uno distinto.
+El aviso de imagen ilustrativa debe poder leerse; no depende solo del atributo alt.
+Mantén foco, botones y contraste del sistema visual existente.
+
+8. Añade el contenido de integration/ANEXO_AUDITORIA.txt a docs/AUDITORIA.md,
+sin borrar la auditoría anterior. Registra fecha, origen y archivos realmente integrados.
+Las fotos se generaron una por una; el mangú tuvo una corrección visual de tono y textura.
+No hay retrato generado de Marcos: conserva sus iniciales MF hasta una foto real aprobada.
+
+9. Usa las skills de frontend, accesibilidad y pruebas del entorno si están disponibles y
+lee sus instrucciones antes de aplicarlas. Canva puede servir para edición de un catálogo
+y Higgsfield para futuras variantes, si se necesitan; esta integración ya dispone de las fotos.
+No se necesita instalar plugins para abrir el paquete ni modificar los cálculos de nutrición.
+
+10. Verifica las 18 rutas, carga de miniaturas y pantallas con conexión y sin conexión
+según el soporte real. Revisa el fallback, retina móvil, listas, recortes, datos reales y
+fotografías de categorías ampliadas. Usa los comandos del repositorio para build y checks;
+no inventes un resultado de prueba. Entrega capturas reales y lista de archivos modificados.
+No publiques o despliegues la app sin autorización para esa acción.
+
+Si falta el repositorio o no puedes extraer el ZIP, indica qué necesitas: un checkout del
+proyecto o los archivos extraídos. Los recursos están listos; la app publicada no se ha
+modificado con esta entrega. No declares completada la integración hasta comprobarla.
