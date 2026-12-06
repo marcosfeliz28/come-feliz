@@ -90,14 +90,19 @@ async function sessionToken(): Promise<string> {
  * POST with `Authorization: Bearer <session>`. If the server says the session expired or is invalid,
  * gets a new one and retries once (safe for analyze-photo: the retry reuses its Idempotency-Key).
  */
-async function authorized<T>(path: string, body: unknown, headers: Record<string, string>, timeoutMs: number): Promise<T> {
+async function authorized<T>(path: string, body: unknown, headers: Record<string, string>, timeoutMs: number, isCurrent?: () => boolean): Promise<T> {
+  const assertCurrent = () => { if (isCurrent && !isCurrent()) throw new ApiError('account_changed', 409); };
+  assertCurrent();
   const token = await sessionToken();
+  assertCurrent();
   try {
     return await request<T>(path, body, { ...headers, Authorization: `Bearer ${token}` }, timeoutMs);
   } catch (error) {
     if (!(error instanceof ApiError) || (error.code !== 'session_expired' && error.code !== 'session_invalid')) throw error;
+    assertCurrent();
     dropSession(token);
     const fresh = await sessionToken();
+    assertCurrent();
     return request<T>(path, body, { ...headers, Authorization: `Bearer ${fresh}` }, timeoutMs);
   }
 }
@@ -272,16 +277,16 @@ export function reportAiResult(payload: AiReportPayload): Promise<{ ok: boolean 
 
 export type { ChatWireMessage };
 
-export function chatInfo(): Promise<{ coachBoxKey: string; myKey: string | null }> {
-  return authorized('/v1/chat/info', {}, {}, 15_000);
+export function chatInfo(isCurrent?: () => boolean): Promise<{ coachBoxKey: string; myKey: string | null }> {
+  return authorized('/v1/chat/info', {}, {}, 15_000, isCurrent);
 }
 
-export function chatRegisterKey(publicKey: string): Promise<{ ok: boolean }> {
-  return authorized('/v1/chat/key', { publicKey }, {}, 15_000);
+export function chatRegisterKey(publicKey: string, isCurrent?: () => boolean): Promise<{ ok: boolean }> {
+  return authorized('/v1/chat/key', { publicKey }, {}, 15_000, isCurrent);
 }
 
-export function chatSend(id: string, kind: 'text' | 'audio', box: SealedBox): Promise<{ seq: number; createdAt: number }> {
-  return authorized('/v1/chat/send', { id, kind, box }, {}, 30_000);
+export function chatSend(id: string, kind: 'text' | 'audio', box: SealedBox, isCurrent?: () => boolean): Promise<{ seq: number; createdAt: number }> {
+  return authorized('/v1/chat/send', { id, kind, box }, {}, 30_000, isCurrent);
 }
 
 export function chatList(after: number, window?: { latest?: boolean; before?: number }): Promise<{ messages: ChatWireMessage[]; more: boolean }> {

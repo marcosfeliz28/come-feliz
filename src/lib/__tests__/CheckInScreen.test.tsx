@@ -8,10 +8,32 @@ import { parseCheckIn } from '../checkin';
 jest.mock('../../config', () => ({ FEATURES: { chat: false }, BRAND: { coachName: 'QA' } }));
 jest.mock('../../db/repo', () => ({ countCheckInLoggedDays: jest.fn(), latestWeight: jest.fn() }));
 jest.mock('../../store/app', () => ({ useApp: () => 'metric' }));
-jest.mock('../../lib/chatDeps', () => ({ chatDeps: {} }));
+jest.mock('../../lib/chatDeps', () => ({ checkInChatDeps: () => ({}) }));
 const mockSendChatText = jest.fn();
-jest.mock('../../lib/chatClient', () => ({ startChat: async () => ({}), sendChatText: (...args: unknown[]) => mockSendChatText(...args) }));
-jest.mock('../../lib/accountState', () => ({ getLinkedAccount: async () => ({appUserId: 'fixture'}) }));
+const mockStartChat = jest.fn(async () => ({}));
+jest.mock('../../lib/chatClient', () => ({ startChat: () => mockStartChat(), sendChatText: (...args: unknown[]) => mockSendChatText(...args) }));
+let mockEpoch = 0;
+let mockSwitching = false;
+const mockAccountListeners = new Set<(phase: 'begin' | 'end') => void>();
+const mockBegin = () => {
+  mockEpoch += 1;
+  mockSwitching = true;
+  for (const fn of mockAccountListeners) fn('begin');
+};
+const mockEnd = () => {
+  mockSwitching = false;
+  for (const fn of mockAccountListeners) fn('end');
+};
+let mockOwner = 'fixture-A';
+jest.mock('../../lib/accountState', () => ({
+  getAccountTransitionVersion: () => mockEpoch,
+  isAccountTransitioning: () => mockSwitching,
+  subscribeAccountTransition: (fn: (phase: 'begin' | 'end') => void) => {
+    mockAccountListeners.add(fn);
+    return () => { mockAccountListeners.delete(fn); };
+  },
+  getLinkedAccount: async () => ({ appUserId: mockOwner }),
+}));
 const mockBack = jest.fn();
 const mockReplace = jest.fn();
 let mockHistory = false;
@@ -33,6 +55,8 @@ afterEach(async () => {
   jest.clearAllMocks();
   mockHistory = false;
   mockFrom = undefined;
+  mockSwitching = false;
+  mockOwner = 'fixture-A';
   Object.assign(FEATURES, { chat: false });
 });
 
@@ -101,4 +125,25 @@ it.each([false, true])('comparte el peso solo con la casilla activada (%s)', asy
     ...(includeWeight ? { weightKg: 82.5 } : {}) });
   await press('common.back');
   expect(mockReplace).toHaveBeenCalledWith('/coach');
+});
+
+it('reinicia el formulario y cancela un envio sin despacho al cambiar de perfil', async () => {
+  Object.assign(FEATURES, { chat: true });
+  const unblocked = {} as Awaited<ReturnType<typeof mockStartChat>>;
+  let complete!: (session: typeof unblocked) => void;
+  mockStartChat.mockImplementationOnce(() => new Promise((done) => { complete = done; }));
+  await act(async () => { screen = create(<CheckInScreen />); });
+  const input = () => screen.root.findAllByProps({ label: 'checkin.question' })
+    .find((node) => typeof node.props.onChangeText === 'function');
+  await act(async () => input()!.props.onChangeText('Borrador ficticio A'));
+  await press('checkin.send');
+  await press('checkin.send');
+  expect(mockStartChat).toHaveBeenCalledTimes(1);
+  await act(async () => mockBegin());
+  expect(screen.toJSON()).toBeNull();
+  mockOwner = 'fixture-B';
+  await act(async () => mockEnd());
+  await act(async () => complete(unblocked));
+  expect(mockSendChatText).not.toHaveBeenCalled();
+  expect(input()?.props.value).toBe('');
 });

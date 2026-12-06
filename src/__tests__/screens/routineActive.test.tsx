@@ -2,6 +2,27 @@ import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import { AccessibilityInfo, AppState, type AppStateStatus } from 'react-native';
 import RoutineRunScreen from '../../app/routine-run';
 
+let mockEpoch = 0;
+let mockSwitching = false;
+const mockAccountListeners = new Set<(phase: 'begin' | 'end') => void>();
+const mockBegin = () => {
+  mockEpoch += 1;
+  mockSwitching = true;
+  for (const fn of mockAccountListeners) fn('begin');
+};
+const mockEnd = () => {
+  mockSwitching = false;
+  for (const fn of mockAccountListeners) fn('end');
+};
+jest.mock('../../lib/accountState', () => ({
+  getAccountTransitionVersion: () => mockEpoch,
+  isAccountTransitioning: () => mockSwitching,
+  subscribeAccountTransition: (fn: (phase: 'begin' | 'end') => void) => {
+    mockAccountListeners.add(fn);
+    return () => { mockAccountListeners.delete(fn); };
+  },
+}));
+
 const mockPush = jest.fn();
 const mockSetLogRender = jest.fn();
 let mockWindowWidth = 390;
@@ -180,5 +201,31 @@ it('retoma el descanso restante al volver al primer plano sin perder borrador ni
     announce.mockRestore();
     AppState.currentState = originalState;
     jest.useRealTimers();
+  }
+});
+
+it('limpia borrador, contador y descanso al cambiar entre dos perfiles de prueba', async () => {
+  let tree: ReactTestRenderer | undefined;
+  const observe = jest.spyOn(AppState, 'addEventListener').mockReturnValue({ remove: () => {} });
+  const readRoutine = jest.requireMock('../../lib/personalRoutineUi').readPersonalRoutinesForUi as jest.Mock;
+  readRoutine.mockResolvedValueOnce([{ id: 'qa-routine', name: 'Perfil ficticio A', items: [{ exercise: 'squat', sets: 3, reps: 10 }] }]);
+  readRoutine.mockResolvedValueOnce([{ id: 'qa-routine', name: 'Perfil ficticio B', items: [{ exercise: 'squat', sets: 4, reps: 10 }] }]);
+  try {
+    await act(async () => { tree = create(<RoutineRunScreen />); });
+    const draft = () => tree!.root.findAllByProps({ testID: 'series-qa-draft' }).at(-1)!;
+    const save = tree!.root.findAllByProps({ accessibilityLabel: 'qa-save' }).find((item) => typeof item.props.onPress === 'function');
+    await act(async () => save!.props.onPress());
+    await act(async () => draft().props.onChangeText('37.5'));
+    expect(JSON.stringify(tree!.toJSON())).toContain('1 / 3');
+    await act(async () => mockBegin());
+    expect(tree!.root.findAllByProps({ testID: 'series-qa-draft' })).toHaveLength(0);
+    await act(async () => mockEnd());
+    expect(JSON.stringify(tree!.toJSON())).toContain('0 / 4');
+    expect(JSON.stringify(tree!.toJSON())).not.toContain('Descanso');
+    expect(draft().props.value).toBe('');
+  } finally {
+    if (mockSwitching) await act(async () => mockEnd());
+    await act(async () => { tree?.unmount(); });
+    observe.mockRestore();
   }
 });

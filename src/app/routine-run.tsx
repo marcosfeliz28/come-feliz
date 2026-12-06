@@ -10,11 +10,13 @@ import { TrainingRunBridgeLauncher } from '../components/TrainingRunBridgeLaunch
 import { Text } from '../components/typography';
 import { Button, Card, EmptyState, ErrorNote, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { listWorkoutSetsForDate, type WorkoutSet } from '../db/repo';
+import { isAccountIdentityEpochCurrent } from '../lib/accountIdentityEpoch';
 import { currentLocale } from '../i18n';
 import { loadKeepingData } from '../lib/loadGuard';
 import { canonicalOwnId, ownExercise } from '../lib/ownExercises';
 import { readPersonalRoutinesForUi } from '../lib/personalRoutineUi';
 import { availableItems, type Routine, type RoutineItem, unavailableItems } from '../lib/routines';
+import { useAccountEpochVersion } from '../lib/useAccountEpochVersion';
 import { font, spacing, useColors } from '../theme';
 
 /** What the person records in one routine: the records beaten, with the exercise they belong to. */
@@ -35,6 +37,11 @@ function TargetLine({ item }: { item: RoutineItem }) {
  * the sets logged in this run (since it started) and the records beaten in it.
  */
 export default function RoutineRunScreen() {
+  const version = useAccountEpochVersion();
+  return version === null ? <Loading /> : <RoutineRunForAccount key={version} version={version} />;
+}
+
+function RoutineRunForAccount({ version }: { version: number }) {
   const { width } = useWindowDimensions();
   const { t } = useTranslation();
   const c = useColors();
@@ -59,8 +66,8 @@ export default function RoutineRunScreen() {
   const [loadError, setLoadError] = useState(false);
   const alive = useRef(true);
   const load = useCallback(() => {
-    void loadKeepingData(readPersonalRoutinesForUi, (list) => setRoutine(list.find((r) => r.id === id) ?? null), setLoadError, () => alive.current);
-  }, [id]);
+    void loadKeepingData(readPersonalRoutinesForUi, (list) => setRoutine(list.find((r) => r.id === id) ?? null), setLoadError, () => alive.current && isAccountIdentityEpochCurrent({ version }));
+  }, [id, version]);
   useEffect(() => {
     alive.current = true;
     load();
@@ -77,8 +84,8 @@ export default function RoutineRunScreen() {
       const dates = [...new Set([...tracked.values()].map((set) => set.date))];
       const rows = (await Promise.all(dates.map((date) => listWorkoutSetsForDate(date)))).flat();
       return rows.filter((set) => tracked.get(set.id)?.date === set.date);
-    }, setDaySets, setSetsError, () => alive.current);
-  }, []);
+    }, setDaySets, setSetsError, () => alive.current && isAccountIdentityEpochCurrent({ version }));
+  }, [version]);
   useEffect(() => {
     if (finished) loadSets();
   }, [finished, loadSets]);
@@ -198,14 +205,14 @@ export default function RoutineRunScreen() {
         exercise={exercise}
         source="free"
         onSaved={({ id: savedId, date, records: won }) => {
-          if (runSets.current.has(savedId)) return;
+          if (!alive.current || !isAccountIdentityEpochCurrent({ version }) || runSets.current.has(savedId)) return;
           runSets.current.set(savedId, { step: index, date });
           setSummaryStepById((ids) => new Map(ids).set(savedId, index));
           setRestUntil(Date.now() + 60000);
           if (won.length) setRecords((list) => [...list, ...won.map((text) => ({ name: exercise.name[locale], text }))]);
         }}
         onDeleted={({ id: deletedId }) => {
-          if (!runSets.current.delete(deletedId)) return;
+          if (!alive.current || !isAccountIdentityEpochCurrent({ version }) || !runSets.current.delete(deletedId)) return;
           setSummaryStepById((ids) => {
             if (!ids.has(deletedId)) return ids;
             const next = new Map(ids);

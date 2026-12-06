@@ -13,3 +13,13 @@ export const chatDeps: ChatDeps = {
   read: chatRead,
   file: chatFile,
 };
+
+/** Scoped transport for a mounted check-in; other chat routes keep their contract. */
+export function checkInChatDeps(isCurrent: () => boolean): ChatDeps {
+  return {
+    ...chatDeps,
+    info: () => chatInfo(isCurrent),
+    registerKey: (key) => chatRegisterKey(key, isCurrent),
+    send: (id, kind, box) => chatSend(id, kind, box, isCurrent),
+  };
+}
