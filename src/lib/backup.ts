@@ -41,6 +41,14 @@ export const DEVICE_ONLY_KV = new Set([
  */
 export const PROFILE_BACKUP_REQUIRED_KV_PREFIXES = [PERSONAL_ROUTINE_STORAGE_KEY_PREFIX] as const;
 
+/**
+ * Tables whose rows are scoped to an authenticated profile. Device backups must not move these
+ * rows: that would either expose another profile's history or give an unowned legacy row a new
+ * context. They remain in SQLite, untouched, until a profile-backup contract can authenticate the
+ * owner explicitly.
+ */
+export const PROFILE_BACKUP_REQUIRED_TABLES = new Set(['workout_sets']);
+
 const profileBackupRequired = (key: unknown): key is string =>
   typeof key === 'string' && PROFILE_BACKUP_REQUIRED_KV_PREFIXES.some((prefix) => key.startsWith(prefix));
 
@@ -63,6 +71,10 @@ type Tx = Parameters<Parameters<typeof runInTransaction>[0]>[0];
 async function readTables(tx: Tx): Promise<BackupFile['tables']> {
   const tables: BackupFile['tables'] = {};
   for (const table of TABLES) {
+    if (PROFILE_BACKUP_REQUIRED_TABLES.has(table)) {
+      tables[table] = [];
+      continue;
+    }
     let rows = await tx.getAllAsync<Record<string, unknown>>(`SELECT * FROM ${table}`);
     if (table === 'kv') rows = rows.filter((r) => !notExported(r.key));
     tables[table] = rows;
@@ -109,20 +121,29 @@ export function inspectBackup(data: unknown): BackupInspection {
   if (data.schemaVersion > SCHEMA_VERSION) return { ok: false, reason: 'too_new' };
   const rawTables = data.tables as Record<string, unknown>;
   const rawKv = rawTables.kv;
+  const profileScopedTableRows = Object.fromEntries(
+    [...PROFILE_BACKUP_REQUIRED_TABLES].map((table) => [table, Array.isArray(rawTables[table]) ? rawTables[table].length : 0]),
+  );
   const profileScopedRows = Array.isArray(rawKv)
     ? rawKv.filter((row) => !!row && typeof row === 'object' && profileBackupRequired((row as { key?: unknown }).key))
     : [];
   // These rows intentionally do not enter the general KV validator: without a profile-backup
   // contract, even a well-formed owner payload is not authority to import it.
-  const tablesForDeviceBackup =
+  const tablesWithoutProfileKv =
     profileScopedRows.length > 0
       ? { ...rawTables, kv: (rawKv as unknown[]).filter((row) => !profileScopedRows.includes(row)) }
       : rawTables;
+  const tablesForDeviceBackup = { ...tablesWithoutProfileKv };
+  for (const table of PROFILE_BACKUP_REQUIRED_TABLES) {
+    if (Array.isArray(tablesForDeviceBackup[table])) tablesForDeviceBackup[table] = [];
+  }
   const check = checkBackupTables(tablesForDeviceBackup, data.schemaVersion);
   if (!check.ok) return { ok: false, reason: 'invalid', detail: check.reason };
   const tables: BackupFile['tables'] = { ...check.rows, food_cache: check.favoriteFoods };
   const ignored = { ...check.ignored };
   if (profileScopedRows.length > 0) ignored.profile_scoped_kv = profileScopedRows.length;
+  const ignoredProfileRows = Object.values(profileScopedTableRows).reduce((sum, count) => sum + count, 0);
+  if (ignoredProfileRows > 0) ignored.profile_scoped_tables = ignoredProfileRows;
   return { ok: true, backup: { ...data, tables }, counts: check.counts, ignored };
 }
 
@@ -140,6 +161,7 @@ export async function restoreBackup(data: unknown): Promise<void> {
 async function replaceAll(tx: Tx, tables: BackupFile['tables']): Promise<void> {
   {
     for (const table of [...TABLES].reverse()) {
+      if (PROFILE_BACKUP_REQUIRED_TABLES.has(table)) continue;
       if (table === 'kv') {
         const keep = [...DEVICE_ONLY_KV];
         const preserveOwnerScoped = PROFILE_BACKUP_REQUIRED_KV_PREFIXES.map(() => 'substr(key, 1, ?) = ?').join(' OR ');
@@ -154,6 +176,7 @@ async function replaceAll(tx: Tx, tables: BackupFile['tables']): Promise<void> {
       }
     }
     for (const table of TABLES) {
+      if (PROFILE_BACKUP_REQUIRED_TABLES.has(table)) continue;
       // Column names come from our own schema, never from the file. Plain INSERT: after the
       // deletes above, any conflict means the file is inconsistent, and it aborts the restore.
       const columns = BACKUP_COLUMNS[table];
@@ -165,7 +188,7 @@ async function replaceAll(tx: Tx, tables: BackupFile['tables']): Promise<void> {
     }
     // Before committing: every row landed and no reference is broken.
     for (const table of TABLES) {
-      if (table === 'kv') continue;
+      if (table === 'kv' || PROFILE_BACKUP_REQUIRED_TABLES.has(table)) continue;
       const row = await tx.getFirstAsync<{ n: number }>(`SELECT COUNT(*) AS n FROM ${table}`);
       if (row?.n !== (tables[table]?.length ?? 0)) throw new Error(`restore_check:${table}`);
     }

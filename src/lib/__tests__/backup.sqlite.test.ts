@@ -205,6 +205,38 @@ describe('backup and restore on real SQLite', () => {
     expect(target.prepare('SELECT value FROM kv WHERE key = ?').get('personalRoutines:v1:cf_synthetic_import')).toBeUndefined();
   });
 
+  it('keeps local workout history and refuses owned or unowned rows from a device-backup file', async () => {
+    const source = open('a.db');
+    seed(source, 'A');
+    source.prepare(
+      `INSERT INTO workout_sets
+       (id, owner_app_user_id, date, exercise, set_no, kg, reps, seconds, source, created_at)
+       VALUES (1, NULL, '2026-11-01', 'legacy-source', 1, 20, 8, NULL, 'free', 1)`,
+    ).run();
+    mockState.db = source;
+    const file = (await exportJson()) as { schemaVersion: number; tables: Record<string, Record<string, unknown>[]> };
+    expect(file.tables.workout_sets).toEqual([]);
+
+    file.tables.workout_sets.push(
+      { id: 2, owner_app_user_id: null, date: '2026-11-02', exercise: 'legacy-import', set_no: 1, kg: 25, reps: 7, seconds: null, source: 'free', created_at: 2 },
+      { id: 3, owner_app_user_id: `cf_${'A'.repeat(43)}`, date: '2026-11-03', exercise: 'owned-import', set_no: 1, kg: 30, reps: 6, seconds: null, source: 'free', created_at: 3 },
+    );
+    expect(inspectBackup(file)).toMatchObject({ ok: true, ignored: { profile_scoped_tables: 2 } });
+
+    const target = open('b.db');
+    target.prepare(
+      `INSERT INTO workout_sets
+       (id, owner_app_user_id, date, exercise, set_no, kg, reps, seconds, source, created_at)
+       VALUES (9, NULL, '2026-10-01', 'legacy-local', 1, 17.5, 10, NULL, 'free', 9)`,
+    ).run();
+    const before = target.prepare('SELECT * FROM workout_sets ORDER BY id').all();
+    mockState.db = target;
+    await restoreBackup(file);
+
+    expect(target.prepare('SELECT * FROM workout_sets ORDER BY id').all()).toEqual(before);
+    expect(target.prepare('SELECT * FROM workout_sets WHERE id IN (2, 3)').all()).toEqual([]);
+  });
+
   it('carries «Apariencia» and «Reducir movimiento» in a backup, and an older backup without them restores', async () => {
     const source = open('a.db');
     seed(source, 'A');
