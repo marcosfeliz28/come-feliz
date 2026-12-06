@@ -265,7 +265,11 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     await i18n.changeLanguage(locale);
     await mount(<WorkoutLibraryScreen />);
     const label = locale === 'es' ? 'Abrir ficha de' : 'Open exercise details for';
-    await press(label + ' ' + ownExercise(id)!.name[locale]);
+    const rowLabel = label + ' ' + ownExercise(id)!.name[locale];
+    const row = control(rowLabel);
+    expect(row.findAll(n => n.props.source === pair.thumb).length).toBeGreaterThan(0);
+    expect(row.findAll(n => (n.props.source === pair.start.source || n.props.source === pair.end.source) && n.props.style?.aspectRatio === 1.5)).toHaveLength(0);
+    await press(rowLabel);
     const params = lastDetailRoute();
     expect(params.id).toBe(id);
     Object.assign(mockParams, params);
