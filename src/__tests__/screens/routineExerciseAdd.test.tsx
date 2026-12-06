@@ -10,13 +10,24 @@ jest.mock('expo-router', () => ({
   router: { back: jest.fn() }, Stack: { Screen: () => null },
   useLocalSearchParams: () => mockParams,
 }));
-jest.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
+jest.mock('react-i18next', () => ({
+  useTranslation: () => ({
+    t: (key: string) => {
+      if (key !== 'routines.alreadyInRoutine') return key;
+      const { es } = jest.requireActual<typeof import('../../i18n/es')>('../../i18n/es');
+      const { en } = jest.requireActual<typeof import('../../i18n/en')>('../../i18n/en');
+      return (mockLocale === 'es' ? es : en).routines.alreadyInRoutine;
+    },
+  }),
+}));
 jest.mock('../../i18n', () => ({ currentLocale: () => mockLocale }));
 jest.mock('../../store/app', () => ({ useApp: () => jest.fn() }));
 jest.mock('../../lib/routineStore', () => ({
-  readRoutines: async () => mockRoutines,
-  writeRoutines: (routines: Routine[]) => mockWrite(routines),
   newRoutineId: (() => { let id = 0; return () => String(++id); })(),
+}));
+jest.mock('../../lib/personalRoutineUi', () => ({
+  openPersonalRoutineUiSession: async () => ({ ownerAppUserId: 'synthetic-owner', permit: {}, routines: mockRoutines }),
+  savePersonalRoutineUiSession: (_session: unknown, routines: Routine[]) => mockWrite(routines),
 }));
 jest.mock('../../lib/exerciseThumb', () => ({ exerciseThumb: () => undefined }));
 jest.mock('../../lib/workoutDisplay', () => ({ timedUnit: () => null }));

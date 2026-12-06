@@ -252,8 +252,8 @@ describe('workout sets on SQLite', () => {
   });
 });
 
-describe('backups and migration 10', () => {
-  it('owned and legacy sets travel without reassignment; older backups restore legacy rows unowned', async () => {
+describe('device backups and migration 10', () => {
+  it('keeps owned and legacy sets out of device backups and ignores that table from incoming files', async () => {
     const db = await phone();
     await addWorkoutSet(squat('2026-11-05', 1, 60, 8));
     await addWorkoutSet(squat('2026-11-05', 2, null, 12));
@@ -263,42 +263,41 @@ describe('backups and migration 10', () => {
       tables: Record<string, Record<string, unknown>[]>;
     };
     expect(backup.schemaVersion).toBe(SCHEMA_VERSION);
-    expect(backup.tables.workout_sets).toHaveLength(3);
-    expect(backup.tables.workout_sets.map((row) => row.owner_app_user_id)).toEqual([OWNER_A, OWNER_A, null]);
+    expect(backup.tables.workout_sets).toEqual([]);
 
     const v10 = JSON.parse(JSON.stringify(backup));
     v10.schemaVersion = 10;
-    for (const row of v10.tables.workout_sets) delete row.owner_app_user_id;
+    v10.tables.workout_sets = [
+      { id: 91, date: '2026-11-01', exercise: 'legacy-import', set_no: 1, kg: 55, reps: 8, seconds: null, source: 'free', created_at: 1 },
+    ];
     const inspectedV10 = inspectBackup(v10);
-    expect(inspectedV10.ok && inspectedV10.backup.tables.workout_sets.every((row) => row.owner_app_user_id === null)).toBe(true);
+    expect(inspectedV10).toMatchObject({ ok: true, ignored: { profile_scoped_tables: 1 } });
+    expect(inspectedV10.ok && inspectedV10.backup.tables.workout_sets).toEqual([]);
 
     const v9 = JSON.parse(JSON.stringify(backup));
     v9.schemaVersion = 9;
     delete v9.tables.workout_sets;
     expect(inspectBackup(v9)).toMatchObject({ ok: true, counts: { workout_sets: 0 } });
 
-    const tooHeavy = { ...backup, tables: { ...backup.tables, workout_sets: [{ ...backup.tables.workout_sets[0], kg: 1200 }] } };
-    expect(inspectBackup(tooHeavy)).toMatchObject({ ok: false, detail: 'workout_sets[0].kg' });
-    const badSource = { ...backup, tables: { ...backup.tables, workout_sets: [{ ...backup.tables.workout_sets[0], source: 'web' }] } };
-    expect(inspectBackup(badSource)).toMatchObject({ ok: false, detail: 'workout_sets[0].source' });
-    const badSetNo = { ...backup, tables: { ...backup.tables, workout_sets: [{ ...backup.tables.workout_sets[0], set_no: 0 }] } };
-    expect(inspectBackup(badSetNo)).toMatchObject({ ok: false, detail: 'workout_sets[0].set_no' });
-    const badOwner = { ...backup, tables: { ...backup.tables, workout_sets: [{ ...backup.tables.workout_sets[0], owner_app_user_id: 'profile-1' }] } };
-    expect(inspectBackup(badOwner)).toMatchObject({ ok: false, detail: 'workout_sets[0].owner_app_user_id' });
+    const unauthoritative = { ...backup, tables: { ...backup.tables, workout_sets: [{ arbitrary: 'not interpreted' }] } };
+    expect(inspectBackup(unauthoritative)).toMatchObject({ ok: true, ignored: { profile_scoped_tables: 1 } });
     db.close();
     mockState.db = null;
   });
 
-  it('restores owner and legacy scope exactly without adopting rows into the active account', async () => {
+  it('a device restore preserves every local owner scope and does not adopt or delete legacy rows', async () => {
     const db = await phone();
     const owned = await addWorkoutSet(squat('2026-11-05', 1, 64.875, 7));
     db.exec("INSERT INTO workout_sets (owner_app_user_id, date, exercise, set_no, kg, reps, seconds, source, created_at) VALUES (NULL, '2026-11-04', 'squat', 1, 55.125, 10, NULL, 'free', 9)");
     mockOwner = OWNER_B;
     const otherOwned = await addWorkoutSet(squat('2026-11-05', 1, 48.625, 12));
     const backup = await createBackup();
-    await addWorkoutSet(squat('2026-11-06', 1, 50, 12));
+    const later = await addWorkoutSet(squat('2026-11-06', 1, 50, 12));
     await restoreBackup(backup);
-    expect((await listWorkoutSets('squat')).map((set) => [set.id, set.kg, set.ownerAppUserId])).toEqual([[otherOwned, 48.625, OWNER_B]]);
+    expect((await listWorkoutSets('squat')).map((set) => [set.id, set.kg, set.ownerAppUserId])).toEqual([
+      [otherOwned, 48.625, OWNER_B],
+      [later, 50, OWNER_B],
+    ]);
     mockOwner = OWNER_A;
     expect((await listWorkoutSets('squat')).map((set) => [set.id, set.kg, set.ownerAppUserId])).toEqual([[owned, 64.875, OWNER_A]]);
     expect(db.prepare('SELECT kg, owner_app_user_id FROM workout_sets WHERE owner_app_user_id IS NULL').all())

@@ -17,7 +17,9 @@ export function Sw15ExerciseMedia({ id, label, locale }: { id: string; label: st
   const compact = width < 350 || fontScale >= 1.45;
   const motionReduced = useReducedMotion();
   const demo = useDemoSlot();
-  const media = ownExerciseVideo(id, DEFAULT_CHARACTER);
+  // The historical clip does not match the approved dumbbell demonstration.
+  const videoUnderReview = id === 'peso-muerto-rumano-con-mancuernas';
+  const media = videoUnderReview ? null : ownExerciseVideo(id, DEFAULT_CHARACTER);
   const pair = sw15ApprovedPoses(id);
   const [failed, setFailed] = useState<Partial<Record<'start' | 'end', boolean>>>({});
   const unavailable = locale === 'es' ? 'Imagen no disponible' : 'Image unavailable';
@@ -42,6 +44,7 @@ export function Sw15ExerciseMedia({ id, label, locale }: { id: string; label: st
           );
         })}
       </View>
+      {videoUnderReview && <Small>{locale === 'es' ? 'Video en revisión' : 'Video under review'}</Small>}
       {media && !motionReduced && (
         <Card style={{ gap: spacing.sm }}>
           <ExerciseDemo media={media} label={label} active={demo.active === id} onPlay={() => demo.play(id)} onStop={demo.stop} />

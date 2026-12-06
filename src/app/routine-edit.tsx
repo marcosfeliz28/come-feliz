@@ -11,8 +11,9 @@ import { currentLocale } from '../i18n';
 import { exerciseThumb } from '../lib/exerciseThumb';
 import { loadKeepingData } from '../lib/loadGuard';
 import { canonicalOwnId, ownExercise, searchOwn } from '../lib/ownExercises';
+import { openPersonalRoutineUiSession, savePersonalRoutineUiSession, type PersonalRoutineUiSession } from '../lib/personalRoutineUi';
 import { draftProblem, addRoutine, moveItem, ROUTINE_LIMITS, type Routine, type RoutineDraft, type RoutineItem, updateRoutine } from '../lib/routines';
-import { newRoutineId, readRoutines, writeRoutines } from '../lib/routineStore';
+import { newRoutineId } from '../lib/routineStore';
 import { timedUnit } from '../lib/workoutDisplay';
 import { useApp } from '../store/app';
 import { font, spacing, useColors } from '../theme';
@@ -74,6 +75,7 @@ export default function RoutineEditScreen() {
   const addId = typeof params.add === 'string' ? params.add : null;
 
   const [routines, setRoutines] = useState<Routine[] | null>(null);
+  const [session, setSession] = useState<PersonalRoutineUiSession | null>(null);
   const [notFound, setNotFound] = useState(false);
   const [name, setName] = useState('');
   const [drafts, setDrafts] = useState<Draft[]>([]);
@@ -86,8 +88,10 @@ export default function RoutineEditScreen() {
   const alive = useRef(true);
   const load = useCallback(() => {
     void loadKeepingData(
-      readRoutines,
-      (list) => {
+      openPersonalRoutineUiSession,
+      (opened) => {
+        const list = opened.routines;
+        setSession(opened);
         const current = id ? list.find((r) => r.id === id) : undefined;
         if (id && !current) {
           setNotFound(true);
@@ -132,7 +136,7 @@ export default function RoutineEditScreen() {
       </Screen>
     );
   }
-  if (!routines) return <Loading />;
+  if (!routines || !session) return <Loading />;
 
   const items = drafts.length;
   const full = items >= ROUTINE_LIMITS.items;
@@ -162,7 +166,7 @@ export default function RoutineEditScreen() {
     const now = Date.now();
     const next = id ? updateRoutine(routines, id, draft, now) : addRoutine(routines, draft, { id: newRoutineId(), now });
     try {
-      await writeRoutines(next);
+      await savePersonalRoutineUiSession(session, next);
       touchData();
       router.back();
     } catch (error) {

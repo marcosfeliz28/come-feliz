@@ -12,6 +12,7 @@ import WorkoutScreen from '../../app/workout';
 import WorkoutExerciseScreen from '../../app/workout-exercise';
 import WorkoutLibraryScreen from '../../app/workout-library';
 import WorkoutMapScreen from '../../app/workout-map';
+import { ExerciseDemo } from '../../components/ExerciseDemo';
 import { Atlas3D } from '../../components/Atlas3D';
 import { Sw15BodyMap } from '../../components/Sw15BodyMap';
 import { ZoneDetailScreen } from '../../components/zoneDetailEditorial';
@@ -58,7 +59,11 @@ jest.mock('../../lib/accountState', () => ({
   getLinkedAccount: jest.fn(async () => null),
   subscribeLinkedAccount: jest.fn(() => () => undefined),
 }));
-jest.mock('../../lib/routineStore', () => ({ readRoutines: jest.fn(async () => []) }));
+jest.mock('../../lib/personalRoutineUi', () => ({
+  openPersonalRoutineUiSession: jest.fn(async () => ({ ownerAppUserId: 'synthetic-owner', permit: {}, routines: [] })),
+  savePersonalRoutineUiSession: jest.fn(async () => undefined),
+  readPersonalRoutinesForUi: jest.fn(async () => []),
+}));
 jest.mock('../../db/repo', () => {
   const methods = new Map();
   return new Proxy({
@@ -76,6 +81,17 @@ jest.mock('../../db/repo', () => {
 });
 jest.mock('../../components/SetLog', () => ({ SetLog: () => jest.requireActual<typeof import('react')>('react').createElement('MockSetLog') }));
 jest.mock('../../components/Atlas3D', () => ({ Atlas3D: () => null }));
+
+jest.mock('../../lib/exerciseVideos', () => {
+  const actual = jest.requireActual<typeof import('../../lib/exerciseVideos')>('../../lib/exerciseVideos');
+  return {
+    ...actual,
+    ownExerciseVideo: (id: string, character: Parameters<typeof actual.ownExerciseVideo>[1]) =>
+      id === 'peso-muerto-rumano-con-mancuernas' || id === 'squat'
+        ? { video: 1, still: 2 }
+        : actual.ownExerciseVideo(id, character),
+  };
+});
 
 const squat = 'squat';
 const deadlift = 'peso-muerto-rumano-con-mancuernas';
@@ -387,6 +403,30 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     expect(() => control(ownExercise('extension-de-rodilla')!.name[locale])).toThrow();
   });
 
+  it.each(['es', 'en'] as const)('keeps one live result announcement when the area and filter change in %s', async (locale) => {
+    await i18n.changeLanguage(locale);
+    await mount(<WorkoutMapScreen />);
+    const liveRegions = () => view().findAll(node =>
+      typeof node.type === 'string' && node.props.accessibilityLiveRegion === 'polite');
+    expect(liveRegions()).toHaveLength(1);
+    expect(visibleText(liveRegions()[0])).toBe(locale === 'es'
+      ? 'Elige una zona para ver sus ejercicios.'
+      : 'Choose an area to see its exercises.');
+
+    const region = sw15ActiveRegions('front').find((item) => item.id === 'pectoral')!;
+    await press(region[locale]);
+    expect(liveRegions()).toHaveLength(1);
+    expect(visibleText(liveRegions()[0])).toBe(locale === 'es'
+      ? '5 ejercicios directos'
+      : '5 targeted exercises');
+
+    await press('Cardio');
+    expect(liveRegions()).toHaveLength(1);
+    expect(visibleText(liveRegions()[0])).toBe(locale === 'es'
+      ? '0 ejercicios directos'
+      : '0 targeted exercises');
+  });
+
   it('el Sóleo elegido de frente redirige a Espalda y conserva la zona exacta', async () => {
     await mount(<WorkoutMapScreen />);
     await press('Sóleo');
@@ -473,6 +513,8 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     Object.assign(mockParams, { id: 'peso-muerto-rumano-con-mancuernas' });
     await mount(<WorkoutExerciseScreen />);
     expect(screenText()).not.toContain('Imagen no disponible');
+    expect(screenText()).toContain('Video en revisión');
+    expect(view().findAllByType(ExerciseDemo)).toHaveLength(0);
     const pose = (alt: string) => view().findAll(node => node.props.accessibilityLabel === alt && typeof node.props.onError === 'function');
     const start = pose('Peso muerto rumano con mancuernas, inicio: de pie con dos mancuernas junto a los muslos.').at(-1);
     const end = pose('Peso muerto rumano con mancuernas, fin de la bajada: cadera atrás y mancuernas cerca de las espinillas.').at(-1);
@@ -484,6 +526,12 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     expect(pose('Dumbbell Romanian deadlift, start: standing with two dumbbells by the thighs.').length).toBeGreaterThan(0);
     expect(pose('Dumbbell Romanian deadlift, bottom position: hips back and dumbbells close to the shins.').length).toBeGreaterThan(0);
     expect(screenText()).not.toContain('Image unavailable');
+    expect(screenText()).toContain('Video under review');
+    expect(view().findAllByType(ExerciseDemo)).toHaveLength(0);
+
+    Object.assign(mockParams, { id: squat });
+    await mount(<WorkoutExerciseScreen />);
+    expect(view().findAllByType(ExerciseDemo)).toHaveLength(1);
 
     Object.assign(mockParams, { id: 'plancha-en-antebrazos' });
     await mount(<WorkoutExerciseScreen />);

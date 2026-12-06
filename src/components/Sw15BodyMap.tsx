@@ -21,6 +21,16 @@ type Props = {
 
 // These are bilateral shapes in the approved atlas; use the nearer side of the actual shape.
 const RIGHT = new Set(['biceps', 'abdomen', 'cuadriceps', 'deltoide-posterior', 'dorsal', 'abductores', 'isquiotibiales']);
+const MIN_FIGURE_WIDTH = 80;
+
+export function sw15LabelMetrics(width: number, fontScale: number) {
+  const cappedScale = Math.min(fontScale, 1.5);
+  const rowHeight = Math.max(48, Math.ceil(56 * cappedScale));
+  const gutter = Math.max(96, Math.ceil(76 * cappedScale));
+  const drawLabels = width >= MIN_FIGURE_WIDTH + gutter * 2;
+  const figure = Math.min(210, drawLabels ? Math.max(MIN_FIGURE_WIDTH, width - gutter * 2) : width || 210);
+  return { rowHeight, gutter, drawLabels, figure };
+}
 
 export function sw15LabelHeight(regions: readonly Sw15Region[], figureHeight: number, rowHeight: number): number {
   let left = 0;
@@ -56,10 +66,7 @@ export function Sw15BodyMap({ side, selected, onSelect }: Props) {
   const locale = currentLocale();
   const [width, setWidth] = useState(0);
   const { fontScale } = useWindowDimensions();
-  const rowHeight = Math.max(48, Math.ceil(56 * Math.min(fontScale, 1.5)));
-  const gutter = Math.max(80, Math.ceil(76 * Math.min(fontScale, 1.5)));
-  const drawLabels = width >= 100 + gutter * 2;
-  const figure = Math.min(210, drawLabels ? width - gutter * 2 : width || 210);
+  const { rowHeight, gutter, drawLabels, figure } = sw15LabelMetrics(width, fontScale);
   const drawable = sw15ActiveRegions(side).filter((region) => region.path);
   const soleus = side === 'back' ? sw15Region('back', 'soleo') : undefined;
   const candidates = soleus ? [...drawable, soleus] : drawable;
@@ -144,7 +151,13 @@ export function Sw15BodyMap({ side, selected, onSelect }: Props) {
           accessibilityState={{ selected: region.id === selected?.id }} onPress={() => onSelect(region)}
           style={{ position: 'absolute', top, ...(right ? { right: 0 } : { left: 0 }),
             width: gutter, height: rowHeight, justifyContent: 'center', paddingHorizontal: 3 }}>
-          <Text style={{ fontSize: 13, fontWeight: '700', color: c.text, textDecorationLine: region.id === selected?.id ? 'underline' : 'none', textAlign: right ? 'left' : 'right' }}>
+          <Text
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.7}
+            android_hyphenationFrequency="none"
+            style={{ fontSize: 13, fontWeight: '700', color: c.text, textDecorationLine: region.id === selected?.id ? 'underline' : 'none', textAlign: right ? 'left' : 'right' }}
+          >
             {region[locale]}
           </Text>
         </Pressable>

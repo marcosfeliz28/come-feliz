@@ -75,6 +75,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "expo lint",
     "doctor": "expo-doctor",
+    "verify:qa-config": "node scripts/check-qa-config.cjs",
     "verify:store": "node scripts/verify-store-bundle.mjs"
   },
   "private": true,

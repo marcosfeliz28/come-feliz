@@ -286,3 +286,20 @@ describe('ApiError', () => {
     expect(new ApiError('boom', 418, 'custom').message).toBe('custom');
   });
 });
+
+it('no despacha un mensaje de chequeo si su vigencia cambia mientras espera sesion', async () => {
+  let valid = true;
+  mockSession.getSessionToken.mockImplementationOnce(async () => { valid = false; return 'fixture-token'; });
+  const box = {} as Parameters<Api['chatSend']>[2];
+  await expect(load().chatSend('fixture-id', 'text', box, () => valid)).rejects.toMatchObject({ code: 'account_changed' });
+  expect(fetchMock).not.toHaveBeenCalled();
+});
+
+it('no reintenta el envio de chequeo si ya no corresponde a la misma vista', async () => {
+  let valid = true;
+  fetchMock.mockImplementationOnce(async () => { valid = false; return fail(401, { error: 'session_expired' }); });
+  const box = {} as Parameters<Api['chatSend']>[2];
+  await expect(load().chatSend('fixture-id', 'text', box, () => valid)).rejects.toMatchObject({ code: 'account_changed' });
+  expect(fetchMock).toHaveBeenCalledTimes(1);
+  expect(mockSession.getSessionToken).toHaveBeenCalledTimes(1);
+});

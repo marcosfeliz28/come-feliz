@@ -25,6 +25,27 @@
       },
       "environment": "preview"
     },
+    "qa": {
+      "distribution": "internal",
+      "env": {
+        "APP_VARIANT": "qa",
+        "EXPO_NO_DOTENV": "1",
+        "EXPO_PUBLIC_API_URL": "",
+        "EXPO_PUBLIC_REVENUECAT_IOS_KEY": "",
+        "EXPO_PUBLIC_REVENUECAT_ANDROID_KEY": "",
+        "EXPO_PUBLIC_ADMOB_BANNER_IOS": "",
+        "EXPO_PUBLIC_ADMOB_BANNER_ANDROID": "",
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "",
+        "EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID": "",
+        "EXPO_PUBLIC_QA_MACROS_ADVANCED": "1",
+        "EXPO_PUBLIC_PLANS_PREVIEW": "0",
+        "EXPO_PUBLIC_INCLUDE_REPDB": "0",
+        "COME_FELIZ_CHAT": "0"
+      },
+      "android": {
+        "buildType": "apk"
+      }
+    },
     "production": {
       "autoIncrement": true,
       "env": {

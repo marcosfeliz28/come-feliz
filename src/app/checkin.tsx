@@ -9,13 +9,15 @@ import { BRAND, FEATURES } from '../config';
 import { countCheckInLoggedDays, latestWeight } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { getLinkedAccount } from '../lib/accountState';
+import { isAccountIdentityEpochCurrent } from '../lib/accountIdentityEpoch';
 import { ApiError } from '../lib/api';
-import { chatDeps } from '../lib/chatDeps';
+import { checkInChatDeps } from '../lib/chatDeps';
 import { sendChatText, startChat } from '../lib/chatClient';
 import { CHECKIN_LIMITS, checkInText, weekStart, type CheckIn } from '../lib/checkin';
 import { todayKey } from '../lib/dates';
 import { formatDateLong, formatNumber } from '../lib/format';
 import { displayWeight, weightUnit } from '../lib/units';
+import { useAccountEpochVersion } from '../lib/useAccountEpochVersion';
 import { useApp } from '../store/app';
 import { font, spacing, useColors } from '../theme';
 
@@ -27,12 +29,18 @@ type Feeling = CheckIn['feeling'];
  * «Enviar a Marcos».
  */
 export default function CheckInScreen() {
+  const version = useAccountEpochVersion();
+  return !FEATURES.chat || version === null ? null : <CheckInForAccount key={version} version={version} />;
+}
+
+function CheckInForAccount({ version }: { version: number }) {
   const { t } = useTranslation();
   const { from } = useLocalSearchParams<{ from?: string | string[] }>();
   const goBack = () => {
     if (router.canGoBack()) router.back();
     else router.replace(from === 'chat' ? '/chat' : '/coach');
   };
+  const alive = useRef(true);
   const sendLock = useRef(false);
   const [confirming, setConfirming] = useState(false);
   const c = useColors();
@@ -50,26 +58,29 @@ export default function CheckInScreen() {
   const week = weekStart(today);
 
   useEffect(() => {
-    if (!FEATURES.chat) return;
+    alive.current = true;
+    const current = () => alive.current && isAccountIdentityEpochCurrent({ version });
     latestWeight()
-      .then((w) => setWeight(w ? { kg: w.kg, date: w.date } : null))
+      .then((w) => { if (current()) setWeight(w ? { kg: w.kg, date: w.date } : null); })
       .catch(() => {});
     // The last 7 days, today included: what the client can see in their own diary.
     countCheckInLoggedDays(today)
-      .then(setDaysLogged)
+      .then((days) => { if (current()) setDaysLogged(days); })
       .catch(() => {});
-  }, [today]);
-
-  if (!FEATURES.chat) return null;
+    return () => { alive.current = false; };
+  }, [today, version]);
 
   const shownWeight = (kg: number) => `${formatNumber(displayWeight(kg, units), locale, 1)} ${weightUnit(units)}`;
 
   const send = async () => {
-    if (sendLock.current) return;
+    const current = () => alive.current && isAccountIdentityEpochCurrent({ version });
+    if (sendLock.current || !current()) return;
     sendLock.current = true;
     setState('sending');
     try {
-      if (!(await getLinkedAccount())) return setState('no_account');
+      const account = await getLinkedAccount();
+      if (!current()) return;
+      if (!account) return setState('no_account');
       const checkIn: CheckIn = {
         v: 1,
         week,
@@ -89,11 +100,13 @@ export default function CheckInScreen() {
         proud: t('checkin.proud'),
         question: t('checkin.question'),
       });
-      const session = await startChat(chatDeps);
-      await sendChatText(chatDeps, session, text);
-      setState('sent');
+      const deps = checkInChatDeps(current);
+      const session = await startChat(deps);
+      if (!current()) return;
+      await sendChatText(deps, session, text);
+      if (current()) setState('sent');
     } catch (e) {
-      setState(e instanceof ApiError && (e.code === 'not_enabled' || e.code === 'not_configured') ? 'off' : 'error');
+      if (current()) setState(e instanceof ApiError && (e.code === 'not_enabled' || e.code === 'not_configured') ? 'off' : 'error');
     } finally {
       sendLock.current = false;
     }

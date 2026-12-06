@@ -23,12 +23,19 @@ type RawDb = {
   };
 };
 
-const state: { db: RawDb | null } = { db: null };
+const state: { db: RawDb | null; forceNextEntryDeleteNoChanges: boolean } = {
+  db: null,
+  forceNextEntryDeleteNoChanges: false,
+};
 
 /** The expo-sqlite methods the app uses, on a node:sqlite connection. */
 function asTx(db: RawDb) {
   return {
     runAsync: async (sql: string, ...params: unknown[]) => {
+      if (state.forceNextEntryDeleteNoChanges && /^DELETE FROM entries WHERE id = \?$/.test(sql)) {
+        state.forceNextEntryDeleteNoChanges = false;
+        return { lastInsertRowId: 0, changes: 0 };
+      }
       const r = db.prepare(sql).run(...params);
       return { lastInsertRowId: Number(r.lastInsertRowid), changes: Number(r.changes) };
     },
@@ -52,6 +59,7 @@ async function inTransaction(db: RawDb, task: (tx: Tx) => Promise<void>) {
 
 /** A fresh in-memory phone at the latest schema. */
 export async function openTestDb(): Promise<void> {
+  state.forceNextEntryDeleteNoChanges = false;
   const db = new DatabaseSync(':memory:', { enableForeignKeyConstraints: false });
   await runMigrations(asTx(db), MIGRATIONS, (task) => inTransaction(db, task));
   state.db = db;
@@ -60,6 +68,12 @@ export async function openTestDb(): Promise<void> {
 export function closeTestDb(): void {
   state.db?.close();
   state.db = null;
+  state.forceNextEntryDeleteNoChanges = false;
+}
+
+/** Simulates the native symptom where DELETE resolves but reports that no row changed. */
+export function forceNextEntryDeleteNoChanges(): void {
+  state.forceNextEntryDeleteNoChanges = true;
 }
 
 /** The replacement for `src/db/index.ts`. */

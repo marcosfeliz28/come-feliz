@@ -10,8 +10,9 @@ import { FEATURES } from '../config';
 import { currentLocale } from '../i18n';
 import { exerciseThumb } from '../lib/exerciseThumb';
 import { ownExercise } from '../lib/ownExercises';
+import { openPersonalRoutineUiSession, savePersonalRoutineUiSession, type PersonalRoutineUiSession } from '../lib/personalRoutineUi';
 import { duplicateRoutine, removeRoutine, ROUTINE_LIMITS, type Routine, unavailableItems } from '../lib/routines';
-import { newRoutineId, readRoutines, writeRoutines } from '../lib/routineStore';
+import { newRoutineId } from '../lib/routineStore';
 import { commonRoutineExerciseLevel, routineCategories, ROUTINE_TYPES, type RoutineType } from '../lib/sw15RoutineHistory';
 import { useApp } from '../store/app';
 import { font, spacing, useColors } from '../theme';
@@ -36,12 +37,14 @@ export default function RoutinesScreen() {
   const addId = typeof params.add === 'string' ? params.add : null;
   const addExercise = addId ? ownExercise(addId) : undefined;
   const [routines, setRoutines] = useState<Routine[] | null>(null);
+  const [session, setSession] = useState<PersonalRoutineUiSession | null>(null);
   const [failed, setFailed] = useState(false);
 
   const load = useCallback(() => {
-    return readRoutines()
-      .then((list) => {
-        setRoutines(list);
+    return openPersonalRoutineUiSession()
+      .then((opened) => {
+        setSession(opened);
+        setRoutines(opened.routines);
         setFailed(false);
       })
       .catch((error) => {
@@ -62,9 +65,10 @@ export default function RoutinesScreen() {
   const full = routines.length >= ROUTINE_LIMITS.routines;
 
   const save = async (next: Routine[]) => {
+    if (!session) return;
     setRoutines(next);
     try {
-      await writeRoutines(next);
+      await savePersonalRoutineUiSession(session, next);
       touchData();
     } catch (error) {
       console.warn('Routines not saved', error);

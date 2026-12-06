@@ -213,6 +213,38 @@ describe('restoreBackup', () => {
     await restoreBackup(withDraft);
     expect(mockStatements.some((s) => s.sql.startsWith('INSERT') && s.params.includes('recipeDraft:new'))).toBe(false);
   });
+
+  it('ignores owner-scoped routine rows from a device backup and preserves the local family', async () => {
+    const withOwnerStore = validBackup();
+    withOwnerStore.tables.kv.push({ key: 'personalRoutines:v1:cf_synthetic_A', value: 'not-a-profile-backup-contract' });
+
+    const inspection = inspectBackup(withOwnerStore);
+    expect(inspection).toMatchObject({ ok: true, ignored: { profile_scoped_kv: 1 } });
+    expect(inspection.ok && inspection.backup.tables.kv.some((row) => row.key === 'personalRoutines:v1:cf_synthetic_A')).toBe(false);
+
+    await restoreBackup(withOwnerStore);
+    expect(mockStatements.some((s) => s.sql.startsWith('INSERT') && s.params.includes('personalRoutines:v1:cf_synthetic_A'))).toBe(false);
+    const kvDelete = mockStatements.find((s) => s.sql.startsWith('DELETE FROM kv'));
+    expect(kvDelete?.sql).toContain('substr(key, 1, ?) = ?');
+    expect(kvDelete?.params).toEqual(expect.arrayContaining([20, 'personalRoutines:v1:']));
+  });
+
+  it('does not import or replace owner-scoped and unowned workout history from a device backup', async () => {
+    const file = validBackup() as ReturnType<typeof validBackup> & { tables: Record<string, Record<string, unknown>[]> };
+    file.tables.workout_sets = [
+      { id: 1, owner_app_user_id: null, date: '2026-11-01', exercise: 'legacy', set_no: 1, kg: 20, reps: 8, seconds: null, source: 'free', created_at: 1 },
+      { id: 2, owner_app_user_id: `cf_${'A'.repeat(43)}`, date: '2026-11-02', exercise: 'owned', set_no: 1, kg: 30, reps: 6, seconds: null, source: 'free', created_at: 2 },
+    ];
+
+    const inspection = inspectBackup(file);
+    expect(inspection).toMatchObject({ ok: true, ignored: { profile_scoped_tables: 2 } });
+    expect(inspection.ok && inspection.backup.tables.workout_sets).toEqual([]);
+
+    await restoreBackup(file);
+    expect(mockStatements.some((s) => s.sql === 'DELETE FROM workout_sets')).toBe(false);
+    expect(mockStatements.some((s) => s.sql.includes('INTO workout_sets'))).toBe(false);
+    expect(mockTx.getFirstAsync).not.toHaveBeenCalledWith(expect.stringContaining('FROM workout_sets'));
+  });
 });
 
 describe('the unsaved plate («Arma tu plato»)', () => {
@@ -295,6 +327,25 @@ describe('createBackup', () => {
     ];
     const backup = await createBackup();
     expect(backup.tables.kv.map((r) => r.key)).toEqual(['profile']);
+  });
+
+  it('leaves owner-scoped personal routines on the device', async () => {
+    mockDb.tables.kv = [
+      { key: 'profile', value: '{}' },
+      { key: 'personalRoutines:v1:cf_synthetic_A', value: '{"version":1}' },
+    ];
+    const backup = await createBackup();
+    expect(backup.tables.kv.map((r) => r.key)).toEqual(['profile']);
+  });
+
+  it('does not read workout history into a device backup', async () => {
+    mockDb.tables.workout_sets = [
+      { id: 1, owner_app_user_id: null },
+      { id: 2, owner_app_user_id: `cf_${'A'.repeat(43)}` },
+    ];
+    const backup = await createBackup();
+    expect(backup.tables.workout_sets).toEqual([]);
+    expect(mockTx.getAllAsync).not.toHaveBeenCalledWith('SELECT * FROM workout_sets');
   });
 });
 

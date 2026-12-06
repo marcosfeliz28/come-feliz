@@ -8,7 +8,7 @@ import { Button, Card, ErrorNote, Loading, PageHeader, Screen, SectionTitle, Sma
 import { currentLocale } from '../i18n';
 import { getActiveAppUserId, subscribeLinkedAccount } from '../lib/accountState';
 import { addDays, fromDateKey, todayKey } from '../lib/dates';
-import { readRoutines } from '../lib/routineStore';
+import { readPersonalRoutinesForUi } from '../lib/personalRoutineUi';
 import type { Routine } from '../lib/routines';
 import { readSw15Agenda, writeSw15AgendaDay, type Agenda } from '../lib/sw15Agenda';
 import { useAdvanced } from '../store/app';
@@ -39,7 +39,7 @@ function AgendaContent() {
     void (async () => {
       try {
         const owner = await getActiveAppUserId();
-        const [entries, routines] = await Promise.all([owner ? readSw15Agenda(owner) : Promise.resolve({}), readRoutines()]);
+        const [entries, routines] = await Promise.all([owner ? readSw15Agenda(owner) : Promise.resolve({}), readPersonalRoutinesForUi()]);
         if (ticket === seq.current && await getActiveAppUserId() === owner) setData({ owner, entries, routines });
       } catch {
         if (ticket === seq.current) setFailed(true);

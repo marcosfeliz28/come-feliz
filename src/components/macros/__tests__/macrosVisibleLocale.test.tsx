@@ -71,4 +71,24 @@ describe('Macros visible language', () => {
       await act(async () => renderer.unmount());
     }
   });
+
+  it('shows the synthetic QA Advanced content in Spanish and English without purchase controls', async () => {
+    const goals = { kcal: 2100, protein: 150, carbs: 220, fat: 70, waterMl: 2500, custom: false };
+    let renderer!: ReactTestRenderer;
+    await act(async () => {
+      renderer = create(<MacrosAdvanced goals={goals} decision={{ access: 'granted', reason: 'local_capability', verification: 'local', needsRefresh: false }} />);
+    });
+    try {
+      expect(visibleText(renderer.root)).toContain('Tu punto de referencia');
+      expect(visibleText(renderer.root)).not.toContain('Compras desactivadas');
+      expect(renderer.root.findAllByType(Button)).toHaveLength(0);
+      await act(async () => { await i18n.changeLanguage('en'); });
+      expect(visibleText(renderer.root)).toContain('Your starting targets');
+      expect(visibleText(renderer.root)).not.toContain('Purchases are disabled');
+      expect(renderer.root.findByType(MacrosAreaNav).props.items.map((item: { label: string }) => item.label)).toEqual(['Goals', 'Distribution', 'History']);
+      expect(renderer.root.findAllByType(Button)).toHaveLength(0);
+    } finally {
+      await act(async () => renderer.unmount());
+    }
+  });
 });
