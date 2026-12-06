@@ -87,6 +87,12 @@ describe('D1: QA PDF button never stays busy when the viewer never returns', () 
     expect(release).toHaveBeenCalledTimes(1);
   });
 
+  it('recognises the busy slot by its native message when the code is missing', async () => {
+    const { controller } = setup();
+    (startActivityAsync as jest.Mock).mockRejectedValueOnce(new Error("Call to function 'ExpoIntentLauncher.startActivity' has been rejected.\n→ Caused by: IntentLauncher activity is already started. You need to wait for its result before starting another activity."));
+    expect(await controller.open('android', qa)).toEqual({ status: 'viewer_busy' });
+  });
+
   it('a missing viewer is still unavailable', async () => {
     const { release, controller } = setup();
     (startActivityAsync as jest.Mock).mockRejectedValueOnce(new Error('ActivityNotFoundException'));

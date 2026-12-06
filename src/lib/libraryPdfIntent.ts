@@ -25,7 +25,11 @@ export async function launchLibraryPdfView(
       deps,
     );
   } catch (error) {
-    if ((error as { code?: unknown } | null)?.code === ALREADY_STARTED) throw new LibraryPdfViewerBusyError();
+    // expo-modules-core keeps the legacy code through FunctionCallException; the message is a fallback.
+    const e = error as { code?: unknown; message?: unknown } | null;
+    if (e?.code === ALREADY_STARTED || (typeof e?.message === 'string' && /activity is already started/i.test(e.message))) {
+      throw new LibraryPdfViewerBusyError();
+    }
     throw error;
   }
 }
