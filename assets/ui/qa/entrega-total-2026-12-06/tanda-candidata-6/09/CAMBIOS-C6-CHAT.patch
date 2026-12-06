@@ -1,0 +1,1135 @@
+diff --git a/src/__tests__/screens/chatRetry.test.tsx b/src/__tests__/screens/chatRetry.test.tsx
+index 744dd442d1a25df523512147379f3019c004ca35..2289846dff00c971de4aa35f2b906d423729930f 100644
+--- a/src/__tests__/screens/chatRetry.test.tsx
++++ b/src/__tests__/screens/chatRetry.test.tsx
+@@ -4,7 +4,16 @@ import type { ChatDeps } from '../../lib/chatClient';
+ import { generateBoxKeys, seal } from '../../lib/e2e';
+ import { encodeText } from '../../lib/chatPayload';
+ 
+-let mockOwner = 'A';
++const A = 'cf_' + 'A'.repeat(43);
++const B = 'cf_' + 'B'.repeat(43);
++let mockOwner = A;
++let mockVersion = 0;
++const mockOutbox = new Map<string, string>();
++let mockAllowWrite = true;
++let mockMic: jest.Mock;
++let mockStartRecording: jest.Mock;
++let mockFinishRecording: jest.Mock;
++let mockCancelRecording: jest.Mock;
+ let mockChange: (a: {appUserId: string}) => void;
+ let mockDeps: ChatDeps;
+ let mockView: import('../../components/chatView').ChatViewProps;
+@@ -14,15 +23,39 @@ jest.mock('expo-router', () => ({
+ }));
+ jest.mock('expo-audio', () => {
+   const recorder = {};
+-  return { useAudioRecorder: () => recorder, useAudioRecorderState: () => ({durationMillis: 0}) };
++  return { useAudioRecorder: () => recorder, useAudioRecorderState: () => ({durationMillis: 1500}) };
+ });
+ jest.mock('../../config', () => ({ BRAND: {}, FEATURES: { chat: true } }));
+ jest.mock('../../lib/accountState', () => ({
++  APP_USER_ID_RE: /^cf_[A-Za-z0-9_-]{43}$/,
+   getLinkedAccount: async () => ({ appUserId: mockOwner }),
+   subscribeLinkedAccount: (listener: typeof mockChange) => { mockChange = listener; return () => {}; },
++  getAccountTransitionVersion: () => mockVersion,
++  isAccountTransitioning: () => false,
++  subscribeAccountTransition: () => () => {},
++}));
++jest.mock('expo-secure-store', () => ({
++  WHEN_UNLOCKED_THIS_DEVICE_ONLY: 'device-only',
++  getItemAsync: async (key: string) => mockOutbox.get(key) ?? null,
++  setItemAsync: async (key: string, value: string) => {
++    if (!mockAllowWrite) throw new Error('storage fixture unavailable');
++    mockOutbox.set(key, value);
++  },
++  deleteItemAsync: async (key: string) => { mockOutbox.delete(key); },
+ }));
+ jest.mock('../../lib/chatDeps', () => ({ get chatDeps() { return mockDeps; } }));
+-jest.mock('../../lib/chatAudio', () => ({ secondsElapsed: () => 0, secondsLeft: () => 0, stopChatAudio: jest.fn() }));
++jest.mock('../../lib/chatAudio', () => ({
++  CHAT_RECORDING: {},
++  secondsElapsed: () => 0,
++  secondsLeft: () => 0,
++  stopChatAudio: jest.fn(),
++  reachedLimit: () => false,
++  checkRecording: () => 'ok',
++  askMicrophone: (...args: unknown[]) => mockMic(...args),
++  startChatRecording: (...args: unknown[]) => mockStartRecording(...args),
++  finishChatRecording: (...args: unknown[]) => mockFinishRecording(...args),
++  cancelChatRecording: (...args: unknown[]) => mockCancelRecording(...args),
++}));
+ jest.mock('../../lib/chatFiles', () => ({ clearChatPdfCache: jest.fn() }));
+ jest.mock('../../lib/chatPush', () => ({}));
+ jest.mock('../../lib/pushPrefs', () => ({}));
+@@ -38,7 +71,7 @@ const coach = generateBoxKeys(random);
+ const phone = generateBoxKeys(random);
+ const type = (value: string) => act(async () => mockView.onChangeText(value));
+ const send = () => act(async () => mockView.onSend());
+-const change = (id: string) => { mockOwner = id; mockChange({appUserId: id}); };
++const change = (id: string) => { mockOwner = id; mockVersion++; mockChange({appUserId: id}); };
+ let route: ReactTestRenderer;
+ function fixture() {
+   const rows = new Map<string, import('../../lib/chatClient').ChatWireMessage>();
+@@ -54,7 +87,16 @@ function fixture() {
+   };
+   return {rows, send};
+ }
+-beforeEach(() => { mockOwner = 'A'; });
++beforeEach(() => {
++  mockOwner = A;
++  mockVersion = 0;
++  mockOutbox.clear();
++  mockAllowWrite = true;
++  mockMic = jest.fn(async () => 'granted');
++  mockStartRecording = jest.fn(async () => {});
++  mockFinishRecording = jest.fn(async () => new Uint8Array([1, 2, 3]));
++  mockCancelRecording = jest.fn(async () => {});
++});
+ afterEach(async () => { await act(async () => route?.unmount()); jest.useRealTimers(); });
+ async function open() { await act(async () => { route = create(<ChatRoute />); }); }
+ 
+@@ -95,8 +137,8 @@ it('discards late send and history results across A to B to A', async () => {
+   await type('old draft');
+   await send();
+   expect(mockView.sending).toBe(true);
+-  await act(async () => { change('B'); });
+-  await act(async () => { change('A'); jest.advanceTimersByTime(15_000); });
++  await act(async () => { change(B); });
++  await act(async () => { change(A); jest.advanceTimersByTime(15_000); });
+   await type('new draft');
+   await act(async () => { finishList(); finishSend(); });
+   expect(mockView.state).toBe('ready');
+@@ -105,3 +147,79 @@ it('discards late send and history results across A to B to A', async () => {
+   expect(mockView.hasOlder).toBe(false);
+   expect(transport).toHaveBeenCalledTimes(1);
+ });
++
++it('fails closed if the sealed envelope cannot be persisted', async () => {
++  const { send: transport } = fixture();
++  await open();
++  await type('not yet sent');
++  mockAllowWrite = false;
++  await send();
++  expect(mockView.text).toBe('not yet sent');
++  expect(mockView.sendError).toBe(true);
++  expect(transport).not.toHaveBeenCalled();
++  expect(mockOutbox.size).toBe(0);
++  mockAllowWrite = true;
++  await send();
++  expect(transport).toHaveBeenCalledTimes(1);
++  expect(mockView.text).toBe('');
++});
++
++it('does not hand the pending text from A to B', async () => {
++  const { send: transport } = fixture();
++  transport.mockRejectedValueOnce(new Error('fixture network loss'));
++  await open();
++  await type('owner A sealed');
++  await send();
++  expect(mockView.hasPendingText).toBe(true);
++  await act(async () => { change(B); });
++  await act(async () => { mockView.onRetryLoad(); });
++  expect(mockView.hasPendingText).toBe(false);
++  expect(mockView.text).toBe('');
++  await type('owner B new');
++  await send();
++  expect(transport.mock.calls[1]![0]).not.toBe(transport.mock.calls[0]![0]);
++  expect(transport.mock.calls.map(([, , , owner]) => owner)).toEqual([A, B]);
++  expect([...mockOutbox.keys()].every((key) => key.includes(A))).toBe(true);
++});
++
++it('never starts voice recording if the linked owner changes while awaiting permission', async () => {
++  const { send: transport } = fixture();
++  await open();
++  let allow!: (access: string) => void;
++  mockMic.mockImplementationOnce(() => new Promise(resolve => { allow = resolve; }));
++  await act(async () => { mockView.onRecord(); });
++  expect(allow).toBeDefined();
++  await act(async () => { change(B); });
++  await act(async () => { allow('granted'); });
++  expect(mockStartRecording).not.toHaveBeenCalled();
++  expect(transport).not.toHaveBeenCalled();
++});
++
++it('discards voice if owner changes and returns during recording finalization', async () => {
++  const { send: transport } = fixture();
++  await open();
++  await act(async () => { mockView.onRecord(); });
++  expect(mockView.recording).toBe(true);
++  let finish!: (bytes: Uint8Array) => void;
++  mockFinishRecording.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
++  await act(async () => { mockView.onStopSend(); });
++  expect(finish).toBeDefined();
++  await act(async () => { change(B); change(A); mockView.onRetryLoad(); });
++  await act(async () => { finish(new Uint8Array([1, 2, 3])); });
++  expect(transport).not.toHaveBeenCalled();
++  expect(mockView.audioNote).toBeNull();
++});
++
++it('voice transport receives the captured profile and pre-dispatch epoch guard', async () => {
++  const { send: transport } = fixture();
++  await open();
++  await act(async () => { mockView.onRecord(); });
++  await act(async () => { mockView.onStopSend(); });
++  expect(transport).toHaveBeenCalledTimes(1);
++  const [,kind,,owner,guard] = transport.mock.calls[0]!;
++  expect(kind).toBe('audio');
++  expect(owner).toBe(A);
++  expect(guard?.()).toBe(true);
++  await act(async () => { change(B); change(A); });
++  expect(guard?.()).toBe(false);
++});
+diff --git a/src/__tests__/screens/chatRetryView.test.tsx b/src/__tests__/screens/chatRetryView.test.tsx
+index c73a56db1ed9a13dc44b95f2dfc261da914b77c8..e642e4472af963a08f795b18b5c870248d2794b3 100644
+--- a/src/__tests__/screens/chatRetryView.test.tsx
++++ b/src/__tests__/screens/chatRetryView.test.tsx
+@@ -8,7 +8,8 @@ import { generateBoxKeys } from '../../lib/e2e';
+ jest.setTimeout(30_000);
+ 
+ let mockDeps: ChatDeps;
+-const mockOwner = { appUserId: 'fixture-account' };
++const mockOwner = { appUserId: 'cf_' + 'A'.repeat(43) };
++const mockOutbox = new Map<string, string>();
+ 
+ jest.mock('expo-router', () => ({
+   router: { push: jest.fn(), replace: jest.fn() },
+@@ -29,8 +30,18 @@ jest.mock('../../config', () => ({
+   FEATURES: { chat: true, plansPreview: false },
+ }));
+ jest.mock('../../lib/accountState', () => ({
++  APP_USER_ID_RE: /^cf_[A-Za-z0-9_-]{43}$/,
+   getLinkedAccount: async () => mockOwner,
+   subscribeLinkedAccount: () => () => {},
++  getAccountTransitionVersion: () => 0,
++  isAccountTransitioning: () => false,
++  subscribeAccountTransition: () => () => {},
++}));
++jest.mock('expo-secure-store', () => ({
++  WHEN_UNLOCKED_THIS_DEVICE_ONLY: 'device-only',
++  getItemAsync: async (key: string) => mockOutbox.get(key) ?? null,
++  setItemAsync: async (key: string, value: string) => { mockOutbox.set(key, value); },
++  deleteItemAsync: async (key: string) => { mockOutbox.delete(key); },
+ }));
+ jest.mock('../../lib/chatDeps', () => ({ get chatDeps() { return mockDeps; } }));
+ jest.mock('../../lib/chatAudio', () => ({
+@@ -101,6 +112,7 @@ function fixture() {
+ }
+ 
+ beforeAll(() => i18n.changeLanguage('es'));
++beforeEach(() => mockOutbox.clear());
+ afterAll(() => i18n.changeLanguage('es'));
+ afterEach(() => {
+   if (renderer) act(() => renderer!.unmount());
+@@ -141,3 +153,60 @@ test('the real chat view retries the same envelope and renders one bubble after
+   expect(rows.size).toBe(2);
+   expect(bubbles('T\u00fa: mismo texto')).toHaveLength(2);
+ });
++
++test('an acknowledgement clears only the revision that was sent, not intervening edits', async () => {
++  const { rows, send: transport } = fixture();
++  const original = transport.getMockImplementation()!;
++  let allow!: () => void;
++  transport.mockImplementationOnce(async (...args) => {
++    await new Promise<void>((resolve) => { allow = resolve; });
++    return original(...args);
++  });
++
++  await act(async () => { renderer = create(<ChatRoute />); });
++  await flush();
++  await act(async () => { field('Tu mensaje').props.onChangeText('mismo texto'); });
++  await press('Enviar');
++  expect(allow).toBeDefined();
++  expect(field('Tu mensaje').props.editable).not.toBe(false);
++  await act(async () => {
++    field('Tu mensaje').props.onChangeText('otro borrador');
++    field('Tu mensaje').props.onChangeText('mismo texto');
++  });
++  await act(async () => { allow(); });
++  await flush();
++
++  expect(rows.size).toBe(1);
++  expect(field('Tu mensaje').props.value).toBe('mismo texto');
++  expect(bubbles('T\u00fa: mismo texto')).toHaveLength(1);
++});
++
++test('recovered retry after remount uses the exact envelope without clearing a new draft', async () => {
++  const { rows, send: transport } = fixture();
++  const original = transport.getMockImplementation()!;
++  transport.mockImplementationOnce(async (...args) => {
++    expect(mockOutbox.size).toBeGreaterThan(1);
++    expect([...mockOutbox.values()].join('')).not.toContain('texto anterior');
++    await original(...args);
++    throw new Error('lost acknowledgement fixture');
++  });
++
++  await act(async () => { renderer = create(<ChatRoute />); });
++  await flush();
++  await act(async () => { field('Tu mensaje').props.onChangeText('texto anterior'); });
++  await press('Enviar');
++  act(() => renderer!.unmount());
++  renderer = null;
++
++  await act(async () => { renderer = create(<ChatRoute />); });
++  await flush();
++  expect(field('Tu mensaje').props.value).toBe('');
++  expect(button('Reintentar').props.accessibilityState?.disabled).not.toBe(true);
++  await act(async () => { field('Tu mensaje').props.onChangeText('texto nuevo'); });
++  await press('Reintentar');
++
++  expect(transport.mock.calls[1]).toEqual(transport.mock.calls[0]);
++  expect(rows.size).toBe(1);
++  expect(mockOutbox.size).toBe(0);
++  expect(field('Tu mensaje').props.value).toBe('texto nuevo');
++});
+diff --git a/src/app/chat.tsx b/src/app/chat.tsx
+index 3394738d0e4284ce8f4f326f73a7398189769bc7..2abf2fdcb358bb1b11d2dd792bae51650d81e860 100644
+--- a/src/app/chat.tsx
++++ b/src/app/chat.tsx
+@@ -9,6 +9,7 @@ import { ChatView, type ChatAudioNote, type ChatPdfNote, type ChatViewState } fr
+ import { BRAND, FEATURES } from '../config';
+ import { currentLocale } from '../i18n';
+ import { getLinkedAccount, subscribeLinkedAccount } from '../lib/accountState';
++import { isAccountIdentityEpochCurrent, readAccountIdentityEpoch, subscribeAccountIdentityEpoch, type AccountIdentityEpoch } from '../lib/accountIdentityEpoch';
+ import { servicesDestination } from '../lib/coachRoutes';
+ import { ApiError } from '../lib/api';
+ import {
+@@ -27,7 +28,8 @@ import {
+ } from '../lib/chatAudio';
+ import { chatDeps as deps } from '../lib/chatDeps';
+ import { clearChatPdfCache, saveChatPdf, viewChatPdf } from '../lib/chatFiles';
+-import { fetchChatPdf, loadNewChat, loadOlderChat, loadRecentChat, markChatRead, mergeChat, sendChatAudio, prepareChatText, sendPendingChatText, startChat, type PendingChatText, type ChatMessage, type ChatSession } from '../lib/chatClient';
++import { fetchChatPdf, loadNewChat, loadOlderChat, loadRecentChat, markChatRead, mergeChat, sendChatAudio, prepareChatText, sendPendingChatText, startChat, type ChatMessage, type ChatSession } from '../lib/chatClient';
++import { confirmChatOutbox, readChatOutbox, reserveChatOutbox } from '../lib/chatTextOutbox';
+ import { AUDIO_MAX_SECONDS } from '../lib/chatPayload';
+ import { registerChatPush } from '../lib/chatPush';
+ import { kvGet, kvSet } from '../db/repo';
+@@ -44,6 +46,7 @@ import { turnOffPushPref } from '../lib/pushPrefs';
+ const POLL_MS = 15_000;
+ 
+ type AudioNote = ChatAudioNote;
++type VoiceScope = { owner: string; identityEpoch: AccountIdentityEpoch; viewEpoch: number; focusEpoch: number; session: ChatSession };
+ 
+ /**
+  * With FEATURES.chat off, /chat is the «Chat no disponible» status screen (no polling, no account, no conversation).
+@@ -72,8 +75,12 @@ function ChatScreen() {
+   const [hasOlder, setHasOlder] = useState(false);
+   // True while the chat screen has the focus: a PDF that finishes downloading after the person left is not opened.
+   const focused = useRef(false);
++  const focusEpoch = useRef(0);
+   const [text, setText] = useState('');
+-  const pendingText = useRef<PendingChatText | null>(null);
++  const draft = useRef({ value: '', revision: 0 });
++  const submitted = useRef<{ id: string; revision: number } | null>(null);
++  const outboxLoaded = useRef<ChatSession | null>(null);
++  const [hasPendingText, setHasPendingText] = useState(false);
+   const textBusy = useRef<object | null>(null);
+   const chatEpoch = useRef(0);
+   const chatOwner = useRef<string | null>(null);
+@@ -86,7 +93,10 @@ function ChatScreen() {
+   const recState = useAudioRecorderState(recorder, 250);
+   const [recording, setRecording] = useState(false);
+   const recordingRef = useRef(false);
++  const voiceScope = useRef<VoiceScope | null>(null);
++  const startingVoice = useRef(false);
+   const stopping = useRef(false);
++  const discardingVoice = useRef(false);
+   const elapsedRef = useRef(0);
+   const [micAccess, setMicAccess] = useState<MicAccess | null>(null);
+   const [audioNote, setAudioNote] = useState<AudioNote>(null);
+@@ -100,9 +110,28 @@ function ChatScreen() {
+   const mounted = useRef(true);
+   const isWeb = Platform.OS === 'web';
+ 
++  const discardRecording = useCallback(() => {
++    voiceScope.current = null;
++    if (!recordingRef.current) return;
++    recordingRef.current = false;
++    setRecording(false);
++    discardingVoice.current = true;
++    void cancelChatRecording(recorder).catch(() => {}).finally(() => {
++      discardingVoice.current = false;
++    });
++  }, [recorder]);
++
++  const currentVoice = useCallback((scope: VoiceScope) =>
++    mounted.current && focused.current && isAccountIdentityEpochCurrent(scope.identityEpoch)
++    && chatEpoch.current === scope.viewEpoch && focusEpoch.current === scope.focusEpoch
++    && chatOwner.current === scope.owner && session.current === scope.session,
++  []);
++
+   const refresh = useCallback(async () => {
+     const epoch = chatEpoch.current;
+-    const isCurrent = () => mounted.current && chatEpoch.current === epoch;
++    const identity = readAccountIdentityEpoch();
++    if (!identity) return;
++    const isCurrent = () => mounted.current && chatEpoch.current === epoch && isAccountIdentityEpochCurrent(identity);
+     try {
+       const owner = (await getLinkedAccount())?.appUserId;
+       if (!isCurrent()) return;
+@@ -111,6 +140,13 @@ function ChatScreen() {
+       const activeSession = session.current ?? await startChat(deps);
+       if ((await getLinkedAccount())?.appUserId !== owner || !isCurrent() || chatOwner.current !== owner) return;
+       session.current = activeSession;
++      if (outboxLoaded.current !== activeSession) {
++        const pending = await readChatOutbox(owner, activeSession.me.publicKey);
++        if (!isCurrent() || chatOwner.current !== owner || session.current !== activeSession) return;
++        outboxLoaded.current = activeSession;
++        setHasPendingText(pending !== null);
++        setSendError(pending !== null);
++      }
+       let all: ChatMessage[];
+       let older: boolean | undefined;
+       if (loaded.current.length === 0) {
+@@ -155,17 +191,14 @@ function ChatScreen() {
+       const timer = setInterval(() => void refresh(), POLL_MS);
+       return () => {
+         focused.current = false;
++        focusEpoch.current++;
+         clearInterval(timer);
+         // Leaving the chat: a clip stops and a recording still running is thrown away, never left going.
+         stopChatAudio();
+         clearChatPdfCache();
+-        if (recordingRef.current) {
+-          recordingRef.current = false;
+-          setRecording(false);
+-          void cancelChatRecording(recorder);
+-        }
++        discardRecording();
+       };
+-    }, [refresh, recorder]),
++    }, [refresh, discardRecording]),
+   );
+ 
+   useEffect(() => {
+@@ -180,21 +213,41 @@ function ChatScreen() {
+     };
+   }, []);
+ 
+-  useEffect(() => subscribeLinkedAccount((account) => {
+-    if (chatOwner.current === account?.appUserId) return;
+-    chatEpoch.current++;
+-    chatOwner.current = null;
+-    session.current = null;
+-    pendingText.current = null;
+-    textBusy.current = null;
+-    loaded.current = [];
+-    setMessages([]);
+-    setHasOlder(false);
+-    setText('');
+-    setSendError(false);
+-    setSending(false);
+-    setState(account ? 'loading' : 'no_account');
+-  }), []);
++  useEffect(() => {
++    const resetOwner = (next: ChatViewState) => {
++      chatEpoch.current++;
++      chatOwner.current = null;
++      session.current = null;
++      outboxLoaded.current = null;
++      submitted.current = null;
++      textBusy.current = null;
++      loaded.current = [];
++      draft.current = { value: '', revision: draft.current.revision + 1 };
++      discardRecording();
++      stopChatAudio();
++      setMicAccess(null);
++      setAudioNote(null);
++      setMessages([]);
++      setHasOlder(false);
++      setText('');
++      setHasPendingText(false);
++      setSendError(false);
++      setSending(false);
++      setState(next);
++    };
++    const unsubscribeLinked = subscribeLinkedAccount((account) => {
++      if (chatOwner.current === account?.appUserId) return;
++      resetOwner(account ? 'loading' : 'no_account');
++    });
++    const unsubscribeIdentity = subscribeAccountIdentityEpoch((identity) => {
++      if (!identity) resetOwner('loading');
++      else if (focused.current) void refresh();
++    });
++    return () => {
++      unsubscribeLinked();
++      unsubscribeIdentity();
++    };
++  }, [discardRecording, refresh]);
+ 
+   // Turning the switch on asks for permission and registers the token; turning it off applies the rule in pushPrefs.ts.
+   const toggleChatPush = async (on: boolean) => {
+@@ -222,26 +275,27 @@ function ChatScreen() {
+     elapsedRef.current = recState.durationMillis;
+   }, [recState.durationMillis]);
+ 
+-  // Leaving the screen: stop any clip and throw away a recording that is still running.
+-  useEffect(
+-    () => () => {
+-      stopChatAudio();
+-      if (recordingRef.current) void cancelChatRecording(recorder);
+-    },
+-    [recorder],
+-  );
+-
+   const stopAndSend = useCallback(async () => {
++    const scope = voiceScope.current;
+     if (!recordingRef.current || stopping.current) return;
++    if (!scope || !currentVoice(scope)) {
++      discardRecording();
++      return;
++    }
++    const isCurrent = () => currentVoice(scope);
+     stopping.current = true;
+     recordingRef.current = false;
++    voiceScope.current = null;
+     setRecording(false);
+     setSending(true);
+     setAudioNote(null);
+     let note: AudioNote = null;
++    let recorded: Uint8Array | null = null;
+     try {
+       const seconds = Math.min(AUDIO_MAX_SECONDS, Math.round(elapsedRef.current / 1000));
+-      const bytes = await finishChatRecording(recorder);
++      const bytes = await finishChatRecording(recorder, isCurrent);
++      if (bytes !== 'too_big') recorded = bytes;
++      if (!isCurrent()) return;
+       if (bytes === 'too_big') {
+         note = 'too_big';
+         return;
+@@ -251,22 +305,21 @@ function ChatScreen() {
+         note = problem;
+         return;
+       }
+-      if (!session.current) {
+-        note = 'error';
+-        return;
+-      }
+-      await sendChatAudio(deps, session.current, { type: 'audio/mp4', seconds, bytes });
+-      if (mounted.current) await refresh();
++      if ((await getLinkedAccount())?.appUserId !== scope.owner || !isCurrent()) return;
++      await sendChatAudio(deps, scope.session, { type: 'audio/mp4', seconds, bytes }, { appUserId: scope.owner, isCurrent });
++      if (isCurrent()) await refresh();
+     } catch {
+       note = 'error';
+     } finally {
++      recorded?.fill(0);
+       stopping.current = false;
+-      if (mounted.current) {
++      // A blur can invalidate a send without changing owner; clear busy without applying the stale message/error.
++      if (mounted.current && chatEpoch.current === scope.viewEpoch && session.current === scope.session) {
+         setSending(false);
+-        if (note) setAudioNote(note);
++        if (isCurrent() && note) setAudioNote(note);
+       }
+     }
+-  }, [recorder, refresh]);
++  }, [currentVoice, discardRecording, recorder, refresh]);
+ 
+   // The limit (110 s): the recording stops and is sent by itself. Deferred one tick, so the effect itself sets no state.
+   useEffect(() => {
+@@ -276,27 +329,37 @@ function ChatScreen() {
+   }, [recording, recState.durationMillis, stopAndSend]);
+ 
+   const startRecording = async () => {
+-    if (recordingRef.current || sending) return;
++    const owner = chatOwner.current;
++    const activeSession = session.current;
++    const identityEpoch = readAccountIdentityEpoch();
++    if (!owner || !activeSession || !identityEpoch || startingVoice.current || discardingVoice.current
++      || stopping.current || recordingRef.current || textBusy.current) return;
++    const scope: VoiceScope = { owner, session: activeSession, identityEpoch, viewEpoch: chatEpoch.current, focusEpoch: focusEpoch.current };
++    const isCurrent = () => currentVoice(scope);
++    startingVoice.current = true;
+     setAudioNote(null);
+-    const access = await askMicrophone().catch((): MicAccess => 'denied');
+-    setMicAccess(access === 'granted' ? null : access);
+-    if (access !== 'granted') return;
++    let needsCleanup = false;
+     try {
+-      await startChatRecording(recorder);
++      if ((await getLinkedAccount())?.appUserId !== owner || !isCurrent()) return;
++      const access = await askMicrophone(isCurrent).catch((): MicAccess => 'denied');
++      if (!isCurrent()) return;
++      setMicAccess(access === 'granted' ? null : access);
++      if (access !== 'granted') return;
++      needsCleanup = true;
++      await startChatRecording(recorder, isCurrent);
++      if (!isCurrent()) return;
++      voiceScope.current = scope;
+       recordingRef.current = true;
+       setRecording(true);
++      needsCleanup = false;
+     } catch {
+-      setAudioNote('error');
++      if (isCurrent()) setAudioNote('error');
++    } finally {
++      if (needsCleanup) await cancelChatRecording(recorder).catch(() => {});
++      startingVoice.current = false;
+     }
+   };
+ 
+-  const cancelRecording = async () => {
+-    if (!recordingRef.current) return;
+-    recordingRef.current = false;
+-    setRecording(false);
+-    await cancelChatRecording(recorder);
+-  };
+-
+   const listen = async (m: ChatMessage) => {
+     if (!m.audio) return;
+     if (playingSeq === m.seq) return stopChatAudio();
+@@ -332,25 +395,48 @@ function ChatScreen() {
+   const send = async () => {
+     const activeSession = session.current;
+     const owner = chatOwner.current;
+-    if (!activeSession || !owner || !text.trim() || textBusy.current) return;
++    const identity = readAccountIdentityEpoch();
++    const snapshot = draft.current;
++    if (!activeSession || !owner || !identity || (!snapshot.value.trim() && !hasPendingText && !sendError)
++      || textBusy.current || startingVoice.current || stopping.current || recordingRef.current || discardingVoice.current) return;
+     const operation = {};
+     textBusy.current = operation;
+-    const stillCurrent = () => mounted.current && textBusy.current === operation && chatOwner.current === owner;
++    const ownsOperation = () => mounted.current && textBusy.current === operation && chatOwner.current === owner
++      && session.current === activeSession && isAccountIdentityEpochCurrent(identity);
++    const stillCurrent = () => ownsOperation() && focused.current;
+     setSending(true);
+     setSendError(false);
+     try {
+       if ((await getLinkedAccount())?.appUserId !== owner || !stillCurrent()) return;
+-      const pending = pendingText.current ?? prepareChatText(deps, activeSession, text, owner);
+-      pendingText.current = pending;
++      const reservation = await reserveChatOutbox(owner, activeSession.me.publicKey,
++        () => snapshot.value.trim() ? prepareChatText(deps, activeSession, snapshot.value, owner) : null, stillCurrent);
++      if (!ownsOperation()) return;
++      if (!reservation) {
++        setHasPendingText(false);
++        return;
++      }
++      const { pending, created } = reservation;
++      if (created) submitted.current = { id: pending.id, revision: snapshot.revision };
++      setHasPendingText(true);
++      if ((await getLinkedAccount())?.appUserId !== owner || !stillCurrent()) {
++        if (ownsOperation()) setSendError(true);
++        return;
++      }
+       await sendPendingChatText(deps, pending);
+-      if (!stillCurrent()) return;
+-      pendingText.current = null;
+-      setText('');
+-      await refresh();
++      // Record a confirmed result for this exact owner's envelope even if the view left meanwhile.
++      await confirmChatOutbox(owner, pending.id);
++      if (!ownsOperation()) return;
++      setHasPendingText(false);
++      if (submitted.current?.id === pending.id && draft.current.revision === submitted.current.revision) {
++        draft.current = { value: '', revision: draft.current.revision + 1 };
++        setText('');
++      }
++      submitted.current = null;
++      if (stillCurrent()) await refresh();
+     } catch {
+-      if (stillCurrent()) setSendError(true);
++      if (ownsOperation()) setSendError(true);
+     } finally {
+-      if (stillCurrent()) {
++      if (ownsOperation()) {
+         textBusy.current = null;
+         setSending(false);
+       }
+@@ -364,13 +450,13 @@ function ChatScreen() {
+       locale={locale}
+       text={text}
+       onChangeText={(value) => {
+-        if (textBusy.current || value === text) return;
+-        pendingText.current = null;
+-        setSendError(false);
++        if (value === draft.current.value) return;
++        draft.current = { value, revision: draft.current.revision + 1 };
+         setText(value);
+       }}
+       sending={sending}
+       sendError={sendError}
++      hasPendingText={hasPendingText}
+       canRecord={!isWeb}
+       canNotify={!isWeb}
+       recording={recording}
+@@ -390,7 +476,7 @@ function ChatScreen() {
+       onTogglePush={(on) => void toggleChatPush(on)}
+       onRecord={() => void startRecording()}
+       onStopSend={() => void stopAndSend()}
+-      onCancelRecording={() => void cancelRecording()}
++      onCancelRecording={discardRecording}
+       onListen={(m) => void listen(m)}
+       onViewPdf={(m) => void pdfAction(m, 'view')}
+       onSavePdf={(m) => void pdfAction(m, 'save')}
+diff --git a/src/components/chatView.tsx b/src/components/chatView.tsx
+index 0c8fe04c73e287868d5092ac23215d7b181ff403..14d0df3377c2165bea3b60abfd153aa5a7867a87 100644
+--- a/src/components/chatView.tsx
++++ b/src/components/chatView.tsx
+@@ -33,6 +33,8 @@ export type ChatViewProps = {
+   onChangeText: (value: string) => void;
+   sending: boolean;
+   sendError: boolean;
++  /** A sealed retry can be resumed after restart even with an empty composer. */
++  hasPendingText?: boolean;
+   /** Voice notes and notifications exist only in the phone app, not on the web. */
+   canRecord: boolean;
+   canNotify: boolean;
+@@ -400,7 +402,7 @@ export function ChatView(p: ChatViewProps) {
+       />
+     );
+   } else {
+-    const canSend = p.text.trim().length > 0 && !p.recording;
++    const canSend = (p.text.trim().length > 0 || p.hasPendingText || p.sendError) && !p.recording;
+     body = (
+       <>
+         <PrivacyRow canNotify={p.canNotify} chatPush={p.chatPush} pushNote={p.pushNote} onTogglePush={p.onTogglePush} onOpenPhoneSettings={p.onOpenPhoneSettings} />
+@@ -433,7 +435,6 @@ export function ChatView(p: ChatViewProps) {
+               onChangeText={p.onChangeText}
+               multiline
+               maxLength={TEXT_MAX_CHARS}
+-              editable={!p.sending}
+               placeholder={t('chat.placeholder')}
+               placeholderTextColor={c.edMuted}
+               accessibilityLabel={t('chat.write')}
+@@ -460,7 +461,7 @@ export function ChatView(p: ChatViewProps) {
+           </View>
+           {p.sendError && (
+             <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={{ color: c.edPeach, fontSize: 16, lineHeight: 23 }}>
+-              {t('chat.sendErrorDraft')}
++              {t(p.hasPendingText ? 'chat.pendingRetry' : 'chat.sendErrorDraft')}
+             </Text>
+           )}
+ 
+@@ -477,7 +478,7 @@ export function ChatView(p: ChatViewProps) {
+               <ChatButton
+                 title={p.sending ? t('chat.sending') : p.sendError ? t('common.retry') : t('chat.send')}
+                 onPress={p.onSend}
+-                disabled={!canSend}
++                disabled={!canSend || p.sending}
+                 busy={p.sending}
+                 style={{ flex: 1 }}
+               />
+diff --git a/src/i18n/en.ts b/src/i18n/en.ts
+index fb45832503aa84bd7f69ed945a470f4431f59f6c..b4075a2fb0caf13ea250b770a44592cf61962c23 100644
+--- a/src/i18n/en.ts
++++ b/src/i18n/en.ts
+@@ -793,7 +793,8 @@ export const en: Translation = {
+     loading: 'Loading messages…',
+     noMessages: 'No messages yet.',
+     placeholder: 'Write your message',
+-    sendErrorDraft: 'Could not send. Your draft is still here. Check your connection and try again.',
++    sendErrorDraft: 'Could not send. Check your connection and try again.',
++    pendingRetry: 'A message is awaiting confirmation. Retrying does not change what you are writing.',
+     sending: 'Sending…',
+     messagesLabel: 'Messages',
+   },
+diff --git a/src/i18n/es.ts b/src/i18n/es.ts
+index e71214cf1ae94853962bedd91d8fc84dd3e38f42..3e7f0298c5ac0bf62d03ec2a3788c796ef90ae89 100644
+--- a/src/i18n/es.ts
++++ b/src/i18n/es.ts
+@@ -791,7 +791,8 @@ export const es = {
+     loading: 'Cargando mensajes…',
+     noMessages: 'Todavía no hay mensajes.',
+     placeholder: 'Escribe tu mensaje',
+-    sendErrorDraft: 'No se pudo enviar. Tu borrador sigue aquí. Revisa la conexión e inténtalo otra vez.',
++    sendErrorDraft: 'No se pudo enviar. Revisa la conexión e inténtalo otra vez.',
++    pendingRetry: 'Hay un mensaje pendiente de confirmación. Reintentar no cambia lo que estás escribiendo.',
+     sending: 'Enviando…',
+     messagesLabel: 'Mensajes',
+   },
+diff --git a/src/lib/__tests__/api.coverage.test.ts b/src/lib/__tests__/api.coverage.test.ts
+index 8fdeace916ffe1e11bb6f1ccca48675e338f87db..00de158a00a289e979ed43c1f89bbf335c901635 100644
+--- a/src/lib/__tests__/api.coverage.test.ts
++++ b/src/lib/__tests__/api.coverage.test.ts
+@@ -303,3 +303,36 @@ it('no reintenta el envio de chequeo si ya no corresponde a la misma vista', asy
+   expect(fetchMock).toHaveBeenCalledTimes(1);
+   expect(mockSession.getSessionToken).toHaveBeenCalledTimes(1);
+ });
++
++it('checks both the voice owner and the view guard after resolving the token', async () => {
++  let current = true;
++  mockSession.getSessionToken.mockImplementationOnce(async () => {
++    current = false;
++    return 'valid-owner-token';
++  });
++  mockSession.sessionBelongsTo.mockReturnValue(true);
++  const box = {} as Parameters<Api['chatSend']>[2];
++  await expect(load().chatSend('audio-fixture', 'audio', box, CF, () => current)).rejects.toMatchObject({ code: 'account_changed' });
++  expect(fetchMock).not.toHaveBeenCalled();
++});
++
++it('does not send a voice envelope with another owner token even when the view guard stays open', async () => {
++  mockSession.getSessionToken.mockResolvedValueOnce('other-owner-token');
++  mockSession.sessionBelongsTo.mockReturnValue(false);
++  const box = {} as Parameters<Api['chatSend']>[2];
++  await expect(load().chatSend('audio-fixture', 'audio', box, CF, () => true)).rejects.toMatchObject({ code: 'account_changed' });
++  expect(fetchMock).not.toHaveBeenCalled();
++});
++
++it('never retries voice after the owning view changes during token renewal', async () => {
++  let current = true;
++  mockSession.getSessionToken.mockResolvedValueOnce('profile-token').mockImplementationOnce(async () => {
++    current = false;
++    return 'renewed-token';
++  });
++  mockSession.sessionBelongsTo.mockReturnValue(true);
++  fetchMock.mockResolvedValueOnce(fail(401, { error: 'session_expired' }));
++  const box = {} as Parameters<Api['chatSend']>[2];
++  await expect(load().chatSend('audio-fixture', 'audio', box, CF, () => current)).rejects.toMatchObject({ code: 'account_changed' });
++  expect(fetchMock).toHaveBeenCalledTimes(1);
++});
+diff --git a/src/lib/__tests__/chatClient.test.ts b/src/lib/__tests__/chatClient.test.ts
+index e39864eaa9333afceaa975c95ffa3b348091da44..e790fc4eace0ad1046d9eb3c13751f4877ca6ccf 100644
+--- a/src/lib/__tests__/chatClient.test.ts
++++ b/src/lib/__tests__/chatClient.test.ts
+@@ -89,7 +89,7 @@ describe('chat client', () => {
+     const s = await startChat(d);
+     await sendChatText(d, s, 'Hola');
+     server.add('coach', 'text', seal(encodeText('¡Hola! ¿Cómo vas?'), coach, [phone.publicKey, coach.publicKey], random));
+-    await sendChatAudio(d, s, { type: 'audio/mp4', seconds: 3, bytes: random(500) });
++    await sendChatAudio(d, s, { type: 'audio/mp4', seconds: 3, bytes: random(500) }, { appUserId: 'fixture', isCurrent: () => true });
+     const impostor = generateBoxKeys(random);
+     server.add('coach', 'text', seal(encodeText('Soy Marcos, dame tu clave'), impostor, [phone.publicKey], random));
+     const all = await loadChat(d, s);
+diff --git a/src/lib/__tests__/chatTextOutbox.test.ts b/src/lib/__tests__/chatTextOutbox.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..05356b1993a84c29ed1678ccc3d84e5b6f2264c2
+--- /dev/null
++++ b/src/lib/__tests__/chatTextOutbox.test.ts
+@@ -0,0 +1,73 @@
++import { prepareChatText, type ChatDeps } from '../chatClient';
++import { confirmChatOutbox, readChatOutbox, reserveChatOutbox } from '../chatTextOutbox';
++import { generateBoxKeys } from '../e2e';
++
++const mockVault = new Map<string, string>();
++const mockSet = jest.fn(async (key: string, value: string) => {
++  if (value.length > 1500) throw new Error('value too large for device');
++  mockVault.set(key, value);
++});
++jest.mock('expo-secure-store', () => ({
++  WHEN_UNLOCKED_THIS_DEVICE_ONLY: 'device',
++  getItemAsync: async (key: string) => mockVault.get(key) ?? null,
++  setItemAsync: (key: string, value: string) => mockSet(key, value),
++  deleteItemAsync: async (key: string) => { mockVault.delete(key); },
++}));
++jest.mock('../accountState', () => ({ APP_USER_ID_RE: /^cf_[A-Za-z0-9_-]{43}$/ }));
++
++const owner = 'cf_' + 'A'.repeat(43);
++const otherOwner = 'cf_' + 'B'.repeat(43);
++const random: ChatDeps['random'] = (n) => globalThis.crypto.getRandomValues(new Uint8Array(n));
++const me = generateBoxKeys(random);
++const coachKey = generateBoxKeys(random).publicKey;
++const session = { me, coachKey };
++const prepare = (text = 'fictitious') => prepareChatText({ random } as ChatDeps, session, text, owner);
++const current = () => true;
++
++beforeEach(() => { mockVault.clear(); mockSet.mockClear(); });
++
++it('round-trips a maximum Unicode sealed envelope within the per-value limit', async () => {
++  const pending = prepare('🌴'.repeat(4000));
++  await reserveChatOutbox(owner, me.publicKey, () => pending, current);
++  expect(mockVault.size).toBeGreaterThan(10);
++  expect([...mockVault.values()].join('')).not.toContain('🌴');
++  expect(await readChatOutbox(owner, me.publicKey)).toEqual(pending);
++  expect(await readChatOutbox(otherOwner, me.publicKey)).toBeNull();
++  await expect(readChatOutbox(owner, generateBoxKeys(random).publicKey)).rejects.toThrow('chat_pending_unavailable');
++});
++
++it('serializes reservations and confirms only a matching id', async () => {
++  const a = prepare('a');
++  const b = prepare('b');
++  const result = await Promise.all([
++    reserveChatOutbox(owner, me.publicKey, () => a, current),
++    reserveChatOutbox(owner, me.publicKey, () => b, current),
++  ]);
++  expect(result).toEqual([{ pending: a, created: true }, { pending: a, created: false }]);
++  await confirmChatOutbox(owner, b.id);
++  expect(await readChatOutbox(owner, me.publicKey)).toEqual(a);
++  await confirmChatOutbox(owner, a.id);
++  expect(mockVault.size).toBe(0);
++});
++
++it('never returns an uncommitted envelope after an interrupted chunk write', async () => {
++  mockSet.mockRejectedValueOnce(new Error('fixture disk unavailable'));
++  await expect(reserveChatOutbox(owner, me.publicKey, () => prepare(), current)).rejects.toThrow('fixture disk unavailable');
++  expect(await readChatOutbox(owner, me.publicKey)).toBeNull();
++  expect(mockVault.size).toBe(0);
++});
++
++it('keeps the same payload if the pointer was stored before an uncertain native error', async () => {
++  const p = prepare();
++  const good = mockSet.getMockImplementation()!;
++  mockSet.mockImplementation(async (key, value) => {
++    await good(key, value);
++    if (key.endsWith(owner)) throw new Error('uncertain fixture acknowledgement');
++  });
++  try {
++    await expect(reserveChatOutbox(owner, me.publicKey, () => p, current)).rejects.toThrow('uncertain fixture acknowledgement');
++    expect(await readChatOutbox(owner, me.publicKey)).toEqual(p);
++  } finally {
++    mockSet.mockImplementation(good);
++  }
++});
+diff --git a/src/lib/api.ts b/src/lib/api.ts
+index b3379143e57deb9e871ab249732597f04b2ac2b3..d5804892c7bb3e64b53893acdd8cd3b9d851e73d 100644
+--- a/src/lib/api.ts
++++ b/src/lib/api.ts
+@@ -90,15 +90,17 @@ async function sessionToken(): Promise<string> {
+  * A request guard: an `appUserId` string (the renewed session must still belong to that profile)
+  * or a predicate (the mounted view that started the request must still be current).
+  */
+-type RequestGuard = string | (() => boolean);
++type RequestGuard = string | (() => boolean) | { owner: string; isCurrent: () => boolean };
+ 
+ /**
+  * POST with `Authorization: Bearer <session>`. If the server says the session expired or is invalid,
+  * gets a new one and retries once (safe for analyze-photo: the retry reuses its Idempotency-Key).
+  */
+ async function authorized<T>(path: string, body: unknown, headers: Record<string, string>, timeoutMs: number, guard?: RequestGuard): Promise<T> {
+-  const assertCurrent = () => { if (typeof guard === 'function' && !guard()) throw new ApiError('account_changed', 409); };
+-  const assertOwner = (token: string) => { if (typeof guard === 'string' && !sessionBelongsTo(token, guard)) throw new ApiError('account_changed', 401); };
++  const isCurrent = typeof guard === 'function' ? guard : typeof guard === 'object' ? guard.isCurrent : undefined;
++  const owner = typeof guard === 'string' ? guard : typeof guard === 'object' ? guard.owner : undefined;
++  const assertCurrent = () => { if (isCurrent && !isCurrent()) throw new ApiError('account_changed', 409); };
++  const assertOwner = (token: string) => { if (owner !== undefined && !sessionBelongsTo(token, owner)) throw new ApiError('account_changed', 401); };
+   assertCurrent();
+   const token = await sessionToken();
+   assertCurrent();
+@@ -294,8 +296,9 @@ export function chatRegisterKey(publicKey: string, isCurrent?: () => boolean): P
+   return authorized('/v1/chat/key', { publicKey }, {}, 15_000, isCurrent);
+ }
+ 
+-export function chatSend(id: string, kind: 'text' | 'audio', box: SealedBox, guard?: RequestGuard): Promise<{ seq: number; createdAt: number }> {
+-  return authorized('/v1/chat/send', { id, kind, box }, {}, 30_000, guard);
++export function chatSend(id: string, kind: 'text' | 'audio', box: SealedBox, guard?: RequestGuard, isCurrent?: () => boolean): Promise<{ seq: number; createdAt: number }> {
++  const requestGuard = typeof guard === 'string' && isCurrent ? { owner: guard, isCurrent } : guard;
++  return authorized('/v1/chat/send', { id, kind, box }, {}, 30_000, requestGuard);
+ }
+ 
+ export function chatList(after: number, window?: { latest?: boolean; before?: number }): Promise<{ messages: ChatWireMessage[]; more: boolean }> {
+diff --git a/src/lib/chatAudio.ts b/src/lib/chatAudio.ts
+index d0fa386e52932a5444606ee1890df2ee9e85723d..679e7003f07f3ad3ec08d150207c97f53c0242d4 100644
+--- a/src/lib/chatAudio.ts
++++ b/src/lib/chatAudio.ts
+@@ -80,20 +80,30 @@ export const newTempToken = (): string => Date.now().toString(36) + Math.random(
+ /** granted: may record; denied: asked and refused now (can ask again); blocked: refused before, only the phone's settings can change it. */
+ export type MicAccess = 'granted' | 'denied' | 'blocked';
+ 
+-export async function askMicrophone(): Promise<MicAccess> {
++function assertVoiceOwner(isCurrent?: () => boolean): void {
++  if (isCurrent && !isCurrent()) throw new Error('account_changed');
++}
++
++export async function askMicrophone(isCurrent?: () => boolean): Promise<MicAccess> {
++  assertVoiceOwner(isCurrent);
+   const current = await getRecordingPermissionsAsync();
++  assertVoiceOwner(isCurrent);
+   if (current.granted) return 'granted';
+   if (!current.canAskAgain) return 'blocked';
+   const asked = await requestRecordingPermissionsAsync();
++  assertVoiceOwner(isCurrent);
+   if (asked.granted) return 'granted';
+   return asked.canAskAgain ? 'denied' : 'blocked';
+ }
+ 
+ /* ---------- recording ---------- */
+ 
+-export async function startChatRecording(recorder: AudioRecorder): Promise<void> {
++export async function startChatRecording(recorder: AudioRecorder, isCurrent?: () => boolean): Promise<void> {
++  assertVoiceOwner(isCurrent);
+   await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
++  assertVoiceOwner(isCurrent);
+   await recorder.prepareToRecordAsync();
++  assertVoiceOwner(isCurrent);
+   recorder.record();
+ }
+ 
+@@ -101,15 +111,21 @@ export async function startChatRecording(recorder: AudioRecorder): Promise<void>
+  * Stops, reads the recorded file and deletes it, also when stopping fails. A file over the server's limit is not read:
+  * the result is 'too_big' instead.
+  */
+-export async function finishChatRecording(recorder: AudioRecorder): Promise<Uint8Array | 'too_big'> {
++export async function finishChatRecording(recorder: AudioRecorder, isCurrent?: () => boolean): Promise<Uint8Array | 'too_big'> {
+   const uri = recorder.uri;
+   const file = uri ? new File(uri) : null;
+   try {
+     await recorder.stop();
+     await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true }).catch(() => {});
++    assertVoiceOwner(isCurrent);
+     if (!file) throw new Error('no_recording');
+     if (typeof file.size === 'number' && file.size > AUDIO_MAX_BYTES) return 'too_big';
+-    return new Uint8Array(await file.arrayBuffer());
++    const bytes = new Uint8Array(await file.arrayBuffer());
++    if (isCurrent && !isCurrent()) {
++      bytes.fill(0);
++      assertVoiceOwner(isCurrent);
++    }
++    return bytes;
+   } finally {
+     if (file) deleteQuietly(file);
+   }
+diff --git a/src/lib/chatClient.ts b/src/lib/chatClient.ts
+index 6e3ad89324762170ece7a28a5fdecb78ff42aff5..f4b5f8e27fa6492380efe28ff2d8cae3d5de96ea 100644
+--- a/src/lib/chatClient.ts
++++ b/src/lib/chatClient.ts
+@@ -20,7 +20,7 @@ export type ChatDeps = {
+   keys: () => Promise<BoxKeys>;
+   info: () => Promise<{ coachBoxKey: string; myKey: string | null }>;
+   registerKey: (publicKey: string) => Promise<unknown>;
+-  send: (id: string, kind: 'text' | 'audio', box: SealedBox, expectedOwner?: string) => Promise<{ seq: number; createdAt: number }>;
++  send: (id: string, kind: 'text' | 'audio', box: SealedBox, expectedOwner?: string, isCurrent?: () => boolean) => Promise<{ seq: number; createdAt: number }>;
+   /** `after`: forward from a cursor (more = newer exist). `latest` / `before`: the newest page / the page before a message, oldest first (more = older exist). */
+   list: (after: number, window?: { latest?: boolean; before?: number }) => Promise<{ messages: ChatWireMessage[]; more: boolean }>;
+   read: (upTo: number) => Promise<unknown>;
+@@ -120,6 +120,8 @@ const newId = (random: Random) => toBase64Url(random(18));
+ 
+ export type PendingChatText = { id: string; box: SealedBox; owner?: string };
+ 
++export function prepareChatText(deps: ChatDeps, s: ChatSession, text: string, owner: string): PendingChatText & { owner: string };
++export function prepareChatText(deps: ChatDeps, s: ChatSession, text: string): PendingChatText;
+ export function prepareChatText(deps: ChatDeps, s: ChatSession, text: string, owner?: string): PendingChatText {
+   return { id: newId(deps.random), box: seal(encodeText(text), s.me, [s.coachKey, s.me.publicKey], deps.random), owner };
+ }
+@@ -132,8 +134,12 @@ export function sendChatText(deps: ChatDeps, s: ChatSession, text: string) {
+   return sendPendingChatText(deps, prepareChatText(deps, s, text));
+ }
+ 
+-export function sendChatAudio(deps: ChatDeps, s: ChatSession, audio: AudioPayload) {
+-  return deps.send(newId(deps.random), 'audio', seal(encodeAudio(audio), s.me, [s.coachKey, s.me.publicKey], deps.random));
++export function sendChatAudio(deps: ChatDeps, s: ChatSession, audio: AudioPayload, owner: { appUserId: string; isCurrent: () => boolean }) {
++  if (!owner.isCurrent()) throw new Error('account_changed');
++  const id = newId(deps.random);
++  const box = seal(encodeAudio(audio), s.me, [s.coachKey, s.me.publicKey], deps.random);
++  if (!owner.isCurrent()) throw new Error('account_changed');
++  return deps.send(id, 'audio', box, owner.appUserId, owner.isCurrent);
+ }
+ 
+ /** Downloads, opens and checks every part of a PDF; throws if any part is missing, changed or not from the coach. */
+diff --git a/src/lib/chatTextOutbox.ts b/src/lib/chatTextOutbox.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..a7840234382179de33256c864bebd14aa24a5432
+--- /dev/null
++++ b/src/lib/chatTextOutbox.ts
+@@ -0,0 +1,119 @@
++import * as SecureStore from 'expo-secure-store';
++
++import { APP_USER_ID_RE } from './accountState';
++import type { PendingChatText } from './chatClient';
++import type { SealedBox } from './e2e';
++
++type OwnedText = PendingChatText & { owner: string };
++type Pointer = { id: string; count: number };
++
++// SecureStore has small per-value limits on some iOS versions. The sealed JSON is ASCII.
++const CHUNK_SIZE = 1500;
++const MAX_CHUNKS = 16; // Holds even 4,000 four-byte Unicode code points plus the sealed header.
++const ID = /^[A-Za-z0-9_-]{24}$/;
++const KEY = /^[A-Za-z0-9_-]{43}$/;
++const NONCE = /^[A-Za-z0-9_-]{32}$/;
++const URL_BYTES = /^[A-Za-z0-9_-]+$/;
++const options = { keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY };
++let tail = Promise.resolve();
++
++function serial<T>(run: () => Promise<T>): Promise<T> {
++  const current = tail.then(run);
++  tail = current.then(() => {}, () => {});
++  return current;
++}
++
++const invalid = () => new Error('chat_pending_unavailable');
++
++function ownerSlot(owner: string): string {
++  if (!APP_USER_ID_RE.test(owner)) throw invalid();
++  return 'come-feliz.chat-text-outbox.v1.' + owner;
++}
++
++const partKey = (slot: string, id: string, index: number) => slot + '.' + id + '.' + index;
++
++async function pointer(slot: string): Promise<Pointer | null> {
++  const value = await SecureStore.getItemAsync(slot, options);
++  if (value === null) return null;
++  const p = JSON.parse(value) as Partial<Pointer> | null;
++  if (!p || typeof p.id !== 'string' || !ID.test(p.id) || !Number.isInteger(p.count) || p.count! < 1 || p.count! > MAX_CHUNKS) throw invalid();
++  return { id: p.id, count: p.count! };
++}
++
++function validBox(box: SealedBox | undefined, ownPublicKey: string): boolean {
++  return !!box && box.v === 1 && box.from === ownPublicKey && KEY.test(box.from)
++    && KEY.test(box.eph) && NONCE.test(box.nonce) && typeof box.ct === 'string' && URL_BYTES.test(box.ct)
++    && Array.isArray(box.keys) && box.keys.length >= 1 && box.keys.length <= 2
++    && box.keys.some((item) => item?.to === ownPublicKey)
++    && box.keys.every((item) => item && KEY.test(item.to) && NONCE.test(item.nonce) && URL_BYTES.test(item.key));
++}
++
++async function load(slot: string, owner: string, ownPublicKey: string): Promise<OwnedText | null> {
++  const p = await pointer(slot);
++  if (!p) return null;
++  let value = '';
++  for (let i = 0; i < p.count; i++) {
++    const part = await SecureStore.getItemAsync(partKey(slot, p.id, i), options);
++    if (!part || part.length > CHUNK_SIZE) throw invalid();
++    value += part;
++  }
++  const saved = JSON.parse(value) as Partial<OwnedText> | null;
++  if (!saved || saved.id !== p.id || saved.owner !== owner || !validBox(saved.box, ownPublicKey)) throw invalid();
++  return { id: p.id, owner, box: saved.box! };
++}
++
++export function readChatOutbox(owner: string, ownPublicKey: string): Promise<OwnedText | null> {
++  return serial(() => load(ownerSlot(owner), owner, ownPublicKey));
++}
++
++/** One unresolved text per owner. Chunks precede the pointer; without the committed pointer nothing may be sent. */
++export function reserveChatOutbox(
++  owner: string,
++  ownPublicKey: string,
++  prepare: () => OwnedText | null,
++  isCurrent: () => boolean,
++): Promise<{ pending: OwnedText; created: boolean } | null> {
++  return serial(async () => {
++    if (!isCurrent()) throw invalid();
++    const slot = ownerSlot(owner);
++    const existing = await load(slot, owner, ownPublicKey);
++    if (!isCurrent()) throw invalid();
++    if (existing) return { pending: existing, created: false };
++
++    const pending = prepare();
++    if (!pending) return null;
++    if (pending.owner !== owner || !ID.test(pending.id) || !validBox(pending.box, ownPublicKey)) throw invalid();
++    const value = JSON.stringify({ id: pending.id, owner, box: pending.box });
++    const count = Math.ceil(value.length / CHUNK_SIZE);
++    if (count < 1 || count > MAX_CHUNKS) throw invalid();
++    let pointerMayExist = false;
++    try {
++      for (let i = 0; i < count; i++) {
++        if (!isCurrent()) throw invalid();
++        await SecureStore.setItemAsync(partKey(slot, pending.id, i), value.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE), options);
++      }
++      if (!isCurrent()) throw invalid();
++      pointerMayExist = true;
++      await SecureStore.setItemAsync(slot, JSON.stringify({ id: pending.id, count }), options);
++      return { pending, created: true };
++    } catch (error) {
++      // If the native store reports an uncertain pointer write, keep its chunks for a future exact retry.
++      if (!pointerMayExist) {
++        await Promise.allSettled(Array.from({ length: count }, (_, i) => SecureStore.deleteItemAsync(partKey(slot, pending.id, i), options)));
++      }
++      throw error;
++    }
++  });
++}
++
++/** A stale acknowledgement may never delete a different envelope. No drafts are written to this store. */
++export function confirmChatOutbox(owner: string, id: string): Promise<void> {
++  return serial(async () => {
++    const slot = ownerSlot(owner);
++    const p = await pointer(slot);
++    if (!p || p.id !== id) return;
++    await SecureStore.deleteItemAsync(slot, options);
++    // The ciphertext is unreachable once the tiny pointer is gone, even if cleanup is interrupted.
++    await Promise.allSettled(Array.from({ length: p.count }, (_, i) => SecureStore.deleteItemAsync(partKey(slot, id, i), options)));
++  });
++}
