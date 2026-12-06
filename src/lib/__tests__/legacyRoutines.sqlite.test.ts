@@ -24,6 +24,7 @@ type Db = {
   };
 };
 
+let mockTransitioning = false;
 const mockState: { db: Db | null } = { db: null };
 const OWNER_A = `cf_${'A'.repeat(43)}`;
 const OWNER_B = `cf_${'B'.repeat(43)}`;
@@ -67,7 +68,7 @@ jest.mock('../accountState', () => ({
   APP_USER_ID_RE: /^cf_[A-Za-z0-9_-]{43}$/,
   getActiveAppUserId: async () => mockOwner,
   getAccountTransitionVersion: () => 0,
-  isAccountTransitioning: () => false,
+  isAccountTransitioning: () => mockTransitioning,
   subscribeAccountTransition: () => () => undefined,
   getLinkedAccount: async () => mockLinked,
   getStandaloneAppUserId: async () => mockStandalone,
@@ -131,6 +132,7 @@ beforeEach(() => {
   mockIdentity = OWNER_A;
   mockStandalone = OWNER_A;
   mockLinked = null;
+  mockTransitioning = false;
   idCounter = 0;
 });
 afterEach(() => {
@@ -241,6 +243,17 @@ describe('«Rutinas anteriores»: explicit adoption', () => {
     expect((await readPendingLegacyRoutines(await mine(), mockOwner)).map((p) => p.routine.name)).toEqual(['Piernas', 'Brazos']);
     expect(await adoptLegacyRoutines(ownerSource, await permit(), { newId, now: 9 })).toEqual({ added: 2, left: 0 });
     expect(await kvGet(LEGACY_ROUTINE_ADOPTIONS_KV)).toMatchObject({ batches: [{ owner: OWNER_A, at: 9 }] });
+  });
+
+  it('refuses during an account change, and changes nothing', async () => {
+    const db = await phone();
+    setKv(db, 'routines', [routine('a', 'Piernas')]);
+    const before = JSON.stringify(db.prepare('SELECT key, value FROM kv ORDER BY key').all());
+    const p = await permit();
+    mockTransitioning = true;
+    expect(await canAdoptPreProfileData(OWNER_A)).toBe(false);
+    await expect(adoptLegacyRoutines(ownerSource, p)).rejects.toThrow('personal_routine_owner_changed');
+    expect(JSON.stringify(db.prepare('SELECT key, value FROM kv ORDER BY key').all())).toBe(before);
   });
 
   it('refuses when the profile changed after the list was opened, and changes nothing', async () => {

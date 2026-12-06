@@ -117,3 +117,21 @@ it('does not offer an obsolete startup selector in either mode even after restor
     await act(async () => { useApp.setState(initial); });
   }
 });
+
+it('says, with the real count, how many routines of a backup could not be kept in «Rutinas de antes»', async () => {
+  const previousLanguage = i18n.language;
+  try {
+    await i18n.changeLanguage('es');
+    expect(i18n.t('settings.importRoutinesNotKept', { count: 1, max: 300 }))
+      .toBe('1 rutina del respaldo no cabe en «Rutinas de antes» (máximo 300) y no se guardará. Las que ya están ahí no se tocan.');
+    expect(i18n.t('settings.importRoutinesNotKept', { count: 4, max: 300 }))
+      .toBe('4 rutinas del respaldo no caben en «Rutinas de antes» (máximo 300) y no se guardarán. Las que ya están ahí no se tocan.');
+    await i18n.changeLanguage('en');
+    expect(i18n.t('settings.importRoutinesNotKept', { count: 1, max: 300 }))
+      .toBe('1 routine from the backup doesn’t fit in “Earlier routines” (up to 300) and won’t be kept. The ones already there are not touched.');
+    expect(i18n.t('settings.importRoutinesNotKept', { count: 4, max: 300 }))
+      .toBe('4 routines from the backup don’t fit in “Earlier routines” (up to 300) and won’t be kept. The ones already there are not touched.');
+  } finally {
+    await i18n.changeLanguage(previousLanguage);
+  }
+});
