@@ -411,3 +411,17 @@ Comprobar:
 4. Explorar: mapa de frente y de espalda, lista por músculo, ficha, biblioteca, agenda y herramientas.
 5. Cambiar el tamaño de letra en Ajustes y que se refresque. Entrar como invitado a Macros Sencillo.
 Capturas e INFORME.md en assets/ui/qa/integ-hoy-sw15-2026-12-03/. No sobrescribir la app con datos reales. No publicar.
+
+## Encargo 32 (2026-12-06): QA de los 5 puntos en el ZTE — ESPERA a `candidata-1`
+
+**No empezar** hasta que Claude publique en esta rama `assets/ui/qa/candidata-1/` con el bundle y su `LEEME.md`.
+
+Cuando esté:
+1. Compilar **solo** la variante QA (`APP_VARIANT=qa`, otro identificador). **No** tocar la app normal de Marcos ni sus datos.
+2. Instalar en el ZTE y anotar, para cada paso, **PASA / FALLA** con captura:
+   1. **Inicio y Hoy:** abrir → «Tu día» lleva a Hoy. Registrar una comida → vuelve a Hoy en esa fecha y aparece «Deshacer»; deshacerla. Repetir eligiendo «Ayer».
+   2. **Entrenar Sencillo:** Mis rutinas y Crear rutina arriba → Explorar → Mapa: tocar Pectoral (frente) y Glúteos (espalda); el número coincide con la lista. Abrir ficha → Atrás conserva la zona. Mis récords → editar una serie.
+   3. **Rutina y Chequeo:** empezar una rutina, registrar 2 series, ir a Entrenar → «Continuar» vuelve a la misma rutina. Terminar → resumen. Coach → Enviar chequeo → regresa a Coach.
+   4. **Macros:** Sencillo ES/EN y kg/lb; cambiar a Avanzado y volver.
+   5. **Perfiles:** crear series con datos ficticios, cambiar de perfil A→B→A y comprobar que cada uno ve solo las suyas. Además: en una instalación QA con series «anteriores», sale el aviso y «Añadirlas a mi perfil» funciona y se puede deshacer.
+3. Subir el resultado a `claude/pc-android-qa-20` como `docs/QA_ENCARGO_32.md`, con las capturas.
