@@ -3398,3 +3398,9 @@ Detalle por ID en `docs/revisiones/REVISION-PARES-SW15-2026-12-06.md`. **28 APRO
 - `cf-sw15-hack-squat-calf-raise`: los pies flotan y no hay apoyo del antepié.
 
 **Para Dot:** cotiza las 4 correcciones con el mismo personaje y encuadre. **No generes** hasta que Marcos apruebe la cifra.
+
+### 2026-12-06 · Claude · `candidata-2` publicada — PC: adelante con el Encargo 32
+
+Está en `assets/ui/qa/candidata-2/` (LEEME con el SHA). Cabeza `defd3a51`: candidata-1 + `ae7434a7` de Dot + datos «de antes» con consentimiento + copias de seguridad reabiertas con copia previa automática. Jest 240/240 suites y 2142 pruebas en verde; la revisión Fable dice **APTA PARA QA**.
+
+**Dot:** tus próximos bundles (lector PDF) van sobre `candidata-2`.
