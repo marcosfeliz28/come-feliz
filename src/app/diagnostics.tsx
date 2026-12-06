@@ -2,6 +2,7 @@ import Constants from 'expo-constants';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, Share, View } from 'react-native';
+import { LibraryPdfQaButton } from '../components/LibraryPdfQaButton';
 import { Text } from '../components/typography';
 
 import { Body, Button, Card, Screen, Small, Title } from '../components/ui';
@@ -16,7 +17,7 @@ import { font, spacing, useColors } from '../theme';
  * session. Nothing is sent: the user can share the text with the developer.
  */
 export default function DiagnosticsScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const c = useColors();
   const [checks, setChecks] = useState<DiagnosticCheck[] | null>(null);
   const [ads, setAds] = useState<string[]>([]);
@@ -78,6 +79,7 @@ export default function DiagnosticsScreen() {
           <Button title={t('diagnostics.share')} icon="share-outline" variant="secondary" onPress={share} />
         </>
       )}
+      <LibraryPdfQaButton locale={i18n?.language?.startsWith('en') ? 'en' : 'es'} />
       <Small>{header}</Small>
     </Screen>
   );

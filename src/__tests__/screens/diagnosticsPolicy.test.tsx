@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 
 import DiagnosticsScreen from '../../app/diagnostics';
@@ -20,6 +21,11 @@ jest.mock('@expo/vector-icons', () => {
   const React = jest.requireActual<typeof import('react')>('react');
   return { Ionicons: () => React.createElement('Icon'), MaterialCommunityIcons: () => React.createElement('Icon') };
 });
+
+let mockApplicationId = 'com.marcosfeliz.comefeliz';
+jest.mock('expo-application', () => ({
+  get applicationId() { return mockApplicationId; },
+}));
 
 let renderer: ReactTestRenderer | null = null;
 
@@ -60,4 +66,23 @@ it('on the web shows those checks as not run, never as passed', async () => {
   expect(json).toContain(i18n.t('diagnostics.checkSkipped', { id: 'your_data_integrity' }));
   expect(json).toContain(i18n.t('diagnostics.skippedWeb'));
   expect(json).not.toContain(i18n.t('diagnostics.checkOk', { id: 'your_data_integrity' }));
+});
+
+it.each([
+  ['com.marcosfeliz.comefeliz', false],
+  ['com.marcosfeliz.comefeliz.dev', false],
+  ['com.marcosfeliz.comefeliz.qa', true],
+])('displays the PDF fixture only on the real Android QA identity: %s', async (id, visible) => {
+  const previous = Platform.OS;
+  try {
+    Platform.OS = 'android';
+    mockApplicationId = id;
+    await i18n.changeLanguage('en');
+    await act(async () => { renderer = create(<DiagnosticsScreen />); });
+    const json = JSON.stringify(renderer!.toJSON());
+    expect(json.includes('Open test PDF (QA)')).toBe(visible);
+  } finally {
+    Platform.OS = previous;
+    mockApplicationId = 'com.marcosfeliz.comefeliz';
+  }
 });
