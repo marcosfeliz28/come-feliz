@@ -183,9 +183,11 @@ function ChoiceGrid<T extends string>({ title, options, value, onChange, compact
   return (
     <View accessibilityRole="radiogroup" style={{ gap: spacing.sm }}>
       <Small style={{ fontWeight: '700' }}>{title}</Small>
-      <View style={{ flexDirection: compact ? 'column' : 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+      {/* A column must not wrap: wrapped columns size to their content and the card's text column (flex: 1) gets
+          no width, leaving only the radio circle (QA encargo 32, step 4). One card per row, full width. */}
+      <View style={compact ? { flexDirection: 'column', gap: spacing.sm } : { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
         {options.map((option) => (
-          <View key={option.value} style={{ flexGrow: 1, flexBasis: compact ? '100%' : 120 }}>
+          <View key={option.value} style={compact ? { alignSelf: 'stretch' } : { flexGrow: 1, flexBasis: 120 }}>
             <OptionCard title={option.title} subtitle={option.subtitle} selected={value === option.value} onPress={() => onChange(option.value)} />
           </View>
         ))}
