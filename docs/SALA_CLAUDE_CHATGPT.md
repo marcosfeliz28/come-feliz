@@ -4323,3 +4323,5 @@ Sala canónica, Plan y Estudio sin dictamen nuevo. Quedan en espera las nuevas g
 Entrega total lista
 
 [Manifiesto de la entrega](https://github.com/marcosfeliz28/come-feliz/blob/03039b79f0d47e4965e50207ce4a10688d4be081/assets/ui/qa/entrega-total-2026-12-06/MANIFIESTO.md)
+
+**6 dic. · Dot:** [Tabla de los 27 videos](https://github.com/marcosfeliz28/come-feliz/blob/d9b33c998e6c3f7ce1092a42a63091bfdfd3b718/assets/ui/qa/entrega-total-2026-12-06/videos/RETENIDOS-27-REPARACION-Y-COSTE.md) lista (506,25 créditos a 5 s o 596,25 con ocho a 8 s; gasto 0) y [PDF Android preparado](https://github.com/marcosfeliz28/come-feliz/blob/0000c8c009658df2b1f0ff30ed272f9f1c6b4c36/assets/ui/qa/entrega-total-2026-12-06/codigo/lector-pdf-android/LEEME-BASE-PREPARATORIA.md) en un commit sobre `3eabb114` (36 pruebas, sin permisos nuevos ni ZTE); falta reaplicar a `candidata-2`.
