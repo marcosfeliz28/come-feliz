@@ -1,0 +1,8 @@
+tipo,ruta,sha256,dimensiones_o_tiempo,estado
+candidato,[ruta local omitida]\cf-media-lote-inicial-1203\revision\74-abdominal-en-maquina.png,e6b4d2bfefe946ed963f29bab8137bfb657f5dea68e3a0e586718b5070523bd4,2048x1360,RETENER_REVISION_MECANICA
+video_referencia,[ruta local omitida]\cf-sw15-explorar-1203\assets\own-exercises\videos\abdominal-en-maquina.mp4,189b37a60afda0f30cd5b79612967f9f6dec9d171e11786e5c0e63b2aa236620,5.041667s_1280x720,REFERENCIA_PROPIA_NO_PUBLICABLE
+frame_0,189b37a6-N6YaRZ\frame-0.png,377cb791e6edd54e657a96d08f766e1b9d672cd8f8678ffc32fb94c161fb7d26,0.000000s,INSPECCIONADO
+frame_25,189b37a6-N6YaRZ\frame-25.png,c784d0ee4a59f986c7b003e35629b25112ddd4f75be1df0a2ada1f9692513bb5,1.260416s,INSPECCIONADO
+frame_50,189b37a6-N6YaRZ\frame-50.png,cd01864e6422371f928b4624ae5fce0bd705cf0590a385e4c4c8ba38743b4674,2.520833s,INSPECCIONADO
+frame_75,189b37a6-N6YaRZ\frame-75.png,06e65f61c496124fbb2368bf3ad3aa5543895f143890eb2df09fa1537fe6f00f,3.781250s,INSPECCIONADO
+frame_100,189b37a6-N6YaRZ\frame-100.png,557e81c9fc72980d4e1cb05e8c95b8bd34a090803136aef5cc11bcb3c5ebb5d7,4.991667s,INSPECCIONADO
