@@ -1,36 +1,33 @@
 import { Platform } from 'react-native';
 
-import { hasLocalDataOfOtherProfiles } from '../db/repo';
-import { getActiveAppUserId, getLinkedAccount, getStandaloneAppUserId } from './accountState';
-import { getIdentity } from './identity';
+import { APP_USER_ID_RE, getActiveAppUserId, isAccountTransitioning } from './accountState';
+
+/*
+ * Data from before on this phone: sets with no owner or under another id of this phone, the old kv `routines` and the
+ * routines other ids keep here (src/lib/legacyRoutines.ts). This phone cannot know who used it before (the account may
+ * have been founded on another phone, a relink or a reinstall gives a new id), so the person holding the phone
+ * decides, explicitly: «Añadirlas a mi perfil» / «Añadirlas a mis rutinas» are offered whenever there is a verified
+ * active owner, always behind a confirmation that says «Solo si son tuyas» and the exact count. Nothing is ever
+ * attributed without that confirmation.
+ */
 
 /**
- * Multi-profile guard for data that belongs to no profile: the sets saved before profiles existed or brought in by a
- * backup (owner_app_user_id IS NULL) and the old routines (kv `routines`, src/lib/legacyRoutines.ts). One guard for both.
- *
- * This phone keeps no complete history of every profile that ever used it, so «Añadirlas a mi perfil» / «Añadirlas a
- * mis rutinas» is offered only when one profile is the only one that can be known to have used this phone:
- * - the verified owner is this device's own identity (identity.ts): not a linked account with another id, and not a
- *   standalone id the server gave after leaving an account (`standaloneAppUserId` override, a changed identity);
- * - no set on the phone belongs to any other profile, no challenge/plan data was saved under another account id, and
- *   no other profile has its own routines here.
- * Web has no device identity, so there the old data stays read-only. Any read error also means «no».
+ * Whether `owner` may adopt data from before right now: it is the verified active profile and no account change is in
+ * progress. The write itself checks both again (src/db/repo.ts, src/lib/legacyRoutineAdoption.ts). Web has no verified
+ * device identity (its journal owner is a local token), so there the data from before stays read-only. Any read error
+ * also means «no».
  */
 export async function canAdoptPreProfileData(owner: string): Promise<boolean> {
   if (Platform.OS === 'web') return false;
   try {
-    const identity = await getIdentity();
-    if (!identity || owner !== identity.appUserId) return false;
-    if ((await getStandaloneAppUserId()) !== identity.appUserId) return false;
-    const linked = await getLinkedAccount();
-    if (linked && linked.appUserId !== identity.appUserId) return false;
+    if (!APP_USER_ID_RE.test(owner) || isAccountTransitioning()) return false;
     if ((await getActiveAppUserId()) !== owner) return false;
-    return !(await hasLocalDataOfOtherProfiles(owner));
+    return !isAccountTransitioning();
   } catch (error) {
-    console.warn('Pre-profile data guard unavailable', error);
+    console.warn('Active profile not verified', error);
     return false;
   }
 }
 
-/** The same guard, under the name «Mis récords» uses for the old sets. */
+/** The same check, under the name «Mis récords» uses for the sets from before. */
 export const canAdoptUnownedWorkoutSets = canAdoptPreProfileData;

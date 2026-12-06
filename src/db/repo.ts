@@ -2,9 +2,15 @@ import { addDays } from '../lib/dates';
 import type { Fast } from '../lib/fasting';
 import { APP_USER_ID_RE, getAccountTransitionVersion, isAccountTransitioning } from '../lib/accountState';
 import type { FoodItem, LogEntry, MacroTotals, MealType, MeasurementKind } from '../lib/types';
-import { sanitizeFoodItem, sanitizeWorkoutSetAdoptions, WORKOUT_SET_ADOPTIONS_KV, type WorkoutSetAdoptions } from '../lib/validate';
+import {
+  MAX_ADOPTION_BATCHES,
+  sanitizeFoodItem,
+  sanitizeWorkoutSetAdoptions,
+  WORKOUT_SET_ADOPTIONS_KV,
+  type WorkoutSetAdoptionBatch,
+  type WorkoutSetAdoptions,
+} from '../lib/validate';
 import { getWorkoutJournalOwner } from '../lib/workoutJournalOwner';
-import { PERSONAL_ROUTINE_STORAGE_KEY_PREFIX } from '../lib/personalRoutineStorageScope';
 import type { SQLiteDatabase } from 'expo-sqlite';
 
 import { getDb, runInTransaction, withWriteLock } from './index';
@@ -25,6 +31,23 @@ export async function kvGet<T>(key: string): Promise<T | null> {
   } catch {
     return null;
   }
+}
+
+/** Every kv row whose key starts with `prefix`, parsed (an unreadable value comes back as null), in key order. */
+export async function kvListByPrefix(prefix: string): Promise<{ key: string; value: unknown }[]> {
+  const db = await getDb();
+  const rows = await db.getAllAsync<{ key: string; value: string }>(
+    'SELECT key, value FROM kv WHERE substr(key, 1, ?) = ? ORDER BY key',
+    prefix.length,
+    prefix,
+  );
+  return rows.map((row) => {
+    try {
+      return { key: row.key, value: JSON.parse(row.value) as unknown };
+    } catch {
+      return { key: row.key, value: null };
+    }
+  });
 }
 
 const KV_UPSERT = 'INSERT INTO kv (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value';
@@ -1132,12 +1155,11 @@ export async function listWorkoutSetsForDate(date: string): Promise<WorkoutSet[]
 }
 
 
-/* ---------- sets from before profiles (owner_app_user_id IS NULL) ---------- */
+/* ---------- sets from before (no owner, or another id of this phone) ---------- */
 
 /**
  * Sets with no profile: saved before profiles existed (schema 11), or brought in by a device backup (a restore always
- * inserts sets unowned, src/lib/backup.ts). They are shown apart and read-only in «Mis récords», and are never attributed to a profile unless the person adds them explicitly
- * (`adoptUnownedWorkoutSets`). Reading them needs no verified profile: they belong to none.
+ * inserts sets unowned, src/lib/backup.ts). Reading them needs no verified profile: they belong to none.
  */
 export async function listUnownedWorkoutSets(): Promise<WorkoutSet[]> {
   const db = await getDb();
@@ -1148,23 +1170,31 @@ export async function listUnownedWorkoutSets(): Promise<WorkoutSet[]> {
 }
 
 /**
- * Whether this phone holds data of a profile other than `owner`: sets it logged, a challenge/plan (or its marks) saved
- * under its account id, or its own routines (`personalRoutines:v1:<id>`). Then neither the old sets nor the old routines
- * are offered for adoption (src/lib/legacyWorkoutSets.ts).
+ * «Series de antes en este teléfono»: every set this phone holds that is not owned by `owner` (the active profile):
+ * the unowned ones and the ones saved under any other id this phone had (another account, an earlier identity after a
+ * reinstall or a relink). With no owner (`null`) that is every set. Shown read-only; nothing here changes a row: they
+ * only move to a profile when the person holding the phone adds them explicitly (`adoptUnownedWorkoutSets`).
  */
-export async function hasLocalDataOfOtherProfiles(owner: string): Promise<boolean> {
+export async function listWorkoutSetsNotOwnedBy(owner: string | null): Promise<WorkoutSet[]> {
   const db = await getDb();
-  const row = await db.getFirstAsync<{ n: number }>(
-    `SELECT
-       (SELECT COUNT(*) FROM workout_sets WHERE owner_app_user_id IS NOT NULL AND owner_app_user_id <> ?1)
-     + (SELECT COUNT(*) FROM plan_services WHERE account IS NOT NULL AND account <> ?1)
-     + (SELECT COUNT(*) FROM plan_events WHERE account IS NOT NULL AND account <> ?1)
-     + (SELECT COUNT(*) FROM kv WHERE substr(key, 1, ?2) = ?3 AND key <> ?3 || ?1) AS n`,
+  const rows = owner === null
+    ? await db.getAllAsync<WorkoutSetRow>(`SELECT ${WORKOUT_SET_COLUMNS} FROM workout_sets ORDER BY date, exercise, set_no, id`)
+    : await db.getAllAsync<WorkoutSetRow>(
+      `SELECT ${WORKOUT_SET_COLUMNS} FROM workout_sets WHERE owner_app_user_id IS NULL OR owner_app_user_id <> ? ORDER BY date, exercise, set_no, id`,
+      owner,
+    );
+  return rows.map(toWorkoutSet);
+}
+
+/** Every set of the verified profile `expectedOwner`, in ONE query, oldest first (by date, exercise, set number). */
+export async function listOwnWorkoutSets(expectedOwner?: string): Promise<WorkoutSet[]> {
+  const owner = await requireWorkoutOwner(expectedOwner);
+  const db = await getDb();
+  const rows = await db.getAllAsync<WorkoutSetRow>(
+    `SELECT ${WORKOUT_SET_COLUMNS} FROM workout_sets WHERE owner_app_user_id = ? ORDER BY date, exercise, set_no, id`,
     owner,
-    PERSONAL_ROUTINE_STORAGE_KEY_PREFIX.length,
-    PERSONAL_ROUTINE_STORAGE_KEY_PREFIX,
   );
-  return (row?.n ?? 0) > 0;
+  return rows.map(toWorkoutSet);
 }
 
 /** SQLite limits the parameters of one statement; long id lists go in pieces. */
@@ -1191,10 +1221,10 @@ async function writeAdoptions(db: SQLiteDatabase, adoptions: WorkoutSetAdoptions
 }
 
 /**
- * Adds the given old sets to the verified profile `expectedOwner`, in one transaction: only rows that are still unowned
- * change (a row owned by any profile is never touched), and the ids that changed are recorded for «Deshacer». Returns
- * those ids; none when there was nothing left to add (then the record is left as it was). Callers check the
- * multi-profile guard first (src/lib/legacyWorkoutSets.ts); here a set owned by another profile also refuses.
+ * «Añadirlas a mi perfil»: the person holding the phone said these sets are theirs. Moves exactly the given rows that
+ * are not already the verified profile `expectedOwner`'s (unowned, or under another id of this phone) to it, in one
+ * transaction, and records which ids changed and what owner each had, for «Deshacer». Returns those ids; none when
+ * there was nothing left to add (then the record is left as it was). Refuses during an account change.
  */
 export async function adoptUnownedWorkoutSets(ids: readonly number[], expectedOwner: string): Promise<number[]> {
   const version = getAccountTransitionVersion();
@@ -1204,31 +1234,37 @@ export async function adoptUnownedWorkoutSets(ids: readonly number[], expectedOw
   let adopted: number[] = [];
   await runInTransaction(async (tx) => {
     if (isAccountTransitioning() || getAccountTransitionVersion() !== version) throw new Error('workout_owner_transition');
-    const others = await tx.getFirstAsync<{ n: number }>(
-      'SELECT COUNT(*) AS n FROM workout_sets WHERE owner_app_user_id IS NOT NULL AND owner_app_user_id <> ?',
-      owner,
-    );
-    if ((others?.n ?? 0) > 0) throw new Error('workout_adoption_other_profiles');
     const changed: number[] = [];
+    const previous: Record<string, string> = {};
     for (const chunk of idChunks(wanted)) {
       const marks = chunk.map(() => '?').join(', ');
-      const rows = await tx.getAllAsync<{ id: number }>(
-        `SELECT id FROM workout_sets WHERE owner_app_user_id IS NULL AND id IN (${marks})`,
+      const rows = await tx.getAllAsync<{ id: number; owner: string | null }>(
+        `SELECT id, owner_app_user_id AS owner FROM workout_sets
+          WHERE (owner_app_user_id IS NULL OR owner_app_user_id <> ?) AND id IN (${marks})`,
+        owner,
         ...chunk,
       );
       if (rows.length === 0) continue;
       const found = rows.map((r) => r.id);
       const result = await tx.runAsync(
-        `UPDATE workout_sets SET owner_app_user_id = ? WHERE owner_app_user_id IS NULL AND id IN (${found.map(() => '?').join(', ')})`,
+        `UPDATE workout_sets SET owner_app_user_id = ?
+          WHERE (owner_app_user_id IS NULL OR owner_app_user_id <> ?) AND id IN (${found.map(() => '?').join(', ')})`,
+        owner,
         owner,
         ...found,
       );
       if (result.changes !== found.length) throw new Error('workout_adoption_conflict');
+      for (const r of rows) if (r.owner !== null) previous[String(r.id)] = r.owner;
       changed.push(...found);
     }
     if (changed.length === 0) return;
     const record = await readAdoptions(tx);
-    record.batches.push({ owner, ids: changed.sort((a, b) => a - b), at: Date.now() });
+    const batch: WorkoutSetAdoptionBatch = { owner, ids: changed.sort((a, b) => a - b), at: Date.now() };
+    if (Object.keys(previous).length > 0) batch.previous = previous;
+    record.batches.push(batch);
+    // The record holds at most MAX_ADOPTION_BATCHES: the oldest go first (their sets simply stay with the profile).
+    // Past the limit the whole record would be read as malformed, and every «Deshacer» lost.
+    while (record.batches.length > MAX_ADOPTION_BATCHES) record.batches.shift();
     await writeAdoptions(tx, record);
     adopted = changed;
   });
@@ -1236,8 +1272,9 @@ export async function adoptUnownedWorkoutSets(ids: readonly number[], expectedOw
 }
 
 /**
- * Undoes the latest adoption of the verified profile `expectedOwner`: exactly the recorded ids go back to unowned, and
- * only those that still belong to that profile. Returns how many sets went back (0 when there is nothing to undo).
+ * Undoes the latest adoption of the verified profile `expectedOwner`: exactly the recorded ids go back to the owner each
+ * had before (none, or the other id recorded in `previous`), and only those that still belong to that profile. Returns
+ * how many sets went back (0 when there is nothing to undo).
  */
 export async function undoWorkoutSetAdoption(expectedOwner: string): Promise<number> {
   const version = getAccountTransitionVersion();
@@ -1252,14 +1289,23 @@ export async function undoWorkoutSetAdoption(expectedOwner: string): Promise<num
     }
     if (index < 0) return;
     const [batch] = record.batches.splice(index, 1);
+    // Grouped by the owner each row had before: null (unowned) or another id.
+    const groups = new Map<string | null, number[]>();
+    for (const id of batch.ids) {
+      const before = batch.previous?.[String(id)] ?? null;
+      groups.set(before, [...(groups.get(before) ?? []), id]);
+    }
     let changes = 0;
-    for (const chunk of idChunks(batch.ids)) {
-      const result = await tx.runAsync(
-        `UPDATE workout_sets SET owner_app_user_id = NULL WHERE owner_app_user_id = ? AND id IN (${chunk.map(() => '?').join(', ')})`,
-        owner,
-        ...chunk,
-      );
-      changes += result.changes;
+    for (const [before, groupIds] of groups) {
+      for (const chunk of idChunks(groupIds)) {
+        const result = await tx.runAsync(
+          `UPDATE workout_sets SET owner_app_user_id = ? WHERE owner_app_user_id = ? AND id IN (${chunk.map(() => '?').join(', ')})`,
+          before,
+          owner,
+          ...chunk,
+        );
+        changes += result.changes;
+      }
     }
     await writeAdoptions(tx, record);
     restored = changes;

@@ -287,12 +287,16 @@ export const MAX_SETS_PER_DAY = 1000;
  * those rows back as unowned while they still belong to that profile. Kept in kv on this phone, next to the local row
  * ids it names: it is neither exported nor imported by a device backup, and a restore (which only adds the file's sets
  * as unowned rows) leaves it as it was (src/lib/backup.ts PROFILE_BACKUP_REQUIRED_KV_KEYS).
+ * `previous` names, for each adopted row that had an owner before (another id of this phone), that exact previous
+ * owner, so «Deshacer» gives each row back exactly what it had; a row not in it had no owner. Records written before
+ * `previous` existed have none (all their rows were unowned) and stay valid.
  */
 export const WORKOUT_SET_ADOPTIONS_KV = 'workoutSetAdoptions';
-export type WorkoutSetAdoptionBatch = { owner: string; ids: number[]; at: number };
+export type WorkoutSetAdoptionBatch = { owner: string; ids: number[]; at: number; previous?: Record<string, string> };
 export type WorkoutSetAdoptions = { batches: WorkoutSetAdoptionBatch[] };
 const APP_USER_ID = /^cf_[A-Za-z0-9_-]{43}$/;
-const MAX_ADOPTION_BATCHES = 100;
+/** The record keeps at most this many batches; adding one past it drops the oldest (src/db/repo.ts). */
+export const MAX_ADOPTION_BATCHES = 100;
 const MAX_ADOPTED_IDS = 1_000_000;
 
 /** The adoption record, or null when it is malformed (then it is ignored, never half-trusted). */
@@ -304,7 +308,19 @@ export function sanitizeWorkoutSetAdoptions(v: unknown): WorkoutSetAdoptions | n
     if (!Array.isArray(b.ids) || b.ids.length === 0 || b.ids.length > MAX_ADOPTED_IDS) return null;
     if (!b.ids.every((id) => Number.isSafeInteger(id) && (id as number) > 0)) return null;
     if (!Number.isSafeInteger(b.at)) return null;
-    batches.push({ owner: b.owner, ids: [...(b.ids as number[])], at: b.at as number });
+    const ids = [...(b.ids as number[])];
+    if (b.previous === undefined) {
+      batches.push({ owner: b.owner, ids, at: b.at as number });
+      continue;
+    }
+    if (!isObj(b.previous)) return null;
+    const known = new Set(ids.map(String));
+    const previous: Record<string, string> = {};
+    for (const [id, value] of Object.entries(b.previous)) {
+      if (!known.has(id) || typeof value !== 'string' || value.length === 0 || value.length > 200) return null;
+      previous[id] = value;
+    }
+    batches.push({ owner: b.owner, ids, at: b.at as number, previous });
   }
   return { batches };
 }

@@ -9,8 +9,8 @@ import { Button, Card, Chip, EmptyState, ErrorNote, Field, Loading, PageHeader, 
 import {
   adoptUnownedWorkoutSets,
   deleteWorkoutSet,
-  listUnownedWorkoutSets,
-  listWorkoutSets,
+  listOwnWorkoutSets,
+  listWorkoutSetsNotOwnedBy,
   undoWorkoutSetAdoption,
   updateWorkoutSet,
   type WorkoutSet,
@@ -21,7 +21,7 @@ import { MUSCLE_INFO } from '../lib/muscles';
 import { canAdoptUnownedWorkoutSets } from '../lib/legacyWorkoutSets';
 import { historyMuscles, historyYears, workoutDays } from '../lib/sw15RoutineHistory';
 import { formatDateLong, formatNumber } from '../lib/format';
-import { CHALLENGE_EQUIVALENTS, ownExercise, ownExercises, type OwnExercise } from '../lib/ownExercises';
+import { ownExercise, type OwnExercise } from '../lib/ownExercises';
 import { weightUnit } from '../lib/units';
 import { displayKg, timedInputToSeconds, timedUnit, timedValue } from '../lib/workoutDisplay';
 import { personalRecords, validateSetInput, type PersonalRecords } from '../lib/workoutLog';
@@ -29,8 +29,25 @@ import { getWorkoutJournalOwner } from '../lib/workoutJournalOwner';
 import { useApp } from '../store/app';
 import { font, spacing, useColors } from '../theme';
 
-type Row = { exercise: OwnExercise; sets: WorkoutSet[]; records: PersonalRecords };
-/** What «Series anteriores de este teléfono» says after adding them to the profile or undoing it. */
+/**
+ * One exercise of the profile with its sets. `exercise` is missing when the set's exercise id is no longer in the
+ * catalog: those sets stay visible, grouped under their raw id (`id`), so no set of the profile ever disappears.
+ */
+type Row = { id: string; exercise?: OwnExercise; sets: WorkoutSet[]; records: PersonalRecords };
+
+/** The profile's sets grouped by catalog exercise (old ids merged by ownExercise), unknown ids under their raw id. */
+function groupByExercise(sets: readonly WorkoutSet[]): Row[] {
+  const groups = new Map<string, { exercise?: OwnExercise; sets: WorkoutSet[] }>();
+  for (const set of sets) {
+    const exercise = ownExercise(set.exercise);
+    const id = exercise?.id ?? set.exercise;
+    const group = groups.get(id) ?? { exercise, sets: [] };
+    group.sets.push(set);
+    groups.set(id, group);
+  }
+  return [...groups].map(([id, group]) => ({ id, exercise: group.exercise, sets: group.sets, records: personalRecords(group.sets) }));
+}
+/** What «Series de antes en este teléfono» says after adding them to the profile or undoing it. */
 type LegacyResult = { kind: 'adopted' | 'undone' | 'nothing'; count: number };
 
 /**
@@ -60,7 +77,8 @@ export default function RecordsScreen() {
   const generation = useRef(0);
   const mutation = useRef<symbol | null>(null);
   const [shareError, setShareError] = useState(false);
-  // Sets from before profiles (no owner): read-only, apart, never in the profile's records unless added explicitly.
+  // Sets from before (no owner, or another id of this phone): read-only, apart, never in the profile's records unless
+  // the person adds them explicitly.
   const [legacy, setLegacy] = useState<WorkoutSet[]>([]);
   const [canAdopt, setCanAdopt] = useState(false);
   const [legacyOpen, setLegacyOpen] = useState(false);
@@ -74,28 +92,23 @@ export default function RecordsScreen() {
     try {
       const activeOwner = await getWorkoutJournalOwner();
       if (!activeOwner) {
-        const unowned = await listUnownedWorkoutSets();
-        if (ticket === generation.current) { setOwner(null); setRows([]); setLegacy(unowned); setCanAdopt(false); setFailed(false); }
+        // No profile: every set on the phone is shown read-only.
+        const earlier = await listWorkoutSetsNotOwnedBy(null);
+        if (ticket === generation.current) { setOwner(null); setRows([]); setLegacy(earlier); setCanAdopt(false); setFailed(false); }
         return;
       }
-      const withSets: Row[] = [];
-      // SQLite startup and operation queues have historically failed on many concurrent reads on SDK 57.
-      for (const exercise of ownExercises()) {
-        if (ticket !== generation.current) return;
-        const sets = await listWorkoutSets(exercise.id);
-        const priorId = CHALLENGE_EQUIVALENTS[exercise.id];
-        if (priorId) sets.push(...await listWorkoutSets(priorId));
-        const owned = sets.filter((set) => set.ownerAppUserId === activeOwner);
-        if (owned.length > 0) withSets.push({ exercise, sets: owned, records: personalRecords(owned) });
-      }
+      // One query for all the profile's sets (many reads in a row have failed on SDK 57's SQLite queues).
+      const own = (await listOwnWorkoutSets(activeOwner)).filter((set) => set.ownerAppUserId === activeOwner);
       if (ticket !== generation.current) return;
-      const unowned = await listUnownedWorkoutSets();
+      const withSets = groupByExercise(own);
+      const unowned = await listWorkoutSetsNotOwnedBy(activeOwner);
       const adoptable = unowned.length > 0 && await canAdoptUnownedWorkoutSets(activeOwner);
       if ((await getWorkoutJournalOwner()) !== activeOwner || ticket !== generation.current) return;
       setOwner(activeOwner);
       setLegacy(unowned);
       setCanAdopt(adoptable);
-      setRows(withSets.sort((a, b) => a.exercise.name[locale].localeCompare(b.exercise.name[locale], locale)));
+      const label = (row: Row) => row.exercise?.name[locale] ?? row.id;
+      setRows(withSets.sort((a, b) => label(a).localeCompare(label(b), locale)));
       setFailed(false);
     } catch (error) {
       console.warn('Records not loaded', error);
@@ -230,7 +243,7 @@ export default function RecordsScreen() {
     setLegacyError(null);
     try {
       if ((await getWorkoutJournalOwner()) !== activeOwner || ticket !== generation.current) return;
-      // The guard is checked again right before the write, not only when the screen loaded.
+      // The active profile is checked again right before the write, not only when the screen loaded.
       if (!(await canAdoptUnownedWorkoutSets(activeOwner))) {
         if (ticket !== generation.current) return;
         setCanAdopt(false);
@@ -464,8 +477,8 @@ export default function RecordsScreen() {
           {rows.length === 0 ? (
             <EmptyState icon="trophy-outline" object={HIGGSFIELD_EMPTY.records} text={t('workout.records.empty')} />
           ) : (
-            rows.map(({ exercise, records }) => {
-              const name = exercise.name[locale];
+            rows.map(({ id: exerciseId, exercise, records }) => {
+              const name = exercise?.name[locale] ?? exerciseId;
               const kg = records.bestKg;
               const reps = records.bestReps;
               const oneRm = records.bestOneRm;
@@ -483,7 +496,7 @@ export default function RecordsScreen() {
                   : t('workout.records.repsWith', { reps: repsText(reps.reps), weight: n(displayKg(reps.kg, units)), unit })
                 : null;
               const oneRmValue = oneRm ? `${n(displayKg(oneRm.value, units))} ${unit}` : null;
-              const timeValue = time ? timeText(time.seconds, exercise.id) : null;
+              const timeValue = time ? timeText(time.seconds, exerciseId) : null;
               const label = [
                 name,
                 weightValue && `${t('workout.records.bestWeight')}: ${weightValue}`,
@@ -495,16 +508,18 @@ export default function RecordsScreen() {
                 .join('. ');
               return (
                 <Pressable
-                  key={exercise.id}
-                  onPress={() => router.push({ pathname: '/workout-exercise', params: { id: exercise.id } })}
-                  accessibilityRole="button"
-                  accessibilityLabel={label}
+                  key={exerciseId}
+                  // An exercise no longer in the catalog has no page to open: its card only shows its marks.
+                  disabled={!exercise}
+                  onPress={() => { if (exercise) router.push({ pathname: '/workout-exercise', params: { id: exercise.id } }); }}
+                  accessibilityRole={exercise ? 'button' : 'text'}
+                  accessibilityLabel={exercise ? label : `${label}. ${t('workout.records.unknownExercise')}`}
                   style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1, minHeight: 48 })}
                 >
                   <Card style={{ borderLeftWidth: 4, borderLeftColor: c.brand, gap: spacing.sm }}>
                     <View style={{ gap: 2 }}>
                       <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{name}</Text>
-                      <Small>{t(`workout.zone.${exercise.zone}`)}</Small>
+                      <Small>{exercise ? t(`workout.zone.${exercise.zone}`) : t('workout.records.unknownExercise')}</Small>
                     </View>
                     {kg && (
                       <View style={{ gap: 2 }}>

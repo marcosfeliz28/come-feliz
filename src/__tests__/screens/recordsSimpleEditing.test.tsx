@@ -24,10 +24,10 @@ jest.mock('../../lib/accountState', () => ({
   },
 }));
 jest.mock('../../db/repo', () => ({
-  listWorkoutSets: async (id: string) => id === 'squat' ? mockRows : [],
+  listOwnWorkoutSets: async () => mockRows,
   updateWorkoutSet: (...args: unknown[]) => mockUpdate(...args),
   deleteWorkoutSet: (...args: unknown[]) => mockDelete(...args),
-  listUnownedWorkoutSets: async () => [],
+  listWorkoutSetsNotOwnedBy: async () => [],
   adoptUnownedWorkoutSets: jest.fn(),
   undoWorkoutSetAdoption: jest.fn(),
 }));

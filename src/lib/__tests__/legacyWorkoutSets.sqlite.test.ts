@@ -1,9 +1,9 @@
 /// <reference types="jest" />
 /*
  * Sets from before profiles (owner_app_user_id IS NULL, migration 11) on real SQLite (node:sqlite): they stay
- * read-only and apart until the person adds them to a profile explicitly; the adoption can be undone exactly, never
- * touches rows of another profile, is guarded on phones with more than one profile, and stays on the phone (with its
- * rows) when a device backup is made or restored.
+ * read-only and apart, together with the sets of any other id this phone had, until the person holding the phone adds
+ * them to the active profile explicitly; the adoption can be undone exactly (each row gets its previous owner back),
+ * and stays on the phone (with its rows) when a device backup is made or restored.
  * Harness copied from workoutSets.sqlite.test.ts.
  */
 /* eslint-disable @typescript-eslint/no-require-imports -- Node built-ins; the app's tsconfig has no Node types */
@@ -89,6 +89,7 @@ import {
   kvGet,
   listUnownedWorkoutSets,
   listWorkoutSets,
+  listWorkoutSetsNotOwnedBy,
   undoWorkoutSetAdoption,
   updateWorkoutSet,
 } from '../../db/repo';
@@ -194,27 +195,70 @@ describe('sets from before profiles', () => {
     mockState.db = null;
   });
 
-  it('refuses when another profile has sets, and undo leaves rows another profile now owns', async () => {
+  it('shows the sets of another id of this phone, adopts them only when asked, and undo gives each its previous owner back', async () => {
     const db = await updatedPhone();
-    const legacy = (await listUnownedWorkoutSets()).map((s) => s.id);
+    const unowned = (await listUnownedWorkoutSets()).map((s) => s.id);
+    // The person's own earlier id (reinstall, relink): rows under OWNER_B, active profile OWNER_A.
     mockOwner = OWNER_B;
-    const otherSet = await addWorkoutSet(squat('2026-11-02', 1, 40, 10));
+    const earlierId = await addWorkoutSet(squat('2026-11-02', 1, 40, 10));
     mockOwner = OWNER_A;
-    await expect(adoptUnownedWorkoutSets(legacy, OWNER_A)).rejects.toThrow('workout_adoption_other_profiles');
-    expect(owners(db).filter((r) => r.owner === null).map((r) => r.id)).toEqual(legacy);
-    expect(owners(db).find((r) => r.id === otherSet)).toEqual({ id: otherSet, owner: OWNER_B });
+    const mine = await addWorkoutSet(squat('2026-11-03', 1, 70, 5));
+    // Shown read-only, apart: everything that is not the active profile's, untouched.
+    const before = await listWorkoutSetsNotOwnedBy(OWNER_A);
+    expect(before.map((s) => [s.id, s.ownerAppUserId])).toEqual([
+      [unowned[0], null], [unowned[1], null], [unowned[2], null], [earlierId, OWNER_B],
+    ]);
+    expect((await listWorkoutSetsNotOwnedBy(null)).map((s) => s.id).sort((a, b) => a - b)).toEqual([...unowned, earlierId, mine].sort((a, b) => a - b));
+    expect(owners(db).find((r) => r.id === earlierId)).toEqual({ id: earlierId, owner: OWNER_B });
+    await expect(updateWorkoutSet(earlierId, { reps: 9 }, OWNER_A)).rejects.toThrow('workout_set_not_owned');
 
-    // Undo only reverts ids that still belong to the adopting profile.
-    db.prepare('DELETE FROM workout_sets WHERE id = ?').run(otherSet);
-    await adoptUnownedWorkoutSets(legacy, OWNER_A);
-    // Another profile cannot undo A's adoption.
+    // With consent: exactly the listed rows, the profile's own set is not part of the batch.
+    const ids = await adoptUnownedWorkoutSets([...before.map((s) => s.id), mine], OWNER_A);
+    expect(ids).toEqual([...unowned, earlierId]);
+    expect(await listWorkoutSetsNotOwnedBy(OWNER_A)).toEqual([]);
+    expect(await kvGet(WORKOUT_SET_ADOPTIONS_KV)).toEqual({
+      batches: [{ owner: OWNER_A, ids, at: expect.any(Number), previous: { [String(earlierId)]: OWNER_B } }],
+    });
+
+    // Another profile cannot undo A's adoption; a row someone else owns since then is left alone.
     mockOwner = OWNER_B;
     expect(await undoWorkoutSetAdoption(OWNER_B)).toBe(0);
     mockOwner = OWNER_A;
-    expect(owners(db).filter((r) => r.owner === OWNER_A).map((r) => r.id)).toEqual(legacy);
-    db.prepare('UPDATE workout_sets SET owner_app_user_id = ? WHERE id = ?').run(OWNER_B, legacy[0]);
-    expect(await undoWorkoutSetAdoption(OWNER_A)).toBe(2);
-    expect(owners(db).find((r) => r.id === legacy[0])).toEqual({ id: legacy[0], owner: OWNER_B });
+    db.prepare('UPDATE workout_sets SET owner_app_user_id = ? WHERE id = ?').run(OWNER_B, unowned[0]);
+    expect(await undoWorkoutSetAdoption(OWNER_A)).toBe(3);
+    expect(owners(db)).toEqual([
+      { id: unowned[0], owner: OWNER_B },
+      { id: unowned[1], owner: null },
+      { id: unowned[2], owner: null },
+      { id: earlierId, owner: OWNER_B },
+      { id: mine, owner: OWNER_A },
+    ]);
+    db.close();
+    mockState.db = null;
+  });
+
+  it('keeps reading old records (no `previous`): their rows go back to unowned', async () => {
+    const db = await updatedPhone();
+    const unowned = (await listUnownedWorkoutSets()).map((s) => s.id);
+    db.prepare('UPDATE workout_sets SET owner_app_user_id = ?').run(OWNER_A);
+    db.prepare('INSERT INTO kv (key, value) VALUES (?, ?)').run(WORKOUT_SET_ADOPTIONS_KV, JSON.stringify({ batches: [{ owner: OWNER_A, ids: unowned, at: 1 }] }));
+    expect(await undoWorkoutSetAdoption(OWNER_A)).toBe(3);
+    expect(owners(db).every((r) => r.owner === null)).toBe(true);
+    db.close();
+    mockState.db = null;
+  });
+
+  it('a 101st adoption drops the oldest batch instead of making the record unreadable', async () => {
+    const db = await updatedPhone();
+    const unowned = (await listUnownedWorkoutSets()).map((s) => s.id);
+    const old = Array.from({ length: 100 }, (_, i) => ({ owner: OWNER_A, ids: [1000 + i], at: i }));
+    db.prepare('INSERT INTO kv (key, value) VALUES (?, ?)').run(WORKOUT_SET_ADOPTIONS_KV, JSON.stringify({ batches: old }));
+    const ids = await adoptUnownedWorkoutSets(unowned, OWNER_A);
+    const record = await kvGet<{ batches: { ids: number[] }[] }>(WORKOUT_SET_ADOPTIONS_KV);
+    expect(record!.batches).toHaveLength(100);
+    expect(record!.batches[0].ids).toEqual([1001]);
+    expect(record!.batches[99].ids).toEqual(ids);
+    expect(await undoWorkoutSetAdoption(OWNER_A)).toBe(3);
     db.close();
     mockState.db = null;
   });
@@ -234,48 +278,57 @@ describe('sets from before profiles', () => {
   });
 });
 
-describe('multi-profile guard', () => {
-  it('offers adoption only to the device\'s own standalone identity with no other profile on the phone', async () => {
+describe('who may adopt: the verified active profile, with explicit consent', () => {
+  const insertOwned = (db: Db, owner: string) =>
+    db.prepare("INSERT INTO workout_sets (owner_app_user_id, date, exercise, set_no, kg, reps, seconds, source, created_at) VALUES (?, '2026-11-02', 'squat', 1, 40, 10, NULL, 'free', 2)")
+      .run(owner);
+
+  it('account founded on another phone: the linked id is not this device\'s identity, and adoption is still offered', async () => {
     const db = await updatedPhone();
-    expect(await canAdoptUnownedWorkoutSets(OWNER_A)).toBe(true);
-    // Linked to an account whose id is another one.
     mockLinked = { appUserId: OWNER_B, provider: 'apple', linkedAt: '' };
     mockOwner = OWNER_B;
-    expect(await canAdoptUnownedWorkoutSets(OWNER_B)).toBe(false);
-    // A founder's account has this device's own id: still the same identity.
-    mockLinked = { appUserId: OWNER_A, provider: 'apple', linkedAt: '' };
-    mockOwner = OWNER_A;
-    expect(await canAdoptUnownedWorkoutSets(OWNER_A)).toBe(true);
-    mockLinked = null;
-    // The server gave this device another standalone id (it left an account): a second identity history.
+    expect(await canAdoptUnownedWorkoutSets(OWNER_B)).toBe(true);
+    expect(await adoptUnownedWorkoutSets((await listWorkoutSetsNotOwnedBy(OWNER_B)).map((s) => s.id), OWNER_B)).toHaveLength(3);
+    db.close();
+    mockState.db = null;
+  });
+
+  it('unlinked and relinked (standalone override differs from the device identity), with sets of the earlier id', async () => {
+    const db = await updatedPhone();
+    insertOwned(db, OWNER_A);
     mockStandalone = OWNER_B;
     mockOwner = OWNER_B;
-    expect(await canAdoptUnownedWorkoutSets(OWNER_B)).toBe(false);
-    mockStandalone = OWNER_A;
-    mockOwner = OWNER_A;
-    // No device identity.
-    mockIdentity = null;
-    expect(await canAdoptUnownedWorkoutSets(OWNER_A)).toBe(false);
-    mockIdentity = OWNER_A;
-    // Another profile's sets on the phone.
-    db.prepare("INSERT INTO workout_sets (owner_app_user_id, date, exercise, set_no, kg, reps, seconds, source, created_at) VALUES (?, '2026-11-02', 'squat', 1, 40, 10, NULL, 'free', 2)")
-      .run(OWNER_B);
-    expect(await canAdoptUnownedWorkoutSets(OWNER_A)).toBe(false);
+    expect(await canAdoptUnownedWorkoutSets(OWNER_B)).toBe(true);
+    const shown = await listWorkoutSetsNotOwnedBy(OWNER_B);
+    expect(shown).toHaveLength(4);
+    expect(await adoptUnownedWorkoutSets(shown.map((s) => s.id), OWNER_B)).toHaveLength(4);
     db.close();
     mockState.db = null;
   });
 
-  it('refuses when a challenge or plan was saved under another account id', async () => {
+  it('Android reinstall: the database came back with a new identity, rows under the previous id, plans too', async () => {
     const db = await updatedPhone();
-    db.prepare("INSERT INTO plan_events (id, service_id, target, done, account, epoch, created_at) VALUES ('e1', 's1', 't', 1, ?, 0, 1)").run(OWNER_A);
-    expect(await canAdoptUnownedWorkoutSets(OWNER_A)).toBe(true);
+    insertOwned(db, OWNER_B);
     db.prepare("INSERT INTO plan_services (id, product, state, created_at, updated_at, account) VALUES ('s2', 'plan', 'active', 1, 1, ?)").run(OWNER_B);
-    expect(await canAdoptUnownedWorkoutSets(OWNER_A)).toBe(false);
+    db.prepare('INSERT INTO kv (key, value) VALUES (?, ?)').run(`personalRoutines:v1:${OWNER_B}`, '{}');
+    mockIdentity = OWNER_A;
+    expect(await canAdoptUnownedWorkoutSets(OWNER_A)).toBe(true);
+    expect(await adoptUnownedWorkoutSets((await listWorkoutSetsNotOwnedBy(OWNER_A)).map((s) => s.id), OWNER_A)).toHaveLength(4);
     db.close();
     mockState.db = null;
   });
 
-  it('keeps old sets read-only on web (no device identity)', async () => {
+  it('is not offered to a profile that is not the active one, during an account change, or with no profile', async () => {
+    await updatedPhone();
+    expect(await canAdoptUnownedWorkoutSets(OWNER_B)).toBe(false);
+    mockTransitioning = true;
+    expect(await canAdoptUnownedWorkoutSets(OWNER_A)).toBe(false);
+    mockTransitioning = false;
+    mockOwner = null;
+    expect(await canAdoptUnownedWorkoutSets(OWNER_A)).toBe(false);
+  });
+
+  it('keeps sets from before read-only on web (no verified device identity)', async () => {
     await updatedPhone();
     jest.replaceProperty(Platform, 'OS', 'web');
     try {
