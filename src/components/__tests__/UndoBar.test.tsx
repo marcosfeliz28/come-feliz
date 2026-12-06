@@ -1,3 +1,4 @@
+import { AccessibilityInfo } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import { undoEntries } from '../../db/repo';
 import i18n from '../../i18n';
@@ -118,7 +119,75 @@ describe('UndoBar verified result', () => {
     expect(useApp.getState().undo).toEqual({ message: 'Arroz añadido', ids: [303] });
     expect(useApp.getState().dataVersion).toBe(0);
     const text = JSON.stringify(view!.toJSON());
-    expect(text).toContain(i18n.t('common.error'));
+    expect(text).toContain(i18n.t('common.undoFailed'));
     expect(text).toContain(i18n.t('common.retry'));
+  });
+
+  const byLabel = (label: string) =>
+    view!.root.findAll((node) => node.props.accessibilityRole === 'button' && node.props.accessibilityLabel === label)[0];
+
+  it('announces a failed undo and can be closed, after a failed retry too', async () => {
+    const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => undefined);
+    mockedUndo.mockRejectedValueOnce(new Error('undo_delete_failed')).mockRejectedValueOnce(new Error('again'));
+    await act(async () => {
+      view = create(<UndoBar />);
+    });
+    expect(byLabel(i18n.t('common.undoDismissA11y'))).toBeUndefined();
+
+    await pressUndo();
+    expect(announce).toHaveBeenCalledWith(i18n.t('common.undoFailed'));
+    await act(async () => {
+      await byLabel(i18n.t('common.retry')).props.onPress();
+    });
+    expect(mockedUndo).toHaveBeenCalledTimes(2);
+    expect(announce).toHaveBeenCalledTimes(2);
+    expect(useApp.getState().undo).toEqual({ message: 'Arroz añadido', ids: [303] });
+
+    const close = byLabel(i18n.t('common.undoDismissA11y'));
+    expect(close.props.style).toMatchObject({ minHeight: 48, minWidth: 48 });
+    act(() => {
+      close.props.onPress();
+    });
+    expect(useApp.getState().undo).toBeNull();
+    expect(view!.toJSON()).toBeNull();
+  });
+
+  it('does not stay stuck after a failed undo: it goes away by itself', async () => {
+    jest.useFakeTimers();
+    jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => undefined);
+    mockedUndo.mockRejectedValueOnce(new Error('undo_delete_failed'));
+    await act(async () => {
+      view = create(<UndoBar />);
+    });
+    await pressUndo();
+    act(() => {
+      jest.advanceTimersByTime(15_000);
+    });
+    // Retry still offered for a while…
+    expect(useApp.getState().undo).toEqual({ message: 'Arroz añadido', ids: [303] });
+    act(() => {
+      jest.advanceTimersByTime(30_000);
+    });
+    // …but never forever.
+    expect(useApp.getState().undo).toBeNull();
+  });
+
+  it('closing a failed offer never dismisses a newer one', async () => {
+    jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => undefined);
+    mockedUndo.mockRejectedValueOnce(new Error('undo_delete_failed'));
+    await act(async () => {
+      view = create(<UndoBar />);
+    });
+    await pressUndo();
+    // The handler of A's bar, as a press queued before B arrived would run it.
+    const closeA = byLabel(i18n.t('common.undoDismissA11y')).props.onPress as () => void;
+    const offerB = { message: 'Lentejas añadidas', ids: [404] };
+    act(() => {
+      useApp.getState().setUndo(offerB);
+    });
+    act(() => {
+      closeA();
+    });
+    expect(useApp.getState().undo).toBe(offerB);
   });
 });

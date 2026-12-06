@@ -4,6 +4,8 @@ export const en: Translation = {
   common: {
     linkFailed: 'Couldn’t open the page. Please try again later.',
     undo: 'Undo',
+    undoFailed: 'Could not undo. You can retry or close this notice.',
+    undoDismissA11y: 'Close the undo notice',
     save: 'Save',
     cancel: 'Cancel',
     delete: 'Delete',

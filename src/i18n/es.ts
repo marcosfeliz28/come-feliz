@@ -2,6 +2,8 @@ export const es = {
   common: {
     linkFailed: 'No se pudo abrir la página. Inténtalo más tarde.',
     undo: 'Deshacer',
+    undoFailed: 'No se pudo deshacer. Puedes reintentarlo o cerrar el aviso.',
+    undoDismissA11y: 'Cerrar el aviso de deshacer',
     save: 'Guardar',
     cancel: 'Cancelar',
     delete: 'Eliminar',
