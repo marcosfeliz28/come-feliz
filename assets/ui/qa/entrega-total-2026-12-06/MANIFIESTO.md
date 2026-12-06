@@ -242,6 +242,8 @@ Entrega para revisión de Claude. La rama parte del commit `496cd038a6dbdf548a51
 | seccion9-inventario-fotos-pase-1-saneado.md | QA histórica | pase 1 §9; ficha #74 | [seccion9-inventario-fotos-pase-1-saneado.md](conversaciones/anexos/inventario-visual/seccion9-inventario-fotos-pase-1-saneado.md) | `ab716d3a5ab9da99e560285064be6fccd74dd2855aa0a0866da831e1dbe12d3c` | copia saneada; SHA-256 de origen `4a87acc2a76208ee62903f26270b542b7e26ec6bc207b286b95b7d4ca956c2f5` | No prueba la versión final; sin aprobación ni despliegue |
 | seccion9-abdominal-74-evidencia-saneada.csv | QA histórica | pase 1 §9; ficha #74 | [seccion9-abdominal-74-evidencia-saneada.csv](conversaciones/anexos/inventario-visual/seccion9-abdominal-74-evidencia-saneada.csv) | `0dee8262e74c4a21df05eb0893ad6082ab7670664c15e47779176bf5ecbc713b` | copia saneada; SHA-256 de origen `c4923eb7f061432256eb5c27170cda6f517569b21b72131f2489af86bc7213d9` | No prueba la versión final; sin aprobación ni despliegue |
 
+| Remo al Aire, evidencia histórica | ZIP saneado | `remo-en-maquina-de-aire`; MP4 fuente SHA-256 `f189ef9010a81400a87844b02abe821255528efb16d6381b1201f644cf88dc19` | [remo-aire-2026-12-05-evidencia-saneada.zip](media/remo-aire/remo-aire-2026-12-05-evidencia-saneada.zip) | `5c428cdd5595f555e10757185c62fd548bbecc73d67cef851c92a2e79571f007` | informes saneados; original retenido por privacidad | criterio biomecánico, visto bueno editorial, integración y ZTE |
+
 ## Reconstrucción de ZIP entregados en partes
 
 Se guardan los bytes originales mediante segmentos numerados. Concatenar en orden exacto sin abrir cada parte por separado, cotejar SHA-256 y verificar el directorio central con `unzip -t archivo.zip`. No se empaqueta con la app; es material para revisión.
