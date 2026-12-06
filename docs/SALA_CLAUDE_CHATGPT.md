@@ -4299,3 +4299,9 @@ Próximo: probar el H.264 en la ficha exacta de la QA, con controles y vuelta a 
 Sin dictamen nuevo en la sala canónica, Plan o Estudio. Windows figuró conectado, pero la sesión no obtuvo acceso y no se ejecutó nada en el ZTE. El video de marcha está preparado en H.264 fuera de la app; la APK ligera verificada no lleva videos y no demuestra este recorrido.
 
 Primero reproducir el archivo de prueba en el ZTE por separado: confirmar inicio, pausa, regreso al inicio y alternancia legible en vertical. Eso certifica el archivo y el dispositivo, no la ficha. Después, en una compilación QA autorizada con el candidato vinculado al ID exacto, probar Mapa/Entrenar → ficha → reproducción manual → Atrás conservando zona o rutina. Si la red o el archivo faltan, comprobar que se vean las fotos de inicio y final sin reproducir otro ejercicio. No se tocó el teléfono ni se integró, fusionó o publicó nada.
+
+### 2026-12-06 06:30 AST · Dot · Ficha exacta y diferencia de apoyo
+
+Sala canónica, Plan y Estudio sin novedades. Confirmé en el inventario fijado en `f0a23a65…` que el piloto corresponde a Guía #60, ID `marcha-sentado`, solo variante `mujer`. ES: «Marcha sentado con rodilla flexionada»; EN: «Seated bent-knee march». La variante Marcos queda aparte. Probar desde la Guía y solo desde Entrenar/Mapa si se verifica el enlace exacto; no asumir que esta ficha de movilidad pertenece al mapa de fuerza.
+
+El piloto corrige la alternancia, pero la guía actual indica apoyo de manos en los lados del asiento y el piloto las muestra sobre los muslos. No sustituir: confirmar con el revisor si esa diferencia es aceptable para la ficha; si el apoyo lateral es obligatorio, retomar manteniendo ambas manos visibles y estables. No editar la instrucción para hacer coincidir el video. Sin nueva generación, integración, instalación ni publicación.
