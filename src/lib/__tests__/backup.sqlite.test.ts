@@ -417,6 +417,43 @@ describe('backup and restore on real SQLite', () => {
     expect(snapshot(db)).toEqual(withNewMeal);
   });
 
+  it('keeps an unsaved draft through a restore only when it names no custom food or recipe by id', async () => {
+    const db = open('a.db');
+    seed(db, 'A');
+    mockState.db = db;
+    const fileA = await exportJson();
+    const plate = JSON.stringify({ version: 1, meal: 'lunch', date: '2026-10-01', items: [{ foodKey: 'local:do-mangu', name: 'Mangú' }], updatedAt: 1 });
+    const draft = JSON.stringify({ id: null, name: 'Nueva', items: [{ foodKey: 'custom:2', name: 'Yogur A' }] });
+    db.prepare('INSERT INTO kv (key, value) VALUES (?, ?)').run('plateDraft:current', plate);
+    db.prepare("UPDATE kv SET value = ? WHERE key = 'recipeDraft:new'").run(draft);
+    await restoreBackup(fileA);
+    expect(db.prepare("SELECT value FROM kv WHERE key = 'plateDraft:current'").get()).toEqual({ value: plate });
+    // custom:2 is replaced by the file's row 2: the draft could point at another food, so it is not kept.
+    expect(db.prepare("SELECT value FROM kv WHERE key = 'recipeDraft:new'").get()).toBeUndefined();
+  });
+
+  it('undo after restoring another phone\'s file: the replaced data comes back exactly; merged sets and routines stay', async () => {
+    const other = open('b.db');
+    seed(other, 'B');
+    other.prepare("INSERT INTO workout_sets (owner_app_user_id, date, exercise, set_no, kg, reps, seconds, source, created_at) VALUES (NULL, '2026-08-01', 'squat', 1, 50, 8, NULL, 'free', 7)").run();
+    other.prepare('INSERT INTO kv (key, value) VALUES (?, ?)').run('routines', JSON.stringify([{ id: 'rb', name: 'Rutina de B', items: [{ exercise: 'squat', sets: 3, reps: 10 }], createdAt: 1, updatedAt: 1 }]));
+    mockState.db = other;
+    const fileB = await exportJson();
+    const db = open('a.db');
+    seed(db, 'A');
+    mockState.db = db;
+    const before = snapshot(db);
+    const { files, steps } = appSteps(db);
+    await runRestore(fileB, steps);
+    await runRestore(JSON.parse(files.committed!), appSteps(db).steps);
+    // Every replaced table is back exactly, except the kv `routines` that the restore merged into.
+    const after = snapshot(db);
+    expect({ ...after, kv: (after.kv as { key: string }[]).filter((row) => row.key !== 'routines') }).toEqual(before);
+    // What a restore adds to «Series/Rutinas de antes» is never deleted, not even by undo (importProfileDataKept).
+    expect(db.prepare('SELECT date, owner_app_user_id AS owner FROM workout_sets').all()).toEqual([{ date: '2026-08-01', owner: null }]);
+    expect(JSON.parse(String(db.prepare("SELECT value FROM kv WHERE key = 'routines'").get()?.value)).map((r: { name: string }) => r.name)).toEqual(['Rutina de B']);
+  });
+
   it('refuses a restore whose safety copy cannot be made, before writing anything', async () => {
     const other = open('b.db');
     seed(other, 'B');

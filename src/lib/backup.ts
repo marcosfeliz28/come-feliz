@@ -68,7 +68,10 @@ export const MERGED_UNOWNED_TABLES: ReadonlySet<string> = new Set(['workout_sets
 const isPersonalRoutineKey = (key: unknown): key is string =>
   typeof key === 'string' && PERSONAL_ROUTINE_KV_PREFIXES.some((prefix) => key.startsWith(prefix));
 
-/** Unsaved recipe drafts and the unsaved plate are never exported, and a restore drops them (their ids and days may not match). */
+/**
+ * Unsaved recipe drafts and the unsaved plate are never exported. A restore keeps the ones not tied to a row id of the
+ * replaced tables (UNSAVED_KEPT_BY_RESTORE) and drops the rest (their ids may name other rows afterwards).
+ */
 const notExported = (key: unknown) =>
   DEVICE_ONLY_KV.has(String(key)) ||
   PROFILE_BACKUP_REQUIRED_KV_KEYS.has(String(key)) ||
@@ -76,11 +79,21 @@ const notExported = (key: unknown) =>
   String(key) === PLATE_DRAFT_KV_KEY;
 
 /**
- * Unsaved work a restore keeps on this phone: the draft of a new recipe and the unsaved plate are not tied to any row
- * id, so they stay through a restore and its undo. A draft of an existing recipe («recipeDraft:<id>») is still dropped:
- * after a restore that id may name another recipe.
+ * Unsaved work a restore may keep on this phone: the draft of a new recipe and the unsaved plate. Each is kept only when
+ * none of its items points at a custom food or recipe by id (`custom:<id>`, `recipe:<id>`): those ids are replaced by
+ * the file's and could name another food afterwards. A draft of an existing recipe («recipeDraft:<id>») is always
+ * dropped for the same reason.
  */
 const UNSAVED_KEPT_BY_RESTORE = [`${RECIPE_DRAFT_KV_PREFIX}new`, PLATE_DRAFT_KV_KEY];
+const LOCAL_ROW_KEY = /"(?:custom|recipe):\d+"/;
+
+async function unsavedWorkToKeep(tx: Tx): Promise<string[]> {
+  const rows = await tx.getAllAsync<{ key: string; value: string }>(
+    `SELECT key, value FROM kv WHERE key IN (${UNSAVED_KEPT_BY_RESTORE.map(() => '?').join(', ')})`,
+    ...UNSAVED_KEPT_BY_RESTORE,
+  );
+  return rows.filter((row) => !LOCAL_ROW_KEY.test(row.value)).map((row) => row.key);
+}
 
 /** Kv rows of a file a restore never writes as they are: the old routines and personal stores are merged instead. */
 const notRestoredAsIs = (key: unknown) => notExported(key) || isPersonalRoutineKey(key) || key === LEGACY_ROUTINES_KV;
@@ -269,7 +282,7 @@ async function replaceAll(tx: Tx, tables: BackupFile['tables'], legacyRoutines: 
       if (MERGED_UNOWNED_TABLES.has(table)) continue;
       if (table === 'kv') {
         // Kept: this device's settings, the adoption records, the old routines (merged below) and every personal store.
-        const keep = [...DEVICE_ONLY_KV, ...PROFILE_BACKUP_REQUIRED_KV_KEYS, LEGACY_ROUTINES_KV, ...UNSAVED_KEPT_BY_RESTORE];
+        const keep = [...DEVICE_ONLY_KV, ...PROFILE_BACKUP_REQUIRED_KV_KEYS, LEGACY_ROUTINES_KV, ...(await unsavedWorkToKeep(tx))];
         const preserveOwnerScoped = PERSONAL_ROUTINE_KV_PREFIXES.map(() => 'substr(key, 1, ?) = ?').join(' OR ');
         const prefixParams = PERSONAL_ROUTINE_KV_PREFIXES.flatMap((prefix) => [prefix.length, prefix]);
         await tx.runAsync(

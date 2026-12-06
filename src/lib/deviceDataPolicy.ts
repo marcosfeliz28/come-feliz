@@ -5,8 +5,9 @@ import { Platform } from 'react-native';
  * diary as CSV, and the two diagnostics that read the real database. They act on every profile's local data, and this
  * phone cannot know who used it before, so the authority is the person holding the phone, through an explicit
  * confirmation at each tool (src/app/(tabs)/settings.tsx says what the file contains or what a restore replaces and
- * merges). Rule «preservar respaldos»: a restore never runs without a safety copy of the current data made first, in
- * the same transaction (src/lib/backup.ts restoreBackupKeepingCopy), so «Deshacer la restauración» can always go back.
+ * merges). Rule «preservar respaldos»: a restore never runs without a safety copy of the current data staged first, in
+ * the same transaction (src/lib/backup.ts restoreBackupKeepingCopy), for «Deshacer la restauración». If finalising that
+ * copy fails after the restore committed, the person is told (warning `copy`) and no undo is offered.
  *
  * Web has no file storage for those copies (src/lib/files.ts is native-only), so there the tools stay unavailable.
  */

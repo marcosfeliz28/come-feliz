@@ -37,7 +37,7 @@ export function plateEntries(items: readonly PlateDraftItem[], meal: MealType, d
 
 /* ---------- the plate kept on the device ---------- */
 
-/** kv key of the unsaved plate. Never exported in backups; a restore drops it (see backup.ts). */
+/** kv key of the unsaved plate. Never exported in backups; a restore keeps it unless it names a custom food or recipe by id (see backup.ts). */
 export const PLATE_DRAFT_KV_KEY = 'plateDraft:current';
 
 /** Format of the kept plate; a different number (a future or an unknown format) is ignored. */
