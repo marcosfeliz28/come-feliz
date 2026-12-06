@@ -1,6 +1,7 @@
 import type { ImageSourcePropType } from 'react-native';
 
-import { canonicalOwnId, ownExercise, type OwnLevel } from './ownExercises';
+import { OWN_EXERCISE_STILLS } from '../data/ownExerciseStills';
+import { canonicalOwnId, CHALLENGE_EQUIVALENTS, ownExercise, type OwnLevel } from './ownExercises';
 import type { LocalizedText } from './types';
 
 const ID = /^[a-z0-9_-]{1,80}$/;
@@ -75,6 +76,29 @@ const APPROVED_POSES: Readonly<Partial<Record<string, ApprovedPair>>> = {
 export function sw15ApprovedPoses(id: unknown): ApprovedPair | null {
   const canonical = sw15ExerciseId(id);
   return canonical ? APPROVED_POSES[canonical] ?? null : null;
+}
+
+/**
+ * The start/end pair the detail screen shows: the editorially approved photos when there are some, otherwise the app's
+ * own start/end stills (src/data/ownExerciseStills.ts, never RepDB), found through the exact challenge alias too.
+ * QA 35: the detail looked only at APPROVED_POSES, so glute_bridge, pushup and plank showed «Imagen no disponible» although
+ * their own stills (puente-de-gluteos, flexion-en-el-piso, plancha-en-antebrazos) ship in every build.
+ */
+export function sw15ExercisePoses(id: unknown): ApprovedPair | null {
+  const approved = sw15ApprovedPoses(id);
+  if (approved) return approved;
+  const canonical = sw15ExerciseId(id);
+  if (!canonical) return null;
+  const alias = CHALLENGE_EQUIVALENTS[canonical];
+  const stills = OWN_EXERCISE_STILLS[canonical] ?? (alias ? OWN_EXERCISE_STILLS[alias] : undefined);
+  const name = ownExercise(canonical)?.name;
+  if (!stills || !name) return null;
+  const pose = (source: ImageSourcePropType, es: string, en: string): Pose => ({
+    source,
+    alt: { es: `${name.es}, ${es}.`, en: `${name.en}, ${en}.` },
+    aspectRatio: 1,
+  });
+  return { start: pose(stills[0], 'inicio del movimiento', 'start of the movement'), end: pose(stills[1], 'final del movimiento', 'end of the movement') };
 }
 
 const EDITORIAL: Readonly<Partial<Record<string, { breathing: LocalizedText; tags: LocalizedText[] }>>> = {

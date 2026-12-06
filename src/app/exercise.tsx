@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image, Pressable, useWindowDimensions, View } from 'react-native';
@@ -14,6 +14,7 @@ import { libraryExercise } from '../lib/exerciseLibrary';
 import { DEFAULT_CHARACTER, guideVideo, isCharacter } from '../lib/exerciseVideos';
 import { exercise } from '../lib/guideExample';
 import { useReducedMotion } from '../lib/motion';
+import { ownExercise } from '../lib/ownExercises';
 import { font, screenPadding, spacing } from '../theme';
 import { ACCENTS, galaxy } from '../theme/galaxy';
 
@@ -47,11 +48,21 @@ export default function ExerciseScreen() {
     }, []),
   );
 
-  if (!FEATURES.plansPreview) return null;
-  if (!item) {
+  // Never a blank screen (QA 35: the QA build has plans off and no RepDB): say why, and offer the app's own exercise
+  // page when the same movement exists there.
+  if (!FEATURES.plansPreview || !item) {
+    const own = ownExercise(fromGuide?.id ?? (typeof params.id === 'string' ? params.id : ''));
     return (
       <GalaxyScreen>
-        <GBody muted>{t('plans.exercise.missing')}</GBody>
+        <GBody muted>{t(FEATURES.plansPreview ? 'plans.exercise.missing' : 'plans.exercise.plansOff')}</GBody>
+        {own && (
+          <GButton
+            variant="secondary"
+            icon="barbell-outline"
+            title={t('plans.exercise.openOwn', { exercise: own.name[locale] })}
+            onPress={() => router.replace({ pathname: '/workout-exercise', params: { id: own.id } })}
+          />
+        )}
       </GalaxyScreen>
     );
   }

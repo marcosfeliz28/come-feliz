@@ -1,6 +1,7 @@
 import { kvGet, kvSet } from '../db/repo';
 import { getActiveAppUserId } from './accountState';
-import { resolveSw15ExerciseNeighbors, sw15ApprovedPoses, sw15ExerciseEditorial } from './sw15ExerciseDetail';
+import { OWN_EXERCISE_STILLS } from '../data/ownExerciseStills';
+import { resolveSw15ExerciseNeighbors, sw15ApprovedPoses, sw15ExerciseEditorial, sw15ExercisePoses } from './sw15ExerciseDetail';
 import { readSw15ExerciseFavorites, setSw15ExerciseFavorite } from './sw15ExerciseDetailFavorites';
 
 jest.mock('../db/repo', () => ({ kvGet: jest.fn(), kvSet: jest.fn() }));
@@ -52,6 +53,33 @@ describe('SW-15 detail boundaries', () => {
     expect(sw15ApprovedPoses('lunge')).toBeNull();
     expect(sw15ApprovedPoses('conventional-deadlift')).toBeNull();
     expect(sw15ApprovedPoses('unknown')).toBeNull();
+  });
+
+  // QA 35: the detail screen showed «Imagen no disponible» for these although their own stills ship.
+  test.each([
+    ['glute_bridge', 'puente-de-gluteos'],
+    ['puente-de-gluteos', 'puente-de-gluteos'],
+    ['pushup', 'flexion-en-el-piso'],
+    ['flexion-en-el-piso', 'flexion-en-el-piso'],
+    ['plank', 'plancha-en-antebrazos'],
+    ['plancha-en-antebrazos', 'plancha-en-antebrazos'],
+  ])('detail poses for %s fall back to the own stills of %s', (id, stillsId) => {
+    const pair = sw15ExercisePoses(id);
+    expect(pair?.start.source).toBe(OWN_EXERCISE_STILLS[stillsId]![0]);
+    expect(pair?.end.source).toBe(OWN_EXERCISE_STILLS[stillsId]![1]);
+    expect(pair?.start.alt.es).toMatch(/inicio del movimiento/);
+    expect(pair?.end.alt.en).toMatch(/end of the movement/);
+    expect(pair?.start.aspectRatio).toBe(1);
+  });
+
+  test.each(['squat', 'sentadilla-al-aire', 'peso-muerto-con-barra', 'peso-muerto-rumano-con-mancuernas'])('detail poses for %s keep the approved photos first', (id) => {
+    expect(sw15ExercisePoses(id)).toBe(sw15ApprovedPoses(id));
+  });
+
+  test('detail poses invent nothing for lunge (not the same movement as zancada-hacia-atras) or unknown ids', () => {
+    expect(sw15ExercisePoses('lunge')).toBeNull();
+    expect(sw15ExercisePoses('unknown')).toBeNull();
+    expect(sw15ExercisePoses('../squat')).toBeNull();
   });
 
   test('does not invent a breathing cue or classification outside the explicit editorial rows', () => {

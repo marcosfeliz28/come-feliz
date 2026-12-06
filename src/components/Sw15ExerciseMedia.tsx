@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image, View, useWindowDimensions } from 'react-native';
 
-import { sw15ApprovedPoses } from '../lib/sw15ExerciseDetail';
+import { sw15ExercisePoses } from '../lib/sw15ExerciseDetail';
 import { DEFAULT_CHARACTER, ownExerciseVideo } from '../lib/exerciseVideos';
 import { useReducedMotion } from '../lib/motion';
 import type { Locale } from '../lib/types';
@@ -20,7 +20,7 @@ export function Sw15ExerciseMedia({ id, label, locale }: { id: string; label: st
   // The historical clip does not match the approved dumbbell demonstration.
   const videoUnderReview = id === 'peso-muerto-rumano-con-mancuernas';
   const media = videoUnderReview ? null : ownExerciseVideo(id, DEFAULT_CHARACTER);
-  const pair = sw15ApprovedPoses(id);
+  const pair = sw15ExercisePoses(id);
   const [failed, setFailed] = useState<Partial<Record<'start' | 'end', boolean>>>({});
   const unavailable = locale === 'es' ? 'Imagen no disponible' : 'Image unavailable';
 

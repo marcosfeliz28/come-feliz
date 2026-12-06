@@ -2806,6 +2806,8 @@ export const es = {
       reducedNote: 'Tienes activado «reducir movimiento»: el dibujo no se mueve solo, pero puedes darle a ver.',
       note: 'Dibujos y pasos de RepDB, todavía sin revisar por Marcos: antes de usarlo en un reto de verdad, Marcos revisa la técnica.',
       missing: 'Este ejercicio no está en la lista.',
+      plansOff: 'Esta ficha es parte de «Retos y planes», que no está activo en esta versión de la app.',
+      openOwn: 'Ver la ficha de {{exercise}}',
     },
     demo: {
       play: 'Ver la demostración',

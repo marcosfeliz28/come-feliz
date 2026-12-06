@@ -18,6 +18,7 @@ import { Sw15BodyMap } from '../../components/Sw15BodyMap';
 import { ZoneDetailScreen } from '../../components/zoneDetailEditorial';
 import i18n from '../../i18n';
 import { sw15ActiveRegions, sw15RegionExercises } from '../../data/sw15Atlas';
+import { OWN_EXERCISE_STILLS } from '../../data/ownExerciseStills';
 import { DIRECT_TAB_ROUTES, MORE_TAB_ROUTES } from '../../lib/bottomTabs';
 import { ownExercise, ownExercises } from '../../lib/ownExercises';
 import { useApp } from '../../store/app';
@@ -535,10 +536,27 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     await mount(<WorkoutExerciseScreen />);
     expect(view().findAllByType(ExerciseDemo)).toHaveLength(1);
 
-    Object.assign(mockParams, { id: 'plancha-en-antebrazos' });
+    Object.assign(mockParams, { id: 'lunge' });
     await mount(<WorkoutExerciseScreen />);
     expect(screenText().match(/Image unavailable/g)).toHaveLength(2);
     expect(pose('Dumbbell Romanian deadlift, start: standing with two dumbbells by the thighs.')).toHaveLength(0);
+  });
+
+  // QA 35: only the squat showed photos; the other challenge exercises fell to «Imagen no disponible».
+  it.each([
+    ['glute_bridge', 'Puente de glúteos', 'puente-de-gluteos'],
+    ['puente-de-gluteos', 'Puente de glúteos', 'puente-de-gluteos'],
+    ['pushup', 'Flexiones', 'flexion-en-el-piso'],
+    ['flexion-en-el-piso', 'Flexiones', 'flexion-en-el-piso'],
+    ['plank', 'Plancha', 'plancha-en-antebrazos'],
+    ['plancha-en-antebrazos', 'Plancha', 'plancha-en-antebrazos'],
+  ])('la ficha de %s muestra las fotos propias de inicio y final', async (id, name, stillsId) => {
+    Object.assign(mockParams, { id });
+    await mount(<WorkoutExerciseScreen />);
+    expect(screenText()).not.toContain('Imagen no disponible');
+    const shot = (alt: string) => view().findAll(node => node.props.accessibilityLabel === alt && typeof node.props.onError === 'function').at(-1);
+    expect(shot(`${name}, inicio del movimiento.`)?.props.source).toBe(OWN_EXERCISE_STILLS[stillsId]![0]);
+    expect(shot(`${name}, final del movimiento.`)?.props.source).toBe(OWN_EXERCISE_STILLS[stillsId]![1]);
   });
 });
 
