@@ -460,3 +460,14 @@ Anota **PASA / FALLA** con captura:
 7. **Repaso rápido:** Inicio → Tu día → Hoy, Entrenar → Mapa, y Ajustes → Guardar copia (solo ver el aviso).
 
 Sube `docs/QA_ENCARGO_34.md` con las capturas a `claude/pc-android-qa-20`.
+
+## Encargo 35 (2026-12-06): candidata-5 — prueba corta antes de integrar
+
+Antes de empezar, **reconecta el Wi-Fi del ZTE a mano** (no volvió solo después del modo avión). Trae `assets/ui/qa/candidata-5/`, haz `npm ci`, compila **solo** QA sin parches e instala encima de la QA anterior.
+**PASA / FALLA** con captura:
+1. **Buscar alimento CON internet:** «arroz» y «pollo» dan resultados; abre uno y regístralo; vuelve a Hoy con «Deshacer».
+2. **PDF:** elige Firefox; si no abre, vuelve a la app y el botón **ya no está ocupado** (se puede tocar otra vez). Luego ábrelo con el lector de Drive.
+3. **Coach:** desplázate hasta el final; ninguna fila queda tapada ni pegada a «Ver servicios». Captura a tamaño normal y con letra grande.
+4. **Reto:** abre sentadilla, puente de glúteos, flexión y plancha; cada una muestra su foto de inicio y su foto final.
+5. **Arranque** otra vez, y Entrenar → Mapa (repaso).
+No pruebes el modo avión. Sube `docs/QA_ENCARGO_35.md` a `claude/pc-android-qa-20`.
