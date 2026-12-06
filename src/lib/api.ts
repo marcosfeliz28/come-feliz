@@ -90,15 +90,17 @@ async function sessionToken(): Promise<string> {
  * A request guard: an `appUserId` string (the renewed session must still belong to that profile)
  * or a predicate (the mounted view that started the request must still be current).
  */
-type RequestGuard = string | (() => boolean);
+type RequestGuard = string | (() => boolean) | { owner: string; isCurrent: () => boolean };
 
 /**
  * POST with `Authorization: Bearer <session>`. If the server says the session expired or is invalid,
  * gets a new one and retries once (safe for analyze-photo: the retry reuses its Idempotency-Key).
  */
 async function authorized<T>(path: string, body: unknown, headers: Record<string, string>, timeoutMs: number, guard?: RequestGuard): Promise<T> {
-  const assertCurrent = () => { if (typeof guard === 'function' && !guard()) throw new ApiError('account_changed', 409); };
-  const assertOwner = (token: string) => { if (typeof guard === 'string' && !sessionBelongsTo(token, guard)) throw new ApiError('account_changed', 401); };
+  const isCurrent = typeof guard === 'function' ? guard : typeof guard === 'object' ? guard.isCurrent : undefined;
+  const owner = typeof guard === 'string' ? guard : typeof guard === 'object' ? guard.owner : undefined;
+  const assertCurrent = () => { if (isCurrent && !isCurrent()) throw new ApiError('account_changed', 409); };
+  const assertOwner = (token: string) => { if (owner !== undefined && !sessionBelongsTo(token, owner)) throw new ApiError('account_changed', 401); };
   assertCurrent();
   const token = await sessionToken();
   assertCurrent();
@@ -294,8 +296,9 @@ export function chatRegisterKey(publicKey: string, isCurrent?: () => boolean): P
   return authorized('/v1/chat/key', { publicKey }, {}, 15_000, isCurrent);
 }
 
-export function chatSend(id: string, kind: 'text' | 'audio', box: SealedBox, guard?: RequestGuard): Promise<{ seq: number; createdAt: number }> {
-  return authorized('/v1/chat/send', { id, kind, box }, {}, 30_000, guard);
+export function chatSend(id: string, kind: 'text' | 'audio', box: SealedBox, guard?: RequestGuard, isCurrent?: () => boolean): Promise<{ seq: number; createdAt: number }> {
+  const requestGuard = typeof guard === 'string' && isCurrent ? { owner: guard, isCurrent } : guard;
+  return authorized('/v1/chat/send', { id, kind, box }, {}, 30_000, requestGuard);
 }
 
 export function chatList(after: number, window?: { latest?: boolean; before?: number }): Promise<{ messages: ChatWireMessage[]; more: boolean }> {

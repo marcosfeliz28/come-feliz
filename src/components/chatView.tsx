@@ -33,6 +33,8 @@ export type ChatViewProps = {
   onChangeText: (value: string) => void;
   sending: boolean;
   sendError: boolean;
+  /** A sealed retry can be resumed after restart even with an empty composer. */
+  hasPendingText?: boolean;
   /** Voice notes and notifications exist only in the phone app, not on the web. */
   canRecord: boolean;
   canNotify: boolean;
@@ -400,7 +402,7 @@ export function ChatView(p: ChatViewProps) {
       />
     );
   } else {
-    const canSend = p.text.trim().length > 0 && !p.recording;
+    const canSend = (p.text.trim().length > 0 || p.hasPendingText || p.sendError) && !p.recording;
     body = (
       <>
         <PrivacyRow canNotify={p.canNotify} chatPush={p.chatPush} pushNote={p.pushNote} onTogglePush={p.onTogglePush} onOpenPhoneSettings={p.onOpenPhoneSettings} />
@@ -433,7 +435,6 @@ export function ChatView(p: ChatViewProps) {
               onChangeText={p.onChangeText}
               multiline
               maxLength={TEXT_MAX_CHARS}
-              editable={!p.sending}
               placeholder={t('chat.placeholder')}
               placeholderTextColor={c.edMuted}
               accessibilityLabel={t('chat.write')}
@@ -460,7 +461,7 @@ export function ChatView(p: ChatViewProps) {
           </View>
           {p.sendError && (
             <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={{ color: c.edPeach, fontSize: 16, lineHeight: 23 }}>
-              {t('chat.sendErrorDraft')}
+              {t(p.hasPendingText ? 'chat.pendingRetry' : 'chat.sendErrorDraft')}
             </Text>
           )}
 
@@ -477,7 +478,7 @@ export function ChatView(p: ChatViewProps) {
               <ChatButton
                 title={p.sending ? t('chat.sending') : p.sendError ? t('common.retry') : t('chat.send')}
                 onPress={p.onSend}
-                disabled={!canSend}
+                disabled={!canSend || p.sending}
                 busy={p.sending}
                 style={{ flex: 1 }}
               />

@@ -4,7 +4,16 @@ import type { ChatDeps } from '../../lib/chatClient';
 import { generateBoxKeys, seal } from '../../lib/e2e';
 import { encodeText } from '../../lib/chatPayload';
 
-let mockOwner = 'A';
+const A = 'cf_' + 'A'.repeat(43);
+const B = 'cf_' + 'B'.repeat(43);
+let mockOwner = A;
+let mockVersion = 0;
+const mockOutbox = new Map<string, string>();
+let mockAllowWrite = true;
+let mockMic: jest.Mock;
+let mockStartRecording: jest.Mock;
+let mockFinishRecording: jest.Mock;
+let mockCancelRecording: jest.Mock;
 let mockChange: (a: {appUserId: string}) => void;
 let mockDeps: ChatDeps;
 let mockView: import('../../components/chatView').ChatViewProps;
@@ -14,15 +23,39 @@ jest.mock('expo-router', () => ({
 }));
 jest.mock('expo-audio', () => {
   const recorder = {};
-  return { useAudioRecorder: () => recorder, useAudioRecorderState: () => ({durationMillis: 0}) };
+  return { useAudioRecorder: () => recorder, useAudioRecorderState: () => ({durationMillis: 1500}) };
 });
 jest.mock('../../config', () => ({ BRAND: {}, FEATURES: { chat: true } }));
 jest.mock('../../lib/accountState', () => ({
+  APP_USER_ID_RE: /^cf_[A-Za-z0-9_-]{43}$/,
   getLinkedAccount: async () => ({ appUserId: mockOwner }),
   subscribeLinkedAccount: (listener: typeof mockChange) => { mockChange = listener; return () => {}; },
+  getAccountTransitionVersion: () => mockVersion,
+  isAccountTransitioning: () => false,
+  subscribeAccountTransition: () => () => {},
+}));
+jest.mock('expo-secure-store', () => ({
+  WHEN_UNLOCKED_THIS_DEVICE_ONLY: 'device-only',
+  getItemAsync: async (key: string) => mockOutbox.get(key) ?? null,
+  setItemAsync: async (key: string, value: string) => {
+    if (!mockAllowWrite) throw new Error('storage fixture unavailable');
+    mockOutbox.set(key, value);
+  },
+  deleteItemAsync: async (key: string) => { mockOutbox.delete(key); },
 }));
 jest.mock('../../lib/chatDeps', () => ({ get chatDeps() { return mockDeps; } }));
-jest.mock('../../lib/chatAudio', () => ({ secondsElapsed: () => 0, secondsLeft: () => 0, stopChatAudio: jest.fn() }));
+jest.mock('../../lib/chatAudio', () => ({
+  CHAT_RECORDING: {},
+  secondsElapsed: () => 0,
+  secondsLeft: () => 0,
+  stopChatAudio: jest.fn(),
+  reachedLimit: () => false,
+  checkRecording: () => 'ok',
+  askMicrophone: (...args: unknown[]) => mockMic(...args),
+  startChatRecording: (...args: unknown[]) => mockStartRecording(...args),
+  finishChatRecording: (...args: unknown[]) => mockFinishRecording(...args),
+  cancelChatRecording: (...args: unknown[]) => mockCancelRecording(...args),
+}));
 jest.mock('../../lib/chatFiles', () => ({ clearChatPdfCache: jest.fn() }));
 jest.mock('../../lib/chatPush', () => ({}));
 jest.mock('../../lib/pushPrefs', () => ({}));
@@ -38,7 +71,7 @@ const coach = generateBoxKeys(random);
 const phone = generateBoxKeys(random);
 const type = (value: string) => act(async () => mockView.onChangeText(value));
 const send = () => act(async () => mockView.onSend());
-const change = (id: string) => { mockOwner = id; mockChange({appUserId: id}); };
+const change = (id: string) => { mockOwner = id; mockVersion++; mockChange({appUserId: id}); };
 let route: ReactTestRenderer;
 function fixture() {
   const rows = new Map<string, import('../../lib/chatClient').ChatWireMessage>();
@@ -54,7 +87,16 @@ function fixture() {
   };
   return {rows, send};
 }
-beforeEach(() => { mockOwner = 'A'; });
+beforeEach(() => {
+  mockOwner = A;
+  mockVersion = 0;
+  mockOutbox.clear();
+  mockAllowWrite = true;
+  mockMic = jest.fn(async () => 'granted');
+  mockStartRecording = jest.fn(async () => {});
+  mockFinishRecording = jest.fn(async () => new Uint8Array([1, 2, 3]));
+  mockCancelRecording = jest.fn(async () => {});
+});
 afterEach(async () => { await act(async () => route?.unmount()); jest.useRealTimers(); });
 async function open() { await act(async () => { route = create(<ChatRoute />); }); }
 
@@ -95,8 +137,8 @@ it('discards late send and history results across A to B to A', async () => {
   await type('old draft');
   await send();
   expect(mockView.sending).toBe(true);
-  await act(async () => { change('B'); });
-  await act(async () => { change('A'); jest.advanceTimersByTime(15_000); });
+  await act(async () => { change(B); });
+  await act(async () => { change(A); jest.advanceTimersByTime(15_000); });
   await type('new draft');
   await act(async () => { finishList(); finishSend(); });
   expect(mockView.state).toBe('ready');
@@ -104,4 +146,80 @@ it('discards late send and history results across A to B to A', async () => {
   expect(mockView.messages).toEqual([]);
   expect(mockView.hasOlder).toBe(false);
   expect(transport).toHaveBeenCalledTimes(1);
+});
+
+it('fails closed if the sealed envelope cannot be persisted', async () => {
+  const { send: transport } = fixture();
+  await open();
+  await type('not yet sent');
+  mockAllowWrite = false;
+  await send();
+  expect(mockView.text).toBe('not yet sent');
+  expect(mockView.sendError).toBe(true);
+  expect(transport).not.toHaveBeenCalled();
+  expect(mockOutbox.size).toBe(0);
+  mockAllowWrite = true;
+  await send();
+  expect(transport).toHaveBeenCalledTimes(1);
+  expect(mockView.text).toBe('');
+});
+
+it('does not hand the pending text from A to B', async () => {
+  const { send: transport } = fixture();
+  transport.mockRejectedValueOnce(new Error('fixture network loss'));
+  await open();
+  await type('owner A sealed');
+  await send();
+  expect(mockView.hasPendingText).toBe(true);
+  await act(async () => { change(B); });
+  await act(async () => { mockView.onRetryLoad(); });
+  expect(mockView.hasPendingText).toBe(false);
+  expect(mockView.text).toBe('');
+  await type('owner B new');
+  await send();
+  expect(transport.mock.calls[1]![0]).not.toBe(transport.mock.calls[0]![0]);
+  expect(transport.mock.calls.map(([, , , owner]) => owner)).toEqual([A, B]);
+  expect([...mockOutbox.keys()].every((key) => key.includes(A))).toBe(true);
+});
+
+it('never starts voice recording if the linked owner changes while awaiting permission', async () => {
+  const { send: transport } = fixture();
+  await open();
+  let allow!: (access: string) => void;
+  mockMic.mockImplementationOnce(() => new Promise(resolve => { allow = resolve; }));
+  await act(async () => { mockView.onRecord(); });
+  expect(allow).toBeDefined();
+  await act(async () => { change(B); });
+  await act(async () => { allow('granted'); });
+  expect(mockStartRecording).not.toHaveBeenCalled();
+  expect(transport).not.toHaveBeenCalled();
+});
+
+it('discards voice if owner changes and returns during recording finalization', async () => {
+  const { send: transport } = fixture();
+  await open();
+  await act(async () => { mockView.onRecord(); });
+  expect(mockView.recording).toBe(true);
+  let finish!: (bytes: Uint8Array) => void;
+  mockFinishRecording.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+  await act(async () => { mockView.onStopSend(); });
+  expect(finish).toBeDefined();
+  await act(async () => { change(B); change(A); mockView.onRetryLoad(); });
+  await act(async () => { finish(new Uint8Array([1, 2, 3])); });
+  expect(transport).not.toHaveBeenCalled();
+  expect(mockView.audioNote).toBeNull();
+});
+
+it('voice transport receives the captured profile and pre-dispatch epoch guard', async () => {
+  const { send: transport } = fixture();
+  await open();
+  await act(async () => { mockView.onRecord(); });
+  await act(async () => { mockView.onStopSend(); });
+  expect(transport).toHaveBeenCalledTimes(1);
+  const [,kind,,owner,guard] = transport.mock.calls[0]!;
+  expect(kind).toBe('audio');
+  expect(owner).toBe(A);
+  expect(guard?.()).toBe(true);
+  await act(async () => { change(B); change(A); });
+  expect(guard?.()).toBe(false);
 });

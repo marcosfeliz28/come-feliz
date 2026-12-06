@@ -80,20 +80,30 @@ export const newTempToken = (): string => Date.now().toString(36) + Math.random(
 /** granted: may record; denied: asked and refused now (can ask again); blocked: refused before, only the phone's settings can change it. */
 export type MicAccess = 'granted' | 'denied' | 'blocked';
 
-export async function askMicrophone(): Promise<MicAccess> {
+function assertVoiceOwner(isCurrent?: () => boolean): void {
+  if (isCurrent && !isCurrent()) throw new Error('account_changed');
+}
+
+export async function askMicrophone(isCurrent?: () => boolean): Promise<MicAccess> {
+  assertVoiceOwner(isCurrent);
   const current = await getRecordingPermissionsAsync();
+  assertVoiceOwner(isCurrent);
   if (current.granted) return 'granted';
   if (!current.canAskAgain) return 'blocked';
   const asked = await requestRecordingPermissionsAsync();
+  assertVoiceOwner(isCurrent);
   if (asked.granted) return 'granted';
   return asked.canAskAgain ? 'denied' : 'blocked';
 }
 
 /* ---------- recording ---------- */
 
-export async function startChatRecording(recorder: AudioRecorder): Promise<void> {
+export async function startChatRecording(recorder: AudioRecorder, isCurrent?: () => boolean): Promise<void> {
+  assertVoiceOwner(isCurrent);
   await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
+  assertVoiceOwner(isCurrent);
   await recorder.prepareToRecordAsync();
+  assertVoiceOwner(isCurrent);
   recorder.record();
 }
 
@@ -101,15 +111,21 @@ export async function startChatRecording(recorder: AudioRecorder): Promise<void>
  * Stops, reads the recorded file and deletes it, also when stopping fails. A file over the server's limit is not read:
  * the result is 'too_big' instead.
  */
-export async function finishChatRecording(recorder: AudioRecorder): Promise<Uint8Array | 'too_big'> {
+export async function finishChatRecording(recorder: AudioRecorder, isCurrent?: () => boolean): Promise<Uint8Array | 'too_big'> {
   const uri = recorder.uri;
   const file = uri ? new File(uri) : null;
   try {
     await recorder.stop();
     await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true }).catch(() => {});
+    assertVoiceOwner(isCurrent);
     if (!file) throw new Error('no_recording');
     if (typeof file.size === 'number' && file.size > AUDIO_MAX_BYTES) return 'too_big';
-    return new Uint8Array(await file.arrayBuffer());
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    if (isCurrent && !isCurrent()) {
+      bytes.fill(0);
+      assertVoiceOwner(isCurrent);
+    }
+    return bytes;
   } finally {
     if (file) deleteQuietly(file);
   }

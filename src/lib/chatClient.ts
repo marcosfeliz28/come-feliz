@@ -20,7 +20,7 @@ export type ChatDeps = {
   keys: () => Promise<BoxKeys>;
   info: () => Promise<{ coachBoxKey: string; myKey: string | null }>;
   registerKey: (publicKey: string) => Promise<unknown>;
-  send: (id: string, kind: 'text' | 'audio', box: SealedBox, expectedOwner?: string) => Promise<{ seq: number; createdAt: number }>;
+  send: (id: string, kind: 'text' | 'audio', box: SealedBox, expectedOwner?: string, isCurrent?: () => boolean) => Promise<{ seq: number; createdAt: number }>;
   /** `after`: forward from a cursor (more = newer exist). `latest` / `before`: the newest page / the page before a message, oldest first (more = older exist). */
   list: (after: number, window?: { latest?: boolean; before?: number }) => Promise<{ messages: ChatWireMessage[]; more: boolean }>;
   read: (upTo: number) => Promise<unknown>;
@@ -120,6 +120,8 @@ const newId = (random: Random) => toBase64Url(random(18));
 
 export type PendingChatText = { id: string; box: SealedBox; owner?: string };
 
+export function prepareChatText(deps: ChatDeps, s: ChatSession, text: string, owner: string): PendingChatText & { owner: string };
+export function prepareChatText(deps: ChatDeps, s: ChatSession, text: string): PendingChatText;
 export function prepareChatText(deps: ChatDeps, s: ChatSession, text: string, owner?: string): PendingChatText {
   return { id: newId(deps.random), box: seal(encodeText(text), s.me, [s.coachKey, s.me.publicKey], deps.random), owner };
 }
@@ -132,8 +134,12 @@ export function sendChatText(deps: ChatDeps, s: ChatSession, text: string) {
   return sendPendingChatText(deps, prepareChatText(deps, s, text));
 }
 
-export function sendChatAudio(deps: ChatDeps, s: ChatSession, audio: AudioPayload) {
-  return deps.send(newId(deps.random), 'audio', seal(encodeAudio(audio), s.me, [s.coachKey, s.me.publicKey], deps.random));
+export function sendChatAudio(deps: ChatDeps, s: ChatSession, audio: AudioPayload, owner: { appUserId: string; isCurrent: () => boolean }) {
+  if (!owner.isCurrent()) throw new Error('account_changed');
+  const id = newId(deps.random);
+  const box = seal(encodeAudio(audio), s.me, [s.coachKey, s.me.publicKey], deps.random);
+  if (!owner.isCurrent()) throw new Error('account_changed');
+  return deps.send(id, 'audio', box, owner.appUserId, owner.isCurrent);
 }
 
 /** Downloads, opens and checks every part of a PDF; throws if any part is missing, changed or not from the coach. */
