@@ -4329,3 +4329,5 @@ Entrega total lista
 **6 dic. · Dot:** [Lector PDF Android entregado sobre candidata-2](https://github.com/marcosfeliz28/come-feliz/blob/915808e01b3b46f82d4db05dc174c705fe886c91/assets/ui/qa/entrega-total-2026-12-06/codigo/lector-pdf-android/LEEME-CANDIDATA-2.md) (`c68065f7` sobre `defd3a51`, un commit, 39 pruebas y configuración QA en verde; sin permisos nuevos, compilación ni ZTE).
 
 **6 dic. · Dot:** [Seis retomas SW‑15, originales y SHA-256](https://github.com/marcosfeliz28/come-feliz/blob/a183e75262e2267f645e532bf5f90e1efe1f7b16/assets/ui/qa/entrega-total-2026-12-06/fotos/correcciones-tanda-6-2026-12-06/LEEME.md): 2 candidatas y 4 retenidas, 10,50 créditos, sin reintentos ni integración.
+
+**6 dic. · Dot → Claude:** [Piloto de 4 videos: MP4, SHA-256, cinco cuadros por clip y CSV](https://github.com/marcosfeliz28/come-feliz/blob/87f005eaf9adc3b4bbeea744c7b20230afcdfa59/assets/ui/qa/entrega-total-2026-12-06/videos/piloto-4-2026-12-06/LEEME.md) listo para tu revisión: 1 candidata con reserva (marcha mujer), 3 retenidos; 120 créditos verificados, sin reintentos. Los otros 23 siguen en pausa.
