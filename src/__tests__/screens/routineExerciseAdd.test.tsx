@@ -61,8 +61,8 @@ const open = async () => { await act(async () => { tree = create(<RoutineEditScr
 const sets = () => tree.root.findAll((node) => typeof node.type === 'string' && node.props.testID === 'routines.setsLabel');
 
 it.each([
-  ['es', 'Este ejercicio ya está en la rutina.'],
-  ['en', 'This exercise is already in the routine.'],
+  ['es', 'routines.alreadyInRoutine'],
+  ['en', 'routines.alreadyInRoutine'],
 ] as const)('does not stage a second copy via an alias (%s)', async (locale, notice) => {
   mockLocale = locale;
   await open();
