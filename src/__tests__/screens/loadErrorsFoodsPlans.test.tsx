@@ -254,6 +254,22 @@ describe('Coach: Enviar chequeo', () => {
     const push = jest.requireMock<{ router: { push: jest.Mock } }>('expo-router').router.push;
     expect(push).toHaveBeenCalledWith({ pathname: '/checkin', params: { from: 'coach' } });
   });
+
+  it('the scroll content ends at least the fixed «Ver servicios» height plus a gap above it (also with large text)', async () => {
+    mockApplicationId = 'com.marcosfeliz.comefeliz.qa';
+    account().mockResolvedValue(null);
+    planRepo().listBoughtServices.mockResolvedValue([]);
+    await mount(<CoachScreen />);
+    const bottomPadding = () => {
+      const scroll = r!.root.find((n) => (n.type as unknown) === 'RCTScrollView');
+      const style = ([] as unknown[]).concat(scroll.props.contentContainerStyle).flat(Infinity) as ({ paddingBottom?: number } | null | undefined)[];
+      return style.reduce<number>((acc, s) => (s && typeof s.paddingBottom === 'number' ? s.paddingBottom : acc), 0);
+    };
+    expect(bottomPadding()).toBeGreaterThanOrEqual(79 + 16); // Before measuring: fallback height + gap.
+    const bar = r!.root.find((n) => n.props.testID === 'coach-services-bar' && typeof n.props.onLayout === 'function');
+    await act(async () => { bar.props.onLayout({ nativeEvent: { layout: { x: 0, y: 0, width: 320, height: 131.4 } } }); }); // fontScale 2.
+    expect(bottomPadding()).toBeGreaterThanOrEqual(132 + 16);
+  });
 });
 
 describe('Guía', () => {

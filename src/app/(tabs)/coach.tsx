@@ -16,7 +16,7 @@ import { BRAND, FEATURES } from '../../config';
 import { listBoughtServices, type PlanService } from '../../db/planRepo';
 import { currentLocale } from '../../i18n';
 import { getLinkedAccount } from '../../lib/accountState';
-import { cardTextColumn, shouldStackCard } from '../../lib/coachLayout';
+import { cardTextColumn, coachScrollBottomInset, shouldStackCard } from '../../lib/coachLayout';
 import { toDateKey } from '../../lib/dates';
 import { formatDateLong } from '../../lib/format';
 import { loadKeepingData } from '../../lib/loadGuard';
@@ -40,6 +40,8 @@ export default function CoachScreen() {
   const tier = useTier();
   const coachUntil = useApp((s) => s.coachUntil);
   const [howOpen, setHowOpen] = useState(false);
+  // Measured height of the fixed «Ver servicios» block (grows with large text): the scroll content ends that far plus a gap above it.
+  const [servicesHeight, setServicesHeight] = useState<number | null>(null);
   const unlocked = hasFeature(tier, 'coachAccess');
   const messagesHref = messagesRowDestination(FEATURES);
   const codeActive = !!coachUntil && coachTimeActive(coachUntil);
@@ -55,7 +57,7 @@ export default function CoachScreen() {
 
   return (
     <View style={{ flex: 1 }}>
-    <EdScreen contentStyle={{ paddingTop: 0 }}>
+    <EdScreen contentStyle={{ paddingTop: 0, paddingBottom: coachScrollBottomInset(servicesHeight, ED.group) }}>
       <CoachHero title={t('tabs.coach')} subtitle={t('editorial.coachSubtitleLight')} />
 
       {/* Coach is for follow-up; catalog browsing stays in Planes. */}
@@ -148,7 +150,10 @@ export default function CoachScreen() {
       </View>
       </View>
     </EdScreen>
-    <ServicesButton onPress={() => router.push(servicesDestination(FEATURES))} />
+    <ServicesButton
+      onPress={() => router.push(servicesDestination(FEATURES))}
+      onLayout={(e) => { const h = Math.ceil(e.nativeEvent.layout.height); setServicesHeight((prev) => (prev === h ? prev : h)); }}
+    />
     </View>
   );
 }

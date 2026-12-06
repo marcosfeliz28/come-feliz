@@ -28,3 +28,17 @@ export function shouldStackCard(column: number, labels: { text: string; size: nu
 export function cardTextColumn(width: number, margin: number, padding: number, imageWidth: number, gap: number, extra = 0): number {
   return finite(width, 320) - 2 * margin - 2 * padding - imageWidth - gap - extra;
 }
+
+/** «Ver servicios» block before it is measured: hairline 1 + vertical padding 2 × 12 + button min height 54. */
+export const SERVICES_BUTTON_FALLBACK_HEIGHT = 79;
+/** Clear space between the last row of Coach and the fixed «Ver servicios» block. */
+export const SERVICES_BUTTON_GAP = 24;
+
+/**
+ * Bottom padding of the Coach scroll content (real-device QA, ZTE: «Enviar chequeo» sat glued to «Ver servicios»): at least
+ * the measured height of the fixed block (it grows with large text) plus a gap, never less than the screen's usual `base`.
+ */
+export function coachScrollBottomInset(buttonHeight: number | null | undefined, base = 32, gap = SERVICES_BUTTON_GAP): number {
+  const h = typeof buttonHeight === 'number' && Number.isFinite(buttonHeight) && buttonHeight > 0 ? buttonHeight : SERVICES_BUTTON_FALLBACK_HEIGHT;
+  return Math.max(base, Math.ceil(Math.max(h, SERVICES_BUTTON_FALLBACK_HEIGHT)) + gap);
+}
