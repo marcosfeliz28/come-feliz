@@ -1,5 +1,6 @@
 import type { ImageSourcePropType } from 'react-native';
 
+import { SW15_APPROVED_CATALOG_POSES } from '../data/sw15ApprovedCatalogPoses';
 import { OWN_EXERCISE_STILLS } from '../data/ownExerciseStills';
 import { canonicalOwnId, CHALLENGE_EQUIVALENTS, ownExercise, type OwnLevel } from './ownExercises';
 import type { LocalizedText } from './types';
@@ -75,7 +76,7 @@ const APPROVED_POSES: Readonly<Partial<Record<string, ApprovedPair>>> = {
 };
 export function sw15ApprovedPoses(id: unknown): ApprovedPair | null {
   const canonical = sw15ExerciseId(id);
-  return canonical ? APPROVED_POSES[canonical] ?? null : null;
+  return canonical ? APPROVED_POSES[canonical] ?? SW15_APPROVED_CATALOG_POSES[canonical] ?? null : null;
 }
 
 /**

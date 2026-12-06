@@ -18,6 +18,7 @@ import { Sw15BodyMap } from '../../components/Sw15BodyMap';
 import { ZoneDetailScreen } from '../../components/zoneDetailEditorial';
 import i18n from '../../i18n';
 import { sw15ActiveRegions, sw15RegionExercises } from '../../data/sw15Atlas';
+import { SW15_APPROVED_CATALOG_POSES } from '../../data/sw15ApprovedCatalogPoses';
 import { OWN_EXERCISE_STILLS } from '../../data/ownExerciseStills';
 import { DIRECT_TAB_ROUTES, MORE_TAB_ROUTES } from '../../lib/bottomTabs';
 import { ownExercise, ownExercises } from '../../lib/ownExercises';
@@ -256,6 +257,23 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     expect(screenText()).toContain(ownExercise(squat)!.name.es);
     // Mounting a detail must not replace the screen from which it was opened.
     expect(mockRouter.replace).not.toHaveBeenCalled();
+  });
+
+  it.each(['es', 'en'] as const)('opens an approved SW-15 pair from the real exercise catalog in %s', async (locale) => {
+    const id = 'cf-sw15-cable-curl';
+    const pair = SW15_APPROVED_CATALOG_POSES[id]!;
+    await i18n.changeLanguage(locale);
+    await mount(<WorkoutLibraryScreen />);
+    const label = locale === 'es' ? 'Abrir ficha de' : 'Open exercise details for';
+    await press(label + ' ' + ownExercise(id)!.name[locale]);
+    const params = lastDetailRoute();
+    expect(params.id).toBe(id);
+    Object.assign(mockParams, params);
+    await mount(<WorkoutExerciseScreen />);
+    expect(screenText()).toContain(ownExercise(id)!.name[locale]);
+    for (const pose of [pair.start, pair.end]) {
+      expect(view().findAll(n => n.props.accessibilityLabel === pose.alt[locale] && n.props.source === pose.source).length).toBeGreaterThan(0);
+    }
   });
 
   it('el mapa cambia lado e idioma y pasa a la ficha solo IDs propios de la zona elegida', async () => {
