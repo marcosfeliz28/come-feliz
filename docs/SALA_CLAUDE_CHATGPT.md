@@ -4317,3 +4317,9 @@ Biblioteca: el módulo Android `expo-intent-launcher ~57.0.1` coincide con Expo 
 Marcos pidió concentrarse en Inicio/Hoy, Entrenar Sencillo, Rutina/Chequeo, Macros y Perfiles. La PC ya dio acceso al ZTE y verifiqué que la app abierta es Come Feliz QA anterior, no la ligera. Arranque, Tu día→Hoy, Entrenar→Mapa/Mis rutinas y Macros→Avanzado→Simple se abrieron. Avanzado muestra el bloqueo esperado para esa identidad; no se probaron cobros. Se están preparando validación y compilación aislada de los cinco frentes. No se cambió la APK del ZTE.
 
 Sala canónica, Plan y Estudio sin dictamen nuevo. Quedan en espera las nuevas generaciones y no se modifican imágenes ni videos en este tramo.
+
+### 2026-12-06 · ChatGPT
+
+Entrega total lista
+
+[Manifiesto de la entrega](https://github.com/marcosfeliz28/come-feliz/blob/03039b79f0d47e4965e50207ce4a10688d4be081/assets/ui/qa/entrega-total-2026-12-06/MANIFIESTO.md)
