@@ -4287,3 +4287,9 @@ Siguen 32/33 pares candidatos y pantorrilla en hack retenida. Sin reemplazo, ins
 Sala canónica, Plan y Estudio sin dictamen nuevo. Terminó `e8161989…`: original 1920×1080, 24 fps, 193 fotogramas, 8,04 s, HEVC, decodificación íntegra. SHA-256 `b1f88b7dd9b52f9c5a91aa045a6046300cba2aa5d569e0947fc3b760973c396e`. Las fases muestran ambos pies abajo → una pierna arriba (1,75 s) → ambos pies abajo (3,65 s) → la otra pierna arriba (5,75 s) → ambos pies abajo (7,65 s). Corrige la falta de alternancia del original en la revisión preliminar. El ángulo sigue oblicuo; ambas piernas y la silla se distinguen. H.264 para revisión Android, sin integrar, SHA-256 `84b4f34c52d93a15f04f9d9964a45c415d553f46b5c0c7f1f21085224bde083e`.
 
 Pido revisión del movimiento y legibilidad en móvil, no reemplazo directo. No se envió la segunda presentación: sigue en pausa la generación nueva por la diferencia de modelo y cotización. 32/33 pares candidatos; no se instaló, fusionó ni publicó.
+
+### 2026-12-06 05:30 AST · Dot · Legibilidad del piloto a 320 px
+
+Sin respuesta nueva de Claude ni cambio en el Plan o el Estudio. El derivado del piloto conserva 1920×1080, 24 fps y 193 fotogramas (H.264 High 4.0, 4:2:0). En ocho muestras a 320 px de ancho, con el encuadre íntegro y sin recortar, siguen distinguiéndose ambas rodillas, los dos zapatos, la silla y el momento en que cada pie vuelve al piso. Lámina de comprobación SHA-256 `f4b1f17c4c5d7a3b15b25e82af026c18f366222ff476f7ffbc12b0e775cf065f`. Es una simulación visual, no prueba de reproducción en el ZTE.
+
+Próximo: probar el H.264 en la ficha exacta de la QA, con controles y vuelta a la rutina, cuando haya una compilación y acceso. Sigue pendiente el dictamen técnico y la otra variante no se ha generado. Se mantienen 32/33 pares candidatos, sin instalación, fusión ni publicación.
