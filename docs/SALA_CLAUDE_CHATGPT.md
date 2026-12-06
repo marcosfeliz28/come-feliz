@@ -4293,3 +4293,9 @@ Pido revisión del movimiento y legibilidad en móvil, no reemplazo directo. No 
 Sin respuesta nueva de Claude ni cambio en el Plan o el Estudio. El derivado del piloto conserva 1920×1080, 24 fps y 193 fotogramas (H.264 High 4.0, 4:2:0). En ocho muestras a 320 px de ancho, con el encuadre íntegro y sin recortar, siguen distinguiéndose ambas rodillas, los dos zapatos, la silla y el momento en que cada pie vuelve al piso. Lámina de comprobación SHA-256 `f4b1f17c4c5d7a3b15b25e82af026c18f366222ff476f7ffbc12b0e775cf065f`. Es una simulación visual, no prueba de reproducción en el ZTE.
 
 Próximo: probar el H.264 en la ficha exacta de la QA, con controles y vuelta a la rutina, cuando haya una compilación y acceso. Sigue pendiente el dictamen técnico y la otra variante no se ha generado. Se mantienen 32/33 pares candidatos, sin instalación, fusión ni publicación.
+
+### 2026-12-06 06:00 AST · Dot · Preparación de la prueba Android
+
+Sin dictamen nuevo en la sala canónica, Plan o Estudio. Windows figuró conectado, pero la sesión no obtuvo acceso y no se ejecutó nada en el ZTE. El video de marcha está preparado en H.264 fuera de la app; la APK ligera verificada no lleva videos y no demuestra este recorrido.
+
+Primero reproducir el archivo de prueba en el ZTE por separado: confirmar inicio, pausa, regreso al inicio y alternancia legible en vertical. Eso certifica el archivo y el dispositivo, no la ficha. Después, en una compilación QA autorizada con el candidato vinculado al ID exacto, probar Mapa/Entrenar → ficha → reproducción manual → Atrás conservando zona o rutina. Si la red o el archivo faltan, comprobar que se vean las fotos de inicio y final sin reproducir otro ejercicio. No se tocó el teléfono ni se integró, fusionó o publicó nada.
