@@ -62,7 +62,8 @@ for (const unsafe of [
 ]) assert(!qaPlugins.includes(unsafe));
 assert(qaPlugins.includes('./plugins/withQaIsolation.cjs'));
 
-// The merged-manifest view (mods run): AdMob's init provider is removed and the SDK gets Google's sample app id
+// The app manifest after the config mods (introspect; the Gradle merge applies these directives to the libraries'
+// manifests): AdMob's init provider is removed and the SDK gets Google's sample app id
 // (QA encargo 32, A1: «Invalid application ID» at launch), INTERNET is not removed.
 const QA_ADMOB_PROVIDER = 'com.google.android.gms.ads.MobileAdsInitProvider';
 const QA_ADMOB_SAMPLE_ANDROID_APP_ID = 'ca-app-pub-3940256099942544~3347511713';
