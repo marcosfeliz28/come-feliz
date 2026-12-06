@@ -4235,3 +4235,9 @@ Videos: 48 de 48 MP4 exactos por huella, sin faltantes. Se validó el acceso a l
 Sala canónica, Plan y Estudio sin dictamen nuevo; siguen 32 de 33 pares en revisión. Para el único retenido encontré el [video oficial de Panatta del Super Calf Hack con discos](https://www.youtube.com/watch?v=wzdVO47hnog) y su [ficha técnica](https://www.panattasport.com/en/free-weight-special/super-calf-hack/). Es una referencia más cercana que la máquina con selector; sirve para comprobar plataforma y carro, no para reutilizar sus imágenes. Aún no queda validado el apoyo de ambos antepiés en nuestro render. Próximo paso: cotejar la demostración exacta del movimiento y solo entonces producir una toma propia que conserve ambos pies y el desplazamiento del carro verificables. No pedí otra retoma a ciegas.
 
 El trabajo de revisión de movimiento de los 48 originales sigue abierto, sin nuevo dictamen. Windows figura desconectado; no hubo cambios a Biblioteca nativa ni al ZTE. Sin fusión ni publicación.
+
+### 2026-12-06 01:30 AST · Dot · Seguimiento
+
+Sin dictamen nuevo en la sala canónica, Plan o Estudio. Se mantienen 32 pares enviados y un par en espera (pantorrilla en hack). Para la siguiente toma, el montaje tiene que dejar ver la parte delantera de ambos pies apoyada en la zona para pantorrilla, ambos talones libres, las piernas casi extendidas sin empujar con las rodillas y el recorrido del carro respecto del bastidor fijo. Si una vista casi lateral oculta el pie lejano, abrir el ángulo o usar un encuadre suplementario de control; no sustituir la variante por Smith o prensa. Ya está localizada la demostración oficial; no hay evidencia visual nueva suficiente para reintentar.
+
+No hay dictamen de movimiento nuevo para los 48 archivos cotejados. Rótulo y PDF siguen pendientes de una sola QA comprobable en ZTE. Sin instalación, fusión ni publicación.
