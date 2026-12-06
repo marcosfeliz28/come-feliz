@@ -1,0 +1,6 @@
+4a87acc2a76208ee62903f26270b542b7e26ec6bc207b286b95b7d4ca956c2f5  SECCION-9-INVENTARIO-FOTOS-PASE-1.md
+c4923eb7f061432256eb5c27170cda6f517569b21b72131f2489af86bc7213d9  74-abdominal-machine/EVIDENCIA.csv
+8ed9c85fbc40e256676d0ccd8e34ac08dd0277be3bfc04640c619a2ee902d004  74-abdominal-machine/189b37a6-N6YaRZ/frames.json
+0b9d2b8d4be953eeb969e5da7391a907d9748baf7bfa9736efae8bb8355db4b7  74-abdominal-machine/candidate-contact-320.png
+aa3e0edf271e9126e434068bf2bcdf618bfce31a286039a2972eec2523d23691  74-abdominal-machine/candidate-overlay-50.png
+3e62cd90d922d4fb2288836082725c1a33189e7be6e21c421206b1321db0006e  74-abdominal-machine/video-contact-5x320.png

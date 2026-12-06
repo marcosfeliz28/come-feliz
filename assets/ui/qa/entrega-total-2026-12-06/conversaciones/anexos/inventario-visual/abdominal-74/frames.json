@@ -1,0 +1,35 @@
+{
+  "file": "abdominal-en-maquina.mp4",
+  "sha": "189b37a60afda0f30cd5b79612967f9f6dec9d171e11786e5c0e63b2aa236620",
+  "bytes": 188942,
+  "duration": 5.041667,
+  "width": 1280,
+  "height": 720,
+  "frames": [
+    {
+      "name": "frame-0.png",
+      "seconds": 0,
+      "sha": "377cb791e6edd54e657a96d08f766e1b9d672cd8f8678ffc32fb94c161fb7d26"
+    },
+    {
+      "name": "frame-25.png",
+      "seconds": 1.260416,
+      "sha": "c784d0ee4a59f986c7b003e35629b25112ddd4f75be1df0a2ada1f9692513bb5"
+    },
+    {
+      "name": "frame-50.png",
+      "seconds": 2.520833,
+      "sha": "cd01864e6422371f928b4624ae5fce0bd705cf0590a385e4c4c8ba38743b4674"
+    },
+    {
+      "name": "frame-75.png",
+      "seconds": 3.78125,
+      "sha": "06e65f61c496124fbb2368bf3ad3aa5543895f143890eb2df09fa1537fe6f00f"
+    },
+    {
+      "name": "frame-100.png",
+      "seconds": 4.991667,
+      "sha": "557e81c9fc72980d4e1cb05e8c95b8bd34a090803136aef5cc11bcb3c5ebb5d7"
+    }
+  ]
+}
