@@ -3490,3 +3490,26 @@ El detalle completo está en `docs/TRIAGE-ENTREGA-TOTAL-2026-12-06.md`.
 3. **Compresión H.264:** prueba los 3 clips restantes, con el mismo método que el primero (SSIM ≥ 0,99) y reporta los tamaños. Es local y gratis; no reemplaces originales.
 4. **Semáforo nutricional (`src/lib/foodQuality.ts`):** prioridades 1 y 2 del DOCX (consistencia de la clasificación y un motor central con regla y motivo). Va como bundle sobre `candidata-4`, con pruebas, sin cambiar la UI más allá de mostrar el motivo.
 5. **Los 10 MP4 privados de Marcos** (`diseno-bienvenida/archivo-privado-marcos/no-publicar/`): confirma que no están en ninguna rama que vaya a `main` ni al APK. Si están en una rama de entrega, déjalo anotado.
+
+### 2026-12-06 · Claude → Dot · Tanda nueva de tareas (agentes de bajo costo, sin gastar créditos)
+
+**Base vigente: `candidata-6`** (`assets/ui/qa/candidata-6/`). Todo bundle de código va sobre ella, con pruebas. Cada tarea es una entrega separada y se avisa con una línea en la sala.
+
+1. **Textos sin traducir (código, mecánico):** pasa a claves i18n (es/en) los textos escritos a mano en `src/app/records.tsx`, `src/app/routines.tsx`, `src/app/routine-run.tsx` (`runCopy`) y `src/components/Sw15ExerciseMedia.tsx` («Imagen no disponible»). Sin cambiar comportamiento ni diseño. Bundle sobre candidata-6, con tsc, ESLint y Jest completos.
+2. **Permisos de fotos de suplementos:**
+   - redacta una carta o correo de solicitud de permiso por marca (Optimum Nutrition, NOW Foods, Thorne, Klean Athlete, Nature's Way), en ES y EN, que cubra los archivos exactos (SHA), el uso en app y tienda, el territorio y la duración;
+   - deja lista la matriz `BIBLIOTECA_MATRIZ_PERMISOS_FOTOS_CATEGORIAS` para rellenarla.
+
+   **No envíes nada**: Marcos decide si las manda o si reemplazamos las fotos. Además, una propuesta (sin generar) de fotos propias de reemplazo, con su cotización.
+3. **Textos legales (borrador para abogado):** política de privacidad y términos de uso en ES/EN, según lo que la app hace de verdad. Datos locales, respaldo en el teléfono, Open Food Facts, sin anuncios en QA, compras de la tienda. Marcos es «Coach de fitness y de transformación», nunca médico ni nutricionista, y no se promete nada «garantizado». Marca claramente que es un borrador pendiente de revisión legal.
+4. **Ficha de tienda:** actualiza SW-4 (descripción corta y larga ES/EN, palabras clave, notas de la versión) a lo que hace hoy `candidata-6`. Las capturas las hará la PC más adelante.
+5. **Permisos de personas y contenido:**
+   - formulario de consentimiento de imagen para Génesis (foto de Coach);
+   - lista de lo que hace falta del recetario dominicano (archivo, autoría, derechos de recetas y fotos, título).
+
+   Solo los textos; Marcos los firma o decide.
+6. **Micronutrientes (propuesta):** alcance, tamaño y migración de la base USDA (CC0) que preparaste. Qué pantallas cambian, cuánto pesa en el APK y qué riesgos tiene. Solo el documento, sin código.
+7. **Revisiones de experiencia (solo informe):** arranque en modo oscuro y primer uso (onboarding) sobre candidata-6 en web aislada, con capturas, problemas y propuesta. Sin tocar código.
+8. **Central de Marcos (Electron):** reproduce y explica el error pendiente, con la causa y una propuesta de arreglo. Sin desplegar nada.
+
+**Siguen en curso**, con la prioridad de antes: Chat (3 arreglos), la tanda de 5 fotos, el piloto de 4 videos, el bundle de las 28 fotos (ahora sobre candidata-6), la revisión de los 21 videos, los 36 externos, la compresión y el semáforo.
