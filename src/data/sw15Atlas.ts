@@ -51,20 +51,20 @@ const LABELS: Readonly<Record<string, RegExp>> = {
  * Being a stabilizer or listed as a supporting muscle is insufficient. */
 const DIRECT: Readonly<Record<string, readonly string[]>> = {
   pectoral: ['apertura-en-maquina', 'press-de-pecho-en-el-piso', 'press-de-pecho-en-maquina', 'press-plano-con-barra', 'pushup'],
-  biceps: ['curl-con-barra', 'curl-con-mancuernas', 'curl-en-maquina'],
-  oblicuos: ['plancha-lateral-corta', 'rotacion-de-torso-en-maquina', 'toques-de-talon'],
+  biceps: ['curl-con-barra', 'curl-con-mancuernas', 'curl-en-maquina', 'cf-sw15-cable-curl', 'cf-sw15-concentration-curl'],
+  oblicuos: ['plancha-lateral-corta', 'rotacion-de-torso-en-maquina', 'toques-de-talon', 'cf-sw15-cable-pallof-press'],
   abdomen: ['abdominal-en-maquina', 'bicho-muerto', 'plank', 'rodar-barra-desde-rodillas'],
-  cuadriceps: ['extension-de-rodilla'],
-  soleo: ['pantorrilla-en-maquina-sentado'],
-  'deltoide-lateral': ['elevacion-lateral-con-mancuernas'],
-  'deltoide-posterior': ['apertura-posterior-con-mancuernas', 'apertura-posterior-en-maquina'],
-  triceps: ['extension-de-triceps-con-mancuerna', 'extension-de-triceps-en-maquina', 'press-cerrado-con-barra'],
-  dorsal: ['dominada-asistida', 'jalon-al-pecho-en-maquina'],
+  cuadriceps: ['extension-de-rodilla', 'cf-sw15-reverse-nordic-curl', 'cf-sw15-step-ups', 'cf-sw15-front-squat', 'cf-sw15-hack-squat'],
+  soleo: ['pantorrilla-en-maquina-sentado', 'cf-sw15-dumbbell-calf-raise', 'cf-sw15-seated-single-leg-dumbbell-calf-raise', 'cf-sw15-machine-calf-raise'],
+  'deltoide-lateral': ['elevacion-lateral-con-mancuernas', 'cf-sw15-cable-lateral-raise', 'cf-sw15-plate-loaded-lateral-raise', 'cf-sw15-seated-dumbbell-lateral-raise', 'cf-sw15-side-lying-lateral-raise'],
+  'deltoide-posterior': ['apertura-posterior-con-mancuernas', 'apertura-posterior-en-maquina', 'cf-sw15-band-pull-apart', 'cf-sw15-barbell-rear-delt-row'],
+  triceps: ['extension-de-triceps-con-mancuerna', 'extension-de-triceps-en-maquina', 'press-cerrado-con-barra', 'cf-sw15-cable-tricep-kickback', 'cf-sw15-bench-dips'],
+  dorsal: ['dominada-asistida', 'jalon-al-pecho-en-maquina', 'cf-sw15-one-arm-lat-pulldown', 'cf-sw15-chest-supported-db-row'],
   gluteos: ['empuje-de-cadera-con-barra', 'extension-de-cadera-en-maquina', 'glute_bridge', 'patada-de-gluteo-en-cuatro', 'puente-con-mancuerna'],
   // Opens the knees against machine resistance, with explicit gluteus medius/minimus labels.
-  abductores: ['abduccion-en-maquina'],
-  isquiotibiales: ['curl-femoral-sentado', 'peso-muerto-rumano-con-mancuernas', 'peso-muerto-rumano-en-smith'],
-  pantorrillas: ['elevacion-de-talones-de-pie', 'pantorrilla-en-maquina-de-pie', 'pantorrilla-en-maquina-sentado', 'estiramiento-de-pantorrilla-en-pared'],
+  abductores: ['abduccion-en-maquina', 'cf-sw15-banded-fire-hydrant', 'cf-sw15-banded-lateral-walk', 'cf-sw15-banded-standing-hip-abduction', 'cf-sw15-side-lying-hip-abduction'],
+  isquiotibiales: ['curl-femoral-sentado', 'peso-muerto-rumano-con-mancuernas', 'peso-muerto-rumano-en-smith', 'cf-sw15-leg-curl', 'cf-sw15-banded-standing-curl'],
+  pantorrillas: ['elevacion-de-talones-de-pie', 'pantorrilla-en-maquina-de-pie', 'pantorrilla-en-maquina-sentado', 'estiramiento-de-pantorrilla-en-pared', 'cf-sw15-single-leg-calf-raise', 'cf-sw15-smith-machine-calf-raise'],
 };
 
 export function sw15IsActive(id: string): boolean {
