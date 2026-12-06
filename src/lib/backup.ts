@@ -1,4 +1,4 @@
-import { runInTransaction, SCHEMA_VERSION } from '../db';
+import { getDb, runInTransaction, SCHEMA_VERSION } from '../db';
 import type { LogEntry } from './types';
 import { PLATE_DRAFT_KV_KEY } from './plateDraft';
 import { PERSONAL_ROUTINE_STORAGE_KEY_PREFIX } from './personalRoutineStorageScope';
@@ -6,7 +6,8 @@ import {
   LEGACY_ROUTINE_ADOPTIONS_KV,
   LEGACY_ROUTINES_KV,
   legacyRoutinesFromBackup,
-  mergeIntoLegacyRoutines,
+  legacyRoutinesFromBackupCounted,
+  planLegacyRoutineMerge,
   routineFingerprint,
 } from './legacyRoutines';
 import type { Routine } from './routines';
@@ -164,7 +165,8 @@ export function inspectBackup(data: unknown): BackupInspection {
   if (!check.ok) return { ok: false, reason: 'invalid', detail: check.reason };
   const legacyRow = check.rows.kv.find((row) => row.key === LEGACY_ROUTINES_KV);
   const envelopes = personalRows.map((row) => parseJson((row as { value?: unknown }).value));
-  const legacyRoutines = legacyRoutinesFromBackup(legacyRow ? parseJson(legacyRow.value) : null, envelopes);
+  const fromFile = legacyRoutinesFromBackupCounted(legacyRow ? parseJson(legacyRow.value) : null, envelopes);
+  const legacyRoutines = fromFile.routines;
   // The checked backup carries the routines it brings as one old list (no personal store), so inspecting it again
   // (restoreBackupKeepingCopy does) gives the same result.
   const kv = check.rows.kv.filter((row) => row.key !== LEGACY_ROUTINES_KV);
@@ -173,6 +175,8 @@ export function inspectBackup(data: unknown): BackupInspection {
   const ignored = { ...check.ignored };
   const unreadable = recordRows.length + envelopes.filter((e) => e === null).length;
   if (unreadable > 0) ignored.profile_scoped_kv = unreadable;
+  // Routines past the old list's limit (LEGACY_ROUTINES_MAX): never taken silently, the confirmation says how many.
+  if (fromFile.overLimit > 0) ignored.routines_over_limit = fromFile.overLimit;
   return {
     ok: true,
     backup: { ...data, tables },
@@ -216,21 +220,34 @@ async function mergeUnownedSets(tx: Tx, rows: readonly Record<string, unknown>[]
  * that one of this phone's profiles already has (any personal store) is not added: restoring this phone's own backup
  * leaves the old list as it was.
  */
-async function mergeLegacyRoutines(tx: Tx, incoming: readonly Routine[]): Promise<void> {
-  if (incoming.length === 0) return;
-  const stores = await tx.getAllAsync<{ value: string }>(
+async function legacyRoutineMergePlan(reader: Pick<Tx, 'getAllAsync' | 'getFirstAsync'>, incoming: readonly Routine[]) {
+  if (incoming.length === 0) return { merged: null, added: 0, notKept: 0 };
+  const stores = await reader.getAllAsync<{ value: string }>(
     `SELECT value FROM kv WHERE ${PERSONAL_ROUTINE_KV_PREFIXES.map(() => 'substr(key, 1, ?) = ?').join(' OR ')}`,
     ...PERSONAL_ROUTINE_KV_PREFIXES.flatMap((prefix) => [prefix.length, prefix]),
   );
   const known = new Set(legacyRoutinesFromBackup(null, stores.map((store) => parseJson(store.value))).map(routineFingerprint));
-  const row = await tx.getFirstAsync<{ value: string }>('SELECT value FROM kv WHERE key = ?', LEGACY_ROUTINES_KV);
-  let local: unknown = null;
-  if (row) {
-    local = parseJson(row.value);
-    // A stored value that cannot be read is left exactly as it is.
-    if (local === null) return;
-  }
-  const merged = mergeIntoLegacyRoutines(local, incoming, undefined, known);
+  const row = await reader.getFirstAsync<{ value: string }>('SELECT value FROM kv WHERE key = ?', LEGACY_ROUTINES_KV);
+  // A stored value that cannot be read is left exactly as it is (then nothing new can be kept, and that is said).
+  const local: unknown = row ? (parseJson(row.value) ?? { unreadable: true }) : null;
+  return planLegacyRoutineMerge(local, incoming, undefined, known);
+}
+
+/**
+ * What a restore of `inspection` would do to «Rutinas de antes» right now, read-only: how many of the file's routines
+ * would be added (new to this phone) and how many could not be kept (past LEGACY_ROUTINES_MAX, in the file or after
+ * merging). The confirmation shows these real counts.
+ */
+export async function previewLegacyRoutineRestore(
+  inspection: Extract<BackupInspection, { ok: true }>,
+): Promise<{ added: number; notKept: number }> {
+  const db = await getDb();
+  const plan = await legacyRoutineMergePlan(db, inspection.legacyRoutines);
+  return { added: plan.added, notKept: plan.notKept + (inspection.ignored.routines_over_limit ?? 0) };
+}
+
+async function mergeLegacyRoutines(tx: Tx, incoming: readonly Routine[]): Promise<void> {
+  const { merged } = await legacyRoutineMergePlan(tx, incoming);
   if (!merged) return;
   await tx.runAsync(
     'INSERT INTO kv (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value',

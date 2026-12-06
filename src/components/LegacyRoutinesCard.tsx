@@ -6,7 +6,7 @@ import { Text } from './typography';
 import { Button, Card, SectionTitle, Small } from './ui';
 import { currentLocale } from '../i18n';
 import { adoptLegacyRoutines, readPendingLegacyRoutines, undoLegacyRoutineAdoption } from '../lib/legacyRoutineAdoption';
-import type { LegacyRoutine } from '../lib/legacyRoutines';
+import { routineFingerprint, type LegacyRoutine } from '../lib/legacyRoutines';
 import { canAdoptPreProfileData } from '../lib/legacyWorkoutSets';
 import { ownExercise } from '../lib/ownExercises';
 import { personalRoutineOwnerSource, type PersonalRoutineUiSession } from '../lib/personalRoutineUi';
@@ -16,13 +16,19 @@ import { font, spacing, useColors } from '../theme';
 type Result = { kind: 'adopted'; count: number } | { kind: 'undone'; count: number; kept: number } | { kind: 'nothing' };
 
 /**
- * «Rutinas anteriores de este teléfono» in «Mis rutinas»: the routines of the old kv `routines` (before profiles, or
- * from a backup) that this profile does not have. Read-only (names, exercise count and, opened, their exercises); never
- * started or edited from here. «Añadirlas a mis rutinas» copies them into this profile after a confirmation with the
- * count, guarded like the old sets (src/lib/legacyWorkoutSets.ts), with «Deshacer» right after. The screen keys it by
- * owner, so another profile never sees the previous one's result or undo.
+ * «Rutinas de antes en este teléfono» in «Mis rutinas»: the routines of the old kv `routines` (before profiles, or from
+ * a backup) and of any other id's store on this phone, that this profile does not have. Read-only (names, exercise
+ * count and, opened, their exercises); never started or edited from here. «Son mías: añadirlas a mis rutinas» copies
+ * them into this profile after a confirmation («Solo si son tuyas») with the exact count, with «Deshacer» right after.
+ * Without a session (the profile's routines could not be opened) or without an identity (`owner` null) the list is
+ * still shown, read-only, with no button. The screen keys it by owner, so another profile never sees the previous
+ * one's result or undo.
  */
-export function LegacyRoutinesCard({ session, onChanged }: { session: PersonalRoutineUiSession; onChanged: () => void }) {
+export function LegacyRoutinesCard({ session, owner, onChanged }: {
+  session: PersonalRoutineUiSession | null;
+  owner: string | null;
+  onChanged: () => void;
+}) {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
@@ -33,14 +39,14 @@ export function LegacyRoutinesCard({ session, onChanged }: { session: PersonalRo
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const owner = session.ownerAppUserId;
+  const personal = session?.routines ?? [];
 
   useEffect(() => {
     let current = true;
     void (async () => {
       try {
-        const list = await readPendingLegacyRoutines(session.routines);
-        const allowed = list.some((item) => item.adoptable) && await canAdoptPreProfileData(owner);
+        const list = await readPendingLegacyRoutines(session?.routines ?? [], owner);
+        const allowed = session !== null && list.some((item) => item.adoptable) && await canAdoptPreProfileData(session.ownerAppUserId);
         if (!current) return;
         setPending(list);
         setCanAdopt(allowed);
@@ -55,19 +61,22 @@ export function LegacyRoutinesCard({ session, onChanged }: { session: PersonalRo
 
   if (pending.length === 0 && result === null) return null;
 
-  const adoptable = pending.filter((item) => item.adoptable).length;
-  const room = Math.max(0, ROUTINE_LIMITS.routines - session.routines.length);
+  const adoptableItems = pending.filter((item) => item.adoptable);
+  const adoptable = adoptableItems.length;
+  const room = Math.max(0, ROUTINE_LIMITS.routines - personal.length);
   const toAdd = Math.min(adoptable, room);
   const left = adoptable - toAdd;
 
   const adopt = async () => {
-    if (busy || toAdd === 0) return;
+    if (busy || toAdd === 0 || !session) return;
     setBusy(true);
     setError(null);
     try {
-      // The guard is checked again right before the write (inside adoptLegacyRoutines), not only when the card loaded.
-      if (!(await canAdoptPreProfileData(owner))) { setCanAdopt(false); setConfirm(false); return; }
-      const { added } = await adoptLegacyRoutines(personalRoutineOwnerSource, session.permit);
+      // The active profile is checked again right before the write (and inside adoptLegacyRoutines, in the transaction).
+      if (!(await canAdoptPreProfileData(session.ownerAppUserId))) { setCanAdopt(false); setConfirm(false); return; }
+      // Only what the confirmation counted is copied.
+      const confirmed = new Set(adoptableItems.slice(0, toAdd).map((item) => routineFingerprint(item.routine)));
+      const { added } = await adoptLegacyRoutines(personalRoutineOwnerSource, session.permit, { confirmed });
       setConfirm(false);
       setOpen(null);
       setResult(added > 0 ? { kind: 'adopted', count: added } : { kind: 'nothing' });
@@ -81,7 +90,7 @@ export function LegacyRoutinesCard({ session, onChanged }: { session: PersonalRo
   };
 
   const undo = async () => {
-    if (busy || result?.kind !== 'adopted') return;
+    if (busy || result?.kind !== 'adopted' || !session) return;
     setBusy(true);
     setError(null);
     try {

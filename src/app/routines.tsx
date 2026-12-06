@@ -11,7 +11,7 @@ import { FEATURES } from '../config';
 import { currentLocale } from '../i18n';
 import { exerciseThumb } from '../lib/exerciseThumb';
 import { ownExercise } from '../lib/ownExercises';
-import { openPersonalRoutineUiSession, savePersonalRoutineUiSession, type PersonalRoutineUiSession } from '../lib/personalRoutineUi';
+import { openPersonalRoutineUiSession, personalRoutineOwnerSource, savePersonalRoutineUiSession, type PersonalRoutineUiSession } from '../lib/personalRoutineUi';
 import { duplicateRoutine, removeRoutine, ROUTINE_LIMITS, type Routine, unavailableItems } from '../lib/routines';
 import { newRoutineId } from '../lib/routineStore';
 import { commonRoutineExerciseLevel, routineCategories, ROUTINE_TYPES, type RoutineType } from '../lib/sw15RoutineHistory';
@@ -20,8 +20,9 @@ import { font, spacing, useColors } from '../theme';
 
 /**
  * «Mis rutinas»: the list of the person's routines. Start one («Empezar»), edit, duplicate or delete it. Opened from
- * «Añadir a una rutina» (with `add`), it only picks the routine the exercise goes into. The old routines (kv `routines`)
- * are shown apart, read-only, until the person adds them (components/LegacyRoutinesCard.tsx).
+ * «Añadir a una rutina» (with `add`), it only picks the routine the exercise goes into. The routines from before (kv
+ * `routines` and other ids' stores) are shown apart, read-only, until the person adds them
+ * (components/LegacyRoutinesCard.tsx), also when the profile's own list could not be opened.
  */
 export default function RoutinesScreen() {
   const { t } = useTranslation();
@@ -41,6 +42,8 @@ export default function RoutinesScreen() {
   const [routines, setRoutines] = useState<Routine[] | null>(null);
   const [session, setSession] = useState<PersonalRoutineUiSession | null>(null);
   const [failed, setFailed] = useState(false);
+  /** When the list could not be opened: the active id, if any, so «Rutinas de antes» can still be listed read-only. */
+  const [fallbackOwner, setFallbackOwner] = useState<string | null>(null);
 
   const load = useCallback(() => {
     return openPersonalRoutineUiSession()
@@ -49,8 +52,16 @@ export default function RoutinesScreen() {
         setRoutines(opened.routines);
         setFailed(false);
       })
-      .catch((error) => {
+      .catch(async (error) => {
         console.warn('Routines not loaded', error);
+        let owner: string | null = null;
+        try {
+          owner = await personalRoutineOwnerSource.current();
+        } catch {
+          owner = null;
+        }
+        setSession(null);
+        setFallbackOwner(owner);
         setFailed(true);
       });
   }, []);
@@ -61,7 +72,17 @@ export default function RoutinesScreen() {
     }, [load]),
   );
 
-  if (failed) return <ErrorNote text={t('common.error')} onRetry={() => void load()} retryLabel={t('common.retry')} />;
+  if (failed) {
+    // The error is shown, and the routines from before are still listed (read-only, no button without a session).
+    return (
+      <Screen>
+        <Stack.Screen options={{ title: '' }} />
+        <PageHeader eyebrow={t('routines.eyebrow')} title={t('routines.title')} />
+        <ErrorNote text={t('common.error')} onRetry={() => void load()} retryLabel={t('common.retry')} />
+        {!addExercise && <LegacyRoutinesCard key={`failed:${fallbackOwner ?? ''}`} session={null} owner={fallbackOwner} onChanged={() => void load()} />}
+      </Screen>
+    );
+  }
   if (!routines) return <Loading />;
 
   const full = routines.length >= ROUTINE_LIMITS.routines;
@@ -137,7 +158,7 @@ export default function RoutinesScreen() {
       )}
 
       {!addExercise && session && (
-        <LegacyRoutinesCard key={session.ownerAppUserId} session={session} onChanged={() => { touchData(); void load(); }} />
+        <LegacyRoutinesCard key={session.ownerAppUserId} session={session} owner={session.ownerAppUserId} onChanged={() => { touchData(); void load(); }} />
       )}
 
       {routines.length === 0 ? (

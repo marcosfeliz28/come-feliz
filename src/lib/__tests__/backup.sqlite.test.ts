@@ -56,7 +56,8 @@ jest.mock('../../db', () => {
 /* eslint-disable import/first -- jest.mock must come before the imports it affects */
 import { MIGRATIONS } from '../../db/schema';
 import { deleteRecipe, getCachedFood, listLoggedDays } from '../../db/repo';
-import { createBackup, inspectBackup, restoreBackup, restoreBackupKeepingCopy } from '../backup';
+import { createBackup, inspectBackup, previewLegacyRoutineRestore, restoreBackup, restoreBackupKeepingCopy } from '../backup';
+import { LEGACY_ROUTINES_MAX } from '../legacyRoutines';
 import { calculateGoals } from '../nutrition';
 import { computeStreak } from '../streak';
 import type { Profile } from '../types';
@@ -219,6 +220,33 @@ describe('backup and restore on real SQLite', () => {
     // Restoring the same file again adds nothing.
     await restoreBackup(file);
     expect(JSON.parse(String(target.prepare("SELECT value FROM kv WHERE key = 'routines'").get()?.value))).toEqual(old);
+  });
+
+  it('at the cap of «Rutinas de antes» keeps every local entry, adds no more, and the preview gives the real counts', async () => {
+    const routineN = (i: number) => ({ id: `r${i}`, name: `Rutina ${i}`, items: [{ exercise: 'squat', sets: 3, reps: 10 }], createdAt: 1, updatedAt: 1 });
+    const source = open('a.db');
+    seed(source, 'A');
+    // The file brings 5 routines: 1 the target already has, 4 new ones.
+    source.prepare('INSERT INTO kv (key, value) VALUES (?, ?)').run('routines', JSON.stringify([0, 1000, 1001, 1002, 1003].map(routineN)));
+    mockState.db = source;
+    const file = await exportJson();
+    const inspection = inspectBackup(file);
+    expect(inspection).toMatchObject({ ok: true, counts: { routines: 5 } });
+    if (!inspection.ok) return;
+
+    const target = open('b.db');
+    const localOld = Array.from({ length: LEGACY_ROUTINES_MAX - 2 }, (_, i) => routineN(i));
+    target.prepare('INSERT INTO kv (key, value) VALUES (?, ?)').run('routines', JSON.stringify(localOld));
+    mockState.db = target;
+    // What the confirmation says: 2 new ones fit, 2 do not (the one already here is neither).
+    expect(await previewLegacyRoutineRestore(inspection)).toEqual({ added: 2, notKept: 2 });
+    await restoreBackup(file);
+    const old = JSON.parse(String(target.prepare("SELECT value FROM kv WHERE key = 'routines'").get()?.value)) as Record<string, unknown>[];
+    expect(old).toHaveLength(LEGACY_ROUTINES_MAX);
+    expect(old.slice(0, localOld.length)).toEqual(localOld);
+    expect(old.slice(localOld.length).map((r) => r.name)).toEqual(['Rutina 1000', 'Rutina 1001']);
+    // Full now: a second restore adds nothing and says so.
+    expect(await previewLegacyRoutineRestore(inspection)).toEqual({ added: 0, notKept: 2 });
   });
 
   it('merges workout history as unowned sets, never deleting, changing or duplicating local ones', async () => {

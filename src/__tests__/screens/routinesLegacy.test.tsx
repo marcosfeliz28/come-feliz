@@ -7,16 +7,17 @@ import type { LegacyRoutine } from '../../lib/legacyRoutines';
 import type { Routine } from '../../lib/routines';
 
 /*
- * «Rutinas anteriores de este teléfono» in «Mis rutinas»: the old routines are listed read-only (names, exercise count,
- * their exercises when opened), copied to the profile only after a confirmation stating the count, with «Deshacer»;
- * with the guard off they stay read-only with a neutral explanation.
+ * «Rutinas de antes en este teléfono» in «Mis rutinas»: the routines from before are listed read-only (names, exercise
+ * count, their exercises when opened), copied to the profile only after a confirmation («Solo si son tuyas») stating
+ * the count, with «Deshacer»; without a verified profile they stay read-only with a neutral explanation, and they are
+ * still listed when the profile's own list cannot be opened.
  */
 const routine = (id: string, name: string, items = 2): Routine =>
   ({ id, name, items: Array.from({ length: items }, (_, i) => ({ exercise: i ? 'pushup' : 'squat', sets: 3, reps: 10 + i })), createdAt: 1, updatedAt: 1 });
 let mockMine: Routine[] = [];
 let mockPending: LegacyRoutine[] = [];
 let mockCanAdopt = true;
-const mockAdopt = jest.fn(async () => {
+const mockAdopt = jest.fn(async (_options?: { confirmed?: ReadonlySet<string> }) => {
   const added = mockPending.length;
   mockMine = [...mockMine, ...mockPending.map((p, i) => ({ ...p.routine, id: `copy-${i}` }))];
   mockPending = [];
@@ -29,15 +30,21 @@ const mockUndo = jest.fn(async () => {
   return { removed, kept: 0 };
 });
 const mockGuard = jest.fn(async () => mockCanAdopt);
+let mockOpenFails = false;
+let mockIdentity: string | null = 'synthetic-owner';
+const mockRead = jest.fn(async (_personal: readonly Routine[], _owner: string | null) => mockPending);
 
 jest.mock('../../lib/personalRoutineUi', () => ({
-  personalRoutineOwnerSource: { current: async () => 'synthetic-owner' },
-  openPersonalRoutineUiSession: jest.fn(async () => ({ ownerAppUserId: 'synthetic-owner', permit: {}, routines: mockMine })),
+  personalRoutineOwnerSource: { current: async () => mockIdentity },
+  openPersonalRoutineUiSession: jest.fn(async () => {
+    if (mockOpenFails) throw new Error('personal_routine_payload_invalid');
+    return { ownerAppUserId: 'synthetic-owner', permit: {}, routines: mockMine };
+  }),
   savePersonalRoutineUiSession: jest.fn(async () => undefined),
 }));
 jest.mock('../../lib/legacyRoutineAdoption', () => ({
-  readPendingLegacyRoutines: jest.fn(async () => mockPending),
-  adoptLegacyRoutines: () => mockAdopt(),
+  readPendingLegacyRoutines: (personal: readonly Routine[], owner: string | null) => mockRead(personal, owner),
+  adoptLegacyRoutines: (_source: unknown, _permit: unknown, options?: { confirmed?: ReadonlySet<string> }) => mockAdopt(options),
   undoLegacyRoutineAdoption: () => mockUndo(),
 }));
 jest.mock('../../lib/legacyWorkoutSets', () => ({ canAdoptPreProfileData: () => mockGuard() }));
@@ -64,6 +71,9 @@ beforeEach(async () => {
   mockMine = [routine('mine', 'Mía')];
   mockPending = [{ key: '0:a', routine: routine('a', 'Piernas de antes'), adoptable: true }, { key: '1:b', routine: routine('b', 'Brazos de antes', 3), adoptable: true }];
   mockCanAdopt = true;
+  mockOpenFails = false;
+  mockIdentity = 'synthetic-owner';
+  mockRead.mockClear();
   mockAdopt.mockClear();
   mockUndo.mockClear();
   mockGuard.mockClear();
@@ -73,11 +83,13 @@ afterEach(async () => {
   screen = undefined;
 });
 
+const ADOPT = 'Son mías: añadirlas a mis rutinas';
+const YES = 'Sí, son mías';
 const mount = async () => act(async () => { screen = create(<Routines />); });
 const buttons = (title: string) => screen!.root.findAllByType(Button).filter((x) => x.props.title === title);
 const press = async (title: string, index = 0) => act(async () => { await buttons(title)[index].props.onPress(); });
 const text = () => JSON.stringify(screen!.toJSON());
-const legacyShown = () => screen!.root.findAllByType(SectionTitle).some((x) => x.props.children === 'Rutinas anteriores de este teléfono');
+const legacyShown = () => screen!.root.findAllByType(SectionTitle).some((x) => x.props.children === 'Rutinas de antes en este teléfono');
 
 it('lists old routines read-only, adds them only after confirming the count, and undoes it', async () => {
   await mount();
@@ -91,21 +103,23 @@ it('lists old routines read-only, adds them only after confirming the count, and
 
   // Opening one shows its exercises, nothing else.
   const show = buttons('Ver')[1];
-  expect(show.props.accessibilityLabel).toBe('Ver los ejercicios de la rutina anterior Brazos de antes');
+  expect(show.props.accessibilityLabel).toBe('Ver los ejercicios de la rutina de antes Brazos de antes');
   await press('Ver', 1);
   expect(text()).toContain('Sentadilla · 3 × 10');
   expect(text()).toContain('Flexiones · 3 × 11');
 
-  const adopt = buttons('Añadirlas a mis rutinas')[0];
-  expect(adopt.props.accessibilityLabel).toBe('Añadir 2 rutinas anteriores a mis rutinas');
-  await press('Añadirlas a mis rutinas');
+  const adopt = buttons(ADOPT)[0];
+  expect(adopt.props.accessibilityLabel).toBe('Añadir a mis rutinas 2 rutinas de antes');
+  await press(ADOPT);
   expect(mockAdopt).not.toHaveBeenCalled();
-  expect(text()).toContain('¿Añadir 2 rutinas a tus rutinas?');
-  expect(buttons('Sí, añadirlas')[0].props.accessibilityLabel).toBe('Sí, añadir 2 rutinas a mis rutinas');
-  await press('Sí, añadirlas');
-  // The guard is checked again right before the write.
+  expect(text()).toContain('Solo si son tuyas: se añadirán 2 rutinas a tus rutinas.');
+  expect(buttons(YES)[0].props.accessibilityLabel).toBe('Sí, son mías: añadir 2 rutinas a mis rutinas');
+  await press(YES);
+  // The active profile is checked again right before the write, and only what was confirmed is copied.
   expect(mockGuard).toHaveBeenCalledTimes(2);
   expect(mockAdopt).toHaveBeenCalledTimes(1);
+  expect(mockAdopt.mock.calls[0][0]?.confirmed?.size).toBe(2);
+  expect(mockRead).toHaveBeenCalledWith(expect.any(Array), 'synthetic-owner');
   expect(text()).toContain('Listo: añadimos 2 rutinas a tus rutinas.');
   expect(legacyShown()).toBe(false);
   expect(buttons(i18n.t('routines.start'))).toHaveLength(3);
@@ -121,40 +135,40 @@ it('lists old routines read-only, adds them only after confirming the count, and
 it('at the limit, the confirmation states what will really be added and what stays', async () => {
   mockMine = Array.from({ length: 29 }, (_, i) => routine(`m${i}`, `Mía ${i}`));
   await mount();
-  expect(buttons('Añadirlas a mis rutinas')[0].props.accessibilityLabel).toBe('Añadir 1 rutina anterior a mis rutinas');
-  await press('Añadirlas a mis rutinas');
-  expect(text()).toContain('¿Añadir 1 rutina a tus rutinas?');
+  expect(buttons(ADOPT)[0].props.accessibilityLabel).toBe('Añadir a mis rutinas 1 rutina de antes');
+  await press(ADOPT);
+  expect(text()).toContain('Solo si es tuya: se añadirá 1 rutina a tus rutinas.');
   expect(text()).toContain('1 no cabe ahora (máximo 30 rutinas): se queda aquí.');
 });
 
 it('with a full list there is nothing to confirm, only how to make room', async () => {
   mockMine = Array.from({ length: 30 }, (_, i) => routine(`m${i}`, `Mía ${i}`));
   await mount();
-  expect(buttons('Añadirlas a mis rutinas')).toHaveLength(0);
+  expect(buttons(ADOPT)).toHaveLength(0);
   expect(text()).toContain('Ya tienes 30 rutinas. Borra alguna para poder añadir estas.');
 });
 
 it('cancel keeps everything as it was', async () => {
   await mount();
-  await press('Añadirlas a mis rutinas');
+  await press(ADOPT);
   await press(i18n.t('common.cancel'));
   expect(mockAdopt).not.toHaveBeenCalled();
-  expect(buttons('Añadirlas a mis rutinas')).toHaveLength(1);
+  expect(buttons(ADOPT)).toHaveLength(1);
 });
 
-it('with the guard off the old routines stay read-only with a neutral explanation', async () => {
+it('without a verified profile the routines from before stay read-only with a neutral explanation', async () => {
   mockCanAdopt = false;
   await mount();
   expect(legacyShown()).toBe(true);
-  expect(buttons('Añadirlas a mis rutinas')).toHaveLength(0);
+  expect(buttons(ADOPT)).toHaveLength(0);
   expect(text()).toContain(i18n.t('routines.legacy.readOnly'));
 });
 
-it('if the guard refuses right before the write, nothing is added', async () => {
+it('if the profile is no longer verified right before the write, nothing is added', async () => {
   await mount();
-  await press('Añadirlas a mis rutinas');
+  await press(ADOPT);
   mockCanAdopt = false;
-  await press('Sí, añadirlas');
+  await press(YES);
   expect(mockAdopt).not.toHaveBeenCalled();
   expect(text()).toContain(i18n.t('routines.legacy.readOnly'));
 });
@@ -163,12 +177,32 @@ it('shows nothing when there are no old routines', async () => {
   mockPending = [];
   await mount();
   expect(legacyShown()).toBe(false);
-  expect(buttons('Añadirlas a mis rutinas')).toHaveLength(0);
+  expect(buttons(ADOPT)).toHaveLength(0);
 });
 
 it('in English too', async () => {
   await i18n.changeLanguage('en');
   await mount();
   expect(screen!.root.findAllByType(SectionTitle).some((x) => x.props.children === 'Earlier routines on this phone')).toBe(true);
-  expect(buttons('Add them to my routines')[0].props.accessibilityLabel).toBe('Add 2 earlier routines to my routines');
+  expect(buttons('They’re mine: add them to my routines')[0].props.accessibilityLabel).toBe('Add 2 earlier routines to my routines');
+});
+
+it('when the profile\'s list cannot be opened, shows the error and still lists the routines from before, read-only', async () => {
+  mockOpenFails = true;
+  await mount();
+  expect(text()).toContain(i18n.t('common.error'));
+  expect(legacyShown()).toBe(true);
+  expect(text()).toContain('Piernas de antes');
+  expect(buttons(ADOPT)).toHaveLength(0);
+  expect(mockRead).toHaveBeenCalledWith([], 'synthetic-owner');
+});
+
+it('with no identity at all, lists them read-only with no button', async () => {
+  mockOpenFails = true;
+  mockIdentity = null;
+  await mount();
+  expect(legacyShown()).toBe(true);
+  expect(buttons(ADOPT)).toHaveLength(0);
+  expect(mockRead).toHaveBeenCalledWith([], null);
+  expect(mockGuard).not.toHaveBeenCalled();
 });

@@ -1,10 +1,12 @@
 import { ROUTINE_LIMITS, sanitizeRoutineList, type Routine } from './routines';
 
 /*
- * «Rutinas anteriores»: the routines of the historical kv `routines` (saved before profiles existed, or brought in by a
- * device backup). They belong to no profile, are shown apart and read-only in «Mis rutinas», and are only copied into
- * a profile's own routines when the person asks («Añadirlas a mis rutinas»). The kv `routines` is never deleted.
- * Pure: src/lib/legacyRoutineAdoption.ts reads and writes.
+ * «Rutinas de antes en este teléfono»: the routines of the historical kv `routines` (saved before profiles existed, or
+ * brought in by a device backup) and the routines that any other id of this phone keeps in its own store
+ * (`personalRoutines:v1:<id>`: another account, an earlier identity after a reinstall or a relink). They are shown
+ * apart and read-only in «Mis rutinas», and are only copied into the active profile's routines when the person holding
+ * the phone says they are theirs («Añadirlas a mis rutinas»). Nothing is deleted: neither the kv `routines` nor any
+ * other store. Pure: src/lib/legacyRoutineAdoption.ts reads and writes.
  */
 
 /** The historical key of «Mis rutinas» (before profiles). Read and merged, never deleted. */
@@ -17,15 +19,22 @@ export const LEGACY_ROUTINES_KV = 'routines';
  */
 export const LEGACY_ROUTINE_ADOPTIONS_KV = 'legacyRoutineAdoptions';
 
-/** The old list is not capped at 30 (a backup may add to it), only bounded so a file cannot grow it without end. */
+/**
+ * The old list is not capped at 30 (a backup may add to it), only bounded so a file cannot grow it without end. A
+ * restore never drops an entry to make room: what is there stays, nothing more is added, and the person is told how
+ * many routines could not be kept (src/app/(tabs)/settings.tsx).
+ */
 export const LEGACY_ROUTINES_MAX = 300;
 
 export type LegacyRoutineAdoptionEntry = { fingerprint: string; copy: Routine };
 export type LegacyRoutineAdoptionBatch = { owner: string; at: number; entries: LegacyRoutineAdoptionEntry[] };
 export type LegacyRoutineAdoptions = { batches: LegacyRoutineAdoptionBatch[] };
 
-/** An old routine as shown: `adoptable` is false when it carries plan/gift provenance (then it stays read-only). */
-export type LegacyRoutine = { key: string; routine: Routine; adoptable: boolean };
+/**
+ * A routine from before as shown: `adoptable` is false when it carries plan/gift provenance (then it stays read-only).
+ * `from` is null for the old list, or the id whose store holds it.
+ */
+export type LegacyRoutine = { key: string; routine: Routine; adoptable: boolean; from?: string | null };
 
 const APP_USER_ID = /^cf_[A-Za-z0-9_-]{43}$/;
 const MAX_BATCHES = 100;
@@ -43,14 +52,41 @@ export const hasRoutineProvenance = (raw: unknown): boolean => isObj(raw) && PRO
 /** One routine read through the app's sanitizer, or null when it is not a valid routine. */
 const sanitizeOne = (raw: unknown): Routine | null => sanitizeRoutineList([raw], 1)[0] ?? null;
 
-/** The old routines as stored, each valid one with its position; nothing is dropped for a repeated id. */
+/**
+ * The old routines as stored, each valid one with its position; nothing is dropped for a repeated id, and a list longer
+ * than LEGACY_ROUTINES_MAX (written by an older version) is shown whole.
+ */
 export function readLegacyRoutineList(raw: unknown): LegacyRoutine[] {
   if (!Array.isArray(raw)) return [];
   const out: LegacyRoutine[] = [];
-  raw.slice(0, LEGACY_ROUTINES_MAX).forEach((candidate, index) => {
+  raw.forEach((candidate, index) => {
     const routine = sanitizeOne(candidate);
-    if (routine) out.push({ key: `${index}:${routine.id}`, routine, adoptable: !hasRoutineProvenance(candidate) });
+    if (routine) out.push({ key: `${index}:${routine.id}`, routine, adoptable: !hasRoutineProvenance(candidate), from: null });
   });
+  return out;
+}
+
+/**
+ * The routines other ids keep on this phone: every personal store (`rows`: key and parsed value, keys starting with
+ * `prefix`) whose id is not `owner` (with no owner, every store). Each valid routine is read on its own (one invalid
+ * routine does not hide the rest); plan/gift provenance makes it read-only, never hidden.
+ */
+export function readOtherProfileRoutines(
+  rows: readonly { key: string; value: unknown }[],
+  prefix: string,
+  owner: string | null,
+): LegacyRoutine[] {
+  const out: LegacyRoutine[] = [];
+  for (const row of rows) {
+    if (!row.key.startsWith(prefix)) continue;
+    const id = row.key.slice(prefix.length);
+    if (owner !== null && id === owner) continue;
+    if (!isObj(row.value) || !Array.isArray(row.value.routines)) continue;
+    row.value.routines.forEach((candidate, index) => {
+      const routine = sanitizeOne(candidate);
+      if (routine) out.push({ key: `${id}:${index}:${routine.id}`, routine, adoptable: !hasRoutineProvenance(candidate), from: id });
+    });
+  }
   return out;
 }
 
@@ -74,17 +110,28 @@ export function sanitizeLegacyRoutineAdoptions(v: unknown): LegacyRoutineAdoptio
 }
 
 /**
- * The old routines still to offer: not added before (by the record) and not the same as one the profile already has.
- * The same routine twice in the old list is offered once.
+ * Entries of `owner`'s adoptions whose copy still exists in its routines (changed or not). An entry whose copy was
+ * deleted no longer counts: its routine from before is offered again.
+ */
+export function liveAdoptionEntries(record: LegacyRoutineAdoptions, personal: readonly Routine[], owner: string | null): LegacyRoutineAdoptionEntry[] {
+  if (owner === null) return [];
+  const ids = new Set(personal.map((r) => r.id));
+  return record.batches.filter((b) => b.owner === owner).flatMap((b) => b.entries.filter((e) => ids.has(e.copy.id)));
+}
+
+/**
+ * The routines from before still to offer to `owner`: not the same as one it already has, and not adopted by it
+ * already (by its own adoption record, while the copy exists). The same routine twice is offered once.
  */
 export function pendingLegacyRoutines(
   legacy: readonly LegacyRoutine[],
   personal: readonly Routine[],
   record: LegacyRoutineAdoptions,
+  owner: string | null,
 ): LegacyRoutine[] {
   const done = new Set<string>([
     ...personal.map(routineFingerprint),
-    ...record.batches.flatMap((b) => b.entries.map((e) => e.fingerprint)),
+    ...liveAdoptionEntries(record, personal, owner).map((e) => e.fingerprint),
   ]);
   const out: LegacyRoutine[] = [];
   for (const item of legacy) {
@@ -153,59 +200,85 @@ export const newLegacyCopyId = () => `${Date.now().toString(36)}-${Math.random()
 /**
  * What a device backup restore leaves in the old list: everything already on this phone, exactly as stored, followed by
  * the file's routines that are not already there (by fingerprint) nor in `known` (the fingerprints of the routines this
- * phone's profiles already have), each with a new id if its id is taken. Null when
- * nothing is added (then the stored value is not rewritten) or when the stored value is not a list (it is left alone).
+ * phone's profiles already have), each with a new id if its id is taken. Nothing already there is ever dropped: past
+ * LEGACY_ROUTINES_MAX no more are added, and `notKept` says how many new ones could not be kept. `merged` is null when
+ * nothing is added (then the stored value is not rewritten) or when the stored value is not a list (it is left alone;
+ * then every new routine counts as not kept).
  */
+export function planLegacyRoutineMerge(
+  localRaw: unknown,
+  incoming: readonly Routine[],
+  newId: () => string = newLegacyCopyId,
+  known: ReadonlySet<string> = new Set(),
+): { merged: unknown[] | null; added: number; notKept: number } {
+  if (incoming.length === 0) return { merged: null, added: 0, notKept: 0 };
+  const unreadable = localRaw !== null && localRaw !== undefined && !Array.isArray(localRaw);
+  const local: unknown[] = Array.isArray(localRaw) ? [...localRaw] : [];
+  const fingerprints = new Set([...known, ...readLegacyRoutineList(local).map((l) => routineFingerprint(l.routine))]);
+  const ids = new Set(local.filter(isObj).map((r) => r.id).filter((id): id is string => typeof id === 'string'));
+  let added = 0;
+  let notKept = 0;
+  for (const routine of incoming) {
+    const fp = routineFingerprint(routine);
+    if (fingerprints.has(fp)) continue;
+    fingerprints.add(fp);
+    if (unreadable || local.length >= LEGACY_ROUTINES_MAX) {
+      notKept++;
+      continue;
+    }
+    let id = routine.id;
+    while (ids.has(id)) id = newId();
+    ids.add(id);
+    local.push({ ...routine, id, items: routine.items.map((i) => ({ ...i })) });
+    added++;
+  }
+  return { merged: added > 0 ? local : null, added, notKept };
+}
+
+/** The merged old list of `planLegacyRoutineMerge`, or null when nothing is added. */
 export function mergeIntoLegacyRoutines(
   localRaw: unknown,
   incoming: readonly Routine[],
   newId: () => string = newLegacyCopyId,
   known: ReadonlySet<string> = new Set(),
 ): unknown[] | null {
-  if (incoming.length === 0) return null;
-  if (localRaw !== null && localRaw !== undefined && !Array.isArray(localRaw)) return null;
-  const local: unknown[] = Array.isArray(localRaw) ? [...localRaw] : [];
-  const fingerprints = new Set([...known, ...readLegacyRoutineList(local).map((l) => routineFingerprint(l.routine))]);
-  const ids = new Set(local.filter(isObj).map((r) => r.id).filter((id): id is string => typeof id === 'string'));
-  let added = 0;
-  for (const routine of incoming) {
-    if (local.length >= LEGACY_ROUTINES_MAX) break;
-    const fp = routineFingerprint(routine);
-    if (fingerprints.has(fp)) continue;
-    let id = routine.id;
-    while (ids.has(id)) id = newId();
-    ids.add(id);
-    fingerprints.add(fp);
-    local.push({ ...routine, id, items: routine.items.map((i) => ({ ...i })) });
-    added++;
-  }
-  return added > 0 ? local : null;
+  return planLegacyRoutineMerge(localRaw, incoming, newId, known).merged;
 }
 
 /**
- * The routines a device backup file brings for «Rutinas anteriores»: its old list and the routines of every personal
+ * The routines a device backup file brings for «Rutinas de antes»: its old list and the routines of every personal
  * store it carries (whoever the store names: a file is no proof of a profile, so they are never put in one). Routines
- * with plan/gift provenance are left out. Deduplicated by fingerprint.
+ * with plan/gift provenance are left out. Deduplicated by fingerprint. At most LEGACY_ROUTINES_MAX are taken (the old
+ * list holds no more); `overLimit` counts the distinct ones left out for that, so the person can be told.
  */
-export function legacyRoutinesFromBackup(legacyRaw: unknown, personalEnvelopes: readonly unknown[]): Routine[] {
+export function legacyRoutinesFromBackupCounted(
+  legacyRaw: unknown,
+  personalEnvelopes: readonly unknown[],
+): { routines: Routine[]; overLimit: number } {
   const out: Routine[] = [];
   const seen = new Set<string>();
+  let overLimit = 0;
   const add = (candidates: unknown) => {
     if (!Array.isArray(candidates)) return;
     for (const candidate of candidates) {
-      if (out.length >= LEGACY_ROUTINES_MAX) return;
       if (hasRoutineProvenance(candidate)) continue;
       const routine = sanitizeOne(candidate);
       if (!routine) continue;
       const fp = routineFingerprint(routine);
       if (seen.has(fp)) continue;
       seen.add(fp);
-      out.push(routine);
+      if (out.length >= LEGACY_ROUTINES_MAX) overLimit++;
+      else out.push(routine);
     }
   };
   add(legacyRaw);
   for (const envelope of personalEnvelopes) {
     if (isObj(envelope) && envelope.version === 1 && envelope.scope === 'personal') add(envelope.routines);
   }
-  return out;
+  return { routines: out, overLimit };
+}
+
+/** The routines of `legacyRoutinesFromBackupCounted`. */
+export function legacyRoutinesFromBackup(legacyRaw: unknown, personalEnvelopes: readonly unknown[]): Routine[] {
+  return legacyRoutinesFromBackupCounted(legacyRaw, personalEnvelopes).routines;
 }

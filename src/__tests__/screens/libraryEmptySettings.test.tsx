@@ -88,6 +88,8 @@ it('Ajustes does not show the RepDB credit or its link when the Library is empty
   }
   expect(json).toContain(i18n.t('settings.deviceDataToolsUnavailable'));
   expect(json).toContain(i18n.t('settings.profileBackupUnavailable'));
+  // While the device tools are unavailable, nothing promises what a backup carries.
+  expect(json).not.toContain(i18n.t('settings.backupSetsRoutines'));
   expect(json).not.toContain(REPDB_CREDIT);
   expect(json).not.toContain('repdb.co');
   expect(await getEntriesInRange('2026-12-01', '2026-12-01')).toMatchObject([{ ...fixture, grams: 72.5 }]);
