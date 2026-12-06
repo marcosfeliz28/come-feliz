@@ -1832,7 +1832,7 @@ export const en: Translation = {
     edit: 'Edit',
     duplicate: 'Duplicate',
     copySuffix: '(copy)',
-    new: 'New routine',
+    new: 'Create routine',
     newWith: 'Create routine with this exercise',
     full: 'You already have {{max}} routines. Delete one to create another.',
     deleteConfirm: 'Delete this routine?',

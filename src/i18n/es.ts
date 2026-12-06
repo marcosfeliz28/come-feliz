@@ -1830,7 +1830,7 @@ export const es = {
     edit: 'Editar',
     duplicate: 'Duplicar',
     copySuffix: '(copia)',
-    new: 'Nueva rutina',
+    new: 'Crear rutina',
     newWith: 'Crear rutina con este ejercicio',
     full: 'Ya tienes {{max}} rutinas. Borra una para crear otra.',
     deleteConfirm: '¿Borrar esta rutina?',

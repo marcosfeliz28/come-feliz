@@ -125,9 +125,19 @@ export default function RoutinesScreen() {
         subtitle={addExercise ? t('routines.addIntro', { name: addExercise.name[locale] }) : t('routines.intro')}
       />
 
-      {!addExercise && !advanced && (
+      {/* «Crear rutina» first, above the list, in every mode (approved; QA encargo 32, step 2). */}
+      {addExercise ? (
+        <Button
+          title={t('routines.newWith')}
+          variant="secondary"
+          icon="add"
+          disabled={full}
+          onPress={() => router.push({ pathname: '/routine-edit', params: { add: addExercise.id } })}
+        />
+      ) : (
         <Button title={t('routines.new')} icon="add" disabled={full} onPress={() => router.push('/routine-edit')} />
       )}
+      {full && <Small>{t('routines.full', { max: ROUTINE_LIMITS.routines })}</Small>}
 
       {!addExercise && (
         <>
@@ -212,18 +222,6 @@ export default function RoutinesScreen() {
         })
       )}
 
-      {addExercise ? (
-        <Button
-          title={t('routines.newWith')}
-          variant="secondary"
-          icon="add"
-          disabled={full}
-          onPress={() => router.push({ pathname: '/routine-edit', params: { add: addExercise.id } })}
-        />
-      ) : advanced ? (
-        <Button title={t('routines.new')} icon="add" disabled={full} onPress={() => router.push('/routine-edit')} />
-      ) : null}
-      {full && <Small>{t('routines.full', { max: ROUTINE_LIMITS.routines })}</Small>}
       <Small>{t('routines.privacy')}</Small>
     </Screen>
   );

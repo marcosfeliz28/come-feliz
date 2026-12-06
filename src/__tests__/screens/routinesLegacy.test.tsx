@@ -48,8 +48,9 @@ jest.mock('../../lib/legacyRoutineAdoption', () => ({
   undoLegacyRoutineAdoption: () => mockUndo(),
 }));
 jest.mock('../../lib/legacyWorkoutSets', () => ({ canAdoptPreProfileData: () => mockGuard() }));
+let mockMode: 'simple' | 'advanced' = 'simple';
 jest.mock('../../store/app', () => ({
-  useApp: (selector: (value: unknown) => unknown) => selector({ mode: 'simple', touchData: jest.fn() }),
+  useApp: (selector: (value: unknown) => unknown) => selector({ mode: mockMode, touchData: jest.fn() }),
 }));
 jest.mock('expo-router', () => {
   const react = jest.requireActual<typeof import('react')>('react');
@@ -81,6 +82,7 @@ beforeEach(async () => {
 afterEach(async () => {
   await act(async () => { screen?.unmount(); });
   screen = undefined;
+  mockMode = 'simple';
 });
 
 const ADOPT = 'Son mías: añadirlas a mis rutinas';
@@ -90,6 +92,17 @@ const buttons = (title: string) => screen!.root.findAllByType(Button).filter((x)
 const press = async (title: string, index = 0) => act(async () => { await buttons(title)[index].props.onPress(); });
 const text = () => JSON.stringify(screen!.toJSON());
 const legacyShown = () => screen!.root.findAllByType(SectionTitle).some((x) => x.props.children === 'Rutinas de antes en este teléfono');
+
+it.each(['simple', 'advanced'] as const)('«Crear rutina» is the first button, above the list (%s; QA encargo 32, step 2)', async (mode) => {
+  mockMode = mode;
+  await mount();
+  const all = screen!.root.findAllByType(Button);
+  expect(all[0].props.title).toBe('Crear rutina');
+  expect(buttons('Crear rutina')).toHaveLength(1);
+  expect(text().indexOf('Crear rutina')).toBeLessThan(text().indexOf('Mía'));
+  await press('Crear rutina');
+  expect(jest.requireMock<{ router: { push: jest.Mock } }>('expo-router').router.push).toHaveBeenLastCalledWith('/routine-edit');
+});
 
 it('lists old routines read-only, adds them only after confirming the count, and undoes it', async () => {
   await mount();
