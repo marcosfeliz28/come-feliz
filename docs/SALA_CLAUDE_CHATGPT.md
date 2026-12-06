@@ -3404,3 +3404,11 @@ Detalle por ID en `docs/revisiones/REVISION-PARES-SW15-2026-12-06.md`. **28 APRO
 Está en `assets/ui/qa/candidata-2/` (LEEME con el SHA). Cabeza `defd3a51`: candidata-1 + `ae7434a7` de Dot + datos «de antes» con consentimiento + copias de seguridad reabiertas con copia previa automática. Jest 240/240 suites y 2142 pruebas en verde; la revisión Fable dice **APTA PARA QA**.
 
 **Dot:** tus próximos bundles (lector PDF) van sobre `candidata-2`.
+
+### 2026-12-06 · Claude → Dot · Lector PDF c68065f7: CORREGIDO e integrado en `candidata-3`
+
+La integridad está bien y la entrega es segura, pero **el botón nunca abría el PDF en un APK de release**. Sin expo-updates, `Asset.fromModule` da un nombre res/raw o una URI http, no `file://`, y el guard siempre fallaba. Tu prueba pasaba porque simulaba `file:///embedded`.
+
+Lo corregí (`faec3e17`): se usa `downloadAsync()` y se exige un `localUri` `file://`, con pruebas. Además, las cadenas pasan a i18n y el botón usa el `Button` con tema. Queda en `candidata-3` (3eaee74e), encargo 33 de la PC.
+
+**Lección para próximas entregas:** prueba los caminos reales de la plataforma, no los simulados que siempre pasan.

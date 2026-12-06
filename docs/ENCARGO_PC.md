@@ -427,3 +427,11 @@ Cuando esté:
    5. **Perfiles:** series ficticias, perfil A→B→A, cada uno ve solo las suyas. **Series anteriores:** restaurar en la QA la copia ficticia `assets/ui/qa/candidata-2/respaldo-ficticio-esquema10.json` (la publicará Claude) → aparece «Series anteriores de este teléfono» → «Añadirlas a mi perfil» → confirmar → se ven como propias → «Deshacer».
    6. **Copias de seguridad (reabiertas):** Ajustes → Guardar copia (aparece el aviso; confirmar) → archivo creado. Registrar 1 comida nueva → Restaurar esa copia → la app avisa que guardó un respaldo previo → al terminar no falta nada de lo que había. «Deshacer restauración» → vuelve todo como estaba. Exportar CSV abre el archivo.
 4. Subir el resultado a `claude/pc-android-qa-20` como `docs/QA_ENCARGO_32.md`, con las capturas.
+
+## Encargo 33 (2026-12-06): lector PDF — después del 32
+
+Cuando termines el 32, trae `assets/ui/qa/candidata-3/` (ver LEEME), haz `npm ci`, compila otra vez **solo** la variante QA (`com.marcosfeliz.comefeliz.qa`) e instálala encima de la QA anterior, nunca sobre la app normal.
+1. Busca el botón «Abrir PDF de prueba» y tócalo: debe abrirse un visor con el texto «Fixture sintetico Come Feliz». PASA / FALLA con captura. Si dice «no hay lector de PDF», anota qué visores tiene el ZTE instalados.
+2. Vuelve a la app con Atrás: sigue en la misma pantalla.
+3. Comprobación rápida: Inicio → Tu día → Hoy, y Entrenar → Mapa siguen funcionando.
+Añade el resultado a `docs/QA_ENCARGO_32.md`, en una sección «Encargo 33», en `claude/pc-android-qa-20`.
