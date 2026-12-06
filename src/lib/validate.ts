@@ -282,6 +282,33 @@ export function withinBackupLimit(values: readonly (number | null | undefined)[]
 export const MAX_SETS_PER_DAY = 1000;
 
 /**
+ * Exercise sets from before profiles (schema 11) that the person explicitly added to their profile in «Mis récords»
+ * («Añadirlas a mi perfil»). Each batch says which profile took exactly which row ids, so «Deshacer» can put exactly
+ * those rows back as unowned while they still belong to that profile. Kept in kv, so it travels in backups together
+ * with the rows' ids; a backup without it restores the rows as they were saved (old backups: unowned).
+ */
+export const WORKOUT_SET_ADOPTIONS_KV = 'workoutSetAdoptions';
+export type WorkoutSetAdoptionBatch = { owner: string; ids: number[]; at: number };
+export type WorkoutSetAdoptions = { batches: WorkoutSetAdoptionBatch[] };
+const APP_USER_ID = /^cf_[A-Za-z0-9_-]{43}$/;
+const MAX_ADOPTION_BATCHES = 100;
+const MAX_ADOPTED_IDS = 1_000_000;
+
+/** The adoption record, or null when it is malformed (then it is ignored, never half-trusted). */
+export function sanitizeWorkoutSetAdoptions(v: unknown): WorkoutSetAdoptions | null {
+  if (!isObj(v) || !Array.isArray(v.batches) || v.batches.length > MAX_ADOPTION_BATCHES) return null;
+  const batches: WorkoutSetAdoptionBatch[] = [];
+  for (const b of v.batches) {
+    if (!isObj(b) || typeof b.owner !== 'string' || !APP_USER_ID.test(b.owner)) return null;
+    if (!Array.isArray(b.ids) || b.ids.length === 0 || b.ids.length > MAX_ADOPTED_IDS) return null;
+    if (!b.ids.every((id) => Number.isSafeInteger(id) && (id as number) > 0)) return null;
+    if (!Number.isSafeInteger(b.at)) return null;
+    batches.push({ owner: b.owner, ids: [...(b.ids as number[])], at: b.at as number });
+  }
+  return { batches };
+}
+
+/**
  * Limits of the custom-food form: well inside what backups accept (MAX_NUMBER, 1000-character brand and
  * barcode), so a food saved by hand can always be restored. A barcode typed in the calories field is
  * caught here instead of breaking every later backup.
@@ -451,7 +478,7 @@ export const BACKUP_TABLE_SCHEMAS = {
   workout_sets: z.object({
     id: zInt,
     // Missing in backups before schema 11. Preserve those rows as explicitly unowned; never infer an owner.
-    owner_app_user_id: z.string().regex(/^cf_[A-Za-z0-9_-]{43}$/).nullable().optional().transform((v) => v ?? null),
+    owner_app_user_id: z.string().regex(APP_USER_ID).nullable().optional().transform((v) => v ?? null),
     date: zDate,
     exercise: z.string().min(1).max(80),
     set_no: z.number().int().min(1).max(MAX_SETS_PER_DAY),
@@ -628,6 +655,7 @@ export function checkBackupTables(tables: unknown, schemaVersion = Number.MAX_SA
     }
     if (kv.key === 'profile' && !sanitizeProfile(value)) return { ok: false, reason: 'kv.profile' };
     if (kv.key === 'goals' && !sanitizeGoals(value)) return { ok: false, reason: 'kv.goals' };
+    if (kv.key === WORKOUT_SET_ADOPTIONS_KV && !sanitizeWorkoutSetAdoptions(value)) return { ok: false, reason: `kv.${WORKOUT_SET_ADOPTIONS_KV}` };
   }
 
   const favoriteFoods = favoriteFoodRows(tables.food_cache, new Set(rows.favorites.map((f) => String(f.food_key))));

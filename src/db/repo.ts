@@ -2,7 +2,7 @@ import { addDays } from '../lib/dates';
 import type { Fast } from '../lib/fasting';
 import { APP_USER_ID_RE, getAccountTransitionVersion, isAccountTransitioning } from '../lib/accountState';
 import type { FoodItem, LogEntry, MacroTotals, MealType, MeasurementKind } from '../lib/types';
-import { sanitizeFoodItem } from '../lib/validate';
+import { sanitizeFoodItem, sanitizeWorkoutSetAdoptions, WORKOUT_SET_ADOPTIONS_KV, type WorkoutSetAdoptions } from '../lib/validate';
 import { getWorkoutJournalOwner } from '../lib/workoutJournalOwner';
 import type { SQLiteDatabase } from 'expo-sqlite';
 
@@ -1090,5 +1090,137 @@ export async function listWorkoutSetsForDate(date: string): Promise<WorkoutSet[]
     date,
   );
   return rows.map(toWorkoutSet);
+}
+
+
+/* ---------- sets from before profiles (owner_app_user_id IS NULL) ---------- */
+
+/**
+ * Sets saved before profiles existed (schema 11). They stay on the phone and in backups, are shown apart and read-only
+ * in «Mis récords», and are never attributed to a profile unless the person adds them explicitly
+ * (`adoptUnownedWorkoutSets`). Reading them needs no verified profile: they belong to none.
+ */
+export async function listUnownedWorkoutSets(): Promise<WorkoutSet[]> {
+  const db = await getDb();
+  const rows = await db.getAllAsync<WorkoutSetRow>(
+    `SELECT ${WORKOUT_SET_COLUMNS} FROM workout_sets WHERE owner_app_user_id IS NULL ORDER BY date, exercise, set_no, id`,
+  );
+  return rows.map(toWorkoutSet);
+}
+
+/**
+ * Whether this phone holds data of a profile other than `owner`: sets it logged, or a challenge/plan (or its marks)
+ * saved under its account id. Then the old sets are not offered for adoption (src/lib/legacyWorkoutSets.ts).
+ */
+export async function hasLocalDataOfOtherProfiles(owner: string): Promise<boolean> {
+  const db = await getDb();
+  const row = await db.getFirstAsync<{ n: number }>(
+    `SELECT
+       (SELECT COUNT(*) FROM workout_sets WHERE owner_app_user_id IS NOT NULL AND owner_app_user_id <> ?1)
+     + (SELECT COUNT(*) FROM plan_services WHERE account IS NOT NULL AND account <> ?1)
+     + (SELECT COUNT(*) FROM plan_events WHERE account IS NOT NULL AND account <> ?1) AS n`,
+    owner,
+  );
+  return (row?.n ?? 0) > 0;
+}
+
+/** SQLite limits the parameters of one statement; long id lists go in pieces. */
+const ID_CHUNK = 500;
+function idChunks(ids: readonly number[]): number[][] {
+  const out: number[][] = [];
+  for (let i = 0; i < ids.length; i += ID_CHUNK) out.push(ids.slice(i, i + ID_CHUNK));
+  return out;
+}
+
+async function readAdoptions(db: SQLiteDatabase): Promise<WorkoutSetAdoptions> {
+  const row = await db.getFirstAsync<{ value: string }>('SELECT value FROM kv WHERE key = ?', WORKOUT_SET_ADOPTIONS_KV);
+  if (!row) return { batches: [] };
+  try {
+    return sanitizeWorkoutSetAdoptions(JSON.parse(row.value)) ?? { batches: [] };
+  } catch {
+    return { batches: [] };
+  }
+}
+
+async function writeAdoptions(db: SQLiteDatabase, adoptions: WorkoutSetAdoptions): Promise<void> {
+  if (adoptions.batches.length === 0) await db.runAsync('DELETE FROM kv WHERE key = ?', WORKOUT_SET_ADOPTIONS_KV);
+  else await db.runAsync(KV_UPSERT, WORKOUT_SET_ADOPTIONS_KV, JSON.stringify(adoptions));
+}
+
+/**
+ * Adds the given old sets to the verified profile `expectedOwner`, in one transaction: only rows that are still unowned
+ * change (a row owned by any profile is never touched), and the ids that changed are recorded for «Deshacer». Returns
+ * those ids; none when there was nothing left to add (then the record is left as it was). Callers check the
+ * multi-profile guard first (src/lib/legacyWorkoutSets.ts); here a set owned by another profile also refuses.
+ */
+export async function adoptUnownedWorkoutSets(ids: readonly number[], expectedOwner: string): Promise<number[]> {
+  const version = getAccountTransitionVersion();
+  const owner = await requireWorkoutOwner(expectedOwner);
+  const wanted = [...new Set(ids)].filter((id) => Number.isSafeInteger(id) && id > 0);
+  if (wanted.length === 0) return [];
+  let adopted: number[] = [];
+  await runInTransaction(async (tx) => {
+    if (isAccountTransitioning() || getAccountTransitionVersion() !== version) throw new Error('workout_owner_transition');
+    const others = await tx.getFirstAsync<{ n: number }>(
+      'SELECT COUNT(*) AS n FROM workout_sets WHERE owner_app_user_id IS NOT NULL AND owner_app_user_id <> ?',
+      owner,
+    );
+    if ((others?.n ?? 0) > 0) throw new Error('workout_adoption_other_profiles');
+    const changed: number[] = [];
+    for (const chunk of idChunks(wanted)) {
+      const marks = chunk.map(() => '?').join(', ');
+      const rows = await tx.getAllAsync<{ id: number }>(
+        `SELECT id FROM workout_sets WHERE owner_app_user_id IS NULL AND id IN (${marks})`,
+        ...chunk,
+      );
+      if (rows.length === 0) continue;
+      const found = rows.map((r) => r.id);
+      const result = await tx.runAsync(
+        `UPDATE workout_sets SET owner_app_user_id = ? WHERE owner_app_user_id IS NULL AND id IN (${found.map(() => '?').join(', ')})`,
+        owner,
+        ...found,
+      );
+      if (result.changes !== found.length) throw new Error('workout_adoption_conflict');
+      changed.push(...found);
+    }
+    if (changed.length === 0) return;
+    const record = await readAdoptions(tx);
+    record.batches.push({ owner, ids: changed.sort((a, b) => a - b), at: Date.now() });
+    await writeAdoptions(tx, record);
+    adopted = changed;
+  });
+  return adopted;
+}
+
+/**
+ * Undoes the latest adoption of the verified profile `expectedOwner`: exactly the recorded ids go back to unowned, and
+ * only those that still belong to that profile. Returns how many sets went back (0 when there is nothing to undo).
+ */
+export async function undoWorkoutSetAdoption(expectedOwner: string): Promise<number> {
+  const version = getAccountTransitionVersion();
+  const owner = await requireWorkoutOwner(expectedOwner);
+  let restored = 0;
+  await runInTransaction(async (tx) => {
+    if (isAccountTransitioning() || getAccountTransitionVersion() !== version) throw new Error('workout_owner_transition');
+    const record = await readAdoptions(tx);
+    let index = -1;
+    for (let i = record.batches.length - 1; i >= 0; i--) {
+      if (record.batches[i].owner === owner) { index = i; break; }
+    }
+    if (index < 0) return;
+    const [batch] = record.batches.splice(index, 1);
+    let changes = 0;
+    for (const chunk of idChunks(batch.ids)) {
+      const result = await tx.runAsync(
+        `UPDATE workout_sets SET owner_app_user_id = NULL WHERE owner_app_user_id = ? AND id IN (${chunk.map(() => '?').join(', ')})`,
+        owner,
+        ...chunk,
+      );
+      changes += result.changes;
+    }
+    await writeAdoptions(tx, record);
+    restored = changes;
+  });
+  return restored;
 }
 

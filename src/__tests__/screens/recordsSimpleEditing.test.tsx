@@ -27,7 +27,11 @@ jest.mock('../../db/repo', () => ({
   listWorkoutSets: async (id: string) => id === 'squat' ? mockRows : [],
   updateWorkoutSet: (...args: unknown[]) => mockUpdate(...args),
   deleteWorkoutSet: (...args: unknown[]) => mockDelete(...args),
+  listUnownedWorkoutSets: async () => [],
+  adoptUnownedWorkoutSets: jest.fn(),
+  undoWorkoutSetAdoption: jest.fn(),
 }));
+jest.mock('../../lib/legacyWorkoutSets', () => ({ canAdoptUnownedWorkoutSets: async () => false }));
 jest.mock('../../store/app', () => ({
   useApp: (selector: (value: unknown) => unknown) => selector({ profile: { units: 'imperial' }, mode: 'simple', touchData: jest.fn() }),
 }));
@@ -97,8 +101,8 @@ it.each(['es', 'en'])('shows the explanatory notice in the empty state (%s)', as
     expect(screen!.root.findByType(EmptyState).props.text).toBe(i18n.t('workout.records.empty'));
     const notices = screen!.root.findAllByType(Small).map((node) => node.props.children);
     expect(notices).toContain(language === 'es'
-      ? 'Las series registradas antes de que existieran los perfiles se conservan. Las que no tienen un perfil verificado no se muestran ni se pueden editar.'
-      : 'Sets logged before profiles were introduced are kept. Sets without a verified profile are not shown and cannot be edited.');
+      ? 'Las series que anotaste antes de que existieran los perfiles se conservan. Si hay alguna, la ves aparte, en «Series anteriores de este teléfono», y no cuenta en tus récords.'
+      : 'Sets you logged before profiles were introduced are kept. If there are any, they appear separately under “Earlier sets on this phone” and do not count toward your records.');
   } finally {
     await act(async () => { screen?.unmount(); });
     mockOwner = previousOwner;

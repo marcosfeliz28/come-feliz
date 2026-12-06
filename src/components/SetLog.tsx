@@ -57,6 +57,13 @@ export function SetLog({ exercise, source, onSaved }: { exercise: OwnExercise; s
   const [inputError, setInputError] = useState<string | null>(null);
   const [savedNo, setSavedNo] = useState<number | null>(null);
   const [records, setRecords] = useState<string[]>([]);
+  // Typed values or a save in flight when a profile switch begins: they are dropped (they may belong to the previous
+  // profile), and the form says so once it is back instead of coming back silently empty.
+  const [switchNotice, setSwitchNotice] = useState(false);
+  const hasDraft = useRef(false);
+  useEffect(() => {
+    hasDraft.current = Boolean(weightText || repsText || timeText) || saving;
+  }, [weightText, repsText, timeText, saving]);
 
   const invalidate = useCallback(() => {
     operation.current = null;
@@ -117,8 +124,10 @@ export function SetLog({ exercise, source, onSaved }: { exercise: OwnExercise; s
 
   useEffect(() => {
     const unsubscribe = subscribeAccountTransition((phase) => {
-      if (phase === 'begin') clearPrivate();
-      else void load();
+      if (phase === 'begin') {
+        if (hasDraft.current || operation.current) setSwitchNotice(true);
+        clearPrivate();
+      } else void load();
     });
     return () => {
       invalidate();
@@ -126,9 +135,7 @@ export function SetLog({ exercise, source, onSaved }: { exercise: OwnExercise; s
     };
   }, [clearPrivate, invalidate, load]);
 
-  const ownerNote = locale === 'es'
-    ? 'No pudimos verificar el perfil de entrenamiento. Inténtalo de nuevo.'
-    : 'We could not verify your training profile. Try again.';
+  const ownerNote = t('workout.ownerUnavailable');
   if (!sets || loadError === 'owner') {
     return loadError
       ? <ErrorNote text={loadError === 'owner' ? ownerNote : t('common.loadError')} onRetry={() => void load()} retryLabel={t('common.retry')} />
@@ -189,6 +196,7 @@ export function SetLog({ exercise, source, onSaved }: { exercise: OwnExercise; s
       return;
     }
     setInputError(null);
+    setSwitchNotice(false);
     const flags = isNewRecord(input, sets);
     const won = [
       flags.kg && t('workout.recordKg'),
@@ -215,7 +223,9 @@ export function SetLog({ exercise, source, onSaved }: { exercise: OwnExercise; s
       onSaved?.({ id: savedId, date: day, setNo, records: won });
     } catch (error) {
       if (!stillCurrent(ticket, epoch, expectedOwner)) return;
-      setInputError(error instanceof Error && error.message === 'workout_owner_unavailable' ? ownerNote : t('workout.saveError'));
+      // The profile could not be verified (or is no longer the one the form was opened for): the typed values stay.
+      const ownerProblem = error instanceof Error && ['workout_owner_unavailable', 'workout_owner_changed', 'workout_owner_transition'].includes(error.message);
+      setInputError(ownerProblem ? ownerNote : t('workout.saveError'));
     } finally {
       if (operation.current === pending) { operation.current = null; setSaving(false); }
     }
@@ -313,6 +323,11 @@ export function SetLog({ exercise, source, onSaved }: { exercise: OwnExercise; s
               accessibilityLabel={t('workout.repsLabel')}
             />
           </View>
+        )}
+        {switchNotice && inputError === null && (
+          <Text accessibilityLiveRegion="polite" style={{ color: c.danger, fontSize: font.small, fontWeight: '600' }}>
+            {t('workout.draftClearedBySwitch')}
+          </Text>
         )}
         {inputError !== null && (
           <Text accessibilityLiveRegion="polite" style={{ color: c.danger, fontSize: font.small, fontWeight: '600' }}>

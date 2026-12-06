@@ -6,10 +6,19 @@ import { Pressable, Share, View } from 'react-native';
 import { Text } from '../components/typography';
 import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
 import { Button, Card, Chip, EmptyState, ErrorNote, Field, Loading, PageHeader, Screen, SectionTitle, Segmented, Small } from '../components/ui';
-import { deleteWorkoutSet, listWorkoutSets, updateWorkoutSet, type WorkoutSet } from '../db/repo';
+import {
+  adoptUnownedWorkoutSets,
+  deleteWorkoutSet,
+  listUnownedWorkoutSets,
+  listWorkoutSets,
+  undoWorkoutSetAdoption,
+  updateWorkoutSet,
+  type WorkoutSet,
+} from '../db/repo';
 import { currentLocale } from '../i18n';
 import { isAccountTransitioning, subscribeAccountTransition } from '../lib/accountState';
 import { MUSCLE_INFO } from '../lib/muscles';
+import { canAdoptUnownedWorkoutSets } from '../lib/legacyWorkoutSets';
 import { historyMuscles, historyYears, workoutDays } from '../lib/sw15RoutineHistory';
 import { formatDateLong, formatNumber } from '../lib/format';
 import { CHALLENGE_EQUIVALENTS, ownExercise, ownExercises, type OwnExercise } from '../lib/ownExercises';
@@ -21,6 +30,8 @@ import { useApp } from '../store/app';
 import { font, spacing, useColors } from '../theme';
 
 type Row = { exercise: OwnExercise; sets: WorkoutSet[]; records: PersonalRecords };
+/** What «Series anteriores de este teléfono» says after adding them to the profile or undoing it. */
+type LegacyResult = { kind: 'adopted' | 'undone' | 'nothing'; count: number };
 
 /**
  * «Mis récords»: the best marks of every exercise that has sets. The one-rep max is an estimate (Epley), and the
@@ -49,6 +60,13 @@ export default function RecordsScreen() {
   const generation = useRef(0);
   const mutation = useRef<symbol | null>(null);
   const [shareError, setShareError] = useState(false);
+  // Sets from before profiles (no owner): read-only, apart, never in the profile's records unless added explicitly.
+  const [legacy, setLegacy] = useState<WorkoutSet[]>([]);
+  const [canAdopt, setCanAdopt] = useState(false);
+  const [legacyOpen, setLegacyOpen] = useState(false);
+  const [adoptConfirm, setAdoptConfirm] = useState(false);
+  const [legacyResult, setLegacyResult] = useState<LegacyResult | null>(null);
+  const [legacyError, setLegacyError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     if (isAccountTransitioning()) return;
@@ -56,7 +74,8 @@ export default function RecordsScreen() {
     try {
       const activeOwner = await getWorkoutJournalOwner();
       if (!activeOwner) {
-        if (ticket === generation.current) { setOwner(null); setRows([]); setFailed(false); }
+        const unowned = await listUnownedWorkoutSets();
+        if (ticket === generation.current) { setOwner(null); setRows([]); setLegacy(unowned); setCanAdopt(false); setFailed(false); }
         return;
       }
       const withSets: Row[] = [];
@@ -69,8 +88,13 @@ export default function RecordsScreen() {
         const owned = sets.filter((set) => set.ownerAppUserId === activeOwner);
         if (owned.length > 0) withSets.push({ exercise, sets: owned, records: personalRecords(owned) });
       }
+      if (ticket !== generation.current) return;
+      const unowned = await listUnownedWorkoutSets();
+      const adoptable = unowned.length > 0 && await canAdoptUnownedWorkoutSets(activeOwner);
       if ((await getWorkoutJournalOwner()) !== activeOwner || ticket !== generation.current) return;
       setOwner(activeOwner);
+      setLegacy(unowned);
+      setCanAdopt(adoptable);
       setRows(withSets.sort((a, b) => a.exercise.name[locale].localeCompare(b.exercise.name[locale], locale)));
       setFailed(false);
     } catch (error) {
@@ -92,6 +116,12 @@ export default function RecordsScreen() {
         setEditError(null);
         setDeleteId(null);
         setExpanded(null);
+        setLegacy([]);
+        setCanAdopt(false);
+        setLegacyOpen(false);
+        setAdoptConfirm(false);
+        setLegacyResult(null);
+        setLegacyError(null);
         if (phase === 'end') void load();
       });
       return () => { ++generation.current; unsubscribe(); };
@@ -121,6 +151,7 @@ export default function RecordsScreen() {
   const years = historyYears(allSets);
   const dates = workoutDays(allSets, year);
   const byMuscle = historyMuscles(allSets, year);
+  const legacyDays = workoutDays(legacy, null);
   const canChange = (set: WorkoutSet) => Boolean(owner && set.ownerAppUserId === owner && !isAccountTransitioning());
   const startEdit = (set: WorkoutSet) => {
     if (!canChange(set)) return;
@@ -189,6 +220,58 @@ export default function RecordsScreen() {
       if (mutation.current === operation) { mutation.current = null; setEditBusy(false); }
     }
   };
+  const adoptLegacy = async () => {
+    const activeOwner = owner;
+    if (mutation.current || !activeOwner || !canAdopt || legacy.length === 0 || isAccountTransitioning()) return;
+    const ticket = generation.current;
+    const operation = Symbol();
+    mutation.current = operation;
+    setEditBusy(true);
+    setLegacyError(null);
+    try {
+      if ((await getWorkoutJournalOwner()) !== activeOwner || ticket !== generation.current) return;
+      // The guard is checked again right before the write, not only when the screen loaded.
+      if (!(await canAdoptUnownedWorkoutSets(activeOwner))) {
+        if (ticket !== generation.current) return;
+        setCanAdopt(false);
+        setAdoptConfirm(false);
+        return;
+      }
+      const ids = await adoptUnownedWorkoutSets(legacy.map((set) => set.id), activeOwner);
+      if (ticket !== generation.current) return;
+      setAdoptConfirm(false);
+      setLegacyOpen(false);
+      setLegacyResult(ids.length > 0 ? { kind: 'adopted', count: ids.length } : { kind: 'nothing', count: 0 });
+      touchData();
+      await load();
+    } catch {
+      if (ticket === generation.current) setLegacyError(t('workout.records.legacy.adoptError'));
+    } finally {
+      if (mutation.current === operation) { mutation.current = null; setEditBusy(false); }
+    }
+  };
+  const undoAdoption = async () => {
+    const activeOwner = owner;
+    if (mutation.current || !activeOwner || legacyResult?.kind !== 'adopted' || isAccountTransitioning()) return;
+    const ticket = generation.current;
+    const operation = Symbol();
+    mutation.current = operation;
+    setEditBusy(true);
+    setLegacyError(null);
+    try {
+      if ((await getWorkoutJournalOwner()) !== activeOwner || ticket !== generation.current) return;
+      const count = await undoWorkoutSetAdoption(activeOwner);
+      if (ticket !== generation.current) return;
+      resetSeriesControls();
+      setLegacyResult({ kind: 'undone', count });
+      touchData();
+      await load();
+    } catch {
+      if (ticket === generation.current) setLegacyError(t('workout.records.legacy.undoError'));
+    } finally {
+      if (mutation.current === operation) { mutation.current = null; setEditBusy(false); }
+    }
+  };
   const resetSeriesControls = () => { setEdit(null); setDeleteId(null); setEditError(null); };
   const setLine = (set: WorkoutSet) => {
     const id = ownExercise(set.exercise)?.id ?? set.exercise;
@@ -214,6 +297,66 @@ export default function RecordsScreen() {
       <Stack.Screen options={{ title: '' }} />
       <PageHeader title={advanced ? (es ? 'Historial de entrenamiento' : 'Workout history') : t('workout.myRecords')} />
       <Small>{t('workout.records.legacySetsNotice')}</Small>
+      {(legacy.length > 0 || legacyResult !== null) && (
+        <Card style={{ gap: spacing.sm, borderLeftWidth: 4, borderLeftColor: c.textMuted }}>
+          {legacy.length > 0 && (
+            <>
+              <SectionTitle>{t('workout.records.legacy.title')}</SectionTitle>
+              <Small>{t('workout.records.legacy.intro')}</Small>
+              <Text style={{ color: c.text, fontSize: font.body }}>{t('workout.records.legacy.count', { count: legacy.length })}</Text>
+              <Button small variant="secondary" icon={legacyOpen ? 'chevron-up-outline' : 'chevron-down-outline'}
+                title={t(legacyOpen ? 'workout.records.legacy.hide' : 'workout.records.legacy.show')}
+                accessibilityLabel={t(legacyOpen ? 'workout.records.legacy.hide' : 'workout.records.legacy.show')}
+                onPress={() => setLegacyOpen(!legacyOpen)} />
+              {legacyOpen && legacyDays.map(([date, sets]) => (
+                <View key={date} style={{ gap: spacing.xs }}>
+                  <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{formatDateLong(date, locale)}</Text>
+                  {sets.map((set) => (
+                    <Small key={set.id}>
+                      {(ownExercise(set.exercise)?.name[locale] ?? set.exercise) + ' · ' + t('workout.setNo', { n: set.setNo }) + ' · ' + setLine(set)}
+                    </Small>
+                  ))}
+                </View>
+              ))}
+              {canAdopt && owner ? (
+                adoptConfirm ? (
+                  <View accessibilityLiveRegion="polite" style={{ gap: spacing.sm }}>
+                    <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>
+                      {t('workout.records.legacy.confirmTitle', { count: legacy.length })}
+                    </Text>
+                    <Small>{t('workout.records.legacy.confirmBody')}</Small>
+                    <Button title={t('workout.records.legacy.confirm')} disabled={editBusy}
+                      accessibilityLabel={t('workout.records.legacy.confirmA11y', { count: legacy.length })}
+                      onPress={() => void adoptLegacy()} />
+                    <Button title={t('common.cancel')} variant="secondary" disabled={editBusy}
+                      accessibilityLabel={t('workout.records.legacy.cancelA11y')}
+                      onPress={() => setAdoptConfirm(false)} />
+                  </View>
+                ) : (
+                  <Button title={t('workout.records.legacy.adopt')} icon="person-add-outline" variant="secondary" disabled={editBusy}
+                    accessibilityLabel={t('workout.records.legacy.adoptA11y', { count: legacy.length })}
+                    onPress={() => { setLegacyResult(null); setLegacyError(null); setAdoptConfirm(true); }} />
+                )
+              ) : (
+                <Small>{t('workout.records.legacy.readOnly')}</Small>
+              )}
+            </>
+          )}
+          {legacyResult && (
+            <Text accessibilityLiveRegion="polite" style={{ color: c.text, fontSize: font.body }}>
+              {legacyResult.kind === 'nothing'
+                ? t('workout.records.legacy.nothingLeft')
+                : t(legacyResult.kind === 'adopted' ? 'workout.records.legacy.adopted' : 'workout.records.legacy.undone', { count: legacyResult.count })}
+            </Text>
+          )}
+          {legacyResult?.kind === 'adopted' && (
+            <Button title={t('workout.records.legacy.undo')} icon="arrow-undo-outline" variant="secondary" disabled={editBusy}
+              accessibilityLabel={t('workout.records.legacy.undoA11y')}
+              onPress={() => void undoAdoption()} />
+          )}
+          {legacyError && <Text accessibilityLiveRegion="polite" style={{ color: c.danger }}>{legacyError}</Text>}
+        </Card>
+      )}
       <Segmented
         value={visibleTab}
         onChange={(next) => { setTab(next); setExpanded(null); resetSeriesControls(); }}

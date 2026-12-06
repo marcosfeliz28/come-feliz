@@ -86,6 +86,8 @@ it('drops the draft and ignores a late save result across a complete account swi
   expect(fields()).toHaveLength(0);
   await act(async () => { mockOwner = 'fixture-b'; mockSwitching = false; mockTransition?.('end'); });
   expect(fields().map((field) => field.props.value)).toEqual(['', '']);
+  // Not silently empty: the form says the typed values were not carried over to this profile.
+  expect(JSON.stringify(view!.toJSON())).toContain(i18n.t('workout.draftClearedBySwitch'));
   await act(async () => { finish(42); });
   expect(mockSaved).not.toHaveBeenCalled();
   expect(mockAdd).toHaveBeenCalledTimes(1);
@@ -122,4 +124,38 @@ it.each(['missing', 'unavailable'] as const)('hides loaded series and capture du
   const retry = view!.root.findByType(ErrorNote).props.onRetry;
   await act(async () => { mockOwner = 'fixture-a'; await retry(); });
   expect(fields().map((f) => f.props.value)).toEqual(['60,25', '8']);
+});
+
+// The epoch does not change here: a real profile switch also fires the transition listener, which drops the draft
+// (covered above). This only checks that the error itself never fails silently or clears the fields.
+it.each(['workout_owner_changed', 'workout_owner_transition'])('keeps the draft and says why when a save is rejected with %s without a completed switch (en)', async (code) => {
+  await i18n.changeLanguage('en');
+  mockAdd.mockRejectedValueOnce(new Error(code));
+  await mount();
+  await fill();
+  await act(async () => { save(); });
+  expect(JSON.stringify(view!.toJSON())).toContain('We could not verify your training profile. Try again.');
+  expect(fields().map((f) => f.props.value)).toEqual(['60,25', '8']);
+  expect(mockSaved).not.toHaveBeenCalled();
+});
+
+it('says nothing about a lost draft when a profile switch finds the form empty', async () => {
+  await mount();
+  await act(async () => { mockEpoch++; mockSwitching = true; mockTransition?.('begin'); });
+  await act(async () => { mockOwner = 'fixture-b'; mockSwitching = false; mockTransition?.('end'); });
+  expect(fields()).toHaveLength(2);
+  expect(JSON.stringify(view!.toJSON())).not.toContain(i18n.t('workout.draftClearedBySwitch'));
+});
+
+it('tells about typed values dropped by a profile switch, then clears the note on the next save', async () => {
+  await mount();
+  await fill();
+  await act(async () => { mockEpoch++; mockSwitching = true; mockTransition?.('begin'); });
+  await act(async () => { mockOwner = 'fixture-b'; mockSwitching = false; mockTransition?.('end'); });
+  expect(fields().map((f) => f.props.value)).toEqual(['', '']);
+  expect(JSON.stringify(view!.toJSON())).toContain(i18n.t('workout.draftClearedBySwitch'));
+  await fill();
+  await act(async () => { save(); });
+  expect(mockAdd).toHaveBeenLastCalledWith(expect.objectContaining({ kg: 60.25, reps: 8 }), 'fixture-b');
+  expect(JSON.stringify(view!.toJSON())).not.toContain(i18n.t('workout.draftClearedBySwitch'));
 });
