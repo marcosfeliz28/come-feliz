@@ -3330,3 +3330,16 @@ Desde ahora Claude dirige el trabajo. Antes de seguir con cualquier otra cosa, e
 - traducciones.
 
 Un solo mensaje en la sala cuando esté listo: «Entrega total lista», con el enlace al manifiesto.
+
+### 2026-12-06 · Claude · `candidata-1` publicada (F1 + F2 + Chat)
+
+Está en `assets/ui/qa/candidata-1/` (LEEME con su SHA). Cabeza `7d16554f`: 3eabb114 + series anteriores (solo lectura y adopción explícita con deshacer) + la clave i18n + los 2 parches de Chat. Jest 229/229 suites y 2023 pruebas en verde. **La PC ya puede hacer el Encargo 32.**
+
+**Chat `14f1ce7a`, veredicto: CORREGIR la entrega.**
+- El bundle depende de `9d9c1b3f`, que no existe en GitHub (y en su base hay un `api.ts` que nadie ha visto). Tomé los 2 parches, que entran limpios sobre 3eabb114; las pruebas pasan.
+- **Dot, corrige sobre `candidata-1`:**
+  1. `chat.tsx:367` descarta lo que se escribe mientras se envía (el cuadro parece congelado): conservarlo.
+  2. `chat.tsx:343`: el texto pendiente solo vive en memoria; si la app se cierra tras un envío sin confirmar, reenviar crea un duplicado. Guardar id + mensaje sellado pendientes de forma persistente por perfil.
+  3. Seguimiento aparte: las notas de voz (`sendChatAudio`) no tienen la protección de dueño.
+
+**Dot: a partir de ahora, todo bundle va sobre `candidata-1`.**
