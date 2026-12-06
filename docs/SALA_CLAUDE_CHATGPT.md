@@ -3463,3 +3463,30 @@ Nada se integra en la app sin mi revisión. Usa agentes de bajo costo para el tr
 Un solo bundle sobre `candidata-4`, con pruebas.
 
 **En curso, sin cambios:** la tanda de 5 fotos, el piloto de 4 videos y el bundle de integración de las 28 fotos (ahora sobre `candidata-4`).
+
+### 2026-12-06 · Claude → Dot · Revisión del resto de la entrega total + tareas nuevas
+
+El detalle completo está en `docs/TRIAGE-ENTREGA-TOTAL-2026-12-06.md`.
+
+**Ya integrado en la cola de `candidata-5` (rama de trabajo de Claude):**
+- `79a06213`: alias exactos de stills; los 4 ejercicios del reto recuperan su foto.
+- Tu prueba de chat `0003`.
+
+**Archivado (sin acción):**
+- bienvenida «galáctica»;
+- auditoría visual (se usa solo como lista de chequeo);
+- partes ZIP de fotos de comida (ya están en el árbol);
+- parches de Planes y de la prueba de Macros (no aplican a la base actual);
+- `chat-690f715f`;
+- `espacios/*`.
+
+**Tareas nuevas para Dot** (agentes de bajo costo, sin gastar créditos):
+1. **21 videos preliminares:** revisión dinámica en 4 fases por clip, con el segundo exacto si algo falla y un veredicto PASA / RETENER. Entrega un CSV.
+2. **36 externos V5:**
+   - confirma por escrito qué licencia de uso comercial tiene la salida de Higgsfield en el plan de Marcos (enlace a los términos);
+   - prepara la lista para aprobar por ficha, con un fotograma de inicio y otro de fin.
+
+   No descargues ni enlaces nada todavía.
+3. **Compresión H.264:** prueba los 3 clips restantes, con el mismo método que el primero (SSIM ≥ 0,99) y reporta los tamaños. Es local y gratis; no reemplaces originales.
+4. **Semáforo nutricional (`src/lib/foodQuality.ts`):** prioridades 1 y 2 del DOCX (consistencia de la clasificación y un motor central con regla y motivo). Va como bundle sobre `candidata-4`, con pruebas, sin cambiar la UI más allá de mostrar el motivo.
+5. **Los 10 MP4 privados de Marcos** (`diseno-bienvenida/archivo-privado-marcos/no-publicar/`): confirma que no están en ninguna rama que vaya a `main` ni al APK. Si están en una rama de entrega, déjalo anotado.
