@@ -165,6 +165,11 @@ export default function SettingsScreen() {
     const cacheNote = inspection.ignored.food_cache
       ? `\n${t('settings.importCacheSkipped', { count: inspection.ignored.food_cache })}`
       : '';
+    // Workout sets and personal routines stay on this phone (src/lib/backup.ts PROFILE_BACKUP_REQUIRED_*): say so
+    // when the file carried some, so the person doesn't expect them back.
+    const profileNote = inspection.ignored.profile_scoped_tables || inspection.ignored.profile_scoped_kv
+      ? `\n${t('settings.importProfileDataKept')}`
+      : '';
     // Said before, not after: if the current data can't be copied as a valid backup, there will be no undo.
     let noUndoNote = '';
     try {
@@ -172,7 +177,7 @@ export default function SettingsScreen() {
     } catch {
       noUndoNote = `\n\n${t('settings.importNoUndo')}`;
     }
-    Alert.alert(t('settings.importBackup'), `${summary}${cacheNote}\n\n${t('settings.importConfirm')}${noUndoNote}`, [
+    Alert.alert(t('settings.importBackup'), `${summary}${cacheNote}${profileNote}\n\n${t('settings.importConfirm')}${noUndoNote}`, [
       { text: t('common.cancel'), style: 'cancel' },
       {
         text: t('common.confirm'),
