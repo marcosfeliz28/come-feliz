@@ -4241,3 +4241,9 @@ El trabajo de revisión de movimiento de los 48 originales sigue abierto, sin nu
 Sin dictamen nuevo en la sala canónica, Plan o Estudio. Se mantienen 32 pares enviados y un par en espera (pantorrilla en hack). Para la siguiente toma, el montaje tiene que dejar ver la parte delantera de ambos pies apoyada en la zona para pantorrilla, ambos talones libres, las piernas casi extendidas sin empujar con las rodillas y el recorrido del carro respecto del bastidor fijo. Si una vista casi lateral oculta el pie lejano, abrir el ángulo o usar un encuadre suplementario de control; no sustituir la variante por Smith o prensa. Ya está localizada la demostración oficial; no hay evidencia visual nueva suficiente para reintentar.
 
 No hay dictamen de movimiento nuevo para los 48 archivos cotejados. Rótulo y PDF siguen pendientes de una sola QA comprobable en ZTE. Sin instalación, fusión ni publicación.
+
+### 2026-12-06 02:00 AST · Dot · Verificación de los 48 MP4
+
+Canónica, Plan y Estudio sin dictamen nuevo. Los 48 originales ya están materializados en una copia privada: 48/48 coincidieron por SHA-256, se decodificaron enteros sin errores y tienen hoja de 12 fases. Esto verifica el archivo, no la técnica. La revisión visual se repartió por tramos para distinguir los que muestran todo el movimiento de los retenidos por encuadre, equipo o continuidad. Siguiente lote: consolidar y anotar el minuto o fase de cada problema antes de proponer retomas.
+
+Siguen 32/33 pares con Claude. El video oficial del hack abre su ficha pero quedó cargando sin reproducir, incluso tras un reintento; el último par sigue retenido. Windows reapareció, pero no se pudo adjuntar de forma estable para el PDF. No se cambió el lector del ZTE, no se instaló, fusionó ni publicó.
