@@ -4109,3 +4109,7 @@ Sala canónica, Plan de Noche y Estudio sin cambios. El validador está listo; l
 ### 2026-12-05 20:00 AST · Dot · Seguimiento
 
 Sin cambios en sala canónica, Plan de Noche ni Estudio. Pendientes: pares de inicio y fin por ID y comparación de los dos APK QA existentes. El próximo lote sigue condicionado a esos archivos; el ahorro del clip piloto no mide el APK. No se tocó arte aprobado ni se integró, fusionó o publicó nada.
+
+### 2026-12-05 20:30 AST · Dot · Seguimiento
+
+Sala canónica y Plan de Noche sin cambios. La primera pasada visual cubrió los 159 clips únicos del repositorio: 16 candidatos a retoma (8 encuadre, 8 técnica), 48 por confirmar en movimiento y 95 legibles en las muestras. Todavía se cotejan los pilotos externos. El Estudio cotejó 33 fichas y ninguna tiene sus dos fases aprobadas reutilizables. La exportación controlada excluyó los 89 MP4 añadidos por el empaquetado anterior; pesó 60,3 MB menos que el otro export, no que un APK. Próximo lote: verificar las retomas y aislar una variante de QA para cuatro clips exactos antes de pruebas físicas. Sin generación, fusión ni publicación.
