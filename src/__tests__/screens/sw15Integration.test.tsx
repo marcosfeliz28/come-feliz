@@ -403,6 +403,30 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     expect(() => control(ownExercise('extension-de-rodilla')!.name[locale])).toThrow();
   });
 
+  it.each(['es', 'en'] as const)('keeps one live result announcement when the area and filter change in %s', async (locale) => {
+    await i18n.changeLanguage(locale);
+    await mount(<WorkoutMapScreen />);
+    const liveRegions = () => view().findAll(node =>
+      typeof node.type === 'string' && node.props.accessibilityLiveRegion === 'polite');
+    expect(liveRegions()).toHaveLength(1);
+    expect(visibleText(liveRegions()[0])).toBe(locale === 'es'
+      ? 'Elige una zona para ver sus ejercicios.'
+      : 'Choose an area to see its exercises.');
+
+    const region = sw15ActiveRegions('front').find((item) => item.id === 'pectoral')!;
+    await press(region[locale]);
+    expect(liveRegions()).toHaveLength(1);
+    expect(visibleText(liveRegions()[0])).toBe(locale === 'es'
+      ? '5 ejercicios directos'
+      : '5 targeted exercises');
+
+    await press('Cardio');
+    expect(liveRegions()).toHaveLength(1);
+    expect(visibleText(liveRegions()[0])).toBe(locale === 'es'
+      ? '0 ejercicios directos'
+      : '0 targeted exercises');
+  });
+
   it('el Sóleo elegido de frente redirige a Espalda y conserva la zona exacta', async () => {
     await mount(<WorkoutMapScreen />);
     await press('Sóleo');

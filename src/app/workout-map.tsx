@@ -173,7 +173,7 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
         <Sw15BodyMap side={side} selected={region} onSelect={(selected) => { setId(selected.id); setFocusRequest({ zone: selected.id }); }} />
         {region && (
           <Pressable accessibilityRole="button" onPress={showResults} style={{ minHeight: 48, justifyContent: 'center', paddingHorizontal: 8 }}>
-            <Text accessibilityLiveRegion="polite" style={{ color: c.edMint, fontSize: font.body, fontWeight: '700', textAlign: 'center' }}>
+            <Text style={{ color: c.edMint, fontSize: font.body, fontWeight: '700', textAlign: 'center' }}>
               {region[locale]} · {w.viewResults}
             </Text>
           </Pressable>
