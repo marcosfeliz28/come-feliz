@@ -32,6 +32,17 @@ it('rejects HTTP/Metro and never downloads or opens a URI', async () => {
   expect(mockCopy).not.toHaveBeenCalled();
 });
 
+it.each(['content://other.app/fixture.pdf', 'ftp://example.invalid/fixture.pdf', 'data:application/pdf;base64,AAAA'])(
+  'refuses non-file scheme %s without extracting or copying',
+  async (uri) => {
+    const downloadAsync = jest.fn();
+    mockFromModule.mockReturnValue({ uri, localUri: null, downloadAsync });
+    await expect(materializeBundledLibraryPdf(fixture)).rejects.toThrow('library_pdf_not_bundled');
+    expect(downloadAsync).not.toHaveBeenCalled();
+    expect(mockCopy).not.toHaveBeenCalled();
+  },
+);
+
 it('copies only local fixture and deletes its private copy upon release', async () => {
   mockFromModule.mockReturnValue({ uri: 'assets_library_libraryfixturev1', localUri: 'file:///embedded/asset.pdf' });
   const lease = await materializeBundledLibraryPdf(fixture);
