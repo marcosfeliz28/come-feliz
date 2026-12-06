@@ -1,0 +1,329 @@
+From 4323a646a9d16d946b3c98eb26c14240d91ad467 Mon Sep 17 00:00:00 2001
+From: Come Feliz Internal Verify <internal-verify@localhost>
+Date: Fri, 4 Dec 2026 11:29:46 -0400
+Subject: [PATCH 1/3] Keep pending chat text idempotent across retries
+
+---
+ src/app/chat.tsx                       | 59 ++++++++++++++++++++++----
+ src/lib/__tests__/api.coverage.test.ts | 12 ++++++
+ src/lib/__tests__/chatClient.test.ts   | 26 +++++++++++-
+ src/lib/api.ts                         | 10 +++--
+ src/lib/chatClient.ts                  | 14 +++++-
+ src/lib/session.ts                     |  8 +++-
+ 6 files changed, 111 insertions(+), 18 deletions(-)
+
+diff --git a/src/app/chat.tsx b/src/app/chat.tsx
+index 0d52e751..0c37da98 100644
+--- a/src/app/chat.tsx
++++ b/src/app/chat.tsx
+@@ -8,7 +8,7 @@ import { ChatUnavailable } from '../components/chatUnavailable';
+ import { ChatView, type ChatAudioNote, type ChatPdfNote, type ChatViewState } from '../components/chatView';
+ import { BRAND, FEATURES } from '../config';
+ import { currentLocale } from '../i18n';
+-import { getLinkedAccount } from '../lib/accountState';
++import { getLinkedAccount, subscribeLinkedAccount } from '../lib/accountState';
+ import { servicesDestination } from '../lib/coachRoutes';
+ import { ApiError } from '../lib/api';
+ import {
+@@ -27,7 +27,7 @@ import {
+ } from '../lib/chatAudio';
+ import { chatDeps as deps } from '../lib/chatDeps';
+ import { clearChatPdfCache, saveChatPdf, viewChatPdf } from '../lib/chatFiles';
+-import { fetchChatPdf, loadNewChat, loadOlderChat, loadRecentChat, markChatRead, mergeChat, sendChatAudio, sendChatText, startChat, type ChatMessage, type ChatSession } from '../lib/chatClient';
++import { fetchChatPdf, loadNewChat, loadOlderChat, loadRecentChat, markChatRead, mergeChat, sendChatAudio, prepareChatText, sendPendingChatText, startChat, type PendingChatText, type ChatMessage, type ChatSession } from '../lib/chatClient';
+ import { AUDIO_MAX_SECONDS } from '../lib/chatPayload';
+ import { registerChatPush } from '../lib/chatPush';
+ import { kvGet, kvSet } from '../db/repo';
+@@ -73,6 +73,9 @@ function ChatScreen() {
+   // True while the chat screen has the focus: a PDF that finishes downloading after the person left is not opened.
+   const focused = useRef(false);
+   const [text, setText] = useState('');
++  const pendingText = useRef<PendingChatText | null>(null);
++  const textBusy = useRef<object | null>(null);
++  const chatOwner = useRef<string | null>(null);
+   const [sending, setSending] = useState(false);
+   const [sendError, setSendError] = useState(false);
+   const session = useRef<ChatSession | null>(null);
+@@ -98,8 +101,12 @@ function ChatScreen() {
+ 
+   const refresh = useCallback(async () => {
+     try {
+-      if (!(await getLinkedAccount())) return setState('no_account');
+-      session.current ??= await startChat(deps);
++      const owner = (await getLinkedAccount())?.appUserId;
++      if (!owner) return setState('no_account');
++      chatOwner.current = owner;
++      const activeSession = session.current ?? await startChat(deps);
++      if (chatOwner.current !== owner || (await getLinkedAccount())?.appUserId !== owner) return;
++      session.current = activeSession;
+       let all: ChatMessage[];
+       if (loaded.current.length === 0) {
+         const recent = await loadRecentChat(deps, session.current);
+@@ -109,6 +116,7 @@ function ChatScreen() {
+         const fresh = await loadNewChat(deps, session.current, loaded.current[loaded.current.length - 1]!.seq);
+         all = fresh.length ? mergeChat(loaded.current, fresh) : loaded.current;
+       }
++      if (chatOwner.current !== owner || (await getLinkedAccount())?.appUserId !== owner) return;
+       loaded.current = all;
+       setMessages(all);
+       setState('ready');
+@@ -163,6 +171,21 @@ function ChatScreen() {
+     };
+   }, []);
+ 
++  useEffect(() => subscribeLinkedAccount((account) => {
++    if (chatOwner.current === account?.appUserId) return;
++    chatOwner.current = null;
++    session.current = null;
++    pendingText.current = null;
++    textBusy.current = null;
++    loaded.current = [];
++    setMessages([]);
++    setHasOlder(false);
++    setText('');
++    setSendError(false);
++    setSending(false);
++    setState(account ? 'loading' : 'no_account');
++  }), []);
++
+   // Turning the switch on asks for permission and registers the token; turning it off applies the rule in pushPrefs.ts.
+   const toggleChatPush = async (on: boolean) => {
+     setPushNote(null);
+@@ -297,17 +320,30 @@ function ChatScreen() {
+   };
+ 
+   const send = async () => {
+-    if (!session.current || !text.trim()) return;
++    const activeSession = session.current;
++    const owner = chatOwner.current;
++    if (!activeSession || !owner || !text.trim() || textBusy.current) return;
++    const operation = {};
++    textBusy.current = operation;
++    const stillCurrent = () => mounted.current && textBusy.current === operation && chatOwner.current === owner;
+     setSending(true);
+     setSendError(false);
+     try {
+-      await sendChatText(deps, session.current, text);
++      if ((await getLinkedAccount())?.appUserId !== owner || !stillCurrent()) return;
++      const pending = pendingText.current ?? prepareChatText(deps, activeSession, text, owner);
++      pendingText.current = pending;
++      await sendPendingChatText(deps, pending);
++      if (!stillCurrent()) return;
++      pendingText.current = null;
+       setText('');
+       await refresh();
+     } catch {
+-      setSendError(true);
++      if (stillCurrent()) setSendError(true);
+     } finally {
+-      setSending(false);
++      if (stillCurrent()) {
++        textBusy.current = null;
++        setSending(false);
++      }
+     }
+   };
+ 
+@@ -317,7 +353,12 @@ function ChatScreen() {
+       messages={messages}
+       locale={locale}
+       text={text}
+-      onChangeText={setText}
++      onChangeText={(value) => {
++        if (textBusy.current || value === text) return;
++        pendingText.current = null;
++        setSendError(false);
++        setText(value);
++      }}
+       sending={sending}
+       sendError={sendError}
+       canRecord={!isWeb}
+diff --git a/src/lib/__tests__/api.coverage.test.ts b/src/lib/__tests__/api.coverage.test.ts
+index ab8d85c2..748993e3 100644
+--- a/src/lib/__tests__/api.coverage.test.ts
++++ b/src/lib/__tests__/api.coverage.test.ts
+@@ -8,6 +8,7 @@
+ const mockSession = {
+   getSessionToken: jest.fn(),
+   dropSession: jest.fn(),
++  sessionBelongsTo: jest.fn(),
+ };
+ type Api = typeof import('../api');
+ 
+@@ -19,6 +20,7 @@ function load(apiUrl = 'https://api.test'): Api {
+     jest.doMock('../session', () => ({
+       getSessionToken: (f: unknown) => mockSession.getSessionToken(f),
+       dropSession: (t: string) => mockSession.dropSession(t),
++      sessionBelongsTo: (t: string, owner: string) => mockSession.sessionBelongsTo(t, owner),
+     }));
+     mod = require('../api') as Api;
+   });
+@@ -41,6 +43,16 @@ beforeEach(() => {
+   fetchMock.mockResolvedValue(ok({}));
+ });
+ 
++it('does not resend a pending chat message if session renewal switches profiles', async () => {
++  mockSession.getSessionToken.mockResolvedValueOnce('profile-A-token').mockResolvedValueOnce('profile-B-token');
++  mockSession.sessionBelongsTo.mockImplementation((token, owner) => token === 'profile-A-token' && owner === 'profile-A');
++  fetchMock.mockResolvedValueOnce(fail(401, { error: 'session_expired' }));
++  const box = {} as Parameters<Api['chatSend']>[2];
++  await expect(load().chatSend('same-operation-id', 'text', box, 'profile-A')).rejects.toMatchObject({ code: 'account_changed' });
++  expect(fetchMock).toHaveBeenCalledTimes(1);
++  expect(lastCall().init.headers.Authorization).toBe('Bearer profile-A-token');
++});
++
+ describe('how a request is made', () => {
+   it('without a server address nothing is sent: «not_configured»', async () => {
+     await expect(load('').getCredits()).rejects.toMatchObject({ code: 'not_configured', status: 0 });
+diff --git a/src/lib/__tests__/chatClient.test.ts b/src/lib/__tests__/chatClient.test.ts
+index ac37bb7a..e39864ea 100644
+--- a/src/lib/__tests__/chatClient.test.ts
++++ b/src/lib/__tests__/chatClient.test.ts
+@@ -5,7 +5,7 @@
+  * box from another key is shown as unreadable instead of being trusted.
+  */
+ import { decodeText, encodeText } from '../chatPayload';
+-import { loadChat, loadNewChat, loadOlderChat, loadRecentChat, markChatRead, mergeChat, sendChatAudio, sendChatText, startChat, type ChatDeps, type ChatWireMessage } from '../chatClient';
++import { loadChat, loadNewChat, loadOlderChat, loadRecentChat, markChatRead, mergeChat, prepareChatText, sendPendingChatText, sendChatAudio, sendChatText, startChat, type ChatDeps, type ChatWireMessage } from '../chatClient';
+ import { generateBoxKeys, open, seal, type SealedBox } from '../e2e';
+ 
+ const random = (n: number) => globalThis.crypto.getRandomValues(new Uint8Array(n));
+@@ -59,6 +59,30 @@ describe('chat client', () => {
+     expect(decodeText(open(server.state.messages[0]!.box, coach, phone.publicKey))).toBe('¿Puedo comer mangú en la cena?');
+   });
+ 
++  it('retries encrypted text with the same ID after a lost acknowledgement, but not a new send', async () => {
++    const d = deps(fakeServer(coach.publicKey));
++    const s = await startChat(d);
++    const rows = new Map<string, SealedBox>();
++    let first = true;
++    d.send = async (id, kind, box, owner) => {
++      expect(kind).toBe('text');
++      expect(owner).toBe('profile-A');
++      if (rows.has(id)) expect(rows.get(id)).toEqual(box);
++      else rows.set(id, box);
++      if (first) {
++        first = false;
++        throw new Error('lost acknowledgement');
++      }
++      return { seq: rows.size, createdAt: 1 };
++    };
++    const pending = prepareChatText(d, s, 'same text', 'profile-A');
++    await expect(sendPendingChatText(d, pending)).rejects.toThrow('lost acknowledgement');
++    await sendPendingChatText(d, pending);
++    expect(rows.size).toBe(1);
++    await sendPendingChatText(d, prepareChatText(d, s, 'same text', 'profile-A'));
++    expect(rows.size).toBe(2);
++  });
++
+   it('reads the conversation page by page; an untrusted box is shown as unreadable; marks the coach’s read', async () => {
+     const server = fakeServer(coach.publicKey);
+     const d = deps(server, 2);
+diff --git a/src/lib/api.ts b/src/lib/api.ts
+index 9d73b124..d77d5ef4 100644
+--- a/src/lib/api.ts
++++ b/src/lib/api.ts
+@@ -4,7 +4,7 @@ import { API_URL } from '../config';
+ import type { AiReportPayload } from './aiReport';
+ import type { ChatWireMessage } from './chatClient';
+ import type { SealedBox } from './e2e';
+-import { dropSession, getSessionToken, type SessionResponse } from './session';
++import { dropSession, getSessionToken, sessionBelongsTo, type SessionResponse } from './session';
+ import type { Locale } from './types';
+ 
+ /** Client for the Cloudflare Worker. Contract: docs/API.md */
+@@ -90,14 +90,16 @@ async function sessionToken(): Promise<string> {
+  * POST with `Authorization: Bearer <session>`. If the server says the session expired or is invalid,
+  * gets a new one and retries once (safe for analyze-photo: the retry reuses its Idempotency-Key).
+  */
+-async function authorized<T>(path: string, body: unknown, headers: Record<string, string>, timeoutMs: number): Promise<T> {
++async function authorized<T>(path: string, body: unknown, headers: Record<string, string>, timeoutMs: number, owner?: string): Promise<T> {
+   const token = await sessionToken();
++  if (owner !== undefined && !sessionBelongsTo(token, owner)) throw new ApiError('account_changed', 401);
+   try {
+     return await request<T>(path, body, { ...headers, Authorization: `Bearer ${token}` }, timeoutMs);
+   } catch (error) {
+     if (!(error instanceof ApiError) || (error.code !== 'session_expired' && error.code !== 'session_invalid')) throw error;
+     dropSession(token);
+     const fresh = await sessionToken();
++    if (owner !== undefined && !sessionBelongsTo(fresh, owner)) throw new ApiError('account_changed', 401);
+     return request<T>(path, body, { ...headers, Authorization: `Bearer ${fresh}` }, timeoutMs);
+   }
+ }
+@@ -281,8 +283,8 @@ export function chatRegisterKey(publicKey: string): Promise<{ ok: boolean }> {
+   return authorized('/v1/chat/key', { publicKey }, {}, 15_000);
+ }
+ 
+-export function chatSend(id: string, kind: 'text' | 'audio', box: SealedBox): Promise<{ seq: number; createdAt: number }> {
+-  return authorized('/v1/chat/send', { id, kind, box }, {}, 30_000);
++export function chatSend(id: string, kind: 'text' | 'audio', box: SealedBox, owner?: string): Promise<{ seq: number; createdAt: number }> {
++  return authorized('/v1/chat/send', { id, kind, box }, {}, 30_000, owner);
+ }
+ 
+ export function chatList(after: number, window?: { latest?: boolean; before?: number }): Promise<{ messages: ChatWireMessage[]; more: boolean }> {
+diff --git a/src/lib/chatClient.ts b/src/lib/chatClient.ts
+index 7be09502..6e3ad893 100644
+--- a/src/lib/chatClient.ts
++++ b/src/lib/chatClient.ts
+@@ -20,7 +20,7 @@ export type ChatDeps = {
+   keys: () => Promise<BoxKeys>;
+   info: () => Promise<{ coachBoxKey: string; myKey: string | null }>;
+   registerKey: (publicKey: string) => Promise<unknown>;
+-  send: (id: string, kind: 'text' | 'audio', box: SealedBox) => Promise<{ seq: number; createdAt: number }>;
++  send: (id: string, kind: 'text' | 'audio', box: SealedBox, expectedOwner?: string) => Promise<{ seq: number; createdAt: number }>;
+   /** `after`: forward from a cursor (more = newer exist). `latest` / `before`: the newest page / the page before a message, oldest first (more = older exist). */
+   list: (after: number, window?: { latest?: boolean; before?: number }) => Promise<{ messages: ChatWireMessage[]; more: boolean }>;
+   read: (upTo: number) => Promise<unknown>;
+@@ -118,8 +118,18 @@ export function mergeChat(a: readonly ChatMessage[], b: readonly ChatMessage[]):
+ 
+ const newId = (random: Random) => toBase64Url(random(18));
+ 
++export type PendingChatText = { id: string; box: SealedBox; owner?: string };
++
++export function prepareChatText(deps: ChatDeps, s: ChatSession, text: string, owner?: string): PendingChatText {
++  return { id: newId(deps.random), box: seal(encodeText(text), s.me, [s.coachKey, s.me.publicKey], deps.random), owner };
++}
++
++export function sendPendingChatText(deps: ChatDeps, pending: PendingChatText) {
++  return deps.send(pending.id, 'text', pending.box, pending.owner);
++}
++
+ export function sendChatText(deps: ChatDeps, s: ChatSession, text: string) {
+-  return deps.send(newId(deps.random), 'text', seal(encodeText(text), s.me, [s.coachKey, s.me.publicKey], deps.random));
++  return sendPendingChatText(deps, prepareChatText(deps, s, text));
+ }
+ 
+ export function sendChatAudio(deps: ChatDeps, s: ChatSession, audio: AudioPayload) {
+diff --git a/src/lib/session.ts b/src/lib/session.ts
+index 9918abf0..7ae0e68a 100644
+--- a/src/lib/session.ts
++++ b/src/lib/session.ts
+@@ -14,7 +14,7 @@ export type SessionFetcher = (body: SessionRequest) => Promise<SessionResponse>;
+ export const SESSION_MESSAGE_PREFIX = 'come-feliz/session/v1';
+ const REFRESH_MARGIN_MS = 5 * 60 * 1000;
+ 
+-let current: { token: string; expiresAt: number } | null = null;
++let current: { token: string; expiresAt: number; appUserId: string } | null = null;
+ let pending: Promise<string | null> | null = null;
+ /** Bumped by `resetSession`, so a request started for the previous id doesn't become `current`. */
+ let generation = 0;
+@@ -86,7 +86,7 @@ async function createSession(fetchSession: SessionFetcher): Promise<string | nul
+     const signature = toBase64Url(identity.sign(sessionMessage(appUserId, timestamp)));
+     try {
+       const res = await fetchSession({ appUserId, publicKey: identity.publicKey, timestamp, signature });
+-      if (gen === generation) current = { token: res.token, expiresAt: Date.parse(res.expiresAt) };
++      if (gen === generation) current = { token: res.token, expiresAt: Date.parse(res.expiresAt), appUserId };
+       return res.token;
+     } catch (error) {
+       // Removed from the account (unlinked or revoked from another phone, or the account was deleted):
+@@ -127,6 +127,10 @@ export function getSessionToken(fetchSession: SessionFetcher): Promise<string |
+   return pending;
+ }
+ 
++export function sessionBelongsTo(token: string, appUserId: string): boolean {
++  return current?.token === token && current.appUserId === appUserId;
++}
++
+ /** Forgets `token` after the server rejected it, so the next call gets a new one. */
+ export function dropSession(token: string): void {
+   if (current?.token === token) current = null;

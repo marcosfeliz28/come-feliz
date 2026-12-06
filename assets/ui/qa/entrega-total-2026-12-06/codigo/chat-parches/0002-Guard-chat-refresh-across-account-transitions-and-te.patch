@@ -1,0 +1,194 @@
+From 14f1ce7ac1344aef2ef33b61141beb978130d00e Mon Sep 17 00:00:00 2001
+From: Come Feliz Internal Verify <internal-verify@localhost>
+Date: Fri, 4 Dec 2026 11:30:55 -0400
+Subject: [PATCH 2/3] Guard chat refresh across account transitions and test
+ route retries
+
+---
+ src/__tests__/screens/chatRetry.test.tsx | 107 +++++++++++++++++++++++
+ src/app/chat.tsx                         |  16 +++-
+ 2 files changed, 120 insertions(+), 3 deletions(-)
+ create mode 100644 src/__tests__/screens/chatRetry.test.tsx
+
+diff --git a/src/__tests__/screens/chatRetry.test.tsx b/src/__tests__/screens/chatRetry.test.tsx
+new file mode 100644
+index 00000000..744dd442
+--- /dev/null
++++ b/src/__tests__/screens/chatRetry.test.tsx
+@@ -0,0 +1,107 @@
++import { act, create, type ReactTestRenderer } from 'react-test-renderer';
++import ChatRoute from '../../app/chat';
++import type { ChatDeps } from '../../lib/chatClient';
++import { generateBoxKeys, seal } from '../../lib/e2e';
++import { encodeText } from '../../lib/chatPayload';
++
++let mockOwner = 'A';
++let mockChange: (a: {appUserId: string}) => void;
++let mockDeps: ChatDeps;
++let mockView: import('../../components/chatView').ChatViewProps;
++jest.mock('expo-router', () => ({
++  router: {}, Stack: { Screen: () => null },
++  useFocusEffect: (effect: () => void | (() => void)) => jest.requireActual<typeof import('react')>('react').useEffect(effect, [effect]),
++}));
++jest.mock('expo-audio', () => {
++  const recorder = {};
++  return { useAudioRecorder: () => recorder, useAudioRecorderState: () => ({durationMillis: 0}) };
++});
++jest.mock('../../config', () => ({ BRAND: {}, FEATURES: { chat: true } }));
++jest.mock('../../lib/accountState', () => ({
++  getLinkedAccount: async () => ({ appUserId: mockOwner }),
++  subscribeLinkedAccount: (listener: typeof mockChange) => { mockChange = listener; return () => {}; },
++}));
++jest.mock('../../lib/chatDeps', () => ({ get chatDeps() { return mockDeps; } }));
++jest.mock('../../lib/chatAudio', () => ({ secondsElapsed: () => 0, secondsLeft: () => 0, stopChatAudio: jest.fn() }));
++jest.mock('../../lib/chatFiles', () => ({ clearChatPdfCache: jest.fn() }));
++jest.mock('../../lib/chatPush', () => ({}));
++jest.mock('../../lib/pushPrefs', () => ({}));
++jest.mock('../../lib/api', () => ({ ApiError: Error }));
++jest.mock('../../db/repo', () => ({ kvGet: async () => null }));
++jest.mock('../../components/chatUnavailable', () => ({ ChatUnavailable: () => null }));
++jest.mock('../../components/chatView', () => ({
++  ChatView: (props: typeof mockView) => { mockView = props; return null; },
++}));
++
++const random = (n: number) => globalThis.crypto.getRandomValues(new Uint8Array(n));
++const coach = generateBoxKeys(random);
++const phone = generateBoxKeys(random);
++const type = (value: string) => act(async () => mockView.onChangeText(value));
++const send = () => act(async () => mockView.onSend());
++const change = (id: string) => { mockOwner = id; mockChange({appUserId: id}); };
++let route: ReactTestRenderer;
++function fixture() {
++  const rows = new Map<string, import('../../lib/chatClient').ChatWireMessage>();
++  const send = jest.fn<ReturnType<ChatDeps['send']>, Parameters<ChatDeps['send']>>(async (id, kind, box) => {
++    if (!rows.has(id)) rows.set(id, {seq: rows.size + 1, id, sender:'client', kind, box, createdAt: 1, readAt:null});
++    return {seq: rows.get(id)!.seq, createdAt: 1};
++  });
++  mockDeps = {
++    random, keys: async () => phone, info: async () => ({coachBoxKey:coach.publicKey, myKey:phone.publicKey}),
++    registerKey: async () => {}, send,
++    list: async (after) => ({messages: [...rows.values()].filter((m) => m.seq > after), more:false}),
++    file: async () => { throw Error('not applicable'); }, read: async () => {},
++  };
++  return {rows, send};
++}
++beforeEach(() => { mockOwner = 'A'; });
++afterEach(async () => { await act(async () => route?.unmount()); jest.useRealTimers(); });
++async function open() { await act(async () => { route = create(<ChatRoute />); }); }
++
++it('retries a persisted text without another row, then allows another intentional same-text send', async () => {
++  const { rows, send: transport } = fixture();
++  const original = transport.getMockImplementation()!;
++  transport.mockImplementationOnce(async (...args) => { await original(...args); throw Error('lost ack'); });
++  await open();
++  await type('same text');
++  await send();
++  expect(mockView.sendError).toBe(true);
++  expect(rows.size).toBe(1);
++  await send();
++  expect(mockView.sendError).toBe(false);
++  expect(mockView.messages.map((m) => m.text)).toEqual(['same text']);
++  expect(transport.mock.calls[1]).toEqual(transport.mock.calls[0]);
++  await type('same text');
++  await send();
++  expect(mockView.messages.map((m) => m.text)).toEqual(['same text', 'same text']);
++  expect(transport.mock.calls[2]![0]).not.toBe(transport.mock.calls[0]![0]);
++});
++
++it('discards late send and history results across A to B to A', async () => {
++  jest.useFakeTimers();
++  const { send: transport } = fixture();
++  const old = {seq: 1,id:'old',sender:'coach' as const,kind:'text' as const,createdAt:1,readAt:null,
++    box: seal(encodeText('stale history'), coach, [phone.publicKey], random)};
++  let finishList!: () => void;
++  let finishSend!: () => void;
++  const list = jest.fn<ReturnType<ChatDeps['list']>, Parameters<ChatDeps['list']>>()
++    .mockResolvedValue({messages:[],more:false});
++  mockDeps.list = list;
++  await open();
++  list.mockImplementationOnce(() => new Promise((resolve) => { finishList = () => resolve({messages:[old],more:true}); }));
++  await act(async () => { jest.advanceTimersByTime(15_000); });
++  expect(finishList).toBeDefined();
++  transport.mockImplementationOnce(() => new Promise((resolve) => { finishSend = () => resolve({seq:1,createdAt:1}); }));
++  await type('old draft');
++  await send();
++  expect(mockView.sending).toBe(true);
++  await act(async () => { change('B'); });
++  await act(async () => { change('A'); jest.advanceTimersByTime(15_000); });
++  await type('new draft');
++  await act(async () => { finishList(); finishSend(); });
++  expect(mockView.state).toBe('ready');
++  expect(mockView.text).toBe('new draft');
++  expect(mockView.messages).toEqual([]);
++  expect(mockView.hasOlder).toBe(false);
++  expect(transport).toHaveBeenCalledTimes(1);
++});
+diff --git a/src/app/chat.tsx b/src/app/chat.tsx
+index 0c37da98..efb2dba0 100644
+--- a/src/app/chat.tsx
++++ b/src/app/chat.tsx
+@@ -75,6 +75,7 @@ function ChatScreen() {
+   const [text, setText] = useState('');
+   const pendingText = useRef<PendingChatText | null>(null);
+   const textBusy = useRef<object | null>(null);
++  const chatEpoch = useRef(0);
+   const chatOwner = useRef<string | null>(null);
+   const [sending, setSending] = useState(false);
+   const [sendError, setSendError] = useState(false);
+@@ -100,28 +101,34 @@ function ChatScreen() {
+   const isWeb = Platform.OS === 'web';
+ 
+   const refresh = useCallback(async () => {
++    const epoch = chatEpoch.current;
++    const isCurrent = () => mounted.current && chatEpoch.current === epoch;
+     try {
+       const owner = (await getLinkedAccount())?.appUserId;
++      if (!isCurrent()) return;
+       if (!owner) return setState('no_account');
+       chatOwner.current = owner;
+       const activeSession = session.current ?? await startChat(deps);
+-      if (chatOwner.current !== owner || (await getLinkedAccount())?.appUserId !== owner) return;
++      if ((await getLinkedAccount())?.appUserId !== owner || !isCurrent() || chatOwner.current !== owner) return;
+       session.current = activeSession;
+       let all: ChatMessage[];
++      let older: boolean | undefined;
+       if (loaded.current.length === 0) {
+         const recent = await loadRecentChat(deps, session.current);
+         all = mergeChat(loaded.current, recent.messages);
+-        if (loaded.current.length === 0) setHasOlder(recent.hasOlder);
++        if (loaded.current.length === 0) older = recent.hasOlder;
+       } else {
+         const fresh = await loadNewChat(deps, session.current, loaded.current[loaded.current.length - 1]!.seq);
+         all = fresh.length ? mergeChat(loaded.current, fresh) : loaded.current;
+       }
+-      if (chatOwner.current !== owner || (await getLinkedAccount())?.appUserId !== owner) return;
++      if ((await getLinkedAccount())?.appUserId !== owner || !isCurrent() || chatOwner.current !== owner) return;
++      if (older !== undefined) setHasOlder(older);
+       loaded.current = all;
+       setMessages(all);
+       setState('ready');
+       await markChatRead(deps, all).catch(() => {});
+     } catch (e) {
++      if (!isCurrent()) return;
+       if (e instanceof ApiError && e.code === 'plan_required') return setState('plan_required');
+       setState(e instanceof ApiError && (e.code === 'not_enabled' || e.code === 'not_configured') ? 'off' : 'error');
+     }
+@@ -129,8 +136,10 @@ function ChatScreen() {
+ 
+   const loadOlder = async () => {
+     if (!session.current || loaded.current.length === 0) return;
++    const epoch = chatEpoch.current;
+     try {
+       const older = await loadOlderChat(deps, session.current, loaded.current[0]!.seq);
++      if (!mounted.current || chatEpoch.current !== epoch) return;
+       loaded.current = mergeChat(older.messages, loaded.current);
+       setMessages(loaded.current);
+       setHasOlder(older.hasOlder);
+@@ -173,6 +182,7 @@ function ChatScreen() {
+ 
+   useEffect(() => subscribeLinkedAccount((account) => {
+     if (chatOwner.current === account?.appUserId) return;
++    chatEpoch.current++;
+     chatOwner.current = null;
+     session.current = null;
+     pendingText.current = null;
