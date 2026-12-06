@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "purpose": "Staging template only. It does not clear the production rights gate.",
+  "manifest_source": "assets/supplements/category/sources.json",
+  "clearance_state": "pending_evidence_linkage",
+  "owner_permission_statement": {
+    "message_id": null,
+    "sent_at": "2026-12-03T06:18:37Z",
+    "written_evidence_attached_to_message": false
+  },
+  "evidence": [
+    {
+      "category": "proteinas",
+      "files": ["assets/supplements/category/thumbs/proteinas.webp", "assets/supplements/category/webp/proteinas.webp"],
+      "covered_sha256": ["377e76943f03d9094e8031360f0a8440cfbe68761314a0f3aac40b108f6b028a", "d89af4e60fe0a1d5ba63360c7af8e08e61738589c062c047c9a9fb4ce1d7f05a"],
+      "evidence_uri": null,
+      "permitted_uses": [],
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "status": "pending_evidence_linkage"
+    },
+    {
+      "category": "aminoacidos",
+      "files": ["assets/supplements/category/thumbs/aminoacidos.webp", "assets/supplements/category/webp/aminoacidos.webp"],
+      "covered_sha256": ["3f1be5009c080277882754b69d46d69f71a3c0e210a706f05c8f217ebbd8d8ff", "c483c19d16ea9fea0fa7af6036a7df71491e357a5931efce54193f40580f8812"],
+      "evidence_uri": null,
+      "permitted_uses": [],
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "status": "pending_evidence_linkage"
+    },
+    {
+      "category": "vitaminas",
+      "files": ["assets/supplements/category/thumbs/vitaminas.webp", "assets/supplements/category/webp/vitaminas.webp"],
+      "covered_sha256": ["c0d10e432076c1fd0098a418f3213a2e79fe75e267e8efdc7964065270709f28", "c871adb5b80ca37e4fe51ebed94cd5cf1e1f329ee3b8aa046c7e193fc3c29173"],
+      "evidence_uri": null,
+      "permitted_uses": [],
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "status": "pending_evidence_linkage"
+    },
+    {
+      "category": "minerales",
+      "files": ["assets/supplements/category/thumbs/minerales.webp", "assets/supplements/category/webp/minerales.webp"],
+      "covered_sha256": ["86158ae8c6bb57d520ab4ad3ba10ce570a8ed7b9fdad7b16661d2ea89143ee00", "17d5e64e5cdf9a68ced5bae084833538bf554452cfbd4661220d31d6bb347725"],
+      "evidence_uri": null,
+      "permitted_uses": [],
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "status": "pending_evidence_linkage"
+    },
+    {
+      "category": "acidos-grasos",
+      "files": ["assets/supplements/category/thumbs/acidos_grasos.webp", "assets/supplements/category/webp/acidos_grasos.webp"],
+      "covered_sha256": ["3f9a7bbe6d65d932a5a47456d84bb7594bb2dc64926a85ab206190760dbfc63e", "68586ed49687248f8ddc331fba68ea1a352c20f6d405eb86967a368b4e53aa74"],
+      "evidence_uri": null,
+      "permitted_uses": [],
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "status": "pending_evidence_linkage"
+    },
+    {
+      "category": "rendimiento",
+      "files": ["assets/supplements/category/thumbs/rendimiento.webp", "assets/supplements/category/webp/rendimiento.webp"],
+      "covered_sha256": ["4e1d4e5f98fe7a2947d896519e43a6e86511fa838c5ab9dab530cc534b1331e7", "181278d3b7c85812a881a8f1fe905f67bcbbe020d0a3fada4a0e57bf8b603efb"],
+      "evidence_uri": null,
+      "permitted_uses": [],
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "status": "pending_evidence_linkage"
+    },
+    {
+      "category": "plantas",
+      "files": ["assets/supplements/category/thumbs/plantas.webp", "assets/supplements/category/webp/plantas.webp"],
+      "covered_sha256": ["3cafd5b0f28753923677ac7972216513c25d4052f8fe91d5141e17c297a01e1d", "b0e8720e0821a7f17be0bfb51ae6820b95d93a426cab1d82639dd6e6f8238149"],
+      "evidence_uri": null,
+      "permitted_uses": [],
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "status": "pending_evidence_linkage"
+    },
+    {
+      "category": "probioticos",
+      "files": ["assets/supplements/category/thumbs/probioticos.webp", "assets/supplements/category/webp/probioticos.webp"],
+      "covered_sha256": ["eab13d88ae163886655f2bf10c35149282ac458e8d613b153dee46a61b60d98a", "728a4611e23aad7204e07a790ba4cc3c13988a133819f872c7a72c58d5cf030b"],
+      "evidence_uri": null,
+      "permitted_uses": [],
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "status": "pending_evidence_linkage"
+    },
+    {
+      "category": "otros",
+      "files": ["assets/supplements/category/thumbs/otros.webp", "assets/supplements/category/webp/otros.webp"],
+      "covered_sha256": ["23da00d71606a45fbf40a8366753d1f5f4816679ecf56a424799bca3b4b4d947", "418c1822e8366a4e2eacc41eec25aed905941e632e474f544b6d8cb3af146c08"],
+      "evidence_uri": null,
+      "permitted_uses": [],
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "status": "pending_evidence_linkage"
+    }
+  ]
+}

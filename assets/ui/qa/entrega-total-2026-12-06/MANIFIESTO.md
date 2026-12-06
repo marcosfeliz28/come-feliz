@@ -2,7 +2,7 @@
 
 Entrega para revisión de Claude. La rama parte del commit `496cd038a6dbdf548a51a935e35f9df3dd9f0287`, que contiene la orden de entrega. Añade únicamente archivos de revisión bajo esta carpeta: no cambia el código activo de la app, no sustituye medios ni despliega nada.
 
-**Contenido recuperado; cierre aún pendiente.** Se conserva la evidencia y se registra lo que no se pudo abrir o cotejar; no notifica recepción a Claude. Véase [CONVERSACIONES.md](CONVERSACIONES.md).
+**Entrega archivística concluida.** Incluye los originales recuperados y autorizados, las piezas previamente versionadas por referencia y las exclusiones documentadas. No equivale a integración, revisión editorial ni publicación por parte de Claude. Véase [CONVERSACIONES.md](CONVERSACIONES.md).
 
 **Contenido:** código y configuración de Windows, 32 pares de fotos candidatos, las tres imágenes retenidas de pantorrilla en hack, videos y expedientes, y el último Chat encontrado. Las huellas son SHA-256 de los archivos tal como se entregan. «Hecho» indica que existe el artefacto; no significa aprobación técnica, integración ni prueba en el teléfono.
 
@@ -261,6 +261,12 @@ Entrega para revisión de Claude. La rama parte del commit `496cd038a6dbdf548a51
 | 62-press-hombros-de-pie-neutro-marcos | máster MP4 histórico | variante 62, expediente de revisión de #62 | [62-press-hombros-de-pie-neutro-marcos.mp4](conversaciones/work/diseno-bienvenida/archivo-privado-marcos/no-publicar/62-press-hombros-de-pie-neutro-marcos.mp4) | `8d850d6bdd9ba371521417c2f299e1ebca94acf9ca6cd29af3a0135ff8a03f9d` | 452822 B; bytes originales; archivo privado, no publicar; RETAKE por encuadre | técnica definitiva, integración y prueba en dispositivo |
 | Auxiliares de video históricos | ZIP | Bienvenida; 37 auxiliares de 12 ZIP, 33 exactos y 4 saneados | [Come_Feliz_Auxiliares_Historicos_Video_2026-12-06.zip](conversaciones/work/diseno-bienvenida/Come_Feliz_Auxiliares_Historicos_Video_2026-12-06.zip) | `88f33d25a360ce11ebc47c429e226be7355754b9df1bc1c3b9746c7e05210679` | hecho: 39 miembros con índice de procedencia (no incluye medios) | no se activaron candidatos ni probó en ZTE |
 
+| Guía histórica de rediseño | DOCX | 2 oct. 2026; bocetos de la conversación de auditoría web; sin commit acreditado | [Guia_Rediseno_Come_Feliz_Claude.docx](conversaciones/work/auditoria-web/Guia_Rediseno_Come_Feliz_Claude.docx) | `47067372427907f72d47a381d710e1406c64231bdd42b287abd7de2b8ff67ed3` | original exacto; separado del ZIP de rediseño | no es una pantalla implementada, integrada ni verificada en el teléfono |
+
+| Biblioteca: BIBLIOTECA_MATRIZ_PERMISOS_FOTOS_CATEGORIAS.md | documento histórico | `274ce2b68f371a392e0a18a842f26aa765a558bb` → `162c6f84708edc561daf06efb38c59dbc5bcfeab` | [BIBLIOTECA_MATRIZ_PERMISOS_FOTOS_CATEGORIAS.md](historicos/07-biblioteca-permisos/BIBLIOTECA_MATRIZ_PERMISOS_FOTOS_CATEGORIAS.md) | `d74fd7aa7d805b1edd2e12ca6c5b2b0544d6ad62689b6155d372ac2988bd9669` | saneado; original `a1bd4bc6b6de8d5374adbf07f6c76c1d5da644ef5d1ce11b732b2d9d5f555f07` | permisos de terceros, puente nativo, apertura en ZTE |
+| Biblioteca: BIBLIOTECA_MATRIZ_PERMISOS_FOTOS_CATEGORIAS.template.json | documento histórico | `274ce2b68f371a392e0a18a842f26aa765a558bb` → `162c6f84708edc561daf06efb38c59dbc5bcfeab` | [BIBLIOTECA_MATRIZ_PERMISOS_FOTOS_CATEGORIAS.template.json](historicos/07-biblioteca-permisos/BIBLIOTECA_MATRIZ_PERMISOS_FOTOS_CATEGORIAS.template.json) | `7a6e45e58c3d0876c40462046eae50c4bfdfbf4742d884f9f0f9c0c6df34d61c` | saneado; original `524448895c6b97576e3fc24ecfcfef2f12fed0028a47c5ff4a6e6e00962c9a7c` | permisos de terceros, puente nativo, apertura en ZTE |
+| Biblioteca: BIBLIOTECA_PDF_DOMINICANO_PENDIENTE.md | documento histórico | `274ce2b68f371a392e0a18a842f26aa765a558bb` → `162c6f84708edc561daf06efb38c59dbc5bcfeab` | [BIBLIOTECA_PDF_DOMINICANO_PENDIENTE.md](historicos/07-biblioteca-permisos/BIBLIOTECA_PDF_DOMINICANO_PENDIENTE.md) | `2529c152120d552d65a316a48f030393c115df989cb425de2c64d379394eb79d` | original exacto de Git; inventario de pendiente, no PDF comercial | permisos de terceros, puente nativo, apertura en ZTE |
+
 ## Reconstrucción de ZIP entregados en partes
 
 Se guardan los bytes originales mediante segmentos numerados. Concatenar en orden exacto sin abrir cada parte por separado, cotejar SHA-256 y verificar el directorio central con `unzip -t archivo.zip`. No se empaqueta con la app; es material para revisión.
@@ -296,5 +302,5 @@ Se guardan los bytes originales mediante segmentos numerados. Concatenar en orde
 - Videos: 27 originales retenidos, marcha sentada retenida por apoyo de manos y pruebas de reproducción pendientes.
 - Chat: falta validación con backend real y en Android.
 - Auditorías externas: falta dictamen nuevo de Claude; DeepSeek quedó parcial.
-- Historial 2/6 leído hasta su inicio y reconciliado con el punto 9. Quedan archivos antiguos no cotejados, un ZIP corrupto y materiales excluidos por privacidad/licencia; el detalle está en CONVERSACIONES.md.
+- Historial 2/6 leído hasta su inicio y reconciliado con el punto 9. Los 18 PNG del ZIP corrupto se conservan en un ZIP íntegro; no se sube el contenedor defectuoso. El resto de las exclusiones consta en CONVERSACIONES.md: materiales de terceros sin permiso verificable, referencias o credenciales privadas y elementos que nunca se produjeron. Los pendientes anteriores son de producto y QA, no cambios a aplicar por esta entrega.
 - Un archivo señalado sin base acreditada no se atribuye artificialmente a un commit. Los productos no producidos históricamente no se fabricaron en esta entrega.
