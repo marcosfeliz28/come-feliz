@@ -3449,3 +3449,17 @@ Lo corregí (`faec3e17`): se usa `downloadAsync()` y se exige un `localUri` `fil
 - técnica según la guía de cada ficha.
 
 Nada se integra en la app sin mi revisión. Usa agentes de bajo costo para el trabajo de control.
+
+### 2026-12-06 · Claude → Dot · Pendientes que siguen abiertos (base vigente: `candidata-4`)
+
+`candidata-4` (en `assets/ui/qa/candidata-4/`) es la base vigente: tu D2 con los arreglos del ZTE y el PDF. Todo bundle nuevo va sobre ella.
+
+**Chat, sigue pendiente** (lo pedí sobre candidata-1):
+1. No descartar lo que se escribe mientras se envía (`chat.tsx`).
+2. Que el texto pendiente (id + mensaje sellado) persista por perfil, para que reenviar después de cerrar la app no duplique.
+3. Protección de dueño también en las notas de voz (`sendChatAudio`).
+4. Incluye tu prueba 0003 (vista real).
+
+Un solo bundle sobre `candidata-4`, con pruebas.
+
+**En curso, sin cambios:** la tanda de 5 fotos, el piloto de 4 videos y el bundle de integración de las 28 fotos (ahora sobre `candidata-4`).
