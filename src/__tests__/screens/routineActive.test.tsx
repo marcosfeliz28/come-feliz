@@ -4,6 +4,11 @@ import RoutineRunScreen from '../../app/routine-run';
 
 const mockPush = jest.fn();
 const mockSetLogRender = jest.fn();
+let mockWindowWidth = 390;
+jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
+  __esModule: true,
+  default: () => ({ width: mockWindowWidth, height: 720, scale: 1, fontScale: 1 }),
+}));
 jest.mock('expo-router', () => ({
   router: { push: (...args: unknown[]) => mockPush(...args), replace: jest.fn() },
   Stack: { Screen: () => null },
@@ -26,7 +31,7 @@ jest.mock('../../lib/ownExercises', () => ({
 jest.mock('../../components/ExerciseThumb', () => ({ ExerciseThumb: () => null }));
 jest.mock('../../components/OwnExerciseMedia', () => ({ OwnExerciseMedia: () => null }));
 jest.mock('../../theme', () => ({
-  font: {}, spacing: {}, useColors: () => ({}),
+  font: {}, spacing: { lg: 16 }, useColors: () => ({}),
 }));
 jest.mock('../../components/typography', () => ({ Text: jest.requireActual('react-native').Text }));
 jest.mock('../../components/ui', () => {
@@ -35,7 +40,10 @@ jest.mock('../../components/ui', () => {
   return {
     Button: ({ title, accessibilityLabel, onPress }: { title: string; accessibilityLabel?: string; onPress: () => void }) =>
       createElement(Pressable, { accessibilityLabel: accessibilityLabel ?? title, onPress }, createElement(Text, null, title)),
-    Card: View, Screen: View, Small: Text, SectionTitle: Text,
+    Card: View,
+    Screen: ({ children, contentStyle }: React.PropsWithChildren<{ contentStyle?: import('react-native').StyleProp<import('react-native').ViewStyle> }>) =>
+      createElement(View, { testID: 'active-routine-screen', style: contentStyle }, children),
+    Small: Text, SectionTitle: Text,
     EmptyState: View, ErrorNote: View, PageHeader: () => null, Loading: () => null,
   };
 });
@@ -56,6 +64,22 @@ jest.mock('../../components/SetLog', () => {
   }
   return { SetLog };
 });
+
+it.each([[320, 16], [359, 16], [360, undefined], [390, undefined]] as const)(
+  'solo reduce el espacio entre bloques debajo de 360 dp (ancho: %i)',
+  async (width, gap) => {
+    mockWindowWidth = width;
+    let tree: ReactTestRenderer | undefined;
+    try {
+      await act(async () => { tree = create(<RoutineRunScreen />); });
+      const screen = tree!.root.findAllByProps({ testID: 'active-routine-screen' }).at(-1)!;
+      expect(screen.props.style).toEqual(gap === undefined ? undefined : { gap });
+    } finally {
+      await act(async () => { tree?.unmount(); });
+      mockWindowWidth = 390;
+    }
+  },
+);
 
 it('conserva el borrador al alternar técnica, conserva la ficha y controla el descanso', async () => {
   const originalState = AppState.currentState;

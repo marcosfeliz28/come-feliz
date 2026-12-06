@@ -1,7 +1,7 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, AppState, View } from 'react-native';
+import { AccessibilityInfo, AppState, useWindowDimensions, View } from 'react-native';
 
 import { ExerciseThumb } from '../components/ExerciseThumb';
 import { OwnExerciseMedia } from '../components/OwnExerciseMedia';
@@ -35,6 +35,7 @@ function TargetLine({ item }: { item: RoutineItem }) {
  * the sets logged in this run (since it started) and the records beaten in it.
  */
 export default function RoutineRunScreen() {
+  const { width } = useWindowDimensions();
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
@@ -161,7 +162,7 @@ export default function RoutineRunScreen() {
   const savedHere = [...summaryStepById.values()].filter((step) => step === index).length;
 
   return (
-    <Screen>
+    <Screen contentStyle={width < 360 ? { gap: spacing.lg } : undefined}>
       <Stack.Screen options={{ title: '' }} />
       <PageHeader
         eyebrow={t('routines.run.step', { n: index + 1, total: steps.length })}
