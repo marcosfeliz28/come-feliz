@@ -5,9 +5,12 @@ import { ROUTINE_LIMITS, type Routine } from '../../lib/routines';
 const mockParams: { id?: string; add?: string } = {};
 let mockLocale: 'es' | 'en';
 let mockRoutines: Routine[];
-const mockWrite = jest.fn(async (_routines: Routine[]) => undefined);
+const mockWrite = jest.fn(async (_routines: Routine[], _owner?: string) => undefined);
+let mockOwner = 'synthetic-owner';
+let mockWriteFailures = 0;
+const mockBack = jest.fn();
 jest.mock('expo-router', () => ({
-  router: { back: jest.fn() }, Stack: { Screen: () => null },
+  router: { back: () => mockBack() }, Stack: { Screen: () => null },
   useLocalSearchParams: () => mockParams,
 }));
 jest.mock('react-i18next', () => ({
@@ -26,9 +29,17 @@ jest.mock('../../lib/routineStore', () => ({
   newRoutineId: (() => { let id = 0; return () => String(++id); })(),
 }));
 jest.mock('../../lib/personalRoutineUi', () => ({
-  openPersonalRoutineUiSession: async () => ({ ownerAppUserId: 'synthetic-owner', permit: {}, routines: mockRoutines }),
-  savePersonalRoutineUiSession: (_session: unknown, routines: Routine[]) => mockWrite(routines),
+  openPersonalRoutineUiSession: async () => ({ ownerAppUserId: mockOwner, permit: { owner: mockOwner }, routines: mockRoutines }),
+  savePersonalRoutineUiSession: async (session: { permit: { owner: string } }, routines: Routine[]) => {
+    // A stale permit (another owner now, or a failure injected by the test) is refused, like the real store does.
+    if (mockWriteFailures > 0 || session.permit.owner !== mockOwner) {
+      mockWriteFailures = Math.max(0, mockWriteFailures - 1);
+      throw new Error('personal_routine_owner_changed');
+    }
+    return mockWrite(routines, session.permit.owner);
+  },
 }));
+jest.mock('react-native/Libraries/Alert/Alert', () => ({ alert: jest.fn() }));
 jest.mock('../../lib/exerciseThumb', () => ({ exerciseThumb: () => undefined }));
 jest.mock('../../lib/workoutDisplay', () => ({ timedUnit: () => null }));
 jest.mock('../../components/ExerciseThumb', () => ({ ExerciseThumb: () => null }));
@@ -65,6 +76,9 @@ beforeEach(() => {
   mockLocale = 'es';
   mockRoutines = [{ id: 'qa-routine', name: 'QA', items: [existing], createdAt: 1, updatedAt: 1 }];
   mockWrite.mockClear();
+  mockBack.mockClear();
+  mockOwner = 'synthetic-owner';
+  mockWriteFailures = 0;
 });
 afterEach(async () => { await act(async () => tree?.unmount()); });
 
@@ -97,4 +111,38 @@ it('stages a new exercise but does not save without confirmation', async () => {
   await open();
   expect(sets().map((item) => item.props.value)).toEqual(['4', '3']);
   expect(mockWrite).not.toHaveBeenCalled();
+});
+
+const pressSave = async () => {
+  const save = tree.root.findAll((node) => node.props.accessibilityLabel === 'routines.save' && typeof node.props.onPress === 'function')[0];
+  await act(async () => { await save.props.onPress(); });
+};
+
+it('reloads a stale permit on a save failure and saves the same draft, without losing it', async () => {
+  mockParams.add = 'bench';
+  await open();
+  mockWriteFailures = 1;
+  await pressSave();
+  expect(mockWrite).toHaveBeenCalledTimes(1);
+  expect(mockWrite.mock.calls[0][0][0].items.map((item) => item.exercise)).toEqual(['sentadilla-al-aire', 'bench']);
+  expect(mockBack).toHaveBeenCalledTimes(1);
+});
+
+it('if the profile changed, keeps the draft on screen with a message and never saves it into the other profile', async () => {
+  mockParams.add = 'bench';
+  await open();
+  mockOwner = 'synthetic-other-owner';
+  await pressSave();
+  expect(mockWrite).not.toHaveBeenCalled();
+  expect(mockBack).not.toHaveBeenCalled();
+  expect(JSON.stringify(tree.toJSON())).toContain('routines.ownerChangedDraft');
+  expect(sets().map((item) => item.props.value)).toEqual(['4', '3']);
+  // Still the other profile: nothing is saved.
+  await pressSave();
+  expect(mockWrite).not.toHaveBeenCalled();
+  // The same profile is back: the draft is saved to it.
+  mockOwner = 'synthetic-owner';
+  await pressSave();
+  expect(mockWrite).toHaveBeenCalledWith(expect.any(Array), 'synthetic-owner');
+  expect(mockBack).toHaveBeenCalledTimes(1);
 });

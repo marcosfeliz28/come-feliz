@@ -1826,6 +1826,8 @@ export const en: Translation = {
     deleteConfirm: 'Delete this routine?',
     deleteA11y: 'Delete the routine {{name}}',
     saveError: 'Could not save. Try again.',
+    ownerChangedDraft: 'The profile on this phone changed while you were editing, so this routine was not saved. Your draft is still here: go back to your profile to save it.',
+    editedGone: 'This routine is no longer in your routines, so it was not saved. Your draft is still here.',
     privacy: 'Your routines are kept on this phone only. Nobody else receives them.',
     legacy: {
       title: 'Earlier routines on this phone',

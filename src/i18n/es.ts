@@ -1824,6 +1824,8 @@ export const es = {
     deleteConfirm: '¿Borrar esta rutina?',
     deleteA11y: 'Borrar la rutina {{name}}',
     saveError: 'No se pudo guardar. Inténtalo de nuevo.',
+    ownerChangedDraft: 'Cambió el perfil de este teléfono mientras editabas, así que esta rutina no se guardó. Tu borrador sigue aquí: vuelve a tu perfil para guardarlo.',
+    editedGone: 'Esta rutina ya no está en tus rutinas, así que no se guardó. Tu borrador sigue aquí.',
     privacy: 'Tus rutinas se guardan en este teléfono. No se envían a nadie.',
     legacy: {
       title: 'Rutinas de antes en este teléfono',
