@@ -33,7 +33,7 @@ it('rejects HTTP/Metro and never downloads or opens a URI', async () => {
 });
 
 it('copies only local fixture and deletes its private copy upon release', async () => {
-  mockFromModule.mockReturnValue({ uri: 'https://example.invalid/unused', localUri: 'file:///embedded/asset.pdf' });
+  mockFromModule.mockReturnValue({ uri: 'assets_library_libraryfixturev1', localUri: 'file:///embedded/asset.pdf' });
   const lease = await materializeBundledLibraryPdf(fixture);
   expect(lease.contentUri).toBe(mockTarget.contentUri);
   expect(mockDirectory).toHaveBeenCalledWith('file:///private/cache/', 'library-pdf');
@@ -43,8 +43,33 @@ it('copies only local fixture and deletes its private copy upon release', async 
   expect(mockTarget.delete).toHaveBeenCalledTimes(1);
 });
 
+it.each([
+  ['a bare res/raw resource name', 'assets_library_libraryfixturev1'],
+  ['an android_res URI', 'file:///android_res/raw/assets_library_libraryfixturev1.pdf'],
+])('extracts the embedded release asset from %s before copying it', async (_label, uri) => {
+  const asset: { uri: string; localUri: string | null; downloadAsync: jest.Mock } = {
+    uri,
+    localUri: null,
+    downloadAsync: jest.fn(async () => {
+      asset.localUri = 'file:///data/user/0/app/cache/ExponentAsset-abc.pdf';
+      return asset;
+    }),
+  };
+  mockFromModule.mockReturnValue(asset);
+  const lease = await materializeBundledLibraryPdf(fixture);
+  expect(asset.downloadAsync).toHaveBeenCalledTimes(1);
+  expect(mockCopy).toHaveBeenCalledWith(mockTarget, { overwrite: true });
+  expect(lease.contentUri).toBe(mockTarget.contentUri);
+});
+
+it('rejects an embedded asset that still has no local file after extraction', async () => {
+  mockFromModule.mockReturnValue({ uri: 'assets_library_libraryfixturev1', localUri: null, downloadAsync: jest.fn(async () => undefined) });
+  await expect(materializeBundledLibraryPdf(fixture)).rejects.toThrow('library_pdf_not_bundled');
+  expect(mockCopy).not.toHaveBeenCalled();
+});
+
 it('deletes a failed temporary copy without masking the failure', async () => {
-  mockFromModule.mockReturnValue({ uri: 'file:///embedded/synthetic.pdf', localUri: null });
+  mockFromModule.mockReturnValue({ uri: 'file:///embedded/synthetic.pdf', localUri: 'file:///embedded/synthetic.pdf' });
   mockCopy.mockImplementationOnce(async () => {
     mockTarget.exists = true;
     throw new Error('copy-failed');

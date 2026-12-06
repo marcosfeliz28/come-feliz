@@ -12,8 +12,14 @@ export async function materializeBundledLibraryPdf(
 ): Promise<LibraryPdfLease> {
   const moduleId = ASSET_MODULES[descriptor.assetKey];
   const asset = Asset.fromModule(moduleId);
-  // A packaged asset has a local file URI. Do not allow Metro/HTTP downloads.
-  const localUri = asset.localUri ?? asset.uri;
+  // Never fetch over the network (Metro dev server or any remote URL).
+  if (/^https?:/i.test(asset.uri)) throw new Error('library_pdf_not_bundled');
+  // In a release APK the PDF lives in res/raw and `uri` is a bare resource name
+  // (or file:///android_res/...), with no `localUri` yet. downloadAsync() copies
+  // that embedded resource to the private cache on the device; it reads the APK,
+  // not the network, because http(s) was rejected above.
+  if (!asset.localUri) await asset.downloadAsync();
+  const localUri = asset.localUri ?? '';
   if (!localUri.startsWith('file://')) throw new Error('library_pdf_not_bundled');
 
   const cache = new Directory(Paths.cache, 'library-pdf');
