@@ -8,6 +8,9 @@ import i18n from '../../../i18n';
 const mockGoals = { kcal: 2100, protein: 150, carbs: 220, fat: 70, waterMl: 2500, custom: false };
 let mockStoreState: { profile: null | Record<string, unknown>; goals: null | typeof mockGoals } = { profile: null, goals: null };
 
+jest.mock('../../../config', () => ({ FEATURES: { qaMacrosAdvanced: false } }));
+const mockFeatures = (jest.requireMock('../../../config') as { FEATURES: { qaMacrosAdvanced: boolean } }).FEATURES;
+
 jest.mock('../../../store/app', () => ({
   useApp: (selector: (state: typeof mockStoreState) => unknown) => selector(mockStoreState),
 }));
@@ -44,13 +47,14 @@ jest.mock('../MacrosSimple', () => ({
 beforeEach(async () => {
   await i18n.changeLanguage('es');
   mockStoreState = { profile: null, goals: null };
+  mockFeatures.qaMacrosAdvanced = false;
 });
 
 jest.mock('../MacrosAdvanced', () => ({
-  MacrosAdvanced: ({ goals: value }: { goals: typeof mockGoals | null }) => {
+  MacrosAdvanced: ({ decision, goals: value }: { decision: { access: string; reason: string }; goals: typeof mockGoals | null }) => {
     const mockReact = jest.requireActual<typeof import('react')>('react');
     const { Text: MockText } = jest.requireActual<typeof import('react-native')>('react-native');
-    return mockReact.createElement(MockText, null, `advanced-${value?.kcal ?? 'empty'}`);
+    return mockReact.createElement(MockText, null, `advanced-${value?.kcal ?? 'empty'}-${decision.access}-${decision.reason}`);
   },
 }));
 
@@ -60,14 +64,14 @@ test('guest result survives Simple → Advanced → Simple without profile write
 
   expect(renderer!.root.findAllByProps({ children: 'guest-ready' }).length).toBeGreaterThan(0);
   act(() => renderer!.root.findByProps({ accessibilityLabel: 'calculate' }).props.onPress());
-  expect(renderer!.root.findAllByProps({ children: 'advanced-2100' }).length).toBeGreaterThan(0);
+  expect(renderer!.root.findAllByProps({ children: 'advanced-2100-denied-not_owned' }).length).toBeGreaterThan(0);
 
   act(() => renderer!.root.findByProps({ accessibilityLabel: 'Avanzado · De pago' }).props.onPress());
   const wrappersAfterAdvance = renderer!.root.findAll((node) => node.type === View && node.props.style?.display === 'none');
   expect(wrappersAfterAdvance).toHaveLength(1);
 
   act(() => renderer!.root.findByProps({ accessibilityLabel: 'Simple · Gratis' }).props.onPress());
-  expect(renderer!.root.findAllByProps({ children: 'advanced-2100' }).length).toBeGreaterThan(0);
+  expect(renderer!.root.findAllByProps({ children: 'advanced-2100-denied-not_owned' }).length).toBeGreaterThan(0);
 
   act(() => renderer!.unmount());
 });
@@ -85,7 +89,7 @@ test('an existing custom goal is preserved instead of being recalculated', () =>
 
   expect(renderer!.root.findAllByProps({ children: 'profile-ready' }).length).toBeGreaterThan(0);
   expect(renderer!.root.findAllByProps({ children: 'initial-1999' }).length).toBeGreaterThan(0);
-  expect(renderer!.root.findAllByProps({ children: 'advanced-1999' }).length).toBeGreaterThan(0);
+  expect(renderer!.root.findAllByProps({ children: 'advanced-1999-denied-not_owned' }).length).toBeGreaterThan(0);
 
   act(() => renderer!.unmount());
 });
@@ -104,10 +108,24 @@ test('the Macros entry updates its copy and preserves the guest result when chan
     expect(renderer.root.findAllByProps({ eyebrow: 'Macros', title: 'Clear guidance, at your pace' })).not.toHaveLength(0);
     expect(renderer.root.findAllByProps({ subtitle: 'Simple works without an account. Advanced has separate access, and you never have to join a challenge.' })).not.toHaveLength(0);
     expect(renderer.root.findByProps({ accessibilityLabel: 'Advanced · Paid' })).toBeDefined();
-    expect(renderer.root.findAllByProps({ children: 'advanced-2100' }).length).toBeGreaterThan(0);
+    expect(renderer.root.findAllByProps({ children: 'advanced-2100-denied-not_owned' }).length).toBeGreaterThan(0);
     act(() => renderer.root.findByProps({ accessibilityLabel: 'Simple · Free' }).props.onPress());
     expect(renderer.root.findAllByProps({ children: 'guest-ready' }).length).toBeGreaterThan(0);
     expect(renderer.root.findAllByProps({ accessibilityLabel: 'Avanzado · De pago' })).toHaveLength(0);
+  } finally {
+    act(() => renderer.unmount());
+  }
+});
+
+test('the offline QA build grants only the local synthetic Macros capability', () => {
+  mockFeatures.qaMacrosAdvanced = true;
+  let renderer!: ReactTestRenderer;
+  act(() => { renderer = create(<MacrosScreen />); });
+  try {
+    expect(renderer.root.findAllByProps({ children: 'advanced-empty-granted-local_capability' })).not.toHaveLength(0);
+    act(() => renderer.root.findByProps({ accessibilityLabel: 'calculate' }).props.onPress());
+    expect(renderer.root.findAllByProps({ children: 'advanced-2100-granted-local_capability' })).not.toHaveLength(0);
+    expect(mockStoreState).toEqual({ profile: null, goals: null });
   } finally {
     act(() => renderer.unmount());
   }

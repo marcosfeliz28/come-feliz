@@ -5,6 +5,7 @@ import { View } from 'react-native';
 import { MacrosAdvanced } from '../components/macros/MacrosAdvanced';
 import { MacrosSimple } from '../components/macros/MacrosSimple';
 import { PageHeader, Screen, Segmented } from '../components/ui';
+import { FEATURES } from '../config';
 import type { AccessDecision } from '../lib/accessContract';
 import { calculateGoals } from '../lib/nutrition';
 import type { Goals } from '../lib/types';
@@ -17,6 +18,13 @@ const MACROS_ADVANCED_UNAVAILABLE: AccessDecision = Object.freeze({
   access: 'denied',
   reason: 'not_owned',
   verification: 'none',
+  needsRefresh: false,
+});
+
+const MACROS_ADVANCED_QA_LOCAL: AccessDecision = Object.freeze({
+  access: 'granted',
+  reason: 'local_capability',
+  verification: 'local',
   needsRefresh: false,
 });
 
@@ -50,7 +58,10 @@ export default function MacrosScreen() {
         <MacrosSimple baseProfile={profile} initialGoals={existingGoals} onResult={setEphemeralGoals} />
       </View>
       <View style={mode === 'advanced' ? undefined : { display: 'none' }}>
-        <MacrosAdvanced decision={MACROS_ADVANCED_UNAVAILABLE} goals={advancedGoals} />
+        <MacrosAdvanced
+          decision={FEATURES.qaMacrosAdvanced ? MACROS_ADVANCED_QA_LOCAL : MACROS_ADVANCED_UNAVAILABLE}
+          goals={advancedGoals}
+        />
       </View>
     </Screen>
   );

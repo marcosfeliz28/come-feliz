@@ -82,6 +82,18 @@ export const AI_PROVIDER = { id: 'anthropic', name: 'Anthropic (Claude)' };
 
 export const FEATURES = {
   /**
+   * Offline-only Macros Advanced fixture for the internal QA APK. It cannot be enabled by the
+   * public flag alone: the build must also have no API or store keys and both preview payloads off.
+   * Production and preview profiles deliberately omit EXPO_PUBLIC_QA_MACROS_ADVANCED.
+   */
+  qaMacrosAdvanced:
+    process.env.EXPO_PUBLIC_QA_MACROS_ADVANCED === '1'
+    && process.env.EXPO_PUBLIC_API_URL === ''
+    && (process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY ?? '') === ''
+    && (process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY ?? '') === ''
+    && process.env.EXPO_PUBLIC_PLANS_PREVIEW === '0'
+    && process.env.EXPO_PUBLIC_INCLUDE_REPDB === '0',
+  /**
    * In-app redemption of official Apple offer codes / Google Play promo codes for Coach months
    * (Plans screen and Coach tab). The app's own MF-XXXX codes stay off on the server.
    */
