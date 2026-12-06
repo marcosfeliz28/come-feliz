@@ -6,30 +6,30 @@
  */
 import { OFF_TIMEOUT_MS, fetchProductByBarcode, searchProducts } from '../openfoodfacts';
 
-const realFetch = global.fetch;
+const realFetch = globalThis.fetch;
 afterEach(() => {
-  global.fetch = realFetch;
+  globalThis.fetch = realFetch;
   jest.useRealTimers();
 });
 
 describe('Open Food Facts without a network', () => {
   it('a thrown network error rejects the search (no crash, nothing returned)', async () => {
-    global.fetch = jest.fn(async () => { throw new TypeError('Network request failed'); }) as typeof fetch;
+    globalThis.fetch = jest.fn(async () => { throw new TypeError('Network request failed'); }) as typeof fetch;
     await expect(searchProducts('arroz', 'es', 'Porción')).rejects.toThrow('Network request failed');
     await expect(fetchProductByBarcode('7501234567890', 'es', 'Porción')).rejects.toThrow('Network request failed');
   });
 
   it('an HTTP error or an unreadable body rejects too', async () => {
-    global.fetch = jest.fn(async () => ({ ok: false, status: 503, json: async () => ({}) })) as unknown as typeof fetch;
+    globalThis.fetch = jest.fn(async () => ({ ok: false, status: 503, json: async () => ({}) })) as unknown as typeof fetch;
     await expect(searchProducts('arroz', 'es', 'Porción')).rejects.toThrow('503');
-    global.fetch = jest.fn(async () => ({ ok: true, status: 200, json: async () => { throw new SyntaxError('bad json'); } })) as unknown as typeof fetch;
+    globalThis.fetch = jest.fn(async () => ({ ok: true, status: 200, json: async () => { throw new SyntaxError('bad json'); } })) as unknown as typeof fetch;
     await expect(searchProducts('arroz', 'es', 'Porción')).rejects.toThrow('bad json');
   });
 
   it('a request with no answer is aborted after the timeout', async () => {
     jest.useFakeTimers();
     let seen: AbortSignal | undefined;
-    global.fetch = jest.fn((_url: string, init?: RequestInit) => new Promise((_resolve, reject) => {
+    globalThis.fetch = jest.fn((_url: string, init?: RequestInit) => new Promise((_resolve, reject) => {
       seen = init?.signal ?? undefined;
       seen?.addEventListener('abort', () => reject(new Error('aborted')));
     })) as unknown as typeof fetch;
@@ -40,7 +40,7 @@ describe('Open Food Facts without a network', () => {
   });
 
   it('the caller’s own cancel still aborts the request', async () => {
-    global.fetch = jest.fn((_url: string, init?: RequestInit) => new Promise((_resolve, reject) => {
+    globalThis.fetch = jest.fn((_url: string, init?: RequestInit) => new Promise((_resolve, reject) => {
       init?.signal?.addEventListener('abort', () => reject(new Error('aborted')));
     })) as unknown as typeof fetch;
     const controller = new AbortController();
