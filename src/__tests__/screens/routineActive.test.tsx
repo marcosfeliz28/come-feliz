@@ -1,5 +1,5 @@
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
-import { AppState } from 'react-native';
+import { AccessibilityInfo, AppState, type AppStateStatus } from 'react-native';
 import RoutineRunScreen from '../../app/routine-run';
 
 const mockPush = jest.fn();
@@ -123,6 +123,61 @@ it('conserva el borrador al alternar técnica, conserva la ficha y controla el d
     expect(JSON.stringify(tree!.toJSON())).not.toContain('Total QA: 1');
   } finally {
     await act(async () => { tree?.unmount(); });
+    AppState.currentState = originalState;
+    jest.useRealTimers();
+  }
+});
+
+it('retoma el descanso restante al volver al primer plano sin perder borrador ni serie', async () => {
+  const originalState = AppState.currentState;
+  AppState.currentState = 'active';
+  jest.useFakeTimers();
+  jest.setSystemTime(new Date('2026-12-04T18:00:00Z'));
+  const subscriptions = new Set<(state: AppStateStatus) => void>();
+  const observe = jest.spyOn(AppState, 'addEventListener').mockImplementation((_event, listener) => {
+    subscriptions.add(listener);
+    return { remove: () => { subscriptions.delete(listener); } };
+  });
+  const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => {});
+  let tree: ReactTestRenderer | undefined;
+  try {
+    await act(async () => { tree = create(<RoutineRunScreen />); });
+    const draft = () => tree!.root.findAllByProps({ testID: 'series-qa-draft' }).at(-1)!;
+    const press = async (label: string) => {
+      const node = tree!.root.findAllByProps({ accessibilityLabel: label }).find((item) => typeof item.props.onPress === 'function');
+      expect(node).toBeDefined();
+      await act(async () => node!.props.onPress());
+    };
+    const display = () => JSON.stringify(tree!.toJSON());
+    const change = async (state: AppStateStatus) => {
+      await act(async () => {
+        AppState.currentState = state;
+        for (const listener of subscriptions) listener(state);
+      });
+    };
+    await press('qa-save');
+    await act(async () => draft().props.onChangeText('37.5'));
+    expect(display()).toContain('1 / 3');
+    expect(display()).toContain('1:00');
+    await change('background');
+    await act(async () => jest.advanceTimersByTime(21000));
+    expect(display()).toContain('1:00');
+    await change('active');
+    expect(display()).toContain('0:39');
+    expect(draft().props.value).toBe('37.5');
+    expect(display()).toContain('1 / 3');
+    await change('background');
+    await act(async () => jest.advanceTimersByTime(40000));
+    await change('active');
+    expect(display()).not.toContain('0:39');
+    expect(draft().props.value).toBe('37.5');
+    expect(announce).toHaveBeenCalledTimes(1);
+    await change('active');
+    expect(announce).toHaveBeenCalledTimes(1);
+  } finally {
+    await act(async () => { tree?.unmount(); });
+    observe.mockRestore();
+    announce.mockRestore();
     AppState.currentState = originalState;
     jest.useRealTimers();
   }

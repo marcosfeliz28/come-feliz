@@ -3,6 +3,7 @@ import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import CheckInScreen from '../../app/checkin';
 import { FEATURES } from '../../config';
 import { countCheckInLoggedDays, latestWeight } from '../../db/repo';
+import { parseCheckIn } from '../checkin';
 
 jest.mock('../../config', () => ({ FEATURES: { chat: false }, BRAND: { coachName: 'QA' } }));
 jest.mock('../../db/repo', () => ({ countCheckInLoggedDays: jest.fn(), latestWeight: jest.fn() }));
@@ -79,4 +80,25 @@ it('uses real back history before consulting a potentially duplicated origin par
   await press('common.back');
   expect(mockBack).toHaveBeenCalledTimes(1);
   expect(mockReplace).not.toHaveBeenCalled();
+});
+
+it.each([false, true])('comparte el peso solo con la casilla activada (%s)', async (includeWeight) => {
+  Object.assign(FEATURES, { chat: true });
+  mockFrom = 'coach';
+  jest.mocked(latestWeight).mockResolvedValue({ kg: 82.5, date: '2026-12-04' } as Awaited<ReturnType<typeof latestWeight>>);
+  jest.mocked(countCheckInLoggedDays).mockResolvedValue(3);
+  await act(async () => { screen = create(<CheckInScreen />); });
+  const toggle = screen.root.findAllByProps({ accessibilityLabel: 'checkin.shareWeight' })
+    .find((item) => typeof item.props.onValueChange === 'function');
+  expect(toggle?.props.value).toBe(false);
+  if (includeWeight) await act(async () => toggle!.props.onValueChange(true));
+  await press('checkin.send');
+  expect(mockSendChatText).not.toHaveBeenCalled();
+  await press('checkin.send');
+  expect(mockSendChatText).toHaveBeenCalledTimes(1);
+  const payload = parseCheckIn(mockSendChatText.mock.calls[0][2]);
+  expect(payload).toEqual({ v: 1, week: '2026-11-30', feeling: 3, daysLogged: 3,
+    ...(includeWeight ? { weightKg: 82.5 } : {}) });
+  await press('common.back');
+  expect(mockReplace).toHaveBeenCalledWith('/coach');
 });
