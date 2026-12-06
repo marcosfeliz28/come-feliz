@@ -18,7 +18,7 @@ import { currentLocale, type LanguageSetting } from '../../i18n';
 import type { AppearanceSetting, MotionSetting } from '../../lib/appearance';
 import { adPrivacyOptionsRequired, showAdPrivacyOptions } from '../../lib/ads';
 import { aiConsentIsCurrent } from '../../lib/aiConsent';
-import { createBackup, entriesToCsv, inspectBackup, previewLegacyRoutineRestore } from '../../lib/backup';
+import { canKeepSafetyCopy, createBackup, entriesToCsv, inspectBackup, previewLegacyRoutineRestore, RESTORE_NO_SAFETY_COPY } from '../../lib/backup';
 import { LEGACY_ROUTINES_MAX } from '../../lib/legacyRoutines';
 import { setCoachPush } from '../../lib/coachMessages';
 import { deviceDataToolsPolicy } from '../../lib/deviceDataPolicy';
@@ -120,7 +120,16 @@ export default function SettingsScreen() {
     ]);
   };
 
-  const exportBackup = async () => {
+  /** The file holds everything stored on this phone: said first, and the file is only made after «Guardar copia». */
+  const exportBackup = () => {
+    if (!deviceDataToolsPolicy().available) return;
+    Alert.alert(t('settings.exportBackup'), t('settings.exportConfirmBody'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('settings.exportConfirm'), onPress: () => void writeBackup() },
+    ]);
+  };
+
+  const writeBackup = async () => {
     if (!deviceDataToolsPolicy().available) return;
     try {
       const backup = await createBackup();
@@ -181,14 +190,13 @@ export default function SettingsScreen() {
       routines.notKept ? t('settings.importRoutinesNotKept', { count: routines.notKept, max: LEGACY_ROUTINES_MAX }) : null,
     ].filter((line): line is string => line !== null);
     const profileNote = earlier.length > 0 ? `\n${[...earlier, t('settings.importProfileDataKept')].join('\n')}` : '';
-    // Said before, not after: if the current data can't be copied as a valid backup, there will be no undo.
-    let noUndoNote = '';
-    try {
-      if (!inspectBackup(await createBackup()).ok) noUndoNote = `\n\n${t('settings.importNoUndo')}`;
-    } catch {
-      noUndoNote = `\n\n${t('settings.importNoUndo')}`;
+    // «Preservar respaldos»: a restore only runs with a safety copy of the current data made first. If that copy cannot
+    // be made, nothing is restored, and the person is told how to keep their data first.
+    if (!(await canKeepSafetyCopy())) {
+      Alert.alert(t('settings.importBackup'), t('settings.importNoSafetyCopy'));
+      return;
     }
-    Alert.alert(t('settings.importBackup'), `${summary}${cacheNote}${profileNote}\n\n${t('settings.importConfirm')}${noUndoNote}`, [
+    Alert.alert(t('settings.importBackup'), `${summary}${cacheNote}${profileNote}\n\n${t('settings.importConfirm')}\n\n${t('settings.importSafetyCopy')}`, [
       { text: t('common.cancel'), style: 'cancel' },
       {
         text: t('common.confirm'),
@@ -200,6 +208,7 @@ export default function SettingsScreen() {
             // days logged since the restore are never lost without a copy (audit, 3 October 2026).
             // Once the diary is replaced a later failure is a warning, never «failed» (audit E01).
             const { undoAvailable, warnings } = await runRestore(inspection.backup, {
+              requireCopy: true,
               keepCopy: (json) => saveAutoBackup(json),
               finishCopy: (committed) => (committed ? commitAutoBackup() : discardAutoBackup()),
               setUndoMarker: (on) => (on ? kvSet('lastAutoBackup', new Date().toISOString()) : kvDelete('lastAutoBackup')),
@@ -214,7 +223,7 @@ export default function SettingsScreen() {
             Alert.alert(t('settings.importDone'), notes.length > 0 ? notes.join('\n\n') : undefined);
           } catch (e) {
             console.warn('Restore failed', e);
-            Alert.alert(t('settings.importFailed'));
+            Alert.alert(e instanceof Error && e.message === RESTORE_NO_SAFETY_COPY ? t('settings.importNoSafetyCopy') : t('settings.importFailed'));
           }
         },
       },
@@ -246,7 +255,16 @@ export default function SettingsScreen() {
     }
   };
 
-  const exportCsv = async () => {
+  /** The diary as CSV holds personal data: said first, and the file is only made after «Exportar». */
+  const exportCsv = () => {
+    if (!deviceDataToolsPolicy().available) return;
+    Alert.alert(t('settings.exportCsv'), t('settings.exportCsvConfirmBody'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('settings.exportCsvConfirm'), onPress: () => void writeCsv() },
+    ]);
+  };
+
+  const writeCsv = async () => {
     if (!deviceDataToolsPolicy().available) return;
     try {
       const entries = await getEntriesInRange('0000-01-01', '9999-12-31');
@@ -541,7 +559,7 @@ export default function SettingsScreen() {
           icon="cloud-upload-outline"
           image={HIGGSFIELD_OBJECTS.backupUp}
           title={t('settings.exportBackup')}
-          subtitle={t('settings.deviceDataToolsUnavailable')}
+          subtitle={deviceDataPolicy.available ? undefined : t('settings.deviceDataToolsUnavailable')}
           onPress={deviceDataPolicy.available ? exportBackup : undefined}
         />
         <Divider />
@@ -549,7 +567,7 @@ export default function SettingsScreen() {
           icon="cloud-download-outline"
           image={HIGGSFIELD_OBJECTS.backupDown}
           title={t('settings.importBackup')}
-          subtitle={t('settings.deviceDataToolsUnavailable')}
+          subtitle={deviceDataPolicy.available ? undefined : t('settings.deviceDataToolsUnavailable')}
           onPress={deviceDataPolicy.available ? importBackup : undefined}
         />
         {hasUndo && (
@@ -558,7 +576,7 @@ export default function SettingsScreen() {
             <ListRow
               icon="arrow-undo-outline"
               title={t('settings.undoRestore')}
-              subtitle={t('settings.deviceDataToolsUnavailable')}
+              subtitle={deviceDataPolicy.available ? undefined : t('settings.deviceDataToolsUnavailable')}
               onPress={deviceDataPolicy.available ? undoRestore : undefined}
             />
           </>
@@ -567,15 +585,19 @@ export default function SettingsScreen() {
         <ListRow
           icon="document-text-outline"
           title={t('settings.exportCsv')}
-          subtitle={t('settings.deviceDataToolsUnavailable')}
+          subtitle={deviceDataPolicy.available ? undefined : t('settings.deviceDataToolsUnavailable')}
           onPress={deviceDataPolicy.available ? exportCsv : undefined}
         />
       </Card>
-      <Small>{t('settings.deviceDataToolsUnavailable')}</Small>
-      <Small>{t('settings.profileBackupUnavailable')}</Small>
-      <Small>{t('settings.backupNotIncluded')}</Small>
-      {/* Only said while the device tools exist: no promise about what a backup carries when it cannot be made. */}
-      {deviceDataPolicy.available && <Small>{t('settings.backupSetsRoutines')}</Small>}
+      {deviceDataPolicy.available ? (
+        <>
+          <Small>{t('settings.deviceBackupScope')}</Small>
+          <Small>{t('settings.backupNotIncluded')}</Small>
+          <Small>{t('settings.backupSetsRoutines')}</Small>
+        </>
+      ) : (
+        <Small>{t('settings.deviceDataToolsUnavailable')}</Small>
+      )}
       </View>
 
       <SectionTitle>{t('settings.legal')}</SectionTitle>

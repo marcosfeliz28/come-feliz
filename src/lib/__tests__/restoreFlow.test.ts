@@ -19,6 +19,13 @@ beforeEach(() => {
 });
 
 describe('runRestore (E01)', () => {
+  it('asks the restore to refuse when no safety copy can be made, when the app requires it', async () => {
+    await runRestore({}, steps({ requireCopy: true }));
+    expect(mockRestore.mock.calls[0][3]).toEqual({ requireCopy: true });
+    await runRestore({}, steps());
+    expect(mockRestore.mock.calls[1][3]).toEqual({ requireCopy: undefined });
+  });
+
   it('all fine: no warnings and the marker set', async () => {
     const s = steps();
     expect(await runRestore({}, s)).toEqual({ undoAvailable: true, warnings: [] });

@@ -56,7 +56,8 @@ jest.mock('../../db', () => {
 /* eslint-disable import/first -- jest.mock must come before the imports it affects */
 import { MIGRATIONS } from '../../db/schema';
 import { deleteRecipe, getCachedFood, listLoggedDays } from '../../db/repo';
-import { createBackup, inspectBackup, previewLegacyRoutineRestore, restoreBackup, restoreBackupKeepingCopy } from '../backup';
+import { createBackup, inspectBackup, previewLegacyRoutineRestore, RESTORE_NO_SAFETY_COPY, restoreBackup, restoreBackupKeepingCopy } from '../backup';
+import { runRestore, type RestoreSteps } from '../restoreFlow';
 import { LEGACY_ROUTINES_MAX } from '../legacyRoutines';
 import { calculateGoals } from '../nutrition';
 import { computeStreak } from '../streak';
@@ -376,6 +377,81 @@ describe('backup and restore on real SQLite', () => {
     const reopened = open('a.db');
     mockState.db = reopened;
     expect(snapshot(reopened).entries).toEqual(original.entries);
+  });
+
+  /** The app's restore steps (src/app/(tabs)/settings.tsx) with an in-memory staged/committed safety copy and marker. */
+  function appSteps(db: Db) {
+    const files = { staged: null as string | null, committed: null as string | null, marker: false, dataWhenCopied: null as unknown };
+    const steps: RestoreSteps = {
+      requireCopy: true,
+      keepCopy: (json) => { files.dataWhenCopied = snapshot(db); files.staged = json; },
+      finishCopy: (committed) => { if (committed) files.committed = files.staged; files.staged = null; },
+      setUndoMarker: async (on) => { files.marker = on; },
+      refresh: () => undefined,
+    };
+    return { files, steps };
+  }
+  const addMeal = (db: Db) => db.prepare(
+    `INSERT INTO entries (id, date, meal, food_key, name, brand, grams, serving_label, quantity, kcal, protein, carbs, fat, created_at)
+     VALUES (2, '2026-10-01', 'dinner', 'local:do-sancocho', 'Sancocho nuevo', NULL, 300, '1 plato', 1, 420, 25, 40, 15, 2)`,
+  ).run();
+
+  it('round trip: data, export, a new meal, restore, undo gives back the original data with the new meal', async () => {
+    const db = open('a.db');
+    seed(db, 'A');
+    mockState.db = db;
+    const fileA = await exportJson();
+    addMeal(db);
+    const withNewMeal = snapshot(db);
+
+    const { files, steps } = appSteps(db);
+    await expect(runRestore(fileA, steps)).resolves.toEqual({ undoAvailable: true, warnings: [] });
+    // The safety copy was made before anything was written: it saw the data with the new meal.
+    expect(files.dataWhenCopied).toEqual(withNewMeal);
+    expect(files.marker).toBe(true);
+    expect((snapshot(db).entries as { name: string }[]).map((e) => e.name)).toEqual(['Mangú A']);
+
+    // «Deshacer la restauración»: the same path with the kept copy.
+    const undo = appSteps(db);
+    await runRestore(JSON.parse(files.committed!), undo.steps);
+    expect(snapshot(db)).toEqual(withNewMeal);
+  });
+
+  it('refuses a restore whose safety copy cannot be made, before writing anything', async () => {
+    const other = open('b.db');
+    seed(other, 'B');
+    mockState.db = other;
+    const fileB = await exportJson();
+    const db = open('a.db');
+    seed(db, 'A');
+    // Left by an older version: an ingredient whose recipe was deleted (the current data is not a valid backup).
+    db.prepare(`INSERT INTO recipe_items (id, recipe_id, food_key, name, grams, kcal, protein, carbs, fat)
+      VALUES (9, 99, 'local:b-arroz', 'Arroz', 100, 130, 2.7, 28, 0.3)`).run();
+    mockState.db = db;
+    const before = snapshot(db);
+    const { files, steps } = appSteps(db);
+    await expect(runRestore(fileB, steps)).rejects.toThrow(RESTORE_NO_SAFETY_COPY);
+    expect(snapshot(db)).toEqual(before);
+    expect(files).toMatchObject({ staged: null, committed: null, marker: false });
+  });
+
+  it('a failure midway through the app\'s restore changes nothing and drops the staged copy', async () => {
+    const other = open('b.db');
+    seed(other, 'B');
+    mockState.db = other;
+    const fileB = await exportJson();
+    const db = open('a.db');
+    seed(db, 'A');
+    mockState.db = db;
+    addMeal(db);
+    const before = snapshot(db);
+    const { files, steps } = appSteps(db);
+    mockState.failOn = /^INSERT INTO weights/;
+    await expect(runRestore(fileB, steps)).rejects.toThrow('simulated disk error');
+    expect(snapshot(db)).toEqual(before);
+    // The copy was staged first, then dropped; an earlier undo copy and the marker are untouched.
+    expect(files.dataWhenCopied).toEqual(before);
+    expect(files).toMatchObject({ staged: null, committed: null, marker: false });
   });
 
   it('deleting a recipe removes its ingredients even where foreign keys are not enforced', async () => {

@@ -4,11 +4,11 @@ import DiagnosticsScreen from '../../app/diagnostics';
 import { Button } from '../../components/ui';
 import i18n from '../../i18n';
 
-const mockRunDiagnostics = jest.fn(async () => [
-  { id: 'migrations', ok: true, detail: 'user_version=11' },
-  { id: 'your_data_integrity', ok: false, skipped: true as const, detail: 'device_owner_unverified' },
-  { id: 'your_backup_is_valid', ok: false, skipped: true as const, detail: 'device_owner_unverified' },
-]);
+let mockOwnChecks = [
+  { id: 'your_data_integrity', ok: true, detail: 'integrity=ok user_version=11 orphans=none' },
+  { id: 'your_backup_is_valid', ok: true, detail: 'valid' },
+] as { id: string; ok: boolean; detail: string; skipped?: true }[];
+const mockRunDiagnostics = jest.fn(async () => [{ id: 'migrations', ok: true, detail: 'user_version=11' }, ...mockOwnChecks]);
 
 jest.mock('../../lib/diagnostics', () => ({
   ...jest.requireActual('../../lib/diagnostics'),
@@ -29,8 +29,7 @@ afterEach(async () => {
   jest.clearAllMocks();
 });
 
-it('shows device-wide checks as not run, never as passed', async () => {
-  await i18n.changeLanguage('es');
+const runChecks = async () => {
   await act(async () => {
     renderer = create(<DiagnosticsScreen />);
   });
@@ -39,9 +38,26 @@ it('shows device-wide checks as not run, never as passed', async () => {
   await act(async () => {
     await run!.props.onPress();
   });
-  const json = JSON.stringify(renderer!.toJSON());
-  expect(json).toContain(i18n.t('diagnostics.checkSkipped', { id: 'your_data_integrity' }));
-  expect(json).toContain(i18n.t('diagnostics.skippedOwner'));
-  expect(json).not.toContain(i18n.t('diagnostics.checkOk', { id: 'your_data_integrity' }));
+  return JSON.stringify(renderer!.toJSON());
+};
+
+it('runs the read-only checks of this phone\'s data again and shows them as passed, with technical states only', async () => {
+  await i18n.changeLanguage('es');
+  const json = await runChecks();
+  expect(json).toContain(i18n.t('diagnostics.checkOk', { id: 'your_data_integrity' }));
+  expect(json).toContain(i18n.t('diagnostics.checkOk', { id: 'your_backup_is_valid' }));
+  expect(json).not.toContain(i18n.t('diagnostics.skippedWeb'));
   expect(json).not.toContain('rows=');
+});
+
+it('on the web shows those checks as not run, never as passed', async () => {
+  await i18n.changeLanguage('es');
+  mockOwnChecks = [
+    { id: 'your_data_integrity', ok: false, skipped: true, detail: 'web_unsupported' },
+    { id: 'your_backup_is_valid', ok: false, skipped: true, detail: 'web_unsupported' },
+  ];
+  const json = await runChecks();
+  expect(json).toContain(i18n.t('diagnostics.checkSkipped', { id: 'your_data_integrity' }));
+  expect(json).toContain(i18n.t('diagnostics.skippedWeb'));
+  expect(json).not.toContain(i18n.t('diagnostics.checkOk', { id: 'your_data_integrity' }));
 });

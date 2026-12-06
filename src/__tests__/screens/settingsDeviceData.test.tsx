@@ -1,0 +1,161 @@
+/*
+ * Ajustes › «Tus datos» with the device data tools open (rule «preservar respaldos»): the person holding the phone is
+ * the authority, through an explicit confirmation at each tool. Export and CSV say what the file contains before it is
+ * made; a restore says what it replaces and merges and that a safety copy is made first, makes that copy before
+ * writing, and is refused when the copy cannot be made.
+ */
+import { Alert, type AlertButton } from 'react-native';
+import { act, create, type ReactTestRenderer } from 'react-test-renderer';
+
+import SettingsScreen from '../../app/(tabs)/settings';
+import { ListRow } from '../../components/ui';
+import { addEntry, getEntriesInRange } from '../../db/repo';
+import * as backupModule from '../../lib/backup';
+import i18n from '../../i18n';
+import { closeTestDb, openTestDb } from '../../testSupport/sqliteDb';
+
+jest.setTimeout(30000);
+jest.mock('react-native-reanimated', () => ({ getUseOfValueInStyleWarning: () => null }));
+jest.mock('../../data/exercises.json', () => ({ exercises: [] }));
+jest.mock('../../db', () => jest.requireActual('../../testSupport/sqliteDb').dbModule());
+jest.mock('expo-router', () => {
+  const mockReact = jest.requireActual<typeof import('react')>('react');
+  return {
+    router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), navigate: jest.fn(), dismissTo: jest.fn(), canGoBack: () => true },
+    Stack: { Screen: () => null },
+    useFocusEffect: (cb: () => void) => mockReact.useEffect(cb, [cb]),
+    useLocalSearchParams: () => ({}),
+  };
+});
+jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
+jest.mock('@expo/vector-icons', () => {
+  const mockReact = jest.requireActual<typeof import('react')>('react');
+  const icon = () => mockReact.createElement('Icon');
+  return { Ionicons: icon, MaterialCommunityIcons: icon };
+});
+const mockFiles = {
+  shared: [] as { name: string; content: string }[],
+  picked: null as string | null,
+  staged: null as string | null,
+  committed: null as string | null,
+  entriesWhenStaged: -1,
+};
+jest.mock('../../lib/files', () => ({
+  shareTextFile: async (name: string, content: string) => { mockFiles.shared.push({ name, content }); },
+  pickJsonFile: async () => mockFiles.picked,
+  saveAutoBackup: (json: string) => {
+    mockFiles.staged = json;
+    mockFiles.entriesWhenStaged = (JSON.parse(json) as { tables: { entries: unknown[] } }).tables.entries.length;
+  },
+  commitAutoBackup: () => { mockFiles.committed = mockFiles.staged; },
+  discardAutoBackup: () => { mockFiles.staged = null; },
+  readAutoBackup: async () => mockFiles.committed,
+}));
+
+let r: ReactTestRenderer | null = null;
+let alerts: { title: string; message?: string; buttons?: AlertButton[] }[] = [];
+beforeEach(async () => {
+  jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+  jest.spyOn(Alert, 'alert').mockImplementation((title, message, buttons) => { alerts.push({ title, message, buttons }); });
+  alerts = [];
+  Object.assign(mockFiles, { shared: [], picked: null, staged: null, committed: null, entriesWhenStaged: -1 });
+  await openTestDb();
+  await i18n.changeLanguage('es');
+});
+afterEach(async () => {
+  await act(async () => r?.unmount());
+  r = null;
+  closeTestDb();
+  jest.restoreAllMocks();
+});
+
+const meal = (name: string, date = '2026-12-01') => ({
+  date, meal: 'lunch' as const, foodKey: `local:${name}`, name, brand: null, grams: 100, servingLabel: 'g', quantity: 1,
+  kcal: 100, protein: 1, carbs: 10, fat: 1, fiber: null, sugar: null, sodium: null,
+});
+const mount = async () => {
+  await act(async () => { r = create(<SettingsScreen />); });
+  await act(async () => { await new Promise((res) => setTimeout(res, 0)); });
+};
+const pressRow = async (title: string) => {
+  const row = r!.root.findAllByType(ListRow).find((x) => x.props.title === title);
+  expect(row?.props.onPress).toBeDefined();
+  await act(async () => { await row!.props.onPress(); await new Promise((res) => setTimeout(res, 0)); });
+};
+const pressButton = async (alertIndex: number, text: string) => {
+  const button = alerts[alertIndex].buttons?.find((b) => b.text === text);
+  expect(button).toBeDefined();
+  await act(async () => { await button!.onPress?.(); await new Promise((res) => setTimeout(res, 0)); });
+};
+
+it('export says the file holds all the data on this phone, and only makes it after «Guardar copia»', async () => {
+  await addEntry(meal('Mangú'));
+  await mount();
+  await pressRow(i18n.t('settings.exportBackup'));
+  expect(alerts).toHaveLength(1);
+  expect(alerts[0].message).toBe(i18n.t('settings.exportConfirmBody'));
+  expect(mockFiles.shared).toEqual([]);
+  await pressButton(0, i18n.t('common.cancel'));
+  expect(mockFiles.shared).toEqual([]);
+  await pressButton(0, 'Guardar copia');
+  expect(mockFiles.shared).toHaveLength(1);
+  expect(mockFiles.shared[0].name).toMatch(/^comefeliz-respaldo-.*\.json$/);
+  expect(mockFiles.shared[0].content).toContain('Mangú');
+});
+
+it('CSV says it contains personal data, and only makes the file after «Exportar»', async () => {
+  await addEntry(meal('Mangú'));
+  await mount();
+  await pressRow(i18n.t('settings.exportCsv'));
+  expect(alerts[0].message).toBe(i18n.t('settings.exportCsvConfirmBody'));
+  expect(mockFiles.shared).toEqual([]);
+  await pressButton(0, 'Exportar');
+  expect(mockFiles.shared).toHaveLength(1);
+  expect(mockFiles.shared[0].name).toMatch(/\.csv$/);
+  expect(mockFiles.shared[0].content).toContain('Mangú');
+});
+
+it('restore says what it replaces and that a safety copy is made first; undo brings back the meal added after the backup', async () => {
+  await addEntry(meal('Mangú'));
+  const file = JSON.stringify(await backupModule.createBackup());
+  await addEntry(meal('Sancocho nuevo', '2026-12-02'));
+  await mount();
+
+  mockFiles.picked = file;
+  // Reloading the app after the restore may switch the language: the texts are taken now.
+  const doneTitle = i18n.t('settings.importDone', { lng: 'es' });
+  const undoHint = i18n.t('settings.importUndoHint', { lng: 'es' });
+  const undoTitles = [i18n.t('settings.undoRestore', { lng: 'es' }), i18n.t('settings.undoRestore', { lng: 'en' })];
+  await pressRow(i18n.t('settings.importBackup'));
+  const dialog = alerts[alerts.length - 1];
+  expect(dialog.message).toContain(i18n.t('settings.importConfirm'));
+  expect(dialog.message).toContain(i18n.t('settings.importSafetyCopy'));
+  await pressButton(alerts.length - 1, i18n.t('common.confirm'));
+  // The safety copy was made before the restore wrote anything: it holds both meals.
+  expect(mockFiles.entriesWhenStaged).toBe(2);
+  expect((await getEntriesInRange('2026-12-01', '2026-12-31')).map((e) => e.name)).toEqual(['Mangú']);
+  const done = alerts[alerts.length - 1];
+  expect([doneTitle, i18n.t('settings.importDone', { lng: 'en' })]).toContain(done.title);
+  expect([undoHint, i18n.t('settings.importUndoHint', { lng: 'en' })]).toContain(done.message);
+
+  await i18n.changeLanguage('es');
+  await act(async () => { await new Promise((res) => setTimeout(res, 0)); });
+  const undoRow = r!.root.findAllByType(ListRow).find((x) => undoTitles.includes(x.props.title as string));
+  expect(undoRow).toBeDefined();
+  await act(async () => { await undoRow!.props.onPress(); await new Promise((res) => setTimeout(res, 0)); });
+  const confirm = alerts[alerts.length - 1].buttons?.find((b) => b.style === 'destructive');
+  await act(async () => { await confirm!.onPress?.(); await new Promise((res) => setTimeout(res, 0)); });
+  expect((await getEntriesInRange('2026-12-01', '2026-12-31')).map((e) => e.name).sort()).toEqual(['Mangú', 'Sancocho nuevo']);
+});
+
+it('refuses the restore, before asking, when the current data cannot be kept as a safety copy', async () => {
+  await addEntry(meal('Mangú'));
+  mockFiles.picked = JSON.stringify(await backupModule.createBackup());
+  jest.spyOn(backupModule, 'canKeepSafetyCopy').mockResolvedValue(false);
+  await mount();
+  await pressRow(i18n.t('settings.importBackup'));
+  expect(alerts).toHaveLength(1);
+  expect(alerts[0].message).toBe(i18n.t('settings.importNoSafetyCopy'));
+  expect(alerts[0].buttons).toBeUndefined();
+  expect(mockFiles.staged).toBeNull();
+});

@@ -12,6 +12,8 @@ export type RestoreSteps = {
   setUndoMarker: (available: boolean) => Promise<void>;
   /** Reloads the app's session from the restored data. */
   refresh: () => Promise<void> | void;
+  /** Refuse (nothing written) when the current data cannot be kept as the safety copy first. */
+  requireCopy?: boolean;
 };
 
 /**
@@ -23,7 +25,7 @@ export async function runRestore(
   backup: unknown,
   steps: RestoreSteps,
 ): Promise<{ undoAvailable: boolean; warnings: RestoreWarning[] }> {
-  const { undoAvailable, copyError } = await restoreBackupKeepingCopy(backup, steps.keepCopy, steps.finishCopy);
+  const { undoAvailable, copyError } = await restoreBackupKeepingCopy(backup, steps.keepCopy, steps.finishCopy, { requireCopy: steps.requireCopy });
   const warnings: RestoreWarning[] = [];
   if (copyError) warnings.push('copy');
   // An older copy must never be offered for a newer restore.

@@ -64,7 +64,7 @@ export default function DiagnosticsScreen() {
                 >
                   {`${check.skipped ? '—' : check.ok ? '✓' : '✗'} ${check.id}`}
                 </Text>
-                <Small>{check.skipped ? t('diagnostics.skippedOwner') : check.detail}</Small>
+                <Small>{check.skipped ? t('diagnostics.skippedWeb') : check.detail}</Small>
               </View>
             ))}
           </Card>

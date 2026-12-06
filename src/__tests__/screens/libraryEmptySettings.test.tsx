@@ -77,19 +77,20 @@ it('Ajustes does not show the RepDB credit or its link when the Library is empty
   await act(async () => { await new Promise((res) => setTimeout(res, 0)); });
   const json = JSON.stringify(r!.toJSON());
   expect(json).toContain(i18n.t('settings.fontCredit'));
-  expect(r!.root.findAllByType(ListRow).some((row) => row.props.title === i18n.t('settings.undoRestore'))).toBe(false);
+  // A copy kept by an earlier restore is offered again for «Deshacer la restauración»; the marker is left as it was.
+  expect(r!.root.findAllByType(ListRow).some((row) => row.props.title === i18n.t('settings.undoRestore'))).toBe(true);
   expect(await kvGet('lastAutoBackup')).toBe(historicalMarker);
-  const blockedTitles = [i18n.t('settings.exportBackup'), i18n.t('settings.importBackup'), i18n.t('settings.exportCsv')];
-  const blockedRows = r!.root.findAllByType(ListRow).filter((row) => blockedTitles.includes(row.props.title as string));
-  expect(blockedRows).toHaveLength(3);
-  for (const row of blockedRows) {
-    expect(row.props.onPress).toBeUndefined();
-    expect(row.props.subtitle).toBe(i18n.t('settings.deviceDataToolsUnavailable'));
+  // The device data tools are available on the phone; the person confirms at each one.
+  const toolTitles = [i18n.t('settings.exportBackup'), i18n.t('settings.importBackup'), i18n.t('settings.exportCsv')];
+  const toolRows = r!.root.findAllByType(ListRow).filter((row) => toolTitles.includes(row.props.title as string));
+  expect(toolRows).toHaveLength(3);
+  for (const row of toolRows) {
+    expect(typeof row.props.onPress).toBe('function');
+    expect(row.props.subtitle).toBeUndefined();
   }
-  expect(json).toContain(i18n.t('settings.deviceDataToolsUnavailable'));
-  expect(json).toContain(i18n.t('settings.profileBackupUnavailable'));
-  // While the device tools are unavailable, nothing promises what a backup carries.
-  expect(json).not.toContain(i18n.t('settings.backupSetsRoutines'));
+  expect(json).not.toContain(i18n.t('settings.deviceDataToolsUnavailable'));
+  expect(json).toContain(i18n.t('settings.deviceBackupScope'));
+  expect(json).toContain(i18n.t('settings.backupSetsRoutines'));
   expect(json).not.toContain(REPDB_CREDIT);
   expect(json).not.toContain('repdb.co');
   expect(await getEntriesInRange('2026-12-01', '2026-12-01')).toMatchObject([{ ...fixture, grams: 72.5 }]);

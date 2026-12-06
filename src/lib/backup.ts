@@ -75,6 +75,13 @@ const notExported = (key: unknown) =>
   String(key).startsWith(RECIPE_DRAFT_KV_PREFIX) ||
   String(key) === PLATE_DRAFT_KV_KEY;
 
+/**
+ * Unsaved work a restore keeps on this phone: the draft of a new recipe and the unsaved plate are not tied to any row
+ * id, so they stay through a restore and its undo. A draft of an existing recipe («recipeDraft:<id>») is still dropped:
+ * after a restore that id may name another recipe.
+ */
+const UNSAVED_KEPT_BY_RESTORE = [`${RECIPE_DRAFT_KV_PREFIX}new`, PLATE_DRAFT_KV_KEY];
+
 /** Kv rows of a file a restore never writes as they are: the old routines and personal stores are merged instead. */
 const notRestoredAsIs = (key: unknown) => notExported(key) || isPersonalRoutineKey(key) || key === LEGACY_ROUTINES_KV;
 
@@ -262,7 +269,7 @@ async function replaceAll(tx: Tx, tables: BackupFile['tables'], legacyRoutines: 
       if (MERGED_UNOWNED_TABLES.has(table)) continue;
       if (table === 'kv') {
         // Kept: this device's settings, the adoption records, the old routines (merged below) and every personal store.
-        const keep = [...DEVICE_ONLY_KV, ...PROFILE_BACKUP_REQUIRED_KV_KEYS, LEGACY_ROUTINES_KV];
+        const keep = [...DEVICE_ONLY_KV, ...PROFILE_BACKUP_REQUIRED_KV_KEYS, LEGACY_ROUTINES_KV, ...UNSAVED_KEPT_BY_RESTORE];
         const preserveOwnerScoped = PERSONAL_ROUTINE_KV_PREFIXES.map(() => 'substr(key, 1, ?) = ?').join(' OR ');
         const prefixParams = PERSONAL_ROUTINE_KV_PREFIXES.flatMap((prefix) => [prefix.length, prefix]);
         await tx.runAsync(
@@ -308,6 +315,18 @@ async function replaceAll(tx: Tx, tables: BackupFile['tables'], legacyRoutines: 
   }
 }
 
+/** A restore refused because the current data could not be copied first (it would not be undoable). */
+export const RESTORE_NO_SAFETY_COPY = 'restore_no_safety_copy';
+
+/** Whether the current data can be kept as a safety copy that «Deshacer la restauración» could restore. */
+export async function canKeepSafetyCopy(): Promise<boolean> {
+  try {
+    return inspectBackup(await createBackup()).ok;
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Restore from a file, keeping a copy of the current data so it can be undone. The copy is read in
  * the same transaction as the restore (no other write can slip in between) and given to `keepCopy`
@@ -318,11 +337,15 @@ async function replaceAll(tx: Tx, tables: BackupFile['tables'], legacyRoutines: 
  * `keepCopy` only stages the copy: the copy that was there stays until the restore is committed. Then `finish(true)`
  * makes the staged copy the real one; if the restore fails, `finish(false)` drops it. A failure of `finish(true)`
  * does not undo the restore (it already happened): it is reported as `copyError` with no undo available.
+ *
+ * With `requireCopy` (the app's restore, rule «preservar respaldos»), a restore whose safety copy cannot be made is
+ * refused before anything is written (RESTORE_NO_SAFETY_COPY), and the data stays exactly as it was.
  */
 export async function restoreBackupKeepingCopy(
   data: unknown,
   keepCopy: (json: string) => void | Promise<void>,
   finish?: (committed: boolean) => void | Promise<void>,
+  { requireCopy = false }: { requireCopy?: boolean } = {},
 ): Promise<{ undoAvailable: boolean; copyError: boolean }> {
   const inspection = inspectBackup(data);
   if (!inspection.ok) throw new Error(`invalid_backup:${inspection.reason}`);
@@ -336,6 +359,7 @@ export async function restoreBackupKeepingCopy(
         await keepCopy(JSON.stringify(current));
         undoAvailable = true;
       }
+      if (requireCopy && !undoAvailable) throw new Error(RESTORE_NO_SAFETY_COPY);
       await replaceAll(tx, inspection.backup.tables, inspection.legacyRoutines);
     });
   } catch (e) {

@@ -1,18 +1,15 @@
-/**
- * Device-wide exports and restores contain rows that do not have a trustworthy profile owner.
- *
- * Come Feliz currently has no verified device-owner role. Keep the historical backup/restore
- * implementation intact, but do not turn an active profile (or a warning) into authorization to
- * operate on every profile's local data. A future owner flow must supply real authority rather than
- * inferring it from the active account, the device identity, or the data already stored here.
- */
-export type DeviceDataToolsPolicy = {
-  available: false;
-  reason: 'device_owner_unverified';
-  scope: 'device';
-  blockedTools: readonly DeviceDataTool[];
-};
+import { Platform } from 'react-native';
 
+/**
+ * Device-wide data tools: export a backup of everything stored on this phone, restore one, undo a restore, export the
+ * diary as CSV, and the two diagnostics that read the real database. They act on every profile's local data, and this
+ * phone cannot know who used it before, so the authority is the person holding the phone, through an explicit
+ * confirmation at each tool (src/app/(tabs)/settings.tsx says what the file contains or what a restore replaces and
+ * merges). Rule «preservar respaldos»: a restore never runs without a safety copy of the current data made first, in
+ * the same transaction (src/lib/backup.ts restoreBackupKeepingCopy), so «Deshacer la restauración» can always go back.
+ *
+ * Web has no file storage for those copies (src/lib/files.ts is native-only), so there the tools stay unavailable.
+ */
 export type DeviceDataTool =
   | 'export_backup'
   | 'restore_backup'
@@ -21,7 +18,11 @@ export type DeviceDataTool =
   | 'diagnostics_device_integrity'
   | 'diagnostics_backup_check';
 
-const BLOCKED_TOOLS: readonly DeviceDataTool[] = [
+export type DeviceDataToolsPolicy =
+  | { available: true; authority: 'phone_holder_confirmation'; scope: 'device'; blockedTools: readonly DeviceDataTool[] }
+  | { available: false; reason: 'web_unsupported'; scope: 'device'; blockedTools: readonly DeviceDataTool[] };
+
+export const DEVICE_DATA_TOOLS: readonly DeviceDataTool[] = [
   'export_backup',
   'restore_backup',
   'undo_restore',
@@ -31,15 +32,13 @@ const BLOCKED_TOOLS: readonly DeviceDataTool[] = [
 ];
 
 export function deviceDataToolsPolicy(): DeviceDataToolsPolicy {
-  return {
-    available: false,
-    reason: 'device_owner_unverified',
-    scope: 'device',
-    blockedTools: BLOCKED_TOOLS,
-  };
+  if (Platform.OS === 'web') {
+    return { available: false, reason: 'web_unsupported', scope: 'device', blockedTools: DEVICE_DATA_TOOLS };
+  }
+  return { available: true, authority: 'phone_holder_confirmation', scope: 'device', blockedTools: [] };
 }
 
-/** Boundary used by app-initiated operations. A warning or active profile is never authority. */
+/** Boundary used by app-initiated operations: each tool still asks the person holding the phone to confirm. */
 export function deviceDataToolAvailable(tool: DeviceDataTool): boolean {
   const policy = deviceDataToolsPolicy();
   return policy.available && !policy.blockedTools.includes(tool);
