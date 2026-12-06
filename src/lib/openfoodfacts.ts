@@ -102,10 +102,23 @@ export function mapOffProduct(p: OffProduct, locale: Locale, servingLabel: strin
   };
 }
 
+/** A request that gets no answer ends as an error, so the screen shows «Revisa tu conexión» instead of spinning forever. */
+export const OFF_TIMEOUT_MS = 15_000;
+
 async function getJson(url: string, signal?: AbortSignal): Promise<unknown> {
-  const res = await fetch(url, { headers: { 'User-Agent': OFF_USER_AGENT, Accept: 'application/json' }, signal });
-  if (!res.ok) throw new Error(`Open Food Facts HTTP ${res.status}`);
-  return res.json();
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), OFF_TIMEOUT_MS);
+  const abort = () => controller.abort();
+  if (signal?.aborted) controller.abort();
+  signal?.addEventListener('abort', abort);
+  try {
+    const res = await fetch(url, { headers: { 'User-Agent': OFF_USER_AGENT, Accept: 'application/json' }, signal: controller.signal });
+    if (!res.ok) throw new Error(`Open Food Facts HTTP ${res.status}`);
+    return await res.json();
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener('abort', abort);
+  }
 }
 
 /** Returns null when the product doesn't exist or has no usable nutrition data. */
