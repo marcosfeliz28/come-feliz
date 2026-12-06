@@ -2,7 +2,8 @@
 /*
  * Sets from before profiles (owner_app_user_id IS NULL, migration 11) on real SQLite (node:sqlite): they stay
  * read-only and apart until the person adds them to a profile explicitly; the adoption can be undone exactly, never
- * touches rows of another profile, is guarded on phones with more than one profile, and travels in backups.
+ * touches rows of another profile, is guarded on phones with more than one profile, and stays on the phone (with its
+ * rows) when a device backup is made or restored.
  * Harness copied from workoutSets.sqlite.test.ts.
  */
 /* eslint-disable @typescript-eslint/no-require-imports -- Node built-ins; the app's tsconfig has no Node types */
@@ -286,46 +287,62 @@ describe('multi-profile guard', () => {
 });
 
 describe('backups', () => {
-  it('the adoption record and owners round-trip, so undo still works after a restore', async () => {
+  // Device backups leave workout_sets on the phone (src/lib/backup.ts PROFILE_BACKUP_REQUIRED_TABLES), so the adoption
+  // record that names their ids stays on the phone too: neither exported, imported nor wiped by a restore.
+  it('a restore leaves the adopted sets and their adoption record as they were, so undo still works', async () => {
     const db = await updatedPhone();
     const legacy = (await listUnownedWorkoutSets()).map((s) => s.id);
-    await adoptUnownedWorkoutSets(legacy, OWNER_A);
     const backup = await createBackup();
-    await undoWorkoutSetAdoption(OWNER_A);
-    expect((await listUnownedWorkoutSets()).length).toBe(3);
+    expect(backup.tables.kv.some((row) => row.key === WORKOUT_SET_ADOPTIONS_KV)).toBe(false);
+    await adoptUnownedWorkoutSets(legacy, OWNER_A);
+    const record = await kvGet(WORKOUT_SET_ADOPTIONS_KV);
+    expect(record).not.toBeNull();
     await restoreBackup(backup);
     expect(await listUnownedWorkoutSets()).toEqual([]);
     expect((await listWorkoutSets('squat')).length).toBe(3);
+    expect(await kvGet(WORKOUT_SET_ADOPTIONS_KV)).toEqual(record);
     expect(await undoWorkoutSetAdoption(OWNER_A)).toBe(3);
     expect((await listUnownedWorkoutSets()).map((s) => s.id)).toEqual(legacy);
     db.close();
     mockState.db = null;
   });
 
-  it('an old (schema 10) backup restores its sets unowned and drops any adoption record', async () => {
+  it('an old (schema 10) backup neither disowns adopted sets nor drops their adoption record', async () => {
     const db = await updatedPhone();
     const legacy = (await listUnownedWorkoutSets()).map((s) => s.id);
     const v10 = JSON.parse(JSON.stringify(await createBackup())) as { schemaVersion: number; tables: Record<string, Record<string, unknown>[]> };
     v10.schemaVersion = 10;
-    for (const row of v10.tables.workout_sets) delete row.owner_app_user_id;
+    v10.tables.workout_sets = [{ id: 1, date: '2026-01-01', exercise: 'squat', set_no: 1, kg: 50, reps: 8, seconds: null, source: 'free', created_at: 1 }];
     await adoptUnownedWorkoutSets(legacy, OWNER_A);
+    expect(inspectBackup(v10)).toMatchObject({ ok: true, ignored: { profile_scoped_tables: 1 } });
     await restoreBackup(v10);
-    expect((await listUnownedWorkoutSets()).map((s) => s.id)).toEqual(legacy);
-    expect(await listWorkoutSets('squat')).toEqual([]);
-    expect(await kvGet(WORKOUT_SET_ADOPTIONS_KV)).toBeNull();
-    expect(await undoWorkoutSetAdoption(OWNER_A)).toBe(0);
+    expect(await listUnownedWorkoutSets()).toEqual([]);
+    expect((await listWorkoutSets('squat')).map((s) => s.id)).toEqual(legacy);
+    expect(await kvGet(WORKOUT_SET_ADOPTIONS_KV)).not.toBeNull();
+    expect(await undoWorkoutSetAdoption(OWNER_A)).toBe(3);
     db.close();
     mockState.db = null;
   });
 
-  it('refuses a backup whose adoption record is malformed', async () => {
+  it('ignores an adoption record carried by a file, so undo never disowns sets the person logged', async () => {
     const db = await updatedPhone();
-    await adoptUnownedWorkoutSets((await listUnownedWorkoutSets()).map((s) => s.id), OWNER_A);
+    const own = await addWorkoutSet(squat('2026-11-01', 1, 70, 5), OWNER_A);
     const backup = JSON.parse(JSON.stringify(await createBackup())) as { tables: Record<string, Record<string, unknown>[]> };
-    const kv = backup.tables.kv.find((row) => row.key === WORKOUT_SET_ADOPTIONS_KV)!;
-    expect(kv).toBeDefined();
-    kv.value = JSON.stringify({ batches: [{ owner: 'profile-1', ids: [1], at: 1 }] });
-    expect(inspectBackup(backup)).toMatchObject({ ok: false, detail: `kv.${WORKOUT_SET_ADOPTIONS_KV}` });
+    backup.tables.kv.push({ key: WORKOUT_SET_ADOPTIONS_KV, value: JSON.stringify({ batches: [{ owner: OWNER_A, ids: [own], at: 1 }] }) });
+    expect(inspectBackup(backup)).toMatchObject({ ok: true, ignored: { profile_scoped_kv: 1 } });
+    await restoreBackup(backup);
+    expect(await kvGet(WORKOUT_SET_ADOPTIONS_KV)).toBeNull();
+    expect(await undoWorkoutSetAdoption(OWNER_A)).toBe(0);
+    expect(owners(db).find((row) => row.id === own)).toEqual({ id: own, owner: OWNER_A });
+    db.close();
+    mockState.db = null;
+  });
+
+  it('a malformed adoption record in a file is ignored, not trusted and not fatal', async () => {
+    const db = await updatedPhone();
+    const backup = JSON.parse(JSON.stringify(await createBackup())) as { tables: Record<string, Record<string, unknown>[]> };
+    backup.tables.kv.push({ key: WORKOUT_SET_ADOPTIONS_KV, value: JSON.stringify({ batches: [{ owner: 'profile-1', ids: [1], at: 1 }] }) });
+    expect(inspectBackup(backup)).toMatchObject({ ok: true, ignored: { profile_scoped_kv: 1 } });
     db.close();
     mockState.db = null;
   });

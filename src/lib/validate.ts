@@ -284,8 +284,9 @@ export const MAX_SETS_PER_DAY = 1000;
 /**
  * Exercise sets from before profiles (schema 11) that the person explicitly added to their profile in «Mis récords»
  * («Añadirlas a mi perfil»). Each batch says which profile took exactly which row ids, so «Deshacer» can put exactly
- * those rows back as unowned while they still belong to that profile. Kept in kv, so it travels in backups together
- * with the rows' ids; a backup without it restores the rows as they were saved (old backups: unowned).
+ * those rows back as unowned while they still belong to that profile. Kept in kv on this phone, next to the rows it
+ * names: like `workout_sets`, it is neither exported nor imported by a device backup, and a restore leaves it as it was
+ * (src/lib/backup.ts PROFILE_BACKUP_REQUIRED_KV_KEYS).
  */
 export const WORKOUT_SET_ADOPTIONS_KV = 'workoutSetAdoptions';
 export type WorkoutSetAdoptionBatch = { owner: string; ids: number[]; at: number };

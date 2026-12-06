@@ -2,7 +2,7 @@ import { runInTransaction, SCHEMA_VERSION } from '../db';
 import type { LogEntry } from './types';
 import { PLATE_DRAFT_KV_KEY } from './plateDraft';
 import { PERSONAL_ROUTINE_STORAGE_KEY_PREFIX } from './personalRoutineStorageScope';
-import { BACKUP_COLUMNS, BACKUP_TABLES, checkBackupTables, RECIPE_DRAFT_KV_PREFIX } from './validate';
+import { BACKUP_COLUMNS, BACKUP_TABLES, checkBackupTables, RECIPE_DRAFT_KV_PREFIX, WORKOUT_SET_ADOPTIONS_KV } from './validate';
 
 /** Tables included in a backup, in insert order (parents before children). */
 const TABLES = BACKUP_TABLES;
@@ -42,6 +42,14 @@ export const DEVICE_ONLY_KV = new Set([
 export const PROFILE_BACKUP_REQUIRED_KV_PREFIXES = [PERSONAL_ROUTINE_STORAGE_KEY_PREFIX] as const;
 
 /**
+ * Exact owner-scoped kv keys. The adoption record of the sets from before profiles names `workout_sets` row ids, so it
+ * must stay with those rows: on this phone, out of device backups. Imported from a file it would name ids of another
+ * phone or moment and «Deshacer» could put sets the person logged themselves back as unowned; wiped by a restore it
+ * would lose the undo of an adoption whose rows stay local.
+ */
+export const PROFILE_BACKUP_REQUIRED_KV_KEYS: ReadonlySet<string> = new Set([WORKOUT_SET_ADOPTIONS_KV]);
+
+/**
  * Tables whose rows are scoped to an authenticated profile. Device backups must not move these
  * rows: that would either expose another profile's history or give an unowned legacy row a new
  * context. They remain in SQLite, untouched, until a profile-backup contract can authenticate the
@@ -50,7 +58,8 @@ export const PROFILE_BACKUP_REQUIRED_KV_PREFIXES = [PERSONAL_ROUTINE_STORAGE_KEY
 export const PROFILE_BACKUP_REQUIRED_TABLES = new Set(['workout_sets']);
 
 const profileBackupRequired = (key: unknown): key is string =>
-  typeof key === 'string' && PROFILE_BACKUP_REQUIRED_KV_PREFIXES.some((prefix) => key.startsWith(prefix));
+  typeof key === 'string' &&
+  (PROFILE_BACKUP_REQUIRED_KV_KEYS.has(key) || PROFILE_BACKUP_REQUIRED_KV_PREFIXES.some((prefix) => key.startsWith(prefix)));
 
 /** Unsaved recipe drafts and the unsaved plate are never exported, and a restore drops them (their ids and days may not match). */
 const notExported = (key: unknown) =>
@@ -163,7 +172,7 @@ async function replaceAll(tx: Tx, tables: BackupFile['tables']): Promise<void> {
     for (const table of [...TABLES].reverse()) {
       if (PROFILE_BACKUP_REQUIRED_TABLES.has(table)) continue;
       if (table === 'kv') {
-        const keep = [...DEVICE_ONLY_KV];
+        const keep = [...DEVICE_ONLY_KV, ...PROFILE_BACKUP_REQUIRED_KV_KEYS];
         const preserveOwnerScoped = PROFILE_BACKUP_REQUIRED_KV_PREFIXES.map(() => 'substr(key, 1, ?) = ?').join(' OR ');
         const prefixParams = PROFILE_BACKUP_REQUIRED_KV_PREFIXES.flatMap((prefix) => [prefix.length, prefix]);
         await tx.runAsync(
