@@ -10,6 +10,8 @@ import { PAQUETE_OBJECTS } from '../../components/paqueteUnico';
 import { CoachHero, CoachIdentity, CoachRows, ServicesButton } from '../../components/coachEditorial';
 import { ED, EdScreen, EdSectionTitle } from '../../components/editorial';
 import { Avatar, Button, DecorImage, ErrorNote, SectionTitle, StatusPill } from '../../components/ui';
+import { applicationId } from 'expo-application';
+
 import { BRAND, FEATURES } from '../../config';
 import { listBoughtServices, type PlanService } from '../../db/planRepo';
 import { currentLocale } from '../../i18n';
@@ -63,9 +65,11 @@ export default function CoachScreen() {
           rows={[
             { icon: 'planes', photo: TANDA3_OBJECTS.inv25.row, title: t('tabs.plans'), text: locale.startsWith('en') ? 'Browse available options in Plans.' : 'Consulta las opciones disponibles en Planes.', onPress: () => router.push(plansDestination(unlocked, FEATURES)) },
             { icon: 'mensajes', photo: HIGGSFIELD_ICONS.mensajes, title: t('editorial.coachMessages'), text: t('coachS2.messagesText'), onPress: messagesHref ? () => router.push(messagesHref) : null },
-            // «Enviar chequeo» (approved redesign; QA encargo 32 step 3): always here, whatever the build. The form explains
-            // on «Enviar» when this build can't send it.
-            { icon: 'mensajes', photo: HIGGSFIELD_ICONS.resumenEnviar, title: t('checkin.open'), text: t('checkin.rowText', { coach: BRAND.coachName }), onPress: () => router.push({ pathname: '/checkin', params: { from: 'coach' } }) },
+            // «Enviar chequeo» (approved redesign; QA encargo 32 step 3): only where it can be sent (chat on) or in the
+            // internal QA app, so a store build never offers an action that cannot work.
+            ...(FEATURES.chat || applicationId === 'com.marcosfeliz.comefeliz.qa'
+              ? [{ icon: 'mensajes' as const, photo: HIGGSFIELD_ICONS.resumenEnviar, title: t('checkin.open'), text: t('checkin.rowText', { coach: BRAND.coachName }), onPress: () => router.push({ pathname: '/checkin', params: { from: 'coach' } }) }]
+              : []),
           ]}
         />
         <RoleNote />
