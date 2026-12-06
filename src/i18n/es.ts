@@ -362,6 +362,7 @@ export const es = {
     coachHowHint: 'Muestra u oculta los pasos',
     coachSubtitleLight: 'Acompañamiento a tu ritmo.',
     coachScene: 'Escena ilustrativa',
+    coachPhotoAlt: 'Marcos Feliz y Génesis, coaches de Come Feliz',
     coachCardTitle: 'Tu coach',
     coachCardText: 'Acompañamiento profesional para tu bienestar integral.',
     coachPlansTitle: 'Planes',

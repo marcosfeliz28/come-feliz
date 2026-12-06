@@ -364,6 +364,7 @@ export const en: Translation = {
     coachHowHint: 'Shows or hides the steps',
     coachSubtitleLight: 'Support at your pace.',
     coachScene: 'Illustrative scene',
+    coachPhotoAlt: 'Marcos Feliz and Génesis, coaches at Come Feliz',
     coachCardTitle: 'Your coach',
     coachCardText: 'Professional support for your overall well-being.',
     coachPlansTitle: 'Plans',

@@ -20,7 +20,7 @@ export function CoachHero({ title, subtitle, right }: { title: string; subtitle:
   const c = useColors();
   const insets = useSafeAreaInsets();
   const column = useColumnWidth();
-  const photo = ED_PHOTOS.coachHero;
+  const photo = ED_PHOTOS.coachPortrait;
   return (
     <View style={{ gap: 12 }}>
       <View style={{ height: insets.top + 5 }} />
@@ -33,11 +33,10 @@ export function CoachHero({ title, subtitle, right }: { title: string; subtitle:
           <Text style={[{ color: c.edMuted }, edType('body'), { lineHeight: Math.round(Number(edType('body').fontSize) * 1.25) }]}>{subtitle}</Text>
         </View>
       </View>
-      <View style={{ gap: 8 }}>
-        <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ height: Math.round(column / photo.ratio), marginHorizontal: ED.margin, borderRadius: ED.photoRadius, overflow: 'hidden', backgroundColor: c.edTile }}>
+      <View>
+        <View accessible accessibilityRole="image" accessibilityLabel={t('editorial.coachPhotoAlt')} testID="coach-hero-photo" style={{ height: Math.round(column / photo.ratio), marginHorizontal: ED.margin, borderRadius: ED.photoRadius, overflow: 'hidden', backgroundColor: c.edTile }}>
           <CoverPhoto source={photo.large} ratio={photo.ratio} />
         </View>
-        <Text style={[{ color: c.edMuted, paddingHorizontal: ED.inset }, edType('body')]}>{t('editorial.coachScene')}</Text>
       </View>
     </View>
   );
