@@ -227,8 +227,21 @@ describe('Coach: mis planes', () => {
   });
 });
 
+let mockApplicationId: string | null = null;
+jest.mock('expo-application', () => ({ get applicationId() { return mockApplicationId; } }));
+
 describe('Coach: Enviar chequeo', () => {
-  it('Coach always offers «Enviar chequeo» (even without the chat, as in the QA and store builds) and opens /checkin from Coach', async () => {
+  afterEach(() => { mockApplicationId = null; });
+  it('a store build without the chat does not offer «Enviar chequeo» (no inert action)', async () => {
+    mockApplicationId = 'com.marcosfeliz.comefeliz';
+    account().mockResolvedValue(null);
+    planRepo().listBoughtServices.mockResolvedValue([]);
+    await mount(<CoachScreen />);
+    expect(has('Enviar chequeo')).toBe(false);
+  });
+
+  it('the QA app offers «Enviar chequeo» without the chat and opens /checkin from Coach', async () => {
+    mockApplicationId = 'com.marcosfeliz.comefeliz.qa';
     const { FEATURES } = jest.requireActual<typeof import('../../config')>('../../config');
     expect(FEATURES.chat).toBe(false);
     account().mockResolvedValue(null);
