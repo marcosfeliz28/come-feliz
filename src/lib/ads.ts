@@ -1,6 +1,15 @@
+import { applicationId } from 'expo-application';
 import { Platform } from 'react-native';
 
 import { ADMOB } from '../config';
+
+/**
+ * The internal QA app (APP_VARIANT=qa, package com.marcosfeliz.comefeliz.qa) carries the autolinked AdMob SDK but
+ * no AdMob setup (plugins/withQaIsolation.cjs): the app never loads the ads module there, so it never gathers
+ * consent, initializes the SDK or requests a banner (QA encargo 32, A1).
+ */
+const QA_APPLICATION_ID = 'com.marcosfeliz.comefeliz.qa';
+const adsAllowedInThisApp = (): boolean => applicationId !== QA_APPLICATION_ID;
 
 /**
  * Google AdMob banners for the free plan. Consent (GDPR/UMP) is gathered first and, on iOS,
@@ -38,6 +47,7 @@ export const adsEvents = (): readonly AdsEvent[] => [...events];
 
 export function loadAdsModule(): AdsModule | null {
   if (mod) return mod;
+  if (!adsAllowedInThisApp()) return null;
   try {
     // eslint-disable-next-line @typescript-eslint/no-require-imports -- lazy: native module missing in Expo Go
     mod = require('react-native-google-mobile-ads') as AdsModule;

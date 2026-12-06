@@ -252,8 +252,10 @@ const config: ExpoConfig = {
   },
 };
 
+// INTERNET stays in QA (QA encargo 32, A2): without it OkHttp throws a SecurityException on its own thread and
+// the app closes on the first network request (food search). The qa profile of eas.json leaves every
+// Come Feliz URL and key empty, so the QA app contacts no Come Feliz server (only Open Food Facts on request).
 const QA_BLOCKED_PERMISSIONS = [
-  'android.permission.INTERNET',
   'android.permission.ACCESS_NETWORK_STATE',
   'android.permission.RECORD_AUDIO',
   'android.permission.CAMERA',

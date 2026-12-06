@@ -4,18 +4,18 @@ const { spawnSync } = require('node:child_process');
 const inheritedKeys = ['PATH', 'SystemRoot', 'TEMP', 'TMP', 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA', 'ComSpec'];
 const cleanEnv = Object.fromEntries(inheritedKeys.filter((key) => process.env[key]).map((key) => [key, process.env[key]]));
 
-function expoConfig(overrides = {}) {
+function expoConfig(overrides = {}, type = 'public') {
   const env = { ...cleanEnv, EXPO_NO_DOTENV: '1', EXPO_OFFLINE: '1', CI: '1', ...overrides };
   const result = spawnSync(
     process.execPath,
-    ['node_modules/expo/bin/cli', 'config', '--type', 'public', '--json'],
+    ['node_modules/expo/bin/cli', 'config', '--type', type, '--json'],
     { env, encoding: 'utf8' },
   );
   if (result.status !== 0) throw new Error(result.stderr || result.stdout);
   return JSON.parse(result.stdout);
 }
 
-const qa = expoConfig({
+const QA_ENV = {
   APP_VARIANT: 'qa',
   EXPO_PUBLIC_API_URL: '',
   EXPO_PUBLIC_REVENUECAT_IOS_KEY: '',
@@ -27,7 +27,8 @@ const qa = expoConfig({
   EXPO_PUBLIC_PLANS_PREVIEW: '0',
   EXPO_PUBLIC_INCLUDE_REPDB: '0',
   COME_FELIZ_CHAT: '0',
-});
+};
+const qa = expoConfig(QA_ENV);
 const development = expoConfig({ APP_VARIANT: 'development' });
 const production = expoConfig();
 
@@ -37,8 +38,10 @@ assert.equal(qa.ios.bundleIdentifier, 'com.marcosfeliz.comefeliz.qa');
 assert.equal(qa.scheme, 'comefeliz-qa');
 assert.equal(qa.updates.enabled, false);
 assert.equal(qa.extra?.eas, undefined);
+// QA keeps INTERNET (QA encargo 32, A2): without it the first network request closes the app. The qa
+// profile leaves every Come Feliz URL and key empty (checked below), so no Come Feliz server is contacted.
+assert(!qa.android.blockedPermissions.includes('android.permission.INTERNET'));
 for (const permission of [
-  'android.permission.INTERNET',
   'android.permission.ACCESS_NETWORK_STATE',
   'android.permission.CAMERA',
   'android.permission.READ_EXTERNAL_STORAGE',
@@ -58,6 +61,25 @@ for (const unsafe of [
   './plugins/withBackupRules',
 ]) assert(!qaPlugins.includes(unsafe));
 assert(qaPlugins.includes('./plugins/withQaIsolation.cjs'));
+
+// The merged-manifest view (mods run): AdMob's init provider is removed and the SDK gets Google's sample app id
+// (QA encargo 32, A1: «Invalid application ID» at launch), INTERNET is not removed.
+const QA_ADMOB_PROVIDER = 'com.google.android.gms.ads.MobileAdsInitProvider';
+const QA_ADMOB_SAMPLE_ANDROID_APP_ID = 'ca-app-pub-3940256099942544~3347511713';
+const manifestOf = (introspected) => introspected._internal.modResults.android.manifest.manifest;
+const qaManifest = manifestOf(expoConfig(QA_ENV, 'introspect'));
+const qaApp = qaManifest.application[0];
+const removedPermissions = (qaManifest['uses-permission'] ?? [])
+  .filter((item) => item.$['tools:node'] === 'remove').map((item) => item.$['android:name']);
+assert(!removedPermissions.includes('android.permission.INTERNET'));
+assert(removedPermissions.includes('android.permission.ACCESS_NETWORK_STATE'));
+assert((qaApp.provider ?? []).some((item) => item.$['android:name'] === QA_ADMOB_PROVIDER && item.$['tools:node'] === 'remove'));
+const qaMeta = Object.fromEntries((qaApp['meta-data'] ?? []).map((item) => [item.$['android:name'], item.$]));
+assert.equal(qaMeta['com.google.android.gms.ads.APPLICATION_ID']['android:value'], QA_ADMOB_SAMPLE_ANDROID_APP_ID);
+assert.equal(qaMeta['com.google.android.gms.ads.APPLICATION_ID']['tools:replace'], 'android:value');
+assert.equal(qaApp.$['android:allowBackup'], 'false');
+const productionApp = manifestOf(expoConfig({}, 'introspect')).application[0];
+assert(!(productionApp.provider ?? []).some((item) => item.$['android:name'] === QA_ADMOB_PROVIDER));
 
 assert.equal(development.name, 'Come Feliz (Dev)');
 assert.equal(development.android.package, 'com.marcosfeliz.comefeliz.dev');
@@ -83,7 +105,15 @@ for (const key of [
 ]) assert.equal(eas.build.qa.env[key], '');
 
 console.log(JSON.stringify({
-  qa: { name: qa.name, package: qa.android.package, scheme: qa.scheme, updates: qa.updates, blockedPermissions: qa.android.blockedPermissions },
+  qa: {
+    name: qa.name,
+    package: qa.android.package,
+    scheme: qa.scheme,
+    updates: qa.updates,
+    blockedPermissions: qa.android.blockedPermissions,
+    removedProviders: (qaApp.provider ?? []).filter((item) => item.$['tools:node'] === 'remove').map((item) => item.$['android:name']),
+    admobAppId: qaMeta['com.google.android.gms.ads.APPLICATION_ID']['android:value'],
+  },
   development: { name: development.name, package: development.android.package },
   production: { name: production.name, package: production.android.package },
   qaProfile: eas.build.qa,

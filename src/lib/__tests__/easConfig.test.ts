@@ -14,7 +14,7 @@ const eas = JSON.parse(readFileSync(join(root, 'eas.json'), 'utf8')) as { build:
 const SERVER = 'https://come-feliz-server.marcosfeliz.workers.dev';
 
 describe('eas.json', () => {
-  // `qa` is the isolated internal APK (APP_VARIANT=qa, scripts/check-qa-config.cjs): offline on purpose, never published.
+  // `qa` is the isolated internal APK (APP_VARIANT=qa, scripts/check-qa-config.cjs): no Come Feliz server on purpose, never published.
   const OFFLINE_QA = 'qa';
   it.each(Object.keys(eas.build).filter((profile) => profile !== OFFLINE_QA))('the %s build points at the published server', (profile) => {
     expect(eas.build[profile].env?.EXPO_PUBLIC_API_URL).toBe(SERVER);

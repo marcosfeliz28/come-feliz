@@ -12,9 +12,10 @@ const mock = {
 };
 
 /** A fresh ads module on the given platform, with the native SDKs mocked. */
-function load(platform: 'ios' | 'android'): typeof AdsModule {
+function load(platform: 'ios' | 'android', applicationId = 'com.marcosfeliz.comefeliz'): typeof AdsModule {
   jest.resetModules();
   jest.doMock('react-native', () => ({ Platform: { OS: platform } }));
+  jest.doMock('expo-application', () => ({ applicationId }));
   jest.doMock('react-native-google-mobile-ads', () => ({
     __esModule: true,
     default: () => ({ initialize: mock.initialize }),
@@ -42,6 +43,23 @@ beforeEach(() => {
   Object.assign(mock, { gather: { canRequestAds: true }, form: { canRequestAds: true }, tracking: 'undetermined', trackingAnswer: 'denied' });
   mock.initialize.mockClear();
   mock.requestTracking.mockClear();
+});
+
+describe('the internal QA app (QA encargo 32, A1)', () => {
+  it.each(['android', 'ios'] as const)('never loads the ads SDK, gathers consent or initializes it on %s', async (platform) => {
+    const ads = load(platform, 'com.marcosfeliz.comefeliz.qa');
+    expect(ads.loadAdsModule()).toBeNull();
+    expect(await ads.initAds()).toBe(false);
+    await ads.showAdPrivacyOptions();
+    expect(mock.initialize).not.toHaveBeenCalled();
+    expect(mock.requestTracking).not.toHaveBeenCalled();
+    expect(ads.adsState().ready).toBe(false);
+  });
+
+  it('the normal app still loads it', () => {
+    expect(load('android').loadAdsModule()).not.toBeNull();
+    expect(load('android', 'com.marcosfeliz.comefeliz.dev').loadAdsModule()).not.toBeNull();
+  });
 });
 
 describe('ads consent and tracking', () => {
