@@ -44,7 +44,7 @@ export function Sw15ExerciseMedia({ id, label, locale }: { id: string; label: st
           );
         })}
       </View>
-      {videoUnderReview && <Small>{locale === 'es' ? 'Video en revisión' : 'Video under review'}</Small>}
+      {videoUnderReview && <Small>{t('workout.videoUnderReview')}</Small>}
       {media && !motionReduced && (
         <Card style={{ gap: spacing.sm }}>
           <ExerciseDemo media={media} label={label} active={demo.active === id} onPlay={() => demo.play(id)} onStop={demo.stop} />

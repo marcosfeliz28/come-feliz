@@ -1654,6 +1654,7 @@ export const en: Translation = {
     side: { front: 'Front', back: 'Back' },
     searchPlaceholder: 'Search: “squat”',
     searchLabel: 'Search exercises',
+    videoUnderReview: 'Video under review',
     zoneCount_one: '1 exercise',
     zoneCount_other: '{{count}} exercises',
     viewByMuscle: 'View by muscle',

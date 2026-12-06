@@ -1652,6 +1652,7 @@ export const es = {
     side: { front: 'Frente', back: 'Espalda' },
     searchPlaceholder: 'Busca: «sentadilla»',
     searchLabel: 'Buscar ejercicio',
+    videoUnderReview: 'Video en revisión',
     zoneCount_one: '1 ejercicio',
     zoneCount_other: '{{count}} ejercicios',
     viewByMuscle: 'Ver por músculo',
