@@ -412,16 +412,17 @@ Comprobar:
 5. Cambiar el tamaño de letra en Ajustes y que se refresque. Entrar como invitado a Macros Sencillo.
 Capturas e INFORME.md en assets/ui/qa/integ-hoy-sw15-2026-12-03/. No sobrescribir la app con datos reales. No publicar.
 
-## Encargo 32 (2026-12-06): QA de los 5 puntos en el ZTE — ESPERA a `candidata-1`
+## Encargo 32 (2026-12-06, CORREGIDO): QA de los 5 puntos en el ZTE — ESPERA a `candidata-2`
 
-**No empezar** hasta que Claude publique en esta rama `assets/ui/qa/candidata-1/` con el bundle y su `LEEME.md`.
+**No usar `candidata-1`:** no trae la variante QA separada, y podría instalarse encima de la app normal de Marcos. **No empezar** hasta que Claude publique `assets/ui/qa/candidata-2/` con su `LEEME.md`.
 
 Cuando esté:
-1. Compilar **solo** la variante QA (`APP_VARIANT=qa`, otro identificador). **No** tocar la app normal de Marcos ni sus datos.
-2. Instalar en el ZTE y anotar, para cada paso, **PASA / FALLA** con captura:
-   1. **Inicio y Hoy:** abrir → «Tu día» lleva a Hoy. Registrar una comida → vuelve a Hoy en esa fecha y aparece «Deshacer»; deshacerla. Repetir eligiendo «Ayer».
-   2. **Entrenar Sencillo:** Mis rutinas y Crear rutina arriba → Explorar → Mapa: tocar Pectoral (frente) y Glúteos (espalda); el número coincide con la lista. Abrir ficha → Atrás conserva la zona. Mis récords → editar una serie.
-   3. **Rutina y Chequeo:** empezar una rutina, registrar 2 series, ir a Entrenar → «Continuar» vuelve a la misma rutina. Terminar → resumen. Coach → Enviar chequeo → regresa a Coach.
-   4. **Macros:** Sencillo ES/EN y kg/lb; cambiar a Avanzado y volver.
-   5. **Perfiles:** crear series con datos ficticios, cambiar de perfil A→B→A y comprobar que cada uno ve solo las suyas. Además: en una instalación QA con series «anteriores», sale el aviso y «Añadirlas a mi perfil» funciona y se puede deshacer.
-3. Subir el resultado a `claude/pc-android-qa-20` como `docs/QA_ENCARGO_32.md`, con las capturas.
+1. Antes de compilar, confirmar que `APP_VARIANT=qa` da un identificador de paquete distinto del de la app normal (anótalo). Si es el mismo, PARAR y avisar.
+2. Compilar e instalar **solo** «Come Feliz QA» en el ZTE. No desinstalar ni tocar la app normal ni sus datos.
+3. Probar y anotar **PASA / FALLA** con captura:
+   1. **Inicio y Hoy:** «Tu día» → Hoy. Registrar comida → vuelve a Hoy en esa fecha con «Deshacer»; deshacer. Repetir con «Ayer».
+   2. **Entrenar Sencillo:** Mis rutinas / Crear rutina arriba → Explorar → Mapa: Pectoral (frente) y Glúteos (espalda); el número coincide con la lista; rótulo «Isquiotibiales» completo. Ficha → Atrás conserva la zona. Mis récords → editar una serie.
+   3. **Rutina y Chequeo:** empezar rutina, 2 series, borrar una (el contador baja, p. ej. 1/3 → 0/3), ir a Entrenar → «Continuar» vuelve a la misma rutina. Terminar → resumen. Coach → Enviar chequeo → regresa a Coach.
+   4. **Macros:** Sencillo ES/EN y kg/lb; Avanzado (modo prueba, sin compras) y volver.
+   5. **Perfiles:** series ficticias, perfil A→B→A, cada uno ve solo las suyas. **Series anteriores:** restaurar en la QA la copia ficticia `assets/ui/qa/candidata-2/respaldo-ficticio-esquema10.json` (la publicará Claude) → aparece «Series anteriores de este teléfono» → «Añadirlas a mi perfil» → confirmar → se ven como propias → «Deshacer».
+4. Subir el resultado a `claude/pc-android-qa-20` como `docs/QA_ENCARGO_32.md`, con las capturas.
