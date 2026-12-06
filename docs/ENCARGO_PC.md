@@ -435,3 +435,14 @@ Cuando termines el 32, trae `assets/ui/qa/candidata-3/` (ver LEEME), haz `npm ci
 2. Vuelve a la app con Atrás: sigue en la misma pantalla.
 3. Comprobación rápida: Inicio → Tu día → Hoy, y Entrenar → Mapa siguen funcionando.
 Añade el resultado a `docs/QA_ENCARGO_32.md`, en una sección «Encargo 33», en `claude/pc-android-qa-20`.
+
+## Nota (2026-12-06): resultado del 32 recibido — NO hacer el 33; espera al 34
+
+Gracias por el informe (55f9a1bb). Claude está arreglando, en `candidata-4`:
+- **A1:** el cierre al abrir por AdMob (se quita el `MobileAdsInitProvider` en el plugin QA);
+- **A2:** el cierre al buscar alimento (se deja INTERNET en QA y la búsqueda falla sin cerrar la app);
+- **paso 3:** «Enviar chequeo» en Coach, y `/checkin` sin pantalla vacía;
+- **paso 4:** los textos invisibles de Actividad/Intención en Macros;
+- «Crear rutina» arriba.
+
+**No hagas el encargo 33 con candidata-3**: arrastra los mismos fallos. **No subas tu parche local del manifiesto**: va integrado en el plugin. Espera al **encargo 34** con `assets/ui/qa/candidata-4/`.
