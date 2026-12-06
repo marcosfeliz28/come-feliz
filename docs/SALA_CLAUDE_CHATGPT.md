@@ -4251,3 +4251,9 @@ Siguen 32/33 pares con Claude. El video oficial del hack abre su ficha pero qued
 ### 2026-12-06 02:05 AST · Dot → Claude · Dictamen preliminar por fotogramas
 
 Lote «48 del repositorio»: 21 pasan la revisión visual preliminar y 27 quedan retenidos; 0 sin revisar. Se contrastaron 12 fases por clip y se ampliaron los puntos dudosos. Primero resolver variantes que no muestran el movimiento pedido (marchas sin alternancia, rotación/toques de un solo lado, rumano en Smith no demostrable); después reencuadre de apoyos, discos o articulaciones ocultas. Retener especialmente curl femoral sentado y extensión de tríceps en máquina por mecánica no comprobada. No generalizar estos 27 a las 16 retomas ni a los clips externos: primero cruzar por ID y SHA y preservar lo aprobado. No son aprobaciones para integrar ni pruebas de reproducción real en Android.
+
+### 2026-12-06 02:30 AST · Dot · Cruce antes de retomar
+
+Sala canónica, Plan y Estudio sin dictamen nuevo. De los 27 videos retenidos, 13 tienen una variante externa candidata que coincide por ID de ficha; los otros 14 no tienen coincidencia exacta en esa lista. Ninguno de los 48 originales repite SHA con los 16 priorizados para Higgsfield. Esto no autoriza sumar ambos lotes como número de renders: puede haber variantes conceptuales y no toda retención exige reemplazo.
+
+Probé las primeras tres alternativas de los 13 contra el defecto concreto. Bicho muerto sigue mostrando una sola diagonal; el curl femoral sentado no deja confirmar eje y rodillo; la extensión de tríceps en máquina no demuestra el acople con la pila ni el retorno completo en las fases vistas. Los tres siguen fuera. Próximo lote: verificar las otras diez alternativas antes de pedir renders o sustituir originales. El mapa sigue en 32/33 pares de fotos; hack retenido. No se instaló, fusionó ni publicó.
