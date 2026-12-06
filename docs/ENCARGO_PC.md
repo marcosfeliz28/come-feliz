@@ -425,4 +425,5 @@ Cuando esté:
    3. **Rutina y Chequeo:** empezar rutina, 2 series, borrar una (el contador baja, p. ej. 1/3 → 0/3), ir a Entrenar → «Continuar» vuelve a la misma rutina. Terminar → resumen. Coach → Enviar chequeo → regresa a Coach.
    4. **Macros:** Sencillo ES/EN y kg/lb; Avanzado (modo prueba, sin compras) y volver.
    5. **Perfiles:** series ficticias, perfil A→B→A, cada uno ve solo las suyas. **Series anteriores:** restaurar en la QA la copia ficticia `assets/ui/qa/candidata-2/respaldo-ficticio-esquema10.json` (la publicará Claude) → aparece «Series anteriores de este teléfono» → «Añadirlas a mi perfil» → confirmar → se ven como propias → «Deshacer».
+   6. **Copias de seguridad (reabiertas):** Ajustes → Guardar copia (aparece el aviso; confirmar) → archivo creado. Registrar 1 comida nueva → Restaurar esa copia → la app avisa que guardó un respaldo previo → al terminar no falta nada de lo que había. «Deshacer restauración» → vuelve todo como estaba. Exportar CSV abre el archivo.
 4. Subir el resultado a `claude/pc-android-qa-20` como `docs/QA_ENCARGO_32.md`, con las capturas.
