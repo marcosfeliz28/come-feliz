@@ -63,6 +63,9 @@ export default function CoachScreen() {
           rows={[
             { icon: 'planes', photo: TANDA3_OBJECTS.inv25.row, title: t('tabs.plans'), text: locale.startsWith('en') ? 'Browse available options in Plans.' : 'Consulta las opciones disponibles en Planes.', onPress: () => router.push(plansDestination(unlocked, FEATURES)) },
             { icon: 'mensajes', photo: HIGGSFIELD_ICONS.mensajes, title: t('editorial.coachMessages'), text: t('coachS2.messagesText'), onPress: messagesHref ? () => router.push(messagesHref) : null },
+            // «Enviar chequeo» (approved redesign; QA encargo 32 step 3): always here, whatever the build. The form explains
+            // on «Enviar» when this build can't send it.
+            { icon: 'mensajes', photo: HIGGSFIELD_ICONS.resumenEnviar, title: t('checkin.open'), text: t('checkin.rowText', { coach: BRAND.coachName }), onPress: () => router.push({ pathname: '/checkin', params: { from: 'coach' } }) },
           ]}
         />
         <RoleNote />
@@ -96,7 +99,6 @@ export default function CoachScreen() {
       </View>
 
       {FEATURES.chat && <Button title={t('chat.title', { coach: BRAND.coachName })} icon="chatbubbles-outline" onPress={() => router.push('/chat')} />}
-      {FEATURES.chat && <Button title={t('checkin.open')} icon="clipboard-outline" variant="secondary" onPress={() => router.push({ pathname: '/checkin', params: { from: 'coach' } })} />}
       {FEATURES.chat && <Button title={t('myPlan.title')} icon="clipboard-outline" image={PAQUETE_OBJECTS.planPdf.row} variant="secondary" onPress={() => router.push('/my-plan')} />}
 
       {unlocked ? (

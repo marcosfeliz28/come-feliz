@@ -24,13 +24,26 @@ import { font, spacing, useColors } from '../theme';
 type Feeling = CheckIn['feeling'];
 
 /**
- * «Revisión semanal» (coaching improvement 1): a few questions once a week, sent to Marcos through the encrypted
- * chat. The weight goes only if the client turns it on; the days logged come from the app. Nothing is sent until
- * «Enviar a Marcos».
+ * «Enviar chequeo» (coaching improvement 1; approved redesign, QA encargo 32 step 3): a few questions once a week,
+ * sent to Marcos through the encrypted chat. Coach always opens it; the form always renders, never a blank screen.
+ * The weight goes only if the client turns it on; the days logged come from the app. Nothing is sent until the
+ * confirmation. In a build without the chat (FEATURES.chat off: store and QA builds today) «Enviar» explains that
+ * this version can't send it yet, and nothing leaves the phone.
  */
 export default function CheckInScreen() {
   const version = useAccountEpochVersion();
-  return !FEATURES.chat || version === null ? null : <CheckInForAccount key={version} version={version} />;
+  // While the phone's profile is switching, no owner's data is shown: an explanatory state, never a blank screen.
+  return version === null ? <CheckInSwitching /> : <CheckInForAccount key={version} version={version} />;
+}
+
+function CheckInSwitching() {
+  const { t } = useTranslation();
+  return (
+    <Screen>
+      <PageHeader eyebrow={t('checkin.eyebrow')} title={t('checkin.open')} />
+      <InfoNote icon="time-outline" text={t('checkin.switching')} />
+    </Screen>
+  );
 }
 
 function CheckInForAccount({ version }: { version: number }) {
@@ -53,7 +66,7 @@ function CheckInForAccount({ version }: { version: number }) {
   const [hardest, setHardest] = useState('');
   const [proud, setProud] = useState('');
   const [question, setQuestion] = useState('');
-  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error' | 'no_account' | 'off'>('idle');
+  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error' | 'no_account' | 'off' | 'unavailable'>('idle');
   const today = todayKey();
   const week = weekStart(today);
 
@@ -75,6 +88,8 @@ function CheckInForAccount({ version }: { version: number }) {
   const send = async () => {
     const current = () => alive.current && isAccountIdentityEpochCurrent({ version });
     if (sendLock.current || !current()) return;
+    // No chat in this build: say so plainly; no account read, no network.
+    if (!FEATURES.chat) return setState('unavailable');
     sendLock.current = true;
     setState('sending');
     try {
@@ -125,6 +140,7 @@ function CheckInForAccount({ version }: { version: number }) {
     <Screen>
       <Button title={t('common.back')} icon="arrow-back-outline" onPress={goBack} variant="secondary" />
       <PageHeader eyebrow={t('checkin.eyebrow')} title={t('checkin.title')} subtitle={t('checkin.subtitle', { date: formatDateLong(week, locale), coach: BRAND.coachName })} />
+      <InfoNote icon="person-outline" text={t('checkin.recipient', { coach: BRAND.coachName })} />
       <InfoNote icon="lock-closed-outline" text={t('checkin.private', { coach: BRAND.coachName })} />
 
       <Card style={{ gap: spacing.md }}>
@@ -158,6 +174,7 @@ function CheckInForAccount({ version }: { version: number }) {
 
       {state === 'no_account' && <InfoNote text={t('chat.needAccount')} />}
       {state === 'off' && <InfoNote text={t('chat.off')} />}
+      {state === 'unavailable' && <InfoNote icon="information-circle-outline" text={t('checkin.unavailable', { coach: BRAND.coachName })} />}
       {state === 'error' && <ErrorNote text={t('chat.sendError')} />}
       {confirming ? (
         <Card style={{ gap: spacing.sm }}>

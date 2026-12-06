@@ -798,8 +798,12 @@ export const en: Translation = {
     messagesLabel: 'Messages',
   },
   checkin: {
-    open: 'Weekly check-in',
+    open: 'Send check-in',
+    rowText: 'Tell {{coach}} how this week went.',
     eyebrow: 'Weekly check-in',
+    recipient: 'Received by: {{coach}}, your coach.',
+    unavailable: 'This version of the app can’t send the check-in yet, so nothing was sent and your answers stay on this phone. Once sending is available, {{coach}} will receive it from here.',
+    switching: 'Switching the profile on this phone. The check-in opens as soon as it finishes.',
     title: 'How did this week go?',
     subtitle: 'Week of {{date}}. {{coach}} reads it and replies in the chat.',
     private: 'It goes encrypted through the chat: only {{coach}} and you can read it.',

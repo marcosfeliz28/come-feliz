@@ -227,6 +227,22 @@ describe('Coach: mis planes', () => {
   });
 });
 
+describe('Coach: Enviar chequeo', () => {
+  it('Coach always offers «Enviar chequeo» (even without the chat, as in the QA and store builds) and opens /checkin from Coach', async () => {
+    const { FEATURES } = jest.requireActual<typeof import('../../config')>('../../config');
+    expect(FEATURES.chat).toBe(false);
+    account().mockResolvedValue(null);
+    planRepo().listBoughtServices.mockResolvedValue([]);
+    await mount(<CoachScreen />);
+    expect(has('Enviar chequeo')).toBe(true);
+    const row = r!.root.findAll((n) => typeof n.props.onPress === 'function' && n.findAll((m) => (m.type as unknown) === 'Text' && textOf(m) === 'Enviar chequeo').length > 0);
+    expect(row.length).toBeGreaterThan(0);
+    await act(async () => { row[0].props.onPress(); });
+    const push = jest.requireMock<{ router: { push: jest.Mock } }>('expo-router').router.push;
+    expect(push).toHaveBeenCalledWith({ pathname: '/checkin', params: { from: 'coach' } });
+  });
+});
+
 describe('Guía', () => {
   it('a stored template that cannot be read ends in the error line with «Reintentar», not an endless spinner', async () => {
     const refresh = jest.requireMock<{ refreshTemplate: jest.Mock }>('../../lib/guideTemplateRuntime').refreshTemplate;

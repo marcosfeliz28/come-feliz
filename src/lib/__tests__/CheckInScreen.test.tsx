@@ -60,11 +60,27 @@ afterEach(async () => {
   Object.assign(FEATURES, { chat: false });
 });
 
-it('does not read the diary or weight when Chat is disabled', async () => {
+const texts = () => screen.root.findAll((node) => typeof node.props.text === 'string' || typeof node.props.title === 'string')
+  .map((node) => String(node.props.text ?? node.props.title));
+
+it('without Chat in the build the form still renders (never a blank screen) and «Enviar» explains, sending nothing', async () => {
+  jest.mocked(latestWeight).mockResolvedValue(null);
+  jest.mocked(countCheckInLoggedDays).mockResolvedValue(2);
+  mockFrom = 'coach';
   await act(async () => { screen = create(<CheckInScreen />); });
-  expect(screen.toJSON()).toBeNull();
-  expect(countCheckInLoggedDays).not.toHaveBeenCalled();
-  expect(latestWeight).not.toHaveBeenCalled();
+  expect(screen.toJSON()).not.toBeNull();
+  // The approved form: feeling 1–5, optional weight, compact questions and who receives it.
+  expect(screen.root.findAll((node) => Array.isArray(node.props.options) && node.props.options.length === 5)).not.toHaveLength(0);
+  expect(screen.root.findAllByProps({ label: 'checkin.question' }).length).toBeGreaterThan(0);
+  expect(texts()).toContain('checkin.recipient');
+  expect(JSON.stringify(screen.toJSON())).toContain('checkin.noWeight');
+  await press('checkin.send');
+  await press('checkin.send');
+  expect(mockStartChat).not.toHaveBeenCalled();
+  expect(mockSendChatText).not.toHaveBeenCalled();
+  expect(texts()).toContain('checkin.unavailable');
+  await press('common.back');
+  expect(mockReplace).toHaveBeenCalledWith('/coach');
 });
 
 it('requests the seven-day diary count and still reads weight when Chat is enabled', async () => {
@@ -140,7 +156,10 @@ it('reinicia el formulario y cancela un envio sin despacho al cambiar de perfil'
   await press('checkin.send');
   expect(mockStartChat).toHaveBeenCalledTimes(1);
   await act(async () => mockBegin());
-  expect(screen.toJSON()).toBeNull();
+  // While switching: an explanatory state with no owner's data, never a blank screen.
+  expect(screen.toJSON()).not.toBeNull();
+  expect(texts()).toContain('checkin.switching');
+  expect(input()).toBeUndefined();
   mockOwner = 'fixture-B';
   await act(async () => mockEnd());
   await act(async () => complete(unblocked));
