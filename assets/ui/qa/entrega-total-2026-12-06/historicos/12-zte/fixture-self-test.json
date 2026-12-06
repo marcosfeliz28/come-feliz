@@ -1,0 +1,77 @@
+{
+  "comparison": {
+    "all_zip_members_compressed_delta_right_minus_left": 300,
+    "apk_delta_not_explained_by_mp4_compressed_delta": 0,
+    "apk_exact_bytes_delta_right_minus_left": 300,
+    "container_overhead_delta_right_minus_left": 0,
+    "controlled_same_tree_and_manifest": true,
+    "interpretation": "Controlled comparison. APK byte delta and MP4 compressed-payload delta are separate measurements; do not label the APK delta as the source clip size.",
+    "mp4_compressed_bytes_delta_right_minus_left": 300,
+    "native_libs_compressed_bytes_delta_right_minus_left": 0,
+    "permission_comparison": "compiled manifest bytes identical; permissions/config are identical",
+    "same_android_manifest_bytes": true,
+    "same_entry_tree": true
+  },
+  "fixture_kind": "synthetic ZIP/APK; no production data",
+  "left_summary": {
+    "apk_exact_bytes": 1185,
+    "apk_sha256": "C476AEA6458785505D9EDF39808C22DD4AC5452468470CC8358CACCBAC0CB726",
+    "mp4": {
+      "compressed_bytes_in_apk": 500,
+      "entries": [
+        {
+          "compressed_bytes": 500,
+          "compression_method": 0,
+          "crc32": "9FE8EC75",
+          "name": "assets/demo.mp4",
+          "uncompressed_bytes": 500
+        }
+      ],
+      "entry_count": 1,
+      "uncompressed_bytes_in_apk": 500
+    },
+    "native_libs_by_abi": {
+      "arm64-v8a": {
+        "compressed_bytes": 11,
+        "entry_count": 1,
+        "uncompressed_bytes": 320
+      },
+      "x86_64": {
+        "compressed_bytes": 13,
+        "entry_count": 1,
+        "uncompressed_bytes": 384
+      }
+    }
+  },
+  "right_summary": {
+    "apk_exact_bytes": 1485,
+    "apk_sha256": "82A3F04B2AD9773203757843F7599205DF6178E2F92AD05F306F2E7B124A22F7",
+    "mp4": {
+      "compressed_bytes_in_apk": 800,
+      "entries": [
+        {
+          "compressed_bytes": 800,
+          "compression_method": 0,
+          "crc32": "47B1F910",
+          "name": "assets/demo.mp4",
+          "uncompressed_bytes": 800
+        }
+      ],
+      "entry_count": 1,
+      "uncompressed_bytes_in_apk": 800
+    },
+    "native_libs_by_abi": {
+      "arm64-v8a": {
+        "compressed_bytes": 11,
+        "entry_count": 1,
+        "uncompressed_bytes": 320
+      },
+      "x86_64": {
+        "compressed_bytes": 13,
+        "entry_count": 1,
+        "uncompressed_bytes": 384
+      }
+    }
+  },
+  "self_test": "PASS"
+}

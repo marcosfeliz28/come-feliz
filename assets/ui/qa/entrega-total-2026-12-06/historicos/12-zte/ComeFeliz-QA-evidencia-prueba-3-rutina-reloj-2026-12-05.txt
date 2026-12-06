@@ -1,0 +1,37 @@
+COME FELIZ QA — EVIDENCIA SANEADA DE PRUEBA 3: RUTINA Y RELOJ
+Fecha: 2026-12-05
+Alcance: variante aislada com.marcosfeliz.comefeliz.qa
+APK verificado, SHA-256: 4288FF81C7962A5FAF15C241C633036EBC0E7FCA1B21337EFE9C53E89ACF545F
+
+Privacidad
+- No contiene serial, rutas personales, cuentas, notificaciones ni datos reales.
+- No incluye APK, clave ni jerarquías XML brutas.
+- Se usó únicamente una rutina y una serie ficticias, eliminadas al terminar.
+
+Resultado: PASS PARCIAL
+- Estado inicial: 0 rutinas visibles.
+- Se creó la rutina ficticia QA-Reloj-20261205 con un ejercicio: Plancha, 3 series de 30 s.
+- La lista mostró 1 fila de rutina y el botón Empezar.
+- Dentro de la rutina se registró 1 serie ficticia de 30 s.
+- El reloj de descanso apareció y fue observado activo en 0:31, con controles +15 s y Saltar.
+- La vista mostró Serie 1: 30 s y 1 / 3 series registradas.
+- Tiempo orientativo desde pulsar Empezar hasta obtener jerarquía: 3,296 ms; incluye 700 ms de espera y el costo de ADB/uiautomator, por lo que no es una métrica pura de render.
+- Flujo previsto desde la lista vacía hasta activar el reloj: 9 pulsaciones útiles. Hubo 1 pulsación adicional dentro del teclado de QA al intentar seleccionar el resultado antes de cerrar el teclado; se corrigió sin salir de QA ni guardar datos extra.
+
+Límites y hallazgo
+- No se probó continuidad del reloj tras salir y volver: mientras el reloj actualizaba, uiautomator no alcanzó estado inactivo; se evitó usar coordenadas sin jerarquía fresca.
+- Después de borrar la única serie, la fila desapareció y Registros quedó vacío, pero el contador montado de la ejecución siguió mostrando 1 / 3 hasta salir. Es un estado visual obsoleto de la sesión.
+
+Limpieza verificada
+- La serie ficticia fue eliminada mediante su confirmación.
+- La rutina QA-Reloj-20261205 fue eliminada mediante su confirmación.
+- Registros mostró “Todavía no anotas series”.
+- Rutinas volvió a mostrar “Todavía no tienes rutinas”.
+
+Huellas de evidencia técnica local
+- Rutina guardada: BB525DE5A6B2F0256729749C82837AB97A4A81C10406F09F7F1745265A0461F6
+- Captura con reloj activo y serie de 30 s: 5E42D45FE5C720053C7C282D9197B97F1A4ABC25C35AD6317BB0A7A062DA3635
+- Vista superior posterior con 1 / 3 y la serie: AA83AC9C5765CC7FB9AEBC9759489AB1635B7EF20C6C8480E6EAE0E170FF81BF
+- Serie retirada: 214670234A0A654C51A55F97FA647CC59682D7DB2A7005C1DD50FC9499B9715E
+- Cero rutinas final: 162875F1453843AD6F9777162004C1B6FD7CDE9A25FC0CAD11590AE74CF35C45
+- Registros vacío final: 3D8390340D5FB7C5C00970E2AF89D723ACB0172365E22CB9C7C9DF1C79084D39

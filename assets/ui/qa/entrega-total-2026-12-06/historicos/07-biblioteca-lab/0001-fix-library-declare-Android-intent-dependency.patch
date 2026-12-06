@@ -1,0 +1,186 @@
+From a5cf5726d3e242767a6834d9604d19051510bf0f Mon Sep 17 00:00:00 2001
+From: Codex <codex@local.invalid>
+Date: Sat, 5 Dec 2026 19:15:41 -0500
+Subject: [PATCH] fix(library): declare Android intent dependency
+
+---
+ docs/LIBRARY_ANDROID_DEPENDENCY_AUDIT.md      | 23 +++++++++++
+ docs/LIBRARY_ANDROID_VIEWER_LAB.md            |  4 +-
+ lab-tests/androidPdfViewerCore.test.ts        | 18 ++++++++-
+ .../ExpoAndroidPdfAdapter.ts                  |  3 +-
+ .../package.fragment.json                     |  7 ----
+ package.json                                  |  2 +
+ scripts/verify-library-intent-dependency.mjs  | 38 +++++++++++++++++++
+ 7 files changed, 85 insertions(+), 10 deletions(-)
+ create mode 100644 docs/LIBRARY_ANDROID_DEPENDENCY_AUDIT.md
+ delete mode 100644 lab/library-android-viewer/package.fragment.json
+ create mode 100644 scripts/verify-library-intent-dependency.mjs
+
+diff --git a/docs/LIBRARY_ANDROID_DEPENDENCY_AUDIT.md b/docs/LIBRARY_ANDROID_DEPENDENCY_AUDIT.md
+new file mode 100644
+index 0000000..0e5fe7e
+--- /dev/null
++++ b/docs/LIBRARY_ANDROID_DEPENDENCY_AUDIT.md
+@@ -0,0 +1,23 @@
++# Auditoría de dependencia del visor Android
++
++## Hallazgo en `8074226` / `f06524c`
++
++- El adaptador importaba y llamaba `expo-intent-launcher` mediante `startActivityAsync`.
++- `package.json` no declaraba la dependencia.
++- Un `package.fragment.json` sólo documentaba `~57.0.1`; no era consumido por npm, Expo ni Autolinking.
++- La base exacta no contiene lockfile.
++- `node_modules` no contiene Expo, TypeScript ni `expo-intent-launcher`.
++- En consecuencia, las pruebas puras eran válidas para la política, pero el adaptador no era instalable ni autolinkable desde el parche por sí solo.
++
++## Corrección aislada
++
++- Se declara `"expo-intent-launcher": "~57.0.1"` en `dependencies`, la versión recomendada por la documentación de Expo SDK 57.
++- Se elimina el fragmento informativo para que exista una sola fuente de verdad.
++- Se conserva la ausencia de lockfile porque ya era una propiedad de la base; no se escogió npm/yarn/pnpm/bun ni se resolvió el árbol sin autorización.
++- Se añade `npm run verify:library-viewer-dependency`, que distingue declaración, lockfile, instalación y estado de autolinking.
++
++## Límite comprobado
++
++Expo Autolinking busca dependencias instaladas y las integra durante la build nativa. Sin módulo en `node_modules`, CLI Expo, Gradle o proyecto Android generado, no existe una prueba honesta de autolinking. El siguiente paso requiere materializar dependencias con el gestor oficial del repositorio y ejecutar la resolución/autolinking en una development build aislada.
++
++Esta corrección no instala paquetes, no genera lockfile, no crea `android/`, no modifica permisos y no conecta el adaptador a la aplicación normal.
+diff --git a/docs/LIBRARY_ANDROID_VIEWER_LAB.md b/docs/LIBRARY_ANDROID_VIEWER_LAB.md
+index 7d034e5..c6ae8e0 100644
+--- a/docs/LIBRARY_ANDROID_VIEWER_LAB.md
++++ b/docs/LIBRARY_ANDROID_VIEWER_LAB.md
+@@ -12,7 +12,9 @@ Base comprobada: `22f7e584ae14cf24383635dbd14a215a75fd23f8` (Expo `~57.0.26`). E
+ 
+ ## Dependencia aislada
+ 
+-La producción ya declara `expo-asset` y `expo-file-system`, pero no `expo-intent-launcher`. El archivo `package.fragment.json` registra la versión compatible recomendada para SDK 57 (`~57.0.1`) sin modificar `package.json` ni instalarla.
++La rama lab declara `expo-intent-launcher` `~57.0.1` directamente en `package.json`, además de los `expo-asset` y `expo-file-system` ya existentes. La base no contiene `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml` ni `bun.lock`, por lo que esta corrección no inventa un lockfile ni elige un gestor de paquetes sin evidencia.
++
++Expo Autolinking sólo puede resolver el módulo después de que esté materializado en `node_modules` y se ejecute la integración de build. En este host no está instalado, así que el estado verificable es: declaración corregida, lockfile ausente desde la base y autolinking nativo bloqueado/no comprobado. `npm run verify:library-viewer-dependency` reporta esas tres dimensiones sin instalar nada.
+ 
+ ## Lo que no está validado
+ 
+diff --git a/lab-tests/androidPdfViewerCore.test.ts b/lab-tests/androidPdfViewerCore.test.ts
+index 2ba63fe..43b4fa3 100644
+--- a/lab-tests/androidPdfViewerCore.test.ts
++++ b/lab-tests/androidPdfViewerCore.test.ts
+@@ -1,5 +1,5 @@
+ import assert from 'node:assert/strict';
+-import { readFile } from 'node:fs/promises';
++import { access, readFile } from 'node:fs/promises';
+ import test from 'node:test';
+ 
+ import {
+@@ -83,3 +83,19 @@ test('el adaptador Expo lab no descarga, no acepta URL y no pide permisos amplio
+   assert.match(source, /temporary\.delete\(\)/);
+   assert.match(source, /startActivityAsync/);
+ });
++
++test('declara la dependencia real compatible y no depende de un fragmento informativo', async () => {
++  const packageJson = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
++  assert.equal(packageJson.dependencies?.['expo-intent-launcher'], '~57.0.1');
++  await assert.rejects(access(new URL('../lab/library-android-viewer/package.fragment.json', import.meta.url)));
++});
++
++test('la base no tiene lockfile y la ausencia queda separada de autolinking', async () => {
++  const lockfiles = ['package-lock.json', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lock', 'bun.lockb'];
++  for (const name of lockfiles) {
++    await assert.rejects(access(new URL(`../${name}`, import.meta.url)));
++  }
++  const verifier = await readFile(new URL('../scripts/verify-library-intent-dependency.mjs', import.meta.url), 'utf8');
++  assert.match(verifier, /blocked_module_not_installed/);
++  assert.match(verifier, /nativeBuildVerified: false/);
++});
+diff --git a/lab/library-android-viewer/ExpoAndroidPdfAdapter.ts b/lab/library-android-viewer/ExpoAndroidPdfAdapter.ts
+index 4f32223..68d03d1 100644
+--- a/lab/library-android-viewer/ExpoAndroidPdfAdapter.ts
++++ b/lab/library-android-viewer/ExpoAndroidPdfAdapter.ts
+@@ -1,6 +1,7 @@
+ /**
+  * LAB ONLY. This file is intentionally not wired into the app.
+- * It requires expo-intent-launcher ~57.0.1, which production does not declare yet.
++ * The isolated lab branch declares expo-intent-launcher ~57.0.1 in package.json.
++ * Installation and native autolinking still require a dependency install and development build.
+  */
+ import { Asset } from 'expo-asset';
+ import { Directory, File, Paths } from 'expo-file-system';
+diff --git a/lab/library-android-viewer/package.fragment.json b/lab/library-android-viewer/package.fragment.json
+deleted file mode 100644
+index 9a7e747..0000000
+--- a/lab/library-android-viewer/package.fragment.json
++++ /dev/null
+@@ -1,7 +0,0 @@
+-{
+-  "dependenciesForLabEvaluationOnly": {
+-    "expo-intent-launcher": "~57.0.1"
+-  },
+-  "productionPackageJsonChanged": false,
+-  "permissionsAdded": []
+-}
+diff --git a/package.json b/package.json
+index 93bc483..31a4969 100644
+--- a/package.json
++++ b/package.json
+@@ -24,6 +24,7 @@
+     "expo-haptics": "~57.0.3",
+     "expo-image-manipulator": "~57.0.20",
+     "expo-image-picker": "~57.0.20",
++    "expo-intent-launcher": "~57.0.1",
+     "expo-linking": "~57.0.11",
+     "expo-localization": "~57.0.2",
+     "expo-notifications": "~57.0.21",
+@@ -76,6 +77,7 @@
+     "lint": "expo lint",
+     "doctor": "expo-doctor",
+     "verify:store": "node scripts/verify-store-bundle.mjs",
++    "verify:library-viewer-dependency": "node scripts/verify-library-intent-dependency.mjs",
+     "test:library-viewer-lab": "node --test lab-tests/*.test.ts"
+   },
+   "private": true,
+diff --git a/scripts/verify-library-intent-dependency.mjs b/scripts/verify-library-intent-dependency.mjs
+new file mode 100644
+index 0000000..1403eb0
+--- /dev/null
++++ b/scripts/verify-library-intent-dependency.mjs
+@@ -0,0 +1,38 @@
++import { access, readFile } from 'node:fs/promises';
++import { createRequire } from 'node:module';
++
++const require = createRequire(import.meta.url);
++const root = new URL('../', import.meta.url);
++const packageJson = JSON.parse(await readFile(new URL('package.json', root), 'utf8'));
++const expectedVersion = '~57.0.1';
++const declaredVersion = packageJson.dependencies?.['expo-intent-launcher'] ?? null;
++if (declaredVersion !== expectedVersion) {
++  throw new Error(`expo-intent-launcher must be declared as ${expectedVersion}; received ${declaredVersion}`);
++}
++
++const lockfileNames = ['package-lock.json', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lock', 'bun.lockb'];
++const lockfiles = [];
++for (const name of lockfileNames) {
++  try {
++    await access(new URL(name, root));
++    lockfiles.push(name);
++  } catch {}
++}
++
++let installedPackageJson = null;
++try {
++  installedPackageJson = require.resolve('expo-intent-launcher/package.json', { paths: [new URL('.', root).pathname] });
++} catch {}
++
++const result = {
++  declared: true,
++  declaredVersion,
++  lockfiles,
++  lockfileStatus: lockfiles.length ? 'present_not_generated_by_this_change' : 'absent_in_exact_base',
++  installed: installedPackageJson !== null,
++  installedPackageJson,
++  autolinkingStatus: installedPackageJson ? 'module_resolvable_cli_not_run' : 'blocked_module_not_installed',
++  nativeBuildVerified: false,
++};
++
++console.log(JSON.stringify(result, null, 2));
+-- 
+2.56.1
+

@@ -1,0 +1,45 @@
+COME FELIZ QA — EVIDENCIA SANEADA DE PRUEBAS 2 Y 4
+Fecha: 2026-12-05
+Alcance: variante aislada com.marcosfeliz.comefeliz.qa
+APK verificado, SHA-256: 4288FF81C7962A5FAF15C241C633036EBC0E7FCA1B21337EFE9C53E89ACF545F
+
+Privacidad
+- Documento privado; no contiene serial del teléfono, rutas personales, cuentas, notificaciones ni datos reales.
+- No incluye APK, clave, XML bruto ni capturas de superficies ajenas a Come Feliz QA.
+- Todas las entradas usadas durante la prueba fueron ficticias y se retiraron al terminar.
+
+PRUEBA 2 — EDICIÓN AISLADA DE SERIE: PASS CON LÍMITE DE PRECISIÓN
+- Estado inicial: Mis récords sin series.
+- Serie ficticia A: se introdujo 38.25 lb × 8; la interfaz la mostró como 38.2 lb × 8.
+- Serie ficticia B: 40 lb × 10.
+- Se editó únicamente A a 38.2 lb × 9.
+- B permaneció 40 lb × 10.
+- La edición persistió al volver a la vista de registros.
+- Límite observado: la UI activa usa lb y redondea a una décima; no permite demostrar 17.35 kg exactos.
+- Limpieza: ambas series ficticias se borraron y Mis récords volvió a quedar sin entrenamientos.
+
+Huellas de evidencia técnica local de prueba 2
+- Estado con dos series: 99B27ECDD1C8934F5B8047870BF8921239203C2D3DBD51588E70152B682393D6
+- Vista por fecha antes de editar: B914F8DD952983102995DA479E7FAF53C6AF26FE3AB68C81B172A2AD916D3248
+- Formulario de edición de A: 41C6B95C565B98375F0F5B646B7A2DFAA4BBCA14E226962249051481A034A754
+- Resultado A × 9 / B intacta: CCAC67939819885EA7FA59E99B0DA894DA8A5F55FE88D20A3CBF193086EF3D79
+- Estado limpio final: C47A64E797043D97DDEC114504D3BCA6457A965B1A5FBC8227C12EF6D2FAD47A
+
+PRUEBA 4 — MACROS, UNIDADES E IDIOMA: PASS
+- Métrico: 180 cm y 80 kg.
+- Imperial solicitado: 5 ft 10.87 in y 176.37 lb.
+- Ambos recorridos mostraron exactamente 1,630 kcal/día, 204 g proteína, 94 g carbohidratos y 49 g grasa.
+- La conversión automática visible fue 5 ft, 10.8661 in y 176.36981 lb antes de redondear manualmente a los valores solicitados.
+- El ciclo Español → English → Español funcionó; Español quedó restaurado.
+- Solo se observó el gate Avanzado. No se inició sesión, compra, cobro ni envío.
+
+Huellas de evidencia técnica local de prueba 4
+- Resultado métrico: 97E8138C3F2917CC8B6568FA373EAEA15600254E38EB6AA9432161B15D8EBF1D
+- Conversión imperial visible: CA4A1C2C91C27631810EDE11D06F5E1EA569BFBD17094D386F5C2701168606C9
+- Resultado imperial: 97E8138C3F2917CC8B6568FA373EAEA15600254E38EB6AA9432161B15D8EBF1D
+- Pantalla en inglés: 3935135784C557DB37AA11F0D8BF230B7F5240E3AF0E664269B654CCCF1BD14D
+- Español restaurado: 7EBC5AC6DE430FBA13DC2D03729678F06F94FDB9C9DA5FAF60040630C1768B73
+
+No cubierto por este documento
+- Rendimiento, TalkBack y modo avión no fueron medidos.
+- Prueba 3 de rutina/reloj se documenta por separado.

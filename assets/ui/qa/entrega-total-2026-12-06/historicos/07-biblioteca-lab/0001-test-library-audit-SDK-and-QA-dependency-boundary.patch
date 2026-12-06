@@ -1,0 +1,255 @@
+From 13fe775bffeb9a1d92749f0d05c1f1856b0a3ae6 Mon Sep 17 00:00:00 2001
+From: Codex <codex@local.invalid>
+Date: Sat, 5 Dec 2026 19:50:14 -0500
+Subject: [PATCH] test(library): audit SDK and QA dependency boundary
+
+---
+ docs/LIBRARY_ANDROID_DEPENDENCY_AUDIT.md      |  14 +++
+ lab-tests/androidPdfViewerCore.test.ts        |  20 ++++
+ .../base-compatibility.manifest.json          |  31 +++++
+ scripts/verify-library-intent-dependency.mjs  | 108 ++++++++++++++++--
+ 4 files changed, 166 insertions(+), 7 deletions(-)
+ create mode 100644 lab/library-android-viewer/base-compatibility.manifest.json
+
+diff --git a/docs/LIBRARY_ANDROID_DEPENDENCY_AUDIT.md b/docs/LIBRARY_ANDROID_DEPENDENCY_AUDIT.md
+index 0e5fe7e..5216b4a 100644
+--- a/docs/LIBRARY_ANDROID_DEPENDENCY_AUDIT.md
++++ b/docs/LIBRARY_ANDROID_DEPENDENCY_AUDIT.md
+@@ -21,3 +21,17 @@
+ Expo Autolinking busca dependencias instaladas y las integra durante la build nativa. Sin módulo en `node_modules`, CLI Expo, Gradle o proyecto Android generado, no existe una prueba honesta de autolinking. El siguiente paso requiere materializar dependencias con el gestor oficial del repositorio y ejecutar la resolución/autolinking en una development build aislada.
+ 
+ Esta corrección no instala paquetes, no genera lockfile, no crea `android/`, no modifica permisos y no conecta el adaptador a la aplicación normal.
++
++## Seguimiento posterior a `a5cf5726`
++
++`base-compatibility.manifest.json` fija el commit base, el SHA-256 de su `package.json`, Expo `~57.0.26` y `expo-intent-launcher` `~57.0.1`, además de enlazar la documentación oficial de SDK 57 y Autolinking. El verificador compara el manifiesto contra el objeto Git de la base para evitar validar accidentalmente otra rama.
++
++La base exacta sólo contiene `package.json`: no existe `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `bun.lock` ni `bun.lockb`; tampoco declara `packageManager`. Por eso el resultado de lockfile es `blocked_absent_in_exact_base`, no “válido”. Crear uno implicaría escoger un gestor y resolver todo el árbol del proyecto, un cambio global que queda fuera de esta corrección de Biblioteca.
++
++No hay stubs QA ni `jest.global-setup.js` en la base o la candidata, aunque `package.json` referencia este último. El verificador confirma que `expo-intent-launcher` no aparece en `expo.autolinking.exclude` y revisará cualquier stub QA futuro que mencione el módulo: si no expone `startActivityAsync`, fallará. Hasta que exista el stub real, el estado permanece `blocked_no_intent_qa_stub_in_candidate`.
++
++Prerrequisitos exactos para cerrar los dos bloqueos:
++
++1. Identificar el gestor canónico del proyecto y aportar su lockfile generado desde `22f7e584ae14cf24383635dbd14a215a75fd23f8`, regenerado después con `expo-intent-launcher ~57.0.1` sin actualizar dependencias ajenas.
++2. Aportar o restaurar el setup/stubs QA reales. El stub de `expo-intent-launcher` debe incluir `startActivityAsync`; la configuración de Expo Autolinking o `react-native.config.js` no debe excluir el módulo en Android.
++3. Materializar el árbol bloqueado y ejecutar Expo Autolinking `resolve --platform android`, más lint/typecheck, en una development build aislada.
+diff --git a/lab-tests/androidPdfViewerCore.test.ts b/lab-tests/androidPdfViewerCore.test.ts
+index 43b4fa3..7fa7bbd 100644
+--- a/lab-tests/androidPdfViewerCore.test.ts
++++ b/lab-tests/androidPdfViewerCore.test.ts
+@@ -1,5 +1,7 @@
+ import assert from 'node:assert/strict';
++import { execFile } from 'node:child_process';
+ import { access, readFile } from 'node:fs/promises';
++import { promisify } from 'node:util';
+ import test from 'node:test';
+ 
+ import {
+@@ -9,6 +11,8 @@ import {
+   type AndroidPdfViewerDependencies,
+ } from '../src/features/library/androidPdfViewer.core.ts';
+ 
++const execFileAsync = promisify(execFile);
++
+ function harness(options: { uri?: string; launchError?: unknown; disposeError?: unknown } = {}) {
+   const events: string[] = [];
+   const dependencies: AndroidPdfViewerDependencies = {
+@@ -99,3 +103,19 @@ test('la base no tiene lockfile y la ausencia queda separada de autolinking', as
+   assert.match(verifier, /blocked_module_not_installed/);
+   assert.match(verifier, /nativeBuildVerified: false/);
+ });
++
++test('audita la base exacta, SDK 57, lockfile y frontera de stubs QA', async () => {
++  const { stdout } = await execFileAsync(process.execPath, ['scripts/verify-library-intent-dependency.mjs'], {
++    cwd: new URL('../', import.meta.url),
++  });
++  const result = JSON.parse(stdout);
++  assert.equal(result.exactBaseCommit, '22f7e584ae14cf24383635dbd14a215a75fd23f8');
++  assert.equal(result.sdkCompatibility.status, 'compatible_manifest_versions');
++  assert.equal(result.sdkCompatibility.expo, '~57.0.26');
++  assert.equal(result.sdkCompatibility.expoIntentLauncher, '~57.0.1');
++  assert.deepEqual(result.baseLockfiles, []);
++  assert.equal(result.lockfileStatus, 'blocked_absent_in_exact_base');
++  assert.equal(result.lockfileIntentLauncherStatus, 'blocked_no_lockfile');
++  assert.equal(result.autolinkingExclusionStatus, 'not_excluded_by_package_manifest');
++  assert.equal(result.qaStubStatus, 'blocked_no_intent_qa_stub_in_candidate');
++});
+diff --git a/lab/library-android-viewer/base-compatibility.manifest.json b/lab/library-android-viewer/base-compatibility.manifest.json
+new file mode 100644
+index 0000000..1cadd7e
+--- /dev/null
++++ b/lab/library-android-viewer/base-compatibility.manifest.json
+@@ -0,0 +1,31 @@
++{
++  "schemaVersion": 1,
++  "scope": "Come Feliz Biblioteca Android PDF viewer lab",
++  "exactBaseCommit": "22f7e584ae14cf24383635dbd14a215a75fd23f8",
++  "exactBasePackageJsonSha256": "ded16b7940cfdadb277899851e3cc43b218e934f33602c9c16d623fbe310654d",
++  "sdkCompatibility": {
++    "expo": "~57.0.26",
++    "expo-intent-launcher": "~57.0.1"
++  },
++  "officialSources": {
++    "intentLauncherSdk57": "https://docs.expo.dev/versions/v57.0.0/sdk/intent-launcher/",
++    "autolinking": "https://docs.expo.dev/modules/autolinking/"
++  },
++  "lockfile": {
++    "statusInExactBase": "absent",
++    "recognizedNames": [
++      "package-lock.json",
++      "yarn.lock",
++      "pnpm-lock.yaml",
++      "bun.lock",
++      "bun.lockb"
++    ]
++  },
++  "qaBoundary": {
++    "statusInExactBase": "no_qa_stubs_present",
++    "mustNotExcludeFromAutolinking": [
++      "expo-intent-launcher"
++    ],
++    "nativeMethodRequiredIfStubbed": "startActivityAsync"
++  }
++}
+diff --git a/scripts/verify-library-intent-dependency.mjs b/scripts/verify-library-intent-dependency.mjs
+index 1403eb0..7c7a59e 100644
+--- a/scripts/verify-library-intent-dependency.mjs
++++ b/scripts/verify-library-intent-dependency.mjs
+@@ -1,16 +1,37 @@
++import { execFileSync } from 'node:child_process';
++import { createHash } from 'node:crypto';
+ import { access, readFile } from 'node:fs/promises';
+ import { createRequire } from 'node:module';
+ 
+ const require = createRequire(import.meta.url);
+ const root = new URL('../', import.meta.url);
+ const packageJson = JSON.parse(await readFile(new URL('package.json', root), 'utf8'));
+-const expectedVersion = '~57.0.1';
+-const declaredVersion = packageJson.dependencies?.['expo-intent-launcher'] ?? null;
+-if (declaredVersion !== expectedVersion) {
+-  throw new Error(`expo-intent-launcher must be declared as ${expectedVersion}; received ${declaredVersion}`);
++const compatibilityManifest = JSON.parse(
++  await readFile(new URL('lab/library-android-viewer/base-compatibility.manifest.json', root), 'utf8'),
++);
++const expectedExpoVersion = compatibilityManifest.sdkCompatibility.expo;
++const expectedIntentVersion = compatibilityManifest.sdkCompatibility['expo-intent-launcher'];
++const declaredExpoVersion = packageJson.dependencies?.expo ?? null;
++const declaredIntentVersion = packageJson.dependencies?.['expo-intent-launcher'] ?? null;
++if (declaredExpoVersion !== expectedExpoVersion) {
++  throw new Error(`expo must remain ${expectedExpoVersion}; received ${declaredExpoVersion}`);
++}
++if (declaredIntentVersion !== expectedIntentVersion) {
++  throw new Error(`expo-intent-launcher must be declared as ${expectedIntentVersion}; received ${declaredIntentVersion}`);
++}
++
++const git = (...args) => execFileSync('git', args, { cwd: new URL('.', root), encoding: 'utf8' });
++const basePackageJson = git('show', `${compatibilityManifest.exactBaseCommit}:package.json`);
++const basePackageJsonSha256 = createHash('sha256').update(basePackageJson).digest('hex');
++if (basePackageJsonSha256 !== compatibilityManifest.exactBasePackageJsonSha256) {
++  throw new Error('exact base package.json does not match the compatibility manifest');
++}
++const baseManifest = JSON.parse(basePackageJson);
++if (baseManifest.dependencies?.expo !== expectedExpoVersion) {
++  throw new Error(`exact base Expo version changed: ${baseManifest.dependencies?.expo ?? null}`);
+ }
+ 
+-const lockfileNames = ['package-lock.json', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lock', 'bun.lockb'];
++const lockfileNames = compatibilityManifest.lockfile.recognizedNames;
+ const lockfiles = [];
+ for (const name of lockfileNames) {
+   try {
+@@ -18,6 +39,66 @@ for (const name of lockfileNames) {
+     lockfiles.push(name);
+   } catch {}
+ }
++const baseFiles = git('ls-tree', '-r', '--name-only', compatibilityManifest.exactBaseCommit)
++  .trim()
++  .split('\n')
++  .filter(Boolean);
++const baseLockfiles = baseFiles.filter((name) => lockfileNames.includes(name));
++if (baseLockfiles.length > 0 || compatibilityManifest.lockfile.statusInExactBase !== 'absent') {
++  throw new Error(`unexpected lockfile state in exact base: ${baseLockfiles.join(',') || 'manifest mismatch'}`);
++}
++
++let lockfileIntentLauncherStatus = 'blocked_no_lockfile';
++if (lockfiles.length > 1) {
++  throw new Error(`multiple package manager lockfiles found: ${lockfiles.join(', ')}`);
++}
++if (lockfiles.length === 1) {
++  const lockfileSource = await readFile(new URL(lockfiles[0], root), 'utf8');
++  if (!lockfileSource.includes('expo-intent-launcher')) {
++    throw new Error(`${lockfiles[0]} does not resolve expo-intent-launcher`);
++  }
++  lockfileIntentLauncherStatus = 'dependency_present_unverified_package_manager_format';
++  if (lockfiles[0] === 'package-lock.json') {
++    const npmLock = JSON.parse(lockfileSource);
++    const lockedPackage = npmLock.packages?.['node_modules/expo-intent-launcher'];
++    const rootRequirement = npmLock.packages?.['']?.dependencies?.['expo-intent-launcher'];
++    if (rootRequirement !== expectedIntentVersion || lockedPackage?.version !== '57.0.1') {
++      throw new Error('package-lock.json does not pin expo-intent-launcher 57.0.1 from ~57.0.1');
++    }
++    lockfileIntentLauncherStatus = 'npm_lock_validated';
++  }
++}
++
++const excludedByManifest = [
++  ...(packageJson.expo?.autolinking?.exclude ?? []),
++  ...(packageJson.expo?.autolinking?.android?.exclude ?? []),
++];
++if (excludedByManifest.includes('expo-intent-launcher')) {
++  throw new Error('expo-intent-launcher is excluded from Expo Autolinking');
++}
++const trackedFiles = git('ls-files').trim().split('\n').filter(Boolean);
++const reactNativeConfigFiles = trackedFiles.filter((name) => /^react-native\.config\.[cm]?[jt]s$/.test(name));
++for (const name of reactNativeConfigFiles) {
++  const source = await readFile(new URL(name, root), 'utf8');
++  if (source.includes('expo-intent-launcher') && /android\s*:\s*null/.test(source)) {
++    throw new Error(`${name} excludes expo-intent-launcher on Android`);
++  }
++}
++
++const qaStubFiles = trackedFiles.filter((name) =>
++  /(^|\/)(__mocks__|qa|test|tests|stubs?)(\/|$)|(^|\/).*(mock|stub|setup).*\.[cm]?[jt]sx?$/i.test(name),
++);
++const intentQaFiles = [];
++const invalidIntentQaFiles = [];
++for (const name of qaStubFiles) {
++  const source = await readFile(new URL(name, root), 'utf8').catch(() => '');
++  if (!source.includes('expo-intent-launcher')) continue;
++  intentQaFiles.push(name);
++  if (!source.includes('startActivityAsync')) invalidIntentQaFiles.push(name);
++}
++if (invalidIntentQaFiles.length > 0) {
++  throw new Error(`QA stubs omit startActivityAsync: ${invalidIntentQaFiles.join(', ')}`);
++}
+ 
+ let installedPackageJson = null;
+ try {
+@@ -26,9 +107,22 @@ try {
+ 
+ const result = {
+   declared: true,
+-  declaredVersion,
++  exactBaseCommit: compatibilityManifest.exactBaseCommit,
++  exactBasePackageJsonSha256: basePackageJsonSha256,
++  sdkCompatibility: {
++    status: 'compatible_manifest_versions',
++    expo: declaredExpoVersion,
++    expoIntentLauncher: declaredIntentVersion,
++  },
+   lockfiles,
+-  lockfileStatus: lockfiles.length ? 'present_not_generated_by_this_change' : 'absent_in_exact_base',
++  baseLockfiles,
++  lockfileStatus: lockfiles.length ? 'present_not_generated_by_this_change' : 'blocked_absent_in_exact_base',
++  lockfileIntentLauncherStatus,
++  autolinkingExclusionStatus: 'not_excluded_by_package_manifest',
++  reactNativeConfigFiles,
++  qaStubFiles,
++  intentQaFiles,
++  qaStubStatus: intentQaFiles.length ? 'intent_stub_contract_present' : 'blocked_no_intent_qa_stub_in_candidate',
+   installed: installedPackageJson !== null,
+   installedPackageJson,
+   autolinkingStatus: installedPackageJson ? 'module_resolvable_cli_not_run' : 'blocked_module_not_installed',
+-- 
+2.56.1
+

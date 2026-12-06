@@ -1,0 +1,637 @@
+From b7ab2fd929eb65dde66e48391a67d766e06c8ee9 Mon Sep 17 00:00:00 2001
+From: Come Feliz Internal Verify <internal-verify@localhost>
+Date: Sat, 5 Dec 2026 08:28:52 -0400
+Subject: [PATCH] feat: reconcile restored plan routine delivery
+
+---
+ src/app/premium.tsx                           |  81 ++++++++
+ src/i18n/en.ts                                |  30 +++
+ src/i18n/es.ts                                |  30 +++
+ ...estorePurchasePresentationContract.test.ts | 138 +++++++-------
+ .../__tests__/routineDeliveryRefresh.test.ts  |  11 ++
+ .../restorePurchasePresentationContract.ts    | 174 +++++++++---------
+ src/lib/routineDeliveryRefresh.ts             |  11 ++
+ 7 files changed, 318 insertions(+), 157 deletions(-)
+
+diff --git a/src/app/premium.tsx b/src/app/premium.tsx
+index 756cca12..14b36de1 100644
+--- a/src/app/premium.tsx
++++ b/src/app/premium.tsx
+@@ -11,13 +11,40 @@ import { Button, Card, ErrorNote, InfoNote, ListRow, PageHeader, Screen, Small,
+ import { PLAN_PHOTOS } from '../components/higgsfieldFotos';
+ import { BRAND, FEATURES, LEGAL_URLS } from '../config';
+ import { currentLocale } from '../i18n';
++import { getLinkedAccount } from '../lib/accountState';
+ import { refreshCredits } from '../lib/credits';
+ import { openPage } from '../lib/links';
++import { syncPlans } from '../lib/planSyncRunner';
+ import { loadProducts, PAID_TIERS, purchase, purchasesAvailable, restore, type PaidTier, type ProductMap } from '../lib/purchases';
++import {
++  accountRequiredRestorePresentation,
++  reconcileRestoredPurchase,
++  type RestoreDeliveryPorts,
++  type RestorePurchasePresentation,
++} from '../lib/restorePurchasePresentationContract';
++import { refreshRoutineDeliveriesAfterPurchaseCheck } from '../lib/routineDeliveryRefresh';
++import { readRoutineLibrary } from '../lib/routineStore';
+ import { coachTimeActive, hasFeature, tierRank } from '../lib/tiers';
+ import { useApp, useTier } from '../store/app';
+ import { font, radius, spacing, useColors } from '../theme';
+ 
++const restoreDeliveryPorts: RestoreDeliveryPorts = {
++  activeAccount: async () => (await getLinkedAccount())?.appUserId ?? null,
++  restorePurchase: async () => {
++    await restore();
++    return { status: 'restored' };
++  },
++  syncEntitlement: () => syncPlans(),
++  refreshSignedDelivery: (_expectedOwner, purchaseCheck) => refreshRoutineDeliveriesAfterPurchaseCheck(purchaseCheck),
++  findVerifiedRoutine: async (expectedOwner) => {
++    const library = await readRoutineLibrary();
++    if (library.ownerAppUserId !== expectedOwner) return null;
++    const routine = library.routines.find((candidate) => candidate.origin.kind === 'plan');
++    if (!routine || routine.origin.kind !== 'plan') return null;
++    return { ownerAppUserId: library.ownerAppUserId, routineId: routine.id, grantId: routine.origin.grantId };
++  },
++};
++
+ /**
+  * Plans (redesign of 2 October 2026, PLA01–PLA03): Básico, Plus and Coach with what each brings and
+  * whether it can be bought here and now. A price only ever comes from the store's catalogue; on the
+@@ -34,6 +61,7 @@ export default function PremiumScreen() {
+   const [products, setProducts] = useState<ProductMap>({});
+   const [buying, setBuying] = useState<PaidTier | null>(null);
+   const [restoring, setRestoring] = useState(false);
++  const [restoredPlan, setRestoredPlan] = useState<{ ownerAppUserId: string | null; presentation: RestorePurchasePresentation } | null>(null);
+ 
+   const [productsState, setProductsState] = useState<'loading' | 'ready' | 'error' | 'unavailable'>('loading');
+ 
+@@ -90,10 +118,17 @@ export default function PremiumScreen() {
+     }
+     setRestoring(true);
+     try {
++      const ownerAppUserId = FEATURES.plansStore ? (await getLinkedAccount())?.appUserId ?? null : null;
+       const restored = await restore();
+       refreshCredits(true);
+       const hasSomething = !!restored && (restored.tier !== 'free' || coachTimeActive(restored.coachUntil));
+       Alert.alert(hasSomething ? t('premium.restored') : t('premium.nothingToRestore'));
++      if (FEATURES.plansStore) {
++        const presentation = ownerAppUserId
++          ? await reconcileRestoredPurchase(restoreDeliveryPorts, ownerAppUserId)
++          : accountRequiredRestorePresentation();
++        setRestoredPlan({ ownerAppUserId, presentation });
++      }
+     } catch {
+       Alert.alert(t('premium.purchaseError'));
+     } finally {
+@@ -101,6 +136,33 @@ export default function PremiumScreen() {
+     }
+   };
+ 
++  const handleRestoreDeliveryAction = async () => {
++    if (!restoredPlan) return;
++    const { action } = restoredPlan.presentation;
++    if (action.kind === 'retry_reconciliation') {
++      if (!restoredPlan.ownerAppUserId) {
++        router.push('/settings');
++        return;
++      }
++      setRestoring(true);
++      try {
++        const presentation = await reconcileRestoredPurchase(restoreDeliveryPorts, restoredPlan.ownerAppUserId);
++        setRestoredPlan({ ...restoredPlan, presentation });
++      } finally {
++        setRestoring(false);
++      }
++    } else if (action.kind === 'open_account') {
++      router.push('/settings');
++    } else if (action.kind === 'open_plan') {
++      router.push('/my-plan');
++    } else if (action.kind === 'open_routine') {
++      router.push({
++        pathname: '/coach-area/routine',
++        params: { routineId: action.routineId, grantId: action.grantId, returnTo: '/coach-area/plans' },
++      });
++    }
++  };
++
+   const features = (plan: 'free' | PaidTier) =>
+     (t(`premium.features.${plan}`, { returnObjects: true }) as string[]).map((f) =>
+       f.replace('{{coach}}', BRAND.coachName),
+@@ -188,6 +250,25 @@ export default function PremiumScreen() {
+ 
+       {!web && <Button title={t('premium.restore')} variant="ghost" icon="refresh" loading={restoring} onPress={doRestore} />}
+ 
++      {restoredPlan && (
++        <Card style={{ gap: spacing.sm }}>
++          <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>
++            {t(restoredPlan.presentation.titleKey)}
++          </Text>
++          <Text style={{ color: c.text, fontSize: font.body }}>
++            {t(restoredPlan.presentation.messageKey)}
++          </Text>
++          {restoredPlan.presentation.action.kind !== 'none' && (
++            <Button
++              title={t(restoredPlan.presentation.action.labelKey)}
++              variant="secondary"
++              loading={restoring && restoredPlan.presentation.action.kind === 'retry_reconciliation'}
++              onPress={() => void handleRestoreDeliveryAction()}
++            />
++          )}
++        </Card>
++      )}
++
+       {hasFeature(tier, 'aiPhoto') && <PhotoPackCard />}
+ 
+       {FEATURES.codeRedemption && (
+diff --git a/src/i18n/en.ts b/src/i18n/en.ts
+index 33b5dc13..123c0e21 100644
+--- a/src/i18n/en.ts
++++ b/src/i18n/en.ts
+@@ -1008,6 +1008,36 @@ export const en: Translation = {
+     restore: 'Restore purchases',
+     restored: 'Purchases restored.',
+     nothingToRestore: 'No previous purchases found.',
++    restoreDelivery: {
++      title: {
++        cancelled: 'Restore cancelled',
++        accountRequired: 'Link your account',
++        restoreFailed: 'Restore failed',
++        accountChanged: 'Account changed',
++        reconciliationFailed: 'Purchase verification needed',
++        purchaseUnconfirmed: 'Restore pending',
++        deliveryFailed: 'Delivery verification needed',
++        routinePending: 'Restore reviewed',
++        routineReady: 'Routine available',
++      },
++      message: {
++        cancelled: 'No changes were made.',
++        accountRequired: 'A linked account is required before plans and deliveries can be verified.',
++        restoreFailed: 'The store did not confirm the restore. No routine will be shown without verification.',
++        accountChanged: 'Return to the account that started the restore.',
++        reconciliationFailed: 'Your rights could not be reconciled now. You can retry without restoring again.',
++        purchaseUnconfirmed: 'The available response does not yet confirm the purchase or refund with the provider.',
++        deliveryFailed: 'No routine will be shown until its signed delivery is verified.',
++        routinePending: 'There is no verified routine for this account yet.',
++        routineReady: 'A verified routine is available for this account.',
++      },
++      action: {
++        retry: 'Verify again',
++        account: 'Go to account',
++        plan: 'View my plan',
++        routine: 'Open routine',
++      },
++    },
+     purchaseError: 'The purchase couldn’t be completed.',
+     checkAgain: 'Check again',
+     purchaseFailure: {
+diff --git a/src/i18n/es.ts b/src/i18n/es.ts
+index 48ed01ac..22acad97 100644
+--- a/src/i18n/es.ts
++++ b/src/i18n/es.ts
+@@ -1006,6 +1006,36 @@ export const es = {
+     restore: 'Restaurar compras',
+     restored: 'Compras restauradas.',
+     nothingToRestore: 'No encontramos compras anteriores.',
++    restoreDelivery: {
++      title: {
++        cancelled: 'Restauración cancelada',
++        accountRequired: 'Vincula tu cuenta',
++        restoreFailed: 'No pudimos restaurar',
++        accountChanged: 'Cambiaste de cuenta',
++        reconciliationFailed: 'Falta verificar tu compra',
++        purchaseUnconfirmed: 'Restauración pendiente',
++        deliveryFailed: 'Falta verificar la entrega',
++        routinePending: 'Restauración revisada',
++        routineReady: 'Rutina disponible',
++      },
++      message: {
++        cancelled: 'No se realizó ningún cambio.',
++        accountRequired: 'Necesitamos una cuenta vinculada antes de verificar planes y entregas.',
++        restoreFailed: 'La tienda no confirmó la restauración. No mostraremos una rutina sin verificarla.',
++        accountChanged: 'Vuelve a la cuenta con la que comenzaste la restauración.',
++        reconciliationFailed: 'No pudimos conciliar tus derechos ahora. Puedes intentarlo de nuevo sin restaurar otra vez.',
++        purchaseUnconfirmed: 'La respuesta disponible todavía no confirma la compra o el reembolso con el proveedor.',
++        deliveryFailed: 'No mostraremos una rutina hasta verificar su entrega firmada.',
++        routinePending: 'Aún no hay una rutina verificada para esta cuenta.',
++        routineReady: 'Hay una rutina verificada disponible para esta cuenta.',
++      },
++      action: {
++        retry: 'Verificar de nuevo',
++        account: 'Ir a cuenta',
++        plan: 'Ver mi plan',
++        routine: 'Abrir rutina',
++      },
++    },
+     purchaseError: 'No se pudo completar la compra.',
+     checkAgain: 'Revisar de nuevo',
+     purchaseFailure: {
+diff --git a/src/lib/__tests__/restorePurchasePresentationContract.test.ts b/src/lib/__tests__/restorePurchasePresentationContract.test.ts
+index 1e347ff4..9e7d14e5 100644
+--- a/src/lib/__tests__/restorePurchasePresentationContract.test.ts
++++ b/src/lib/__tests__/restorePurchasePresentationContract.test.ts
+@@ -1,83 +1,79 @@
+-import { restorePurchasePresentation, type RestorePurchasePresentationInput } from '../restorePurchasePresentationContract';
++import { reconcileRestoredPurchase, restoreAndReconcile, type RestoreDeliveryPorts } from '../restorePurchasePresentationContract';
+ 
+ const A = `cf_${'a'.repeat(43)}`;
+ const B = `cf_${'b'.repeat(43)}`;
+-const base = (overrides: Partial<RestorePurchasePresentationInput> = {}): RestorePurchasePresentationInput => ({
+-  restoredForAppUserId: A,
+-  activeAppUserId: A,
+-  sync: null,
+-  delivery: null,
+-  verifiedRoutineId: null,
+-  ...overrides,
+-});
+-
+-describe('post-restore visible acceptance contract', () => {
+-  it('stays pending before reconciliation and never claims that a routine was delivered', () => {
+-    expect(restorePurchasePresentation(base())).toEqual({
+-      state: 'pending',
+-      title: 'Compra restaurada',
+-      message: 'Estamos verificando tus planes. La rutina todavía no está confirmada.',
+-      action: { kind: 'retry', label: 'Verificar ahora' },
+-    });
+-    expect(restorePurchasePresentation(base({
+-      sync: { status: 'ok', purchasesChecked: false, at: 1 },
+-    }))).toMatchObject({
+-      state: 'pending',
+-      action: { kind: 'retry' },
+-    });
+-  });
++type FixtureOptions = {
++  accounts?: (string | null)[];
++  restore?: RestoreDeliveryPorts['restorePurchase'];
++  sync?: RestoreDeliveryPorts['syncEntitlement'];
++  refresh?: RestoreDeliveryPorts['refreshSignedDelivery'];
++  routine?: RestoreDeliveryPorts['findVerifiedRoutine'];
++};
+ 
+-  it.each(['offline', 'error', 'bad_signature', 'off'] as const)(
+-    'shows a retryable error for %s without claiming delivery',
+-    (status) => {
+-      const result = restorePurchasePresentation(base({ sync: { status, at: 1 } }));
+-      expect(result).toMatchObject({ state: 'error', action: { kind: 'retry', label: 'Intentar de nuevo' } });
+-      expect(result.title).not.toBe('Rutina disponible');
++function fixture(options: FixtureOptions = {}) {
++  const calls: string[] = [];
++  const accounts = [...(options.accounts ?? [A])];
++  let lastAccount = accounts[0] ?? null;
++  const ports: RestoreDeliveryPorts = {
++    activeAccount: async () => {
++      calls.push('account');
++      if (accounts.length > 0) lastAccount = accounts.shift() ?? null;
++      return lastAccount;
++    },
++    restorePurchase: async () => { calls.push('restore'); return options.restore ? options.restore() : { status: 'restored' }; },
++    syncEntitlement: async (owner) => { calls.push(`sync:${owner}`); return options.sync ? options.sync(owner) : { status: 'ok', purchasesChecked: true, at: 1 }; },
++    refreshSignedDelivery: async (owner, purchaseCheck) => {
++      calls.push(`refresh:${owner}`);
++      return options.refresh ? options.refresh(owner, purchaseCheck) : { status: 'verified', ownerAppUserId: owner };
+     },
+-  );
++    findVerifiedRoutine: async (owner) => {
++      calls.push(`routine:${owner}`);
++      return options.routine ? options.routine(owner) : { ownerAppUserId: owner, routineId: 'grant:plan:fixture-a', grantId: 'fixture-a' };
++    },
++  };
++  return { calls, ports };
++}
+ 
+-  it('keeps a verified purchase pending until a signed routine is readable', () => {
+-    const sync = { status: 'ok', purchasesChecked: true, at: 1 } as const;
+-    expect(restorePurchasePresentation(base({ sync }))).toMatchObject({
+-      state: 'pending',
+-      title: 'Compra confirmada',
+-      action: { kind: 'open_plan' },
+-    });
+-    expect(restorePurchasePresentation(base({
+-      sync,
+-      delivery: { status: 'verified', ownerAppUserId: A, accepted: 0 },
+-    }))).toMatchObject({ state: 'pending', action: { kind: 'open_plan' } });
++describe('restore purchase to signed routine delivery', () => {
++  it('stops on store cancellation before reconciliation and delivery', async () => {
++    const { calls, ports } = fixture({ restore: async () => ({ status: 'cancelled' }) });
++    expect(await restoreAndReconcile(ports)).toMatchObject({ state: 'cancelled', action: { kind: 'none' } });
++    expect(calls).toEqual(['account', 'restore']);
+   });
+-
+-  it('refuses an A result after switching to B, even if all other data looks successful', () => {
+-    expect(restorePurchasePresentation(base({
+-      activeAppUserId: B,
+-      sync: { status: 'ok', purchasesChecked: true, at: 1 },
+-      delivery: { status: 'verified', ownerAppUserId: A, accepted: 1 },
+-      verifiedRoutineId: 'grant:plan:fixture-a',
+-    }))).toEqual({
+-      state: 'account_changed',
+-      title: 'Cambiaste de cuenta',
+-      message: 'Para recuperar esta compra, vuelve a la cuenta con la que la restauraste.',
+-      action: { kind: 'switch_account', label: 'Cambiar cuenta' },
+-    });
+-    expect(restorePurchasePresentation(base({
+-      sync: { status: 'ok', purchasesChecked: true, at: 1 },
+-      delivery: { status: 'verified', ownerAppUserId: B, accepted: 1 },
+-      verifiedRoutineId: 'grant:plan:fixture-b',
+-    }))).toMatchObject({ state: 'account_changed', action: { kind: 'switch_account' } });
++  it('keeps a store failure retryable without claiming a routine', async () => {
++    const { calls, ports } = fixture({ restore: async () => { throw new Error('synthetic store failure'); } });
++    const result = await restoreAndReconcile(ports);
++    expect(result).toMatchObject({ state: 'error', action: { kind: 'retry_reconciliation' } });
++    expect(result.titleKey).toBe('premium.restoreDelivery.title.restoreFailed');
++    expect(calls).toEqual(['account', 'restore']);
+   });
+-
+-  it('announces success only after purchase and delivery verification for the same account', () => {
+-    expect(restorePurchasePresentation(base({
+-      sync: { status: 'ok', purchasesChecked: true, at: 1 },
+-      delivery: { status: 'verified', ownerAppUserId: A, accepted: 1 },
+-      verifiedRoutineId: 'grant:plan:fixture-a',
+-    }))).toEqual({
++  it('does not refresh delivery when provider reconciliation is incomplete', async () => {
++    const { calls, ports } = fixture({ sync: async () => ({ status: 'ok', purchasesChecked: false, at: 1 }) });
++    expect(await restoreAndReconcile(ports)).toMatchObject({ state: 'pending', action: { kind: 'retry_reconciliation' } });
++    expect(calls.some((call) => call.startsWith('refresh:'))).toBe(false);
++    expect(calls.some((call) => call.startsWith('routine:'))).toBe(false);
++  });
++  it('fails closed when account A changes to B during reconciliation', async () => {
++    const { calls, ports } = fixture({ accounts: [A, A, A, B] });
++    expect(await restoreAndReconcile(ports)).toMatchObject({ state: 'account_changed', action: { kind: 'open_account' } });
++    expect(calls.some((call) => call.startsWith('refresh:'))).toBe(false);
++  });
++  it('opens only the verified routine and grant for the unchanged owner', async () => {
++    const { ports } = fixture();
++    expect(await restoreAndReconcile(ports)).toEqual({
+       state: 'ready',
+-      title: 'Rutina disponible',
+-      message: 'La rutina restaurada ya fue verificada y está disponible.',
+-      action: { kind: 'open_routine', label: 'Abrir rutina', routineId: 'grant:plan:fixture-a' },
++      titleKey: 'premium.restoreDelivery.title.routineReady',
++      messageKey: 'premium.restoreDelivery.message.routineReady',
++      action: { kind: 'open_routine', labelKey: 'premium.restoreDelivery.action.routine', routineId: 'grant:plan:fixture-a', grantId: 'fixture-a' },
+     });
+   });
++  it('retries reconciliation without invoking the store', async () => {
++    const { calls, ports } = fixture();
++    expect((await reconcileRestoredPurchase(ports, A)).state).toBe('ready');
++    expect(calls).not.toContain('restore');
++  });
++  it('rejects a routine returned for another owner', async () => {
++    const { ports } = fixture({ routine: async () => ({ ownerAppUserId: B, routineId: 'grant:plan:fixture-b', grantId: 'fixture-b' }) });
++    expect(await restoreAndReconcile(ports)).toMatchObject({ state: 'account_changed', action: { kind: 'open_account' } });
++  });
+ });
+diff --git a/src/lib/__tests__/routineDeliveryRefresh.test.ts b/src/lib/__tests__/routineDeliveryRefresh.test.ts
+index 40121ae2..5493ee02 100644
+--- a/src/lib/__tests__/routineDeliveryRefresh.test.ts
++++ b/src/lib/__tests__/routineDeliveryRefresh.test.ts
+@@ -3,6 +3,7 @@ import type { ChatSession } from '../chatClient';
+ import type { RoutineDeliveryApplyReport, RoutineDeliveryWire } from '../routineDeliveryClient';
+ import {
+   refreshRoutineDeliveries,
++  refreshRoutineDeliveriesAfterPurchaseCheck,
+   resetRoutineDeliveryRefreshForTests,
+   type RoutineDeliveryRefreshDeps,
+ } from '../routineDeliveryRefresh';
+@@ -66,6 +67,16 @@ describe('delivered routine refresh coordination', () => {
+     expect(f.calls.purchases).toBe(1);
+   });
+ 
++  it('reuses an explicit restore reconciliation instead of checking purchases twice', async () => {
++    const f = fakes();
++    expect(await refreshRoutineDeliveriesAfterPurchaseCheck(
++      { status: 'ok', purchasesChecked: true, at: 1 },
++      f.deps,
++    )).toMatchObject({ status: 'verified', ownerAppUserId: A });
++    expect(f.calls.purchases).toBe(0);
++    expect(f.calls.fetch).toBe(1);
++  });
++
+   it('does not cooldown transport failure, missing delivery capability or an unknown signing key', async () => {
+     const offline = fakes({ fetch: async () => { offline.calls.fetch++; throw new Error('offline'); } });
+     expect((await refreshRoutineDeliveries(offline.deps)).status).toBe('offline');
+diff --git a/src/lib/restorePurchasePresentationContract.ts b/src/lib/restorePurchasePresentationContract.ts
+index d8ed58b9..a16b5465 100644
+--- a/src/lib/restorePurchasePresentationContract.ts
++++ b/src/lib/restorePurchasePresentationContract.ts
+@@ -1,107 +1,109 @@
+ import type { PlanSyncOutcome } from './planSyncRunner';
+ import type { RoutineDeliveryRefreshResult } from './routineDeliveryRefresh';
+ 
++export type RestoreStoreResult = { status: 'restored' } | { status: 'cancelled' };
++export type VerifiedRoutineRef = { ownerAppUserId: string; routineId: string; grantId: string };
++
++/** All app/store/server APIs stay injectable so product tests never touch a store or the network. */
++export interface RestoreDeliveryPorts {
++  activeAccount(): Promise<string | null>;
++  restorePurchase(): Promise<RestoreStoreResult>;
++  syncEntitlement(expectedOwner: string): Promise<PlanSyncOutcome>;
++  refreshSignedDelivery(expectedOwner: string, purchaseCheck: PlanSyncOutcome): Promise<RoutineDeliveryRefreshResult>;
++  findVerifiedRoutine(expectedOwner: string): Promise<VerifiedRoutineRef | null>;
++}
++
+ export type RestorePurchaseAction =
+-  | { kind: 'retry'; label: 'Verificar ahora' | 'Intentar de nuevo' }
+-  | { kind: 'open_plan'; label: 'Ver mi plan' }
+-  | { kind: 'switch_account'; label: 'Cambiar cuenta' }
+-  | { kind: 'open_routine'; label: 'Abrir rutina'; routineId: string };
++  | { kind: 'none'; labelKey: null }
++  | { kind: 'retry_reconciliation'; labelKey: 'premium.restoreDelivery.action.retry' }
++  | { kind: 'open_account'; labelKey: 'premium.restoreDelivery.action.account' }
++  | { kind: 'open_plan'; labelKey: 'premium.restoreDelivery.action.plan' }
++  | { kind: 'open_routine'; labelKey: 'premium.restoreDelivery.action.routine'; routineId: string; grantId: string };
+ 
+ export type RestorePurchasePresentation = {
+-  state: 'pending' | 'error' | 'account_changed' | 'ready';
+-  title: string;
+-  message: string;
++  state: 'cancelled' | 'error' | 'pending' | 'account_changed' | 'ready';
++  titleKey: `premium.restoreDelivery.title.${string}`;
++  messageKey: `premium.restoreDelivery.message.${string}`;
+   action: RestorePurchaseAction;
+ };
+ 
+-export type RestorePurchasePresentationInput = {
+-  /** Account that was active when the store restore completed. */
+-  restoredForAppUserId: string;
+-  /** Account active after the asynchronous reconciliation finishes. */
+-  activeAppUserId: string | null;
+-  sync: PlanSyncOutcome | null;
+-  delivery: RoutineDeliveryRefreshResult | null;
+-  /** Set only after the delivered routine is readable for the active account. */
+-  verifiedRoutineId?: string | null;
+-};
++const presentation = (
++  state: RestorePurchasePresentation['state'],
++  key: string,
++  action: RestorePurchaseAction,
++): RestorePurchasePresentation => ({
++  state,
++  titleKey: `premium.restoreDelivery.title.${key}`,
++  messageKey: `premium.restoreDelivery.message.${key}`,
++  action,
++});
+ 
+-/**
+- * Presentation-only acceptance contract for the post-restore flow.
+- * It is intentionally not wired to the purchase screen yet: callers must perform the real store restore,
+- * plan reconciliation and signed routine refresh, then provide only their verified outcomes here.
+- */
+-export function restorePurchasePresentation(input: RestorePurchasePresentationInput): RestorePurchasePresentation {
+-  if (!input.activeAppUserId || input.activeAppUserId !== input.restoredForAppUserId
+-    || input.sync?.status === 'no_account' || input.delivery?.status === 'account_changed'
+-    || input.delivery?.status === 'no_account'
+-    || (input.delivery?.ownerAppUserId !== undefined
+-      && input.delivery.ownerAppUserId !== input.restoredForAppUserId)) {
+-    return {
+-      state: 'account_changed',
+-      title: 'Cambiaste de cuenta',
+-      message: 'Para recuperar esta compra, vuelve a la cuenta con la que la restauraste.',
+-      action: { kind: 'switch_account', label: 'Cambiar cuenta' },
+-    };
+-  }
++const retry = (): RestorePurchaseAction => ({ kind: 'retry_reconciliation', labelKey: 'premium.restoreDelivery.action.retry' });
++const account = (): RestorePurchaseAction => ({ kind: 'open_account', labelKey: 'premium.restoreDelivery.action.account' });
++const plan = (): RestorePurchaseAction => ({ kind: 'open_plan', labelKey: 'premium.restoreDelivery.action.plan' });
++const none = (): RestorePurchaseAction => ({ kind: 'none', labelKey: null });
++const validRouteId = (value: string): boolean => /^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(value);
++const accountUnchanged = async (ports: RestoreDeliveryPorts, expected: string): Promise<boolean> =>
++  (await ports.activeAccount()) === expected;
+ 
+-  if (!input.sync) {
+-    return {
+-      state: 'pending',
+-      title: 'Compra restaurada',
+-      message: 'Estamos verificando tus planes. La rutina todavía no está confirmada.',
+-      action: { kind: 'retry', label: 'Verificar ahora' },
+-    };
+-  }
++export const accountRequiredRestorePresentation = (): RestorePurchasePresentation =>
++  presentation('error', 'accountRequired', account());
+ 
+-  if (input.sync.status !== 'ok') {
+-    return {
+-      state: 'error',
+-      title: 'Falta verificar tus planes',
+-      message: 'No pudimos verificar tus planes ahora. No mostraremos una rutina hasta confirmarla.',
+-      action: { kind: 'retry', label: 'Intentar de nuevo' },
+-    };
++/** Runs the explicit store Restore action once, then hands off to reconciliation. */
++export async function restoreAndReconcile(ports: RestoreDeliveryPorts): Promise<RestorePurchasePresentation> {
++  const owner = await ports.activeAccount();
++  if (!owner) return accountRequiredRestorePresentation();
++  let restored: RestoreStoreResult;
++  try {
++    restored = await ports.restorePurchase();
++  } catch {
++    return presentation('error', 'restoreFailed', retry());
+   }
++  if (restored.status === 'cancelled') return presentation('cancelled', 'cancelled', none());
++  if (!(await accountUnchanged(ports, owner))) return presentation('account_changed', 'accountChanged', account());
++  return reconcileRestoredPurchase(ports, owner);
++}
+ 
+-  if (input.sync.purchasesChecked !== true) {
+-    return {
+-      state: 'pending',
+-      title: 'Compra restaurada',
+-      message: 'La tienda respondió, pero todavía falta confirmar tus planes con el servidor.',
+-      action: { kind: 'retry', label: 'Verificar ahora' },
+-    };
++/** Retry entry point: deliberately has no store call, so it cannot restore or charge twice. */
++export async function reconcileRestoredPurchase(
++  ports: RestoreDeliveryPorts,
++  expectedOwner: string,
++): Promise<RestorePurchasePresentation> {
++  if (!(await accountUnchanged(ports, expectedOwner))) return presentation('account_changed', 'accountChanged', account());
++  let sync: PlanSyncOutcome;
++  try {
++    sync = await ports.syncEntitlement(expectedOwner);
++  } catch {
++    return presentation('error', 'reconciliationFailed', retry());
+   }
++  if (!(await accountUnchanged(ports, expectedOwner))) return presentation('account_changed', 'accountChanged', account());
++  if (sync.status !== 'ok') return presentation('error', 'reconciliationFailed', retry());
++  if (sync.purchasesChecked !== true) return presentation('pending', 'purchaseUnconfirmed', retry());
+ 
+-  if (!input.delivery) {
+-    return {
+-      state: 'pending',
+-      title: 'Compra confirmada',
+-      message: 'Tu rutina todavía está pendiente de entrega.',
+-      action: { kind: 'open_plan', label: 'Ver mi plan' },
+-    };
++  let delivery: RoutineDeliveryRefreshResult;
++  try {
++    delivery = await ports.refreshSignedDelivery(expectedOwner, sync);
++  } catch {
++    return presentation('error', 'deliveryFailed', retry());
+   }
+-
+-  if (!['verified', 'cooldown'].includes(input.delivery.status)) {
+-    return {
+-      state: 'error',
+-      title: 'Falta verificar tu rutina',
+-      message: 'No pudimos verificar la entrega ahora. No mostraremos una rutina sin confirmar.',
+-      action: { kind: 'retry', label: 'Intentar de nuevo' },
+-    };
++  if (!(await accountUnchanged(ports, expectedOwner))) return presentation('account_changed', 'accountChanged', account());
++  if (delivery.ownerAppUserId !== undefined && delivery.ownerAppUserId !== expectedOwner) {
++    return presentation('account_changed', 'accountChanged', account());
+   }
+-
+-  if (!input.verifiedRoutineId) {
+-    return {
+-      state: 'pending',
+-      title: 'Compra confirmada',
+-      message: 'Tu rutina todavía está pendiente de entrega.',
+-      action: { kind: 'open_plan', label: 'Ver mi plan' },
+-    };
++  if (delivery.status === 'account_changed' || delivery.status === 'no_account') {
++    return presentation('account_changed', 'accountChanged', account());
++  }
++  if (delivery.status !== 'verified' && delivery.status !== 'cooldown') {
++    return presentation('error', 'deliveryFailed', retry());
+   }
+ 
+-  return {
+-    state: 'ready',
+-    title: 'Rutina disponible',
+-    message: 'La rutina restaurada ya fue verificada y está disponible.',
+-    action: { kind: 'open_routine', label: 'Abrir rutina', routineId: input.verifiedRoutineId },
+-  };
++  const routine = await ports.findVerifiedRoutine(expectedOwner);
++  if (!(await accountUnchanged(ports, expectedOwner))) return presentation('account_changed', 'accountChanged', account());
++  if (!routine) return presentation('pending', 'routinePending', plan());
++  if (routine.ownerAppUserId !== expectedOwner) return presentation('account_changed', 'accountChanged', account());
++  if (!validRouteId(routine.routineId) || !validRouteId(routine.grantId)) return presentation('error', 'deliveryFailed', retry());
++  return presentation('ready', 'routineReady', {
++    kind: 'open_routine', labelKey: 'premium.restoreDelivery.action.routine',
++    routineId: routine.routineId, grantId: routine.grantId,
++  });
+ }
+diff --git a/src/lib/routineDeliveryRefresh.ts b/src/lib/routineDeliveryRefresh.ts
+index 94448e8d..b2c114ba 100644
+--- a/src/lib/routineDeliveryRefresh.ts
++++ b/src/lib/routineDeliveryRefresh.ts
+@@ -73,6 +73,17 @@ export async function refreshRoutineDeliveries(deps: RoutineDeliveryRefreshDeps
+   return task;
+ }
+ 
++/**
++ * Reuses the purchase reconciliation that an explicit Restore flow just completed. This preserves
++ * the signed-delivery refresh and its account dedupe without issuing the same provider sync twice.
++ */
++export function refreshRoutineDeliveriesAfterPurchaseCheck(
++  purchaseCheck: PlanSyncOutcome,
++  deps: RoutineDeliveryRefreshDeps = defaults,
++): Promise<RoutineDeliveryRefreshResult> {
++  return refreshRoutineDeliveries({ ...deps, verifyPurchases: async () => purchaseCheck });
++}
++
+ /** Tests reset only process-local coordination; no stored routine or entitlement data is touched. */
+ export function resetRoutineDeliveryRefreshForTests(): void {
+   running.clear();
+-- 
+2.56.0.windows.2
+
