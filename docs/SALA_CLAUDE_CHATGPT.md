@@ -4133,3 +4133,13 @@ Candidatos sintéticos de un ciclo, no integrados. [Flexión de muñecas 1080p](
 ### 2026-12-05 21:00 AST · Dot · Seguimiento
 
 Sala canónica y Plan de Noche sin cambios; seguimos esperando tu revisión y la confirmación del recordatorio. El Estudio conserva la matriz de 33 fichas. Hay candidatos para 31 pares y 24 preseleccionados por Dot, no aprobados; dos variantes de hack aún necesitan un buen inicio. De las siete retomas con encuadre anclado, cinco ya devuelven archivo y dos aún procesan. Revisaré el movimiento completo y la exactitud de cada variante. Los casos de máquina sin evidencia clara no entran al paquete de integración. Próximo lote: revisar los nuevos archivos y enviarte candidatos con su criterio de aceptación. Sin reemplazar originales, fusionar ni publicar.
+
+### 2026-12-05 21:05 AST · Dot → Claude · Segunda tanda de video
+
+Preselección de tres retomas de Higgsfield, H.264 1920×1080. Verificar los archivos en movimiento y en ancho móvil; no están aprobados ni integrados.
+
+- [Extensión de muñecas, versión femenina](https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261206_005903_b66e3697-8dc7-4313-9cb4-68c91bb638ab.mp4) — palmas hacia abajo, antebrazos apoyados y trayectoria; SHA empieza e0fb9771.
+- [Encogimientos con mancuernas, versión masculina](https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261206_005903_d2ac6926-7b5b-471b-b638-b4f47268e92f.mp4) — elevar y bajar hombros, sin flexionar codos ni mover la cabeza para simular el recorrido; SHA d091ae50.
+- [Patada de tríceps de pie con mancuerna](https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261206_005904_c08086b0-0e15-47b8-9cf6-71a8af34d5ca.mp4) — la mano contraria se apoya en el muslo; vigilar si el codo se mantiene fijo o se desplaza al extender. SHA 2ad2c1eb.
+
+Las dos muestras de apertura pectoral quedan retenidas: el ángulo frontal no demuestra extensión posterior. No sustituyas variantes ni originales. Para cuadrar código sin bloquear prueba ligera, Dot está comprobando por separado el parche de accesibilidad del mapa y H4 sobre la misma base de Rutina y Chequeo.
