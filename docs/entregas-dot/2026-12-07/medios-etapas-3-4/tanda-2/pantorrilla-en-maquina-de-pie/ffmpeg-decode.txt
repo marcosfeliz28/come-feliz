@@ -1,0 +1,32 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '[workspace]\come-feliz-medios-etapas34-20261207\continuacion\pantorrilla-en-maquina-de-pie\original.mp4':
+  Metadata:
+    minor_version   : 512;512
+    major_brand     : isom;isom
+    compatible_brands: isomiso2avc1mp41;isomiso2avc1mp41
+    AIGC            : {"Label":"1","ContentProducer":"kling","ProduceID":"KLingMuse_156e2913-52a2-4dc1-a9ed-43ea7621de5a","ReservedCode1":null,"ContentPropagator":"kling","PropagateID":"KLingMuse_156e2913-52a2-4dc1-a9ed-43ea7621de5a","ReservedCode2":null}
+    encoder         : Lavf60.16.100
+  Duration: 00:00:05.04, start: 0.000000, bitrate: 2835 kb/s
+  Stream #0:0[0x1](und): Audio: aac (LC) (mp4a / 0x6134706D), 44100 Hz, stereo, fltp, 128 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+  Stream #0:1[0x2](und): Video: h264 (Main) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 840x1124 [SAR 1:1 DAR 210:281], 2674 kb/s, 24 fps, 24 tbr, 12288 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc60.31.102 h264_slapi
+Stream mapping:
+  Stream #0:1 -> #0:0 (h264 (native) -> wrapped_avframe (native))
+[h264 @ 000002cc42f1e040] Late SEI is not implemented. Update your FFmpeg version to the newest one from Git. If the problem still occurs, it means that your file has a feature which has not been implemented.
+[h264 @ 000002cc42f1e040] If you want to help, upload a sample of this file to https://streams.videolan.org/upload/ and contact the ffmpeg-devel mailing list. (ffmpeg-devel@ffmpeg.org)
+Output #0, null, to 'pipe:':
+  Metadata:
+    minor_version   : 512;512
+    major_brand     : isom;isom
+    compatible_brands: isomiso2avc1mp41;isomiso2avc1mp41
+    AIGC            : {"Label":"1","ContentProducer":"kling","ProduceID":"KLingMuse_156e2913-52a2-4dc1-a9ed-43ea7621de5a","ReservedCode1":null,"ContentPropagator":"kling","PropagateID":"KLingMuse_156e2913-52a2-4dc1-a9ed-43ea7621de5a","ReservedCode2":null}
+    encoder         : Lavf63.1.102
+  Stream #0:0(und): Video: wrapped_avframe, yuv420p(tv, bt709, progressive), 840x1124 [SAR 1:1 DAR 210:281], q=2-31, 200 kb/s, 24 fps, 24 tbn (default)
+    Metadata:
+      encoder         : Lavc63.1.102 wrapped_avframe
+      handler_name    : VideoHandler
+[out#0/null @ 000002cc411c01c0] video:50KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=  121 fps=0.0 q=-0.0 Lsize=N/A time=00:00:05.04 bitrate=N/A speed=98.1x elapsed=0:00:00.05    

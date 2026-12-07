@@ -1,0 +1,46 @@
+{
+  "bytes": 1787070,
+  "sha256": "fea04d483204a20e0451976b473f96b4c3ebef79e0228e3cc42f1216e0ea1093",
+  "duration": 5.04,
+  "metadata": [
+    "  Stream #0:0[0x1](und): Audio: aac (LC) (mp4a / 0x6134706D), 44100 Hz, stereo, fltp, 128 kb/s (default)",
+    "  Stream #0:1[0x2](und): Video: h264 (Main) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 840x1124 [SAR 1:1 DAR 210:281], 2674 kb/s, 24 fps, 24 tbr, 12288 tbn (default)",
+    "  Stream #0:1 -> #0:0 (h264 (native) -> wrapped_avframe (native))",
+    "  Stream #0:0(und): Video: wrapped_avframe, yuv420p(tv, bt709, progressive), 840x1124 [SAR 1:1 DAR 210:281], q=2-31, 200 kb/s, 24 fps, 24 tbn (default)"
+  ],
+  "audio": true,
+  "frames": [
+    {
+      "name": "frame-0.png",
+      "time": 0.0,
+      "sha256": "6cb927fb31a2b1ece9a795a2d70e8db20093c294006b5be3328d1785a409634d"
+    },
+    {
+      "name": "frame-25.png",
+      "time": 1.26,
+      "sha256": "a0d975f74b7194c6f0cace23329b05f2c7017084f175cb0c44bacb59533f8812"
+    },
+    {
+      "name": "frame-50.png",
+      "time": 2.52,
+      "sha256": "fe46c94d407690ecadbe1beb77bff737e000e524d039f081eabb7d1ba75113f6"
+    },
+    {
+      "name": "frame-75.png",
+      "time": 3.78,
+      "sha256": "90283fda24f2e0a73580ea5249b29f55250d3490a08c9a1175b2179275d45db1"
+    },
+    {
+      "name": "frame-100.png",
+      "time": 4.98,
+      "sha256": "b2e4f95a818ae0616cde947733079eb526051f25c746ecbae35337bed470ae4e"
+    }
+  ],
+  "decode": "PASS",
+  "silent": {
+    "bytes": 1686991,
+    "sha256": "4164bcd8533159cf1c793fd4674a07da6b864e87024446316d0f913c30e2a2e0",
+    "videoStreamHash": "SHA256=0f01084cd02fb705840d5f72b92ee7e769df00883ec380bc75133bad281e21db",
+    "audio": false
+  }
+}
