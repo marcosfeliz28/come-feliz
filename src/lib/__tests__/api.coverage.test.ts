@@ -303,3 +303,36 @@ it('no reintenta el envio de chequeo si ya no corresponde a la misma vista', asy
   expect(fetchMock).toHaveBeenCalledTimes(1);
   expect(mockSession.getSessionToken).toHaveBeenCalledTimes(1);
 });
+
+it('checks both the voice owner and the view guard after resolving the token', async () => {
+  let current = true;
+  mockSession.getSessionToken.mockImplementationOnce(async () => {
+    current = false;
+    return 'valid-owner-token';
+  });
+  mockSession.sessionBelongsTo.mockReturnValue(true);
+  const box = {} as Parameters<Api['chatSend']>[2];
+  await expect(load().chatSend('audio-fixture', 'audio', box, CF, () => current)).rejects.toMatchObject({ code: 'account_changed' });
+  expect(fetchMock).not.toHaveBeenCalled();
+});
+
+it('does not send a voice envelope with another owner token even when the view guard stays open', async () => {
+  mockSession.getSessionToken.mockResolvedValueOnce('other-owner-token');
+  mockSession.sessionBelongsTo.mockReturnValue(false);
+  const box = {} as Parameters<Api['chatSend']>[2];
+  await expect(load().chatSend('audio-fixture', 'audio', box, CF, () => true)).rejects.toMatchObject({ code: 'account_changed' });
+  expect(fetchMock).not.toHaveBeenCalled();
+});
+
+it('never retries voice after the owning view changes during token renewal', async () => {
+  let current = true;
+  mockSession.getSessionToken.mockResolvedValueOnce('profile-token').mockImplementationOnce(async () => {
+    current = false;
+    return 'renewed-token';
+  });
+  mockSession.sessionBelongsTo.mockReturnValue(true);
+  fetchMock.mockResolvedValueOnce(fail(401, { error: 'session_expired' }));
+  const box = {} as Parameters<Api['chatSend']>[2];
+  await expect(load().chatSend('audio-fixture', 'audio', box, CF, () => current)).rejects.toMatchObject({ code: 'account_changed' });
+  expect(fetchMock).toHaveBeenCalledTimes(1);
+});

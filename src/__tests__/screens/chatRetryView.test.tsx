@@ -8,7 +8,8 @@ import { generateBoxKeys } from '../../lib/e2e';
 jest.setTimeout(30_000);
 
 let mockDeps: ChatDeps;
-const mockOwner = { appUserId: 'fixture-account' };
+const mockOwner = { appUserId: 'cf_' + 'A'.repeat(43) };
+const mockOutbox = new Map<string, string>();
 
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), replace: jest.fn() },
@@ -29,8 +30,18 @@ jest.mock('../../config', () => ({
   FEATURES: { chat: true, plansPreview: false },
 }));
 jest.mock('../../lib/accountState', () => ({
+  APP_USER_ID_RE: /^cf_[A-Za-z0-9_-]{43}$/,
   getLinkedAccount: async () => mockOwner,
   subscribeLinkedAccount: () => () => {},
+  getAccountTransitionVersion: () => 0,
+  isAccountTransitioning: () => false,
+  subscribeAccountTransition: () => () => {},
+}));
+jest.mock('expo-secure-store', () => ({
+  WHEN_UNLOCKED_THIS_DEVICE_ONLY: 'device-only',
+  getItemAsync: async (key: string) => mockOutbox.get(key) ?? null,
+  setItemAsync: async (key: string, value: string) => { mockOutbox.set(key, value); },
+  deleteItemAsync: async (key: string) => { mockOutbox.delete(key); },
 }));
 jest.mock('../../lib/chatDeps', () => ({ get chatDeps() { return mockDeps; } }));
 jest.mock('../../lib/chatAudio', () => ({
@@ -101,6 +112,7 @@ function fixture() {
 }
 
 beforeAll(() => i18n.changeLanguage('es'));
+beforeEach(() => mockOutbox.clear());
 afterAll(() => i18n.changeLanguage('es'));
 afterEach(() => {
   if (renderer) act(() => renderer!.unmount());
@@ -140,4 +152,61 @@ test('the real chat view retries the same envelope and renders one bubble after 
   expect(transport.mock.calls[2]![0]).not.toBe(transport.mock.calls[0]![0]);
   expect(rows.size).toBe(2);
   expect(bubbles('T\u00fa: mismo texto')).toHaveLength(2);
+});
+
+test('an acknowledgement clears only the revision that was sent, not intervening edits', async () => {
+  const { rows, send: transport } = fixture();
+  const original = transport.getMockImplementation()!;
+  let allow!: () => void;
+  transport.mockImplementationOnce(async (...args) => {
+    await new Promise<void>((resolve) => { allow = resolve; });
+    return original(...args);
+  });
+
+  await act(async () => { renderer = create(<ChatRoute />); });
+  await flush();
+  await act(async () => { field('Tu mensaje').props.onChangeText('mismo texto'); });
+  await press('Enviar');
+  expect(allow).toBeDefined();
+  expect(field('Tu mensaje').props.editable).not.toBe(false);
+  await act(async () => {
+    field('Tu mensaje').props.onChangeText('otro borrador');
+    field('Tu mensaje').props.onChangeText('mismo texto');
+  });
+  await act(async () => { allow(); });
+  await flush();
+
+  expect(rows.size).toBe(1);
+  expect(field('Tu mensaje').props.value).toBe('mismo texto');
+  expect(bubbles('T\u00fa: mismo texto')).toHaveLength(1);
+});
+
+test('recovered retry after remount uses the exact envelope without clearing a new draft', async () => {
+  const { rows, send: transport } = fixture();
+  const original = transport.getMockImplementation()!;
+  transport.mockImplementationOnce(async (...args) => {
+    expect(mockOutbox.size).toBeGreaterThan(1);
+    expect([...mockOutbox.values()].join('')).not.toContain('texto anterior');
+    await original(...args);
+    throw new Error('lost acknowledgement fixture');
+  });
+
+  await act(async () => { renderer = create(<ChatRoute />); });
+  await flush();
+  await act(async () => { field('Tu mensaje').props.onChangeText('texto anterior'); });
+  await press('Enviar');
+  act(() => renderer!.unmount());
+  renderer = null;
+
+  await act(async () => { renderer = create(<ChatRoute />); });
+  await flush();
+  expect(field('Tu mensaje').props.value).toBe('');
+  expect(button('Reintentar').props.accessibilityState?.disabled).not.toBe(true);
+  await act(async () => { field('Tu mensaje').props.onChangeText('texto nuevo'); });
+  await press('Reintentar');
+
+  expect(transport.mock.calls[1]).toEqual(transport.mock.calls[0]);
+  expect(rows.size).toBe(1);
+  expect(mockOutbox.size).toBe(0);
+  expect(field('Tu mensaje').props.value).toBe('texto nuevo');
 });

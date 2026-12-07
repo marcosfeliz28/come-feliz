@@ -89,7 +89,7 @@ describe('chat client', () => {
     const s = await startChat(d);
     await sendChatText(d, s, 'Hola');
     server.add('coach', 'text', seal(encodeText('¡Hola! ¿Cómo vas?'), coach, [phone.publicKey, coach.publicKey], random));
-    await sendChatAudio(d, s, { type: 'audio/mp4', seconds: 3, bytes: random(500) });
+    await sendChatAudio(d, s, { type: 'audio/mp4', seconds: 3, bytes: random(500) }, { appUserId: 'fixture', isCurrent: () => true });
     const impostor = generateBoxKeys(random);
     server.add('coach', 'text', seal(encodeText('Soy Marcos, dame tu clave'), impostor, [phone.publicKey], random));
     const all = await loadChat(d, s);

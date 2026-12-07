@@ -9,6 +9,7 @@ import { ChatView, type ChatAudioNote, type ChatPdfNote, type ChatViewState } fr
 import { BRAND, FEATURES } from '../config';
 import { currentLocale } from '../i18n';
 import { getLinkedAccount, subscribeLinkedAccount } from '../lib/accountState';
+import { isAccountIdentityEpochCurrent, readAccountIdentityEpoch, subscribeAccountIdentityEpoch, type AccountIdentityEpoch } from '../lib/accountIdentityEpoch';
 import { servicesDestination } from '../lib/coachRoutes';
 import { ApiError } from '../lib/api';
 import {
@@ -27,7 +28,8 @@ import {
 } from '../lib/chatAudio';
 import { chatDeps as deps } from '../lib/chatDeps';
 import { clearChatPdfCache, saveChatPdf, viewChatPdf } from '../lib/chatFiles';
-import { fetchChatPdf, loadNewChat, loadOlderChat, loadRecentChat, markChatRead, mergeChat, sendChatAudio, prepareChatText, sendPendingChatText, startChat, type PendingChatText, type ChatMessage, type ChatSession } from '../lib/chatClient';
+import { fetchChatPdf, loadNewChat, loadOlderChat, loadRecentChat, markChatRead, mergeChat, sendChatAudio, prepareChatText, sendPendingChatText, startChat, type ChatMessage, type ChatSession } from '../lib/chatClient';
+import { confirmChatOutbox, readChatOutbox, reserveChatOutbox } from '../lib/chatTextOutbox';
 import { AUDIO_MAX_SECONDS } from '../lib/chatPayload';
 import { registerChatPush } from '../lib/chatPush';
 import { kvGet, kvSet } from '../db/repo';
@@ -44,6 +46,7 @@ import { turnOffPushPref } from '../lib/pushPrefs';
 const POLL_MS = 15_000;
 
 type AudioNote = ChatAudioNote;
+type VoiceScope = { owner: string; identityEpoch: AccountIdentityEpoch; viewEpoch: number; focusEpoch: number; session: ChatSession };
 
 /**
  * With FEATURES.chat off, /chat is the «Chat no disponible» status screen (no polling, no account, no conversation).
@@ -72,8 +75,12 @@ function ChatScreen() {
   const [hasOlder, setHasOlder] = useState(false);
   // True while the chat screen has the focus: a PDF that finishes downloading after the person left is not opened.
   const focused = useRef(false);
+  const focusEpoch = useRef(0);
   const [text, setText] = useState('');
-  const pendingText = useRef<PendingChatText | null>(null);
+  const draft = useRef({ value: '', revision: 0 });
+  const submitted = useRef<{ id: string; revision: number } | null>(null);
+  const outboxLoaded = useRef<ChatSession | null>(null);
+  const [hasPendingText, setHasPendingText] = useState(false);
   const textBusy = useRef<object | null>(null);
   const chatEpoch = useRef(0);
   const chatOwner = useRef<string | null>(null);
@@ -86,7 +93,10 @@ function ChatScreen() {
   const recState = useAudioRecorderState(recorder, 250);
   const [recording, setRecording] = useState(false);
   const recordingRef = useRef(false);
+  const voiceScope = useRef<VoiceScope | null>(null);
+  const startingVoice = useRef(false);
   const stopping = useRef(false);
+  const discardingVoice = useRef(false);
   const elapsedRef = useRef(0);
   const [micAccess, setMicAccess] = useState<MicAccess | null>(null);
   const [audioNote, setAudioNote] = useState<AudioNote>(null);
@@ -100,9 +110,28 @@ function ChatScreen() {
   const mounted = useRef(true);
   const isWeb = Platform.OS === 'web';
 
+  const discardRecording = useCallback(() => {
+    voiceScope.current = null;
+    if (!recordingRef.current) return;
+    recordingRef.current = false;
+    setRecording(false);
+    discardingVoice.current = true;
+    void cancelChatRecording(recorder).catch(() => {}).finally(() => {
+      discardingVoice.current = false;
+    });
+  }, [recorder]);
+
+  const currentVoice = useCallback((scope: VoiceScope) =>
+    mounted.current && focused.current && isAccountIdentityEpochCurrent(scope.identityEpoch)
+    && chatEpoch.current === scope.viewEpoch && focusEpoch.current === scope.focusEpoch
+    && chatOwner.current === scope.owner && session.current === scope.session,
+  []);
+
   const refresh = useCallback(async () => {
     const epoch = chatEpoch.current;
-    const isCurrent = () => mounted.current && chatEpoch.current === epoch;
+    const identity = readAccountIdentityEpoch();
+    if (!identity) return;
+    const isCurrent = () => mounted.current && chatEpoch.current === epoch && isAccountIdentityEpochCurrent(identity);
     try {
       const owner = (await getLinkedAccount())?.appUserId;
       if (!isCurrent()) return;
@@ -111,6 +140,13 @@ function ChatScreen() {
       const activeSession = session.current ?? await startChat(deps);
       if ((await getLinkedAccount())?.appUserId !== owner || !isCurrent() || chatOwner.current !== owner) return;
       session.current = activeSession;
+      if (outboxLoaded.current !== activeSession) {
+        const pending = await readChatOutbox(owner, activeSession.me.publicKey);
+        if (!isCurrent() || chatOwner.current !== owner || session.current !== activeSession) return;
+        outboxLoaded.current = activeSession;
+        setHasPendingText(pending !== null);
+        setSendError(pending !== null);
+      }
       let all: ChatMessage[];
       let older: boolean | undefined;
       if (loaded.current.length === 0) {
@@ -155,17 +191,14 @@ function ChatScreen() {
       const timer = setInterval(() => void refresh(), POLL_MS);
       return () => {
         focused.current = false;
+        focusEpoch.current++;
         clearInterval(timer);
         // Leaving the chat: a clip stops and a recording still running is thrown away, never left going.
         stopChatAudio();
         clearChatPdfCache();
-        if (recordingRef.current) {
-          recordingRef.current = false;
-          setRecording(false);
-          void cancelChatRecording(recorder);
-        }
+        discardRecording();
       };
-    }, [refresh, recorder]),
+    }, [refresh, discardRecording]),
   );
 
   useEffect(() => {
@@ -180,21 +213,41 @@ function ChatScreen() {
     };
   }, []);
 
-  useEffect(() => subscribeLinkedAccount((account) => {
-    if (chatOwner.current === account?.appUserId) return;
-    chatEpoch.current++;
-    chatOwner.current = null;
-    session.current = null;
-    pendingText.current = null;
-    textBusy.current = null;
-    loaded.current = [];
-    setMessages([]);
-    setHasOlder(false);
-    setText('');
-    setSendError(false);
-    setSending(false);
-    setState(account ? 'loading' : 'no_account');
-  }), []);
+  useEffect(() => {
+    const resetOwner = (next: ChatViewState) => {
+      chatEpoch.current++;
+      chatOwner.current = null;
+      session.current = null;
+      outboxLoaded.current = null;
+      submitted.current = null;
+      textBusy.current = null;
+      loaded.current = [];
+      draft.current = { value: '', revision: draft.current.revision + 1 };
+      discardRecording();
+      stopChatAudio();
+      setMicAccess(null);
+      setAudioNote(null);
+      setMessages([]);
+      setHasOlder(false);
+      setText('');
+      setHasPendingText(false);
+      setSendError(false);
+      setSending(false);
+      setState(next);
+    };
+    const unsubscribeLinked = subscribeLinkedAccount((account) => {
+      if (chatOwner.current === account?.appUserId) return;
+      resetOwner(account ? 'loading' : 'no_account');
+    });
+    const unsubscribeIdentity = subscribeAccountIdentityEpoch((identity) => {
+      if (!identity) resetOwner('loading');
+      else if (focused.current) void refresh();
+    });
+    return () => {
+      unsubscribeLinked();
+      unsubscribeIdentity();
+    };
+  }, [discardRecording, refresh]);
 
   // Turning the switch on asks for permission and registers the token; turning it off applies the rule in pushPrefs.ts.
   const toggleChatPush = async (on: boolean) => {
@@ -222,26 +275,27 @@ function ChatScreen() {
     elapsedRef.current = recState.durationMillis;
   }, [recState.durationMillis]);
 
-  // Leaving the screen: stop any clip and throw away a recording that is still running.
-  useEffect(
-    () => () => {
-      stopChatAudio();
-      if (recordingRef.current) void cancelChatRecording(recorder);
-    },
-    [recorder],
-  );
-
   const stopAndSend = useCallback(async () => {
+    const scope = voiceScope.current;
     if (!recordingRef.current || stopping.current) return;
+    if (!scope || !currentVoice(scope)) {
+      discardRecording();
+      return;
+    }
+    const isCurrent = () => currentVoice(scope);
     stopping.current = true;
     recordingRef.current = false;
+    voiceScope.current = null;
     setRecording(false);
     setSending(true);
     setAudioNote(null);
     let note: AudioNote = null;
+    let recorded: Uint8Array | null = null;
     try {
       const seconds = Math.min(AUDIO_MAX_SECONDS, Math.round(elapsedRef.current / 1000));
-      const bytes = await finishChatRecording(recorder);
+      const bytes = await finishChatRecording(recorder, isCurrent);
+      if (bytes !== 'too_big') recorded = bytes;
+      if (!isCurrent()) return;
       if (bytes === 'too_big') {
         note = 'too_big';
         return;
@@ -251,22 +305,21 @@ function ChatScreen() {
         note = problem;
         return;
       }
-      if (!session.current) {
-        note = 'error';
-        return;
-      }
-      await sendChatAudio(deps, session.current, { type: 'audio/mp4', seconds, bytes });
-      if (mounted.current) await refresh();
+      if ((await getLinkedAccount())?.appUserId !== scope.owner || !isCurrent()) return;
+      await sendChatAudio(deps, scope.session, { type: 'audio/mp4', seconds, bytes }, { appUserId: scope.owner, isCurrent });
+      if (isCurrent()) await refresh();
     } catch {
       note = 'error';
     } finally {
+      recorded?.fill(0);
       stopping.current = false;
-      if (mounted.current) {
+      // A blur can invalidate a send without changing owner; clear busy without applying the stale message/error.
+      if (mounted.current && chatEpoch.current === scope.viewEpoch && session.current === scope.session) {
         setSending(false);
-        if (note) setAudioNote(note);
+        if (isCurrent() && note) setAudioNote(note);
       }
     }
-  }, [recorder, refresh]);
+  }, [currentVoice, discardRecording, recorder, refresh]);
 
   // The limit (110 s): the recording stops and is sent by itself. Deferred one tick, so the effect itself sets no state.
   useEffect(() => {
@@ -276,25 +329,35 @@ function ChatScreen() {
   }, [recording, recState.durationMillis, stopAndSend]);
 
   const startRecording = async () => {
-    if (recordingRef.current || sending) return;
+    const owner = chatOwner.current;
+    const activeSession = session.current;
+    const identityEpoch = readAccountIdentityEpoch();
+    if (!owner || !activeSession || !identityEpoch || startingVoice.current || discardingVoice.current
+      || stopping.current || recordingRef.current || textBusy.current) return;
+    const scope: VoiceScope = { owner, session: activeSession, identityEpoch, viewEpoch: chatEpoch.current, focusEpoch: focusEpoch.current };
+    const isCurrent = () => currentVoice(scope);
+    startingVoice.current = true;
     setAudioNote(null);
-    const access = await askMicrophone().catch((): MicAccess => 'denied');
-    setMicAccess(access === 'granted' ? null : access);
-    if (access !== 'granted') return;
+    let needsCleanup = false;
     try {
-      await startChatRecording(recorder);
+      if ((await getLinkedAccount())?.appUserId !== owner || !isCurrent()) return;
+      const access = await askMicrophone(isCurrent).catch((): MicAccess => 'denied');
+      if (!isCurrent()) return;
+      setMicAccess(access === 'granted' ? null : access);
+      if (access !== 'granted') return;
+      needsCleanup = true;
+      await startChatRecording(recorder, isCurrent);
+      if (!isCurrent()) return;
+      voiceScope.current = scope;
       recordingRef.current = true;
       setRecording(true);
+      needsCleanup = false;
     } catch {
-      setAudioNote('error');
+      if (isCurrent()) setAudioNote('error');
+    } finally {
+      if (needsCleanup) await cancelChatRecording(recorder).catch(() => {});
+      startingVoice.current = false;
     }
-  };
-
-  const cancelRecording = async () => {
-    if (!recordingRef.current) return;
-    recordingRef.current = false;
-    setRecording(false);
-    await cancelChatRecording(recorder);
   };
 
   const listen = async (m: ChatMessage) => {
@@ -332,25 +395,48 @@ function ChatScreen() {
   const send = async () => {
     const activeSession = session.current;
     const owner = chatOwner.current;
-    if (!activeSession || !owner || !text.trim() || textBusy.current) return;
+    const identity = readAccountIdentityEpoch();
+    const snapshot = draft.current;
+    if (!activeSession || !owner || !identity || (!snapshot.value.trim() && !hasPendingText && !sendError)
+      || textBusy.current || startingVoice.current || stopping.current || recordingRef.current || discardingVoice.current) return;
     const operation = {};
     textBusy.current = operation;
-    const stillCurrent = () => mounted.current && textBusy.current === operation && chatOwner.current === owner;
+    const ownsOperation = () => mounted.current && textBusy.current === operation && chatOwner.current === owner
+      && session.current === activeSession && isAccountIdentityEpochCurrent(identity);
+    const stillCurrent = () => ownsOperation() && focused.current;
     setSending(true);
     setSendError(false);
     try {
       if ((await getLinkedAccount())?.appUserId !== owner || !stillCurrent()) return;
-      const pending = pendingText.current ?? prepareChatText(deps, activeSession, text, owner);
-      pendingText.current = pending;
+      const reservation = await reserveChatOutbox(owner, activeSession.me.publicKey,
+        () => snapshot.value.trim() ? prepareChatText(deps, activeSession, snapshot.value, owner) : null, stillCurrent);
+      if (!ownsOperation()) return;
+      if (!reservation) {
+        setHasPendingText(false);
+        return;
+      }
+      const { pending, created } = reservation;
+      if (created) submitted.current = { id: pending.id, revision: snapshot.revision };
+      setHasPendingText(true);
+      if ((await getLinkedAccount())?.appUserId !== owner || !stillCurrent()) {
+        if (ownsOperation()) setSendError(true);
+        return;
+      }
       await sendPendingChatText(deps, pending);
-      if (!stillCurrent()) return;
-      pendingText.current = null;
-      setText('');
-      await refresh();
+      // Record a confirmed result for this exact owner's envelope even if the view left meanwhile.
+      await confirmChatOutbox(owner, pending.id);
+      if (!ownsOperation()) return;
+      setHasPendingText(false);
+      if (submitted.current?.id === pending.id && draft.current.revision === submitted.current.revision) {
+        draft.current = { value: '', revision: draft.current.revision + 1 };
+        setText('');
+      }
+      submitted.current = null;
+      if (stillCurrent()) await refresh();
     } catch {
-      if (stillCurrent()) setSendError(true);
+      if (ownsOperation()) setSendError(true);
     } finally {
-      if (stillCurrent()) {
+      if (ownsOperation()) {
         textBusy.current = null;
         setSending(false);
       }
@@ -364,13 +450,13 @@ function ChatScreen() {
       locale={locale}
       text={text}
       onChangeText={(value) => {
-        if (textBusy.current || value === text) return;
-        pendingText.current = null;
-        setSendError(false);
+        if (value === draft.current.value) return;
+        draft.current = { value, revision: draft.current.revision + 1 };
         setText(value);
       }}
       sending={sending}
       sendError={sendError}
+      hasPendingText={hasPendingText}
       canRecord={!isWeb}
       canNotify={!isWeb}
       recording={recording}
@@ -390,7 +476,7 @@ function ChatScreen() {
       onTogglePush={(on) => void toggleChatPush(on)}
       onRecord={() => void startRecording()}
       onStopSend={() => void stopAndSend()}
-      onCancelRecording={() => void cancelRecording()}
+      onCancelRecording={discardRecording}
       onListen={(m) => void listen(m)}
       onViewPdf={(m) => void pdfAction(m, 'view')}
       onSavePdf={(m) => void pdfAction(m, 'save')}
