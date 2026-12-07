@@ -22,8 +22,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "No hay revisión oficial. Los estudios analizan sobre todo la composición de caldos de huesos; hay pocos datos en personas sobre beneficios para la salud.",
-      "en": "There is no official review. Studies mostly analyze the composition of bone broths; there is little data in people on health benefits."
+      "es": "Los estudios analizan sobre todo la composición de caldos de huesos.",
+      "en": "Studies mostly analyze the composition of bone broths."
     },
     "cautions": {
       "es": [
@@ -446,16 +446,16 @@
     },
     "usedFor": {
       "es": [
-        "Uso popular para limpiar el cuerpo, sin pruebas sólidas"
+        "Uso popular para limpiar el cuerpo"
       ],
       "en": [
-        "Popular use to detoxify the body, without solid proof"
+        "Popular use to detoxify the body"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Una revisión breve dice que hay literatura sobre su seguridad al tomarla por mucho tiempo, pero no hay ensayos grandes en personas. Describe un caso grave de potasio bajo en una niña.",
-      "en": "A brief review says there is literature on safety with long-term oral use, but no large trials in people. It describes a serious case of low potassium in a girl."
+      "es": "Una revisión breve dice que hay literatura sobre su seguridad al tomarla por mucho tiempo. Describe un caso grave de potasio bajo en una niña.",
+      "en": "A brief review says there is literature on safety with long-term oral use. It describes a serious case of low potassium in a girl."
     },
     "cautions": {
       "es": [
@@ -557,8 +557,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "No hay revisión oficial. Hay estudios pequeños en voluntarios con poco ácido causado por medicamentos y reportes de casos; no hay ensayos grandes sobre síntomas.",
-      "en": "There is no official review. There are small studies in volunteers with low acid caused by medicines and case reports; there are no large trials on symptoms."
+      "es": "Hay estudios pequeños en voluntarios con poco ácido causado por medicamentos, y reportes de casos.",
+      "en": "There are small studies in volunteers with low acid caused by medicines, and case reports."
     },
     "cautions": {
       "es": [
@@ -637,8 +637,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "No hay revisión oficial. Los datos son de pocos pacientes, como personas con cirugía del intestino, y mostraron menos grasa en las heces pero a veces más diarrea. No hay datos en personas sanas.",
-      "en": "There is no official review. Data come from few patients, such as people with bowel surgery, and showed less fat in stool but sometimes more diarrhea. There is no data in healthy people."
+      "es": "Estudios en pacientes, como personas con cirugía del intestino, mostraron menos grasa en las heces pero a veces más diarrea.",
+      "en": "Studies in patients, such as people with bowel surgery, showed less fat in stool but sometimes more diarrhea."
     },
     "cautions": {
       "es": [
@@ -825,8 +825,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada tiene una monografía del arándano rojo seco. No evalúa mezclas completas, y la D-manosa tiene resultados mixtos en ensayos.",
-      "en": "Health Canada has a monograph for dried cranberry. It does not assess full blends, and D-mannose has mixed results in trials."
+      "es": "Health Canada tiene una monografía del arándano rojo seco. No evalúa mezclas completas.",
+      "en": "Health Canada has a monograph for dried cranberry. It does not assess full blends."
     },
     "cautions": {
       "es": [
@@ -1317,16 +1317,16 @@
     },
     "usedFor": {
       "es": [
-        "Uso popular para el peso corporal, con resultados mixtos en estudios"
+        "Uso popular para el peso corporal"
       ],
       "en": [
-        "Popular use for body weight, with mixed results in studies"
+        "Popular use for body weight"
       ]
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Una revisión sistemática de 4 ensayos pequeños y cortos halló resultados mixtos para el peso. En 2017 la FDA propuso no incluirlo en su lista de sustancias para preparaciones, por falta de pruebas de seguridad y eficacia.",
-      "en": "A systematic review of 4 small, short trials found mixed results for weight. In 2017 the FDA proposed not adding it to its bulk drug substances list, citing a lack of safety and efficacy evidence."
+      "es": "En 2017 la FDA propuso no incluirlo en su lista de sustancias para preparaciones.",
+      "en": "In 2017 the FDA proposed not adding it to its bulk drug substances list."
     },
     "cautions": {
       "es": [
@@ -1419,12 +1419,12 @@
     },
     "cautions": {
       "es": [
-        "No hay pruebas de que ayude a bajar de peso; consulta con tu médico antes de usarlo.",
+        "Consulta con tu médico antes de usarlo.",
         "Si estás embarazada o dando pecho, evítalo; no hay información fiable.",
         "Si tienes presión alta o tomas medicamentos, consulta con tu médico."
       ],
       "en": [
-        "There is no proof it helps lose weight; talk with your doctor before using it.",
+        "Talk with your doctor before using it.",
         "If you are pregnant or breastfeeding, avoid it; there is no reliable information.",
         "If you have high blood pressure or take medicines, talk with your doctor."
       ]
@@ -1510,8 +1510,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Una revisión sistemática halló mejoras en el sueño en algunos estudios, pero con pocos participantes, cantidades muy distintas y resultados mixtos. Para la recuperación muscular las revisiones hablan de apoyo preliminar.",
-      "en": "A systematic review found sleep improvements in some studies, but with few participants, very different amounts and mixed results. For muscle recovery, reviews describe preliminary support."
+      "es": "Una revisión sistemática halló mejoras en el sueño en algunos estudios. Para la recuperación muscular las revisiones hablan de apoyo preliminar.",
+      "en": "A systematic review found sleep improvements in some studies. For muscle recovery, reviews describe preliminary support."
     },
     "cautions": {
       "es": [
@@ -1700,8 +1700,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Una revisión dice que hay poca evidencia de que los probióticos tomados por la boca lleguen a la vagina, que los efectos dependen de cada cepa y que se necesitan más estudios.",
-      "en": "A review says there is little evidence that probiotics taken by mouth reach the vagina, that effects depend on each strain and that more studies are needed."
+      "es": "Una revisión dice que los efectos dependen de cada cepa.",
+      "en": "A review says effects depend on each strain."
     },
     "cautions": {
       "es": [
@@ -1784,8 +1784,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Una revisión de 2023 dice que la mayoría de la evidencia viene de animales y células, y pide más estudios para saber la eficacia y las cantidades seguras. No es una página oficial.",
-      "en": "A 2023 review says most of the evidence comes from animals and cells, and calls for more studies on efficacy and safe amounts. It is not an official page."
+      "es": "Una revisión de 2023 describe sobre todo estudios en animales y células.",
+      "en": "A 2023 review mostly describes studies in animals and cells."
     },
     "cautions": {
       "es": [
@@ -1855,17 +1855,17 @@
     "usedFor": {
       "es": [
         "Fuente de antioxidantes, según Health Canada (quercetina)",
-        "Uso popular en temporada de alergias, sin evidencia sólida"
+        "Uso popular en temporada de alergias"
       ],
       "en": [
         "Source of antioxidants, according to Health Canada (quercetin)",
-        "Popular use in allergy season, without solid evidence"
+        "Popular use in allergy season"
       ]
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada describe la quercetina como fuente de antioxidantes y fija límites de cantidad. No hay una fuente oficial sobre la mezcla con bromelina.",
-      "en": "Health Canada describes quercetin as a source of antioxidants and sets amount limits. There is no official source on the blend with bromelain."
+      "es": "Health Canada describe la quercetina como fuente de antioxidantes y fija límites de cantidad.",
+      "en": "Health Canada describes quercetin as a source of antioxidants and sets amount limits."
     },
     "cautions": {
       "es": [
@@ -1956,16 +1956,16 @@
     },
     "usedFor": {
       "es": [
-        "Uso popular de la NAC para la tos y los pulmones, con evidencia limitada"
+        "Uso popular de la NAC para la tos y los pulmones"
       ],
       "en": [
-        "Popular NAC use for cough and lungs, with limited evidence"
+        "Popular NAC use for cough and lungs"
       ]
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "MedlinePlus dice que la NAC se usa para la tos y otras condiciones del pulmón, pero que no hay buena evidencia para muchos de esos usos. Cada ingrediente extra tiene su propia información.",
-      "en": "MedlinePlus says NAC is used for cough and other lung conditions, but there is no good evidence for many of those uses. Each extra ingredient has its own information."
+      "es": "MedlinePlus dice que la NAC se usa para la tos y otras condiciones del pulmón. Cada ingrediente extra tiene su propia información.",
+      "en": "MedlinePlus says NAC is used for cough and other lung conditions. Each extra ingredient has its own information."
     },
     "cautions": {
       "es": [
@@ -2030,10 +2030,10 @@
     },
     "usedFor": {
       "es": [
-        "Apoyar el resfriado común, según NCCIH, con resultados mixtos"
+        "Se ha estudiado para el resfriado común, según NCCIH"
       ],
       "en": [
-        "Supporting the common cold, according to NCCIH, with mixed results"
+        "Studied for the common cold, according to NCCIH"
       ]
     },
     "evidence": "limitada",
@@ -2130,8 +2130,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "NCCIH dice que hay pocos estudios y que algunos sugieren alivio de síntomas de resfriado o gripe, pero no hay buena evidencia para el COVID-19. No habla de las gomitas.",
-      "en": "NCCIH says there are few studies and some suggest relief of cold or flu symptoms, but there is no good evidence for COVID-19. It does not discuss gummies."
+      "es": "NCCIH dice que algunos estudios sugieren alivio de síntomas de resfriado o gripe. No habla de las gomitas.",
+      "en": "NCCIH says some studies suggest relief of cold or flu symptoms. It does not discuss gummies."
     },
     "cautions": {
       "es": [
@@ -2304,8 +2304,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "Health Canada acepta esta sal como fuente de vitamina C y de calcio. No hay pruebas de que sea mejor que otras formas de vitamina C.",
-      "en": "Health Canada accepts this salt as a source of vitamin C and calcium. There is no proof it is better than other forms of vitamin C."
+      "es": "Health Canada acepta esta sal como fuente de vitamina C y de calcio.",
+      "en": "Health Canada accepts this salt as a source of vitamin C and calcium."
     },
     "cautions": {
       "es": [
@@ -2398,8 +2398,8 @@
     },
     "category": "vitaminas",
     "what": {
-      "es": "Vitamina C mezclada con fosfolípidos (grasas parecidas a las de las células) en un líquido. El fabricante dice que así se absorbe mejor, pero eso no está confirmado por una fuente oficial.",
-      "en": "Vitamin C mixed with phospholipids (fats similar to those in cells) in a liquid. The manufacturer says it is absorbed better this way, but no official source confirms that."
+      "es": "Vitamina C mezclada con fosfolípidos (grasas parecidas a las de las células) en un líquido.",
+      "en": "Vitamin C mixed with phospholipids (fats similar to those in cells) in a liquid."
     },
     "usedFor": {
       "es": [
@@ -2413,8 +2413,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "La vitamina C está bien estudiada, pero la forma liposomal no tiene revisión oficial. La cantidad que trae viene de la etiqueta del fabricante.",
-      "en": "Vitamin C is well studied, but the liposomal form has no official review. The amount it contains comes from the manufacturer's label."
+      "es": "Las fuentes oficiales hablan de la vitamina C en general. La cantidad que trae viene de la etiqueta del fabricante.",
+      "en": "Official sources discuss vitamin C in general. The amount it contains comes from the manufacturer's label."
     },
     "cautions": {
       "es": [
@@ -2522,8 +2522,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "Health Canada reconoce la vitamina D para los huesos y acepta la K2 como ingrediente complementario. La mezcla en sí no tiene una revisión oficial propia.",
-      "en": "Health Canada recognizes vitamin D for bones and accepts K2 as a complementary ingredient. The mix itself has no official review of its own."
+      "es": "Health Canada reconoce la vitamina D para los huesos y acepta la K2 como ingrediente complementario.",
+      "en": "Health Canada recognizes vitamin D for bones and accepts K2 as a complementary ingredient."
     },
     "cautions": {
       "es": [
@@ -2708,8 +2708,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada y MedlinePlus hablan de la vitamina E en general, sobre todo del alfa-tocoferol. La mezcla de tocoferoles no tiene una revisión oficial propia.",
-      "en": "Health Canada and MedlinePlus talk about vitamin E in general, mostly alpha-tocopherol. The mix of tocopherols has no official review of its own."
+      "es": "Health Canada y MedlinePlus hablan de la vitamina E en general, sobre todo del alfa-tocoferol.",
+      "en": "Health Canada and MedlinePlus talk about vitamin E in general, mostly alpha-tocopherol."
     },
     "cautions": {
       "es": [
@@ -2800,8 +2800,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para los tocotrienoles.",
-      "en": "There is no official review; this information comes from the manufacturer's label. There is no official amount for tocotrienols."
+      "es": "Esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para los tocotrienoles.",
+      "en": "This information comes from the manufacturer's label. There is no official amount for tocotrienols."
     },
     "cautions": {
       "es": [
@@ -2885,8 +2885,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "La fuente respalda la tiamina en general. No hay una revisión oficial de la benfotiamina como producto aparte.",
-      "en": "The source supports thiamine in general. There is no official review of benfotiamine as a separate product."
+      "es": "La fuente respalda la tiamina en general.",
+      "en": "The source supports thiamine in general."
     },
     "cautions": {
       "es": [
@@ -2987,8 +2987,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada acepta la metilcobalamina y el folato como fuentes. No hay pruebas de que las formas metiladas funcionen mejor que las comunes.",
-      "en": "Health Canada accepts methylcobalamin and folate as sources. There is no proof methylated forms work better than common ones."
+      "es": "Health Canada acepta la metilcobalamina y el folato como fuentes.",
+      "en": "Health Canada accepts methylcobalamin and folate as sources."
     },
     "cautions": {
       "es": [
@@ -3095,18 +3095,16 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "La fuente respalda el magnesio en general. No hay una revisión oficial del malato como producto aparte.",
-      "en": "The source supports magnesium in general. There is no official review of malate as a separate product."
+      "es": "La fuente respalda el magnesio en general.",
+      "en": "The source supports magnesium in general."
     },
     "cautions": {
       "es": [
         "Demasiado magnesio da diarrea; las personas con problemas de riñón no deben usarlo sin hablar con su médico.",
-        "No existe prueba oficial de que sirva más que otras formas para el cansancio o el dolor muscular.",
         "Si tomas medicinas, consulta con tu médico antes de usarlo."
       ],
       "en": [
         "Too much magnesium causes diarrhea; people with kidney problems should not use it without talking with their doctor.",
-        "There is no official proof that it works better than other forms for tiredness or muscle pain.",
         "If you take medicines, talk with your doctor before using it."
       ]
     },
@@ -3222,8 +3220,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "La fuente respalda el magnesio en general. No hay una revisión oficial del taurato como producto aparte.",
-      "en": "The source supports magnesium in general. There is no official review of taurate as a separate product."
+      "es": "La fuente respalda el magnesio en general.",
+      "en": "The source supports magnesium in general."
     },
     "cautions": {
       "es": [
@@ -3461,8 +3459,8 @@
     },
     "category": "minerales",
     "what": {
-      "es": "Zinc unido al ácido picolínico. Se vende como una forma que el cuerpo absorbe con facilidad, aunque eso no está confirmado por una fuente oficial.",
-      "en": "Zinc bound to picolinic acid. It is sold as a form the body absorbs easily, although no official source confirms that."
+      "es": "Zinc unido al ácido picolínico, una forma que se vende como suplemento.",
+      "en": "Zinc bound to picolinic acid, a form sold as a supplement."
     },
     "usedFor": {
       "es": [
@@ -3568,8 +3566,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "La fuente respalda el zinc en general. No hay una revisión oficial del bisglicinato como producto aparte, ni pruebas de que sea mejor que otras sales.",
-      "en": "The source supports zinc in general. There is no official review of bisglycinate as a separate product, nor proof it is better than other salts."
+      "es": "La fuente respalda el zinc en general.",
+      "en": "The source supports zinc in general."
     },
     "cautions": {
       "es": [
@@ -3861,8 +3859,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "Health Canada lista el complejo de hierro con polisacárido como fuente de hierro. No hay pruebas de que cause menos efectos secundarios que otras sales de hierro.",
-      "en": "Health Canada lists the polysaccharide-iron complex as a source of iron. There is no proof it causes fewer side effects than other iron salts."
+      "es": "Health Canada lista el complejo de hierro con polisacárido como fuente de hierro.",
+      "en": "Health Canada lists the polysaccharide-iron complex as a source of iron."
     },
     "cautions": {
       "es": [
@@ -3969,8 +3967,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "La fuente acepta calcio de origen de coral, pero no dice que sea mejor que otras formas de calcio. No hay una revisión oficial del calcio de coral como producto aparte.",
-      "en": "The source accepts calcium of coral origin, but does not say it is better than other forms of calcium. There is no official review of coral calcium as a separate product."
+      "es": "La fuente acepta calcio de origen de coral, pero no dice que sea mejor que otras formas de calcio.",
+      "en": "The source accepts calcium of coral origin, but does not say it is better than other forms of calcium."
     },
     "cautions": {
       "es": [
@@ -4207,8 +4205,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada dice que no se puede apoyar ningún beneficio solo con boro. MedlinePlus dice que casi todos sus usos no tienen buena evidencia.",
-      "en": "Health Canada says no benefit can be supported with boron alone. MedlinePlus says almost all its uses lack good evidence."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [
@@ -4499,8 +4497,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada y MedlinePlus respaldan la B12 en general. La vía sublingual no tiene una revisión oficial propia, y no hay prueba de que absorba mejor que tragarla.",
-      "en": "Health Canada and MedlinePlus support B12 in general. The sublingual route has no official review of its own, and there is no proof it absorbs better than swallowing."
+      "es": "Health Canada y MedlinePlus respaldan la B12 en general.",
+      "en": "Health Canada and MedlinePlus support B12 in general."
     },
     "cautions": {
       "es": [
@@ -4605,8 +4603,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada lo acepta con topes de cantidad y de tiempo y con avisos para el embarazo y la diabetes. Los estudios en personas son pocos y cortos.",
-      "en": "Health Canada accepts it with limits on amount and time and with warnings for pregnancy and diabetes. Studies in people are few and short."
+      "es": "Health Canada lo acepta con topes de cantidad y de tiempo y con avisos para el embarazo y la diabetes.",
+      "en": "Health Canada accepts it with limits on amount and time and with warnings for pregnancy and diabetes."
     },
     "cautions": {
       "es": [

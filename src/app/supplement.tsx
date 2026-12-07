@@ -26,7 +26,7 @@ import { openPage } from '../lib/links';
 import { useSupplementsTaking } from '../lib/useSupplementsTaking';
 import { allSupplements, supplementById } from '../lib/supplementCatalog';
 import { citationTitle, displaySubtitle, distinctNames, evidenceRow, isEvidenceFirst, isPdfUrl, linkSuffixKey, keepCitationTail, keepGroups, latinNames, primarySource, shownAka, sourceType, splitItalic, splitTitle, type SourceType } from '../lib/supplementDisplay';
-import { isDsldSearchUrl, isManufacturerOnly, relatedSupplements, sourceDisplayName, supplementName, type Supplement, type SupplementRef, type SupplementSource } from '../lib/supplements';
+import { isDsldSearchUrl, isManufacturerOnly, relatedSupplements, shownEvidence, shownUses, sourceDisplayName, supplementName, type Supplement, type SupplementRef, type SupplementSource } from '../lib/supplements';
 import { useApp } from '../store/app';
 import { CONTENT_MAX_WIDTH, type, useColors } from '../theme';
 
@@ -93,7 +93,7 @@ function Related({ items, locale }: { items: readonly Supplement[]; locale: 'es'
           >
             <View style={{ flex: 1, minWidth: 0 }}>
               <Text style={{ color: c.text, ...type.bodyStrong }}>{supplementName(e, locale)}</Text>
-              <Meta>{t(`supplements.evidence.${e.evidence}`)}</Meta>
+              {shownEvidence(e.evidence) ? <Meta>{t(`supplements.evidence.${e.evidence}`)}</Meta> : null}
             </View>
             <Ionicons name="arrow-forward" size={20} color={c.edPeach} accessibilityElementsHidden importantForAccessibility="no" />
           </Pressable>
@@ -183,6 +183,9 @@ export default function SupplementScreen() {
   const { title, subtitle: nameSubtitle } = splitTitle(supplementName(s, locale));
   const { subtitle, names: subtitleNames, namesFirst } = displaySubtitle(s.id, locale, { subtitle: nameSubtitle, names });
   const row = evidenceRow(s.id, s.evidence, locale);
+  // Owner's decision (7 Dec 2026): only «fuerte» and «moderada» are named on screen, for the entry and for each use.
+  const level = shownEvidence(s.evidence);
+  const uses = shownUses(s.evidenceByUse);
   const evidenceSource = primarySource(s);
   const doseSource = s.dose ? s.sources.find((x) => x.url === s.dose?.source) : undefined;
   const related = relatedSupplements(allSupplements(), s, locale);
@@ -244,24 +247,26 @@ export default function SupplementScreen() {
       {row ? (
         <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 }}>
           <SuppH2 style={{ flexShrink: 1 }}>{row.title}</SuppH2>
-          <Text accessibilityRole="text" style={accentLine}>
-            {row.level}
-          </Text>
+          {row.level ? (
+            <Text accessibilityRole="text" style={accentLine}>
+              {row.level}
+            </Text>
+          ) : null}
         </View>
-      ) : (
-        <Text accessibilityRole="text" style={accentLine}>
-          {t(`supplements.evidence.${s.evidence}`)}
+      ) : level ? (
+        <Text testID="supplement-evidence-level" accessibilityRole="text" style={accentLine}>
+          {t(`supplements.evidence.${level}`)}
         </Text>
-      )}
+      ) : null}
       <BodyText>{s.evidenceNote[locale]}</BodyText>
       {sourceLink(evidenceSource)}
-      <Meta>{t('supplements.ed.levelNote')}</Meta>
-      {s.evidenceByUse ? (
+      {level ? <Meta>{t('supplements.ed.levelNote')}</Meta> : null}
+      {uses.length > 0 ? (
         <View testID="supplement-evidence-by-use" style={{ gap: 16, marginTop: 8 }}>
           <Text accessibilityRole="header" style={{ color: c.text, ...type.bodyStrong }}>
             {t('supplements.ed.byUseTitle')}
           </Text>
-          {s.evidenceByUse.map((u, i) => (
+          {uses.map((u, i) => (
             <View key={i} style={{ gap: 4 }}>
               <Text style={{ color: c.text, ...type.bodyStrong }}>{u.use[locale]}</Text>
               <Text style={accentLine}>{t(`supplements.evidence.${u.level}`)}</Text>

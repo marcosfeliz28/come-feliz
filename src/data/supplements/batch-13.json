@@ -24,8 +24,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada acepta este uso solo como uso tradicional, basado en textos de herbolaria; no cita estudios clínicos fuertes.",
-      "en": "Health Canada accepts this use only as a traditional use, based on herbal texts; it does not cite strong clinical studies."
+      "es": "Health Canada acepta este uso solo como uso tradicional, basado en textos de herbolaria.",
+      "en": "Health Canada accepts this use only as a traditional use, based on herbal texts."
     },
     "cautions": {
       "es": [
@@ -97,8 +97,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada acepta estos usos por monografía, con límites de cantidad, pero no cita estudios clínicos fuertes en personas.",
-      "en": "Health Canada accepts these uses by monograph, with amount limits, but it does not cite strong clinical studies in people."
+      "es": "Health Canada acepta estos usos por monografía, con límites de cantidad.",
+      "en": "Health Canada accepts these uses by monograph, with amount limits."
     },
     "cautions": {
       "es": [
@@ -174,8 +174,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada acepta estos usos por monografía y por textos de herbolaria; no cita estudios clínicos fuertes en personas.",
-      "en": "Health Canada accepts these uses by monograph and herbal texts; it does not cite strong clinical studies in people."
+      "es": "Health Canada acepta estos usos por monografía y por textos de herbolaria.",
+      "en": "Health Canada accepts these uses by monograph and herbal texts."
     },
     "cautions": {
       "es": [
@@ -263,8 +263,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada acepta este uso solo como uso tradicional, basado en textos de herbolaria; no cita estudios clínicos fuertes.",
-      "en": "Health Canada accepts this use only as a traditional use, based on herbal texts; it does not cite strong clinical studies."
+      "es": "Health Canada acepta este uso solo como uso tradicional, basado en textos de herbolaria.",
+      "en": "Health Canada accepts this use only as a traditional use, based on herbal texts."
     },
     "cautions": {
       "es": [
@@ -326,8 +326,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada acepta este uso solo como uso tradicional, basado en textos de herbolaria; no cita estudios clínicos fuertes.",
-      "en": "Health Canada accepts this use only as a traditional use, based on herbal texts; it does not cite strong clinical studies."
+      "es": "Health Canada acepta este uso solo como uso tradicional, basado en textos de herbolaria.",
+      "en": "Health Canada accepts this use only as a traditional use, based on herbal texts."
     },
     "cautions": {
       "es": [
@@ -395,8 +395,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada acepta este uso solo como uso tradicional, basado en textos de herbolaria; no cita estudios clínicos fuertes.",
-      "en": "Health Canada accepts this use only as a traditional use, based on herbal texts; it does not cite strong clinical studies."
+      "es": "Health Canada acepta este uso solo como uso tradicional, basado en textos de herbolaria.",
+      "en": "Health Canada accepts this use only as a traditional use, based on herbal texts."
     },
     "cautions": {
       "es": [
@@ -631,8 +631,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada acepta este uso solo como uso tradicional, basado en textos de herbolaria; no cita estudios clínicos fuertes.",
-      "en": "Health Canada accepts this use only as a traditional use, based on herbal texts; it does not cite strong clinical studies."
+      "es": "Health Canada acepta este uso solo como uso tradicional, basado en textos de herbolaria.",
+      "en": "Health Canada accepts this use only as a traditional use, based on herbal texts."
     },
     "cautions": {
       "es": [
@@ -700,8 +700,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada acepta este uso solo como uso tradicional, basado en textos de herbolaria; no cita estudios clínicos fuertes.",
-      "en": "Health Canada accepts this use only as a traditional use, based on herbal texts; it does not cite strong clinical studies."
+      "es": "Health Canada acepta este uso solo como uso tradicional, basado en textos de herbolaria.",
+      "en": "Health Canada accepts this use only as a traditional use, based on herbal texts."
     },
     "cautions": {
       "es": [
@@ -759,8 +759,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada acepta este uso solo como uso tradicional, basado en textos de herbolaria; no cita estudios clínicos fuertes.",
-      "en": "Health Canada accepts this use only as a traditional use, based on herbal texts; it does not cite strong clinical studies."
+      "es": "Health Canada acepta este uso solo como uso tradicional, basado en textos de herbolaria.",
+      "en": "Health Canada accepts this use only as a traditional use, based on herbal texts."
     },
     "cautions": {
       "es": [
@@ -848,8 +848,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada acepta este uso solo como uso tradicional, basado en textos de herbolaria; no cita estudios clínicos fuertes.",
-      "en": "Health Canada accepts this use only as a traditional use, based on herbal texts; it does not cite strong clinical studies."
+      "es": "Health Canada acepta este uso solo como uso tradicional, basado en textos de herbolaria.",
+      "en": "Health Canada accepts this use only as a traditional use, based on herbal texts."
     },
     "cautions": {
       "es": [
@@ -925,8 +925,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada acepta este uso solo como uso tradicional, basado en textos de herbolaria; no cita estudios clínicos fuertes.",
-      "en": "Health Canada accepts this use only as a traditional use, based on herbal texts; it does not cite strong clinical studies."
+      "es": "Health Canada acepta este uso solo como uso tradicional, basado en textos de herbolaria.",
+      "en": "Health Canada accepts this use only as a traditional use, based on herbal texts."
     },
     "cautions": {
       "es": [
@@ -993,11 +993,11 @@
     "usedFor": {
       "es": [
         "Se ha estudiado por su efecto en la presión arterial",
-        "Se ha estudiado por su efecto en los lípidos de la sangre, con resultados poco claros"
+        "Se ha estudiado por su efecto en los lípidos de la sangre"
       ],
       "en": [
         "Studied for its effect on blood pressure",
-        "Studied for its effect on blood lipids, with unclear results"
+        "Studied for its effect on blood lipids"
       ]
     },
     "evidence": "limitada",
@@ -1114,8 +1114,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "La EMA lo acepta solo como producto herbal de uso tradicional, basado en un uso de muchos años. No cita estudios que prueben el beneficio.",
-      "en": "The EMA accepts it only as a traditional herbal product, based on long-standing use. It does not cite studies that prove a benefit."
+      "es": "La EMA lo acepta solo como producto herbal de uso tradicional, basado en un uso de muchos años.",
+      "en": "The EMA accepts it only as a traditional herbal product, based on long-standing use."
     },
     "cautions": {
       "es": [
@@ -1185,8 +1185,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "La EMA lo acepta solo como uso tradicional, basado en el uso de muchos años, después de que un médico descarte problemas graves. No cita estudios que prueben el beneficio.",
-      "en": "The EMA accepts it only as a traditional use, based on long-standing use, after a doctor has ruled out serious conditions. It does not cite studies that prove a benefit."
+      "es": "La EMA lo acepta solo como uso tradicional, basado en el uso de muchos años, después de que un médico descarte problemas graves.",
+      "en": "The EMA accepts it only as a traditional use, based on long-standing use, after a doctor has ruled out serious conditions."
     },
     "cautions": {
       "es": [

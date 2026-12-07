@@ -30,8 +30,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada lista estos usos como enzima proteolítica; la monografía no aporta evidencia clínica de calidad para ellos.",
-      "en": "Health Canada lists these uses for this proteolytic enzyme; the monograph gives no good-quality clinical evidence for them."
+      "es": "Health Canada lista estos usos como enzima proteolítica.",
+      "en": "Health Canada lists these uses for this proteolytic enzyme."
     },
     "cautions": {
       "es": [
@@ -118,8 +118,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada lista usos de antioxidante y de equilibrio de estrógenos; no aporta evidencia clínica sólida para los efectos hormonales.",
-      "en": "Health Canada lists antioxidant and estrogen-balance uses; it gives no strong clinical evidence for hormonal effects."
+      "es": "Health Canada lista usos de antioxidante y de equilibrio de estrógenos.",
+      "en": "Health Canada lists antioxidant and estrogen-balance uses."
     },
     "cautions": {
       "es": [
@@ -213,8 +213,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada lista el dolor de mamas recurrente y el equilibrio de estrógenos; la evidencia para estos usos es limitada.",
-      "en": "Health Canada lists recurring breast pain and estrogen balance; the evidence for these uses is limited."
+      "es": "Health Canada lista el dolor de mamas recurrente y el equilibrio de estrógenos.",
+      "en": "Health Canada lists recurring breast pain and estrogen balance."
     },
     "cautions": {
       "es": [
@@ -308,8 +308,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada lista el betacaroteno como fuente de vitamina A para la vista y la piel; no hay evidencia clínica de alta calidad para otros usos.",
-      "en": "Health Canada lists beta-carotene as a source of vitamin A for eyesight and skin; no high-quality clinical evidence is given for other uses."
+      "es": "Health Canada lista el betacaroteno como fuente de vitamina A para la vista y la piel.",
+      "en": "Health Canada lists beta-carotene as a source of vitamin A for eyesight and skin."
     },
     "cautions": {
       "es": [
@@ -388,8 +388,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus dice que no hay buena evidencia para usos como medicina como el cáncer o la diabetes; como alimento maduro es generalmente segura.",
-      "en": "MedlinePlus says there is no good evidence for medicinal uses such as cancer or diabetes; as ripe food it is generally safe."
+      "es": "MedlinePlus dice que, como alimento maduro, es generalmente segura.",
+      "en": "MedlinePlus says that, as ripe food, it is generally safe."
     },
     "cautions": {
       "es": [
@@ -479,8 +479,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "MedlinePlus, según Natural Medicines, lo califica como posiblemente eficaz para la osteoartritis y el dolor después de una cesárea; para otros usos la evidencia no basta.",
-      "en": "MedlinePlus, citing Natural Medicines, rates it as possibly effective for osteoarthritis and for pain after a C-section; for other uses the evidence is not enough."
+      "es": "MedlinePlus, según Natural Medicines, lo califica como posiblemente eficaz para la osteoartritis y el dolor después de una cesárea.",
+      "en": "MedlinePlus, citing Natural Medicines, rates it as possibly effective for osteoarthritis and for pain after a C-section."
     },
     "cautions": {
       "es": [
@@ -578,8 +578,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus dice que no hay buena evidencia para el colesterol, el corazón o las articulaciones; como alimento es común.",
-      "en": "MedlinePlus says there is no good evidence for cholesterol, heart disease or joint pain; as food it is common."
+      "es": "MedlinePlus dice que es un alimento común.",
+      "en": "MedlinePlus says it is a common food."
     },
     "cautions": {
       "es": [
@@ -667,8 +667,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "MedlinePlus dice que el aceite de palma rojo probablemente ayuda a bajar la falta de vitamina A en niños y embarazadas en países en desarrollo; para otros usos no hay evidencia suficiente.",
-      "en": "MedlinePlus says red palm oil likely lowers the chance of low vitamin A in children and pregnant women in developing countries; for other uses there is not enough evidence."
+      "es": "MedlinePlus dice que el aceite de palma rojo probablemente ayuda a bajar la falta de vitamina A en niños y embarazadas en países en desarrollo.",
+      "en": "MedlinePlus says red palm oil likely lowers the chance of low vitamin A in children and pregnant women in developing countries."
     },
     "cautions": {
       "es": [
@@ -759,8 +759,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus dice que no hay suficiente investigación confiable para saber si ayuda con algún uso.",
-      "en": "MedlinePlus says there is not enough reliable research to know whether it helps any use."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [
@@ -855,8 +855,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "NCCIH dice que los suplementos no han demostrado prevenir el cáncer ni las enfermedades del corazón; el betacaroteno en cantidades altas aumentó el riesgo en fumadores.",
-      "en": "NCCIH says supplements have not been shown to prevent cancer or heart disease; high-amount beta-carotene raised lung cancer risk in smokers."
+      "es": "NCCIH dice que el betacaroteno en cantidades altas aumentó el riesgo de cáncer de pulmón en fumadores.",
+      "en": "NCCIH says high-amount beta-carotene raised lung cancer risk in smokers."
     },
     "cautions": {
       "es": [
@@ -1049,8 +1049,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada la incluye como prebiótico y fuente de fibra, y como ayuda suave para el estreñimiento. Las pruebas en personas son limitadas.",
-      "en": "Health Canada includes it as a prebiotic and fiber source, and as a gentle aid for constipation. Evidence in people is limited."
+      "es": "Health Canada la incluye como prebiótico y fuente de fibra, y como ayuda suave para el estreñimiento.",
+      "en": "Health Canada includes it as a prebiotic and fiber source, and as a gentle aid for constipation."
     },
     "cautions": {
       "es": [
@@ -1155,8 +1155,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada la incluye como prebiótico y fuente de fibra. No hay suficiente evidencia para otros usos.",
-      "en": "Health Canada includes it as a prebiotic and fiber source. There is not enough evidence for other uses."
+      "es": "Health Canada la incluye como prebiótico y fuente de fibra.",
+      "en": "Health Canada includes it as a prebiotic and fiber source."
     },
     "cautions": {
       "es": [
@@ -1261,8 +1261,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada lo incluye en su monografía de prebióticos como fuente de prebiótico y de fibra. La evidencia en personas es limitada.",
-      "en": "Health Canada includes it in its prebiotic monograph as a prebiotic and fiber source. Evidence in people is limited."
+      "es": "Health Canada lo incluye en su monografía de prebióticos como fuente de prebiótico y de fibra.",
+      "en": "Health Canada includes it in its prebiotic monograph as a prebiotic and fiber source."
     },
     "cautions": {
       "es": [
@@ -1551,8 +1551,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada lo autoriza para ayudar a reducir la gravedad de los síntomas de resfriado en adultos que se resfrían a menudo, tomado en invierno. Las pruebas son limitadas.",
-      "en": "Health Canada allows it to help reduce the severity of cold symptoms in adults who catch colds often, taken during winter. Evidence is limited."
+      "es": "Health Canada lo autoriza para ayudar a reducir la gravedad de los síntomas de resfriado en adultos que se resfrían a menudo, tomado en invierno.",
+      "en": "Health Canada allows it to help reduce the severity of cold symptoms in adults who catch colds often, taken during winter."
     },
     "cautions": {
       "es": [
@@ -1814,8 +1814,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada la autoriza para ayudar a reducir el gas y la intolerancia a los oligosacáridos. Las pruebas son limitadas.",
-      "en": "Health Canada allows it to help reduce gas and oligosaccharide intolerance. Evidence is limited."
+      "es": "Health Canada la autoriza para ayudar a reducir el gas y la intolerancia a los oligosacáridos.",
+      "en": "Health Canada allows it to help reduce gas and oligosaccharide intolerance."
     },
     "cautions": {
       "es": [
@@ -1900,8 +1900,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada la clasifica como enzima digestiva y menciona un uso tradicional para molestias leves e hinchazón. La evidencia es limitada.",
-      "en": "Health Canada lists it as a digestive enzyme and mentions a traditional use for minor pain and swelling. Evidence is limited."
+      "es": "Health Canada la clasifica como enzima digestiva y menciona un uso tradicional para molestias leves e hinchazón.",
+      "en": "Health Canada lists it as a digestive enzyme and mentions a traditional use for minor pain and swelling."
     },
     "cautions": {
       "es": [
@@ -1994,8 +1994,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada la incluye entre las enzimas digestivas. La fuente no establece suficientes pruebas de beneficio.",
-      "en": "Health Canada includes it among digestive enzymes. The source does not establish enough evidence of benefit."
+      "es": "Health Canada la incluye entre las enzimas digestivas.",
+      "en": "Health Canada includes it among digestive enzymes."
     },
     "cautions": {
       "es": [
@@ -2088,8 +2088,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada la autoriza como ayuda digestiva. Para otros usos la fuente no da evidencia suficiente.",
-      "en": "Health Canada allows it as a digestive aid. For other uses the source does not give enough evidence."
+      "es": "Health Canada la autoriza como ayuda digestiva.",
+      "en": "Health Canada allows it as a digestive aid."
     },
     "cautions": {
       "es": [
@@ -2273,8 +2273,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada la registra como uso tradicional a base de hierbas para la irritación de la garganta y del estómago. La evidencia en personas es limitada.",
-      "en": "Health Canada lists it as a traditional herbal use for throat and stomach irritation. Evidence in people is limited."
+      "es": "Health Canada la registra como uso tradicional a base de hierbas para la irritación de la garganta y del estómago.",
+      "en": "Health Canada lists it as a traditional herbal use for throat and stomach irritation."
     },
     "cautions": {
       "es": [
@@ -2353,8 +2353,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada lo autoriza como laxante estimulante de corta duración para el estreñimiento ocasional. La fuente no respalda otros usos.",
-      "en": "Health Canada allows it as a short-term stimulant laxative for occasional constipation. The source does not support other uses."
+      "es": "Health Canada lo autoriza como laxante estimulante de corta duración para el estreñimiento ocasional.",
+      "en": "Health Canada allows it as a short-term stimulant laxative for occasional constipation."
     },
     "cautions": {
       "es": [
@@ -2441,8 +2441,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada la autoriza como uso tradicional para molestias leves del estómago. La evidencia en personas es limitada.",
-      "en": "Health Canada allows it as a traditional herbal use for minor stomach discomfort. Evidence in people is limited."
+      "es": "Health Canada la autoriza como uso tradicional para molestias leves del estómago.",
+      "en": "Health Canada allows it as a traditional herbal use for minor stomach discomfort."
     },
     "cautions": {
       "es": [
@@ -2511,8 +2511,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada la autoriza como uso tradicional para molestias digestivas y para el flujo de bilis. Las pruebas en personas son limitadas.",
-      "en": "Health Canada allows it as a traditional herbal use for digestive complaints and bile flow. Evidence in people is limited."
+      "es": "Health Canada la autoriza como uso tradicional para molestias digestivas y para el flujo de bilis.",
+      "en": "Health Canada allows it as a traditional herbal use for digestive complaints and bile flow."
     },
     "cautions": {
       "es": [
@@ -2605,8 +2605,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada lo autoriza como uso tradicional para la hinchazón, el gas y los cólicos. Las pruebas en personas son limitadas.",
-      "en": "Health Canada allows it as a traditional herbal use for bloating, gas and cramps. Evidence in people is limited."
+      "es": "Health Canada lo autoriza como uso tradicional para la hinchazón, el gas y los cólicos.",
+      "en": "Health Canada allows it as a traditional herbal use for bloating, gas and cramps."
     },
     "cautions": {
       "es": [
@@ -2879,8 +2879,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada la reconoce como uso tradicional ayurvédico. La fuente no aporta suficientes pruebas en personas.",
-      "en": "Health Canada recognizes it as a traditional Ayurvedic use. The source does not give enough evidence in people."
+      "es": "Health Canada la reconoce como uso tradicional ayurvédico.",
+      "en": "Health Canada recognizes it as a traditional Ayurvedic use."
     },
     "cautions": {
       "es": [
@@ -2965,8 +2965,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada la autoriza como fuente de antioxidantes y como diurético de uso ocasional. Las pruebas en personas son limitadas.",
-      "en": "Health Canada allows it as an antioxidant source and as an occasional diuretic. Evidence in people is limited."
+      "es": "Health Canada la autoriza como fuente de antioxidantes y como diurético de uso ocasional.",
+      "en": "Health Canada allows it as an antioxidant source and as an occasional diuretic."
     },
     "cautions": {
       "es": [
@@ -3063,8 +3063,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada lo reconoce como uso tradicional en la medicina china y como apoyo del sistema inmune. Las pruebas en personas son limitadas.",
-      "en": "Health Canada recognizes it as a traditional Chinese medicine use and as immune system support. Evidence in people is limited."
+      "es": "Health Canada lo reconoce como uso tradicional en la medicina china y como apoyo del sistema inmune.",
+      "en": "Health Canada recognizes it as a traditional Chinese medicine use and as immune system support."
     },
     "cautions": {
       "es": [
@@ -3153,8 +3153,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada lo reconoce solo como uso tradicional a base de hierbas. Las pruebas en personas son limitadas.",
-      "en": "Health Canada recognizes it only as a traditional herbal use. Evidence in people is limited."
+      "es": "Health Canada lo reconoce solo como uso tradicional a base de hierbas.",
+      "en": "Health Canada recognizes it only as a traditional herbal use."
     },
     "cautions": {
       "es": [
@@ -3339,8 +3339,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada lo reconoce como uso tradicional para hemorroides, insuficiencia venosa crónica y venas varicosas. La fuente no da datos suficientes en personas.",
-      "en": "Health Canada recognizes it as a traditional use for hemorrhoids, chronic venous insufficiency and varicose veins. The source does not give enough data in people."
+      "es": "Health Canada lo reconoce como uso tradicional para hemorroides, insuficiencia venosa crónica y venas varicosas.",
+      "en": "Health Canada recognizes it as a traditional use for hemorrhoids, chronic venous insufficiency and varicose veins."
     },
     "cautions": {
       "es": [
@@ -3426,8 +3426,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada lo autoriza como uso tradicional y de uso ocasional. La fuente no da evidencia suficiente en personas.",
-      "en": "Health Canada allows it as an occasional traditional herbal use. The source does not give enough evidence in people."
+      "es": "Health Canada lo autoriza como uso tradicional y de uso ocasional.",
+      "en": "Health Canada allows it as an occasional traditional herbal use."
     },
     "cautions": {
       "es": [
@@ -3576,17 +3576,17 @@
     "usedFor": {
       "es": [
         "Uso en emergencias por algunos envenenamientos, bajo supervisión médica",
-        "Uso por personas para molestias del estómago, aunque hay poca evidencia"
+        "Uso por personas para molestias del estómago"
       ],
       "en": [
         "Used in emergencies for some poisonings, under medical supervision",
-        "Used for upset stomach, although there is little evidence"
+        "Used for upset stomach"
       ]
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "MedlinePlus lo califica como posiblemente eficaz para algunos envenenamientos, con atención médica. Para otros usos hay poca evidencia confiable.",
-      "en": "MedlinePlus rates it as possibly effective for some poisonings, with medical care. There is little reliable evidence for other uses."
+      "es": "MedlinePlus lo califica como posiblemente eficaz para algunos envenenamientos, con atención médica.",
+      "en": "MedlinePlus rates it as possibly effective for some poisonings, with medical care."
     },
     "cautions": {
       "es": [
@@ -3692,8 +3692,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "La fuente indica que no hay evidencia científica concluyente en personas para ningún uso de salud.",
-      "en": "The source says there is no conclusive scientific evidence from human studies for any health use."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [
@@ -3723,8 +3723,8 @@
     "dose": {
       "kind": "none",
       "text": {
-        "es": "La fuente no da cantidades y no hay evidencia suficiente para establecer una dosis segura.",
-        "en": "The source gives no amounts and there is not enough evidence to set a safe amount."
+        "es": "La fuente no da cantidades ni establece una cantidad segura.",
+        "en": "The source gives no amounts and sets no safe amount."
       },
       "source": "https://www.nccih.nih.gov/health/cats-claw"
     },
@@ -3779,8 +3779,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada la reconoce como uso tradicional para la digestión y el apetito. La fuente no da evidencia suficiente en personas.",
-      "en": "Health Canada recognizes it as a traditional herbal use for digestion and appetite. The source does not give enough evidence in people."
+      "es": "Health Canada la reconoce como uso tradicional para la digestión y el apetito.",
+      "en": "Health Canada recognizes it as a traditional herbal use for digestion and appetite."
     },
     "cautions": {
       "es": [
@@ -3870,8 +3870,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada lo autoriza como uso tradicional para la digestión. La fuente no da evidencia suficiente en personas.",
-      "en": "Health Canada allows it as a traditional herbal use for digestion. The source does not give enough evidence in people."
+      "es": "Health Canada lo autoriza como uso tradicional para la digestión.",
+      "en": "Health Canada allows it as a traditional herbal use for digestion."
     },
     "cautions": {
       "es": [
@@ -3950,8 +3950,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada la reconoce como uso tradicional para la digestión y los espasmos digestivos. La fuente no da evidencia suficiente en personas.",
-      "en": "Health Canada recognizes it as a traditional herbal use for digestion and digestive spasms. The source does not give enough evidence in people."
+      "es": "Health Canada la reconoce como uso tradicional para la digestión y los espasmos digestivos.",
+      "en": "Health Canada recognizes it as a traditional herbal use for digestion and digestive spasms."
     },
     "cautions": {
       "es": [
@@ -4038,8 +4038,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada lo reconoce como uso tradicional para la diarrea, la garganta y la digestión. La fuente no da evidencia suficiente en personas.",
-      "en": "Health Canada recognizes it as a traditional herbal use for diarrhea, sore throat and digestion. The source does not give enough evidence in people."
+      "es": "Health Canada lo reconoce como uso tradicional para la diarrea, la garganta y la digestión.",
+      "en": "Health Canada recognizes it as a traditional herbal use for diarrhea, sore throat and digestion."
     },
     "cautions": {
       "es": [
@@ -4112,8 +4112,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada lo reconoce como uso tradicional para la tos con mucosidad y para problemas digestivos. La fuente no da evidencia suficiente en personas.",
-      "en": "Health Canada recognizes it as a traditional herbal use for cough with mucus and digestive problems. The source does not give enough evidence in people."
+      "es": "Health Canada lo reconoce como uso tradicional para la tos con mucosidad y para problemas digestivos.",
+      "en": "Health Canada recognizes it as a traditional herbal use for cough with mucus and digestive problems."
     },
     "cautions": {
       "es": [
@@ -4194,8 +4194,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada lo reconoce como uso tradicional para la digestión y como diurético ocasional. La fuente no da evidencia suficiente en personas.",
-      "en": "Health Canada recognizes it as a traditional herbal use for digestion and as an occasional diuretic. The source does not give enough evidence in people."
+      "es": "Health Canada lo reconoce como uso tradicional para la digestión y como diurético ocasional.",
+      "en": "Health Canada recognizes it as a traditional herbal use for digestion and as an occasional diuretic."
     },
     "cautions": {
       "es": [
@@ -4288,8 +4288,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada lo reconoce como uso tradicional para la calma y la tos. La fuente no da evidencia suficiente en personas.",
-      "en": "Health Canada recognizes it as a traditional herbal use for calm and cough. The source does not give enough evidence in people."
+      "es": "Health Canada lo reconoce como uso tradicional para la calma y la tos.",
+      "en": "Health Canada recognizes it as a traditional herbal use for calm and cough."
     },
     "cautions": {
       "es": [

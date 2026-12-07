@@ -4,7 +4,8 @@ import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import i18n from '../../i18n';
 import { SupplementCategoryIcon } from '../../components/SupplementCategoryIcon';
 import { APPROVED_SUPPLEMENT_PHOTO_IDS, approvedSupplementPhoto, SUPPLEMENT_CATEGORY_PHOTOS, SUPPLEMENT_PHOTOS } from '../../components/supplementImages';
-import { allSupplements } from '../../lib/supplementCatalog';
+import { allSupplements, supplementById } from '../../lib/supplementCatalog';
+import { shownEvidence } from '../../lib/supplements';
 import { evidenceRow, isEvidenceFirst, splitTitle } from '../../lib/supplementDisplay';
 import SupplementScreen from '../../app/supplement';
 
@@ -44,7 +45,14 @@ test('one template serves every catalog entry: name, evidence, cautions and the 
   for (const s of allSupplements().slice(0, 40)) {
     render(s.id);
     expect(has(isEvidenceFirst(s.id) ? splitTitle(s.name.es).title : s.name.es)).toBe(true);
-    expect(has(isEvidenceFirst(s.id) ? evidenceRow(s.id, s.evidence, 'es')!.level : i18n.t(`supplements.evidence.${s.evidence}`))).toBe(true);
+    // Owner's decision (7 Dec 2026): only «fuerte» and «moderada» are named; the other levels show no level line or note.
+    const level = shownEvidence(s.evidence);
+    if (level) expect(has(isEvidenceFirst(s.id) ? evidenceRow(s.id, s.evidence, 'es')!.level! : i18n.t(`supplements.evidence.${level}`))).toBe(true);
+    else {
+      expect(r.root.findAll((n) => n.props.testID === 'supplement-evidence-level')).toHaveLength(0);
+      expect(has(i18n.t('supplements.ed.levelNote'))).toBe(false);
+    }
+    expect(has(s.evidenceNote.es)).toBe(true);
     for (const line of s.cautions.es) expect(has(line)).toBe(true);
     expect(has(i18n.t('supplements.ed.noticeLabel'))).toBe(true);
     act(() => r.unmount());
@@ -189,7 +197,9 @@ test('spirulina and valerian: evidence comes before «Qué es», the terms and t
     textOrder(i18n.t('supplements.ed.noticeLabel'), evidenceRow(id, entry.evidence, 'es')!.title, i18n.t('supplements.whatTitle'), i18n.t('supplements.cautionsTitle'), i18n.t('supplements.ed.noticeFullLabel'));
     expect(has(i18n.t('supplements.ed.searchTerms'))).toBe(true);
     expect(has(entry.what.es)).toBe(true);
-    expect(has(evidenceRow(id, entry.evidence, 'es')!.level)).toBe(true);
+    // Both are below «moderada»: the row keeps its heading and names no level.
+    expect(evidenceRow(id, entry.evidence, 'es')!.level).toBeNull();
+    for (const w of ['Limitada', 'Insuficiente', 'Evidencia limitada', 'Evidencia insuficiente']) expect(has(w)).toBe(false);
     act(() => r.unmount());
   }
 });
@@ -201,11 +211,12 @@ const allText = () =>
     .join('|');
 
 describe.each([
+  // The fifth column is the level word the row used to show: since the owner's decision of 7 Dec 2026 it is never drawn.
   ['es', 'spirulina', ['Alga azul-verde · Cianobacterias'], 'Evidencia', 'Limitada', 'MedlinePlus · Algas azul-verdes'],
   ['en', 'spirulina', ['Blue-green algae · Cyanobacteria'], 'Evidence', 'Limited', 'MedlinePlus · Blue-green algae'],
   ['es', 'valerian', ['Valeriana officinalis', 'Raíz y rizomas'], 'Evidencia', 'Insuficiente', 'NCCIH · Valeriana'],
   ['en', 'valerian', ['Valeriana officinalis', 'Roots and rhizomes'], 'Evidence', 'Insufficient', 'NCCIH · Valerian'],
-] as const)('approved display overrides %s %s', (lang, id, shown, evTitle, level, citation) => {
+] as const)('approved display overrides %s %s', (lang, id, shown, evTitle, hiddenLevel, citation) => {
   beforeEach(async () => {
     await i18n.changeLanguage(lang);
   });
@@ -216,7 +227,7 @@ describe.each([
     for (const t of shown) expect(has(t)).toBe(true);
     const text = allText();
     expect(has(evTitle)).toBe(true);
-    expect(has(level)).toBe(true);
+    expect(has(hiddenLevel)).toBe(false);
     expect(has(citation)).toBe(true);
     expect(text).not.toMatch(/Consultada|Accessed/);
     // The scientific name is an italic run of its own where the design shows it (valerian's lede), and is not in spirulina's lede.
@@ -326,6 +337,22 @@ describe('points 29, 31 and 32: evidence by use, UL and the pregnancy block', ()
     expect(has('Resistencia aeróbica')).toBe(true);
     expect(has(i18n.t('supplements.evidence.fuerte'))).toBe(true);
     expect(has(i18n.t('supplements.ed.byUseNote'))).toBe(true);
+  });
+
+  test('a use below «moderada» is not listed, and the block hides when none is left (owner, 7 Dec 2026)', () => {
+    render('electrolytes');
+    expect(testIds('supplement-evidence-by-use').length).toBeGreaterThan(0);
+    const shownUseNames = supplementById('electrolytes')!.evidenceByUse!.filter((u) => u.level === 'moderada').map((u) => u.use.es);
+    const hiddenUseNames = supplementById('electrolytes')!.evidenceByUse!.filter((u) => u.level === 'insuficiente').map((u) => u.use.es);
+    expect(shownUseNames.length).toBeGreaterThan(0);
+    expect(hiddenUseNames.length).toBeGreaterThan(0);
+    for (const n of shownUseNames) expect(has(n)).toBe(true);
+    for (const n of hiddenUseNames) expect(has(n)).toBe(false);
+    act(() => r.unmount());
+    render('bcaa');
+    expect(testIds('supplement-evidence-by-use')).toHaveLength(0);
+    expect(has(i18n.t('supplements.ed.byUseTitle'))).toBe(false);
+    expect(has(i18n.t('supplements.ed.byUseNote'))).toBe(false);
   });
 
   test('magnesium shows its official UL as numbers from the data, with its scope', () => {

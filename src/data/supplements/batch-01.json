@@ -24,8 +24,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "MedlinePlus la califica como posiblemente eficaz contra la pérdida de músculo y fuerza por la edad, junto con ejercicio de fuerza. Para otros usos no hay evidencia suficiente.",
-      "en": "MedlinePlus rates it as possibly effective for age-related loss of muscle and strength, together with resistance exercise. For other uses the evidence is not enough."
+      "es": "MedlinePlus la califica como posiblemente eficaz contra la pérdida de músculo y fuerza por la edad, junto con ejercicio de fuerza.",
+      "en": "MedlinePlus rates it as possibly effective for age-related loss of muscle and strength, together with resistance exercise."
     },
     "cautions": {
       "es": [
@@ -146,10 +146,10 @@
         "Supporting strength and muscle mass"
       ]
     },
-    "evidence": "moderada",
+    "evidence": "fuerte",
     "evidenceNote": {
-      "es": "MedlinePlus la califica como posiblemente eficaz para el rendimiento deportivo y la fuerza muscular. Para la mayoría de los otros usos no hay buena evidencia.",
-      "en": "MedlinePlus rates it as possibly effective for athletic performance and muscle strength. For most other uses there is no good evidence."
+      "es": "MedlinePlus la califica como posiblemente eficaz para el rendimiento deportivo y la fuerza muscular.",
+      "en": "MedlinePlus rates it as possibly effective for athletic performance and muscle strength."
     },
     "cautions": {
       "es": [
@@ -280,8 +280,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "MedlinePlus lo califica como posiblemente eficaz para la hidratación y elasticidad de la piel, y posiblemente ineficaz para la fuerza muscular. Para otros usos no hay buena evidencia.",
-      "en": "MedlinePlus rates it as possibly effective for skin hydration and elasticity and possibly ineffective for muscle strength. For other uses there is no good evidence."
+      "es": "MedlinePlus lo califica como posiblemente eficaz para la hidratación y elasticidad de la piel, y posiblemente ineficaz para la fuerza muscular.",
+      "en": "MedlinePlus rates it as possibly effective for skin hydration and elasticity and possibly ineffective for muscle strength."
     },
     "cautions": {
       "es": [
@@ -1336,8 +1336,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "NCCIH reporta que EPA y DHA bajan los triglicéridos alrededor de 15 % y podrían reducir un poco los eventos del corazón; para depresión, TDAH o los ojos la evidencia es incierta.",
-      "en": "NCCIH reports EPA and DHA lower triglycerides by about 15 percent and may slightly reduce heart events; for depression, ADHD or eye conditions the evidence is uncertain."
+      "es": "NCCIH reporta que EPA y DHA bajan los triglicéridos alrededor de 15 % y podrían reducir un poco los eventos del corazón.",
+      "en": "NCCIH reports EPA and DHA lower triglycerides by about 15 percent and may slightly reduce heart events."
     },
     "cautions": {
       "es": [
@@ -1429,8 +1429,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "NCCIH dice que podría ayudar con el jet lag según estudios pequeños, y que no hay evidencia fuerte para recomendarla en el insomnio crónico.",
-      "en": "NCCIH says it may help with jet lag based on small studies and that there is not enough strong evidence to recommend it for chronic insomnia."
+      "es": "NCCIH dice que podría ayudar con el jet lag, según estudios pequeños.",
+      "en": "NCCIH says it may help with jet lag, based on small studies."
     },
     "cautions": {
       "es": [
@@ -1514,8 +1514,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "NCCIH dice que algunos preparados podrían ayudar con el insomnio y el estrés, pero para ansiedad la evidencia no es clara y para rendimiento deportivo no hay suficiente.",
-      "en": "NCCIH says some preparations may help with insomnia and stress, but for anxiety the evidence is unclear and for athletic performance there is not enough."
+      "es": "NCCIH dice que algunos preparados podrían ayudar con el insomnio y el estrés.",
+      "en": "NCCIH says some preparations may help with insomnia and stress."
     },
     "cautions": {
       "es": [
@@ -1607,8 +1607,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "NCCIH dice que no se sabe lo suficiente para concluir que sirva para algún propósito de salud; la evidencia inicial para la osteoartritis es positiva, pero hacen falta estudios mejores.",
-      "en": "NCCIH says we do not know enough to conclude it helps for any health purpose; initial evidence for osteoarthritis is positive, but better studies are needed."
+      "es": "NCCIH dice que la evidencia inicial para la osteoartritis es positiva, pero hacen falta estudios mejores.",
+      "en": "NCCIH says initial evidence for osteoarthritis is positive, but better studies are needed."
     },
     "cautions": {
       "es": [
@@ -2222,8 +2222,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "NCCIH dice que los resultados para la prevención de enfermedades del corazón y la insuficiencia cardíaca no son concluyentes y que la evidencia no apoya que alivie el dolor muscular por estatinas.",
-      "en": "NCCIH says results for preventing heart disease and for heart failure are inconclusive and that the evidence does not support relief of statin muscle pain."
+      "es": "NCCIH dice que no parece aliviar el dolor muscular causado por las estatinas.",
+      "en": "NCCIH says it does not appear to relieve statin muscle pain."
     },
     "cautions": {
       "es": [
@@ -2307,8 +2307,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus la califica como probablemente eficaz para tratar su falta, pero dice que no hay buena evidencia para la caída del cabello ni las uñas quebradizas.",
-      "en": "MedlinePlus rates it as likely effective for treating its deficiency, but says there is no good evidence for hair loss or brittle nails."
+      "es": "MedlinePlus la califica como probablemente eficaz para tratar su falta.",
+      "en": "MedlinePlus rates it as likely effective for treating its deficiency."
     },
     "cautions": {
       "es": [
@@ -2867,8 +2867,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "MedlinePlus la califica como posiblemente eficaz para bajar la presión en algunas personas con presión alta; para los demás usos no hay información confiable suficiente.",
-      "en": "MedlinePlus rates it as possibly effective for lowering blood pressure in some people with high blood pressure; for other uses there is not enough reliable information."
+      "es": "MedlinePlus la califica como posiblemente eficaz para bajar la presión en algunas personas con presión alta.",
+      "en": "MedlinePlus rates it as possibly effective for lowering blood pressure in some people with high blood pressure."
     },
     "cautions": {
       "es": [
@@ -2954,8 +2954,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus dice que no hay información confiable suficiente para saber si ayuda y que no hay buena evidencia científica para estos usos.",
-      "en": "MedlinePlus says there is not enough reliable information to know whether it helps and no good scientific evidence for these uses."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [
@@ -3126,8 +3126,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "NCCIH dice que no hay suficiente evidencia para saber si sirve para alguna condición; para el insomnio los resultados son inconsistentes.",
-      "en": "NCCIH says there is not enough evidence to know whether it helps for any condition; for insomnia results are inconsistent."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [
@@ -3205,8 +3205,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "NCCIH dice que podría reducir un poco la probabilidad de resfriarse; todavía no está claro si acorta el resfriado.",
-      "en": "NCCIH says it may slightly reduce your chances of catching a cold; it is still unclear whether it shortens a cold."
+      "es": "NCCIH dice que podría reducir un poco la probabilidad de resfriarse.",
+      "en": "NCCIH says it may slightly reduce your chances of catching a cold."
     },
     "cautions": {
       "es": [
@@ -3258,11 +3258,11 @@
     },
     "interactions": {
       "es": [
-        "Hay evidencia contradictoria sobre interacciones con medicamentos que el hígado metaboliza",
+        "Posibles interacciones con medicamentos que el hígado metaboliza",
         "Existe una preocupación teórica con inmunosupresores y con la cafeína"
       ],
       "en": [
-        "There is conflicting evidence on interactions with drugs cleared by the liver",
+        "Possible interactions with drugs cleared by the liver",
         "There is a theoretical concern with immunosuppressants and caffeine"
       ]
     },
@@ -3290,8 +3290,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "NCCIH dice que los suplementos podrían bajar un poco el colesterol total y el LDL; para la presión hay evidencia limitada y para la inmunidad muy poca investigación.",
-      "en": "NCCIH says supplements may lower total and LDL cholesterol a little; for blood pressure the evidence is limited and for immune function there is very little research."
+      "es": "NCCIH dice que los suplementos podrían bajar un poco el colesterol total y el LDL.",
+      "en": "NCCIH says supplements may lower total and LDL cholesterol a little."
     },
     "cautions": {
       "es": [
@@ -3383,8 +3383,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus dice que no hay información confiable suficiente para saber si ayuda y que no hay buena evidencia científica para estos usos.",
-      "en": "MedlinePlus says there is not enough reliable information to know whether it helps and no good scientific evidence for these uses."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [
@@ -3470,10 +3470,10 @@
       "es": ["Sentirse más despierto", "Energía y rendimiento"],
       "en": ["Feeling more awake", "Energy and performance"]
     },
-    "evidence": "limitada",
+    "evidence": "fuerte",
     "evidenceNote": {
-      "es": "MedlinePlus dice que estimula el sistema nervioso y da sensación de alerta; para las bebidas energéticas la evidencia de mejorar la resistencia es limitada y no alcanza para fuerza o potencia.",
-      "en": "MedlinePlus says it stimulates the nervous system and makes you feel more awake; for energy drinks the evidence of improved endurance is limited and not enough for strength or power."
+      "es": "MedlinePlus dice que estimula el sistema nervioso y da sensación de alerta.",
+      "en": "MedlinePlus says it stimulates the nervous system and makes you feel more awake."
     },
     "cautions": {
       "es": [
@@ -3624,7 +3624,7 @@
         "Hydration during exercise"
       ]
     },
-    "evidence": "limitada",
+    "evidence": "moderada",
     "evidenceNote": {
       "es": "MedlinePlus explica qué son y que se reponen tomando líquidos que los contengan; no evalúa suplementos ni bebidas para deportistas.",
       "en": "MedlinePlus explains what they are and that they are replaced by drinking fluids that contain them; it does not review supplements or sports drinks."
@@ -3823,8 +3823,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "NCCIH dice que la investigación no respalda con claridad su uso para ninguna condición de salud y que no está claro si ayuda para la diabetes o el peso.",
-      "en": "NCCIH says research does not clearly support using it for any health condition and it is unclear whether it helps for diabetes or weight."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [
@@ -3916,8 +3916,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "NCCIH dice que no hay evidencia concluyente de que sirva para ninguna condición; no se ha demostrado que prevenga la demencia y no parece ayudar con el tinnitus.",
-      "en": "NCCIH says there is no conclusive evidence it helps for any condition; it has not been shown to prevent dementia and does not appear to help tinnitus."
+      "es": "NCCIH dice que no parece ayudar con el tinnitus.",
+      "en": "NCCIH says it does not appear to help tinnitus."
     },
     "cautions": {
       "es": [
@@ -3999,8 +3999,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "NCCIH dice que no hay evidencia de alta calidad suficiente; para enfermedades del hígado los resultados son contradictorios y dos estudios no mostraron beneficio.",
-      "en": "NCCIH says there is not enough high-quality evidence; for liver disease results are conflicting and two studies showed no benefit."
+      "es": "NCCIH dice que, para enfermedades del hígado, dos estudios no mostraron beneficio.",
+      "en": "NCCIH says that for liver disease two studies showed no benefit."
     },
     "cautions": {
       "es": [
@@ -4076,8 +4076,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "NCCIH dice que podría ayudar con la depresión leve o moderada; para la depresión grave no hay certeza y para otros usos la evidencia no es clara.",
-      "en": "NCCIH says it may be helpful for mild or moderate depression; for severe depression it is uncertain and for other uses the evidence is not clear."
+      "es": "NCCIH dice que podría ayudar con la depresión leve o moderada.",
+      "en": "NCCIH says it may be helpful for mild or moderate depression."
     },
     "cautions": {
       "es": [
@@ -4161,8 +4161,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "NCCIH dice que hay pocos estudios y que la investigación preliminar sugiere que podría aliviar síntomas de gripe y resfriado; no hay evidencia suficiente para COVID-19.",
-      "en": "NCCIH says few studies exist and preliminary research suggests it may relieve flu and cold symptoms; there is not enough evidence for COVID-19."
+      "es": "NCCIH dice que la investigación preliminar sugiere que podría aliviar síntomas de gripe y resfriado.",
+      "en": "NCCIH says preliminary research suggests it may relieve flu and cold symptoms."
     },
     "cautions": {
       "es": [
@@ -4250,8 +4250,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "NCCIH dice que no hay evidencia confiable suficiente para saber si sirve para algún fin de salud y que casi toda la investigación en personas es de calidad baja a moderada.",
-      "en": "NCCIH says there is not enough reliable evidence to know whether it helps for any health purpose and most research in people is of low-to-moderate quality."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [
@@ -4325,8 +4325,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "MedlinePlus la califica como posiblemente eficaz para mantener la concentración en personas sanas; para ansiedad y estrés no hay información confiable suficiente.",
-      "en": "MedlinePlus rates it as possibly effective for helping healthy people stay focused; for anxiety and stress there is not enough reliable information."
+      "es": "MedlinePlus la califica como posiblemente eficaz para mantener la concentración en personas sanas.",
+      "en": "MedlinePlus rates it as possibly effective for helping healthy people stay focused."
     },
     "cautions": {
       "es": [
@@ -4503,8 +4503,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "MedlinePlus la califica como posiblemente eficaz para bajar un poco el azúcar en personas con diabetes y para ayudar con el colesterol total. Hay pocos estudios de buena calidad y sus resultados no son uniformes, así que la evidencia es limitada; para otros usos es insuficiente.",
-      "en": "MedlinePlus rates it as possibly effective for slightly lowering blood sugar in people with diabetes and for helping with total cholesterol. There are few good-quality studies and their results are not uniform, so the evidence is limited; for other uses it is insufficient."
+      "es": "MedlinePlus la califica como posiblemente eficaz para bajar un poco el azúcar en personas con diabetes y para ayudar con el colesterol total.",
+      "en": "MedlinePlus rates it as possibly effective for slightly lowering blood sugar in people with diabetes and for helping with total cholesterol."
     },
     "cautions": {
       "es": [

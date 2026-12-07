@@ -165,9 +165,12 @@ describe('point 35: bilingual source names', () => {
 
 describe('points 36 and 37: display words come from the translations', () => {
   it('evidence row words come from es/en', () => {
-    expect(evidenceRow('spirulina', 'limitada', 'es')).toEqual({ title: 'Evidencia', level: 'Limitada' });
-    expect(evidenceRow('valerian', 'insuficiente', 'en')).toEqual({ title: 'Evidence', level: 'Insufficient' });
-    expect(evidenceRow('spirulina', 'fuerte', 'es')).toBeNull();
+    expect(evidenceRow('spirulina', 'fuerte', 'es')).toEqual({ title: 'Evidencia', level: 'Fuerte' });
+    expect(evidenceRow('valerian', 'moderada', 'en')).toEqual({ title: 'Evidence', level: 'Moderate' });
+    // Owner's decision (7 Dec 2026): the levels below «moderada» are never named.
+    expect(evidenceRow('spirulina', 'limitada', 'es')).toEqual({ title: 'Evidencia', level: null });
+    expect(evidenceRow('valerian', 'insuficiente', 'en')).toEqual({ title: 'Evidence', level: null });
+    expect(evidenceRow('whey-protein', 'fuerte', 'es')).toBeNull();
   });
 
   it('link suffix: new tab only on the web, «opens in the browser» on phones', () => {

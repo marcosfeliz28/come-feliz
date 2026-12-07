@@ -136,8 +136,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada la incluye en suplementos para entrenar con límites de cantidad. La evidencia sobre rendimiento es mixta.",
-      "en": "Health Canada includes it in workout supplements with amount limits. Evidence on performance is mixed."
+      "es": "Health Canada la incluye en suplementos para entrenar con límites de cantidad.",
+      "en": "Health Canada includes it in workout supplements with amount limits."
     },
     "cautions": {
       "es": [
@@ -231,8 +231,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada la trata junto con la L-carnitina y pone un límite conjunto para ambas. Los datos en personas sanas son limitados.",
-      "en": "Health Canada covers it together with L-carnitine and sets one combined limit for both. Data in healthy people are limited."
+      "es": "Health Canada la trata junto con la L-carnitina y pone un límite conjunto para ambas.",
+      "en": "Health Canada covers it together with L-carnitine and sets one combined limit for both."
     },
     "cautions": {
       "es": [
@@ -322,8 +322,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada lo describe como colágeno hidrolizado con límites de cantidad. La evidencia sobre piel y articulaciones es limitada y mixta.",
-      "en": "Health Canada describes it as hydrolyzed collagen with amount limits. Evidence on skin and joints is limited and mixed."
+      "es": "Health Canada lo describe como colágeno hidrolizado con límites de cantidad.",
+      "en": "Health Canada describes it as hydrolyzed collagen with amount limits."
     },
     "cautions": {
       "es": [
@@ -409,7 +409,7 @@
         "Adding creatine to your training routine"
       ]
     },
-    "evidence": "moderada",
+    "evidence": "limitada",
     "evidenceNote": {
       "es": "MedlinePlus y Health Canada hablan de creatina en general; ninguna fuente oficial compara esta forma con la monohidratada.",
       "en": "MedlinePlus and Health Canada discuss creatine in general; no official source compares this form with monohydrate."
@@ -556,8 +556,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "MedlinePlus la ubica entre los usos con evidencia posible; los resultados varían entre estudios.",
-      "en": "MedlinePlus rates it as possibly effective for osteoarthritis; results vary between studies."
+      "es": "MedlinePlus la ubica entre los usos con evidencia posible.",
+      "en": "MedlinePlus rates it as possibly effective for osteoarthritis."
     },
     "cautions": {
       "es": [
@@ -638,8 +638,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada la incluye en suplementos para entrenar con límites de cantidad. Los estudios son pequeños y dan resultados mixtos.",
-      "en": "Health Canada includes it in workout supplements with amount limits. Studies are small and give mixed results."
+      "es": "Health Canada la incluye en suplementos para entrenar con límites de cantidad.",
+      "en": "Health Canada includes it in workout supplements with amount limits."
     },
     "cautions": {
       "es": [
@@ -867,8 +867,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Las fuentes oficiales lo mencionan con límites de cantidad, pero hay pocos estudios en personas sanas.",
-      "en": "Official sources mention it with amount limits, but there are few studies in healthy people."
+      "es": "Las fuentes oficiales lo mencionan con límites de cantidad.",
+      "en": "Official sources mention it with amount limits."
     },
     "cautions": {
       "es": [
@@ -964,8 +964,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "Health Canada incluye las proteínas en suplementos para entrenar con límites de cantidad. Para otros usos no hay evidencia clara.",
-      "en": "Health Canada includes protein ingredients in workout supplements with amount limits. For other uses the evidence is not clear."
+      "es": "Health Canada incluye las proteínas en suplementos para entrenar con límites de cantidad.",
+      "en": "Health Canada includes protein ingredients in workout supplements with amount limits."
     },
     "cautions": {
       "es": [
@@ -1067,7 +1067,7 @@
         "Adding carbohydrates to the diet"
       ]
     },
-    "evidence": "limitada",
+    "evidence": "moderada",
     "evidenceNote": {
       "es": "Health Canada incluye los carbohidratos en suplementos para entrenar con límites de cantidad.",
       "en": "Health Canada includes carbohydrates in workout supplements with amount limits."
@@ -1200,7 +1200,7 @@
         "Replacing energy after training"
       ]
     },
-    "evidence": "limitada",
+    "evidence": "moderada",
     "evidenceNote": {
       "es": "Health Canada incluye los carbohidratos en suplementos para entrenar con límites de cantidad; la fuente no nombra la dextrosa.",
       "en": "Health Canada includes carbohydrates in workout supplements with amount limits; the source does not name dextrose."
@@ -1331,8 +1331,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "La fuente oficial habla de carbohidratos en general y no nombra esta forma; hay pocos estudios sobre ella.",
-      "en": "The official source discusses carbohydrates in general and does not name this form; there are few studies on it."
+      "es": "La fuente oficial habla de carbohidratos en general y no nombra esta forma.",
+      "en": "The official source discusses carbohydrates in general and does not name this form."
     },
     "cautions": {
       "es": [
@@ -1427,7 +1427,7 @@
         "Support during exercise, according to studies"
       ]
     },
-    "evidence": "limitada",
+    "evidence": "insuficiente",
     "evidenceNote": {
       "es": "Health Canada incluye la leucina, la isoleucina y la valina en suplementos para entrenar, cada una con límites de cantidad. Los resultados de los estudios varían.",
       "en": "Health Canada includes leucine, isoleucine and valine in workout supplements, each with amount limits. Study results vary."
@@ -1633,11 +1633,11 @@
     },
     "usedFor": {
       "es": [
-        "Usos que se le atribuyen en productos comerciales; la fuente no los confirma",
+        "Usos que se le atribuyen en productos comerciales",
         "La fuente advierte más de sus riesgos que de sus usos"
       ],
       "en": [
-        "Uses claimed for it in commercial products; the source does not confirm them",
+        "Uses claimed for it in commercial products",
         "The source warns more about its risks than its uses"
       ]
     },
@@ -1734,8 +1734,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Ninguna fuente oficial evalúa la mezcla completa. La FDA advierte que algunos productos para culturistas contienen ingredientes ocultos o dañinos.",
-      "en": "No official source evaluates the complete blend. FDA warns that some bodybuilding products contain hidden or harmful ingredients."
+      "es": "La FDA advierte que algunos productos para culturistas contienen ingredientes ocultos o dañinos.",
+      "en": "FDA warns that some bodybuilding products contain hidden or harmful ingredients."
     },
     "cautions": {
       "es": [
@@ -1861,23 +1861,23 @@
     ],
     "category": "otros",
     "what": {
-      "es": "Mezcla de ingredientes que se vende para bajar de peso. Las fuentes oficiales dicen que no se ha demostrado que la mayoría sea segura ni eficaz y que la etiqueta puede no coincidir con lo que tiene el frasco.",
-      "en": "A mix of ingredients sold to lose weight. Official sources say most have not been proven safe or effective and the label may not match what is in the bottle."
+      "es": "Mezcla de ingredientes que se vende para bajar de peso. Las fuentes oficiales dicen que no se ha establecido que la mayoría sea segura y que la etiqueta puede no coincidir con lo que tiene el frasco.",
+      "en": "A mix of ingredients sold to lose weight. Official sources say the safety of most has not been established and the label may not match what is in the bottle."
     },
     "usedFor": {
       "es": [
-        "Venta como ayuda para bajar de peso, no comprobada por fuentes oficiales",
+        "Venta como ayuda para bajar de peso",
         "Uso que anuncian quienes lo venden"
       ],
       "en": [
-        "Sold as a weight-loss aid, not confirmed by official sources",
+        "Sold as a weight-loss aid",
         "Use promoted by the seller"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "NCCIH dice que no se ha demostrado que la mayoría de los suplementos para bajar de peso rápido sea segura ni eficaz, y que muchos nunca se han probado para seguridad.",
-      "en": "NCCIH says most supplements marketed for rapid weight loss have not been proven safe or effective, and many have never been tested for safety."
+      "es": "NCCIH dice que no se ha establecido que la mayoría de los suplementos para bajar de peso rápido sean seguros, y que muchos nunca se han evaluado en cuanto a seguridad.",
+      "en": "NCCIH says the safety of most supplements marketed for rapid weight loss has not been established, and many have never been tested for safety."
     },
     "cautions": {
       "es": [
@@ -1946,18 +1946,18 @@
     },
     "usedFor": {
       "es": [
-        "Venta como ayuda para subir la testosterona, no comprobada por fuentes oficiales",
+        "Venta como ayuda para subir la testosterona",
         "Uso para ganar fuerza en el gimnasio, según quien lo vende"
       ],
       "en": [
-        "Sold as a testosterone aid, not confirmed by official sources",
+        "Sold as a testosterone aid",
         "Use for gaining strength in the gym, according to the seller"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "La FDA advierte que algunos productos de musculación pueden contener esteroides ocultos. Ninguna fuente oficial confirma que estas mezclas funcionen.",
-      "en": "FDA warns that some bodybuilding products may secretly contain steroids. No official source confirms these blends work."
+      "es": "La FDA advierte que algunos productos de musculación pueden contener esteroides ocultos.",
+      "en": "FDA warns that some bodybuilding products may secretly contain steroids."
     },
     "cautions": {
       "es": [
@@ -2069,8 +2069,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada lo acepta en productos para la función cognitiva con una cantidad máxima. La fuente es una guía para fabricantes, no una prueba de que funcione para todos.",
-      "en": "Health Canada accepts it in cognitive-function products with a maximum amount. The source is a guide for manufacturers, not proof that it works for everyone."
+      "es": "Health Canada lo acepta en productos para la función cognitiva con una cantidad máxima.",
+      "en": "Health Canada accepts it in cognitive-function products with a maximum amount."
     },
     "cautions": {
       "es": [
@@ -2234,17 +2234,17 @@
     "usedFor": {
       "es": [
         "Favorecer la relajación temporal, según la monografía de Health Canada",
-        "Se ha estudiado para el estrés y el sueño, con resultados mixtos"
+        "Se ha estudiado para el estrés y el sueño"
       ],
       "en": [
         "Supporting temporary relaxation, per the Health Canada monograph",
-        "Studied for stress and sleep, with mixed results"
+        "Studied for stress and sleep"
       ]
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada lo acepta para la relajación en productos de venta libre. No está claro cuánto del GABA tomado llega al cerebro.",
-      "en": "Health Canada accepts it for relaxation in over-the-counter products. It is not clear how much of the GABA you swallow reaches the brain."
+      "es": "Health Canada lo acepta para la relajación en productos de venta libre.",
+      "en": "Health Canada accepts it for relaxation in over-the-counter products."
     },
     "cautions": {
       "es": [
@@ -2334,8 +2334,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada la acepta solo como ingrediente complementario con un máximo y pide hablar con un profesional si se usa más de 4 semanas. No hay prueba clara de beneficios.",
-      "en": "Health Canada accepts it only as a complementary ingredient with a maximum and asks to talk with a professional if used for more than 4 weeks. There is no clear proof of benefit."
+      "es": "Health Canada la acepta solo como ingrediente complementario con un máximo y pide hablar con un profesional si se usa más de 4 semanas.",
+      "en": "Health Canada accepts it only as a complementary ingredient with a maximum and asks to talk with a professional if used for more than 4 weeks."
     },
     "cautions": {
       "es": [
@@ -2428,8 +2428,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada la acepta solo como ingrediente complementario con un máximo y pide hablar con un profesional si se usa por más de 8 semanas. No hay prueba clara de beneficios.",
-      "en": "Health Canada accepts it only as a complementary ingredient with a maximum and asks to talk with a professional if used for more than 8 weeks. There is no clear proof of benefit."
+      "es": "Health Canada la acepta solo como ingrediente complementario con un máximo y pide hablar con un profesional si se usa por más de 8 semanas.",
+      "en": "Health Canada accepts it only as a complementary ingredient with a maximum and asks to talk with a professional if used for more than 8 weeks."
     },
     "cautions": {
       "es": [
@@ -3416,8 +3416,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada da valores de referencia para cada uno de los tres nutrientes. No hay una fuente oficial que confirme beneficios de la mezcla.",
-      "en": "Health Canada gives reference values for each of the three nutrients. No official source confirms benefits of the blend."
+      "es": "Health Canada da valores de referencia para cada uno de los tres nutrientes.",
+      "en": "Health Canada gives reference values for each of the three nutrients."
     },
     "cautions": {
       "es": [
@@ -3515,12 +3515,10 @@
     },
     "usedFor": {
       "es": [
-        "Se vende como estimulante en mezclas para entrenar",
-        "No hay un uso comprobado por fuentes oficiales"
+        "Se vende como estimulante en mezclas para entrenar"
       ],
       "en": [
-        "Sold as a stimulant in workout blends",
-        "No use is confirmed by official sources"
+        "Sold as a stimulant in workout blends"
       ]
     },
     "evidence": "insuficiente",
@@ -3616,18 +3614,16 @@
     },
     "usedFor": {
       "es": [
-        "Se venden para vaciar el intestino",
-        "No hay un uso comprobado por fuentes oficiales para \"limpiar\" el cuerpo"
+        "Se venden para vaciar el intestino"
       ],
       "en": [
-        "Sold to empty the bowel",
-        "No use to \"cleanse\" the body is confirmed by official sources"
+        "Sold to empty the bowel"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada acepta el sen y el psilio solo para el estreñimiento ocasional, con límites de tiempo. No hay fuente oficial que respalde las limpiezas de colon.",
-      "en": "Health Canada accepts senna and psyllium only for occasional constipation, with time limits. No official source supports colon cleanses."
+      "es": "Health Canada acepta el sen y el psilio solo para el estreñimiento ocasional, con límites de tiempo.",
+      "en": "Health Canada accepts senna and psyllium only for occasional constipation, with time limits."
     },
     "cautions": {
       "es": [

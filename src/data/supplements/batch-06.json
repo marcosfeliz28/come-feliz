@@ -30,8 +30,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada lo reconoce como uso tradicional para la mucosidad, los gases y la digestión. La fuente no da evidencia suficiente en personas.",
-      "en": "Health Canada recognizes it as a traditional herbal use for mucus, gas and digestion. The source does not give enough evidence in people."
+      "es": "Health Canada lo reconoce como uso tradicional para la mucosidad, los gases y la digestión.",
+      "en": "Health Canada recognizes it as a traditional herbal use for mucus, gas and digestion."
     },
     "cautions": {
       "es": [
@@ -110,8 +110,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada lo reconoce como uso tradicional para calmar la inquietud y para el estómago. La fuente no da evidencia suficiente en personas.",
-      "en": "Health Canada recognizes it as a traditional herbal use to calm restlessness and for the stomach. The source does not give enough evidence in people."
+      "es": "Health Canada lo reconoce como uso tradicional para calmar la inquietud y para el estómago.",
+      "en": "Health Canada recognizes it as a traditional herbal use to calm restlessness and for the stomach."
     },
     "cautions": {
       "es": [
@@ -190,8 +190,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada lo reconoce como uso tradicional como diurético y para la digestión. La fuente no da evidencia suficiente en personas.",
-      "en": "Health Canada recognizes it as a traditional herbal use as a diuretic and for digestion. The source does not give enough evidence in people."
+      "es": "Health Canada lo reconoce como uso tradicional como diurético y para la digestión.",
+      "en": "Health Canada recognizes it as a traditional herbal use as a diuretic and for digestion."
     },
     "cautions": {
       "es": [
@@ -266,8 +266,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada lo reconoce como uso tradicional y de uso ocasional. La fuente no da evidencia suficiente en personas.",
-      "en": "Health Canada recognizes it as an occasional traditional herbal use. The source does not give enough evidence in people."
+      "es": "Health Canada lo reconoce como uso tradicional y de uso ocasional.",
+      "en": "Health Canada recognizes it as an occasional traditional herbal use."
     },
     "cautions": {
       "es": [
@@ -356,8 +356,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada lo reconoce como uso tradicional para la tos y la garganta. La fuente no da evidencia suficiente en personas.",
-      "en": "Health Canada recognizes it as a traditional herbal use for cough and throat. The source does not give enough evidence in people."
+      "es": "Health Canada lo reconoce como uso tradicional para la tos y la garganta.",
+      "en": "Health Canada recognizes it as a traditional herbal use for cough and throat."
     },
     "cautions": {
       "es": [
@@ -442,8 +442,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "MedlinePlus lo califica como posiblemente eficaz para la diarrea. Para acné, eczema y otros usos no hay buena evidencia científica.",
-      "en": "MedlinePlus rates it as possibly effective for diarrhea. For acne, eczema and many other uses there is no good scientific evidence."
+      "es": "MedlinePlus lo califica como posiblemente eficaz para la diarrea.",
+      "en": "MedlinePlus rates it as possibly effective for diarrhea."
     },
     "cautions": {
       "es": [
@@ -528,8 +528,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "MedlinePlus lo considera posiblemente eficaz para algunos usos. Para la mayoría de los otros usos no hay buena evidencia científica.",
-      "en": "MedlinePlus considers it possibly effective for some uses. For most other uses there is no good scientific evidence."
+      "es": "MedlinePlus lo considera posiblemente eficaz para algunos usos.",
+      "en": "MedlinePlus considers it possibly effective for some uses."
     },
     "cautions": {
       "es": [
@@ -610,17 +610,17 @@
     "usedFor": {
       "es": [
         "Se usa para molestias de las articulaciones (osteoartritis)",
-        "Se usa para la psoriasis, aunque sin buena evidencia"
+        "Se usa para la psoriasis"
       ],
       "en": [
         "Used for joint discomfort (osteoarthritis)",
-        "Used for psoriasis, although without good evidence"
+        "Used for psoriasis"
       ]
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "MedlinePlus indica que no hay buena evidencia de que ayude contra el cáncer. Para la mayoría de los otros usos tampoco hay evidencia suficiente.",
-      "en": "MedlinePlus says there is no good evidence that it helps against cancer. For most other uses there is also not enough evidence."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [
@@ -715,18 +715,18 @@
     },
     "usedFor": {
       "es": [
-        "Se usa para el rendimiento deportivo, sin buena evidencia",
+        "Se usa para el rendimiento deportivo",
         "Se usa como tónico"
       ],
       "en": [
-        "Used for athletic performance, without good evidence",
+        "Used for athletic performance",
         "Used as a tonic"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus indica que no hay suficiente información confiable para saber si ayuda. Puede actuar como estrógeno.",
-      "en": "MedlinePlus says there is not enough reliable information to know if it helps. It may act like estrogen."
+      "es": "Puede actuar como estrógeno.",
+      "en": "It may act like estrogen."
     },
     "cautions": {
       "es": [
@@ -817,8 +817,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada la reconoce como fuente de antioxidantes y como tónico nutritivo de uso tradicional. No hay buena evidencia de otros beneficios.",
-      "en": "Health Canada recognizes it as a source of antioxidants and a traditional nutritive tonic. There is no good evidence for other benefits."
+      "es": "Health Canada la reconoce como fuente de antioxidantes y como tónico nutritivo de uso tradicional.",
+      "en": "Health Canada recognizes it as a source of antioxidants and a traditional nutritive tonic."
     },
     "cautions": {
       "es": [
@@ -907,8 +907,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada la reconoce como fuente de nutrientes y antioxidantes. No hay buena evidencia de que trate enfermedades.",
-      "en": "Health Canada recognizes it as a source of nutrients and antioxidants. There is no good evidence that it treats diseases."
+      "es": "Health Canada la reconoce como fuente de nutrientes y antioxidantes.",
+      "en": "Health Canada recognizes it as a source of nutrients and antioxidants."
     },
     "cautions": {
       "es": [
@@ -993,8 +993,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada lo reconoce como fuente de polisacáridos y antioxidantes. No hay suficiente evidencia en personas para otros usos.",
-      "en": "Health Canada recognizes it as a source of polysaccharides and antioxidants. There is not enough evidence in people for other uses."
+      "es": "Health Canada lo reconoce como fuente de polisacáridos y antioxidantes.",
+      "en": "Health Canada recognizes it as a source of polysaccharides and antioxidants."
     },
     "cautions": {
       "es": [
@@ -1086,8 +1086,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada lo incluye como fuente de polisacáridos y antioxidantes. La evidencia en personas sobre memoria es muy limitada.",
-      "en": "Health Canada includes it as a source of polysaccharides and antioxidants. Evidence in people on memory is very limited."
+      "es": "Health Canada lo incluye como fuente de polisacáridos y antioxidantes.",
+      "en": "Health Canada includes it as a source of polysaccharides and antioxidants."
     },
     "cautions": {
       "es": [
@@ -1182,8 +1182,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada lo reconoce como fuente de polisacáridos y antioxidantes. No hay suficiente evidencia en personas para otros usos.",
-      "en": "Health Canada recognizes it as a source of polysaccharides and antioxidants. There is not enough evidence in people for other uses."
+      "es": "Health Canada lo reconoce como fuente de polisacáridos y antioxidantes.",
+      "en": "Health Canada recognizes it as a source of polysaccharides and antioxidants."
     },
     "cautions": {
       "es": [
@@ -1276,8 +1276,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada lo reconoce como fuente de polisacáridos y antioxidantes. La evidencia en personas es muy escasa.",
-      "en": "Health Canada recognizes it as a source of polysaccharides and antioxidants. Evidence in people is very scarce."
+      "es": "Health Canada lo reconoce como fuente de polisacáridos y antioxidantes.",
+      "en": "Health Canada recognizes it as a source of polysaccharides and antioxidants."
     },
     "cautions": {
       "es": [
@@ -1366,8 +1366,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Como alimento es seguro en cantidades normales. Como suplemento, la evidencia en personas es limitada.",
-      "en": "As food it is safe in normal amounts. As a supplement, the evidence in people is limited."
+      "es": "Como alimento es seguro en cantidades normales.",
+      "en": "As food it is safe in normal amounts."
     },
     "cautions": {
       "es": [
@@ -1462,8 +1462,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada lo reconoce como fuente de polisacáridos y antioxidantes. No hay suficiente evidencia en personas para otros usos.",
-      "en": "Health Canada recognizes it as a source of polysaccharides and antioxidants. There is not enough evidence in people for other uses."
+      "es": "Health Canada lo reconoce como fuente de polisacáridos y antioxidantes.",
+      "en": "Health Canada recognizes it as a source of polysaccharides and antioxidants."
     },
     "cautions": {
       "es": [
@@ -1554,8 +1554,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada lo reconoce como fuente de polisacáridos y antioxidantes. La evidencia en personas es muy limitada.",
-      "en": "Health Canada recognizes it as a source of polysaccharides and antioxidants. Evidence in people is very limited."
+      "es": "Health Canada lo reconoce como fuente de polisacáridos y antioxidantes.",
+      "en": "Health Canada recognizes it as a source of polysaccharides and antioxidants."
     },
     "cautions": {
       "es": [
@@ -1650,8 +1650,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada lo reconoce como fuente de polisacáridos y antioxidantes. No hay buena evidencia en personas de otros beneficios.",
-      "en": "Health Canada recognizes it as a source of polysaccharides and antioxidants. There is no good evidence in people for other benefits."
+      "es": "Health Canada lo reconoce como fuente de polisacáridos y antioxidantes.",
+      "en": "Health Canada recognizes it as a source of polysaccharides and antioxidants."
     },
     "cautions": {
       "es": [
@@ -1735,17 +1735,17 @@
     "usedFor": {
       "es": [
         "Aportar proteína en la comida",
-        "Se usa para la piel y las uñas, sin buena evidencia"
+        "Se usa para la piel y las uñas"
       ],
       "en": [
         "Adding protein to food",
-        "Used for skin and nails, without good evidence"
+        "Used for skin and nails"
       ]
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "MedlinePlus indica que para la mayoría de los usos no hay buena evidencia. Para la diarrea la gelatina tanino se considera posiblemente ineficaz.",
-      "en": "MedlinePlus says there is no good evidence for most uses. For diarrhea, gelatin tannate is considered possibly ineffective."
+      "es": "Para la diarrea la gelatina tanino se considera posiblemente ineficaz.",
+      "en": "For diarrhea, gelatin tannate is considered possibly ineffective."
     },
     "cautions": {
       "es": [
@@ -1834,8 +1834,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "MedlinePlus lo califica como probablemente eficaz para la alerta mental, por su cafeína. Para otros usos la evidencia es menor.",
-      "en": "MedlinePlus rates it as likely effective for mental alertness, because of its caffeine. For other uses the evidence is weaker."
+      "es": "MedlinePlus lo califica como probablemente eficaz para la alerta mental, por su cafeína.",
+      "en": "MedlinePlus rates it as likely effective for mental alertness, because of its caffeine."
     },
     "cautions": {
       "es": [
@@ -1917,17 +1917,17 @@
     "usedFor": {
       "es": [
         "Aportar minerales y vitaminas en la comida",
-        "Uso popular para el colesterol, sin buena evidencia"
+        "Uso popular para el colesterol"
       ],
       "en": [
         "Adding minerals and vitamins to food",
-        "Popular use for cholesterol, without good evidence"
+        "Popular use for cholesterol"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus indica que no hay suficiente información confiable para saber si ayuda. Con cantidades altas o uso prolongado puede ser inseguro.",
-      "en": "MedlinePlus says there is not enough reliable information to know if it helps. In high amounts or long-term use it may be unsafe."
+      "es": "Con cantidades altas o uso prolongado puede ser inseguro.",
+      "en": "In high amounts or long-term use it may be unsafe."
     },
     "cautions": {
       "es": [
@@ -2011,17 +2011,17 @@
     "usedFor": {
       "es": [
         "Condimento en la comida",
-        "Uso popular para la tos y la digestión, sin buena evidencia"
+        "Uso popular para la tos y la digestión"
       ],
       "en": [
         "A seasoning in food",
-        "Popular use for cough and digestion, without good evidence"
+        "Popular use for cough and digestion"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus indica que no hay suficiente información confiable. En alimentos es probablemente seguro, pero el aceite concentrado puede irritar la piel.",
-      "en": "MedlinePlus says there is not enough reliable information. In foods it is likely safe, but concentrated oil can irritate the skin."
+      "es": "En alimentos es probablemente seguro, pero el aceite concentrado puede irritar la piel.",
+      "en": "In foods it is likely safe, but concentrated oil can irritate the skin."
     },
     "cautions": {
       "es": [
@@ -2105,17 +2105,17 @@
     "usedFor": {
       "es": [
         "Especia para la comida",
-        "Uso popular para el dolor de muelas, sin buena evidencia"
+        "Uso popular para el dolor de muelas"
       ],
       "en": [
         "A spice for food",
-        "Popular use for toothache, without good evidence"
+        "Popular use for toothache"
       ]
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "MedlinePlus la considera posiblemente eficaz en algunos usos. Para la mayoría de los otros usos no hay buena evidencia.",
-      "en": "MedlinePlus considers it possibly effective for some uses. For most other uses there is no good evidence."
+      "es": "MedlinePlus la considera posiblemente eficaz en algunos usos.",
+      "en": "MedlinePlus considers it possibly effective for some uses."
     },
     "cautions": {
       "es": [
@@ -2198,17 +2198,17 @@
     "usedFor": {
       "es": [
         "Uso popular en cremas para la piel",
-        "Uso popular para molestias de la boca y la garganta, sin buena evidencia"
+        "Uso popular para molestias de la boca y la garganta"
       ],
       "en": [
         "Popular use in skin creams",
-        "Popular use for mouth and throat discomfort, without good evidence"
+        "Popular use for mouth and throat discomfort"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus indica que no hay suficiente información confiable para saber si ayuda. La flor se considera probablemente segura.",
-      "en": "MedlinePlus says there is not enough reliable information to know if it helps. The flower is considered likely safe."
+      "es": "La flor se considera probablemente segura.",
+      "en": "The flower is considered likely safe."
     },
     "cautions": {
       "es": [
@@ -2281,18 +2281,18 @@
     },
     "usedFor": {
       "es": [
-        "Uso popular para molestias de la menopausia, sin buena evidencia",
-        "Uso popular para los cólicos menstruales, sin buena evidencia"
+        "Uso popular para molestias de la menopausia",
+        "Uso popular para los cólicos menstruales"
       ],
       "en": [
-        "Popular use for menopausal symptoms, without good evidence",
-        "Popular use for menstrual cramps, without good evidence"
+        "Popular use for menopausal symptoms",
+        "Popular use for menstrual cramps"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus indica que no hay suficiente información confiable para saber si ayuda. Uso prolongado en cantidades altas puede ser inseguro.",
-      "en": "MedlinePlus says there is not enough reliable information to know if it helps. Long-term use in high amounts may be unsafe."
+      "es": "Uso prolongado en cantidades altas puede ser inseguro.",
+      "en": "Long-term use in high amounts may be unsafe."
     },
     "cautions": {
       "es": [
@@ -2373,18 +2373,18 @@
     },
     "usedFor": {
       "es": [
-        "Uso popular para el estrés y el cansancio, sin buena evidencia",
-        "Uso popular para el rendimiento deportivo, sin buena evidencia"
+        "Uso popular para el estrés y el cansancio",
+        "Uso popular para el rendimiento deportivo"
       ],
       "en": [
-        "Popular use for stress and tiredness, without good evidence",
-        "Popular use for athletic performance, without good evidence"
+        "Popular use for stress and tiredness",
+        "Popular use for athletic performance"
       ]
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "MedlinePlus lo califica como posiblemente eficaz para el herpes genital. Para la mayoría de los otros usos no hay buena evidencia.",
-      "en": "MedlinePlus rates it as possibly effective for genital herpes. For most other uses there is no good evidence."
+      "es": "MedlinePlus lo califica como posiblemente eficaz para el herpes genital.",
+      "en": "MedlinePlus rates it as possibly effective for genital herpes."
     },
     "cautions": {
       "es": [
@@ -2560,17 +2560,17 @@
     "usedFor": {
       "es": [
         "Alimento con vitamina C y fibra",
-        "Uso popular para bajar de peso, sin buena evidencia"
+        "Uso popular para bajar de peso"
       ],
       "en": [
         "A food with vitamin C and fiber",
-        "Popular use for weight loss, without good evidence"
+        "Popular use for weight loss"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus indica que no hay suficiente información confiable para saber si ayuda. Las interacciones con medicamentos están bien documentadas.",
-      "en": "MedlinePlus says there is not enough reliable information to know if it helps. Interactions with medicines are well documented."
+      "es": "Las interacciones con medicamentos están bien documentadas.",
+      "en": "Interactions with medicines are well documented."
     },
     "cautions": {
       "es": [
@@ -2656,17 +2656,17 @@
     "usedFor": {
       "es": [
         "Uso popular para la garganta irritada",
-        "Uso popular para molestias del estómago, sin buena evidencia"
+        "Uso popular para molestias del estómago"
       ],
       "en": [
         "Popular use for a sore throat",
-        "Popular use for stomach discomfort, without good evidence"
+        "Popular use for stomach discomfort"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus indica que no hay suficiente información confiable para saber si ayuda. Por vía oral es posiblemente segura para la mayoría.",
-      "en": "MedlinePlus says there is not enough reliable information to know if it helps. By mouth it is possibly safe for most people."
+      "es": "Por vía oral es posiblemente segura para la mayoría.",
+      "en": "By mouth it is possibly safe for most people."
     },
     "cautions": {
       "es": [
@@ -2743,11 +2743,11 @@
     },
     "usedFor": {
       "es": [
-        "Uso popular para molestias de la menopausia, sin buena evidencia",
+        "Uso popular para molestias de la menopausia",
         "Uso en cremas para la piel"
       ],
       "en": [
-        "Popular use for menopausal symptoms, without good evidence",
+        "Popular use for menopausal symptoms",
         "Used in skin creams"
       ]
     },
@@ -2835,18 +2835,18 @@
     },
     "usedFor": {
       "es": [
-        "Uso popular para la indigestión, sin buena evidencia",
-        "Uso popular para heridas, sin buena evidencia"
+        "Uso popular para la indigestión",
+        "Uso popular para heridas"
       ],
       "en": [
-        "Popular use for indigestion, without good evidence",
-        "Popular use for wounds, without good evidence"
+        "Popular use for indigestion",
+        "Popular use for wounds"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus indica que no hay suficiente información confiable para saber si es segura o si ayuda como remedio.",
-      "en": "MedlinePlus says there is not enough reliable information to know if it is safe or helps as medicine."
+      "es": "MedlinePlus indica que no se ha establecido si es segura como remedio.",
+      "en": "MedlinePlus says its safety as a remedy has not been established."
     },
     "cautions": {
       "es": [
@@ -2924,18 +2924,16 @@
     },
     "usedFor": {
       "es": [
-        "Uso popular para el cáncer y la diabetes, sin buena evidencia",
-        "Uso popular para infecciones, sin buena evidencia"
+        "Corteza de un árbol sudamericano que se vende como suplemento"
       ],
       "en": [
-        "Popular use for cancer and diabetes, without good evidence",
-        "Popular use for infections, without good evidence"
+        "Bark of a South American tree sold as a supplement"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus indica que no hay suficiente información confiable para saber si ayuda. Con cantidades altas puede ser peligroso.",
-      "en": "MedlinePlus says there is not enough reliable information to know if it helps. In high amounts it can be dangerous."
+      "es": "Con cantidades altas puede ser peligroso.",
+      "en": "In high amounts it can be dangerous."
     },
     "cautions": {
       "es": [
@@ -3013,11 +3011,11 @@
     "usedFor": {
       "es": [
         "Aroma para relajarse en baños y aromaterapia",
-        "Se estudia para la ansiedad, con evidencia todavía limitada"
+        "Se estudia para la ansiedad"
       ],
       "en": [
         "Scent for relaxation in baths and aromatherapy",
-        "Studied for anxiety, with evidence still limited"
+        "Studied for anxiety"
       ]
     },
     "evidence": "limitada",
@@ -3107,17 +3105,17 @@
     "usedFor": {
       "es": [
         "Alimento con antioxidantes",
-        "Uso popular para la energía, sin buena evidencia"
+        "Uso popular para la energía"
       ],
       "en": [
         "A food with antioxidants",
-        "Popular use for energy, without good evidence"
+        "Popular use for energy"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "NCCIH indica que no hay suficiente información confiable para saber si ayuda. Algunos estudios pequeños muestran mejor defensa antioxidante.",
-      "en": "NCCIH says there is not enough reliable information to know if it helps. Some small studies show improved antioxidant defenses."
+      "es": "Algunos estudios pequeños muestran mejor defensa antioxidante.",
+      "en": "Some small studies show improved antioxidant defenses."
     },
     "cautions": {
       "es": [
@@ -3197,17 +3195,17 @@
     "usedFor": {
       "es": [
         "Sumar fruta y antioxidantes a tu alimentación",
-        "Estudios sobre presión arterial, memoria y azúcar en sangre, con evidencia limitada"
+        "Estudios sobre presión arterial, memoria y azúcar en sangre"
       ],
       "en": [
         "Adding fruit and antioxidants to your diet",
-        "Studies on blood pressure, memory and blood sugar, with limited evidence"
+        "Studies on blood pressure, memory and blood sugar"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus dice que no hay suficiente información confiable para la mayoría de los usos. En personas con presión alta, el polvo no la bajó.",
-      "en": "MedlinePlus says there is not enough reliable information for most uses. In people with high blood pressure, the powder did not lower it."
+      "es": "En personas con presión alta, el polvo no la bajó.",
+      "en": "In people with high blood pressure, the powder did not lower it."
     },
     "cautions": {
       "es": [
@@ -3290,17 +3288,17 @@
     "usedFor": {
       "es": [
         "Comerla como fruta o beberla como jugo en tu alimentación",
-        "Estudios sobre la salud de las encías, con evidencia limitada"
+        "Estudios sobre la salud de las encías"
       ],
       "en": [
         "Eating the fruit or drinking the juice as part of your diet",
-        "Studies on gum health, with limited evidence"
+        "Studies on gum health"
       ]
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "MedlinePlus la califica como posiblemente eficaz solo para la inflamación grave de las encías (periodontitis). Para la mayoría de los otros usos no hay evidencia suficiente.",
-      "en": "MedlinePlus rates it as possibly effective only for serious gum infection (periodontitis). For most other uses there is not enough evidence."
+      "es": "MedlinePlus la califica como posiblemente eficaz solo para la inflamación grave de las encías (periodontitis).",
+      "en": "MedlinePlus rates it as possibly effective only for serious gum infection (periodontitis)."
     },
     "cautions": {
       "es": [
@@ -3391,8 +3389,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "MedlinePlus la califica como posiblemente eficaz para heridas, quemaduras, tos y molestias en la boca. Para otros usos la evidencia es limitada.",
-      "en": "MedlinePlus rates it as possibly effective for wounds, burns, cough and mouth sores. For other uses the evidence is limited."
+      "es": "MedlinePlus la califica como posiblemente eficaz para heridas, quemaduras, tos y molestias en la boca.",
+      "en": "MedlinePlus rates it as possibly effective for wounds, burns, cough and mouth sores."
     },
     "cautions": {
       "es": [
@@ -3501,8 +3499,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "MedlinePlus la califica como posiblemente eficaz para asma, circulación de las piernas y artrosis de rodilla. Para el colesterol no parece bajar el LDL, y para otros usos no hay evidencia suficiente.",
-      "en": "MedlinePlus rates it as possibly effective for asthma, leg circulation and knee osteoarthritis. It does not appear to lower LDL cholesterol, and for other uses there is not enough evidence."
+      "es": "MedlinePlus la califica como posiblemente eficaz para asma, circulación de las piernas y artrosis de rodilla.",
+      "en": "MedlinePlus rates it as possibly effective for asthma, leg circulation and knee osteoarthritis."
     },
     "cautions": {
       "es": [
@@ -3605,8 +3603,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "MedlinePlus la califica como posiblemente eficaz para la mala circulación de las piernas con hinchazón (insuficiencia venosa crónica). Para otros usos no hay buena evidencia.",
-      "en": "MedlinePlus rates it as possibly effective for poor leg circulation with swelling (chronic venous insufficiency). For other uses there is no good evidence."
+      "es": "MedlinePlus la califica como posiblemente eficaz para la mala circulación de las piernas con hinchazón (insuficiencia venosa crónica).",
+      "en": "MedlinePlus rates it as possibly effective for poor leg circulation with swelling (chronic venous insufficiency)."
     },
     "cautions": {
       "es": [
@@ -3690,17 +3688,17 @@
     "usedFor": {
       "es": [
         "Tomar té de menta verde como bebida aromática",
-        "Usos tradicionales para la memoria y la digestión, con poca evidencia"
+        "Usos tradicionales para la memoria y la digestión"
       ],
       "en": [
         "Drinking spearmint tea as an aromatic beverage",
-        "Traditional uses for memory and digestion, with little evidence"
+        "Traditional uses for memory and digestion"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus dice que no hay buena evidencia para la memoria, la digestión, la artrosis ni las náuseas después de una cirugía. Se considera posiblemente segura por poco tiempo.",
-      "en": "MedlinePlus says there is no good evidence for memory, digestion, osteoarthritis or nausea after surgery. It is considered possibly safe for short-term use."
+      "es": "Se considera posiblemente segura por poco tiempo.",
+      "en": "It is considered possibly safe for short-term use."
     },
     "cautions": {
       "es": [
@@ -3782,17 +3780,17 @@
     "usedFor": {
       "es": [
         "Usos tradicionales para la vista y la circulación",
-        "Estudiado para el azúcar en sangre, con evidencia limitada"
+        "Estudiado para el azúcar en sangre"
       ],
       "en": [
         "Traditional uses for vision and circulation",
-        "Studied for blood sugar, with limited evidence"
+        "Studied for blood sugar"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "El NCCIH dice que no se ha demostrado claramente que ayude a ninguna condición de salud. Los estudios en personas son pocos y pequeños.",
-      "en": "NCCIH says it has not been clearly shown to help any health condition. Studies in people are few and small."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [
@@ -3938,17 +3936,17 @@
     "usedFor": {
       "es": [
         "Tomar el jugo o comer la fruta como parte de tu alimentación",
-        "Estudiada para la presión arterial y el azúcar en sangre, con evidencia limitada"
+        "Estudiada para la presión arterial y el azúcar en sangre"
       ],
       "en": [
         "Drinking the juice or eating the fruit as part of your diet",
-        "Studied for blood pressure and blood sugar, with limited evidence"
+        "Studied for blood pressure and blood sugar"
       ]
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "El NCCIH dice que el jugo o el extracto podrían bajar un poco la presión arterial, y que se necesita más investigación. Para otros usos no hay evidencia suficiente.",
-      "en": "NCCIH says juice or extract may lower blood pressure modestly, and more research is needed. For other uses there is not enough evidence."
+      "es": "El NCCIH dice que el jugo o el extracto podrían bajar un poco la presión arterial, y que se necesita más investigación.",
+      "en": "NCCIH says juice or extract may lower blood pressure modestly, and more research is needed."
     },
     "cautions": {
       "es": [
@@ -4030,17 +4028,17 @@
     "usedFor": {
       "es": [
         "Usos tradicionales para el resfriado y los problemas digestivos",
-        "Promovido para la salud del sistema inmune, aunque no hay estudios en personas que lo demuestren"
+        "Promovido para la salud del sistema inmune"
       ],
       "en": [
         "Traditional uses for colds and digestive problems",
-        "Promoted for immune health, although studies in people have not shown benefit"
+        "Promoted for immune health"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "El NCCIH dice que no se ha demostrado ningún beneficio en estudios con personas, y que los estudios en humanos son muy pocos.",
-      "en": "NCCIH says no benefit has been shown in studies of people, and very few studies in humans exist."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [

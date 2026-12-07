@@ -89,10 +89,11 @@ describe('evidence-first layout helpers', () => {
     });
 
     test('evidence row and citation title, es and en; unknown ids and levels fall back', () => {
-      expect(evidenceRow('spirulina', entry('spirulina').evidence, 'es')).toEqual({ title: 'Evidencia', level: 'Limitada' });
-      expect(evidenceRow('spirulina', entry('spirulina').evidence, 'en')).toEqual({ title: 'Evidence', level: 'Limited' });
-      expect(evidenceRow('valerian', entry('valerian').evidence, 'es')).toEqual({ title: 'Evidencia', level: 'Insuficiente' });
-      expect(evidenceRow('valerian', entry('valerian').evidence, 'en')).toEqual({ title: 'Evidence', level: 'Insufficient' });
+      // Both are below «moderada»: the row keeps its heading and names no level (owner, 7 Dec 2026).
+      expect(evidenceRow('spirulina', entry('spirulina').evidence, 'es')).toEqual({ title: 'Evidencia', level: null });
+      expect(evidenceRow('spirulina', entry('spirulina').evidence, 'en')).toEqual({ title: 'Evidence', level: null });
+      expect(evidenceRow('valerian', entry('valerian').evidence, 'es')).toEqual({ title: 'Evidencia', level: null });
+      expect(evidenceRow('valerian', entry('valerian').evidence, 'en')).toEqual({ title: 'Evidence', level: null });
       expect(evidenceRow('whey-protein', 'fuerte', 'es')).toBeNull();
       const src = (id: string) => primarySource(entry(id));
       expect(citationTitle('spirulina', src('spirulina').url, 'es', 'x')).toBe('MedlinePlus · Algas azul-verdes');
