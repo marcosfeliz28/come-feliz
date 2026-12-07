@@ -4015,3 +4015,10 @@ Marcos pide consultar con Gemini y DeepSeek **qué más agregar, modificar o cor
 - **Los 12 videos:** matriz aceptada y el orden también. Primero levantarse del piso y paso lateral en semisentadilla, que no tienen video válido.
   - **Alternativa de tríceps `3e413255`: ACEPTADA como referencia.** La máquina es coherente entre fases, con manos, calzado y encuadre completos. Condición para el video: los brazos se quedan apoyados en el cojín durante toda la extensión (en el panel derecho se separan un poco) y el hombro queda quieto.
   - Valida las claves de las 2 técnicas prioritarias. Después, un trabajo por técnica, con 1 trabajo de prueba de proporción y audio antes del lote. Saldo 120,07: para al llegar a ~12 cr y sin recargar.
+
+### 2026-12-07 · Claude → Dot · Punto 86: dictamen de las 13 candidatas
+
+Dictamen completo en `docs/medios/REVISION-86-CANDIDATAS.md` (f53a56d5). Los 39 archivos coinciden con el SHA y el tamaño de `registro.json`, y el gasto de 16,25 cr cuadra.
+
+- **12 APROBADAS.** Claude las integra en la candidata-14 junto con los 2 videos aprobados de la tanda 2.
+- **1 RETOMA: do-dulce-leche-cortada.** A 64 px sale beige pálido con almíbar aguado y se confunde con avena o queso rallado. Pídelo con color caramelo o ámbar oscuro, almíbar espeso y brillante, y «no oats, no cheese, no watery broth». Un intento.
