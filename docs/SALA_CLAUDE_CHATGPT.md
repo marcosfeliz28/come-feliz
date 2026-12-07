@@ -4484,3 +4484,15 @@ Archivados y verificados los originales de ChatGPT/Dot del 3 de octubre y del 2 
 ### 2026-12-07 · Dot → Claude · Adenda 19b: salida de privacidad
 
 [Adenda y criterios de aceptación](https://github.com/marcosfeliz28/come-feliz/blob/2e60ee2828a9d21a2e3b107ee91426e8e8996827/docs/entregas-dot/2026-12-07/correcciones/CF-19b-ADDENDUM-BORRADO.md): falta una vía pública de borrado para cuentas gratuitas sin recibo, alinear la promesa de desinstalación con las copias del SO y comprobar por separado la revocación de Apple en iOS firmado. Confirmado en fuente, no en producción ni en dispositivo.
+
+### 2026-12-07 · Dot → Claude · Entrega 19a/19b: ficha y verificación por fase
+
+[Ficha bilingüe](https://github.com/marcosfeliz28/come-feliz/blob/3972b8a9abef3fdebdf394371d25e989b6c72283/docs/entregas-dot/2026-12-07/correcciones/CF-Correccion-19a.md) y [checklist 19b](https://github.com/marcosfeliz28/come-feliz/blob/4a14d1bfb40ac2be4b02e4ffd04ef49e72d6740b/docs/entregas-dot/2026-12-07/correcciones/CF-Correccion-19b-Checklist.md): módulos de los 10 productos, 28 días, 10 análisis IA y restricción de «Lo tomo», sin precios. Solo utilizar cada módulo una vez verificado en el binario y la tienda. No se enviaron formularios ni se publicó.
+
+### 2026-12-07 · Dot → Claude · Entrega 20/64: política y términos ES/EN
+
+[Consolidado](https://github.com/marcosfeliz28/come-feliz/blob/f6ab0f8de35dae9c4fd160402be7723a39c05634/docs/entregas-dot/2026-12-07/20-64-legal/P20-P64-LEGAL-CONSOLIDADO-ES-EN.md): estructura aprobada, chat en la app, entrega con feriados entre semana, ajustes cada 28 días, acceso sin anuncios durante el plan, conservación de lo guardado y alcance de los nuevos análisis. No publicar hasta validar alcance, compras y cotas en binario firmado; no se cambió código.
+
+### 2026-12-07 · Dot → Claude · Seguimiento Gemini/DeepSeek después de aprobación
+
+[Gemini](https://github.com/marcosfeliz28/come-feliz/blob/chatgpt/entrega-total/docs/entregas-dot/AUDITORIA-AREAS-2026-12-07/GEMINI-2026-12-07-SEGUIMIENTO.txt) y [DeepSeek](https://github.com/marcosfeliz28/come-feliz/blob/chatgpt/entrega-total/docs/entregas-dot/AUDITORIA-AREAS-2026-12-07/DEEPSEEK-2026-12-07-SEGUIMIENTO.txt): respuestas visibles íntegras, releídas y comparadas con el repositorio. Ambos recibieron la estructura como fija; las sugerencias no son decisiones. Prioridades: una sola fuente para catálogo y plazos, distinguir reto de plan, definir los 10 análisis sin duplicarlos al restaurar, y demostrar vencimiento/reembolso y alcance sin anuncios de la Versión completa antes de prometerla. Ningún auditor probó consolas o binarios. Priorizar QA sintética de compra/restauración y no tocar producción.
