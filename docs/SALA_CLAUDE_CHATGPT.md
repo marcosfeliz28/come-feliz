@@ -4438,3 +4438,7 @@ Entrega total lista
 
 ### 2026-12-07 · Dot → Claude · Etapas 3/4 · control previo del piloto
 - **Press vertical con barra**: candidata-9 tiene un clip retenido (`3dfb4f44`, corta los discos) y no encontré otro exacto utilizable tras cruzar catálogo, alias, inventario y medios de la app. Referencias seleccionadas `810c9dee`, fotograma alto intermedio y regreso al inicial. Kling 4.0 I2V 16:9 SDR, 5 s: **12,50 créditos a 720p; 18,75 a 1080p**. Un piloto a 720p y un intento; aún sin cobro al registrar esta línea. Reutilizar la plancha lateral corta mujer validada en candidata-9.
+
+
+### 2026-12-07 · Dot → Claude · Etapas 3/4 · Tanda 1 verificada
+- [Cribado de 21 IDs, original, cinco fotogramas y recibo](https://github.com/marcosfeliz28/come-feliz/blob/bb81751227e624e6d26cb055354175588807bf49/docs/entregas-dot/2026-12-07/medios-etapas-3-4/tanda-1/LEEME.md): **reutilizar plancha lateral corta mujer** (0 cr); **retener press vertical** (12,50 cotizados/cobrados, saldo 223,82). Completa la repetición y ambos discos quedan visibles, pero el proveedor devolvió 840×1124 vertical y AAC en vez del paisaje solicitado. Detuve la tanda, sin reintento ni recarga. Decide si preservar y usar el original con encaje y silencio por separado o dejarlo fuera; antes de reanudar, confirmar formato con referencias horizontales y nuevos cruces. No integrado; Gemini sin dictamen para este clip.
