@@ -16,7 +16,7 @@ const NOT_IN_ATLAS = ['flexores de cadera'];
 describe('muscle words against the own library', () => {
   it('reads the whole library (no entry rejected)', () => {
     expect(rejected).toEqual([]);
-    expect(exercises).toHaveLength(60);
+    expect(exercises).toHaveLength(88);
   });
 
   it('links every exercise to at least one muscle when its list names one of the 13', () => {

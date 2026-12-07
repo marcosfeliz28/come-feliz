@@ -5,6 +5,7 @@
  * every path exists, every id is an own exercise, and the lower-back empty state is real.
  */
 import library from '../../data/own-exercises.json';
+import { SW15_APPROVED_CATALOG_POSES } from '../../data/sw15ApprovedCatalogPoses';
 import { OWN_EXERCISE_STILLS } from '../../data/ownExerciseStills';
 import { ownStills } from '../../components/OwnExerciseMedia';
 import { bundledExerciseMedia } from '../../data/exerciseMediaBundled';
@@ -122,10 +123,13 @@ describe('own exercise media', () => {
 
   it('the stills cover the whole own library, each id and file exists, and none is a RepDB drawing', () => {
     const ids = (library as { id: string }[]).map((e) => e.id).sort();
-    expect(Object.keys(OWN_EXERCISE_STILLS).sort()).toEqual(ids);
+    const legacy = Object.keys(OWN_EXERCISE_STILLS);
+    const approved = Object.keys(SW15_APPROVED_CATALOG_POSES);
+    expect(legacy.filter((id) => approved.includes(id))).toEqual([]);
+    expect([...legacy, ...approved].sort()).toEqual(ids);
     const src = fs.readFileSync(path.join(ROOT, 'src/data/ownExerciseStills.ts'), 'utf8');
     const files = [...src.matchAll(/require\('\.\.\/\.\.\/([^']+)'\)/g)].map((m) => m[1]);
-    expect(files).toHaveLength(ids.length * 2);
+    expect(files).toHaveLength(legacy.length * 2);
     for (const f of files) {
       expect(f.startsWith('assets/own-exercises/thumbs/')).toBe(true);
       expect([f, fs.existsSync(path.join(ROOT, f))]).toEqual([f, true]);

@@ -7,7 +7,7 @@ describe('own exercises: challenge and library without duplicates', () => {
   const ids = all.map((e) => e.id);
   const { exercises: parsed } = parseOwnExercises(library);
 
-  it('lists each movement once: 8 challenge + 60 library - 4 merged', () => {
+  it('lists each movement once: 8 challenge + 88 library - 4 merged', () => {
     expect(new Set(ids).size).toBe(ids.length);
     expect(all).toHaveLength(8 + parsed.length - Object.keys(CHALLENGE_EQUIVALENTS).length);
   });
@@ -64,13 +64,13 @@ describe('own exercises: Spanish and English texts', () => {
   const { exercises: parsed, rejected } = parseOwnExercises(library);
   const all = ownExercises();
 
-  it('accepts all 60 library entries (each has its English texts)', () => {
+  it('accepts all 88 library entries (each has its English texts)', () => {
     expect(rejected).toEqual([]);
-    expect(parsed).toHaveLength(60);
+    expect(parsed).toHaveLength(88);
   });
 
   it('every exercise has non-empty names and steps in Spanish and English, with the same number of steps', () => {
-    expect(all).toHaveLength(64);
+    expect(all).toHaveLength(92);
     for (const e of all) {
       const es = ownTexts(e, 'es');
       const en = ownTexts(e, 'en');

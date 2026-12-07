@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Image, Pressable, View } from 'react-native';
 
+import { SW15_APPROVED_CATALOG_POSES } from '../data/sw15ApprovedCatalogPoses';
 import { ESPALDA_V21_THUMBS } from '../data/espaldaV21Thumbs';
 import type { OwnExercise } from '../lib/ownExercises';
 import { font, spacing, useColors } from '../theme';
@@ -20,9 +21,11 @@ export function Sw15ExerciseLibraryRow({
   onPress: () => void;
 }) {
   const c = useColors();
-  // Only use the existing individually approved Espalda photos with an exact own-catalog binding.
+  // Use individually approved photos only, with an exact own-catalog binding and a dedicated small thumbnail.
   // «superman» in that map was bound to a preview ID; do not borrow it from a different namespace.
-  const image = exercise.id === 'superman' ? undefined : ESPALDA_V21_THUMBS[exercise.id];
+  const image = exercise.id === 'superman'
+    ? undefined
+    : ESPALDA_V21_THUMBS[exercise.id] ?? SW15_APPROVED_CATALOG_POSES[exercise.id]?.thumb;
   return (
     <Pressable
       accessibilityRole="button"

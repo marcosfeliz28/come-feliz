@@ -12,7 +12,7 @@ const baseline = {
 
 test('uses every first-party exercise and no extra preview IDs', () => {
   const entries = searchSw15Library(baseline);
-  expect(entries).toHaveLength(64);
+  expect(entries).toHaveLength(92);
   expect(new Set(entries.map((entry) => entry.id))).toEqual(new Set(ownExercises().map((entry) => entry.id)));
   expect(entries.some((entry) => entry.id === 'ab-wheel-rollout')).toBe(false);
 });
