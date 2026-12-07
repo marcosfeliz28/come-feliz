@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Switch, View } from 'react-native';
 import { Text } from '../components/typography';
 
+import { CheckInReminderCard } from '../components/CheckInReminderCard';
 import { Button, Card, ErrorNote, Field, InfoNote, PageHeader, Screen, Segmented, Small } from '../components/ui';
 import { BRAND, FEATURES } from '../config';
 import { countCheckInLoggedDays, latestWeight } from '../db/repo';
@@ -15,6 +16,8 @@ import { checkInChatDeps } from '../lib/chatDeps';
 import { sendChatText, startChat } from '../lib/chatClient';
 import { coachKeyNotice } from '../lib/coachKeyPin';
 import { CHECKIN_LIMITS, checkInText, weekStart, type CheckIn } from '../lib/checkin';
+import { markCheckinSent } from '../lib/checkinReminderSource';
+import { applyReminders, reminderTexts } from '../lib/notifications';
 import { todayKey } from '../lib/dates';
 import { formatDateLong, formatNumber } from '../lib/format';
 import { displayWeight, weightUnit } from '../lib/units';
@@ -121,6 +124,10 @@ function CheckInForAccount({ version }: { version: number }) {
       const session = await startChat(deps);
       if (!current()) return;
       await sendChatText(deps, session, text);
+      // This week's reminder is no longer needed (point 60); the next one stays.
+      void markCheckinSent(account.appUserId, week)
+        .then(() => applyReminders(useApp.getState().reminders, reminderTexts(t)))
+        .catch(() => undefined);
       if (current()) setState('sent');
     } catch (e) {
       const notice = coachKeyNotice(e);
@@ -139,6 +146,7 @@ function CheckInForAccount({ version }: { version: number }) {
       <Screen dense>
         <PageHeader title={t('checkin.sentTitle')} subtitle={t('checkin.sentText', { coach: BRAND.coachName })} />
         <Button title={t('common.back')} icon="arrow-back-outline" onPress={goBack} />
+        {FEATURES.chat && <CheckInReminderCard />}
       </Screen>
     );
   }
@@ -198,6 +206,7 @@ function CheckInForAccount({ version }: { version: number }) {
       ) : (
         <Button title={t('checkin.send', { coach: BRAND.coachName })} icon="send-outline" onPress={() => setConfirming(true)} loading={state === 'sending'} />
       )}
+      {FEATURES.chat && <CheckInReminderCard />}
     </Screen>
   );
 }

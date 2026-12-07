@@ -7,10 +7,14 @@ import { restorePlateDraft } from '../store/plateDraft';
 import { initAds, refreshAdSignals } from './ads';
 import { refreshCredits } from './credits';
 import { useForeground } from './foreground';
-import { applyReminders, reminderTexts } from './notifications';
+import { checkinReminderPlan } from './checkinReminderSource';
+import { applyReminders, reminderTexts, setCheckinReminderSource } from './notifications';
 import { syncPlans } from './planSyncRunner';
 import { initPurchases, refreshPurchases } from './purchases';
 import { hasFeature } from './tiers';
+
+// The weekly check-in reminder (point 60) is planned with the others.
+setCheckinReminderSource(checkinReminderPlan);
 
 /** Plan sync with the server: a no-op while the plans store is off; syncPlans never throws (offline is a status). */
 export function syncPlansInBackground() {

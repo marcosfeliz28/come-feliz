@@ -385,3 +385,40 @@ describe('applyReminders', () => {
     expect(order).toEqual(['first', 'second']);
   });
 });
+
+describe('the weekly check-in reminder (audit point 60)', () => {
+  const mockPlan = jest.fn(async (..._a: unknown[]): Promise<Date[]> => []);
+  const loadWithCheckin = () => {
+    const n = load();
+    n.setCheckinReminderSource((now, quiet) => mockPlan(now, quiet));
+    return n;
+  };
+  const withCheckin = { ...texts, checkinTitle: 'Chequeo', checkinBody: 'Sin contenido' };
+
+  it('is scheduled with its own words even when meals and water are off, with the rest time passed along', async () => {
+    const when = [new Date(2026, 11, 2, 10), new Date(2026, 11, 9, 10)];
+    mockPlan.mockResolvedValue(when);
+    const quiet = { enabled: true, start: 1320, end: 420 };
+    await loadWithCheckin().applyReminders(settings({ quiet }), withCheckin);
+    expect(mockPlan).toHaveBeenCalledWith(expect.any(Date), quiet);
+    const checkins = scheduled().filter((s) => s.content.title === 'Chequeo');
+    expect(checkins.map((s) => s.trigger.date)).toEqual(when);
+    expect(checkins[0]!.content.body).toBe('Sin contenido');
+  });
+
+  it('nothing without permission, without its texts, or when the plan has none to give', async () => {
+    mockPlan.mockResolvedValue([new Date(2026, 11, 2, 10)]);
+    mockN.getPermissionsAsync.mockResolvedValue({ granted: false, canAskAgain: true });
+    await loadWithCheckin().applyReminders(settings(), withCheckin);
+    expect(scheduled()).toHaveLength(0);
+    mockN.getPermissionsAsync.mockResolvedValue({ granted: true, canAskAgain: true });
+    await loadWithCheckin().applyReminders(settings(), texts);
+    expect(scheduled()).toHaveLength(0);
+    // Not registered yet (before start): none.
+    await load().applyReminders(settings(), withCheckin);
+    expect(scheduled()).toHaveLength(0);
+    mockPlan.mockRejectedValue(new Error('db'));
+    await loadWithCheckin().applyReminders(settings(), withCheckin);
+    expect(scheduled()).toHaveLength(0);
+  });
+});

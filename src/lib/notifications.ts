@@ -6,7 +6,7 @@ import { getActiveFast, getEntriesInRange, getWaterRange, kvGet, kvSet } from '.
 import { useApp, type ReminderSettings } from '../store/app';
 import { addDays, todayKey } from './dates';
 import { fastStatus } from './fasting';
-import { comebackAt, MEAL_DAYS, planReminders, WATER_DAYS } from './reminderPlan';
+import { comebackAt, MEAL_DAYS, planReminders, WATER_DAYS, type QuietHours } from './reminderPlan';
 
 export type ReminderTexts = {
   breakfast: string;
@@ -20,6 +20,9 @@ export type ReminderTexts = {
   /** One kind notice after a few days without logging (improvement 14). */
   comebackTitle: string;
   comebackBody: string;
+  /** The weekly check-in (point 60): no content, only that it is the day. Without them, none is planned. */
+  checkinTitle?: string;
+  checkinBody?: string;
 };
 
 /** The notification texts in the app's language. */
@@ -33,6 +36,8 @@ export const reminderTexts = (t: TFunction): ReminderTexts => ({
   fastDone: (hours) => t('fasting.notifDone', { hours }),
   comebackTitle: t('reminders.notif.comebackTitle'),
   comebackBody: t('reminders.notif.comebackBody'),
+  checkinTitle: t('reminders.notif.checkinTitle'),
+  checkinBody: t('reminders.notif.checkinBody'),
 });
 
 // The web version has no scheduled notifications (the browser can't wake the page up): nothing is set up there.
@@ -99,6 +104,18 @@ async function ensureChannel(name: string) {
 }
 
 let queue: Promise<void> = Promise.resolve();
+
+/** When the next weekly check-in reminders go off (point 60). */
+export type CheckinReminderSource = (now: Date, quiet: QuietHours | undefined) => Promise<Date[]>;
+let checkinSource: CheckinReminderSource | null = null;
+
+/**
+ * Set once at start (startup.ts, checkinReminderSource.ts): it reads the plans' database, which this module otherwise
+ * never opens. Until it is set no check-in reminder is planned.
+ */
+export function setCheckinReminderSource(source: CheckinReminderSource | null): void {
+  checkinSource = source;
+}
 
 /**
  * Cancels every scheduled reminder and schedules the enabled ones again for the next days, skipping
@@ -171,6 +188,15 @@ async function reschedule(settings: ReminderSettings, texts: ReminderTexts): Pro
     const lastLogged = recent.reduce<string | null>((last, e) => (last === null || e.date > last ? e.date : last), null);
     const comeback = comebackAt(lastLogged, now, settings);
     if (comeback) requests.push(request('comeback', { title: texts.comebackTitle, body: texts.comebackBody }, comeback));
+  }
+
+  // The weekly check-in (point 60): its own switch, not the meals' or the water's, but the same rest time and the same
+  // permission. Two weeks ahead at most, so the total stays under iOS's 64. A failing read plans none.
+  if (texts.checkinTitle && texts.checkinBody) {
+    const times = checkinSource ? await checkinSource(new Date(), settings.quiet).catch(() => [] as Date[]) : [];
+    if (times.length > 0 && (await Notifications.getPermissionsAsync()).granted) {
+      for (const at of times) requests.push(request('checkin', { title: texts.checkinTitle, body: texts.checkinBody }, at));
+    }
   }
 
   // What is already pending: a reminder planned exactly the same way stays; everything else is stale.
