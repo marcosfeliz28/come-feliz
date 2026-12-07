@@ -384,7 +384,6 @@ export default function AddScreen() {
           // not fit on one line breaks between words, and with enlarged text each chip takes a whole row, so no word is ever split.
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>{lane.map((a) => chip(a, false, true))}</View>
         )}
-        {oneTap && !searching && <OneTapRow meal={meal} date={date} />}
         {!searching && (
           <Segmented<Tab>
             value={tab === 'search' ? 'recent' : tab}
@@ -406,10 +405,20 @@ export default function AddScreen() {
         renderItem={renderItem}
         contentStyle={{ paddingTop: 0 }}
         ListHeaderComponent={
-          !searching && listError ? (
-            <View style={{ paddingBottom: spacing.lg }}>
-              <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={() => void loadLists()} />
-            </View>
+          !searching && (oneTap || listError) ? (
+            <>
+              {/* Point 80: scrolls with the list, so the fixed header keeps its height on small phones. */}
+              {oneTap && (
+                <View style={{ paddingBottom: spacing.lg }}>
+                  <OneTapRow meal={meal} date={date} />
+                </View>
+              )}
+              {listError && (
+                <View style={{ paddingBottom: spacing.lg }}>
+                  <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={() => void loadLists()} />
+                </View>
+              )}
+            </>
           ) : null
         }
         ListEmptyComponent={searching || listError ? null : empty}
