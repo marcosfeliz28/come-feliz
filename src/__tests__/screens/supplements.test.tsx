@@ -56,19 +56,20 @@ test('search narrows the list and a miss shows the empty state', () => {
   expect(r.root.findAll((n) => n.children.includes(i18n.t('supplements.ed.noMatchTitle'))).length).toBeGreaterThan(0);
 });
 
-test('category tiles draw the category icon (no brand packshots shipped), with short labels and no package captions, in both languages', async () => {
+test('category tiles show their package reference photo (rights cleared 7 Dec 2026), labelled as a reference, with the third-party note, in both languages', async () => {
   const renderedCount = (value: string) => r.root.findAll((n) => n.children.includes(value)).length;
   render();
-  expect(r.root.findAll((n) => n.props.testID === 'supplement-category-icon' && typeof n.type === 'string')).toHaveLength(9);
-  expect(renderedCount('Envase de referencia')).toBe(0);
-  expect(renderedCount('Envases de terceros; sin patrocinio ni recomendación. Afirmaciones del fabricante no verificadas.')).toBe(0);
-  const tiles = () => r.root.findAll((n) => n.props.accessibilityRole === 'button' && typeof n.props.onPress === 'function' && n.props.accessibilityState?.selected !== undefined && /, filtro$|, filter$/.test(label(n)));
+  expect(r.root.findAll((n) => n.props.testID === 'supplement-category-icon' && typeof n.type === 'string')).toHaveLength(0);
+  expect(renderedCount('Envase de referencia')).toBe(9);
+  expect(renderedCount('Envases de terceros; sin patrocinio ni recomendación. Afirmaciones del fabricante no verificadas.')).toBe(1);
+  const tiles = () => r.root.findAll((n) => n.props.accessibilityRole === 'button' && typeof n.props.onPress === 'function' && n.props.accessibilityState?.selected !== undefined && /\. Envase de referencia$|\. Packaging reference$/.test(label(n)));
   const counts = categoryCounts(allSupplements());
-  expect(new Set(tiles().map(label))).toEqual(new Set(SUPPLEMENT_CATEGORIES.map((k) => `${i18n.t(`supplements.category.${k}`)}, ${counts[k]} fichas, filtro`)));
+  expect(new Set(tiles().map(label))).toEqual(new Set(SUPPLEMENT_CATEGORIES.map((k) => `${i18n.t(`supplements.category.${k}`)}, ${counts[k]} fichas, filtro. Envase de referencia`)));
 
   await act(async () => { await i18n.changeLanguage('en'); });
-  expect(renderedCount('Packaging reference')).toBe(0);
-  expect(new Set(tiles().map(label))).toContain(`Proteins, ${counts.proteinas} entries, filter`);
+  expect(renderedCount('Packaging reference')).toBe(9);
+  expect(renderedCount('Third-party packages; no sponsorship or recommendation. Manufacturer claims have not been verified.')).toBe(1);
+  expect(new Set(tiles().map(label))).toContain(`Proteins, ${counts.proteinas} entries, filter. Packaging reference`);
   await act(async () => { await i18n.changeLanguage('es'); });
 });
 

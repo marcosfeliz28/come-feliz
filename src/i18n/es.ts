@@ -2236,6 +2236,8 @@ export const es = {
       clear: 'Limpiar búsqueda y filtros',
       searchTerms: 'Términos de búsqueda: ',
       noPhoto: 'Sin fotografía individual.',
+      photoNote: 'Envases de terceros; sin patrocinio ni recomendación. Afirmaciones del fabricante no verificadas.',
+      packageReference: 'Envase de referencia',
       photoCaption: 'Fotografía ilustrativa; no identifica la composición de un producto.',
       levelNote: 'El nivel es una clasificación del catálogo, no una recomendación de uso.',
       noticeLabel: 'Información general. Consulta con tu médico.',

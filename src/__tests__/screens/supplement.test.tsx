@@ -74,8 +74,8 @@ test('only approved photographs are bundled (point 41): the registry holds exact
   expect(Object.keys(SUPPLEMENT_PHOTOS).sort()).toEqual([...APPROVED_SUPPLEMENT_PHOTO_IDS].sort());
   expect(approvedSupplementPhoto('whey-protein')).toBeNull();
   expect(approvedSupplementPhoto('spirulina')).not.toBeNull();
-  // No brand packshot is registered while its reuse rights are pending (point 27).
-  expect(Object.keys(SUPPLEMENT_CATEGORY_PHOTOS)).toEqual([]);
+  // The nine brand packshots are registered for the catalog tiles (reuse rights cleared, 7 Dec 2026); never for an entry.
+  expect(Object.keys(SUPPLEMENT_CATEGORY_PHOTOS).sort()).toEqual(['acidos_grasos', 'aminoacidos', 'minerales', 'otros', 'plantas', 'probioticos', 'proteinas', 'rendimiento', 'vitaminas']);
 });
 
 test('without an approved photograph the entry draws its category icon (point 46) beside the plain line', () => {

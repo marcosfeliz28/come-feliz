@@ -2238,6 +2238,8 @@ export const en: Translation = {
       clear: 'Clear search and filters',
       searchTerms: 'Search terms: ',
       noPhoto: 'No individual photograph.',
+      photoNote: 'Third-party packages; no sponsorship or recommendation. Manufacturer claims have not been verified.',
+      packageReference: 'Packaging reference',
       photoCaption: 'Illustrative photograph; it does not identify a product’s composition.',
       levelNote: 'The level is a catalogue classification, not a recommendation for use.',
       noticeLabel: 'General information. Talk with your doctor.',

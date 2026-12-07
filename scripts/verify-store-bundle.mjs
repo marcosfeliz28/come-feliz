@@ -3,9 +3,9 @@
  * Store-bundle check (HARD RULES: RepDB never ships, and unlicensed supplement package photos block store builds).
  * Exports the Android bundle the way a store build is made (NODE_ENV=production, no EXPO_PUBLIC_INCLUDE_REPDB) and
  * scans the whole output (JS/Hermes bundle and assets) for RepDB markers taken from the data itself, and for the exact bytes
- * of the brand package photos listed in assets/supplements/category/sources.json (none may ship while their reuse rights are
- * pending; the app shows the category icons instead). Exits nonzero if the rights gate blocks, a marker or a brand photo is
- * found, or the export fails.
+ * of the brand package photos listed in assets/supplements/category/sources.json: none may ship unless the cleared
+ * `reuse_rights_clearance` record covers that exact file (the display sizes; the original source files never ship). Exits
+ * nonzero if the rights gate blocks, a marker or an uncovered brand photo is found, or the export fails.
  *
  *   npm run verify:store          (or: node scripts/verify-store-bundle.mjs [--dir <existing export>])
  *
@@ -23,7 +23,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const dirArg = process.argv.indexOf('--dir');
 const existing = dirArg > -1 ? process.argv[dirArg + 1] : null;
 
-// Real product package images remain in this private candidate pending reuse-rights clearance.
+// Real product package images ship only with a cleared reuse-rights record covering their exact bytes.
 const rightsBlock = supplementPhotoRightsBlock(root);
 if (rightsBlock) {
   console.error(`BLOCKED: ${rightsBlock} Obtain written permission covering the exact image files or replace them with cleared assets before a store bundle.`);
@@ -58,12 +58,17 @@ function markers() {
   return [...out];
 }
 
-/** sha256 of every brand package photo (both display sizes and the original) listed in the category source manifest. */
+/**
+ * sha256 of every brand package photo (both display sizes and the original) listed in the category source manifest that may NOT
+ * ship: all of them, minus the display files a cleared reuse-rights record covers (the gate above has checked that record).
+ */
 function brandPhotoHashes() {
   const manifest = JSON.parse(readFileSync(join(root, 'assets/supplements/category/sources.json'), 'utf8'));
+  const clearance = manifest.reuse_rights_clearance;
+  const covered = new Set(clearance?.status === 'cleared' && Array.isArray(clearance.evidence) ? clearance.evidence.flatMap((e) => e?.covered_sha256 ?? []) : []);
   const out = new Map();
   for (const p of manifest.products ?? []) {
-    for (const [file, hash] of Object.entries(p.display_sha256 ?? {})) out.set(hash, `${p.category}/${file}`);
+    for (const [file, hash] of Object.entries(p.display_sha256 ?? {})) if (!covered.has(hash)) out.set(hash, `${p.category}/${file}`);
     if (p.source_sha256) out.set(p.source_sha256, `${p.category}/${p.source_file ?? 'source'}`);
   }
   return out;
@@ -138,7 +143,7 @@ for (const file of files) {
 
 if (tmp) rmSync(tmp, { recursive: true, force: true });
 if (found.length) {
-  console.error(`FAIL: ${found.length} RepDB marker(s) or brand package photo(s) in the store bundle:\n  ${found.slice(0, 40).join('\n  ')}`);
+  console.error(`FAIL: ${found.length} RepDB marker(s), uncovered brand package photo(s) or excluded video(s) in the store bundle:\n  ${found.slice(0, 40).join('\n  ')}`);
   process.exit(1);
 }
-console.log(`OK: no RepDB marker, no brand package photo and no excluded video in ${files.length} files (${wanted.length} markers, ${brandHashes.size} photo hashes, ${videos.other.size} excluded video hashes checked; ${ownVideosShipped} of ${videos.ownCount} own videos shipped). Still check the signed AAB/IPA by hand.`);
+console.log(`OK: no RepDB marker, no uncovered brand package photo and no excluded video in ${files.length} files (${wanted.length} markers, ${brandHashes.size} excluded photo hashes, ${videos.other.size} excluded video hashes checked; ${ownVideosShipped} of ${videos.ownCount} own videos shipped). Still check the signed AAB/IPA by hand.`);
