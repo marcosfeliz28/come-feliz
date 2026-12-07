@@ -14,14 +14,15 @@ Base revisada:
 
 Marcas de estado que uso:
 - **[Tienda]**: está en la versión que iría a la tienda.
-- **[Vista previa]**: solo en la versión de prueba (perfil `preview`) o se ve como ejemplo, sin compra.
+- **[Ejemplo en tienda]**: se ve también en la versión de tienda, pero como ejemplo y sin compra.
+- **[Solo prueba]**: solo en la versión de prueba (perfil `preview`).
 - **[Apagado]**: está programado pero apagado con un interruptor.
 
 ---
 
 ## A. Resumen en un minuto
 
-**1.** **Hoy no se ha vendido nada.** Las cuentas de Apple Developer y de RevenueCat no existen todavía y no hay ningún producto creado en las tiendas. Por eso es el mejor momento para reorganizar los cobros: lo que se cree ahora en las tiendas ya no se puede cambiar de nombre ni de tipo. (`docs/PENDIENTES.md` O1 y O3; `docs/PASOS_DEL_DUENO.md` §1.1)
+**1.** **Hoy no se ha vendido nada.** Las cuentas de Apple Developer y de RevenueCat no existen todavía y no hay ningún producto creado en las tiendas. Por eso es el mejor momento para reorganizar los cobros: lo que se cree ahora en las tiendas ya no se puede cambiar de nombre ni de tipo (sin verificar en cada consola; ver punto 90). (`docs/PENDIENTES.md` O1 y O3; `docs/PASOS_DEL_DUENO.md` §1.1)
 
 **2.** **El cobro de hoy no sigue tus áreas.** Es una escalera única, Básico → Plus → Coach, que mezcla de todo:
 - Básico: sin anuncios, historial y gráficas.
@@ -75,7 +76,7 @@ Todo es **[Tienda]** y gratis. (`src/app/(tabs)/today.tsx`, `src/app/(tabs)/log.
 **9.** **Macros Simple [Tienda], gratis:**
 - Calcula calorías y macros con el perfil, o con lo que escribe un invitado.
 - Enseña sus avisos.
-- Desde el punto 74 deja «Usar como mi meta diaria», con confirmación y «Deshacer».
+- Desde el punto 74 de Macros (`PROPUESTA-PUNTOS-67-90-MACROS.md`) deja «Usar como mi meta diaria», con confirmación y «Deshacer».
 
 (`src/app/macros.tsx`, `src/components/macros/MacrosSimple.tsx`, `src/components/macros/UseAsGoal.tsx`)
 
@@ -91,7 +92,7 @@ Las cuatro últimas solo aparecen con el modo Avanzado gratis (punto 8). (`src/a
 **11.** **Macros Avanzado, el área de pago, está casi vacío y sin producto:**
 - Tiene tres pestañas: Metas (solo lectura), Distribución (porcentajes, solo lectura) e Historial (vacío).
 - Solo se abre en la versión interna de QA, sin conexión.
-- En tienda no se muestra, por el punto 75.
+- En tienda no se muestra, por el punto 75 de Macros (`PROPUESTA-PUNTOS-67-90-MACROS.md`).
 - El borrador de cobro dice `published: false`, sin modelo elegido, sin identificadores de tienda y con un permiso de desarrollo `macros_advanced_dev`.
 
 (`src/app/macros.tsx:17-51`, `src/components/macros/MacrosAdvanced.tsx`, `src/lib/accessContract.ts:119-125`, `src/config.ts:104`)
@@ -114,19 +115,19 @@ El propio código dice: «Free for everyone: the exercise library and the set lo
 
 **14.** **Solo con el modo Avanzado gratis:** la agenda semanal de entrenos, «Herramientas» y «Comparar récords». (`src/app/workout-agenda.tsx:21`, `src/app/workout-tools.tsx`, `src/app/records-compare.tsx`)
 
-**15.** **[Vista previa] La biblioteca RepDB de 609 ejercicios** con dibujos. En la versión de tienda se cambia por una lista vacía, así que nunca va a la tienda. Su licencia: gratis dentro de la app con el crédito visible, nunca como base de datos. (`src/lib/exerciseLibrary.ts:4-10,43-46`; `metro.store-stubs.js`; `eas.json`: `preview` tiene `EXPO_PUBLIC_INCLUDE_REPDB=1` y `production` no)
+**15.** **[Solo prueba] La biblioteca RepDB de 609 ejercicios** con dibujos. En la versión de tienda se cambia por una lista vacía, así que nunca va a la tienda. Su licencia: gratis dentro de la app con el crédito visible, nunca como base de datos. (`src/lib/exerciseLibrary.ts:4-10,43-46`; `metro.store-stubs.js`; `eas.json`: `preview` tiene `EXPO_PUBLIC_INCLUDE_REPDB=1` y `production` no)
 
-**16.** **[Vista previa] El atlas muscular 3D**, hasta que lo apruebes. (`src/config.ts:150`)
+**16.** **[Solo prueba] El atlas muscular 3D**, hasta que lo apruebes. (`src/config.ts:150`)
 
 **17.** **Nada de Rutina se cobra hoy.** No hay ningún control de compra en Entrenar. (`hasFeature` no aparece en ningún archivo de `src/app/workout*`, `routine*` ni `(tabs)/training.tsx`)
 
 ### Planes y retos
 
 **18.** **La pestaña Planes** muestra:
-- El reto de 21 días **[Vista previa con contenido de ejemplo]**.
-- El plan personalizado de 4, 8, 12 o 16 semanas **[Vista previa]**: ficha y requisitos, sin compra.
+- El reto de 21 días **[Ejemplo en tienda]**, con contenido de ejemplo.
+- El plan personalizado de 4, 8, 12 o 16 semanas **[Ejemplo en tienda]**: ficha y requisitos, sin compra.
 - Glúteos, «Dieta personalizada» y «Rutina personalizada del mes», como «Aún no se ofrece en la app».
-- «Mi plan» **[Vista previa]**: solo con el chat encendido.
+- «Mi plan» **[Solo prueba]**: solo con el chat encendido.
 
 (`src/app/(tabs)/plans.tsx:51-89`; textos en `src/i18n/es.ts:223-228`)
 
@@ -185,11 +186,12 @@ Está detrás de `FEATURES.plansStore = false` y de `PLANS_ENABLED = "false"` en
 **25.** **Devoluciones:**
 - 14 días para cambiar de opinión, con todo el dinero.
 - Después: todo si no se ha mandado nada, o la parte proporcional.
-- Todo, sin pedirlo, si el plan no es viable o llega tarde.
+- Todo, sin que el cliente lo pida, si el plan no es viable o llega tarde. Esto es la regla interna del código.
+- Pero lo que ve el cliente en la ficha es más prudente: la devolución se pide a la tienda, «la tienda decide si procede» y tu apoyo es «caso por caso, y no una devolución automática».
 - La devolución la hace la tienda: en iPhone la pide el cliente a Apple y Apple decide.
 - El webhook de RevenueCat **ya aplica** los reembolsos en el servidor; en la candidata 8 no lo hacía.
 
-(`src/lib/refunds.ts`, `docs/DEVOLUCIONES.md`, `server/src/routes/webhooks.ts:40-54`)
+(`src/lib/refunds.ts:47-54`, `src/i18n/es.ts` `guideRefunds` y `planRefunds`, `docs/DEVOLUCIONES.md`, `server/src/routes/webhooks.ts:40-54`)
 
 ### Suplementos
 
@@ -215,7 +217,7 @@ Las dos con Básico o superior. (`src/app/(tabs)/progress.tsx:58,202,305-336`)
 
 ### Chat con el coach y pestaña Coach
 
-**28.** **Chat cifrado con el coach [Vista previa]:**
+**28.** **Chat cifrado con el coach [Solo prueba]:**
 - Encendido solo en el perfil `preview`.
 - El servidor solo deja entrar a quien tiene un **plan personalizado** («plan», no reto) comprado y no reembolsado, más 30 días después de terminar.
 
@@ -348,6 +350,7 @@ No encontré ninguna función de Macros que necesite Rutina. (`src/lib/nutrition
 - La ficha dice «Seguimiento por WhatsApp: responde todos los días», pero el diseño es el chat de la app, de lunes a sábado.
 - Dice «Entrega de 24 a 48 horas», pero el código dice 2 días hábiles, y `DEVOLUCIONES.md` todavía dice 3.
 - Dice «Ajuste completo cada 21 días», sin decisión tomada (21 o 28).
+- La regla interna dice «devolución sin pedirla» si el plan no es viable o llega tarde, y la ficha dice «no una devolución automática» (punto 25). Hay que decir lo mismo en los dos sitios.
 
 (`src/i18n/es.ts:2986-2994`, `src/lib/refunds.ts:29`, `docs/DEVOLUCIONES.md` §2)
 
@@ -371,7 +374,11 @@ No encontré ninguna función de Macros que necesite Rutina. (`src/lib/nutrition
 
 Se cobra lo que ahorra tiempo, lo que analiza a largo plazo y, sobre todo, a la persona: tú y Génesis. Es el patrón de Cronometer, Strong, Hevy y Caliber. (`docs/BENCHMARK-COBRO-APPS-FITNESS.md` §1 y §5)
 
-**52.** **Todo con compra dentro de la app** (Apple o Google). Herramientas y planes, de **pago único**. Las suscripciones quedan para después (punto 81). (`docs/AUDITORIA-PLANES.md` §4; `docs/BENCHMARK-COBRO-APPS-FITNESS.md` §3)
+**52.** **Todo con compra dentro de la app** (Apple o Google). Herramientas y planes, de **pago único**. Las suscripciones quedan para después (punto 81). Para todos los planes del catálogo (puntos 62 a 68):
+- se entregan en **2 días hábiles** desde el formulario, salvo los retos, que son inmediatos;
+- los atiendes tú o Génesis, y la app dice quién;
+- son de pago único: en Apple, «suscripción no renovable»; en Google, «consumible», como ya está diseñado;
+- se pueden comprar otra vez al terminar. (`docs/AUDITORIA-PLANES.md` §4; `docs/BENCHMARK-COBRO-APPS-FITNESS.md` §3)
 
 ### Macros
 
@@ -393,6 +400,7 @@ Se cobra lo que ahorra tiempo, lo que analiza a largo plazo y, sobre todo, a la 
 - **Distribución de macros a tu gusto**, con porcentajes que se pueden editar. Hoy es de solo lectura.
 - **Historial de metas**.
 - **Ayuno**: recomiendo ponerlo aquí, con su aviso de salud.
+- **Medidas y fotos de progreso**: hoy salen con el modo Avanzado gratis (punto 27). Decisión 111.
 - Sin anuncios.
 
 Razón: es análisis y ajuste fino, lo que paga la gente que ya registra. Ninguna de estas herramientas hace falta para empezar.
@@ -427,7 +435,7 @@ Con eso se entrena completo.
 
 **Nunca** contenido de RepDB (punto 86).
 
-**59.** **Si alguien ya tiene más de 3 rutinas cuando llegue el tope**, no se borra ninguna. Las que pasen del tope se pueden abrir y usar, pero no se crean nuevas sin Avanzada. (Ver migración, punto 77)
+**59.** **Si alguien ya tiene más de 3 rutinas cuando llegue el tope**, no se borra ninguna. Las que pasen del tope se pueden abrir y usar, pero no se crean nuevas sin Avanzada. Las rutinas que llegan de un plan pagado (puntos 22 y 64 a 66) **nunca cuentan** para el tope gratis. (Ver migración, punto 77)
 
 ### Versión completa
 
@@ -439,7 +447,7 @@ Con eso se entrena completo.
 Un solo producto que da los dos permisos, igual que hoy `comefeliz_plus` da `basic` y `plus`. Recomiendo que cueste menos que las dos por separado.
 
 **61.** **Pasar de una área a la completa:**
-- Las tiendas no descuentan solas lo ya pagado en compras únicas.
+- Las tiendas no descuentan solas lo ya pagado en compras únicas (sin verificar en cada consola).
 - Si quieres «paga solo la diferencia», hace falta un producto de mejora aparte, por ejemplo de Macros Avanzada a Completa.
 - Recomiendo empezar sin productos de mejora y añadirlos si lo piden.
 
@@ -447,11 +455,7 @@ Decisión 96. (`docs/MEJORAS_COMPETENCIA.md` punto 35)
 
 ### Catálogo de planes y retos
 
-Para todos los planes de esta lista:
-- Se entregan en **2 días hábiles** desde el formulario.
-- Los atiendes tú o Génesis, y la app dice quién.
-- Son de **pago único**: en Apple, «suscripción no renovable»; en Google, «consumible», como ya está diseñado.
-- Se pueden comprar otra vez al terminar.
+Las reglas comunes están en el punto 52.
 
 **62.** **Reto Secado:**
 - Duración: 21 días, como hoy. Opción: otra duración en el futuro, decisión 99.
@@ -501,9 +505,14 @@ Productos nuevos.
 **68.** **Continuación mensual** (lo que hoy es «Coach mensual»):
 - Solo para quien terminó un plan.
 - 4 semanas más de ajustes, chequeo y chat.
-- Pago único de un mes, que puede usar el producto `comefeliz_coach_1m` ya pensado para eso.
+- Pago único de un mes.
 
-Decisión 101. (`docs/AUDITORIA-PLANES.md` punto 62)
+Ojo: el producto que existe hoy, `comefeliz_coach_1m`, **no sirve tal cual**:
+- da días del escalón Coach (que el punto 69 retira) y 60 fotos;
+- dura 30 días, no 4 semanas;
+- no está en la lista de productos de planes, así que no crea un servicio y no abre el chat.
+
+Hay que convertirlo en un producto de plan más, con su alcance (`scope = continuation`, punto 74), o crear uno nuevo. Decisión 101. (`docs/AUDITORIA-PLANES.md` punto 62; `server/src/lib/credits.ts:11`; `server/src/lib/plans.ts:22-34`; `server/src/lib/chat.ts:141-153`)
 
 **69.** **Retirar el escalón Coach de pago único.** Un servicio personal no debe venderse «para siempre» por un pago (punto 48). Su lugar lo ocupan el plan personalizado y la continuación mensual. Decisión 102.
 
@@ -522,8 +531,9 @@ Decisión 101. (`docs/AUDITORIA-PLANES.md` punto 62)
 - Un adaptador convierte lo que dice RevenueCat en el formato del contrato.
 - `macros.tsx` deja de usar la decisión fija «no lo tiene».
 - Cada área tiene su propia pantalla de compra con «Restaurar compras», y la Versión completa aparece en las dos.
+- En el servidor también hay que cambiarlo: hoy las fotos incluidas salen de las compras `comefeliz_plus` y `comefeliz_coach`, y la foto con IA se permite por escalón. Para que Macros Avanzada y la Completa traigan fotos (punto 55), las fotos incluidas deben salir de esas compras nuevas, y el permiso de foto, de `photo.ai` o de los créditos.
 
-(`src/lib/accessContract.ts`, `src/app/macros.tsx:49`)
+(`src/lib/accessContract.ts`, `src/app/macros.tsx:49`, `server/src/lib/credits.ts:20-24`, `server/src/lib/identity.ts:115-134`)
 
 **72.** **Productos de tienda nuevos.** Son nombres propuestos y se fijan antes de crearlos, porque después no se pueden cambiar:
 
@@ -539,14 +549,14 @@ Planes nuevos (no renovable en Apple, consumible en Google):
 Se quedan como están:
 - Los 10 productos de planes y retos del punto 19.
 - `comefeliz_fotos_100`.
-- `comefeliz_coach_1m`.
+- `comefeliz_coach_1m` solo si se convierte en la continuación mensual (punto 68).
 
 No se crean en las tiendas: `comefeliz_basic`, `comefeliz_plus` y `comefeliz_coach`.
 
 **73.** **Un solo catálogo de servicios para la app, el servidor y la Central.** Hoy la lista está repetida en tres sitios: `src/config.ts`, `src/lib/plans.ts` y `server/src/lib/plans.ts`. Propuesta: un archivo común (como ya se comparte `guideExample` con la Central) con, por producto:
 - el identificador de tienda;
 - el área;
-- el tipo y el alcance (`full`, `glutes`, `diet` o `routine`);
+- el tipo y el alcance (`full`, `glutes`, `diet`, `routine` o `continuation`);
 - los días;
 - qué incluye: PDF, chat, chequeo y versiones;
 - el plazo de entrega.
@@ -630,13 +640,13 @@ La cláusula exacta está «no verificada»: hay que cotejarla en vivo. (`docs/A
 
 **87.** **Edad mínima:**
 - La app pide 18 años en el perfil, pero calcula la edad solo con el año de nacimiento: quien nació en diciembre de 2008 pasa como 18.
-- La calculadora Simple de invitado no pide confirmar la mayoría de edad.
+- La calculadora Simple de invitado no pide confirmar la mayoría de edad: acepta cualquier año de nacimiento (comprobado en la candidata 12).
 - La clasificación 18+ en App Store Connect está «a verificar».
 - La edad mínima legal sigue pendiente de ti.
 
-Para vender planes, la ficha ya pide 18 años, pero el formulario todavía no tiene una pregunta que marque a los menores como «no viable»: está recomendada en el punto 59 de `AUDITORIA-PLANES.md`. (`src/lib/validate.ts:43`; `docs/AUDITORIA-MACROS-CALCULOS.md` M2; `docs/PUBLICAR.md:421-423`; `docs/ESTADO-CLAUDE.md` «Pendiente de Marcos»)
+Para vender planes, la ficha ya pide 18 años, pero el formulario todavía no tiene una pregunta que marque a los menores como «no viable»: está recomendada en el punto 59 de `AUDITORIA-PLANES.md`. (`src/lib/validate.ts:43`; `src/components/macros/guestMacros.ts:94-126`; `docs/AUDITORIA-MACROS-CALCULOS.md` M2; `docs/PUBLICAR.md:421-423`; `docs/ESTADO-CLAUDE.md` «Pendiente de Marcos»)
 
-**88.** **Contenido de ejemplo en la versión de tienda.** Apple suele rechazar apps con funciones a medias o «próximamente». Recomiendo apagar la vista previa en la versión de tienda, o esconder las filas que no se pueden comprar, hasta poder vender. (Punto 50; `src/config.ts:131`)
+**88.** **Contenido de ejemplo en la versión de tienda.** Apple suele rechazar apps con funciones a medias o «próximamente» (sin verificar para este caso). Recomiendo apagar la vista previa en la versión de tienda, o esconder las filas que no se pueden comprar, hasta poder vender. (Punto 50; `src/config.ts:131`)
 
 **89.** **Salud y lenguaje:**
 - Siempre «Coach de fitness y de transformación».
@@ -695,3 +705,7 @@ Cada una lleva mi recomendación. Los precios son tuyos. Las cifras que aparecen
 **108.** **¿Compartir en familia** las herramientas en iPhone? Recomiendo **no por ahora**, porque no se puede deshacer.
 
 **109.** **Vender fuera de la app** (web, Instagram). Recomiendo **más adelante**, con consulta al abogado o a App Review. Nunca con códigos que se tecleen dentro de la app.
+
+**110.** **¿Pago único o suscripción para las herramientas?** El benchmark (`BENCHMARK-COBRO-APPS-FITNESS.md` §5, recomendación 3) propone suscripción anual más una opción «de por vida» para las herramientas, y suscripción para el coaching continuo. Este documento recomienda **pago único** por ahora: el código ya lo tiene (punto 36), la app promete «Sin mensualidades» y el cobro por suscripción es la queja n.º 1 de la competencia (`MEJORAS_COMPETENCIA.md`). La suscripción se puede añadir después para la continuación mensual (punto 81).
+
+**111.** **¿Pasan a pago las herramientas que hoy son gratis con el modo Avanzado?** Son la revisión semanal, el reparto de proteína, los micronutrientes, el ayuno, la agenda, comparar récords, y las medidas y fotos de progreso. Recomiendo **sí**, como Macros Avanzada y Rutina Avanzada, sin borrar nunca los datos de nadie (punto 80).
