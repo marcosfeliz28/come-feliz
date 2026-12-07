@@ -124,7 +124,8 @@ export function isCharacter(value: unknown): value is ExerciseCharacter {
 /**
  * The video and still for an exercise of the guide, or null if it has none (it keeps its drawing). Not gated by
  * src/data/videosUnderReview.ts: the guide's fallback is the Library drawing/poster, which a QA build may not carry,
- * so jumping_jack keeps its clip here until the lead decides (it is held back in the detail and the routine).
+ * so jumping_jack keeps its package clip here until the lead decides (the detail and the routine play its new approved
+ * Higgsfield selection video instead: linkedExerciseVideo).
  */
 export function guideVideo(exerciseId: string, character: ExerciseCharacter, easier = false): ExerciseMedia | null {
   const key = easier ? EASIER_VIDEOS[exerciseId] : GUIDE_VIDEOS[exerciseId];
