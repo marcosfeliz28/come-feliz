@@ -231,6 +231,23 @@ export const SUPPLEMENT_EVIDENCE: readonly SupplementEvidence[] = [
   'insuficiente',
 ];
 
+/**
+ * Levels the screens name (owner's decision, 7 Dec 2026): «Evidencia fuerte» and «Evidencia moderada» only. «limitada» and
+ * «insuficiente» stay as data (sort, filter, featured and «Relacionados» order use them) but no screen shows a badge, label,
+ * filter chip or per-use row for them.
+ */
+export const SHOWN_EVIDENCE: readonly SupplementEvidence[] = ['fuerte', 'moderada'];
+
+/** The level to name on screen, or null when it is one the screens never show. */
+export function shownEvidence(level: SupplementEvidence): SupplementEvidence | null {
+  return SHOWN_EVIDENCE.includes(level) ? level : null;
+}
+
+/** The per-use rows a screen may show: those with a level it names (an empty list hides the block). */
+export function shownUses(uses: readonly SupplementUseEvidence[] | undefined): SupplementUseEvidence[] {
+  return (uses ?? []).filter((u) => shownEvidence(u.level) !== null);
+}
+
 /** Hosts a source may live on (the host itself or any of its subdomains). */
 export const ALLOWED_SOURCE_HOSTS: readonly string[] = [
   'ods.od.nih.gov',
@@ -602,8 +619,9 @@ function parseOne(raw: unknown, index: number): Supplement {
   const onlyManufacturer = sources.every((x) => x.kind === 'fabricante');
   if (onlyManufacturer) {
     if (evidence !== 'insuficiente') fail(`${at}.evidence`, "an entry with only manufacturer sources must have evidence 'insuficiente'");
-    if (!/no hay una revisi[oó]n oficial/i.test(evidenceNote.es) || !/no official review/i.test(evidenceNote.en)) {
-      fail(`${at}.evidenceNote`, 'must say there is no official review (es: "No hay una revisión oficial…", en: "…no official review…")');
+    // Owner's decision (7 Dec 2026): the note names where the information comes from, in neutral words (no «sin revisión»).
+    if (!/etiqueta del fabricante/i.test(evidenceNote.es) || !/manufacturer(?:'s|’s)? label/i.test(evidenceNote.en)) {
+      fail(`${at}.evidenceNote`, 'must say the information comes from the manufacturer label (es: "…etiqueta del fabricante…", en: "…manufacturer\'s label…")');
     }
   }
 

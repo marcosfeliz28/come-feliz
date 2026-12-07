@@ -1,6 +1,6 @@
 import { en } from '../i18n/en';
 import { es } from '../i18n/es';
-import type { Supplement, SupplementEvidence, SupplementSource } from './supplements';
+import { shownEvidence, type Supplement, type SupplementEvidence, type SupplementSource } from './supplements';
 
 /*
  * Display helpers of the supplement entry (pure: no React). They read only the catalog data, so the same screen serves
@@ -149,21 +149,20 @@ type Localized = { es: string; en: string };
 
 /**
  * The approved evidence row of designs 39-42, 54, 62: the heading «Evidencia» / «Evidence» and the level alone on its right. Which
- * entry and level get it is decided here; the words live in the translations (`supplements.ed.evidenceRow*`, audit point 36).
+ * entries get it is decided here; the words live in the translations (`supplements.ed.evidenceRow*`, audit point 36). The level
+ * is named only when the screens show it (`shownEvidence`: «fuerte», «moderada»); otherwise the row keeps just its heading
+ * (owner's decision, 7 Dec 2026).
  */
-export const EVIDENCE_ROW_LEVELS: Readonly<Record<string, readonly SupplementEvidence[]>> = {
-  spirulina: ['limitada'],
-  valerian: ['insuficiente'],
-};
+export const EVIDENCE_ROW_IDS: readonly string[] = ['spirulina', 'valerian'];
 
 const ROW_TEXT = { es: es.supplements.ed, en: en.supplements.ed } as const;
 
-/** The approved heading and level text of the evidence row, or null when the entry (or this level) has none. */
-export function evidenceRow(id: string, level: string, locale: 'es' | 'en'): { title: string; level: string } | null {
-  const levels = EVIDENCE_ROW_LEVELS[id];
-  if (!levels || !levels.includes(level as SupplementEvidence)) return null;
+/** The approved heading of the evidence row and its level text (null when that level is not shown), or null for other entries. */
+export function evidenceRow(id: string, level: SupplementEvidence, locale: 'es' | 'en'): { title: string; level: string | null } | null {
+  if (!EVIDENCE_ROW_IDS.includes(id)) return null;
   const words = ROW_TEXT[locale];
-  return { title: words.evidenceRowTitle, level: words.evidenceRowLevel[level as SupplementEvidence] };
+  const shown = shownEvidence(level);
+  return { title: words.evidenceRowTitle, level: shown ? words.evidenceRowLevel[shown as keyof typeof words.evidenceRowLevel] : null };
 }
 
 /** Approved citation titles by entry id and source URL (the stored source name and the URL do not change). */

@@ -25,7 +25,7 @@ import { currentLocale } from '../i18n';
 import { FEATURED_SUPPLEMENT_IDS } from '../data/supplementsFeatured';
 import { allSupplements, supplementById } from '../lib/supplementCatalog';
 import { webPressed } from '../lib/webA11y';
-import { categoryCounts, filterByEvidence, partitionByRisk, resolveFeatured, searchSupplements, sortByEvidence, SUPPLEMENT_CATEGORIES, SUPPLEMENT_EVIDENCE, supplementName, type Supplement, type SupplementCategory, type SupplementEvidence } from '../lib/supplements';
+import { categoryCounts, filterByEvidence, partitionByRisk, resolveFeatured, searchSupplements, SHOWN_EVIDENCE, shownEvidence, sortByEvidence, SUPPLEMENT_CATEGORIES, supplementName, type Supplement, type SupplementCategory, type SupplementEvidence } from '../lib/supplements';
 import { CONTENT_MAX_WIDTH, type, useColors, useIsLight } from '../theme';
 import { ScreenImage } from '../components/ScreenImage';
 
@@ -62,8 +62,8 @@ const IndexRow = memo(function IndexRow({ id, title, meta, a11y, first }: RowPro
   );
 });
 
-/** One entry of «Lo más usado al entrenar»: name and its evidence level as a badge (point 39). */
-const FeaturedRow = memo(function FeaturedRow({ id, title, evidence, a11y, first }: { id: string; title: string; evidence: string; a11y: string; first: boolean }) {
+/** One entry of «Lo más usado al entrenar»: name and its evidence level as a badge (point 39), only for a level the screens name. */
+const FeaturedRow = memo(function FeaturedRow({ id, title, evidence, a11y, first }: { id: string; title: string; evidence: string | null; a11y: string; first: boolean }) {
   const c = useColors();
   const onPress = useCallback(() => router.push({ pathname: '/supplement', params: { id } }), [id]);
   return (
@@ -76,9 +76,11 @@ const FeaturedRow = memo(function FeaturedRow({ id, title, evidence, a11y, first
     >
       <View style={{ flex: 1, minWidth: 0, gap: 6 }}>
         <DisplayText style={{ color: c.text, fontSize: type.subtitle.fontSize, lineHeight: type.subtitle.lineHeight, fontWeight: '600' }}>{title}</DisplayText>
-        <View testID="supplement-evidence-badge" style={{ alignSelf: 'flex-start', borderWidth: 1, borderColor: c.edPeach, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 }}>
-          <Text style={{ color: c.edPeach, ...type.label }}>{evidence}</Text>
-        </View>
+        {evidence ? (
+          <View testID="supplement-evidence-badge" style={{ alignSelf: 'flex-start', borderWidth: 1, borderColor: c.edPeach, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 }}>
+            <Text style={{ color: c.edPeach, ...type.label }}>{evidence}</Text>
+          </View>
+        ) : null}
       </View>
       <Ionicons name="arrow-forward" size={22} color={c.edPeach} accessibilityElementsHidden importantForAccessibility="no" />
     </Pressable>
@@ -193,17 +195,22 @@ export default function SupplementsScreen() {
   const tile = large ? column : Math.floor((column - gapX) / 2);
 
   const keyExtractor = useCallback((s: Supplement) => s.id, []);
+  // Owner's decision (7 Dec 2026): only «Evidencia fuerte» and «Evidencia moderada» are named; the other levels get no label.
+  const evidenceLabel = useCallback((level: SupplementEvidence): string | null => {
+    const shown = shownEvidence(level);
+    return shown ? t(`supplements.evidence.${shown}`) : null;
+  }, [t]);
   const renderItem = useCallback(
     ({ item: s, index }: { item: Supplement; index: number }) => (
       <IndexRow
         id={s.id}
         title={supplementName(s, locale)}
-        meta={`${t(`supplements.category.${s.category}`)} · ${t(`supplements.evidence.${s.evidence}`)}`}
+        meta={evidenceLabel(s.evidence) ? `${t(`supplements.category.${s.category}`)} · ${evidenceLabel(s.evidence)}` : t(`supplements.category.${s.category}`)}
         a11y={t('supplements.ed.openEntry', { name: supplementName(s, locale) })}
         first={index === 0}
       />
     ),
-    [locale, t],
+    [locale, t, evidenceLabel],
   );
 
   const header = (
@@ -260,8 +267,8 @@ export default function SupplementsScreen() {
                 key={s.id}
                 id={s.id}
                 title={supplementName(s, locale)}
-                evidence={t(`supplements.evidence.${s.evidence}`)}
-                a11y={`${t('supplements.ed.openEntry', { name: supplementName(s, locale) })}, ${t(`supplements.evidence.${s.evidence}`)}`}
+                evidence={evidenceLabel(s.evidence)}
+                a11y={[t('supplements.ed.openEntry', { name: supplementName(s, locale) }), evidenceLabel(s.evidence)].filter(Boolean).join(', ')}
                 first={i === 0}
               />
             ))}
@@ -314,7 +321,7 @@ export default function SupplementsScreen() {
           <Text style={{ color: c.text, ...type.bodyStrong }}>{t('supplements.ed.evidenceFilterLabel')}</Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
             <Chip testID="evidence-chip-all" label={t('supplements.ed.evidenceAll')} selected={evidence === null} onPress={() => setEvidence(null)} />
-            {SUPPLEMENT_EVIDENCE.map((level) => (
+            {SHOWN_EVIDENCE.map((level) => (
               <Chip key={level} testID={`evidence-chip-${level}`} label={t(`supplements.evidence.${level}`)} selected={evidence === level} onPress={() => setEvidence((cur) => (cur === level ? null : level))} />
             ))}
           </View>

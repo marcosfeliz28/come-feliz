@@ -1,5 +1,6 @@
 import batch01 from '../../data/supplements/batch-01.json';
 import { FORBIDDEN, parseSupplements, USE_FORBIDDEN } from '../supplements';
+import { negativeEvidencePhrase } from '../supplementWording';
 
 const hits = (list: { label: string; re: RegExp }[], text: string) => list.filter((f) => f.re.test(text)).map((f) => f.label);
 
@@ -33,11 +34,13 @@ describe('batch-01 with the new rules', () => {
     }
   });
 
-  it('reads berberine as limited evidence, with a cautious note', () => {
+  it('reads berberine as limited evidence, with a cautious note and no negative evidence wording (owner, 7 Dec 2026)', () => {
     const berberine = parsed.find((s) => s.id === 'berberine')!;
     expect(berberine.evidence).toBe('limitada');
-    expect(berberine.evidenceNote.es).toMatch(/limitada/);
-    expect(berberine.evidenceNote.en).toMatch(/limited/);
+    expect(berberine.evidenceNote.es).toMatch(/posiblemente eficaz/);
+    expect(berberine.evidenceNote.en).toMatch(/possibly effective/);
+    expect(negativeEvidencePhrase(berberine.evidenceNote.es, 'es', true)).toBeNull();
+    expect(negativeEvidencePhrase(berberine.evidenceNote.en, 'en', true)).toBeNull();
   });
 });
 
@@ -80,7 +83,7 @@ describe('wide information and manufacturer-label sources (owner decision, 24 No
     evidence: 'insuficiente',
     // The base entry's uses are rated from official sources; a label-only entry carries none (its level is the best use's).
     evidenceByUse: undefined,
-    evidenceNote: { es: 'No hay una revisión oficial; esta información viene de la etiqueta del fabricante.', en: 'There is no official review; this information comes from the manufacturer label (no official review).' },
+    evidenceNote: { es: 'Esta información viene de la etiqueta del fabricante.', en: "This information comes from the manufacturer's label." },
     dose: labelDose,
   };
   const ok = (e: unknown) => parseSupplements([e]);
@@ -127,8 +130,8 @@ describe('wide information and manufacturer-label sources (owner decision, 24 No
   it('refuses a manufacturer-only entry with evidence other than insuficiente', () => {
     expect(() => ok({ ...only, evidence: 'limitada' })).toThrow(/insuficiente/);
   });
-  it('refuses a manufacturer-only entry that does not say there is no official review', () => {
-    expect(() => ok({ ...only, evidenceNote: { es: 'Información que viene de la etiqueta.', en: 'Information that comes from the label.' } })).toThrow(/official review/);
+  it('refuses a manufacturer-only entry whose note does not say the information comes from the manufacturer label', () => {
+    expect(() => ok({ ...only, evidenceNote: { es: 'Información que viene de la etiqueta.', en: 'Information that comes from the label.' } })).toThrow(/manufacturer label/);
   });
   it('refuses digits in the new fields', () => {
     expect(() => ok({ ...base, howToTake: { es: 'Tomar 2 cápsulas con comida.', en: 'Take 2 capsules with food.' } })).toThrow(/digits/);

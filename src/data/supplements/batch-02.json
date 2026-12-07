@@ -139,8 +139,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "MedlinePlus la califica como posiblemente ineficaz contra la depresión. Para el insomnio, el síndrome premenstrual y otros usos no hay información fiable suficiente.",
-      "en": "MedlinePlus rates it as possibly ineffective for depression. For insomnia, premenstrual syndrome and other uses there is not enough reliable information."
+      "es": "MedlinePlus la califica como posiblemente ineficaz contra la depresión.",
+      "en": "MedlinePlus rates it as possibly ineffective for depression."
     },
     "cautions": {
       "es": [
@@ -230,8 +230,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "MedlinePlus la califica como posiblemente eficaz contra la depresión. Para otros usos, como el insomnio y la ansiedad, no hay información fiable suficiente.",
-      "en": "MedlinePlus rates it as possibly effective for depression. For other uses, such as insomnia and anxiety, there is not enough reliable information."
+      "es": "MedlinePlus la califica como posiblemente eficaz contra la depresión.",
+      "en": "MedlinePlus rates it as possibly effective for depression."
     },
     "cautions": {
       "es": [
@@ -322,20 +322,20 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "NCCIH dice que la evidencia del uso por la boca en la depresión no es concluyente y que los resultados en la osteoartritis son mixtos. Para otros usos la evidencia es insuficiente.",
-      "en": "NCCIH says the evidence for oral use in depression is not conclusive and that results for osteoarthritis are mixed. For other uses the evidence is insufficient."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [
         "Puede empeorar la manía si tienes trastorno bipolar.",
         "Puede interactuar con antidepresivos, L-triptófano, hierba de San Juan y levodopa.",
-        "No se ha establecido que sea segura en el embarazo, y los datos a largo plazo son limitados.",
+        "No se ha establecido que sea segura en el embarazo ni con un uso prolongado.",
         "No la uses para evitar ir al médico. Consulta con tu médico antes de tomarla."
       ],
       "en": [
         "It may worsen mania if you have bipolar disorder.",
         "It may interact with antidepressants, L-tryptophan, St. John's wort and levodopa.",
-        "Its safety in pregnancy has not been established, and long-term data are limited.",
+        "Its safety in pregnancy, or with long-term use, has not been established.",
         "Do not use it to avoid seeing a doctor. Talk with your doctor before taking it."
       ]
     },
@@ -501,8 +501,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus la califica como posiblemente ineficaz para el rendimiento deportivo. Para sus otros usos, incluido el COVID-19, no hay buena evidencia científica.",
-      "en": "MedlinePlus rates it as possibly ineffective for athletic performance. For its other uses, including COVID-19, there is no good scientific evidence."
+      "es": "MedlinePlus la califica como posiblemente ineficaz para el rendimiento deportivo.",
+      "en": "MedlinePlus rates it as possibly ineffective for athletic performance."
     },
     "cautions": {
       "es": [
@@ -595,8 +595,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "MedlinePlus la califica como posiblemente eficaz para la fiebre del heno (en aerosol nasal) y posiblemente ineficaz para enfermedad del corazón y colesterol alto. Para otros usos no hay evidencia suficiente.",
-      "en": "MedlinePlus rates it as possibly effective for hay fever (as a nasal spray) and possibly ineffective for heart disease and high cholesterol. For other uses the evidence is not enough."
+      "es": "MedlinePlus la califica como posiblemente eficaz para la fiebre del heno (en aerosol nasal) y posiblemente ineficaz para enfermedad del corazón y colesterol alto.",
+      "en": "MedlinePlus rates it as possibly effective for hay fever (as a nasal spray) and possibly ineffective for heart disease and high cholesterol."
     },
     "cautions": {
       "es": [
@@ -702,8 +702,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "MedlinePlus la califica como posiblemente eficaz para bajar un poco el riesgo de cáncer de próstata y posiblemente ineficaz para el cáncer de vejiga y la diabetes. Para otros usos no hay evidencia suficiente.",
-      "en": "MedlinePlus rates it as possibly effective for slightly lowering prostate cancer risk and possibly ineffective for bladder cancer and diabetes. For other uses the evidence is not enough."
+      "es": "MedlinePlus la califica como posiblemente eficaz para bajar un poco el riesgo de cáncer de próstata y posiblemente ineficaz para el cáncer de vejiga y la diabetes.",
+      "en": "MedlinePlus rates it as possibly effective for slightly lowering prostate cancer risk and possibly ineffective for bladder cancer and diabetes."
     },
     "cautions": {
       "es": [
@@ -789,8 +789,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "MedlinePlus la califica como posiblemente eficaz para la degeneración macular y las cataratas, y posiblemente ineficaz para varios problemas de bebés prematuros. Para otros usos no hay evidencia suficiente.",
-      "en": "MedlinePlus rates it as possibly effective for macular degeneration and cataracts, and possibly ineffective for several problems of premature babies. For other uses the evidence is not enough."
+      "es": "MedlinePlus la califica como posiblemente eficaz para la degeneración macular y las cataratas, y posiblemente ineficaz para varios problemas de bebés prematuros.",
+      "en": "MedlinePlus rates it as possibly effective for macular degeneration and cataracts, and possibly ineffective for several problems of premature babies."
     },
     "cautions": {
       "es": [
@@ -873,8 +873,8 @@
     "akaEn": ["boron", "boric acid"],
     "category": "minerales",
     "what": {
-      "es": "Elemento químico. El ácido bórico, una de sus formas, se ha usado contra las infecciones vaginales por hongos, aunque la evidencia es limitada.",
-      "en": "A chemical element. Boric acid, one of its forms, has been used for vaginal yeast infections, although the evidence is limited."
+      "es": "Elemento químico. El ácido bórico, una de sus formas, se ha usado contra las infecciones vaginales por hongos.",
+      "en": "A chemical element. Boric acid, one of its forms, has been used for vaginal yeast infections."
     },
     "usedFor": {
       "es": [
@@ -987,8 +987,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "MedlinePlus la califica como probablemente eficaz contra la pelagra (falta de vitamina B3) y posiblemente eficaz para el acné, la diabetes tipo 1 y la osteoartritis. Para otros usos no hay evidencia suficiente.",
-      "en": "MedlinePlus rates it as likely effective for pellagra (vitamin B3 deficiency) and possibly effective for acne, type 1 diabetes and osteoarthritis. For other uses the evidence is not enough."
+      "es": "MedlinePlus la califica como probablemente eficaz contra la pelagra (falta de vitamina B3) y posiblemente eficaz para el acné, la diabetes tipo 1 y la osteoartritis.",
+      "en": "MedlinePlus rates it as likely effective for pellagra (vitamin B3 deficiency) and possibly effective for acne, type 1 diabetes and osteoarthritis."
     },
     "cautions": {
       "es": [
@@ -1098,18 +1098,18 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "NCCIH dice que por la boca no parece aliviar el eczema, que probablemente no supera al placebo en el dolor de los senos y que no hay evidencia suficiente para apoyar su uso en ninguna condición.",
-      "en": "NCCIH says that by mouth it does not appear to relieve eczema, that it is probably no better than placebo for breast pain, and that there is not enough evidence to support its use for any condition."
+      "es": "NCCIH dice que por la boca no parece aliviar el eczema y que probablemente no supera al placebo en el dolor de los senos.",
+      "en": "NCCIH says that by mouth it does not appear to relieve eczema and that it is probably no better than placebo for breast pain."
     },
     "cautions": {
       "es": [
         "Puede causar dolor de estómago, náuseas y diarrea.",
-        "En embarazo y lactancia la evidencia no es concluyente, y no se ha establecido que sea seguro usarlo para provocar el parto.",
+        "No se ha establecido que sea seguro en el embarazo y la lactancia, ni para provocar el parto.",
         "Algunas hierbas y medicinas interactúan mal. Consulta con tu médico antes de usarlo."
       ],
       "en": [
         "It can cause stomach pain, nausea and diarrhea.",
-        "In pregnancy and breastfeeding the evidence is not conclusive, and its use to start labor has not been shown to be safe.",
+        "Its safety in pregnancy and breastfeeding, or to start labor, has not been established.",
         "Some herbs and medicines interact badly. Talk with your doctor before using it."
       ]
     },
@@ -1174,20 +1174,20 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "NCCIH dice que la investigación es limitada y de calidad variable. Un estudio sugiere que el polvo de la semilla mezclado con agua podría ayudar con el peso en adultos con sobrepeso, pero el aceite no pareció ayudar.",
-      "en": "NCCIH says research is limited and of varying quality. One trial suggests the seed powder mixed with water may help with weight in adults with overweight, but the oil did not appear to help."
+      "es": "Un estudio sugiere que el polvo de la semilla mezclado con agua podría ayudar con el peso en adultos con sobrepeso, pero el aceite no pareció ayudar.",
+      "en": "One trial suggests the seed powder mixed with water may help with weight in adults with overweight, but the oil did not appear to help."
     },
     "cautions": {
       "es": [
         "No comas semillas crudas o inmaduras: pueden tener compuestos tóxicos.",
         "En cantidades altas puede causar hinchazón, sensación de llenura y diarrea.",
-        "Algunos estudios sugieren que podría ser inseguro en el embarazo, aunque no es concluyente. Teóricamente puede interactuar con anticoagulantes.",
+        "Algunos estudios sugieren que podría ser inseguro en el embarazo. Teóricamente puede interactuar con anticoagulantes.",
         "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
       ],
       "en": [
         "Do not eat raw or unripe seeds: they may contain toxic compounds.",
         "In large amounts it can cause bloating, fullness and diarrhea.",
-        "Some studies suggest it may be unsafe in pregnancy, although this is not conclusive. It may theoretically interact with blood thinners.",
+        "Some studies suggest it may be unsafe in pregnancy. It may theoretically interact with blood thinners.",
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
@@ -1352,8 +1352,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "NCCIH dice que probablemente no ayuda con los síntomas urinarios de la próstata agrandada: una revisión de 2023 de 27 estudios halló poco o ningún beneficio. Para la caída del pelo hay muy poca evidencia.",
-      "en": "NCCIH says it is probably not helpful for urinary symptoms of an enlarged prostate: a 2023 review of 27 studies found little or no benefit. For hair loss there is very little evidence."
+      "es": "NCCIH dice que probablemente no ayuda con los síntomas urinarios de la próstata agrandada: una revisión de 2023 de 27 estudios halló poco o ningún beneficio.",
+      "en": "NCCIH says it is probably not helpful for urinary symptoms of an enlarged prostate: a 2023 review of 27 studies found little or no benefit."
     },
     "cautions": {
       "es": [
@@ -1439,13 +1439,13 @@
     "cautions": {
       "es": [
         "Por la boca se considera seguro en general. Cantidades muy grandes pueden causar malestar de estómago y diarrea.",
-        "La evidencia sobre su interacción con la warfarina es contradictoria: si la tomas, habla con tu médico.",
+        "Puede interactuar con la warfarina: si la tomas, habla con tu médico.",
         "Si crees que tienes una infección urinaria, ve al médico y no uses arándano en lugar de un tratamiento probado.",
         "Si estás embarazada o dando pecho, consulta con tu médico."
       ],
       "en": [
         "By mouth it is generally thought to be safe. Very large amounts can cause stomach upset and diarrhea.",
-        "Evidence on its interaction with warfarin is conflicting: if you take it, talk with your doctor.",
+        "It may interact with warfarin: if you take it, talk with your doctor.",
         "If you think you have a urinary infection, see a doctor and do not use cranberry in place of a proven treatment.",
         "If you are pregnant or breastfeeding, talk with your doctor."
       ]
@@ -1471,10 +1471,10 @@
     },
     "interactions": {
       "es": [
-        "Warfarina: la evidencia sobre la interacción es contradictoria; consulta si la tomas."
+        "Warfarina: posible interacción; consulta si la tomas."
       ],
       "en": [
-        "Warfarin: the evidence on the interaction is conflicting; ask your doctor if you take it."
+        "Warfarin: possible interaction; ask your doctor if you take it."
       ]
     },
     "foods": {
@@ -1526,8 +1526,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "NCCIH dice que no hay evidencia de buena calidad para saber si ayuda con la diabetes o los cólicos menstruales, y que los estudios sobre la leche materna tienen resultados mixtos.",
-      "en": "NCCIH says there is not enough high-quality evidence to know whether it helps with diabetes or menstrual cramps, and that studies on breast milk supply have mixed results."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [
@@ -1623,8 +1623,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "MedlinePlus los califica como posiblemente ineficaces para la enfermedad del corazón, las grasas altas en la sangre y la esclerosis múltiple. Para otros usos no hay información fiable.",
-      "en": "MedlinePlus rates them as possibly ineffective for heart disease, high blood fats and multiple sclerosis. For other uses there is no reliable information."
+      "es": "MedlinePlus los califica como posiblemente ineficaces para la enfermedad del corazón, las grasas altas en la sangre y la esclerosis múltiple.",
+      "en": "MedlinePlus rates them as possibly ineffective for heart disease, high blood fats and multiple sclerosis."
     },
     "cautions": {
       "es": [
@@ -1888,8 +1888,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus lo califica como posiblemente ineficaz para prevenir el COVID-19. Para sus otros usos no hay información fiable suficiente.",
-      "en": "MedlinePlus rates it as possibly ineffective for preventing COVID-19. For its other uses there is not enough reliable information."
+      "es": "MedlinePlus lo califica como posiblemente ineficaz para prevenir el COVID-19.",
+      "en": "MedlinePlus rates it as possibly ineffective for preventing COVID-19."
     },
     "cautions": {
       "es": [
@@ -1990,8 +1990,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "MedlinePlus lo califica como posiblemente eficaz para el eczema en niños cuando se aplica en la piel. Para obesidad, enfermedad del corazón y otros usos populares no hay buena evidencia científica.",
-      "en": "MedlinePlus rates it as possibly effective for eczema in children when applied to the skin. For obesity, heart disease and other popular uses there is no good scientific evidence."
+      "es": "MedlinePlus lo califica como posiblemente eficaz para el eczema en niños cuando se aplica en la piel.",
+      "en": "MedlinePlus rates it as possibly effective for eczema in children when applied to the skin."
     },
     "cautions": {
       "es": [
@@ -2074,8 +2074,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "MedlinePlus lo califica como probablemente eficaz solo para las convulsiones (epilepsia), con el producto con receta. Para la ansiedad, el dolor y otros usos no hay información fiable suficiente.",
-      "en": "MedlinePlus rates it as likely effective only for seizures (epilepsy), with the prescription product. For anxiety, pain and other uses there is not enough reliable information."
+      "es": "MedlinePlus lo califica como probablemente eficaz solo para las convulsiones (epilepsia), con el producto con receta.",
+      "en": "MedlinePlus rates it as likely effective only for seizures (epilepsy), with the prescription product."
     },
     "cautions": {
       "es": [
@@ -2168,8 +2168,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "MedlinePlus la califica como posiblemente eficaz para varias condiciones, como acné, fiebre del heno, diabetes, presión alta y colesterol alto. Para la mayoría de sus usos populares, incluido el COVID-19, no hay buena evidencia.",
-      "en": "MedlinePlus rates it as possibly effective for several conditions, such as acne, hay fever, diabetes, high blood pressure and high cholesterol. For most of its popular uses, including COVID-19, there is no good evidence."
+      "es": "MedlinePlus la califica como posiblemente eficaz para varias condiciones, como acné, fiebre del heno, diabetes, presión alta y colesterol alto.",
+      "en": "MedlinePlus rates it as possibly effective for several conditions, such as acne, hay fever, diabetes, high blood pressure and high cholesterol."
     },
     "cautions": {
       "es": [
@@ -2265,8 +2265,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus dice que no hay información fiable suficiente para saber si ayuda en alguno de sus usos, y que no hay buena evidencia científica para osteoartritis ni rendimiento deportivo.",
-      "en": "MedlinePlus says there is not enough reliable information to know whether it helps for any of its uses, and no good scientific evidence for osteoarthritis or athletic performance."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [
@@ -2344,8 +2344,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "MedlinePlus la califica como posiblemente eficaz para reducir un poco el dolor y mejorar el movimiento en la osteoartritis, con ciertos extractos. Para otros usos no hay información fiable suficiente.",
-      "en": "MedlinePlus rates it as possibly effective for somewhat reducing pain and improving movement in osteoarthritis, with certain extracts. For other uses there is not enough reliable information."
+      "es": "MedlinePlus la califica como posiblemente eficaz para reducir un poco el dolor y mejorar el movimiento en la osteoartritis, con ciertos extractos.",
+      "en": "MedlinePlus rates it as possibly effective for somewhat reducing pain and improving movement in osteoarthritis, with certain extracts."
     },
     "cautions": {
       "es": [
@@ -2424,8 +2424,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus dice que no hay información fiable suficiente para saber si ayuda en alguno de los usos que se le dan, y que no tiene beneficios comprobados.",
-      "en": "MedlinePlus says there is not enough reliable information to know whether it helps for any of its uses, and that it has no proven health benefits."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [
@@ -2504,8 +2504,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "MedlinePlus lo califica como posiblemente eficaz para el azúcar en la diabetes, el herpes labial y las llagas de la boca causadas por medicinas contra el cáncer. Para quemaduras y COVID-19 no hay buena evidencia.",
-      "en": "MedlinePlus rates it as possibly effective for blood sugar in diabetes, cold sores and mouth sores caused by cancer drugs. For burns and COVID-19 there is no good evidence."
+      "es": "MedlinePlus lo califica como posiblemente eficaz para el azúcar en la diabetes, el herpes labial y las llagas de la boca causadas por medicinas contra el cáncer.",
+      "en": "MedlinePlus rates it as possibly effective for blood sugar in diabetes, cold sores and mouth sores caused by cancer drugs."
     },
     "cautions": {
       "es": [
@@ -2589,8 +2589,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus dice que no hay información fiable suficiente para saber si ayuda con la obesidad ni con la caída del pelo, y que su seguridad como suplemento se desconoce.",
-      "en": "MedlinePlus says there is not enough reliable information to know whether it helps with obesity or hair loss, and that its safety as a supplement is unknown."
+      "es": "MedlinePlus dice que su seguridad como suplemento se desconoce.",
+      "en": "MedlinePlus says its safety as a supplement is unknown."
     },
     "cautions": {
       "es": [
@@ -2682,8 +2682,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus dice que no hay información fiable suficiente para saber si ayuda y que no hay buena evidencia científica para sus usos más comunes.",
-      "en": "MedlinePlus says there is not enough reliable information to know whether it helps and that there is no good scientific evidence for its most common uses."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [
@@ -2768,8 +2768,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus dice que no hay información fiable suficiente para saber si ayuda y que no hay buena evidencia científica para sus usos más comunes.",
-      "en": "MedlinePlus says there is not enough reliable information to know whether it helps and that there is no good scientific evidence for its most common uses."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [
@@ -2864,8 +2864,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus dice que no hay buena evidencia científica para esos usos y que no hay información fiable suficiente para saber si ayuda.",
-      "en": "MedlinePlus says there is no good scientific evidence for those uses and not enough reliable information to know whether it helps."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [
@@ -2953,8 +2953,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus dice que no hay información fiable suficiente para saber si ayuda y que no hay buena evidencia científica para la diabetes ni la obesidad.",
-      "en": "MedlinePlus says there is not enough reliable information to know whether it helps and that there is no good scientific evidence for diabetes or obesity."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [
@@ -3032,8 +3032,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus dice que el esteviósido y el rebaudiósido A son probablemente seguros como endulzantes de alimentos. Para usos medicinales no hay buena evidencia científica.",
-      "en": "MedlinePlus says stevioside and rebaudioside A are likely safe as food sweeteners. For medicinal uses there is no good scientific evidence."
+      "es": "MedlinePlus dice que el esteviósido y el rebaudiósido A son probablemente seguros como endulzantes de alimentos.",
+      "en": "MedlinePlus says stevioside and rebaudioside A are likely safe as food sweeteners."
     },
     "cautions": {
       "es": [
@@ -3213,8 +3213,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "MedlinePlus lo califica como posiblemente eficaz para el estreñimiento y el síndrome del intestino irritable. Para otros usos no hay información fiable suficiente.",
-      "en": "MedlinePlus rates it as possibly effective for constipation and irritable bowel syndrome. For other uses there is not enough reliable information."
+      "es": "MedlinePlus lo califica como posiblemente eficaz para el estreñimiento y el síndrome del intestino irritable.",
+      "en": "MedlinePlus rates it as possibly effective for constipation and irritable bowel syndrome."
     },
     "cautions": {
       "es": [
@@ -3293,8 +3293,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus dice que no hay información fiable suficiente para saber si ayuda y que no hay buena evidencia científica para ninguno de sus usos.",
-      "en": "MedlinePlus says there is not enough reliable information to know whether it helps and that there is no good scientific evidence for any of its uses."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [
@@ -3378,8 +3378,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "MedlinePlus la califica como posiblemente eficaz para la presión alta: el té o el extracto la bajan un poco. Para los otros usos no hay información fiable suficiente.",
-      "en": "MedlinePlus rates it as possibly effective for high blood pressure: the tea or extract lowers it slightly. For the other uses there is not enough reliable information."
+      "es": "MedlinePlus la califica como posiblemente eficaz para la presión alta: el té o el extracto la bajan un poco.",
+      "en": "MedlinePlus rates it as possibly effective for high blood pressure: the tea or extract lowers it slightly."
     },
     "cautions": {
       "es": [
@@ -3462,8 +3462,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus dice que no hay información fiable suficiente para saber si ayuda y que no hay buena evidencia científica para ninguno de sus usos.",
-      "en": "MedlinePlus says there is not enough reliable information to know whether it helps and that there is no good scientific evidence for any of its uses."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [
@@ -3547,8 +3547,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "MedlinePlus lo califica como posiblemente eficaz para las infecciones de las vías respiratorias altas, con un extracto específico. Para otros usos no hay información fiable suficiente.",
-      "en": "MedlinePlus rates it as possibly effective for upper airway infections, with a specific extract. For other uses there is not enough reliable information."
+      "es": "MedlinePlus lo califica como posiblemente eficaz para las infecciones de las vías respiratorias altas, con un extracto específico.",
+      "en": "MedlinePlus rates it as possibly effective for upper airway infections, with a specific extract."
     },
     "cautions": {
       "es": [
@@ -3630,8 +3630,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "NCCIH dice que no hay evidencia suficiente de que ayude en ninguna condición y que los estudios han documentado sus riesgos. Algunos países han restringido o prohibido estos productos.",
-      "en": "NCCIH says there is not enough evidence that it helps any condition and that studies have documented its risks. Some countries have restricted or banned these products."
+      "es": "NCCIH dice que los estudios han documentado sus riesgos. Algunos países han restringido o prohibido estos productos.",
+      "en": "NCCIH says studies have documented its risks. Some countries have restricted or banned these products."
     },
     "cautions": {
       "es": [
@@ -3724,8 +3724,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "NCCIH dice que no se ha demostrado que ayude en ninguna condición: los estudios para peso y rendimiento fueron pequeños y casi todos no hallaron beneficio.",
-      "en": "NCCIH says it has not been shown to help any condition: studies on weight and performance were small and mostly found no benefit."
+      "es": "NCCIH dice que casi todos los estudios para peso y rendimiento no hallaron beneficio.",
+      "en": "NCCIH says studies on weight and performance mostly found no benefit."
     },
     "cautions": {
       "es": [
@@ -3803,8 +3803,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "NCCIH dice que podría ayudar con la ansiedad, aunque tarda varias semanas en hacer efecto y no parece ayudar en el trastorno de ansiedad generalizada. Para otros usos la evidencia es insuficiente.",
-      "en": "NCCIH says it may help with anxiety, although it can take several weeks to work and does not appear helpful for generalized anxiety disorder. For other uses the evidence is insufficient."
+      "es": "NCCIH dice que podría ayudar con la ansiedad, aunque tarda varias semanas en hacer efecto y no parece ayudar en el trastorno de ansiedad generalizada.",
+      "en": "NCCIH says it may help with anxiety, although it can take several weeks to work and does not appear helpful for generalized anxiety disorder."
     },
     "cautions": {
       "es": [
@@ -3885,8 +3885,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "NCCIH dice que los estudios no han dado evidencia fiable suficiente para la mayoría de las condiciones. Estudios preliminares sugieren que un suplemento podría ayudar en la ansiedad generalizada con depresión.",
-      "en": "NCCIH says studies have not produced enough reliable evidence for most conditions. Preliminary studies suggest a supplement may help generalized anxiety disorder with depression."
+      "es": "Estudios preliminares sugieren que un suplemento podría ayudar en la ansiedad generalizada con depresión.",
+      "en": "Preliminary studies suggest a supplement may help generalized anxiety disorder with depression."
     },
     "cautions": {
       "es": [
@@ -3970,8 +3970,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "NCCIH dice que hay estudios pequeños sobre colesterol y presión: revisiones de 2020 y 2022 sugieren posibles beneficios en el LDL, los triglicéridos y la presión diastólica. Para heridas no hay evidencia suficiente.",
-      "en": "NCCIH says there are small studies on cholesterol and blood pressure: 2020 and 2022 reviews suggest possible benefits for LDL, triglycerides and diastolic pressure. For wounds the evidence is not enough."
+      "es": "NCCIH dice que hay estudios pequeños sobre colesterol y presión: revisiones de 2020 y 2022 sugieren posibles beneficios en el LDL, los triglicéridos y la presión diastólica.",
+      "en": "NCCIH says there are small studies on cholesterol and blood pressure: 2020 and 2022 reviews suggest possible benefits for LDL, triglycerides and diastolic pressure."
     },
     "cautions": {
       "es": [
@@ -4059,8 +4059,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "NCCIH dice que una revisión de 2023 de 22 estudios halló posible beneficio para los síntomas generales de la menopausia y los calores, pero no para la ansiedad ni la depresión. Para otros usos no hay datos suficientes.",
-      "en": "NCCIH says a 2023 review of 22 studies found possible benefit for overall menopause symptoms and hot flashes, but not for anxiety or depression. For other uses there are not enough data."
+      "es": "NCCIH dice que una revisión de 2023 de 22 estudios halló posible beneficio para los síntomas generales de la menopausia y los calores, pero no para la ansiedad ni la depresión.",
+      "en": "NCCIH says a 2023 review of 22 studies found possible benefit for overall menopause symptoms and hot flashes, but not for anxiety or depression."
     },
     "cautions": {
       "es": [
@@ -4215,8 +4215,8 @@
     "akaEn": ["pollen", "bee pollen"],
     "category": "otros",
     "what": {
-      "es": "Polen de flores que recogen las abejas obreras y mezclan con néctar y saliva de abeja. Podría estimular el sistema inmunitario, pero no está claro cómo.",
-      "en": "Flower pollen collected by worker bees and mixed with nectar and bee saliva. It may stimulate the immune system, but how is unclear."
+      "es": "Polen de flores que recogen las abejas obreras y mezclan con néctar y saliva de abeja. Podría estimular el sistema inmunitario.",
+      "en": "Flower pollen collected by worker bees and mixed with nectar and bee saliva. It may stimulate the immune system."
     },
     "usedFor": {
       "es": ["Energía y rendimiento deportivo", "Apoyar las defensas"],
@@ -4224,8 +4224,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus lo califica como posiblemente ineficaz para el rendimiento deportivo. Para sus otros usos, incluido el COVID-19, no hay buena evidencia científica.",
-      "en": "MedlinePlus rates it as possibly ineffective for athletic performance. For its other uses, including COVID-19, there is no good scientific evidence."
+      "es": "MedlinePlus lo califica como posiblemente ineficaz para el rendimiento deportivo.",
+      "en": "MedlinePlus rates it as possibly ineffective for athletic performance."
     },
     "cautions": {
       "es": [
@@ -4313,8 +4313,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "MedlinePlus la califica como posiblemente eficaz para el dolor de espalda y la osteoartritis. Para otros usos no hay información fiable suficiente.",
-      "en": "MedlinePlus rates it as possibly effective for back pain and osteoarthritis. For other uses there is not enough reliable information."
+      "es": "MedlinePlus la califica como posiblemente eficaz para el dolor de espalda y la osteoartritis.",
+      "en": "MedlinePlus rates it as possibly effective for back pain and osteoarthritis."
     },
     "cautions": {
       "es": [
@@ -4394,8 +4394,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "MedlinePlus la califica como posiblemente eficaz para el dolor de espalda baja. Para la mayoría de sus otros usos no hay buena evidencia científica.",
-      "en": "MedlinePlus rates it as possibly effective for low back pain. For most of its other uses there is no good scientific evidence."
+      "es": "MedlinePlus la califica como posiblemente eficaz para el dolor de espalda baja.",
+      "en": "MedlinePlus rates it as possibly effective for low back pain."
     },
     "cautions": {
       "es": [

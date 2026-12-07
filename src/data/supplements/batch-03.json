@@ -30,8 +30,8 @@
     },
     "evidence": "fuerte",
     "evidenceNote": {
-      "es": "Es un nutriente esencial; su falta causa deficiencia. La fuente oficial da cantidades de referencia para adultos. Para otros usos no hay buena evidencia.",
-      "en": "It is an essential nutrient; too little causes deficiency. The official source gives reference amounts for adults. For other uses there is no good evidence."
+      "es": "Es un nutriente esencial; su falta causa deficiencia. La fuente oficial da cantidades de referencia para adultos.",
+      "en": "It is an essential nutrient; too little causes deficiency. The official source gives reference amounts for adults."
     },
     "cautions": {
       "es": [
@@ -132,8 +132,8 @@
     },
     "evidence": "fuerte",
     "evidenceNote": {
-      "es": "Es un nutriente esencial; la fuente oficial da cantidades de referencia para adultos. Para otros usos como suplemento no hay buena evidencia.",
-      "en": "It is an essential nutrient; the official source gives reference amounts for adults. For other uses as a supplement there is no good evidence."
+      "es": "Es un nutriente esencial; la fuente oficial da cantidades de referencia para adultos.",
+      "en": "It is an essential nutrient; the official source gives reference amounts for adults."
     },
     "cautions": {
       "es": [
@@ -221,8 +221,8 @@
     },
     "evidence": "fuerte",
     "evidenceNote": {
-      "es": "Es un nutriente esencial; la fuente oficial da cantidades de referencia para adultos y un límite superior. Para otros usos no hay buena evidencia.",
-      "en": "It is an essential nutrient; the official source gives reference amounts for adults and an upper limit. For other uses there is no good evidence."
+      "es": "Es un nutriente esencial; la fuente oficial da cantidades de referencia para adultos y un límite superior.",
+      "en": "It is an essential nutrient; the official source gives reference amounts for adults and an upper limit."
     },
     "cautions": {
       "es": [
@@ -333,8 +333,8 @@
     },
     "evidence": "fuerte",
     "evidenceNote": {
-      "es": "Es un nutriente esencial; la fuente oficial da cantidades de referencia para adultos y un límite superior. Para otros usos no hay buena evidencia.",
-      "en": "It is an essential nutrient; the official source gives reference amounts for adults and an upper limit. For other uses there is no good evidence."
+      "es": "Es un nutriente esencial; la fuente oficial da cantidades de referencia para adultos y un límite superior.",
+      "en": "It is an essential nutrient; the official source gives reference amounts for adults and an upper limit."
     },
     "cautions": {
       "es": [
@@ -435,8 +435,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "La fuente oficial habla de la vitamina B6 en general, no de esta forma. Para la forma activa en suplementos la evidencia es limitada.",
-      "en": "The official source covers vitamin B6 in general, not this form. For the active form in supplements the evidence is limited."
+      "es": "La fuente oficial habla de la vitamina B6 en general, no de esta forma.",
+      "en": "The official source covers vitamin B6 in general, not this form."
     },
     "cautions": {
       "es": [
@@ -652,8 +652,8 @@
     },
     "evidence": "fuerte",
     "evidenceNote": {
-      "es": "El folato es un nutriente esencial y la fuente oficial da cantidades para adultos. La fuente no compara las formas, así que la diferencia con el ácido fólico no está probada.",
-      "en": "Folate is an essential nutrient and the official source gives amounts for adults. The source does not compare the forms, so any difference from folic acid is not proven."
+      "es": "El folato es un nutriente esencial y la fuente oficial da cantidades para adultos.",
+      "en": "Folate is an essential nutrient and the official source gives amounts for adults."
     },
     "cautions": {
       "es": [
@@ -748,8 +748,8 @@
     },
     "evidence": "fuerte",
     "evidenceNote": {
-      "es": "La vitamina B12 es esencial; la fuente oficial da cantidades para adultos. No compara las formas, así que la ventaja de la metilcobalamina no está probada.",
-      "en": "Vitamin B12 is essential; the official source gives amounts for adults. It does not compare the forms, so any advantage of methylcobalamin is not proven."
+      "es": "La vitamina B12 es esencial; la fuente oficial da cantidades para adultos.",
+      "en": "Vitamin B12 is essential; the official source gives amounts for adults."
     },
     "cautions": {
       "es": [
@@ -835,8 +835,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "La fuente oficial da una ingesta adecuada para adultos y un límite superior; también dice que hay pocos datos sobre cuánta colina se necesita en cada etapa de la vida.",
-      "en": "The official source gives an adequate intake for adults and an upper limit; it also notes there is little data on how much choline is needed at each life stage."
+      "es": "La fuente oficial da una ingesta adecuada para adultos y un límite superior.",
+      "en": "The official source gives an adequate intake for adults and an upper limit."
     },
     "cautions": {
       "es": [
@@ -946,8 +946,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "La fuente oficial da una ingesta adecuada para adultos y no establece un límite superior. Para otros usos no hay buena evidencia.",
-      "en": "The official source gives an adequate intake for adults and sets no upper limit. For other uses there is no good evidence."
+      "es": "La fuente oficial da una ingesta adecuada para adultos y no establece un límite superior.",
+      "en": "The official source gives an adequate intake for adults and sets no upper limit."
     },
     "cautions": {
       "es": [
@@ -1051,8 +1051,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "La fuente oficial da una ingesta adecuada para adultos y no puede establecer un límite superior. Para el azúcar en la sangre los estudios dan resultados mezclados.",
-      "en": "The official source gives an adequate intake for adults and could not set an upper limit. For blood sugar the studies give mixed results."
+      "es": "La fuente oficial da una ingesta adecuada para adultos y no puede establecer un límite superior.",
+      "en": "The official source gives an adequate intake for adults and could not set an upper limit."
     },
     "cautions": {
       "es": [
@@ -1147,8 +1147,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Es un mineral esencial, pero su falta es rara con una alimentación normal. Para usarlo como suplemento fuera de la deficiencia no hay buena evidencia.",
-      "en": "It is an essential mineral, but deficiency is rare with a normal diet. For use as a supplement outside of deficiency there is no good evidence."
+      "es": "Es un mineral esencial, pero su falta es rara con una alimentación normal.",
+      "en": "It is an essential mineral, but deficiency is rare with a normal diet."
     },
     "cautions": {
       "es": [
@@ -1261,8 +1261,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "La fuente oficial da una ingesta adecuada y un límite superior para adultos. Para otros usos como suplemento la evidencia es limitada.",
-      "en": "The official source gives an adequate intake and an upper limit for adults. For other uses as a supplement the evidence is limited."
+      "es": "La fuente oficial da una ingesta adecuada y un límite superior para adultos.",
+      "en": "The official source gives an adequate intake and an upper limit for adults."
     },
     "cautions": {
       "es": [
@@ -1369,8 +1369,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Es un mineral esencial y su falta es rara. La fuente oficial no da evidencia para usos adicionales como suplemento.",
-      "en": "It is an essential mineral and deficiency is rare. The official source gives no evidence for additional uses as a supplement."
+      "es": "Es un mineral esencial y su falta es rara.",
+      "en": "It is an essential mineral and deficiency is rare."
     },
     "cautions": {
       "es": [
@@ -1481,8 +1481,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "MedlinePlus califica las sales de fosfato como eficaces para preparar el colon antes de una colonoscopía y para el fosfato bajo en la sangre. Para la mayoría de los otros usos la evidencia es insuficiente.",
-      "en": "MedlinePlus rates phosphate salts as effective for bowel cleansing before colonoscopy and for low blood phosphate. For most other uses the evidence is insufficient."
+      "es": "MedlinePlus califica las sales de fosfato como eficaces para preparar el colon antes de una colonoscopía y para el fosfato bajo en la sangre.",
+      "en": "MedlinePlus rates phosphate salts as effective for bowel cleansing before colonoscopy and for low blood phosphate."
     },
     "cautions": {
       "es": [
@@ -1601,8 +1601,8 @@
     ],
     "category": "minerales",
     "what": {
-      "es": "Elemento que está en plantas, granos integrales y agua. No se sabe con claridad cuánto necesita el cuerpo ni qué hace exactamente en las personas.",
-      "en": "An element found in plants, whole grains and water. It is not clear how much the body needs or exactly what it does in people."
+      "es": "Elemento que está en plantas, granos integrales y agua.",
+      "en": "An element found in plants, whole grains and water."
     },
     "usedFor": {
       "es": [
@@ -1616,8 +1616,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "La fuente oficial no establece una ingesta adecuada ni un límite superior para adultos. La evidencia sobre suplementos es insuficiente.",
-      "en": "The official source sets no adequate intake and no upper limit for adults. The evidence for supplements is insufficient."
+      "es": "La fuente oficial no establece una ingesta adecuada ni un límite superior para adultos.",
+      "en": "The official source sets no adequate intake and no upper limit for adults."
     },
     "cautions": {
       "es": [
@@ -1688,8 +1688,8 @@
     ],
     "category": "minerales",
     "what": {
-      "es": "Elemento en cantidades muy pequeñas que aparece en alimentos como hongos, mariscos y cereales. Su papel exacto en el cuerpo humano no está claro.",
-      "en": "An element in very small amounts found in foods such as mushrooms, shellfish and cereals. Its exact role in the human body is not clear."
+      "es": "Elemento en cantidades muy pequeñas que aparece en alimentos como hongos, mariscos y cereales.",
+      "en": "An element in very small amounts found in foods such as mushrooms, shellfish and cereals."
     },
     "usedFor": {
       "es": [
@@ -1703,8 +1703,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "La evidencia en personas es escasa. La fuente oficial no da una cantidad recomendada, solo un límite superior.",
-      "en": "Evidence in people is scarce. The official source gives no recommended amount, only an upper limit."
+      "es": "La fuente oficial no da una cantidad recomendada, solo un límite superior.",
+      "en": "The official source gives no recommended amount, only an upper limit."
     },
     "cautions": {
       "es": [
@@ -1813,8 +1813,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "La fuente oficial da cantidades de magnesio para adultos, pero no compara las formas. Para usos específicos del suplemento la evidencia es limitada.",
-      "en": "The official source gives magnesium amounts for adults but does not compare forms. For specific supplement uses the evidence is limited."
+      "es": "La fuente oficial da cantidades de magnesio para adultos, pero no compara las formas.",
+      "en": "The official source gives magnesium amounts for adults but does not compare forms."
     },
     "cautions": {
       "es": [
@@ -1951,8 +1951,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "La fuente oficial da cantidades de magnesio para adultos, pero no compara las formas. Para usos específicos del suplemento la evidencia es limitada.",
-      "en": "The official source gives magnesium amounts for adults but does not compare forms. For specific supplement uses the evidence is limited."
+      "es": "La fuente oficial da cantidades de magnesio para adultos, pero no compara las formas.",
+      "en": "The official source gives magnesium amounts for adults but does not compare forms."
     },
     "cautions": {
       "es": [
@@ -2084,8 +2084,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "La fuente oficial da cantidades de magnesio para adultos, pero no compara las formas. Para usos específicos del suplemento la evidencia es limitada.",
-      "en": "The official source gives magnesium amounts for adults but does not compare forms. For specific supplement uses the evidence is limited."
+      "es": "La fuente oficial da cantidades de magnesio para adultos, pero no compara las formas.",
+      "en": "The official source gives magnesium amounts for adults but does not compare forms."
     },
     "cautions": {
       "es": [
@@ -2201,8 +2201,8 @@
     ],
     "category": "minerales",
     "what": {
-      "es": "Magnesio unido al ácido treónico, una forma que se vende como suplemento. La evidencia sobre esta forma en personas es limitada.",
-      "en": "Magnesium bound to threonic acid, a form sold as a supplement. Evidence for this form in people is limited."
+      "es": "Magnesio unido al ácido treónico, una forma que se vende como suplemento.",
+      "en": "Magnesium bound to threonic acid, a form sold as a supplement."
     },
     "usedFor": {
       "es": [
@@ -2216,8 +2216,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "La fuente oficial da cantidades de magnesio para adultos, pero no habla de esta forma. La evidencia en personas sobre el cerebro es insuficiente.",
-      "en": "The official source gives magnesium amounts for adults but does not cover this form. The evidence in people for brain effects is insufficient."
+      "es": "La fuente oficial da cantidades de magnesio para adultos, pero no habla de esta forma.",
+      "en": "The official source gives magnesium amounts for adults but does not cover this form."
     },
     "cautions": {
       "es": [
@@ -2861,8 +2861,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "El zinc es esencial. Para otros usos como suplemento la evidencia es limitada, y la fuente oficial da cantidades para adultos y un límite superior.",
-      "en": "Zinc is essential. For other uses as a supplement the evidence is limited, and the official source gives amounts for adults and an upper limit."
+      "es": "El zinc es esencial, y la fuente oficial da cantidades para adultos y un límite superior.",
+      "en": "Zinc is essential, and the official source gives amounts for adults and an upper limit."
     },
     "cautions": {
       "es": [
@@ -2970,8 +2970,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "La fuente oficial da cantidades de potasio para adultos, pero no habla de esta forma en particular. Para usos médicos específicos la evidencia es limitada.",
-      "en": "The official source gives potassium amounts for adults but does not cover this specific form. For specific medical uses the evidence is limited."
+      "es": "La fuente oficial da cantidades de potasio para adultos, pero no habla de esta forma en particular.",
+      "en": "The official source gives potassium amounts for adults but does not cover this specific form."
     },
     "cautions": {
       "es": [
@@ -3087,8 +3087,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "La fuente oficial da cantidades diarias para adultos y un límite superior. Para otros usos como suplemento no hay buena evidencia.",
-      "en": "The official source gives daily amounts for adults and an upper limit. For other uses as a supplement there is no good evidence."
+      "es": "La fuente oficial da cantidades diarias para adultos y un límite superior.",
+      "en": "The official source gives daily amounts for adults and an upper limit."
     },
     "cautions": {
       "es": [
@@ -3189,23 +3189,23 @@
     ],
     "category": "minerales",
     "what": {
-      "es": "Líquido con partículas muy pequeñas de plata en suspensión. Se vende en internet como suplemento, aunque no está comprobado que sea útil.",
-      "en": "A liquid with tiny silver particles suspended in it. It is sold online as a supplement, although it has not been shown to be useful."
+      "es": "Líquido con partículas muy pequeñas de plata en suspensión. Se vende en internet como suplemento.",
+      "en": "A liquid with tiny silver particles suspended in it. It is sold online as a supplement."
     },
     "usedFor": {
       "es": [
-        "Se promociona en internet para infecciones, pero no hay evidencia que lo respalde",
+        "Se promociona en internet para infecciones",
         "Sin usos comprobados; la FDA advierte que no es seguro ni eficaz"
       ],
       "en": [
-        "Promoted online for infections, but there is no evidence to support this",
+        "Promoted online for infections",
         "No proven uses; the FDA warns it is not safe or effective"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "La fuente dice que no hay evidencia clínica que respalde sus usos, y que la FDA advierte que no es seguro ni eficaz para ninguna enfermedad.",
-      "en": "The source says there is no clinical evidence supporting its uses, and that the FDA warns it is not safe or effective for any disease."
+      "es": "La fuente dice que la FDA advierte que no es seguro ni eficaz para ninguna enfermedad.",
+      "en": "The source says the FDA warns it is not safe or effective for any disease."
     },
     "cautions": {
       "es": [
@@ -3305,8 +3305,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "MedlinePlus la califica como probablemente eficaz para el colesterol alto y las enfermedades del corazón, y posiblemente eficaz para la diabetes. Para otros usos no hay buena evidencia.",
-      "en": "MedlinePlus rates it as likely effective for high cholesterol and heart disease, and possibly effective for diabetes. For other uses there is no good evidence."
+      "es": "MedlinePlus la califica como probablemente eficaz para el colesterol alto y las enfermedades del corazón, y posiblemente eficaz para la diabetes.",
+      "en": "MedlinePlus rates it as likely effective for high cholesterol and heart disease, and possibly effective for diabetes."
     },
     "cautions": {
       "es": [
@@ -3414,8 +3414,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "La fuente dice que no hay información confiable suficiente para saber si ayuda en sus usos. Beberla se considera probablemente segura.",
-      "en": "The source says there is not enough reliable information to know whether it helps for its uses. Drinking it is considered likely safe."
+      "es": "Beberla se considera probablemente segura.",
+      "en": "Drinking it is considered likely safe."
     },
     "cautions": {
       "es": [
@@ -3513,18 +3513,18 @@
     },
     "usedFor": {
       "es": [
-        "Usos populares para la tiroides, sin evidencia suficiente",
-        "Usos populares para el estreñimiento, sin evidencia suficiente"
+        "Usos populares para la tiroides",
+        "Usos populares para el estreñimiento"
       ],
       "en": [
-        "Popular uses for the thyroid, without enough evidence",
-        "Popular uses for constipation, without enough evidence"
+        "Popular uses for the thyroid",
+        "Popular uses for constipation"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus dice que no hay información confiable suficiente para saber si ayuda. Su yodo puede ser peligroso para personas con problemas de tiroides.",
-      "en": "MedlinePlus says there is not enough reliable information to know whether it helps. Its iodine can be dangerous for people with thyroid problems."
+      "es": "Su yodo puede ser peligroso para personas con problemas de tiroides.",
+      "en": "Its iodine can be dangerous for people with thyroid problems."
     },
     "cautions": {
       "es": [

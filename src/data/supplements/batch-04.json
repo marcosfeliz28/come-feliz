@@ -1928,8 +1928,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "La FDA advierte que se ha relacionado con presión alta, problemas del corazón e infarto. No hay evidencia de que sea seguro ni de que ayude al rendimiento.",
-      "en": "The FDA warns it has been linked to high blood pressure, heart problems and heart attack. There is no evidence that it is safe or that it helps performance."
+      "es": "La FDA advierte que se ha relacionado con presión alta, problemas del corazón e infarto. No se ha establecido que sea seguro.",
+      "en": "The FDA warns it has been linked to high blood pressure, heart problems and heart attack. Its safety has not been established."
     },
     "cautions": {
       "es": [
@@ -2023,8 +2023,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "La FDA ha publicado advertencias sobre productos que lo contienen. No hay evidencia suficiente de que sea seguro ni de que ayude al rendimiento.",
-      "en": "The FDA has published warnings about products that contain it. There is not enough evidence that it is safe or that it helps performance."
+      "es": "La FDA ha publicado advertencias sobre productos que lo contienen. No se ha establecido que sea seguro.",
+      "en": "The FDA has published warnings about products that contain it. Its safety has not been established."
     },
     "cautions": {
       "es": [
@@ -2204,8 +2204,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "La FDA ha publicado advertencias sobre productos con higenamina. No hay evidencia clara de que sea seguro ni de que ayude al rendimiento.",
-      "en": "The FDA has published warnings about products with higenamine. There is no clear evidence that it is safe or that it helps performance."
+      "es": "La FDA ha publicado advertencias sobre productos con higenamina. No se ha establecido que sea seguro.",
+      "en": "The FDA has published warnings about products with higenamine. Its safety has not been established."
     },
     "cautions": {
       "es": [
@@ -2279,8 +2279,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "La FDA incluye la hordenina en su lista de ingredientes, con advertencias sobre productos que la contienen. No hay evidencia suficiente de que ayude al rendimiento.",
-      "en": "The FDA includes hordenine in its ingredient list, with warnings about products that contain it. There is not enough evidence that it helps performance."
+      "es": "La FDA incluye la hordenina en su lista de ingredientes, con advertencias sobre productos que la contienen.",
+      "en": "The FDA includes hordenine in its ingredient list, with warnings about products that contain it."
     },
     "cautions": {
       "es": [
@@ -2370,8 +2370,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "La FDA dice que estos productos han causado reacciones que ponen la vida en riesgo, como daño al hígado. No hay evidencia suficiente de que sean seguros.",
-      "en": "The FDA says these products have caused life-threatening reactions, including liver damage. There is not enough evidence that they are safe."
+      "es": "La FDA dice que estos productos han causado reacciones que ponen la vida en riesgo, como daño al hígado. No se ha establecido que sean seguros.",
+      "en": "The FDA says these products have caused life-threatening reactions, including liver damage. Their safety has not been established."
     },
     "cautions": {
       "es": [
@@ -2468,8 +2468,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "NCCIH dice que su uso puede no ser seguro y que hay casos de daño grave al hígado. La evidencia de que ayude con el peso es limitada.",
-      "en": "NCCIH says its use may not be safe and that there have been cases of serious liver damage. The evidence that it helps with weight is limited."
+      "es": "NCCIH dice que su uso puede no ser seguro y que hay casos de daño grave al hígado.",
+      "en": "NCCIH says its use may not be safe and that there have been cases of serious liver damage."
     },
     "cautions": {
       "es": [
@@ -2580,8 +2580,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "NCCIH dice que ninguno de los estudios ha mostrado que sea eficaz para el control de peso.",
-      "en": "NCCIH says no studies have shown it to be effective for weight control."
+      "es": "NCCIH dice que los estudios no lo hallaron eficaz para el control de peso.",
+      "en": "NCCIH says studies have not found it effective for weight control."
     },
     "cautions": {
       "es": [
@@ -2680,8 +2680,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "MedlinePlus dice que es posiblemente segura por poco tiempo, pero no hay buena evidencia de que funcione para el sueño ni la ansiedad.",
-      "en": "MedlinePlus says it is possibly safe for short-term use, but there is no good scientific evidence that it works for sleep or anxiety."
+      "es": "MedlinePlus dice que es posiblemente segura por poco tiempo.",
+      "en": "MedlinePlus says it is possibly safe for short-term use."
     },
     "cautions": {
       "es": [
@@ -2770,8 +2770,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus dice que no hay buena evidencia científica para sus usos.",
-      "en": "MedlinePlus says there is no good scientific evidence for its uses."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [
@@ -2861,8 +2861,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "NCCIH dice que hay pocas investigaciones que sugieren efectos en la ansiedad y el sueño, pero no son concluyentes.",
-      "en": "NCCIH says a small amount of research suggests effects on anxiety and sleep, but the conclusions are not definite."
+      "es": "NCCIH dice que algunas investigaciones sugieren efectos en la ansiedad y el sueño.",
+      "en": "NCCIH says some research suggests effects on anxiety and sleep."
     },
     "cautions": {
       "es": [
@@ -2948,8 +2948,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "NCCIH dice que los resultados para los sofocos y los huesos son inconsistentes y que no hay evidencia concluyente.",
-      "en": "NCCIH says the results for hot flashes and bones are inconsistent and there is no conclusive evidence."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [
@@ -3029,8 +3029,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "NCCIH dice que hay pocos estudios pequeños. Algunos sugieren efectos en los sofocos y la memoria, pero no son concluyentes.",
-      "en": "NCCIH says there are few small studies. Some suggest effects on hot flashes and memory, but they are not conclusive."
+      "es": "NCCIH dice que algunos estudios pequeños sugieren efectos en los sofocos y la memoria.",
+      "en": "NCCIH says some small studies suggest effects on hot flashes and memory."
     },
     "cautions": {
       "es": [
@@ -3306,8 +3306,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "NCCIH dice que no hay evidencia convincente para ninguna condición de salud; los estudios son sobre todo de laboratorio.",
-      "en": "NCCIH says there is no compelling evidence for any health condition; the studies are mostly laboratory studies."
+      "es": "NCCIH dice que los estudios son sobre todo de laboratorio.",
+      "en": "NCCIH says the studies are mostly laboratory studies."
     },
     "cautions": {
       "es": [
@@ -3396,8 +3396,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "NCCIH dice que los estudios para la migraña son pequeños y dan resultados inconsistentes; para otros usos hay poca o ninguna evidencia.",
-      "en": "NCCIH says the migraine studies are small and give inconsistent results; for other uses there is little or no evidence."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [
@@ -3490,8 +3490,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "NCCIH dice que no hay suficiente evidencia de alta calidad para usarla en ninguna condición de salud.",
-      "en": "NCCIH says there is not enough high-quality evidence to use it for any health condition."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [
@@ -3588,8 +3588,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "Health Canada indica que ciertas cantidades de EPA y DHA pueden apoyar la salud del corazón y los triglicéridos; no cita evidencia para otros usos.",
-      "en": "Health Canada says certain amounts of EPA and DHA may support heart health and triglyceride levels; it cites no evidence for other uses."
+      "es": "Health Canada indica que ciertas cantidades de EPA y DHA pueden apoyar la salud del corazón y los triglicéridos.",
+      "en": "Health Canada says certain amounts of EPA and DHA may support heart health and triglyceride levels."
     },
     "cautions": {
       "es": [
@@ -3678,8 +3678,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada indica que puede apoyar la salud cognitiva; la evidencia para memoria y ánimo es limitada y no concluyente.",
-      "en": "Health Canada says it may support cognitive health; evidence for memory and mood is limited and not conclusive."
+      "es": "Health Canada indica que puede apoyar la salud cognitiva.",
+      "en": "Health Canada says it may support cognitive health."
     },
     "cautions": {
       "es": [
@@ -3761,8 +3761,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada indica que puede apoyar la función del hígado; no hay evidencia sólida de otros beneficios en la monografía.",
-      "en": "Health Canada says it may support liver function; the monograph gives no strong evidence for other benefits."
+      "es": "Health Canada indica que puede apoyar la función del hígado.",
+      "en": "Health Canada says it may support liver function."
     },
     "cautions": {
       "es": [
@@ -4132,8 +4132,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada lista usos para la piel y los ojos, incluida la fatiga visual; la evidencia de estos usos es limitada.",
-      "en": "Health Canada lists uses for skin and eyes, including eye strain; the evidence for these uses is limited."
+      "es": "Health Canada lista usos para la piel y los ojos, incluida la fatiga visual.",
+      "en": "Health Canada lists uses for skin and eyes, including eye strain."
     },
     "cautions": {
       "es": [
@@ -4218,8 +4218,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada lista usos de recuperación y apoyo tras estrés físico; no hay evidencia sólida que lo respalde en la monografía.",
-      "en": "Health Canada lists uses for recovery and support after physical stress; the monograph gives no strong supporting evidence."
+      "es": "Health Canada lista usos de recuperación y apoyo tras estrés físico.",
+      "en": "Health Canada lists uses for recovery and support after physical stress."
     },
     "cautions": {
       "es": [
@@ -4342,8 +4342,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada lista usos para apoyar el sistema inmune y las vías respiratorias superiores; no cita evidencia clínica sólida.",
-      "en": "Health Canada lists uses to support the immune system and upper airways; it cites no strong clinical evidence."
+      "es": "Health Canada lista usos para apoyar el sistema inmune y las vías respiratorias superiores.",
+      "en": "Health Canada lists uses to support the immune system and upper airways."
     },
     "cautions": {
       "es": [

@@ -22,8 +22,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para este compuesto.",
-      "en": "There is no official review; this information comes from the manufacturer's label. There is no official amount for this compound."
+      "es": "Esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para este compuesto.",
+      "en": "This information comes from the manufacturer's label. There is no official amount for this compound."
     },
     "cautions": {
       "es": [
@@ -107,8 +107,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada solo acepta el uso como antioxidante, con tope de cantidad y límite de tiempo. No hay pruebas firmes de otros beneficios.",
-      "en": "Health Canada only accepts use as an antioxidant, with an amount limit and a time limit. There is no firm proof of other benefits."
+      "es": "Health Canada solo acepta el uso como antioxidante, con tope de cantidad y límite de tiempo.",
+      "en": "Health Canada only accepts use as an antioxidant, with an amount limit and a time limit."
     },
     "cautions": {
       "es": [
@@ -195,8 +195,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para este compuesto.",
-      "en": "There is no official review; this information comes from the manufacturer's label. There is no official amount for this compound."
+      "es": "Esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para este compuesto.",
+      "en": "This information comes from the manufacturer's label. There is no official amount for this compound."
     },
     "cautions": {
       "es": [
@@ -278,19 +278,17 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para este compuesto.",
-      "en": "There is no official review; this information comes from the manufacturer's label. There is no official amount for this compound."
+      "es": "Esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para este compuesto.",
+      "en": "This information comes from the manufacturer's label. There is no official amount for this compound."
     },
     "cautions": {
       "es": [
         "Esto no es un consejo médico: la etiqueta pide consultar con un médico si estás embarazada, dando pecho, tomas medicinas o tienes una enfermedad.",
-        "No sigas esquemas con cantidades muy altas que circulan en internet sin hablar con tu médico.",
-        "Los estudios en personas son pocos."
+        "No sigas esquemas con cantidades muy altas que circulan en internet sin hablar con tu médico."
       ],
       "en": [
         "This is not medical advice: the label asks you to talk with a doctor if you are pregnant, breastfeeding, take medicines or have a medical condition.",
-        "Do not follow schemes with very high amounts found online without talking with your doctor.",
-        "Studies in people are few."
+        "Do not follow schemes with very high amounts found online without talking with your doctor."
       ]
     },
     "sources": [
@@ -363,8 +361,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para este compuesto.",
-      "en": "There is no official review; this information comes from the manufacturer's label. There is no official amount for this compound."
+      "es": "Esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para este compuesto.",
+      "en": "This information comes from the manufacturer's label. There is no official amount for this compound."
     },
     "cautions": {
       "es": [
@@ -448,8 +446,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para esta forma.",
-      "en": "There is no official review; this information comes from the manufacturer's label. There is no official amount for this form."
+      "es": "Esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para esta forma.",
+      "en": "This information comes from the manufacturer's label. There is no official amount for this form."
     },
     "cautions": {
       "es": [
@@ -533,8 +531,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para este compuesto.",
-      "en": "There is no official review; this information comes from the manufacturer's label. There is no official amount for this compound."
+      "es": "Esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para este compuesto.",
+      "en": "This information comes from the manufacturer's label. There is no official amount for this compound."
     },
     "cautions": {
       "es": [
@@ -618,8 +616,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "Health Canada acepta el ubiquinol para el corazón y como antioxidante, con topes de cantidad. No se ha probado que sea mejor que la CoQ10 común.",
-      "en": "Health Canada accepts ubiquinol for the heart and as an antioxidant, with amount limits. It has not been proven better than regular CoQ10."
+      "es": "Health Canada acepta el ubiquinol para el corazón y como antioxidante, con topes de cantidad.",
+      "en": "Health Canada accepts ubiquinol for the heart and as an antioxidant, with amount limits."
     },
     "cautions": {
       "es": [
@@ -810,8 +808,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para este producto.",
-      "en": "There is no official review; this information comes from the manufacturer's label. There is no official amount for this product."
+      "es": "Esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para este producto.",
+      "en": "This information comes from the manufacturer's label. There is no official amount for this product."
     },
     "cautions": {
       "es": [
@@ -895,8 +893,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "Health Canada acepta la forma R con un tope de la mitad de lo que acepta para la mezcla DL. No hay prueba de que la forma R sea mejor.",
-      "en": "Health Canada accepts the R form with a limit of half of what it accepts for the DL mix. There is no proof the R form is better."
+      "es": "Health Canada acepta la forma R con un tope de la mitad de lo que acepta para la mezcla DL.",
+      "en": "Health Canada accepts the R form with a limit of half of what it accepts for the DL mix."
     },
     "cautions": {
       "es": [
@@ -983,8 +981,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para este compuesto.",
-      "en": "There is no official review; this information comes from the manufacturer's label. There is no official amount for this compound."
+      "es": "Esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para este compuesto.",
+      "en": "This information comes from the manufacturer's label. There is no official amount for this compound."
     },
     "cautions": {
       "es": [
@@ -1066,8 +1064,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para este compuesto.",
-      "en": "There is no official review; this information comes from the manufacturer's label. There is no official amount for this compound."
+      "es": "Esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para este compuesto.",
+      "en": "This information comes from the manufacturer's label. There is no official amount for this compound."
     },
     "cautions": {
       "es": [
@@ -1151,8 +1149,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para este producto.",
-      "en": "There is no official review; this information comes from the manufacturer's label. There is no official amount for this product."
+      "es": "Esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para este producto.",
+      "en": "This information comes from the manufacturer's label. There is no official amount for this product."
     },
     "cautions": {
       "es": [
@@ -1236,8 +1234,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para esta mezcla.",
-      "en": "There is no official review; this information comes from the manufacturer's label. There is no official amount for this blend."
+      "es": "Esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para esta mezcla.",
+      "en": "This information comes from the manufacturer's label. There is no official amount for this blend."
     },
     "cautions": {
       "es": [
@@ -1319,8 +1317,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "La fuente respalda el calcio en general. No hay una revisión oficial del bisglicinato como producto aparte, ni prueba de que se absorba mejor.",
-      "en": "The source supports calcium in general. There is no official review of bisglycinate as a separate product, nor proof it absorbs better."
+      "es": "La fuente respalda el calcio en general.",
+      "en": "The source supports calcium in general."
     },
     "cautions": {
       "es": [
@@ -1875,8 +1873,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "La fuente respalda el magnesio en general. No hay una revisión oficial del aspartato como producto aparte.",
-      "en": "The source supports magnesium in general. There is no official review of aspartate as a separate product."
+      "es": "La fuente respalda el magnesio en general.",
+      "en": "The source supports magnesium in general."
     },
     "cautions": {
       "es": [
@@ -2106,8 +2104,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "La fuente respalda el selenio en general, con un tope. El exceso de selenio es dañino. No hay una revisión oficial de la levadura como producto aparte.",
-      "en": "The source supports selenium in general, with an upper limit. Too much selenium is harmful. There is no official review of yeast as a separate product."
+      "es": "La fuente respalda el selenio en general, con un tope. El exceso de selenio es dañino.",
+      "en": "The source supports selenium in general, with an upper limit. Too much selenium is harmful."
     },
     "cautions": {
       "es": [
@@ -2214,8 +2212,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "Health Canada lo acepta como fuente de vitamina C. No hay pruebas de que sea mejor que el ácido ascórbico, y aporta sodio.",
-      "en": "Health Canada accepts it as a source of vitamin C. There is no proof it is better than ascorbic acid, and it provides sodium."
+      "es": "Health Canada lo acepta como fuente de vitamina C.",
+      "en": "Health Canada accepts it as a source of vitamin C."
     },
     "cautions": {
       "es": [
@@ -2322,8 +2320,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "La fuente respalda la riboflavina en general. MedlinePlus dice que no se conoce ningún envenenamiento por riboflavina. No hay prueba de que esta forma sea mejor.",
-      "en": "The source supports riboflavin in general. MedlinePlus says there is no known poisoning from riboflavin. There is no proof this form is better."
+      "es": "La fuente respalda la riboflavina en general. MedlinePlus dice que no se conoce ningún envenenamiento por riboflavina.",
+      "en": "The source supports riboflavin in general. MedlinePlus says there is no known poisoning from riboflavin."
     },
     "cautions": {
       "es": [
@@ -2419,17 +2417,17 @@
     "usedFor": {
       "es": [
         "Se ha estudiado en hombres que entrenan fuerza, con resultados que no muestran beneficio",
-        "Se ha estudiado su efecto sobre las hormonas, con resultados mixtos"
+        "Se ha estudiado su efecto sobre las hormonas"
       ],
       "en": [
         "Studied in men who do strength training, with results that show no benefit",
-        "Studied for its effect on hormones, with mixed results"
+        "Studied for its effect on hormones"
       ]
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Una revisión sistemática halló 4 estudios en humanos con resultados inconsistentes y de baja calidad. En hombres que entrenan fuerza, un ensayo de 12 semanas no mostró cambios en la testosterona. No hay respaldo para promesas hormonales.",
-      "en": "A systematic review found 4 human studies with inconsistent, low-quality results. In men who train with weights, a 12-week trial showed no change in testosterone. There is no support for hormone claims."
+      "es": "En hombres que entrenan fuerza, un ensayo de 12 semanas no mostró cambios en la testosterona.",
+      "en": "In men who train with weights, a 12-week trial showed no change in testosterone."
     },
     "cautions": {
       "es": [
@@ -2562,10 +2560,10 @@
     },
     "usedFor": {
       "es": [
-        "Se ha estudiado para la resistencia muscular, con evidencia limitada"
+        "Se ha estudiado para la resistencia muscular"
       ],
       "en": [
-        "Studied for muscle endurance, with limited evidence"
+        "Studied for muscle endurance"
       ]
     },
     "evidence": "limitada",
@@ -2699,8 +2697,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "La revisión dice que parte del ingrediente se degrada a creatinina al digerirse. La creatina del músculo subió, pero menos que con la monohidratada, y no hay evidencia de que sea mejor.",
-      "en": "The review says some of the ingredient breaks down into creatinine during digestion. Muscle creatine rose, but less than with the monohydrate, and there is no evidence it is better."
+      "es": "La revisión dice que parte del ingrediente se degrada a creatinina al digerirse. La creatina del músculo subió, pero menos que con la monohidratada.",
+      "en": "The review says some of the ingredient breaks down into creatinine during digestion. Muscle creatine rose, but less than with the monohydrate."
     },
     "cautions": {
       "es": [
@@ -2832,8 +2830,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "La revisión dice que no dio mayores cambios en creatina del músculo, composición corporal, fuerza ni capacidad anaeróbica que la monohidratada..",
-      "en": "The review says it did not give greater changes in muscle creatine, body composition, strength or anaerobic capacity than the monohydrate.."
+      "es": "La revisión dice que no dio mayores cambios en creatina del músculo, composición corporal, fuerza ni capacidad anaeróbica que la monohidratada.",
+      "en": "The review says it did not give greater changes in muscle creatine, body composition, strength or anaerobic capacity than the monohydrate."
     },
     "cautions": {
       "es": [
@@ -2955,16 +2953,16 @@
     },
     "usedFor": {
       "es": [
-        "Se ha estudiado para fuerza, potencia y resistencia muscular, con evidencia limitada"
+        "Se ha estudiado para fuerza, potencia y resistencia muscular"
       ],
       "en": [
-        "Studied for strength, power and muscle endurance, with limited evidence"
+        "Studied for strength, power and muscle endurance"
       ]
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "La revisión dice que no hay evidencia de que sea más biodisponible, eficaz o segura que la monohidratada, y que hay evidencia limitada de que sea igual de eficaz.",
-      "en": "The review says there is no evidence it is more bioavailable, effective or safe than the monohydrate, and limited evidence it is as effective."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [
@@ -3213,16 +3211,16 @@
     },
     "usedFor": {
       "es": [
-        "La fuente no encontró estudios que respalden un uso concreto"
+        "Se vende como una forma de creatina"
       ],
       "en": [
-        "The source found no studies that back a specific use"
+        "Sold as a form of creatine"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "La revisión clasifica el malato de creatina como sin evidencia disponible: no resume estudios sobre su eficacia ni seguridad.",
-      "en": "The review classes creatine malate as having no available evidence: it summarizes no studies on its efficacy or safety."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [
@@ -3339,16 +3337,16 @@
     },
     "usedFor": {
       "es": [
-        "Se ha estudiado en ejercicio intermitente de alta intensidad, con evidencia limitada"
+        "Se ha estudiado en ejercicio intermitente de alta intensidad"
       ],
       "en": [
-        "Studied in intermittent high-intensity exercise, with limited evidence"
+        "Studied in intermittent high-intensity exercise"
       ]
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "La revisión dice que mejoró un ejercicio intermitente de agarre, pero hay evidencia contradictoria para el ejercicio de resistencia.",
-      "en": "The review says it improved an intermittent handgrip exercise, but there is conflicting evidence for endurance exercise."
+      "es": "La revisión dice que mejoró un ejercicio intermitente de agarre.",
+      "en": "The review says it improved an intermittent handgrip exercise."
     },
     "cautions": {
       "es": [
@@ -3469,17 +3467,17 @@
     "usedFor": {
       "es": [
         "Se ha estudiado en pacientes con quemaduras, cirugía o desnutrición",
-        "Se ha propuesto para la masa muscular en adultos mayores, pero no se ha probado"
+        "Se ha propuesto para la masa muscular en adultos mayores"
       ],
       "en": [
         "Studied in patients with burns, surgery or malnutrition",
-        "Proposed for muscle mass in older adults, but not tested"
+        "Proposed for muscle mass in older adults"
       ]
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "La revisión dice que faltan pruebas de su efecto en la masa y función muscular de adultos mayores. Los estudios en humanos son de pacientes, no de deportistas, y no informan efectos secundarios.",
-      "en": "The review says evidence of its effect on muscle mass and function in older adults is lacking. The human studies are in patients, not athletes, and do not report side effects."
+      "es": "Los estudios en humanos son de pacientes, no de deportistas, y no informan efectos secundarios.",
+      "en": "The human studies are in patients, not athletes, and do not report side effects."
     },
     "cautions": {
       "es": [
@@ -3538,8 +3536,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Un ensayo pequeño en 24 hombres entrenados halló más potencia en los últimos sprints y menos lactato con una toma única. Otro ensayo de 8 semanas no halló efecto en el rendimiento aeróbico ni anaeróbico. Los resultados son mixtos.",
-      "en": "A small trial in 24 trained men found more power in the later sprints and less lactate after a single intake. Another 8-week trial found no effect on aerobic or anaerobic performance. Results are mixed."
+      "es": "Un ensayo pequeño en 24 hombres entrenados halló más potencia en los últimos sprints y menos lactato con una toma única. Otro ensayo de 8 semanas no halló efecto en el rendimiento aeróbico ni anaeróbico.",
+      "en": "A small trial in 24 trained men found more power in the later sprints and less lactate after a single intake. Another 8-week trial found no effect on aerobic or anaerobic performance."
     },
     "cautions": {
       "es": [
@@ -3593,17 +3591,17 @@
     "usedFor": {
       "es": [
         "Se ha estudiado por sus efectos en el ánimo y la alerta",
-        "Se ha estudiado para la tos, sin pruebas definitivas"
+        "Se ha estudiado para la tos"
       ],
       "en": [
         "Studied for its effects on mood and alertness",
-        "Studied for cough, without definitive evidence"
+        "Studied for cough"
       ]
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "La revisión dice que parece segura en humanos y con menos efectos no deseados que la cafeína, pero reconoce que gran parte de la evidencia es preliminar y que no hay datos suficientes para otros usos.",
-      "en": "The review says it appears safe in humans and has fewer unwanted effects than caffeine, but admits much of the evidence is preliminary and there are not enough data for other uses."
+      "es": "La revisión dice que parece segura en humanos y con menos efectos no deseados que la cafeína.",
+      "en": "The review says it appears safe in humans and has fewer unwanted effects than caffeine."
     },
     "cautions": {
       "es": [
@@ -3756,8 +3754,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "Los estudios, pequeños y de corto plazo, indican que se digiere despacio y que produce una respuesta de síntesis muscular menor que la del suero de leche en hombres jóvenes. Falta evidencia a largo plazo.",
-      "en": "Small, short-term studies indicate it digests slowly and gives a smaller muscle protein synthesis response than whey in young men. Long-term evidence is lacking."
+      "es": "Los estudios, pequeños y de corto plazo, indican que se digiere despacio y que produce una respuesta de síntesis muscular menor que la del suero de leche en hombres jóvenes.",
+      "en": "Small, short-term studies indicate it digests slowly and gives a smaller muscle protein synthesis response than whey in young men."
     },
     "cautions": {
       "es": [
@@ -3814,11 +3812,11 @@
     },
     "usedFor": {
       "es": [
-        "Se ha estudiado antes de carreras y natación, con resultados mixtos",
+        "Se ha estudiado antes de carreras y natación",
         "Se ha estudiado para subir el pH de la sangre"
       ],
       "en": [
-        "Studied before running and swimming, with mixed results",
+        "Studied before running and swimming",
         "Studied for raising blood pH"
       ]
     },
@@ -3955,17 +3953,17 @@
     "usedFor": {
       "es": [
         "Se ha estudiado en pocos ensayos pequeños para la fuerza muscular",
-        "Se ha estudiado combinado con ejercicio, con resultados mixtos"
+        "Se ha estudiado combinado con ejercicio"
       ],
       "en": [
         "Studied in a few small trials for muscle strength",
-        "Studied combined with exercise, with mixed results"
+        "Studied combined with exercise"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Una revisión sistemática dice que los estudios en humanos son pequeños, a menudo sin aleatorizar y con cantidades distintas, y que no hay protocolo estándar ni evidencia clínica suficiente. Un ensayo halló que frenó adaptaciones aeróbicas con ciclismo.",
-      "en": "A systematic review says the human studies are small, often not randomized and use different amounts, and there is no standard protocol or enough clinical evidence. One trial found it blunted aerobic adaptations with cycling."
+      "es": "Un ensayo halló que frenó adaptaciones aeróbicas con ciclismo.",
+      "en": "One trial found it blunted aerobic adaptations with cycling."
     },
     "cautions": {
       "es": [
@@ -4022,21 +4020,21 @@
     ],
     "category": "rendimiento",
     "what": {
-      "es": "Esteroide vegetal (sapogenina). La versión que se vende en suplementos, 5-alfa-hidroxi-laxogenina, es sintética y se anuncia como anabólica; no hay datos en humanos.",
-      "en": "A plant steroid (sapogenin). The version sold in supplements, 5-alpha-hydroxy-laxogenin, is synthetic and is advertised as anabolic; there are no human data."
+      "es": "Esteroide vegetal (sapogenina). La versión que se vende en suplementos, 5-alfa-hidroxi-laxogenina, es sintética y se anuncia como anabólica.",
+      "en": "A plant steroid (sapogenin). The version sold in supplements, 5-alpha-hydroxy-laxogenin, is synthetic and is advertised as anabolic."
     },
     "usedFor": {
       "es": [
-        "No hay estudios en humanos; solo pruebas en células de laboratorio"
+        "Se ha estudiado en células de laboratorio"
       ],
       "en": [
-        "There are no human studies; only lab cell tests"
+        "Studied in lab cell tests"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "El artículo dice que no hay datos en humanos y que la forma que se vende es sintética. En células, a concentraciones altas activó el receptor de andrógenos, lo que plantea dudas de seguridad. Está en una lista de la FDA desde 2019.",
-      "en": "The article says there are no human data and the form sold is synthetic. In cells, at high concentrations, it activated the androgen receptor, which raises safety concerns. It has been on an FDA list since 2019."
+      "es": "En células, a concentraciones altas activó el receptor de andrógenos, lo que plantea dudas de seguridad. Está en una lista de la FDA desde 2019.",
+      "en": "In cells, at high concentrations, it activated the androgen receptor, which raises safety concerns. It has been on an FDA list since 2019."
     },
     "cautions": {
       "es": [
@@ -4147,11 +4145,11 @@
     "usedFor": {
       "es": [
         "Se ha estudiado antes del ejercicio por su efecto más suave sobre el azúcar en sangre",
-        "Se ha estudiado en ejercicio de resistencia, con resultados mixtos"
+        "Se ha estudiado en ejercicio de resistencia"
       ],
       "en": [
         "Studied before exercise for its gentler effect on blood sugar",
-        "Studied in endurance exercise, with mixed results"
+        "Studied in endurance exercise"
       ]
     },
     "evidence": "limitada",
@@ -4311,16 +4309,16 @@
     },
     "usedFor": {
       "es": [
-        "Se ha estudiado antes del ejercicio de resistencia aeróbica, con resultados inconsistentes"
+        "Se ha estudiado antes del ejercicio de resistencia aeróbica"
       ],
       "en": [
-        "Studied before endurance exercise, with inconsistent results"
+        "Studied before endurance exercise"
       ]
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Aumenta el agua del cuerpo, pero los estudios no muestran una mejora constante del rendimiento: un ensayo de 5 km en calor no halló mejora. Una guía de entrenadores deportivos no la recomienda por los efectos secundarios y la evidencia insuficiente.",
-      "en": "It increases body water, but studies do not show a consistent performance gain: a 5-km trial in the heat found none. A guideline of athletic trainers does not recommend it because of side effects and insufficient evidence."
+      "es": "Aumenta el agua del cuerpo, pero los estudios no muestran una mejora constante del rendimiento: un ensayo de 5 km en calor no halló mejora. Una guía de entrenadores deportivos no la recomienda por sus efectos secundarios.",
+      "en": "It increases body water, but studies do not show a consistent performance gain: a 5-km trial in the heat found none. A guideline of athletic trainers does not recommend it because of its side effects."
     },
     "cautions": {
       "es": [
@@ -4400,12 +4398,10 @@
     },
     "cautions": {
       "es": [
-        "Si estás embarazada, dando pecho, tienes enfermedad de los riñones o tomas medicamentos, consulta con tu médico antes de usarlo.",
-        "No hay evidencia clara de que el ácido libre sea mejor que la sal de calcio."
+        "Si estás embarazada, dando pecho, tienes enfermedad de los riñones o tomas medicamentos, consulta con tu médico antes de usarlo."
       ],
       "en": [
-        "If you are pregnant, breast-feeding, have kidney disease or take medicines, ask your doctor before using it.",
-        "There is no clear evidence that the free acid is better than the calcium salt."
+        "If you are pregnant, breast-feeding, have kidney disease or take medicines, ask your doctor before using it."
       ]
     },
     "sources": [
@@ -4486,11 +4482,11 @@
     },
     "usedFor": {
       "es": [
-        "Se ha estudiado con entrenamiento de fuerza, con resultados mixtos y sin cambio en la masa muscular",
+        "Se ha estudiado con entrenamiento de fuerza, sin cambio en la masa muscular",
         "Se ha estudiado en la señal de crecimiento del músculo tras ejercicio"
       ],
       "en": [
-        "Studied with strength training, with mixed results and no change in muscle mass",
+        "Studied with strength training, with no change in muscle mass",
         "Studied for muscle growth signaling after exercise"
       ]
     },

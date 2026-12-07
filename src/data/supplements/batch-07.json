@@ -30,8 +30,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada lo reconoce como antioxidante y describe usos tradicionales. Hay pocos estudios en personas, así que la evidencia es limitada.",
-      "en": "Health Canada recognizes it as an antioxidant and lists traditional uses. There are few human studies, so the evidence is limited."
+      "es": "Health Canada lo reconoce como antioxidante y describe usos tradicionales.",
+      "en": "Health Canada recognizes it as an antioxidant and lists traditional uses."
     },
     "cautions": {
       "es": [
@@ -122,8 +122,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada solo lo reconoce con usos tradicionales. No hay evidencia suficiente en personas para estos usos.",
-      "en": "Health Canada recognizes it only with traditional uses. There is not enough human evidence for these uses."
+      "es": "Health Canada solo lo reconoce con usos tradicionales.",
+      "en": "Health Canada recognizes it only with traditional uses."
     },
     "cautions": {
       "es": [
@@ -206,8 +206,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada solo la reconoce con usos tradicionales. No hay pruebas suficientes en personas para confirmar estos usos.",
-      "en": "Health Canada recognizes it only with traditional uses. There is not enough human evidence to confirm these uses."
+      "es": "Health Canada solo la reconoce con usos tradicionales.",
+      "en": "Health Canada recognizes it only with traditional uses."
     },
     "cautions": {
       "es": [
@@ -303,8 +303,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada la incluye con uso tradicional herbal para esos fines. Eso no prueba que funcione; la evidencia científica es limitada.",
-      "en": "Health Canada lists it for those uses as traditional herbal medicine. That does not prove it works; the scientific evidence is limited."
+      "es": "Health Canada la incluye con uso tradicional herbal para esos fines.",
+      "en": "Health Canada lists it for those uses as traditional herbal medicine."
     },
     "cautions": {
       "es": [
@@ -488,8 +488,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada la reconoce sobre todo por su uso tradicional y herbolario. La evidencia en personas es limitada.",
-      "en": "Health Canada recognizes it mainly for traditional and herbal use. The evidence in people is limited."
+      "es": "Health Canada la reconoce sobre todo por su uso tradicional y herbolario.",
+      "en": "Health Canada recognizes it mainly for traditional and herbal use."
     },
     "cautions": {
       "es": [
@@ -662,8 +662,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada lo reconoce como fuente de antioxidantes y por su uso tradicional. La evidencia en personas es limitada.",
-      "en": "Health Canada recognizes it as a source of antioxidants and for traditional use. The evidence in people is limited."
+      "es": "Health Canada lo reconoce como fuente de antioxidantes y por su uso tradicional.",
+      "en": "Health Canada recognizes it as a source of antioxidants and for traditional use."
     },
     "cautions": {
       "es": [
@@ -745,8 +745,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Salud Canadá lo autoriza para estos usos, pero el monógrafo no resume estudios en personas. La evidencia es limitada.",
-      "en": "Health Canada allows it for these uses, but the monograph does not summarize studies in people. The evidence is limited."
+      "es": "Salud Canadá lo autoriza para estos usos.",
+      "en": "Health Canada allows it for these uses."
     },
     "cautions": {
       "es": [
@@ -836,8 +836,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "La fuente la describe sobre todo como uso tradicional. El monógrafo no resume estudios en personas, así que la evidencia es limitada.",
-      "en": "The source describes it mostly as traditional use. The monograph does not summarize studies in people, so the evidence is limited."
+      "es": "La fuente la describe sobre todo como uso tradicional.",
+      "en": "The source describes it mostly as traditional use."
     },
     "cautions": {
       "es": [
@@ -931,8 +931,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Salud Canadá la lista como uso tradicional, pero el monógrafo no resume estudios en personas. La evidencia no es suficiente.",
-      "en": "Health Canada lists it as traditional use, but the monograph does not summarize studies in people. The evidence is not enough."
+      "es": "Salud Canadá la lista como uso tradicional.",
+      "en": "Health Canada lists it as traditional use."
     },
     "cautions": {
       "es": [
@@ -1015,8 +1015,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Salud Canadá lo autoriza para estos usos en hombres adultos, pero el monógrafo no resume estudios en personas. La evidencia es limitada.",
-      "en": "Health Canada allows it for these uses in adult men, but the monograph does not summarize studies in people. The evidence is limited."
+      "es": "Salud Canadá lo autoriza para estos usos en hombres adultos.",
+      "en": "Health Canada allows it for these uses in adult men."
     },
     "cautions": {
       "es": [
@@ -1211,8 +1211,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "MedlinePlus califica el gel de árnica como posiblemente eficaz para la artrosis de manos o rodillas. Para sangrado, moretones e hinchazón tras cirugía no hay buena evidencia.",
-      "en": "MedlinePlus rates arnica gel as possibly effective for osteoarthritis of the hand or knee. For bleeding, bruising and swelling after surgery there is no good evidence."
+      "es": "MedlinePlus califica el gel de árnica como posiblemente eficaz para la artrosis de manos o rodillas.",
+      "en": "MedlinePlus rates arnica gel as possibly effective for osteoarthritis of the hand or knee."
     },
     "cautions": {
       "es": [
@@ -1285,18 +1285,18 @@
     },
     "usedFor": {
       "es": [
-        "Uso popular para la tos y los problemas respiratorios (sin evidencia suficiente)",
+        "Uso popular para la tos y los problemas respiratorios",
         "Aroma en pequeñas cantidades en la comida"
       ],
       "en": [
-        "Popular use for cough and breathing problems (not enough evidence)",
+        "Popular use for cough and breathing problems",
         "Small amounts as a food flavoring"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus dice que no hay buena evidencia de que el eucalipto ayude con el asma, la bronquitis o la gripe.",
-      "en": "MedlinePlus says there is no good evidence that eucalyptus helps with asthma, bronchitis or flu."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [
@@ -1369,18 +1369,18 @@
     },
     "usedFor": {
       "es": [
-        "Uso popular para el resfriado y la neumonía (sin evidencia suficiente)",
+        "Uso popular para el resfriado y la neumonía",
         "Uso popular como repelente de insectos"
       ],
       "en": [
-        "Popular use for colds and pneumonia (not enough evidence)",
+        "Popular use for colds and pneumonia",
         "Popular use as an insect repellent"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "MedlinePlus dice que no hay buena evidencia para sus usos y que el aceite es probablemente inseguro por vía oral.",
-      "en": "MedlinePlus says there is no good evidence for its uses and that the oil is likely unsafe by mouth."
+      "es": "MedlinePlus dice que el aceite es probablemente inseguro por vía oral.",
+      "en": "MedlinePlus says the oil is likely unsafe by mouth."
     },
     "cautions": {
       "es": [

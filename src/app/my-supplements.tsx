@@ -24,7 +24,7 @@ import { todayKey } from '../lib/dates';
 import { formatTime } from '../lib/format';
 import { ensurePermission } from '../lib/notifications';
 import { supplementById } from '../lib/supplementCatalog';
-import { supplementName, type Supplement } from '../lib/supplements';
+import { shownEvidence, supplementName, type Supplement } from '../lib/supplements';
 import { supplementsShareText } from '../lib/supplementsTaking';
 import { useSupplementsTaking } from '../lib/useSupplementsTaking';
 import { useApp } from '../store/app';
@@ -121,7 +121,7 @@ export default function MySupplementsScreen() {
                   style={({ pressed }) => ({ flex: 1, minWidth: 0, minHeight: 64, justifyContent: 'center', opacity: pressed ? 0.7 : 1 })}
                 >
                   <Text style={{ color: c.text, ...type.subtitle }}>{supplementName(s, locale)}</Text>
-                  <Meta>{t(`supplements.evidence.${s.evidence}`)}</Meta>
+                  {shownEvidence(s.evidence) ? <Meta>{t(`supplements.evidence.${s.evidence}`)}</Meta> : null}
                 </Pressable>
                 <Pressable
                   testID="my-supplement-remove"

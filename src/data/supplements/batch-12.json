@@ -12,11 +12,11 @@
     },
     "usedFor": {
       "es": [
-        "Se ha estudiado durante ejercicio prolongado, con resultados mixtos",
+        "Se ha estudiado durante ejercicio prolongado",
         "Se ha estudiado por su respuesta de glucosa e insulina"
       ],
       "en": [
-        "Studied during prolonged exercise, with mixed results",
+        "Studied during prolonged exercise",
         "Studied for its glucose and insulin response"
       ]
     },
@@ -100,8 +100,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Una revisión dice que varios estudios en humanos apoyan su uso en el manejo del peso, pero pide mejores estudios y extractos estandarizados. Otra revisión no halló estudios que muestren un efecto anabólico.",
-      "en": "A review says several human studies support its use in weight management, but calls for better studies and standardized extracts. Another review found no studies showing an anabolic effect."
+      "es": "Una revisión dice que varios estudios en humanos apoyan su uso en el manejo del peso, pero pide mejores estudios y extractos estandarizados.",
+      "en": "A review says several human studies support its use in weight management, but calls for better studies and standardized extracts."
     },
     "cautions": {
       "es": [
@@ -152,10 +152,10 @@
     },
     "usedFor": {
       "es": [
-        "No hay estudios en humanos; un estudio en ratas no halló que sea una fuente útil de creatina"
+        "Un estudio en ratas no halló que sea una fuente útil de creatina"
       ],
       "en": [
-        "There are no human studies; one rat study found it is not a useful source of creatine"
+        "One rat study found it is not a useful source of creatine"
       ]
     },
     "evidence": "insuficiente",
@@ -213,11 +213,11 @@
     },
     "usedFor": {
       "es": [
-        "Se ha estudiado antes del ejercicio, con resultados mixtos",
+        "Se ha estudiado antes del ejercicio",
         "Se ha estudiado durante la recuperación"
       ],
       "en": [
-        "Studied before exercise, with mixed results",
+        "Studied before exercise",
         "Studied during recovery"
       ]
     },
@@ -498,8 +498,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada la acepta como producto de salud natural con uso tradicional; no hay muchos estudios clínicos modernos.",
-      "en": "Health Canada accepts it as a natural health product based on traditional use; there are few modern clinical studies."
+      "es": "Health Canada la acepta como producto de salud natural con uso tradicional.",
+      "en": "Health Canada accepts it as a natural health product based on traditional use."
     },
     "cautions": {
       "es": [
@@ -873,8 +873,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No se encontró un resumen oficial de seguridad o de eficacia.",
-      "en": "There is no official review; this information comes from the manufacturer's label. No official safety or efficacy summary was found."
+      "es": "Esta información viene de la etiqueta del fabricante. No se encontró un resumen oficial de seguridad o de eficacia.",
+      "en": "This information comes from the manufacturer's label. No official safety or efficacy summary was found."
     },
     "cautions": {
       "es": [
@@ -948,8 +948,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No se encontró un resumen oficial de seguridad o de eficacia.",
-      "en": "There is no official review; this information comes from the manufacturer's label. No official safety or efficacy summary was found."
+      "es": "Esta información viene de la etiqueta del fabricante. No se encontró un resumen oficial de seguridad o de eficacia.",
+      "en": "This information comes from the manufacturer's label. No official safety or efficacy summary was found."
     },
     "cautions": {
       "es": [
@@ -1035,8 +1035,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No se encontró un resumen oficial de seguridad o de eficacia.",
-      "en": "There is no official review; this information comes from the manufacturer's label. No official safety or efficacy summary was found."
+      "es": "Esta información viene de la etiqueta del fabricante. No se encontró un resumen oficial de seguridad o de eficacia.",
+      "en": "This information comes from the manufacturer's label. No official safety or efficacy summary was found."
     },
     "cautions": {
       "es": [

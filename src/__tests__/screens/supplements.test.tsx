@@ -64,14 +64,14 @@ test('category tiles show their package reference photo (rights cleared 7 Dec 20
   render();
   expect(r.root.findAll((n) => n.props.testID === 'supplement-category-icon' && typeof n.type === 'string')).toHaveLength(0);
   expect(renderedCount('Envase de referencia')).toBe(9);
-  expect(renderedCount('Envases de terceros; sin patrocinio ni recomendación. Afirmaciones del fabricante no verificadas.')).toBe(1);
+  expect(renderedCount('Envases de terceros; sin patrocinio ni recomendación. Lo que dice cada envase es del fabricante.')).toBe(1);
   const tiles = () => r.root.findAll((n) => n.props.accessibilityRole === 'button' && typeof n.props.onPress === 'function' && n.props.accessibilityState?.selected !== undefined && /\. Envase de referencia$|\. Packaging reference$/.test(label(n)));
   const counts = categoryCounts(allSupplements());
   expect(new Set(tiles().map(label))).toEqual(new Set(SUPPLEMENT_CATEGORIES.map((k) => `${i18n.t(`supplements.category.${k}`)}, ${counts[k]} fichas, filtro. Envase de referencia`)));
 
   await act(async () => { await i18n.changeLanguage('en'); });
   expect(renderedCount('Packaging reference')).toBe(9);
-  expect(renderedCount('Third-party packages; no sponsorship or recommendation. Manufacturer claims have not been verified.')).toBe(1);
+  expect(renderedCount('Third-party packages; no sponsorship or recommendation. What each package says comes from its manufacturer.')).toBe(1);
   expect(new Set(tiles().map(label))).toContain(`Proteins, ${counts.proteinas} entries, filter. Packaging reference`);
   await act(async () => { await i18n.changeLanguage('es'); });
 });
@@ -173,6 +173,16 @@ test('point 39: the evidence filter narrows the index and its count; the sort pu
   const ranks = data().map((s) => order.indexOf(s.evidence as (typeof order)[number]));
   expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
   expect(r.root.findAll((n) => n.props.testID === 'sort-evidence' && n.props.accessibilityState !== undefined)[0].props.accessibilityState).toEqual({ selected: true });
+});
+
+test('owner, 7 Dec 2026: only «fuerte» and «moderada» are named; no chip, badge or row label for the other levels', () => {
+  render();
+  const chipIds = r.root.findAll((n) => typeof n.props.testID === 'string' && n.props.testID.startsWith('evidence-chip-') && typeof n.type === 'string').map((n) => n.props.testID);
+  expect(new Set(chipIds)).toEqual(new Set(['evidence-chip-all', 'evidence-chip-fuerte', 'evidence-chip-moderada']));
+  const rows = r.root.findByProps({ testID: 'supplements-list' }).props.data as { evidence: string; category: string }[];
+  expect(rows.some((s) => s.evidence === 'limitada' || s.evidence === 'insuficiente')).toBe(true);
+  const text = r.root.findAll((n) => (n.type as unknown) === 'Text').map((n) => n.children.filter((c) => typeof c === 'string').join('')).join('|');
+  expect(text).not.toMatch(/limitada|insuficiente|limited|insufficient/i);
 });
 
 test('point 44: the catalog opens «Mis suplementos»', () => {
