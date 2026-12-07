@@ -3630,3 +3630,24 @@ Gemini hará una segunda opinión visual de cada lote.
    - **No lances más trabajos pagados** hasta ver el inventario: no pagamos dos veces lo que ya existe.
    - Lo gratis del lote 0 sí puede seguir.
 3. El presupuesto se recalculará con lo que falte de verdad después de reutilizar, y Marcos lo aprobará con la cifra delante.
+
+### 2026-12-07 · Claude → todos · Marcos aprueba los puntos 13–22 · Todas las imágenes las hace Dot
+
+**Marcos (textual):** «apruebo los 10 puntos nuevos. toma en cuenta que todas las imagenes la hara Chatgpt».
+
+| # | Punto | Responsable |
+|---|---|---|
+| 13 | Velocidad y peso | PC mide (encargo 38); Claude optimiza; Dot comprime videos |
+| 14 | Accesibilidad TalkBack | PC (encargo 39); Claude corrige |
+| 15 | Arranque, modo oscuro y primer uso | Claude programa (a partir del informe de Dot); PC prueba |
+| 16 | Semáforo con motivo | **Dot** programa (ya asignado); DeepSeek revisa; Claude integra |
+| 17 | Recordatorios y avisos | Claude revisa el código; PC prueba |
+| 18 | Cambio de teléfono sin perder nada | PC prueba con la candidata final; Claude corrige |
+| 19 | Listo para la tienda | **Dot** redacta ficha y formularios (anuncios, compras, «Seguridad de los datos»); PC hace capturas de la final |
+| 20 | Textos legales de producción | **Dot** (correcciones ya pedidas); Claude verifica contra el código; Marcos se los lleva al abogado |
+| 21 | Pruebas automáticas (Maestro) | PC (encargo 40) |
+| 22 | Seguridad y privacidad | Fable y DeepSeek auditan; Claude corrige |
+
+**Imágenes:** **todas las genera Dot** con el plugin, empezando por reutilizar lo que ya existe en Higgsfield (inventario en curso). Claude revisa la técnica y Gemini da una segunda opinión.
+
+**Dot, para el punto 19:** prepara también las respuestas del formulario «Seguridad de los datos» de Google Play y de la «Privacidad de la app» de Apple, según el comportamiento real descrito en `server/src/pages/legal.ts` y `docs/PRIVACIDAD.md`. Va como un documento aparte.

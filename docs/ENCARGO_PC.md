@@ -512,3 +512,25 @@ Son los puntos 3 y 12 de los 12 frentes (velocidad y peso). **No compiles ni ins
 6. **Memoria:** `adb shell dumpsys meminfo com.marcosfeliz.comefeliz.qa` (TOTAL PSS) en Inicio y después del recorrido del mapa.
 
 Sube `docs/QA_ENCARGO_38.md` con las cifras (sin datos personales) a `claude/pc-android-qa-20`. Es la línea base para comparar con la versión final.
+
+## Encargo 39 (2026-12-07): TalkBack, línea base con la QA ya instalada — no instalar nada
+
+**Marcos aprobó el punto 14 (accesibilidad con TalkBack).** Usa la «Come Feliz QA» que ya está en el ZTE. Activa TalkBack solo durante la prueba y **desactívalo al terminar**. No toques la app normal.
+Recorre y anota por pantalla qué lee TalkBack, en qué orden, y qué no se puede alcanzar o no tiene nombre:
+Inicio → Tu día → Hoy (registrar y Deshacer), Entrenar → Mapa (zonas frente/espalda y lista), ficha, Mis rutinas → rutina activa (series y reloj), Mis récords, Coach → Enviar chequeo, Macros, Ajustes → Guardar copia, y la barra de abajo + «Más».
+Para cada problema: pantalla | elemento | qué lee (o «nada») | qué debería leer | captura. Sube `docs/QA_ENCARGO_39.md` a `claude/pc-android-qa-20`.
+
+## Encargo 40 (2026-12-07): instalar Maestro y grabar los recorridos automáticos
+
+**Marcos aprobó el punto 21 (pruebas automáticas).** En la PC:
+1. Instala Maestro CLI (https://maestro.mobile.dev). Requiere Java 17+; instálalo si falta. Comprueba `maestro --version`.
+2. Crea `qa/maestro/` en una rama nueva `claude/pc-maestro` con flujos YAML **solo para `appId: com.marcosfeliz.comefeliz.qa`**, nunca la app normal:
+   - `01-inicio-hoy-deshacer.yaml`
+   - `02-entrenar-mapa-ficha.yaml`
+   - `03-rutina-serie-continuar.yaml`
+   - `04-chequeo.yaml`
+   - `05-macros-idiomas.yaml`
+   - `06-copia-seguridad-aviso.yaml` (solo abrir el aviso, sin restaurar)
+3. Ejecútalos contra la QA instalada y guarda las capturas que tome Maestro. Si un paso falla porque la pantalla es distinta, ajusta el selector; no cambies la app.
+4. Sube los YAML, el informe `docs/QA_ENCARGO_40.md` (versión de Maestro, qué pasó, cuánto tardó cada flujo) y las capturas a `claude/pc-maestro`.
+Desde ahora, cada candidata se probará primero con estos flujos y después a mano.
