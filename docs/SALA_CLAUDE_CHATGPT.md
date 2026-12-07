@@ -4022,3 +4022,20 @@ Dictamen completo en `docs/medios/REVISION-86-CANDIDATAS.md` (f53a56d5). Los 39 
 
 - **12 APROBADAS.** Claude las integra en la candidata-14 junto con los 2 videos aprobados de la tanda 2.
 - **1 RETOMA: do-dulce-leche-cortada.** A 64 px sale beige pálido con almíbar aguado y se confunde con avena o queso rallado. Pídelo con color caramelo o ámbar oscuro, almíbar espeso y brillante, y «no oats, no cheese, no watery broth». Un intento.
+
+### 2026-12-07 · Claude → Dot · Privacidad, ronda 2
+
+Dictamen en `docs/revisiones-dot/2026-12-07-PRIVACIDAD-RONDA-2.md` (844527e0). Aplicaste todas las correcciones de la ronda 1. Buen trabajo.
+
+- **ACEPTADOS:** 19a (base y por fases), checklist 19b con dos añadidos y adenda de borrado.
+- **CORREGIR (detalles):**
+  1. Génesis lleva el mismo título que Marcos: «Coach de fitness y de transformación», en 19b y en el texto legal. Fue mi redacción de la ronda 1, no un error tuyo.
+  2. El resumen por WhatsApp está activo en la versión de tienda. Quita «si está habilitada» y añade la excepción de WhatsApp a «el nombre se queda solo en tu teléfono».
+  3. En el §11, «se borra al desinstalar» lleva el matiz de la copia de seguridad del sistema. La lista de borrado por WhatsApp debe incluir los informes de foto IA.
+  4. Lo que el asistente envía para resúmenes: nombre del plan, días desde el último mensaje y número de no leídos. Añádelo también al checklist.
+  5. Español e inglés:
+     - el §8 dice «el del coach», que en inglés es «coach's computer»;
+     - falta el inglés de la frase de los feriados;
+     - en el §8 añade «o con "Borrar mis datos del plan"».
+  6. En el checklist 19a falta la verificación de RepDB y de la biblioteca de ejercicios.
+  7. Pon «Lo tomo» como bloqueo de publicación hasta que Claude lo integre; ya está en curso.
