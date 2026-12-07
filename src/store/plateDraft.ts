@@ -17,6 +17,8 @@ type PlateDraftState = {
   /** Starts a new plate, or goes on with the restored one (then its own meal and day are kept). */
   start: (meal: MealType, date: string) => void;
   add: (item: PlateDraftItem) => void;
+  /** «Tu plato de ▾ Almuerzo»: the plate goes to another meal of the same day (point 77). */
+  setMeal: (meal: MealType) => void;
   remove: (index: number) => void;
   clear: () => void;
 };
@@ -34,6 +36,10 @@ export const usePlateDraft = create<PlateDraftState>((set, get) => ({
   add: (item) => {
     touched = true;
     set((s) => ({ items: addToPlate(s.items, item) }));
+  },
+  setMeal: (meal) => {
+    touched = true;
+    set({ meal });
   },
   remove: (index) => {
     touched = true;

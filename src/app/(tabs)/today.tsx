@@ -13,7 +13,7 @@ import { LockedCard } from '../../components/LockedCard';
 import { MicrosCard } from '../../components/MicrosCard';
 import { MilestoneCard, StreakLine } from '../../components/StreakCard';
 import { ED, EdBrand, EdIconButton, EdScreen, EdSectionTitle, EdTitle } from '../../components/editorial';
-import { BalanceCard, HoyHeroLight, MealPhotoCard, MoveRoutineCard, MovementCard, NutritionCard, TodayPlanCard, WaterCard } from '../../components/hoyEditorial';
+import { BalanceCard, HoyHeroLight, MoveRoutineCard, MovementCard, NutritionCard, TodayPlanCard, WaterCard } from '../../components/hoyEditorial';
 import { HeroButton, HOY_G1, HoyG1Top } from '../../components/hoyG1';
 import { TuDiaCard } from '../../components/TuDiaCard';
 import { DayHeader, MealRow, NextStepCard, WhatToEatCard } from '../../components/today';
@@ -279,7 +279,7 @@ export default function TodayScreen() {
 
   const dayLabel = age === 0 ? t('common.today') : age === 1 ? t('common.yesterday') : formatDateLong(date, locale);
 
-  const openAdd = (meal: MealType) => router.push({ pathname: '/add', params: { meal, date } });
+  const openAdd = (meal: MealType) => router.push({ pathname: '/add', params: { meal, date, focus: '1' } });
 
   const changeWater = async (ml: number) => {
     const goalMl = goals?.waterMl ?? 2000;
@@ -541,14 +541,15 @@ export default function TodayScreen() {
                   </View>
                 </View>
               )}
-              <MealPhotoCard
-                entries={entries}
-                onOpen={(meal) => router.push({ pathname: '/meal', params: { meal, date } })}
-                onAdd={() => openAdd(suggestedMeal())}
-                isToday={age === 0}
-              />
+              {/* Point 85: the meals are no longer listed three times. «Nutrición» is the overview of the four meals (Meriendas
+                  included) and «Tus comidas» below is the one list of foods; the «Comida» photo card, a third copy of the latest
+                  meal, is gone. */}
               {light && !HOY_G1 && !hideNumbers && <BalanceCard totals={totals} goals={dayGoals} />}
-              <NutritionCard entries={entries} onMeal={(meal, logged) => (logged ? router.push({ pathname: '/meal', params: { meal, date } }) : openAdd(meal))} />
+              <NutritionCard
+                entries={entries}
+                hideNumbers={hideNumbers}
+                onMeal={(meal, logged) => (logged ? router.push({ pathname: '/meal', params: { meal, date } }) : openAdd(meal))}
+              />
               <TodayPlanCard state={habits} date={date} error={habitsError} onToggle={toggleHabitToday} onOpenHabits={() => router.push('/habits')} label={label} isToday={age === 0} />
             </View>
 

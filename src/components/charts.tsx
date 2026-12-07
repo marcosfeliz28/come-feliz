@@ -457,9 +457,9 @@ export function MacroSplit({
   // Whole percentages that add up to 100 (largest remainder): 26 / 39 / 35, never 26 / 39 / 36.
   const pcts = percentsTo100([protein, carbs, fat]);
   const parts = [
-    { key: 'protein', value: protein, pct: pcts[0], color: c.protein, label: labels.protein },
-    { key: 'carbs', value: carbs, pct: pcts[1], color: c.carbs, label: labels.carbs },
-    { key: 'fat', value: fat, pct: pcts[2], color: c.fat, label: labels.fat },
+    { key: 'protein', value: protein, pct: pcts[0], color: c.protein, ink: c.protein, label: labels.protein },
+    { key: 'carbs', value: carbs, pct: pcts[1], color: c.carbs, ink: c.carbsText, label: labels.carbs },
+    { key: 'fat', value: fat, pct: pcts[2], color: c.fat, ink: c.fatText, label: labels.fat },
   ];
   return (
     <View style={{ gap: spacing.sm }}>
@@ -486,8 +486,10 @@ export function MacroSplit({
         {parts.map((p) => (
           <View key={p.key} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
             <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: p.color }} />
+            {/* The name in its own color (the AA text variant, point 87) and the share in plain text: never color alone. */}
             <Text style={{ color: c.text, fontSize: font.small }}>
-              {`${p.label}\u00A0${p.pct}\u00A0%`}
+              <Text style={{ color: p.ink, fontWeight: '700' }}>{p.label}</Text>
+              {`\u00A0${p.pct}\u00A0%`}
             </Text>
           </View>
         ))}

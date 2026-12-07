@@ -21,6 +21,9 @@ export type Colors = {
   protein: string;
   carbs: string;
   fat: string;
+  /** Carbohydrate and fat colors for text (names, small labels): the bar colors are only 3:1 on white (point 87, AA 4.5:1). */
+  carbsText: string;
+  fatText: string;
   water: string;
   /** Background of the water row. */
   waterSoft: string;
@@ -95,6 +98,8 @@ const light: Colors = {
   protein: '#2E6A4F',
   carbs: '#C0582F',
   fat: '#A87B0C',
+  carbsText: '#9E4422',
+  fatText: '#7E5C08',
   water: '#2F6690',
   waterSoft: '#E8F0F5',
   track: '#E8ECE8',
@@ -154,6 +159,8 @@ const dark: Colors = {
   protein: '#92D3B0',
   carbs: '#F0A07A',
   fat: '#E3C25B',
+  carbsText: '#F0A07A',
+  fatText: '#E3C25B',
   water: '#8CB4D0',
   waterSoft: '#1B2A33',
   track: '#2A3631',

@@ -33,7 +33,8 @@ export function ringProgress(state: TuDiaState, input: { kcal: number; goalKcal:
 
 /** What is left of the goal, or how far above it (neutral words, never red). Zero left counts as «left». */
 export function remainingOf(goalKcal: number, kcal: number): { kind: 'left' | 'above'; amount: number } {
-  const remaining = Math.round(finite(goalKcal) - finite(kcal));
+  // From the numbers as shown (point 85): «357 registradas · te quedan 1,053 · meta 1,410» always adds up.
+  const remaining = Math.round(finite(goalKcal)) - Math.round(finite(kcal));
   return remaining >= 0 ? { kind: 'left', amount: remaining } : { kind: 'above', amount: -remaining };
 }
 

@@ -27,7 +27,11 @@ const MACROS_ADVANCED_QA_LOCAL: AccessDecision = Object.freeze({
   needsRefresh: false,
 });
 
-/** Local entry for Macros. It never writes profile, goals or diary data. */
+/**
+ * Macros. Simple estimates from the profile (or from what a guest types) and can set the result as the daily goals, with a
+ * confirmation and Deshacer (src/components/macros/UseAsGoal.tsx). Avanzado only appears where it can really be used: while it
+ * cannot be bought or unlocked in this build it is not shown as a locked teaser (point 75); its locked path stays for then.
+ */
 export default function MacrosScreen() {
   const { t } = useTranslation();
   const profile = useApp((state) => state.profile);
@@ -36,30 +40,33 @@ export default function MacrosScreen() {
   const [ephemeralGoals, setEphemeralGoals] = useState<Goals | null>(null);
   const existingGoals = storedGoals ?? (profile ? calculateGoals(profile) : null);
   const advancedGoals = ephemeralGoals ?? existingGoals;
+  // The only way to open Avanzado in this build is the offline QA capability; purchases are not wired yet.
+  const advancedDecision: AccessDecision = FEATURES.qaMacrosAdvanced ? MACROS_ADVANCED_QA_LOCAL : MACROS_ADVANCED_UNAVAILABLE;
+  const showAdvanced = advancedDecision.access === 'granted';
+  const shownMode: MacrosMode = showAdvanced ? mode : 'simple';
 
   return (
     <Screen dense>
-      {/* No subtitle (QA 41): Simple works without an account; Advanced keeps its own separate access and never makes anyone
-          join a challenge. That is a product rule, not text for the person. */}
       <PageHeader eyebrow={t('macrosArea.entryEyebrow')} title={t('macrosArea.entryTitle')} />
-      <Segmented
-        value={mode}
-        onChange={setMode}
-        options={[
-          { value: 'simple', label: t('macrosArea.entrySimple') },
-          { value: 'advanced', label: t('macrosArea.entryAdvanced') },
-        ]}
-      />
+      {showAdvanced && (
+        <Segmented
+          value={shownMode}
+          onChange={setMode}
+          options={[
+            { value: 'simple', label: t('macrosArea.entrySimple') },
+            { value: 'advanced', label: t('macrosArea.entryAdvanced') },
+          ]}
+        />
+      )}
       {/* Both branches stay mounted so an ida/vuelta never discards the guest's ephemeral result. */}
-      <View style={mode === 'simple' ? undefined : { display: 'none' }}>
+      <View style={shownMode === 'simple' ? undefined : { display: 'none' }}>
         <MacrosSimple baseProfile={profile} initialGoals={existingGoals} onResult={setEphemeralGoals} />
       </View>
-      <View style={mode === 'advanced' ? undefined : { display: 'none' }}>
-        <MacrosAdvanced
-          decision={FEATURES.qaMacrosAdvanced ? MACROS_ADVANCED_QA_LOCAL : MACROS_ADVANCED_UNAVAILABLE}
-          goals={advancedGoals}
-        />
-      </View>
+      {showAdvanced && (
+        <View style={shownMode === 'advanced' ? undefined : { display: 'none' }}>
+          <MacrosAdvanced decision={advancedDecision} goals={advancedGoals} />
+        </View>
+      )}
     </Screen>
   );
 }

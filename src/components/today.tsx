@@ -141,7 +141,8 @@ export function DaySummaryCard({
   const scale = useTextScale();
   // The ring grows with the text so the number and its words still fit inside.
   const ring = Math.round(RING * Math.min(scale, 1.3));
-  const remaining = Math.round(goals.kcal - totals.kcal);
+  // From the rounded numbers on screen, so eaten + left = goal (point 85).
+  const remaining = Math.round(goals.kcal) - Math.round(totals.kcal);
   const progress = goals.kcal > 0 ? totals.kcal / goals.kcal : 0;
   const macros = [
     { key: 'protein', value: totals.protein, goal: goals.protein, color: c.protein },

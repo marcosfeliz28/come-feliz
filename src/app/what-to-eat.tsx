@@ -391,21 +391,21 @@ const IdeaCard = memo(function IdeaCard({
         accessibilityRole="button"
         // The label says what a tap does («Quitar … de favoritos»), so it is not also announced as pressed.
         accessibilityLabel={t(favorite ? 'whatToEat.removeFavorite' : 'whatToEat.addFavorite', { name: item.name })}
-        hitSlop={6}
+        // A 48 dp target (point 87; the web measures the box, not hitSlop) with the same 36 dp light circle drawn inside it.
         style={({ pressed }) => ({
           position: 'absolute',
-          top: spacing.sm + 4,
-          left: spacing.sm + 4,
-          width: 36,
-          height: 36,
-          borderRadius: 18,
+          top: spacing.sm - 2,
+          left: spacing.sm - 2,
+          width: 48,
+          height: 48,
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: 'rgba(255,255,255,0.92)',
           opacity: pressed ? 0.7 : 1,
         })}
       >
-        <Ionicons name={favorite ? 'heart' : 'heart-outline'} size={20} color={HEART} accessibilityElementsHidden importantForAccessibility="no" />
+        <View style={{ width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.92)' }}>
+          <Ionicons name={favorite ? 'heart' : 'heart-outline'} size={20} color={HEART} accessibilityElementsHidden importantForAccessibility="no" />
+        </View>
       </Pressable>
     </View>
   );

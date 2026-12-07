@@ -8,9 +8,11 @@ import type { ActivityLevel, GoalType, Goals, Profile, Sex, UnitSystem } from '.
 import { ftInToCm, inputWeightToKg, kgToLb, parseDecimal } from '../../lib/units';
 import { font, radius, spacing, useColors } from '../../theme';
 import { Text } from '../typography';
-import { Body, Button, Card, Field, OptionCard, SectionTitle, Segmented, Small } from '../ui';
+import { Body, Button, Card, Field, OptionCard, SectionTitle, Segmented, Small, WordFitText } from '../ui';
 import { estimateGuestMacros, formatWeeklyRate, initialMacrosDraft, type MacrosSimpleDraft } from './guestMacros';
 import { MacrosAreaNav, type MacrosAreaNavItem } from './MacrosAreaNav';
+import { roundMacrosDraft, withExactPrefill } from './macrosDraftDisplay';
+import { UseAsGoal } from './UseAsGoal';
 
 type SimpleView = 'estimate' | 'result' | 'help';
 
@@ -53,7 +55,12 @@ export function MacrosSimple({
   const c = useColors();
   const { width, fontScale } = useWindowDimensions();
   const [view, setView] = useState<SimpleView>('estimate');
-  const [draft, setDraft] = useState<MacrosSimpleDraft>(() => initialMacrosDraft(baseProfile));
+  // Point 76: the form shows prefilled numbers rounded (no «164.99396 lb»); untouched ones are calculated at full precision.
+  const [prefill, setPrefill] = useState(() => {
+    const raw = initialMacrosDraft(baseProfile);
+    return { raw, shown: roundMacrosDraft(raw) };
+  });
+  const [draft, setDraft] = useState<MacrosSimpleDraft>(() => prefill.shown);
   const [result, setResult] = useState<Goals | null>(initialGoals);
   const [error, setError] = useState<Exclude<ReturnType<typeof estimateGuestMacros>, { ok: true }> | null>(null);
   const compact = width < 370 || fontScale > 1.15;
@@ -61,31 +68,33 @@ export function MacrosSimple({
 
   const switchUnits = (units: UnitSystem) => {
     if (units === draft.units) return;
-    const parsedWeight = parseDecimal(draft.weight);
-    const weightKg = inputWeightToKg(parsedWeight, draft.units);
-    const heightCm = draft.units === 'metric'
-      ? parseDecimal(draft.heightCm)
-      : ftInToCm(parseDecimal(draft.heightFt), parseDecimal(draft.heightIn || '0'));
-    setDraft((current) => {
-      const next = { ...current, units };
-      if (Number.isFinite(weightKg)) next.weight = String(units === 'imperial' ? Math.round(kgToLb(weightKg) * 100000) / 100000 : Math.round(weightKg * 100) / 100);
-      if (Number.isFinite(heightCm)) {
-        const totalInches = heightCm / 2.54;
-        const heightFt = Math.floor(totalInches / 12);
-        next.heightCm = String(Math.round(heightCm * 10) / 10);
-        next.heightFt = String(heightFt);
-        next.heightIn = String(Math.round((totalInches - heightFt * 12) * 10000) / 10000);
-      }
-      if (current.weeklyRate.trim()) {
-        const rateKg = inputWeightToKg(parseDecimal(current.weeklyRate), current.units);
-        if (Number.isFinite(rateKg)) next.weeklyRate = formatWeeklyRate(rateKg, units);
-      }
-      return next;
-    });
+    // From the exact numbers (an untouched prefill keeps its precision); the new units are shown rounded again.
+    const current = withExactPrefill(draft, prefill);
+    const parsedWeight = parseDecimal(current.weight);
+    const weightKg = inputWeightToKg(parsedWeight, current.units);
+    const heightCm = current.units === 'metric'
+      ? parseDecimal(current.heightCm)
+      : ftInToCm(parseDecimal(current.heightFt), parseDecimal(current.heightIn || '0'));
+    const next = { ...current, units };
+    if (Number.isFinite(weightKg)) next.weight = String(units === 'imperial' ? Math.round(kgToLb(weightKg) * 100000) / 100000 : Math.round(weightKg * 100) / 100);
+    if (Number.isFinite(heightCm)) {
+      const totalInches = heightCm / 2.54;
+      const heightFt = Math.floor(totalInches / 12);
+      next.heightCm = String(Math.round(heightCm * 10) / 10);
+      next.heightFt = String(heightFt);
+      next.heightIn = String(Math.round((totalInches - heightFt * 12) * 10000) / 10000);
+    }
+    if (current.weeklyRate.trim()) {
+      const rateKg = inputWeightToKg(parseDecimal(current.weeklyRate), current.units);
+      if (Number.isFinite(rateKg)) next.weeklyRate = formatWeeklyRate(rateKg, units);
+    }
+    const shown = roundMacrosDraft(next);
+    setPrefill({ raw: next, shown });
+    setDraft(shown);
   };
 
   const calculate = () => {
-    const outcome = estimateGuestMacros(draft, baseProfile);
+    const outcome = estimateGuestMacros(withExactPrefill(draft, prefill), baseProfile);
     if (!outcome.ok) {
       setError(outcome);
       return;
@@ -211,6 +220,8 @@ function MacrosResult({ goals, onAdjust }: { goals: Goals; onAdjust: () => void 
   const { t } = useTranslation();
   const c = useColors();
   const percentages = macroPercents(goals);
+  const { width, fontScale } = useWindowDimensions();
+  const rows = width < 400 || fontScale > 1.15;
   return (
     <Card style={{ gap: spacing.md }}>
       <View>
@@ -220,24 +231,38 @@ function MacrosResult({ goals, onAdjust }: { goals: Goals; onAdjust: () => void 
           <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('macrosArea.dailyKcal')}</Text>
         </View>
       </View>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-        <MacroMetric label={t('macros.protein')} value={goals.protein} percent={percentages.protein} color={c.protein} />
-        <MacroMetric label={t('macros.carbs')} value={goals.carbs} percent={percentages.carbs} color={c.carbs} />
-        <MacroMetric label={t('macros.fat')} value={goals.fat} percent={percentages.fat} color={c.fat} />
+      {/* Point 76: below 400 dp (or with large text) one macro per row, so «Carbohidratos» never breaks inside the word. */}
+      <View style={{ flexDirection: rows ? 'column' : 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+        <MacroMetric label={t('macros.protein')} value={goals.protein} percent={percentages.protein} color={c.protein} ink={c.protein} row={rows} />
+        <MacroMetric label={t('macros.carbs')} value={goals.carbs} percent={percentages.carbs} color={c.carbs} ink={c.carbsText} row={rows} />
+        <MacroMetric label={t('macros.fat')} value={goals.fat} percent={percentages.fat} color={c.fat} ink={c.fatText} row={rows} />
       </View>
       <Small>{t('macrosArea.resultNotice')}</Small>
+      <UseAsGoal result={goals} />
       <Button title={t('macrosArea.adjust')} variant="secondary" onPress={onAdjust} />
     </Card>
   );
 }
 
-function MacroMetric({ label, value, percent, color }: { label: string; value: number; percent: number; color: string }) {
+function MacroMetric({ label, value, percent, color, ink, row }: { label: string; value: number; percent: number; color: string; ink: string; row: boolean }) {
   const c = useColors();
+  if (row) {
+    return (
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 48, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: radius.md, backgroundColor: c.surfaceAlt }}>
+        <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: color }} />
+        <Text style={{ flex: 1, minWidth: 0, color: ink, fontSize: font.body, fontWeight: '700' }}>{label}</Text>
+        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '800' }}>{`${value} g`}</Text>
+        <Small>{`${percent}%`}</Small>
+      </View>
+    );
+  }
   return (
     <View style={{ flexGrow: 1, flexBasis: 92, minWidth: 0, padding: spacing.md, borderRadius: radius.md, backgroundColor: c.surfaceAlt, gap: 2 }}>
       <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: color }} />
       <Text style={{ color: c.text, fontSize: font.body, fontWeight: '800' }}>{`${value} g`}</Text>
-      <Small>{`${label} · ${percent}%`}</Small>
+      {/* The name on its own line, shrunk only if its one word is wider than the box; the share under it. */}
+      <WordFitText text={label} style={{ color: ink, fontSize: font.small, fontWeight: '700' }} />
+      <Small>{`${percent}%`}</Small>
     </View>
   );
 }

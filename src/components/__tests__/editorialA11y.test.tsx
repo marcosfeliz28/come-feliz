@@ -79,10 +79,23 @@ describe.each(['dark', 'light'] as const)('editorial a11y (%s)', (mode) => {
   });
 
   test('nutrition meals expose a label that says if they are logged', () => {
-    const r = render(<NutritionCard entries={[{ id: 1, name: 'Avena', meal: 'breakfast' } as unknown as LogEntry]} onMeal={noop} />);
+    const r = render(<NutritionCard entries={[{ id: 1, name: 'Avena', meal: 'breakfast', kcal: 357.4 } as unknown as LogEntry]} onMeal={noop} />);
     const l = labels(r);
-    expect(l).toContain('Desayuno: registrado');
+    expect(l).toContain('Desayuno: registrado, 357 kcal');
     expect(l.some((x) => x.endsWith('sin registrar'))).toBe(true);
+  });
+
+  test('point 85: «Nutrición» lists the four meals, Meriendas included, with words beside the tick', () => {
+    const entries = [{ id: 1, name: 'Galletas', meal: 'snack', kcal: 120 } as unknown as LogEntry];
+    const r = render(<NutritionCard entries={entries} onMeal={noop} />);
+    expect([...new Set(labels(r))]).toEqual(['Desayuno: sin registrar', 'Almuerzo: sin registrar', 'Cena: sin registrar', 'Meriendas: registrado, 120 kcal']);
+    const words = r.root.findAll((n) => (n.type as unknown) === 'Text').map((n) => n.props.children);
+    expect(words).toContain('120 kcal');
+    expect(words).toContain(es.editorial.mealTodoShort);
+    // «Sin números»: the state in words, no calories.
+    const hidden = render(<NutritionCard entries={entries} onMeal={noop} hideNumbers />);
+    expect(labels(hidden)).toContain('Meriendas: registrado');
+    expect(hidden.root.findAll((n) => (n.type as unknown) === 'Text').map((n) => n.props.children)).toContain(es.editorial.mealDoneShort);
   });
 
   test('plan card: habits are checkboxes with their state; no habits is not an error', () => {

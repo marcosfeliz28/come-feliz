@@ -495,36 +495,49 @@ export function BalanceCard({ totals, goals }: { totals: { kcal: number; protein
   );
 }
 
-/** «Nutrición»: breakfast, lunch and dinner, ticked when the day has food logged on them. */
-export function NutritionCard({ entries, onMeal }: { entries: LogEntry[]; onMeal: (meal: MealType, logged: boolean) => void }) {
+/**
+ * «Nutrición»: the four meals of the day (Meriendas included, point 85), each ticked when it has food logged and, unless the numbers
+ * are hidden, with its calories in words (the tick is never the only sign). Two per row on phones, four side by side on wide screens.
+ */
+export function NutritionCard({ entries, onMeal, hideNumbers = false }: { entries: LogEntry[]; onMeal: (meal: MealType, logged: boolean) => void; hideNumbers?: boolean }) {
   const { t } = useTranslation();
   const c = useColors();
+  const locale = currentLocale();
   const { width, fontScale } = useWindowDimensions();
   const stacked = shouldStackMeals(width, fontScale, (edType('label').fontSize ?? 16) / 16);
+  const perRow = width >= 600 ? 4 : 2;
   return (
     <EdCard style={{ gap: ED.gap }}>
       <CardTitle>{t('editorial.nutritionTitle')}</CardTitle>
-      <View style={{ flexDirection: stacked ? 'column' : 'row', gap: ED.gap }}>
-        {MEAL_TYPES.filter((m): m is 'breakfast' | 'lunch' | 'dinner' => m !== 'snack').map((meal) => {
-          const logged = entries.some((e) => e.meal === meal);
+      <View style={{ flexDirection: stacked ? 'column' : 'row', flexWrap: stacked ? 'nowrap' : 'wrap', gap: ED.gap }}>
+        {MEAL_TYPES.map((meal) => {
+          const items = entries.filter((e) => e.meal === meal);
+          const logged = items.length > 0;
           const name = t(`meals.${meal}`);
+          const kcal = logged && !hideNumbers ? `${formatNumber(Math.round(items.reduce((sum, e) => sum + (Number.isFinite(e.kcal) ? e.kcal : 0), 0)), locale)} ${t('common.kcal')}` : null;
+          const state = kcal ?? t(logged ? 'editorial.mealDoneShort' : 'editorial.mealTodoShort');
           return (
             <Pressable
               key={meal}
               onPress={() => onMeal(meal, logged)}
               accessibilityRole="button"
-              accessibilityLabel={t(logged ? 'editorial.mealDoneA11y' : 'editorial.mealTodoA11y', { meal: name })}
+              accessibilityLabel={`${t(logged ? 'editorial.mealDoneA11y' : 'editorial.mealTodoA11y', { meal: name })}${kcal ? `, ${kcal}` : ''}`}
               accessibilityHint={t(logged ? 'editorial.mealDoneHint' : 'editorial.mealTodoHint')}
               style={({ pressed }) =>
                 stacked
                   ? { minHeight: 56, borderRadius: ED_RADIUS.field, backgroundColor: c.edTile, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8, paddingHorizontal: 14, opacity: pressed ? 0.8 : 1 }
-                  : { flex: 1, minHeight: 104, borderRadius: ED_RADIUS.field, backgroundColor: c.edTile, alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 10, paddingHorizontal: 2, opacity: pressed ? 0.8 : 1 }
+                  : { flexGrow: 1, flexBasis: `${Math.floor(100 / perRow) - 4}%`, minWidth: 0, minHeight: 104, borderRadius: ED_RADIUS.field, backgroundColor: c.edTile, alignItems: 'center', justifyContent: 'center', gap: 4, paddingVertical: 10, paddingHorizontal: 4, opacity: pressed ? 0.8 : 1 }
               }
             >
               <Image resizeMethod="resize" source={MEAL_ART[meal]} style={{ width: 48, height: 48 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
-              <Text numberOfLines={stacked ? 2 : 1} adjustsFontSizeToFit={!stacked} minimumFontScale={0.9} style={[{ color: c.text }, edType('label'), stacked && { flex: 1 }]}>
-                {name}
-              </Text>
+              <View style={stacked ? { flex: 1, minWidth: 0 } : { alignItems: 'center', maxWidth: '100%' }}>
+                <Text numberOfLines={stacked ? 2 : 1} adjustsFontSizeToFit={!stacked} minimumFontScale={0.9} style={[{ color: c.text }, edType('label')]}>
+                  {name}
+                </Text>
+                <Text numberOfLines={1} style={[{ color: c.textMuted }, edType('note')]}>
+                  {state}
+                </Text>
+              </View>
               <Ionicons name={logged ? 'checkmark-circle' : 'ellipse-outline'} size={24} color={logged ? c.edMint : c.textMuted} />
             </Pressable>
           );

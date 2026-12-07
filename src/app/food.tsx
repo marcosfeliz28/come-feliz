@@ -31,11 +31,12 @@ import { foodPhotoFor, type FoodPhotoMatch } from '../lib/foodPhotoMatch';
 import { entryToItem, resolveFood } from '../lib/foods';
 import { formatNumber } from '../lib/format';
 import { openPage } from '../lib/links';
-import { isMealType } from '../lib/meals';
+import { isMealType, suggestedMeal } from '../lib/meals';
 import { microsForGrams, nutrientsForGrams } from '../lib/nutrition';
 import { MEAL_TYPES, type FoodItem, type LogEntry, type MealType } from '../lib/types';
 import { parseDecimal } from '../lib/units';
 import { CUSTOM_PORTION_LIMITS, withinBackupLimit } from '../lib/validate';
+import { useAddSession } from '../store/addSession';
 import { useApp } from '../store/app';
 import { usePlateDraft } from '../store/plateDraft';
 import { useRecipeDraft } from '../store/recipeDraft';
@@ -47,7 +48,8 @@ export default function FoodScreen() {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
-  const params = useLocalSearchParams<{ key?: string; entryId?: string; meal?: string; date?: string; mode?: string }>();
+  // `from=add`: opened from the food search, which stays open for the next food of the meal (point 70).
+  const params = useLocalSearchParams<{ key?: string; entryId?: string; meal?: string; date?: string; mode?: string; from?: string }>();
   const recipeMode = params.mode === 'recipe';
   /** «Arma tu plato»: the food goes to the plate being put together, in the plate's meal. */
   const plateMode = params.mode === 'plate' && !params.entryId;
@@ -72,7 +74,7 @@ export default function FoodScreen() {
   const [entry, setEntry] = useState<LogEntry | null>(null);
   const [servingIndex, setServingIndex] = useState(0);
   const [quantityText, setQuantityText] = useState('1');
-  const [meal, setMeal] = useState<MealType>(isMealType(params.meal) ? params.meal : 'snack');
+  const [meal, setMeal] = useState<MealType>(isMealType(params.meal) ? params.meal : suggestedMeal());
   const [favorite, setFav] = useState(false);
   /** The food as it is now in the catalog (null when it no longer exists). */
   const [catalogFood, setCatalogFood] = useState<FoodItem | null>(null);
@@ -235,8 +237,16 @@ export default function FoodScreen() {
         touchData();
         router.back();
       } else {
-        const id = await addEntry(buildEntry());
+        const saved = buildEntry();
+        const id = await addEntry(saved);
         touchData();
+        if (params.from === 'add') {
+          // Back to the search of the same meal, which confirms it and offers «Añadir otro» or «Listo» (→ Hoy with Deshacer).
+          useAddSession.getState().record({ id, name: food.name, meal: saved.meal, date: saved.date });
+          if (router.canGoBack()) router.back();
+          else router.replace({ pathname: '/add', params: { meal: saved.meal, date: saved.date } });
+          return;
+        }
         // Back to Today (on the same day), with a confirmation that can undo exactly this entry.
         setUndo({ message: t('food.addedTo', { name: food.name, meal: t(`meals.${meal}`) }), ids: [id] });
         router.dismissTo(todayRoute(params.date));

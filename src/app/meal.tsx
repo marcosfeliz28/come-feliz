@@ -142,7 +142,7 @@ export default function MealScreen() {
   const ofDay = goals && goals.kcal > 0 ? (totals.kcal / goals.kcal) * 100 : null;
   const n = (v: number, d = 0) => formatNumber(v, locale, d);
 
-  const addFood = () => router.push({ pathname: '/add', params: { meal, date } });
+  const addFood = () => router.push({ pathname: '/add', params: { meal, date, focus: '1' } });
   const copy = () => router.push({ pathname: '/copy-meal', params: { meal, date } });
   const save = () => router.push({ pathname: '/save-meal', params: { meal, date } });
   const sendMenu = () => {
@@ -196,6 +196,7 @@ export default function MealScreen() {
                 </View>
               ))}
             </View>
+            {/* Point 87: the bar comes with its names and shares in words (the legend), not only three colors. */}
             {totals.kcal > 0 && (
               <View style={{ gap: spacing.sm }}>
                 <Small>{t('meal.caloriesFrom')}</Small>
@@ -204,7 +205,6 @@ export default function MealScreen() {
                   carbs={share.carbs}
                   fat={share.fat}
                   labels={{ protein: t('macros.protein'), carbs: t('macros.carbs'), fat: t('macros.fat') }}
-                  under
                 />
               </View>
             )}
