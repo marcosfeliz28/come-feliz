@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { brandWarnings, cleanNote, cleanReplies, cleanTags, DEFAULT_REPLIES, fillReply, needsAttention, QUIET_DAYS } from "../../coach-app/src/clientCare";
+import { brandWarnings, cleanByClient, cleanNote, cleanReplies, cleanTags, DEFAULT_REPLIES, fillReply, isClientId, needsAttention, QUIET_DAYS } from "../../coach-app/src/clientCare";
 
 const DAY = 86_400_000;
 const NOW = Date.UTC(2026, 10, 5, 12);
@@ -91,5 +91,30 @@ describe("Central: notes, tags and saved replies", () => {
     expect(brandWarnings("Toma este suplemento y soy nutricionista")).toHaveLength(2);
     expect(brandWarnings("Si te duele, consulta con tu médico.")).toEqual([]);
     expect(brandWarnings("¡Día 1! Vamos con todo.")).toEqual([]);
+  });
+});
+
+describe("Central: client ids as keys of names, notes and tags (security audit of 7 December 2026)", () => {
+  const ID = "cf_" + "A".repeat(43);
+
+  it("accepts only an app user id", () => {
+    expect(isClientId(ID)).toBe(true);
+    expect(isClientId("cf_-_" + "b".repeat(41))).toBe(true);
+    for (const bad of ["", "__proto__", "constructor", "toString", "cf_short", "cf_" + "A".repeat(44), " " + ID, ID + "\n", "cf_" + "A".repeat(42) + "/", 5, null, undefined, {}]) {
+      expect(isClientId(bad), String(bad)).toBe(false);
+    }
+  });
+
+  it("rebuilds a map read from the file with only valid ids and valid values, and a plain prototype", () => {
+    const raw = JSON.parse(`{"__proto__": ["x"], "constructor": "y", "${ID}": ["a", "b"], "cf_short": ["z"], "cf_${"B".repeat(43)}": 7}`);
+    const clean = cleanByClient(raw, (v) => (Array.isArray(v) ? cleanTags(v) : null));
+    expect(Object.keys(clean)).toEqual([ID]);
+    expect(clean[ID]).toEqual(["a", "b"]);
+    expect(Object.getPrototypeOf(clean)).toBe(Object.prototype);
+    expect(Array.isArray(Object.getPrototypeOf(clean))).toBe(false);
+  });
+
+  it("returns an empty map for anything that is not an object", () => {
+    for (const raw of [null, undefined, "x", 5, [ID], true]) expect(cleanByClient(raw, (v) => v)).toEqual({});
   });
 });

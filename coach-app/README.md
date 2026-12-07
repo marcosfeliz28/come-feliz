@@ -34,6 +34,15 @@ Para usarlo en otra PC: «Ya tengo una copia de la llave», con el archivo de la
   con la protección de Windows (DPAPI).
 - **Peticiones firmadas.** Cada petición al servidor va firmada y no se puede repetir.
 - **Mensajes cifrados de extremo a extremo** (`src/lib/e2e.ts`): el servidor no puede leerlos.
+- **Fuses de Electron** (auditoría de seguridad del 7 dic. 2026): `npm run package:win:secure` fabrica el programa y luego
+  apaga `RunAsNode`, `NODE_OPTIONS` y los argumentos de depuración de Node (para que nadie use el `.exe` como Node y lea la
+  llave desde el proceso), cifra las cookies y obliga a cargar la app solo desde `app.asar`. La lista está en
+  `scripts/fuses.config.json`. **Necesita la dependencia `@electron/fuses`, que todavía no está instalada**:
+  `cd coach-app && npm install --save-dev @electron/fuses` (sin ella el script se detiene y avisa; `npm run package:win`
+  sigue funcionando sin fuses). La comprobación de integridad del `app.asar` (`--asar-integrity`) queda apagada hasta
+  probar en la PC que el `.exe` arranca con ella.
+- **Los datos por cliente** (nombre, nota, etiquetas, llave vista) solo se guardan con un id de cliente válido
+  (`cf_` + 43 caracteres); lo demás se descarta al guardar y al leer `settings.bin`.
 - **La ventana** no carga nada de internet, no abre otras páginas (solo enlaces `https://wa.me/…` en el navegador) y solo
   pide el micrófono.
 
@@ -45,6 +54,7 @@ npm install
 npm run typecheck
 npm start              # abre el programa (necesita pantalla)
 npm run package:win    # fabrica out/Central de Marcos-win32-x64
+npm run package:win:secure   # lo mismo y apaga los fuses de Electron (necesita @electron/fuses)
 ```
 
 La prueba de punta a punta (app, servidor y programa) está en `server/test/chat-e2e.test.ts`.
