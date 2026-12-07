@@ -4082,16 +4082,16 @@
     },
     "usedFor": {
       "es": [
-        "Se encuentra como ingrediente de bebidas energéticas; no hay un uso respaldado por estudios"
+        "Se encuentra como ingrediente de bebidas energéticas"
       ],
       "en": [
-        "Found as an ingredient of energy drinks; there is no use backed by studies"
+        "Found as an ingredient of energy drinks"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "EFSA evaluó la glucuronolactona en bebidas energéticas en 2009 y concluyó que el consumo regular de esas bebidas no era un problema de seguridad para este ingrediente. No evalúa efectos en el rendimiento.",
-      "en": "EFSA assessed glucuronolactone in energy drinks in 2009 and concluded that regular consumption of those drinks was not a safety concern for this ingredient. It does not assess effects on performance."
+      "es": "EFSA evaluó la glucuronolactona en bebidas energéticas en 2009 y concluyó que el consumo regular de esas bebidas no era un problema de seguridad para este ingrediente.",
+      "en": "EFSA assessed glucuronolactone in energy drinks in 2009 and concluded that regular consumption of those drinks was not a safety concern for this ingredient."
     },
     "cautions": {
       "es": [

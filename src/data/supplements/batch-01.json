@@ -1607,8 +1607,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "NCCIH dice que no se sabe lo suficiente para concluir que sirva para algún propósito de salud; la evidencia inicial para la osteoartritis es positiva, pero hacen falta estudios mejores.",
-      "en": "NCCIH says we do not know enough to conclude it helps for any health purpose; initial evidence for osteoarthritis is positive, but better studies are needed."
+      "es": "NCCIH dice que la evidencia inicial para la osteoartritis es positiva, pero hacen falta estudios mejores.",
+      "en": "NCCIH says initial evidence for osteoarthritis is positive, but better studies are needed."
     },
     "cautions": {
       "es": [

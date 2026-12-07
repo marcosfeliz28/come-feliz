@@ -579,8 +579,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada tiene un monógrafo que permite decir que ciertos ingredientes ayudan a la salud de las articulaciones. La fuente no resume la fuerza de la evidencia.",
-      "en": "Health Canada has a monograph that allows claims that certain ingredients support joint health. The source does not summarize how strong the evidence is."
+      "es": "Health Canada tiene un monógrafo que permite decir que ciertos ingredientes ayudan a la salud de las articulaciones.",
+      "en": "Health Canada has a monograph that allows claims that certain ingredients support joint health."
     },
     "cautions": {
       "es": [
@@ -672,8 +672,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada permite decir que ayuda al control de peso con dieta y ejercicio, y a la salud del colesterol y la glucosa. La fuente no resume los estudios.",
-      "en": "Health Canada allows claims for weight management with diet and exercise, and for healthy cholesterol and glucose. The source does not summarize the studies."
+      "es": "Health Canada permite decir que ayuda al control de peso con dieta y ejercicio, y a la salud del colesterol y la glucosa.",
+      "en": "Health Canada allows claims for weight management with diet and exercise, and for healthy cholesterol and glucose."
     },
     "cautions": {
       "es": [
@@ -760,8 +760,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "La fuente oficial describe el uso como antiácido y para algunas condiciones médicas. No cubre el uso deportivo, así que esa parte no está respaldada aquí.",
-      "en": "The official source describes use as an antacid and for some medical conditions. It does not cover sports use, so that use is not backed here."
+      "es": "La fuente oficial describe el uso como antiácido y para algunas condiciones médicas. No cubre el uso deportivo.",
+      "en": "The official source describes use as an antacid and for some medical conditions. It does not cover sports use."
     },
     "cautions": {
       "es": [
@@ -873,19 +873,19 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Esta información viene de la etiqueta del fabricante. No se encontró un resumen oficial de seguridad o de eficacia.",
-      "en": "This information comes from the manufacturer's label. No official safety or efficacy summary was found."
+      "es": "Esta información viene de la etiqueta del fabricante.",
+      "en": "This information comes from the manufacturer's label."
     },
     "cautions": {
       "es": [
         "Si estás embarazada o dando pecho, tomas medicamentos o tienes una condición médica, consulta con tu médico antes de usarlo.",
         "Si tomas medicamentos para la presión, consulta con tu médico antes de usarlo.",
-        "No hay estudios en personas."
+        "No se ha establecido su seguridad en personas."
       ],
       "en": [
         "If you are pregnant or nursing, take medicines or have a medical condition, ask your doctor before using it.",
         "If you take blood pressure medicine, ask your doctor before using it.",
-        "There are no studies in people."
+        "Its safety in people has not been established."
       ]
     },
     "sources": [
@@ -948,8 +948,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Esta información viene de la etiqueta del fabricante. No se encontró un resumen oficial de seguridad o de eficacia.",
-      "en": "This information comes from the manufacturer's label. No official safety or efficacy summary was found."
+      "es": "Esta información viene de la etiqueta del fabricante.",
+      "en": "This information comes from the manufacturer's label."
     },
     "cautions": {
       "es": [
@@ -1035,8 +1035,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Esta información viene de la etiqueta del fabricante. No se encontró un resumen oficial de seguridad o de eficacia.",
-      "en": "This information comes from the manufacturer's label. No official safety or efficacy summary was found."
+      "es": "Esta información viene de la etiqueta del fabricante.",
+      "en": "This information comes from the manufacturer's label."
     },
     "cautions": {
       "es": [

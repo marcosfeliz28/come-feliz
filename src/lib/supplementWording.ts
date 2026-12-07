@@ -11,7 +11,7 @@
  *     información fiable sobre su seguridad en el embarazo»), so it applies only to the descriptive fields.
  */
 
-const W = '(?:[\\p{L}\\d-]+\\s+)';
+const W = '(?:[\\p{L}\\d-]+,?\\s+)';
 
 export const NEGATIVE_EVIDENCE_CORE: Record<'es' | 'en', RegExp> = {
   es: new RegExp(
@@ -24,6 +24,15 @@ export const NEGATIVE_EVIDENCE_CORE: Record<'es' | 'en', RegExp> = {
       '\\bno (?:son|es|fueron|fue|resultan?) concluyentes?\\b',
       '\\bno (?:prueba|demuestra|demuestran) que\\b',
       '\\bno hay respaldo\\b',
+      `\\bno\\s+(?:cita|resume)\\s+${W}{0,2}(?:estudios|la fuerza de la evidencia)`,
+      '\\b(?:no hay|no es) (?:una )?p[aá]gina oficial\\b',
+      `\\b(?:no hay|ninguna)\\s+(?:una\\s+)?fuente oficial\\s+(?:que respalde|eval[uú]a|sobre)`,
+      '\\bno (?:los |las |lo |la )?(?:confirma|respalda)n?\\b',
+      '\\bno est[aá] respaldad[oa]\\b',
+      '\\bfaltan ensayos\\b',
+      '\\bno (?:comprobad|confirmad)[oa]s?\\b',
+      `\\b(?:ninguna|no hay una?)\\s+fuente oficial\\s+(?:que\\s+)?confirm`,
+      `\\bno se encontr[oó]\\s+(?:un |una )?(?:resumen|revisi[oó]n) oficial`,
       `\\bningun[oa]\\s+${W}{0,4}(?:ha|han)\\s+(?:mostrado|demostrado|probado)`,
       '\\binsuficientes?\\b',
       `\\bno (?:est[aá]n?|est[eé]n?|ha sido|han sido|se ha|se han|queda|qued[oó]|fue|ha|han) ${W}?(?:demostrad|probad|comprobad|confirmad)[oa]s?`,
@@ -44,6 +53,15 @@ export const NEGATIVE_EVIDENCE_CORE: Record<'es' | 'en', RegExp> = {
       '\\b(?:not |in)conclusive\\b',
       `\\b(?:not|n't)\\s+prove\\b`,
       '\\bno support for\\b',
+      `\\b(?:does|do)\\s+not\\s+(?:cite|summarize)\\s+${W}{0,3}(?:studies|evidence|is the evidence)`,
+      '\\bdoes not summarize how strong\\b',
+      `\\b(?:no|not an)\\s+${W}{0,3}(?:official )?page\\b`,
+      `\\bno official source\\s+(?:supports|evaluates|on|confirms)\\b`,
+      '\\bthere is no official source\\b',
+      '\\b(?:does|do) not (?:confirm|support)\\b',
+      '\\b(?:not|no use) backed\\b',
+      '\\btrials in people are needed\\b',
+      `\\bno official\\s+${W}{0,3}(?:summary|review)\\b`,
       `\\bno\\s+${W}{0,2}source confirms\\b`,
       '\\bnot (?:definite|confirmed)\\b',
       '\\binsufficient(?:ly)?\\b',
@@ -64,6 +82,9 @@ export const NEGATIVE_EVIDENCE_EFFICACY: Record<'es' | 'en', RegExp> = {
       `\\bno (?:est[aá]|queda) claro\\b`,
       '\\bque lo demuestren?\\b',
       '\\bno basta\\b',
+      '\\bno da datos suficientes\\b',
+      '\\bno se sabe lo suficiente\\b',
+      '\\bse sabe muy poco\\b',
       '\\b(?:resultados (?:mixtos|mezclados|inconsistentes|contradictorios))\\b',
       '\\bpocos datos\\b',
       '\\bpocas investigaciones\\b',
@@ -84,6 +105,9 @@ export const NEGATIVE_EVIDENCE_EFFICACY: Record<'es' | 'en', RegExp> = {
       '\\b(?:unclear|not clear)\\b',
       '\\bnot (?:been )?tested\\b',
       '\\bnot enough to\\b',
+      '\\bnot give enough data\\b',
+      '\\bdo not know enough\\b',
+      '\\bvery little is known\\b',
       '\\blittle data\\b',
       `\\bno\\s+${W}{0,2}trials\\b`,
       '\\b(?:mixed|inconsistent|conflicting)\\b[^.;]{0,30}\\bresults\\b',

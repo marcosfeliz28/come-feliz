@@ -4141,8 +4141,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "NCCIH dice que se sabe muy poco: un solo estudio pequeño con 49 mujeres con sobrepeso no halló más pérdida de peso que con placebo después de 15 días.",
-      "en": "NCCIH says very little is known: a single small study of 49 women with overweight found no more weight loss than with placebo after 15 days."
+      "es": "NCCIH dice que un estudio pequeño con 49 mujeres con sobrepeso no halló más pérdida de peso que con placebo después de 15 días.",
+      "en": "NCCIH says a small study of 49 women with overweight found no more weight loss than with placebo after 15 days."
     },
     "cautions": {
       "es": [

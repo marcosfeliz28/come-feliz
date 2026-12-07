@@ -1125,8 +1125,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "Health Canada fija rangos de uso para productos con este ingrediente; no evalúa si funciona para los usos mencionados.",
-      "en": "Health Canada sets usage ranges for products with this ingredient; it does not assess whether it works for the uses listed."
+      "es": "Health Canada fija rangos de uso para productos con este ingrediente.",
+      "en": "Health Canada sets usage ranges for products with this ingredient."
     },
     "cautions": {
       "es": [
@@ -1165,8 +1165,8 @@
         },
         "level": "moderada",
         "note": {
-          "es": "La evidencia es específica del tipo y duración del esfuerzo, no de fuerza máxima; requiere revisión antes de mostrarse en la app.",
-          "en": "Evidence is specific to effort type and duration, not maximal strength; review is needed before showing it in the app."
+          "es": "La evidencia es específica del tipo y duración del esfuerzo, no de fuerza máxima.",
+          "en": "Evidence is specific to effort type and duration, not maximal strength."
         },
         "source": {
           "name": "Trexler et al., 2015 · PubMed 26175657",
@@ -3220,8 +3220,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "NCCIH dice que varios estudios de calidad baja o moderada sugieren beneficios para el síndrome premenstrual, pero se necesita mejor evidencia.",
-      "en": "NCCIH says several low- or moderate-quality studies suggest benefits for PMS, but better evidence is needed."
+      "es": "Consulta la fuente enlazada para ver qué dice sobre cada uso.",
+      "en": "See the linked source for what it says about each use."
     },
     "cautions": {
       "es": [

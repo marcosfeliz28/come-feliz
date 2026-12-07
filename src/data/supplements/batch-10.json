@@ -1325,8 +1325,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "En 2017 la FDA propuso no incluirlo en su lista de sustancias para preparaciones, por dudas sobre su seguridad y eficacia.",
-      "en": "In 2017 the FDA proposed not adding it to its bulk drug substances list, citing safety and efficacy concerns."
+      "es": "En 2017 la FDA propuso no incluirlo en su lista de sustancias para preparaciones.",
+      "en": "In 2017 the FDA proposed not adding it to its bulk drug substances list."
     },
     "cautions": {
       "es": [
@@ -1784,8 +1784,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Una revisión de 2023 dice que la mayoría de la evidencia viene de animales y células, y pide más estudios para saber la eficacia y las cantidades seguras. No es una página oficial.",
-      "en": "A 2023 review says most of the evidence comes from animals and cells, and calls for more studies on efficacy and safe amounts. It is not an official page."
+      "es": "Una revisión de 2023 describe sobre todo estudios en animales y células.",
+      "en": "A 2023 review mostly describes studies in animals and cells."
     },
     "cautions": {
       "es": [
@@ -1864,8 +1864,8 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada describe la quercetina como fuente de antioxidantes y fija límites de cantidad. No hay una fuente oficial sobre la mezcla con bromelina.",
-      "en": "Health Canada describes quercetin as a source of antioxidants and sets amount limits. There is no official source on the blend with bromelain."
+      "es": "Health Canada describe la quercetina como fuente de antioxidantes y fija límites de cantidad.",
+      "en": "Health Canada describes quercetin as a source of antioxidants and sets amount limits."
     },
     "cautions": {
       "es": [
@@ -2398,8 +2398,8 @@
     },
     "category": "vitaminas",
     "what": {
-      "es": "Vitamina C mezclada con fosfolípidos (grasas parecidas a las de las células) en un líquido. Según el fabricante, así se absorbe mejor.",
-      "en": "Vitamin C mixed with phospholipids (fats similar to those in cells) in a liquid. According to the manufacturer, it is absorbed better this way."
+      "es": "Vitamina C mezclada con fosfolípidos (grasas parecidas a las de las células) en un líquido.",
+      "en": "Vitamin C mixed with phospholipids (fats similar to those in cells) in a liquid."
     },
     "usedFor": {
       "es": [
@@ -3459,8 +3459,8 @@
     },
     "category": "minerales",
     "what": {
-      "es": "Zinc unido al ácido picolínico. Se vende como una forma que el cuerpo absorbe con facilidad.",
-      "en": "Zinc bound to picolinic acid. It is sold as a form the body absorbs easily."
+      "es": "Zinc unido al ácido picolínico, una forma que se vende como suplemento.",
+      "en": "Zinc bound to picolinic acid, a form sold as a supplement."
     },
     "usedFor": {
       "es": [
@@ -3859,8 +3859,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "Health Canada lista el complejo de hierro con polisacárido como fuente de hierro. Como otras sales de hierro, puede causar efectos secundarios.",
-      "en": "Health Canada lists the polysaccharide-iron complex as a source of iron. Like other iron salts, it can cause side effects."
+      "es": "Health Canada lista el complejo de hierro con polisacárido como fuente de hierro.",
+      "en": "Health Canada lists the polysaccharide-iron complex as a source of iron."
     },
     "cautions": {
       "es": [

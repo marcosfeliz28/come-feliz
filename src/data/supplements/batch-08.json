@@ -556,8 +556,8 @@
     },
     "evidence": "moderada",
     "evidenceNote": {
-      "es": "MedlinePlus la ubica entre los usos con evidencia posible; los resultados varían entre estudios.",
-      "en": "MedlinePlus rates it as possibly effective for osteoarthritis; results vary between studies."
+      "es": "MedlinePlus la ubica entre los usos con evidencia posible.",
+      "en": "MedlinePlus rates it as possibly effective for osteoarthritis."
     },
     "cautions": {
       "es": [
@@ -1633,11 +1633,11 @@
     },
     "usedFor": {
       "es": [
-        "Usos que se le atribuyen en productos comerciales; la fuente no los confirma",
+        "Usos que se le atribuyen en productos comerciales",
         "La fuente advierte más de sus riesgos que de sus usos"
       ],
       "en": [
-        "Uses claimed for it in commercial products; the source does not confirm them",
+        "Uses claimed for it in commercial products",
         "The source warns more about its risks than its uses"
       ]
     },
@@ -1734,8 +1734,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Ninguna fuente oficial evalúa la mezcla completa. La FDA advierte que algunos productos para culturistas contienen ingredientes ocultos o dañinos.",
-      "en": "No official source evaluates the complete blend. FDA warns that some bodybuilding products contain hidden or harmful ingredients."
+      "es": "La FDA advierte que algunos productos para culturistas contienen ingredientes ocultos o dañinos.",
+      "en": "FDA warns that some bodybuilding products contain hidden or harmful ingredients."
     },
     "cautions": {
       "es": [
@@ -1866,7 +1866,7 @@
     },
     "usedFor": {
       "es": [
-        "Venta como ayuda para bajar de peso, no comprobada por fuentes oficiales",
+        "Venta como ayuda para bajar de peso",
         "Uso que anuncian quienes lo venden"
       ],
       "en": [
@@ -1946,7 +1946,7 @@
     },
     "usedFor": {
       "es": [
-        "Venta como ayuda para subir la testosterona, no comprobada por fuentes oficiales",
+        "Venta como ayuda para subir la testosterona",
         "Uso para ganar fuerza en el gimnasio, según quien lo vende"
       ],
       "en": [
@@ -1956,7 +1956,7 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "La FDA advierte que algunos productos de musculación pueden contener esteroides ocultos. Ninguna fuente oficial confirma que estas mezclas funcionen.",
+      "es": "La FDA advierte que algunos productos de musculación pueden contener esteroides ocultos.",
       "en": "FDA warns that some bodybuilding products may secretly contain steroids."
     },
     "cautions": {
@@ -3416,7 +3416,7 @@
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "Health Canada da valores de referencia para cada uno de los tres nutrientes. No hay una fuente oficial que confirme beneficios de la mezcla.",
+      "es": "Health Canada da valores de referencia para cada uno de los tres nutrientes.",
       "en": "Health Canada gives reference values for each of the three nutrients."
     },
     "cautions": {
@@ -3515,12 +3515,10 @@
     },
     "usedFor": {
       "es": [
-        "Se vende como estimulante en mezclas para entrenar",
-        "No hay un uso comprobado por fuentes oficiales"
+        "Se vende como estimulante en mezclas para entrenar"
       ],
       "en": [
-        "Sold as a stimulant in workout blends",
-        "No use is confirmed by official sources"
+        "Sold as a stimulant in workout blends"
       ]
     },
     "evidence": "insuficiente",
@@ -3616,18 +3614,16 @@
     },
     "usedFor": {
       "es": [
-        "Se venden para vaciar el intestino",
-        "No hay un uso comprobado por fuentes oficiales para \"limpiar\" el cuerpo"
+        "Se venden para vaciar el intestino"
       ],
       "en": [
-        "Sold to empty the bowel",
-        "No use to \"cleanse\" the body is confirmed by official sources"
+        "Sold to empty the bowel"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada acepta el sen y el psilio solo para el estreñimiento ocasional, con límites de tiempo. No hay fuente oficial que respalde las limpiezas de colon.",
-      "en": "Health Canada accepts senna and psyllium only for occasional constipation, with time limits. No official source supports colon cleanses."
+      "es": "Health Canada acepta el sen y el psilio solo para el estreñimiento ocasional, con límites de tiempo.",
+      "en": "Health Canada accepts senna and psyllium only for occasional constipation, with time limits."
     },
     "cautions": {
       "es": [
