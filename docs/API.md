@@ -1013,14 +1013,22 @@ cliente (`/v1/chat/key`), así que hay que encender los dos interruptores.
 | `POST /v1/coach-app/file-part` con `planId` | Central | Igual que el PDF del chat, más `planId` (id del plan, `svcplan_<servicio>`): la subida es el PDF de ese plan (punto 53), sin mensaje ni aviso; nunca se puede enviar luego como mensaje `pdf`. El id es fijo por plan (`planpdf_<servicio>`): reintentar reemplaza las partes, también con otro número de partes. Se borra a los 90 días o un día después de que su plan desaparezca |
 | `POST /v1/chat/plan-file` | Cliente (sesión y cuenta, sin exigir plan vigente, como `/v1/chat/plans`) | `{ id, idx }` → `{ box, total }`: una parte sellada del PDF de un plan suyo, solo mientras `/v1/chat/plans` se lo muestra (no `in_review`/`form_pending`/`not_viable`, no retirado). La cabecera (tamaño, partes, SHA-256) va dentro del plan sellado (`pdf`, `src/lib/planContent.ts`). 404 si ya no está |
 | `POST /v1/coach-app/plan-put` | Central | Además de lo de C6: `kind` también `full` (plan v:2) y `serviceId` opcional, solo para un plan del mismo cliente en `in_review`, `delivered`, `active` o `paused` (409 `wrong_state`). Reenviar sin `serviceId` conserva el vínculo. Mientras la compra está en `in_review` no avisa (`notified: false`) y `/v1/chat/plans` no se lo muestra al cliente: el único aviso es el de `service-status` → `delivered` (la Central lo hace en un solo paso, «Entregar plan») |
+| `POST /v1/coach-app/plan-version` | Central | Punto 48. `{ client, serviceId, version, box }` → `{ ok, version, notified }`. Nueva versión del plan entregado para una compra en `delivered`, `active` o `paused` (409 `wrong_state`; 404 sin plan entregado). `version` = la actual + 1 (409 `version_conflict` con `{ version }` si no). Reintentar una versión ya guardada responde `ok` sin guardar ni avisar otra vez. La versión anterior se conserva tal cual en `coach_plan_versions` (solo se inserta) y el cliente recibe «Tu plan se actualizó», sin contenido (`data.type` sigue siendo `plan`). Máximo 30 versiones (409 `too_many_versions`). La nota «Qué cambió» va dentro de la caja cifrada (`changes`, plan v:2) |
+| `POST /v1/coach-app/plan-put` (punto 48) | Central | Reemplazar un plan que el cliente ya ve (sin compra, o con la compra entregada, activa o en pausa) también crea una versión nueva y conserva la anterior; la respuesta añade `version`. Mientras la compra está en `in_review` se reemplaza como borrador, sin historial |
+| `POST /v1/chat/plans` | Cliente | Cada plan lleva `version` (1 = tal como se entregó) |
+| `POST /v1/chat/plan-versions` | Cliente (sin exigir plan vigente, como `/v1/chat/plans`) | `{ id }` → `{ versions: [{ version, createdAt }] }`, la más nueva primero, sin contenido. 404 si el plan no es suyo, se retiró o su compra sigue en preparación. 120 por hora |
+| `POST /v1/chat/plan-version` | Cliente | `{ id, version }` → `{ version, box, createdAt }`: una versión tal como se envió (solo lectura en «Mi plan»). 240 por hora |
+
+| `POST /v1/chat/photo-part` | Cliente (con plan, como el resto del chat) | Punto 60. `{ id, idx, total, box }` → `{ ok }`: una parte de una foto de progreso de la revisión semanal, sellada por el teléfono para el coach y para sí mismo (400 `wrong_sender` / `wrong_recipient`). Como mucho 3 partes de 384 KB por foto, 30 partes por hora (429) y unos 20 MB de texto cifrado por cliente (409 `too_many_files`). Un id ya usado por un mensaje, un PDF del coach u otro cliente: 409 `id_in_use`. La foto solo se nombra dentro del texto cifrado de la revisión (id, tamaño, partes, SHA-256); se borra a los 90 días |
+| `POST /v1/coach-app/photo-part` | Central | `{ client, id, idx }` → `{ box, total }`: una parte de una foto de ese cliente; 404 si no existe, es de otro cliente o es un PDF. La Central la abre con la llave del cliente y comprueba tamaño, SHA-256 y que sea JPEG; no la guarda en disco |
 
 **Dos coaches (punto 65):** `/v1/chat/info` responde también `coach: { id, name }` (quién atiende al cliente: el coach
 de su plan más reciente no reembolsado ni borrado; sin plan, Marcos) y los avisos push usan ese nombre. El servicio que
 recibe el teléfono (`/v1/plans/sync`, activar, pausar…) lleva `coach` **fuera** del texto firmado: es una etiqueta para
 mostrar, no decide acceso, y firmarlo haría que las apps instaladas rechazaran los servicios.
 
-**Borrado:** «Borrar mis datos del plan» borra el formulario y el plan entregado para esa compra; «Borrar mi
-cuenta» borra todos los formularios.
+**Borrado:** «Borrar mis datos del plan» borra el formulario y el plan entregado para esa compra, con todas sus
+versiones; «Borrar mi cuenta» borra todos los formularios, planes y versiones. Retirar un plan (`plan-delete`) borra también sus versiones.
 
 ## Variables de configuración (`server/wrangler.jsonc` → `vars`)
 

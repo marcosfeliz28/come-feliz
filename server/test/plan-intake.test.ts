@@ -512,9 +512,9 @@ describe("plan intake: one delivery, one notice, and the 2 business days (audit 
     expect(sent).toHaveLength(1);
     expect((await asApp(handleChatPlans, env, {})).json.plans).toHaveLength(1);
 
-    // A revision of a delivered plan is news for the client: it notifies.
+    // A revision of a delivered plan is news for the client: it notifies, and it is a new version (point 48).
     const revision = await asCoach(handleCoachPlanPut, "/v1/coach-app/plan-put", env, { client: OWNER, id: `svcplan_${id}`, kind: "full", box: box(COACH_BOX, [OWNER_BOX]), serviceId: id }, { fetchImpl });
-    expect(revision.json).toEqual({ ok: true, notified: true });
+    expect(revision.json).toEqual({ ok: true, notified: true, version: 2 });
     expect(sent).toHaveLength(2);
   });
 

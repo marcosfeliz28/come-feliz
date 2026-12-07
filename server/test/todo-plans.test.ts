@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { CoachClient, createCoachKeys } from "../../coach-app/src/core";
-import { byUrgency, cleanDraft, cleanDrafts, DRAFT_LIMITS, draftHasContent, draftToPlan, emptyDraft, groupServices, intakeLocale, planProblem, productLabel, todoCountdown, type PlanDraft } from "../../coach-app/src/todoPlans";
+import { byUrgency, CHANGES_MAX, cleanDraft, cleanDrafts, DRAFT_LIMITS, draftHasContent, draftToPlan, emptyDraft, groupServices, intakeLocale, planProblem, planToDraft, productLabel, todoCountdown, versionDraftToPlan, type PlanDraft } from "../../coach-app/src/todoPlans";
 import { provisionalQuestions } from "../../src/lib/intakeQuestions";
 import { generateBoxKeys, open, seal } from "../../src/lib/e2e";
 import type { IntakePayload } from "../../src/lib/intakeForm";
@@ -216,5 +216,52 @@ describe("Planes por hacer: the plan PDF's language from the form (audit point 5
     expect(intakeLocale([{ pregunta: "¿Pregunta nueva?" }], catalogs)).toBeNull();
     expect(intakeLocale([], catalogs)).toBeNull();
     expect(intakeLocale([asFilled("es")[0]!, asFilled("en")[1]!], catalogs)).toBeNull();
+  });
+});
+
+describe("Nueva versión (point 48): the delivered plan back in the editor", () => {
+  it("planToDraft gives back the same plan for a plan made in the editor", () => {
+    const d = filled();
+    d.days.push({ label: "Día 2 · piernas", meals: { Desayuno: "", Almuerzo: "Arroz — 1 taza\nPollo guisado — 150 g", Merienda: "", Cena: "Ensalada" }, exercises: "Flexión de pecho 3x10\nPlancha 3x30 s descanso 45 s" });
+    const plan = draftToPlan(d, LIBRARY);
+    const again = planToDraft(plan, 2);
+    expect(again.version).toBe(2);
+    expect(again.changes).toBe("");
+    expect(draftToPlan(again, LIBRARY)).toEqual(plan);
+  });
+
+  it("a new version never carries the delivered plan's PDF (point 53: each version gets its own)", () => {
+    const delivered = { ...draftToPlan(filled(), LIBRARY), pdf: { id: "planpdf_svc_0123456789abcdef", name: "plan.pdf", size: 10, parts: 1, sha256: "a".repeat(64) } };
+    const d = planToDraft(delivered as Parameters<typeof planToDraft>[0], 2);
+    d.changes = "Nota";
+    expect(versionDraftToPlan(d, LIBRARY)).not.toHaveProperty("pdf");
+  });
+
+  it("a meal the editor does not have is kept under «Cena» with its name; weeks and notes come back", () => {
+    const v1 = parsePlanContent({ v: 1, kind: "diet", title: "Dieta", notes: "Agua", days: [{ label: "Lunes", meals: [{ name: "Pre-entreno", items: [{ food: "Guineo", amount: "1" }] }] }] });
+    const d = planToDraft(v1, 2);
+    expect(d.days[0]!.meals.Cena).toBe("Pre-entreno: Guineo — 1");
+    expect(d.notes).toBe("Agua");
+    expect(d.weeks).toBe("");
+  });
+
+  it("the version to deliver carries its number and the note; without a note it says what is missing", () => {
+    const d = planToDraft(draftToPlan(filled(), LIBRARY), 3);
+    expect(() => versionDraftToPlan(d, LIBRARY)).toThrow("bad_plan:changes_missing");
+    expect(planProblem(new Error("bad_plan:changes_missing"))).toContain("Qué cambió");
+    d.changes = "  Subí la sentadilla a 4 series.  ";
+    expect(versionDraftToPlan(d, LIBRARY)).toMatchObject({ v: 2, version: 3, changes: "Subí la sentadilla a 4 series." });
+    d.changes = "x".repeat(CHANGES_MAX + 1);
+    expect(() => versionDraftToPlan(d, LIBRARY)).toThrow("bad_plan:changes");
+    expect(() => versionDraftToPlan({ ...d, version: 1, changes: "ok" }, LIBRARY)).toThrow("bad_plan:planVersion");
+  });
+
+  it("the stored draft keeps the version and its note; a version draft is kept even untouched", () => {
+    const d = planToDraft(draftToPlan(filled(), LIBRARY), 2);
+    d.changes = "Nota";
+    expect(cleanDraft(JSON.parse(JSON.stringify(d)))).toMatchObject({ version: 2, changes: "Nota" });
+    expect(cleanDraft({ ...d, version: 99 })?.version).toBeUndefined();
+    expect(draftHasContent({ ...emptyDraft(4), version: 2, changes: "" })).toBe(true);
+    expect(draftHasContent(emptyDraft(null))).toBe(false);
   });
 });

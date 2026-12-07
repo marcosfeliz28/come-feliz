@@ -27,6 +27,13 @@ describe('planRoutines: the plan routine into «Mis rutinas» (point 52)', () =>
     expect(long.endsWith('…')).toBe(true);
   });
 
+  it('a later version of the plan (point 48) says which one in the routine name', () => {
+    expect(routineName('Plan de 4 semanas', 'Día 1', 1)).toBe('Plan de 4 semanas · Día 1');
+    expect(routineName('Plan de 4 semanas', 'Día 1', 3)).toBe('Plan de 4 semanas · v3 · Día 1');
+    const plan = { v: 2 as const, kind: 'full' as const, title: 'Plan', version: 2, changes: 'Más series', days: [{ label: 'Día 1', exercises: [{ name: 'Sentadilla', sets: '4', reps: '12', exercise: 'squat' }] }] };
+    expect(planToRoutineDrafts(plan).drafts[0]?.name).toBe('Plan · v2 · Día 1');
+  });
+
   it('turns days with library exercises into valid routines; free-text exercises and meal-only days stay in «Mi plan»', () => {
     const { drafts, skipped } = planToRoutineDrafts(
       plan([

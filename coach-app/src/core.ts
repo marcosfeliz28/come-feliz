@@ -11,6 +11,7 @@ import { decodePdfHeader, encodePdfHeader, pdfHeaderFor, splitPdf, type PdfHeade
 import { decodeAudio, decodeText, encodeAudio, encodeText, type AudioType } from '../../src/lib/chatPayload';
 import { parseIntake, type IntakePayload } from '../../src/lib/intakeForm';
 import { generateBoxKeys, open, publicKeyOf, safetyCode, seal, type BoxKeys, type Random, type SealedBox } from '../../src/lib/e2e';
+import { fetchCheckInPhoto, type CheckInPhotoRef } from '../../src/lib/checkinPhotos';
 import { parsePlanContent, type PlanContent, type PlanPdfRef } from '../../src/lib/planContent';
 import { planPdfId } from '../../src/lib/planPdf';
 import type { CoachId } from '../../src/lib/coaches';
@@ -61,6 +62,12 @@ export type ClientKeyBook = {
 
 export type ClientKeyChange = { known: string; offered: string; knownCode: string; offeredCode: string };
 export type ClientKeyCheck = { status: 'new' | 'same' } | { status: 'changed'; change: ClientKeyChange };
+
+/** Two plans with the same content; the PDF reference is left out (a regenerated PDF differs in its bytes, not in the plan). */
+export function samePlanApartFromPdf(a: PlanContent, b: PlanContent): boolean {
+  const strip = (p: PlanContent) => (p.v === 2 ? { ...p, pdf: undefined } : p);
+  return JSON.stringify(strip(a)) === JSON.stringify(strip(b));
+}
 
 export class ClientKeyChanged extends Error {
   constructor(
@@ -211,6 +218,20 @@ export class CoachClient {
     return { ...res, messages: res.messages.map((m) => this.openMessage(m, openWith)), ...(keyChange ? { keyChange } : {}) };
   }
 
+  /**
+   * One progress photo of a client's check-in (point 60): its parts fetched, opened only with the client key this PC
+   * trusts (the remembered one if the server offers another), joined and checked against the reference that came in
+   * the encrypted check-in (size, SHA-256, JPEG). Kept in memory only; never written to disk.
+   */
+  async checkInPhoto(client: string, offeredKey: string, ref: CheckInPhotoRef): Promise<Uint8Array> {
+    let openWith = offeredKey;
+    if (this.keyBook) {
+      const check = checkClientKey(this.keyBook, client, offeredKey);
+      if (check.status === 'changed') openWith = check.change.known;
+    }
+    return fetchCheckInPhoto((id, idx) => this.request<{ box: SealedBox; total: number }>('/v1/coach-app/photo-part', { client, id, idx }), this.keys.box, openWith, ref);
+  }
+
   /** Opens a message: the client's must come from the client's key; the coach's own from his key. */
   openMessage(m: WireMessage, clientKey: string): OpenedMessage {
     const { box, ...rest } = m;
@@ -298,6 +319,25 @@ export class CoachClient {
     });
   }
 
+  /**
+   * «Entregar versión N» (point 48): a new version of the plan delivered for a purchase (delivered, active or paused).
+   * The plan must say which version it is and carry the change note; the server keeps the earlier versions as they
+   * were and notifies the client without content. Retrying the same version is safe (nothing new, no second notice).
+   */
+  async sendPlanVersion(client: string, clientKey: string, serviceId: string, content: PlanContent) {
+    const plan = parsePlanContent(content);
+    if (plan.v !== 2 || !plan.version || plan.version < 2 || !plan.changes) throw new Error('bad_plan:planVersion');
+    const to = await this.trustClientKey(client, clientKey);
+    const box = seal(new TextEncoder().encode(JSON.stringify(plan)), this.keys.box, [to, this.keys.box.publicKey], this.random);
+    const res = await this.request<{ ok: boolean; version: number; notified: boolean; replay?: boolean }>('/v1/coach-app/plan-version', { client, serviceId, version: plan.version, box });
+    if (!res.replay) return { ok: res.ok, version: res.version, notified: res.notified };
+    // The server already had this version number: delivered only if what it holds is exactly this plan (a retry after
+    // a lost answer). Otherwise another delivery got there first and this draft must stay.
+    const stored = (await this.plans(client)).find((p) => p.id === `svcplan_${serviceId}`);
+    if (!stored?.plan || stored.version !== plan.version || !samePlanApartFromPdf(stored.plan, plan)) throw new Error('version_conflict');
+    return { ok: true, version: res.version, notified: false };
+  }
+
   /** The plan purchases to work on (never their content). */
   services(): Promise<{ services: CoachService[] }> {
     return this.request('/v1/coach-app/services', {});
@@ -327,13 +367,15 @@ export class CoachClient {
     return this.request<{ ok: boolean; state: string; notified: boolean }>('/v1/coach-app/service-status', { serviceId, to });
   }
 
-  async plans(client: string): Promise<{ id: string; updatedAt: number; ok: boolean; plan?: PlanContent }[]> {
-    const res = await this.request<{ plans: { id: string; box: SealedBox; updatedAt: number }[] }>('/v1/coach-app/plan-list', { client });
+  /** The client's plans, opened with Marcos's key; `version` is 1 for a plan never revised (point 48). */
+  async plans(client: string): Promise<{ id: string; updatedAt: number; version: number; ok: boolean; plan?: PlanContent }[]> {
+    const res = await this.request<{ plans: { id: string; box: SealedBox; updatedAt: number; version?: number }[] }>('/v1/coach-app/plan-list', { client });
     return res.plans.map((p) => {
+      const version = typeof p.version === 'number' && p.version >= 1 ? p.version : 1;
       try {
-        return { id: p.id, updatedAt: p.updatedAt, ok: true, plan: parsePlanContent(JSON.parse(new TextDecoder().decode(open(p.box, this.keys.box, this.keys.box.publicKey)))) };
+        return { id: p.id, updatedAt: p.updatedAt, version, ok: true, plan: parsePlanContent(JSON.parse(new TextDecoder().decode(open(p.box, this.keys.box, this.keys.box.publicKey)))) };
       } catch {
-        return { id: p.id, updatedAt: p.updatedAt, ok: false };
+        return { id: p.id, updatedAt: p.updatedAt, version, ok: false };
       }
     });
   }

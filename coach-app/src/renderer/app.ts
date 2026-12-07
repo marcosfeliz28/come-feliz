@@ -10,7 +10,7 @@ import { answerText, type Answer } from '../../../src/lib/intakeForm';
 import { challengeExercises } from '../../../src/lib/ownExercises';
 import { type PlanContent } from '../../../src/lib/planContent';
 import { COACH_IDS, COACHES, coachIdOf, filterByCoach, isCoachFilter, type CoachFilter, type CoachId } from '../../../src/lib/coaches';
-import { byUrgency, draftToPlan, emptyDay, emptyDraft, groupServices, MEAL_NAMES as PLAN_MEALS, planProblem, productLabel, SERVICE_STATE_NAMES, todoCountdown, type DayDraft, type LibraryExercise, type PlanDraft } from '../todoPlans';
+import { byUrgency, CHANGES_MAX, draftToPlan, emptyDay, emptyDraft, groupServices, MEAL_NAMES as PLAN_MEALS, planProblem, planToDraft, productLabel, SERVICE_STATE_NAMES, todoCountdown, versionDraftToPlan, type DayDraft, type LibraryExercise, type PlanDraft } from '../todoPlans';
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 type Central = { invoke<T>(channel: string, ...args: unknown[]): Promise<Result<T>>; onChanged(fn: () => void): void };
@@ -354,7 +354,7 @@ function bubble(m: Msg): HTMLElement {
   if (!m.ok) box.append(el('em', { textContent: 'No se pudo leer este mensaje.' }));
   else if (m.text !== undefined) {
     const checkIn = m.sender === 'client' ? parseCheckIn(m.text) : null;
-    if (checkIn) box.append(checkInCard(checkIn));
+    if (checkIn) box.append(checkInCard(checkIn, current?.client ?? null));
     else box.append(checkInDisplayText(m.text));
   }
   else if (m.audio) {
@@ -482,17 +482,55 @@ function repliesPane(): HTMLElement {
 
 const FEELING = ['', 'Muy difícil', 'Difícil', 'Normal', 'Bien', 'Muy bien'];
 
-/** A weekly check-in from the client, as a card (src/lib/checkin.ts). Every value goes in with textContent. */
-function checkInCard(c: CheckIn): HTMLElement {
+/** Check-in photos opened in this session (point 60), by photo id: kept in memory only, never on disk. */
+const checkInPhotos = new Map<string, { status: 'pending' } | { status: 'ready'; url: string } | { status: 'failed'; why: string }>();
+
+/**
+ * A weekly check-in from the client, as a card (src/lib/checkin.ts). Every value goes in with textContent. Measurements
+ * are shown as the client typed them, without any reading of them; photos open on request («Ver fotos»).
+ */
+function checkInCard(c: CheckIn, client: string | null): HTMLElement {
   const rows: [string, string][] = [['Cómo se sintió', `${c.feeling} de 5 · ${FEELING[c.feeling]}`]];
   if (c.daysLogged !== undefined) rows.push(['Días anotados', `${c.daysLogged} de los últimos 7`]);
   if (c.weightKg !== undefined) rows.push(['Peso', `${c.weightKg} kg (${Math.round(c.weightKg * 2.20462 * 10) / 10} lb)`]);
+  if (c.waistCm !== undefined) rows.push(['Cintura', `${c.waistCm} cm (${Math.round((c.waistCm / 2.54) * 10) / 10} in)`]);
+  if (c.hipCm !== undefined) rows.push(['Cadera', `${c.hipCm} cm (${Math.round((c.hipCm / 2.54) * 10) / 10} in)`]);
   if (c.hardest) rows.push(['Lo que más le costó', c.hardest]);
   if (c.proud) rows.push(['Lo que le salió bien', c.proud]);
   if (c.question) rows.push(['Su pregunta', c.question]);
   const table = el('dl', { class: 'checkin' });
   for (const [k, v] of rows) table.append(el('dt', { textContent: k }), el('dd', { textContent: v }));
-  return el('div', {}, el('strong', { textContent: `📋 Revisión semanal · semana del ${c.week}` }), table);
+  const card = el('div', {}, el('strong', { textContent: `📋 Revisión semanal · semana del ${c.week}` }), table);
+  if (c.photos?.length && client) card.append(checkInPhotoRow(c, client));
+  return card;
+}
+
+function checkInPhotoRow(c: CheckIn, client: string): HTMLElement {
+  const photos = c.photos ?? [];
+  const row = el('div', { class: 'row' });
+  const opened = photos.map((p) => checkInPhotos.get(p.id));
+  if (opened.every((o) => o === undefined)) {
+    const show = el('button', { class: 'ghost', textContent: `📷 Ver fotos (${photos.length})` });
+    show.onclick = () => {
+      for (const p of photos) {
+        checkInPhotos.set(p.id, { status: 'pending' });
+        void window.central.invoke<{ base64: string }>('chat:checkinPhoto', client, p).then((r) => {
+          checkInPhotos.set(p.id, r.ok ? { status: 'ready', url: `data:image/jpeg;base64,${r.data.base64}` } : { status: 'failed', why: r.error });
+          void renderMain();
+        });
+      }
+      void renderMain();
+    };
+    row.append(show);
+    return row;
+  }
+  photos.forEach((p, i) => {
+    const o = checkInPhotos.get(p.id);
+    if (o?.status === 'ready') row.append(el('img', { src: o.url, alt: `Foto de progreso ${i + 1} de la semana del ${c.week}`, className: 'checkin-photo' }));
+    else if (o?.status === 'failed') row.append(el('small', { class: 'error', textContent: `Foto ${i + 1}: ${o.why}` }));
+    else row.append(el('small', { class: 'muted', textContent: `Abriendo la foto ${i + 1}…` }));
+  });
+  return row;
 }
 
 /** Voice note: up to 2 minutes, in MP4/AAC when the system allows it (iPhone plays it), else WebM. */
@@ -989,7 +1027,8 @@ function dueLine(s: TodoService): HTMLElement | null {
 
 function todoRow(s: TodoService): HTMLElement {
   const date = s.startDate ? `empieza ${s.startDate}` : `comprado ${when(s.createdAt)}`;
-  const draft = s.state === 'in_review' && todoDrafts.has(s.id) ? ' · borrador guardado' : '';
+  const kept = todoDrafts.get(s.id);
+  const draft = !kept ? '' : s.state === 'in_review' ? ' · borrador guardado' : kept.version !== undefined ? ` · borrador de la versión ${kept.version}` : '';
   const row = el('div', { class: 'msg wide todo-row', tabIndex: 0, role: 'button' },
     el('strong', { textContent: s.name ?? shortId(s.client) }),
     el('small', { class: 'muted', textContent: `${productLabel(s.product, s.weeks)} · ${date}${s.hasIntake ? '' : ' · sin formulario'}${draft} · atiende ${COACHES[coachIdOf(s.coach)].first}` }),
@@ -1081,6 +1120,8 @@ function servicePane(s: TodoService): HTMLElement {
     buttons.push(deliver, preview, notViable);
   } else if (s.state === 'form_pending') {
     body.append(el('p', { class: 'muted', textContent: 'Todavía no ha enviado el formulario. Cuando lo envíe, aparecerá en «Por preparar».' }));
+  } else if (s.state === 'delivered' || s.state === 'active' || s.state === 'paused') {
+    versionSection(s, body, buttons);
   } else {
     body.append(el('p', { class: 'muted', textContent: 'Este plan ya no se prepara desde aquí. Para cambios, escríbele por el chat.' }));
   }
@@ -1125,6 +1166,90 @@ function pdfLanguagePicker(s: TodoService): HTMLElement {
   const form = formLocaleOf(s);
   const known = s.locale ? `su teléfono está en ${lang(s.locale)}` : form ? `llenó el formulario en ${lang(form)}` : 'no sabemos su idioma';
   return el('label', { class: 'muted' }, 'Idioma del PDF ', pick, ` (${known})`);
+}
+
+/** The version the client has now, by purchase: read when the pane opens (point 48). */
+const todoVersions = new Map<string, number | 'pending' | 'failed'>();
+
+/**
+ * Point 48, a plan already delivered, active or paused: «Nueva versión» copies the plan as the client has it into a
+ * draft of version N+1; Marcos edits it, writes «Qué cambió» and presses «Entregar versión N». The earlier versions
+ * stay on the server as they were; the client gets one notice without content.
+ */
+function versionSection(s: TodoService, body: HTMLElement, buttons: HTMLElement[]): void {
+  const draft = todoDrafts.get(s.id);
+  const known = todoVersions.get(s.id);
+  if (known === undefined) {
+    todoVersions.set(s.id, 'pending');
+    void call<{ version: number }>('services:currentPlan', s.id).then((r) => {
+      todoVersions.set(s.id, r ? r.version : 'failed');
+      void renderMain();
+    });
+  }
+  const now = typeof known === 'number' ? `Versión entregada: ${known}.` : known === 'failed' ? 'No se pudo abrir el plan entregado.' : 'Abriendo el plan entregado…';
+  body.append(el('p', { class: 'muted', textContent: now }));
+  if (!draft || draft.version === undefined) {
+    body.append(el('p', { class: 'muted', textContent: 'Para ajustar el plan (cada 3 o 4 semanas, o un cambio menor), crea una versión nueva: el cliente verá la última con tu nota «Qué cambió» y podrá consultar las anteriores.' }));
+    const fresh = el('button', { textContent: 'Nueva versión' });
+    fresh.onclick = async () => {
+      fresh.disabled = true;
+      const r = await todoAction<{ version: number; plan: PlanContent }>('services:currentPlan', s.id);
+      if (r) {
+        todoVersions.set(s.id, r.version);
+        todoDrafts.set(s.id, planToDraft(r.plan, r.version + 1));
+        await saveDraftNow(s.id);
+      }
+      void renderMain();
+    };
+    buttons.push(fresh);
+    return;
+  }
+  body.append(planEditor(s), changesEditor(s, draft), el('p', { class: 'muted', id: 'draft-note', role: 'status', textContent: draftNote }));
+  const deliver = el('button', { textContent: `Entregar versión ${draft.version}` });
+  deliver.onclick = async () => {
+    let plan: PlanContent;
+    try {
+      plan = versionDraftToPlan(draft, LIBRARY);
+    } catch (e) {
+      todoProblem = planProblem(e);
+      return void renderMain();
+    }
+    if (!confirm(`¿Entregar la versión ${draft.version}? Se envía cifrada al cliente con tu nota «Qué cambió» y su PDF. Recibe un solo aviso sin contenido y conserva las versiones anteriores para consultarlas.`)) return;
+    deliver.disabled = true;
+    await saveDraftNow(s.id);
+    let r = await todoAction<{ notified: boolean; version: number; pdf: boolean }>('services:deliverVersion', s.id, plan, { locale: pdfLocaleKnown(s) });
+    // Its PDF (point 53) could not be made on this PC (nothing was sent): Marcos may deliver the version without it.
+    if (!r && todoProblem.startsWith('No se pudo generar el PDF') && confirm(`${todoProblem}\n\n¿Entregar la versión sin PDF?`)) {
+      r = await todoAction<{ notified: boolean; version: number; pdf: boolean }>('services:deliverVersion', s.id, plan, { withPdf: false });
+    }
+    if (r) {
+      todoDrafts.delete(s.id);
+      todoVersions.set(s.id, r.version);
+      todoOpen = null;
+      const pdf = r.pdf ? ' con su PDF' : ' sin PDF';
+      todoNotice = r.notified ? `Versión ${r.version} entregada${pdf}. El cliente recibió el aviso.` : `Versión ${r.version} entregada${pdf}. No se pudo avisar a su teléfono; la verá al abrir «Mi plan».`;
+    }
+    void renderMain();
+  };
+  const discard = el('button', { class: 'ghost', textContent: 'Descartar borrador' });
+  discard.onclick = async () => {
+    if (!confirm('¿Descartar este borrador? El plan entregado no cambia.')) return;
+    todoDrafts.delete(s.id);
+    await window.central.invoke('drafts:save', s.id, null);
+    void renderMain();
+  };
+  buttons.push(deliver, discard);
+}
+
+/** «Qué cambió»: a short note the client sees above the new version (required to deliver it). */
+function changesEditor(s: TodoService, draft: PlanDraft): HTMLElement {
+  const area = el('textarea', { rows: 3, value: draft.changes ?? '', placeholder: 'Qué cambió, en una o dos frases: «Cambié la cena del martes y subí a 4 series la sentadilla.»', maxLength: CHANGES_MAX });
+  area.setAttribute('aria-label', 'Qué cambió');
+  area.oninput = () => {
+    draft.changes = area.value;
+    draftChanged(s.id);
+  };
+  return el('label', {}, `Qué cambió (versión ${draft.version}) `, area);
 }
 
 /** The health form and questionnaire as the client answered them. Decrypted here, once; never sent back. */

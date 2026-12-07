@@ -78,3 +78,25 @@ describe('plan v:2 (meals and exercises in the same day)', () => {
     expect(p.days[0]!.exercises![0]).toEqual({ name: 'Sentadilla', sets: '3', reps: '12' });
   });
 });
+
+describe('a new version of a plan (audit point 48)', () => {
+  const v2 = { v: 2, kind: 'full', title: 'Plan', days: [{ label: 'Día 1', meals: [{ name: 'Desayuno', items: [{ food: 'Mangú', amount: '' }] }] }] };
+
+  it('keeps the version and the note «Qué cambió», trimmed', () => {
+    expect(parsePlanContent({ ...v2, version: 3, changes: '  Cambié la cena.  ' })).toMatchObject({ version: 3, changes: 'Cambié la cena.' });
+    expect(parsePlanContent(v2)).not.toHaveProperty('version');
+  });
+
+  it('refuses a version out of range or a note too long', () => {
+    expect(() => parsePlanContent({ ...v2, version: 0 })).toThrow('bad_plan:planVersion');
+    expect(() => parsePlanContent({ ...v2, version: 2.5 })).toThrow('bad_plan:planVersion');
+    expect(() => parsePlanContent({ ...v2, version: PLAN_LIMITS.versions + 1 })).toThrow('bad_plan:planVersion');
+    expect(() => parsePlanContent({ ...v2, changes: 'x'.repeat(PLAN_LIMITS.changes + 1) })).toThrow('bad_plan:changes');
+  });
+
+  it('a v:1 plan has no version fields, whatever it carries', () => {
+    const p = parsePlanContent({ v: 1, kind: 'diet', title: 'D', version: 4, changes: 'x', days: [{ label: 'D', meals: [] }] });
+    expect(p).not.toHaveProperty('version');
+    expect(p).not.toHaveProperty('changes');
+  });
+});

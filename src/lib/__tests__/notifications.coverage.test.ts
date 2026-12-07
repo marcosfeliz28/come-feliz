@@ -390,7 +390,6 @@ describe('applyReminders', () => {
   });
 });
 
-
 describe('point 44: the daily supplements reminder', () => {
   it('plans nothing without a time, and with one plans it even when every other reminder is off (generic text, never a supplement name)', async () => {
     const n = load();
@@ -410,5 +409,50 @@ describe('point 44: the daily supplements reminder', () => {
     mockSupp.fail = true;
     await expect(n.applyReminders(settings({ water: { enabled: true, everyHours: 2 } }), texts)).resolves.toBeUndefined();
     expect(scheduled().some((s) => s.content.title === 'S')).toBe(false);
+  });
+});
+
+describe('the weekly check-in reminder (audit point 60)', () => {
+  const mockPlan = jest.fn(async (..._a: unknown[]): Promise<Date[]> => []);
+  /** notifications.ts with the slot startup.ts fills, from the same isolated module registry. */
+  const loadWithCheckin = (): N => {
+    let mod!: N;
+    jest.isolateModules(() => {
+      jest.doMock('react-native', () => ({ Platform: { OS: 'ios' } }));
+      jest.doMock('expo-notifications', () => ({ ...mockN, AndroidImportance: { DEFAULT: 3 }, SchedulableTriggerInputTypes: { DATE: 'date' } }));
+      jest.doMock('../../db/repo', () => mockDb);
+      jest.doMock('../../store/app', () => ({ useApp: { getState: () => ({ goals: mockGoals.value }) } }));
+      (require('../checkinReminderSlot') as typeof import('../checkinReminderSlot')).setCheckinReminderSource((now, quiet) => mockPlan(now, quiet));
+      mod = require('../notifications') as N;
+    });
+    return mod;
+  };
+  const withCheckin = { ...texts, checkinTitle: 'Chequeo', checkinBody: 'Sin contenido' };
+
+  it('is scheduled with its own words even when meals and water are off, with the rest time passed along', async () => {
+    const when = [new Date(2026, 11, 2, 10), new Date(2026, 11, 9, 10)];
+    mockPlan.mockResolvedValue(when);
+    const quiet = { enabled: true, start: 1320, end: 420 };
+    await loadWithCheckin().applyReminders(settings({ quiet }), withCheckin);
+    expect(mockPlan).toHaveBeenCalledWith(expect.any(Date), quiet);
+    const checkins = scheduled().filter((s) => s.content.title === 'Chequeo');
+    expect(checkins.map((s) => s.trigger.date)).toEqual(when);
+    expect(checkins[0]!.content.body).toBe('Sin contenido');
+  });
+
+  it('nothing without permission, without its texts, or when the plan has none to give', async () => {
+    mockPlan.mockResolvedValue([new Date(2026, 11, 2, 10)]);
+    mockN.getPermissionsAsync.mockResolvedValue({ granted: false, canAskAgain: true });
+    await loadWithCheckin().applyReminders(settings(), withCheckin);
+    expect(scheduled()).toHaveLength(0);
+    mockN.getPermissionsAsync.mockResolvedValue({ granted: true, canAskAgain: true });
+    await loadWithCheckin().applyReminders(settings(), texts);
+    expect(scheduled()).toHaveLength(0);
+    // Not registered yet (before start): none.
+    await load().applyReminders(settings(), withCheckin);
+    expect(scheduled()).toHaveLength(0);
+    mockPlan.mockRejectedValue(new Error('db'));
+    await loadWithCheckin().applyReminders(settings(), withCheckin);
+    expect(scheduled()).toHaveLength(0);
   });
 });

@@ -339,7 +339,7 @@ export function deleteAccountPlanStatements(db: D1Database, appUserId: string, n
   ];
 }
 
-/** «Borrar mis datos del plan»: its health form and the plan Marcos delivered for it, with that plan's PDF (all health content). */
+/** «Borrar mis datos del plan»: its health form and the plan Marcos delivered for it, every version and its PDF (all health content). */
 export async function deleteServiceIntake(db: D1Database, serviceId: string): Promise<void> {
   // The plan's PDF (migration 0020, audit point 53) goes first: it is found through the plan deleted below.
   const planFiles = "SELECT f.id FROM chat_files f JOIN coach_plans p ON p.id = f.plan_id AND p.app_user_id = f.app_user_id WHERE p.service_id = ?";
@@ -347,6 +347,7 @@ export async function deleteServiceIntake(db: D1Database, serviceId: string): Pr
     db.prepare(`DELETE FROM chat_file_parts WHERE file_id IN (${planFiles})`).bind(serviceId),
     db.prepare(`DELETE FROM chat_files WHERE id IN (${planFiles})`).bind(serviceId),
     db.prepare("DELETE FROM plan_intakes WHERE service_id = ?").bind(serviceId),
+    db.prepare("DELETE FROM coach_plan_versions WHERE plan_id IN (SELECT id FROM coach_plans WHERE service_id = ?)").bind(serviceId),
     db.prepare("DELETE FROM coach_plans WHERE service_id = ?").bind(serviceId),
   ]);
 }

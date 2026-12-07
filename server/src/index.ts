@@ -35,17 +35,22 @@ import { handleAiReport } from "./routes/aiReport";
 import { handleGuideTemplate, handleTemplatePut } from "./routes/content";
 import {
   handleChatFile,
+  handleChatPhotoPart,
   handleChatInfo,
   handleChatPlanFile,
   handleChatPlans,
+  handleChatPlanVersion,
+  handleChatPlanVersions,
   handleCoachPlanDelete,
   handleCoachPlanList,
   handleCoachPlanPut,
+  handleCoachPlanVersion,
   handleChatKey,
   handleChatList,
   handleChatRead,
   handleChatSend,
   handleCoachFilePart,
+  handleCoachPhotoPart,
   handleCoachMessages,
   handleCoachRead,
   handleCoachSend,
@@ -143,17 +148,22 @@ const router = new Router<Env>()
   .post("/v1/chat/list", (req, env) => handleChatList(req, env))
   .post("/v1/chat/read", (req, env) => handleChatRead(req, env))
   .post("/v1/chat/file", (req, env) => handleChatFile(req, env))
+  .post("/v1/chat/photo-part", (req, env) => handleChatPhotoPart(req, env))
   .post("/v1/chat/plans", (req, env) => handleChatPlans(req, env))
   .post("/v1/chat/plan-file", (req, env) => handleChatPlanFile(req, env))
+  .post("/v1/chat/plan-versions", (req, env) => handleChatPlanVersions(req, env))
+  .post("/v1/chat/plan-version", (req, env) => handleChatPlanVersion(req, env))
   .post("/v1/coach-app/template-put", (req, env) => handleTemplatePut(req, env))
   .get("/v1/content/guide-template", (req, env) => handleGuideTemplate(env, req))
   .post("/v1/coach-app/plan-put", (req, env) => handleCoachPlanPut(req, env))
+  .post("/v1/coach-app/plan-version", (req, env) => handleCoachPlanVersion(req, env))
   .post("/v1/coach-app/plan-list", (req, env) => handleCoachPlanList(req, env))
   .post("/v1/coach-app/plan-delete", (req, env) => handleCoachPlanDelete(req, env))
   .post("/v1/coach-app/threads", (req, env) => handleCoachThreads(req, env))
   .post("/v1/coach-app/messages", (req, env) => handleCoachMessages(req, env))
   .post("/v1/coach-app/send", (req, env) => handleCoachSend(req, env))
   .post("/v1/coach-app/file-part", (req, env) => handleCoachFilePart(req, env))
+  .post("/v1/coach-app/photo-part", (req, env) => handleCoachPhotoPart(req, env))
   .post("/v1/coach-app/read", (req, env) => handleCoachRead(req, env))
   .post("/v1/coach-app/services", (req, env) => handleCoachServices(req, env))
   .post("/v1/coach-app/intake", (req, env) => handleCoachIntake(req, env))

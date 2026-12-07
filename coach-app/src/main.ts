@@ -11,6 +11,7 @@ import path from 'node:path';
 import { backupSecret, restoreSecret, type KeyBackup } from '../../src/lib/e2e';
 import { whatsappReply } from '../../src/lib/chatPayload';
 import { PDF_MAX_BYTES } from '../../src/lib/chatPdf';
+import { sanitizeCheckInPhotoRef } from '../../src/lib/checkinPhotos';
 import { parsePlanContent, type PlanContent } from '../../src/lib/planContent';
 import { planPdfFooterHtml, planPdfHtml, planPdfName, type PlanPdfInput, type PlanPdfLocale } from '../../src/lib/planPdf';
 import { coachByClient, coachIdOf, isCoachFilter, isCoachId, type CoachFilter } from '../../src/lib/coaches';
@@ -19,7 +20,7 @@ import { LOCAL_FOODS } from '../../src/data/foods-latam';
 import { EXERCISES, exampleTemplate, templateCatalog } from '../../src/lib/guideExample';
 import { parseGuideTemplate } from '../../src/lib/guideTemplate';
 import { cleanByClient, cleanNote, cleanReplies, cleanTags, DEFAULT_REPLIES, isClientId, needsAttention } from './clientCare';
-import { checkClientKey, ClientKeyChanged, CoachClient, createCoachKeys, DEFAULT_SERVER, parseCoachKeys, publicKeys, ServerError, type ClientKeyBook, type ClientKeyChange, type CoachKeys, type CoachService } from './core';
+import { checkClientKey, ClientKeyChanged, CoachClient, createCoachKeys, DEFAULT_SERVER, parseCoachKeys, publicKeys, samePlanApartFromPdf, ServerError, type ClientKeyBook, type ClientKeyChange, type CoachKeys, type CoachService } from './core';
 import { cleanDraft, cleanDrafts, draftHasContent, DRAFT_LIMITS, intakeLocale, planProblem, type PlanDraft } from './todoPlans';
 import { provisionalQuestions } from '../../src/lib/intakeQuestions';
 import { cleanAssistant, DEFAULT_ASSISTANT, type AssistantSettings } from './assistant';
@@ -464,6 +465,25 @@ function registerIpc(): void {
     return { ...rest, keyChange: keyChange ? changeForWindow(keyChange) : null };
   });
 
+  // A progress photo of a check-in (point 60): opened in this process, handed to the window as base64 for an <img>
+  // (data: URL), never saved to disk. The reference comes from the client's encrypted check-in and is checked again.
+  handle('chat:checkinPhoto', async (id: unknown, raw: unknown) => {
+    if (!isText(id, 128)) throw new Error('Cliente no válido.');
+    const ref = sanitizeCheckInPhotoRef(raw);
+    if (!ref) throw new Error('Foto no válida.');
+    const { threads } = await needClient().threads();
+    const thread = threads.find((t) => t.client === id);
+    if (!thread) throw new Error('No encontramos la llave de chat de este cliente.');
+    try {
+      const bytes = await needClient().checkInPhoto(id, thread.clientKey, ref);
+      return { base64: Buffer.from(bytes).toString('base64') };
+    } catch (e) {
+      if (e instanceof ServerError && e.status === 404) throw new Error('Esta foto ya no está en el servidor (se borran a los 90 días).');
+      if (e instanceof Error && e.message === 'bad_photo') throw new Error('La foto no coincide con la que envió el cliente: no se muestra.');
+      throw e;
+    }
+  });
+
   handle('chat:sendText', async (id: unknown, clientKey: unknown, text: unknown) => {
     if (!isText(id, 128) || !isText(clientKey, 64) || !isText(text, 4000)) throw new Error('Mensaje no válido.');
     return needClient().sendText(id, clientKey, text);
@@ -647,6 +667,80 @@ function registerIpc(): void {
     }
     return settings.coachFilter ?? 'all';
   });
+
+  // «Nueva versión» (point 48): the plan as the client has it now (opened with Marcos's key) and its version number.
+  handle('services:currentPlan', (serviceId: unknown) =>
+    plansOnly(async () => {
+      if (!isServiceId(serviceId) || serviceId.length > 56) throw new Error('Plan no válido.');
+      const { service } = await serviceWithKey(serviceId);
+      if (service.state !== 'delivered' && service.state !== 'active' && service.state !== 'paused') throw new Error('Este plan todavía no se entregó.');
+      const current = (await needClient().plans(service.client)).find((p) => p.id === `svcplan_${serviceId}`);
+      if (!current) throw new Error('No encontramos el plan entregado para esta compra.');
+      if (!current.ok || !current.plan) throw new Error('No se pudo abrir el plan entregado con la llave de esta PC.');
+      return { version: current.version, plan: current.plan };
+    }),
+  );
+
+  // «Entregar versión N» (point 48): sealed for the client and uploaded as the next version; the earlier ones stay as
+  // they were on the server and the client gets «Tu plan se actualizó», without content. The version number comes from
+  // the draft (fixed when «Nueva versión» was pressed), so a retry after a lost answer never makes a second version.
+  handle('services:deliverVersion', (serviceId: unknown, content: unknown, options: unknown) =>
+    plansOnly(async () => {
+      if (!isServiceId(serviceId) || serviceId.length > 56) throw new Error('Plan no válido.');
+      let plan;
+      try {
+        plan = parsePlanContent(content);
+      } catch (e) {
+        throw new Error(planProblem(e));
+      }
+      if (plan.v !== 2 || !plan.version || plan.version < 2) throw new Error(planProblem(new Error('bad_plan:planVersion')));
+      if (!plan.changes) throw new Error(planProblem(new Error('bad_plan:changes_missing')));
+      const { service, clientKey } = await serviceWithKey(serviceId);
+      if (service.state !== 'delivered' && service.state !== 'active' && service.state !== 'paused') throw new Error('Este plan ya no admite versiones nuevas.');
+      // Point 53: each version carries its own PDF, made and uploaded as services:deliver does, before sealing. The draft
+      // never carries the previous version's PDF (planToDraft), so the reference always matches this version's file.
+      const opts = (options && typeof options === 'object' ? options : {}) as { locale?: unknown; withPdf?: unknown };
+      const { pdf: _previous, ...withoutPdf } = plan;
+      let toSeal: PlanContent = withoutPdf;
+      // A retry after a lost answer: the server already holds this version. Its PDF id is fixed per plan, so uploading
+      // again would replace the file the delivered version names; answer from what is stored instead.
+      const stored = (await needClient().plans(service.client)).find((p) => p.id === `svcplan_${serviceId}`);
+      if (stored?.ok && stored.plan && toSeal.v === 2 && toSeal.version !== undefined && stored.version > toSeal.version) {
+        throw new Error('La versión no sigue a la última entregada. Descarta este borrador y pulsa «Nueva versión» otra vez.');
+      }
+      if (stored?.ok && stored.plan && stored.version === toSeal.version) {
+        if (!samePlanApartFromPdf(stored.plan, toSeal)) throw new Error(`La versión ${plan.version} ya se entregó con otro contenido. Este borrador se conserva: descártalo y pulsa «Nueva versión» para partir de la última.`);
+        if (drafts[serviceId]) {
+          delete drafts[serviceId];
+          await saveDrafts().catch(() => undefined);
+        }
+        return { notified: false, version: plan.version, pdf: stored.plan.v === 2 && stored.plan.pdf !== undefined };
+      }
+      if (opts.withPdf !== false) {
+        let printed;
+        try {
+          printed = await planPdfFor(service, clientKey, withoutPdf, opts.locale);
+        } catch {
+          throw new Error('No se pudo generar el PDF del plan en esta PC. No se envió nada. Puedes volver a intentarlo o entregar la versión sin PDF.');
+        }
+        const pdf = await needClient().uploadPlanPdf(service.client, clientKey, `svcplan_${serviceId}`, printed.name, printed.bytes);
+        toSeal = { ...withoutPdf, pdf };
+      }
+      let res;
+      try {
+        res = await needClient().sendPlanVersion(service.client, clientKey, serviceId, toSeal);
+      } catch (e) {
+        if (e instanceof Error && e.message === 'version_conflict') throw new Error(`La versión ${plan.version} ya se entregó con otro contenido. Este borrador se conserva: descártalo y pulsa «Nueva versión» para partir de la última.`);
+        if (e instanceof ServerError && e.code === 'version_conflict') throw new Error('La versión no sigue a la última entregada. Descarta este borrador y pulsa «Nueva versión» otra vez.');
+        throw e;
+      }
+      if (drafts[serviceId]) {
+        delete drafts[serviceId];
+        await saveDrafts().catch(() => undefined);
+      }
+      return { notified: res.notified, version: res.version, pdf: toSeal.v === 2 && toSeal.pdf !== undefined };
+    }),
+  );
 
   handle('drafts:load', async () => drafts);
 

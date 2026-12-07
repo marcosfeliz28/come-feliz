@@ -42,9 +42,13 @@ function itemFrom(e: RoutineExercise): RoutineItem | null {
   return { exercise: e.exercise, sets: setsFrom(e.sets), ...repsFrom(e.reps) };
 }
 
-/** «Plan de 4 semanas · Día 1», cut to the routine name limit. */
-export function routineName(planTitle: string, dayLabel: string): string {
-  const full = `${planTitle.trim()} · ${dayLabel.trim()}`;
+/**
+ * «Plan de 4 semanas · Día 1», cut to the routine name limit. A later version of the plan (point 48) says which one,
+ * «Plan de 4 semanas · v2 · Día 1», so its routines don't look like copies of the first ones.
+ */
+export function routineName(planTitle: string, dayLabel: string, version?: number): string {
+  const tag = version && version > 1 ? ` · v${version}` : '';
+  const full = `${planTitle.trim()}${tag} · ${dayLabel.trim()}`;
   return full.length <= ROUTINE_LIMITS.nameChars ? full : `${full.slice(0, ROUTINE_LIMITS.nameChars - 1).trimEnd()}…`;
 }
 
@@ -65,7 +69,7 @@ export function planToRoutineDrafts(plan: PlanContent): { drafts: RoutineDraft[]
       }
     }
     if (items.length === 0) continue;
-    const draft = { name: routineName(plan.title, day.label), items };
+    const draft = { name: routineName(plan.title, day.label, plan.v === 2 ? plan.version : undefined), items };
     if (draftProblem(draft) === null) drafts.push(draft);
     else skipped += items.length;
   }

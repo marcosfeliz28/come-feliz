@@ -53,3 +53,23 @@ describe('weekly check-in', () => {
     expect(weekStart('2027-01-01')).toBe('2026-12-28');
   });
 });
+
+describe('measurements and photos in the check-in (audit point 60)', () => {
+  const ref = { id: 'photo_id_000000000001', size: 1000, parts: 1, sha256: 'a'.repeat(64) };
+  const words = { title: (w: string) => `Semana ${w}`, feeling: (n: number) => `Ánimo ${n}`, weight: (kg: number) => `${kg} kg`, days: (n: number) => `${n} días`, hardest: 'D', proud: 'B', question: 'P', waist: (cm: number) => `Cintura: ${cm} cm`, hip: (cm: number) => `Cadera: ${cm} cm`, photos: (n: number) => `Fotos: ${n}` };
+
+  it('keeps plausible measurements rounded to 0.1 cm and up to 3 valid photo references; stays v:1', () => {
+    const c = sanitizeCheckIn({ v: 1, week: '2026-12-07', feeling: 4, waistCm: 82.44, hipCm: 300, photos: [ref, { ...ref, sha256: 'x' }, ref, ref, ref] });
+    expect(c).toMatchObject({ v: 1, waistCm: 82.4 });
+    expect(c).not.toHaveProperty('hipCm');
+    expect(c?.photos).toHaveLength(3);
+  });
+
+  it('the text says them in words, and the data line carries the references for the Central', () => {
+    const text = checkInText({ v: 1, week: '2026-12-07', feeling: 3, waistCm: 80, hipCm: 99.5, photos: [ref] }, words);
+    expect(text).toContain('Cintura: 80 cm');
+    expect(text).toContain('Cadera: 99.5 cm');
+    expect(text).toContain('Fotos: 1');
+    expect(parseCheckIn(text)).toMatchObject({ waistCm: 80, hipCm: 99.5, photos: [ref] });
+  });
+});

@@ -36,6 +36,9 @@ export const DEVICE_ONLY_KV = new Set([
   'chatPush',
   'remindersPlanned',
   'deviceBinding',
+  // The weekly check-in reminder of this phone and the week last sent (point 60, checkinReminderSource.ts).
+  'checkinReminder',
+  'checkinSent',
   // Health answers of the plan form, in progress (src/lib/intakeDraft.ts): they stay on this device. On the phone they
   // now live in the secure storage (src/lib/intakeDraftSecure.ts); the key stays here for the web and for a copy an
   // older version left in kv until it is moved.

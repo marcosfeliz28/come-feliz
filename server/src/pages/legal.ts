@@ -87,6 +87,8 @@ function privacyEs(c: Ctx): string {
 
 <h3>Chat con tu coach y archivos (PDF)</h3>
 <p>Si tu plan incluye el chat con ${c.owner}, tus mensajes, tus notas de voz y los archivos PDF (por ejemplo tu plan) viajan <strong>cifrados de extremo a extremo</strong>: nuestro servidor solo guarda texto cifrado y no puede leerlos. Los mensajes de texto se guardan en el servidor hasta 12 meses, y las notas de voz y los PDF, 90 días; después se borran. Pasados esos plazos ya no puedes volver a descargar un PDF del servidor, así que guárdalo antes. Además, tu teléfono y el equipo de ${c.owner} guardan una copia descifrada para que puedas leerlos: tú decides qué haces con lo que guardas o compartes desde la app. Si ${c.owner} usa su asistente con inteligencia artificial para preparar una respuesta o un resumen, el texto de ese chat, ya descifrado en su programa, se envía a Anthropic (Claude) para redactar un borrador; sin tu nombre ni tus datos de contacto, y Come Feliz no lo guarda. Las respuestas automáticas, si ${c.owner} las enciende, solo envían textos que él mismo aprobó antes, y no sirven como servicio de emergencias: si estás en peligro, llama al 911 o a tu número de emergencias.</p>
+<p>Tu plan y sus versiones: cuando ${c.owner} ajusta tu plan, el servidor guarda cada versión cifrada de extremo a extremo (no puede leerlas), junto con la nota «Qué cambió», que también va cifrada, para que puedas consultar las anteriores en «Mi plan». Se borran al retirar el plan, con «Borrar mis datos del plan» o al eliminar la cuenta. El aviso «Tu plan se actualizó» no lleva el contenido.</p>
+<p>Revisión semanal: el recordatorio es una notificación local que programa tu teléfono, sin contenido; el día y la hora se quedan en el teléfono. Las medidas (cintura y cadera) y las fotos de progreso son opcionales. Las medidas van dentro del mensaje cifrado de la revisión. Las fotos solo salen del teléfono si activas «Enviar las fotos»: antes se reducen y se les quitan los datos de ubicación, y viajan cifradas de extremo a extremo como los demás adjuntos del chat; el servidor las guarda 90 días sin poder verlas y después las borra. ${c.owner} las ve en su programa, sin guardarlas en disco. Si no activas el envío, las fotos se guardan solo en tu teléfono, con tus fotos de progreso. La app no interpreta tus medidas ni tus fotos.</p>
 
 <h2>7. Datos técnicos</h2>
 <p>Nuestro servidor funciona en Cloudflare. Como cualquier servicio web, procesa datos técnicos como la dirección IP para responder a la app y proteger el servicio. Para evitar abusos, contamos por dirección IP las consultas de compras a RevenueCat y las sesiones que abren los teléfonos nuevos, por teléfono (un resumen cifrado de su clave, no su número ni su nombre) las sesiones que abre cada uno, y por identificador de compras, las actualizaciones que pide la app. Para que una sesión no se pueda reutilizar, guardamos la hora de la última sesión de cada identificador. Nuestros registros técnicos nunca incluyen tus fotos ni los comprobantes o identificadores de Apple o Google. Todas las conexiones están cifradas (HTTPS).</p>
@@ -102,6 +104,7 @@ function privacyEs(c: Ctx): string {
   <li>Contadores de consultas de compras y de sesiones (por dirección IP, por teléfono y por identificador de compras): se borran entre 48 y 72 horas después.</li>
   <li>Hora de la última sesión de la app (con tu identificador anónimo): se borra entre 1 y 2 días después de esa sesión.</li>
   <li>Chat con tu coach (siempre cifrado): mensajes de texto, 12 meses; notas de voz y archivos PDF, 90 días. Tu teléfono y el del coach pueden conservar su copia.</li>
+  <li>Fotos de la revisión semanal (cifradas, solo si activas su envío): 90 días. Versiones de tu plan (cifradas): mientras el plan exista.</li>
   <li>Cuenta vinculada, solo si decides vincular (identificador de Apple o Google, identificador de compras y hash de la clave de cada teléfono vinculado, con sus fechas): se conserva mientras la cuenta exista y se borra cuando la eliminas en la app. Desvincular un teléfono borra solo los datos de ese teléfono.</li>
   <li>Teléfonos quitados de una cuenta vinculada (resumen de la clave del teléfono, identificador de compras de la cuenta y fecha): se conservan sin fecha de borrado, también después de eliminar la cuenta, para que un teléfono quitado no recupere esas compras. Si ese teléfono vuelve a iniciar sesión en la cuenta, su registro se borra.</li>
   <li>Códigos de un solo uso para vincular (10 minutos) y hashes de comprobantes ya usados (hasta que caducan, como máximo 1 hora): se borran en un máximo de 24 horas después de caducar.</li>
@@ -171,6 +174,8 @@ function privacyEn(c: Ctx): string {
 
 <h3>Chat with your coach and files (PDF)</h3>
 <p>If your plan includes the chat with ${c.owner}, your messages, voice notes and PDF files (for example your plan) travel <strong>end-to-end encrypted</strong>: our server only stores encrypted text and cannot read it. Text messages are kept on the server for up to 12 months, and voice notes and PDFs for 90 days; after that they are deleted. Once that time has passed you can no longer download a PDF from the server, so save it first. Your phone and ${c.owner}’s computer also keep a decrypted copy so you can read them: what you do with files you save or share from the app is up to you. If ${c.owner} uses the artificial-intelligence assistant of the coach’s program to prepare a reply or a summary, the text of that chat, already decrypted in that program, is sent to Anthropic (Claude) to draft a reply, without your name or contact details, and Come Feliz does not store it. Automatic replies, if ${c.owner} turns them on, only send texts the coach approved beforehand, and they are not an emergency service: if you are in danger, call 911 or your local emergency number.</p>
+<p>Your plan and its versions: when ${c.owner} adjusts your plan, the server keeps each version end-to-end encrypted (it cannot read them), with the «What changed» note, also encrypted, so you can look at the earlier ones in «My plan». They are deleted when the plan is withdrawn, with «Delete my plan data» or when you delete the account. The «Your plan was updated» notice carries no content.</p>
+<p>Weekly check-in: the reminder is a local notification your phone schedules, with no content; its day and time stay on the phone. Measurements (waist and hip) and progress photos are optional. Measurements go inside the encrypted check-in message. Photos only leave the phone if you turn on «Send the photos»: first they are made smaller and their location data is removed, and they travel end-to-end encrypted like the chat's other attachments; the server keeps them 90 days without being able to see them, then deletes them. ${c.owner} sees them in the coach's program, without saving them to disk. If you leave sending off, the photos are kept only on your phone, with your progress photos. The app does not interpret your measurements or your photos.</p>
 
 <h2>7. Technical data</h2>
 <p>Our server runs on Cloudflare. Like any web service, it processes technical data such as the IP address to respond to the app and protect the service. To prevent abuse, we count purchase checks sent to RevenueCat and the sessions opened by new phones per IP address, the sessions each phone opens per phone (a hash of its key, not its number or name), and the refreshes the app requests per purchase ID. So that a session cannot be reused, we keep the time of the last session of each ID. Our technical logs never include your photos or Apple or Google proofs or identifiers. All connections are encrypted (HTTPS).</p>
@@ -186,6 +191,7 @@ function privacyEn(c: Ctx): string {
   <li>Purchase check and session counters (per IP address, per phone and per purchase ID): deleted 48 to 72 hours later.</li>
   <li>Time of the app's last session (with your anonymous ID): deleted 1 to 2 days after that session.</li>
   <li>Chat with your coach (always encrypted): text messages, 12 months; voice notes and PDF files, 90 days. Your phone and the coach’s computer may keep their own copy.</li>
+  <li>Weekly check-in photos (encrypted, only if you turn sending on): 90 days. Versions of your plan (encrypted): as long as the plan exists.</li>
   <li>Linked account, only if you choose to link (Apple or Google identifier, purchase ID and the key hash of each linked phone, with their dates): kept while the account exists and deleted when you delete it in the app. Unlinking a phone deletes only that phone's data.</li>
   <li>Phones removed from a linked account (the hash of the phone's key, the account's purchase ID and the date): kept with no deletion date, also after the account is deleted, so a removed phone cannot get those purchases back. If that phone signs in to the account again, its record is deleted.</li>
   <li>Single-use linking codes (10 minutes) and hashes of used proofs (until they expire, at most 1 hour): deleted within 24 hours after they expire.</li>
@@ -458,8 +464,8 @@ function deleteEs(c: Ctx): string {
   <li>Los informes de problemas con resultados de la IA.</li>
   <li>Los formularios de salud y hábitos que enviaste para tu plan.</li>
   <li>Los mensajes del chat con ${c.owner} y su llave de cifrado.</li>
-  <li>Los archivos del chat (PDF y notas de voz) y sus partes.</li>
-  <li>Los planes que ${c.owner} te preparó.</li>
+  <li>Los archivos del chat (PDF y notas de voz), las fotos de tus revisiones semanales y sus partes.</li>
+  <li>Los planes que ${c.owner} te preparó y todas sus versiones.</li>
   <li>El identificador de notificaciones de tu teléfono (push).</li>
 </ul>
 <h2>Qué se conserva</h2>
@@ -487,8 +493,8 @@ function deleteEn(c: Ctx): string {
   <li>Reports about problems with AI results.</li>
   <li>The health and habits forms you sent for your plan.</li>
   <li>The chat messages with ${c.owner} and their encryption key.</li>
-  <li>The chat files (PDF and voice notes) and their parts.</li>
-  <li>The plans ${c.owner} prepared for you.</li>
+  <li>The chat files (PDF and voice notes), the photos of your weekly check-ins and their parts.</li>
+  <li>The plans ${c.owner} prepared for you and all their versions.</li>
   <li>Your phone's notification (push) identifier.</li>
 </ul>
 <h2>What is kept</h2>
