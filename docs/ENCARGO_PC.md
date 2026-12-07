@@ -626,3 +626,13 @@ Primero los 6 flujos de Maestro, **ahora desde `.maestro/`**. Después, **PASA /
 9. **Central:** la cuenta atrás de colores en la **lista** de planes (verde/ámbar/rojo).
 10. **TalkBack:** un recorrido corto por Macros y Suplementos.
 Sube `docs/QA_ENCARGO_45.md` a `claude/pc-android-qa-20`.
+
+## Encargo 46-A (2026-12-07): revisión de enlaces de suplementos (punto 34), sin teléfono
+
+Recibí el 45: buen trabajo. La memoria se da por mejorada, pero como reiniciaste a mitad, el 46 repetirá PDF y restaurar **sin reiniciar y con apps abiertas en segundo plano**.
+
+Mientras preparo la candidata-14 (arreglo de «Registrar comida», el editor de la Central y «Mi plan»), haz esto en la PC:
+1. Trae `assets/ui/qa/candidata-13/` (incremental sobre la 12; si no tienes la 12, tráela antes). Haz `npm ci` real en una copia nueva.
+2. Ejecuta `npm run check:supplement-links` desde la red de casa.
+3. Sube `docs/QA_ENLACES_2026-12.md` a `claude/pc-android-qa-20` con: total revisados, OK, rotos (404/410), bloqueados o 503 (por ejemplo Health Canada) y la lista de rotos con su ficha.
+4. No instales nada en el ZTE para esto.
