@@ -1,0 +1,37 @@
+# Estado de Claude (cerebro/integrador) · 2026-12-07 noche
+
+Archivo de continuidad: si la conversación se compacta, leer esto primero.
+
+## Hecho
+- **candidata-11** publicada (`assets/ui/qa/candidata-11/`, cabeza e39b8dda, incremental sobre candidata-10) con el **encargo 45** para la PC en `docs/ENCARGO_PC.md`.
+  - Trae Macros 67–90, tipografía, Suplementos tanda 2, Planes 48/53/60/65 (PDF, dos coaches, versiones, chequeo semanal), memoria nativa (`plugins/withLowMemoryRelief.js` + `ScreenImage`), colores de la cuenta atrás en la lista de la Central, Maestro en `.maestro/` y el sábado 9–12 en `withinCoachHours`.
+  - Checks: tsc app y servidor limpios, Jest 301 suites/2831, vitest 927, verify:store y verify:qa-config OK.
+- Worktree de integración: `/home/user/wt/cand11` (rama local wt/cand11; ya contiene plan2b, plan2a, mem y fix11).
+
+## En curso
+- **Agente de datos** en `/home/user/wt/dat2` (rama wt/dat2, desde 3aac4db2). Integra la revisión 2 de Dot desde `origin/chatgpt/entrega-total`: 29 evidenceByUse, 31 ULs, 32 avisos de embarazo, 50 plantillas PlanContent v2, 78 porciones y 79 buscador dominicano; contrasta 80/81. Al terminar: unir wt/dat2 en wt/cand11, correr los checks y publicar **candidata-12**.
+
+## Siguiente
+1. Esperar `docs/QA_ENCARGO_45.md` en `origin/claude/pc-android-qa-20`. Clave: si la app ya no se cierra con el PDF y el selector, y si compila el Kotlin del plugin.
+2. Si el 45 pasa: desplegar el servidor (aprobado por Marcos, «HAZLO») con checklist y rollback: migraciones 0020–0022, después el Worker y después la Central.
+3. Revisar las entregas nuevas de Dot en entrega-total: el cribado de 161 generaciones sin clasificar y la custodia del piloto de las etapas 3/4.
+4. Del punto 86, Dot espera mi selección de fotos de comida antes de generar.
+5. Unir a la rama principal cuando todo esté probado.
+
+## Pendiente de Marcos (esta noche)
+- Cuentas de desarrollador de Apple y Google, y el dominio del correo.
+- Datos legales: nombre, dirección, correo de soporte y edad mínima.
+- El PDF del recetario.
+- Decisiones:
+  - qué 4 o más suplementos van destacados;
+  - si las sustancias de riesgo se pueden marcar «Lo tomo»;
+  - si se queda el tope de proteína para personas delgadas;
+  - si se agrega un campo de % de grasa;
+  - si se confirma el tope de grasa en 35 %.
+
+## Reglas vigentes
+- Sin publicar, desplegar, borrar datos ni gastar créditos sin el sí de Marcos para esa tanda.
+- Preservar compras, privacidad, historial y respaldos.
+- RepDB nunca va en tienda.
+- Marcos es «Coach de fitness y de transformación», nunca médico. Nada «garantizado».
+- Hacer push solo a claude/expo-calorie-counter-app-8ltevm.
