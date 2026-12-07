@@ -482,3 +482,15 @@ Trae `assets/ui/qa/candidata-6/`, haz `npm ci`, compila **solo** QA sin parches 
 4. **Barra:** con letra Normal, captura (debe verse igual que antes). Con Grande y Muy grande, «Más» se lee entero y no hay pestañas cortadas a medias.
 5. **Repaso:** arranque, buscar alimento con internet, Entrenar → Mapa.
 Sube `docs/QA_ENCARGO_36.md` a `claude/pc-android-qa-20`.
+
+## Encargo 37 (2026-12-07): candidata-7 — fotos nuevas, Coach y repaso
+
+Trae `assets/ui/qa/candidata-7/` (ver LEEME; el bundle pesa unos 41 MB), haz `npm ci`, compila **solo** QA sin parches e instala encima de la QA anterior. **Anota también el tamaño del APK** y compáralo con el de candidata-6.
+**PASA / FALLA** con captura:
+1. **Coach:** arriba se ve el retrato de Marcos y Génesis entero, sin caras cortadas, en tema claro y oscuro.
+2. **Fotos nuevas (elige 6):** Entrenar → Mapa → Deltoide lateral (espalda) → abre una elevación lateral: fotos de inicio y final nítidas. Repite con Deltoide posterior, Bíceps, Glúteos, Pantorrillas y Abdomen. Haz zoom en una cara: no debe verse borrosa ni «plástica».
+3. **Espalda:** en la biblioteca de ejercicios, los ejercicios nuevos no quedan pegados al borde.
+4. **Chat** (si se puede abrir en QA): escribe mientras se envía y lo escrito no se borra. Si el chat está desactivado en QA, anótalo.
+5. **Textos:** cambia a inglés y recorre Mis récords, Mis rutinas y Rutina en curso; no quedan textos en español mezclados.
+6. **Repaso:** arranque, Hoy y Deshacer, buscar alimento con internet, PDF con Drive, Ajustes → Guardar copia (solo ver el aviso).
+Sube `docs/QA_ENCARGO_37.md` a `claude/pc-android-qa-20`.
