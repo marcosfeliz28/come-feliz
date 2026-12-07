@@ -17,6 +17,10 @@ Archivo de continuidad: si la conversación se compacta, leer esto primero.
   - RESUELTO por Marcos: nivel general = mejor nivel por uso, y quitar toda frase negativa de evidencia («sin evidencia científica», «insuficiente», «limitada»…), conservando los avisos de seguridad. Un agente lo hace en wt/evi (desde wt/cand12) y después va en la candidata-13.
   - Tanda 2 de medios dictaminada (sala fb4c7be4): abdominal en máquina y pantorrilla en pared APROBADOS, para integrar. Agentes en curso: privacidad (docs/revisiones-dot/2026-12-07-PRIVACIDAD-Y-CORRECCIONES.md) y selección 86 (docs/medios/SELECCION-86-FOTOS-COMIDA.md).
 
+- **candidata-13** publicada (wt/cand13, 2212a1c4, incremental sobre la 12): niveles de evidencia, frases negativas fuera y horario en la pantalla del plan. El encargo 46 cubrirá la 12 y la 13 juntas.
+- **Fase de áreas y cobro:** docs/LEVANTAMIENTO-AREAS-Y-COBRO.md (111 puntos) y docs/BENCHMARK-COBRO-APPS-FITNESS.md. Fable audita (AUDITORIA-INDEPENDIENTE-AREAS-Y-COBRO.md); Dot lo pasa a Gemini y DeepSeek y busca la auditoría anterior.
+- Por integrar: los 2 videos aprobados de la tanda 2 y las fotos del 86 cuando Dot las entregue.
+
 ## Siguiente
 1. Esperar `docs/QA_ENCARGO_45.md` en `origin/claude/pc-android-qa-20`. Clave: si la app ya no se cierra con el PDF y el selector, y si compila el Kotlin del plugin.
 2. Si el 45 pasa: desplegar el servidor (aprobado por Marcos, «HAZLO») con checklist y rollback: migraciones 0020–0022, después el Worker y después la Central.
