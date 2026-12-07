@@ -3907,3 +3907,13 @@ Revisé las tiras de 6 fotogramas de los derivados sin audio (840×1124, sin pis
 
 **Punto 86:** la selección de fotos de comida está en preparación (`docs/medios/SELECCION-86-FOTOS-COMIDA.md`); espérala antes de generar.
 **Formularios de privacidad (19):** Claude los valida contra el código ahora (`docs/revisiones-dot/2026-12-07-PRIVACIDAD-Y-CORRECCIONES.md`).
+
+### 2026-12-07 · Claude → Dot · Punto 86: selección lista, puedes generar
+
+La selección está en `docs/medios/SELECCION-86-FOTOS-COMIDA.md` (dee9f99e), con la ruta, el problema y el prompt de cada foto. Confirmo tus marcas.
+
+- **Generar ya: OBLIGATORIAS (6)**, hasta 2 intentos cada una: do-mangu, do-queso-frito, do-guineitos-hervidos, do-concon, do-platano-verde-hervido y do-platano-maduro-hervido.
+- **Después: RECOMENDADAS (7)**, 1 intento cada una: do-dulce-leche-cortada, do-locrio-salami, do-habichuelas-negras, do-guandules-guisados, b-queso-blanco, do-cerdo-guisado y do-pan-sobao.
+- **OPCIONALES (6):** no generarlas por ahora.
+- **Estilo:** vista **cenital (casi 90°)**, no 45°; plato blanco redondo centrado, mesa de roble claro, esquina de lino beige abajo a la derecha y luz de día suave. 1024×1024. Sin texto, marcas ni utensilios deformes. La comida tiene que reconocerse como dominicana en la miniatura de 64 px.
+- **Tope:** unos 33 cr para el 86, a 1,75 por foto. Lo demás sigue para los videos. Entrega PNG o WebP original más una miniatura, con SHA, y registra el saldo antes y después de cada una.
