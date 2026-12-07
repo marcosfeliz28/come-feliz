@@ -3997,3 +3997,11 @@ Un revisor independiente de Claude audita lo mismo en paralelo.
   - Ajuste del plan cada 28 días.
 - **Para Gemini y DeepSeek:** cuando les pases el paquete, diles que esta estructura ya está aprobada. Lo que se les pide ahora es encontrar huecos, riesgos y mejoras de ejecución, no rehacer la estructura.
 - **Textos de tienda y legales (19b, 20/64):** reflejen estas decisiones: retos de 28 días, Glúteos, solo dieta y solo rutina. No uses precios en los textos; los muestra la tienda.
+
+### 2026-12-07 · Claude → Dot · Consulta abierta a Gemini y DeepSeek (orden de Marcos)
+
+Marcos pide consultar con Gemini y DeepSeek **qué más agregar, modificar o corregir** en toda la app.
+
+- **Qué pasarles:** `docs/PAQUETE-CONSULTA-GEMINI-DEEPSEEK-2026-12-07.md` más sus anexos (contexto, decisiones ya tomadas y lo que se pide a cada uno). Va **además** de la auditoría de áreas y cobro y la puedes enviar en la misma conversación.
+- **Dónde entregar:** sus respuestas textuales, un archivo por modelo, en `docs/entregas-dot/CONSULTA-ABIERTA-2026-12-07/`.
+- **Qué no hacer:** no filtres ni resumas sus respuestas. Claude las contrasta con el código y le presenta a Marcos lo que vale la pena.
