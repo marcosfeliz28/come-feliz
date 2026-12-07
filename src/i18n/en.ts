@@ -448,7 +448,7 @@ export const en: Translation = {
     },
     macroStyleDesc: {
       high_protein: 'Recommended by the coach. Protein at about half of your calories, carbohydrates at 20–26 % and fat for the rest, never above 35 % (anything left over goes to carbohydrates).',
-      balanced: 'The app’s own split, not personal advice. Cited guideline: the Dietary Guidelines for Americans 2025–2030 give a protein range, not a single figure; the app uses 1.6 g per kg (the top of that range) and never more than 35 % of your calories as protein. The app’s own choice: fat at 27 % of calories and carbohydrates for the rest (about half).',
+      balanced: 'The app’s own split, not personal advice. Cited guideline: the Dietary Guidelines for Americans 2025–2030 give a protein range, not a single figure; the app uses 2 g per kg of lean mass (your weight without body fat), never above 1.6 g per kg of body weight (the top of that range), and never more than 35 % of your calories as protein. The app’s own choice: fat at 27 % of calories and carbohydrates for the rest (about half).',
     },
     highProteinNote: 'This is more protein than official guidelines recommend. If you have kidney disease, are pregnant, or take medication for diabetes or blood pressure, talk to your doctor first. Drink enough water.',
     goalTitle: 'What’s your goal?',
@@ -471,7 +471,9 @@ export const en: Translation = {
     underweight: "With your weight and height (BMI {{bmi}}) the app does not calculate weight-loss goals; we show you the maintenance ones. If you want to change your weight, talk to a health professional.",
     belowFloor: "Your goal is below {{floor}} kcal, the minimum the app uses for weight loss. If you have questions, talk to a health professional.",
     rateCapped: "You entered {{requested}} a week. We calculated with {{applied}}, the fastest pace the app uses for your weight (losing: up to 1 % of your weight and 1 kg a week; gaining: up to 0.5 kg a week).",
-    proteinCeilingAdjusted: "Your protein is {{protein}} % instead of 50 %, because of the ceiling of 3 g per kg. With a BMI of 30 or more we calculate it on a reference weight, not on your total weight. Carbohydrates are {{carbs}} % and fat {{fat}} %.",
+    fastPace: "Fast pace: keeping your muscle mass and energy may be harder; check how you feel every week.",
+    fastPaceOverOnePct: "Fast pace: keeping your muscle mass and energy may be harder; check how you feel every week. For your weight, this pace is more than 1 % of your weight a week.",
+    leanMass: "Protein calculated on your estimated lean mass (without body fat).",
     pregnancy: "If you are pregnant or breastfeeding, these numbers do not apply: your needs change. Talk to a health professional before using them.",
   },
   onboarding: {
@@ -488,7 +490,7 @@ export const en: Translation = {
     resultTitle: 'Your daily plan',
     resultBody: 'Calculated from your profile (Mifflin-St Jeor formula) and the split you choose below. You can change it anytime in Settings.',
     disclaimer: 'Come Feliz is not a substitute for advice from a doctor or dietitian.',
-    proteinCeiling: 'Your protein is {{protein}} % instead of 50 %, because of the ceiling of 3 g per kg of body weight. Carbohydrates are {{carbs}} % and fat {{fat}} %.',
+    proteinCeiling: 'Your protein is {{protein}} % instead of 50 %, because of the ceiling of 3.75 g per kg of lean mass (your weight without body fat), and never more than 3 g per kg of body weight. Carbohydrates are {{carbs}} % and fat {{fat}} %.',
     proteinAppMax: 'Your protein is {{grams}} g a day ({{protein}} %), the most the app can store as a goal. This is a technical limit of the app, not a health recommendation. Carbohydrates are {{carbs}} % and fat {{fat}} %. With goals this high, review them with a professional.',
     finish: 'Done, let’s eat happy!',
     step: 'Step {{current}} of {{total}}',

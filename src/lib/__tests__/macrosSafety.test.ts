@@ -11,12 +11,14 @@ import {
   isCurrentCalculation,
   macroEnergyShare,
   macroPercents,
+  BODY_FAT_RANGE,
+  estimatedBodyFatPct,
+  leanBodyMassKg,
   MIN_KCAL,
-  proteinReferenceWeight,
   targetCalories,
-  usesAdjustedWeight,
 } from '../nutrition';
 import type { Profile } from '../types';
+import { sanitizeProfile } from '../validate';
 
 const NOW = new Date(2026, 11, 7, 12, 0, 0);
 
@@ -141,27 +143,69 @@ describe('point 68 (B2): BMI under 18.5, pregnancy, safe pace in Simple', () => 
   });
 });
 
-describe('point 72 (C1, C3): protein on a reference weight with BMI ≥ 30, fat at most 35 %', () => {
-  it('150 kg, 180 cm (BMI 46), 40 years, moderate, maintaining: no longer 450 g of protein', () => {
+describe('protein on lean body mass (owner, 7 Dec 2026: «a su peso de músculo, no de grasa total»), fat at most 35 %', () => {
+  it('body fat: Deurenberg 1991 from BMI, age and sex, held to a sane range', () => {
+    const man: Profile = { ...woman({}), sex: 'male', weightKg: 80, heightCm: 180, birthYear: 1996 };
+    // 1.20 × 24.69 + 0.23 × 30 − 10.8 − 5.4
+    expect(estimatedBodyFatPct(man, NOW)).toBeCloseTo(20.3, 1);
+    expect(leanBodyMassKg(man, NOW)).toBeCloseTo(63.7, 1);
+    expect(estimatedBodyFatPct({ ...man, weightKg: 250 }, NOW)).toBe(BODY_FAT_RANGE.male.max);
+    expect(estimatedBodyFatPct({ ...man, weightKg: 45, birthYear: 2008 }, NOW)).toBe(BODY_FAT_RANGE.male.min);
+    expect(estimatedBodyFatPct(woman({ weightKg: 250 }), NOW)).toBe(BODY_FAT_RANGE.female.max);
+  });
+
+  it('the profile\'s own body fat, when it has one, wins over the estimate', () => {
+    const man: Profile = { ...woman({}), sex: 'male', weightKg: 100, heightCm: 175, birthYear: 1986, bodyFatPct: 25 };
+    expect(leanBodyMassKg(man, NOW)).toBeCloseTo(75, 5);
+    expect(calculateGoals(man, NOW).protein).toBe(281); // estimated (32 % fat): 254 g
+    // Very lean: 3 g per kg of total weight still caps it (12 % → 88 kg of lean mass, but 300 g at most).
+    expect(calculateGoals({ ...man, bodyFatPct: 12 }, NOW).protein).toBe(300);
+    // Stored profiles keep a plausible figure and drop anything else.
+    expect(sanitizeProfile({ ...man, units: 'metric' }, NOW)).toMatchObject({ bodyFatPct: 25 });
+    expect(sanitizeProfile({ ...man, units: 'metric', bodyFatPct: 90 }, NOW)).not.toHaveProperty('bodyFatPct');
+  });
+
+  it('lean mass never goes down as weight goes up (the upper body-fat bound keeps it rising)', () => {
+    for (const sex of ['male', 'female'] as const) {
+      for (const birthYear of [2008, 1996, 1966, 1936]) {
+        let last = 0;
+        for (let w = 35; w <= 300; w += 1) {
+          const lean = leanBodyMassKg({ sex, birthYear, heightCm: 165, weightKg: w }, NOW);
+          expect(lean).toBeGreaterThanOrEqual(last - 1e-9);
+          last = lean;
+        }
+      }
+    }
+  });
+
+  it('150 kg, 180 cm (BMI 46), 40 years, moderate, maintaining: no longer 450 g of protein; says it is on lean mass', () => {
     const big: Profile = { ...woman({}), sex: 'male', weightKg: 150, heightCm: 180, birthYear: 1986, activity: 'moderate' };
     const g = calculateGoals(big, NOW);
     expect(g.protein).toBeLessThan(450);
-    expect(proteinReferenceWeight(big)).toBeCloseTo(108.6, 1);
+    expect(leanBodyMassKg(big, NOW)).toBeCloseTo(87, 1);
     expect(g.protein).toBe(326);
-    expect(usesAdjustedWeight(big)).toBe(true);
-    expect(goalNotes(big, NOW)).toContainEqual(expect.objectContaining({ kind: 'proteinCeiling', adjusted: true }));
+    expect(goalNotes(big, NOW)).toContainEqual(expect.objectContaining({ kind: 'proteinCeiling' }));
+    expect(goalNotes(big, NOW)).toContainEqual({ kind: 'leanMass' });
   });
 
-  it('crossing BMI 30 never drops protein suddenly', () => {
-    const h = 1.8;
-    const below = proteinReferenceWeight({ weightKg: 29.99 * h * h, heightCm: 180 });
-    const at = proteinReferenceWeight({ weightKg: 30 * h * h, heightCm: 180 });
-    const above = proteinReferenceWeight({ weightKg: 31 * h * h, heightCm: 180 });
-    expect(at - below).toBeLessThan(0.1);
-    expect(above).toBeGreaterThanOrEqual(at);
+  it('the lean-mass note only shows when protein really comes from the lean mass', () => {
+    // High protein at 50 % of the calories (no ceiling): protein does not depend on lean mass.
+    const losing: Profile = { ...woman({}), sex: 'male', weightKg: 80, heightCm: 180, birthYear: 1996, goal: 'lose', weeklyRateKg: 0.5 };
+    expect(goalNotes(losing, NOW)).not.toContainEqual({ kind: 'leanMass' });
+    expect(goalNotes({ ...losing, macroStyle: 'balanced' }, NOW)).toContainEqual({ kind: 'leanMass' });
+    expect(goalNotes(losing, NOW, { calculated: false })).not.toContainEqual({ kind: 'leanMass' });
   });
 
-  it('60 kg, 190 cm, 20 years, very active, gaining 0.5: fat was 55 %, now at most 35 %', () => {
+  it('the owner\'s examples (light activity, maintaining, high protein)', () => {
+    const p = (weightKg: number, heightCm: number, sex: 'male' | 'female', age: number): Profile => ({ ...woman({}), sex, weightKg, heightCm, birthYear: 2026 - age });
+    expect(calculateGoals(p(55, 165, 'female', 30), NOW).protein).toBe(153);
+    expect(calculateGoals(p(100, 175, 'male', 40), NOW).protein).toBe(254);
+    expect(calculateGoals(p(150, 180, 'male', 35), NOW).protein).toBe(326);
+    expect(calculateGoals(p(60, 160, 'female', 60), NOW).protein).toBe(143);
+    expect(calculateGoals({ ...p(80, 180, 'male', 30), macroStyle: 'balanced' }, NOW).protein).toBe(127);
+  });
+
+  it('60 kg, 190 cm, 20 years, very active, gaining 0.5: fat was 55 %, now at most 35 % (protein 180 g: 3 g per kg of total weight still caps a very lean person)', () => {
     const p: Profile = { ...woman({}), sex: 'male', weightKg: 60, heightCm: 190, birthYear: 2006, activity: 'very_active', goal: 'gain', weeklyRateKg: 0.5 };
     const g = calculateGoals(p, NOW);
     expect(g.protein).toBe(180);
@@ -169,9 +213,27 @@ describe('point 72 (C1, C3): protein on a reference weight with BMI ≥ 30, fat 
     expect(Math.abs(g.protein * 4 + g.carbs * 4 + g.fat * 9 - g.kcal)).toBeLessThanOrEqual(10);
   });
 
-  it('the owner\'s reference profile does not change: 80 kg, 180 cm, 30 years, light activity, maintaining → 2450 / 240 / 159 / 95', () => {
+  it('the owner\'s reference profile barely changes on lean mass: 80 kg, 180 cm, 30 years, light activity, maintaining → 2450 / 239 / 159 / 95 (was 240)', () => {
     const p: Profile = { ...woman({}), sex: 'male', weightKg: 80, heightCm: 180, birthYear: 1996, activity: 'light' };
-    expect(calculateGoals(p, NOW)).toMatchObject({ kcal: 2450, protein: 240, carbs: 159, fat: 95 });
+    expect(calculateGoals(p, NOW)).toMatchObject({ kcal: 2450, protein: 239, carbs: 159, fat: 95 });
+  });
+});
+
+describe('«Rápido» pace (owner, 7 Dec 2026: «deja el rápido, con una alarma»): not capped, warned', () => {
+  const man = (weightKg: number, weeklyRateKg: number): Profile => ({ ...woman({}), sex: 'male', weightKg, heightCm: 180, birthYear: 1990, activity: 'moderate', goal: 'lose', weeklyRateKg });
+
+  it('0.75 kg/week keeps its full deficit and carries the warning; above 1 % of the weight it says so', () => {
+    expect(caloriePlan(man(90, 0.75), NOW)).toMatchObject({ case: 'normal', actualRateKg: 0.75 });
+    expect(goalNotes(man(90, 0.75), NOW)).toContainEqual({ kind: 'fastPace', overOnePct: false });
+    expect(goalNotes(man(70, 0.75), NOW)).toContainEqual({ kind: 'fastPace', overOnePct: true });
+  });
+
+  it('no warning at the other paces, when maintaining, or when the minimum already slows the pace', () => {
+    expect(goalNotes(man(90, 0.5), NOW).some((n) => n.kind === 'fastPace')).toBe(false);
+    expect(goalNotes({ ...man(90, 0.75), goal: 'gain', weeklyRateKg: 0.5 }, NOW).some((n) => n.kind === 'fastPace')).toBe(false);
+    const slowed = woman({ weightKg: 60, heightCm: 160, birthYear: 1991, activity: 'sedentary', goal: 'lose', weeklyRateKg: 0.75 });
+    expect(caloriePlan(slowed, NOW).case).toBe('floor');
+    expect(goalNotes(slowed, NOW).some((n) => n.kind === 'fastPace')).toBe(false);
   });
 });
 

@@ -154,6 +154,11 @@ export type Profile = {
   units: UnitSystem;
   /** Missing in profiles saved before it existed: 'high_protein'. */
   macroStyle?: MacroStyle;
+  /**
+   * The person's own body-fat percentage, when known. Protein is calculated on lean body mass (weight without fat); without
+   * this figure the app estimates body fat from BMI, age and sex (`estimatedBodyFatPct`).
+   */
+  bodyFatPct?: number;
 };
 
 export type Goals = {

@@ -32,8 +32,12 @@ export function goalNoteText(note: GoalNote, t: T, units: UnitSystem, locale: Lo
       return t('goalNotes.belowFloor', { floor: n(note.floor) });
     case 'rateCapped':
       return t('goalNotes.rateCapped', { requested: formatRate(note.requestedKg, units, locale), applied: formatRate(note.appliedKg, units, locale) });
+    case 'fastPace':
+      return t(note.overOnePct ? 'goalNotes.fastPaceOverOnePct' : 'goalNotes.fastPace');
     case 'proteinCeiling':
-      return t(note.adjusted ? 'goalNotes.proteinCeilingAdjusted' : 'onboarding.proteinCeiling', note);
+      return t('onboarding.proteinCeiling', note);
+    case 'leanMass':
+      return t('goalNotes.leanMass');
     case 'proteinAppMax':
       return t('onboarding.proteinAppMax', note);
     case 'highProtein':
@@ -43,7 +47,7 @@ export function goalNoteText(note: GoalNote, t: T, units: UnitSystem, locale: Lo
   }
 }
 
-const PROMINENT: ReadonlySet<GoalNote['kind']> = new Set(['floor', 'noDeficit', 'underweight', 'rateCapped']);
+const PROMINENT: ReadonlySet<GoalNote['kind']> = new Set(['floor', 'noDeficit', 'underweight', 'rateCapped', 'fastPace']);
 
 /** The notes of calculated goals, the same in onboarding, the profile, Simple and Advanced. */
 export function GoalNotes({ notes, units }: { notes: readonly GoalNote[]; units: UnitSystem }) {
@@ -55,7 +59,7 @@ export function GoalNotes({ notes, units }: { notes: readonly GoalNote[]; units:
       {notes.map((note) => {
         const text = goalNoteText(note, t as T, units, locale);
         return PROMINENT.has(note.kind) ? (
-          <InfoNote key={note.kind} tone="peach" text={text} />
+          <InfoNote key={note.kind} tone="peach" text={text} {...(note.kind === 'fastPace' ? { icon: 'warning-outline' as const } : {})} />
         ) : (
           <Small key={note.kind}>{text}</Small>
         );

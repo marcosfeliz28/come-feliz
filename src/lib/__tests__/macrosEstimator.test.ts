@@ -18,7 +18,7 @@ test('Simple delegates to the existing calculator and keeps its validated result
   expect(result).toEqual({
     ok: true,
     profile: { ...base, weeklyRateKg: 0 },
-    goals: { kcal: 2760, protein: 128, carbs: 375, fat: 83, waterMl: 2800, custom: false },
+    goals: { kcal: 2760, protein: 127, carbs: 376, fat: 83, waterMl: 2800, custom: false },
   });
 });
 

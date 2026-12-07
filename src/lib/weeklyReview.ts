@@ -153,7 +153,7 @@ export function proposeGoals(input: { expenditureKcal: number; avgIntake: number
     }
     next = { ...goals, kcal, carbs: Math.round(carbs), fat: Math.round(fat) };
   } else {
-    next = { ...goalsForCalories(kcal, profile), waterMl: goals.waterMl, custom: false };
+    next = { ...goalsForCalories(kcal, profile, input.now), waterMl: goals.waterMl, custom: false };
   }
   return { kind: 'change', target, goals: next, delta: realDelta, capped: realDelta !== wanted };
 }

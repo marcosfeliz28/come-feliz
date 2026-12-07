@@ -65,6 +65,7 @@ export function sanitizeProfile(v: unknown, now: Date = new Date()): Profile | n
     weeklyRateKg: v.weeklyRateKg,
     units: v.units,
     ...(oneOf(v.macroStyle, MACRO_STYLES) ? { macroStyle: v.macroStyle } : {}),
+    ...(num(v.bodyFatPct, 3, 60) ? { bodyFatPct: v.bodyFatPct } : {}),
   };
 }
 
