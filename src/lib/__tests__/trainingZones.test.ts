@@ -63,15 +63,17 @@ describe('Entrenar editorial zone detail', () => {
     }
   });
 
-  it('Oblicuos lists the bent-knee side plank with its exact Spanish label and an English one; Cuádriceps lists seven', () => {
+  it('Oblicuos lists the bent-knee side plank with its exact Spanish label and an English one; Cuádriceps lists seven own pieces (plus approved SW-15 pairs)', () => {
     const all = ownExercises();
     const obl = exercisesForDetail(all, 'obliques');
     const plank = obl.find((e) => e.id === 'plancha-lateral-corta');
     expect(plank?.name).toEqual({ es: 'Plancha lateral con rodillas apoyadas', en: 'Bent-knee side plank' });
     expect(obl.map((e) => e.id)).toContain('rotacion-de-torso-en-maquina');
-    expect(obl).toHaveLength(4);
+    // Four own pieces plus the approved SW-15 Pallof press (docs/REVISION-PARES-SW15-2026-12-06.md).
+    expect(obl).toHaveLength(5);
+    expect(obl.map((e) => e.id)).toContain('cf-sw15-cable-pallof-press');
     const quads = exercisesForDetail(all, 'quads').map((e) => e.id);
-    expect(quads).toHaveLength(7);
+    expect(quads.filter((id) => !id.startsWith('cf-sw15-'))).toHaveLength(7);
     expect(quads).toEqual(expect.arrayContaining([canonicalOwnId('sentadilla-al-aire'), 'prensa-de-piernas']));
     expect(exercisesForDetail(all, 'lowerBack')).toEqual([]);
   });

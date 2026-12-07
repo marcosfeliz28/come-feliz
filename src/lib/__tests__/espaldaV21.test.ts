@@ -4,6 +4,7 @@
  * is never listed as a Dorsales (lats) exercise.
  */
 import { ESPALDA_V21_IDS, ESPALDA_V21_THUMBS } from '../../data/espaldaV21Thumbs';
+import { SW15_APPROVED_CATALOG_POSES } from '../../data/sw15ApprovedCatalogPoses';
 import { en } from '../../i18n/en';
 import { es } from '../../i18n/es';
 import { ownExercises } from '../ownExercises';
@@ -50,11 +51,15 @@ describe('Espalda V2.1 photos', () => {
     for (const id of EXPECTED.filter((x) => x !== 'superman')) expect(lats).toContain(id);
   });
 
-  it('the direct Espalda list (exercisesForZone back) has ten ids, all with a V2.1 photo, and never lists superman', () => {
+  it('the direct Espalda list (exercisesForZone back) has ten V2.1-photo ids plus the two approved SW-15 pairs, every row with an approved photo, and never lists superman', () => {
     const ids = exercisesForZone(ownExercises(), 'back').map((e) => e.id);
-    expect(ids).toHaveLength(10);
+    expect(ids).toHaveLength(12);
     expect(ids).not.toContain('superman');
-    for (const id of ids) expect(ESPALDA_V21_THUMBS[id]).toBeDefined();
+    const v21 = ids.filter((id) => ESPALDA_V21_THUMBS[id]);
+    expect(v21).toHaveLength(10);
+    // The rest are only SW-15 pairs approved in docs/REVISION-PARES-SW15-2026-12-06.md, shown with their own dedicated thumbnail.
+    expect(ids.filter((id) => !ESPALDA_V21_THUMBS[id]).sort()).toEqual(['cf-sw15-chest-supported-db-row', 'cf-sw15-one-arm-lat-pulldown']);
+    for (const id of ids) expect(ESPALDA_V21_THUMBS[id] ?? SW15_APPROVED_CATALOG_POSES[id]?.thumb).toBeDefined();
   });
 
   it('has an accessible pose description in both languages for each id', () => {
