@@ -77,6 +77,19 @@ export function linkSuffixKey(pdf: boolean, os: string): string {
   return pdf ? 'supplements.ed.pdfOpensInBrowser' : 'supplements.ed.opensInBrowser';
 }
 
+/** Numbers the names that repeat within one entry («… · 1», «… · 2»), so two links never share a label (point 35). */
+export function distinctNames(names: readonly string[]): string[] {
+  const total = new Map<string, number>();
+  for (const n of names) total.set(n, (total.get(n) ?? 0) + 1);
+  const seen = new Map<string, number>();
+  return names.map((n) => {
+    if ((total.get(n) ?? 0) < 2) return n;
+    const k = (seen.get(n) ?? 0) + 1;
+    seen.set(n, k);
+    return `${n} · ${k}`;
+  });
+}
+
 export function isPdfUrl(url: string): boolean {
   return /\.pdf(?:$|[?#])/i.test(url);
 }

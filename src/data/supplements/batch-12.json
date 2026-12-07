@@ -851,7 +851,7 @@
     "sources": [
       {
         "name": "Etiqueta del fabricante",
-        "url": "https://dsld.od.nih.gov/search/L-norvaline",
+        "url": "https://dsld.od.nih.gov/search/L-norvaline/c29ydD1tYXRjaC8=",
         "kind": "fabricante"
       }
     ],
@@ -877,7 +877,7 @@
         "es": "Según la etiqueta del fabricante: 400 mg al día.",
         "en": "Per the manufacturer's label: 400 mg daily."
       },
-      "source": "https://dsld.od.nih.gov/search/L-norvaline"
+      "source": "https://dsld.od.nih.gov/search/L-norvaline/c29ydD1tYXRjaC8="
     },
     "reviewed": false
   },
@@ -928,7 +928,7 @@
     "sources": [
       {
         "name": "Etiqueta del fabricante",
-        "url": "https://dsld.od.nih.gov/search/Ecdysterone",
+        "url": "https://dsld.od.nih.gov/search/Ecdysterone/c29ydD1tYXRjaC8=",
         "kind": "fabricante"
       },
       {
@@ -961,7 +961,7 @@
         "es": "Una o dos cápsulas de 250 mg al día, según la etiqueta del fabricante.",
         "en": "One or two capsules of 250 mg daily, per the manufacturer's label."
       },
-      "source": "https://dsld.od.nih.gov/search/Ecdysterone"
+      "source": "https://dsld.od.nih.gov/search/Ecdysterone/c29ydD1tYXRjaC8="
     },
     "reviewed": false
   },
@@ -1013,7 +1013,7 @@
     "sources": [
       {
         "name": "Etiqueta del fabricante",
-        "url": "https://dsld.od.nih.gov/search/MCT%20oil%20powder",
+        "url": "https://dsld.od.nih.gov/search/MCT%20oil%20powder/c29ydD1tYXRjaC8=",
         "kind": "fabricante"
       }
     ],
@@ -1031,7 +1031,7 @@
         "es": "Una medida (10 g) al día mezclada con 6 a 10 onzas de agua, según la etiqueta del fabricante.",
         "en": "One scoop (10 g) daily mixed with 6 to 10 ounces of water, per the manufacturer's label."
       },
-      "source": "https://dsld.od.nih.gov/search/MCT%20oil%20powder"
+      "source": "https://dsld.od.nih.gov/search/MCT%20oil%20powder/c29ydD1tYXRjaC8="
     },
     "reviewed": false,
     "sideEffects": {

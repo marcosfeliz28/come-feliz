@@ -25,7 +25,7 @@ import { Text } from '../components/typography';
 import { currentLocale } from '../i18n';
 import { openPage } from '../lib/links';
 import { allSupplements, supplementById } from '../lib/supplementCatalog';
-import { citationTitle, displaySubtitle, evidenceRow, isEvidenceFirst, isPdfUrl, linkSuffixKey, keepCitationTail, keepGroups, latinNames, primarySource, shownAka, sourceType, splitItalic, splitTitle, type SourceType } from '../lib/supplementDisplay';
+import { citationTitle, displaySubtitle, distinctNames, evidenceRow, isEvidenceFirst, isPdfUrl, linkSuffixKey, keepCitationTail, keepGroups, latinNames, primarySource, shownAka, sourceType, splitItalic, splitTitle, type SourceType } from '../lib/supplementDisplay';
 import { isDsldSearchUrl, isManufacturerOnly, relatedSupplements, sourceDisplayName, supplementName, type Supplement, type SupplementSource } from '../lib/supplements';
 import { CONTENT_MAX_WIDTH, useColors } from '../theme';
 
@@ -146,8 +146,9 @@ export default function SupplementScreen() {
   const doseSource = s.dose ? s.sources.find((x) => x.url === s.dose?.source) : undefined;
   const related = relatedSupplements(allSupplements(), s, locale);
 
+  const sourceNames = distinctNames(s.sources.map((src) => citationTitle(s.id, src.url, locale, sourceDisplayName(src, t, locale))));
   const sourceLink = (src: SupplementSource) => {
-    const name = citationTitle(s.id, src.url, locale, sourceDisplayName(src, t, locale));
+    const name = sourceNames[s.sources.indexOf(src)] ?? sourceDisplayName(src, t, locale);
     const pdf = isPdfUrl(src.url);
     return (
       <SuppLink

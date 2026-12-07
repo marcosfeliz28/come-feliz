@@ -88,16 +88,20 @@ export const MANUFACTURER_SOURCE_NAME = 'Etiqueta del fabricante';
 /** Hosts a manufacturer-label source may live on: the NIH's label database (DSLD) and its ODS API. Shops and brand sites never. */
 export const MANUFACTURER_LABEL_HOSTS: readonly string[] = ['dsld.od.nih.gov', 'ods.od.nih.gov'];
 
-/** The DSLD search page for a name (what replaced shop links: point 28). */
+/**
+ * The DSLD search page for a name (what replaced shop links: point 28). The site's route is `search/:term/:encodeddata`; the
+ * second part is what its own search bar sends for a plain search, base64 of «sort=match/» (checked in the site's bundle, 7 Dec 2026).
+ */
+export const DSLD_SEARCH_PARAMS = 'c29ydD1tYXRjaC8=';
 export function dsldSearchUrl(name: string): string {
-  return `https://dsld.od.nih.gov/search/${encodeURIComponent(name.trim())}`;
+  return `https://dsld.od.nih.gov/search/${encodeURIComponent(name.trim().replace(/[()]/g, ''))}/${DSLD_SEARCH_PARAMS}`;
 }
 
 /** True for a DSLD search page (a list of labels, not one label). */
 export function isDsldSearchUrl(url: string): boolean {
   try {
     const u = new URL(url);
-    return u.hostname === 'dsld.od.nih.gov' && u.pathname.startsWith('/search/');
+    return u.hostname === 'dsld.od.nih.gov' && /^\/search\/[^/]+\/[^/]+$/.test(u.pathname);
   } catch {
     return false;
   }
@@ -127,13 +131,26 @@ function publisherKey(src: Pick<SupplementSource, 'name'> & { url?: string }): s
   return 'supplements.sourcePublisher.official';
 }
 
+/** The publisher fallback plus the article id for PMC/PubMed, so two scientific articles never read alike. */
+function withRef(label: string, url: string | undefined): string {
+  let u: URL;
+  try {
+    u = new URL(url ?? '');
+  } catch {
+    return label;
+  }
+  const parts = u.pathname.split('/').filter(Boolean);
+  const ref = parts.find((p) => /^PMC\d+$/i.test(p)) ?? (/(?:^|\.)pubmed\.ncbi\.nlm\.nih\.gov$/.test(u.hostname) ? parts.find((p) => /^\d+$/.test(p)) : undefined);
+  return ref ? `${label} · ${ref}` : label;
+}
+
 /**
  * Display name of a source (audit point 35: bilingual). Manufacturer labels are localized (a DSLD search page says so); official
  * sources keep their real name, except that the English screen never shows a Spanish title: it shows `nameEn`, or the publisher.
  */
 export function sourceDisplayName(src: Pick<SupplementSource, 'name' | 'kind' | 'nameEn'> & { url?: string }, t: (key: string) => string, locale: 'es' | 'en' = 'es'): string {
   if (src.kind === 'fabricante') return t(isDsldSearchUrl(src.url ?? '') ? 'supplements.dsldSearchName' : 'supplements.manufacturerSourceName');
-  if (locale === 'en' && isSpanishTitle(src.name)) return src.nameEn ?? t(publisherKey(src));
+  if (locale === 'en' && isSpanishTitle(src.name)) return src.nameEn ?? withRef(t(publisherKey(src)), src.url);
   return src.name;
 }
 /** 'label' = what the manufacturer's label says; its source must be a 'fabricante' source. */

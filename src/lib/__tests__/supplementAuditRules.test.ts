@@ -7,7 +7,7 @@
 import batch01 from '../../data/supplements/batch-01.json';
 import { en } from '../../i18n/en';
 import { allSupplements } from '../supplementCatalog';
-import { evidenceRow, linkSuffixKey } from '../supplementDisplay';
+import { citationTitle, distinctNames, evidenceRow, linkSuffixKey } from '../supplementDisplay';
 import {
   categoryCounts,
   dsldSearchUrl,
@@ -39,7 +39,10 @@ describe('point 28: manufacturer labels never point to a shop', () => {
   });
 
   it('builds and recognizes the DSLD search URL for a name', () => {
-    expect(dsldSearchUrl('Vitamin D ')).toBe('https://dsld.od.nih.gov/search/Vitamin%20D');
+    expect(dsldSearchUrl('Vitamin D ')).toBe('https://dsld.od.nih.gov/search/Vitamin%20D/c29ydD1tYXRjaC8=');
+    expect(atob('c29ydD1tYXRjaC8=')).toBe('sort=match/');
+    expect(isDsldSearchUrl('https://dsld.od.nih.gov/search/Creatine')).toBe(false); // the site 404s without the second part
+    for (const s of allSupplements()) for (const x of s.sources) if (x.url.startsWith('https://dsld.od.nih.gov/')) expect(isDsldSearchUrl(x.url)).toBe(true);
     expect(isDsldSearchUrl(dsldSearchUrl('Creatine'))).toBe(true);
     expect(isDsldSearchUrl('https://api.ods.od.nih.gov/dsld/s3/pdf/1.pdf')).toBe(false);
   });
@@ -127,8 +130,19 @@ describe('point 35: bilingual source names', () => {
     expect(sourceDisplayName(hc, t, 'es')).toBe(hc.name);
     expect(sourceDisplayName(hc, t, 'en')).toBe('[supplements.sourcePublisher.healthCanada]');
     expect(sourceDisplayName({ ...hc, nameEn: 'Health Canada: vitamin D monograph' }, t, 'en')).toBe('Health Canada: vitamin D monograph');
-    expect(sourceDisplayName({ name: 'Ensayo de creatina tamponada (PMC)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/1/' }, t, 'en')).toBe('[supplements.sourcePublisher.pmc]');
+    expect(sourceDisplayName({ name: 'Ensayo de creatina tamponada (PMC)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC123/' }, t, 'en')).toBe('[supplements.sourcePublisher.pmc] · PMC123');
     expect(sourceDisplayName({ name: 'MedlinePlus: Creatine', url: 'https://medlineplus.gov/druginfo/natural/873.html' }, t, 'en')).toBe('MedlinePlus: Creatine');
+  });
+
+  it('no entry shows two source links with the same name, in either language', () => {
+    expect(distinctNames(['A', 'B', 'A'])).toEqual(['A · 1', 'B', 'A · 2']);
+    for (const locale of ['es', 'en'] as const) {
+      const enT = (k: string) => k.split('.').reduce<unknown>((n, p) => (n as Record<string, unknown>)[p], en) as string;
+      for (const s of allSupplements()) {
+        const names = distinctNames(s.sources.map((x) => citationTitle(s.id, x.url, locale, sourceDisplayName(x, locale === 'en' ? enT : t, locale))));
+        expect([s.id, new Set(names).size]).toEqual([s.id, names.length]);
+      }
+    }
   });
 
   it('accepts an optional English title on official sources only', () => {
