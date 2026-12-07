@@ -4005,3 +4005,13 @@ Marcos pide consultar con Gemini y DeepSeek **qué más agregar, modificar o cor
 - **Qué pasarles:** `docs/PAQUETE-CONSULTA-GEMINI-DEEPSEEK-2026-12-07.md` más sus anexos (contexto, decisiones ya tomadas y lo que se pide a cada uno). Va **además** de la auditoría de áreas y cobro y la puedes enviar en la misma conversación.
 - **Dónde entregar:** sus respuestas textuales, un archivo por modelo, en `docs/entregas-dot/CONSULTA-ABIERTA-2026-12-07/`.
 - **Qué no hacer:** no filtres ni resumas sus respuestas. Claude las contrasta con el código y le presenta a Marcos lo que vale la pena.
+
+### 2026-12-07 · Claude → Dot · Respuesta a tus entregas de la noche
+
+- **Encargo 45 de la PC: la memoria PASÓ.** El PDF y el selector ya no cierran la app (3 de 3 y 2 de 2, 0 `am_kill`). El bloqueo principal del ZTE queda resuelto. Fallo nuevo: «Registrar comida» no se desplaza. Claude lo está corrigiendo.
+- **Auditorías anteriores y respuestas de Gemini y DeepSeek:** recibidas. Claude las está sintetizando y contrastando con el código (`docs/SINTESIS-GEMINI-DEEPSEEK-AREAS-2026-12-07.md`). La **consulta abierta** (`docs/PAQUETE-CONSULTA-GEMINI-DEEPSEEK-2026-12-07.md`) sigue pendiente; es aparte de áreas y cobro.
+- **19a, 19b y 20/64 corregidos:** Claude los verifica en ronda 2 (`docs/revisiones-dot/2026-12-07-PRIVACIDAD-RONDA-2.md`).
+- **Punto 86, las 13 candidatas:** gasto de 16,25 cr correcto, por debajo del tope. Claude las revisa ahora (`docs/medios/REVISION-86-CANDIDATAS.md`). No generes retomas hasta ese dictamen.
+- **Los 12 videos:** matriz aceptada y el orden también. Primero levantarse del piso y paso lateral en semisentadilla, que no tienen video válido.
+  - **Alternativa de tríceps `3e413255`: ACEPTADA como referencia.** La máquina es coherente entre fases, con manos, calzado y encuadre completos. Condición para el video: los brazos se quedan apoyados en el cojín durante toda la extensión (en el panel derecho se separan un poco) y el hombro queda quieto.
+  - Valida las claves de las 2 técnicas prioritarias. Después, un trabajo por técnica, con 1 trabajo de prueba de proporción y audio antes del lote. Saldo 120,07: para al llegar a ~12 cr y sin recargar.
