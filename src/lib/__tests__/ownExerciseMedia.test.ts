@@ -54,9 +54,9 @@ describe('own exercise media', () => {
   it('every video maps to an own exercise id, through its canonical id', () => {
     for (const id of Object.keys(GUIDE_VIDEOS)) {
       expect(ownExercise(id)).toBeDefined();
-      // Linked for every guide exercise; shown unless the clip is under review (src/data/videosUnderReview.ts).
-      expect(linkedExerciseVideo(canonicalOwnId(id), DEFAULT_CHARACTER)).not.toBeNull();
-      expect([id, guideVideo(canonicalOwnId(id), DEFAULT_CHARACTER) === null]).toEqual([id, VIDEOS_UNDER_REVIEW.has(id)]);
+      expect(guideVideo(canonicalOwnId(id), DEFAULT_CHARACTER)).not.toBeNull();
+      // The own lookup (detail, routine) holds back a clip under review (src/data/videosUnderReview.ts).
+      expect([id, ownExerciseVideo(canonicalOwnId(id), DEFAULT_CHARACTER) === null]).toEqual([id, VIDEOS_UNDER_REVIEW.has(id)]);
     }
     // A library id merged into a challenge exercise gets that exercise's video.
     expect(guideVideo(canonicalOwnId('sentadilla-al-aire'), 'marcos')).toEqual(guideVideo('squat', 'marcos'));

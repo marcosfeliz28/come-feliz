@@ -8,7 +8,6 @@
  */
 import { exerciseMedia } from '../../../assets/come-feliz/exercises';
 import { bundledExerciseMedia } from '../../data/exerciseMediaBundled';
-import { VIDEOS_UNDER_REVIEW } from '../../data/videosUnderReview';
 import { CHARACTERS, DEFAULT_CHARACTER, EASIER_VIDEOS, GLUTE_PLAN_VIDEOS, GUIDE_VIDEOS, OWN_EXERCISE_VIDEOS, guideVideo, isCharacter, isOnScreen, VIDEO_NAMES } from '../exerciseVideos';
 import { libraryExercise } from '../exerciseLibrary';
 import { exercise, EXERCISES } from '../guideExample';
@@ -52,7 +51,7 @@ describe('exercise videos: which exercise shows which video', () => {
   });
 
   it('each character gets its own files, and an unknown exercise keeps its drawing', () => {
-    for (const id of Object.keys(GUIDE_VIDEOS).filter((g) => !VIDEOS_UNDER_REVIEW.has(g))) {
+    for (const id of Object.keys(GUIDE_VIDEOS)) {
       const marcos = guideVideo(id, 'marcos');
       const mujer = guideVideo(id, 'mujer');
       expect(marcos && mujer).toBeTruthy();

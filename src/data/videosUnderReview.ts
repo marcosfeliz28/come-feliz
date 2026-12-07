@@ -1,10 +1,11 @@
 import type { ExerciseCharacter } from '../../assets/come-feliz/exercises';
 
 /**
- * The exercise videos the app does not play while they are under review: the single list for every screen (the exercise
- * detail, the routine in progress, the guide and the list thumbnails cut from those clips). By own exercise id (canonical),
+ * The exercise videos the app does not play while they are under review: the single list, read by ownExerciseVideo, so it
+ * holds them back in the exercise detail and the routine in progress. Not applied (yet) to the guide (guideVideo), the
+ * list thumbnails (videoThumbs) or the Library posters (08, 49), which still show frames of these clips. By own exercise id (canonical),
  * never by name. The files stay in the repository and in the bundle; only their display is held back. Media audit of
- * 7 December 2026 (docs/medios/MATRIZ-MEDIOS.csv): Dot's verdict RETENIDO (audits 48 and 159) for 21 clips, plus the
+ * 7 December 2026 (docs/medios/MATRIZ-MEDIOS.csv in the main checkout): Dot's verdict RETENIDO (audits 48 and 159) for 21 clips, plus the
  * dumbbell Romanian deadlift, whose historical clip does not match the approved dumbbell demonstration. Where such an
  * exercise has photos (an approved pair or its own stills), those show instead.
  */

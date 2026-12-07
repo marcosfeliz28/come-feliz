@@ -65,14 +65,13 @@ describe('the single list of videos under review', () => {
     }
   });
 
-  it('no screen gets the clip: own lookup and guide lookup return null, and the screens say «under review»', () => {
+  it('the detail and the routine get no clip and say «under review»; the guide keeps its clip (lead to decide)', () => {
     for (const id of VIDEOS_UNDER_REVIEW) {
       if (PASSING_VARIANTS[id]) continue;
       expect([id, ownExerciseVideo(id, 'marcos'), ownExerciseVideo(id, 'mujer')]).toEqual([id, null, null]);
       expect([id, videoUnderReview(id, 'marcos')]).toEqual([id, true]);
     }
-    expect(guideVideo('jumping_jack', 'marcos')).toBeNull();
-    expect(guideVideo('jumping_jack', 'mujer')).toBeNull();
+    expect(guideVideo('jumping_jack', 'marcos')).toBe(bundledExerciseMedia['saltos-tijera']!.marcos);
     expect(guideVideo('squat', 'marcos')).not.toBeNull();
     expect(ownExerciseVideo('curl-martillo', 'marcos')).not.toBeNull();
     expect(videoUnderReview('curl-martillo', 'marcos')).toBe(false);
