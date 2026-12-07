@@ -53,7 +53,10 @@ const settings = (over: Record<string, unknown> = {}) =>
     quiet: { enabled: false, start: 1320, end: 420 }, days: [0, 1, 2, 3, 4, 5, 6], ...over,
   }) as never;
 
-const scheduled = () => mockN.scheduleNotificationAsync.mock.calls.map(([arg]) => arg as { content: { title: string }; trigger: { date: Date; channelId: string } });
+const scheduled = () => mockN.scheduleNotificationAsync.mock.calls.map(([arg]) => arg as { content: { title: string; body: string; data: Record<string, string> }; trigger: { date: Date; channelId: string } });
+/** What the phone would report as pending after the calls so far: the scheduled requests with their ids. */
+const pendingFromCalls = () =>
+  scheduled().map((s, i) => ({ identifier: `kept-${i}`, content: s.content }));
 const planned = () => mockDb.kvSet.mock.calls.find(([k]) => k === 'remindersPlanned')?.[1] as { count: number; zone: string; at: string } | undefined;
 
 beforeEach(() => {
@@ -291,6 +294,75 @@ describe('applyReminders', () => {
     const cancelled = mockN.cancelScheduledNotificationAsync.mock.calls.map((c) => c[0]);
     expect(cancelled).toEqual(['new-1', 'new-2']);
     expect(cancelled).not.toContain('old-1');
+  });
+
+  it('a second planning with nothing changed keeps every reminder: nothing new, nothing cancelled, no duplicates', async () => {
+    const n = load();
+    const s = settings({ dinner: { enabled: true, hour: 19, minute: 0 }, water: { enabled: true, everyHours: 2 } });
+    await n.applyReminders(s, texts);
+    const first = scheduled().length;
+    expect(first).toBeGreaterThan(0);
+    expect(scheduled().every((i) => typeof i.content.data[n.PLAN_KEY_FIELD] === 'string')).toBe(true);
+    mockN.getAllScheduledNotificationsAsync.mockResolvedValue(pendingFromCalls());
+    mockN.scheduleNotificationAsync.mockClear();
+    await n.applyReminders(s, texts);
+    expect(mockN.scheduleNotificationAsync).not.toHaveBeenCalled();
+    expect(mockN.cancelScheduledNotificationAsync).not.toHaveBeenCalled();
+    expect(planned()?.count).toBe(first);
+  });
+
+  it('a duplicate left by an app closed mid-planning is cancelled; a changed time replaces only what changed', async () => {
+    const n = load();
+    await n.applyReminders(settings({ dinner: { enabled: true, hour: 19, minute: 0 }, lunch: { enabled: true, hour: 12, minute: 30 } }), texts);
+    const pending = pendingFromCalls();
+    const dup = { ...pending[0]!, identifier: 'dup-0' };
+    mockN.getAllScheduledNotificationsAsync.mockResolvedValue([...pending, dup]);
+    mockN.scheduleNotificationAsync.mockClear();
+    await n.applyReminders(settings({ dinner: { enabled: true, hour: 20, minute: 0 }, lunch: { enabled: true, hour: 12, minute: 30 } }), texts);
+    const cancelled = mockN.cancelScheduledNotificationAsync.mock.calls.map((c) => c[0] as string);
+    const dinners = pending.filter((p) => p.content.title === 'D').map((p) => p.identifier);
+    expect(cancelled).toEqual(expect.arrayContaining([...dinners, 'dup-0']));
+    expect(cancelled.some((id) => pending.find((p) => p.identifier === id)?.content.title === 'L')).toBe(false);
+    expect(scheduled().every((i) => i.content.title === 'D' && i.trigger.date.getHours() === 20)).toBe(true);
+  });
+
+  it('a language change plans every reminder again with the new words', async () => {
+    const n = load();
+    await n.applyReminders(settings({ dinner: { enabled: true, hour: 19, minute: 0 } }), texts);
+    const pending = pendingFromCalls();
+    mockN.getAllScheduledNotificationsAsync.mockResolvedValue(pending);
+    mockN.scheduleNotificationAsync.mockClear();
+    await n.applyReminders(settings({ dinner: { enabled: true, hour: 19, minute: 0 } }), { ...texts, dinner: 'Dinner' });
+    expect(scheduled()).toHaveLength(pending.length);
+    expect(scheduled().every((i) => i.content.title === 'Dinner')).toBe(true);
+    expect(mockN.cancelScheduledNotificationAsync.mock.calls.map((c) => c[0])).toEqual(pending.map((p) => p.identifier));
+  });
+
+  it('iOS 64 limit: when old and new together would pass it, the stale reminders are cancelled before scheduling', async () => {
+    const order: string[] = [];
+    const stale = Array.from({ length: 56 }, (_, i) => ({ identifier: `old-${i}`, content: { title: 'x', body: 'y', data: {} } }));
+    mockN.getAllScheduledNotificationsAsync.mockResolvedValue(stale);
+    mockN.scheduleNotificationAsync.mockImplementation(async () => {
+      order.push('schedule');
+      return 'new';
+    });
+    mockN.cancelScheduledNotificationAsync.mockImplementation(async (id: string) => void order.push(`cancel:${id}`));
+    await load('ios').applyReminders(settings({ dinner: { enabled: true, hour: 19, minute: 0 }, lunch: { enabled: true, hour: 12, minute: 30 } }), texts);
+    expect(order.lastIndexOf('cancel:old-55')).toBeLessThan(order.indexOf('schedule'));
+    expect(order.filter((o) => o.startsWith('cancel:'))).toHaveLength(56);
+    // Android has no such limit: the old ones go only after the new ones are in place.
+    order.length = 0;
+    await load('android').applyReminders(settings({ dinner: { enabled: true, hour: 19, minute: 0 }, lunch: { enabled: true, hour: 12, minute: 30 } }), texts);
+    expect(order.indexOf('cancel:old-0')).toBeGreaterThan(order.lastIndexOf('schedule'));
+  });
+
+  it('the comeback notice respects the rest time', async () => {
+    mockDb.getEntriesInRange.mockImplementation(async (from: string) => (from === '2026-10-30' ? [{ date: '2026-11-28', meal: 'lunch' }] : []));
+    await load().applyReminders(
+      settings({ lunch: { enabled: true, hour: 12, minute: 30 }, quiet: { enabled: true, start: 18 * 60, end: 7 * 60 } }),
+      texts,
+    );
+    expect(scheduled().some((i) => i.content.title === 'CT')).toBe(false);
   });
 
   it('quick successive changes run one after another, and a failure does not block the next one', async () => {

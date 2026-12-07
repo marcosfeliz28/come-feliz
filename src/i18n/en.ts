@@ -2,6 +2,7 @@ import type { Translation } from './es';
 
 export const en: Translation = {
   common: {
+    loadingApp: 'Loading Come Feliz…',
     linkFailed: 'Couldn’t open the page. Please try again later.',
     undo: 'Undo',
     undoFailed: 'Could not undo. You can retry or close this notice.',
@@ -395,6 +396,12 @@ export const en: Translation = {
     adultRequired: 'Come Feliz is only for people aged {{age}} or older.',
     goalsOutOfRange:
       'With these details, the calculated goal falls outside what Come Feliz can handle (800 to 8,000 kcal a day). Please check your details. If your needs are special, talk to a health professional.',
+    birthYearMissing: 'Enter your year of birth with 4 digits, for example 1990.',
+    birthYearTooOld: 'Check the year: enter {{min}} or later.',
+    heightErrorMetric: 'Enter your height in cm, between 100 and 250 (for example, 165).',
+    heightErrorImperial: 'Enter your height in feet and inches, between 3 ft 4 in and 8 ft 2 in (for example, 5 ft 6 in).',
+    weightErrorMetric: 'Enter your weight in kg, between 30 and 300 (for example, 72).',
+    weightErrorImperial: 'Enter your weight in pounds, between 67 and 661 (for example, 160).',
     ageError: 'Come Feliz is for people aged {{age}} and over.',
     height: 'Height',
     weight: 'Current weight',
@@ -445,6 +452,7 @@ export const en: Translation = {
     },
   },
   onboarding: {
+    welcomeBack: 'Go back',
     modeTitle: 'How do you want to use the app?',
     modeHint: 'You can change it later in Settings.',
     welcomeTitle: 'Welcome to Come Feliz!',

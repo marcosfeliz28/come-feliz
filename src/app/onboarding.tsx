@@ -16,7 +16,7 @@ import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
 import { formatNumber } from '../lib/format';
 import { calculateGoals, MAX_PROTEIN_G, macroPercents, proteinCap } from '../lib/nutrition';
-import { sanitizeReturnTo } from '../lib/navigation';
+import { backOrHome, sanitizeReturnTo } from '../lib/navigation';
 import type { AppMode } from '../lib/types';
 import { useApp } from '../store/app';
 import { font, spacing, useColors } from '../theme';
@@ -162,7 +162,12 @@ export default function OnboardingScreen() {
           ) : (
             <Button title={t('onboarding.finish')} onPress={finish} loading={saving} icon="checkmark" />
           )}
-          {step > 0 && <Button title={t('common.back')} variant="ghost" onPress={() => setStep((s) => s - 1)} />}
+          {/* The welcome also has a way out (Dot's web review, 6 Dec 2026): where the person came from, or Inicio. */}
+          <Button
+            title={step > 0 ? t('common.back') : t('onboarding.welcomeBack')}
+            variant="ghost"
+            onPress={() => (step > 0 ? setStep((s) => s - 1) : backOrHome(router))}
+          />
         </View>
       </ScrollView>
     </KeyboardAvoidingView>

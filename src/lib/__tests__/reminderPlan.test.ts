@@ -118,4 +118,31 @@ describe('return message without guilt (improvement 14)', () => {
     expect(comebackAt('2026-11-01', new Date(2026, 10, 5, 12))).toBeNull();
     expect(comebackAt(null, new Date(2026, 10, 5, 12))).toBeNull();
   });
+  it('never inside the rest time, and a day without reminders moves it to the next day that has them', () => {
+    const now = new Date(2026, 10, 5, 12);
+    // 8 November 2026 is a Sunday.
+    expect(comebackAt('2026-11-05', now, { quiet: { enabled: true, start: 18 * 60, end: 23 * 60 } })).toBeNull();
+    expect(comebackAt('2026-11-05', now, { quiet: { enabled: false, start: 18 * 60, end: 23 * 60 } })).toEqual(new Date(2026, 10, 8, COMEBACK_HOUR, 0, 0, 0));
+    expect(comebackAt('2026-11-05', now, { days: [1, 2, 3, 4, 5] })).toEqual(new Date(2026, 10, 9, COMEBACK_HOUR, 0, 0, 0));
+    expect(comebackAt('2026-11-05', now, { days: [0, 1, 2, 3, 4, 5, 6] })).toEqual(new Date(2026, 10, 8, COMEBACK_HOUR, 0, 0, 0));
+  });
+});
+
+describe('daylight saving time (the tests run in America/New_York)', () => {
+  const breakfastOnly = { ...settings, lunch: off };
+  const hours = (from: Date) => planReminders({ settings: breakfastOnly, now: from, loggedMeals: {}, waterMl: {}, waterGoalMl: 0 });
+  it('a daily reminder keeps its clock time when the clocks go back (1 November 2026)', () => {
+    const plan = hours(new Date(2026, 9, 30, 10, 0));
+    expect(plan.every((r) => r.at.getHours() === 8 && r.at.getMinutes() === 0)).toBe(true);
+    const oct31 = plan.find((r) => r.at.getDate() === 31)!.at.getTime();
+    const nov1 = plan.find((r) => r.at.getMonth() === 10 && r.at.getDate() === 1)!.at.getTime();
+    expect(nov1 - oct31).toBe(25 * 3_600_000);
+  });
+  it('and when they go forward (8 March 2026)', () => {
+    const plan = hours(new Date(2026, 2, 6, 10, 0));
+    expect(plan.every((r) => r.at.getHours() === 8)).toBe(true);
+    const mar7 = plan.find((r) => r.at.getDate() === 7)!.at.getTime();
+    const mar8 = plan.find((r) => r.at.getDate() === 8)!.at.getTime();
+    expect(mar8 - mar7).toBe(23 * 3_600_000);
+  });
 });

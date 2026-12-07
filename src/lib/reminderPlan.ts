@@ -109,10 +109,20 @@ export function planReminders(input: {
 export const COMEBACK_DAYS = 3;
 export const COMEBACK_HOUR = 19;
 
-export function comebackAt(lastLoggedDay: string | null, now: Date): Date | null {
+export function comebackAt(
+  lastLoggedDay: string | null,
+  now: Date,
+  /** The person's rest time and days with reminders: the notice never goes off inside them. */
+  limits?: Pick<PlanSettings, 'quiet' | 'days'>,
+): Date | null {
   if (!lastLoggedDay || !/^\d{4}-\d{2}-\d{2}$/.test(lastLoggedDay)) return null;
+  if (inQuietHours(COMEBACK_HOUR * 60, limits?.quiet)) return null;
   const [y, m, d] = lastLoggedDay.split('-').map(Number) as [number, number, number];
-  const at = new Date(y, m - 1, d + COMEBACK_DAYS, COMEBACK_HOUR, 0, 0, 0);
-  return at.getTime() > now.getTime() ? at : null;
+  // A day without reminders moves the notice to the next day that has them (within the week).
+  for (let extra = 0; extra < 7; extra++) {
+    const at = new Date(y, m - 1, d + COMEBACK_DAYS + extra, COMEBACK_HOUR, 0, 0, 0);
+    if (limits?.days && !limits.days.includes(at.getDay())) continue;
+    return at.getTime() > now.getTime() ? at : null;
+  }
+  return null;
 }
-

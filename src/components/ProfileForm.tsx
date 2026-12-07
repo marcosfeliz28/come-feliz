@@ -63,6 +63,39 @@ function initialValues(p?: Profile | null): Values {
   };
 }
 
+/** Oldest accepted age: a year before this is surely a typo. */
+const MAX_AGE = 100;
+
+/**
+ * What is wrong with the year of birth, so the message can say it (Dot's web review of 6 Dec 2026: one generic message
+ * for every field, and the age message even with the field empty): not a 4-digit year yet, too far back, or under age.
+ */
+export function birthYearError(raw: string, year: number): 'missing' | 'old' | 'young' | null {
+  const birthYear = Number(raw);
+  if (!/^\d{4}$/.test(raw) || !Number.isInteger(birthYear) || birthYear > year) return 'missing';
+  if (birthYear < year - MAX_AGE) return 'old';
+  if (birthYear > year - MIN_AGE) return 'young';
+  return null;
+}
+
+/** The message under a field of «Sobre ti»: what is expected, in the units chosen, with an example. */
+export function aboutFieldMessage(
+  field: 'birthYear' | 'height' | 'weight',
+  error: string | null,
+  units: UnitSystem,
+  t: (key: string, options?: Record<string, unknown>) => string,
+  year: number = new Date().getFullYear(),
+): string | null {
+  if (!error) return null;
+  if (field === 'birthYear') {
+    if (error === 'young') return t('profile.ageError', { age: MIN_AGE });
+    if (error === 'old') return t('profile.birthYearTooOld', { min: year - MAX_AGE });
+    return t('profile.birthYearMissing');
+  }
+  if (field === 'height') return t(units === 'metric' ? 'profile.heightErrorMetric' : 'profile.heightErrorImperial');
+  return t(units === 'metric' ? 'profile.weightErrorMetric' : 'profile.weightErrorImperial');
+}
+
 export type ProfileFormState = ReturnType<typeof useProfileForm>;
 
 export function useProfileForm(initial?: Profile | null) {
@@ -81,7 +114,7 @@ export function useProfileForm(initial?: Profile | null) {
   const weightKg = inputWeightToKg(parseDecimal(values.weight), values.units);
 
   const errors = {
-    birthYear: Number.isInteger(birthYear) && birthYear >= year - 100 && birthYear <= year - MIN_AGE ? null : 'birthYear',
+    birthYear: birthYearError(values.birthYear, year),
     height: Number.isFinite(heightCm) && heightCm >= 100 && heightCm <= 250 ? null : 'height',
     weight: Number.isFinite(weightKg) && weightKg >= 30 && weightKg <= 300 ? null : 'weight',
     adult: adultConfirmed ? null : 'adult',
@@ -125,8 +158,10 @@ export function useProfileForm(initial?: Profile | null) {
 
 export function AboutYouFields({ form }: { form: ProfileFormState }) {
   const { t } = useTranslation();
+  const c = useColors();
   const { values, set, errors, showErrors } = form;
-  const err = (e: string | null) => (showErrors && e ? t('common.invalidNumber') : null);
+  const err = (field: 'birthYear' | 'height' | 'weight') =>
+    showErrors ? aboutFieldMessage(field, errors[field], values.units, t as (key: string, options?: Record<string, unknown>) => string) : null;
 
   const switchUnits = (units: UnitSystem) => {
     if (units === values.units) return;
@@ -174,7 +209,7 @@ export function AboutYouFields({ form }: { form: ProfileFormState }) {
         onChangeText={(v) => set('birthYear', v.replace(/\D/g, '').slice(0, 4))}
         keyboardType="number-pad"
         placeholder="1990"
-        error={showErrors && errors.birthYear ? t('profile.ageError', { age: MIN_AGE }) : null}
+        error={err('birthYear')}
       />
       <AdultConfirmation form={form} />
       <View style={{ gap: spacing.xs }}>
@@ -196,31 +231,42 @@ export function AboutYouFields({ form }: { form: ProfileFormState }) {
           keyboardType="decimal-pad"
           suffix="cm"
           placeholder="165"
-          error={err(errors.height)}
+          error={err('height')}
         />
       ) : (
-        <View style={{ flexDirection: 'row', gap: spacing.md }}>
-          <Field
-            label={t('profile.height')}
-            value={values.heightFt}
-            onChangeText={(v) => set('heightFt', v.replace(/\D/g, '').slice(0, 1))}
-            keyboardType="number-pad"
-            suffix={t('profile.ft')}
-            accessibilityLabel={t('profile.heightFeetA11y')}
-            placeholder="5"
-            containerStyle={{ flex: 1 }}
-            error={err(errors.height)}
-          />
-          <Field
-            label=" "
-            accessibilityLabel={t('profile.heightInchesA11y')}
-            value={values.heightIn}
-            onChangeText={(v) => set('heightIn', v.replace(/\D/g, '').slice(0, 2))}
-            keyboardType="number-pad"
-            suffix={t('profile.in')}
-            placeholder="6"
-            containerStyle={{ flex: 1 }}
-          />
+        <View style={{ gap: spacing.xs }}>
+          <View style={{ flexDirection: 'row', gap: spacing.md }}>
+            <Field
+              label={t('profile.height')}
+              value={values.heightFt}
+              onChangeText={(v) => set('heightFt', v.replace(/\D/g, '').slice(0, 1))}
+              keyboardType="number-pad"
+              suffix={t('profile.ft')}
+              accessibilityLabel={t('profile.heightFeetA11y')}
+              placeholder="5"
+              containerStyle={{ flex: 1 }}
+              error={err('height')}
+              errorText={false}
+            />
+            <Field
+              label=" "
+              accessibilityLabel={t('profile.heightInchesA11y')}
+              value={values.heightIn}
+              onChangeText={(v) => set('heightIn', v.replace(/\D/g, '').slice(0, 2))}
+              keyboardType="number-pad"
+              suffix={t('profile.in')}
+              placeholder="6"
+              containerStyle={{ flex: 1 }}
+              error={err('height')}
+              errorText={false}
+            />
+          </View>
+          {/* One message for feet and inches, the full width of the row (two half-width columns wrapped it at 320). */}
+          {err('height') ? (
+            <Text accessibilityLiveRegion="polite" style={{ color: c.danger, fontSize: font.small }}>
+              {err('height')}
+            </Text>
+          ) : null}
         </View>
       )}
       <Field
@@ -230,7 +276,7 @@ export function AboutYouFields({ form }: { form: ProfileFormState }) {
         keyboardType="decimal-pad"
         suffix={weightUnit(values.units)}
         placeholder={values.units === 'imperial' ? '160' : '72'}
-        error={err(errors.weight)}
+        error={err('weight')}
       />
     </View>
   );
@@ -240,7 +286,8 @@ function AdultConfirmation({ form }: { form: ProfileFormState }) {
   const { t } = useTranslation();
   const c = useColors();
   const checked = form.adultConfirmed;
-  const error = form.showErrors && !checked;
+  // The year already says «para mayores de 18»: the box does not repeat it underneath.
+  const error = form.showErrors && !checked && form.errors.birthYear !== 'young';
   return (
     <View style={{ gap: spacing.xs }}>
       <Pressable

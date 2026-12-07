@@ -355,6 +355,8 @@ type FieldProps = TextInputProps & {
   right?: ReactNode;
   /** A stacked row: the label on the left and the numeric box on the right (Metas diarias, 25 Nov 2026). */
   row?: boolean;
+  /** False when the caller shows the error text itself (one message under two side-by-side boxes); the box stays red. */
+  errorText?: boolean;
 };
 
 /**
@@ -375,7 +377,7 @@ export function WordFitText({ text, style, em }: { text: string; style: TextStyl
   );
 }
 
-export function Field({ label, error, suffix, containerStyle, style, icon, iconNode, right, row, ...input }: FieldProps) {
+export function Field({ label, error, suffix, containerStyle, style, icon, iconNode, right, row, errorText = true, ...input }: FieldProps) {
   const c = useColors();
   // The whole box shows the focus (a thicker terracotta border), instead of the browser's own ring
   // around the inner text only.
@@ -422,7 +424,7 @@ export function Field({ label, error, suffix, containerStyle, style, icon, iconN
         {right}
       </View>
       </View>
-      {error ? (
+      {error && errorText ? (
         <Text accessibilityLiveRegion="polite" style={{ color: c.danger, fontSize: font.small }}>
           {error}
         </Text>

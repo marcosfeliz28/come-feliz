@@ -2,10 +2,11 @@ import '../i18n';
 
 import { DarkTheme, DefaultTheme, router, Stack, ThemeProvider, usePathname } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
+import * as SystemUI from 'expo-system-ui';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BackHandler, Platform, View } from 'react-native';
+import { ActivityIndicator, Appearance, BackHandler, Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { Body, Button } from '../components/ui';
@@ -26,6 +27,9 @@ import { FONT_FAMILY, palettes, spacing, useColors, useScheme } from '../theme';
 import { loadAppFonts } from '../theme/loadFonts';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
+// The window behind the app takes the theme's background from the very first frame (no white flash in dark mode while
+// the diary loads or between screens); the root layout repeats it once the chosen appearance is known.
+SystemUI.setBackgroundColorAsync((Appearance.getColorScheme() === 'dark' ? palettes.dark : palettes.light).background).catch(() => {});
 loadAppFonts();
 installWebAlert();
 
@@ -64,6 +68,11 @@ export default function RootLayout() {
   useEffect(() => {
     if (ready || error) SplashScreen.hideAsync().catch(() => {});
   }, [ready, error]);
+
+  // The appearance chosen in Ajustes (or the phone's): the root view and, on the web, the page body follow it.
+  useEffect(() => {
+    SystemUI.setBackgroundColorAsync(c.background).catch(() => {});
+  }, [c.background]);
 
   // Guest Home does not initialize purchases, reminders, plan sync or private drafts.
   useStartup(ready && hasProfile);
@@ -117,7 +126,22 @@ export default function RootLayout() {
       </View>
     );
   }
-  if (!ready) return null;
+  // While the diary loads: the theme's background instead of an empty (white) page. On the phone the splash screen
+  // still covers it; the web version has no splash, so it says that the app is loading.
+  if (!ready) {
+    return (
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.md, backgroundColor: c.background }}>
+        {Platform.OS === 'web' && (
+          <>
+            <ActivityIndicator color={c.primary} accessibilityLabel={t('common.loadingApp')} />
+            <Body center muted>
+              {t('common.loadingApp')}
+            </Body>
+          </>
+        )}
+      </View>
+    );
+  }
 
   const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
   const p = scheme === 'dark' ? palettes.dark : palettes.light;

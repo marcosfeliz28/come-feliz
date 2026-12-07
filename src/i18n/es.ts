@@ -1,5 +1,6 @@
 export const es = {
   common: {
+    loadingApp: 'Cargando Come Feliz…',
     linkFailed: 'No se pudo abrir la página. Inténtalo más tarde.',
     undo: 'Deshacer',
     undoFailed: 'No se pudo deshacer. Puedes reintentarlo o cerrar el aviso.',
@@ -393,6 +394,12 @@ export const es = {
     adultRequired: 'Come Feliz es solo para personas de {{age}} años o más.',
     goalsOutOfRange:
       'Con estos datos, la meta calculada queda fuera de lo que Come Feliz puede manejar (entre 800 y 8 000 kcal al día). Revisa los datos. Si tus necesidades son especiales, consulta a un profesional de la salud.',
+    birthYearMissing: 'Escribe tu año de nacimiento con 4 cifras, por ejemplo 1990.',
+    birthYearTooOld: 'Revisa el año: escribe {{min}} o un año posterior.',
+    heightErrorMetric: 'Escribe tu estatura en cm, entre 100 y 250 (por ejemplo, 165).',
+    heightErrorImperial: 'Escribe tu estatura en pies y pulgadas, entre 3 pies 4 pulg. y 8 pies 2 pulg. (por ejemplo, 5 pies 6 pulg.).',
+    weightErrorMetric: 'Escribe tu peso en kg, entre 30 y 300 (por ejemplo, 72).',
+    weightErrorImperial: 'Escribe tu peso en libras, entre 67 y 661 (por ejemplo, 160).',
     ageError: 'Come Feliz es para mayores de {{age}} años.',
     height: 'Estatura',
     weight: 'Peso actual',
@@ -443,6 +450,7 @@ export const es = {
     },
   },
   onboarding: {
+    welcomeBack: 'Volver',
     modeTitle: '¿Cómo quieres usar la app?',
     modeHint: 'Lo puedes cambiar después en Ajustes.',
     welcomeTitle: '¡Te damos la bienvenida a Come Feliz!',

@@ -111,13 +111,29 @@ export function applyReminders(settings: ReminderSettings, texts: ReminderTexts)
   return run;
 }
 
-type Request = { content: { title: string; body: string }; date: Date };
+type Request = { key: string; content: { title: string; body: string }; date: Date };
+
+/** Where each scheduled reminder carries its plan key (content.data), so the next planning can recognise it. */
+export const PLAN_KEY_FIELD = 'cfPlanKey';
+/**
+ * iOS keeps only the 64 soonest pending notifications and silently drops the rest. Scheduling the whole new plan
+ * next to the old one (up to 2 × 56) lost the tail of the new plan once the old one was cancelled.
+ */
+export const IOS_PENDING_LIMIT = 64;
+
+/** Same moment, same words: the same reminder (the text is in the key, so a language change plans it again). */
+const planKey = (tag: string, date: Date, content: { title: string; body: string }) =>
+  `${tag}|${date.getTime()}|${content.title}|${content.body}`;
+
+const request = (tag: string, content: { title: string; body: string }, date: Date): Request => ({ key: planKey(tag, date, content), content, date });
 
 /**
  * Plans first, replaces after: the new schedule is built completely (every read can fail without
- * touching what is already scheduled); then the new notifications are scheduled and only once they all
- * are, the old ones are cancelled. If scheduling fails midway, the ones just created are removed and
- * the old reminders stay.
+ * touching what is already scheduled). Reminders already scheduled exactly as planned are kept as they are;
+ * only the missing ones are scheduled and only once they all are, the ones no longer in the plan (and any
+ * duplicate) are cancelled. If scheduling fails midway, the ones just created are removed and the old
+ * reminders stay. On iOS, when old and new together would pass the 64 limit, what is no longer in the plan
+ * is cancelled first, so the system never drops part of the new plan.
  */
 async function reschedule(settings: ReminderSettings, texts: ReminderTexts): Promise<void> {
   // Nothing to plan on the web: the screen says reminders are only on the phone (notificationAccess).
@@ -127,7 +143,7 @@ async function reschedule(settings: ReminderSettings, texts: ReminderTexts): Pro
   const fast = await getActiveFast();
   const fastEnd = fast ? fastStatus(fast, Date.now()) : null;
   if (fast && fastEnd && !fastEnd.reached && (await Notifications.getPermissionsAsync()).granted) {
-    requests.push({ content: { title: texts.fastDone(fast.targetHours), body: texts.body }, date: new Date(fastEnd.endsAt) });
+    requests.push(request('fast', { title: texts.fastDone(fast.targetHours), body: texts.body }, new Date(fastEnd.endsAt)));
   }
 
   const anyEnabled =
@@ -147,32 +163,57 @@ async function reschedule(settings: ReminderSettings, texts: ReminderTexts): Pro
     for (const e of entries) (loggedMeals[e.date] ??= []).push(e.meal);
     const waterMl = Object.fromEntries(water.map((w) => [w.date, w.ml]));
     const plan = planReminders({ settings, now, loggedMeals, waterMl, waterGoalMl: useApp.getState().goals?.waterMl ?? 2000 });
-    for (const r of plan) requests.push({ content: { title: texts[r.kind], body: texts.body }, date: r.at });
+    for (const r of plan) requests.push(request(r.kind, { title: texts[r.kind], body: texts.body }, r.at));
     planned = plan.length;
-    // The return message (improvement 14): one notice 3 days after the last logged day, if that is still ahead.
+    // The return message (improvement 14): one notice 3 days after the last logged day, if that is still ahead,
+    // and never in the rest time or on a day without reminders.
     const recent = await getEntriesInRange(addDays(today, -30), today);
     const lastLogged = recent.reduce<string | null>((last, e) => (last === null || e.date > last ? e.date : last), null);
-    const comeback = comebackAt(lastLogged, now);
-    if (comeback) requests.push({ content: { title: texts.comebackTitle, body: texts.comebackBody }, date: comeback });
+    const comeback = comebackAt(lastLogged, now, settings);
+    if (comeback) requests.push(request('comeback', { title: texts.comebackTitle, body: texts.comebackBody }, comeback));
   }
 
-  const previous = (await Notifications.getAllScheduledNotificationsAsync()).map((n) => n.identifier);
-  if (requests.length > 0) await ensureChannel(texts.channel);
+  // What is already pending: a reminder planned exactly the same way stays; everything else is stale.
+  const pending = await Notifications.getAllScheduledNotificationsAsync();
+  const byKey = new Map<string, string[]>();
+  const stale: string[] = [];
+  for (const n of pending) {
+    const key = (n as { content?: { data?: Record<string, unknown> | null } }).content?.data?.[PLAN_KEY_FIELD];
+    if (typeof key === 'string') {
+      const ids = byKey.get(key) ?? [];
+      ids.push(n.identifier);
+      byKey.set(key, ids);
+    } else stale.push(n.identifier);
+  }
+  const missing: Request[] = [];
+  for (const r of requests) {
+    const ids = byKey.get(r.key);
+    if (ids && ids.length > 0) ids.shift();
+    else missing.push(r);
+  }
+  // Duplicates (an app closed mid-planning) and reminders no longer in the plan.
+  for (const ids of byKey.values()) stale.push(...ids);
+
+  const cancel = (ids: string[]) => Promise.all(ids.map((id) => Notifications.cancelScheduledNotificationAsync(id).catch(() => undefined)));
+  const staleFirst = Platform.OS === 'ios' && pending.length + missing.length > IOS_PENDING_LIMIT;
+  if (staleFirst) await cancel(stale.splice(0));
+
+  if (missing.length > 0) await ensureChannel(texts.channel);
   const created: string[] = [];
   try {
-    for (const r of requests) {
+    for (const r of missing) {
       created.push(
         await Notifications.scheduleNotificationAsync({
-          content: r.content,
+          content: { ...r.content, data: { [PLAN_KEY_FIELD]: r.key } },
           trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: r.date, channelId: 'reminders' },
         }),
       );
     }
   } catch (error) {
-    await Promise.all(created.map((id) => Notifications.cancelScheduledNotificationAsync(id).catch(() => undefined)));
+    await cancel(created);
     throw error;
   }
-  await Promise.all(previous.map((id) => Notifications.cancelScheduledNotificationAsync(id).catch(() => undefined)));
+  await cancel(stale);
   // The time zone the plan was made in: after a trip or a time change the plan is made again the
   // next time the app comes to the front (src/lib/startup.ts), in the new zone.
   await kvSet(PLANNED_KEY, { count: planned, zone: deviceTimeZone(), at: new Date().toISOString() } satisfies PlannedInfo);
