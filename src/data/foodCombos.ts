@@ -9,13 +9,21 @@ import type { LocalizedText, MealType } from '../lib/types';
  * Tests: src/lib/__tests__/foodCombos.test.ts.
  */
 export type FoodComboItem = { foodId: string; grams: number };
-export type FoodCombo = { id: string; name: LocalizedText; meals: readonly MealType[]; items: readonly FoodComboItem[] };
+export type FoodCombo = {
+  id: string;
+  name: LocalizedText;
+  meals: readonly MealType[];
+  items: readonly FoodComboItem[];
+  /** Point 79: other names the search finds it by (whole words), in either language. */
+  aliases?: readonly string[];
+};
 
 export const FOOD_COMBOS: readonly FoodCombo[] = [
   {
     id: 'bandera',
     name: { es: 'La bandera dominicana', en: 'La bandera (rice, beans and chicken)' },
     meals: ['lunch', 'dinner'],
+    aliases: ['bandera con pollo', 'dominican bandera', 'dominican flag meal'],
     items: [
       { foodId: 'do-arroz-blanco', grams: 240 },
       { foodId: 'do-habichuelas-rojas', grams: 130 },

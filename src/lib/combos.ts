@@ -1,6 +1,7 @@
 import { FOOD_COMBOS, type FoodCombo } from '../data/foodCombos';
 import { LOCAL_FOODS } from '../data/foods-latam';
 import { microsForGrams, nutrientsForGrams, sumTotals } from './nutrition';
+import { normalizeText } from './search';
 import type { Locale, LocalFood, LogEntry, MacroTotals, MealType } from './types';
 
 /**
@@ -47,4 +48,20 @@ export function comboTotals(combo: FoodCombo): MacroTotals {
 /** Every combo, those usually eaten at `meal` first (none is hidden: any can be logged at any meal). */
 export function combosForMeal(meal: MealType, combos: readonly FoodCombo[] = FOOD_COMBOS): FoodCombo[] {
   return [...combos].sort((a, b) => Number(b.meals.includes(meal)) - Number(a.meals.includes(meal)));
+}
+
+/**
+ * Point 79: the combos a search finds («bandera», «la bandera», «bandera con pollo»). Every word of the query must start a
+ * word of the combo's name (either language) or of one of its aliases: whole-word prefixes, never a match inside a word,
+ * and nothing for a query shorter than three letters.
+ */
+export function combosMatching(query: string, combos: readonly FoodCombo[] = FOOD_COMBOS): FoodCombo[] {
+  const q = normalizeText(query);
+  if (q.replace(/ /g, '').length < 3) return [];
+  const words = q.split(' ');
+  const fits = (text: string) => {
+    const hw = normalizeText(text).split(' ');
+    return words.every((w) => hw.some((h) => h.startsWith(w)));
+  };
+  return combos.filter((c) => [c.name.es, c.name.en, ...(c.aliases ?? [])].some(fits));
 }

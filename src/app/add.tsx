@@ -16,7 +16,7 @@ import { LOCAL_FOODS } from '../data/foods-latam';
 import { FOOD_COMBOS, type FoodCombo } from '../data/foodCombos';
 import { addEntries, copyMeal, getEntriesForDate, getRecentEntries, listCustomFoods, listRecipes, undoEntries } from '../db/repo';
 import { currentLocale } from '../i18n';
-import { comboEntries, combosForMeal, comboTotals } from '../lib/combos';
+import { comboEntries, combosForMeal, combosMatching, comboTotals } from '../lib/combos';
 import { addDays, dateParam } from '../lib/dates';
 import { formatNumber } from '../lib/format';
 import { customFoodToItem, entryToItem, listFavoriteFoods, recipeToItem, rememberFood } from '../lib/foods';
@@ -207,6 +207,8 @@ export default function AddScreen() {
     [generic, trimmed, localResults],
   );
   const mineResults = useMemo(() => (searching ? searchItems(mine, trimmed) : []), [searching, trimmed, mine]);
+  // Point 79: a search for a combo («bandera») shows that combo above the results (log mode only, where combos can be logged).
+  const comboHits = useMemo(() => (searching && oneTap ? combosMatching(trimmed) : []), [searching, oneTap, trimmed]);
 
   const searchOnline = async () => {
     abortRef.current?.abort();
@@ -245,7 +247,7 @@ export default function AddScreen() {
     if (mineResults.length > 0) out.push({ kind: 'label', key: 'label:mine', text: t('add.myResults') }, ...foodRows('mine', mineResults));
     if (localResults.length > 0) out.push({ kind: 'label', key: 'label:local', text: t('add.localResults') }, ...foodRows('local', localResults));
     if (genericItems.length > 0) out.push({ kind: 'label', key: 'label:generic', text: t('add.genericResults') }, ...foodRows('generic', genericItems));
-    if (mineResults.length === 0 && localResults.length === 0 && genericItems.length === 0 && !online?.items.length) {
+    if (mineResults.length === 0 && localResults.length === 0 && genericItems.length === 0 && !online?.items.length && comboHits.length === 0) {
       out.push({ kind: 'empty', key: 'empty', text: t('add.noResults', { query: trimmed }) });
     } else {
       // How it was cooked changes the calories more than people expect: said once, after the results.
@@ -253,7 +255,7 @@ export default function AddScreen() {
     }
     out.push({ kind: 'label', key: 'label:online', text: t('add.onlineResults') }, ...foodRows('online', onlineItems ?? []));
     return out;
-  }, [searching, shown, favorites, mine, recent, mineResults, localResults, genericItems, online, onlineItems, trimmed, t]);
+  }, [searching, shown, favorites, mine, recent, mineResults, localResults, genericItems, online, onlineItems, trimmed, t, comboHits.length]);
 
   const renderItem = useCallback(
     ({ item: row }: ListRenderItemInfo<Row>) =>
@@ -516,7 +518,11 @@ export default function AddScreen() {
         renderItem={renderItem}
         contentStyle={{ paddingTop: 0 }}
         ListHeaderComponent={
-          !searching && (oneTap || listError) ? (
+          searching && comboHits.length > 0 ? (
+            <View style={{ paddingBottom: spacing.lg }}>
+              <OneTapRow meal={meal} date={date} only={comboHits} />
+            </View>
+          ) : !searching && (oneTap || listError) ? (
             <>
               {/* Point 80: scrolls with the list, so the fixed header keeps its height on small phones. */}
               {oneTap && (
@@ -597,7 +603,7 @@ const FoodListRow = memo(function FoodListRow({ item, divider, last, onOpen }: {
 });
 
 /** Point 80: one-tap combos and «Repetir ayer» (log mode only). One insert, one Undo on Today. */
-function OneTapRow({ meal, date }: { meal: MealType; date: string }) {
+function OneTapRow({ meal, date, only }: { meal: MealType; date: string; /** Point 79: just these combos (a search), without «Repetir ayer». */ only?: readonly FoodCombo[] }) {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
@@ -653,13 +659,13 @@ function OneTapRow({ meal, date }: { meal: MealType; date: string }) {
       const ids = await copyMeal({ date: yesterday, meal }, { date, meal });
       return { ids, message: t('copyMeal.done', { count: ids.length, meal: t(`meals.${meal}`) }) };
     });
-  const combos = useMemo(() => combosForMeal(meal, FOOD_COMBOS), [meal]);
+  const combos = useMemo(() => only ?? combosForMeal(meal, FOOD_COMBOS), [meal, only]);
 
   return (
     <View style={{ gap: spacing.xs }}>
       <Text style={{ color: c.textMuted, ...type.label }}>{t('add.combos')}</Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm, paddingVertical: 2 }}>
-        {yesterdayCount > 0 && (
+        {yesterdayCount > 0 && !only && (
           <OneTapChip
             icon="refresh-outline"
             title={t('add.repeatYesterday')}
