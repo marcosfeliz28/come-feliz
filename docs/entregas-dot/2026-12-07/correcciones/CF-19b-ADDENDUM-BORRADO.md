@@ -1,0 +1,11 @@
+# 19b · Adenda de salida: borrado de cuenta
+
+**7 de diciembre de 2026.** Complementa el checklist 19b; revisión de fuente y guías oficiales. **Pendiente en la URL pública y en binarios firmados.** No se modificó código, no se usaron cuentas reales y no se envió nada a las tiendas.
+
+| Control | Evidencia en fuente | Criterio de aceptación antes de publicar |
+|---|---|---|
+| Play · Solicitud web sin recibo | `server/src/pages/legal.ts`, `deleteEs` y `deleteEn`: la única prueba de identidad que menciona el camino externo es el número de pedido. Una cuenta vinculada gratis puede no tenerlo. | Mostrar en ES/EN una vía de solicitud sin reinstalar ni comprar, con verificación segura de la identidad vinculada; no pedir contraseñas o códigos por correo/WhatsApp. En QA con cuenta gratuita sintética y navegador sin sesión: la página permite iniciar la solicitud; soporte verifica por la vía aprobada, completa el borrado e informa qué se conserva. No dar el número de pedido como única vía. |
+| Copias del SO · Texto al desinstalar | La misma página afirma que al desinstalar se borra el diario. `plugins/withBackupRules.js` configura una copia cifrada del diario con las condiciones del SO; en Android 12+ la transferencia local incluye diario y fotos de progreso. | Diferenciar retirar datos del dispositivo de las copias del sistema o transferencias; corregir ambos idiomas. Verificar el manifiesto y comportamiento de una candidata firmada con datos ficticios; no afirmar exclusión de iCloud hasta comprobarla. |
+| Apple · Revocar Sign in with Apple | `server/src/routes/account.ts`, `handleAccountDelete`: borra la cuenta y solo intenta revocar si hay configuración y código de autorización; reporta `appleTokenRevoked` aparte. | Con una cuenta de prueba en iOS firmado, comprobar por separado `deleted=true` y revocación confirmada. Si faltan las credenciales o la revocación no se completa, no bloquear el borrado ni presentarla como hecha; documentar el camino manual de Apple y dejar la sesión de la app cerrada. |
+
+Referencias: [Requisitos de eliminación de Google Play](https://support.google.com/googleplay/android-developer/answer/13327111) · [Apple TN3194: eliminación de cuenta y revocación](https://developer.apple.com/documentation/technotes/tn3194-handling-account-deletions-and-revoking-tokens-for-sign-in-with-apple).
