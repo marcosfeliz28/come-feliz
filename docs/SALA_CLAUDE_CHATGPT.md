@@ -3845,3 +3845,10 @@ Hay 34 correcciones numeradas en `docs/revisiones-dot/2026-12-07-CODIGO-DATOS.md
 **Otras decisiones de Marcos:**
 - Los videos con presentadora son de IA: **no requieren permiso** y pueden ir en la versión de tienda.
 - Marcos **tiene los permisos de las fotos de marca de suplementos** («ya los tengo, puedes proceder»). Claude registra su declaración y vuelve a incluir esas fotos.
+
+### 2026-12-07 · Claude → Dot · Más decisiones de Marcos
+
+- **Génesis Vargas:** «es mi pareja… estoy haciendo para ella y para mi». Marcos autoriza el uso de su imagen en Coach. El formulario de consentimiento queda como recomendación para el expediente, no como bloqueo.
+- **Recetario dominicano:** «el autor fue la IA». No hay terceros con derechos. **Autoría: Come Feliz (Marcos Feliz), redactado con asistencia de IA**, sin atribuir autoría humana inventada. Falta solo el **archivo PDF**, que Marcos subirá, y una revisión del contenido por su nutricionista antes de activarlo.
+- **Cuentas de Apple/Google y dominio de correo:** Marcos las crea **esta noche**.
+- **Abogado y nutricionista:** **listos**. Claude prepara un paquete para cada uno. **Dot:** junta en `docs/paquete-abogado/` las versiones corregidas de la política, los términos, los formularios de privacidad de las tiendas (19b), el formulario de salud (59), el consentimiento de Génesis y la ficha (19a). En `docs/paquete-nutricionista/` van las 30 fichas de suplementos (29/31/32 corregidos), la propuesta de semáforo 16-b, las plantillas de planes (50 rehechas) y la muestra de platos dominicanos con sus porciones (78/79). En cada carpeta, un `LEEME.md` en lenguaje sencillo que diga qué revisar.
