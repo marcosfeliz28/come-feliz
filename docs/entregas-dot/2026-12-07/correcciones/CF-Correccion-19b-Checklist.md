@@ -16,3 +16,15 @@
 | Variante futura y destinatarios | Solo si se activa una función: comprobar acceso de Marcos Feliz y Génesis Vargas; retención 365 d texto, 90 d voz, fotos de chequeo cifradas y PDF; borrado de formularios sin caducidad automática por acción de plan/cuenta y separación de versiones/copia descargada. En asistente confirmar texto descifrado y nombre que entran en nuestro servidor, ausencia de almacenamiento, redacción parcial y traslado a Anthropic; validar permisos, contrato, finalidades, herramientas y retención del proveedor. Para push, revisar consentimiento, Expo/APNs/FCM y revocación. Para correo, revisar proveedor y texto genérico. No sustituir los estados de la base por datos de una vista previa. | Fuera del binario base |
 
 **Fuentes oficiales consultadas el 7 de diciembre de 2026:** [Google Play: Data safety](https://support.google.com/googleplay/android-developer/answer/10787469) · [Google Play: eliminación de cuentas](https://support.google.com/googleplay/android-developer/answer/13327111) · [Google OpenID Connect](https://developers.google.com/identity/openid-connect/openid-connect) · [Apple: App Privacy Details](https://developer.apple.com/app-store/app-privacy-details/) · [AdMob: Android](https://developers.google.com/admob/android/privacy/play-data-disclosure) · [AdMob: iOS](https://developers.google.com/admob/ios/privacy/data-disclosure).
+
+## Control por fase: áreas y cobro aprobados
+
+La aprobación comercial no es evidencia para cambiar casillas de privacidad. Antes de enviar formularios, validar por plataforma y territorio:
+
+- **Macros Avanzada y 10 análisis de fotos IA:** verificar permiso y aviso antes de enviar, finalidad de salud según el dictamen, destinatarios, almacenamiento, eliminación y transferencia real. Comprobar restauración de acceso y contador sin duplicación. No inferir renovación periódica de los análisis.
+- **Planes y retos:** examinar cada familia habilitada. Verificar qué viaja a Apple/Google/RevenueCat, qué permanece local y qué guardan chat, formulario, fotos de chequeo, PDF y progreso. Seguimiento de planes por chat dentro de la app; una opción separada de compartir voluntariamente por WhatsApp no es seguimiento ni cobro.
+- **Versión completa / anuncios:** en el plan activo verificar que no aparezcan anuncios y si AdMob se inicia o envía datos; repetir al vencer, restaurar y reembolsar. Los datos del diario y otras compras no se eliminan por cambiar de modalidad.
+- **Sustancias peligrosas:** la ficha informativa no debe permitir «Lo tomo» ni generar un registro nuevo de consumo, incluidos accesos alternativos; no borrar datos anteriores como efecto secundario.
+- **Publicación:** cotejar metadatos con cada binario firmado. Mantener los dictámenes 19b y el [anexo de borrado](CF-19b-ADDENDUM-BORRADO.md); este cambio no certifica ni envía formularios.
+
+[Apple: metadatos y compras integradas](https://developer.apple.com/app-store/review/guidelines/) · [Google Play: política de pagos](https://support.google.com/googleplay/android-developer/answer/9858738).
