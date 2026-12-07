@@ -44,6 +44,11 @@ describe('Hoy «Tu día»: numbers', () => {
     expect(remainingOf(2000, 1120)).toEqual({ kind: 'left', amount: 880 });
     expect(remainingOf(2000, 2000)).toEqual({ kind: 'left', amount: 0 });
     expect(remainingOf(2000, 2350.4)).toEqual({ kind: 'above', amount: 350 });
+    // Point 85 (coherence): consumed + remaining = goal with the rounded numbers shown.
+    for (const eaten of [1234.5, 1234.4, 999.5, 0.5, 1999.5]) {
+      const left = remainingOf(2000, eaten);
+      expect(Math.round(eaten) + (left.kind === 'left' ? left.amount : -left.amount)).toBe(2000);
+    }
   });
   test('macro percent is not capped (the text says when it is over); the bar is', () => {
     expect(percentOf(62, 120)).toBe(52);

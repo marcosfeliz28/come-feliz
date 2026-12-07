@@ -150,8 +150,12 @@ export default function VoiceScreen() {
   const selected = rows?.filter((r) => r.selected && r.food) ?? [];
   const invalid = selected.some((r) => typedGrams(r) === null);
 
+  const savingRef = useRef(false);
   const save = async () => {
     if (selected.length === 0 || invalid) return;
+    // A second tap before the next render would log the meal twice (point 84): the ref changes at once, state does not.
+    if (savingRef.current) return;
+    savingRef.current = true;
     const date = dateParam(params.date);
     setSaving(true);
     try {
@@ -177,6 +181,7 @@ export default function VoiceScreen() {
       setUndo({ message: t('plateBuilder.saved', { count: ids.length, meal: t(`meals.${meal}`) }), ids });
       router.dismissTo(todayRoute(date));
     } finally {
+      savingRef.current = false;
       setSaving(false);
     }
   };

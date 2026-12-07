@@ -1,5 +1,5 @@
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { Text } from '../components/typography';
@@ -45,8 +45,11 @@ export default function CopyMealScreen() {
     return age === 0 ? t('common.today') : age === 1 ? t('common.yesterday') : formatDateLong(day, locale);
   };
 
+  const busyRef = useRef(false);
   const copy = async (from: DayMeal) => {
-    if (busy) return;
+    // The ref stops a second tap before the next render (point 84); `busy` only drives the spinner.
+    if (busy || busyRef.current) return;
+    busyRef.current = true;
     setBusy(from.date);
     try {
       const ids = await copyMeal({ date: from.date, meal }, { date, meal });
@@ -54,6 +57,7 @@ export default function CopyMealScreen() {
       touchData();
       router.dismissTo(todayRoute(date));
     } finally {
+      busyRef.current = false;
       setBusy(null);
     }
   };

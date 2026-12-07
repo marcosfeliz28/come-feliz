@@ -6,9 +6,9 @@ import { Alert, View } from 'react-native';
 import { Button, Card, ErrorNote, Field, Screen, Small } from '../components/ui';
 import { deleteCustomFood, getCustomFood, saveCustomFood } from '../db/repo';
 import { loadKeepingData } from '../lib/loadGuard';
-import { CUSTOM_FOOD_LIMITS as L, customFoodProblems, type CustomFoodField } from '../lib/validate';
+import { CUSTOM_FOOD_LIMITS as L, customFoodProblems, macroEnergyMismatch, type CustomFoodField } from '../lib/validate';
 import { parseDecimal } from '../lib/units';
-import { spacing } from '../theme';
+import { spacing, useColors } from '../theme';
 
 type Form = {
   name: string;
@@ -26,6 +26,7 @@ const NUMERIC: (keyof Form)[] = ['servingGrams', 'kcal', 'protein', 'carbs', 'fa
 
 export default function CustomFoodScreen() {
   const { t } = useTranslation();
+  const c = useColors();
   const params = useLocalSearchParams<{ id?: string; barcode?: string; meal?: string; date?: string; mode?: string }>();
   const editingId = params.id ? Number(params.id) : undefined;
   const [form, setForm] = useState<Form>({
@@ -83,14 +84,28 @@ export default function CustomFoodScreen() {
   });
   for (const key of NUMERIC) {
     const p = problems[key as CustomFoodField];
-    if (p) errors[key] = t(p === 'kcalPer100' ? 'custom.kcalTooHigh' : p === 'macroOverServing' ? 'custom.macroOverServing' : 'common.invalidNumber');
+    if (p) {
+      errors[key] = t(
+        p === 'kcalPer100' ? 'custom.kcalTooHigh' : p === 'macroOverServing' ? 'custom.macroOverServing' : p === 'macroSumOverServing' ? 'custom.macroSumOverServing' : 'common.invalidNumber',
+      );
+    }
   }
   const valid = Object.keys(errors).length === 0;
   const show = (key: keyof Form) => (submitted ? errors[key] : null);
 
-  const save = async () => {
+  // Calories far from 4-4-9: a warning under the fields and a confirmation before saving (point 83).
+  const expectedKcal = valid ? macroEnergyMismatch({ kcal: num('kcal'), protein: num('protein'), carbs: num('carbs'), fat: num('fat') }) : null;
+
+  const save = async (confirmed = false) => {
     setSubmitted(true);
     if (!valid) return;
+    if (!confirmed && expectedKcal !== null) {
+      Alert.alert(t('custom.energyMismatchTitle'), t('custom.energyMismatch', { expected: expectedKcal, kcal: num('kcal') }), [
+        { text: t('custom.review'), style: 'cancel' },
+        { text: t('custom.saveAnyway'), onPress: () => void save(true) },
+      ]);
+      return;
+    }
     setSaving(true);
     try {
       const servingGrams = num('servingGrams');
@@ -181,8 +196,13 @@ export default function CustomFoodScreen() {
           <Field label={t('macros.carbs')} value={form.carbs} onChangeText={set('carbs')} keyboardType="decimal-pad" suffix="g" containerStyle={{ flex: 1 }} error={show('carbs')} />
           <Field label={t('macros.fat')} value={form.fat} onChangeText={set('fat')} keyboardType="decimal-pad" suffix="g" containerStyle={{ flex: 1 }} error={show('fat')} />
         </View>
+        {expectedKcal !== null && (
+          <Small style={{ color: c.warningText }}>
+            {t('custom.energyMismatch', { expected: expectedKcal, kcal: num('kcal') })}
+          </Small>
+        )}
       </Card>
-      <Button title={t('common.save')} icon="checkmark" onPress={save} loading={saving} />
+      <Button title={t('common.save')} icon="checkmark" onPress={() => void save()} loading={saving} />
       {editingId ? <Button title={t('common.delete')} variant="ghost" icon="trash-outline" onPress={remove} /> : null}
     </Screen>
   );

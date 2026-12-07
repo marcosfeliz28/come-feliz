@@ -5,14 +5,14 @@
  */
 import { customFoodToItem } from '../foods';
 import { microsForGrams, nutrientsForGrams } from '../nutrition';
-import { BACKUP_TABLE_SCHEMAS, CUSTOM_FOOD_LIMITS as L, customFoodProblems, MAX_ENTRY_VALUE, withinBackupLimit } from '../validate';
+import { BACKUP_TABLE_SCHEMAS, CUSTOM_FOOD_LIMITS as L, customFoodProblems, handGoalsWarnings, macroEnergyMismatch, MAX_ENTRY_VALUE, withinBackupLimit } from '../validate';
 
 const food = (over: Partial<Record<'servingGrams' | 'kcal' | 'protein' | 'carbs' | 'fat', number>> = {}) => ({ servingGrams: 100, kcal: 250, protein: 10, carbs: 30, fat: 8, ...over });
 
 describe('customFoodProblems', () => {
   it('accepts ordinary and extreme-but-real foods', () => {
     expect(customFoodProblems(food())).toEqual({});
-    expect(customFoodProblems(food({ servingGrams: 5000, kcal: 20000, protein: 100, carbs: 3000, fat: 2000 }))).toEqual({});
+    expect(customFoodProblems(food({ servingGrams: 5000, kcal: 20000, protein: 100, carbs: 3000, fat: 1900 }))).toEqual({});
     expect(customFoodProblems(food({ servingGrams: 0.1, kcal: 0, protein: 0, carbs: 0, fat: 0 }))).toEqual({});
   });
 
@@ -23,6 +23,28 @@ describe('customFoodProblems', () => {
     expect(customFoodProblems(food({ servingGrams: 0 })).servingGrams).toBe('invalid');
     expect(customFoodProblems(food({ fat: -1 })).fat).toBe('invalid');
     expect(customFoodProblems(food({ protein: NaN })).protein).toBe('invalid');
+  });
+});
+
+describe('point 83 (audit C6, C9): macros against calories', () => {
+  it('audit example: 100 g serving, 0 kcal, 100 + 100 + 100 g of macros is refused (was accepted)', () => {
+    const p = customFoodProblems(food({ kcal: 0, protein: 100, carbs: 100, fat: 100 }));
+    expect(p).toEqual({ protein: 'macroSumOverServing', carbs: 'macroSumOverServing', fat: 'macroSumOverServing' });
+    // A label that rounds up a little (101 g in 100 g) still passes.
+    expect(customFoodProblems(food({ kcal: 400, protein: 30, carbs: 41, fat: 30 }))).toEqual({});
+  });
+
+  it('calories far from 4-4-9 warn (with the kcal the macros give); close ones and tiny ones do not', () => {
+    expect(macroEnergyMismatch({ kcal: 0, protein: 30, carbs: 30, fat: 30 })).toBe(510);
+    expect(macroEnergyMismatch({ kcal: 250, protein: 10, carbs: 30, fat: 8 })).toBeNull(); // 232 kcal of macros
+    expect(macroEnergyMismatch({ kcal: 5, protein: 0, carbs: 8, fat: 0 })).toBeNull(); // 32 vs 5: within 30 kcal
+    expect(macroEnergyMismatch({ kcal: 500, protein: 10, carbs: 30, fat: 8 })).toBe(232);
+  });
+
+  it('goals by hand: 800 kcal warns under the minimum; 800 kcal with 500 g of protein (2000 kcal) warns about the macros', () => {
+    expect(handGoalsWarnings({ kcal: 800, protein: 500, carbs: 0, fat: 0 }, 1200)).toEqual({ belowFloor: true, macroKcal: 2000 });
+    expect(handGoalsWarnings({ kcal: 2000, protein: 150, carbs: 200, fat: 67 }, 1200)).toEqual({ belowFloor: false, macroKcal: null });
+    expect(handGoalsWarnings({ kcal: 1400, protein: 120, carbs: 150, fat: 40 }, 1500)).toEqual({ belowFloor: true, macroKcal: null });
   });
 });
 

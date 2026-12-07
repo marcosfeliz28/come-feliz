@@ -6,12 +6,12 @@ import { Alert } from 'react-native';
 import { Button, Card, Field, Screen, Small } from '../components/ui';
 import { currentLocale } from '../i18n';
 import { formatNumber } from '../lib/format';
-import { calculateGoals, macroPercents } from '../lib/nutrition';
+import { calculateGoals, macroPercents, MIN_KCAL } from '../lib/nutrition';
 import type { Goals } from '../lib/types';
 import { parseDecimal } from '../lib/units';
-import { GOAL_LIMITS, goalOutOfRange } from '../lib/validate';
+import { GOAL_LIMITS, goalOutOfRange, handGoalsWarnings } from '../lib/validate';
 import { useAdvanced, useApp } from '../store/app';
-import { spacing } from '../theme';
+import { spacing, useColors } from '../theme';
 
 type Form = { kcal: string; protein: string; carbs: string; fat: string; water: string };
 
@@ -25,6 +25,7 @@ const toForm = (g: Goals): Form => ({
 
 export default function GoalsScreen() {
   const { t } = useTranslation();
+  const c = useColors();
   const locale = currentLocale();
   const profile = useApp((s) => s.profile);
   const goals = useApp((s) => s.goals);
@@ -48,6 +49,9 @@ export default function GoalsScreen() {
   };
   const valid = !Object.values(errors).some(Boolean);
   const macroKcal = (n('protein') || 0) * 4 + (n('carbs') || 0) * 4 + (n('fat') || 0) * 9;
+  // Point 83 (audit C9): warnings, never errors. Without a profile, the lower minimum (women's) is the reference.
+  const floor = MIN_KCAL[profile?.sex ?? 'female'];
+  const warnings = valid ? handGoalsWarnings({ kcal: n('kcal'), protein: n('protein'), carbs: n('carbs'), fat: n('fat') }, floor) : null;
 
   const set = (k: keyof Form) => (v: string) => setForm((f) => ({ ...f, [k]: v }));
 
@@ -89,6 +93,10 @@ export default function GoalsScreen() {
         {macroKcal > 0 && (
           <Small>{t('settings.goalsSplit', macroPercents({ kcal: macroKcal, protein: n('protein') || 0, carbs: n('carbs') || 0, fat: n('fat') || 0 }))}</Small>
         )}
+        {warnings?.macroKcal != null && (
+          <Small style={{ color: c.warningText }}>{t('settings.goalsMacroMismatch', { macroKcal: formatNumber(warnings.macroKcal, locale), kcal: formatNumber(n('kcal'), locale) })}</Small>
+        )}
+        {warnings?.belowFloor && <Small style={{ color: c.warningText }}>{t('settings.goalsBelowFloor', { floor: formatNumber(floor, locale) })}</Small>}
         <Field row label={t('macros.water')} value={form.water} onChangeText={set('water')} keyboardType="decimal-pad" suffix="L" error={err(errors.water, { min: L.waterMl.min / 1000, max: L.waterMl.max / 1000 })} />
       </Card>
       <Button title={t('common.save')} icon="checkmark" onPress={save} loading={saving} disabled={!valid} />

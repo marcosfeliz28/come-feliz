@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 import { Text } from '../components/typography';
@@ -41,8 +41,11 @@ export default function SavedMealsScreen() {
   }, []);
   useFocusEffect(reload);
 
+  const busyRef = useRef(false);
   const log = async (saved: SavedMeal) => {
-    if (busy) return;
+    // The ref stops a second tap before the next render (point 84); `busy` only drives the spinner.
+    if (busy || busyRef.current) return;
+    busyRef.current = true;
     setBusy(saved.id);
     try {
       const ids = await logSavedMeal(saved.id, date, meal);
@@ -50,6 +53,7 @@ export default function SavedMealsScreen() {
       touchData();
       router.dismissTo(todayRoute(date));
     } finally {
+      busyRef.current = false;
       setBusy(null);
     }
   };

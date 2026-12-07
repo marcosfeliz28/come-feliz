@@ -350,7 +350,7 @@ export const CUSTOM_FOOD_LIMITS = {
 } as const;
 
 export type CustomFoodField = 'servingGrams' | 'kcal' | 'protein' | 'carbs' | 'fat';
-export type CustomFoodProblem = 'invalid' | 'kcalPer100' | 'macroOverServing';
+export type CustomFoodProblem = 'invalid' | 'kcalPer100' | 'macroOverServing' | 'macroSumOverServing';
 
 /**
  * What is wrong with the numbers of a custom food, by field (empty when it is fine). Every value that passes
@@ -369,8 +369,33 @@ export function customFoodProblems(v: Record<CustomFoodField, number>): Partial<
     if (!out.kcal && (v.kcal / grams) * 100 > L.kcalPer100Max) out.kcal = 'kcalPer100';
     // A serving cannot hold more grams of a nutrient than it weighs.
     for (const key of ['protein', 'carbs', 'fat'] as const) if (!out[key] && v[key] > grams) out[key] = 'macroOverServing';
+    // Nor all three together (point 83, audit C6: 100 + 100 + 100 g in a 100 g serving). 1 % of slack for rounding.
+    if (!out.protein && !out.carbs && !out.fat && v.protein + v.carbs + v.fat > grams * 1.01 + 0.05) {
+      for (const key of ['protein', 'carbs', 'fat'] as const) if (v[key] > 0) out[key] = 'macroSumOverServing';
+    }
   }
   return out;
+}
+
+/**
+ * Calories that do not match the macros (4-4-9) by more than 25 % or 30 kcal (point 83, audit C6: 0 kcal with
+ * 1700 kcal of macros). Not an error, since labels round and some foods have alcohol or polyols: the form warns and
+ * asks for a confirmation. Returns the kcal the macros give, or null when they match.
+ */
+export function macroEnergyMismatch(v: { kcal: number; protein: number; carbs: number; fat: number }): number | null {
+  if (![v.kcal, v.protein, v.carbs, v.fat].every(Number.isFinite)) return null;
+  const expected = v.protein * 4 + v.carbs * 4 + v.fat * 9;
+  return Math.abs(expected - v.kcal) > Math.max(0.25 * Math.max(v.kcal, expected), 30) ? Math.round(expected) : null;
+}
+
+/**
+ * Warnings (never errors) for goals set by hand (point 83, audit C9): calories under the minimum the app uses
+ * for calculated goals, and macros whose energy is more than 10 % (and 50 kcal) away from the calorie goal.
+ */
+export function handGoalsWarnings(g: { kcal: number; protein: number; carbs: number; fat: number }, floor: number): { belowFloor: boolean; macroKcal: number | null } {
+  const macroKcal = g.protein * 4 + g.carbs * 4 + g.fat * 9;
+  const off = Number.isFinite(macroKcal) && Number.isFinite(g.kcal) && g.kcal > 0 && Math.abs(macroKcal - g.kcal) > Math.max(0.1 * g.kcal, 50);
+  return { belowFloor: Number.isFinite(g.kcal) && g.kcal > 0 && g.kcal < floor, macroKcal: off ? Math.round(macroKcal) : null };
 }
 
 const zInt = z.number().int().min(0).max(Number.MAX_SAFE_INTEGER);

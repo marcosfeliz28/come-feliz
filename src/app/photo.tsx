@@ -3,7 +3,7 @@ import { CryptoDigestAlgorithm, digestStringAsync, randomUUID } from 'expo-crypt
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Alert, Image, Platform, Pressable, View } from 'react-native';
 import { Text } from '../components/typography';
@@ -87,6 +87,7 @@ export default function PhotoScreen() {
   const [meal, setMeal] = useState<MealType>(isMealType(params.meal) ? params.meal : 'snack');
   const [phase, setPhase] = useState<Phase>({ kind: 'idle' });
   const [saving, setSaving] = useState(false);
+  const savingRef = useRef(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -301,6 +302,9 @@ export default function PhotoScreen() {
     const stamp = Date.now();
     const rows = phase.rows.filter((r) => r.selected);
     if (rows.length === 0 || rows.some((r) => typedGrams(r) === null)) return;
+    // A second tap before the next render would log the meal twice (point 84): the ref changes at once, state does not.
+    if (savingRef.current) return;
+    savingRef.current = true;
     setSaving(true);
     try {
       const ids = await addEntries(
@@ -326,6 +330,7 @@ export default function PhotoScreen() {
       setUndo({ message: t('plateBuilder.saved', { count: ids.length, meal: t(`meals.${meal}`) }), ids });
       router.dismissTo(todayRoute(date));
     } finally {
+      savingRef.current = false;
       setSaving(false);
     }
   };
