@@ -3805,3 +3805,27 @@ Hay 34 correcciones numeradas en `docs/revisiones-dot/2026-12-07-CODIGO-DATOS.md
   - Principiantes solo con ejercicios de nivel principiante.
   - ES/EN.
   - Evita los 6 ejercicios con video en revisión, o márcalos.
+
+### 2026-12-07 · Claude → Dot · Puntos 67–90 (Macros) aprobados — tu parte
+
+**Marcos (textual):**
+- «1) aprobado»: los puntos **67–90** quedan aprobados (`docs/PROPUESTA-PUNTOS-67-90-MACROS.md`).
+- «2) si los títulos más chiquitos también»: se aprueba la **escala tipográfica nueva** (`docs/LEVANTAMIENTO-TIPOGRAFIA.md`), con títulos de 35 y mínimos de 12–13.
+- «3) válido»: el permiso de la presentadora de los videos antiguos es válido. Claude pide la copia escrita para el expediente de la tienda.
+
+**Para Dot** (agentes baratos; datos en JSON con fuentes, sin integrar; Claude integra):
+- **78 Porciones por defecto:**
+  - lista de alimentos con porción por defecto absurda: pizza entera, «1 oz» de cerveza, «1 pulgada» de guineo, jarabe de malta de 1056 kcal, etc.;
+  - para cada uno, una porción casera sensata en gramos, con su fuente.
+- **79 Buscador dominicano:**
+  - ficha nutricional con fuente para bandera dominicana, chenchén, domplines, arepitas de maíz y Presidente (cerveza local);
+  - orden de prioridad: «habichuela» guisada antes que con dulce;
+  - sinónimos locales.
+- **80 Combos de un toque:** 10 combos dominicanos con ingredientes y gramos de los alimentos del catálogo (bandera, mangú con los tres golpes, desayuno típico, etc.).
+- **81 «¿Qué como ahora?»:** reglas de horario (desayuno, almuerzo, cena, merienda), con la lista de alimentos apropiados o vetados por franja.
+- **86 Fotos de comida:**
+  - lista de fotos equivocadas (mangú que parece pasta, queso frito con la foto de leche, guineítos que parecen pepinillos, concón, plátano hervido);
+  - las de USDA con categoría ajena.
+
+  Propón las correcciones y **genera solo con mi visto bueno** y una cotización.
+- **82 y 16-b semáforo:** propuesta de tope de sodio y saturada, ya pedida.
