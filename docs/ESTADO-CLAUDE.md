@@ -13,7 +13,8 @@ Archivo de continuidad: si la conversación se compacta, leer esto primero.
 - Va al teléfono **después del encargo 45**: escribir el encargo 46 según su resultado.
 - Pendiente para Marcos:
   - Unas 14 fichas muestran un nivel general distinto de su mejor nivel por uso, como creatina, cafeína o l-arginina. ¿Se alinean?
-  - Diferencias con los horarios de Dot (81): cena hasta 21:30 o 22:00, y de noche merienda o nada.
+  - Horarios (81), RESUELTO por Marcos: «no veo necesario poner tope de horario». Se queda la sugerencia por hora tal cual (nunca bloquea; de noche sugiere merienda). No se adopta el «nada de noche» de Dot.
+  - Nivel general vs. nivel por uso: se le dio un ejemplo a Marcos (creatina general moderada, por uso fuerte); espera su respuesta.
 
 ## Siguiente
 1. Esperar `docs/QA_ENCARGO_45.md` en `origin/claude/pc-android-qa-20`. Clave: si la app ya no se cierra con el PDF y el selector, y si compila el Kotlin del plugin.
