@@ -1,0 +1,61 @@
+diff --git a/src/lib/__tests__/foodQualityReason.test.ts b/src/lib/__tests__/foodQualityReason.test.ts
+--- a/src/lib/__tests__/foodQualityReason.test.ts
++++ b/src/lib/__tests__/foodQualityReason.test.ts
+@@ -1,4 +1,6 @@
+ /// <reference types="jest" />
++import { en } from '../../i18n/en';
++import { es } from '../../i18n/es';
+-import { CRITERIA, evaluateFood, type FoodQuality } from '../foodQuality';
++import { CRITERIA, evaluateFood, type FoodQuality, type RuleId } from '../foodQuality';
+ 
+ const zeroNutrients = {
+@@ -48,3 +50,49 @@
+     });
+   });
+ });
++
++const nutrients = {
++  fiber: 0, vitA: 0, vitC: 0, calcium: 0, iron: 0, magnesium: 0, potassium: 0, satFat: 0, sugar: 0, sodium: 0,
++};
++const reasonFixture = (q: Partial<FoodQuality> = {}, protein = 20) => ({
++  per100g: { kcal: 100, protein, carbs: 20, fat: 1 },
++  quality: { group: 'veg', addedSugar: 'none', nutrients, ...q } satisfies FoodQuality,
++});
++
++function lookup(dictionary: unknown, key: string): unknown {
++  return key.split('.').reduce<unknown>((branch, part) =>
++    branch && typeof branch === 'object' ? (branch as Record<string, unknown>)[part] : undefined,
++  dictionary);
++}
++
++describe('food traffic-light reason has an ES and EN translation', () => {
++  const cases = {
++    invalidCriteria: () => evaluateFood(reasonFixture(), { ...CRITERIA, cuts: { ...CRITERIA.cuts, green: -100 } }),
++    invalidData: () => evaluateFood({ ...reasonFixture(), per100g: { ...reasonFixture().per100g, kcal: -1 } }),
++    noGroup: () => evaluateFood({ per100g: reasonFixture().per100g }),
++    otherGroup: () => evaluateFood(reasonFixture({ group: 'other' })),
++    lowEnergy: () => evaluateFood({ ...reasonFixture({}, 0), per100g: { kcal: 4, protein: 0, carbs: 0, fat: 0 } }),
++    alcohol: () => evaluateFood(reasonFixture({ alcohol: true })),
++    missingNutrients: () => evaluateFood(reasonFixture({ nutrients: { ...nutrients, vitC: undefined } })),
++    addedSugarUnknown: () => evaluateFood(reasonFixture({ addedSugar: 'unknown', nutrients: { ...nutrients, sugar: 20 } })),
++    score: () => evaluateFood(reasonFixture()),
++    proteinCut: () => evaluateFood(reasonFixture({ group: 'protein' }, 10)),
++    drinkCap: () => evaluateFood(reasonFixture({ group: 'drink', liquid: true })),
++    processedCap: () => evaluateFood(reasonFixture({ group: 'processed' })),
++    treatCap: () => evaluateFood(reasonFixture({ group: 'treat' })),
++    sweetenedCap: () => evaluateFood(reasonFixture({ group: 'starch', sweetened: true })),
++    deepFriedCap: () => evaluateFood(reasonFixture({ preparation: 'deepFried' })),
++  } satisfies Record<RuleId, () => ReturnType<typeof evaluateFood>>;
++
++  it.each(Object.entries(cases))('%s returns localized key and detail', (rule, evaluate) => {
++    const result = evaluate();
++    expect(result.rule).toBe(rule);
++    const reason = result.reason;
++    const keys: string[] = [reason.key];
++    if ('detailKey' in reason && reason.detailKey) keys.push(reason.detailKey);
++    for (const key of keys) {
++      expect(lookup(es, key)).toEqual(expect.stringMatching(/\S/));
++      expect(lookup(en, key)).toEqual(expect.stringMatching(/\S/));
++    }
++  });
++});
