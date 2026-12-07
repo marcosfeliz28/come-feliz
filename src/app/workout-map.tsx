@@ -131,7 +131,7 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
     else router.replace('/workout');
   };
   // Density (owner, Dec 2026): sections padded 10 (was 12) with 6 between their parts (was 8).
-  const section = { borderWidth: 1, borderColor: c.edBorder, borderRadius: 16, backgroundColor: c.edCard, padding: 10, gap: 6 } as const;
+  const section = { borderWidth: 1, borderColor: c.edBorder, borderRadius: 18, backgroundColor: c.edCard, padding: 10, gap: 6 } as const;
   const heading = { color: c.text, fontWeight: '700', fontSize: font.large } as const;
   // Laptop, tablet, web: filters and figure on the left, the muscle areas on the right; the results stay a direct child of the
   // scroll content (below both), so `listY` from onLayout is still the scroll offset the focus request needs.

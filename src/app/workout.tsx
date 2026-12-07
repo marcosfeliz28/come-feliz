@@ -132,7 +132,7 @@ export default function WorkoutScreen() {
   }
 
   return (
-    <Screen>
+    <Screen dense>
       <Stack.Screen options={{ title: '' }} />
       <PageHeader eyebrow={t('workout.eyebrow')} title={t('workout.title')} subtitle={t('workout.intro')} />
 

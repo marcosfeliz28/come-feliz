@@ -321,6 +321,13 @@ export const BASE_FONT = {
  */
 export const TEXT_SCALES = { small: 0.8, normal: 0.9, large: 1.05, xlarge: 1.2 } as const;
 
+/**
+ * The bottom bar keeps the label sizes it had before the Dec 2026 density change (owner: do not change the bar): its `tab`
+ * type follows the previous scales (body 14 / 16 / 18 / 21), not TEXT_SCALES. Only EdTabBar reads `edType('tab')`.
+ */
+const TAB_SCALES: Record<keyof typeof TEXT_SCALES, number> = { small: 14 / 16, normal: 1, large: 18 / 16, xlarge: 21 / 16 };
+let textSize: keyof typeof TEXT_SCALES = 'normal';
+
 const scaledFont = (k: number) =>
   Object.fromEntries(Object.entries(BASE_FONT).map(([key, size]) => [key, Math.round(size * k)])) as typeof BASE_FONT;
 
@@ -368,7 +375,7 @@ export type EdTypeKey = keyof typeof ED_TYPE;
 /** Text style of one step of `ED_TYPE`, scaled with the app's text size setting (and the phone's own). */
 export function edType(key: EdTypeKey): TextStyle {
   const t = ED_TYPE[key];
-  const k = font.body / BASE_FONT.body;
+  const k = key === 'tab' ? TAB_SCALES[textSize] : font.body / BASE_FONT.body;
   return {
     fontFamily: t.serif ? DISPLAY_FONT : FONT_FAMILY,
     fontWeight: t.weight,
@@ -385,5 +392,6 @@ export function edType(key: EdTypeKey): TextStyle {
 }
 
 export function applyTextSize(size: keyof typeof TEXT_SCALES): void {
-  Object.assign(font, scaledFont(TEXT_SCALES[size] ?? TEXT_SCALES.normal));
+  textSize = size in TEXT_SCALES ? size : 'normal';
+  Object.assign(font, scaledFont(TEXT_SCALES[textSize]));
 }

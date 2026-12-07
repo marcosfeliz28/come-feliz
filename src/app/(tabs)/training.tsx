@@ -42,7 +42,8 @@ export default function TrainingScreen() {
   const advanced = useAdvanced();
   const es = currentLocale() === 'es';
   const { width, fontScale } = useWindowDimensions();
-  const largeType = fontScale > 1.4 || font.body >= 22;
+  // With the icon beside the title, a narrow phone (under 360) with text above Normal takes one column so «ejercicios» never breaks.
+  const largeType = fontScale > 1.4 || font.body >= 22 || (width < 360 && font.body * Math.max(1, fontScale) > 16);
   const columns = width >= 320 && !largeType ? 2 : 1;
   // Laptop, tablet, web (768 dp and wider): the advanced grid takes three columns, the simple one puts its cards in pairs.
   const wide = isWide(width);

@@ -111,7 +111,7 @@ export function Card({ children, style, leadCell }: { children: ReactNode; style
       style={[
         {
           backgroundColor: c.surface,
-          borderRadius: dense ? radius.lg : radius.xl,
+          borderRadius: radius.xl,
           padding: dense ? DENSITY.cardPad : spacing.lg + 4,
           borderWidth: StyleSheet.hairlineWidth,
           borderColor: c.border,

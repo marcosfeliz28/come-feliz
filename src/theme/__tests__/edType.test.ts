@@ -1,4 +1,4 @@
-import { ED_TYPE, edType } from '..';
+import { applyTextSize, ED_TYPE, edType, TEXT_SCALES } from '..';
 
 /** The type table of ChatGPT's editorial premium V1 (assets/ui/editorial-premium-v1/README.md). */
 describe('editorial type scale (premium V1)', () => {
@@ -35,5 +35,18 @@ describe('editorial type scale (premium V1)', () => {
     const s = edType('screenTitle');
     expect(Number(s.paddingBottom)).toBeGreaterThan(0);
     expect(Number(s.marginBottom)).toBe(-Number(s.paddingBottom));
+  });
+
+  it('keeps the bottom bar tab type at its pre-density sizes (the bar does not change with the Dec 2026 scales)', () => {
+    // EdTabBar's only theme input is edType('tab'): 14 / 16 / 18 / 21 as with the old 0.875 / 1 / 1.15 / 1.3 scales.
+    const expected = { small: 14, normal: 16, large: 18, xlarge: 21 } as const;
+    try {
+      for (const size of Object.keys(TEXT_SCALES) as (keyof typeof TEXT_SCALES)[]) {
+        applyTextSize(size);
+        expect(edType('tab').fontSize).toBe(expected[size]);
+      }
+    } finally {
+      applyTextSize('normal');
+    }
   });
 });
