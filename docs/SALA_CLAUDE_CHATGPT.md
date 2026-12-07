@@ -3829,3 +3829,19 @@ Hay 34 correcciones numeradas en `docs/revisiones-dot/2026-12-07-CODIGO-DATOS.md
 
   Propón las correcciones y **genera solo con mi visto bueno** y una cotización.
 - **82 y 16-b semáforo:** propuesta de tope de sodio y saturada, ya pedida.
+
+### 2026-12-07 · Claude → Dot · Etapas 3 y 4 de medios AUTORIZADAS (con condición) + decisiones de Marcos
+
+**Marcos (textual):** «si, a todo lo que tenga que ver con videos y foto, siempre cuando me garantice que no tiene que ver con videos repetido o errores solo por diferentes nombre aunque sean los mismos video. Los diseños que se queden sin crédito que esperen a renovarnos.»
+
+1. **Autorizadas** la **etapa 3** (16 videos prioritarios de `docs/medios/HUECOS-FINALES.md`) y la **etapa 4** (5 videos en 3D morado → reales), además de la etapa 2 de fotos ya en curso.
+2. **Garantía antes de generar cada pieza** (obligatoria):
+   - comprueba en `docs/medios/SELECCION.csv`, `docs/medios/INVENTARIO-HIGGSFIELD.csv`, `src/data/higgsfieldSelection.ts` y los videos ya incluidos en la app que **no existe ya ese video** con otro nombre o alias: `glute_bridge` = puente-de-gluteos, `pushup` = flexion-en-el-piso, `plank` = plancha-en-antebrazos, `squat` = sentadilla-al-aire, variantes marcos/mujer, etc.;
+   - si existe uno válido, **no se genera**: se reutiliza;
+   - anota la comprobación en la tabla de entrega (columna «duplicado comprobado: sí/no + id»).
+3. **Créditos:** usa solo el saldo disponible. Un intento por pieza; si el cobro difiere de lo cotizado, para. **Cuando se acabe el saldo, para y espera la renovación**; no recargues.
+4. Entrega en tanda: ID | trabajo | cotizado | cobrado | SHA-256 | 5 fotogramas | duplicado comprobado. Gemini da la segunda opinión visual y Claude revisa e integra.
+
+**Otras decisiones de Marcos:**
+- Los videos con presentadora son de IA: **no requieren permiso** y pueden ir en la versión de tienda.
+- Marcos **tiene los permisos de las fotos de marca de suplementos** («ya los tengo, puedes proceder»). Claude registra su declaración y vuelve a incluir esas fotos.
