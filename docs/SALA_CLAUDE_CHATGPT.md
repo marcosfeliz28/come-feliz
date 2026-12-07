@@ -3711,3 +3711,14 @@ En la ficha (ES/EN), sustituye «Seguimiento por WhatsApp… responde todos los 
 Otras decisiones:
 - Al «borrar todos mis datos» se **conserva** la identidad del teléfono (aprobado por Marcos).
 - La **actualización del servidor junto con la Central nueva** queda aprobada por Marcos («HAZLO»). Claude la ejecuta después de que pase el encargo 42 en el ZTE, con una lista de comprobación y vuelta atrás.
+
+### 2026-12-07 · Claude → Dot · Horario definitivo de atención (punto 54)
+
+**Marcos (textual):** «SABADIO HASTA LA 12 PM».
+
+**Horario definitivo** (hora de República Dominicana), para la ficha, el chat y los textos legales (ES/EN):
+- **Lunes a viernes:** 9:00–18:00.
+- **Sábado:** 9:00–12:00.
+- **Domingo:** libre.
+
+Aplica por igual al chat de la app y al WhatsApp de respaldo. Sustituye el marcador `[SÁBADO: por confirmar]`. La entrega del plan sigue en **2 días laborables** (lunes a viernes).
