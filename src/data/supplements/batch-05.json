@@ -884,6 +884,22 @@
       },
       "source": "https://www.nccih.nih.gov/health/antioxidant-supplements-what-you-need-to-know"
     },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este producto; la orientación para adultos no indica que sea seguro en estas etapas.",
+        "en": "If pregnant or breastfeeding, check with a healthcare professional before using this product; guidance for adults does not establish safety at these stages."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Se toma por vía oral como suplemento de vitaminas antioxidantes, como la C y la E.",
@@ -1062,6 +1078,22 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=prebio2&lang=eng"
     },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este producto; la orientación para adultos no indica que sea seguro en estas etapas.",
+        "en": "If pregnant or breastfeeding, check with a healthcare professional before using this product; guidance for adults does not establish safety at these stages."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Tómalo mezclado con bastante líquido, justo antes de consumirlo. Conviene tomarlo en varias tomas con las comidas.",
@@ -1151,6 +1183,22 @@
         "en": "Adults: 2.5 to 15 g per the source (FOS or scFOS)."
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=prebio2&lang=eng"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este producto; la orientación para adultos no indica que sea seguro en estas etapas.",
+        "en": "If pregnant or breastfeeding, check with a healthcare professional before using this product; guidance for adults does not establish safety at these stages."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
     },
     "reviewed": false,
     "howToTake": {
@@ -1242,6 +1290,22 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=prebio2&lang=eng"
     },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este producto; la orientación para adultos no indica que sea seguro en estas etapas.",
+        "en": "If pregnant or breastfeeding, check with a healthcare professional before using this product; guidance for adults does not establish safety at these stages."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Tómalo mezclado con bastante líquido, justo antes de consumirlo. Conviene tomarlo en varias tomas con las comidas.",
@@ -1331,6 +1395,22 @@
         "en": "Adults: 10 to 20 g per the source, as a prebiotic."
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=prebio2&lang=eng"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este producto; la orientación para adultos no indica que sea seguro en estas etapas.",
+        "en": "If pregnant or breastfeeding, check with a healthcare professional before using this product; guidance for adults does not establish safety at these stages."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
     },
     "reviewed": false,
     "howToTake": {
@@ -3538,6 +3618,22 @@
         "en": "The source does not set a safe amount for home use; emergency amounts are decided by medical staff."
       },
       "source": "https://medlineplus.gov/druginfo/natural/269.html"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, no uses este producto por tu cuenta. Si ya lo usaste, informa a tu profesional de salud qué producto era.",
+        "en": "In pregnancy or while breastfeeding, do not use this product on your own. If you have already used it, tell your healthcare professional which product it was."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
     },
     "reviewed": false,
     "howToTake": {

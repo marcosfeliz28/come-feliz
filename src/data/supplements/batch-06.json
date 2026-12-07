@@ -648,6 +648,22 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/909.html"
     },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este producto; la orientación para adultos no indica que sea seguro en estas etapas.",
+        "en": "If pregnant or breastfeeding, check with a healthcare professional before using this product; guidance for adults does not establish safety at these stages."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Se toma por boca o se aplica en la piel. Sigue la etiqueta y consulta a un profesional de salud.",
@@ -3404,6 +3420,22 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/738.html"
     },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este producto; la orientación para adultos no indica que sea seguro en estas etapas.",
+        "en": "If pregnant or breastfeeding, check with a healthcare professional before using this product; guidance for adults does not establish safety at these stages."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Se come en comidas, se aplica en la piel y en heridas, o se usa en gotas para ojos o espray nasal, según el producto.",
@@ -3497,6 +3529,22 @@
         "en": "Adults: 50 to 450 milligrams a day for up to one year, per the source."
       },
       "source": "https://medlineplus.gov/druginfo/natural/1019.html"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este preparado vegetal; no se debe suponer que sea seguro.",
+        "en": "If pregnant or breastfeeding, ask a healthcare professional before using this botanical product; do not assume it is safe."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
     },
     "reviewed": false,
     "howToTake": {
@@ -4019,6 +4067,22 @@
         "en": "Adults: the source does not set a safe amount."
       },
       "source": "https://www.nccih.nih.gov/health/noni"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este preparado vegetal; no se debe suponer que sea seguro.",
+        "en": "If pregnant or breastfeeding, ask a healthcare professional before using this botanical product; do not assume it is safe."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
     },
     "reviewed": false,
     "howToTake": {

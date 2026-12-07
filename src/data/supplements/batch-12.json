@@ -59,6 +59,22 @@
       },
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8145241/"
     },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este producto; la orientación para adultos no indica que sea seguro en estas etapas.",
+        "en": "If pregnant or breastfeeding, check with a healthcare professional before using this product; guidance for adults does not establish safety at these stages."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
+    },
     "reviewed": false
   },
   {
@@ -801,6 +817,30 @@
         "en": "The official source gives no amount for sports use; it says not to take it for more than two weeks unless a doctor says so."
       },
       "source": "https://medlineplus.gov/druginfo/meds/a682001.html"
+    },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Rendimiento en esfuerzos intensos breves",
+          "en": "Performance in short high-intensity efforts"
+        },
+        "level": "moderada",
+        "note": {
+          "es": "El efecto depende de la prueba y la tolerancia. Puede provocar molestias gastrointestinales.",
+          "en": "Effects depend on the task and tolerance. Gastrointestinal upset can occur."
+        },
+        "source": {
+          "name": "Grgic et al., 2021 · PubMed 34503527",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34503527/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-verified",
+      "source": {
+        "name": "NIH ODS: Dietary Supplements for Exercise and Athletic Performance (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+      }
     },
     "reviewed": false
   },

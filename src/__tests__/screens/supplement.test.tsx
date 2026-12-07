@@ -313,3 +313,48 @@ test('point 44: «Lo tomo» marks the entry (a switch of 48 dp or more), shows t
   expect(toggle()).toHaveLength(0);
   mockTaking.state = { ids: [], reminder: { enabled: false, hour: 9, minute: 0 } };
 });
+
+describe('points 29, 31 and 32: evidence by use, UL and the pregnancy block', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { useApp } = require('../../store/app') as typeof import('../../store/app');
+  const testIds = (id: string) => r.root.findAll((n) => n.props.testID === id && typeof n.type === 'string');
+  afterEach(() => act(() => useApp.setState({ profile: null })));
+
+  test('caffeine lists each use with its own level and source', () => {
+    render('caffeine');
+    expect(testIds('supplement-evidence-by-use').length).toBeGreaterThan(0);
+    expect(has('Resistencia aeróbica')).toBe(true);
+    expect(has(i18n.t('supplements.evidence.fuerte'))).toBe(true);
+    expect(has(i18n.t('supplements.ed.byUseNote'))).toBe(true);
+  });
+
+  test('magnesium shows its official UL as numbers from the data, with its scope', () => {
+    render('magnesium');
+    expect(has(i18n.t('supplements.ed.ulTitle'))).toBe(true);
+    expect(has(i18n.t('supplements.ed.ulRow', { group: i18n.t('supplements.ed.ulFrom', { from: 19 }), value: 350, unit: 'mg', nutrient: 'magnesio' }))).toBe(true);
+    expect(has(i18n.t('supplements.ed.ulScopeSupplemental', { nutrient: 'magnesio' }))).toBe(true);
+  });
+
+  test('a not-verified UL shows nothing', () => {
+    render('creatine');
+    expect(testIds('supplement-ul')).toHaveLength(0);
+  });
+
+  test('the pregnancy block shows for a woman and with no profile, never for a man', () => {
+    const text = allSupplements().find((s) => s.id === 'cod-liver-oil')!.pregnancy!.text.es;
+    render('cod-liver-oil');
+    expect(has(text)).toBe(true);
+    act(() => r.unmount());
+
+    act(() => useApp.setState({ profile: { sex: 'female' } as never }));
+    render('cod-liver-oil');
+    expect(has(i18n.t('supplements.ed.pregnancyTitle'))).toBe(true);
+    expect(has(text)).toBe(true);
+    act(() => r.unmount());
+
+    act(() => useApp.setState({ profile: { sex: 'male' } as never }));
+    render('cod-liver-oil');
+    expect(has(text)).toBe(false);
+    expect(testIds('supplement-pregnancy')).toHaveLength(0);
+  });
+});

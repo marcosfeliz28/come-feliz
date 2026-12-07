@@ -178,16 +178,14 @@ describe('points 36 and 37: display words come from the translations', () => {
   });
 });
 
-describe('point 32: pregnancy and breastfeeding coverage (content to-do, not yet a CI failure)', () => {
+describe('point 32: pregnancy and breastfeeding coverage', () => {
   const PREGNANCY = /embaraz|lactan|das el pecho|dar el pecho|amamant/i;
   const textOf = (s: Supplement) =>
-    [s.what.es, s.evidenceNote.es, ...s.cautions.es, ...(s.sideEffects?.es ?? []), ...(s.interactions?.es ?? []), s.howToTake?.es ?? ''].join(' ');
+    [s.what.es, s.evidenceNote.es, ...s.cautions.es, ...(s.sideEffects?.es ?? []), ...(s.interactions?.es ?? []), s.howToTake?.es ?? '', s.pregnancy?.text.es ?? ''].join(' ');
   const missing = allSupplements().filter((s) => !PREGNANCY.test(textOf(s))).map((s) => s.id);
 
-  it('does not grow (ratchet): entries without a pregnancy/breastfeeding mention', () => {
-    if (process.env.SUPPLEMENT_TODO === '1') console.log(`Supplements without pregnancy/breastfeeding (${missing.length}): ${missing.join(', ')}`);
-    expect(missing.length).toBeLessThanOrEqual(95);
+  // Dot's revision 2 (point 32) covered the 95 entries that had no mention; the field `pregnancy` carries it.
+  it('every entry mentions pregnancy or breastfeeding somewhere', () => {
+    expect(missing).toEqual([]);
   });
-
-  test.todo(`content pass: add pregnancy and breastfeeding to the entries listed by SUPPLEMENT_TODO=1 (see the ratchet above)`);
 });

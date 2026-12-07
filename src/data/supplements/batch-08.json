@@ -28,17 +28,15 @@
     "cautions": {
       "es": [
         "Puede causar nerviosismo, insomnio, palpitaciones y presión alta. Si sientes dolor en el pecho o el corazón irregular, déjala y consulta con tu médico.",
-        "Un poco de polvo puro puede equivaler a muchas tazas de café; mídelo con cuidado.",
+        "Evita la cafeína pura o muy concentrada en polvo o líquido a granel: es difícil medirla con seguridad.",
         "Evítala si tienes presión alta, glaucoma o problemas del corazón; consulta con tu médico.",
-        "No la combines con bebidas energéticas ni con otros estimulantes; con mucha cafeína, espera 3 a 4 horas entre tomas.",
-        "Si estás embarazada o dando pecho, no pases de trescientos miligramos de cafeína en 24 horas y consulta con tu médico."
+        "No la combines con bebidas energéticas ni con otros estimulantes; con mucha cafeína, espera 3 a 4 horas entre tomas."
       ],
       "en": [
         "It may cause nervousness, insomnia, palpitations and high blood pressure. If you feel chest pain or an irregular heartbeat, stop and talk with your doctor.",
-        "A small amount of pure powder can equal many cups of coffee; measure it carefully.",
+        "Avoid pure or highly concentrated caffeine powder or liquid sold in bulk: it is difficult to measure safely.",
         "Avoid it if you have high blood pressure, glaucoma or heart problems; talk with your doctor.",
-        "Do not combine it with energy drinks or other stimulants; with high caffeine amounts, wait 3 to 4 hours between intakes.",
-        "If you are pregnant or breastfeeding, do not go over three hundred milligrams of caffeine in 24 hours and talk with your doctor."
+        "Do not combine it with energy drinks or other stimulants; with high caffeine amounts, wait 3 to 4 hours between intakes."
       ]
     },
     "sources": [
@@ -49,6 +47,10 @@
       {
         "name": "Health Canada: Caffeine monograph",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=caffeine.cafeine&lang=eng"
+      },
+      {
+        "name": "FDA: Pure and Highly Concentrated Caffeine",
+        "url": "https://www.fda.gov/food/information-select-dietary-supplement-ingredients-and-other-substances/pure-and-highly-concentrated-caffeine"
       }
     ],
     "dose": {
@@ -58,6 +60,22 @@
         "en": "Adults: according to the source, 100 to 200 mg per single dose and up to 400 mg of total caffeine a day."
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, revisa con tu profesional de salud la cafeína de todas las fuentes.",
+        "en": "If you are pregnant or breastfeeding, review caffeine from all sources with your healthcare professional."
+      },
+      "sources": [
+        {
+          "name": "EFSA: Scientific Opinion on the Safety of Caffeine",
+          "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4102"
+        },
+        {
+          "name": "FDA: Pure and Highly Concentrated Caffeine",
+          "url": "https://www.fda.gov/food/information-select-dietary-supplement-ingredients-and-other-substances/pure-and-highly-concentrated-caffeine"
+        }
+      ]
     },
     "reviewed": false,
     "howToTake": {
@@ -426,6 +444,61 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Fuerza durante entrenamiento con creatina HCl",
+          "en": "Strength during training with creatine HCl"
+        },
+        "level": "limitada",
+        "note": {
+          "es": "Un ensayo no halló diferencias entre grupos; el respaldo específico es escaso.",
+          "en": "A trial found no between-group differences; formulation-specific evidence is sparse."
+        },
+        "source": {
+          "name": "Londoño-Velásquez et al., 2025 · PMC12291177",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12291177/"
+        }
+      },
+      {
+        "use": {
+          "es": "Ventaja frente al monohidrato para fuerza",
+          "en": "Strength advantage over monohydrate"
+        },
+        "level": "insuficiente",
+        "note": {
+          "es": "Los datos disponibles no establecen superioridad del clorhidrato.",
+          "en": "Available data do not establish hydrochloride superiority."
+        },
+        "source": {
+          "name": "Londoño-Velásquez et al., 2025 · PMC12291177",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12291177/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-verified",
+      "source": {
+        "name": "NIH ODS: Dietary Supplements for Exercise and Athletic Performance (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+      }
+    },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este producto; la orientación para adultos no indica que sea seguro en estas etapas.",
+        "en": "If pregnant or breastfeeding, check with a healthcare professional before using this product; guidance for adults does not establish safety at these stages."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Por vía oral, en polvo mezclado con líquido justo antes de tomarlo. La monografía describe una fase de carga o una toma sin carga, según el uso.",
@@ -596,6 +669,30 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Repeticiones durante entrenamiento de fuerza",
+          "en": "Repetitions during resistance training"
+        },
+        "level": "limitada",
+        "note": {
+          "es": "Algunos ensayos informan más repeticiones, pero los resultados no son consistentes.",
+          "en": "Some trials reported more repetitions, but results are inconsistent."
+        },
+        "source": {
+          "name": "NIH ODS: Dietary Supplements for Exercise and Athletic Performance (health professionals)",
+          "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-verified",
+      "source": {
+        "name": "NIH ODS: Dietary Supplements for Exercise and Athletic Performance (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+      }
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Por vía oral. La citrulina es precursora de la L-arginina.",
@@ -688,6 +785,22 @@
         "en": "Adults: according to the source, 208.5 mg to 21 grams of L-arginine per day, with a maximum of 8 grams per single intake. The amount is counted as L-arginine, the base compound, not the weight of the alpha-ketoglutarate."
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este producto; la orientación para adultos no indica que sea seguro en estas etapas.",
+        "en": "If pregnant or breastfeeding, check with a healthcare professional before using this product; guidance for adults does not establish safety at these stages."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
     },
     "reviewed": false,
     "sideEffects": {
@@ -885,6 +998,22 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este producto; la orientación para adultos no indica que sea seguro en estas etapas.",
+        "en": "If pregnant or breastfeeding, check with a healthcare professional before using this product; guidance for adults does not establish safety at these stages."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Según el fabricante, se mezcla con agua y se toma antes o después del ejercicio. El polvo se asienta con el tiempo, así que conviene mezclarlo justo antes de tomarlo.",
@@ -969,6 +1098,61 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Aporte de carbohidratos durante ejercicio prolongado",
+          "en": "Carbohydrate supply during prolonged exercise"
+        },
+        "level": "moderada",
+        "note": {
+          "es": "Se observó uso como combustible durante ciclismo; no equivale a un efecto en cualquier sesión.",
+          "en": "It was used as fuel during cycling; this does not imply an effect in every workout."
+        },
+        "source": {
+          "name": "Wallis et al., 2005 · PubMed 15741841",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15741841/"
+        }
+      },
+      {
+        "use": {
+          "es": "Ventaja general frente a otros carbohidratos",
+          "en": "General advantage over other carbohydrates"
+        },
+        "level": "insuficiente",
+        "note": {
+          "es": "Comparar mezclas no demuestra que este ingrediente aislado sea superior.",
+          "en": "Comparing blends does not show that the isolated ingredient is superior."
+        },
+        "source": {
+          "name": "Rowlands et al., 2012 · PubMed 22468766",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22468766/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-applicable",
+      "source": {
+        "name": "NASEM: Dietary Reference Intakes summary tables (NCBI Bookshelf)",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK545442/"
+      }
+    },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este producto; la orientación para adultos no indica que sea seguro en estas etapas.",
+        "en": "If pregnant or breastfeeding, check with a healthcare professional before using this product; guidance for adults does not establish safety at these stages."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Por vía oral, como carbohidrato durante ejercicio de alta intensidad y de resistencia.",
@@ -1046,6 +1230,61 @@
         "en": "Adults: according to the source, the total carbohydrates in the product (the sum of all the carbohydrates it has) must be between 6.5 and 180 grams per day, with up to 45 grams per single intake."
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Aporte de carbohidratos durante ejercicio prolongado",
+          "en": "Carbohydrate supply during prolonged exercise"
+        },
+        "level": "moderada",
+        "note": {
+          "es": "La dextrosa es glucosa; se estudió su oxidación durante ciclismo, no una ventaja universal.",
+          "en": "Dextrose is glucose; oxidation was studied in cycling, not a universal advantage."
+        },
+        "source": {
+          "name": "Jentjens et al., 2004 · PubMed 14657044",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14657044/"
+        }
+      },
+      {
+        "use": {
+          "es": "Ventaja general frente a otros carbohidratos",
+          "en": "General advantage over other carbohydrates"
+        },
+        "level": "insuficiente",
+        "note": {
+          "es": "La evidencia sobre mezclas no establece superioridad de la dextrosa aislada.",
+          "en": "Evidence on blends does not establish the superiority of dextrose alone."
+        },
+        "source": {
+          "name": "Rowlands et al., 2012 · PubMed 22468766",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22468766/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-applicable",
+      "source": {
+        "name": "NASEM: Dietary Reference Intakes summary tables (NCBI Bookshelf)",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK545442/"
+      }
+    },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este producto; la orientación para adultos no indica que sea seguro en estas etapas.",
+        "en": "If pregnant or breastfeeding, check with a healthcare professional before using this product; guidance for adults does not establish safety at these stages."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
     },
     "reviewed": false,
     "howToTake": {
@@ -1125,6 +1364,22 @@
         "en": "Adults: according to the source, the total carbohydrates in the product (the sum of all the carbohydrates it has) must be between 6.5 and 180 grams per day, with up to 45 grams per single intake."
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este producto; la orientación para adultos no indica que sea seguro en estas etapas.",
+        "en": "If pregnant or breastfeeding, check with a healthcare professional before using this product; guidance for adults does not establish safety at these stages."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
     },
     "reviewed": false,
     "howToTake": {
@@ -1207,6 +1462,30 @@
         "en": "Adults: according to the source, leucine 147 mg to 7 grams a day, isoleucine 66.5 mg to 3.5 grams and valine 84 mg to 3.5 grams a day."
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Apoyo a la recuperación tras el ejercicio",
+          "en": "Support for recovery after exercise"
+        },
+        "level": "insuficiente",
+        "note": {
+          "es": "Los resultados son inconsistentes; un beneficio adicional con proteína suficiente no está establecido.",
+          "en": "Findings are inconsistent; an added benefit with adequate protein intake is not established."
+        },
+        "source": {
+          "name": "NIH ODS: Dietary Supplements for Exercise and Athletic Performance (health professionals)",
+          "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-applicable",
+      "source": {
+        "name": "NASEM: Dietary Reference Intakes summary tables (NCBI Bookshelf)",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK545442/"
+      }
     },
     "reviewed": false,
     "interactions": {
@@ -1463,14 +1742,14 @@
         "Puede causar palpitaciones, presión alta, nerviosismo e insomnio.",
         "La FDA advierte que algunos productos para culturistas contienen ingredientes ocultos o dañinos.",
         "No lo tomes si tienes problemas del corazón o presión alta; consulta con tu médico.",
-        "Evítalo si estás embarazada o dando pecho, y consulta con tu médico si tomas otros medicamentos.",
+        "Consulta con tu médico si tomas otros medicamentos.",
         "Deja de tomarlo si sientes dolor en el pecho o el corazón irregular."
       ],
       "en": [
         "It may cause palpitations, high blood pressure, nervousness and insomnia.",
         "FDA warns that some bodybuilding products contain hidden or harmful ingredients.",
         "Do not take it if you have heart problems or high blood pressure; talk with your doctor.",
-        "Avoid it if you are pregnant or breastfeeding, and talk with your doctor if you take other medicines.",
+        "Talk with your doctor if you take other medicines.",
         "Stop taking it if you feel chest pain or an irregular heartbeat."
       ]
     },
@@ -1492,6 +1771,50 @@
         "en": "The source does not set a safe amount for these blends. Some have hidden ingredients."
       },
       "source": "https://www.fda.gov/consumers/consumer-updates/caution-bodybuilding-products-can-be-risky"
+    },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Rendimiento antes de entrenar con una mezcla no especificada",
+          "en": "Pre-exercise performance with an unspecified blend"
+        },
+        "level": "insuficiente",
+        "note": {
+          "es": "La fuente no evalúa una fórmula genérica; los resultados de una mezcla no se trasladan a otra.",
+          "en": "The source cannot assess an unspecified formula; results for one blend do not transfer to another."
+        },
+        "source": {
+          "name": "NIH ODS: Dietary Supplements for Exercise and Athletic Performance (health professionals)",
+          "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-applicable",
+      "source": {
+        "name": "NIH ODS: Dietary Supplements for Exercise and Athletic Performance (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+      }
+    },
+    "pregnancy": {
+      "text": {
+        "es": "Evítalo en embarazo o lactancia y consulta con tu profesional de salud.",
+        "en": "Avoid it during pregnancy or breastfeeding and talk with your healthcare professional."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "EFSA: Scientific Opinion on the Safety of Caffeine",
+          "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4102"
+        }
+      ]
     },
     "reviewed": false,
     "sideEffects": {
@@ -1666,6 +1989,22 @@
         "en": "The source does not set a safe amount. These products may contain steroids or other undeclared substances."
       },
       "source": "https://www.fda.gov/consumers/consumer-updates/caution-bodybuilding-products-can-be-risky"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, no uses este producto por tu cuenta. Si ya lo usaste, informa a tu profesional de salud qué producto era.",
+        "en": "In pregnancy or while breastfeeding, do not use this product on your own. If you have already used it, tell your healthcare professional which product it was."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
     },
     "reviewed": false,
     "sideEffects": {
@@ -2559,6 +2898,30 @@
         "en": "Adults: according to the source, 500 to 4000 mg of betaine per day."
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=betaine2&lang=eng"
+    },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Fuerza y potencia en entrenamiento",
+          "en": "Strength and power in training"
+        },
+        "level": "limitada",
+        "note": {
+          "es": "Los ensayos son limitados, principalmente en hombres, y tienen resultados contradictorios.",
+          "en": "Trials are limited, mainly in men, and results conflict."
+        },
+        "source": {
+          "name": "NIH ODS: Dietary Supplements for Exercise and Athletic Performance (health professionals)",
+          "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-verified",
+      "source": {
+        "name": "NIH ODS: Dietary Supplements for Exercise and Athletic Performance (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+      }
     },
     "reviewed": false,
     "howToTake": {

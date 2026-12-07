@@ -69,6 +69,22 @@
       "es": "Polvo con sabor o sin sabor, y cápsulas.",
       "en": "Flavored or unflavored powder, and capsules."
     },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este producto; la orientación para adultos no indica que sea seguro en estas etapas.",
+        "en": "If pregnant or breastfeeding, check with a healthcare professional before using this product; guidance for adults does not establish safety at these stages."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
+    },
     "reviewed": false
   },
   {
@@ -502,6 +518,22 @@
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5632318/"
     },
     "inReview": true,
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, no uses este producto por tu cuenta. Si ya lo usaste, informa a tu profesional de salud qué producto era.",
+        "en": "In pregnancy or while breastfeeding, do not use this product on your own. If you have already used it, tell your healthcare professional which product it was."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
+    },
     "reviewed": false
   },
   {
@@ -1032,6 +1064,22 @@
       "es": "Tabletas, cápsulas y gomitas.",
       "en": "Tablets, capsules and gummies."
     },
+    "pregnancy": {
+      "text": {
+        "es": "Un multivitamínico para adultos no sustituye el prenatal. Si estás embarazada o dando pecho, revisa las fórmulas y sus ingredientes con tu profesional de salud.",
+        "en": "An adult multivitamin does not replace a prenatal supplement. If pregnant or breastfeeding, review the formulas and their ingredients with your healthcare professional."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
+    },
     "reviewed": false
   },
   {
@@ -1119,6 +1167,22 @@
     "forms": {
       "es": "Gomitas, tabletas masticables y líquido.",
       "en": "Gummies, chewable tablets and liquid."
+    },
+    "pregnancy": {
+      "text": {
+        "es": "La fórmula infantil no sustituye un prenatal en embarazo o lactancia; consulta con tu profesional de salud.",
+        "en": "A children’s formula does not replace a prenatal supplement in pregnancy or breastfeeding; talk with your healthcare professional."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
     },
     "reviewed": false
   },
@@ -1213,6 +1277,22 @@
         "en": "The sources give no safe amount for these products; follow the label and your doctor's guidance."
       },
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082414/"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
     },
     "reviewed": false
   },
@@ -1580,6 +1660,22 @@
     "forms": {
       "es": "Gomitas masticables, a veces con prebióticos.",
       "en": "Chewable gummies, sometimes with prebiotics."
+    },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este producto; la orientación para adultos no indica que sea seguro en estas etapas.",
+        "en": "If pregnant or breastfeeding, check with a healthcare professional before using this product; guidance for adults does not establish safety at these stages."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
     },
     "reviewed": false
   },
@@ -2276,6 +2372,22 @@
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
     },
     "inReview": true,
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
+    },
     "reviewed": false
   },
   {
@@ -2368,6 +2480,22 @@
         "en": "Per the manufacturer's label: 1 teaspoon (5 ml) with one ounce of water or juice; that serving has 1,000 mg of vitamin C."
       },
       "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/199733.pdf"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
     },
     "reviewed": false
   },
@@ -2818,6 +2946,22 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
     },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
+    },
     "reviewed": false
   },
   {
@@ -2909,6 +3053,22 @@
         "en": "Adults 19 and older: according to the source, up to 1,000 µg of vitamin B12, 1,000 µg of folate and 100 mg of vitamin B6 per day in natural health products."
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
     },
     "reviewed": false
   },
@@ -3002,6 +3162,41 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
     },
+    "upperLimit": {
+      "status": "official",
+      "nutrient": {
+        "es": "magnesio",
+        "en": "magnesium"
+      },
+      "unit": "mg",
+      "scope": "supplemental",
+      "groups": [
+        {
+          "fromAge": 19,
+          "value": 350
+        }
+      ],
+      "source": {
+        "name": "NIH ODS: Magnesium (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/"
+      }
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
+    },
     "reviewed": false
   },
   {
@@ -3094,6 +3289,41 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
     },
+    "upperLimit": {
+      "status": "official",
+      "nutrient": {
+        "es": "magnesio",
+        "en": "magnesium"
+      },
+      "unit": "mg",
+      "scope": "supplemental",
+      "groups": [
+        {
+          "fromAge": 19,
+          "value": 350
+        }
+      ],
+      "source": {
+        "name": "NIH ODS: Magnesium (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/"
+      }
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
+    },
     "reviewed": false
   },
   {
@@ -3185,6 +3415,41 @@
         "en": "Adults 19 and older: according to the source, 20 to 500 mg of elemental magnesium per day in natural health products; above 350 mg it may cause diarrhea. The amount is that of magnesium, not of the compound."
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "upperLimit": {
+      "status": "official",
+      "nutrient": {
+        "es": "magnesio",
+        "en": "magnesium"
+      },
+      "unit": "mg",
+      "scope": "supplemental",
+      "groups": [
+        {
+          "fromAge": 19,
+          "value": 350
+        }
+      ],
+      "source": {
+        "name": "NIH ODS: Magnesium (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/"
+      }
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
     },
     "reviewed": false
   },
@@ -3555,6 +3820,22 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
     },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
+    },
     "reviewed": false
   },
   {
@@ -3647,6 +3928,22 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
     },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
+    },
     "reviewed": false
   },
   {
@@ -3736,6 +4033,46 @@
         "en": "Adults: according to the source, 65 to 1,500 mg of elemental calcium per day in natural health products."
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=vitamin.d.hd&lang=eng"
+    },
+    "upperLimit": {
+      "status": "official",
+      "nutrient": {
+        "es": "calcio",
+        "en": "calcium"
+      },
+      "unit": "mg",
+      "scope": "total",
+      "groups": [
+        {
+          "fromAge": 19,
+          "toAge": 50,
+          "value": 2500
+        },
+        {
+          "fromAge": 51,
+          "value": 2000
+        }
+      ],
+      "source": {
+        "name": "NIH ODS: Calcium (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"
+      }
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
     },
     "reviewed": false
   },
@@ -3828,6 +4165,22 @@
         "en": "Adults 19 and older: according to the source, 100 to 200 mg of potassium per day for electrolyte uses in natural health products."
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
     },
     "reviewed": false
   },
@@ -4105,6 +4458,22 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
     },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
+    },
     "reviewed": false
   },
   {
@@ -4194,6 +4563,22 @@
         "en": "Adults 19 and older: according to the source, 0.14 to 1,000 µg of vitamin B12 per day in natural health products."
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
     },
     "reviewed": false
   },

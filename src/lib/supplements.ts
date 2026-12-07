@@ -69,8 +69,43 @@ export type Supplement = {
   inReview?: true;
   /** Risk flag (see SupplementRisk); absent for ordinary entries. */
   risk?: SupplementRisk;
+  /**
+   * Evidence for each use (point 29, Dot's revision 2 checked 7 Dec 2026): 1-4 uses, each with its own level and the study or
+   * official page that grades it. It never replaces `evidence`, the entry's overall level (featured list, filter and sort use that).
+   */
+  evidenceByUse?: SupplementUseEvidence[];
+  /** The official tolerable upper intake level (UL) of the nutrient, or why none is given (point 31). */
+  upperLimit?: SupplementUpperLimit;
+  /** Pregnancy and breastfeeding warning (point 32), shown apart from `cautions` and only when the profile is not a man's. */
+  pregnancy?: SupplementPregnancy;
   reviewed: false;
 };
+
+/** A citation of one of the new per-field blocks (29, 31, 32): kept apart from `sources`, which allows at most 3. */
+export type SupplementRef = { name: string; url: string };
+
+export type SupplementUseEvidence = {
+  use: { es: string; en: string };
+  level: SupplementEvidence;
+  note: { es: string; en: string };
+  source: SupplementRef;
+};
+
+/**
+ * UL (point 31). 'official': the Dietary Reference Intakes value for adults, by age group, as numbers (the text validator bans
+ * amounts in strings); `scope` says whether it counts all food and supplements ('total') or only supplements and medicines
+ * ('supplemental'). The other statuses carry no number: 'not-established' = the official review set none; 'not-verified' = no
+ * official UL was confirmed for this form; 'not-applicable' = a blend or a form without its own UL.
+ */
+export type SupplementUlStatus = 'official' | 'not-established' | 'not-verified' | 'not-applicable';
+export const SUPPLEMENT_UL_STATUSES: readonly SupplementUlStatus[] = ['official', 'not-established', 'not-verified', 'not-applicable'];
+export type SupplementUlUnit = 'mg' | 'g';
+export type SupplementUlGroup = { fromAge: number; toAge?: number; value: number };
+export type SupplementUpperLimit =
+  | { status: 'official'; nutrient: { es: string; en: string }; unit: SupplementUlUnit; scope: 'total' | 'supplemental'; groups: SupplementUlGroup[]; source: SupplementRef }
+  | { status: 'not-established' | 'not-verified' | 'not-applicable'; source: SupplementRef };
+
+export type SupplementPregnancy = { text: { es: string; en: string }; sources: SupplementRef[] };
 
 /**
  * 'oficial' (default when missing) = an allowed official host; 'fabricante' = a manufacturer's label, which must live in the
@@ -270,6 +305,9 @@ const ENTRY_KEYS = [
   'dose',
   'inReview',
   'risk',
+  'evidenceByUse',
+  'upperLimit',
+  'pregnancy',
   'reviewed',
 ];
 
@@ -390,6 +428,90 @@ export function isAllowedManufacturerLabelUrl(url: string): boolean {
   if (u.protocol !== 'https:' || u.username || u.password || u.port) return false;
   const host = u.hostname.toLowerCase();
   return MANUFACTURER_LABEL_HOSTS.some((h) => host === h || host.endsWith(`.${h}`));
+}
+
+/** A citation of a per-field block: exactly {name, url}, on an official host. */
+function ref(v: unknown, path: string): SupplementRef {
+  if (!isRecord(v) || Object.keys(v).sort().join(',') !== 'name,url') return fail(path, 'must be {name, url}');
+  const name = text(v.name, `${path}.name`, 2, 160);
+  const url = v.url;
+  if (typeof url !== 'string' || url.length > 300 || /\s/.test(url) || !isAllowedSourceUrl(url)) fail(`${path}.url`, 'must be an https URL on an official health domain');
+  return { name, url: url as string };
+}
+
+export const USE_EVIDENCE_LIMITS = { min: 1, max: 4, use: [5, 120], note: [20, 220] } as const;
+
+function parseEvidenceByUse(v: unknown, at: string): SupplementUseEvidence[] {
+  const path = `${at}.evidenceByUse`;
+  if (!Array.isArray(v) || v.length < USE_EVIDENCE_LIMITS.min || v.length > USE_EVIDENCE_LIMITS.max) return fail(path, 'must have 1-4 uses');
+  const seen = new Set<string>();
+  return v.map((u, i) => {
+    const p = `${path}[${i}]`;
+    if (!isRecord(u) || Object.keys(u).sort().join(',') !== 'level,note,source,use') return fail(p, 'must be {use, level, note, source}');
+    const use = pair(u.use, `${p}.use`, USE_EVIDENCE_LIMITS.use[0], USE_EVIDENCE_LIMITS.use[1]);
+    for (const line of [use.es, use.en]) {
+      for (const f of USE_FORBIDDEN) {
+        const m = f.re.exec(line);
+        if (m) fail(`${p}.use`, `forbidden text (${f.label}): "${m[0]}"`);
+      }
+    }
+    if (seen.has(use.es)) fail(`${p}.use`, 'duplicate use');
+    seen.add(use.es);
+    if (typeof u.level !== 'string' || !SUPPLEMENT_EVIDENCE.includes(u.level as SupplementEvidence)) fail(`${p}.level`, `must be one of ${SUPPLEMENT_EVIDENCE.join(', ')}`);
+    const note = pair(u.note, `${p}.note`, USE_EVIDENCE_LIMITS.note[0], USE_EVIDENCE_LIMITS.note[1]);
+    return { use, level: u.level as SupplementEvidence, note, source: ref(u.source, `${p}.source`) };
+  });
+}
+
+/** Adults only: the app is for people 18 and over, so the groups start at the DRI's adult band (19). */
+export const UL_MIN_AGE = 19;
+
+function parseUpperLimit(v: unknown, at: string): SupplementUpperLimit {
+  const path = `${at}.upperLimit`;
+  if (!isRecord(v)) return fail(path, 'must be an object');
+  const status = v.status;
+  if (typeof status !== 'string' || !SUPPLEMENT_UL_STATUSES.includes(status as SupplementUlStatus)) return fail(`${path}.status`, `must be one of ${SUPPLEMENT_UL_STATUSES.join(', ')}`);
+  if (status !== 'official') {
+    if (Object.keys(v).sort().join(',') !== 'source,status') fail(path, 'a UL without an official value is exactly {status, source}');
+    return { status: status as 'not-established' | 'not-verified' | 'not-applicable', source: ref(v.source, `${path}.source`) };
+  }
+  if (Object.keys(v).sort().join(',') !== 'groups,nutrient,scope,source,status,unit') fail(path, 'must be {status, nutrient, unit, scope, groups, source}');
+  const nutrient = pair(v.nutrient, `${path}.nutrient`, 2, 40);
+  if (v.unit !== 'mg' && v.unit !== 'g') fail(`${path}.unit`, "must be 'mg' or 'g'");
+  if (v.scope !== 'total' && v.scope !== 'supplemental') fail(`${path}.scope`, "must be 'total' or 'supplemental'");
+  if (!Array.isArray(v.groups) || v.groups.length < 1 || v.groups.length > 4) fail(`${path}.groups`, 'must have 1-4 age groups');
+  let next = UL_MIN_AGE;
+  const groups = (v.groups as unknown[]).map((g, i) => {
+    const p = `${path}.groups[${i}]`;
+    if (!isRecord(g)) return fail(p, 'must be {fromAge, toAge?, value}');
+    for (const k of Object.keys(g)) if (k !== 'fromAge' && k !== 'toAge' && k !== 'value') fail(`${p}.${k}`, 'unknown field');
+    // Contiguous adult bands in order, from 19: no gap and no overlap; only the last one is open-ended.
+    if (g.fromAge !== next) fail(`${p}.fromAge`, `must be ${next} (bands are contiguous from ${UL_MIN_AGE})`);
+    const last = i === (v.groups as unknown[]).length - 1;
+    if (g.toAge === undefined) {
+      if (!last) fail(`${p}.toAge`, 'only the last band may be open-ended');
+    } else if (!Number.isInteger(g.toAge) || (g.toAge as number) < (g.fromAge as number) || (g.toAge as number) > 120) fail(`${p}.toAge`, 'must be a whole age at least fromAge');
+    else if (last) fail(`${p}.toAge`, 'the last band must be open-ended (no toAge)');
+    if (typeof g.value !== 'number' || !Number.isFinite(g.value) || g.value <= 0 || g.value > 100000) fail(`${p}.value`, 'must be a positive number');
+    next = typeof g.toAge === 'number' ? g.toAge + 1 : next;
+    return { fromAge: g.fromAge as number, ...(g.toAge !== undefined ? { toAge: g.toAge as number } : {}), value: g.value as number };
+  });
+  return { status: 'official', nutrient, unit: v.unit as SupplementUlUnit, scope: v.scope as 'total' | 'supplemental', groups, source: ref(v.source, `${path}.source`) };
+}
+
+const PREGNANCY_ES = /embaraz|lactan|dando pecho|das el pecho|dar el pecho|amamant/i;
+const PREGNANCY_EN = /pregnan|breastfeed|lactat/i;
+
+function parsePregnancy(v: unknown, at: string): SupplementPregnancy {
+  const path = `${at}.pregnancy`;
+  if (!isRecord(v) || Object.keys(v).sort().join(',') !== 'sources,text') return fail(path, 'must be {text, sources}');
+  const t = pair(v.text, `${path}.text`, 20, 260);
+  if (!PREGNANCY_ES.test(t.es) || !PREGNANCY_EN.test(t.en)) fail(`${path}.text`, 'must be about pregnancy or breastfeeding');
+  if (!ASK_DOCTOR_ES.test(t.es) || !ASK_DOCTOR_EN.test(t.en)) fail(`${path}.text`, 'must tell the reader to consult a health professional');
+  if (!Array.isArray(v.sources) || v.sources.length < 1 || v.sources.length > 3) fail(`${path}.sources`, 'must have 1-3 sources');
+  const sources = (v.sources as unknown[]).map((s, i) => ref(s, `${path}.sources[${i}]`));
+  if (new Set(sources.map((s) => s.url)).size !== sources.length) fail(`${path}.sources`, 'duplicate source');
+  return { text: t, sources };
 }
 
 function parseOne(raw: unknown, index: number): Supplement {
@@ -533,6 +655,9 @@ function parseOne(raw: unknown, index: number): Supplement {
   if (dose) out.dose = dose;
   if (raw.inReview === true) out.inReview = true;
   if (raw.risk !== undefined) out.risk = raw.risk as SupplementRisk;
+  if (raw.evidenceByUse !== undefined) out.evidenceByUse = parseEvidenceByUse(raw.evidenceByUse, at);
+  if (raw.upperLimit !== undefined) out.upperLimit = parseUpperLimit(raw.upperLimit, at);
+  if (raw.pregnancy !== undefined) out.pregnancy = parsePregnancy(raw.pregnancy, at);
   return out;
 }
 

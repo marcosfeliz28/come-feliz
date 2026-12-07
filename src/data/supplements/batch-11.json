@@ -771,6 +771,22 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
     },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este producto; la orientación para adultos no indica que sea seguro en estas etapas.",
+        "en": "If pregnant or breastfeeding, check with a healthcare professional before using this product; guidance for adults does not establish safety at these stages."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
+    },
     "reviewed": false
   },
   {
@@ -1370,6 +1386,46 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=vitamin.d.hd&lang=eng"
     },
+    "upperLimit": {
+      "status": "official",
+      "nutrient": {
+        "es": "calcio",
+        "en": "calcium"
+      },
+      "unit": "mg",
+      "scope": "total",
+      "groups": [
+        {
+          "fromAge": 19,
+          "toAge": 50,
+          "value": 2500
+        },
+        {
+          "fromAge": 51,
+          "value": 2000
+        }
+      ],
+      "source": {
+        "name": "NIH ODS: Calcium (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"
+      }
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
+    },
     "reviewed": false
   },
   {
@@ -1462,6 +1518,46 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=vitamin.d.hd&lang=eng"
     },
+    "upperLimit": {
+      "status": "official",
+      "nutrient": {
+        "es": "calcio",
+        "en": "calcium"
+      },
+      "unit": "mg",
+      "scope": "total",
+      "groups": [
+        {
+          "fromAge": 19,
+          "toAge": 50,
+          "value": 2500
+        },
+        {
+          "fromAge": 51,
+          "value": 2000
+        }
+      ],
+      "source": {
+        "name": "NIH ODS: Calcium (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"
+      }
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
+    },
     "reviewed": false
   },
   {
@@ -1553,6 +1649,22 @@
         "en": "Adults 19 and older: according to the source, 65 to 8,000 µg of copper per day in natural health products."
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
     },
     "reviewed": false
   },
@@ -1826,6 +1938,41 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
     },
+    "upperLimit": {
+      "status": "official",
+      "nutrient": {
+        "es": "magnesio",
+        "en": "magnesium"
+      },
+      "unit": "mg",
+      "scope": "supplemental",
+      "groups": [
+        {
+          "fromAge": 19,
+          "value": 350
+        }
+      ],
+      "source": {
+        "name": "NIH ODS: Magnesium (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/"
+      }
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
+    },
     "reviewed": false
   },
   {
@@ -1917,6 +2064,22 @@
         "en": "Adults 19 and older: according to the source, 1.4 to 45 mg of elemental iron per day; above 35 mg constipation, diarrhea or vomiting may appear."
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
     },
     "reviewed": false
   },
@@ -2010,6 +2173,22 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
     },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
+    },
     "reviewed": false
   },
   {
@@ -2102,6 +2281,22 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
     },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
+    },
     "reviewed": false
   },
   {
@@ -2187,6 +2382,22 @@
         "en": "Adults 19 and older: according to the source, 0.08 to 100 mg of riboflavin per day in natural health products."
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
     },
     "reviewed": false
   },
@@ -2397,6 +2608,45 @@
       },
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/"
     },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Rendimiento muscular con creatina nitrato",
+          "en": "Muscular performance with creatine nitrate"
+        },
+        "level": "limitada",
+        "note": {
+          "es": "Un ensayo corto observó un rendimiento similar al monohidrato en condiciones concretas.",
+          "en": "A short trial observed similar performance to monohydrate under specific conditions."
+        },
+        "source": {
+          "name": "Galvan et al., 2016 · PubMed 27034623",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27034623/"
+        }
+      },
+      {
+        "use": {
+          "es": "Ventaja frente al monohidrato para rendimiento",
+          "en": "Performance advantage over monohydrate"
+        },
+        "level": "insuficiente",
+        "note": {
+          "es": "El estudio no establece superioridad de la forma nitrato.",
+          "en": "The study does not establish nitrate superiority."
+        },
+        "source": {
+          "name": "Galvan et al., 2016 · PubMed 27034623",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27034623/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-verified",
+      "source": {
+        "name": "NIH ODS: Dietary Supplements for Exercise and Athletic Performance (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+      }
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Se toma por boca, en polvo o en cápsulas, como indique la etiqueta o tu médico. La fuente no muestra que esta forma funcione mejor que la creatina monohidratada.",
@@ -2486,6 +2736,45 @@
         "en": "The source gives no amount for this form of creatine; it only describes the available evidence. Ask your doctor or a health professional."
       },
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/"
+    },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Aumento de la creatina muscular durante entrenamiento",
+          "en": "Increasing muscle creatine during training"
+        },
+        "level": "insuficiente",
+        "note": {
+          "es": "El ensayo no respalda un aumento fiable con este éster al compararlo con monohidrato.",
+          "en": "The trial does not support a reliable increase with the ester compared with monohydrate."
+        },
+        "source": {
+          "name": "Spillane et al., 2009 · PubMed 19228401",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19228401/"
+        }
+      },
+      {
+        "use": {
+          "es": "Ventaja frente al monohidrato en creatina muscular",
+          "en": "Muscle creatine advantage over monohydrate"
+        },
+        "level": "insuficiente",
+        "note": {
+          "es": "El ensayo comparativo no respalda esa ventaja.",
+          "en": "The comparative trial does not support that advantage."
+        },
+        "source": {
+          "name": "Spillane et al., 2009 · PubMed 19228401",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19228401/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-verified",
+      "source": {
+        "name": "NIH ODS: Dietary Supplements for Exercise and Athletic Performance (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+      }
     },
     "reviewed": false,
     "howToTake": {
@@ -2586,6 +2875,45 @@
       },
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/"
     },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Apoyo de fuerza durante entrenamiento",
+          "en": "Strength support during training"
+        },
+        "level": "limitada",
+        "note": {
+          "es": "Se estudió en personas entrenadas; no se puede aislar el efecto frente a no tomar creatina en ese ensayo.",
+          "en": "Studied in trained participants; the trial cannot isolate the effect versus taking no creatine."
+        },
+        "source": {
+          "name": "Jagim et al., 2012 · PubMed 22971354",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22971354/"
+        }
+      },
+      {
+        "use": {
+          "es": "Ventaja frente al monohidrato para fuerza",
+          "en": "Strength advantage over monohydrate"
+        },
+        "level": "insuficiente",
+        "note": {
+          "es": "El ensayo no encontró mayor adaptación al entrenamiento que con monohidrato.",
+          "en": "The trial found no greater training adaptation than with monohydrate."
+        },
+        "source": {
+          "name": "Jagim et al., 2012 · PubMed 22971354",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22971354/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-verified",
+      "source": {
+        "name": "NIH ODS: Dietary Supplements for Exercise and Athletic Performance (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+      }
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Se toma por boca, en polvo o en cápsulas, como indique la etiqueta o tu médico. La fuente no muestra que esta forma funcione mejor que la creatina monohidratada.",
@@ -2673,6 +3001,45 @@
       },
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/"
     },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Capacidad de sprints repetidos",
+          "en": "Repeated sprint ability"
+        },
+        "level": "limitada",
+        "note": {
+          "es": "Un ensayo en futbolistas de élite observó una señal; no se puede generalizar a otras pruebas.",
+          "en": "A trial in elite soccer players found a signal; it cannot be generalized to other tasks."
+        },
+        "source": {
+          "name": "Zajac et al., 2020 · PMC7600931",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7600931/"
+        }
+      },
+      {
+        "use": {
+          "es": "Ventaja frente al monohidrato para rendimiento",
+          "en": "Performance advantage over monohydrate"
+        },
+        "level": "insuficiente",
+        "note": {
+          "es": "La síntesis no establece que el quelato mejore el rendimiento más que el monohidrato.",
+          "en": "The synthesis does not establish that the chelate improves performance more than monohydrate."
+        },
+        "source": {
+          "name": "Fazio et al., 2022 · PubMed 36000773",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36000773/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-verified",
+      "source": {
+        "name": "NIH ODS: Dietary Supplements for Exercise and Athletic Performance (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+      }
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Se toma por boca, en polvo o en cápsulas, como indique la etiqueta o tu médico. La fuente no muestra que esta forma funcione mejor que la creatina monohidratada.",
@@ -2759,6 +3126,45 @@
         "en": "The source gives no amount for this form of creatine; it only describes the available evidence. Ask your doctor or a health professional."
       },
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/"
+    },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Ejercicio intermitente intenso con creatina citrato",
+          "en": "High-intensity intermittent exercise with creatine citrate"
+        },
+        "level": "limitada",
+        "note": {
+          "es": "Se evaluó un protocolo de prensión manual; no basta para generalizar al entrenamiento completo.",
+          "en": "A handgrip protocol was tested; evidence is insufficient to generalize to full training."
+        },
+        "source": {
+          "name": "Jäger et al., 2008 · PubMed 18269769",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18269769/"
+        }
+      },
+      {
+        "use": {
+          "es": "Ventaja frente al monohidrato para rendimiento",
+          "en": "Performance advantage over monohydrate"
+        },
+        "level": "insuficiente",
+        "note": {
+          "es": "No se establece superioridad con la evidencia comparativa disponible.",
+          "en": "Available comparative evidence does not establish superiority."
+        },
+        "source": {
+          "name": "Fazio et al., 2022 · PubMed 36000773",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36000773/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-verified",
+      "source": {
+        "name": "NIH ODS: Dietary Supplements for Exercise and Athletic Performance (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+      }
     },
     "reviewed": false,
     "howToTake": {
@@ -2853,6 +3259,45 @@
       },
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/"
     },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Rendimiento en carrera o esfuerzos intensos",
+          "en": "Running or high-intensity performance"
+        },
+        "level": "insuficiente",
+        "note": {
+          "es": "Hay un estudio con corredores, pero no confirma un beneficio generalizable de esta forma.",
+          "en": "A runner study exists but does not establish a broadly applicable benefit for this form."
+        },
+        "source": {
+          "name": "Tyka et al., 2015 · PubMed 25804393",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25804393/"
+        }
+      },
+      {
+        "use": {
+          "es": "Ventaja frente al monohidrato para rendimiento",
+          "en": "Performance advantage over monohydrate"
+        },
+        "level": "insuficiente",
+        "note": {
+          "es": "La comparación disponible no establece superioridad de la forma malato.",
+          "en": "Available comparisons do not establish malate superiority."
+        },
+        "source": {
+          "name": "Fazio et al., 2022 · PubMed 36000773",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36000773/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-verified",
+      "source": {
+        "name": "NIH ODS: Dietary Supplements for Exercise and Athletic Performance (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+      }
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Se toma por boca, en polvo o en cápsulas, como indique la etiqueta o tu médico. La fuente no muestra que esta forma funcione mejor que la creatina monohidratada.",
@@ -2939,6 +3384,45 @@
         "en": "The source gives no amount for this form of creatine; it only describes the available evidence. Ask your doctor or a health professional."
       },
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/"
+    },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Ejercicio intermitente intenso con creatina piruvato",
+          "en": "High-intensity intermittent exercise with creatine pyruvate"
+        },
+        "level": "limitada",
+        "note": {
+          "es": "El protocolo de prensión manual da evidencia acotada al ejercicio evaluado.",
+          "en": "The handgrip protocol provides evidence limited to the task studied."
+        },
+        "source": {
+          "name": "Jäger et al., 2008 · PubMed 18269769",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18269769/"
+        }
+      },
+      {
+        "use": {
+          "es": "Ventaja frente al monohidrato para rendimiento",
+          "en": "Performance advantage over monohydrate"
+        },
+        "level": "insuficiente",
+        "note": {
+          "es": "La evidencia comparativa no permite establecer superioridad de esta forma.",
+          "en": "Comparative evidence does not establish superiority for this form."
+        },
+        "source": {
+          "name": "Fazio et al., 2022 · PubMed 36000773",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36000773/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-verified",
+      "source": {
+        "name": "NIH ODS: Dietary Supplements for Exercise and Athletic Performance (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+      }
     },
     "reviewed": false,
     "howToTake": {
@@ -3230,6 +3714,22 @@
         "en": "The source gives no amount for sports use; follow what your doctor or a health professional says."
       },
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6019055/"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este producto; la orientación para adultos no indica que sea seguro en estas etapas.",
+        "en": "If pregnant or breastfeeding, check with a healthcare professional before using this product; guidance for adults does not establish safety at these stages."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
     },
     "reviewed": false
   },
@@ -3693,6 +4193,22 @@
       },
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5409720/"
     },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este producto; la orientación para adultos no indica que sea seguro en estas etapas.",
+        "en": "If pregnant or breastfeeding, check with a healthcare professional before using this product; guidance for adults does not establish safety at these stages."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
+    },
     "reviewed": false
   },
   {
@@ -3915,6 +4431,45 @@
         "en": "The crossover trial compared 1 g of each form in 16 young adults. It is an absorption study, not personal advice."
       },
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987370/"
+    },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Fuerza y masa muscular con entrenamiento",
+          "en": "Strength and lean mass with resistance training"
+        },
+        "level": "limitada",
+        "note": {
+          "es": "Un ensayo informó una señal favorable, pero otros no la replicaron. No se extrapola a cualquier perfil.",
+          "en": "One trial reported a favorable signal, but others did not replicate it. Do not generalize to every profile."
+        },
+        "source": {
+          "name": "Wilson et al., 2014 · PubMed 24599749",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24599749/"
+        }
+      },
+      {
+        "use": {
+          "es": "Ventaja frente a la sal de calcio en fuerza y masa",
+          "en": "Advantage over calcium HMB for strength and lean mass"
+        },
+        "level": "insuficiente",
+        "note": {
+          "es": "El ensayo comparativo no respalda una ventaja; diferencias de absorción no establecen rendimiento.",
+          "en": "The comparative trial does not support an advantage; absorption differences do not establish performance effects."
+        },
+        "source": {
+          "name": "Tritto et al., 2019 · PubMed 30859862",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30859862/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-verified",
+      "source": {
+        "name": "NIH ODS: Dietary Supplements for Exercise and Athletic Performance (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+      }
     },
     "reviewed": false
   },

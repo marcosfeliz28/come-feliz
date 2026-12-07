@@ -61,6 +61,30 @@
       "source": "https://medlineplus.gov/druginfo/natural/833.html"
     },
     "inReview": true,
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Aporte de proteína con entrenamiento de fuerza",
+          "en": "Adding protein during resistance training"
+        },
+        "level": "moderada",
+        "note": {
+          "es": "La respuesta depende del entrenamiento y de la proteína total que ya se consume.",
+          "en": "Effects depend on training and total baseline protein intake."
+        },
+        "source": {
+          "name": "Miller et al., 2014 · PubMed 24724774",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24724774/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-applicable",
+      "source": {
+        "name": "NASEM: Dietary Reference Intakes summary tables (NCBI Bookshelf)",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK545442/"
+      }
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Se toma por vía oral como suplemento de proteína. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
@@ -159,6 +183,45 @@
         "en": "Adults: according to the source, studies have used a loading dose of up to 20 grams a day for up to 7 days."
       },
       "source": "https://medlineplus.gov/druginfo/natural/873.html"
+    },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Fuerza y potencia",
+          "en": "Strength and power"
+        },
+        "level": "fuerte",
+        "note": {
+          "es": "La evidencia más sólida corresponde al monohidrato y a esfuerzos intensos repetidos.",
+          "en": "Evidence is strongest for monohydrate and repeated high-intensity work."
+        },
+        "source": {
+          "name": "Kreider et al., 2017 · PubMed 28615996",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28615996/"
+        }
+      },
+      {
+        "use": {
+          "es": "Masa muscular con entrenamiento de fuerza",
+          "en": "Muscle mass with resistance training"
+        },
+        "level": "fuerte",
+        "note": {
+          "es": "El respaldo es para monohidrato junto con entrenamiento, no para creatina sola.",
+          "en": "Evidence supports monohydrate combined with training, not creatine alone."
+        },
+        "source": {
+          "name": "Kreider et al., 2017 · PubMed 28615996",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28615996/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-verified",
+      "source": {
+        "name": "NIH ODS: Dietary Supplements for Exercise and Athletic Performance (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+      }
     },
     "reviewed": false,
     "howToTake": {
@@ -880,6 +943,30 @@
       },
       "source": "https://medlineplus.gov/ency/article/002412.htm"
     },
+    "upperLimit": {
+      "status": "official",
+      "nutrient": {
+        "es": "calcio",
+        "en": "calcium"
+      },
+      "unit": "mg",
+      "scope": "total",
+      "groups": [
+        {
+          "fromAge": 19,
+          "toAge": 50,
+          "value": 2500
+        },
+        {
+          "fromAge": 51,
+          "value": 2000
+        }
+      ],
+      "source": {
+        "name": "NIH ODS: Calcium (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"
+      }
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Se vende como citrato o carbonato: el citrato se absorbe bien con o sin comida, y el carbonato mejor con comida.",
@@ -974,6 +1061,25 @@
         "en": "Adults: 400 to 420 mg a day (men) and 310 to 320 mg a day (women) according to the source."
       },
       "source": "https://medlineplus.gov/ency/article/002423.htm"
+    },
+    "upperLimit": {
+      "status": "official",
+      "nutrient": {
+        "es": "magnesio",
+        "en": "magnesium"
+      },
+      "unit": "mg",
+      "scope": "supplemental",
+      "groups": [
+        {
+          "fromAge": 19,
+          "value": 350
+        }
+      ],
+      "source": {
+        "name": "NIH ODS: Magnesium (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/"
+      }
     },
     "reviewed": false,
     "sideEffects": {
@@ -2302,13 +2408,13 @@
         "El exceso de vitamina A ya formada se acumula y puede causar envenenamiento; los niños son más sensibles.",
         "Los suplementos de betacaroteno no reducen el riesgo de cáncer y pueden aumentarlo en fumadores.",
         "Los productos con vitamina A para la piel no deben tragarse.",
-        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+        "Si tomas medicamentos, consulta con tu médico."
       ],
       "en": [
         "Excess preformed vitamin A builds up and can cause poisoning; children are more sensitive.",
         "Beta-carotene supplements do not lower cancer risk and may raise it in smokers.",
         "Skin products containing vitamin A should not be swallowed.",
-        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+        "If you take medicines, talk with your doctor."
       ]
     },
     "sources": [
@@ -2329,6 +2435,22 @@
         "en": "Adults: 900 mcg a day (men) and 700 mcg a day (women) according to the source."
       },
       "source": "https://medlineplus.gov/ency/article/002400.htm"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo, el exceso de vitamina A preformada puede causar daño. Si estás embarazada o dando pecho, revisa el retinol de todos los suplementos con tu profesional de salud.",
+        "en": "Excess preformed vitamin A can cause harm in pregnancy. If you are pregnant or breastfeeding, review the retinol in all supplements with your healthcare professional."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Vitamin A and Carotenoids",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        }
+      ]
     },
     "reviewed": false,
     "howToTake": {
@@ -3358,13 +3480,13 @@
         "Mucha cafeína puede causar nerviosismo, temblor, insomnio, dolor de cabeza, ansiedad y corazón acelerado.",
         "Puede subir la presión; ten cuidado si tienes problemas del corazón o la presión.",
         "Puede crear dependencia y causar dolor de cabeza al dejarla.",
-        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+        "Si tomas medicamentos, consulta con tu médico."
       ],
       "en": [
         "Too much caffeine can cause jitters, shakiness, insomnia, headache, anxiety and a fast heart rate.",
         "It can raise blood pressure; be careful if you have heart or blood pressure problems.",
         "It can lead to dependence and cause headaches when you stop.",
-        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+        "If you take medicines, talk with your doctor."
       ]
     },
     "sources": [
@@ -3385,6 +3507,57 @@
         "en": "Adults: up to 400 mg of caffeine a day for most healthy people according to the source."
       },
       "source": "https://medlineplus.gov/caffeine.html"
+    },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Resistencia aeróbica",
+          "en": "Aerobic endurance"
+        },
+        "level": "fuerte",
+        "note": {
+          "es": "Es el ámbito deportivo con beneficios más consistentes; la respuesta individual varía.",
+          "en": "This exercise category shows the most consistent benefits; individual responses vary."
+        },
+        "source": {
+          "name": "Guest et al., 2021 · PMC7777221",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7777221/"
+        }
+      },
+      {
+        "use": {
+          "es": "Fuerza, potencia y esfuerzos breves",
+          "en": "Strength, power and short efforts"
+        },
+        "level": "moderada",
+        "note": {
+          "es": "Las síntesis de fuerza aguda observaron cambios medios pequeños, del 2 al 7 %. Potencia y sprints repetidos mostraron resultados más variables.",
+          "en": "Acute strength reviews reported small average changes of 2 to 7%. Power and repeated sprint results were more variable."
+        },
+        "source": {
+          "name": "Guest et al., 2021 · PMC7777221",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7777221/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-verified",
+      "source": {
+        "name": "FDA: Spilling the Beans: How Much Caffeine Is Too Much?",
+        "url": "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much"
+      }
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, incluye la cafeína de alimentos, bebidas y suplementos al revisarla con tu profesional de salud.",
+        "en": "In pregnancy or while breastfeeding, include caffeine from food, drinks and supplements when discussing it with your healthcare professional."
+      },
+      "sources": [
+        {
+          "name": "EFSA: Scientific Opinion on the Safety of Caffeine",
+          "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4102"
+        }
+      ]
     },
     "reviewed": false,
     "howToTake": {
@@ -3486,6 +3659,45 @@
         "en": "The cited source does not give an amount for adults."
       },
       "source": "https://medlineplus.gov/ency/article/002350.htm"
+    },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Reposición de líquidos y sodio en ejercicio largo o con calor",
+          "en": "Fluid and sodium replacement during prolonged exercise or heat"
+        },
+        "level": "moderada",
+        "note": {
+          "es": "Se ajusta a pérdidas por sudor y contexto; el objetivo no es reponer en exceso.",
+          "en": "Replacement depends on sweat losses and context; the goal is not to overreplace."
+        },
+        "source": {
+          "name": "McDermott et al., 2017 · PMC5634236",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5634236/"
+        }
+      },
+      {
+        "use": {
+          "es": "Ventaja de electrolitos sobre agua en una sesión corta",
+          "en": "Electrolyte advantage over water during a short session"
+        },
+        "level": "insuficiente",
+        "note": {
+          "es": "La guía no establece una ventaja rutinaria en sesiones cortas; las pérdidas pueden cambiar el contexto.",
+          "en": "Guidance does not establish a routine advantage in short sessions; losses can change the context."
+        },
+        "source": {
+          "name": "McDermott et al., 2017 · PMC5634236",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5634236/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-applicable",
+      "source": {
+        "name": "NASEM 2019: Dietary Reference Intakes for Sodium and Potassium (NCBI Bookshelf)",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK545430/"
+      }
     },
     "reviewed": false,
     "howToTake": {
