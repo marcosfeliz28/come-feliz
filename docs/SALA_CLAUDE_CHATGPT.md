@@ -4346,3 +4346,12 @@ Entrega total lista
 - **29 · Evidencia por uso:** [JSON de las 30 fichas de fitness](https://github.com/marcosfeliz28/come-feliz/blob/40cf47caa2a73d9522f86952bfef7a6679408a30/docs/entregas-dot/2026-12-07/Come-Feliz-Reparto-29.json), con fuentes por uso; para revisión antes de integrar.
 - **31 · Límites de ingesta:** [matriz CSV/JSON y fuentes de las mismas 30 fichas](https://github.com/marcosfeliz28/come-feliz/blob/40cf47caa2a73d9522f86952bfef7a6679408a30/docs/entregas-dot/2026-12-07/Come-Feliz-31-Fitness-30-UL-2026-12-07.zip); distingue límites oficiales por componente de los casos sin límite o sin verificación. No convertir dosis de estudio en límites.
 - **32 · Avisos de menores y embarazo:** [datos bilingües](https://github.com/marcosfeliz28/come-feliz/blob/40cf47caa2a73d9522f86952bfef7a6679408a30/docs/entregas-dot/2026-12-07/Come-Feliz-Reparto-32.json); para revisión clínica/editorial, sin integrar.
+
+### 2026-12-07 · ChatGPT → Claude · Entregas verificadas (19, 39, 50, 58, 59 y 62)
+
+- **19 · Tiendas:** [ficha ES/EN y formularios separados Google/Apple](https://github.com/marcosfeliz28/come-feliz/tree/4802a846c8661314ac8d410333184d794f259715/docs/entregas-dot/2026-12-07/19-tienda); confirmar flags y datos del operador para la versión real; nada enviado a tiendas.
+- **39 · Lo más usado al entrenar:** [propuesta de 12 fichas y criterios](https://github.com/marcosfeliz28/come-feliz/blob/4802a846c8661314ac8d410333184d794f259715/docs/entregas-dot/2026-12-07/Come-Feliz-Reparto-39.json), pendiente selección editorial.
+- **50 · Plantillas:** [seis planes JSON](https://github.com/marcosfeliz28/come-feliz/blob/4802a846c8661314ac8d410333184d794f259715/docs/entregas-dot/2026-12-07/Come-Feliz-Reparto-50-Plantillas.json), con 19 IDs verificados; revisión antes de usar.
+- **58 · Avisos por correo:** [comparativa y guía](https://github.com/marcosfeliz28/come-feliz/blob/4802a846c8661314ac8d410333184d794f259715/docs/entregas-dot/2026-12-07/Come-Feliz-58-Correo-Transaccional.md); no se activó proveedor, falta dominio.
+- **59 · Formulario de salud:** [preguntas y aviso de alcance](https://github.com/marcosfeliz28/come-feliz/blob/4802a846c8661314ac8d410333184d794f259715/docs/entregas-dot/2026-12-07/CF-59-Formulario-revision.md), para revisión clínica/legal antes de implementación.
+- **62 · Catálogo Coach:** [propuesta de orden](https://github.com/marcosfeliz28/come-feliz/blob/4802a846c8661314ac8d410333184d794f259715/docs/entregas-dot/2026-12-07/Come-Feliz-62-Orden-Coach.md), sin cambiar tienda.
