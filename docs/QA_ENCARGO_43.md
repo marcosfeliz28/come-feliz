@@ -1,9 +1,9 @@
 # QA Encargo 43: limpieza del ZTE (7 de diciembre de 2026)
 
 **Resultado:**
-- Se desinstalaron **15 apps** del usuario y se borraron **323 archivos de prueba**.
-- Quedaron **85 GB libres** (antes 80 GB).
-- **Siguen instaladas, pendientes de que Marcos confirme:** WhatsApp, WhatsApp Business, TikTok y Firefox. Tienen cuentas o chats, y al desinstalarlas se pierde lo que no tenga copia.
+- Se desinstalaron **19 apps** del usuario (15 primero y 4 más cuando Marcos lo confirmó) y se borraron **323 archivos de prueba**.
+- Quedaron **86 GB libres** (antes 80 GB).
+- **WhatsApp, WhatsApp Business, TikTok y Firefox** se desinstalaron después, cuando Marcos lo confirmó por chat («Si desinstálalo todo»).
 - No se tocaron:
   - las apps de Google ni las cuentas de Google;
   - Come Feliz normal ni Come Feliz QA;
@@ -37,10 +37,10 @@
 | Sudoku de bloques | com.wood.block.sudoku.puzzle.bm | — | — | Play | **desinstalada** |
 | Yahoo Mail | com.yahoo.mobile.client.android.mail | 220 / 0 | — | Play | **desinstalada** (sin datos: nunca se abrió) |
 | Come Feliz desarrollo | com.marcosfeliz.comefeliz.dev | 88 MB en total | 5-dic | PC | **desinstalada** (solo datos de prueba, ver abajo) |
-| **WhatsApp** | com.whatsapp | 238 / **78** | 29-sep | Play | **se queda: falta que Marcos confirme** |
-| **WhatsApp Business** | com.whatsapp.w4b | 227 / **83** | 29-sep | Play | **se queda: falta que Marcos confirme** |
-| **TikTok** | com.zhiliaoapp.musically | 266 / 12 | 5-sep | precargada | **se queda: falta que Marcos confirme** |
-| **Firefox** | org.mozilla.firefox | 294 / 75 | 28-ago | Play | **se queda: falta que Marcos confirme** |
+| **WhatsApp** | com.whatsapp | 238 / **78** | 29-sep | Play | **desinstalada** (confirmado por Marcos) |
+| **WhatsApp Business** | com.whatsapp.w4b | 227 / **83** | 29-sep | Play | **desinstalada** (confirmado por Marcos) |
+| **TikTok** | com.zhiliaoapp.musically | 266 / 12 | 5-sep | precargada | **desinstalada** (confirmado por Marcos) |
+| **Firefox** | org.mozilla.firefox | 294 / 75 | 28-ago | Play | **desinstalada** (confirmado por Marcos) |
 | Brújula ZTE | com.zte.cn.compass | — | — | precargada | se queda (es del fabricante) |
 | Ayudante de pruebas | com.android.cli.interact.instrumentation | 0 | — | PC (2-dic) | se queda: la usan las herramientas de prueba de la PC y no guarda nada |
 | Google Contact Keys | com.google.android.contactkeys | 20 | — | Play | se queda (Google) |
@@ -51,7 +51,7 @@
 
 TalkBack (`com.google.android.marvin.talkback`) es app del sistema en este teléfono y se queda.
 
-**Por qué esas 4 apps esperan a Marcos:**
+**Por qué esas 4 apps esperaron a que Marcos confirmara:**
 - WhatsApp y WhatsApp Business tienen 78 y 83 MB de datos: son los chats. Si se desinstalan sin copia en Google Drive, se pierden para siempre.
 - TikTok y Firefox tienen sesión iniciada o datos guardados (marcadores, contraseñas guardadas, historial).
 - La regla general de seguridad es preguntar antes de borrar algo que no se puede recuperar.
@@ -63,7 +63,7 @@ TalkBack (`com.google.android.marvin.talkback`) es app del sistema en este telé
 Todo eso salió de las pruebas, así que se desinstaló.
 
 ## 2. Desinstalar
-Se usó `pm uninstall <paquete>`, sin `--user 0`. Las 15 respondieron `Success` (`apps-usuario-antes.txt` y `apps-usuario-despues.txt`). Quedan 11 apps del usuario.
+Se usó `pm uninstall <paquete>`, sin `--user 0`. Las 15 respondieron `Success`. Después, con la confirmación de Marcos, también las 4 de WhatsApp, WhatsApp Business, TikTok y Firefox (`Success`). Quedan 7 apps del usuario (`apps-usuario-antes.txt` y `apps-usuario-despues.txt`).
 
 ## 3. Limpiar
 - **Archivos de las pruebas (323)**, listados antes de borrar en `archivos-borrados.txt`:
@@ -78,8 +78,8 @@ Se usó `pm uninstall <paquete>`, sin `--user 0`. Las 15 respondieron `Success` 
 ## 4. Antes y después
 | | Antes | Después |
 |---|---|---|
-| Almacenamiento usado / libre | 22 GB / 80 GB (22 %) | 18 GB / **85 GB** (18 %) |
-| Memoria disponible (`MemAvailable`) | 1128 MB | 1170 MB |
+| Almacenamiento usado / libre | 22 GB / 80 GB (22 %) | 17 GB / **86 GB** (17 %) |
+| Memoria disponible (`MemAvailable`) | 1128 MB | 1244 MB |
 | «Free RAM» de `dumpsys meminfo` | 1006 MB | 783 MB |
 
 - La RAM casi no cambia. Las apps que se quitaron no estaban abiertas, y las del sistema vuelven a arrancar solas después de `am kill-all`.
