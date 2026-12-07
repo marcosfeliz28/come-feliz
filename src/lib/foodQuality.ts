@@ -21,7 +21,10 @@ import type { Nutrients } from './types';
  *   6. color by the cut points; protein foods and dairy turn green from their own (experimental) cut;
  *   7. caps, never a better color than orange (experimental, pending review): drinks and juices
  *      (milk, plant drinks and broths are liquids too, judged by their group), processed meats, sweets and
- *      snacks, sweetened roots, grains and cereals, and battered, breaded or deep-fried foods.
+ *      snacks, sweetened roots, grains and cereals, and battered, breaded or deep-fried foods;
+ *   8. sodium and saturated-fat caps (16-b, December 2026; NUTRIENT_CAPS): a food «high» in either, per
+ *      100 g, is never green, and a very high one never better than orange. Applied after the protein
+ *      cut, so a salty cheese or a fatty dairy can't be green by its group.
  * A group never makes a color better: there are no floors (a group doesn't cancel sodium, saturated
  * fat or sugar). Frying is read from how the record says it was cooked, never from the word alone.
  */
@@ -98,6 +101,21 @@ export type FoodQuality = {
 
 export const isFoodGroup = (v: unknown): v is FoodGroup => typeof v === 'string' && (FOOD_GROUPS as readonly string[]).includes(v);
 
+export type NutrientCap = { notGreenAbove: number; orangeAbove: number };
+export type NutrientCaps = { sodium: NutrientCap; satFat: NutrientCap };
+/**
+ * Sodium and saturated-fat caps per 100 g (16-b, experimental, pending the nutritionist's review).
+ * First tier («never green»): the UK Food Standards Agency front-of-pack «high» thresholds for foods,
+ * per 100 g — salt > 1.5 g (sodium > 0.6 g = 600 mg) and saturated fat > 5 g (Department of Health /
+ * FSA, «Guide to creating a front of pack (FoP) nutrition label for pre-packed products sold through
+ * retail outlets», 2016). Second tier («never better than orange»): Come Feliz's own experimental cut
+ * (sodium > 1500 mg, saturated fat > 10 g), not an FSA value. A value exactly at a threshold doesn't cap.
+ */
+export const NUTRIENT_CAPS: NutrientCaps = {
+  sodium: { notGreenAbove: 600, orangeAbove: 1500 },
+  satFat: { notGreenAbove: 5, orangeAbove: 10 },
+};
+
 /**
  * The experimental criterion: its version and its cut points (score per 100 kcal). The general cuts
  * were set by looking at how the generic list's scores spread (October 2026): they are not clinical
@@ -109,11 +127,14 @@ export type Criteria = {
   cuts: { green: number; yellow: number; orange: number };
   /** Protein foods and dairy are green from this score (experimental, no source). */
   proteinGreenFrom: number;
+  /** Sodium and saturated-fat caps (16-b); null = without them (only to list what they change). */
+  nutrientCaps: NutrientCaps | null;
 };
 export const CRITERIA: Criteria = {
-  version: 'semaforo-experimental-2026-10-03',
+  version: 'semaforo-experimental-2026-12-07',
   cuts: { green: 35, yellow: 10, orange: -10 },
   proteinGreenFrom: 15,
+  nutrientCaps: NUTRIENT_CAPS,
 };
 
 /** What is wrong with a criterion (empty = usable): numbers, and the general cuts in order. */
@@ -139,6 +160,7 @@ export function withProposals(c: Criteria, p: Proposals): Criteria {
     version: c.version,
     cuts: { green: pick(p.green, c.cuts.green), yellow: pick(p.yellow, c.cuts.yellow), orange: pick(p.orange, c.cuts.orange) },
     proteinGreenFrom: pick(p.proteinGreenFrom, c.proteinGreenFrom),
+    nutrientCaps: c.nutrientCaps,
   };
   const changed =
     next.cuts.green !== c.cuts.green || next.cuts.yellow !== c.cuts.yellow || next.cuts.orange !== c.cuts.orange || next.proteinGreenFrom !== c.proteinGreenFrom;
@@ -198,6 +220,8 @@ export const RULE_IDS = [
   'treatCap',
   'sweetenedCap',
   'deepFriedCap',
+  'sodiumCap',
+  'satFatCap',
 ] as const;
 
 export type RuleId = (typeof RULE_IDS)[number];
@@ -293,16 +317,16 @@ function nrf(per100g: Nutrients, v: Record<ScoreNutrient, number | undefined>, a
 }
 
 /** Color of one score, and the rule that set it. */
-function colorOf(score: number, q: FoodQuality, c: Criteria): { light: Light; rule: RuleId } {
+function colorOf(score: number, q: FoodQuality, c: Criteria, v: Pick<Record<ScoreNutrient, number | undefined>, 'sodium' | 'satFat'>): { light: Light; rule: RuleId } {
   let light: Light = score >= c.cuts.green ? 'green' : score >= c.cuts.yellow ? 'yellow' : score >= c.cuts.orange ? 'orange' : 'red';
   let rule: RuleId = 'score';
   if ((q.group === 'protein' || q.group === 'dairy') && light !== 'green' && score >= c.proteinGreenFrom) {
     light = 'green';
     rule = 'proteinCut';
   }
-  const cap = (applies: boolean, id: RuleId) => {
+  const cap = (applies: boolean, id: RuleId, level: Light = 'orange') => {
     if (!applies) return;
-    const capped = capAt(light, 'orange');
+    const capped = capAt(light, level);
     if (capped !== light) {
       light = capped;
       rule = id;
@@ -317,6 +341,14 @@ function colorOf(score: number, q: FoodQuality, c: Criteria): { light: Light; ru
   // Kept from the first version: roots, grains and cereals sweetened by their name (granola, frosted cereals).
   cap(q.group === 'starch' && q.sweetened === true, 'sweetenedCap');
   cap(q.preparation === 'deepFried', 'deepFriedCap');
+  // 16-b: after the group caps, so a processed meat or a fried food keeps its own reason when both apply.
+  const nutrientCap = (value: number | undefined, limits: NutrientCap | undefined, id: RuleId) => {
+    if (value === undefined || !limits) return;
+    cap(value > limits.orangeAbove, id, 'orange');
+    cap(value > limits.notGreenAbove, id, 'yellow');
+  };
+  nutrientCap(v.sodium, c.nutrientCaps?.sodium, 'sodiumCap');
+  nutrientCap(v.satFat, c.nutrientCaps?.satFat, 'satFatCap');
   return { light, rule };
 }
 
@@ -340,8 +372,8 @@ function decideFood(food: Food, c: Criteria): FoodDecision {
 
   const lo = nrf(food.per100g, v, addedSugar === 'none' ? 0 : v.sugar!);
   const hi = nrf(food.per100g, v, addedSugar === 'all' ? v.sugar! : 0);
-  const atLo = colorOf(lo, q, c);
-  const atHi = colorOf(hi, q, c);
+  const atLo = colorOf(lo, q, c, v);
+  const atHi = colorOf(hi, q, c, v);
   const scoreRange: [number, number] = [lo, hi];
   const lightRange: [Light, Light] = [atLo.light, atHi.light];
   if (atLo.light !== atHi.light) return { ...base, status: 'incomplete', rule: 'addedSugarUnknown', scoreRange, lightRange };

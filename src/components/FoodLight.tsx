@@ -54,7 +54,8 @@ export function FoodLightCard({ evaluation: e }: { evaluation: FoodEvaluation })
   const c = useColors();
   const title = e.reason.kind === 'color' ? lightWords(t, e, 'long') : t(e.reason.key);
   const detail = reasonDetail(t, e.reason);
-  const how = t('light.how', { version: e.version });
+  // Plain words only: the NRF index and the criterion's version stay in the code and the review workbook (point 82).
+  const how = t('light.how');
   return (
     <View
       accessible

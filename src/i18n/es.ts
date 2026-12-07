@@ -1725,6 +1725,8 @@ export const es = {
       treatCap: 'Dulce, postre o snack: como máximo naranja (tope experimental).',
       sweetenedCap: 'Víveres, granos o cereales endulzados: como máximo naranja (tope experimental).',
       deepFriedCap: 'Frito en abundante aceite, empanizado o rebozado: como máximo naranja (tope experimental).',
+      sodiumCap: 'Tiene mucho sodio (sal): por eso no sale en verde, y si tiene muchísimo, como máximo naranja (tope experimental).',
+      satFatCap: 'Tiene mucha grasa saturada: por eso no sale en verde, y si tiene muchísima, como máximo naranja (tope experimental).',
       alcohol: 'Según la Organización Mundial de la Salud, ningún nivel de consumo de alcohol es seguro para la salud.',
     },
     none: {
@@ -1736,7 +1738,7 @@ export const es = {
       invalidData: 'Sin color: sus datos tienen valores imposibles',
       invalidCriteria: 'Sin color: el criterio no es válido',
     },
-    missing: 'Le falta: {{list}}. Un dato que falta no se cuenta como cero.',
+    missing: 'Todavía no tenemos todos sus nutrientes (nos falta: {{list}}), así que preferimos no ponerle color antes que adivinar. No dice nada malo de este alimento.',
     sugarRange: 'No sabemos cuánto de su azúcar es añadido: si todo lo fuera, sería «{{worst}}»; si nada, «{{best}}».',
     noGroupHint: 'Los alimentos propios, las recetas, las fotos con IA, los productos de marca o escaneados y los registros rápidos no tienen grupo, así que no se clasifican.',
     nutrient: {
@@ -1752,7 +1754,7 @@ export const es = {
       sugar: 'azúcares',
       sodium: 'sodio',
     },
-    how: 'Criterio experimental de Come Feliz, no validado: puntúa los nutrientes por cada 100 kcal (índice NRF de Drewnowski y Fulgoni, sin vitamina E) con cortes y topes propios que están en revisión profesional. No es una recomendación oficial. Versión: {{version}}.',
+    how: 'Criterio experimental de Come Feliz, en revisión profesional. No es una recomendación oficial.',
     setting: 'Semáforo de alimentos (experimental)',
     settingHint: 'Apagado de inicio. Un color con palabras junto a cada alimento con datos completos. Es un criterio experimental, en revisión profesional.',
   },

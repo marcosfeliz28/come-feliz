@@ -72,3 +72,34 @@ describe('every reason key exists in Spanish and English (audit 2026-12-07, entr
     }
   });
 });
+
+describe('16-b: sodium and saturated-fat caps (FSA «high» per 100 g)', () => {
+  // Rich in every nutrient the score encourages, so only the caps can keep it from green.
+  const rich = { fiber: 28, vitA: 900, vitC: 90, calcium: 1300, iron: 18, magnesium: 420, potassium: 4700, sugar: 0 };
+  const rated = (group: FoodQuality['group'], sodium: number, satFat: number) => ({
+    per100g: { kcal: 100, protein: 10, carbs: 1, fat: Math.max(satFat, 1) },
+    quality: { group, addedSugar: 'none' as const, nutrients: { ...rich, sodium, satFat } },
+  });
+
+  it('a value at the threshold does not cap; above it the food is never green', () => {
+    expect(evaluateFood(rated('veg', 600, 5))).toMatchObject({ light: 'green', rule: 'score' });
+    expect(evaluateFood(rated('veg', 601, 0))).toMatchObject({ light: 'yellow', rule: 'sodiumCap', reason: { kind: 'color', key: 'light.rule.sodiumCap' } });
+    expect(evaluateFood(rated('veg', 0, 5.1))).toMatchObject({ light: 'yellow', rule: 'satFatCap', reason: { kind: 'color', key: 'light.rule.satFatCap' } });
+  });
+
+  it('very high sodium or saturated fat: orange at most, dairy and protein foods included', () => {
+    expect(evaluateFood(rated('dairy', 1501, 0))).toMatchObject({ light: 'orange', rule: 'sodiumCap' });
+    expect(evaluateFood(rated('protein', 1500, 0))).toMatchObject({ light: 'yellow', rule: 'sodiumCap' });
+    expect(evaluateFood(rated('dairy', 100, 10.5))).toMatchObject({ light: 'orange', rule: 'satFatCap' });
+  });
+
+  it('never makes a color better, and a group cap keeps its own reason', () => {
+    const red = evaluateFood({ per100g: { kcal: 500, protein: 1, carbs: 60, fat: 30 }, quality: { group: 'treat', addedSugar: 'all', nutrients: { ...zeroNutrients, sugar: 50, satFat: 15, sodium: 2000 } } });
+    expect(red.light).toBe('red');
+    expect(evaluateFood(rated('processed', 1600, 0))).toMatchObject({ light: 'orange', rule: 'processedCap' });
+  });
+
+  it('without the caps (nutrientCaps: null) the engine is as before', () => {
+    expect(evaluateFood(rated('dairy', 1501, 10.5), { ...CRITERIA, nutrientCaps: null })).toMatchObject({ light: 'green', rule: 'score' });
+  });
+});

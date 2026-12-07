@@ -1727,6 +1727,8 @@ export const en: Translation = {
       treatCap: 'Sweet, dessert or snack: orange at most (experimental cap).',
       sweetenedCap: 'Sweetened roots, grains or cereals: orange at most (experimental cap).',
       deepFriedCap: 'Deep-fried, breaded or battered: orange at most (experimental cap).',
+      sodiumCap: 'It has a lot of sodium (salt): so it isn’t green, and with very much, orange at most (experimental cap).',
+      satFatCap: 'It has a lot of saturated fat: so it isn’t green, and with very much, orange at most (experimental cap).',
       alcohol: 'According to the World Health Organization, no level of alcohol consumption is safe for health.',
     },
     none: {
@@ -1738,7 +1740,7 @@ export const en: Translation = {
       invalidData: 'No color: its data has impossible values',
       invalidCriteria: 'No color: the criterion isn’t valid',
     },
-    missing: 'Missing: {{list}}. A missing value is not counted as zero.',
+    missing: 'We don’t have all of its nutrients yet (missing: {{list}}), so we’d rather not give it a color than guess. It says nothing bad about this food.',
     sugarRange: 'We don’t know how much of its sugar is added: if all of it were, it would be «{{worst}}»; if none, «{{best}}».',
     noGroupHint: 'Your own foods, recipes, AI photos, branded or scanned products and quick entries have no group, so they aren’t classified.',
     nutrient: {
@@ -1754,7 +1756,7 @@ export const en: Translation = {
       sugar: 'sugars',
       sodium: 'sodium',
     },
-    how: 'Come Feliz’s experimental criterion, not validated: it scores nutrients per 100 kcal (Drewnowski and Fulgoni’s NRF index, without vitamin E) with its own cut points and caps, under professional review. It isn’t an official recommendation. Version: {{version}}.',
+    how: 'Come Feliz’s experimental criterion, under professional review. It isn’t an official recommendation.',
     setting: 'Food traffic light (experimental)',
     settingHint: 'Off to start. A color with words next to each food with complete data. It’s an experimental criterion under professional review.',
   },

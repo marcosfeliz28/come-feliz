@@ -46,6 +46,8 @@ RULE = {
     'treatCap': 'Dulce o picadera: como máximo naranja',
     'sweetenedCap': 'Víveres, granos o cereales endulzados: como máximo naranja',
     'deepFriedCap': 'Frito en abundante aceite, empanizado o rebozado: como máximo naranja',
+    'sodiumCap': 'Sodio alto (> 600 mg/100 g): nunca verde; > 1500 mg: como máximo naranja',
+    'satFatCap': 'Grasa saturada alta (> 5 g/100 g): nunca verde; > 10 g: como máximo naranja',
     'alcohol': 'Alcohol: rojo, con mensaje propio',
     'missingNutrients': 'Faltan nutrientes (ausente no es cero)',
     'addedSugarUnknown': 'Depende del azúcar añadido',
