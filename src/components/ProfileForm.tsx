@@ -6,7 +6,7 @@ import { Text } from './typography';
 
 import { currentLocale } from '../i18n';
 import { formatNumber } from '../lib/format';
-import { DEFAULT_MACRO_STYLE } from '../lib/nutrition';
+import { DEFAULT_MACRO_STYLE, isUnderweight } from '../lib/nutrition';
 import type { ActivityLevel, GoalType, MacroStyle, Profile, Sex, UnitSystem } from '../lib/types';
 import { cmToFtIn, displayWeight, ftInToCm, inputWeightToKg, kgToLb, parseDecimal, weightUnit } from '../lib/units';
 import { calculatedGoalsProblem, MIN_AGE } from '../lib/validate';
@@ -121,6 +121,9 @@ export function useProfileForm(initial?: Profile | null) {
   };
 
   const aboutValid = !errors.birthYear && !errors.height && !errors.weight && !errors.adult;
+  // Point 68: with a BMI under 18.5 «Bajar» is not offered; a profile that already had it must pick another goal.
+  const underweight = !errors.height && !errors.weight && isUnderweight({ weightKg, heightCm });
+  const lossBlocked = underweight && values.goal === 'lose';
 
   const toProfile = (): Profile | null => {
     if (!aboutValid) return null;
@@ -151,6 +154,8 @@ export function useProfileForm(initial?: Profile | null) {
     setShowErrors,
     toProfile,
     goalsProblem,
+    underweight,
+    lossBlocked,
     adultConfirmed,
     setAdultConfirmed,
   };
@@ -361,6 +366,7 @@ export function MacroStyleFields({ form }: { form: ProfileFormState }) {
 
 export function GoalFields({ form }: { form: ProfileFormState }) {
   const { t } = useTranslation();
+  const c = useColors();
   const locale = currentLocale();
   const { values } = form;
   const rateLabel = (kg: number) => {
@@ -370,9 +376,22 @@ export function GoalFields({ form }: { form: ProfileFormState }) {
   return (
     <View style={{ gap: spacing.md }}>
       {GOALS.map((g) => (
-        <OptionCard key={g} title={t(`profile.goal.${g}`)} icon={GOAL_ICONS[g]} image={GOAL_OBJECTS[g]} selected={values.goal === g} onPress={() => form.set('goal', g)} />
+        <OptionCard
+          key={g}
+          title={t(`profile.goal.${g}`)}
+          icon={GOAL_ICONS[g]}
+          image={GOAL_OBJECTS[g]}
+          selected={values.goal === g}
+          disabled={g === 'lose' && form.underweight}
+          onPress={() => form.set('goal', g)}
+        />
       ))}
-      {values.goal !== 'maintain' && (
+      {form.underweight && (
+        <Text style={{ color: form.lossBlocked ? c.danger : c.textMuted, fontSize: font.body }} accessibilityLiveRegion="polite">
+          {t('profile.underweightLose')}
+        </Text>
+      )}
+      {values.goal !== 'maintain' && !form.lossBlocked && (
         <View style={{ gap: spacing.sm, marginTop: spacing.sm }}>
           <Small>{t('profile.rateTitle')}</Small>
           {(['slow', 'recommended', 'fast'] as const).map((key, i) => (

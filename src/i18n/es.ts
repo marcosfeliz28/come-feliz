@@ -34,6 +34,8 @@ export const es = {
     confirm: 'Confirmar',
   },
   macrosArea: {
+    invalidRate: "Escribe un ritmo por semana mayor que 0.",
+    underweightLose: "Con tu peso y tu estatura, la app no calcula metas para bajar de peso. Elige «Mantener» o «Subir»; si quieres cambiar tu peso, consulta con un profesional de la salud.",
     entryEyebrow: "Área Macros",
     entryTitle: "Una guía clara, a tu ritmo",
     entrySimple: "Simple · Gratis",
@@ -384,6 +386,7 @@ export const es = {
     coach: 'Coach',
   },
   profile: {
+    underweightLose: "Con tu peso y tu estatura, la app no calcula metas para bajar de peso. Elige «Mantener» o «Subir»; si quieres cambiar tu peso, consulta con un profesional de la salud.",
     name: '¿Cómo te llamas?',
     namePlaceholder: 'Tu nombre',
     sex: 'Sexo',
@@ -432,7 +435,7 @@ export const es = {
       balanced: 'Equilibrado',
     },
     macroStyleDesc: {
-      high_protein: 'Recomendado por el coach. Proteína cerca de la mitad de las calorías, carbohidratos entre el 20 y el 26 % y grasa el resto.',
+      high_protein: 'Recomendado por el coach. Proteína cerca de la mitad de las calorías, carbohidratos entre el 20 y el 26 % y grasa el resto, nunca más del 35 % (lo que sobre va a carbohidratos).',
       balanced: 'Reparto propio de la app, no una recomendación personal. Guía citada: las Guías Alimentarias de EE. UU. 2025–2030 dan un rango de proteína, no una cifra única; la app usa 1,6 g por kilo (el extremo alto de ese rango) y nunca más del 35 % de tus calorías en proteína. Decisión de la app: grasa el 27 % de las calorías y carbohidratos el resto (cerca de la mitad).',
     },
     highProteinNote: 'Es más proteína de lo que recomiendan las guías oficiales. Si tienes enfermedad de los riñones, estás embarazada o tomas medicamentos para la diabetes o la presión, habla antes con tu médico. Bebe suficiente agua.',
@@ -448,6 +451,16 @@ export const es = {
       recommended: 'Recomendado',
       fast: 'Rápido',
     },
+  },
+  goalNotes: {
+    floor: "Aplicamos un mínimo de {{floor}} kcal al día; con tus datos no recomendamos bajar más rápido. Con este mínimo, tu ritmo será de unos {{rate}} por semana.",
+    floorNoRate: "Aplicamos un mínimo de {{floor}} kcal al día; con tus datos no recomendamos bajar más rápido.",
+    noDeficit: "Tu gasto estimado ({{maintenance}} kcal) ya está cerca del mínimo de {{floor}} kcal que usa la app, así que no calculamos un déficit: tu meta es la de mantener. Si quieres bajar de peso, consulta con un profesional de la salud.",
+    underweight: "Con tu peso y tu estatura (IMC {{bmi}}) la app no calcula metas para bajar de peso; te mostramos las de mantener. Si quieres cambiar tu peso, consulta con un profesional de la salud.",
+    belowFloor: "Tu meta queda por debajo de {{floor}} kcal, el mínimo que la app usa para bajar de peso. Si tienes dudas, consulta con un profesional de la salud.",
+    rateCapped: "Escribiste {{requested}} por semana. Calculamos con {{applied}}, el ritmo máximo que usa la app para tu peso (para bajar, hasta el 1 % de tu peso y 1 kg por semana; para subir, hasta 0,5 kg por semana).",
+    proteinCeilingAdjusted: "Tu proteína queda en el {{protein}} % y no en el 50 %, por el tope de 3 g por kilo. Con un IMC de 30 o más la calculamos sobre un peso de referencia y no sobre tu peso total. Los carbohidratos quedan en el {{carbs}} % y la grasa en el {{fat}} %.",
+    pregnancy: "Si estás embarazada o dando el pecho, estas cifras no aplican: tus necesidades cambian. Consulta con un profesional de la salud antes de usarlas.",
   },
   onboarding: {
     welcomeBack: 'Volver',
@@ -615,6 +628,7 @@ export const es = {
     oilTip: 'La forma de preparar (frito, guisado, hervido) y el aceite cambian las calorías. Elige la opción que más se parece.',
   },
   food: {
+    otherEnergy: "Parte de las calorías de este alimento no viene de proteína, carbohidratos ni grasa (por ejemplo, del alcohol). Cuentan en tus calorías, pero no en tus macros.",
     eyebrowReview: 'Revisa la porción',
     eyebrowEdit: 'Lo que anotaste',
     serving: 'Porción',
@@ -978,6 +992,11 @@ export const es = {
     },
   },
   custom: {
+    macroSumOverServing: "Proteína, carbohidratos y grasa juntos pesan más que la porción: revisa los valores",
+    energyMismatchTitle: "Las calorías no cuadran con los macros",
+    energyMismatch: "Con estos macros saldrían unas {{expected}} kcal, pero escribiste {{kcal}} kcal. Revisa la etiqueta antes de guardar.",
+    saveAnyway: "Guardar igual",
+    review: "Revisar",
     macroOverServing: 'Más gramos que la porción entera: revisa el valor o el tamaño de la porción',
     kcalTooHigh: 'Más de 1000 kcal por 100 g: revisa las calorías y el tamaño de la porción',
     titleNew: 'Crear alimento',
@@ -1208,6 +1227,8 @@ export const es = {
     legal: 'Al comprar aceptas los Términos y la Política de privacidad.',
   },
   settings: {
+    goalsBelowFloor: "Esta meta está por debajo de {{floor}} kcal, el mínimo que la app usa al calcular metas. Si te la indicó un profesional, adelante; si no, considera subirla.",
+    goalsMacroMismatch: "Tus macros suman {{macroKcal}} kcal y tu meta es de {{kcal}} kcal. Ajusta las cifras para que cuadren.",
     modeTitle: 'Modo de la app',
     modeSimple: 'Sencillo',
     modeAdvanced: 'Avanzado',

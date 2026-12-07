@@ -1,5 +1,6 @@
+import { goalNotes, type GoalNote } from '../../lib/goalNotes';
 import { estimateMacros, type MacrosEstimateResult } from '../../lib/macrosEstimator';
-import { DEFAULT_MACRO_STYLE } from '../../lib/nutrition';
+import { DEFAULT_MACRO_STYLE, isUnderweight } from '../../lib/nutrition';
 import type { ActivityLevel, GoalType, Profile, Sex, UnitSystem } from '../../lib/types';
 import { ftInToCm, inputWeightToKg, kgToLb, parseDecimal } from '../../lib/units';
 
@@ -16,7 +17,37 @@ export type MacrosSimpleDraft = {
   weeklyRate: string;
 };
 
-export type GuestMacrosResult = MacrosEstimateResult | { ok: false; reason: 'missing_fields' };
+export type GuestMacrosResult =
+  | (Extract<MacrosEstimateResult, { ok: true }> & { notes: GoalNote[] })
+  | Exclude<MacrosEstimateResult, { ok: true }>
+  | { ok: false; reason: 'missing_fields' }
+  /** «Bajar» or «Subir» with a pace of 0 (or none): it would be maintenance without saying so (audit B2). */
+  | { ok: false; reason: 'invalid_rate' }
+  /** «Bajar» with a BMI under 18.5: not calculated (point 68). */
+  | { ok: false; reason: 'underweight_lose' };
+
+/**
+ * Safe maximum of the free weekly pace in Simple (point 68): losing, 1 % of body weight and never more than 1 kg;
+ * gaining, 0.5 kg. A faster pace typed in the field is calculated at this one, and the result says so.
+ */
+export const SIMPLE_MAX_LOSS_KG = 1;
+export const SIMPLE_MAX_LOSS_SHARE = 0.01;
+export const SIMPLE_MAX_GAIN_KG = 0.5;
+
+export function simpleMaxRateKg(goal: 'lose' | 'gain', weightKg: number): number {
+  if (goal === 'gain') return SIMPLE_MAX_GAIN_KG;
+  return Math.min(SIMPLE_MAX_LOSS_KG, Math.floor(weightKg * SIMPLE_MAX_LOSS_SHARE * 100) / 100);
+}
+
+/** True when the draft's weight and height give a BMI under 18.5 (Simple disables «Bajar»). */
+export function draftIsUnderweight(draft: MacrosSimpleDraft): boolean {
+  const heightCm = draft.units === 'metric'
+    ? parseDecimal(draft.heightCm)
+    : ftInToCm(parseDecimal(draft.heightFt), parseDecimal(draft.heightIn || '0'));
+  const weightKg = inputWeightToKg(parseDecimal(draft.weight), draft.units);
+  if (!Number.isFinite(heightCm) || !Number.isFinite(weightKg) || heightCm <= 0 || weightKg <= 0) return false;
+  return isUnderweight({ weightKg, heightCm });
+}
 
 /** Guests start empty so the calculator never invents personal data. */
 export function initialMacrosDraft(profile: Profile | null): MacrosSimpleDraft {
@@ -71,9 +102,14 @@ export function estimateGuestMacros(draft: MacrosSimpleDraft, existingProfile: P
   const weightKg = inputWeightToKg(parseDecimal(draft.weight), draft.units);
   const weeklyRateKg = draft.goal === 'maintain' ? 0 : inputWeightToKg(parseDecimal(draft.weeklyRate), draft.units);
 
-  if (!Number.isInteger(birthYear) || !Number.isFinite(heightCm) || !Number.isFinite(weightKg) || !Number.isFinite(weeklyRateKg)) {
+  if (!Number.isInteger(birthYear) || !Number.isFinite(heightCm) || !Number.isFinite(weightKg)) {
     return { ok: false, reason: 'missing_fields' };
   }
+  if (draft.goal !== 'maintain' && !(weeklyRateKg > 0)) return { ok: false, reason: 'invalid_rate' };
+  if (draft.goal === 'lose' && isUnderweight({ weightKg, heightCm })) return { ok: false, reason: 'underweight_lose' };
+  const maxRateKg = draft.goal === 'maintain' ? 0 : simpleMaxRateKg(draft.goal, weightKg);
+  const requestedKg = Math.round(weeklyRateKg * 100) / 100;
+  const rateCapped = draft.goal !== 'maintain' && requestedKg > maxRateKg;
 
   const baseProfile: Profile = {
     ...(existingProfile?.name ? { name: existingProfile.name } : {}),
@@ -83,10 +119,17 @@ export function estimateGuestMacros(draft: MacrosSimpleDraft, existingProfile: P
     weightKg: Math.round(weightKg * 100) / 100,
     activity: draft.activity,
     goal: draft.goal,
-    weeklyRateKg: Math.round(weeklyRateKg * 100) / 100,
+    weeklyRateKg: rateCapped ? maxRateKg : requestedKg,
     units: draft.units,
     macroStyle: existingProfile?.macroStyle ?? DEFAULT_MACRO_STYLE,
   };
 
-  return estimateMacros(baseProfile, { weightKg: baseProfile.weightKg, activity: baseProfile.activity, goal: baseProfile.goal }, now);
+  const outcome = estimateMacros(baseProfile, { weightKg: baseProfile.weightKg, activity: baseProfile.activity, goal: baseProfile.goal }, now);
+  if (!outcome.ok) return outcome;
+  // The guest always gets the notes of the onboarding (point 73): pace, minimum, ceiling, high protein, pregnancy.
+  const notes: GoalNote[] = [
+    ...(rateCapped ? [{ kind: 'rateCapped' as const, requestedKg, appliedKg: maxRateKg }] : []),
+    ...goalNotes(outcome.profile, now, { includeHighProtein: true }),
+  ];
+  return { ...outcome, notes };
 }

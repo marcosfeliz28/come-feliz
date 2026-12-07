@@ -98,7 +98,8 @@ describe('weekly review (improvement 3)', () => {
 
   it('never proposes eating less when the person ate under the minimum or well under the goal', () => {
     // 826 kcal a day on average: meals are missing, or they already eat very little.
-    expect(proposeGoals({ expenditureKcal: 1130, avgIntake: 826, profile, goals: appGoals(1450) })).toEqual({ kind: 'lowIntake', target: 1200 });
+    // Point 67: with an expenditure under the minimum, the target is the expenditure (never the 1200 minimum above it).
+    expect(proposeGoals({ expenditureKcal: 1130, avgIntake: 826, profile, goals: appGoals(1450) })).toEqual({ kind: 'lowIntake', target: 1130 });
     // 1300 kcal against a 2000 goal (under 70 %).
     expect(proposeGoals({ expenditureKcal: 1700, avgIntake: 1300, profile, goals: appGoals(2000) })).toMatchObject({ kind: 'lowIntake' });
     // Raising the goal is still proposed.

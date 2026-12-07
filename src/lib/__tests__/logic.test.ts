@@ -102,20 +102,20 @@ describe('nutrition', () => {
     // 95 kg, sedentary, losing 0.5 kg a week: 1,690 kcal → 211 g protein, 97 g carbohydrates, 51 g fat.
     expect(calculateGoals(cases[0], NOW)).toMatchObject({ kcal: 1690, protein: 211, carbs: 97, fat: 51 });
   });
-  it('never more than 3 g of protein per kg: the freed calories go to carbohydrates up to 26 %, then fat', () => {
+  it('never more than 3 g of protein per kg: the freed calories go to carbohydrates up to 26 %, then fat up to 35 %, then carbohydrates', () => {
     const active: Profile = { ...profile, goal: 'maintain', weeklyRateKg: 0, activity: 'active' };
     const g = calculateGoals(active, NOW);
     expect(g.protein).toBe(240); // 50 % would be 297 g for 80 kg
     expect(proteinCeilingApplies(active, NOW)).toBe(true);
     const share = macroEnergyShare(g);
     expect(share.carbs).toBeGreaterThanOrEqual(0.2);
-    expect(share.carbs).toBeLessThanOrEqual(0.261);
+    expect(share.fat).toBeLessThanOrEqual(0.351); // point 72: fat never above 35 %, carbohydrates take the rest
     // The resolution's example: 60 kg and 2,400 kcal → 180 g protein (30 %), not 50 %.
     const light: Profile = { ...profile, weightKg: 60, heightCm: 175, birthYear: 1996, goal: 'maintain', weeklyRateKg: 0, activity: 'moderate' };
     const l = calculateGoals(light, NOW);
-    expect(l).toMatchObject({ kcal: 2400, protein: 180, carbs: 156, fat: 117 });
-    expect(macroPercents(l).carbs).toBe(26);
-    expect(macroPercents(l).fat).toBeLessThan(47); // was 47 % when everything went to fat
+    // Point 72: fat stops at 35 % (93 g) instead of 117 g (44 %); carbohydrates take the rest.
+    expect(l).toMatchObject({ kcal: 2400, protein: 180, carbs: 211, fat: 93 });
+    expect(macroPercents(l)).toEqual({ protein: 30, carbs: 35, fat: 35 });
     expect(proteinCeilingApplies({ ...profile, weightKg: 95, activity: 'sedentary' }, NOW)).toBe(false);
   });
   describe('D05: the 500 g protein maximum is the app\'s storage limit, not a clinical one', () => {
@@ -146,7 +146,8 @@ describe('nutrition', () => {
     });
 
     it('a real profile that reaches it: the goal stays at 500 g, can be saved, and the app names the reason', () => {
-      const big: Profile = { ...profile, sex: 'male', birthYear: 2000, heightCm: 200, weightKg: 200, activity: 'very_active', goal: 'gain', weeklyRateKg: 0.5, macroStyle: 'high_protein' };
+      // 190 kg and 250 cm (BMI 30.4): protein is calculated on 187.5 kg (point 72), and 3 g/kg is still above 500 g.
+      const big: Profile = { ...profile, sex: 'male', birthYear: 2000, heightCm: 250, weightKg: 190, activity: 'very_active', goal: 'gain', weeklyRateKg: 0.5, macroStyle: 'high_protein' };
       const g = calculateGoals(big, NOW);
       expect(g.kcal).toBeGreaterThan(4008);
       expect(g.protein).toBe(500);

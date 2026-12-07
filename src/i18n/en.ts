@@ -36,6 +36,8 @@ export const en: Translation = {
     confirm: 'Confirm',
   },
   macrosArea: {
+    invalidRate: "Enter a weekly pace greater than 0.",
+    underweightLose: "With your weight and height, the app does not calculate weight-loss goals. Choose “Maintain” or “Gain”; if you want to change your weight, talk to a health professional.",
     entryEyebrow: "Macros",
     entryTitle: "Clear guidance, at your pace",
     entrySimple: "Simple · Free",
@@ -386,6 +388,7 @@ export const en: Translation = {
     coach: 'Coach',
   },
   profile: {
+    underweightLose: "With your weight and height, the app does not calculate weight-loss goals. Choose “Maintain” or “Gain”; if you want to change your weight, talk to a health professional.",
     name: 'What’s your name?',
     namePlaceholder: 'Your name',
     sex: 'Sex',
@@ -434,7 +437,7 @@ export const en: Translation = {
       balanced: 'Balanced',
     },
     macroStyleDesc: {
-      high_protein: 'Recommended by the coach. Protein at about half of your calories, carbohydrates at 20–26 % and fat for the rest.',
+      high_protein: 'Recommended by the coach. Protein at about half of your calories, carbohydrates at 20–26 % and fat for the rest, never above 35 % (anything left over goes to carbohydrates).',
       balanced: 'The app’s own split, not personal advice. Cited guideline: the Dietary Guidelines for Americans 2025–2030 give a protein range, not a single figure; the app uses 1.6 g per kg (the top of that range) and never more than 35 % of your calories as protein. The app’s own choice: fat at 27 % of calories and carbohydrates for the rest (about half).',
     },
     highProteinNote: 'This is more protein than official guidelines recommend. If you have kidney disease, are pregnant, or take medication for diabetes or blood pressure, talk to your doctor first. Drink enough water.',
@@ -450,6 +453,16 @@ export const en: Translation = {
       recommended: 'Recommended',
       fast: 'Fast',
     },
+  },
+  goalNotes: {
+    floor: "We applied a minimum of {{floor}} kcal a day; with your data we do not recommend losing faster. With this minimum, your pace will be about {{rate}} a week.",
+    floorNoRate: "We applied a minimum of {{floor}} kcal a day; with your data we do not recommend losing faster.",
+    noDeficit: "Your estimated expenditure ({{maintenance}} kcal) is already close to the app’s minimum of {{floor}} kcal, so we do not calculate a deficit: your goal is the maintenance one. If you want to lose weight, talk to a health professional.",
+    underweight: "With your weight and height (BMI {{bmi}}) the app does not calculate weight-loss goals; we show you the maintenance ones. If you want to change your weight, talk to a health professional.",
+    belowFloor: "Your goal is below {{floor}} kcal, the minimum the app uses for weight loss. If you have questions, talk to a health professional.",
+    rateCapped: "You entered {{requested}} a week. We calculated with {{applied}}, the fastest pace the app uses for your weight (losing: up to 1 % of your weight and 1 kg a week; gaining: up to 0.5 kg a week).",
+    proteinCeilingAdjusted: "Your protein is {{protein}} % instead of 50 %, because of the ceiling of 3 g per kg. With a BMI of 30 or more we calculate it on a reference weight, not on your total weight. Carbohydrates are {{carbs}} % and fat {{fat}} %.",
+    pregnancy: "If you are pregnant or breastfeeding, these numbers do not apply: your needs change. Talk to a health professional before using them.",
   },
   onboarding: {
     welcomeBack: 'Go back',
@@ -617,6 +630,7 @@ export const en: Translation = {
     oilTip: 'How it’s cooked (fried, stewed, boiled) and the oil change the calories. Pick the closest option.',
   },
   food: {
+    otherEnergy: "Some of this food’s calories do not come from protein, carbohydrates or fat (alcohol, for example). They count in your calories, but not in your macros.",
     eyebrowReview: 'Check the serving',
     eyebrowEdit: 'What you logged',
     serving: 'Serving',
@@ -980,6 +994,11 @@ export const en: Translation = {
     },
   },
   custom: {
+    macroSumOverServing: "Protein, carbohydrates and fat together weigh more than the serving: check the values",
+    energyMismatchTitle: "Calories do not match the macros",
+    energyMismatch: "These macros would give about {{expected}} kcal, but you entered {{kcal}} kcal. Check the label before saving.",
+    saveAnyway: "Save anyway",
+    review: "Review",
     macroOverServing: 'More grams than the whole serving: check the value or the serving size',
     kcalTooHigh: 'More than 1000 kcal per 100 g: check the calories and the serving size',
     titleNew: 'Create food',
@@ -1210,6 +1229,8 @@ export const en: Translation = {
     legal: 'By purchasing you accept the Terms and the Privacy Policy.',
   },
   settings: {
+    goalsBelowFloor: "This goal is below {{floor}} kcal, the minimum the app uses when calculating goals. If a professional gave it to you, go ahead; if not, consider raising it.",
+    goalsMacroMismatch: "Your macros add up to {{macroKcal}} kcal and your goal is {{kcal}} kcal. Adjust the numbers so they match.",
     modeTitle: 'App mode',
     modeSimple: 'Simple',
     modeAdvanced: 'Advanced',

@@ -2,8 +2,10 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { GoalNotes } from '../components/GoalNotes';
 import { ActivityFields, AboutYouFields, GoalFields, GoalsProblemNote, MacroStyleFields, useProfileForm } from '../components/ProfileForm';
 import { Button, Card, Screen, SectionTitle, Small } from '../components/ui';
+import { goalNotes } from '../lib/goalNotes';
 import { useApp } from '../store/app';
 import { spacing } from '../theme';
 
@@ -14,6 +16,7 @@ export default function ProfileScreen() {
   const saveProfile = useApp((s) => s.saveProfile);
   const form = useProfileForm(profile);
   const [saving, setSaving] = useState(false);
+  const candidate = form.toProfile();
 
   const save = async () => {
     const next = form.toProfile();
@@ -21,7 +24,7 @@ export default function ProfileScreen() {
       form.setShowErrors(true);
       return;
     }
-    if (form.goalsProblem) return;
+    if (form.goalsProblem || form.lossBlocked) return;
     setSaving(true);
     try {
       await saveProfile(next);
@@ -41,6 +44,8 @@ export default function ProfileScreen() {
       <SectionTitle>{t('profile.goalTitle')}</SectionTitle>
       <GoalFields form={form} />
       <GoalsProblemNote form={form} />
+      {/* What the calculation does with this profile (minimum, real pace, ceiling) and the pregnancy note (points 67, 68). */}
+      {candidate && !form.lossBlocked && <GoalNotes notes={goalNotes(candidate, undefined, { calculated: !goals?.custom })} units={candidate.units} />}
       <SectionTitle>{t('profile.macroTitle')}</SectionTitle>
       <MacroStyleFields form={form} />
       {goals?.custom && <Small>{t('settings.goalsHint')}</Small>}

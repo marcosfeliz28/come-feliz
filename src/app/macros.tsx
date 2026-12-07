@@ -7,6 +7,7 @@ import { MacrosSimple } from '../components/macros/MacrosSimple';
 import { PageHeader, Screen, Segmented } from '../components/ui';
 import { FEATURES } from '../config';
 import type { AccessDecision } from '../lib/accessContract';
+import { goalNotes, type GoalNote } from '../lib/goalNotes';
 import { calculateGoals } from '../lib/nutrition';
 import type { Goals } from '../lib/types';
 import { useApp } from '../store/app';
@@ -33,9 +34,12 @@ export default function MacrosScreen() {
   const profile = useApp((state) => state.profile);
   const storedGoals = useApp((state) => state.goals);
   const [mode, setMode] = useState<MacrosMode>('simple');
-  const [ephemeralGoals, setEphemeralGoals] = useState<Goals | null>(null);
+  const [ephemeral, setEphemeral] = useState<{ goals: Goals; notes: readonly GoalNote[] } | null>(null);
   const existingGoals = storedGoals ?? (profile ? calculateGoals(profile) : null);
-  const advancedGoals = ephemeralGoals ?? existingGoals;
+  // Goals set by hand only get the notes that do not depend on the calculation (pregnancy, high protein).
+  const existingNotes = profile ? goalNotes(profile, undefined, { calculated: !existingGoals?.custom, includeHighProtein: true }) : [];
+  const advancedGoals = ephemeral?.goals ?? existingGoals;
+  const advancedNotes = ephemeral?.notes ?? existingNotes;
 
   return (
     <Screen dense>
@@ -52,12 +56,14 @@ export default function MacrosScreen() {
       />
       {/* Both branches stay mounted so an ida/vuelta never discards the guest's ephemeral result. */}
       <View style={mode === 'simple' ? undefined : { display: 'none' }}>
-        <MacrosSimple baseProfile={profile} initialGoals={existingGoals} onResult={setEphemeralGoals} />
+        <MacrosSimple baseProfile={profile} initialGoals={existingGoals} initialNotes={existingNotes} onResult={(goals, notes) => setEphemeral({ goals, notes })} />
       </View>
       <View style={mode === 'advanced' ? undefined : { display: 'none' }}>
         <MacrosAdvanced
           decision={FEATURES.qaMacrosAdvanced ? MACROS_ADVANCED_QA_LOCAL : MACROS_ADVANCED_UNAVAILABLE}
           goals={advancedGoals}
+          notes={advancedNotes}
+          units={profile?.units ?? 'metric'}
         />
       </View>
     </Screen>

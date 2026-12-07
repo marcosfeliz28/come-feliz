@@ -124,7 +124,8 @@ export function proposeGoals(input: { expenditureKcal: number; avgIntake: number
   const { expenditureKcal, avgIntake, profile, goals } = input;
   const dailyDelta = (profile.weeklyRateKg * KCAL_PER_KG) / 7;
   let target = expenditureKcal;
-  if (profile.goal === 'lose') target = Math.max(expenditureKcal - dailyDelta, MIN_KCAL[profile.sex]);
+  // The minimum only shortens a deficit: losing never proposes more than the expenditure (point 67).
+  if (profile.goal === 'lose') target = Math.min(expenditureKcal, Math.max(expenditureKcal - dailyDelta, MIN_KCAL[profile.sex]));
   else if (profile.goal === 'gain') target = expenditureKcal + dailyDelta;
   target = Math.round(target / 10) * 10;
 

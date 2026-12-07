@@ -4,8 +4,10 @@ import { View } from 'react-native';
 
 import { currentLocale } from '../../i18n';
 import type { AccessDecision } from '../../lib/accessContract';
+import type { GoalNote } from '../../lib/goalNotes';
 import { macroPercents } from '../../lib/nutrition';
-import type { Goals } from '../../lib/types';
+import type { Goals, UnitSystem } from '../../lib/types';
+import { GoalNotes } from '../GoalNotes';
 import { font, radius, spacing, useColors } from '../../theme';
 import { Text } from '../typography';
 import { Body, Card, SectionTitle, Small } from '../ui';
@@ -21,14 +23,20 @@ function advancedNav(t: ReturnType<typeof useTranslation>['t']): readonly Macros
   ];
 }
 
-export function MacrosAdvanced({ decision, goals }: { decision: AccessDecision; goals: Goals | null }) {
+export function MacrosAdvanced({ decision, goals, notes = [], units = 'metric' }: {
+  decision: AccessDecision;
+  goals: Goals | null;
+  /** The notes of these goals (minimum, real pace, ceiling, pregnancy), the same as Simple and the profile. */
+  notes?: readonly GoalNote[];
+  units?: UnitSystem;
+}) {
   const { t } = useTranslation();
   const [view, setView] = useState<AdvancedView>('goals');
   const unlocked = decision.access === 'granted';
 
   return (
     <View style={{ gap: spacing.lg }}>
-      {!unlocked ? <LockedAdvanced decision={decision} /> : goals ? <AdvancedContent view={view} goals={goals} /> : <AdvancedEmpty />}
+      {!unlocked ? <LockedAdvanced decision={decision} /> : goals ? <AdvancedContent view={view} goals={goals} notes={notes} units={units} /> : <AdvancedEmpty />}
       <MacrosAreaNav items={advancedNav(t)} value={view} onChange={setView} />
     </View>
   );
@@ -79,7 +87,7 @@ function LockedAdvanced({ decision }: { decision: AccessDecision }) {
   );
 }
 
-function AdvancedContent({ view, goals }: { view: AdvancedView; goals: Goals }) {
+function AdvancedContent({ view, goals, notes, units }: { view: AdvancedView; goals: Goals; notes: readonly GoalNote[]; units: UnitSystem }) {
   const { t } = useTranslation();
   const c = useColors();
   const split = macroPercents(goals);
@@ -90,6 +98,7 @@ function AdvancedContent({ view, goals }: { view: AdvancedView; goals: Goals }) 
         <Text style={{ color: c.text, fontSize: 38, fontWeight: '800' }}>{goals.kcal.toLocaleString(currentLocale() === 'en' ? 'en-US' : 'es-DO')}</Text>
         <Small>{t('macrosArea.goalsDaily')}</Small>
         <Small>{t('macrosArea.goalsEditing')}</Small>
+        <GoalNotes notes={notes} units={units} />
       </Card>
     );
   }

@@ -290,7 +290,11 @@ describe('d. goals formula and validators', () => {
         if (!sanitizeGoals(JSON.parse(JSON.stringify(g)))) failures.push(`seed=${SEED + 5} i=${i}: accepted goals do not restore ${JSON.stringify(g)}`);
         const energy = g.protein * 4 + g.carbs * 4 + g.fat * 9;
         if (Math.abs(energy - g.kcal) > 15) failures.push(`seed=${SEED + 5} i=${i}: macros give ${energy} kcal for a ${g.kcal} goal (${JSON.stringify(p)})`);
-        if (p.goal === 'lose' && g.kcal < (p.sex === 'male' ? 1500 : 1200)) failures.push(`below the minimum when losing`);
+        // Point 67: losing stays at or above the minimum unless the expenditure itself is under it; never above maintaining.
+        const maintain = calculateGoals({ ...p, goal: 'maintain', weeklyRateKg: 0 }, now).kcal;
+        if (p.goal === 'lose' && g.kcal < Math.min(maintain, p.sex === 'male' ? 1500 : 1200)) failures.push(`below the minimum when losing`);
+        if (p.goal === 'lose' && g.kcal > maintain) failures.push(`losing above maintaining`);
+        if (p.goal === 'gain' && g.kcal < maintain) failures.push(`gaining below maintaining`);
         if (g.protein > p.weightKg * 3 + 0.5 && (p.macroStyle ?? 'high_protein') === 'high_protein') failures.push(`protein above 3 g/kg`);
       }
       // a profile that round-trips through storage stays the same

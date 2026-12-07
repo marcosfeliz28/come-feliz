@@ -517,6 +517,7 @@ export function OptionCard({
   onPress,
   icon,
   image,
+  disabled = false,
 }: {
   title: string;
   subtitle?: string;
@@ -525,15 +526,20 @@ export function OptionCard({
   icon?: IconName;
   /** An approved object picture (decorative) in place of the icon; the title stays the accessible name. */
   image?: ImageSourcePropType;
+  /** Not available right now (e.g. «Bajar» with a BMI under 18.5): dimmed and not pressable; the screen says why. */
+  disabled?: boolean;
 }) {
   const c = useColors();
   return (
     <Pressable
       accessibilityRole="radio"
-      accessibilityState={{ checked: selected }}
+      accessibilityState={{ checked: selected, disabled }}
       aria-checked={selected}
+      aria-disabled={disabled}
+      disabled={disabled}
       onPress={onPress}
       style={{
+        opacity: disabled ? 0.5 : 1,
         flexDirection: 'row',
         alignItems: 'center',
         gap: spacing.md,

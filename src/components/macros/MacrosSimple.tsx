@@ -2,14 +2,16 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useWindowDimensions, View } from 'react-native';
 
+import type { GoalNote } from '../../lib/goalNotes';
 import { macroPercents } from '../../lib/nutrition';
 import { currentLocale } from '../../i18n';
+import { GoalNotes } from '../GoalNotes';
 import type { ActivityLevel, GoalType, Goals, Profile, Sex, UnitSystem } from '../../lib/types';
 import { ftInToCm, inputWeightToKg, kgToLb, parseDecimal } from '../../lib/units';
 import { font, radius, spacing, useColors } from '../../theme';
 import { Text } from '../typography';
 import { Body, Button, Card, Field, OptionCard, SectionTitle, Segmented, Small } from '../ui';
-import { estimateGuestMacros, formatWeeklyRate, initialMacrosDraft, type MacrosSimpleDraft } from './guestMacros';
+import { draftIsUnderweight, estimateGuestMacros, formatWeeklyRate, initialMacrosDraft, type MacrosSimpleDraft } from './guestMacros';
 import { MacrosAreaNav, type MacrosAreaNavItem } from './MacrosAreaNav';
 
 type SimpleView = 'estimate' | 'result' | 'help';
@@ -32,9 +34,9 @@ function activities(t: ReturnType<typeof useTranslation>['t']): { value: Activit
   ];
 }
 
-function goalChoices(t: ReturnType<typeof useTranslation>['t']): { value: GoalType; title: string }[] {
+function goalChoices(t: ReturnType<typeof useTranslation>['t'], loseDisabled: boolean): { value: GoalType; title: string; disabled?: boolean }[] {
   return [
-    { value: 'lose', title: t('macrosArea.lose') },
+    { value: 'lose', title: t('macrosArea.lose'), disabled: loseDisabled },
     { value: 'maintain', title: t('macrosArea.maintain') },
     { value: 'gain', title: t('macrosArea.gain') },
   ];
@@ -43,11 +45,14 @@ function goalChoices(t: ReturnType<typeof useTranslation>['t']): { value: GoalTy
 export function MacrosSimple({
   baseProfile,
   initialGoals,
+  initialNotes = [],
   onResult,
 }: {
   baseProfile: Profile | null;
   initialGoals: Goals | null;
-  onResult: (goals: Goals) => void;
+  /** The notes that go with `initialGoals` (minimum, ceiling, pregnancy…). */
+  initialNotes?: readonly GoalNote[];
+  onResult: (goals: Goals, notes: readonly GoalNote[]) => void;
 }) {
   const { t } = useTranslation();
   const c = useColors();
@@ -55,7 +60,9 @@ export function MacrosSimple({
   const [view, setView] = useState<SimpleView>('estimate');
   const [draft, setDraft] = useState<MacrosSimpleDraft>(() => initialMacrosDraft(baseProfile));
   const [result, setResult] = useState<Goals | null>(initialGoals);
-  const [error, setError] = useState<Exclude<ReturnType<typeof estimateGuestMacros>, { ok: true }> | null>(null);
+  const [notes, setNotes] = useState<readonly GoalNote[]>(initialNotes);
+  const underweight = draftIsUnderweight(draft);
+  const [error, setError] = useState<SimpleError | null>(null);
   const compact = width < 370 || fontScale > 1.15;
   const set = <K extends keyof MacrosSimpleDraft>(key: K, value: MacrosSimpleDraft[K]) => setDraft((current) => ({ ...current, [key]: value }));
 
@@ -92,7 +99,8 @@ export function MacrosSimple({
     }
     setError(null);
     setResult(outcome.goals);
-    onResult(outcome.goals);
+    setNotes(outcome.notes);
+    onResult(outcome.goals, outcome.notes);
     setView('result');
   };
 
@@ -138,7 +146,8 @@ export function MacrosSimple({
             )}
             <Field label={t('macrosArea.weight')} suffix={draft.units === 'metric' ? 'kg' : 'lb'} value={draft.weight} onChangeText={(value) => set('weight', value)} keyboardType="decimal-pad" />
             <ChoiceGrid title={t('macrosArea.activity')} compact options={activities(t)} value={draft.activity} onChange={(value) => set('activity', value)} />
-            <ChoiceGrid title={t('macrosArea.goal')} compact options={goalChoices(t)} value={draft.goal} onChange={(value) => set('goal', value)} />
+            <ChoiceGrid title={t('macrosArea.goal')} compact options={goalChoices(t, underweight)} value={draft.goal} onChange={(value) => set('goal', value)} />
+            {underweight ? <Small style={draft.goal === 'lose' ? { color: c.danger } : undefined}>{t('macrosArea.underweightLose')}</Small> : null}
             {draft.goal && draft.goal !== 'maintain' ? (
               <Field
                 label={t('macrosArea.weeklyRate')}
@@ -148,17 +157,13 @@ export function MacrosSimple({
                 keyboardType="decimal-pad"
               />
             ) : null}
-            {error ? <Body style={{ color: c.danger }}>{error.reason === 'missing_fields'
-              ? t('macrosArea.missingFields')
-              : error.reason === 'invalid_profile'
-                ? t('macrosArea.invalidProfile')
-                : t('macrosArea.invalidGoal', { field: t(error.field === 'kcal' ? 'macros.calories' : 'macros.' + error.field).toLocaleLowerCase() })}</Body> : null}
+            {error ? <Body style={{ color: c.danger }}>{errorText(error, t)}</Body> : null}
             <Button title={t('macrosArea.calculate')} icon="calculator-outline" onPress={calculate} />
           </Card>
         </>
       )}
 
-      {view === 'result' && (result ? <MacrosResult goals={result} onAdjust={() => setView('estimate')} /> : <EmptyResult onEstimate={() => setView('estimate')} />)}
+      {view === 'result' && (result ? <MacrosResult goals={result} notes={notes} units={draft.units} onAdjust={() => setView('estimate')} /> : <EmptyResult onEstimate={() => setView('estimate')} />)}
 
       {view === 'help' && (
         <Card style={{ gap: spacing.md, backgroundColor: c.primarySoft }}>
@@ -173,9 +178,26 @@ export function MacrosSimple({
   );
 }
 
+type SimpleError = Exclude<ReturnType<typeof estimateGuestMacros>, { ok: true }>;
+
+function errorText(error: SimpleError, t: ReturnType<typeof useTranslation>['t']): string {
+  switch (error.reason) {
+    case 'missing_fields':
+      return t('macrosArea.missingFields');
+    case 'invalid_profile':
+      return t('macrosArea.invalidProfile');
+    case 'invalid_rate':
+      return t('macrosArea.invalidRate');
+    case 'underweight_lose':
+      return t('macrosArea.underweightLose');
+    case 'goal_out_of_range':
+      return t('macrosArea.invalidGoal', { field: t(error.field === 'kcal' ? 'macros.calories' : 'macros.' + error.field).toLocaleLowerCase() });
+  }
+}
+
 function ChoiceGrid<T extends string>({ title, options, value, onChange, compact }: {
   title: string;
-  options: { value: T; title: string; subtitle?: string }[];
+  options: { value: T; title: string; subtitle?: string; disabled?: boolean }[];
   value: T | '';
   onChange: (value: T) => void;
   compact: boolean;
@@ -188,7 +210,7 @@ function ChoiceGrid<T extends string>({ title, options, value, onChange, compact
       <View style={compact ? { flexDirection: 'column', gap: spacing.sm } : { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
         {options.map((option) => (
           <View key={option.value} style={compact ? { alignSelf: 'stretch' } : { flexGrow: 1, flexBasis: 120 }}>
-            <OptionCard title={option.title} subtitle={option.subtitle} selected={value === option.value} onPress={() => onChange(option.value)} />
+            <OptionCard title={option.title} subtitle={option.subtitle} selected={value === option.value} disabled={option.disabled} onPress={() => onChange(option.value)} />
           </View>
         ))}
       </View>
@@ -207,7 +229,7 @@ function EmptyResult({ onEstimate }: { onEstimate: () => void }) {
   );
 }
 
-function MacrosResult({ goals, onAdjust }: { goals: Goals; onAdjust: () => void }) {
+function MacrosResult({ goals, notes, units, onAdjust }: { goals: Goals; notes: readonly GoalNote[]; units: UnitSystem; onAdjust: () => void }) {
   const { t } = useTranslation();
   const c = useColors();
   const percentages = macroPercents(goals);
@@ -225,6 +247,8 @@ function MacrosResult({ goals, onAdjust }: { goals: Goals; onAdjust: () => void 
         <MacroMetric label={t('macros.carbs')} value={goals.carbs} percent={percentages.carbs} color={c.carbs} />
         <MacroMetric label={t('macros.fat')} value={goals.fat} percent={percentages.fat} color={c.fat} />
       </View>
+      {/* The same notes as the onboarding (points 67, 68, 73): pace, minimum, ceiling, high protein and pregnancy. */}
+      <GoalNotes notes={notes} units={units} />
       <Small>{t('macrosArea.resultNotice')}</Small>
       <Button title={t('macrosArea.adjust')} variant="secondary" onPress={onAdjust} />
     </Card>
