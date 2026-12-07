@@ -280,6 +280,20 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     }
   });
 
+  it('opens the right approved pair from a curated map region', async () => {
+    const id = 'cf-sw15-cable-curl';
+    const pair = SW15_APPROVED_CATALOG_POSES[id]!;
+    await mount(<WorkoutMapScreen />);
+    const region = sw15ActiveRegions('front').find(item => item.id === 'biceps')!;
+    await press(region.es);
+    await press(ownExercise(id)!.name.es);
+    const params = lastDetailRoute();
+    expect(params).toMatchObject({ id, context: 'map', side: 'front', zone: 'biceps' });
+    Object.assign(mockParams, params);
+    await mount(<WorkoutExerciseScreen />);
+    expect(view().findAll(n => n.props.accessibilityLabel === pair.start.alt.es && n.props.source === pair.start.source).length).toBeGreaterThan(0);
+  });
+
   it('el mapa cambia lado e idioma y pasa a la ficha solo IDs propios de la zona elegida', async () => {
     await mount(<WorkoutMapScreen />);
     await press('Espalda');
@@ -359,8 +373,12 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     expect(sw15ActiveRegions('back').map((r) => r.id)).toEqual(['deltoide-lateral', 'deltoide-posterior', 'triceps', 'dorsal', 'gluteos', 'abductores', 'isquiotibiales', 'pantorrillas']);
     expect(sw15RegionExercises('deltoide-frontal', 'all', 'es')).toEqual([]);
     expect(sw15RegionExercises('tibial', 'all', 'es')).toEqual([]);
-    expect(sw15RegionExercises('soleo', 'all', 'es').map((e) => e.id)).toEqual(['pantorrilla-en-maquina-sentado']);
-    expect(sw15RegionExercises('abductores', 'all', 'es').map((e) => e.id)).toEqual(['abduccion-en-maquina']);
+    expect(sw15RegionExercises('soleo', 'all', 'es').map((e) => e.id).sort()).toEqual([
+      'cf-sw15-dumbbell-calf-raise', 'cf-sw15-machine-calf-raise', 'cf-sw15-seated-single-leg-dumbbell-calf-raise', 'pantorrilla-en-maquina-sentado',
+    ]);
+    expect(sw15RegionExercises('abductores', 'all', 'es').map((e) => e.id).sort()).toEqual([
+      'abduccion-en-maquina', 'cf-sw15-banded-fire-hydrant', 'cf-sw15-banded-lateral-walk', 'cf-sw15-banded-standing-hip-abduction', 'cf-sw15-side-lying-hip-abduction',
+    ]);
   });
 
   it.each([['front', 'tibial', 'Tibial anterior'], ['back', 'trapecio', 'Trapecio']])('ignora una zona inactiva por enlace y no ofrece resultados (%s)', async (side, zone, name) => {
@@ -419,13 +437,18 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     expect(tileLabels).toEqual(expected.map((exercise) => exercise.name[locale]));
     const quad = sw15ActiveRegions('front').find((item) => item.id === 'cuadriceps')!;
     await press(quad[locale]);
-    expect(visibleText(count()!)).toBe(locale === 'es' ? '1 ejercicio directo' : '1 targeted exercise');
+    expect(visibleText(count()!)).toBe(locale === 'es' ? '5 ejercicios directos' : '5 targeted exercises');
     await press('Cardio');
     expect(visibleText(count()!)).toBe(locale === 'es' ? '0 ejercicios directos' : '0 targeted exercises');
     expect(screenText()).toContain(locale === 'es'
       ? 'Todavía no hay ejercicios verificados para esta zona y filtro.'
       : 'There are no verified exercises for this area and filter yet.');
     expect(() => control(ownExercise('extension-de-rodilla')!.name[locale])).toThrow();
+    await press(locale === 'es' ? 'Espalda' : 'Rear');
+    const calves = sw15ActiveRegions('back').find((item) => item.id === 'pantorrillas')!;
+    await press(calves[locale]);
+    await press(locale === 'es' ? 'Estiramiento' : 'Stretching');
+    expect(visibleText(count()!)).toBe(locale === 'es' ? '1 ejercicio directo' : '1 targeted exercise');
   });
 
   it.each(['es', 'en'] as const)('keeps one live result announcement when the area and filter change in %s', async (locale) => {
