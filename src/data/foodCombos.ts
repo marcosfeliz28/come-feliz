@@ -23,7 +23,7 @@ export const FOOD_COMBOS: readonly FoodCombo[] = [
     id: 'bandera',
     name: { es: 'La bandera dominicana', en: 'La bandera (rice, beans and chicken)' },
     meals: ['lunch', 'dinner'],
-    aliases: ['bandera con pollo', 'dominican bandera', 'dominican flag meal'],
+    aliases: ['bandera', 'bandera con pollo', 'dominican bandera', 'dominican flag meal'],
     items: [
       { foodId: 'do-arroz-blanco', grams: 240 },
       { foodId: 'do-habichuelas-rojas', grams: 130 },

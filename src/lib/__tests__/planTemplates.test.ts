@@ -8,7 +8,7 @@ import { LOCAL_FOODS } from '../../data/foods-latam';
 import { VIDEOS_UNDER_REVIEW } from '../../data/videosUnderReview';
 import { parseOwnExercises } from '../ownExercises';
 import { PLAN_LIMITS, type PlanContent, type PlanDay } from '../planContent';
-import { PLAN_TEMPLATE_IDS, PLAN_TEMPLATE_LABELS, planTemplate, type PlanTemplateId } from '../planTemplates';
+import { PLAN_TEMPLATE_IDS, PLAN_TEMPLATE_LABELS, PLAN_TEMPLATE_WEEKS, planTemplate, templatesForWeeks, type PlanTemplateId } from '../planTemplates';
 
 const FOOD = new Map<string, (typeof LOCAL_FOODS)[number]>();
 for (const f of LOCAL_FOODS) {
@@ -51,9 +51,16 @@ describe('point 50: plan templates', () => {
       for (const p of [plans[id].es, plans[id].en]) {
         expect(p).toMatchObject({ v: 2, kind: 'full' });
         expect(p.days.length).toBeLessThanOrEqual(PLAN_LIMITS.days);
-        expect([4, 8]).toContain(p.v === 2 ? p.weeks : 0);
+        expect(p.v === 2 ? p.weeks : 0).toBe(PLAN_TEMPLATE_WEEKS[id]);
       }
     }
+  });
+
+  it('the Central offers only templates of the purchase length (all when it is neither 4 nor 8)', () => {
+    expect(templatesForWeeks(4)).toEqual(['base-4', 'secado', 'gluteos-casa']);
+    expect(templatesForWeeks(8)).toEqual(['continuidad-8', 'aumento', 'gluteos-gimnasio']);
+    expect(templatesForWeeks(12)).toEqual([...PLAN_TEMPLATE_IDS]);
+    expect(templatesForWeeks(null)).toEqual([...PLAN_TEMPLATE_IDS]);
   });
 
   it('ES and EN are the same plan: same days, meals, amounts and exercises', () => {

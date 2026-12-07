@@ -27,6 +27,7 @@ import { supplementById } from '../lib/supplementCatalog';
 import { supplementName, type Supplement } from '../lib/supplements';
 import { supplementsShareText } from '../lib/supplementsTaking';
 import { useSupplementsTaking } from '../lib/useSupplementsTaking';
+import { useApp } from '../store/app';
 import { CONTENT_MAX_WIDTH, type, useColors } from '../theme';
 
 const STEP = 15;
@@ -53,6 +54,8 @@ export default function MySupplementsScreen() {
   const { pad, narrow } = useSuppMetrics();
   const locale = currentLocale();
   const { state, reload, setTaking, setReminder } = useSupplementsTaking();
+  // Point 32: as on the entry screen, the pregnancy and breastfeeding warning is left out only for a man's profile.
+  const sex = useApp((st) => st.profile?.sex);
   const [denied, setDenied] = useState(false);
   useFocusEffect(
     useCallback(() => {
@@ -142,6 +145,12 @@ export default function MySupplementsScreen() {
                 <Text style={{ color: c.text, ...type.bodyStrong }}>{supplementName(s, locale)}</Text>
                 <Meta>{t('supplements.mine.cautionsOf')}</Meta>
                 <SuppList items={s.cautions[locale]} />
+                {s.pregnancy && sex !== 'male' ? (
+                  <>
+                    <Meta>{t('supplements.ed.pregnancyTitle')}</Meta>
+                    <SuppList items={[s.pregnancy.text[locale]]} />
+                  </>
+                ) : null}
                 {s.interactions ? (
                   <>
                     <Meta>{t('supplements.mine.interactionsOf')}</Meta>

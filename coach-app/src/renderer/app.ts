@@ -8,7 +8,7 @@ import { brandWarnings, fillReply } from '../clientCare';
 import { assistantPane, assistBar, type Ui } from './assistantUi';
 import { answerText, type Answer } from '../../../src/lib/intakeForm';
 import { exerciseNameIndex } from '../../../src/lib/ownExercises';
-import { isPlanTemplateId, PLAN_TEMPLATE_IDS, PLAN_TEMPLATE_LABELS, planTemplate } from '../../../src/lib/planTemplates';
+import { isPlanTemplateId, PLAN_TEMPLATE_LABELS, planTemplate, templatesForWeeks } from '../../../src/lib/planTemplates';
 import { type PlanContent } from '../../../src/lib/planContent';
 import { COACH_IDS, COACHES, coachIdOf, filterByCoach, isCoachFilter, type CoachFilter, type CoachId } from '../../../src/lib/coaches';
 import { byUrgency, CHANGES_MAX, draftHasContent, draftToPlan, emptyDay, emptyDraft, groupServices, MEAL_NAMES as PLAN_MEALS, planProblem, planToDraft, productLabel, SERVICE_STATE_NAMES, todoCountdown, versionDraftToPlan, templateToDraft, type DayDraft, type LibraryExercise, type PlanDraft } from '../todoPlans';
@@ -1302,11 +1302,11 @@ function planEditor(s: TodoService): HTMLElement {
     draft.notes = notes.value;
     changed();
   };
-  // Point 50: start from one of the six example plans (ES or EN). It replaces what the editor has, after asking.
+  // Point 50: start from one of the example plans (ES or EN) of the purchase's length. It replaces what the editor has, after asking.
   const picker = el('select', {}) as HTMLSelectElement;
   picker.setAttribute('aria-label', 'Plantilla');
   picker.append(el('option', { value: '', textContent: 'Elige una plantilla…' }));
-  for (const id of PLAN_TEMPLATE_IDS) {
+  for (const id of templatesForWeeks(s.weeks)) {
     picker.append(el('option', { value: `${id}|es`, textContent: `${PLAN_TEMPLATE_LABELS[id]} · español` }));
     picker.append(el('option', { value: `${id}|en`, textContent: `${PLAN_TEMPLATE_LABELS[id]} · inglés` }));
   }

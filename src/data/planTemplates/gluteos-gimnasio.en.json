@@ -587,11 +587,12 @@
      "exercise": "abduccion-en-maquina"
     },
     {
-     "name": "Captain's chair knee raise",
+     "name": "Alternating heel taps",
      "sets": "2",
      "reps": "8",
      "rest": "70 s",
-     "exercise": "elevacion-de-rodillas-en-estacion"
+     "exercise": "toques-de-talon",
+     "note": "Repeat on each side."
     }
    ]
   },
@@ -1263,11 +1264,12 @@
      "exercise": "abduccion-en-maquina"
     },
     {
-     "name": "Captain's chair knee raise",
+     "name": "Alternating heel taps",
      "sets": "2",
      "reps": "9",
      "rest": "70 s",
-     "exercise": "elevacion-de-rodillas-en-estacion"
+     "exercise": "toques-de-talon",
+     "note": "Repeat on each side."
     }
    ]
   },
@@ -1947,11 +1949,12 @@
      "exercise": "abduccion-en-maquina"
     },
     {
-     "name": "Captain's chair knee raise",
+     "name": "Alternating heel taps",
      "sets": "2",
      "reps": "10",
      "rest": "70 s",
-     "exercise": "elevacion-de-rodillas-en-estacion"
+     "exercise": "toques-de-talon",
+     "note": "Repeat on each side."
     }
    ]
   },
@@ -2627,11 +2630,12 @@
      "exercise": "abduccion-en-maquina"
     },
     {
-     "name": "Captain's chair knee raise",
+     "name": "Alternating heel taps",
      "sets": "2",
      "reps": "8",
      "rest": "70 s",
-     "exercise": "elevacion-de-rodillas-en-estacion"
+     "exercise": "toques-de-talon",
+     "note": "Repeat on each side."
     }
    ]
   },

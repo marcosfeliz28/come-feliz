@@ -51,17 +51,18 @@ export function combosForMeal(meal: MealType, combos: readonly FoodCombo[] = FOO
 }
 
 /**
- * Point 79: the combos a search finds («bandera», «la bandera», «bandera con pollo»). Every word of the query must start a
- * word of the combo's name (either language) or of one of its aliases: whole-word prefixes, never a match inside a word,
- * and nothing for a query shorter than three letters.
+ * Point 79: the combos a search finds. A query finds a combo when it is one of its names (either language, with or without the
+ * leading article) or aliases, or when it has two words or more and is how one of them begins («la bandera», «pan sobao»).
+ * A single ingredient or a stray word («pollo», «con», «pan») finds none: those are food searches.
  */
 export function combosMatching(query: string, combos: readonly FoodCombo[] = FOOD_COMBOS): FoodCombo[] {
   const q = normalizeText(query);
-  if (q.replace(/ /g, '').length < 3) return [];
-  const words = q.split(' ');
-  const fits = (text: string) => {
-    const hw = normalizeText(text).split(' ');
-    return words.every((w) => hw.some((h) => h.startsWith(w)));
-  };
-  return combos.filter((c) => [c.name.es, c.name.en, ...(c.aliases ?? [])].some(fits));
+  if (!q) return [];
+  const multi = q.includes(' ');
+  return combos.filter((c) =>
+    [c.name.es, c.name.en, ...(c.aliases ?? [])]
+      .map(normalizeText)
+      .flatMap((n) => [n, n.replace(/^(?:la|el|los|las|the) /, '')])
+      .some((n) => n === q || (multi && n.startsWith(`${q} `))),
+  );
 }

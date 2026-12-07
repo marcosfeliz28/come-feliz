@@ -47,7 +47,7 @@ describe('point 29: evidence by use', () => {
     }
   });
 
-  it('a comparison («advantage over…») is never the first use, and no use is graded above its own source allows', () => {
+  it('a comparison («advantage over…») is never the first use, and every use cites an official host', () => {
     for (const s of allSupplements()) {
       for (const [i, u] of (s.evidenceByUse ?? []).entries()) {
         expect(SUPPLEMENT_EVIDENCE).toContain(u.level);

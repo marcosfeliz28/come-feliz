@@ -28,9 +28,12 @@ describe('point 79: Dominican search', () => {
     for (const q of ['chenchen', 'domplines', 'arepitas de maiz']) expect(top(q)).toEqual([]);
   });
 
-  it('combos: whole-word prefixes only', () => {
+  it('combos: a name, an alias, or how a name begins (two words or more)', () => {
     for (const q of ['bandera', 'la bandera', 'Bandera dominicana', 'bandera con pollo', 'dominican flag meal']) expect(combosMatching(q).map((c) => c.id)).toEqual(['bandera']);
     expect(combosMatching('andera')).toEqual([]);
     expect(combosMatching('co')).toEqual([]);
+    expect(combosMatching('pan sobao').map((c) => c.id)).toEqual(['pan-sobao-huevo-cafe']);
+    // A single ingredient or a stray word is a food search, never a combo chip.
+    for (const q of ['con', 'pollo', 'huevo', 'arroz', 'pan', 'mangu', 'yuca', 'con huevo', 'aguacate']) expect(combosMatching(q)).toEqual([]);
   });
 });

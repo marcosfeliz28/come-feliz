@@ -13,6 +13,22 @@ export const PLAN_TEMPLATE_IDS = ['base-4', 'secado', 'gluteos-casa', 'continuid
 export type PlanTemplateId = (typeof PLAN_TEMPLATE_IDS)[number];
 export type PlanTemplateLocale = 'es' | 'en';
 
+/** Each template's length; the Central offers only those of the purchase's length (a test checks it against the files). */
+export const PLAN_TEMPLATE_WEEKS: Readonly<Record<PlanTemplateId, 4 | 8>> = {
+  'base-4': 4,
+  secado: 4,
+  'gluteos-casa': 4,
+  'continuidad-8': 8,
+  aumento: 8,
+  'gluteos-gimnasio': 8,
+};
+
+/** The templates for a purchase of `weeks` weeks: those of the same length, or all when the length is not 4 or 8. */
+export function templatesForWeeks(weeks: number | null | undefined): PlanTemplateId[] {
+  const same = PLAN_TEMPLATE_IDS.filter((id) => PLAN_TEMPLATE_WEEKS[id] === weeks);
+  return same.length ? same : [...PLAN_TEMPLATE_IDS];
+}
+
 /** What the Central's list shows for each one (Spanish, as the Central is). */
 export const PLAN_TEMPLATE_LABELS: Readonly<Record<PlanTemplateId, string>> = {
   'base-4': 'Base · 4 semanas (principiante)',
