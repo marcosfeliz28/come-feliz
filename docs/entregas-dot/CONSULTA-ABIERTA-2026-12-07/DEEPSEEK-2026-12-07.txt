@@ -1,0 +1,545 @@
+DeepSeek · Consulta abierta de Come Feliz · 2026-12-07
+Fuente: https://chat.deepseek.com/a/chat/s/9b75c79e-3ab9-4947-abd9-62a33a99a0ba
+Respuesta visible completa; segunda opinión sin verificación directa de la app.
+
+Lectura y límites
+
+Archivos leídos. Confirmo lectura de los tres adjuntos: 01-CONSULTA-Y-AREAS.txt (consulta, anexos 1 y 3, benchmark completo como anexo 2), 02-MACROS-RUTINA-PLANES-SUPLEMENTOS.txt (anexos 4a Macros UX, 4b cálculo, 4c Planes, 4d Suplementos) y 03-SEGURIDAD-Y-PRIVACIDAD.txt (anexos 5a y 5b). No he verificado código, consolas de Apple/Google, RevenueCat, estado actual de productos ni comportamiento del binario. Los anexos describen un estado histórico; las decisiones de la consulta prevalecen. No prometo aprobación de tiendas ni médica. No incluyo datos personales ni instrucciones ofensivas.
+
+Límite de verificación. Marco como «observación histórica» lo que viene de los anexos y como «no verificado hoy» lo que no pude comprobar. No invento revisión de código ni certificación.
+
+Lista priorizada
+
+A. Prioridad alta
+
+[ALTA · esfuerzo medio · CORREGIR] Arquitectura — permisos por área y matriz única de derechos.
+
+Hallazgo histórico: el Levantamiento (puntos 12, 70–72) describe una escalera Básico/Plus/Coach que mezcla áreas; ya existe resolveAccess pero Macros lo usa con decisión fija.
+
+Impacto: sin permisos por área, la estructura fija (Macros Básica/Avanzada, Rutina gratis hasta programas, Versión completa, 10 planes) no se puede aplicar sin mezclar derechos.
+
+Cambio mínimo: matriz macros.advanced, training.advanced, ads.off, photo.ai; adaptador desde RevenueCat; una sola fuente de nombres y derechos.
+
+Prueba: matriz documentada; restaurar mapea correctamente; no existen productos viejos.
+
+Supuesto/no verificado: configuración actual de RevenueCat y estado real de resolveAccess.
+
+[ALTA · esfuerzo medio · CORREGIR] Compras — restauración de planes no renovables y consumibles.
+
+Hallazgo histórico: el Levantamiento (puntos 34–36) describe restauración clara para herramientas, pero los planes van como no renovable/consumible y no se restauran igual.
+
+Impacto: un cliente reinstala y pierde el plan; riesgo de reembolso y desconfianza.
+
+Cambio mínimo: acceso a planes por cuenta Apple/Google vinculada y relectura en servidor; «Restaurar compras» solo para herramientas; texto explícito de que los planes se recuperan con la cuenta.
+
+Prueba: reinstalar con la misma cuenta muestra planes; con otra no; no se duplica el servicio.
+
+Supuesto: que el servidor ya tiene la vinculación de cuenta descrita en el punto 35 del Levantamiento.
+
+[ALTA · esfuerzo medio · CORREGIR] Créditos IA — idempotencia de los 10 análisis incluidos y reembolsos.
+
+Hallazgo histórico: el Levantamiento (punto 34) dice que las fotos se llevan por compra, pero no fija regla de los 10 incluidos ni de reembolso.
+
+Impacto: duplicar créditos al restaurar o no revocarlos tras reembolso rompe la confianza y el costo.
+
+Cambio mínimo: libro de créditos por compra con clave idempotente; restaurar solo lee, nunca concede; reembolso marca y no devuelve; política escrita de 10 por compra, sin asumir frecuencia ni acumulación (decidirla y documentarla).
+
+Prueba: restaurar dos veces deja el mismo saldo; reembolso no aumenta créditos; dos compras siguen la política documentada.
+
+Supuesto: que los 10 incluidos se asignan a Macros Avanzada y a la Versión completa según la decisión aprobada.
+
+[ALTA · esfuerzo pequeño · CORREGIR] Vencimiento — ads.off mientras el plan con coach esté activo.
+
+Hallazgo histórico: el Levantamiento (puntos 32–34) no describe el permiso condicionado «sin anuncios mientras el plan esté activo».
+
+Impacto: anuncios que no vuelven, o que vuelven a mitad de sesión, o confusión con la Versión completa.
+
+Cambio mínimo: derivar ads.off de la fecha de fin del servicio activo; al vencer, anuncios vuelven en la siguiente sesión; mostrar fecha de fin al usuario.
+
+Prueba: plan activo → sin anuncios; plan vence → anuncios vuelven; restaurar no extiende la fecha.
+
+No verificado: cómo calcula hoy el servidor «plan activo».
+
+[ALTA · esfuerzo medio · CORREGIR] Migración — no crear productos viejos y no perder datos.
+
+Hallazgo histórico: el Levantamiento (puntos 1, 77–80) dice que no hay compras reales y que crear productos viejos es irreversible; los datos de herramientas gratuitas que pasan a pago no deben borrarse.
+
+Impacto: crear basic/plus/coach o borrar datos al cambiar permisos genera pérdida y rechazo.
+
+Cambio mínimo: no crear productos viejos; mapear en RevenueCat si algún sandbox existiera; conservar 10 IDs de planes; scope con valor por defecto; aviso y exportación antes de bloquear uso.
+
+Prueba: usuario antiguo ve y exporta sus datos; nada se borra; no existen productos viejos en tiendas.
+
+Supuesto: que no hay compras reales hoy, según el Levantamiento punto 1.
+
+[ALTA · esfuerzo medio · CORREGIR] Hoy/Registrar — tras «Agregar» no saltar a Hoy sin navegación.
+
+Hallazgo histórico (anexo 4a, E1/X1, severidad crítica): tras agregar un alimento, la app salta a Hoy, sin barra ni flecha atrás; un desayuno típico obliga a repetir el recorrido.
+
+Impacto: el flujo más usado por el público dominicano se vuelve lento y frustrante.
+
+Cambio mínimo: quedarse en la búsqueda con toast «Añadido · Deshacer · Ver comida», o volver a la comida con su total; multiselección «Agregar 3 a Desayuno».
+
+Prueba: desayuno de 3 alimentos ≤ 8 toques; el total de la comida se ve al terminar.
+
+Supuesto: que el comportamiento descrito sigue vigente hoy; no verificado en binario.
+
+[ALTA · esfuerzo pequeño · CORREGIR] Registrar — selector de comida y «Arma tu plato».
+
+Hallazgo histórico (E4, alta): la comida se elige por la hora y el título no se puede tocar; en «Arma tu plato» no se puede cambiar nunca.
+
+Impacto: quien registra el almuerzo a las 4 PM lo anota como merienda; datos y totales quedan mal.
+
+Cambio mínimo: título como selector «Añadir a ▾ Almuerzo»; recordar última elección 2 horas.
+
+Prueba: se puede cambiar la comida en Registrar y en el plato; se recuerda la última.
+
+Supuesto: que el selector no existe hoy.
+
+[ALTA · esfuerzo medio · AGREGAR] Macros — combos dominicanos de un toque y orden de resultados.
+
+Hallazgo histórico (X2/X3, alta): «bandera», «chenchén» y «domplines» sin resultados; «habichuela» prioriza postre; «queso frito» trae sándwiches de pescado.
+
+Impacto: el catálogo dominicano es el diferenciador; sin combos y con mal orden, se pierde.
+
+Cambio mínimo: comidas prearmadas editables («Los tres golpes», «La bandera», «Desayuno de mangú»); ordenar por frecuencia/popularidad RD y coincidencia exacta; bajar USDA cuando hay local.
+
+Prueba: «bandera» devuelve combo; «habichuela» prioriza guisadas; «queso frito» prioriza queso frito.
+
+Supuesto: que el catálogo actual sigue igual.
+
+[ALTA · esfuerzo medio · CORREGIR] Macros — porciones USDA engañosas.
+
+Hallazgo histórico (X4, alta): cerveza «1 oz líq · 11 kcal», guineo «1 pulgada lineal», refresco «1 oz líq», pastelito «1 hamburguesa concha».
+
+Impacto: el usuario registra mal y pierde confianza en los números.
+
+Cambio mínimo: para USDA, porción por defecto 100 g o doméstica (botella 355 ml, vaso 240 ml, unidad); ocultar nombres de catálogo traducidos literalmente.
+
+Prueba: cerveza muestra botella/vaso; guineo muestra unidad o 100 g; no aparecen «pulgada lineal» ni «hamburguesa concha».
+
+Supuesto: que USDA sigue entrando con esas porciones.
+
+[ALTA · esfuerzo pequeño · CORREGIR] Macros — «¿Qué como ahora?» no creíble para desayuno.
+
+Hallazgo histórico (X6, alta): a las 7:30 propone ceviche, camarones guisados y chivo guisado.
+
+Impacto: recomendación poco creíble para el público dominicano.
+
+Cambio mínimo: filtrar por momento del día; priorizar lo que cubre la proteína que falta.
+
+Prueba: desayuno solo propone mangú, huevos, avena, pan con huevo, yogur con fruta.
+
+Supuesto: que el motor de sugerencias no filtra hoy por momento.
+
+[ALTA · esfuerzo pequeño · CORREGIR] Macros — decimales de máquina en el formulario.
+
+Hallazgo histórico (D3, alta): «4.0157 in» y «164.99396 lb».
+
+Impacto: parece error y quita confianza en el cálculo.
+
+Cambio mínimo: redondear al mostrar (pulgadas a 0, libras a 0,5); guardar precisión aparte.
+
+Prueba: el formulario muestra «4 in» y «165 lb»; el cálculo interno conserva precisión.
+
+Supuesto: que el redondeo no afecta el cálculo.
+
+[ALTA · esfuerzo medio · CORREGIR] Navegación — barra de pestañas cortada y accesibilidad.
+
+Hallazgo histórico (D1, alta): a 360–390 px se cortan «Mac…», «Plan…», «C…»; «Coach» casi desaparece.
+
+Impacto: el usuario no técnico no encuentra áreas; afecta accesibilidad y retención.
+
+Cambio mínimo: 5 pestañas, etiquetas cortas de una palabra, fuente 11–12 px con ajuste; mover Planes o Coach a «Más».
+
+Prueba: a 360 px todas las etiquetas se leen completas; TalkBack anuncia el nombre correcto.
+
+Supuesto: que la barra actual sigue igual.
+
+[ALTA · esfuerzo medio · CORREGIR] Suplementos — sustancias peligrosas sin «Lo tomo» y enlaces a tiendas.
+
+Hallazgo histórico (anexo 4d, puntos 28 y 30, alta): enlaces «Etiqueta del fabricante» llevan a páginas de compra; sustancias ilegales o de alto riesgo se muestran igual que la creatina.
+
+Impacto: riesgo de seguridad y de tienda; contradice la decisión de solo información.
+
+Cambio mínimo: quitar «Lo tomo» en sustancias peligrosas y en cualquier ficha sin evidencia suficiente; enlaces editoriales separados de comercio; etiqueta visible de riesgo.
+
+Prueba: no existe acción de consumo en sustancias peligrosas; enlaces no llevan a carrito; aviso visible.
+
+Supuesto: que la UI actual permite «Lo tomo» en todas las fichas.
+
+[ALTA · esfuerzo medio · CORREGIR] Suplementos — evidencia incoherente, dosis y avisos.
+
+Hallazgo histórico (puntos 29, 31, 32, alta): niveles de evidencia no coherentes; dosis incompletas o sin límite superior; avisos de menores y embarazo incompletos; aviso «coach, no médico» escondido.
+
+Impacto: riesgo de seguridad y de rechazo por contenido.
+
+Cambio mínimo: una sola escala de evidencia; límite superior visible; avisos de menores/embarazo en ficha; «coach, no médico» visible; solo «Evidencia fuerte» y «moderada» según la decisión.
+
+Prueba: cada ficha tiene escala, límite y avisos; el aviso médico se ve sin scroll.
+
+Supuesto: que las fichas actuales no tienen estos campos completos.
+
+[ALTA · esfuerzo medio · CORREGIR] Privacidad — ficha y tienda no deben anunciar lo apagado.
+
+Hallazgo histórico (anexo 5b): la ficha no debe anunciar chat, IA, planes u opciones aún apagadas; clasificar resultado de foto IA como salud cuando corresponda; revisar Ads/ATT.
+
+Impacto: rechazo de tienda y expectativa incumplida.
+
+Cambio mínimo: ficha solo con lo activo; declaración de salud y ATT revisadas; no afirmar cifrado sin validarlo.
+
+Prueba: ficha y tienda coinciden con lo encendido; declaraciones de privacidad cubren foto IA y salud.
+
+Supuesto: que la ficha actual anuncia más de lo activo.
+
+[ALTA · esfuerzo grande · CORREGIR] Seguridad defensiva — autenticación, separación de coaches, acceso mínimo y borrado.
+
+Hallazgo histórico (anexo 5a): antes de activar planes/chat, confirmar autenticación y separación de usuarios y coaches; acceso mínimo a conversaciones, fotos y PDF; expiración, revocación y validación; retención, borrado y respaldos; revisar acciones administrativas.
+
+Impacto: activar chat o planes sin esto expone datos de salud y rompe la confianza.
+
+Cambio mínimo: criterios de aceptación defensivos: cada coach solo ve sus servicios; el usuario solo ve lo suyo; borrado acepta cuentas gratuitas sin comprobante; revocación Apple distinta de borrado; notificaciones sin datos médicos.
+
+Prueba sintética: usuario A no ve datos de B; coach A no ve servicios de coach B; borrar cuenta gratuita funciona; notificación no contiene diagnóstico ni plan.
+
+Supuesto: que el chat y los planes siguen apagados; no verificado hoy.
+
+[ALTA · esfuerzo medio · CORREGIR] Rendimiento — peso de la app y Android básico/ZTE.
+
+Hallazgo histórico (anexo 4d, punto 41, media): 81 fotos empaquetadas para mostrar una; el teléfono de prueba es un ZTE con poca memoria.
+
+Impacto: arranque lento, cierres y mala experiencia en el público dominicano de gama baja.
+
+Cambio mínimo: medir arranque y memoria en ZTE; mover fotos a carga diferida; limitar imágenes simultáneas; revisar listas largas.
+
+Prueba: arranque y navegación estables en ZTE; sin cierres en flujos de Registrar, Macros y Suplementos.
+
+Supuesto: que el ZTE es el dispositivo de referencia y que el peso actual sigue siendo alto.
+
+[ALTA · esfuerzo medio · CORREGIR] Planes — entrega en 2 días laborables con feriados y formulario completo.
+
+Hallazgo histórico (anexo 4c y Levantamiento puntos 23, 47, 52): el plazo existe, pero hay textos de «24 a 48 horas» y no está claro el efecto de formulario incompleto ni de feriados.
+
+Impacto: incumplir el plazo genera devoluciones y desconfianza.
+
+Cambio mínimo: calendario de feriados RD; el reloj inicia solo con pago y formulario completo; si falta uno, se pausa y la Central muestra el motivo; sábado y domingo no cuentan como laborables.
+
+Prueba: pago sábado + formulario lunes → vence miércoles; feriado martes → vence jueves; formulario incompleto no avanza.
+
+Supuesto: que la Central ya distingue pago y formulario; no verificado.
+
+[ALTA · esfuerzo medio · CORREGIR] Planes — ajuste cada 28 días y copy coherente.
+
+Hallazgo histórico (Levantamiento puntos 46–47, 105): el código usa semanas y la ficha dice «ajuste cada 21 días»; hay que fijar 28 días y quitar «WhatsApp todos los días» y «24 horas».
+
+Impacto: promesa incumplida y confusión sobre el servicio.
+
+Cambio mínimo: hitos en día 28, 56 y 84 desde el inicio; un solo texto en ficha, chat, PDF y Central con horario L–V 9–18, sábado 9–12, domingo libre.
+
+Prueba: plan de 1 mes tiene 1 ajuste; de 2 meses, 2; de 3 meses, 3; ninguna pantalla menciona 21 días ni 24 horas.
+
+Supuesto: que el planificador actual no está fijado a 28 días.
+
+[ALTA · esfuerzo medio · CORREGIR] Central — ver lo comprado sin recibos y con cuenta atrás correcta.
+
+Hallazgo histórico (Levantamiento puntos 30–31, 49, 75): la Central no ve retos, herramientas, fotos ni meses; solo ve planes.
+
+Impacto: los coaches no pueden atender ni priorizar; riesgo de prometer lo que no ven.
+
+Cambio mínimo: ruta firmada que devuelva permisos de herramientas con nombre y fecha, retos y rondas, y planes con scope; nunca datos de pago ni recibos; «Planes por hacer» ordenado por plazo de 2 días laborables.
+
+Prueba: la Central muestra permisos, retos y planes; no muestra recibos; la cuenta atrás empieza con pago y formulario.
+
+Supuesto: que la ruta firmada no existe hoy.
+
+[ALTA · esfuerzo medio · CORREGIR] Chat — acceso por plan, retención y notificaciones sin datos médicos.
+
+Hallazgo histórico (Levantamiento punto 28; anexo 5a): el chat solo deja entrar a quien tiene plan personalizado comprado y no reembolsado, más 30 días; el servidor solo ve plan.
+
+Impacto: si «Solo dieta» y «Solo rutina» no son plan, el chat no abre; si la retención no está definida, hay riesgo de privacidad.
+
+Cambio mínimo: mantener kind='plan' y añadir scope; chat elegible según servicio; retención y borrado definidos; notificaciones genéricas sin datos de salud.
+
+Prueba: compra de Solo rutina abre chat; reembolso lo cierra; notificación no contiene diagnóstico ni plan.
+
+Supuesto: que el chat sigue apagado; no verificado.
+
+[ALTA · esfuerzo medio · CORREGIR] Tiendas — no crear productos viejos, tipos correctos y moneda USD.
+
+Hallazgo histórico (Levantamiento puntos 1, 19, 72, 90; benchmark §2.2, §3.4): no hay productos creados; crear los viejos es irreversible; RD parece cobrar en USD sin DOP verificado.
+
+Impacto: un producto mal creado no se puede renombrar ni cambiar de tipo; prometer pesos sin verificar genera quejas.
+
+Cambio mínimo: congelar los 10 IDs y sus duraciones; no crear basic/plus/coach; tipos acordes (herramientas no consumible; planes según diseño); precios en USD y revisión en consola.
+
+Prueba: consolas y RevenueCat coinciden con el catálogo; no existen productos viejos; la ficha no promete DOP.
+
+Supuesto: que las consolas no tienen productos creados hoy.
+
+[ALTA · esfuerzo pequeño · CORREGIR] Tienda — contenido de ejemplo y «próximamente».
+
+Hallazgo histórico (Levantamiento puntos 50, 88): la vista previa con «Aún no se ofrece» y «Precio por definir» está encendida en la versión de tienda.
+
+Impacto: riesgo de rechazo por funciones a medias.
+
+Cambio mínimo: apagar la vista previa en tienda o esconder filas no comprables hasta poder vender.
+
+Prueba: la versión de tienda no muestra filas «Aún no se ofrece» ni «Precio por definir».
+
+Supuesto: que la vista previa sigue encendida.
+
+[ALTA · esfuerzo pequeño · CORREGIR] Accesibilidad ES/EN — TalkBack, i18n y textos fijos.
+
+Hallazgo histórico (anexo 4d puntos 35–38; anexo 4a): TalkBack anuncia «nueva pestaña» donde no hay pestañas; etiquetas repetidas; fuentes oficiales en español en pantalla inglesa; textos fijos y claves i18n que sobran.
+
+Impacto: usuarios con lector de pantalla y público bilingüe quedan fuera.
+
+Cambio mínimo: corregir etiquetas de TalkBack; una sola clave i18n por texto; revisar textos fijos; etiquetas únicas en el catálogo.
+
+Prueba: TalkBack anuncia el control correcto; no hay textos en español en pantalla inglesa; no hay claves huérfanas.
+
+Supuesto: que los problemas descritos siguen vigentes.
+
+B. Prioridad media
+
+[MEDIA · esfuerzo pequeño · CORREGIR] Macros — navegación interna al final y callejón sin salida de Avanzado.
+
+Hallazgo histórico (D6, E3): la navegación Estimar/Resultado/Ayuda queda al final; Avanzado se abre a pantalla bloqueada sin compra.
+
+Impacto: el usuario no encuentra cómo calcular ni comprar.
+
+Cambio mínimo: navegación arriba como tabs o eliminar; Avanzado solo visible cuando la compra esté activa o como «Próximamente» con aviso.
+
+Prueba: «Calcular» se ve sin scroll largo; no hay pantalla bloqueada sin salida.
+
+Supuesto: que Avanzado sigue visible sin compra.
+
+[MEDIA · esfuerzo pequeño · CORREGIR] Macros — vocabulario de actividad, objetivo y ritmo.
+
+Hallazgo histórico (U2, U3): «Sedentaria/Suave/Media/Alta» frente a ejemplos del onboarding; «¿bajar qué?» y ritmo en campo libre.
+
+Impacto: el usuario no técnico no sabe qué elegir.
+
+Cambio mínimo: reutilizar textos del onboarding; «Bajar de peso / Mantener / Subir de peso o ganar músculo»; presets Suave/Recomendado/Rápido.
+
+Prueba: los mismos textos en onboarding y Macros; no hay campo libre de ritmo.
+
+Supuesto: que onboarding ya tiene los textos buenos.
+
+[MEDIA · esfuerzo pequeño · CORREGIR] Macros — jerga de fuentes y semáforo sin datos.
+
+Hallazgo histórico (U4, U6): «USDA, SIN INTERNET» y «OPEN FOOD FACTS»; semáforo apagado por defecto y «Sin color: faltan datos» en alimentos locales.
+
+Impacto: ruido y desconfianza.
+
+Cambio mínimo: «Más alimentos» y «Productos de supermercado (con internet)»; ocultar tarjeta cuando no hay color o mostrar solo «Sin color»; texto técnico detrás de «¿Cómo se calcula?».
+
+Prueba: no aparece jerga de fuente; el semáforo no muestra tarjeta vacía.
+
+Supuesto: que el catálogo local sigue sin datos completos.
+
+[MEDIA · esfuerzo pequeño · CORREGIR] Macros — unidades y mensajes de exceso.
+
+Hallazgo histórico (U7, U8): «2.6 L» frente a «2,600 ml»; mensajes de exceso inconsistentes.
+
+Impacto: confusión en el público dominicano que usa libras y vasos.
+
+Cambio mínimo: agua en vasos con ml entre paréntesis; bebidas en vaso/botella; peso en unidad del perfil; un solo formateador de porcentajes.
+
+Prueba: una sola unidad por contexto; porcentajes con el mismo formato.
+
+Supuesto: que no hay formateador único hoy.
+
+[MEDIA · esfuerzo pequeño · CORREGIR] Macros — usar el cálculo como meta y total del día en Registrar.
+
+Hallazgo histórico (E2, E6): Macros calcula pero no ofrece «Usar como mi meta»; Registrar no muestra total del día.
+
+Impacto: el usuario no sabe para qué calculó ni cuánto le queda.
+
+Cambio mínimo: botón «Usar como mi meta diaria» con confirmación y Deshacer; mini barra «651 / 1,410 kcal · te quedan 759» en Registrar.
+
+Prueba: el cálculo se puede aplicar; Registrar muestra el total.
+
+Supuesto: que la meta vive en Ajustes y no se conecta.
+
+[MEDIA · esfuerzo pequeño · CORREGIR] Registrar — ajustar porción en el plato y deshacer al editar.
+
+Hallazgo histórico (E7, E8): en el plato no se ajusta porción, solo quitar; cambiar porción no ofrece Deshacer.
+
+Impacto: el usuario rehace el plato para corregir.
+
+Cambio mínimo: tocar fila → ficha en modo plato con «Guardar cambios»; toast «Porción cambiada · Deshacer».
+
+Prueba: se ajusta porción sin quitar; editar permite deshacer.
+
+Supuesto: que el plato no tiene edición hoy.
+
+[MEDIA · esfuerzo medio · CORREGIR] Macros — fotos inconsistentes y estilos visuales.
+
+Hallazgo histórico (A1–A5): mangú y queso frito con foto que no corresponde; fotos IA que no representan el plato; dos estilos fotográficos; foto hero antes del buscador.
+
+Impacto: el catálogo dominicano pierde credibilidad visual.
+
+Cambio mínimo: foto propia para mangú y queso frito; icono neutro en filas USDA; unificar fondo/ángulo en próxima tanda; subir búsqueda al primer bloque.
+
+Prueba: mangú y queso frito se reconocen; no hay foto de otro plato en USDA; el buscador está arriba.
+
+Supuesto: que las fotos actuales siguen igual.
+
+[MEDIA · esfuerzo medio · CORREGIR] Rutina — permisos, tope y migración.
+
+Hallazgo histórico (Levantamiento puntos 57–59): Rutina gratis hasta que existan programas; tope de 3 rutinas; las rutinas de plan pagado no cuentan; no borrar las que ya existen.
+
+Impacto: bloquear rutinas existentes o contar las de plan rompe la promesa de no perder nada.
+
+Cambio mínimo: tope solo para crear nuevas; las de plan nunca cuentan; las existentes se abren y usan; aviso antes del cambio.
+
+Prueba: usuario con 5 rutinas las conserva; rutina de plan no cuenta; no se borra nada.
+
+Supuesto: que el tope aún no está aplicado.
+
+[MEDIA · esfuerzo medio · CORREGIR] Suplementos — fuentes, traducción y navegación.
+
+Hallazgo histórico (puntos 34–37, 42–44): fuentes sin fecha de consulta; enlaces rotos; traducción; navegación inconsistente; «Mis suplementos» sin recordatorio; Suplementos solo desde Progreso.
+
+Impacto: credibilidad y accesibilidad.
+
+Cambio mínimo: fecha de consulta y revisión de enlaces; textos traducidos; plantilla de ficha única; acceso desde Hoy y Progreso; «Mis suplementos» con recordatorio opcional.
+
+Prueba: cada fuente tiene fecha; la ficha sigue la misma plantilla; se abre desde dos sitios.
+
+Supuesto: que las fichas actuales no tienen fecha.
+
+[MEDIA · esfuerzo medio · CORREGIR] Planes — estados incompletos, pausa y recuperación de PDF.
+
+Hallazgo histórico (anexo 4c): QA de estados incompletos, devolución, renovación, pausa solo si está habilitada y recuperación de PDF; nunca vender con precio de ejemplo.
+
+Impacto: un plan a medias o un PDF perdido genera reembolso.
+
+Cambio mínimo: estados visibles y recuperables; pausa solo si está decidida; PDF recuperable desde el servicio; sin precio de ejemplo en compra.
+
+Prueba: plan incompleto se puede retomar; PDF se recupera; no hay precio de ejemplo.
+
+Supuesto: que la pausa no está decidida.
+
+[MEDIA · esfuerzo medio · CORREGIR] Sincronización — servicios firmados, offline y conflictos.
+
+Hallazgo histórico (Levantamiento punto 35): los servicios llegan firmados y valen 7 días sin conexión; no se describe resolución de conflictos.
+
+Impacto: un usuario sin internet puede perder acceso o ver datos viejos.
+
+Cambio mínimo: definir qué se puede hacer offline; conflicto se resuelve a favor del servidor; aviso de «sin conexión» claro.
+
+Prueba: sin internet se ve lo firmado; al volver, el servidor manda; no hay duplicados.
+
+Supuesto: que la firma y los 7 días ya existen.
+
+[MEDIA · esfuerzo medio · AGREGAR] Pruebas automáticas — unitarias vs binario y QA sintética.
+
+Hallazgo histórico (anexo 4b; anexo 5a): se pide diferenciar pruebas unitarias de comportamiento real del binario; faltan pruebas de estados de compra, reembolso, vencimiento y accesibilidad.
+
+Impacto: sin pruebas, los cambios de permisos rompen flujos.
+
+Cambio mínimo: matriz de casos sintéticos: restaurar dos veces, reembolso, vencimiento, formulario incompleto, feriado, dos cuentas, TalkBack, ZTE.
+
+Prueba: cada caso registrado y aprobado; ningún caso usa datos reales.
+
+Supuesto: que no existe matriz hoy.
+
+[MEDIA · esfuerzo pequeño · CORREGIR] Central — cuenta atrás, estados y auditoría de acciones.
+
+Hallazgo histórico (anexo 5a): revisar acciones administrativas; la Central debe distinguir datos de prueba de reales.
+
+Impacto: sin auditoría, un cambio de estado o de coach no se puede rastrear.
+
+Cambio mínimo: registro de acciones administrativas; etiqueta «dato de prueba»; estados visibles.
+
+Prueba: cada cambio de estado queda registrado; los datos de prueba no se mezclan.
+
+Supuesto: que no hay registro hoy.
+
+C. Prioridad baja
+
+[BAJA · esfuerzo pequeño · AGREGAR] Macros — audio/cápsulas del coach y háptica.
+
+Hallazgo histórico (A7): no hay audio del coach ni sonido de confirmación.
+
+Impacto: refuerzo de marca y educación en porciones dominicanas.
+
+Cambio mínimo: cápsulas de 15–30 s; háptica corta en «Agregar».
+
+Prueba: una cápsula se reproduce; la háptica no molesta.
+
+Supuesto: que el contenido no existe.
+
+[BAJA · esfuerzo pequeño · CORREGIR] Escritorio y formato de porcentajes.
+
+Hallazgo histórico (D7, D8): anchos distintos en escritorio; «50%» frente a «3 %» y «25.3 %».
+
+Impacto: coherencia visual.
+
+Cambio mínimo: ancho máximo común; un solo formateador entero.
+
+Prueba: escritorio alineado; porcentajes iguales.
+
+Supuesto: que el escritorio es la Central, no la app móvil.
+
+[BAJA · esfuerzo pequeño · CORREGIR] Progreso — mezcla de áreas y candado.
+
+Hallazgo histórico (Levantamiento punto 42): Progreso reúne Rutina, Macros y Suplementos; el candado depende de «Básico».
+
+Impacto: el usuario no entiende qué está pagando.
+
+Cambio mínimo: el candado depende del área que corresponda; etiqueta clara.
+
+Prueba: el candado de gráficas depende de Macros Avanzada, no de un escalón mezclado.
+
+Supuesto: que el candado sigue en «Básico».
+
+[BAJA · esfuerzo pequeño · CORREGIR] Suplementos — peso de imágenes y buscador.
+
+Hallazgo histórico (puntos 40–41): falta botón de borrar en buscador; faltan sinónimos locales; 81 fotos empaquetadas.
+
+Impacto: búsqueda lenta y pesada.
+
+Cambio mínimo: botón de borrar; sinónimos RD; carga diferida de fotos.
+
+Prueba: buscar «vitamina c» y «ácido ascórbico» devuelve lo mismo; la app no carga 81 fotos al inicio.
+
+Supuesto: que el buscador no tiene borrar.
+
+[BAJA · esfuerzo pequeño · CORREGIR] i18n — claves huérfanas y textos fijos.
+
+Hallazgo histórico (punto 36): textos fijos en código y claves i18n que sobran.
+
+Impacto: mantenimiento y coherencia ES/EN.
+
+Cambio mínimo: limpiar claves; una sola fuente por texto.
+
+Prueba: no hay claves huérfanas; los textos cambian con el idioma.
+
+Supuesto: que el barrido no se ha hecho.
+
+[BAJA · esfuerzo pequeño · CORREGIR] Tienda — Family Sharing y pruebas.
+
+Hallazgo histórico (Levantamiento puntos 90, 108; benchmark §4): Family Sharing no se puede desactivar; las pruebas gratuitas deben declarar duración y cargos.
+
+Impacto: decisión irreversible y riesgo de rechazo.
+
+Cambio mínimo: no activar Family Sharing al principio; si hay prueba, declarar duración, qué se pierde y cargos.
+
+Prueba: Family Sharing desactivado; texto de prueba completo.
+
+Supuesto: que no está activado hoy.
+
+5 prioridades para el próximo corte
+
+Permisos por área y matriz única de derechos (punto 3), porque sin esto no se puede aplicar la estructura fija sin mezclar productos.
+
+Restauración de planes y idempotencia de los 10 créditos IA (puntos 4–5), porque es lo que más rompe la confianza y el costo si falla.
+
+Flujo de Registrar tras «Agregar» y selector de comida (puntos 8–9), porque es el uso diario del público dominicano y hoy es el punto más crítico de la experiencia.
+
+Planes: entrega en 2 días laborables con feriados y formulario completo, ajuste a 28 días y copy coherente (puntos 20–21), porque es la promesa comercial que más devoluciones genera si no se cumple.
+
+Privacidad y seguridad defensiva antes de encender chat/planes (puntos 17–18), porque activar sin separación de coaches, retención y borrado expone datos de salud y pone en riesgo la tienda.
