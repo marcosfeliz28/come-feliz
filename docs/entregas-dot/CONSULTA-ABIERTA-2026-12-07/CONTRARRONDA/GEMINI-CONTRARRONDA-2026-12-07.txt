@@ -1,0 +1,67 @@
+Gemini · Contrarronda de Come Feliz · 2026-12-07
+Fuente: https://gemini.google.com/u/1/app/166da5fa16a7f1c3
+Respuesta visible completa; recomendaciones, no pruebas de la app.
+
+1. Qué corrijo o retiro ante la nueva evidencia (candidata 11)
+
+Retiro la propuesta de reorganizar o reducir pestañas globales ni de tocar «5 + Más» o «Registrar»: la estructura «5 + Más» y «Registrar» se mantiene, y el problema crítico en Registrar comida es el colapso del área desplazable (59 px con letra normal y 0 px con letra muy grande), no el número de pestañas globales.
+
+Corrijo el alcance de memoria y TalkBack: la prueba física en ZTE mostró 8 PASA, 1 FALLA y 1 no verificable, con PDF 3/3 y restauración de copia local 2/2 sin cierre, y TalkBack aprobado en los casos probados de Macros/Suplementos; eso mejora la evidencia puntual pero no equivale a pase global ni a toda la app.
+
+Retiro sugerencias sobre combos existentes o regeneración de fotos ya candidatas: los combos ya existen en Registrar comida y varias fotos tienen reemplazos candidatos pendientes de integración y prueba en app, no de volver a diseñarlos o regenerarlos.
+
+Separo publicación gratuita de cobro/planes: los planes no se comprobaron porque el servidor de esa prueba no estaba desplegado, y los textos bilingües están en borrador sin publicar; esos bloqueos o pendientes de cobro/planes se evalúan aparte de la fase inmediata de QA.
+
+2. Qué mantengo
+
+Las decisiones aprobadas (10 productos, retos de 28 días, Macros Básica gratis, Macros Avanzada con 10 análisis IA sin asumir frecuencia ni acumulación, Rutina gratis hasta que estén los programas, Versión completa e inclusión sin anuncios con plan con coach activo, ajuste cada 28 días, entrega en 2 días laborables lunes a viernes contando feriados en esos días, horario L–V 9–18 y sábado 9–12 hora RD con domingo libre, seguimiento por chat en la app, cobro solo en la app por ahora, suplementos solo evidencia fuerte/moderada sin frases negativas, sustancias peligrosas sin «Lo tomo», sin prometer resultados ni perder compras o datos).
+
+La estructura «5 + Más» y «Registrar», la separación entre fase inmediata de QA y bloqueos de cobro/planes, y la regla de nunca reducir el tamaño de letra para resolver problemas de layout.
+
+3. Objeciones UX resueltas (1 a 4)
+
+Cabecera dentro de un único scroll vs. cabecera fija colapsable: una cabecera fija colapsable consume altura persistente y añade complejidad de estado en pantallas pequeñas o con letra muy grande. Elijo cabecera dentro de un único scroll (con bloques superiores compactos y plegables o que cedan altura al desplazarse): maximiza el alto útil del área desplazable sin restar píxeles fijos ni exigir reducir tipografía.
+
+Recorrido esperado en Registrar comida (tres alimentos, cambio de comida/porción, deshacer y volver a Hoy):
+
+Abrir Registrar comida (sin red o con red) y localizar combos, Recientes y Crear receta dentro del área desplazable.
+
+Registrar tres alimentos: seleccionar o agregar los tres ítems manteniendo un flujo continuo sin perder el contexto de registro.
+
+Cambiar comida (ej. de desayuno a merienda o almuerzo) y ajustar porción sin que el control quede aplastado ni recorte la letra.
+
+Ejecutar «Deshacer» para revertir el último cambio con confirmación clara y sin pérdida de otros datos guardados.
+
+Volver a Hoy de forma explícita y visible desde la acción de retorno.
+
+En ES y EN, con TalkBack, letra muy grande, navegación por teclado y gestos de desplazamiento/activación: todos los controles deben ser alcanzables, enfocables y anunciados con etiqueta y rol claros.
+
+Meta de aceptación: 100 % de los pasos completables en ES y EN, con letra muy grande, TalkBack, teclado y gestos, tanto sin red como con red, sin 0 px de scroll ni pérdida de datos.
+
+Resultado medido en esta contrarronda: solo consta la evidencia de candidata 11 en ZTE (8 PASA, 1 FALLA y 1 no verificable; PDF 3/3; copia local 2/2; zona desplazable de Registrar comida en 59 px con letra normal y 0 px con letra muy grande dejando fuera combos, Recientes y Crear receta; TalkBack aprobado solo en casos probados de Macros/Suplementos).
+
+Fotos candidatas, combos existentes, integración y qué posponer: no regenerar fotos ya candidatas ni proponer de nuevo combos existentes. Para comprobar la integración: incorporar los reemplazos candidatos en el flujo de la app y verificar en pantalla/dispositivo que cargan sin fallo ni cierre y se ven nítidos sin alterar la altura del área desplazable. Posponer funciones como comunidad o integración con reloj/wearables, así como el despliegue/validación de planes dependientes del servidor ausente.
+
+Bloqueos para publicar gratis vs. bloqueos de cobro/planes:
+
+Publicar gratis: el fallo de área desplazable en Registrar comida (59 px normal / 0 px letra muy grande que oculta combos, Recientes y Crear receta), la verificación de accesibilidad/teclado/gestos/ES–EN en las pantallas de uso gratuito y la integración/prueba de fotos candidatas y borrador bilingüe en el flujo gratuito.
+
+Solo cobro/planes: la validación de planes y compras con el servidor desplegado (ausente en la prueba de candidata 11), la activación de productos en tienda y los flujos exclusivos de planes/cobro.
+
+4. Tres prioridades con aceptación verificable
+
+Prioridad 1 — Restaurar la altura útil del área desplazable en Registrar comida con letra normal y muy grande: aplicar la cabecera dentro de un único scroll sin reducir el tamaño de letra; aceptación verificable: el área desplazable permite acceder y operar combos, Recientes y Crear receta tanto con letra normal como con letra muy grande en ZTE sin quedar en 0 px.
+
+Prioridad 2 — Cerrar el recorrido completo de registro, edición, deshacer, retorno a Hoy, ES/EN, TalkBack, teclado y gestos sin red: completar el flujo de tres alimentos, cambio de comida/porción, deshacer y vuelta explícita a Hoy; aceptación verificable: cada paso funciona sin red, conserva datos y supera las pruebas de teclado, gestos, TalkBack y textos ES/EN en los casos definidos.
+
+Prioridad 3 — Integrar y probar las fotos candidatas y el borrador bilingüe en el flujo gratuito, separando planes/cobro: incorporar los reemplazos fotográficos ya candidatos y los textos bilingües borrador en las vistas correspondientes; aceptación verificable: las imágenes candidatas y textos bilingües se muestran sin fallos ni cierres en el dispositivo de prueba, dejando los planes/cobro pendientes del servidor desplegado.
+
+5. Qué evidencia falta
+
+Resultado del caso marcado como «1 no verificable» en candidata 11 en ZTE y registro detallado de la «1 FALLA» más allá del diagnóstico de Registrar comida.
+
+Pruebas de TalkBack, teclado, gestos, letra muy grande y modo sin red ejecutadas específicamente sobre el recorrido completo de tres alimentos, cambio de comida/porción, deshacer y retorno a Hoy en ES y EN.
+
+Comprobación de la integración de las fotos candidatas y de los textos bilingües borrador en la app compilada.
+
+Despliegue y pruebas de planes/cobro contra el servidor (que no estaba desplegado en la prueba de candidata 11).
