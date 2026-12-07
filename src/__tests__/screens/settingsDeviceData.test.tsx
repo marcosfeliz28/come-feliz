@@ -143,9 +143,16 @@ it('restore says what it replaces and that a safety copy is made first; undo bri
   const undoRow = r!.root.findAllByType(ListRow).find((x) => undoTitles.includes(x.props.title as string));
   expect(undoRow).toBeDefined();
   await act(async () => { await undoRow!.props.onPress(); await new Promise((res) => setTimeout(res, 0)); });
+  // QA 41: the undo has its own title and its own «done», not the file restore's.
+  const importTitles = [i18n.t('settings.importBackup', { lng: 'es' }), i18n.t('settings.importBackup', { lng: 'en' })];
+  expect(undoTitles).toContain(alerts[alerts.length - 1].title);
+  expect(importTitles).not.toContain(alerts[alerts.length - 1].title);
   const confirm = alerts[alerts.length - 1].buttons?.find((b) => b.style === 'destructive');
   await act(async () => { await confirm!.onPress?.(); await new Promise((res) => setTimeout(res, 0)); });
   expect((await getEntriesInRange('2026-12-01', '2026-12-31')).map((e) => e.name).sort()).toEqual(['Mangú', 'Sancocho nuevo']);
+  const undone = alerts[alerts.length - 1];
+  expect(['Volviste a tus datos de antes.', 'You’re back to your earlier data.']).toContain(undone.title);
+  expect([doneTitle, i18n.t('settings.importDone', { lng: 'en' })]).not.toContain(undone.title);
 });
 
 it('refuses the restore, before asking, when the current data cannot be kept as a safety copy', async () => {

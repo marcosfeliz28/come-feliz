@@ -99,14 +99,15 @@ test('the Macros entry updates its copy and preserves the guest result when chan
   act(() => { renderer = create(<MacrosScreen />); });
   try {
     expect(renderer.root.findAllByProps({ eyebrow: 'Área Macros', title: 'Una guía clara, a tu ritmo' })).not.toHaveLength(0);
-    expect(renderer.root.findAllByProps({ subtitle: 'Simple funciona sin cuenta. Avanzado conserva su acceso separado y nunca obliga a entrar en un reto.' })).not.toHaveLength(0);
+    // QA 41: the internal Simple/Avanzado note is no longer shown.
+    expect(JSON.stringify(renderer.toJSON())).not.toContain('Simple funciona sin cuenta');
     act(() => renderer.root.findByProps({ accessibilityLabel: 'calculate' }).props.onPress());
     act(() => renderer.root.findByProps({ accessibilityLabel: 'Avanzado · De pago' }).props.onPress());
 
     await act(async () => { await i18n.changeLanguage('en'); });
 
     expect(renderer.root.findAllByProps({ eyebrow: 'Macros', title: 'Clear guidance, at your pace' })).not.toHaveLength(0);
-    expect(renderer.root.findAllByProps({ subtitle: 'Simple works without an account. Advanced has separate access, and you never have to join a challenge.' })).not.toHaveLength(0);
+    expect(JSON.stringify(renderer.toJSON())).not.toContain('Simple works without an account');
     expect(renderer.root.findByProps({ accessibilityLabel: 'Advanced · Paid' })).toBeDefined();
     expect(renderer.root.findAllByProps({ children: 'advanced-2100-denied-not_owned' }).length).toBeGreaterThan(0);
     act(() => renderer.root.findByProps({ accessibilityLabel: 'Simple · Free' }).props.onPress());

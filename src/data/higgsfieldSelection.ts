@@ -276,7 +276,7 @@ export const SELECTION_POSES: Readonly<Partial<Record<string, SelectionPair>>> =
   },
 };
 
-/** The exercises whose video comes from the selection (registered in src/data/ownVideoMedia.ts, kept out of store builds). */
+/** The exercises whose video comes from the selection (registered in src/data/ownVideoMedia.ts; own media, shipped in every build, QA and store included: owner, QA 41). */
 export const SELECTION_VIDEO_IDS: readonly string[] = ['caminata-con-mancuernas', 'cf-sw15-banded-lateral-walk', 'cf-sw15-step-ups', 'estiramiento-de-pantorrilla-en-pared', 'extension-de-cadera-en-maquina', 'jumping_jack', 'press-cerrado-con-barra', 'press-plano-con-barra', 'toques-de-talon'];
 
 /**

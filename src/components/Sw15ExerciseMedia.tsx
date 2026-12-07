@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image, View, useWindowDimensions } from 'react-native';
 
-import { sw15ExercisePoses } from '../lib/sw15ExerciseDetail';
+import { sw15ApprovedPoses, sw15ExercisePoses } from '../lib/sw15ExerciseDetail';
 import { DEFAULT_CHARACTER, ownExerciseVideo, videoUnderReview } from '../lib/exerciseVideos';
 import { useReducedMotion } from '../lib/motion';
 import type { Locale } from '../lib/types';
@@ -20,7 +20,10 @@ export function Sw15ExerciseMedia({ id, label, locale }: { id: string; label: st
   // A clip under review (src/data/videosUnderReview.ts) is held back on every screen; its photos show instead.
   const underReview = videoUnderReview(id, DEFAULT_CHARACTER);
   const media = ownExerciseVideo(id, DEFAULT_CHARACTER);
-  const pair = sw15ExercisePoses(id);
+  // Real photos (approved pairs, found through the canonical alias: puente-de-gluteos → glute_bridge, …) always show. The
+  // app's drawn mannequin stills are only a fallback: with a real video they are left out (QA 41, 12 own exercises still
+  // showed the mannequin), and they stay only when there is no other real media.
+  const pair = sw15ApprovedPoses(id) ?? (media ? null : sw15ExercisePoses(id));
   // With no photos at all, two «image unavailable» boxes next to a good video say nothing: the video stands alone.
   const showPoses = pair !== null || media === null;
   const [failed, setFailed] = useState<Partial<Record<'start' | 'end', boolean>>>({});

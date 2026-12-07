@@ -1,7 +1,9 @@
 import { calculateGoals } from '../../../lib/nutrition';
 import type { Profile } from '../../../lib/types';
 import { kgToLb } from '../../../lib/units';
-import { estimateGuestMacros, initialMacrosDraft, type MacrosSimpleDraft } from '../guestMacros';
+import { es } from '../../../i18n/es';
+import { en } from '../../../i18n/en';
+import { estimateGuestMacros, formatWeeklyRate, initialMacrosDraft, type MacrosSimpleDraft } from '../guestMacros';
 
 const now = new Date('2026-12-02T12:00:00.000Z');
 
@@ -86,4 +88,28 @@ test('an imperial existing profile round-trips without changing its stored body 
     expect(result.profile.weightKg).toBe(profile.weightKg);
     expect(result.goals).toEqual(calculateGoals(profile, now));
   }
+});
+
+describe('weekly rate shown with one decimal (QA 41: «1.10231 lb»)', () => {
+  it('lb and kg get one decimal; the app’s quarter-kilo steps keep theirs in kg', () => {
+    expect(formatWeeklyRate(0.5, 'imperial')).toBe('1.1');
+    expect(formatWeeklyRate(0.25, 'imperial')).toBe('0.6');
+    expect(formatWeeklyRate(0.5, 'metric')).toBe('0.5');
+    expect(formatWeeklyRate(0.4536, 'metric')).toBe('0.5');
+    expect(formatWeeklyRate(0.25, 'metric')).toBe('0.25');
+    expect(formatWeeklyRate(0.75, 'metric')).toBe('0.75');
+  });
+  it('the draft made from a profile uses it', () => {
+    const draft = initialMacrosDraft({ sex: 'female', birthYear: 1990, heightCm: 165, weightKg: 70, activity: 'light', goal: 'lose', weeklyRateKg: 0.5, units: 'imperial' });
+    expect(draft.weeklyRate).toBe('1.1');
+  });
+});
+
+describe('Macros texts (QA 41)', () => {
+  it('the header «Inicio» button is localized and the internal Simple/Avanzado note is gone', () => {
+    expect(es.common.home).toBe('Inicio');
+    expect(en.common.home).toBe('Home');
+    expect(JSON.stringify(es)).not.toContain('Simple funciona sin cuenta');
+    expect(JSON.stringify(en)).not.toContain('Simple works without an account');
+  });
 });

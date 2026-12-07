@@ -232,6 +232,8 @@ export default function SettingsScreen() {
   /** Validates the file completely, shows what it contains and only then replaces the data. */
   const confirmAndRestore = async (data: unknown, source: 'file' | 'undo') => {
     if (!deviceDataToolsPolicy().available) return;
+    // «Deshacer la restauración» is its own action (QA 41): its own title and its own «done», not the file restore's.
+    const dialogTitle = source === 'undo' ? t('settings.undoRestore') : t('settings.importBackup');
     const inspection = inspectBackup(data);
     if (!inspection.ok) {
       Alert.alert(inspection.reason === 'too_new' ? t('settings.importTooNew') : t('settings.importError'));
@@ -267,10 +269,10 @@ export default function SettingsScreen() {
     // «Preservar respaldos»: a restore only runs with a safety copy of the current data made first. If that copy cannot
     // be made, nothing is restored, and the person is told how to keep their data first.
     if (!(await canKeepSafetyCopy())) {
-      Alert.alert(t('settings.importBackup'), t('settings.importNoSafetyCopy'));
+      Alert.alert(dialogTitle, t('settings.importNoSafetyCopy'));
       return;
     }
-    Alert.alert(t('settings.importBackup'), `${summary}${cacheNote}${kvNote}${profileNote}\n\n${t('settings.importConfirm')}\n\n${t('settings.importSafetyCopy')}`, [
+    Alert.alert(dialogTitle, `${summary}${cacheNote}${kvNote}${profileNote}\n\n${t('settings.importConfirm')}\n\n${t('settings.importSafetyCopy')}`, [
       { text: t('common.cancel'), style: 'cancel' },
       {
         text: t('common.confirm'),
@@ -294,7 +296,7 @@ export default function SettingsScreen() {
             setHasUndo(undoAvailable);
             const notes = warnings.map((w) => t(`settings.importWarn_${w}`));
             if (undoAvailable && warnings.length === 0) notes.push(t('settings.importUndoHint'));
-            Alert.alert(t('settings.importDone'), notes.length > 0 ? notes.join('\n\n') : undefined);
+            Alert.alert(source === 'undo' ? t('settings.undoRestoreDone') : t('settings.importDone'), notes.length > 0 ? notes.join('\n\n') : undefined);
           } catch (e) {
             console.warn('Restore failed', e);
             Alert.alert(e instanceof Error && e.message === RESTORE_NO_SAFETY_COPY ? t('settings.importNoSafetyCopy') : t('settings.importFailed'));

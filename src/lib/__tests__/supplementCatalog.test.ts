@@ -109,6 +109,7 @@ describe('lazy catalog (memory, QA 39 A1)', () => {
     jest.isolateModules(() => {
       const read = jest.fn(() => []);
       jest.doMock('../../data/supplements/batch-01.json', () => { read(); return []; });
+      // eslint-disable-next-line @typescript-eslint/no-require-imports -- a fresh module registry per test
       const mod = require('../supplementCatalog') as typeof import('../supplementCatalog');
       expect(read).not.toHaveBeenCalled();
       mod.supplementBatches();

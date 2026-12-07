@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { Platform, useColorScheme, type TextStyle } from 'react-native';
+import { Appearance, NativeModules, Platform, TurboModuleRegistry, useColorScheme, type TextStyle } from 'react-native';
 
 import { resolveScheme, type AppearanceSetting, type Scheme } from '../lib/appearance';
 
@@ -219,11 +219,64 @@ const subscribeAppearance = (listener: () => void) => {
   };
 };
 
+/**
+ * The phone's scheme read straight from the native module, for Android's first frame (QA 41: in dark mode the app showed
+ * one frame in the light theme while the splash faded). React Native caches the first `Appearance.getColorScheme()`; the
+ * root layout reads it while the bundle loads, before the activity is attached, and on the ZTE that answer is «light» until
+ * the next appearance event. `syncSystemScheme()` runs just before the diary is marked ready (the splash still covers the
+ * screen) and re-reads the native value, so the first frame that is shown already has the right theme. Later appearance
+ * events replace it, as before. `null` means «nothing read yet»: React Native's own value is used.
+ */
+type NativeSchemeReader = { getColorScheme?: () => string | null | undefined };
+let freshSystem: 'light' | 'dark' | null = null;
+const systemListeners = new Set<() => void>();
+const setFreshSystem = (next: 'light' | 'dark' | null) => {
+  if (next === freshSystem) return;
+  freshSystem = next;
+  systemListeners.forEach((listener) => listener());
+};
+const getFreshSystem = () => freshSystem;
+const subscribeFreshSystem = (listener: () => void) => {
+  systemListeners.add(listener);
+  return () => {
+    systemListeners.delete(listener);
+  };
+};
+
+/** Reads the phone's scheme from the native module, bypassing React Native's cached first answer. */
+export function readNativeSystemScheme(): 'light' | 'dark' | null {
+  try {
+    const native = (TurboModuleRegistry?.get?.('Appearance') ?? NativeModules?.Appearance) as NativeSchemeReader | null | undefined;
+    const value = native?.getColorScheme?.();
+    return value === 'dark' || value === 'light' ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+let listeningToAppearance = false;
+/** Android only: refresh the phone's scheme before the first visible frame (and keep following later changes). */
+export function syncSystemScheme(read: () => 'light' | 'dark' | null = readNativeSystemScheme): void {
+  if (Platform.OS !== 'android') return;
+  if (!listeningToAppearance) {
+    listeningToAppearance = true;
+    Appearance.addChangeListener(({ colorScheme }) => setFreshSystem(colorScheme === 'dark' || colorScheme === 'light' ? colorScheme : null));
+  }
+  const value = read();
+  if (value) setFreshSystem(value);
+}
+
+/** Tests only. */
+export function resetSystemSchemeForTests(): void {
+  setFreshSystem(null);
+}
+
 /** The scheme the app draws: the chosen appearance, or the phone's. */
 export function useScheme(): Scheme {
-  const system = useColorScheme();
+  const reported = useColorScheme();
+  const fresh = useSyncExternalStore(subscribeFreshSystem, getFreshSystem, getFreshSystem);
   const setting = useSyncExternalStore(subscribeAppearance, getAppearance, getAppearance);
-  return resolveScheme(setting, system);
+  return resolveScheme(setting, fresh ?? reported);
 }
 
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 };

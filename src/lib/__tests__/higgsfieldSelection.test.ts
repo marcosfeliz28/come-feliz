@@ -2,7 +2,7 @@
 /*
  * The owner-approved Higgsfield selection (curation of 7 December 2026; scripts/migrate-higgsfield-selection.js): every
  * exercise in it resolves to its new media on every screen, the files match the provenance manifest byte for byte, the 31
- * pairs approved earlier are never replaced, rejected assets stay out, and the videos stay out of store builds.
+ * pairs approved earlier are never replaced, rejected assets stay out, and the videos ship in every build (QA and store) through src/data/ownVideoMedia.ts.
  */
 import manifest from '../../../assets/exercises/higgsfield-selection/manifest.json';
 import { MEDIA_PROVISIONAL, SELECTION_POSES, SELECTION_VIDEO_IDS } from '../../data/higgsfieldSelection';
@@ -105,8 +105,9 @@ describe('Higgsfield selection: manifest and files', () => {
     for (const id of ['superman', 'levantarse-del-piso-sin-salto']) expect([id, SELECTION_POSES[id]]).toEqual([id, undefined]);
   });
 
-  it('ships the photos in every build but keeps the videos in a module that store builds replace', () => {
-    expect(STORE_STUBBED).toContain('ownVideoMedia.ts');
+  it('ships the photos and the videos in every build: the selection is own media, not RepDB (owner, QA 41)', () => {
+    expect(STORE_STUBBED).not.toContain('ownVideoMedia.ts');
+    expect(STORE_STUBBED).not.toContain('videoThumbs.ts');
     expect(STORE_STUBBED).not.toContain('higgsfieldSelection.ts');
     const generated = fs.readFileSync(path.join(ROOT, 'src/data/higgsfieldSelection.ts'), 'utf8');
     expect(generated).not.toMatch(/\.mp4'/);

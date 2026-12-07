@@ -27,13 +27,15 @@ import { AppNavigationShell } from '../components/AppNavigationShell';
 import { handleAndroidBack, rootNavigatorKey } from '../lib/navigation';
 import { useReducedMotion } from '../lib/motion';
 import { useActiveSessionIdentity } from '../lib/useActiveSessionIdentity';
-import { FONT_FAMILY, palettes, spacing, useColors, useScheme } from '../theme';
+import { FONT_FAMILY, palettes, readNativeSystemScheme, spacing, useColors, useScheme } from '../theme';
 import { loadAppFonts } from '../theme/loadFonts';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 // The window behind the app takes the theme's background from the very first frame (no white flash in dark mode while
 // the diary loads or between screens); the root layout repeats it once the chosen appearance is known.
-SystemUI.setBackgroundColorAsync((Appearance.getColorScheme() === 'dark' ? palettes.dark : palettes.light).background).catch(() => {});
+// Read from the native module, not `Appearance.getColorScheme()`: that call caches its first answer, and at bundle load (before
+// the activity is attached) Android can answer «light» in dark mode (QA 41 flash, src/theme/index.ts).
+SystemUI.setBackgroundColorAsync(((readNativeSystemScheme() ?? Appearance.getColorScheme()) === 'dark' ? palettes.dark : palettes.light).background).catch(() => {});
 loadAppFonts();
 installWebAlert();
 

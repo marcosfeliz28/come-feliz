@@ -1,5 +1,6 @@
 export const es = {
   common: {
+    home: 'Inicio',
     loadingApp: 'Cargando Come Feliz…',
     linkFailed: 'No se pudo abrir la página. Inténtalo más tarde.',
     undo: 'Deshacer',
@@ -35,7 +36,6 @@ export const es = {
   macrosArea: {
     entryEyebrow: "Área Macros",
     entryTitle: "Una guía clara, a tu ritmo",
-    entrySubtitle: "Simple funciona sin cuenta. Avanzado conserva su acceso separado y nunca obliga a entrar en un reto.",
     entrySimple: "Simple · Gratis",
     entryAdvanced: "Avanzado · De pago",
     estimateTab: "Estimar",
@@ -1294,6 +1294,7 @@ export const es = {
     importWarn_marker: 'Tus datos sí se restauraron, pero no se pudo anotar la copia para deshacer: puede que no aparezca «Deshacer la restauración».',
     importWarn_refresh: 'Tus datos sí se restauraron, pero la pantalla no terminó de actualizarse. Cierra y abre la app para verlos.',
     undoRestore: 'Deshacer la restauración',
+    undoRestoreDone: 'Volviste a tus datos de antes.',
     undoDismiss: 'Ya no necesito deshacer',
     undoDismissBody: 'Se borrará la copia de tus datos anteriores y ya no podrás usar «Deshacer la restauración». Tus datos de ahora no cambian.',
     undoDismissConfirm: 'Borrar la copia',

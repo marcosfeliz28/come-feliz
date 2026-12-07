@@ -1,6 +1,6 @@
 /// <reference types="jest" />
 /*
- * A store build does not carry «Retos y planes»' media (the exercise videos, the RepDB drawings and the
+ * A store build does not carry «Retos y planes»' media (the challenge videos, the RepDB drawings and the
  * RepDB data): metro.config.js swaps them for empty stand-ins when building for production without
  * EXPO_PUBLIC_INCLUDE_REPDB=1 (only the preview profile sets it; RepDB never ships in a store build). The stand-ins must keep the real modules' exports, empty, and the swap
  * must happen only then.
@@ -8,13 +8,11 @@
 import * as realImages from '../../data/exerciseImages';
 import * as realPosters from '../../data/libraryPosters';
 import * as realMedia from '../../data/exerciseMediaBundled';
-import * as realOwnVideos from '../../data/ownVideoMedia';
-import * as realThumbs from '../../data/videoThumbs';
+import { ownVideoMedia } from '../../data/ownVideoMedia';
+import { videoThumbs } from '../../data/videoThumbs';
 import * as stubImages from '../../data/store-stubs/exerciseImages';
 import * as stubMedia from '../../data/store-stubs/exerciseMediaBundled';
-import * as stubOwnVideos from '../../data/store-stubs/ownVideoMedia';
 import * as stubPosters from '../../data/store-stubs/libraryPosters';
-import * as stubThumbs from '../../data/store-stubs/videoThumbs';
 
 /* eslint-disable @typescript-eslint/no-require-imports -- Node built-ins; the app's tsconfig has no Node types */
 const path = require('node:path') as { join(...parts: string[]): string };
@@ -36,16 +34,24 @@ const storeResolver = (env: Record<string, string | undefined>) => storeStubReso
 const found = (filePath: string) => ({ resolveRequest: (() => ({ type: 'sourceFile', filePath })) as Resolver });
 
 describe('store builds: no «Retos y planes» media', () => {
+  it('own videos (own library + Higgsfield selection) are never stubbed and have no stand-in', () => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { FILES, OWN_MEDIA_FILES } = require('../../../metro.store-stubs.js') as { FILES: string[]; OWN_MEDIA_FILES: string[] };
+    expect(OWN_MEDIA_FILES).toEqual(['ownVideoMedia.ts', 'videoThumbs.ts']);
+    for (const file of OWN_MEDIA_FILES) expect(FILES).not.toContain(file);
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const fs = require('node:fs') as { existsSync(p: string): boolean };
+    for (const file of OWN_MEDIA_FILES) expect(fs.existsSync(path.join(STUBS, file))).toBe(false);
+    expect(Object.keys(ownVideoMedia).length).toBeGreaterThan(40);
+    expect(Object.keys(videoThumbs).length).toBeGreaterThan(40);
+  });
+
   it('the stand-ins keep the real exports, empty', () => {
     expect(Object.keys(stubImages).sort()).toEqual(Object.keys(realImages).sort());
     expect(Object.keys(stubMedia).sort()).toEqual(Object.keys(realMedia).sort());
     expect(stubImages.EXERCISE_IMAGES).toEqual({});
     expect(stubImages.MUSCLE_IMAGES).toEqual({});
     expect(stubMedia.bundledExerciseMedia).toEqual({});
-    expect(Object.keys(stubOwnVideos).sort()).toEqual(Object.keys(realOwnVideos).sort());
-    expect(stubOwnVideos.ownVideoMedia).toEqual({});
-    expect(Object.keys(stubThumbs).sort()).toEqual(Object.keys(realThumbs).sort());
-    expect(stubThumbs.videoThumbs).toEqual({});
     expect(Object.keys(stubPosters).sort()).toEqual(Object.keys(realPosters).sort());
     expect(stubPosters.LIBRARY_POSTERS).toEqual({});
     expect(require('../../data/store-stubs/exercises.json')).toEqual({ exercises: [] });
@@ -55,8 +61,13 @@ describe('store builds: no «Retos y planes» media', () => {
     for (const preview of [undefined, '1', '0']) {
       const resolve = storeResolver({ NODE_ENV: 'production', EXPO_PUBLIC_PLANS_PREVIEW: preview, EXPO_PUBLIC_INCLUDE_REPDB: undefined });
       expect(resolve).toBeDefined();
-      for (const file of ['exerciseImages.ts', 'exerciseMediaBundled.ts', 'exercises.json', 'libraryPosters.ts', 'ownVideoMedia.ts', 'videoThumbs.ts']) {
+      for (const file of ['exerciseImages.ts', 'exerciseMediaBundled.ts', 'exercises.json', 'libraryPosters.ts']) {
         expect(resolve!(found(path.join(DATA, file)), 'x', 'android')).toEqual({ type: 'sourceFile', filePath: path.join(STUBS, file) });
+      }
+      // Owner decision (QA 41): the app's own videos and their thumbnails are not RepDB and ship in store builds too.
+      for (const file of ['ownVideoMedia.ts', 'videoThumbs.ts']) {
+        const own = path.join(DATA, file);
+        expect(resolve!(found(own), 'x', 'android')).toEqual({ type: 'sourceFile', filePath: own });
       }
       const other = path.join(DATA, 'coachTips.ts');
       expect(resolve!(found(other), 'x', 'ios')).toEqual({ type: 'sourceFile', filePath: other });

@@ -12,7 +12,7 @@ import { resolveTier } from '../lib/tiers';
 import type { AppMode, Goals, Profile, TextSize, Tier } from '../lib/types';
 import { DEFAULT_WEIGH_FREQUENCY, sanitizeWeighFrequency, WEIGH_KV, type WeighFrequency } from '../lib/weighFrequency';
 import { goalOutOfRange, goalsForProfile, sanitizeDateTime, sanitizeGoals, sanitizeLanguage, sanitizeMode, sanitizeProfile, sanitizeReminders, sanitizeTextSize, sanitizeTier } from '../lib/validate';
-import { applyAppearance, applyTextSize } from '../theme';
+import { applyAppearance, applyTextSize, syncSystemScheme } from '../theme';
 
 export type ReminderTime = { enabled: boolean; hour: number; minute: number };
 
@@ -165,6 +165,9 @@ export const useApp = create<AppState>((set, get) => ({
     applyTextSize(textSize);
     const appearance = sanitizeAppearance(rawAppearance);
     applyAppearance(appearance);
+    // The splash still covers the screen: the phone's scheme is re-read now, so the first visible frame is not light in dark
+    // mode (QA 41, Android).
+    syncSystemScheme();
     set({
       ready: true,
       profile,

@@ -39,11 +39,9 @@ export default function MacrosScreen() {
 
   return (
     <Screen dense>
-      <PageHeader
-        eyebrow={t('macrosArea.entryEyebrow')}
-        title={t('macrosArea.entryTitle')}
-        subtitle={t('macrosArea.entrySubtitle')}
-      />
+      {/* No subtitle (QA 41): Simple works without an account; Advanced keeps its own separate access and never makes anyone
+          join a challenge. That is a product rule, not text for the person. */}
+      <PageHeader eyebrow={t('macrosArea.entryEyebrow')} title={t('macrosArea.entryTitle')} />
       <Segmented
         value={mode}
         onChange={setMode}

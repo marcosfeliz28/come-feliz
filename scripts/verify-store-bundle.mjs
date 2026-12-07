@@ -60,6 +60,24 @@ function brandPhotoHashes() {
   return out;
 }
 
+/**
+ * Videos by content hash. Own videos (src/data/ownVideoMedia.ts: the own library and the Higgsfield selection) ship in every
+ * build (owner, QA 41); every other .mp4 in assets/ (the «Retos y planes» clips) must not reach a store bundle.
+ */
+function videoHashes() {
+  const sha = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
+  const ownText = readFileSync(join(root, 'src/data/ownVideoMedia.ts'), 'utf8');
+  const ownFiles = new Set([...ownText.matchAll(/require\('\.\.\/\.\.\/(assets\/[^']+\.mp4)'\)/g)].map((m) => join(root, m[1])));
+  const own = new Set([...ownFiles].map(sha));
+  const other = new Map();
+  for (const file of walk(join(root, 'assets'))) {
+    if (!/\.mp4$/i.test(file) || ownFiles.has(file) || file.includes(`${join('assets', 'ui')}`)) continue;
+    const hash = sha(file);
+    if (!own.has(hash)) other.set(hash, relative(root, file));
+  }
+  return { own, other, ownCount: ownFiles.size };
+}
+
 function walk(dir) {
   return readdirSync(dir).flatMap((n) => {
     const p = join(dir, n);
@@ -85,6 +103,8 @@ if (!dir) {
 
 const wanted = markers();
 const brandHashes = brandPhotoHashes();
+const videos = videoHashes();
+let ownVideosShipped = 0;
 const files = walk(dir);
 const found = [];
 for (const file of files) {
@@ -97,8 +117,10 @@ for (const file of files) {
   for (const m of wanted) {
     if (latin.includes(m) || asText.includes(m) || utf16.includes(m)) found.push(`${relative(dir, file)}: «${m.slice(0, 50)}»`);
   }
-  // RepDB drawings and the exercise videos are media files in the output.
-  if (/\.mp4$/i.test(file)) found.push(`${relative(dir, file)}: video file`);
+  // Videos: own ones may ship; a «Retos y planes» clip (matched by its bytes) or an unknown .mp4 may not.
+  if (videos.own.has(sha)) ownVideosShipped += 1;
+  else if (videos.other.has(sha)) found.push(`${relative(dir, file)}: video ${videos.other.get(sha)}`);
+  else if (/\.mp4$/i.test(file)) found.push(`${relative(dir, file)}: video file not in ownVideoMedia.ts`);
 }
 
 if (tmp) rmSync(tmp, { recursive: true, force: true });
@@ -106,4 +128,4 @@ if (found.length) {
   console.error(`FAIL: ${found.length} RepDB marker(s) or brand package photo(s) in the store bundle:\n  ${found.slice(0, 40).join('\n  ')}`);
   process.exit(1);
 }
-console.log(`OK: no RepDB marker and no brand package photo in ${files.length} files (${wanted.length} markers, ${brandHashes.size} photo hashes checked). Still check the signed AAB/IPA by hand.`);
+console.log(`OK: no RepDB marker, no brand package photo and no «Retos y planes» video in ${files.length} files (${wanted.length} markers, ${brandHashes.size} photo hashes, ${videos.other.size} excluded video hashes checked; ${ownVideosShipped} of ${videos.ownCount} own videos shipped). Still check the signed AAB/IPA by hand.`);

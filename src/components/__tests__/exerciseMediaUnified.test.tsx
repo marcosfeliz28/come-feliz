@@ -254,3 +254,46 @@ describe('the Higgsfield selection on both screens', () => {
     }
   });
 });
+
+describe('QA 41: the 12 own exercises that still showed the drawn mannequin', () => {
+  // Real photo pairs found through the canonical alias (or their own approved pair).
+  const VIA_ALIAS: [string, string][] = [
+    ['flexion-en-el-piso', 'pushup'],
+    ['plancha-en-antebrazos', 'plank'],
+    ['puente-de-gluteos', 'glute_bridge'],
+    ['sentadilla-al-aire', 'squat'],
+    ['peso-muerto-con-barra', 'peso-muerto-con-barra'],
+    ['peso-muerto-rumano-con-mancuernas', 'peso-muerto-rumano-con-mancuernas'],
+  ];
+  it.each(VIA_ALIAS)('%s resolves the real photo pair of %s, never the mannequin', async (id, canonical) => {
+    const real = sw15ApprovedPoses(id)!;
+    expect(real).toBeTruthy();
+    expect(sw15ApprovedPoses(canonical)).toEqual(real);
+    const root = await render(<Sw15ExerciseMedia id={canonical} label={id} locale="es" />);
+    expect(sources(root).slice(0, 2)).toEqual([real.start.source, real.end.source]);
+    const stills = OWN_EXERCISE_STILLS[id] ?? OWN_EXERCISE_STILLS[canonical] ?? [];
+    for (const still of stills) expect(sources(root)).not.toContain(still);
+  });
+
+  // No real photos yet (stage 2), but a real video: the video stands alone, without the mannequin.
+  it.each(['caminata-con-mancuernas', 'elevacion-de-rodillas-en-estacion', 'remo-en-maquina-con-apoyo', 'sentadilla-con-barra'])(
+    '%s shows its video without the mannequin stills',
+    async (id) => {
+      expect(sw15ApprovedPoses(id)).toBeNull();
+      expect(ownExerciseVideo(id, 'marcos')).not.toBeNull();
+      const root = await render(<Sw15ExerciseMedia id={id} label={id} locale="es" />);
+      expect(demos(root)).toHaveLength(1);
+      for (const still of OWN_EXERCISE_STILLS[id]!) expect(sources(root)).not.toContain(still);
+      expect(text(root)).not.toContain('Imagen no disponible');
+    },
+  );
+
+  it('with no real photo and no playable video the stills stay (paso lateral; levantarse is held back for review)', async () => {
+    for (const id of ['paso-lateral-en-semisentadilla', 'levantarse-del-piso-sin-salto']) {
+      expect(ownExerciseVideo(id, 'marcos')).toBeNull();
+      const root = await render(<Sw15ExerciseMedia id={id} label={id} locale="es" />);
+      expect(sources(root)).toEqual([...OWN_EXERCISE_STILLS[id]!]);
+      act(() => view?.unmount());
+    }
+  });
+});

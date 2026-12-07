@@ -11,7 +11,6 @@ import { parseSupplements, type Supplement } from './supplements';
 
 export type SupplementBatch = { name: string; data: unknown };
 
-/* eslint-disable @typescript-eslint/no-require-imports -- lazy: the 1.9 MB catalog is built only when a supplement screen asks for it */
 let batches: readonly SupplementBatch[] | null = null;
 
 /**
@@ -39,7 +38,6 @@ export function supplementBatches(): readonly SupplementBatch[] {
   }
   return batches;
 }
-/* eslint-enable @typescript-eslint/no-require-imports */
 
 export type LoadedCatalog = {
   list: readonly Supplement[];

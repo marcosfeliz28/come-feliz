@@ -224,7 +224,7 @@ async function main() {
     ...pairs,
     '};',
     '',
-    '/** The exercises whose video comes from the selection (registered in src/data/ownVideoMedia.ts, kept out of store builds). */',
+    '/** The exercises whose video comes from the selection (registered in src/data/ownVideoMedia.ts; own media, shipped in every build, QA and store included: owner, QA 41). */',
     `export const SELECTION_VIDEO_IDS: readonly string[] = [${ids.filter((id) => manifest.exercises[id].video).map((id) => `'${id}'`).join(', ')}];`,
     '',
     '/**',

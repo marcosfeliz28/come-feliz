@@ -2,6 +2,7 @@ import type { Translation } from './es';
 
 export const en: Translation = {
   common: {
+    home: 'Home',
     loadingApp: 'Loading Come Feliz…',
     linkFailed: 'Couldn’t open the page. Please try again later.',
     undo: 'Undo',
@@ -37,7 +38,6 @@ export const en: Translation = {
   macrosArea: {
     entryEyebrow: "Macros",
     entryTitle: "Clear guidance, at your pace",
-    entrySubtitle: "Simple works without an account. Advanced has separate access, and you never have to join a challenge.",
     entrySimple: "Simple · Free",
     entryAdvanced: "Advanced · Paid",
     estimateTab: "Estimate",
@@ -1296,6 +1296,7 @@ export const en: Translation = {
     importWarn_marker: 'Your data was restored, but the undo copy could not be registered: “Undo restore” may not show up.',
     importWarn_refresh: 'Your data was restored, but the screen did not finish updating. Close and reopen the app to see it.',
     undoRestore: 'Undo restore',
+    undoRestoreDone: 'You’re back to your earlier data.',
     undoDismiss: 'I no longer need to undo',
     undoDismissBody: 'The copy of your previous data will be deleted and “Undo restore” will no longer be available. Your current data does not change.',
     undoDismissConfirm: 'Delete the copy',

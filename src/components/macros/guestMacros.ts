@@ -39,10 +39,19 @@ export function initialMacrosDraft(profile: Profile | null): MacrosSimpleDraft {
     weight: String(profile.units === 'imperial' ? Math.round(kgToLb(profile.weightKg) * 100000) / 100000 : profile.weightKg),
     activity: profile.activity,
     goal: profile.goal,
-    weeklyRate: profile.goal === 'maintain'
-      ? ''
-      : String(Math.round((profile.units === 'imperial' ? kgToLb(profile.weeklyRateKg) : profile.weeklyRateKg) * 100000) / 100000),
+    weeklyRate: profile.goal === 'maintain' ? '' : formatWeeklyRate(profile.weeklyRateKg, profile.units),
   };
+}
+
+/**
+ * «Ritmo aproximado por semana» as the field shows it: one decimal in kg and in lb (QA 41: 0.5 kg showed «1.10231 lb»). The
+ * app's own quarter-kilo steps (0.25 / 0.75 kg) keep their two decimals in kg, so a stored plan does not move by rounding.
+ */
+export function formatWeeklyRate(rateKg: number, units: UnitSystem): string {
+  if (units === 'imperial') return String(Math.round(kgToLb(rateKg) * 10) / 10);
+  const one = Math.round(rateKg * 10) / 10;
+  const quarter = Math.round(rateKg * 4) / 4;
+  return String(Math.abs(rateKg - quarter) < 1e-9 && Math.abs(one - rateKg) > 1e-9 ? quarter : one);
 }
 
 /** Builds an ephemeral profile, then delegates validation and math to the reviewed calculator. */

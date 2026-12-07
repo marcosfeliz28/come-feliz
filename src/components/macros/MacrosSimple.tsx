@@ -9,7 +9,7 @@ import { ftInToCm, inputWeightToKg, kgToLb, parseDecimal } from '../../lib/units
 import { font, radius, spacing, useColors } from '../../theme';
 import { Text } from '../typography';
 import { Body, Button, Card, Field, OptionCard, SectionTitle, Segmented, Small } from '../ui';
-import { estimateGuestMacros, initialMacrosDraft, type MacrosSimpleDraft } from './guestMacros';
+import { estimateGuestMacros, formatWeeklyRate, initialMacrosDraft, type MacrosSimpleDraft } from './guestMacros';
 import { MacrosAreaNav, type MacrosAreaNavItem } from './MacrosAreaNav';
 
 type SimpleView = 'estimate' | 'result' | 'help';
@@ -78,7 +78,7 @@ export function MacrosSimple({
       }
       if (current.weeklyRate.trim()) {
         const rateKg = inputWeightToKg(parseDecimal(current.weeklyRate), current.units);
-        if (Number.isFinite(rateKg)) next.weeklyRate = String(Math.round((units === 'imperial' ? kgToLb(rateKg) : rateKg) * 100000) / 100000);
+        if (Number.isFinite(rateKg)) next.weeklyRate = formatWeeklyRate(rateKg, units);
       }
       return next;
     });
