@@ -429,7 +429,7 @@ const BRAND_NORMAL = 22;
  * Text style of one editorial step, scaled with the app's text size setting (and the phone's own). Every step except the brand
  * and the bottom bar's `tab` is a role of `type`, so the editorial screens and the rest of the app share one scale.
  */
-export function edType(key: EdTypeKey): TextStyle {
+export function edType(key: EdTypeKey, opts?: { wide?: boolean }): TextStyle {
   if (key === 'tab' || key === 'brand') {
     const t = ED_TYPE[key];
     // The bar keeps its pre-density sizes (TAB_SCALES); the brand follows the body size.
@@ -443,8 +443,8 @@ export function edType(key: EdTypeKey): TextStyle {
       letterSpacing: Math.round(t.size * k * t.track * 100) / 100,
     };
   }
-  const style = type[ED_ROLE[key]];
-  if (key !== 'screenTitle') return { ...style };
+  if (key !== 'screenTitle') return { ...type[ED_ROLE[key]] };
+  const style = titleType('h1', !!opts?.wide);
   const size = Number(style.fontSize);
   return {
     ...style,
@@ -495,21 +495,28 @@ type RoleSpec = {
 };
 
 export const TYPE_ROLES: Record<TypeRole, RoleSpec> = {
-  display: { size: 42, line: 44, weight: '700', tnum: true },
-  h1: { size: 35, line: 38, weight: '700', track: -0.045, serif: true },
-  h2: { size: 24, line: 28, weight: '600', track: -0.02, serif: true },
-  title: { size: 20, line: 25, weight: '600', track: -0.025, serif: true },
+  // Weights (§3.1.4): 700 only for h1, display and large numbers; 600 for emphasis; 400 for running text.
+  display: { size: 42, line: 44, weight: '700', track: -0.02, tnum: true },
+  h1: { size: 35, line: 38, weight: '700', track: -0.02, serif: true },
+  h2: { size: 24, line: 28, weight: '600', track: -0.01, serif: true },
+  title: { size: 20, line: 25, weight: '600', track: -0.01, serif: true },
   subtitle: { size: 16, line: 22, weight: '600', floor: 14 },
   body: { size: 14, line: 20, weight: '400', floor: 13 },
   bodyStrong: { size: 14, line: 20, weight: '600', floor: 13 },
-  bodySmall: { size: 13, line: 18, weight: '400', floor: 12 },
-  label: { size: 13, line: 18, weight: '500', floor: 12 },
-  caption: { size: 12, line: 16, weight: '400', floor: 12 },
-  overline: { size: 12, line: 16, weight: '700', track: 0.04, upper: true, floor: 12 },
+  bodySmall: { size: 13, line: 18, weight: '400', track: 0.005, floor: 12 },
+  label: { size: 13, line: 18, weight: '600', track: 0.005, floor: 12 },
+  caption: { size: 12, line: 16, weight: '400', track: 0.01, floor: 12 },
+  overline: { size: 12, line: 16, weight: '700', track: 0.08, upper: true, floor: 12 },
   button: { size: 14, line: 20, weight: '600', floor: 13 },
-  numLg: { size: 29, line: 34, weight: '700', track: -0.045, tnum: true },
-  numMd: { size: 20, line: 24, weight: '600', tnum: true },
-  numSm: { size: 14, line: 18, weight: '700', track: -0.025, tnum: true, floor: 13 },
+  numLg: { size: 29, line: 34, weight: '700', track: -0.02, tnum: true },
+  numMd: { size: 20, line: 24, weight: '600', track: -0.01, tnum: true },
+  numSm: { size: 14, line: 18, weight: '600', tnum: true, floor: 13 },
+};
+
+/** Laptop and tablet (isWide): the body stays the same; only h1 and display go one step up (§3.2). */
+const WIDE_ROLES: Partial<Record<TypeRole, Pick<RoleSpec, 'size' | 'line'>>> = {
+  h1: { size: 42, line: 44 },
+  display: { size: 50, line: 52 },
 };
 
 /** The token each role replaced in the migration (phases 0-2); `font.*` and `edType` are now aliases of these roles. */
@@ -550,8 +557,8 @@ export const TYPE_MAX_MULTIPLIER: Record<TypeRole, number> = {
   numSm: 1.5,
 };
 
-const roleStyle = (role: TypeRole, k: number): TextStyle => {
-  const r = TYPE_ROLES[role];
+const roleStyle = (role: TypeRole, k: number, wide = false): TextStyle => {
+  const r = { ...TYPE_ROLES[role], ...(wide ? WIDE_ROLES[role] : null) };
   const fontSize = Math.max(r.floor ?? 0, Math.round(r.size * k));
   return {
     fontFamily: r.serif ? DISPLAY_FONT : FONT_FAMILY,
@@ -575,6 +582,18 @@ const NORMAL_BODY = TYPE_ROLES.body.size;
 
 /** Font size of a role at the current text size, as a number (for SVG text and size arithmetic). */
 export const typeSize = (role: TypeRole): number => Number(type[role].fontSize);
+
+/** h1 or display for the window: one step up on a wide window (laptop, tablet, web), as on the phone otherwise. */
+export function titleType(role: 'h1' | 'display', wide: boolean): TextStyle {
+  return wide ? roleStyle(role, TEXT_SCALES[textSize], true) : { ...type[role] };
+}
+
+/**
+ * Longest line of running text (§3.6): 32 em, about 65-70 characters of IBM Plex Sans. For paragraphs (ficha, help, chat), not
+ * for lists or forms; on a phone the column is narrower than this, so it only acts on wide windows.
+ */
+export const READING_MAX_EM = 32;
+export const readingWidth = (fontSize: number): number => Math.round(fontSize * READING_MAX_EM);
 
 /** The role behind each `font.*` key: the screens that still read `font.small` draw the body-small role, and so on. */
 const FONT_ROLE = { meta: 'caption', small: 'bodySmall', body: 'body', large: 'subtitle', title: 'title', page: 'h2', hero: 'numLg' } as const satisfies Record<string, TypeRole>;

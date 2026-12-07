@@ -322,7 +322,7 @@ export default function RecordsScreen() {
                 onPress={() => setLegacyOpen(!legacyOpen)} />
               {legacyOpen && legacyDays.map(([date, sets]) => (
                 <View key={date} style={{ gap: spacing.xs }}>
-                  <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{formatDateLong(date, locale)}</Text>
+                  <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{formatDateLong(date, locale)}</Text>
                   {sets.map((set) => (
                     <Small key={set.id}>
                       {(ownExercise(set.exercise)?.name[locale] ?? set.exercise) + ' · ' + t('workout.setNo', { n: set.setNo }) + ' · ' + setLine(set)}
@@ -333,7 +333,7 @@ export default function RecordsScreen() {
               {canAdopt && owner ? (
                 adoptConfirm ? (
                   <View accessibilityLiveRegion="polite" style={{ gap: spacing.sm }}>
-                    <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>
+                    <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>
                       {t('workout.records.legacy.confirmTitle', { count: legacy.length })}
                     </Text>
                     <Small>{t('workout.records.legacy.confirmBody')}</Small>
@@ -518,13 +518,13 @@ export default function RecordsScreen() {
                 >
                   <Card style={{ borderLeftWidth: 4, borderLeftColor: c.brand, gap: spacing.sm }}>
                     <View style={{ gap: 2 }}>
-                      <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{name}</Text>
+                      <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>{name}</Text>
                       <Small>{exercise ? t(`workout.zone.${exercise.zone}`) : t('workout.records.unknownExercise')}</Small>
                     </View>
                     {kg && (
                       <View style={{ gap: 2 }}>
                         <Text style={{ color: c.text, fontSize: font.body }}>
-                          <Text style={{ fontWeight: '700' }}>{`${t('workout.records.bestWeight')}: `}</Text>
+                          <Text style={{ fontWeight: '600' }}>{`${t('workout.records.bestWeight')}: `}</Text>
                           {weightValue}
                         </Text>
                         <Small>{t('workout.records.onDate', { date: formatDateLong(kg.date, locale) })}</Small>
@@ -533,7 +533,7 @@ export default function RecordsScreen() {
                     {reps && (
                       <View style={{ gap: 2 }}>
                         <Text style={{ color: c.text, fontSize: font.body }}>
-                          <Text style={{ fontWeight: '700' }}>{`${t('workout.records.bestReps')}: `}</Text>
+                          <Text style={{ fontWeight: '600' }}>{`${t('workout.records.bestReps')}: `}</Text>
                           {repsValue}
                         </Text>
                         <Small>{t('workout.records.onDate', { date: formatDateLong(reps.date, locale) })}</Small>
@@ -542,7 +542,7 @@ export default function RecordsScreen() {
                     {oneRm && (
                       <View style={{ gap: 2 }}>
                         <Text style={{ color: c.text, fontSize: font.body }}>
-                          <Text style={{ fontWeight: '700' }}>{`${t('workout.records.oneRm')}: `}</Text>
+                          <Text style={{ fontWeight: '600' }}>{`${t('workout.records.oneRm')}: `}</Text>
                           {oneRmValue}
                         </Text>
                         <Small>{t('workout.records.onDate', { date: formatDateLong(oneRm.date, locale) })}</Small>
@@ -551,7 +551,7 @@ export default function RecordsScreen() {
                     {time && (
                       <View style={{ gap: 2 }}>
                         <Text style={{ color: c.text, fontSize: font.body }}>
-                          <Text style={{ fontWeight: '700' }}>{`${t('workout.records.bestTime')}: `}</Text>
+                          <Text style={{ fontWeight: '600' }}>{`${t('workout.records.bestTime')}: `}</Text>
                           {timeValue}
                         </Text>
                         <Small>{t('workout.records.onDate', { date: formatDateLong(time.date, locale) })}</Small>

@@ -1,4 +1,4 @@
-import { applyTextSize, edType, font, TEXT_SCALES, type, TYPE_ALIASES, TYPE_MAX_MULTIPLIER, TYPE_ROLES, typeSize, type TypeRole } from '..';
+import { applyTextSize, edType, font, readingWidth, TEXT_SCALES, titleType, type, TYPE_ALIASES, TYPE_MAX_MULTIPLIER, TYPE_ROLES, typeSize, type TypeRole } from '..';
 
 /** Typographic roles (docs/LEVANTAMIENTO-TIPOGRAFIA.md §3.2). */
 describe('type roles', () => {
@@ -51,6 +51,28 @@ describe('type roles', () => {
   it('caps the phone text size at 1.25 for h1, display, overline and num-lg, 1.5 for the rest', () => {
     for (const role of ['h1', 'display', 'overline', 'numLg'] as const) expect(TYPE_MAX_MULTIPLIER[role]).toBe(1.25);
     for (const role of ['body', 'bodySmall', 'label', 'caption', 'button'] as const) expect(TYPE_MAX_MULTIPLIER[role]).toBe(1.5);
+  });
+
+  it('weights: 700 only for h1, display, overline and large numbers; 600 for emphasis; 400 for running text', () => {
+    const bold = (Object.keys(TYPE_ROLES) as TypeRole[]).filter((r) => TYPE_ROLES[r].weight === '700').sort();
+    expect(bold).toEqual(['display', 'h1', 'numLg', 'overline']);
+    for (const role of ['body', 'bodySmall', 'caption'] as const) expect(TYPE_ROLES[role].weight).toBe('400');
+    expect(type.overline.letterSpacing).toBeCloseTo(12 * 0.08, 2);
+    expect(type.caption.letterSpacing).toBeCloseTo(12 * 0.01, 2);
+  });
+
+  it('laptop: h1 and display one step up (42/44 and 50/52), the body as on the phone', () => {
+    expect([titleType('h1', true).fontSize, titleType('h1', true).lineHeight]).toEqual([42, 44]);
+    expect([titleType('display', true).fontSize, titleType('display', true).lineHeight]).toEqual([50, 52]);
+    expect(titleType('h1', false).fontSize).toBe(35);
+    expect(edType('screenTitle', { wide: true }).fontSize).toBe(42);
+    applyTextSize('large');
+    expect(titleType('h1', true).fontSize).toBe(50);
+  });
+
+  it('reading measure of 32 em (448 dp for the 14 body)', () => {
+    expect(readingWidth(14)).toBe(448);
+    expect(readingWidth(typeSize('body'))).toBe(448);
   });
 
   it('font.* keys are aliases of roles', () => {

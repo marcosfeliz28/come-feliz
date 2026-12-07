@@ -166,7 +166,7 @@ export default function MyPlanScreen() {
   };
 
   if (!FEATURES.chat) return null;
-  const strong = { color: c.text, fontSize: font.body, fontWeight: '700' as const };
+  const strong = { color: c.text, fontSize: font.body, fontWeight: '600' as const };
   const body = { color: c.text, fontSize: font.body };
   const muted = { color: c.textMuted, fontSize: font.meta };
 
@@ -221,7 +221,7 @@ export default function MyPlanScreen() {
                             accessibilityLabel={t('myPlan.logSetsA11y', { name: e.name })}
                             style={{ minHeight: 48, justifyContent: 'center' }}
                           >
-                            <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '700' }}>{t('myPlan.logSets')}</Text>
+                            <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '600' }}>{t('myPlan.logSets')}</Text>
                           </Pressable>
                         ) : null}
                       </View>

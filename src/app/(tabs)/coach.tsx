@@ -88,8 +88,8 @@ export default function CoachScreen() {
       <View style={{ flexDirection: stackCoach ? 'column' : 'row', alignItems: stackCoach ? 'flex-start' : 'center', gap: spacing.lg, padding: spacing.xl, borderRadius: radius.xl, backgroundColor: c.inverse }}>
         <Avatar initials={BRAND.coachInitials} size={72} onDark />
         <View style={stackCoach ? { alignSelf: 'stretch', gap: spacing.xs } : { flex: 1, gap: spacing.xs }}>
-          <Text style={{ color: c.onInverse, fontSize: font.title, fontWeight: '700' }}>{BRAND.coachName}</Text>
-          <Text style={{ color: c.onInverseMuted, fontSize: font.meta, fontWeight: '700', letterSpacing: roleTracking, textTransform: 'uppercase' }}>{t('coach.role')}</Text>
+          <Text style={{ color: c.onInverse, fontSize: font.title, fontWeight: '600' }}>{BRAND.coachName}</Text>
+          <Text style={{ color: c.onInverseMuted, fontSize: font.meta, fontWeight: '600', letterSpacing: roleTracking, textTransform: 'uppercase' }}>{t('coach.role')}</Text>
           <View style={{ marginTop: spacing.xs, paddingLeft: spacing.md, borderLeftWidth: 2, borderLeftColor: c.onInverseMuted }}>
             <Text style={{ color: c.onInverse, fontSize: font.body }}>{t('coach.tagline')}</Text>
           </View>
@@ -134,7 +134,7 @@ export default function CoachScreen() {
         >
           <DecorImage source={HIGGSFIELD_ICONS.comoFunciona} />
           <View style={{ flex: 1, gap: 2 }}>
-            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('coach.howTitle')}</Text>
+            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('coach.howTitle')}</Text>
             <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('coach.howText')}</Text>
           </View>
           <Ionicons name={howOpen ? 'chevron-up' : 'chevron-down'} size={20} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
@@ -144,7 +144,7 @@ export default function CoachScreen() {
             {(t('coach.howSteps', { returnObjects: true, coach: BRAND.coachName }) as string[]).map((step, i) => (
               <View key={step} style={{ flexDirection: 'row', gap: spacing.md }}>
                 <View style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: c.surface, alignItems: 'center', justifyContent: 'center' }}>
-                  <Text style={{ color: c.brand, fontSize: font.small, fontWeight: '700' }}>{i + 1}</Text>
+                  <Text style={{ color: c.brand, fontSize: font.small, fontWeight: '600' }}>{i + 1}</Text>
                 </View>
                 <Text style={{ flex: 1, color: c.text, fontSize: font.body }}>{step}</Text>
               </View>
@@ -273,7 +273,7 @@ function SoftRow({ image, title, text, href }: { image: ImageSourcePropType; tit
     >
       <DecorImage source={image} />
       <View style={{ flex: 1, gap: 2 }}>
-        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
+        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
         <Text style={{ color: c.textMuted, fontSize: font.meta }}>{text}</Text>
       </View>
       <Ionicons name="chevron-forward" size={20} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />

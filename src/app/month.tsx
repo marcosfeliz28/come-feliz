@@ -110,7 +110,7 @@ export default function MonthScreen() {
             style={[{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md, minHeight: 48, paddingVertical: spacing.md }, i > 0 && { borderTopWidth: 1, borderTopColor: c.border }]}
           >
             <Text style={{ flex: 1, color: c.text, fontSize: font.body }}>{r.label}</Text>
-            <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700', fontVariant: ['tabular-nums'] }}>{r.value}</Text>
+            <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600', fontVariant: ['tabular-nums'] }}>{r.value}</Text>
           </View>
         ))}
       </Card>

@@ -307,7 +307,7 @@ function VoiceCard({
       <Card style={{ gap: spacing.sm }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
           <Ionicons name="help-circle-outline" size={24} color={c.warningText} accessibilityElementsHidden importantForAccessibility="no" />
-          <Text style={{ flex: 1, color: c.text, fontSize: font.body, fontWeight: '700' }} accessibilityRole="header">
+          <Text style={{ flex: 1, color: c.text, fontSize: font.body, fontWeight: '600' }} accessibilityRole="header">
             {t('voice.choiceTitle', { phrase: row.phrase })}
           </Text>
         </View>
@@ -340,7 +340,7 @@ function VoiceCard({
         >
           <Ionicons name={row.selected ? 'checkbox' : 'square-outline'} size={24} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
           <View style={{ flex: 1, gap: 2 }}>
-            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{food.name}</Text>
+            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{food.name}</Text>
             <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('voice.said', { phrase: row.phrase })}</Text>
           </View>
           {row.confidence === 'low' && <Badge label={t('voice.lowMatch')} color={c.warningText} />}
@@ -380,7 +380,7 @@ function VoiceCard({
               <Small style={{ flex: 1 }}>
                 {`${t('macros.protein')} ${formatNumber(totals.protein, locale, 1)} g · ${t('macros.carbs')} ${formatNumber(totals.carbs, locale, 1)} g · ${t('macros.fat')} ${formatNumber(totals.fat, locale, 1)} g`}
               </Small>
-              <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>
+              <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>
                 {formatNumber(totals.kcal, locale)} {t('common.kcal')}
               </Text>
             </View>

@@ -94,7 +94,7 @@ export function UndoBar() {
         disabled={busy}
         style={{ minHeight: 48, minWidth: 48, justifyContent: 'center', paddingHorizontal: spacing.sm }}
       >
-        <Text style={{ color: c.background, fontSize: font.body, fontWeight: '700', textDecorationLine: 'underline' }}>
+        <Text style={{ color: c.background, fontSize: font.body, fontWeight: '600', textDecorationLine: 'underline' }}>
           {t(failed ? 'common.retry' : 'common.undo')}
         </Text>
       </Pressable>
@@ -108,7 +108,7 @@ export function UndoBar() {
           disabled={busy}
           style={{ minHeight: 48, minWidth: 48, justifyContent: 'center', alignItems: 'center', paddingHorizontal: spacing.sm }}
         >
-          <Text style={{ color: c.background, fontSize: font.body, fontWeight: '700', textDecorationLine: 'underline' }}>
+          <Text style={{ color: c.background, fontSize: font.body, fontWeight: '600', textDecorationLine: 'underline' }}>
             {t('common.close')}
           </Text>
         </Pressable>

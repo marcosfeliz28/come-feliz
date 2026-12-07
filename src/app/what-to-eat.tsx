@@ -292,7 +292,7 @@ function BudgetCard({ remaining }: { remaining: MacroTotals }) {
     return (
       <View key={key} style={{ flexGrow: 1, flexBasis: 90, gap: 2 }}>
         <Text style={{ color: c.onInverseMuted, fontSize: font.meta }}>{t(`macros.${key}`)}</Text>
-        <Text style={{ color: c.onInverse, fontSize: font.body, fontWeight: '700', fontVariant: ['tabular-nums'] }}>
+        <Text style={{ color: c.onInverse, fontSize: font.body, fontWeight: '600', fontVariant: ['tabular-nums'] }}>
           {over ? t('whatToEat.over', { amount: -v }) : t('whatToEat.left', { amount: v })}
         </Text>
       </View>
@@ -316,7 +316,7 @@ function BudgetCard({ remaining }: { remaining: MacroTotals }) {
         accessibilityState={{ expanded: showMacros }}
         style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 48, alignSelf: 'flex-start', opacity: pressed ? 0.7 : 1 })}
       >
-        <Text style={{ color: c.onInverse, fontSize: typeSize('label'), fontWeight: '700' }}>{t(showMacros ? 'whatToEat.hideMacros' : 'whatToEat.showMacros')}</Text>
+        <Text style={{ color: c.onInverse, fontSize: typeSize('label'), fontWeight: '600' }}>{t(showMacros ? 'whatToEat.hideMacros' : 'whatToEat.showMacros')}</Text>
         <Ionicons name={showMacros ? 'chevron-up' : 'chevron-down'} size={16} color={c.onInverse} accessibilityElementsHidden importantForAccessibility="no" />
       </Pressable>
       {showMacros && <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md }}>{(['protein', 'carbs', 'fat'] as const).map(macro)}</View>}
@@ -372,7 +372,7 @@ const IdeaCard = memo(function IdeaCard({
           {/* At the top, so the heart button over it stays on the photo when the name takes several lines. */}
           <FoodArt kind={foodArtFor({ name: item.name })} photo={foodPhotoFor(item.key)} width={128} height={92} rounded={radius.lg} style={{ alignSelf: 'flex-start' }} />
           <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
-            <Text style={{ color: c.text, fontSize: typeSize('subtitle'), fontWeight: '700' }}>{item.name}</Text>
+            <Text style={{ color: c.text, fontSize: typeSize('subtitle'), fontWeight: '600' }}>{item.name}</Text>
             <Text style={{ color: c.textMuted, fontSize: font.meta }}>{text.serving}</Text>
             {!text.hideNumbers && <Text style={{ color: c.textMuted, fontSize: font.meta, fontVariant: ['tabular-nums'] }}>{`${text.kcal} · ${text.protein}`}</Text>}
           </View>

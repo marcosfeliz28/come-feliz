@@ -349,7 +349,7 @@ export function SetLog({ exercise, source, onSaved, onDeleted }: {
         )}
         {records.length > 0 && (
           <View accessibilityLiveRegion="polite" style={{ gap: spacing.xs }}>
-            <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '700' }}>{t('workout.recordTitle')}</Text>
+            <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '600' }}>{t('workout.recordTitle')}</Text>
             {records.map((r) => (
               <Text key={r} style={{ color: c.text, fontSize: font.small }}>{`• ${r}`}</Text>
             ))}

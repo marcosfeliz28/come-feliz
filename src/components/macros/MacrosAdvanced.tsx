@@ -81,7 +81,7 @@ function LockedAdvanced({ decision }: { decision: AccessDecision }) {
         <Small>{t('macrosArea.lockedHistory')}</Small>
       </View>
       <View style={{ padding: spacing.md, borderRadius: radius.md, backgroundColor: c.surfaceAlt }}>
-        <Small style={{ fontWeight: '700' }}>{t('macrosArea.purchasesOff')}</Small>
+        <Small style={{ fontWeight: '600' }}>{t('macrosArea.purchasesOff')}</Small>
       </View>
     </Card>
   );
@@ -94,7 +94,7 @@ function AdvancedContent({ view, goals, notes, units }: { view: AdvancedView; go
   if (view === 'goals') {
     return (
       <Card style={{ gap: spacing.lg }}>
-        <View><Small style={{ color: c.primary, fontWeight: '800' }}>{t('macrosArea.goalsHeading')}</Small><SectionTitle>{t('macrosArea.goalsReference')}</SectionTitle></View>
+        <View><Small style={{ color: c.primary, fontWeight: '600' }}>{t('macrosArea.goalsHeading')}</Small><SectionTitle>{t('macrosArea.goalsReference')}</SectionTitle></View>
         <Text style={{ color: c.text, ...type.numLg }}>{goals.kcal.toLocaleString(currentLocale() === 'en' ? 'en-US' : 'es-DO')}</Text>
         <Small>{t('macrosArea.goalsDaily')}</Small>
         <Small>{t('macrosArea.goalsEditing')}</Small>
@@ -105,7 +105,7 @@ function AdvancedContent({ view, goals, notes, units }: { view: AdvancedView; go
   if (view === 'distribution') {
     return (
       <Card style={{ gap: spacing.lg }}>
-        <View><Small style={{ color: c.primary, fontWeight: '800' }}>{t('macrosArea.distributionHeading')}</Small><SectionTitle>{t('macrosArea.distributionBreakdown')}</SectionTitle></View>
+        <View><Small style={{ color: c.primary, fontWeight: '600' }}>{t('macrosArea.distributionHeading')}</Small><SectionTitle>{t('macrosArea.distributionBreakdown')}</SectionTitle></View>
         <DistributionLine label={t('macros.protein')} percent={split.protein} color={c.protein} />
         <DistributionLine label={t('macros.carbs')} percent={split.carbs} color={c.carbs} />
         <DistributionLine label={t('macros.fat')} percent={split.fat} color={c.fat} />
@@ -115,7 +115,7 @@ function AdvancedContent({ view, goals, notes, units }: { view: AdvancedView; go
   }
   return (
     <Card style={{ gap: spacing.lg }}>
-      <View><Small style={{ color: c.primary, fontWeight: '800' }}>{t('macrosArea.historyHeading')}</Small><SectionTitle>{t('macrosArea.historyEmpty')}</SectionTitle></View>
+      <View><Small style={{ color: c.primary, fontWeight: '600' }}>{t('macrosArea.historyHeading')}</Small><SectionTitle>{t('macrosArea.historyEmpty')}</SectionTitle></View>
       <Body muted>{t('macrosArea.historyEmptyCopy')}</Body>
     </Card>
   );
@@ -126,8 +126,8 @@ function DistributionLine({ label, percent, color }: { label: string; percent: n
   return (
     <View style={{ gap: spacing.xs }}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: spacing.sm }}>
-        <Text style={{ color: c.text, fontSize: font.small, fontWeight: '700' }}>{label}</Text>
-        <Text style={{ color: c.text, fontSize: font.small, fontWeight: '800' }}>{`${percent}%`}</Text>
+        <Text style={{ color: c.text, fontSize: font.small, fontWeight: '600' }}>{label}</Text>
+        <Text style={{ color: c.text, fontSize: font.small, fontWeight: '600' }}>{`${percent}%`}</Text>
       </View>
       <View style={{ height: 8, borderRadius: 4, backgroundColor: c.surfaceAlt, overflow: 'hidden' }}>
         <View style={{ width: `${Math.max(0, Math.min(100, percent))}%` as `${number}%`, height: '100%', backgroundColor: color }} />

@@ -177,7 +177,7 @@ export default function CoachSendScreen() {
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
           <Avatar initials={BRAND.coachInitials} size={44} />
           <View style={{ flex: 1, gap: 2 }}>
-            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{BRAND.coachName}</Text>
+            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{BRAND.coachName}</Text>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
               <Ionicons name="logo-whatsapp" size={16} color={c.brand} accessibilityElementsHidden importantForAccessibility="no" />
               <Text style={{ color: c.textMuted, fontSize: font.meta }}>{BRAND.whatsappDisplay}</Text>

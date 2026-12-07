@@ -295,7 +295,7 @@ export default function GuideScreen() {
         <GCard accent="gold">
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingLeft: spacing.xs }}>
             <Ionicons name="chatbubble-ellipses-outline" size={18} color={galaxy.gold} accessibilityElementsHidden importantForAccessibility="no" />
-            <Text style={{ color: galaxy.gold, fontSize: font.small, fontWeight: '700', letterSpacing: 1 }} accessibilityRole="header">
+            <Text style={{ color: galaxy.gold, fontSize: font.small, fontWeight: '600', letterSpacing: 1 }} accessibilityRole="header">
               {t('plans.guide.coachMessage', { coach: BRAND.coachName })}
             </Text>
           </View>
@@ -318,7 +318,7 @@ export default function GuideScreen() {
 
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
         <NavButton icon="chevron-back" label={t('plans.guide.prevDay')} disabled={shown <= 1} onPress={() => goToDay(shown - 1)} />
-        <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '700' }}>{shown === current ? t('plans.guide.today') : t('plans.guide.dayShort', { day: shown })}</Text>
+        <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '600' }}>{shown === current ? t('plans.guide.today') : t('plans.guide.dayShort', { day: shown })}</Text>
         <NavButton icon="chevron-forward" label={t('plans.guide.nextDay')} disabled={shown >= GUIDE_DAYS} onPress={() => goToDay(shown + 1)} />
       </View>
 
@@ -351,7 +351,7 @@ export default function GuideScreen() {
               </View>
             ) : open ? (
               <View style={{ gap: spacing.sm }}>
-                <Text style={{ color: galaxy.text, fontSize: font.small, fontWeight: '700' }}>{t('plans.guide.portion')}</Text>
+                <Text style={{ color: galaxy.text, fontSize: font.small, fontWeight: '600' }}>{t('plans.guide.portion')}</Text>
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
                   {PORTION_FACTORS.map((f) => (
                     <GChip
@@ -388,7 +388,7 @@ export default function GuideScreen() {
       <GPill accent="food" icon="hand-left-outline" label={t('plans.guide.painStop')} />
       {hasVideos && (
         <View style={{ gap: spacing.xs }}>
-          <Text accessibilityRole="header" style={{ color: galaxy.text, fontSize: font.small, fontWeight: '700' }}>
+          <Text accessibilityRole="header" style={{ color: galaxy.text, fontSize: font.small, fontWeight: '600' }}>
             {t('plans.demo.characterTitle')}
           </Text>
           <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', gap: spacing.sm }}>
@@ -519,7 +519,7 @@ function MealCard({ meal, locale, showMacros, done, children }: { meal: GuideMea
     <GCard accent={done ? 'health' : 'food'}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingLeft: spacing.xs }}>
         <Ionicons name={MEAL_ICONS[meal.meal] ?? 'restaurant-outline'} size={18} color={galaxy.food} accessibilityElementsHidden importantForAccessibility="no" />
-        <Text style={{ color: galaxy.food, fontSize: font.small, fontWeight: '700', letterSpacing: 1 }} accessibilityRole="header">
+        <Text style={{ color: galaxy.food, fontSize: font.small, fontWeight: '600', letterSpacing: 1 }} accessibilityRole="header">
           {t(`plans.guide.meals.${meal.meal}`).toUpperCase()}
         </Text>
       </View>
@@ -600,10 +600,10 @@ function ExerciseCard({
             onStop={onDemoStop}
           />
           <View style={{ gap: 4, paddingLeft: spacing.xs }}>
-            <Text style={{ color: galaxy.text, fontSize: font.large, fontWeight: '700' }} accessibilityRole="header">
+            <Text style={{ color: galaxy.text, fontSize: font.large, fontWeight: '600' }} accessibilityRole="header">
               {name}
             </Text>
-            <Text style={{ color: galaxy.moveText, fontSize: font.body, fontWeight: '700' }}>{rx}</Text>
+            <Text style={{ color: galaxy.moveText, fontSize: font.body, fontWeight: '600' }}>{rx}</Text>
           </View>
           {canEasier && (
             <View style={{ flexDirection: 'row' }}>
@@ -626,10 +626,10 @@ function ExerciseCard({
             </View>
           </Pressable>
           <View style={{ flex: 1, gap: 4 }}>
-            <Text style={{ color: galaxy.text, fontSize: font.large, fontWeight: '700' }} accessibilityRole="header">
+            <Text style={{ color: galaxy.text, fontSize: font.large, fontWeight: '600' }} accessibilityRole="header">
               {name}
             </Text>
-            <Text style={{ color: galaxy.moveText, fontSize: font.body, fontWeight: '700' }}>{rx}</Text>
+            <Text style={{ color: galaxy.moveText, fontSize: font.body, fontWeight: '600' }}>{rx}</Text>
             <Text style={{ color: galaxy.textMuted, fontSize: font.meta }}>{t('plans.exercise.tapHint')}</Text>
           </View>
         </View>
@@ -736,11 +736,11 @@ export function RestTimer({ endsAt, onExtend, onEnd }: { endsAt: number; onExten
     >
       <Ionicons name={ended ? 'checkmark-circle-outline' : 'timer-outline'} size={22} color={ended ? galaxy.health : galaxy.moveText} accessibilityElementsHidden importantForAccessibility="no" />
       {ended ? (
-        <Text style={{ flex: 1, color: galaxy.healthText, fontSize: font.body, fontWeight: '700' }}>{t('plans.guide.restDone')}</Text>
+        <Text style={{ flex: 1, color: galaxy.healthText, fontSize: font.body, fontWeight: '600' }}>{t('plans.guide.restDone')}</Text>
       ) : (
         <>
-          <Text style={{ color: galaxy.textMuted, fontSize: font.small, fontWeight: '700' }}>{t('plans.guide.rest')}</Text>
-          <Text style={{ flex: 1, color: galaxy.text, fontSize: font.large, fontWeight: '700', fontVariant: ['tabular-nums'] }}>{time}</Text>
+          <Text style={{ color: galaxy.textMuted, fontSize: font.small, fontWeight: '600' }}>{t('plans.guide.rest')}</Text>
+          <Text style={{ flex: 1, color: galaxy.text, fontSize: font.large, fontWeight: '600', fontVariant: ['tabular-nums'] }}>{time}</Text>
           <GButton small variant="secondary" title={t('plans.guide.restAdd')} accessibilityLabel={t('plans.guide.restAddLabel')} onPress={onExtend} />
           <GButton small variant="ghost" title={t('plans.guide.restSkip')} accessibilityLabel={t('plans.guide.restSkipLabel')} onPress={onEnd} />
         </>
@@ -763,7 +763,7 @@ function SummaryCard({ goal, marks, finished }: { goal: GuideGoal; marks: Record
     <GCard accent="gold">
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingLeft: spacing.xs }}>
         <Ionicons name="trophy-outline" size={22} color={galaxy.gold} accessibilityElementsHidden importantForAccessibility="no" />
-        <Text accessibilityRole="header" style={{ flex: 1, color: galaxy.text, fontSize: font.large, fontWeight: '700' }}>
+        <Text accessibilityRole="header" style={{ flex: 1, color: galaxy.text, fontSize: font.large, fontWeight: '600' }}>
           {t('plans.guide.summaryTitle')}
         </Text>
       </View>

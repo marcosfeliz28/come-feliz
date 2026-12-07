@@ -27,7 +27,7 @@ export function WeightTrendNote({ points, units }: { points: readonly TrendPoint
       <Card style={{ gap: spacing.sm }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
           <Ionicons name="stats-chart-outline" size={24} color={c.brand} />
-          <Text style={{ flex: 1, color: c.text, fontSize: font.large, fontWeight: '700' }}>
+          <Text style={{ flex: 1, color: c.text, fontSize: font.large, fontWeight: '600' }}>
             {t('trend.count', { count: points.length })} · {t('trend.none')}
           </Text>
         </View>
@@ -46,7 +46,7 @@ export function WeightTrendNote({ points, units }: { points: readonly TrendPoint
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
         <Ionicons name={icon} size={26} color={c.brand} />
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>
+          <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>
             {t('trend.value', { value: `${formatNumber(displayWeight(last.trend, units), locale, 1)} ${unit}` })}
           </Text>
           <Text style={{ color: c.textMuted, fontSize: font.meta }}>

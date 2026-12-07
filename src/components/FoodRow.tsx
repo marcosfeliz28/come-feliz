@@ -51,7 +51,7 @@ export function FoodRow({ item, onPress }: { item: FoodItem; onPress: () => void
       <FoodArt kind={foodArtFor({ name: item.name, group: item.quality?.group })} photo={foodPhotoFor(item.key)} photoUri={item.imageUrl} width={52} rounded={radius.md} />
       <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-          <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700', flexShrink: 1 }} numberOfLines={3}>
+          <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600', flexShrink: 1 }} numberOfLines={3}>
             {item.name}
           </Text>
           {tag && <Badge label={tag} />}
@@ -60,7 +60,7 @@ export function FoodRow({ item, onPress }: { item: FoodItem; onPress: () => void
           {details}
         </Text>
         {!hideNumbers && stackKcal && (
-          <Text style={{ color: c.text, fontWeight: '700', fontSize: font.body, fontVariant: ['tabular-nums'] }}>
+          <Text style={{ color: c.text, fontWeight: '600', fontSize: font.body, fontVariant: ['tabular-nums'] }}>
             {formatNumber(kcal, locale)} <Text style={{ color: c.textMuted, fontWeight: '400', fontSize: font.small }}>{t('common.kcal')}</Text>
           </Text>
         )}
@@ -73,7 +73,7 @@ export function FoodRow({ item, onPress }: { item: FoodItem; onPress: () => void
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
         {!hideNumbers && !stackKcal && (
-          <Text style={{ color: c.text, fontWeight: '700', fontSize: font.body, fontVariant: ['tabular-nums'] }}>
+          <Text style={{ color: c.text, fontWeight: '600', fontSize: font.body, fontVariant: ['tabular-nums'] }}>
             {formatNumber(kcal, locale)} <Text style={{ color: c.textMuted, fontWeight: '400', fontSize: font.small }}>{t('common.kcal')}</Text>
           </Text>
         )}

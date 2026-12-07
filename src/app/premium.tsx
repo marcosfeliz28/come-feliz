@@ -142,10 +142,10 @@ export default function PremiumScreen() {
             />
             <View style={{ flex: 1, minWidth: 0, gap: spacing.sm }}>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm, paddingTop: spacing.xs }}>
-                <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.title, fontWeight: '700' }}>
+                <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.title, fontWeight: '600' }}>
                   {t(`tiers.${plan}`)}
                 </Text>
-                {product && !st && <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{product.priceString}</Text>}
+                {product && !st && <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>{product.priceString}</Text>}
                 {st && <StatusPill tone={st.tone === 'sage' ? 'sage' : 'peach'} icon={st.tone === 'sage' ? 'checkmark-circle-outline' : undefined} label={st.label} />}
               </View>
               <View style={{ gap: spacing.sm }}>

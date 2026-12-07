@@ -71,7 +71,7 @@ export default function CopyMealScreen() {
       {days?.map((day) => (
         <Card key={day.date} style={{ gap: spacing.sm }}>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <Text style={{ flex: 1, color: c.text, fontSize: font.large, fontWeight: '700' }}>{label(day.date)}</Text>
+            <Text style={{ flex: 1, color: c.text, fontSize: font.large, fontWeight: '600' }}>{label(day.date)}</Text>
             {!hideNumbers && (
               <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>
                 {formatNumber(day.kcal, locale)} {t('common.kcal')}

@@ -107,7 +107,7 @@ export function CompareCard({ goals, units }: { goals: Goals; units: UnitSystem 
       {visibleNutrientRows(rows, hideNumbers).map((r) => (
         <View key={r.key} style={{ flexDirection: 'row', gap: spacing.sm }} accessible accessibilityLabel={`${r.label}: ${r.a}, ${r.b}, ${r.d}`}>
           <Text style={{ flex: 2, color: c.text, fontSize: typeSize('label') }}>{r.label}</Text>
-          <Text style={{ flex: 1.2, color: c.text, fontSize: typeSize('label'), fontWeight: '700', textAlign: 'right' }}>{r.a}</Text>
+          <Text style={{ flex: 1.2, color: c.text, fontSize: typeSize('label'), fontWeight: '600', textAlign: 'right' }}>{r.a}</Text>
           <Text style={{ flex: 1.2, color: c.textMuted, fontSize: typeSize('label'), textAlign: 'right' }}>{r.b}</Text>
           <Text style={{ flex: 1, color: c.textMuted, fontSize: typeSize('label'), textAlign: 'right' }}>{r.d}</Text>
         </View>

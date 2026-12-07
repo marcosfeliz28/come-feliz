@@ -76,7 +76,7 @@ export function PlateCard({ plate }: { plate: Plate }) {
       }}
     >
       <View style={{ gap: 2 }}>
-        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>
+        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>
           {t('plate.title')}
         </Text>
         <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('plate.subtitle')}</Text>
@@ -98,12 +98,12 @@ export function PlateCard({ plate }: { plate: Plate }) {
             <View key={p} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
               <View style={{ width: 12, height: 12, borderRadius: 3, backgroundColor: partColor(c, p) }} />
               <Text style={{ flex: 1, color: c.text, fontSize: typeSize('label') }}>{t(`plate.part.${p}`)}</Text>
-              <Text style={{ color: c.text, fontSize: typeSize('label'), fontWeight: '700', fontVariant: ['tabular-nums'] }}>{`${formatNumber(pct(p), locale)} %`}</Text>
+              <Text style={{ color: c.text, fontSize: typeSize('label'), fontWeight: '600', fontVariant: ['tabular-nums'] }}>{`${formatNumber(pct(p), locale)} %`}</Text>
             </View>
           ))}
         </View>
       </View>
-      <Text style={{ color: c.text, fontSize: typeSize('label'), fontWeight: '700' }}>
+      <Text style={{ color: c.text, fontSize: typeSize('label'), fontWeight: '600' }}>
         {plate.classified > 0 && plate.classifiedPct === 0 ? t('plate.classifiedLess') : t('plate.classified', { pct: formatNumber(plate.classifiedPct, locale) })}
       </Text>
       <Text style={{ color: c.text, fontSize: font.body }}>{plateMessage(plate).map((k) => t(k)).join(' ')}</Text>

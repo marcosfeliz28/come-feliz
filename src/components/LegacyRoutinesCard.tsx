@@ -125,7 +125,7 @@ export function LegacyRoutinesCard({ session, owner, onChanged }: {
               <View key={key} style={{ gap: spacing.xs }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
                   <View style={{ flex: 1 }}>
-                    <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{routine.name}</Text>
+                    <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{routine.name}</Text>
                     <Small>{t('routines.summary', { count: routine.items.length })}</Small>
                   </View>
                   <Button small variant="secondary" icon={shown ? 'chevron-up-outline' : 'chevron-down-outline'}
@@ -143,7 +143,7 @@ export function LegacyRoutinesCard({ session, owner, onChanged }: {
               <Small>{t('routines.legacy.noRoom', { max: ROUTINE_LIMITS.routines })}</Small>
             ) : confirm ? (
               <View accessibilityLiveRegion="polite" style={{ gap: spacing.sm }}>
-                <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>
+                <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>
                   {t('routines.legacy.confirmTitle', { count: toAdd })}
                 </Text>
                 <Small>{t('routines.legacy.confirmBody')}</Small>

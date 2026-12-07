@@ -113,7 +113,7 @@ export function GalaxyHeader() {
         <View style={squareButton()}>
           <Ionicons name={back ? 'arrow-back' : 'happy-outline'} size={22} color={galaxy.food} />
         </View>
-        <Text style={{ color: galaxy.text, fontSize: font.large, fontWeight: '700' }}>{BRAND.appName}</Text>
+        <Text style={{ color: galaxy.text, fontSize: font.large, fontWeight: '600' }}>{BRAND.appName}</Text>
       </Pressable>
       <Pressable
         onPress={() => router.push('/profile')}
@@ -141,12 +141,12 @@ const squareButton = (): ViewStyle => ({
 /* ---------- text ---------- */
 
 export function GEyebrow({ children, color = galaxy.food }: { children: ReactNode; color?: string }) {
-  return <Text style={{ color, fontSize: font.small, fontWeight: '700', letterSpacing: 1.2, textTransform: 'uppercase' }}>{children}</Text>;
+  return <Text style={{ color, fontSize: font.small, fontWeight: '600', letterSpacing: 1.2, textTransform: 'uppercase' }}>{children}</Text>;
 }
 
 export function GTitle({ children, size = font.page, center }: { children: ReactNode; size?: number; center?: boolean }) {
   return (
-    <Text accessibilityRole="header" style={{ color: galaxy.text, fontSize: size, fontWeight: '700', letterSpacing: -0.4, textAlign: center ? 'center' : 'left' }}>
+    <Text accessibilityRole="header" style={{ color: galaxy.text, fontSize: size, fontWeight: '600', letterSpacing: -0.4, textAlign: center ? 'center' : 'left' }}>
       {children}
     </Text>
   );
@@ -261,7 +261,7 @@ export function GButton({ title, onPress, icon, variant = 'primary', disabled, l
       ) : (
         <>
           {icon && <Ionicons name={icon} size={20} color={fg} />}
-          <Text style={{ color: fg, fontSize: font.body, fontWeight: '700', textAlign: 'center' }}>{title}</Text>
+          <Text style={{ color: fg, fontSize: font.body, fontWeight: '600', textAlign: 'center' }}>{title}</Text>
         </>
       )}
     </Pressable>
@@ -308,7 +308,7 @@ export function GChip({
       })}
     >
       {icon && <Ionicons name={icon} size={18} color={selected ? galaxy.onButton : galaxy.textMuted} />}
-      <Text style={{ color: selected ? galaxy.onButton : galaxy.text, fontSize: font.body, fontWeight: selected ? '700' : '600' }}>{label}</Text>
+      <Text style={{ color: selected ? galaxy.onButton : galaxy.text, fontSize: font.body, fontWeight: selected ? '600' : '600' }}>{label}</Text>
     </Pressable>
   );
 }
@@ -319,7 +319,7 @@ export function GPill({ label, accent = 'food', icon }: { label: string; accent?
   return (
     <View style={{ alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: spacing.md, paddingVertical: 6, borderRadius: 10, borderWidth: 1, borderColor: `${a.line}66`, backgroundColor: a.soft }}>
       {icon && <Ionicons name={icon} size={14} color={a.text} />}
-      <Text style={{ color: a.text, fontSize: font.small, fontWeight: '700' }}>{label}</Text>
+      <Text style={{ color: a.text, fontSize: font.small, fontWeight: '600' }}>{label}</Text>
     </View>
   );
 }

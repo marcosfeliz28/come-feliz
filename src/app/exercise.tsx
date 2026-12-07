@@ -132,14 +132,14 @@ export default function ExerciseScreen() {
           {([0, 1] as const).map((frame) => (
             <GCard key={frame} style={{ flex: 1, alignItems: 'center', gap: spacing.sm }}>
               <ExerciseImage id={item.id} size={small} frame={frame} />
-              <Text style={{ color: galaxy.text, fontSize: font.small, fontWeight: '700' }}>{t(frame === 0 ? 'plans.exercise.start' : 'plans.exercise.end')}</Text>
+              <Text style={{ color: galaxy.text, fontSize: font.small, fontWeight: '600' }}>{t(frame === 0 ? 'plans.exercise.start' : 'plans.exercise.end')}</Text>
             </GCard>
           ))}
         </View>
       )}
 
       <GCard>
-        <Text accessibilityRole="header" style={{ color: galaxy.text, fontSize: font.large, fontWeight: '700' }}>
+        <Text accessibilityRole="header" style={{ color: galaxy.text, fontSize: font.large, fontWeight: '600' }}>
           {t('plans.exercise.muscles')}
         </Text>
         {mapped.length > 0 && (
@@ -147,7 +147,7 @@ export default function ExerciseScreen() {
             {mapped.map((m) => (
               <View key={m} style={{ width: 96, alignItems: 'center', gap: 4 }}>
                 <Image resizeMethod="resize" source={muscleImage(m)} style={{ width: 88, height: 88 }} resizeMode="contain" accessible={false} />
-                <Text style={{ color: galaxy.text, fontSize: font.small, fontWeight: '700', textAlign: 'center' }}>{label('muscles', m)}</Text>
+                <Text style={{ color: galaxy.text, fontSize: font.small, fontWeight: '600', textAlign: 'center' }}>{label('muscles', m)}</Text>
               </View>
             ))}
           </View>
@@ -163,13 +163,13 @@ export default function ExerciseScreen() {
       </GCard>
 
       <GCard>
-        <Text accessibilityRole="header" style={{ color: galaxy.text, fontSize: font.large, fontWeight: '700' }}>
+        <Text accessibilityRole="header" style={{ color: galaxy.text, fontSize: font.large, fontWeight: '600' }}>
           {t('plans.exercise.how')}
         </Text>
         {item.steps[locale].map((step, i) => (
           <View key={i} style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' }}>
             <View style={{ width: 26, height: 26, borderRadius: 13, backgroundColor: ACCENTS.move.soft, alignItems: 'center', justifyContent: 'center' }}>
-              <Text style={{ color: ACCENTS.move.text, fontSize: font.small, fontWeight: '700' }}>{i + 1}</Text>
+              <Text style={{ color: ACCENTS.move.text, fontSize: font.small, fontWeight: '600' }}>{i + 1}</Text>
             </View>
             <Text style={{ flex: 1, color: galaxy.text, fontSize: font.body, lineHeight: Math.round(font.body * 1.4) }}>{step}</Text>
           </View>
@@ -178,7 +178,7 @@ export default function ExerciseScreen() {
 
       {item.tips[locale].length > 0 && (
         <GCard>
-          <Text accessibilityRole="header" style={{ color: galaxy.text, fontSize: font.large, fontWeight: '700' }}>
+          <Text accessibilityRole="header" style={{ color: galaxy.text, fontSize: font.large, fontWeight: '600' }}>
             {t('plans.exercise.tips')}
           </Text>
           {item.tips[locale].map((tip, i) => (

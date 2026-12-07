@@ -52,8 +52,8 @@ export function PlansBanner() {
         </View>
       )}
       <View style={stacked ? { gap: spacing.xs } : { flex: 1, gap: spacing.xs }}>
-        <Text style={{ color: galaxy.food, fontSize: font.meta, fontWeight: '700', letterSpacing: 1.6, textTransform: 'uppercase' }}>{badge}</Text>
-        <Text style={{ color: galaxy.text, fontSize: font.title, fontWeight: '700' }}>{title}</Text>
+        <Text style={{ color: galaxy.food, fontSize: font.meta, fontWeight: '600', letterSpacing: 1.6, textTransform: 'uppercase' }}>{badge}</Text>
+        <Text style={{ color: galaxy.text, fontSize: font.title, fontWeight: '600' }}>{title}</Text>
         <Text style={{ color: galaxy.textMuted, fontSize: font.meta, lineHeight: Math.round(font.meta * 1.4) }}>{text}</Text>
       </View>
       {!stacked && art}

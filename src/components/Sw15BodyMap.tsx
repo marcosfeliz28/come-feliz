@@ -156,7 +156,7 @@ export function Sw15BodyMap({ side, selected, onSelect }: Props) {
             adjustsFontSizeToFit
             minimumFontScale={0.7}
             android_hyphenationFrequency="none"
-            style={{ fontSize: type.label.fontSize, fontWeight: '700', color: c.text, textDecorationLine: region.id === selected?.id ? 'underline' : 'none', textAlign: right ? 'left' : 'right' }}
+            style={{ fontSize: type.label.fontSize, fontWeight: '600', color: c.text, textDecorationLine: region.id === selected?.id ? 'underline' : 'none', textAlign: right ? 'left' : 'right' }}
           >
             {region[locale]}
           </Text>

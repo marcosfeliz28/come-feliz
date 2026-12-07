@@ -99,7 +99,7 @@ function AgendaContent() {
           const label = (value === now ? t(ns + 'today') + ' · ' : '') + titleFor(value);
           return <Pressable key={value} accessibilityRole="button" accessibilityState={{ selected: value === day }}
             onPress={() => setDay(value)} style={{ minHeight: 50, borderColor: value === day ? c.primary : c.border, borderWidth: value === day ? 2 : 1, borderRadius: 12, padding: 12, backgroundColor: c.edCard }}>
-            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{value === day ? '✓ ' : ''}{label}</Text>
+            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{value === day ? '✓ ' : ''}{label}</Text>
             <Small>{routine?.name ?? t(ns + (planned ? 'unavailable' : 'noRoutine'))}</Small>
           </Pressable>;
         })}

@@ -161,7 +161,7 @@ function ExerciseDetail({
       })}
     >
       <Ionicons name={showLog ? 'chevron-up-outline' : 'create-outline'} color={c.onPrimary} size={22} accessible={false} importantForAccessibility="no" />
-      <Text style={{ color: c.onPrimary, fontSize: font.body, fontWeight: '700', flexShrink: 1 }}>{showLog ? copy.closeLog : copy.log}</Text>
+      <Text style={{ color: c.onPrimary, fontSize: font.body, fontWeight: '600', flexShrink: 1 }}>{showLog ? copy.closeLog : copy.log}</Text>
     </Pressable>
   );
 
@@ -205,7 +205,7 @@ function ExerciseDetail({
         {texts.steps.map((step, i) => (
           <View key={i} style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' }}>
             <View style={{ minWidth: 34, paddingHorizontal: spacing.sm, paddingVertical: spacing.xs, borderRadius: 8, backgroundColor: c.primarySoft, alignItems: 'center' }}>
-              <Text style={{ color: c.primary, fontWeight: '700', fontSize: font.body }}>{i + 1}</Text>
+              <Text style={{ color: c.primary, fontWeight: '600', fontSize: font.body }}>{i + 1}</Text>
             </View>
             <Text style={{ color: c.text, fontSize: font.body, lineHeight: font.body * 1.5, flex: 1 }}>{step}</Text>
           </View>

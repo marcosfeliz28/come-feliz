@@ -210,7 +210,7 @@ export default function ProgressScreen() {
               {hideNumbers ? <View /> : (
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
                 <Ionicons name="flame" size={20} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
-                <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('progress.avgTitle')}</Text>
+                <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('progress.avgTitle')}</Text>
               </View>
               )}
               <Small>{`${formatDayMonth(data.from, locale)}\u00A0–\u00A0${formatDayMonth(data.to, locale)}`}</Small>
@@ -359,7 +359,7 @@ function KpiGroup({ items }: { items: KpiItem[] }) {
       {items.map((k, i) => {
         const a11y = `${k.label}: ${k.value}${k.unit ? ` ${k.unit}` : ''}`;
         const value = (
-          <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>
+          <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>
             {k.value}
             {k.unit ? <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '400' }}> {k.unit}</Text> : null}
           </Text>

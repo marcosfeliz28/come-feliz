@@ -123,7 +123,7 @@ function ComparisonContent() {
       </Card>
 
       <Card style={{ backgroundColor: c.surfaceAlt, gap: spacing.xs }}>
-        <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{shown.exercise.name[locale]}</Text>
+        <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>{shown.exercise.name[locale]}</Text>
         <Small>{`${currentLabel}: ${sessionName(cmp.current?.date ?? null)} · ${t('compareRecords.previous')}: ${sessionName(cmp.previous?.date ?? null)}`}</Small>
       </Card>
 
@@ -131,10 +131,10 @@ function ComparisonContent() {
         const m = cmp.metrics[metric];
         return (
           <Card key={metric} style={{ borderLeftWidth: 4, borderLeftColor: c.brand, gap: spacing.xs }}>
-            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t(`compareRecords.metric.${metric}`)}</Text>
+            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t(`compareRecords.metric.${metric}`)}</Text>
             <Text style={{ color: c.text, fontSize: font.body }}>{`${currentLabel}: ${format(metric, m.current)}`}</Text>
             <Text style={{ color: c.text, fontSize: font.body }}>{`${t('compareRecords.previous')}: ${format(metric, m.previous)}`}</Text>
-            <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '700' }}>{describe(metric, m.diff)}</Text>
+            <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '600' }}>{describe(metric, m.diff)}</Text>
           </Card>
         );
       })}

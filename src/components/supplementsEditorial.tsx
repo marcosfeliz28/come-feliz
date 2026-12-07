@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BRAND } from '../config';
 import { keepGroups } from '../lib/supplementDisplay';
-import { CONTENT_MAX_WIDTH, font, type, typeSize, useColors, useIsLight } from '../theme';
+import { CONTENT_MAX_WIDTH, font, isWide, readingWidth, titleType, type, typeSize, useColors, useIsLight } from '../theme';
 import { DisplayText } from './editorial';
 import { useStackedHeader } from './useStackedHeader';
 import { Text } from './typography';
@@ -53,7 +53,7 @@ export function SuppHeader({ onBack, backSide = 'left' }: { onBack?: () => void;
   const stacked = useStackedHeader() && !!onBack;
   const words = BRAND.appName.split(' ');
   const brandSize = typeSize('subtitle');
-  const brand: TextStyle = { fontSize: brandSize, lineHeight: Math.round(brandSize * 1.1), fontWeight: '700', letterSpacing: brandSize * 0.025, textTransform: 'uppercase' };
+  const brand: TextStyle = { fontSize: brandSize, lineHeight: Math.round(brandSize * 1.1), fontWeight: '600', letterSpacing: brandSize * 0.025, textTransform: 'uppercase' };
   const back = onBack ? (
     <Pressable
       onPress={onBack}
@@ -97,13 +97,16 @@ export function SuppHeader({ onBack, backSide = 'left' }: { onBack?: () => void;
 export function SuppHeading({ eyebrow, title, lede }: { eyebrow?: string; title: string; lede?: ReactNode }) {
   const c = useColors();
   const { narrow } = useSuppMetrics();
-  const size = narrow ? Math.round(typeSize('h1') * (32 / 36)) : typeSize('h1');
+  const { width } = useWindowDimensions();
+  // h1, one step up on a laptop or tablet, a little smaller on the narrowest phones.
+  const h1 = Number(titleType('h1', isWide(width)).fontSize);
+  const size = narrow ? Math.round(h1 * (32 / 36)) : h1;
   return (
     <View style={{ marginBottom: 22 }}>
       {eyebrow ? (
         <Text style={{ color: c.edPeach, ...type.overline, marginBottom: 9 }}>{eyebrow}</Text>
       ) : null}
-      <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: size, lineHeight: Math.round(size * 1.1), fontWeight: '700', letterSpacing: -size * 0.025 }}>
+      <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: size, lineHeight: Math.round(size * 1.1), fontWeight: '600', letterSpacing: -size * 0.025 }}>
         {title}
       </DisplayText>
       {lede ? <View style={{ marginTop: 7 }}>{lede}</View> : null}
@@ -119,16 +122,16 @@ function grouped(children: ReactNode): ReactNode {
   return Children.map(children, (ch) => (typeof ch === 'string' ? keepGroups(ch) : ch));
 }
 
-/** Secondary text: the body role in the muted ink. */
+/** Secondary text: the body role in the muted ink, never wider than the reading measure (32 em). */
 export function Meta({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
   const c = useColors();
-  return <Text style={[{ color: c.edMuted }, type.body, style]}>{grouped(children)}</Text>;
+  return <Text style={[{ color: c.edMuted, maxWidth: readingWidth(typeSize('body')) }, type.body, style]}>{grouped(children)}</Text>;
 }
 
-/** Body text: the body role in the ink. */
+/** Body text: the body role in the ink, never wider than the reading measure (32 em). */
 export function BodyText({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
   const c = useColors();
-  return <Text style={[{ color: c.text }, type.body, style]}>{grouped(children)}</Text>;
+  return <Text style={[{ color: c.text, maxWidth: readingWidth(typeSize('body')) }, type.body, style]}>{grouped(children)}</Text>;
 }
 
 /** Heading of a section of the ficha: the title role (display serif, 20/25 at Normal). */

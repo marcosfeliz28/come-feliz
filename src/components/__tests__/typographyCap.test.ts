@@ -1,5 +1,5 @@
 import { applyTextSize, type } from '../../theme';
-import { maxMultiplierFor } from '../typography';
+import { darkSmallText, maxMultiplierFor } from '../typography';
 
 /** Per-role cap of the phone's text size (docs/LEVANTAMIENTO-TIPOGRAFIA.md §3.4). */
 describe('maxMultiplierFor', () => {
@@ -18,5 +18,19 @@ describe('maxMultiplierFor', () => {
       for (const role of ['h1', 'display', 'numLg', 'overline'] as const) expect([size, role, maxMultiplierFor([{ color: 'red' }, type[role]])]).toEqual([size, role, 1.25]);
       expect(maxMultiplierFor(type.h2)).toBe(1.5);
     }
+  });
+});
+
+describe('darkSmallText (dark mode, §3.8)', () => {
+  it('lightens small text one weight step and loosens it 0.01 em', () => {
+    expect(darkSmallText({ fontSize: 14, fontWeight: '600' })).toEqual({ letterSpacing: 0.14 });
+    expect(darkSmallText([{ fontSize: 12 }, { fontWeight: '700', letterSpacing: 0.12 }])).toEqual({ fontWeight: '600', letterSpacing: 0.24 });
+    expect(darkSmallText({ fontSize: 13 })).toEqual({ letterSpacing: 0.13 });
+  });
+
+  it('leaves larger text alone, so the bottom bar labels (16 or more) never change', () => {
+    expect(darkSmallText({ fontSize: 16, fontWeight: '700', letterSpacing: -0.48 })).toBeNull();
+    expect(darkSmallText(type.h1)).toBeNull();
+    expect(darkSmallText(undefined)).toBeNull();
   });
 });

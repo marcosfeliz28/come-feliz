@@ -199,7 +199,7 @@ export default function WorkoutLibraryScreen() {
         )}
         {!favoritePending && groups.map(({ letter, entries: group }) => (
           <View key={letter}>
-            <Text accessibilityRole="header" style={{ color: c.primary, ...type.subtitle, fontWeight: '700', marginBottom: spacing.xs }}>{letter}</Text>
+            <Text accessibilityRole="header" style={{ color: c.primary, ...type.subtitle, fontWeight: '600', marginBottom: spacing.xs }}>{letter}</Text>
             {group.map((exercise) => (
               <Sw15ExerciseLibraryRow
                 key={exercise.id}

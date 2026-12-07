@@ -82,7 +82,7 @@ export function UseAsGoal({ result }: { result: Goals }) {
   if (justSet) {
     return (
       <View accessibilityLiveRegion="polite" style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, padding: spacing.md, borderRadius: radius.md, backgroundColor: c.surfaceAlt }}>
-        <Text style={{ flex: 1, color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('macrosArea.useAsGoalDone', { kcal: n(result.kcal) })}</Text>
+        <Text style={{ flex: 1, color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('macrosArea.useAsGoalDone', { kcal: n(result.kcal) })}</Text>
         <Pressable
           onPress={undo}
           disabled={busy}
@@ -91,7 +91,7 @@ export function UseAsGoal({ result }: { result: Goals }) {
           accessibilityState={{ disabled: busy, busy }}
           style={{ minHeight: 48, minWidth: 48, justifyContent: 'center', alignItems: 'center', paddingHorizontal: spacing.xs }}
         >
-          <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '700', textDecorationLine: 'underline' }}>{t('common.undo')}</Text>
+          <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '600', textDecorationLine: 'underline' }}>{t('common.undo')}</Text>
         </Pressable>
       </View>
     );

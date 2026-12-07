@@ -101,7 +101,7 @@ export default function MeasurementsScreen() {
       </Card>
       {profile && (
         <Card style={{ borderLeftWidth: 4, borderLeftColor: c.brand, gap: spacing.sm }}>
-          <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.title, fontWeight: '700' }}>
+          <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.title, fontWeight: '600' }}>
             {body.pct !== null
               ? t('measurements.fatTitle', { value: formatNumber(body.pct, locale) })
               : t(body.missing.length > 0 ? 'measurements.fatMissing' : 'measurements.fatNoResult', {
@@ -168,7 +168,7 @@ export default function MeasurementsScreen() {
             {series.length === 0 ? (
               <Small>{t('measurements.noneOfKind')}</Small>
             ) : series.length === 1 ? (
-              <Text style={{ color: c.text, fontSize: font.title, fontWeight: '700' }}>{show(series[0].cm)}</Text>
+              <Text style={{ color: c.text, fontSize: font.title, fontWeight: '600' }}>{show(series[0].cm)}</Text>
             ) : (
               <LineChart
                 points={series.map((r) => ({ x: fromDateKey(r.date).getTime(), value: toShown(r.cm), label: formatDateShort(r.date, locale) }))}
@@ -182,7 +182,7 @@ export default function MeasurementsScreen() {
             <Card key={date} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
               <Ionicons name="body-outline" size={22} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
               <View style={{ flex: 1, gap: 2 }}>
-                <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{formatDateLong(date, locale)}</Text>
+                <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{formatDateLong(date, locale)}</Text>
                 <Text style={{ color: c.textMuted, fontSize: font.meta }}>
                   {list.map((r) => `${t(`measurements.kind.${r.kind}`)} ${show(r.cm)}`).join(' · ')}
                 </Text>

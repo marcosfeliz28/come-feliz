@@ -1,7 +1,7 @@
 import type { ComponentPropsWithRef } from 'react';
 import { StyleSheet, Text as RNText, TextInput as RNTextInput, type StyleProp, type TextStyle } from 'react-native';
 
-import { FONT_FAMILY, typeSize } from '../theme';
+import { FONT_FAMILY, typeSize, useScheme } from '../theme';
 
 /**
  * React Native's Text and TextInput with the app's font. Every screen imports these instead of the
@@ -25,12 +25,32 @@ export function maxMultiplierFor(style: StyleProp<TextStyle>): number {
   return typeof flat.fontSize === 'number' && flat.fontSize > h2 ? MAX_LARGE_MULTIPLIER : MAX_FONT_SIZE_MULTIPLIER;
 }
 
+const LIGHTER: Partial<Record<string, TextStyle['fontWeight']>> = { '800': '700', '700': '600', bold: '600' };
+
+/**
+ * Dark mode (§3.8): light text on a dark page looks heavier, so small text (the body size or less) is one weight step lighter
+ * (700 → 600; 600 emphasis and 400 body stay, so emphasis still stands apart) and 0.01 em looser. Larger text, and so the bottom bar's labels (always above the body
+ * size), is left as it is. Pure, for tests; `null` when nothing changes.
+ */
+export function darkSmallText(style: StyleProp<TextStyle>): TextStyle | null {
+  const flat = StyleSheet.flatten(style) as TextStyle | undefined;
+  const size = flat?.fontSize;
+  if (typeof size !== 'number' || typeof typeSize !== 'function' || size > typeSize('body')) return null;
+  const weight = flat?.fontWeight != null ? LIGHTER[String(flat.fontWeight)] : undefined;
+  const track = Math.round(((typeof flat?.letterSpacing === 'number' ? flat.letterSpacing : 0) + size * 0.01) * 100) / 100;
+  return { letterSpacing: track, ...(weight ? { fontWeight: weight } : null) };
+}
+
+// Some screen tests mock the theme without `useScheme`: then the text is drawn as in light mode.
+const useDark = typeof useScheme === 'function' ? () => useScheme() === 'dark' : () => false;
+
 export function Text({ style, maxFontSizeMultiplier, ...props }: ComponentPropsWithRef<typeof RNText>) {
+  const dark = useDark();
   return (
     <RNText
       {...props}
       maxFontSizeMultiplier={maxFontSizeMultiplier ?? maxMultiplierFor(style)}
-      style={[{ fontFamily: FONT_FAMILY }, style]}
+      style={[{ fontFamily: FONT_FAMILY }, style, dark ? darkSmallText(style) : null]}
     />
   );
 }

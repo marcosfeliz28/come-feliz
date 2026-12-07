@@ -108,7 +108,7 @@ export default function RedeemScreen() {
         {(t('redeem.steps', { returnObjects: true }) as string[]).map((line, i) => (
           <View key={line} style={{ flexDirection: 'row', gap: spacing.md }}>
             <View style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}>
-              <Text style={{ color: c.brand, fontSize: font.small, fontWeight: '700' }}>{i + 1}</Text>
+              <Text style={{ color: c.brand, fontSize: font.small, fontWeight: '600' }}>{i + 1}</Text>
             </View>
             <Text style={{ flex: 1, color: c.text, fontSize: font.body }}>{line}</Text>
           </View>

@@ -116,7 +116,7 @@ function PathOption({ image, title, subtitle, selected, onPress }: { image: Imag
     >
       <Medallion source={image} size={60} />
       <View style={{ flex: 1, gap: 4 }}>
-        <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
+        <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
         <Text style={{ color: galaxy.textMuted, fontSize: font.meta, lineHeight: Math.round(font.meta * 1.4) }}>{subtitle}</Text>
       </View>
       <View

@@ -65,7 +65,7 @@ function RiskCard({ risk }: { risk: NonNullable<Supplement['risk']> }) {
     >
       <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
         <Ionicons name="warning-outline" size={24} color={c.edPeach} accessibilityElementsHidden importantForAccessibility="no" />
-        <Text style={{ flex: 1, minWidth: 0, color: c.text, ...type.subtitle, fontWeight: '700' }}>{title}</Text>
+        <Text style={{ flex: 1, minWidth: 0, color: c.text, ...type.subtitle, fontWeight: '600' }}>{title}</Text>
       </View>
       <BodyText>{body}</BodyText>
       <Meta>{doping}</Meta>

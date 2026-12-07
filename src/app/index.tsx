@@ -72,7 +72,7 @@ export default function HomeScreen() {
       >
         <Ionicons name={action.icon} size={secondary ? 19 : 21} color={c.primary} accessible={false} importantForAccessibility="no" />
         <View style={{ flex: 1, minWidth: 0 }}>
-          <Text style={{ color: c.text, fontSize: font.body, lineHeight: font.body + 5, fontWeight: '700' }}>{copy.title}</Text>
+          <Text style={{ color: c.text, fontSize: font.body, lineHeight: font.body + 5, fontWeight: '600' }}>{copy.title}</Text>
           {!secondary && <Text style={{ color: c.textMuted, fontSize: font.meta, lineHeight: font.meta + 5 }}>{copy.body}</Text>}
         </View>
         <Ionicons name="chevron-forward" size={18} color={c.primary} accessible={false} importantForAccessibility="no" />
@@ -97,11 +97,11 @@ export default function HomeScreen() {
         <View style={{ gap: 2 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 36 }}>
             <Ionicons name="leaf-outline" size={compact ? 20 : 22} color={c.primary} />
-            <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>
+            <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>
               Come Feliz
             </Text>
           </View>
-          <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.title, lineHeight: font.title + 7, fontWeight: '700' }}>
+          <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.title, lineHeight: font.title + 7, fontWeight: '600' }}>
             {spanish ? '¿Qué quieres hacer?' : 'What would you like to do?'}
           </Text>
         </View>
@@ -128,7 +128,7 @@ export default function HomeScreen() {
           >
             <Ionicons name="today-outline" size={22} color={c.primary} />
             <View style={{ flex: 1, gap: 2 }}>
-              <Text style={{ color: c.text, fontSize: font.large, lineHeight: font.large + 5, fontWeight: '700' }}>
+              <Text style={{ color: c.text, fontSize: font.large, lineHeight: font.large + 5, fontWeight: '600' }}>
                 {spanish ? 'Tu día' : 'Your day'}
               </Text>
               <Text style={{ color: c.textMuted, fontSize: font.meta, lineHeight: font.meta + 5 }}>
@@ -143,7 +143,7 @@ export default function HomeScreen() {
         <Columns gap={DENSITY.item}>{PRIMARY.map((action) => actionRow(action, false))}</Columns>
 
         <View style={{ gap: 6 }}>
-          <Text accessibilityRole="header" style={{ color: c.text, fontWeight: '700', fontSize: font.body }}>
+          <Text accessibilityRole="header" style={{ color: c.text, fontWeight: '600', fontSize: font.body }}>
             {spanish ? 'Más opciones' : 'More options'}
           </Text>
           <Columns gap={6}>{SECONDARY.map((action) => actionRow(action, true))}</Columns>

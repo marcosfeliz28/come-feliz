@@ -1,10 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import { createContext, useContext, type ReactNode } from 'react';
 import type { ImageSourcePropType } from 'react-native';
-import { Image, Pressable, StyleSheet, Switch, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Switch, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { edType, FONT_FAMILY, useColors, useIsLight } from '../theme';
+import { edType, FONT_FAMILY, isWide, useColors, useIsLight } from '../theme';
 import { CoverPhoto, DisplayText, ED, EdCard, EdSectionTitle } from './editorial';
 import { ED_PHOTOS } from './editorialPhotos';
 import { Text } from './typography';
@@ -23,13 +23,14 @@ export function SettingsPhotoBand() {
 export function SettingsHeroLight({ title, subtitle }: { title: string; subtitle: string }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
   return (
     <View style={{ gap: 4 }}>
       <View style={{ height: 190 + insets.top, backgroundColor: c.edTile }}>
         <CoverPhoto source={ED_PHOTOS.settings.large} ratio={ED_PHOTOS.settings.ratio} focusX={0.5} focusY={0.3} />
       </View>
       <View style={{ paddingHorizontal: ED.inset, paddingTop: 12, gap: 4 }}>
-        <DisplayText accessibilityRole="header" numberOfLines={2} style={[{ color: c.text }, edType('screenTitle')]}>
+        <DisplayText accessibilityRole="header" numberOfLines={2} style={[{ color: c.text }, edType('screenTitle', { wide: isWide(width) })]}>
           {title}
         </DisplayText>
         <Text style={[{ color: c.textMuted }, edType('body')]}>{subtitle}</Text>
@@ -56,7 +57,7 @@ function SettingsSectionBody({ title, children }: { title: string; children: Rea
   if (light) {
     return (
       <View style={{ gap: 4 }}>
-        <Text accessibilityRole="header" style={[{ color: c.text }, edType('cardTitle'), { fontFamily: FONT_FAMILY, fontWeight: '700' }]}>
+        <Text accessibilityRole="header" style={[{ color: c.text }, edType('cardTitle'), { fontFamily: FONT_FAMILY, fontWeight: '600' }]}>
           {title}
         </Text>
         <View style={{ borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: c.edBorder }}>{children}</View>

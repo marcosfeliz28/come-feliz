@@ -38,7 +38,7 @@ function WipeConfirmation({ busy, onCancel, onConfirm }: { busy: boolean; onCanc
     >
       <View style={{ width: '100%', maxWidth: 560, maxHeight: '90%', borderRadius: radius.lg, backgroundColor: c.surface, padding: spacing.lg }}>
         <ScrollView contentContainerStyle={{ gap: spacing.md }} keyboardShouldPersistTaps="handled">
-          <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>
+          <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>
             {t('settings.wipeTitle')}
           </Text>
           <Text style={{ color: c.textMuted, fontSize: font.body }}>{t('settings.wipeTypeBody', { word })}</Text>

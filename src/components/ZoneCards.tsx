@@ -50,7 +50,7 @@ export function ZoneCards({ counts, onSelect }: { counts: Record<TrainingZone, n
                 style={{
                   color: c.text,
                   fontSize: font.body,
-                  fontWeight: '700',
+                  fontWeight: '600',
                 }}
               >
                 {name}

@@ -105,7 +105,7 @@ export function MacroBar({ label, value, goal, color, unit = 'g' }: { label: str
       <View style={{ height: 8, backgroundColor: c.track, borderRadius: radius.pill, overflow: 'hidden' }}>
         <View style={{ width: `${pct * 100}%`, height: '100%', backgroundColor: color, borderRadius: radius.pill }} />
       </View>
-      <Text style={{ color: c.text, fontSize: font.small, fontWeight: '700' }}>
+      <Text style={{ color: c.text, fontSize: font.small, fontWeight: '600' }}>
         {Math.round(value)}
         <Text style={{ color: c.textMuted, fontWeight: '400' }}>
           {' '}
@@ -213,7 +213,7 @@ export function CalorieChart({
   return (
     <View style={{ gap: spacing.sm }}>
       {/* What the tapped bar says, in words (the same as the table). */}
-      <Text accessibilityLiveRegion="polite" style={{ color: sel ? c.text : c.textMuted, fontSize: font.small, fontWeight: sel ? '700' : '400', minHeight: 20 }}>
+      <Text accessibilityLiveRegion="polite" style={{ color: sel ? c.text : c.textMuted, fontSize: font.small, fontWeight: sel ? '600' : '400', minHeight: 20 }}>
         {sel ? `${sel.longLabel}: ${sel.value === null ? noRecord : formatValue(sel.value)}` : hint}
       </Text>
       <View onLayout={onLayout} style={{ height }}>
@@ -238,7 +238,7 @@ export function CalorieChart({
                 {showValues &&
                   bars.map((b, i) =>
                     b.value !== null && b.value > 0 ? (
-                      <SvgText fontFamily={FONT_FAMILY} key={`v${i}`} x={axisW + i * slot + slot / 2} y={Math.max(AXIS_FONT, yOf(b.value) - 5)} fontSize={AXIS_FONT} fontWeight="bold" fill={c.text} textAnchor="middle">
+                      <SvgText fontFamily={FONT_FAMILY} key={`v${i}`} x={axisW + i * slot + slot / 2} y={Math.max(AXIS_FONT, yOf(b.value) - 5)} fontSize={AXIS_FONT} fontWeight="600" fill={c.text} textAnchor="middle">
                         {formatAxis(b.value)}
                       </SvgText>
                     ) : null,
@@ -246,7 +246,7 @@ export function CalorieChart({
                 {goal > 0 && (
                   <>
                     <Line x1={axisW} x2={width} y1={yOf(goal)} y2={yOf(goal)} stroke={c.brand} strokeWidth={1.5} />
-                    <SvgText fontFamily={FONT_FAMILY} x={width - 2} y={yOf(goal) - 5} fontSize={AXIS_FONT} fontWeight="bold" fill={c.brand} textAnchor="end">
+                    <SvgText fontFamily={FONT_FAMILY} x={width - 2} y={yOf(goal) - 5} fontSize={AXIS_FONT} fontWeight="600" fill={c.brand} textAnchor="end">
                       {goalLabel}
                     </SvgText>
                   </>
@@ -288,7 +288,7 @@ export function CalorieChart({
         accessibilityState={{ expanded: table }}
         style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 48, alignSelf: 'flex-start', opacity: pressed ? 0.6 : 1 })}
       >
-        <Text style={{ color: c.primary, fontSize: typeSize('label'), fontWeight: '700' }}>{table ? tableLabels.hide : tableLabels.show}</Text>
+        <Text style={{ color: c.primary, fontSize: typeSize('label'), fontWeight: '600' }}>{table ? tableLabels.hide : tableLabels.show}</Text>
       </Pressable>
       {table && (
         <View>
@@ -300,7 +300,7 @@ export function CalorieChart({
               style={{ flexDirection: 'row', justifyContent: 'space-between', gap: spacing.md, paddingVertical: 6, borderTopWidth: i === 0 ? 0 : 1, borderTopColor: c.border }}
             >
               <Text style={{ flex: 1, color: c.text, fontSize: font.small }}>{b.longLabel}</Text>
-              <Text style={{ color: b.value === null ? c.textMuted : c.text, fontSize: font.small, fontWeight: b.value === null ? '400' : '700', fontVariant: ['tabular-nums'] }}>
+              <Text style={{ color: b.value === null ? c.textMuted : c.text, fontSize: font.small, fontWeight: b.value === null ? '400' : '600', fontVariant: ['tabular-nums'] }}>
                 {b.value === null ? noRecord : formatValue(b.value)}
               </Text>
             </View>
@@ -419,7 +419,7 @@ export function LineChart({
               x={points.length > 1 ? px(last.x) - 8 : px(last.x)}
               y={lastLabelY}
               fontSize={AXIS_FONT}
-              fontWeight="bold"
+              fontWeight="600"
               fill={c.text}
               textAnchor={points.length > 1 ? 'end' : 'middle'}
             >
@@ -492,7 +492,7 @@ export function MacroSplit({
             <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: p.color }} />
             {/* The name in its own color (the AA text variant, point 87) and the share in plain text: never color alone. */}
             <Text style={{ color: c.text, fontSize: font.small }}>
-              <Text style={{ color: p.ink, fontWeight: '700' }}>{p.label}</Text>
+              <Text style={{ color: p.ink, fontWeight: '600' }}>{p.label}</Text>
               {`\u00A0${p.pct}\u00A0%`}
             </Text>
           </View>

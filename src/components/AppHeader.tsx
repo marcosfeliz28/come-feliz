@@ -58,7 +58,7 @@ export function BrandBar({ back, onBack, right }: { back?: boolean; onBack?: () 
           style={({ pressed }) => ({ flex: 1, minWidth: 0, minHeight: TOUCH, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, opacity: pressed ? 0.6 : 1 })}
         >
           <Ionicons name="leaf-outline" size={22} color={c.primary} />
-          <Text numberOfLines={1} accessibilityRole="header" style={{ flexShrink: 1, color: c.text, fontSize: font.large, fontWeight: '700' }}>
+          <Text numberOfLines={1} accessibilityRole="header" style={{ flexShrink: 1, color: c.text, fontSize: font.large, fontWeight: '600' }}>
             {BRAND.appName}
           </Text>
         </Pressable>
@@ -79,7 +79,7 @@ export function BrandBar({ back, onBack, right }: { back?: boolean; onBack?: () 
           })}
         >
           {initials ? (
-            <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '700' }}>{initials}</Text>
+            <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '600' }}>{initials}</Text>
           ) : (
             <Ionicons name="person-outline" size={22} color={c.primary} />
           )}
@@ -104,7 +104,7 @@ export function AppHeader({ back, right, title }: { back?: boolean; right?: Reac
       <View style={{ width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center', gap: spacing.xs }}>
         <BrandBar back={back} right={right} />
         {title ? (
-          <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.page, fontWeight: '700', letterSpacing: -0.4, paddingTop: spacing.xs }}>
+          <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.page, fontWeight: '600', letterSpacing: -0.4, paddingTop: spacing.xs }}>
             {title}
           </Text>
         ) : null}

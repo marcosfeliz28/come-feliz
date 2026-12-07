@@ -277,7 +277,7 @@ export default function RoutineEditScreen() {
             <View key={d.key} style={{ gap: spacing.sm, padding: spacing.sm + 2, borderRadius: 12, backgroundColor: c.surfaceAlt }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
                 <ExerciseThumb id={d.exercise} />
-                <Text style={{ flex: 1, color: c.text, fontSize: font.body, fontWeight: '700' }}>{`${i + 1}. ${label}`}</Text>
+                <Text style={{ flex: 1, color: c.text, fontSize: font.body, fontWeight: '600' }}>{`${i + 1}. ${label}`}</Text>
               </View>
               {available ? (
                 <View style={{ flexDirection: 'row', gap: spacing.md }}>

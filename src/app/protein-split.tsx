@@ -84,7 +84,7 @@ export default function ProteinSplitScreen() {
                 borderTopColor: c.border,
               }}
             >
-              <Text style={{ flex: 1, color: c.text, fontSize: font.body, fontWeight: '700' }}>{name}</Text>
+              <Text style={{ flex: 1, color: c.text, fontSize: font.body, fontWeight: '600' }}>{name}</Text>
               <IconButton
                 icon="remove-circle-outline"
                 label={t('proteinSplit.less', { meal: name, step: PROTEIN_STEP })}
@@ -93,7 +93,7 @@ export default function ProteinSplitScreen() {
               />
               <Text
                 accessibilityLabel={t('proteinSplit.mealA11y', { meal: name, grams: n(split[meal]) })}
-                style={{ minWidth: 64, textAlign: 'center', color: c.text, fontSize: font.large, fontWeight: '700', fontVariant: ['tabular-nums'] }}
+                style={{ minWidth: 64, textAlign: 'center', color: c.text, fontSize: font.large, fontWeight: '600', fontVariant: ['tabular-nums'] }}
               >
                 {`${n(split[meal])} g`}
               </Text>
@@ -108,7 +108,7 @@ export default function ProteinSplitScreen() {
         })}
       </Card>
 
-      <Text accessibilityLiveRegion="polite" style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>
+      <Text accessibilityLiveRegion="polite" style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>
         {total === goal ? t('proteinSplit.totalMatches', { total: n(total) }) : t('proteinSplit.total', { total: n(total), goal: n(goal) })}
       </Text>
       <Small>{t('proteinSplit.note')}</Small>

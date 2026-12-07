@@ -151,7 +151,7 @@ function CheckInForAccount({ version }: { version: number }) {
       <InfoNote icon="lock-closed-outline" text={t('checkin.private', { coach: BRAND.coachName })} />
 
       <Card style={{ gap: spacing.md }}>
-        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('checkin.feelingQ')}</Text>
+        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('checkin.feelingQ')}</Text>
         <Segmented<Feeling>
           value={feeling}
           onChange={setFeeling}

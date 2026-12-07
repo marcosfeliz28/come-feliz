@@ -31,7 +31,7 @@ export function PlanRunCard({ view, tomorrow, busy, error, onPickTomorrow, onSta
   const c = useColors();
   const locale = currentLocale();
   const date = (key: string | null) => (key ? formatDateLongInline(key, locale) : '');
-  const strong = { color: c.text, fontSize: font.title, fontWeight: '700' as const };
+  const strong = { color: c.text, fontSize: font.title, fontWeight: '600' as const };
   const body = { color: c.text, fontSize: font.body };
   const muted = { color: c.textMuted, fontSize: font.meta };
   const problem = error ? <ErrorNote text={t('myPlan.run.error')} /> : null;

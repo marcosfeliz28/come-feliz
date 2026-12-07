@@ -461,14 +461,14 @@ export default function SettingsScreen() {
         <DecorImage source={TANDA3_OBJECTS.inv34.row} size={48} />
         <View style={{ flex: 1, minWidth: 110 }}>
           <Small>{t('settings.plan')}</Small>
-          <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{t(`tiers.${tier}`)}</Text>
+          <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>{t(`tiers.${tier}`)}</Text>
         </View>
         <Pressable
           onPress={() => router.push('/premium')}
           accessibilityRole="button"
           style={({ pressed }) => ({ minHeight: 48, justifyContent: 'center', paddingHorizontal: spacing.sm, opacity: pressed ? 0.6 : 1 })}
         >
-          <Text style={{ color: c.primary, fontWeight: '700', fontSize: font.body }}>{t('common.seePlans')}</Text>
+          <Text style={{ color: c.primary, fontWeight: '600', fontSize: font.body }}>{t('common.seePlans')}</Text>
         </Pressable>
       </Card>
       <AccountCard />

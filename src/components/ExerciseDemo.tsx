@@ -199,7 +199,7 @@ function ControlButton({ icon, title, label, onPress }: { icon: keyof typeof Ion
       })}
     >
       <Ionicons name={icon} size={18} color={galaxy.text} />
-      <Text style={{ color: galaxy.text, fontSize: font.small, fontWeight: '700' }}>{title}</Text>
+      <Text style={{ color: galaxy.text, fontSize: font.small, fontWeight: '600' }}>{title}</Text>
     </Pressable>
   );
 }

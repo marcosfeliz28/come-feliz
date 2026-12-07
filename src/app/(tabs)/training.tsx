@@ -82,7 +82,7 @@ export default function TrainingScreen() {
       >
         <Ionicons name={tile.icon} size={20} color={c.primary} accessible={false} importantForAccessibility="no" />
         <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-          <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
+          <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
           {hint && <Text style={{ color: c.text, fontSize: font.body }}>{hint}</Text>}
         </View>
       </Pressable>

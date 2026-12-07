@@ -91,7 +91,7 @@ export function BodyMap({
             accessibilityLabel={t(`workout.zone.${zone}`)}
             style={{ minHeight: 48, minWidth: 48, maxWidth: '100%', paddingVertical: 6, paddingHorizontal: 14, justifyContent: 'center', borderRadius: 999, borderWidth: 1.5, borderColor: zone === selected ? c.primary : c.border, backgroundColor: zone === selected ? c.primarySoft : c.surface }}
           >
-            <Text style={{ color: zone === selected ? c.primary : c.text, ...type.button, fontWeight: '700' }}>{zone === selected ? '✓ ' : ''}{t(`workout.zone.${zone}`)}</Text>
+            <Text style={{ color: zone === selected ? c.primary : c.text, ...type.button, fontWeight: '600' }}>{zone === selected ? '✓ ' : ''}{t(`workout.zone.${zone}`)}</Text>
           </Pressable>
         ))}
       </View>}

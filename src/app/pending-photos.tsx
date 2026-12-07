@@ -159,7 +159,7 @@ export default function PendingPhotosScreen() {
                 accessibilityLabel={t('pending.photoOf', { meal: t(`meals.${photo.meal}`), date: when })}
               />
               <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
-                <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{t(`meals.${photo.meal}`)}</Text>
+                <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>{t(`meals.${photo.meal}`)}</Text>
                 <Text style={{ color: c.textMuted, fontSize: font.meta }}>{when}</Text>
                 <StatusPill label={t('pending.status')} icon="time-outline" />
               </View>

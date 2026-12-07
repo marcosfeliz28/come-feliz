@@ -59,7 +59,7 @@ export function BackPhotoRow({ exercise, locale, first, compact }: { exercise: O
         <Image resizeMethod="resize" source={ESPALDA_V21_THUMBS[exercise.id]!} accessible accessibilityLabel={pose} resizeMode="contain" style={{ width: '100%', height: '100%' }} />
       </View>
       <View style={{ flex: 1, flexShrink: 1, minWidth: 0 }}>
-        <Text {...({ lang: locale } as object)} style={[{ color: c.text }, type.subtitle, { fontWeight: '700', flexShrink: 1, minWidth: 0 }, ROW_NAME_WRAP]}>{name}</Text>
+        <Text {...({ lang: locale } as object)} style={[{ color: c.text }, type.subtitle, { fontWeight: '600', flexShrink: 1, minWidth: 0 }, ROW_NAME_WRAP]}>{name}</Text>
         <Text style={[{ color: c.edMuted, marginTop: 5 }, type.bodySmall]}>{gear}</Text>
       </View>
       <Text accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ color: c.edPeach, fontSize: 25, lineHeight: 28 }}>›</Text>

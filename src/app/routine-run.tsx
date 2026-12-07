@@ -186,7 +186,7 @@ function RoutineRunForAccount({ version }: { version: number }) {
       {skippedNotice}
 
       <Card style={{ backgroundColor: c.surfaceAlt, borderLeftWidth: 4, borderLeftColor: c.brand }}>
-        <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>
+        <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>
           <TargetLine item={item} />
         </Text>
       </Card>
@@ -288,7 +288,7 @@ function RoutineRestClock({ restUntil, labels, onExtend, onSkip }: {
   if (restSeconds === 0) return null;
   return (
     <Card style={{ gap: spacing.sm }}>
-      <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>
+      <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>
         {`${labels.rest} · ${Math.floor(restSeconds / 60)}:${String(restSeconds % 60).padStart(2, '0')}`}
       </Text>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>

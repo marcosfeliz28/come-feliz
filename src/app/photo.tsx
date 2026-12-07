@@ -414,7 +414,7 @@ export default function PhotoScreen() {
                     >
                       <Ionicons name={row.selected ? 'checkbox' : 'square-outline'} size={24} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
                       <View style={{ flex: 1, gap: 2 }}>
-                        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{row.name}</Text>
+                        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{row.name}</Text>
                         <Text style={{ color: c.textMuted, fontSize: font.meta }}>{row.portion}</Text>
                       </View>
                       <Badge
@@ -441,7 +441,7 @@ export default function PhotoScreen() {
                       <Small style={{ flex: 1 }}>
                         {`${t('macros.protein')} ${formatNumber(s.protein, locale, 1)} g · ${t('macros.carbs')} ${formatNumber(s.carbs, locale, 1)} g · ${t('macros.fat')} ${formatNumber(s.fat, locale, 1)} g`}
                       </Small>
-                      <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>
+                      <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>
                         {formatNumber(s.kcal, locale)} {t('common.kcal')}
                       </Text>
                     </View>
@@ -546,7 +546,7 @@ function ReportResult({ rows, requestKey }: { rows: readonly Row[]; requestKey: 
 
   return (
     <Card style={{ gap: spacing.md }}>
-      <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }} accessibilityRole="header">
+      <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }} accessibilityRole="header">
         {t('photo.report.title')}
       </Text>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>

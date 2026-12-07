@@ -57,7 +57,7 @@ export function Sw15ExerciseLibraryRow({
         )}
       </View>
       <View style={{ flex: 1, gap: 3 }}>
-        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{name}</Text>
+        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{name}</Text>
         <Text style={{ color: c.textMuted, fontSize: typeSize('bodySmall'), lineHeight: type.bodySmall.lineHeight }}>{details}</Text>
       </View>
       <Ionicons name="chevron-forward" size={18} color={c.primary} accessible={false} importantForAccessibility="no" />

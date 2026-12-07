@@ -61,7 +61,7 @@ export default function DiagnosticsScreen() {
               <View key={check.id} style={{ gap: 2 }}>
                 <Text
                   accessibilityLabel={t(check.skipped ? 'diagnostics.checkSkipped' : check.ok ? 'diagnostics.checkOk' : 'diagnostics.checkFail', { id: check.id })}
-                  style={{ color: check.skipped ? c.textMuted : check.ok ? c.success : c.danger, fontSize: font.body, fontWeight: '700' }}
+                  style={{ color: check.skipped ? c.textMuted : check.ok ? c.success : c.danger, fontSize: font.body, fontWeight: '600' }}
                 >
                   {`${check.skipped ? '—' : check.ok ? '✓' : '✗'} ${check.id}`}
                 </Text>

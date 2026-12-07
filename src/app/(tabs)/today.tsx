@@ -334,7 +334,7 @@ export default function TodayScreen() {
         </View>
       </LeadCell>
       <View style={{ flex: 1, gap: 2 }}>
-        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
+        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
         <Text style={{ color: c.textMuted, fontSize: font.meta }}>{subtitle}</Text>
       </View>
       <Ionicons name="chevron-forward" size={18} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
@@ -382,7 +382,7 @@ export default function TodayScreen() {
     <>
       <View style={{ gap: spacing.md }}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: spacing.md }}>
-          <Text accessibilityRole="header" style={{ color: c.text, fontSize: typeSize('title'), fontWeight: '700', letterSpacing: -0.3 }}>
+          <Text accessibilityRole="header" style={{ color: c.text, fontSize: typeSize('title'), fontWeight: '600', letterSpacing: -0.3 }}>
             {t('diary.yourMeals')}
           </Text>
           <Pressable
@@ -390,7 +390,7 @@ export default function TodayScreen() {
             accessibilityRole="button"
             style={({ pressed }) => ({ minHeight: 48, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
           >
-            <Text style={{ color: c.primary, fontSize: typeSize('label'), fontWeight: '700' }}>{t('add.savedMeals')}</Text>
+            <Text style={{ color: c.primary, fontSize: typeSize('label'), fontWeight: '600' }}>{t('add.savedMeals')}</Text>
           </Pressable>
         </View>
 

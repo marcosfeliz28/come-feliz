@@ -54,7 +54,7 @@ export function ChatEmblem({ size }: { size: number }) {
               <Path d={BUBBLE} transform={`scale(${k})`} fill={c.edCard} stroke={c.text} strokeWidth={5} strokeLinejoin="round" />
             </G>
             <Circle cx="92" cy="72" r="14" fill={c.edPeach} stroke={c.edCard} strokeWidth="2" />
-            <SvgText x="92" y="79" fontSize="21" fontWeight="700" fill={light ? c.edCard : c.edBackground} textAnchor="middle">
+            <SvgText x="92" y="79" fontSize="21" fontWeight="600" fill={light ? c.edCard : c.edBackground} textAnchor="middle">
               −
             </SvgText>
           </G>
@@ -121,7 +121,7 @@ export function ChatUnavailable({ onServices }: { onServices: () => void }) {
           <View style={{ height: 1, backgroundColor: c.edBorder, marginBottom: 12 }} />
           <View accessible style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: 12 }}>
             <Text style={[{ color: c.text }, edType('label')]}>{t('chatUnavailable.featureLabel')}</Text>
-            <Text style={[{ color: c.edPeach, textAlign: 'right', fontWeight: '700' }, edType('label')]}>{t('chatUnavailable.featureValue')}</Text>
+            <Text style={[{ color: c.edPeach, textAlign: 'right', fontWeight: '600' }, edType('label')]}>{t('chatUnavailable.featureValue')}</Text>
           </View>
         </View>
       </ScrollView>
@@ -167,7 +167,7 @@ export function ChatUnavailable({ onServices }: { onServices: () => void }) {
           <Svg width={19} height={19} viewBox="0 0 24 24" fill="none" stroke={buttonInk} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
             <Path d="m14 5-7 7 7 7" />
           </Svg>
-          <Text style={[{ color: buttonInk, textAlign: 'center', flexShrink: 1 }, type.button, { fontWeight: '700' }]}>{t('chatUnavailable.button')}</Text>
+          <Text style={[{ color: buttonInk, textAlign: 'center', flexShrink: 1 }, type.button, { fontWeight: '600' }]}>{t('chatUnavailable.button')}</Text>
         </Pressable>
       </View>
     </View>

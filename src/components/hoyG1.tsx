@@ -105,7 +105,7 @@ function DayPill({ label, onPrev, onNext, nextDisabled }: { label: string; onPre
       <Pressable onPress={onPrev} accessibilityRole="button" accessibilityLabel={t('diary.prevDay')} style={{ width: 48, minHeight: box, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' }}>
         <Ionicons name="chevron-back" size={Math.round(22 * scale)} color="#FFFAF1" />
       </Pressable>
-      <Text accessibilityRole="header" style={{ color: '#FFFAF1', fontSize: Math.round(17 * k), lineHeight: Math.round(22 * k), fontWeight: '700', textAlign: 'center', flexShrink: 1, paddingVertical: 4 }}>
+      <Text accessibilityRole="header" style={{ color: '#FFFAF1', fontSize: Math.round(17 * k), lineHeight: Math.round(22 * k), fontWeight: '600', textAlign: 'center', flexShrink: 1, paddingVertical: 4 }}>
         {label}
       </Text>
       <Pressable
@@ -164,7 +164,7 @@ export function HoyG1Top({
         <View style={{ flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', paddingLeft: compact ? 16 : 20, paddingRight: compact ? 12 : 16, columnGap: 8 }}>
           <Text
             accessibilityRole="header"
-            style={{ flex: 1, color: '#FFF8EC', fontFamily: font.display, fontSize: Math.round((compact ? 27 : 31) * k), lineHeight: Math.round((compact ? 32 : 36) * k), fontWeight: '700', letterSpacing: -0.6, textShadowColor: 'rgba(0,0,0,0.53)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 8 }}
+            style={{ flex: 1, color: '#FFF8EC', fontFamily: font.display, fontSize: Math.round((compact ? 27 : 31) * k), lineHeight: Math.round((compact ? 32 : 36) * k), fontWeight: '600', letterSpacing: -0.6, textShadowColor: 'rgba(0,0,0,0.53)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 8 }}
           >
             Come Feliz
           </Text>

@@ -380,7 +380,7 @@ export default function AddScreen() {
       ) : (
         <RegistrarGlyph id={a.id as RegistrarGlyphId} size={REGISTRAR_GLYPH} />
       )}
-      <Text style={{ flexShrink: 1, color: c.primary, fontWeight: '700', fontSize: typeSize('label') }}>{a.label}</Text>
+      <Text style={{ flexShrink: 1, color: c.primary, fontWeight: '600', fontSize: typeSize('label') }}>{a.label}</Text>
     </Pressable>
   );
 
@@ -454,7 +454,7 @@ export default function AddScreen() {
             <View accessible accessibilityLiveRegion="polite" style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
               <Ionicons name="checkmark-circle" size={24} color={c.success} accessibilityElementsHidden importantForAccessibility="no" />
               <View style={{ flex: 1, minWidth: 0 }}>
-                <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('food.addedTo', { name: lastAdded.name, meal: t(`meals.${lastAdded.meal}`) })}</Text>
+                <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('food.addedTo', { name: lastAdded.name, meal: t(`meals.${lastAdded.meal}`) })}</Text>
                 {added.length > 1 && <Small>{t('add.sessionCount', { count: added.length })}</Small>}
               </View>
               <Pressable
@@ -465,7 +465,7 @@ export default function AddScreen() {
                 accessibilityState={{ disabled: undoBusy, busy: undoBusy }}
                 style={{ minHeight: 48, minWidth: 48, justifyContent: 'center', alignItems: 'center', paddingHorizontal: spacing.xs }}
               >
-                <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '700', textDecorationLine: 'underline' }}>{t('common.undo')}</Text>
+                <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '600', textDecorationLine: 'underline' }}>{t('common.undo')}</Text>
               </Pressable>
             </View>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
@@ -583,7 +583,7 @@ const FoodListRow = memo(function FoodListRow({ item, divider, last, onOpen }: {
 function SectionLabel({ text }: { text: string }) {
   const c = useColors();
   return (
-    <Text style={{ color: c.textMuted, fontSize: font.meta, fontWeight: '700', letterSpacing: 1.4, textTransform: 'uppercase', marginTop: spacing.lg, marginBottom: spacing.sm }}>
+    <Text style={{ color: c.textMuted, fontSize: font.meta, fontWeight: '600', letterSpacing: 1.4, textTransform: 'uppercase', marginTop: spacing.lg, marginBottom: spacing.sm }}>
       {text}
     </Text>
   );

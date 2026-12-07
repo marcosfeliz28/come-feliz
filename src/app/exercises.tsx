@@ -143,7 +143,7 @@ function ChipRow<T extends string>({
 }) {
   return (
     <View style={{ gap: spacing.xs }}>
-      <Text accessibilityRole="header" style={{ color: galaxy.text, fontSize: font.small, fontWeight: '700' }}>
+      <Text accessibilityRole="header" style={{ color: galaxy.text, fontSize: font.small, fontWeight: '600' }}>
         {title}
       </Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm, paddingRight: spacing.md }}>
@@ -180,7 +180,7 @@ function ExerciseRow({ item }: { item: LibraryExercise }) {
     >
       <ExerciseImage id={item.id} size={libraryPoster(item.id) ? 96 : 64} radius={12} />
       <View style={{ flex: 1, gap: 2 }}>
-        <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '700' }}>{name}</Text>
+        <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '600' }}>{name}</Text>
         <Text style={{ color: galaxy.textMuted, fontSize: font.meta }}>{meta}</Text>
       </View>
       <Ionicons name="chevron-forward" size={20} color={galaxy.textMuted} accessibilityElementsHidden importantForAccessibility="no" />

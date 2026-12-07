@@ -319,11 +319,11 @@ export default function FoodScreen() {
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'space-between', gap: spacing.sm }}>
           <View style={{ flex: 1, minWidth: 180, gap: 4 }}>
             {!recipeMode && (
-              <Text style={{ color: c.textMuted, fontSize: font.meta, fontWeight: '700', letterSpacing: 1.4, textTransform: 'uppercase' }}>
+              <Text style={{ color: c.textMuted, fontSize: font.meta, fontWeight: '600', letterSpacing: 1.4, textTransform: 'uppercase' }}>
                 {entry ? t('food.eyebrowEdit') : t('food.eyebrowReview')}
               </Text>
             )}
-            <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.page, fontWeight: '700', letterSpacing: -0.3 }}>
+            <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.page, fontWeight: '600', letterSpacing: -0.3 }}>
               {food.name}
             </Text>
             {food.brand ? <Body muted>{food.brand}</Body> : null}
@@ -344,7 +344,7 @@ export default function FoodScreen() {
               opacity: pressed ? 0.7 : 1,
             })}
           >
-            <Text style={{ color: c.primary, fontSize: font.small, fontWeight: '700' }}>{t('food.sourceButton')}</Text>
+            <Text style={{ color: c.primary, fontSize: font.small, fontWeight: '600' }}>{t('food.sourceButton')}</Text>
             <Ionicons name={sourceOpen ? 'chevron-up' : 'chevron-down'} size={16} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
           </Pressable>
         </View>
@@ -397,7 +397,7 @@ export default function FoodScreen() {
               >
                 {/* The chosen portion shows a check as well as the color, so it reads without color. */}
                 {active ? <Ionicons name="checkmark" size={20} color={c.text} accessibilityElementsHidden importantForAccessibility="no" /> : null}
-                <Text style={{ flexShrink: 1, color: c.text, fontSize: font.body, fontWeight: active ? '700' : '500' }}>
+                <Text style={{ flexShrink: 1, color: c.text, fontSize: font.body, fontWeight: active ? '600' : '500' }}>
                   {s.label}
                   {s.label !== '100 g' ? <Text style={{ color: c.textMuted }}> · {formatNumber(s.grams, locale)}{' '}g</Text> : null}
                 </Text>
@@ -411,7 +411,7 @@ export default function FoodScreen() {
               style={{ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 48, paddingHorizontal: spacing.md, paddingVertical: spacing.sm }}
             >
               <Ionicons name="add" size={18} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
-              <Text style={{ color: c.primary, fontWeight: '700' }}>{t('portions.add')}</Text>
+              <Text style={{ color: c.primary, fontWeight: '600' }}>{t('portions.add')}</Text>
             </Pressable>
           )}
         </View>
@@ -563,7 +563,7 @@ function Macro({ label, value, first = false }: { label: string; value: string; 
       }}
     >
       <WordFitText text={label} style={{ color: c.textMuted, fontSize: font.meta }} />
-      <Text style={{ color: c.text, fontWeight: '700', fontSize: font.large }}>{value}</Text>
+      <Text style={{ color: c.text, fontWeight: '600', fontSize: font.large }}>{value}</Text>
     </View>
   );
 }
@@ -578,7 +578,7 @@ function SourcePanel({ food, photo }: { food: FoodItem; photo: FoodPhotoMatch | 
   const reference = parseReference(food.reference);
   const row = (label: string, value: string) => (
     <View style={{ gap: 2 }}>
-      <Text style={{ color: c.textMuted, fontSize: font.meta, fontWeight: '700', letterSpacing: 0.8, textTransform: 'uppercase' }}>{label}</Text>
+      <Text style={{ color: c.textMuted, fontSize: font.meta, fontWeight: '600', letterSpacing: 0.8, textTransform: 'uppercase' }}>{label}</Text>
       <Text style={{ color: c.text, fontSize: font.small, lineHeight: Math.round(font.small * 1.45) }}>{value}</Text>
     </View>
   );
@@ -590,7 +590,7 @@ function SourcePanel({ food, photo }: { food: FoodItem; photo: FoodPhotoMatch | 
           {row(t('food.sourceRecord'), t('food.reference', { table: reference.table, id: reference.id }))}
           {reference.url ? (
             <Pressable onPress={() => openPage(reference.url as string)} accessibilityRole="link" style={{ minHeight: 48, justifyContent: 'center' }}>
-              <Text style={{ color: c.primary, fontSize: font.small, fontWeight: '700', textDecorationLine: 'underline' }}>{t('food.sourceOpen')}</Text>
+              <Text style={{ color: c.primary, fontSize: font.small, fontWeight: '600', textDecorationLine: 'underline' }}>{t('food.sourceOpen')}</Text>
             </Pressable>
           ) : null}
         </View>

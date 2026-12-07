@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View, type ImageSourcePropType, type LayoutChangeEvent } from 'react-native';
+import { Pressable, useWindowDimensions, View, type ImageSourcePropType, type LayoutChangeEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BRAND } from '../config';
-import { ED_RADIUS, edType, type, useColors } from '../theme';
+import { ED_RADIUS, edType, isWide, type, useColors } from '../theme';
 import { CoverPhoto, DisplayText, ED, EdBrand, useColumnWidth } from './editorial';
 import { ED_PHOTOS } from './editorialPhotos';
 import { ListRow, type ListIcon } from './coachServicesEditorial';
@@ -20,6 +20,8 @@ export function CoachHero({ title, subtitle, right }: { title: string; subtitle:
   const c = useColors();
   const insets = useSafeAreaInsets();
   const column = useColumnWidth();
+  const { width } = useWindowDimensions();
+  const title1 = edType('screenTitle', { wide: isWide(width) });
   const photo = ED_PHOTOS.coachPortrait;
   return (
     <View style={{ gap: 12 }}>
@@ -27,7 +29,7 @@ export function CoachHero({ title, subtitle, right }: { title: string; subtitle:
       <View style={{ gap: 5 }}>
         <EdBrand look="split" right={right} />
         <View style={{ paddingHorizontal: ED.inset, gap: 2 }}>
-          <DisplayText accessibilityRole="header" numberOfLines={2} style={[{ color: c.text }, edType('screenTitle'), { lineHeight: Math.round(Number(edType('screenTitle').fontSize) * 1.02) }]}>
+          <DisplayText accessibilityRole="header" numberOfLines={2} style={[{ color: c.text }, title1, { lineHeight: Math.round(Number(title1.fontSize) * 1.02) }]}>
             {title}
           </DisplayText>
           <Text style={[{ color: c.edMuted }, edType('body'), { lineHeight: Math.round(Number(edType('body').fontSize) * 1.25) }]}>{subtitle}</Text>

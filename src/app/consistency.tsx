@@ -18,7 +18,7 @@ import { currentLocale } from '../i18n';
 import { buildDays, periodStats, rollingPeriods, type DayData, type PeriodStats } from '../lib/periods';
 import { computeProtectedStreak, type Streak } from '../lib/streak';
 import { useApp } from '../store/app';
-import { font, radius, spacing, typeSize, useColors, useScheme } from '../theme';
+import { font, isWide, radius, spacing, titleType, typeSize, useColors, useScheme } from '../theme';
 
 /**
  * «Tu constancia»: habits seen in the user's own data (days logged, complete, with the water goal
@@ -40,6 +40,7 @@ type Data = { streak: Streak; best: number; week: PeriodStats; days: DayData[]; 
 export default function ConsistencyScreen() {
   const { t } = useTranslation();
   const c = useColors();
+  const { width } = useWindowDimensions();
   const locale = currentLocale();
   const goals = useApp((s) => s.goals);
   const [showDefinitions, setShowDefinitions] = useState(false);
@@ -116,16 +117,16 @@ export default function ConsistencyScreen() {
           <>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
               <Ionicons name="flame" size={44} color={c.onInverse} accessibilityElementsHidden importantForAccessibility="no" />
-              <Text style={{ color: c.onInverse, fontSize: typeSize('display'), fontWeight: '700', letterSpacing: -1, fontVariant: ['tabular-nums'] }}>{streak.days}</Text>
+              <Text style={{ color: c.onInverse, fontSize: titleType('display', isWide(width)).fontSize, fontWeight: '700', letterSpacing: -1, fontVariant: ['tabular-nums'] }}>{streak.days}</Text>
             </View>
-            <Text style={{ color: c.onInverse, fontSize: font.large, fontWeight: '700' }}>{t('consistency.streakLabel', { count: streak.days })}</Text>
+            <Text style={{ color: c.onInverse, fontSize: font.large, fontWeight: '600' }}>{t('consistency.streakLabel', { count: streak.days })}</Text>
             <Text style={{ color: c.onInverseMuted, fontSize: typeSize('label') }}>
               {streak.loggedToday ? t('consistency.best', { count: Math.max(best, streak.days) }) : t('consistency.keepGoing')}
             </Text>
           </>
         ) : (
           // Never logged: the first one can be today. After a pause: pick it up, without guilt.
-          <Text style={{ color: c.onInverse, fontSize: font.large, fontWeight: '700', paddingRight: 96 }}>{best > 0 ? t('consistency.restart') : t('consistency.firstLog')}</Text>
+          <Text style={{ color: c.onInverse, fontSize: font.large, fontWeight: '600', paddingRight: 96 }}>{best > 0 ? t('consistency.restart') : t('consistency.firstLog')}</Text>
         )}
       </View>
 
@@ -180,14 +181,14 @@ export default function ConsistencyScreen() {
           style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 56, paddingHorizontal: spacing.lg, opacity: pressed ? 0.7 : 1 })}
         >
           <Ionicons name="help-circle-outline" size={22} color={c.brand} accessibilityElementsHidden importantForAccessibility="no" />
-          <Text style={{ flex: 1, color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('consistency.definitionsTitle')}</Text>
+          <Text style={{ flex: 1, color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('consistency.definitionsTitle')}</Text>
           <Ionicons name={showDefinitions ? 'chevron-up' : 'chevron-down'} size={18} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
         </Pressable>
         {showDefinitions && (
           <View style={{ gap: spacing.md, paddingHorizontal: spacing.lg, paddingBottom: spacing.lg }}>
             {(['logged', 'complete', 'streak', 'badges'] as const).map((k) => (
               <View key={k} style={{ gap: 2 }}>
-                <Text style={{ color: c.text, fontSize: typeSize('label'), fontWeight: '700' }}>{t(`consistency.define.${k}.title`)}</Text>
+                <Text style={{ color: c.text, fontSize: typeSize('label'), fontWeight: '600' }}>{t(`consistency.define.${k}.title`)}</Text>
                 <Text style={{ color: c.textMuted, fontSize: font.meta, lineHeight: Math.round(font.meta * 1.45) }}>{t(`consistency.define.${k}.text`)}</Text>
               </View>
             ))}
@@ -238,7 +239,7 @@ function Habit({ icon, image, title, hint, value, last }: { icon: IconName; imag
         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
         {hint ? <Text style={{ color: c.textMuted, fontSize: font.meta }}>{hint}</Text> : null}
       </View>
-      <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700', fontVariant: ['tabular-nums'] }}>{value}</Text>
+      <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600', fontVariant: ['tabular-nums'] }}>{value}</Text>
     </View>
   );
 }
@@ -279,9 +280,9 @@ function BadgeCard({ badge }: { badge: Badge }) {
         resizeMode="contain"
         style={[{ width: 72, height: 72 }, badge.earned ? null : notEarned(dark)]}
       />
-      <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
+      <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
       <Text style={{ color: c.textMuted, fontSize: font.meta }}>{rule}</Text>
-      <Text style={{ color: badge.earned ? c.success : c.textMuted, fontSize: font.small, fontWeight: badge.earned ? '700' : '400' }}>{state}</Text>
+      <Text style={{ color: badge.earned ? c.success : c.textMuted, fontSize: font.small, fontWeight: badge.earned ? '600' : '400' }}>{state}</Text>
       {!badge.earned && (
         <View style={{ height: 6, borderRadius: radius.pill, backgroundColor: c.track, overflow: 'hidden' }}>
           <View style={{ width: `${(badge.progress / badge.target) * 100}%`, height: '100%', backgroundColor: c.primary }} />

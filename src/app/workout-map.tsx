@@ -58,7 +58,7 @@ function Option({ title, selected, onPress }: { title: string; selected: boolean
         opacity: pressed ? 0.72 : 1,
       })}
     >
-      <Text style={{ color: selected ? c.edOnMint : c.text, fontSize: font.body, fontWeight: selected ? '700' : '500', textAlign: 'center' }}>
+      <Text style={{ color: selected ? c.edOnMint : c.text, fontSize: font.body, fontWeight: selected ? '600' : '500', textAlign: 'center' }}>
         {title}
       </Text>
     </Pressable>
@@ -132,7 +132,7 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
   };
   // Density (owner, Dec 2026): sections padded 10 (was 12) with 6 between their parts (was 8).
   const section = { borderWidth: 1, borderColor: c.edBorder, borderRadius: 18, backgroundColor: c.edCard, padding: 10, gap: 6 } as const;
-  const heading = { color: c.text, fontWeight: '700', fontSize: font.large } as const;
+  const heading = { color: c.text, fontWeight: '600', fontSize: font.large } as const;
   // Laptop, tablet, web: filters and figure on the left, the muscle areas on the right; the results stay a direct child of the
   // scroll content (below both), so `listY` from onLayout is still the scroll offset the focus request needs.
   const wide = isWide(width);
@@ -152,9 +152,9 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
           style={{ minHeight: 48, minWidth: 48, flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start' }}
         >
           <Ionicons name="chevron-back" size={22} color={c.edMint} accessible={false} importantForAccessibility="no" />
-          <Text style={{ color: c.edMint, fontSize: font.body, fontWeight: '700' }}>{w.back}</Text>
+          <Text style={{ color: c.edMint, fontSize: font.body, fontWeight: '600' }}>{w.back}</Text>
         </Pressable>
-        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.page, fontWeight: '700', fontFamily: font.display }}>{w.title}</Text>
+        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.page, fontWeight: '600', fontFamily: font.display }}>{w.title}</Text>
         <Text style={{ color: c.edMuted, fontSize: font.body }}>{w.hint}</Text>
       </View>
 
@@ -179,7 +179,7 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
         <Sw15BodyMap side={side} selected={region} onSelect={(selected) => { setId(selected.id); setFocusRequest({ zone: selected.id }); }} />
         {region && (
           <Pressable accessibilityRole="button" onPress={showResults} style={{ minHeight: 48, justifyContent: 'center', paddingHorizontal: 8 }}>
-            <Text style={{ color: c.edMint, fontSize: font.body, fontWeight: '700', textAlign: 'center' }}>
+            <Text style={{ color: c.edMint, fontSize: font.body, fontWeight: '600', textAlign: 'center' }}>
               {region[locale]} · {w.viewResults}
             </Text>
           </Pressable>
@@ -210,7 +210,7 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
               backgroundColor: area.id === id ? c.edCream : pressed ? c.edTile : 'transparent',
             })}
           >
-            <Text style={{ color: area.id === id ? c.edOnCream : c.text, fontSize: font.body, fontWeight: area.id === id ? '700' : '500' }}>
+            <Text style={{ color: area.id === id ? c.edOnCream : c.text, fontSize: font.body, fontWeight: area.id === id ? '600' : '500' }}>
               {area[locale]}{area.redirect === 'back' ? '  ↪' : ''}{area.id === id ? '  ✓' : ''}
             </Text>
           </Pressable>
@@ -229,7 +229,7 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
           <Text accessible={false} style={heading}>{w.related}{region ? ' · ' + region[locale] : ''}</Text>
         </View>
         {region && (
-          <Text testID="sw15-results-count" accessibilityLiveRegion="polite" style={{ color: c.edMint, fontSize: font.body, fontWeight: '700' }}>
+          <Text testID="sw15-results-count" accessibilityLiveRegion="polite" style={{ color: c.edMint, fontSize: font.body, fontWeight: '600' }}>
             {w.resultCount(exercises.length)}
           </Text>
         )}

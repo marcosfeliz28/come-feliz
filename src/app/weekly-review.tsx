@@ -197,7 +197,7 @@ export default function WeeklyReviewScreen() {
           </>
         ) : e.reason === 'data' ? (
           <>
-            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('review.needData')}</Text>
+            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('review.needData')}</Text>
             <Small>{t('review.loggedProgress', { n: e.logged, total: MIN_LOGGED_DAYS })}</Small>
             <Small>{t('review.weighInProgress', { n: e.weighIns, total: MIN_WEIGH_INS })}</Small>
             {e.weighIns >= MIN_WEIGH_INS && e.spanDays < MIN_WEIGH_SPAN_DAYS && <Small>{t('review.weighInSpread', { days: MIN_WEIGH_SPAN_DAYS })}</Small>}
@@ -241,7 +241,7 @@ export default function WeeklyReviewScreen() {
             <>
               <View accessible accessibilityLabel={t('review.proposalA11y', { from: n(goals.kcal), to: n(proposal.goals.kcal) })} style={{ gap: 2 }}>
                 <Small>{t('review.current', { kcal: n(goals.kcal) })}</Small>
-                <Text style={{ color: c.text, fontSize: font.title, fontWeight: '700' }}>
+                <Text style={{ color: c.text, fontSize: font.title, fontWeight: '600' }}>
                   {t('review.proposed', { kcal: n(proposal.goals.kcal), delta: `${proposal.delta > 0 ? '+' : ''}${n(proposal.delta)}` })}
                 </Text>
                 <Small>

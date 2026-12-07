@@ -36,7 +36,7 @@ const TOUCH = 48;
 export function Eyebrow({ children, color }: { children: ReactNode; color?: string }) {
   const c = useColors();
   return (
-    <Text style={{ color: color ?? c.textMuted, fontSize: font.small, fontWeight: '700', letterSpacing: 1.2, textTransform: 'uppercase' }}>
+    <Text style={{ color: color ?? c.textMuted, fontSize: font.small, fontWeight: '600', letterSpacing: 1.2, textTransform: 'uppercase' }}>
       {children}
     </Text>
   );
@@ -67,7 +67,7 @@ export function DayHeader({
   return (
     <View style={{ gap: 2 }}>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm }}>
-        <Text accessibilityRole="header" style={{ color: c.text, fontSize: typeSize('h2'), fontWeight: '700', letterSpacing: -0.5 }}>
+        <Text accessibilityRole="header" style={{ color: c.text, fontSize: typeSize('h2'), fontWeight: '600', letterSpacing: -0.5 }}>
           {title}
         </Text>
         {aside}
@@ -97,9 +97,9 @@ export function MacroCell({ label, value, goal, color }: { label: string; value:
     <View accessible accessibilityLabel={a11y} style={{ gap: 6 }}>
       <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', columnGap: spacing.md, flexWrap: 'wrap' }}>
         <Text style={{ flexShrink: 1, color: c.text, fontSize: font.body, fontWeight: '600' }}>{label}</Text>
-        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700', fontVariant: ['tabular-nums'] }}>{`${v} / ${g} g`}</Text>
+        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600', fontVariant: ['tabular-nums'] }}>{`${v} / ${g} g`}</Text>
       </View>
-      {over ? <Text style={{ color: c.warningText, fontSize: font.small, fontWeight: '700' }}>{t('diary.macroOver', { amount: v - g })}</Text> : null}
+      {over ? <Text style={{ color: c.warningText, fontSize: font.small, fontWeight: '600' }}>{t('diary.macroOver', { amount: v - g })}</Text> : null}
       <View style={{ height: 6, backgroundColor: c.track, borderRadius: radius.pill, overflow: 'hidden' }}>
         <View style={{ width: `${share * 100}%`, height: '100%', backgroundColor: color, borderRadius: radius.pill }} />
       </View>
@@ -173,7 +173,7 @@ export function DaySummaryCard({
         <Eyebrow>{t('diary.atAGlance')}</Eyebrow>
         <ProgressRing progress={Math.min(1, mealsLogged / 4)} size={ring} stroke={12} color={c.brand} overColor={c.brand}>
           <Ionicons name={empty ? 'restaurant-outline' : 'leaf-outline'} size={32} color={empty ? c.textMuted : c.primary} />
-          <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700', textAlign: 'center', maxWidth: ring - 40, marginTop: 4 }}>{words}</Text>
+          <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600', textAlign: 'center', maxWidth: ring - 40, marginTop: 4 }}>{words}</Text>
         </ProgressRing>
         <Text style={{ color: c.textMuted, fontSize: font.meta, textAlign: 'center' }}>{t('noNumbers.hint')}</Text>
       </View>
@@ -218,7 +218,7 @@ export function DaySummaryCard({
           ) : (
             <MultiRing size={ring} rings={macros.map((m) => ({ progress: m.goal > 0 ? m.value / m.goal : 0, color: m.color }))}>
               {macros.map((m) => (
-                <Text key={m.key} style={{ color: c.text, fontSize: font.small, fontWeight: '700' }}>
+                <Text key={m.key} style={{ color: c.text, fontSize: font.small, fontWeight: '600' }}>
                   {`${t(`macros.${m.key}Short`)} ${pct(m.value, m.goal)}%`}
                 </Text>
               ))}
@@ -233,7 +233,7 @@ export function DaySummaryCard({
             style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: TOUCH, opacity: pressed ? 0.6 : 1 })}
           >
             <Text style={{ color: c.textMuted, fontSize: font.body }}>
-              {t('diary.goal')} <Text style={{ color: c.text, fontWeight: '700' }}>{`${formatNumber(goals.kcal, locale)}\u00A0${t('common.kcal')}`}</Text>
+              {t('diary.goal')} <Text style={{ color: c.text, fontWeight: '600' }}>{`${formatNumber(goals.kcal, locale)}\u00A0${t('common.kcal')}`}</Text>
             </Text>
             <Ionicons name="create-outline" size={16} color={c.primary} style={{ marginLeft: 4 }} />
           </Pressable>
@@ -290,7 +290,7 @@ export function QuickTiles({ quick }: { quick: { label: string; onPress: () => v
           ) : q.icon ? (
             <Ionicons name={q.icon} size={26} color={c.primary} />
           ) : null}
-          <WordFitText text={q.label} style={{ color: c.primary, fontSize: font.small, fontWeight: '700', textAlign: 'center', ...(stacked ? { flex: 1, minWidth: 0 } : { alignSelf: 'stretch' }) }} />
+          <WordFitText text={q.label} style={{ color: c.primary, fontSize: font.small, fontWeight: '600', textAlign: 'center', ...(stacked ? { flex: 1, minWidth: 0 } : { alignSelf: 'stretch' }) }} />
         </Pressable>
       ))}
     </View>
@@ -316,10 +316,10 @@ export function WhatToEatCard({ idea, onPress }: { idea: { name: string; kind: F
     >
       <View style={{ flex: 1, gap: 6, padding: spacing.lg, justifyContent: 'center' }}>
         <Eyebrow color={c.primary}>{t('diary.ideasEyebrow')}</Eyebrow>
-        <Text style={{ color: c.text, fontSize: typeSize('subtitle'), fontWeight: '700', letterSpacing: -0.2 }}>{idea ? idea.name : t('whatToEat.title')}</Text>
+        <Text style={{ color: c.text, fontSize: typeSize('subtitle'), fontWeight: '600', letterSpacing: -0.2 }}>{idea ? idea.name : t('whatToEat.title')}</Text>
         <Text style={{ color: c.textMuted, fontSize: font.meta, lineHeight: Math.round(font.meta * 1.4) }}>{t('diary.whatToEatHint')}</Text>
         <View style={{ alignSelf: 'flex-start', marginTop: 6, paddingHorizontal: spacing.lg, minHeight: 44, justifyContent: 'center', borderRadius: radius.md, backgroundColor: c.primary }}>
-          <Text style={{ color: c.onPrimary, fontSize: typeSize('label'), fontWeight: '700' }}>{t('diary.seeIdeas')}</Text>
+          <Text style={{ color: c.onPrimary, fontSize: typeSize('label'), fontWeight: '600' }}>{t('diary.seeIdeas')}</Text>
         </View>
       </View>
       <FoodArt kind={idea?.kind ?? 'plate'} photo={foodPhotoFor(idea?.key)} width={picture} height={176} rounded={0} />
@@ -344,7 +344,7 @@ export function NextStepCard({ text, onPress }: { text: string; onPress: () => v
     >
       <DecorImage source={TANDA3_OBJECTS.inv03.row} />
       <View style={{ flex: 1, gap: 2 }}>
-        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('diary.nextStepTitle')}</Text>
+        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('diary.nextStepTitle')}</Text>
         <Text style={{ color: c.textMuted, fontSize: font.meta }}>{text}</Text>
       </View>
       <Ionicons name="chevron-forward" size={20} color={c.textMuted} />
@@ -414,12 +414,12 @@ export function MealRow({
           <FoodArt kind={mealArtFor(entries)} photo={mealPhotoFor(entries)} width={thumb} rounded={radius.lg} />
         )}
         <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-          <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{name}</Text>
+          <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{name}</Text>
           <Text style={{ color: c.textMuted, fontSize: font.meta }} numberOfLines={2}>
             {summary}
           </Text>
           {proteinLine && (
-            <Text style={{ color: protein >= (proteinTarget ?? 0) ? c.success : c.textMuted, fontSize: font.small, fontWeight: protein >= (proteinTarget ?? 0) ? '700' : '400' }}>
+            <Text style={{ color: protein >= (proteinTarget ?? 0) ? c.success : c.textMuted, fontSize: font.small, fontWeight: protein >= (proteinTarget ?? 0) ? '600' : '400' }}>
               {proteinLine}
             </Text>
           )}
@@ -428,7 +428,7 @@ export function MealRow({
           <Ionicons name="chevron-forward" size={20} color={c.textMuted} />
         ) : (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-            <Text style={{ color: c.text, fontSize: typeSize('label'), fontWeight: '700', fontVariant: ['tabular-nums'] }}>
+            <Text style={{ color: c.text, fontSize: typeSize('label'), fontWeight: '600', fontVariant: ['tabular-nums'] }}>
               {formatNumber(total, locale)}
               <Text style={{ fontWeight: '400', color: c.textMuted }}>{`\u00A0${t('common.kcal')}`}</Text>
             </Text>

@@ -168,7 +168,7 @@ export function DecorImage({ source, size = LEAD_CELL }: { source: ImageSourcePr
 
 export function Title({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
   const c = useColors();
-  return <Text style={[{ color: c.text, fontSize: font.title, fontWeight: '700', letterSpacing: -0.2 }, style]}>{children}</Text>;
+  return <Text style={[{ color: c.text, fontSize: font.title, fontWeight: '600', letterSpacing: -0.2 }, style]}>{children}</Text>;
 }
 
 export function Body({
@@ -197,7 +197,8 @@ export function Body({
 
 export function Small({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
   const c = useColors();
-  return <Text style={[{ color: c.textMuted, fontSize: font.meta, lineHeight: Math.round(font.meta * 1.45) }, style]}>{children}</Text>;
+  // Body-small (13), not caption: callers recolor it for errors and headings.
+  return <Text style={[{ color: c.textMuted, fontSize: font.small, lineHeight: Math.round(font.small * 1.45) }, style]}>{children}</Text>;
 }
 
 /**
@@ -210,7 +211,7 @@ export function PageHeader({ eyebrow, title, subtitle, right }: { eyebrow?: stri
   return (
     <View style={{ gap: dense ? DENSITY.header : 6 }}>
       {eyebrow ? (
-        <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '700', letterSpacing: 1.4, textTransform: 'uppercase' }}>{eyebrow}</Text>
+        <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '600', letterSpacing: 1.4, textTransform: 'uppercase' }}>{eyebrow}</Text>
       ) : null}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm }}>
         <Text accessibilityRole="header" style={{ color: c.text, fontFamily: font.display, fontSize: font.page, fontWeight: '600', letterSpacing: -0.4, flexShrink: 1 }}>
@@ -227,7 +228,7 @@ export function SectionTitle({ children, right }: { children: ReactNode; right?:
   const c = useColors();
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: spacing.md, rowGap: 2 }}>
-      <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '700', flexShrink: 1 }}>
+      <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '600', flexShrink: 1 }}>
         {children}
       </Text>
       {right}
@@ -302,7 +303,7 @@ export function Button({ title, onPress, variant = 'primary', icon, image, loadi
       ) : (
         <>
           {image ? <DecorImage source={image} size={32} /> : icon && <Ionicons name={icon} size={small ? 18 : 20} color={fg} accessible={false} accessibilityElementsHidden importantForAccessibility="no" />}
-          <Text style={{ color: fg, fontSize: small ? typeSize('label') : font.body, fontWeight: '700', flexShrink: 1, textAlign: 'center' }}>{title}</Text>
+          <Text style={{ color: fg, fontSize: small ? typeSize('label') : font.body, fontWeight: '600', flexShrink: 1, textAlign: 'center' }}>{title}</Text>
         </>
       )}
     </Pressable>
@@ -499,7 +500,7 @@ export function Segmented<T extends string | number>({
           >
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, maxWidth: '100%' }}>
               {o.iconNode}
-              <Text numberOfLines={1} style={{ flexShrink: 1, color: active ? c.onPrimary : c.text, fontWeight: active ? '700' : '500', fontSize: typeSize('label') }}>
+              <Text numberOfLines={1} style={{ flexShrink: 1, color: active ? c.onPrimary : c.text, fontWeight: active ? '600' : '500', fontSize: typeSize('label') }}>
                 {o.label}
               </Text>
             </View>
@@ -553,7 +554,7 @@ export function OptionCard({
     >
       {image ? <DecorImage source={image} size={56} /> : icon && <Ionicons name={icon} size={24} color={selected ? c.primary : c.textMuted} accessible={false} importantForAccessibility="no" />}
       <View style={{ flex: 1, gap: 2 }}>
-        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
+        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
         {subtitle && <Text style={{ color: c.textMuted, fontSize: font.meta }}>{subtitle}</Text>}
       </View>
       <Ionicons name={selected ? 'radio-button-on' : 'radio-button-off'} size={22} color={selected ? c.primary : c.textMuted} accessible={false} importantForAccessibility="no" />
@@ -731,7 +732,7 @@ export function Chip({
       })}
     >
       {iconNode ?? (icon && <Ionicons name={icon} size={18} color={selected ? fg : c.primary} accessible={false} importantForAccessibility="no" />)}
-      <Text style={{ flexShrink: 1, color: fg, fontSize: typeSize('label'), fontWeight: selected ? '700' : '500' }}>{label}</Text>
+      <Text style={{ flexShrink: 1, color: fg, fontSize: typeSize('label'), fontWeight: selected ? '600' : '500' }}>{label}</Text>
     </Pressable>
   );
 }
@@ -746,7 +747,7 @@ export function Badge({ label, color }: { label: string; color?: string }) {
   const tint = color ?? c.primary;
   return (
     <View style={{ backgroundColor: c.surfaceAlt, borderRadius: radius.pill, paddingHorizontal: spacing.sm, paddingVertical: 2 }}>
-      <Text style={{ color: tint, fontSize: font.small, fontWeight: '700' }}>{label}</Text>
+      <Text style={{ color: tint, fontSize: font.small, fontWeight: '600' }}>{label}</Text>
     </View>
   );
 }
@@ -787,7 +788,7 @@ export function EmptyState({
         </View>
       )}
       {title ? (
-        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '700', textAlign: 'center' }}>
+        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '600', textAlign: 'center' }}>
           {title}
         </Text>
       ) : null}
@@ -857,7 +858,7 @@ export function InfoNote({
         <Ionicons name={icon} size={24} color={tone === 'peach' ? c.primary : c.brand} accessibilityElementsHidden importantForAccessibility="no" accessible={false} />
       )}
       <View style={{ flex: 1, gap: 2, alignSelf: image ? 'center' : undefined }}>
-        {title ? <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text> : null}
+        {title ? <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text> : null}
         <Text style={{ color: c.textMuted, fontSize: font.meta, lineHeight: Math.round(font.meta * 1.45) }}>{text}</Text>
       </View>
       {onPress ? <Ionicons name="chevron-forward" size={18} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" accessible={false} /> : null}
@@ -889,7 +890,7 @@ export function Avatar({ initials, size = 48, onDark = false }: { initials: stri
         justifyContent: 'center',
       }}
     >
-      <Text style={{ color: c.background, fontSize: Math.round(size * 0.38), fontWeight: '700', letterSpacing: 0.5 }}>{initials}</Text>
+      <Text style={{ color: c.background, fontSize: Math.round(size * 0.38), fontWeight: '600', letterSpacing: 0.5 }}>{initials}</Text>
     </View>
   );
 }
@@ -913,7 +914,7 @@ export function StatusPill({ label, icon, tone = 'peach' }: { label: string; ico
       }}
     >
       {icon ? <Ionicons name={icon} size={14} color={fg} accessibilityElementsHidden importantForAccessibility="no" accessible={false} /> : null}
-      <Text style={{ color: fg, fontSize: font.small, fontWeight: '700' }}>{label}</Text>
+      <Text style={{ color: fg, fontSize: font.small, fontWeight: '600' }}>{label}</Text>
     </View>
   );
 }

@@ -9,7 +9,7 @@ import { TEXT_MAX_CHARS } from '../lib/chatPayload';
 import { formatSize } from '../lib/chatPdf';
 import { checkInDisplayText } from '../lib/checkin';
 import { BRAND } from '../config';
-import { CONTENT_MAX_WIDTH, font, screenPadding, type, useColors, useIsLight } from '../theme';
+import { CONTENT_MAX_WIDTH, font, readingWidth, screenPadding, type, typeSize, useColors, useIsLight } from '../theme';
 import { DisplayText } from './editorial';
 import { Text, TextInput } from './typography';
 import { SwitchRow } from './ui';
@@ -307,7 +307,7 @@ function Bubble({ m, locale, playing, canRecord, pdfBusy, onListen, onViewPdf, o
         gap: 7,
       }}
     >
-      <Text style={{ color: c.text, ...type.body }} accessibilityLabel={hasAudio || pdf ? label : undefined}>
+      <Text style={{ color: c.text, ...type.body, maxWidth: readingWidth(typeSize('body')) }} accessibilityLabel={hasAudio || pdf ? label : undefined}>
         {!m.ok
           ? t('chat.unreadable')
           : pdf

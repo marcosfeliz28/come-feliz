@@ -15,7 +15,7 @@ import { BALANCE_LABEL_MIN_SIZE, fitLabelSize, HOY_HERO_STACKED_PHOTO_HEIGHT, HO
 import { relief } from '../lib/relief';
 import { parseDecimal } from '../lib/units';
 import { MEAL_TYPES, type LogEntry, type MealType } from '../lib/types';
-import { ED_RADIUS, edType, useColors, useIsLight } from '../theme';
+import { ED_RADIUS, edType, isWide, useColors, useIsLight } from '../theme';
 import { CardTitle, CoverPhoto, DisplayText, ED, EdBrand, EdButton, EdCard, Fade } from './editorial';
 import { ED_PHOTOS } from './editorialPhotos';
 import { FoodArt } from './FoodArt';
@@ -98,11 +98,11 @@ export function MoveRoutineCard({ onPress }: { onPress: () => void }) {
 export function HoyHeroLight({ title, subtitle, right, below }: { title: string; subtitle: string; right?: ReactNode; below?: ReactNode }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
-  const { fontScale } = useWindowDimensions();
+  const { fontScale, width } = useWindowDimensions();
   const stacked = shouldStackHoyHero(fontScale);
   const text = (
     <View style={{ paddingHorizontal: ED.inset, gap: 4, paddingTop: 8, maxWidth: stacked ? undefined : '62%' }}>
-      <DisplayText accessibilityRole="header" numberOfLines={stacked ? undefined : 2} style={[{ color: c.text }, edType('screenTitle')]}>
+      <DisplayText accessibilityRole="header" numberOfLines={stacked ? undefined : 2} style={[{ color: c.text }, edType('screenTitle', { wide: isWide(width) })]}>
         {title}
       </DisplayText>
       <View style={{ width: 52, height: 3, borderRadius: 2, backgroundColor: c.edPeach, marginVertical: 8 }} />
@@ -409,7 +409,7 @@ export function MealPhotoCard({ entries, onOpen, onAdd, isToday = true }: { entr
             onLayout={(e) => setCaptionH(Math.ceil(e.nativeEvent.layout.height))}
             style={{ alignSelf: 'flex-start', maxWidth: '88%', margin: 12, paddingVertical: 8, paddingHorizontal: 12, borderRadius: 18, backgroundColor: 'rgba(247,245,241,0.93)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.6)', gap: 2 }}
           >
-            <Text accessibilityRole="header" style={[{ color: '#183E33' }, edType('label'), { fontWeight: '700' }]}>
+            <Text accessibilityRole="header" style={[{ color: '#183E33' }, edType('label'), { fontWeight: '600' }]}>
               {title}
             </Text>
             <Text numberOfLines={3} style={[{ color: '#183E33' }, edType('note')]}>

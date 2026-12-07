@@ -222,7 +222,7 @@ export function FormAlert({ title, text, role = 'alert' }: { title?: string; tex
   const k = useFormTokens();
   return (
     <View accessibilityRole={role === 'alert' ? 'alert' : undefined} accessibilityLiveRegion="polite" style={{ borderLeftWidth: 2, borderLeftColor: k.action, paddingVertical: 10, paddingLeft: 12, gap: 5 }}>
-      {title ? <Text style={[{ color: k.action }, edType('label'), { fontWeight: '700' }]}>{title}</Text> : null}
+      {title ? <Text style={[{ color: k.action }, edType('label'), { fontWeight: '600' }]}>{title}</Text> : null}
       <Text style={[{ color: k.action }, edType('body')]}>{text}</Text>
     </View>
   );

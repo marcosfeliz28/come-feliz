@@ -191,7 +191,7 @@ export default function MealScreen() {
                   <WordFitText text={t(`macros.${key}`)} style={{ color: c.textMuted, fontSize: font.meta }} />
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                     <View style={{ width: 10, height: 10, borderRadius: 3, backgroundColor: color }} />
-                    <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700', fontVariant: ['tabular-nums'] }}>{`${n(value)}${NBSP}g`}</Text>
+                    <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600', fontVariant: ['tabular-nums'] }}>{`${n(value)}${NBSP}g`}</Text>
                   </View>
                 </View>
               ))}
@@ -248,7 +248,7 @@ export default function MealScreen() {
               >
                 <FoodArt kind={foodArtFor({ name: e.name, group: catalog.get(e.foodKey)?.quality?.group })} photo={foodPhotoFor(e.foodKey)} width={52} rounded={radius.md} />
                 <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-                  <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{e.name}</Text>
+                  <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{e.name}</Text>
                   <Text style={{ color: c.textMuted, fontSize: font.meta }}>
                     {e.quantity === 1 ? e.servingLabel : `${n(e.quantity, 2)} × ${e.servingLabel}`}
                     {` · ${n(e.grams)}${NBSP}g`}
@@ -263,7 +263,7 @@ export default function MealScreen() {
                 </View>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
                   {!hideNumbers && (
-                    <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700', fontVariant: ['tabular-nums'] }}>
+                    <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600', fontVariant: ['tabular-nums'] }}>
                       {n(e.kcal)}
                       <Text style={{ fontWeight: '400', color: c.textMuted, fontSize: font.small }}>{`${NBSP}${t('common.kcal')}`}</Text>
                     </Text>
@@ -280,7 +280,7 @@ export default function MealScreen() {
               <Card style={{ gap: spacing.sm }}>
                 <MacroBar label={t('proteinSplit.mealTitle')} value={totals.protein} goal={proteinSplit[meal]} color={c.protein} />
                 <Pressable onPress={() => router.push('/protein-split')} accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center' }}>
-                  <Text style={{ color: c.primary, fontSize: typeSize('label'), fontWeight: '700' }}>{t('proteinSplit.change')}</Text>
+                  <Text style={{ color: c.primary, fontSize: typeSize('label'), fontWeight: '600' }}>{t('proteinSplit.change')}</Text>
                 </Pressable>
               </Card>
             ) : (

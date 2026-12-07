@@ -197,7 +197,7 @@ export default function RootLayout() {
           key={rootNavigatorKey(activeAppUserId)}
           screenOptions={{
             headerTintColor: p.primary,
-            headerTitleStyle: { color: p.text, fontFamily: FONT_FAMILY, fontWeight: '700' },
+            headerTitleStyle: { color: p.text, fontFamily: FONT_FAMILY, fontWeight: '600' },
             // The redesign boards' bar on every screen: «Come Feliz», back arrow and profile.
             header: ({ back, options }) => (
               <AppHeader

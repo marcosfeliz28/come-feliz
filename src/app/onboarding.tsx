@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, useWindowDimensions, View } from 'react-native';
 import { Text } from '../components/typography';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -21,7 +21,7 @@ import { calculateGoals, macroPercents } from '../lib/nutrition';
 import { backOrHome, sanitizeReturnTo } from '../lib/navigation';
 import type { AppMode } from '../lib/types';
 import { useApp } from '../store/app';
-import { font, spacing, type, typeSize, useColors } from '../theme';
+import { font, isWide, spacing, titleType, typeSize, useColors } from '../theme';
 
 const STEPS = 5;
 
@@ -29,6 +29,7 @@ export default function OnboardingScreen() {
   const { t } = useTranslation();
   const c = useColors();
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
   const locale = currentLocale();
   const params = useLocalSearchParams<{ returnTo?: string | string[] }>();
   const returnTo = sanitizeReturnTo(params.returnTo);
@@ -120,7 +121,7 @@ export default function OnboardingScreen() {
           <>
             <Title>{t('onboarding.resultTitle')}</Title>
             <Card style={{ alignItems: 'center', gap: spacing.sm }}>
-              <Text style={{ color: c.primary, ...type.display }}>{f(goals.kcal)}</Text>
+              <Text style={{ color: c.primary, ...titleType('display', isWide(width)) }}>{f(goals.kcal)}</Text>
               <Text style={{ color: c.textMuted, fontSize: font.body }}>{t('onboarding.perDay')}</Text>
               <View style={{ flexDirection: 'row', gap: spacing.lg, marginTop: spacing.md }}>
                 <Goal label={t('macros.protein')} value={`${f(goals.protein)} g`} share={percents?.protein} color={c.protein} />
@@ -179,7 +180,7 @@ function Goal({ label, value, color, share }: { label: string; value: string; co
   return (
     <View style={{ alignItems: 'center', gap: 4 }}>
       <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: color }} />
-      <Text style={{ color: c.text, fontWeight: '700' }}>{value}</Text>
+      <Text style={{ color: c.text, fontWeight: '600' }}>{value}</Text>
       {share !== undefined && <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '600' }}>{`${share} %`}</Text>}
       <Text style={{ color: c.textMuted, fontSize: font.meta }}>{label}</Text>
     </View>

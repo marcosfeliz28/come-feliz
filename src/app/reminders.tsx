@@ -143,7 +143,7 @@ export default function RemindersScreen() {
             accessibilityRole="button"
             style={({ pressed }) => ({ minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 2, opacity: pressed ? 0.6 : 1 })}
           >
-            <Text style={{ color: c.primary, fontSize: typeSize('label'), fontWeight: '700' }}>{t('reminders.editTimes')}</Text>
+            <Text style={{ color: c.primary, fontSize: typeSize('label'), fontWeight: '600' }}>{t('reminders.editTimes')}</Text>
             <Ionicons name="chevron-forward" size={16} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
           </Pressable>
         }
@@ -200,7 +200,7 @@ export default function RemindersScreen() {
           onExpand={() => setOpen(open === 'water' ? null : 'water')}
         >
           <View style={{ gap: spacing.sm }}>
-            <Text style={{ color: c.text, fontSize: font.small, fontWeight: '700' }}>{t('reminders.frequency')}</Text>
+            <Text style={{ color: c.text, fontSize: font.small, fontWeight: '600' }}>{t('reminders.frequency')}</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
               {WATER_EVERY.map((h) => (
                 <Chip
@@ -272,7 +272,7 @@ export default function RemindersScreen() {
           style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 48, opacity: pressed ? 0.6 : 1 })}
         >
           <Ionicons name="help-circle-outline" size={20} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
-          <Text style={{ flex: 1, color: c.primary, fontSize: font.body, fontWeight: '700' }}>{t('reminders.howTitle')}</Text>
+          <Text style={{ flex: 1, color: c.primary, fontSize: font.body, fontWeight: '600' }}>{t('reminders.howTitle')}</Text>
           <Ionicons name={helpOpen ? 'chevron-up' : 'chevron-down'} size={18} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
         </Pressable>
         {helpOpen && (
@@ -320,7 +320,7 @@ function AccessCard({
           <Ionicons name={blocked ? 'notifications-off-outline' : 'notifications-outline'} size={24} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
         </View>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>
+          <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>
             {t(blocked ? 'reminders.access.blockedTitle' : 'reminders.access.offTitle')}
           </Text>
           <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t(blocked ? 'reminders.access.blockedText' : 'reminders.access.offText')}</Text>
@@ -374,7 +374,7 @@ function ReminderRow({
           <Ionicons name={icon} size={24} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
         )}
         <View style={{ flex: 1, gap: 2, marginLeft: image ? 0 : spacing.xs }}>
-          <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
+          <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
           <Text style={{ color: c.textMuted, fontSize: font.meta }}>{value}</Text>
           {warning && (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
@@ -421,9 +421,9 @@ function TimeStepper({
   const c = useColors();
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
-      <Text style={{ flex: 1, color: c.text, fontSize: font.small, fontWeight: '700' }}>{label}</Text>
+      <Text style={{ flex: 1, color: c.text, fontSize: font.small, fontWeight: '600' }}>{label}</Text>
       <IconButton icon="remove-circle-outline" label={earlierLabel} onPress={onEarlier} />
-      <Text accessibilityLiveRegion="polite" style={{ color: c.text, fontSize: font.large, fontWeight: '700', minWidth: 64, textAlign: 'center' }}>
+      <Text accessibilityLiveRegion="polite" style={{ color: c.text, fontSize: font.large, fontWeight: '600', minWidth: 64, textAlign: 'center' }}>
         {value}
       </Text>
       <IconButton icon="add-circle-outline" label={laterLabel} onPress={onLater} />

@@ -123,7 +123,7 @@ export function MacrosSimple({
           </View>
           <Card style={{ gap: spacing.md }}>
             <View style={{ gap: spacing.xs }}>
-              <Small style={{ fontWeight: '700' }}>{t('macrosArea.formulaSex')}</Small>
+              <Small style={{ fontWeight: '600' }}>{t('macrosArea.formulaSex')}</Small>
               <Segmented<Sex | ''>
                 value={draft.sex}
                 onChange={(value) => set('sex', value)}
@@ -138,7 +138,7 @@ export function MacrosSimple({
               placeholder={t('macrosArea.birthYearExample')}
             />
             <View style={{ gap: spacing.xs }}>
-              <Small style={{ fontWeight: '700' }}>{t('macrosArea.units')}</Small>
+              <Small style={{ fontWeight: '600' }}>{t('macrosArea.units')}</Small>
               <Segmented<UnitSystem>
                 value={draft.units}
                 onChange={switchUnits}
@@ -213,7 +213,7 @@ function ChoiceGrid<T extends string>({ title, options, value, onChange, compact
 }) {
   return (
     <View accessibilityRole="radiogroup" style={{ gap: spacing.sm }}>
-      <Small style={{ fontWeight: '700' }}>{title}</Small>
+      <Small style={{ fontWeight: '600' }}>{title}</Small>
       {/* A column must not wrap: wrapped columns size to their content and the card's text column (flex: 1) gets
           no width, leaving only the radio circle (QA encargo 32, step 4). One card per row, full width. */}
       <View style={compact ? { flexDirection: 'column', gap: spacing.sm } : { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
@@ -247,7 +247,7 @@ function MacrosResult({ goals, notes, units, onAdjust }: { goals: Goals; notes: 
   return (
     <Card style={{ gap: spacing.md }}>
       <View>
-        <Small style={{ color: c.primary, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 1 }}>{t('macrosArea.resultTitle')}</Small>
+        <Small style={{ color: c.primary, fontWeight: '600', textTransform: 'uppercase', letterSpacing: 1 }}>{t('macrosArea.resultTitle')}</Small>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', gap: spacing.sm, marginTop: spacing.xs }}>
           <Text accessibilityRole="header" style={{ color: c.text, ...type.numLg }}>{goals.kcal.toLocaleString(currentLocale() === 'en' ? 'en-US' : 'es-DO')}</Text>
           <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('macrosArea.dailyKcal')}</Text>
@@ -274,8 +274,8 @@ function MacroMetric({ label, value, percent, color, ink, row }: { label: string
     return (
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 48, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: radius.md, backgroundColor: c.surfaceAlt }}>
         <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: color }} />
-        <Text style={{ flex: 1, minWidth: 0, color: ink, fontSize: font.body, fontWeight: '700' }}>{label}</Text>
-        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '800' }}>{`${value} g`}</Text>
+        <Text style={{ flex: 1, minWidth: 0, color: ink, fontSize: font.body, fontWeight: '600' }}>{label}</Text>
+        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{`${value} g`}</Text>
         <Small>{`${percent}%`}</Small>
       </View>
     );
@@ -283,9 +283,9 @@ function MacroMetric({ label, value, percent, color, ink, row }: { label: string
   return (
     <View style={{ flexGrow: 1, flexBasis: 92, minWidth: 0, padding: spacing.md, borderRadius: radius.md, backgroundColor: c.surfaceAlt, gap: 2 }}>
       <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: color }} />
-      <Text style={{ color: c.text, fontSize: font.body, fontWeight: '800' }}>{`${value} g`}</Text>
+      <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{`${value} g`}</Text>
       {/* The name on its own line, shrunk only if its one word is wider than the box; the share under it. */}
-      <WordFitText text={label} style={{ color: ink, fontSize: font.small, fontWeight: '700' }} />
+      <WordFitText text={label} style={{ color: ink, fontSize: font.small, fontWeight: '600' }} />
       <Small>{`${percent}%`}</Small>
     </View>
   );

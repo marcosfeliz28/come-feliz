@@ -10,7 +10,7 @@ import { axisFontSize, dayLabelSize } from '../lib/chartLayout';
 import { formatNumber, formatWeekdayShort } from '../lib/format';
 import type { Locale } from '../lib/types';
 import { BRAND } from '../config';
-import { ED_TYPE, edType, font, FONT_FAMILY, typeSize, useColors, useIsLight } from '../theme';
+import { ED_TYPE, edType, font, FONT_FAMILY, isWide, typeSize, useColors, useIsLight } from '../theme';
 import { TANDA3_OBJECTS } from './approvedObjects';
 import { CoverPhoto, DisplayText, ED, EdButton, EdCard } from './editorial';
 import { ED_PHOTOS } from './editorialPhotos';
@@ -69,7 +69,8 @@ export function ProgressHero({ title, subtitle, below }: { title: string; subtit
   const insets = useSafeAreaInsets();
   const { compact, margin } = useProgressLayout();
   const brand = edType('brand');
-  const titleStyle = edType('screenTitle');
+  const { width } = useWindowDimensions();
+  const titleStyle = edType('screenTitle', { wide: isWide(width) });
   const k = Number(titleStyle.fontSize) / ED_TYPE.screenTitle.size;
   const size = Math.round((compact ? 46 : 47) * k);
   const [first, ...rest] = BRAND.appName.split(' ');
@@ -205,7 +206,7 @@ export function WeekWeightCard({
 
   // v2 (designs 25/26): «PESO ACTUAL» card with «Actual», the figure, «Inicio» and «Cambio»; then the chart card.
   // Light and dark are the same layout. Real weigh-ins only (the design's example figures are not installed).
-  const serif = { fontFamily: font.display, fontWeight: '700' as const };
+  const serif = { fontFamily: font.display, fontWeight: '600' as const };
   return (
     <>
       {weights.length > 0 && (
@@ -226,7 +227,7 @@ export function WeekWeightCard({
               ].map((st, i) => (
                 <View key={st.label} style={{ flex: 1, paddingLeft: i === 0 ? 0 : ED.padCompact, borderLeftWidth: i === 0 ? 0 : 1, borderLeftColor: c.edBorder, gap: 2 }}>
                   <Text style={[{ color: c.edMuted }, edType('label')]}>{st.label}</Text>
-                  <Text style={[{ color: c.text }, edType('dataSecondary'), { fontSize: Math.round(20 * (font.body / 16)), lineHeight: Math.round(23 * (font.body / 16)), fontWeight: '700' }]}>{st.value}</Text>
+                  <Text style={[{ color: c.text }, edType('dataSecondary'), { fontSize: Math.round(20 * (font.body / 16)), lineHeight: Math.round(23 * (font.body / 16)), fontWeight: '600' }]}>{st.value}</Text>
                 </View>
               ))}
             </View>
@@ -238,7 +239,7 @@ export function WeekWeightCard({
           noWeights
         ) : (
           <>
-            <Text style={[{ color: c.text }, edType('label'), { fontWeight: '700' }]}>{`${t('editorial.weightTitle')} (${unit})`}</Text>
+            <Text style={[{ color: c.text }, edType('label'), { fontWeight: '600' }]}>{`${t('editorial.weightTitle')} (${unit})`}</Text>
             {chart}
           </>
         )}

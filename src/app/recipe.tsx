@@ -247,8 +247,8 @@ export default function RecipeScreen() {
 
       {draft.items.length > 0 && (
         <Card style={{ gap: spacing.sm }}>
-          <Text style={{ color: c.text, fontWeight: '700', fontSize: font.body }}>{t('recipe.perServing')}</Text>
-          <Text style={{ color: c.primary, fontWeight: '700', fontSize: font.title }}>
+          <Text style={{ color: c.text, fontWeight: '600', fontSize: font.body }}>{t('recipe.perServing')}</Text>
+          <Text style={{ color: c.primary, fontWeight: '600', fontSize: font.title }}>
             {hideNumbers ? `${f(perServing.grams)} g` : `${f(perServing.kcal)} kcal · ${f(perServing.grams)} g`}
           </Text>
           {!hideNumbers && <Small>{`${t('macros.protein')} ${f(perServing.protein, 1)} g · ${t('macros.carbs')} ${f(perServing.carbs, 1)} g · ${t('macros.fat')} ${f(perServing.fat, 1)} g`}</Small>}

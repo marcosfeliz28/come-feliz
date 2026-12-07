@@ -116,7 +116,7 @@ export function AccountCard() {
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
       <Ionicons name={icon} size={26} color={c.primary} />
       <View style={{ flex: 1, gap: 2 }}>
-        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
+        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
         <Small>{body}</Small>
       </View>
     </View>
@@ -150,7 +150,7 @@ export function AccountCard() {
           />
         ) : (
           <View style={{ gap: spacing.sm }}>
-            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }} accessibilityRole="header">
+            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }} accessibilityRole="header">
               {t('account.devices')}
             </Text>
             <Small>{t('account.devicesHint')}</Small>

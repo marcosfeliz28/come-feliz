@@ -220,7 +220,7 @@ export function ListRow({ icon, photo, photoTile = false, photoBare = false, tit
   const state = end && end !== 'arrow' ? end : undefined;
   // With large text the state word goes under the helper text: its narrow right column would break it mid-word.
   const stateBelow = fontScale > 1.3;
-  const stateText = state ? <Text style={[{ color: c.edPeach }, stateBelow ? null : { textAlign: 'right', maxWidth: 110 }, edType('button'), { fontWeight: '700' }]}>{state}</Text> : null;
+  const stateText = state ? <Text style={[{ color: c.edPeach }, stateBelow ? null : { textAlign: 'right', maxWidth: 110 }, edType('button'), { fontWeight: '600' }]}>{state}</Text> : null;
   const body = (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 74, paddingVertical: 12, borderTopWidth: first ? 1 : 0, borderBottomWidth: 1, borderColor: c.edBorder }}>
       {/* One 56 cell for photos and line icons, so the texts of mixed rows line up. */}
@@ -241,7 +241,7 @@ export function ListRow({ icon, photo, photoTile = false, photoBare = false, tit
         )}
       </View>
       <View style={{ flex: 1, gap: 3 }}>
-        <Text style={[{ color: c.text }, type.button, { fontWeight: '700' }]}>{title}</Text>
+        <Text style={[{ color: c.text }, type.button, { fontWeight: '600' }]}>{title}</Text>
         {text ? <Text style={[{ color: c.edMuted }, edType('body')]}>{text}</Text> : null}
         {stateBelow ? stateText : null}
       </View>

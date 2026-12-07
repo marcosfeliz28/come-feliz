@@ -42,7 +42,7 @@ export function WeeklySummaryCard({ stats, goals, units }: { stats: PeriodStats;
         {rows.map((r) => (
           <View key={r.label} style={{ flexDirection: 'row', justifyContent: 'space-between', gap: spacing.md }}>
             <Text style={{ color: c.textMuted, fontSize: font.body, flex: 1 }}>{r.label}</Text>
-            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{r.value}</Text>
+            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{r.value}</Text>
           </View>
         ))}
       </View>

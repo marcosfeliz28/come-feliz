@@ -191,7 +191,7 @@ export default function FastingScreen() {
             <LeadCell image={HIGGSFIELD_OBJECTS.healthNotice}>
               <Ionicons name="medkit-outline" size={22} color={c.warningText} accessibilityElementsHidden importantForAccessibility="no" />
             </LeadCell>
-            <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '700', flexShrink: 1 }}>
+            <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '600', flexShrink: 1 }}>
               {t('fasting.noticeTitle')}
             </Text>
           </View>
@@ -211,13 +211,13 @@ export default function FastingScreen() {
           style={{ alignItems: 'center', gap: spacing.md, paddingVertical: spacing.md }}
         >
           <ProgressRing progress={status.progress} size={220} stroke={14} color={status.reached ? c.success : c.primary}>
-            <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '700' }}>{t('fasting.running')}</Text>
+            <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '600' }}>{t('fasting.running')}</Text>
             <Text style={{ color: c.text, fontSize: typeSize('numLg'), fontWeight: '700', fontVariant: ['tabular-nums'] }}>
               {duration(status.elapsedMs)}
             </Text>
             <Text style={{ color: c.textMuted, fontSize: font.meta }}>{windowLabel(active.targetHours)}</Text>
           </ProgressRing>
-          <Text style={{ color: status.reached ? c.success : c.text, fontSize: font.large, fontWeight: '700', textAlign: 'center' }}>
+          <Text style={{ color: status.reached ? c.success : c.text, fontSize: font.large, fontWeight: '600', textAlign: 'center' }}>
             {status.reached ? t('fasting.reached', { count: active.targetHours }) : t('fasting.remaining', { time: duration(status.remainingMs) })}
           </Text>
           <Small style={{ textAlign: 'center' }}>
@@ -230,7 +230,7 @@ export default function FastingScreen() {
         <View style={{ gap: spacing.md }}>
           <Button title={t('fasting.end')} icon="restaurant-outline" onPress={() => confirmFinish(active)} />
           <Card style={{ gap: spacing.sm }}>
-            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('fasting.changeStart')}</Text>
+            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('fasting.changeStart')}</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
               <Button title={t('fasting.earlier')} icon="remove" variant="secondary" small onPress={() => moveStart(active, -HALF_HOUR)} style={{ flexGrow: 1 }} />
               <Button title={t('fasting.later')} icon="add" variant="secondary" small onPress={() => moveStart(active, HALF_HOUR)} style={{ flexGrow: 1 }} />
@@ -258,7 +258,7 @@ export default function FastingScreen() {
           {customMode && (
             <Card style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
               <IconButton icon="remove-circle-outline" label={t('fasting.lessHours')} onPress={() => choose(Math.max(FASTING_HOURS.min, hours - 1))} disabled={hours <= FASTING_HOURS.min} />
-              <Text style={{ flex: 1, textAlign: 'center', color: c.text, fontSize: font.large, fontWeight: '700' }}>{windowLabel(hours)}</Text>
+              <Text style={{ flex: 1, textAlign: 'center', color: c.text, fontSize: font.large, fontWeight: '600' }}>{windowLabel(hours)}</Text>
               <IconButton icon="add-circle-outline" label={t('fasting.moreHours')} onPress={() => choose(Math.min(FASTING_HOURS.max, hours + 1))} disabled={hours >= FASTING_HOURS.max} />
             </Card>
           )}
@@ -301,7 +301,7 @@ export default function FastingScreen() {
                   accessibilityLabel={`${clock(f.startedAt)}. ${t('fasting.historyItem', { duration: duration(s.elapsedMs), hours: f.targetHours })}`}
                   style={{ flex: 1, minWidth: 0 }}
                 >
-                  <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{clock(f.startedAt)}</Text>
+                  <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{clock(f.startedAt)}</Text>
                   <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('fasting.historyItem', { duration: duration(s.elapsedMs), hours: f.targetHours })}</Text>
                 </View>
                 <IconButton icon="trash-outline" label={t('fasting.deleteA11y', { time: clock(f.startedAt) })} color={c.textMuted} onPress={() => remove(f)} />

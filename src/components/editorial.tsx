@@ -131,7 +131,8 @@ export function EdIconButton({ icon, label, onPress, image }: { icon: keyof type
 export function EdTitle({ title, subtitle, italicSubtitle = false }: { title: string; subtitle?: string; italicSubtitle?: boolean }) {
   const c = useColors();
   const { width } = useWindowDimensions();
-  const base = edType('screenTitle');
+  // One step up on a laptop or tablet (h1 42/44 at Normal), as the type system says.
+  const base = edType('screenTitle', { wide: isWide(width) });
   const narrow = width < 340 ? { fontSize: Math.round(Number(base.fontSize) * (38 / 42)), lineHeight: Math.round(Number(base.lineHeight) * (43 / 46)) } : null;
   return (
     <View style={{ paddingHorizontal: ED.inset, gap: 4, paddingBottom: 8 }}>

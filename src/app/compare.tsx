@@ -86,7 +86,7 @@ export default function CompareScreen() {
     const serving = side === 'a' ? servingA : servingB;
     return (
       <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
-        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }} numberOfLines={3}>
+        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }} numberOfLines={3}>
           {f.name}
         </Text>
         {basis === 'serving' && serving ? <Small>{`${serving.label} · ${formatNumber(serving.grams, locale)} g`}</Small> : null}
@@ -123,7 +123,7 @@ export default function CompareScreen() {
           const more = (side: 'a' | 'b') => r.more === side;
           const cellText = (side: 'a' | 'b') => (
             <View style={{ flex: 1, minWidth: 0 }}>
-              <Text style={{ color: c.text, fontSize: font.body, fontWeight: more(side) ? '700' : '400', fontVariant: ['tabular-nums'] }}>{value(k, r[side])}</Text>
+              <Text style={{ color: c.text, fontSize: font.body, fontWeight: more(side) ? '600' : '400', fontVariant: ['tabular-nums'] }}>{value(k, r[side])}</Text>
               {more(side) && <Small>{t('compareFoods.more')}</Small>}
             </View>
           );

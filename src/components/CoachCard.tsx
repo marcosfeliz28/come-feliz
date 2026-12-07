@@ -31,11 +31,11 @@ export function CoachMessageCard({ message, onClose }: { message: LiveMessage; o
       }}
     >
       <View accessible accessibilityLabel={`${t('coachMsg.from', { name: BRAND.coachName })}, ${date}. ${message.text}`} style={{ gap: spacing.md }}>
-        <Text style={{ color: c.textMuted, fontSize: font.meta, fontWeight: '700', letterSpacing: 1.4, textTransform: 'uppercase' }}>{t('coachMsg.eyebrow')}</Text>
+        <Text style={{ color: c.textMuted, fontSize: font.meta, fontWeight: '600', letterSpacing: 1.4, textTransform: 'uppercase' }}>{t('coachMsg.eyebrow')}</Text>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
           <Avatar initials={BRAND.coachInitials} size={44} />
           <View style={{ flex: 1 }}>
-            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{BRAND.coachName}</Text>
+            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{BRAND.coachName}</Text>
             <Text style={{ color: c.textMuted, fontSize: font.meta }}>{date}</Text>
           </View>
         </View>

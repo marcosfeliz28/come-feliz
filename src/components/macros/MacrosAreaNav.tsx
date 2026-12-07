@@ -42,7 +42,7 @@ export function MacrosAreaNav<T extends string>({ items, value, onChange }: { it
             })}
           >
             <Ionicons name={item.icon} size={18} color={active ? c.onPrimary : c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
-            <Text numberOfLines={1} style={{ color: active ? c.onPrimary : c.textMuted, fontSize: typeSize('caption'), fontWeight: '700' }}>
+            <Text numberOfLines={1} style={{ color: active ? c.onPrimary : c.textMuted, fontSize: typeSize('caption'), fontWeight: '600' }}>
               {item.label}
             </Text>
           </Pressable>

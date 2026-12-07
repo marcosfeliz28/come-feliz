@@ -332,7 +332,7 @@ const HistoryRow = memo(function HistoryRow({
           />
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
             <IconButton icon="chevron-back" label={t('weight.prevDay')} onPress={() => onEditChange({ ...edit, newDate: addDays(edit.newDate, -1) })} />
-            <Text style={{ flex: 1, textAlign: 'center', color: c.text, fontSize: font.body, fontWeight: '700' }}>{formatDateLong(edit.newDate, locale)}</Text>
+            <Text style={{ flex: 1, textAlign: 'center', color: c.text, fontSize: font.body, fontWeight: '600' }}>{formatDateLong(edit.newDate, locale)}</Text>
             <IconButton
               icon="chevron-forward"
               label={t('weight.nextDay')}
@@ -354,7 +354,7 @@ const HistoryRow = memo(function HistoryRow({
       <View style={{ paddingVertical: spacing.sm, gap: spacing.sm }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 48 }}>
           <View style={{ flex: 1, gap: 2 }} accessible accessibilityLabel={`${formatWeight(row.kg, units, locale)}, ${formatDateLong(row.date, locale)}`}>
-            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{formatWeight(row.kg, units, locale)}</Text>
+            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{formatWeight(row.kg, units, locale)}</Text>
             <Text style={{ color: c.textMuted, fontSize: font.meta }}>{formatDateLong(row.date, locale)}</Text>
           </View>
           <IconButton icon="create-outline" label={t('weight.editA11y', { date })} color={c.textMuted} size={20} onPress={() => onEdit(row)} />
@@ -362,7 +362,7 @@ const HistoryRow = memo(function HistoryRow({
         </View>
         {confirming && (
           <View accessibilityLiveRegion="polite" style={{ gap: spacing.sm }}>
-            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('weight.deleteAsk')}</Text>
+            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('weight.deleteAsk')}</Text>
             <View style={{ flexDirection: 'row', gap: spacing.sm }}>
               <Button title={t('common.cancel')} variant="ghost" small onPress={onCancelDelete} style={{ flex: 1 }} />
               <Button title={t('common.delete')} variant="danger" small onPress={() => onDelete(row)} style={{ flex: 1 }} />
@@ -379,7 +379,7 @@ function Stat({ label, value, color, first = false }: { label: string; value: st
   const c = useColors();
   return (
     <View style={{ flex: 1, alignItems: 'center', gap: 2, borderLeftWidth: first ? 0 : StyleSheet.hairlineWidth, borderLeftColor: c.border }}>
-      <Text style={{ color: color ?? c.text, fontSize: font.large, fontWeight: '700' }}>{value}</Text>
+      <Text style={{ color: color ?? c.text, fontSize: font.large, fontWeight: '600' }}>{value}</Text>
       <Text style={{ color: c.textMuted, fontSize: font.meta }}>{label}</Text>
     </View>
   );

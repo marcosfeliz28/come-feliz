@@ -202,7 +202,7 @@ export default function RoutinesScreen() {
           return (
             <Card key={r.id} style={{ borderLeftWidth: 4, borderLeftColor: c.brand, gap: spacing.sm }}>
               <View style={{ gap: 2 }}>
-                <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{r.name}</Text>
+                <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>{r.name}</Text>
                 <Small>{summary(r)}</Small>
                 {metadata.length > 0 && <Small>{metadata.join(' · ')}</Small>}
                 {unavailableItems(r.items).length > 0 && (
