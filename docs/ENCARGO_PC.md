@@ -494,3 +494,6 @@ Trae `assets/ui/qa/candidata-7/` (ver LEEME; el bundle pesa unos 41 MB), haz `np
 5. **Textos:** cambia a inglés y recorre Mis récords, Mis rutinas y Rutina en curso; no quedan textos en español mezclados.
 6. **Repaso:** arranque, Hoy y Deshacer, buscar alimento con internet, PDF con Drive, Ajustes → Guardar copia (solo ver el aviso).
 Sube `docs/QA_ENCARGO_37.md` a `claude/pc-android-qa-20`.
+
+## Encargo 37 EN ESPERA (2026-12-07)
+Marcos pidió reunir todo antes de otra instalación en el ZTE. **No instales candidata-7.** El encargo 37 se sustituirá por uno único con la candidata final (densidad, vitaminas y medios).
