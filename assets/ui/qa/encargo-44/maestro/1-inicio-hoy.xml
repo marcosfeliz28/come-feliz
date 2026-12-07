@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="LZ0A56CODE3003563" tests="1" failures="1" time="41.589" timestamp="2026-12-07T12:18:47">
+    <testcase id="1 Inicio a Tu dia a Hoy" name="1 Inicio a Tu dia a Hoy" classname="1 Inicio a Tu dia a Hoy" file="C:\Users\marco\cf-noche\qa20\assets\ui\qa\encargo-40\flujos\1-inicio-hoy.yaml" time="41.57" timestamp="2026-12-07T12:18:47" status="ERROR">
+      <failure>Assertion is false: "Añadir 250 ml de agua" is visible</failure>
+    </testcase>
+  </testsuite>
+</testsuites>
