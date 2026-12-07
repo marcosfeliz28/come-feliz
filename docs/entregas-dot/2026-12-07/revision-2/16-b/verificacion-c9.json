@@ -1,0 +1,104 @@
+{
+  "candidata9": {
+    "head": "73403dba3d606fa7abc6c55599073a662872eb67",
+    "tree": "85460234a8ac453dd50dd4c1fa7e05f43d0321ac",
+    "sqliteBlob": "9fc5d0a912eab5cf2f129ffcbcbe04eb920cfab6",
+    "sqliteSHA256": "bfa453e006b3180738beddc7be1f75c2bd18926465ab883d6cdd566f6c96a5fd",
+    "motorBlob": "3d7faaff9dee0441853d16fbd5bcc8fc49e5ea17",
+    "foodQualityBlob": "5020d571194b3846e00d9f0859d5a65195d39fdd",
+    "localeEsBlob": "55b9636a55be7cff9cb0a08b931869251d4bb954",
+    "localeEnBlob": "bf7af40c084d2a45576e990b973d74cc6f45f44e"
+  },
+  "catalogRows": {
+    "app": 187,
+    "generic": 13552,
+    "total": 13739
+  },
+  "previousReport": {
+    "sodiumOver800": 52,
+    "saturatesOver10": 31
+  },
+  "proposed": {
+    "changed": 330,
+    "sodium": 102,
+    "satFat": 250,
+    "both": 22
+  },
+  "csvSha256": "344831635e324135bc1769acbeb5a5a4f9ff89b396bd003f73bc8c75585ca5ec",
+  "countsByOrigin": {
+    "app": 1,
+    "generic": 329
+  },
+  "liquids": 0,
+  "old": [
+    {
+      "source": "generic",
+      "id": "US167602",
+      "es": "Alga marina, EMI-TSUNOMATA cultivada en Canadá, seca",
+      "en": "Seaweed, Canadian Cultivated EMI-TSUNOMATA, dry",
+      "group": "veg",
+      "liquidFlag": null,
+      "oldRule": "score",
+      "sodiumMg100g": 4331,
+      "satFatG100g": 0.45,
+      "proposedLight": "yellow",
+      "proposedReason": "sodiumCap"
+    },
+    {
+      "source": "generic",
+      "id": "US170848",
+      "es": "Queso parmesano",
+      "en": "Cheese, parmesan, hard",
+      "group": "dairy",
+      "liquidFlag": null,
+      "oldRule": "proteinCut",
+      "sodiumMg100g": 1175,
+      "satFatG100g": 14.85,
+      "proposedLight": "yellow",
+      "proposedReason": "sodiumSatFatCap"
+    },
+    {
+      "source": "generic",
+      "id": "US173577",
+      "es": "Aceite de pescado, hígado de bacalao",
+      "en": "Fish oil, cod liver",
+      "group": "fat",
+      "liquidFlag": null,
+      "oldRule": "score",
+      "sodiumMg100g": 0,
+      "satFatG100g": 22.61,
+      "proposedLight": "yellow",
+      "proposedReason": "satFatCap"
+    },
+    {
+      "source": "generic",
+      "id": "US2706366",
+      "es": "Camarones, secos",
+      "en": "Shrimp, dried",
+      "group": "protein",
+      "liquidFlag": null,
+      "oldRule": "score",
+      "sodiumMg100g": 2175,
+      "satFatG100g": 0.47,
+      "proposedLight": "yellow",
+      "proposedReason": "sodiumCap"
+    }
+  ],
+  "verification": {
+    "gitApplyCheck": "PASS original + parity",
+    "nodeAssertions": "20/20 PASS",
+    "fullJest": "not run",
+    "typecheck": "not run",
+    "zelte": "not run"
+  },
+  "proposedThresholds": {
+    "sodiumMgPer100g": {
+      "greaterThan": 600
+    },
+    "satFatGPer100g": {
+      "greaterThan": 5
+    },
+    "maximumColor": "yellow",
+    "implemented": false
+  }
+}
