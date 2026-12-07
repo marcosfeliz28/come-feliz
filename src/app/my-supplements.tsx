@@ -25,7 +25,7 @@ import { formatTime } from '../lib/format';
 import { ensurePermission } from '../lib/notifications';
 import { supplementById } from '../lib/supplementCatalog';
 import { shownEvidence, supplementName, type Supplement } from '../lib/supplements';
-import { supplementsShareText } from '../lib/supplementsTaking';
+import { canAddToSupplementList, supplementsShareText } from '../lib/supplementsTaking';
 import { useSupplementsTaking } from '../lib/useSupplementsTaking';
 import { useApp } from '../store/app';
 import { CONTENT_MAX_WIDTH, type, useColors } from '../theme';
@@ -121,7 +121,17 @@ export default function MySupplementsScreen() {
                   style={({ pressed }) => ({ flex: 1, minWidth: 0, minHeight: 64, justifyContent: 'center', opacity: pressed ? 0.7 : 1 })}
                 >
                   <Text style={{ color: c.text, ...type.subtitle }}>{supplementName(s, locale)}</Text>
-                  {shownEvidence(s.evidence) ? <Meta>{t(`supplements.evidence.${s.evidence}`)}</Meta> : null}
+                  {s.risk ? (
+                    // Kept from a list saved before risk-flagged entries were blocked (owner, 7 Dec 2026): marked, no reminder, removable.
+                    <View testID="my-supplement-risk" style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 6, marginTop: 2 }}>
+                      <Ionicons name="warning-outline" size={18} color={c.edPeach} accessibilityElementsHidden importantForAccessibility="no" />
+                      <Text style={{ flex: 1, minWidth: 0, color: c.text, ...type.bodySmall }}>
+                        {`${t(s.risk === 'prohibido-dopaje' ? 'supplements.risk.banned.label' : 'supplements.risk.high.label')}. ${t('supplements.mine.blockedInList')}`}
+                      </Text>
+                    </View>
+                  ) : shownEvidence(s.evidence) ? (
+                    <Meta>{t(`supplements.evidence.${s.evidence}`)}</Meta>
+                  ) : null}
                 </Pressable>
                 <Pressable
                   testID="my-supplement-remove"
@@ -184,7 +194,7 @@ export default function MySupplementsScreen() {
                 </Text>
                 <StepButton icon="add-circle-outline" label={t('supplements.mine.reminderLater')} onPress={() => moveReminder(STEP)} />
               </View>
-              {entries.length === 0 ? <Meta>{t('supplements.mine.reminderNeedsOne')}</Meta> : null}
+              {!entries.some((s) => canAddToSupplementList(s.id)) ? <Meta>{t('supplements.mine.reminderNeedsOne')}</Meta> : null}
               {denied ? <Meta>{t('supplements.mine.reminderDenied')}</Meta> : null}
               <Meta>{t('supplements.mine.reminderQuiet')}</Meta>
             </>

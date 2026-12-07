@@ -2277,6 +2277,8 @@ export const es = {
       open: 'Mis suplementos',
       take: 'Lo tomo',
       takeA11y: 'Marcar «Lo tomo» para {{name}}',
+      blockedNote: 'Por seguridad, esta sustancia no se puede añadir a tu lista.',
+      blockedInList: 'Por seguridad, ya no se puede añadir ni tiene recordatorio. Puedes quitarla de tu lista.',
       localOnly: 'Tu lista se guarda solo en este teléfono. No se envía a nadie: solo sale si tú la compartes.',
       unavailable: 'Para guardar tu lista hace falta un perfil en este teléfono. Aquí no está disponible.',
       empty: 'Aún no marcaste ninguno. Abre una ficha y toca «Lo tomo».',

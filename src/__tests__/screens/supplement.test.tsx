@@ -325,6 +325,35 @@ test('point 44: «Lo tomo» marks the entry (a switch of 48 dp or more), shows t
   mockTaking.state = { ids: [], reminder: { enabled: false, hour: 9, minute: 0 } };
 });
 
+test('risk-flagged entries (owner, 7 Dec 2026, option A): no «Lo tomo», a neutral note instead, the sheet and its warning stay; an old mark can be removed', () => {
+  const toggle = () => r.root.findAll((n) => n.props.testID === 'supplement-take-toggle');
+  const blocked = () => r.root.findAll((n) => n.props.testID === 'supplement-take-blocked' && typeof n.type === 'string');
+  const removeBtn = () => r.root.findAll((n) => n.props.testID === 'supplement-remove-blocked' && typeof n.props.onPress === 'function');
+  for (const s of allSupplements().filter((x) => x.risk)) {
+    mockTaking.state = { ids: [], reminder: { enabled: false, hour: 9, minute: 0 } };
+    render(s.id);
+    expect(toggle()).toHaveLength(0);
+    expect(has(i18n.t('supplements.mine.take'))).toBe(false);
+    expect(blocked().length).toBeGreaterThan(0);
+    expect(has(i18n.t('supplements.mine.blockedNote'))).toBe(true);
+    expect(r.root.findAll((n) => n.props.testID === 'supplement-risk-card' && typeof n.type === 'string').length).toBeGreaterThan(0);
+    expect(removeBtn()).toHaveLength(0);
+    act(() => r.unmount());
+  }
+  // Even with no profile on the phone the note is shown (the sheet never offers to add it).
+  mockTaking.state = 'unavailable';
+  render('dmaa');
+  expect(has(i18n.t('supplements.mine.blockedNote'))).toBe(true);
+  act(() => r.unmount());
+  // Marked before the rule: it can be removed from the sheet.
+  mockTaking.state = { ids: ['dmaa'], reminder: { enabled: false, hour: 9, minute: 0 } };
+  render('dmaa');
+  act(() => removeBtn()[0].props.onPress());
+  expect(mockTaking.setTaking).toHaveBeenCalledWith('dmaa', false);
+  expect(mockTaking.setTaking).not.toHaveBeenCalledWith('dmaa', true);
+  mockTaking.state = { ids: [], reminder: { enabled: false, hour: 9, minute: 0 } };
+});
+
 describe('points 29, 31 and 32: evidence by use, UL and the pregnancy block', () => {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { useApp } = require('../../store/app') as typeof import('../../store/app');

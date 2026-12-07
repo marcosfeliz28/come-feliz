@@ -105,12 +105,32 @@ function Related({ items, locale }: { items: readonly Supplement[]; locale: 'es'
 
 /**
  * «Lo tomo» (point 44): marks the entry in the person's own list, kept only on this phone. Hidden when this phone has no profile
- * owner to keep a list for, and while it loads. A risk-flagged entry can be marked too: a doctor needs to see it.
+ * owner to keep a list for, and while it loads. A risk-flagged entry cannot be marked (owner, 7 Dec 2026, option A): a short
+ * neutral note takes the button's place; if an older list already has it, it can be removed here or in «Mis suplementos».
  */
-function TakeToggle({ id, name }: { id: string; name: string }) {
+function TakeToggle({ id, name, risky }: { id: string; name: string; risky: boolean }) {
   const { t } = useTranslation();
   const c = useColors();
   const { state, setTaking } = useSupplementsTaking();
+  if (risky) {
+    const kept = state !== null && state !== 'unavailable' && state.ids.includes(id);
+    return (
+      <View testID="supplement-take-blocked" style={{ marginBottom: 24, gap: 4 }}>
+        <Text style={{ color: c.text, ...type.body }}>{t('supplements.mine.blockedNote')}</Text>
+        {kept ? (
+          <Pressable
+            testID="supplement-remove-blocked"
+            onPress={() => void setTaking(id, false)}
+            accessibilityRole="button"
+            accessibilityLabel={t('supplements.mine.removeA11y', { name })}
+            style={({ pressed }) => ({ minHeight: 48, justifyContent: 'center', opacity: pressed ? 0.7 : 1 })}
+          >
+            <Text style={{ color: c.edPeach, ...type.bodyStrong, textDecorationLine: 'underline' }}>{t('supplements.mine.remove')}</Text>
+          </Pressable>
+        ) : null}
+      </View>
+    );
+  }
   if (state === null || state === 'unavailable') return null;
   const on = state.ids.includes(id);
   return (
@@ -450,7 +470,7 @@ export default function SupplementScreen() {
               noPhoto
             )}
             {manufacturerLine}
-            <TakeToggle id={s.id} name={supplementName(s, locale)} />
+            <TakeToggle id={s.id} name={supplementName(s, locale)} risky={!!s.risk} />
             <View style={{ gap: 24 }}>
               {evidenceSection}
               {whatSection}
@@ -479,7 +499,7 @@ export default function SupplementScreen() {
               noPhoto
             )}
             {manufacturerLine}
-            <TakeToggle id={s.id} name={supplementName(s, locale)} />
+            <TakeToggle id={s.id} name={supplementName(s, locale)} risky={!!s.risk} />
             <View style={{ gap: 24 }}>
               {whatSection}
               {evidenceSection}

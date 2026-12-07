@@ -2279,6 +2279,8 @@ export const en: Translation = {
       open: 'My supplements',
       take: 'I take it',
       takeA11y: 'Mark «I take it» for {{name}}',
+      blockedNote: 'For safety, this substance can’t be added to your list.',
+      blockedInList: 'For safety, it can no longer be added and has no reminder. You can remove it from your list.',
       localOnly: 'Your list is kept only on this phone. It is not sent to anyone: it leaves only if you share it.',
       unavailable: 'Saving your list needs a profile on this phone. It is not available here.',
       empty: 'You have not marked any yet. Open an entry and tap «I take it».',

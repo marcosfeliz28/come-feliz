@@ -17,6 +17,20 @@ export type SupplementsTaking = { ids: string[]; reminder: SupplementReminder };
 
 export const DEFAULT_SUPPLEMENT_REMINDER: SupplementReminder = { enabled: false, hour: 9, minute: 0 };
 
+/**
+ * The risk-flagged entries of the catalog (`risk` set: high risk or banned in sport; the «Evita» list of partitionByRisk). Owner's
+ * decision (7 Dec 2026, option A): they cannot be marked «Lo tomo», added to «Mis suplementos» or reminded. Their sheet stays
+ * readable with its warning. A list saved before this keeps them (nothing of the person's is deleted): they are shown with
+ * the warning, never counted for the reminder, and can be removed. Kept here as ids so the reminder planner does not load the
+ * whole catalog; supplementsTaking.test.ts checks it is exactly the catalog's risk-flagged set.
+ */
+export const RISK_FLAGGED_SUPPLEMENT_IDS: ReadonlySet<string> = new Set(['dmaa', 'ephedra', 'sarms', 'yohimbe']);
+
+/** Whether an entry may be added to the list (and reminded): never a risk-flagged one. */
+export function canAddToSupplementList(id: string): boolean {
+  return !RISK_FLAGGED_SUPPLEMENT_IDS.has(id);
+}
+
 const isInt = (v: unknown, min: number, max: number): v is number => typeof v === 'number' && Number.isInteger(v) && v >= min && v <= max;
 
 /** Anything stored (or restored from a file) becomes a valid value: unknown shapes give the empty state, never an error. */
@@ -59,9 +73,10 @@ async function mutate(change: (current: SupplementsTaking) => SupplementsTaking)
   return op;
 }
 
-/** Marks or unmarks «Lo tomo». Returns the new state. */
+/** Marks or unmarks «Lo tomo». Returns the new state. A risk-flagged entry can be removed but never added. */
 export function setSupplementTaking(id: string, taking: boolean): Promise<SupplementsTaking> {
   if (!SUPPLEMENT_ID_RE.test(id)) return Promise.reject(new Error('Invalid supplement id'));
+  if (taking && !canAddToSupplementList(id)) return Promise.reject(new Error('Risk-flagged supplement cannot be added'));
   return mutate((cur) => {
     const ids = taking ? [...new Set([...cur.ids, id])] : cur.ids.filter((x) => x !== id);
     if (ids.length > MAX_TAKING) throw new Error('Supplements list capacity reached');
@@ -75,12 +90,12 @@ export function setSupplementReminder(reminder: SupplementReminder): Promise<Sup
 }
 
 /**
- * When the daily reminder should go off, or null: only with the reminder on AND at least one supplement marked, and only
- * for the active profile. Read by the reminder planner (src/lib/notifications.ts), which applies the quiet hours and days.
+ * When the daily reminder should go off, or null: only with the reminder on AND at least one supplement marked that is not
+ * risk-flagged (a kept, older risk-flagged item never makes it sound), and only for the active profile. Read by the reminder planner (src/lib/notifications.ts), which applies the quiet hours and days.
  */
 export async function supplementReminderTime(): Promise<{ hour: number; minute: number } | null> {
   const taking = await readSupplementsTaking();
-  if (!taking || !taking.reminder.enabled || taking.ids.length === 0) return null;
+  if (!taking || !taking.reminder.enabled || !taking.ids.some(canAddToSupplementList)) return null;
   return { hour: taking.reminder.hour, minute: taking.reminder.minute };
 }
 

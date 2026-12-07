@@ -138,3 +138,21 @@ test('point 32: the pregnancy block of a marked entry shows for a woman and is l
   expect(has(text)).toBe(false);
   act(() => useApp.setState({ profile: null }));
 });
+
+test('a risk-flagged item kept from an older list: shown with its warning, no reminder for it, and it can be removed', () => {
+  render({ ids: ['dmaa', 'creatine'], reminder: { enabled: true, hour: 9, minute: 0 } });
+  expect(byId('my-supplement-row').filter((n) => typeof n.type === 'string')).toHaveLength(2);
+  const warn = byId('my-supplement-risk').filter((n) => typeof n.type === 'string');
+  expect(warn).toHaveLength(1);
+  expect(has(`${i18n.t('supplements.risk.banned.label')}. ${i18n.t('supplements.mine.blockedInList')}`)).toBe(true);
+  // An ordinary item is there: the reminder has something to remind.
+  expect(has(i18n.t('supplements.mine.reminderNeedsOne'))).toBe(false);
+  const remove = r.root.findAll((n) => n.props.testID === 'my-supplement-remove' && typeof n.props.onPress === 'function');
+  act(() => remove[0].props.onPress());
+  expect(mockSetTaking).toHaveBeenCalledWith('dmaa', false);
+
+  // Only the risk-flagged item left: the reminder says it needs an ordinary one.
+  act(() => r.unmount());
+  render({ ids: ['dmaa'], reminder: { enabled: true, hour: 9, minute: 0 } });
+  expect(has(i18n.t('supplements.mine.reminderNeedsOne'))).toBe(true);
+});
