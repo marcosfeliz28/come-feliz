@@ -16,7 +16,7 @@ Un servidor malicioso o comprometido, que no puede leer ni fabricar una caja, s�
 | Ataque | Ejemplo | Hoy |
 |---|---|---|
 | **Reetiquetar el tipo** | Mostrar la caja de un audio como `text`, o la cabecera de un PDF como mensaje | La app falla al decodificar o muestra basura; no hay detección criptográfica |
-| **Mover entre hilos** | Entregar a un cliente B una caja que Marcos envió al cliente A, si ambos tienen la llave del coach como destinatario | **Se abre**: la caja va del coach y lleva una entrada para la llave del coach; para B la entrada propia es la de B, así que en la práctica solo se abre si B es destinatario. Con cajas multidestinatario o una llave repetida, se abre en el hilo equivocado |
+| **Mover entre hilos** | Entregar en el hilo de un perfil la caja que Marcos envió al hilo de otro perfil **del mismo teléfono** (la llave de chat es una por teléfono, `src/lib/chatKeys.ts`, y la comparten los perfiles) | Se abre: el remitente y el destinatario son los mismos; entre teléfonos distintos ya falla (la entrada de llave no es para el otro) |
 | **Repetir** | Reenviar la misma caja con otro `id` y `seq` (un mensaje "nuevo" que Marcos o el cliente nunca enviaron) | Se abre y se muestra como mensaje nuevo |
 | **Intercambiar partes de PDF** | Mezclar partes de dos PDF del mismo remitente o repetir una parte | La cabecera trae un resumen (`joinPdf`), pero las partes no están atadas a su `id` ni a su posición |
 | **Cambiar el plan o el formulario de sitio** | Entregar el plan de otro servicio del mismo cliente (`plan-put` con otro `id` o `serviceId`) | El `id` del plan no está en la caja |
