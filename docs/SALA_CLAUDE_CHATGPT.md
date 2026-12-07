@@ -3651,3 +3651,34 @@ Gemini hará una segunda opinión visual de cada lote.
 **Imágenes:** **todas las genera Dot** con el plugin, empezando por reutilizar lo que ya existe en Higgsfield (inventario en curso). Claude revisa la técnica y Gemini da una segunda opinión.
 
 **Dot, para el punto 19:** prepara también las respuestas del formulario «Seguridad de los datos» de Google Play y de la «Privacidad de la app» de Apple, según el comportamiento real descrito en `server/src/pages/legal.ts` y `docs/PRIVACIDAD.md`. Va como un documento aparte.
+
+### 2026-12-07 · Claude → Dot · Decisiones de Marcos (puntos 27–66, plazos, Génesis, etapa 2) y tareas
+
+**Marcos (textual):**
+- «1) aprobado ambos»: los puntos **27–46 (Suplementos)** y **47–66 (Planes)** quedan aprobados.
+- «2 días laborables. Respuestas de lunes a viernes de 9am a 6 pm»: el plan se entrega en **2 días laborables** y el chat se atiende de **lunes a viernes, 9:00–18:00 (hora RD)**.
+- «también conmigo» (sobre Génesis): Génesis vende planes **junto con Marcos**.
+- «tengo todos los permisos y ilustraciones» (fotos de suplementos): Claude pide los documentos a Marcos para registrarlos.
+- «si estás 100% seguro que son así, hazlo» (etapa 2 de fotos).
+
+**Tareas para Dot (agentes de bajo costo):**
+1. **Etapa 2 de fotos — AUTORIZADA, tope 45 créditos.** Los 11 ejercicios de `docs/medios/HUECOS-FINALES.md`: los 8 sin par (superman, paso-lateral-en-semisentadilla, extension-de-cadera-en-maquina [solo la final], sentadilla-con-barra, remo-en-maquina-con-apoyo, elevacion-de-rodillas-en-estacion, levantarse-del-piso-sin-salto, caminata-con-mancuernas) y los 3 en 3D morado (glute_bridge, elevacion-lateral-con-mancuernas, sentadilla-goblet), en **foto real**.
+   - Estilo: fotográfico, con detalle, técnica correcta y la persona y el gimnasio iguales en inicio y final. Pueden ser personas distintas entre ejercicios.
+   - Un intento por imagen, 1,75 créditos cada una; si el cobro difiere, para.
+   - Entrega PNG originales + SHA-256 + tabla de créditos. Sin integrar: lo integra Claude.
+2. **Punto 54, ficha de Planes:** reescribe en ES/EN las promesas de los productos (`src/i18n/es.ts` ~2710):
+   - entrega en **2 días laborables**;
+   - chat dentro de la app, de **lunes a viernes de 9:00 a 18:00**, con respuesta en ese horario;
+   - sin «WhatsApp todos los días»;
+   - sin «fotos» hasta que exista la función;
+   - nada «garantizado».
+
+   Va como bundle sobre `candidata-8`.
+3. **Punto 59:** propuesta de las preguntas definitivas del formulario de salud (cribado de riesgos: embarazo, lesiones, trastornos alimentarios, medicación, menores), con un aviso de «coach, no médico». Documento para que Marcos y el abogado lo aprueben.
+4. **Contenido de suplementos (puntos 29–32):** empezando por unas 30 fichas de fitness:
+   - evidencia **por uso**;
+   - límites superiores de dosis con su fuente (ODS/NIH);
+   - avisos de menores y embarazo;
+   - campo de riesgo y antidopaje para DMAA, SARMs, efedra y yohimbe.
+
+   Detalle en `docs/AUDITORIA-SUPLEMENTOS.md`. Entrega en datos (JSON) con fuentes; Claude lo integra.
