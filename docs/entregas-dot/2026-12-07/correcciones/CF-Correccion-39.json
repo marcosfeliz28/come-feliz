@@ -1,0 +1,161 @@
+{
+  "punto": 39,
+  "estado": "Propuesta para decisión de Marcos. Requiere aprobación visual de Marcos antes de aplicarse.",
+  "tituloPropuesto": "Suplementos para consultar al entrenar",
+  "tituloOriginal": "Lo más usado al entrenar",
+  "criterio": "Selección editorial. El título propuesto refleja que el catálogo no aporta datos de prevalencia. Los niveles se muestran tal como figuran en la app en la rama consultada. Los motivos de B12, calcio, vitamina D, omega-3 y magnesio cubren nutrición general.",
+  "avisoVisible": "Marcos es coach de fitness y de transformación, no médico ni nutricionista.",
+  "filtro": "El usuario elige primero el uso y puede filtrar después por la evidencia de ese uso. Evitar ordenar por un supuesto nivel global. Los niveles actuales del catálogo son etiquetas transitorias mientras se integra el punto 29.",
+  "excluirDeDestacadosYBusquedaPorUso": {
+    "ids": [
+      "dmaa",
+      "dmha",
+      "higenamine",
+      "hordenine",
+      "sarms",
+      "ephedra",
+      "yohimbe",
+      "yohimbine-hcl",
+      "sodium-bicarbonate"
+    ],
+    "regla": "Excluir también variantes y sinónimos de las sustancias de riesgo desde el catálogo, antes de construir ambas vistas."
+  },
+  "consulta": "2026-12-07",
+  "catalogo": {
+    "rama": "claude/expo-calorie-counter-app-8ltevm",
+    "fichas": 512
+  },
+  "auditoria": "docs/revisiones-dot/2026-12-07-DOCUMENTOS.md#39",
+  "ordenPropuesto": [
+    {
+      "posicion": 1,
+      "id": "whey-protein",
+      "nivel": "moderada",
+      "motivo": "Explica el aporte de proteína junto con una rutina de fuerza y cómo cuenta dentro de la ingesta total.",
+      "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+      "aviso": [],
+      "enRevision": true
+    },
+    {
+      "posicion": 2,
+      "id": "creatine",
+      "nivel": "moderada",
+      "motivo": "Identifica el monohidrato como la forma más estudiada en esfuerzos intensos repetidos.",
+      "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+      "aviso": []
+    },
+    {
+      "posicion": 3,
+      "id": "caffeine",
+      "nivel": "limitada",
+      "motivo": "Aclara el papel de la cafeína y las diferencias de tolerancia. La ficha actual tiene evidencia limitada.",
+      "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+      "aviso": [
+        "menores",
+        "embarazo",
+        "lactancia"
+      ]
+    },
+    {
+      "posicion": 4,
+      "id": "electrolytes",
+      "nivel": "limitada",
+      "motivo": "Aclara qué son los electrolitos y su relación con la reposición de líquidos.",
+      "fuente": "https://medlineplus.gov/ency/article/002350.htm",
+      "aviso": []
+    },
+    {
+      "posicion": 5,
+      "id": "vitamin-d",
+      "nivel": "moderada",
+      "motivo": "Explica su función en la absorción de calcio y la salud ósea.",
+      "fuente": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+      "aviso": [
+        "menores",
+        "embarazo",
+        "lactancia"
+      ]
+    },
+    {
+      "posicion": 6,
+      "id": "omega-3",
+      "nivel": "moderada",
+      "motivo": "Aclara las diferencias entre ALA, EPA y DHA y sus fuentes alimentarias.",
+      "fuente": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+      "aviso": [
+        "menores",
+        "embarazo",
+        "lactancia"
+      ]
+    },
+    {
+      "posicion": 7,
+      "id": "magnesium",
+      "nivel": "limitada",
+      "motivo": "Distingue la ingesta de alimentos del magnesio aportado por suplementos.",
+      "fuente": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/",
+      "aviso": [
+        "menores",
+        "embarazo",
+        "lactancia"
+      ]
+    },
+    {
+      "posicion": 8,
+      "id": "multivitamin",
+      "nivel": "limitada",
+      "motivo": "Explica para qué sirve cubrir carencias de ingesta y por qué varía la composición de cada fórmula.",
+      "fuente": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+      "aviso": [
+        "menores",
+        "embarazo",
+        "lactancia"
+      ]
+    },
+    {
+      "posicion": 9,
+      "id": "vitamin-b12",
+      "nivel": "moderada",
+      "motivo": "Explica las fuentes alimentarias y por qué el aporte merece atención en dietas que excluyen alimentos de origen animal.",
+      "fuente": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/",
+      "aviso": []
+    },
+    {
+      "posicion": 10,
+      "id": "calcium",
+      "nivel": "moderada",
+      "motivo": "Explica las fuentes alimentarias y su papel en huesos y función muscular.",
+      "fuente": "https://ods.od.nih.gov/factsheets/Calcium-Consumer/",
+      "aviso": []
+    },
+    {
+      "posicion": 11,
+      "id": "casein",
+      "nivel": "insuficiente",
+      "motivo": "Ficha de consulta sobre otra proteína láctea. Evidencia insuficiente en la ficha actual.",
+      "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+      "aviso": []
+    },
+    {
+      "posicion": 12,
+      "id": "soy-protein",
+      "nivel": "insuficiente",
+      "motivo": "Ficha de consulta sobre una proteína vegetal. Evidencia insuficiente en la ficha actual.",
+      "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+      "aviso": []
+    }
+  ],
+  "decisiones": {
+    "sodiumBicarbonate": "Retirado por la discrepancia entre el uso deportivo y su fuente de ficha y por sus precauciones.",
+    "reemplazo": "multivitamin tiene fuente oficial MedlinePlus en ficha y apoyo contextual de NIH ODS.",
+    "otrasBajas": [
+      "beta-alanine",
+      "beet-root-powder"
+    ],
+    "otrasAltas": [
+      "vitamin-b12",
+      "calcium"
+    ],
+    "alternativasConsideradas": "L-glutamine y HMB figuran como insuficientes. Citrulline-malate tiene una fuente de Health Canada en la ficha. Se seleccionaron fichas con nivel moderado y fuente ODS."
+  }
+}
