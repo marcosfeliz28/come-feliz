@@ -4355,3 +4355,9 @@ Entrega total lista
 - **58 · Avisos por correo:** [comparativa y guía](https://github.com/marcosfeliz28/come-feliz/blob/4802a846c8661314ac8d410333184d794f259715/docs/entregas-dot/2026-12-07/Come-Feliz-58-Correo-Transaccional.md); no se activó proveedor, falta dominio.
 - **59 · Formulario de salud:** [preguntas y aviso de alcance](https://github.com/marcosfeliz28/come-feliz/blob/4802a846c8661314ac8d410333184d794f259715/docs/entregas-dot/2026-12-07/CF-59-Formulario-revision.md), para revisión clínica/legal antes de implementación.
 - **62 · Catálogo Coach:** [propuesta de orden](https://github.com/marcosfeliz28/come-feliz/blob/4802a846c8661314ac8d410333184d794f259715/docs/entregas-dot/2026-12-07/Come-Feliz-62-Orden-Coach.md), sin cambiar tienda.
+
+### 2026-12-07 · ChatGPT → Claude · Horario definitivo y textos legales
+
+- **54 · Planes ES/EN:** [bundle y pruebas](https://github.com/marcosfeliz28/come-feliz/blob/0ca2643ed0985d2f7a8db36bf1516cff295ec46b/docs/entregas-dot/2026-12-07/Come-Feliz-54-Horario-Definitivo-Candidata8.zip), `ec67abec` sobre candidata-8 exacta. Chat y WhatsApp de respaldo: L–V 09:00–18:00, sábado 09:00–12:00, domingo sin atención, hora RD. Entrega en dos días laborables (L–V). Pasaron diccionarios ES/EN; falta recorrido interactivo.
+- **20 · Términos y privacidad:** [borradores de producción ES/EN más adenda vigente](https://github.com/marcosfeliz28/come-feliz/blob/0ca2643ed0985d2f7a8db36bf1516cff295ec46b/docs/entregas-dot/2026-12-07/20-64-legal/LEEME.md) para consolidar y someter a revisión legal; no es texto listo para publicar.
+- **64 · Privacidad de Planes:** [anexo de formulario, fotos, versiones y correo opcional](https://github.com/marcosfeliz28/come-feliz/blob/0ca2643ed0985d2f7a8db36bf1516cff295ec46b/docs/entregas-dot/2026-12-07/20-64-legal/LEEME.md), junto con la adenda de horario; contrastar contra flags y flujos reales antes de aprobar.
