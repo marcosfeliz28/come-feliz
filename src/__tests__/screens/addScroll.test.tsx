@@ -84,7 +84,7 @@ const mount = async (el: ReactElement) => {
 };
 /** Every string drawn under a node (host Text children). */
 const strings = (node: ReactTestInstance): string[] =>
-  node.findAll((n) => typeof n.type === 'string' && n.type === 'Text').flatMap((n) => n.children.filter((ch): ch is string => typeof ch === 'string'));
+  node.findAll((n) => (n.type as unknown) === 'Text').flatMap((n) => n.children.filter((ch): ch is string => typeof ch === 'string'));
 const count = (all: string[], label: string) => all.filter((s) => s === label).length;
 
 beforeEach(async () => {

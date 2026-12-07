@@ -936,6 +936,8 @@ export const es = {
   myPlan: {
     title: 'Mi plan',
     subtitle: 'Las dietas y rutinas que te envió {{coach}}.',
+    offTitle: 'Tu plan aparecerá aquí',
+    offText: 'Podrás ver aquí el plan de tu coach cuando el servicio de coach esté activo.',
     empty: '{{coach}} todavía no te ha enviado ningún plan. Te avisaremos cuando llegue.',
     unreadable: 'No se pudo abrir este plan.',
     diet: 'Dieta',

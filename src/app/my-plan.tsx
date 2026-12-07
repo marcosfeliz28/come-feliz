@@ -23,7 +23,7 @@ import { fetchPlanPdf, openCoachPlans, openPlanVersion, planChanges, planSession
 import { saveChatPdf } from '../lib/chatFiles';
 import { COACHES, type CoachId } from '../lib/coaches';
 import type { PlanContent, PlanPdfRef } from '../lib/planContent';
-import { font, spacing, useColors } from '../theme';
+import { font, spacing, type, useColors } from '../theme';
 
 /*
  * «Mi plan» (docs/CENTRAL_COACH.md, batch C6): the diets and routines Marcos sent to this client from his program,
@@ -105,6 +105,8 @@ export default function MyPlanScreen() {
 
   useFocusEffect(
     useCallback(() => {
+      // Chat off: nothing is asked of the server (no keys, no plans, no services); the screen only says why it is empty.
+      if (!FEATURES.chat) return;
       void load();
       void loadServices();
       // What the server has now (Marcos delivered, a pause ended by itself, the plan finished…).
@@ -224,7 +226,21 @@ export default function MyPlanScreen() {
     );
   };
 
-  if (!FEATURES.chat) return null;
+  // QA encargo 45 (P3): with the chat off (the coach service is not active in this build) the screen was blank. It says so
+  // instead, without any plan data.
+  if (!FEATURES.chat) {
+    return (
+      <Screen>
+        <PageHeader title={t('myPlan.title')} />
+        <Card style={{ gap: spacing.sm }}>
+          <Text style={{ color: c.text, ...type.subtitle }} accessibilityRole="header">
+            {t('myPlan.offTitle')}
+          </Text>
+          <Text style={{ color: c.textMuted, ...type.body }}>{t('myPlan.offText')}</Text>
+        </Card>
+      </Screen>
+    );
+  }
   const coachName = coachId ? COACHES[coachId].name : BRAND.coachName;
   const strong = { color: c.text, fontSize: font.body, fontWeight: '600' as const };
   const body = { color: c.text, fontSize: font.body };
