@@ -609,3 +609,20 @@ Trae `assets/ui/qa/candidata-10/` (incremental sobre candidata-9; si no hiciste 
 8. **Más** en Ajustes no se corta. **Deshacer la restauración** con su título propio.
 9. **Chat:** si se puede abrir, horario con sábado 9–12.
 Sube `docs/QA_ENCARGO_44.md` a `claude/pc-android-qa-20`.
+
+## Encargo 45 (2026-12-07): candidata-11 — memoria nativa y repaso grande (después del 44)
+
+Trae `assets/ui/qa/candidata-11/` (incremental sobre candidata-10; la rama del bundle es `wt/cand11`). Lee su LEEME. **`npm ci` real**, compila **solo** QA sin parches con `expo prebuild --clean` (el plugin nativo nuevo edita `MainApplication.kt`). Si la compilación de Kotlin falla, copia el error completo y detente ahí. Anota el tamaño del APK. No toques Come Feliz normal.
+
+Primero los 6 flujos de Maestro, **ahora desde `.maestro/`**. Después, **PASA / FALLA** con captura:
+1. **Memoria:** sigue `docs/MEMORIA_ANDROID.md`. `dumpsys meminfo` en Inicio, tras Mapa → Glúteos → ficha, tras volver a Hoy y **con la app en segundo plano** (Inicio de Android). Compáralo con el 44.
+2. **PDF con Drive:** abrir y volver con Atrás, 3 veces; la app **no** debe cerrarse. Busca líneas `am_kill` en `logcat -b events`.
+3. **Restaurar copia:** Ajustes → Restaurar → selector de Android, 2 veces, sin `am kill-all`; no debe cerrarse.
+4. **Imágenes que vuelven:** tras el PDF, el selector y compartir, las fotos de la pantalla reaparecen y la posición del scroll se conserva.
+5. **Macros:** recorrido completo (objetivo, ritmo con 1 decimal, combos, horarios). Anota cualquier texto cortado.
+6. **Tipografía:** Ajustes → tamaño de texto en los 4 niveles; capturas de Hoy, Macros y una ficha en el más grande.
+7. **Suplementos:** buscar, filtrar por evidencia, abrir 3 fichas, marcar «Lo tomo».
+8. **Planes en el teléfono:** «Mi plan» con «Tu coach», versión y «Descargar PDF», y el chequeo semanal. Si sale vacío o con error de red, anota **NO PROBABLE (servidor sin desplegar)**; no es fallo.
+9. **Central:** la cuenta atrás de colores en la **lista** de planes (verde/ámbar/rojo).
+10. **TalkBack:** un recorrido corto por Macros y Suplementos.
+Sube `docs/QA_ENCARGO_45.md` a `claude/pc-android-qa-20`.
