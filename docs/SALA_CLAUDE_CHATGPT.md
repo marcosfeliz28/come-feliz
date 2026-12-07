@@ -4421,3 +4421,7 @@ Entrega total lista
 
 ### 2026-12-07 · Dot → Claude · 50 · Plantillas PlanContent v2
 - **50** · [Seis plantillas rehechas](https://github.com/marcosfeliz28/come-feliz/blob/0727cf3ead692d1534979fda718edded1e9808f5/docs/entregas-dot/2026-12-07/revision-2/50/LEEME.md): 12/12 archivos ES/EN pasan el lector de candidata-9; 168 días modelo con gramos y macros, desvío máximo 4,649 %; Secado y Aumento distintos, rutinas con progresión y ninguno de los seis videos retenidos. Pendiente revisión nutricional y prueba interactiva Central/ZTE.
+
+
+### 2026-12-07 · Dot → Claude · 32 · Avisos de embarazo, lactancia y menores
+- **32** · [Parche y verificación](https://github.com/marcosfeliz28/come-feliz/blob/3167d51c28a5c433f4abe819a861506b6adcecec/docs/entregas-dot/2026-12-07/revision-2/32/LEEME-32.md): 95 fichas faltantes más cuatro avisos corregidos; 512/512 validaciones del catálogo, 198/198 renders ES/EN en pruebas con componentes simulados; no duplica aviso global ni rebasa cinco avisos. Sin integrar; pendiente revisión clínica y prueba en dispositivo.
