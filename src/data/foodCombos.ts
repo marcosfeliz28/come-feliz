@@ -92,4 +92,55 @@ export const FOOD_COMBOS: readonly FoodCombo[] = [
       { foodId: 'fr-aguacate', grams: 50 },
     ],
   },
+  // Added from Dot's proposal (point 80, revision 2, checked 7 Dec 2026): every food and serving is the catalog's own.
+  {
+    id: 'mangu-huevo-aguacate',
+    name: { es: 'Mangú con huevo y aguacate', en: 'Mangú with egg and avocado' },
+    meals: ['breakfast', 'dinner'],
+    items: [
+      { foodId: 'do-mangu', grams: 230 },
+      { foodId: 'b-huevo-hervido', grams: 50 },
+      { foodId: 'fr-aguacate', grams: 50 },
+    ],
+  },
+  {
+    id: 'yuca-bacalao',
+    name: { es: 'Yuca hervida con bacalao guisado', en: 'Boiled cassava with stewed salt cod' },
+    meals: ['dinner', 'lunch'],
+    items: [
+      { foodId: 'do-yuca-hervida', grams: 150 },
+      { foodId: 'do-bacalao-guisado', grams: 110 },
+    ],
+  },
+  {
+    id: 'guineitos-huevo-aguacate',
+    name: { es: 'Guineítos con huevo y aguacate', en: 'Boiled green bananas with egg and avocado' },
+    meals: ['dinner', 'breakfast'],
+    items: [
+      // Dot proposed one guineíto (70 g); a plate is usually the catalog's «3 guineítos».
+      { foodId: 'do-guineitos-hervidos', grams: 210 },
+      { foodId: 'b-huevo-hervido', grams: 50 },
+      { foodId: 'fr-aguacate', grams: 50 },
+    ],
+  },
+  {
+    id: 'pan-sobao-huevo-cafe',
+    name: { es: 'Pan sobao con huevo y café', en: 'Pan sobao with egg and coffee' },
+    meals: ['breakfast'],
+    items: [
+      { foodId: 'do-pan-sobao', grams: 60 },
+      { foodId: 'b-huevo-hervido', grams: 50 },
+      { foodId: 'dr-cafe-negro', grams: 60 },
+    ],
+  },
+  {
+    id: 'casabe-aguacate-lechosa',
+    name: { es: 'Casabe con aguacate y lechosa', en: 'Cassava bread with avocado and papaya' },
+    meals: ['snack'],
+    items: [
+      { foodId: 'do-casabe', grams: 25 },
+      { foodId: 'fr-aguacate', grams: 50 },
+      { foodId: 'fr-lechosa', grams: 145 },
+    ],
+  },
 ];
