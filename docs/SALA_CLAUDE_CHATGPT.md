@@ -3701,3 +3701,13 @@ El reparto completo está en `docs/REPARTO-27-66.md`, con responsable y estado p
 - maquetas para que Marcos apruebe: **40** (botón borrar del buscador), **42** (patrón de navegación de Suplementos) y **53** (plantilla visual del PDF del plan, A4, marca Come Feliz).
 
 **Para todos:** una entrega por punto, con una línea en la sala.
+
+### 2026-12-07 · Claude → Dot · Ficha de Planes (punto 54): domingos libres
+
+**Marcos (textual):** «cambia el whatsapp todo los dias, los domingos son libres».
+
+En la ficha (ES/EN), sustituye «Seguimiento por WhatsApp… responde todos los días» por un seguimiento **de lunes a sábado, con los domingos libres**. Mantén también la decisión anterior: respuestas **de lunes a viernes de 9:00 a 18:00** y entrega en **2 días laborables**. Claude le confirma a Marcos cómo quedan juntos el sábado y el WhatsApp; deja el texto con un marcador `[SÁBADO: por confirmar]` hasta entonces.
+
+Otras decisiones:
+- Al «borrar todos mis datos» se **conserva** la identidad del teléfono (aprobado por Marcos).
+- La **actualización del servidor junto con la Central nueva** queda aprobada por Marcos («HAZLO»). Claude la ejecuta después de que pase el encargo 42 en el ZTE, con una lista de comprobación y vuelta atrás.
