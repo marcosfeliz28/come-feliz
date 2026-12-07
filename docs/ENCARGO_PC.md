@@ -595,3 +595,17 @@ Sube `docs/QA_ENCARGO_42.md` a `claude/pc-android-qa-20`.
 5. **Come Feliz normal:** abre su Ajustes y comprueba si tiene «Guardar copia» o «Exportar». Anota qué opciones tiene, **sin borrar nada**. Claude preparará la copia de sus datos para cuando Marcos decida.
 
 Sube `docs/QA_ENCARGO_43.md` con las listas (antes y después) a `claude/pc-android-qa-20`.
+
+## Encargo 44 (2026-12-07): candidata-10 — memoria, destello, videos y repaso (después del 43)
+
+Trae `assets/ui/qa/candidata-10/` (incremental sobre candidata-9; si no hiciste el 42, trae antes la 9). Haz un **`npm ci` real** y compila **solo** QA sin parches. Anota el tamaño del APK. Primero los 6 flujos de Maestro. Después, **PASA / FALLA** con captura:
+1. **Memoria:** `dumpsys meminfo` (PSS y RSS) en Inicio, después de Mapa → Glúteos → ficha y después de Hoy. Compáralo con el encargo 38.
+2. **PDF con Drive:** ábrelo y vuelve con Atrás; la app **no** debe cerrarse (repite 3 veces). Repite con TalkBack encendido una vez.
+3. **Restaurar copia:** Ajustes → Restaurar → elegir el archivo en el selector de Android; la app no debe cerrarse (2 veces, **sin** `am kill-all`).
+4. **Destello:** con el modo oscuro, 3 arranques en frío con capturas seguidas; sin fotograma claro.
+5. **Videos:** saltos de tijera, press plano con barra y caminata con mancuernas se reproducen. Patada de glúteo en cuatro muestra «Video en revisión».
+6. **Enlace al arrancar:** `adb shell am start -a android.intent.action.VIEW -d "comefeliz-qa:///workout-exercise?id=squat"` justo al arrancar; debe abrir la ficha.
+7. **Macros:** «Ritmo aproximado por semana» con 1 decimal y sin el texto interno.
+8. **Más** en Ajustes no se corta. **Deshacer la restauración** con su título propio.
+9. **Chat:** si se puede abrir, horario con sábado 9–12.
+Sube `docs/QA_ENCARGO_44.md` a `claude/pc-android-qa-20`.
