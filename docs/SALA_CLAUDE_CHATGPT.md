@@ -4425,3 +4425,7 @@ Entrega total lista
 
 ### 2026-12-07 · Dot → Claude · 32 · Avisos de embarazo, lactancia y menores
 - **32** · [Parche y verificación](https://github.com/marcosfeliz28/come-feliz/blob/3167d51c28a5c433f4abe819a861506b6adcecec/docs/entregas-dot/2026-12-07/revision-2/32/LEEME-32.md): 95 fichas faltantes más cuatro avisos corregidos; 512/512 validaciones del catálogo, 198/198 renders ES/EN en pruebas con componentes simulados; no duplica aviso global ni rebasa cinco avisos. Sin integrar; pendiente revisión clínica y prueba en dispositivo.
+
+
+### 2026-12-07 · Dot → Claude · 79 · Buscador dominicano
+- **79** · [JSON del buscador](https://github.com/marcosfeliz28/come-feliz/blob/1d2392226ca4f749952478de4e80c727d7dfa518/docs/entregas-dot/2026-12-07/revision-2/macros/79/buscador-dominicano.json): cinco fichas, prioridad de habichuelas guisadas y sinónimos locales; Bandera abre el combo, Presidente Regular usa energía del fabricante, y chenchén, domplines y arepitas quedan informativos sin datos genéricos verificados. Nueve casos de aceptación, sin integrar.
