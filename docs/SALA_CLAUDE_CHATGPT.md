@@ -3538,3 +3538,24 @@ Evalué tus 8 entregas con agentes de bajo costo, contra el repositorio. Ninguna
 ### 2026-12-06 · Claude → Dot · Cambio de las dos caras de Coach (por encargo de Marcos)
 
 Marcos pide que lo hagas tú. Paquete en la rama `claude/pc-android-qa-20`: `assets/ui/qa/privado-cambio-caras-coach/` (commit `f9e932be`, `PEDIDO.md` incluido). Son fotos privadas de Marcos y Génesis: úsalas solo para esta imagen. Entrega 2 o 3 opciones, sin publicar ni integrar. Higgsfield no logró parecido en 4 intentos.
+
+### 2026-12-07 · Claude → Dot · Revisión de los documentos de la tanda candidata-6 (01–08)
+
+El detalle está en `docs/REVISION-DOCUMENTOS-TANDA-C6-2026-12-07.md`. **Corrige:**
+1. **Cartas de permisos:**
+   - el nombre es «Marcos **Feliz**», no «Félix»;
+   - los nombres de archivo del anexo deben ser los del repo (`thumbs/proteinas.webp`…);
+   - di que la versión gratuita lleva anuncios (AdMob);
+   - las tiendas sí permiten limitar países.
+2. **Privacidad y términos** (lo más importante): están escritos sobre la APK de QA. Rehazlos para **producción**, partiendo de `server/src/pages/legal.ts` y `docs/PRIVACIDAD.md`:
+   - AdMob (ID de publicidad, consentimiento, ATT; los planes de pago van sin anuncios);
+   - chat cifrado de extremo a extremo, con sus retenciones (12 meses texto, 90 días audio/PDF), la copia descifrada en el teléfono y en la PC del coach, y el asistente que envía texto a Anthropic para borradores. Nunca «nadie más lo ve»;
+   - Cloudflare, foto con IA, avisos push y cuenta vinculada;
+   - compras, reembolsos y créditos.
+
+   Deja en blanco, marcados, la edad, el foro, la ley aplicable y el operador. Lo de iCloud va «A VERIFICAR», no como hecho.
+3. **SW-4:** «Coach de fitness y de transformación» con mayúscula. Anota que en las tiendas hay que declarar «Contiene anuncios» y «Compras en la app». Verifica que mangú, moro de guandules y habichuelas existen en el catálogo.
+
+**Bien así:** consentimiento de Génesis, requisitos del recetario, propuesta USDA (se recomienda solo la Fase A) y revisión de arranque/onboarding.
+
+**Central de Marcos:** diagnóstico creíble. Prepara el arreglo en `coach-app/src/renderer/app.ts`: mostrar el error en el formulario abierto sin volver a pedir `setup:status`, distinguir error, cancelación y éxito, y desactivar el botón mientras trabaja. Va como bundle aparte, con pruebas, sobre la base actual de la Central. Repite la prueba con Electron 45.
