@@ -52,13 +52,91 @@ const BULK_EXTRA: GuideItem[] = [
 
 const round5 = (g: number) => Math.max(5, Math.round(g / 5) * 5);
 
-function mealsFor(goal: GuideGoal, day: number): GuideMeal[] {
-  const base = DAY_TYPES[(day - 1) % DAY_TYPES.length]!;
-  if (goal === 'cut') return base;
-  return base.map((m) => ({
+/*
+ * Week 4 (days 22 to 28), written out day by day since the challenge lasts 28 days (owner, 7 Dec 2026): a progression,
+ * not a copy of week 1. Food: the same kind of plates (catalogue foods in grams, with Dominican staples such as
+ * habichuelas, plátano, yuca, auyama, batata and lechosa) and, for «Secado», about the same energy as week 3 (each day
+ * inside week 3's range, the week's average within 5 % of week 3's; a test checks it), so the change this week is in
+ * the training, not in eating less. «Aumento» is derived as in weeks 1 to 3 (× BULK_FACTOR and the snack extra) plus
+ * one small step up, a ripe banana at breakfast (WEEK4_BULK_EXTRA, a few percent more energy than week 3): weeks 1 to 3
+ * stay level and a small, gradual increase is the usual next step. Training: the same exercises (the challenge's own,
+ * with their videos) with a little more volume or density: one more set on the main moves, a few more repetitions,
+ * longer planks and a 30-minute walk on the rest day instead of 25 (WEEK4_ROUTINES).
+ */
+const WEEK4_MEALS: GuideMeal[][] = [
+  // Day 22
+  [
+    { meal: 'breakfast', items: [{ food: 'b-avena-cruda', grams: 40 }, { food: 'b-clara-huevo', grams: 100 }, { food: 'b-huevo-hervido', grams: 50 }, { food: 'fr-lechosa', grams: 150 }] },
+    { meal: 'lunch', items: [{ food: 'b-pechuga-plancha', grams: 130 }, { food: 'b-arroz-blanco-hervido', grams: 100 }, { food: 'do-habichuelas-rojas', grams: 100 }, { food: 'b-lechuga', grams: 50 }, { food: 'b-tomate', grams: 80 }] },
+    { meal: 'snack', items: [{ food: 'b-yogur-griego', grams: 170 }, { food: 'fr-fresas', grams: 100 }] },
+    { meal: 'dinner', items: [{ food: 'b-tilapia', grams: 150 }, { food: 'do-platano-verde-hervido', grams: 100 }, { food: 'b-brocoli', grams: 100 }] },
+  ],
+  // Day 23
+  [
+    { meal: 'breakfast', items: [{ food: 'b-pan-integral', grams: 60 }, { food: 'b-huevos-revueltos', grams: 100 }, { food: 'fr-pina', grams: 120 }] },
+    { meal: 'lunch', items: [{ food: 'b-res-magra', grams: 120 }, { food: 'do-yuca-hervida', grams: 120 }, { food: 'b-vainitas', grams: 100 }, { food: 'b-zanahoria', grams: 60 }] },
+    { meal: 'snack', items: [{ food: 'b-yogur-griego', grams: 170 }, { food: 'fr-manzana', grams: 150 }] },
+    { meal: 'dinner', items: [{ food: 'b-salmon', grams: 110 }, { food: 'b-arroz-integral', grams: 100 }, { food: 'b-pepino', grams: 80 }, { food: 'b-tomate', grams: 80 }] },
+  ],
+  // Day 24
+  [
+    { meal: 'breakfast', items: [{ food: 'b-yogur-griego', grams: 170 }, { food: 'b-avena-cruda', grams: 30 }, { food: 'fr-guineo-maduro', grams: 80 }] },
+    { meal: 'lunch', items: [{ food: 'b-pavo-pechuga', grams: 130 }, { food: 'b-pasta', grams: 100 }, { food: 'b-brocoli', grams: 100 }, { food: 'b-tomate', grams: 80 }] },
+    { meal: 'snack', items: [{ food: 'b-leche-descremada', grams: 250 }, { food: 'b-almendras', grams: 15 }] },
+    { meal: 'dinner', items: [{ food: 'b-atun-agua', grams: 100 }, { food: 'b-lentejas', grams: 150 }, { food: 'b-lechuga', grams: 50 }, { food: 'b-pepino', grams: 80 }] },
+  ],
+  // Day 25
+  [
+    { meal: 'breakfast', items: [{ food: 'b-avena-cruda', grams: 40 }, { food: 'b-huevo-hervido', grams: 100 }, { food: 'fr-mango', grams: 100 }] },
+    { meal: 'lunch', items: [{ food: 'b-pechuga-plancha', grams: 130 }, { food: 'do-batata-hervida', grams: 150 }, { food: 'b-auyama', grams: 100 }, { food: 'fr-aguacate', grams: 40 }] },
+    { meal: 'snack', items: [{ food: 'b-yogur-griego', grams: 170 }, { food: 'fr-pina', grams: 120 }] },
+    { meal: 'dinner', items: [{ food: 'b-tilapia', grams: 150 }, { food: 'b-arroz-integral', grams: 100 }, { food: 'b-repollo', grams: 80 }, { food: 'b-zanahoria', grams: 60 }] },
+  ],
+  // Day 26
+  [
+    { meal: 'breakfast', items: [{ food: 'b-pan-integral', grams: 60 }, { food: 'b-clara-huevo', grams: 120 }, { food: 'b-queso-blanco', grams: 30 }, { food: 'fr-lechosa', grams: 150 }] },
+    { meal: 'lunch', items: [{ food: 'b-res-magra', grams: 120 }, { food: 'b-arroz-blanco-hervido', grams: 100 }, { food: 'do-habichuelas-negras', grams: 100 }, { food: 'b-lechuga', grams: 50 }, { food: 'b-tomate', grams: 80 }] },
+    { meal: 'snack', items: [{ food: 'b-almendras', grams: 10 }, { food: 'fr-manzana', grams: 150 }] },
+    { meal: 'dinner', items: [{ food: 'b-salmon', grams: 110 }, { food: 'b-papa-hervida', grams: 120 }, { food: 'b-vainitas', grams: 100 }] },
+  ],
+  // Day 27
+  [
+    { meal: 'breakfast', items: [{ food: 'b-yogur-griego', grams: 170 }, { food: 'b-granola', grams: 30 }, { food: 'fr-fresas', grams: 100 }] },
+    { meal: 'lunch', items: [{ food: 'b-pavo-pechuga', grams: 130 }, { food: 'do-platano-maduro-hervido', grams: 130 }, { food: 'b-brocoli', grams: 100 }, { food: 'b-tomate', grams: 80 }, { food: 'fr-aguacate', grams: 30 }] },
+    { meal: 'snack', items: [{ food: 'b-leche-descremada', grams: 250 }, { food: 'fr-guineo-maduro', grams: 100 }] },
+    { meal: 'dinner', items: [{ food: 'b-atun-agua', grams: 100 }, { food: 'b-arroz-integral', grams: 130 }, { food: 'b-lechuga', grams: 50 }, { food: 'b-pepino', grams: 80 }] },
+  ],
+  // Day 28 (active rest)
+  [
+    { meal: 'breakfast', items: [{ food: 'b-avena-cruda', grams: 40 }, { food: 'b-huevos-revueltos', grams: 100 }, { food: 'fr-pina', grams: 120 }] },
+    { meal: 'lunch', items: [{ food: 'b-pechuga-plancha', grams: 130 }, { food: 'b-arroz-integral', grams: 120 }, { food: 'b-brocoli', grams: 100 }, { food: 'fr-aguacate', grams: 40 }] },
+    { meal: 'snack', items: [{ food: 'b-yogur-griego', grams: 170 }, { food: 'fr-manzana', grams: 150 }] },
+    { meal: 'dinner', items: [{ food: 'b-tilapia', grams: 150 }, { food: 'do-batata-hervida', grams: 120 }, { food: 'b-lechuga', grams: 50 }, { food: 'b-tomate', grams: 80 }] },
+  ],
+];
+
+/** First day of week 4, written out above. */
+export const WEEK4_FIRST_DAY = 22;
+/** «Aumento»'s small step up in week 4: added to breakfast. */
+const WEEK4_BULK_EXTRA: GuideItem[] = [{ food: 'fr-guineo-maduro', grams: 80 }];
+
+const toBulk = (meals: GuideMeal[], extraBreakfast: GuideItem[] = []): GuideMeal[] =>
+  meals.map((m) => ({
     meal: m.meal,
-    items: [...m.items.map((i) => ({ food: i.food, grams: round5(i.grams * BULK_FACTOR) })), ...(m.meal === 'snack' ? BULK_EXTRA : [])],
+    items: [
+      ...m.items.map((i) => ({ food: i.food, grams: round5(i.grams * BULK_FACTOR) })),
+      ...(m.meal === 'snack' ? BULK_EXTRA : []),
+      ...(m.meal === 'breakfast' ? extraBreakfast : []),
+    ],
   }));
+
+function mealsFor(goal: GuideGoal, day: number): GuideMeal[] {
+  if (day >= WEEK4_FIRST_DAY) {
+    const base = WEEK4_MEALS[day - WEEK4_FIRST_DAY]!;
+    return goal === 'cut' ? base : toBulk(base, WEEK4_BULK_EXTRA);
+  }
+  const base = DAY_TYPES[(day - 1) % DAY_TYPES.length]!;
+  return goal === 'cut' ? base : toBulk(base);
 }
 
 /* ---------- exercises ---------- */
@@ -179,6 +257,40 @@ const ROUTINES: RoutineItem[][] = [
 /** Every seventh day is active rest: a walk. */
 const REST_ROUTINE: RoutineItem[] = [{ exercise: 'walk', sets: 1, minutes: 25 }];
 
+/** Week 4: the same three routines in the same order, with a little more volume or density (see WEEK4_MEALS). */
+const WEEK4_ROUTINES: RoutineItem[][] = [
+  [
+    { exercise: 'squat', sets: 4, reps: 12 },
+    { exercise: 'glute_bridge', sets: 4, reps: 15 },
+    { exercise: 'lunge', sets: 3, reps: 12, perSide: true },
+    { exercise: 'plank', sets: 3, seconds: 40 },
+  ],
+  [
+    { exercise: 'pushup', sets: 4, reps: 10 },
+    { exercise: 'superman', sets: 3, reps: 15 },
+    { exercise: 'plank', sets: 3, seconds: 40 },
+    { exercise: 'jumping_jack', sets: 4, seconds: 30 },
+  ],
+  [
+    { exercise: 'jumping_jack', sets: 5, seconds: 30 },
+    { exercise: 'squat', sets: 4, reps: 15 },
+    { exercise: 'pushup', sets: 3, reps: 10 },
+    { exercise: 'glute_bridge', sets: 4, reps: 15 },
+  ],
+];
+const WEEK4_REST_ROUTINE: RoutineItem[] = [{ exercise: 'walk', sets: 1, minutes: 30 }];
+
+function routineFor(day: number): RoutineItem[] {
+  const week4 = day >= WEEK4_FIRST_DAY;
+  if (day % 7 === 0) return week4 ? WEEK4_REST_ROUTINE : REST_ROUTINE;
+  return (week4 ? WEEK4_ROUTINES : ROUTINES)[(day - 1) % ROUTINES.length]!;
+}
+
+/** One day of the example, the same in the app (guideDay) and in the Central's editor (exampleTemplate). */
+function exampleDay(goal: GuideGoal, day: number): { rest: boolean; meals: GuideMeal[]; routine: RoutineItem[] } {
+  return { rest: day % 7 === 0, meals: mealsFor(goal, day), routine: routineFor(day) };
+}
+
 export type GuideDay = { day: number; rest: boolean; meals: GuideMeal[]; routine: RoutineItem[]; /** Marcos's message for this day, from the published challenge. */ message?: string };
 
 export function isGuideDay(day: number): boolean {
@@ -201,12 +313,7 @@ export function activeTemplateId(): string {
 
 /** The example as a template, the starting point of the editor in Marcos's program. */
 export function exampleTemplate(): GuideTemplate {
-  const days = (goal: GuideGoal) =>
-    Array.from({ length: GUIDE_DAYS }, (_, i) => {
-      const day = i + 1;
-      const rest = day % 7 === 0;
-      return { rest, meals: mealsFor(goal, day), routine: rest ? REST_ROUTINE : ROUTINES[(day - 1) % ROUTINES.length]! };
-    });
+  const days = (goal: GuideGoal) => Array.from({ length: GUIDE_DAYS }, (_, i) => exampleDay(goal, i + 1));
   return { v: 1, id: EXAMPLE_TEMPLATE, title: 'Reto de 28 días (ejemplo)', cut: days('cut'), bulk: days('bulk') };
 }
 
@@ -220,23 +327,16 @@ export function guideDay(goal: GuideGoal, day: number): GuideDay {
   if (published) {
     const own = goal === 'bulk' ? published.bulk : published.cut;
     const base = (own ?? published.cut)[day - 1]!;
-    const meals =
-      goal === 'bulk' && !published.bulk
-        ? base.meals.map((m) => ({
-            meal: m.meal,
-            items: [...m.items.map((i) => ({ food: i.food, grams: round5(i.grams * BULK_FACTOR) })), ...(m.meal === 'snack' ? BULK_EXTRA : [])],
-          }))
-        : base.meals;
+    const meals = goal === 'bulk' && !published.bulk ? toBulk(base.meals) : base.meals;
     const message = published.messages?.[day - 1];
     return { day, rest: base.rest, meals, routine: base.routine, ...(message ? { message } : {}) };
   }
-  const rest = day % 7 === 0;
-  return { day, rest, meals: mealsFor(goal, day), routine: rest ? REST_ROUTINE : ROUTINES[(day - 1) % ROUTINES.length]! };
+  return { day, ...exampleDay(goal, day) };
 }
 
 /* ---------- days and dates ---------- */
 
-/** The guide day of `date` for a guide that started on `startDate` (below 1: not started; above 21: over). */
+/** The guide day of `date` for a guide that started on `startDate` (below 1: not started; above GUIDE_DAYS: over). */
 export function dayForDate(startDate: string, date: string): number {
   return daysBetween(startDate, date) + 1;
 }
