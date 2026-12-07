@@ -1,5 +1,6 @@
 import { Platform } from 'react-native';
 
+import { DEFAULT_PORTIONS } from '../data/defaultPortions';
 import { matchScore, normalizeText, singular } from './search';
 import type { FoodItem, Locale } from './types';
 import { isFoodGroup, type AddedSugar, type FoodQuality, type Preparation, type QualityNutrients } from './foodQuality';
@@ -164,7 +165,19 @@ export function plausibleSugar(sugar: number | null, carbs: number): number | un
   return s > carbs + 0.5 ? undefined : s;
 }
 
-function toItem(row: FoodRow, portions: PortionRow[], locale: Locale): FoodItem {
+/**
+ * Point 78: the portions in the order the food screen offers them. The first one is what it opens with, so a food listed in
+ * DEFAULT_PORTIONS gets that stored portion first; the rest keep the database order. An override that no longer matches a
+ * stored portion changes nothing.
+ */
+export function orderPortions<T extends Pick<PortionRow, 'label_en' | 'grams'>>(foodId: string, portions: readonly T[]): T[] {
+  const want = DEFAULT_PORTIONS[foodId];
+  const i = want ? portions.findIndex((p) => p.label_en === want.labelEn && Math.abs(p.grams - want.grams) < 0.01) : -1;
+  return i <= 0 ? portions.slice() : [portions[i]!, ...portions.slice(0, i), ...portions.slice(i + 1)];
+}
+
+function toItem(row: FoodRow, portionRows: PortionRow[], locale: Locale): FoodItem {
+  const portions = orderPortions(row.id, portionRows);
   const sugar = plausibleSugar(row.sugar, row.carbs);
   return {
     key: `gen:${row.id}`,
