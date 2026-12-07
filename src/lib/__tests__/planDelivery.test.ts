@@ -72,6 +72,19 @@ describe('chat hours text (owner, 7 December 2026)', () => {
     expect(en.chat.hours).toBe('We reply Monday to Friday 9:00–18:00 and Saturdays 9:00–12:00 (Dominican Republic time). Closed on Sundays.');
   });
 
+  it('the plan sheet: the attending coach (Marcos or Génesis) reviews, follow-up is the app chat with the same hours', () => {
+    const esList = es.plans.product.planIncludes.join(' | ');
+    const enList = en.plans.product.planIncludes.join(' | ');
+    expect(esList).toContain('tu coach revisa');
+    expect(esList).not.toMatch(/él mismo|WhatsApp/);
+    expect(esList).toContain('Seguimiento por el chat de la app: tu coach responde de lunes a viernes de 9:00 a 18:00 y los sábados de 9:00 a 12:00 (hora de República Dominicana)');
+    expect(esList).toContain('cada 28 días');
+    expect(enList).toContain('your coach reviews');
+    expect(enList).not.toMatch(/himself|WhatsApp/);
+    expect(enList).toContain('Follow-up in the app chat: your coach answers Monday to Friday 9:00–18:00 and Saturdays 9:00–12:00 (Dominican Republic time)');
+    expect(enList).toContain('every 28 days');
+  });
+
   it('the due date is kept per purchase', () => {
     expect(planDueKey('svc1')).toBe('planDueBy:svc1');
   });

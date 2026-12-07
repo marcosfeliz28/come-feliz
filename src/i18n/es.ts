@@ -2986,10 +2986,10 @@ export const es = {
         'Los resultados son individuales: no son una promesa',
       ],
       planIncludes: [
-        'Chequeo directo con {{coach}}: él mismo revisa cómo vas y ajusta tu plan',
-        'Dieta personalizada que arma {{coach}} para ti',
+        'Chequeo directo: tu coach revisa cómo vas y ajusta tu plan',
+        'Dieta personalizada que arma tu coach para ti',
         'Rutina personalizada, en casa o en el gimnasio',
-        'Seguimiento por WhatsApp: {{coach}} responde de lunes a viernes de 9:00 a 18:00 y los sábados de 9:00 a 12:00',
+        'Seguimiento por el chat de la app: tu coach responde de lunes a viernes de 9:00 a 18:00 y los sábados de 9:00 a 12:00 (hora de República Dominicana)',
         'Ajuste completo del plan cada 28 días',
         'Entrega en 2 días laborables después del pago y de enviar tus datos',
         'Un formulario y, si el plan las necesita, fotos',

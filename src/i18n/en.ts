@@ -2988,10 +2988,10 @@ export const en: Translation = {
         'Results are individual: they aren’t a promise',
       ],
       planIncludes: [
-        'Direct check-in with {{coach}}: he reviews your progress himself and adjusts your plan',
-        'A personal diet {{coach}} puts together for you',
+        'Direct check-in: your coach reviews your progress and adjusts your plan',
+        'A personal diet your coach puts together for you',
         'A personal workout, at home or at the gym',
-        'Follow-up on WhatsApp: {{coach}} answers Monday to Friday 9:00–18:00 and Saturdays 9:00–12:00',
+        'Follow-up in the app chat: your coach answers Monday to Friday 9:00–18:00 and Saturdays 9:00–12:00 (Dominican Republic time)',
         'A full plan update every 28 days',
         'Delivered within 2 business days after you pay and send your details',
         'A form and, if the plan needs them, photos',

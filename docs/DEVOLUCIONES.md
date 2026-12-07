@@ -6,6 +6,10 @@ problema»). La regla y el cálculo están en `src/lib/refunds.ts` (con pruebas 
 `src/lib/__tests__/refunds.test.ts`), y el servidor los aplicará en la fase B. Los términos
 (`server/src/pages/legal.ts`) y la ficha de cada producto la muestran antes de pagar.
 
+**Quién decide la devolución: la tienda (Apple o Google).** El dinero solo vuelve por la tienda donde se
+pagó y según sus reglas; la app no devuelve dinero y no hay pago directo. Lo que sigue es lo que Marcos
+pide o acepta cuando la tienda le deja intervenir (ver «Quién devuelve el dinero»).
+
 **Esto no es una opinión legal.** Es una revisión hecha con los textos públicos de las leyes para que
 la política esté del lado seguro. Antes de vender, un abogado dominicano debe revisarla (ver «Lo que
 falta antes de vender»).
@@ -17,7 +21,7 @@ cada moneda (probablemente 29,99 en lugar de 30) y lo muestra antes de pagar, co
 
 | Producto | 4 semanas | 8 semanas | 12 semanas | 16 semanas |
 |---|---|---|---|---|
-| Reto de 21 días | 30 (precio único) | — | — | — |
+| Reto de 28 días | 30 (precio único) | — | — | — |
 | Plan personalizado (a distancia) | 150 | 285 | 330 | 420 |
 | Plan aumento de glúteos | 95 | 145 | 185 | 255 |
 
@@ -46,15 +50,15 @@ confirmarla con el abogado.
 | Caso | Planes personalizados |
 |---|---|
 | Marcos ve que el plan no es adecuado | Todo, **sin que lo pida** |
-| Marcos no manda el plan en 3 días hábiles (lunes a viernes) desde el formulario | Todo, **sin que lo pida** |
+| El coach no manda el plan en 2 días laborables (lunes a viernes; los feriados cuentan) desde el formulario | Todo, **sin que lo pida** (lo decide la tienda) |
 
-La ficha promete la entrega en 24 a 48 horas; los 3 días hábiles son el margen después del cual la
-devolución es automática. Mientras tanto, como no se ha mandado nada, la persona también puede pedir
+La ficha promete la entrega en 2 días laborables; pasado ese plazo, el plan cuenta como entregado tarde
+(`src/lib/planDelivery.ts`, `deliveryDeadline` en `src/lib/refunds.ts`). Mientras tanto, como no se ha mandado nada, la persona también puede pedir
 todo cuando quiera (tabla siguiente).
 
 ### 3. Pasados los 14 días
 
-| Caso | Reto de 21 días | Planes personalizados |
+| Caso | Reto de 28 días | Planes personalizados |
 |---|---|---|
 | Todavía no se ha mandado nada | Reto sin empezar: todo, si lo pide | Todo, si lo pide, sin preguntas |
 | Ya se mandó una parte | Reto empezado: nada (puede volver a empezarlo una vez) | **Las semanas que faltan por mandar**, si lo reclama |
@@ -69,8 +73,9 @@ redondeado hacia abajo al centavo. Ejemplos:
   **341,25 USD**.
 
 **Plazo de entrega:** cuenta desde que la persona envía el formulario, no desde el pago. Si nunca lo
-envía, Marcos no llega tarde. Ejemplo: formulario el viernes 2, plazo hasta el miércoles 7, y
-devolución automática desde el jueves 8.
+envía, el coach no llega tarde. Ejemplo: formulario el viernes 2, plazo hasta el martes 6 (2 días
+laborables), y tarde desde el miércoles 7. Los feriados sí cuentan como días laborables (dueño, 7 de
+diciembre de 2026).
 
 **Cómo se pide:** primero **por correo** a Marcos (`BRAND.contactEmail` en la app y `CONTACT_EMAIL` en el
 servidor): **marcos.feliz@gmail.com** (dueño, 5 de octubre de 2026); y, como alternativa, **por WhatsApp**
@@ -114,8 +119,8 @@ citan igual en varias fuentes. El abogado debe confirmarlo con el texto oficial.
 
 | País o norma | Qué exige | Cómo lo cumple la política |
 |---|---|---|
-| **República Dominicana**, Ley 358-05, art. 62 a) | En ventas a distancia (internet, apps), informar antes el precio con impuestos y la forma y fecha de entrega | La tienda muestra el precio final antes de pagar; la ficha dice la entrega (24 a 48 h) y las devoluciones |
-| RD, art. 62 f) | «Plazo de reflexión de tres (3) días hábiles como mínimo, previo a la entrega del bien o prestación del servicio» | Los 14 días con todo de vuelta, aunque ya se haya entregado, dan más. **Para el abogado:** leído al pie de la letra, pide esperar 3 días hábiles antes de entregar; el reto se entrega al momento y el plan en 24 a 48 h |
+| **República Dominicana**, Ley 358-05, art. 62 a) | En ventas a distancia (internet, apps), informar antes el precio con impuestos y la forma y fecha de entrega | La tienda muestra el precio final antes de pagar; la ficha dice la entrega (2 días laborables) y las devoluciones |
+| RD, art. 62 f) | «Plazo de reflexión de tres (3) días hábiles como mínimo, previo a la entrega del bien o prestación del servicio» | Los 14 días con todo de vuelta, aunque ya se haya entregado, dan más. **Para el abogado:** leído al pie de la letra, pide esperar 3 días hábiles antes de entregar; el reto se entrega al momento y el plan en 2 días laborables |
 | RD, art. 62 g) | «Plazo de prueba de siete (7) días hábiles como mínimo, previo a la devolución del bien o la suspensión del contrato» | 7 días hábiles son, en la práctica, de 9 a 13 días naturales según los fines de semana y feriados: los 14 días los cubren. **Para el abogado:** confirmarlo con feriados seguidos (fin de año) |
 | RD, arts. 33 c) y 48 | La publicidad debe ser veraz y no engañosa; el proveedor responde por ella | Nada de «transformación garantizada»; resultados individuales; precio «previsto» hasta que lo ponga la tienda |
 | RD, art. 83 | Son nulas las cláusulas que limitan o hacen renunciar a los derechos del consumidor | Frase «esto no limita los derechos…» en la ficha y en los términos. **Para el abogado:** la frase general de los términos «las compras no son reembolsables» (Plus, Coach y paquetes de fotos) queda bajo esa salvedad |
@@ -185,5 +190,7 @@ citan igual en varias fuentes. El abogado debe confirmarlo con el texto oficial.
 - 29 de noviembre de 2026: las devoluciones se piden por correo (principal) y por WhatsApp (alternativa); «Ambos».
 - 5 de octubre de 2026: se pide por correo, Marcos decide fuera de la app, el dinero vuelve solo por las
   tiendas (sin pago directo) y la app no sale en Argentina.
+- 7 de diciembre de 2026: entrega en 2 días laborables (antes 3 días hábiles y «24 a 48 horas»), los feriados
+  cuentan; las devoluciones las decide la tienda (Apple o Google); el reto dura 28 días.
 - 5 de octubre de 2026: el dueño dice que el abogado revisó todo. Las notas «Para el abogado» de la
   tabla quedan como registro de lo que se le pidió revisar.
