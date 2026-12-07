@@ -181,26 +181,30 @@ const MAX_PER_100G: Record<ScoreNutrient | 'carbs' | 'fat', number> = {
   vitA: 50_000,
 };
 
-export type RuleId =
-  | 'invalidCriteria'
-  | 'invalidData'
-  | 'noGroup'
-  | 'otherGroup'
-  | 'lowEnergy'
-  | 'alcohol'
-  | 'missingNutrients'
-  | 'addedSugarUnknown'
-  | 'score'
-  | 'proteinCut'
-  | 'drinkCap'
-  | 'processedCap'
-  | 'treatCap'
-  | 'sweetenedCap'
-  | 'deepFriedCap';
+/** Every rule, in the order the engine can reach them (tests walk this list for ES/EN reason parity). */
+export const RULE_IDS = [
+  'invalidCriteria',
+  'invalidData',
+  'noGroup',
+  'otherGroup',
+  'lowEnergy',
+  'alcohol',
+  'missingNutrients',
+  'addedSugarUnknown',
+  'score',
+  'proteinCut',
+  'drinkCap',
+  'processedCap',
+  'treatCap',
+  'sweetenedCap',
+  'deepFriedCap',
+] as const;
+
+export type RuleId = (typeof RULE_IDS)[number];
 
 export type EvaluationStatus = 'complete' | 'incomplete' | 'notApplicable' | 'invalid';
 
-export type FoodEvaluation = {
+export type FoodDecision = {
   status: EvaluationStatus;
   /** Only when complete. */
   light: Light | null;
@@ -218,6 +222,18 @@ export type FoodEvaluation = {
   problems: string[];
   version: string;
 };
+
+type NoColorRule = 'invalidCriteria' | 'invalidData' | 'noGroup' | 'otherGroup' | 'lowEnergy' | 'missingNutrients' | 'addedSugarUnknown';
+type ColorRule = Exclude<RuleId, NoColorRule>;
+
+/** Stable explanation keys and data; the UI supplies localized wording, not policy. */
+export type FoodEvaluationReason =
+  | { kind: 'color'; key: `light.rule.${ColorRule}` }
+  | { kind: 'noColor'; key: `light.none.${NoColorRule}`; detailKey?: 'light.noGroupHint' }
+  | { kind: 'missing'; key: 'light.none.missingNutrients'; detailKey: 'light.missing'; nutrients: readonly ScoreNutrient[] }
+  | { kind: 'range'; key: 'light.none.addedSugarUnknown'; detailKey: 'light.sugarRange'; colors: readonly [Light, Light] };
+
+export type FoodEvaluation = FoodDecision & { reason: FoodEvaluationReason };
 
 type Food = { per100g: Nutrients; quality?: FoodQuality };
 
@@ -304,8 +320,8 @@ function colorOf(score: number, q: FoodQuality, c: Criteria): { light: Light; ru
   return { light, rule };
 }
 
-/** The traffic light of a food, with its reasons (see the order above). */
-export function evaluateFood(food: Food, c: Criteria = CRITERIA): FoodEvaluation {
+/** The traffic light of a food, with the decision trace in the order documented above. */
+function decideFood(food: Food, c: Criteria): FoodDecision {
   const base = { light: null, score: null, scoreRange: null, lightRange: null, missing: [] as ScoreNutrient[], problems: [] as string[], version: c.version };
   if (criteriaErrors(c).length > 0) return { ...base, status: 'invalid', rule: 'invalidCriteria', problems: criteriaErrors(c) };
   const q = food.quality;
@@ -332,6 +348,33 @@ export function evaluateFood(food: Food, c: Criteria = CRITERIA): FoodEvaluation
   // Same color at both ends: the rule is the special one if it acted at either end (it was needed there).
   const rule = atLo.rule !== 'score' ? atLo.rule : atHi.rule;
   return { ...base, status: 'complete', light: atLo.light, rule, score: lo === hi ? lo : null, scoreRange, lightRange };
+}
+
+/** The reason of a decision (exported for the ES/EN parity test). */
+export function explainDecision(e: FoodDecision): FoodEvaluationReason {
+  switch (e.rule) {
+    case 'missingNutrients':
+      return { kind: 'missing', key: 'light.none.missingNutrients', detailKey: 'light.missing', nutrients: e.missing };
+    case 'addedSugarUnknown':
+      return e.lightRange
+        ? { kind: 'range', key: 'light.none.addedSugarUnknown', detailKey: 'light.sugarRange', colors: e.lightRange }
+        : { kind: 'noColor', key: 'light.none.addedSugarUnknown' };
+    case 'noGroup':
+      return { kind: 'noColor', key: 'light.none.noGroup', detailKey: 'light.noGroupHint' };
+    case 'invalidCriteria':
+    case 'invalidData':
+    case 'otherGroup':
+    case 'lowEnergy':
+      return { kind: 'noColor', key: `light.none.${e.rule}` };
+    default:
+      return { kind: 'color', key: `light.rule.${e.rule}` };
+  }
+}
+
+/** One decision + its reproducible reason, for lists, detail, and review exports. */
+export function evaluateFood(food: Food, c: Criteria = CRITERIA): FoodEvaluation {
+  const decision = decideFood(food, c);
+  return { ...decision, reason: explainDecision(decision) };
 }
 
 /** The color alone (null unless the evaluation is complete). */

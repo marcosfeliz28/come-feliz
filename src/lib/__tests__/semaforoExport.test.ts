@@ -21,6 +21,11 @@ const { DatabaseSync } = require('node:sqlite') as {
 declare const process: { env: Record<string, string | undefined> };
 
 const DIR = 'docs/revision-nutricional/semaforo-v2';
+/** Keep the versioned V2 workbook snapshot format unchanged. */
+function workbookDecision(food: Food): Omit<ReturnType<typeof evaluateFood>, 'reason'> {
+  const { reason: _reason, ...decision } = evaluateFood(food);
+  return decision;
+}
 /** Records of the review's cases (P1, P6) that aren't among the workbook's rows, for its «Casos» sheet. */
 const CASES = ['US170174', 'US174831', 'US2707572', 'US2707573', 'US173410', 'US173430', 'US2705412', 'US174832', 'US168586', 'US168178', 'US169112',
   'US2707156', 'US173424', 'US167747', 'US2709181', 'US170545', 'US2709728', 'US171413', 'US2710182', 'US171015', 'US330458', 'US171265', 'US746782'];
@@ -51,7 +56,7 @@ type Row = {
   state: string;
   per100g: { kcal: number; protein: number; carbs: number; fat: number };
   values: Record<ScoreNutrient, number | null>;
-  evaluation: ReturnType<typeof evaluateFood>;
+  evaluation: ReturnType<typeof workbookDecision>;
 };
 
 type Food = { per100g: Nutrients; quality?: FoodQuality };
@@ -74,7 +79,7 @@ function row(list: Row['list'], id: string, name: string, category: string | nul
     state: stateOf(name),
     per100g: { kcal: food.per100g.kcal, protein: food.per100g.protein, carbs: food.per100g.carbs, fat: food.per100g.fat },
     values: Object.fromEntries((Object.keys(NUTRIENT_UNITS) as ScoreNutrient[]).map((k) => [k, v[k] ?? null])) as Row['values'],
-    evaluation: evaluateFood(food),
+    evaluation: workbookDecision(food),
     food,
   };
 }
