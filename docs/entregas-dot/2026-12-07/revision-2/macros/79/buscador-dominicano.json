@@ -1,0 +1,314 @@
+{
+  "punto": 79,
+  "estado": "propuesta_no_integrada",
+  "base": "73403dba3d606fa7abc6c55599073a662872eb67",
+  "fuentes": {
+    "catalogo": {
+      "path": "src/data/foods-latam.ts",
+      "gitBlob": "472a75548c555160dce3d164205752516aaac0b0",
+      "lectura": "Valores de catálogo estimados; no son análisis independientes."
+    },
+    "combo": {
+      "path": "../80/combos.json",
+      "gitBlob": "57836c251eddc3f33ca7770898e5419a21d027f9",
+      "selector": "combos[id=bandera]"
+    },
+    "turismo": {
+      "url": "https://es.godominicanrepublic.com/planea-tu-viaje/preguntas-frecuentes/",
+      "alcance": "Contexto culinario de la bandera."
+    },
+    "chenchen": {
+      "url": "https://mirex.gob.do/wp-content/uploads/2024/04/Sabor_-Color-y-Calor-para-el-Mundo-Gastronomia-Dominicana.pdf#page=54",
+      "alcance": "Receta dominicana del MIREX, no ficha nutricional."
+    },
+    "domplines": {
+      "url": "https://mirex.gob.do/wp-content/uploads/2024/04/Sabor_-Color-y-Calor-para-el-Mundo-Gastronomia-Dominicana.pdf#page=77",
+      "alcance": "Receta dominicana del MIREX para variante con sardinas y longaniza; no representa toda la familia ni declara nutrientes."
+    },
+    "arepitas": {
+      "url": "https://dominicana.do/arepitas-de-maiz/",
+      "alcance": "Receta editorial de referencia culinaria directa (fritura de maíz/anís); no fuente oficial de composición."
+    },
+    "ab": {
+      "url": "https://www.tapintoyourbeer.com/node/1758",
+      "alcance": "Fabricante AB InBev, variante República Dominicana, 43 kcal/100 mL, 4,90 % ABV."
+    },
+    "cnd": {
+      "url": "https://www.cnd.com.do/marcas/cervezas",
+      "alcance": "Listado de marca local; distingue Presidente Regular de Light."
+    }
+  },
+  "entradas": [
+    {
+      "id": "bandera",
+      "tipo": "alias_combo_existente",
+      "target": {
+        "point": 80,
+        "comboId": "bandera"
+      },
+      "name": {
+        "es": "Bandera dominicana con pollo",
+        "en": "Dominican bandera with chicken"
+      },
+      "exactAliases": [
+        "bandera",
+        "la bandera",
+        "bandera dominicana",
+        "bandera con pollo",
+        "dominican bandera",
+        "dominican flag meal"
+      ],
+      "sources": [
+        "catalogo",
+        "combo",
+        "turismo"
+      ],
+      "nutrition": {
+        "status": "estimado_desde_catalogo",
+        "servingGrams": 518,
+        "byServing": {
+          "kcal": 616.6,
+          "protein": 36.73,
+          "carbs": 70.19,
+          "fat": 21.18
+        },
+        "per100g": {
+          "kcal": 119.03,
+          "protein": 7.09,
+          "carbs": 13.55,
+          "fat": 4.09
+        },
+        "note": "Arroz, habichuelas rojas, pollo guisado y ensalada, sin añadir aderezo. Solo para esta variante y porciones. Al registrar usar el combo (o sus filas), nunca el agregado y las filas a la vez."
+      }
+    },
+    {
+      "id": "do-chenchen-propuesto",
+      "tipo": "busqueda_informativa_sin_registro",
+      "name": {
+        "es": "Chenchén",
+        "en": "Chenchén (Dominican cracked corn)"
+      },
+      "exactAliases": [
+        "chenchén",
+        "chenchen",
+        "chenchén dominicano",
+        "chen chen",
+        "dominican cracked corn"
+      ],
+      "sources": [
+        "chenchen"
+      ],
+      "nutrition": {
+        "status": "no_verificada",
+        "per100g": {
+          "kcal": null,
+          "protein": null,
+          "carbs": null,
+          "fat": null
+        }
+      },
+      "note": "Preparación de maíz partido; no confundir con arroz ni asignar macros del maíz seco. La receta varía por líquidos, grasa y rendimiento final."
+    },
+    {
+      "id": "do-domplines-propuesto",
+      "tipo": "busqueda_informativa_sin_registro",
+      "name": {
+        "es": "Domplines dominicanos",
+        "en": "Dominican dumplings (domplines)"
+      },
+      "exactAliases": [
+        "domplín",
+        "domplin",
+        "domplines",
+        "domplines dominicanos",
+        "domplines con bacalao",
+        "domplines con sardinas",
+        "dominican dumplings"
+      ],
+      "sources": [
+        "domplines"
+      ],
+      "nutrition": {
+        "status": "no_verificada",
+        "per100g": {
+          "kcal": null,
+          "protein": null,
+          "carbs": null,
+          "fat": null
+        }
+      },
+      "note": "No usar la composición de la versión con sardinas y longaniza para domplines solos o con bacalao. Solicitar nutrición y peso de la variante exacta."
+    },
+    {
+      "id": "do-arepitas-maiz-propuesto",
+      "tipo": "busqueda_informativa_sin_registro",
+      "name": {
+        "es": "Arepitas fritas de maíz",
+        "en": "Dominican fried corn fritters"
+      },
+      "exactAliases": [
+        "arepita de maíz",
+        "arepitas de maíz",
+        "arepitas de maiz fritas",
+        "arepitas dominicanas de maíz",
+        "dominican corn fritters"
+      ],
+      "sources": [
+        "arepitas"
+      ],
+      "nutrition": {
+        "status": "no_verificada",
+        "per100g": {
+          "kcal": null,
+          "protein": null,
+          "carbs": null,
+          "fat": null
+        }
+      },
+      "note": "No confundir con bollitos de yuca, arepa asada ni arepa dulce de horno. Falta rendimiento cocido y aceite realmente incorporado para calcular una ficha."
+    },
+    {
+      "id": "do-presidente-regular-propuesto",
+      "tipo": "busqueda_informativa_sin_registro",
+      "name": {
+        "es": "Cerveza Presidente Regular (RD)",
+        "en": "Presidente Regular beer (Dominican Republic)"
+      },
+      "exactAliases": [
+        "presidente",
+        "cerveza presidente",
+        "presidente regular",
+        "presidente dominicana",
+        "presidente rd",
+        "presidente beer"
+      ],
+      "sources": [
+        "ab",
+        "cnd"
+      ],
+      "nutrition": {
+        "status": "energia_por_volumen_verificada",
+        "alcoholPercentABV": 4.9,
+        "per100ml": {
+          "kcal": 43,
+          "protein": null,
+          "carbs": null,
+          "fat": null
+        },
+        "per100g": null,
+        "exampleServing": {
+          "ml": 355,
+          "grams": null,
+          "kcal": 152.65,
+          "protein": null,
+          "carbs": null,
+          "fat": null
+        },
+        "note": "No convertir mL a g sin densidad verificada. No inferir macros por calorías ni reutilizar datos de Light o de EE. UU."
+      },
+      "excludeFromMealSuggestions": true
+    }
+  ],
+  "prioridad": {
+    "normalizacion": "NFD, suprimir diacríticos, minúsculas, colapsar espacios, tokenizar palabras completas; nunca aplicar alias por mera subcadena.",
+    "regla": "Aplicar prefijos exactos de la tabla solo a la intención correspondiente. En ausencia de regla, buscar coincidencia literal/alias exacto primero; ante empate, priorizar catálogo local dominicano sobre equivalentes genéricos. No subir un postre o una marca por mera coincidencia parcial. Propuestas sin composición completa no son FoodItem, no aparecen como alimentos registrables y no envían ceros ni colaboran con el conteo.",
+    "ordenEspecial": [
+      {
+        "queries": [
+          "habichuela",
+          "habichuelas",
+          "habichuela guisada",
+          "habichuelas guisadas"
+        ],
+        "prefer": [
+          "do-habichuelas-rojas",
+          "do-habichuelas-negras",
+          "do-habichuelas-blancas"
+        ],
+        "demote": [
+          "do-habichuelas-con-dulce"
+        ]
+      },
+      {
+        "queries": [
+          "habichuelas con dulce",
+          "habichuela con dulce"
+        ],
+        "prefer": [
+          "do-habichuelas-con-dulce"
+        ]
+      },
+      {
+        "queries": [
+          "presidente light",
+          "cerveza presidente light"
+        ],
+        "prefer": [],
+        "exclude": [
+          "do-presidente-regular-propuesto"
+        ],
+        "fallback": "buscar coincidencia Light sin asignar datos de Regular"
+      },
+      {
+        "queries": [
+          "arepitas de yuca",
+          "bollitos de yuca"
+        ],
+        "prefer": [
+          "do-bollitos-yuca"
+        ],
+        "exclude": [
+          "do-arepitas-maiz-propuesto"
+        ]
+      },
+      {
+        "queries": [
+          "arepitas"
+        ],
+        "prefer": [],
+        "disambiguate": [
+          "do-arepitas-maiz-propuesto",
+          "do-bollitos-yuca"
+        ]
+      }
+    ]
+  },
+  "pruebasEsperadas": [
+    [
+      " HABICHUÉLA  ",
+      "do-habichuelas-rojas"
+    ],
+    [
+      "habichuelas con dulce",
+      "do-habichuelas-con-dulce"
+    ],
+    [
+      "bandera",
+      "combo:bandera (solo un resultado lógico)"
+    ],
+    [
+      "chénchén",
+      "do-chenchen-propuesto (no registrable)"
+    ],
+    [
+      "domplines",
+      "do-domplines-propuesto (no registrable)"
+    ],
+    [
+      "arepitas de maiz",
+      "do-arepitas-maiz-propuesto (no registrable)"
+    ],
+    [
+      "arepitas de yuca",
+      "do-bollitos-yuca"
+    ],
+    [
+      "cerveza presidente",
+      "do-presidente-regular-propuesto (no registrable)"
+    ],
+    [
+      "Presidente Light",
+      "no usar datos de Regular"
+    ]
+  ]
+}
