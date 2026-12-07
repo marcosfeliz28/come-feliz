@@ -249,7 +249,7 @@ describe("plans: day 1, the end and pauses", () => {
     return (await synced(w)).services[0];
   }
 
-  it("day 1 is today or tomorrow; the challenge ends 21 days later; it can only be started once", async () => {
+  it("day 1 is today or tomorrow; the challenge ends 28 days later (owner, 7 Dec 2026; it was 21); it can only be started once", async () => {
     const w = world();
     const s = await guideService(w);
     for (const bad of ["2026-09-20", "2026-10-09", "mañana", "2026-02-30"]) {
@@ -257,7 +257,7 @@ describe("plans: day 1, the end and pauses", () => {
     }
     const res = await call(handlePlansActivate, w.env, { serviceId: s.id, startDate: TODAY });
     expect(res.status).toBe(200);
-    expect([res.json.service.state, res.json.service.startDate, res.json.service.endDate]).toEqual(["active", TODAY, "2026-10-21"]);
+    expect([res.json.service.state, res.json.service.startDate, res.json.service.endDate]).toEqual(["active", TODAY, "2026-10-28"]);
     expect(await verifies(res.json.service)).toBe(true);
     const twice = await call(handlePlansActivate, w.env, { serviceId: s.id, startDate: TODAY });
     expect([twice.status, twice.json.error]).toEqual([409, "wrong_state"]);
@@ -269,13 +269,13 @@ describe("plans: day 1, the end and pauses", () => {
     const w = world();
     const s = await guideService(w);
     await call(handlePlansActivate, w.env, { serviceId: s.id, startDate: TODAY });
-    const late = Date.parse("2026-10-18T15:00:00Z");
+    const late = Date.parse("2026-10-25T15:00:00Z");
     const near = (await synced(w, { now: late })).services[0];
-    expect(near.validUntil).toBe(Date.parse("2026-10-22T04:00:00Z")); // end of 21 October in Santo Domingo
-    expect(validUntil("active", "2026-10-21", NOW)).toBe(NOW + OFFLINE_MARGIN_MS);
-    const over = (await synced(w, { now: Date.parse("2026-10-22T12:00:00Z") })).services[0];
+    expect(near.validUntil).toBe(Date.parse("2026-10-29T04:00:00Z")); // end of 28 October in Santo Domingo
+    expect(validUntil("active", "2026-10-28", NOW)).toBe(NOW + OFFLINE_MARGIN_MS);
+    const over = (await synced(w, { now: Date.parse("2026-10-29T12:00:00Z") })).services[0];
     expect(over.state).toBe("finished");
-    expect(over.validUntil).toBe(Date.parse("2026-10-22T12:00:00Z"));
+    expect(over.validUntil).toBe(Date.parse("2026-10-29T12:00:00Z"));
   });
 
   it("a plan pauses once, up to 14 days; the days paused move its last day; a challenge cannot pause", async () => {
@@ -355,7 +355,7 @@ describe("plans: progress events", () => {
       events: [
         { id: "evt-other01", serviceId: notStarted, target: "day:1", done: true, epoch: 0 },
         { id: "evt-epoch01", serviceId: id, target: "day:1", done: true, epoch: 3 },
-        { id: "evt-day0022", serviceId: id, target: "day:22", done: true, epoch: 0 },
+        { id: "evt-day0029", serviceId: id, target: "day:29", done: true, epoch: 0 },
         { id: "evt-badtarg", serviceId: id, target: "rm -rf", done: true, epoch: 0 },
         { id: "evt-good001", serviceId: id, target: "set:2:1:1", done: true, epoch: 0 },
       ],
@@ -365,7 +365,7 @@ describe("plans: progress events", () => {
       { id: "evt-badtarg", reason: "bad_event" },
       { id: "evt-other01", reason: "not_found" },
       { id: "evt-epoch01", reason: "stale_epoch" },
-      { id: "evt-day0022", reason: "bad_day" },
+      { id: "evt-day0029", reason: "bad_day" },
     ]);
     const own = await call(handlePlansEvents, w.env, { events: [{ id: "evt-notstart", serviceId: notStarted, target: "day:1", done: true, epoch: 0 }] }, { as: OTHER });
     expect(own.json.rejected).toEqual([{ id: "evt-notstart", reason: "not_markable" }]);

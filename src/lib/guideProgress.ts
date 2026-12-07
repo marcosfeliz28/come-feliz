@@ -2,7 +2,7 @@ import { dayTarget, GUIDE_DAYS, guideDay, mealTarget, setTarget } from './guideE
 import type { GuideGoal } from './plans';
 
 /*
- * The 21-day challenge's rest timer and end-of-challenge summary (phase A2 leftovers, 5 October 2026).
+ * The challenge's (28 days) rest timer and end-of-challenge summary (phase A2 leftovers, 5 October 2026).
  * Pure functions: the guide screen (src/app/guide.tsx) shows them.
  */
 
@@ -39,7 +39,7 @@ export type GuideSummary = {
   bestStreak: number;
 };
 
-/** What the person did in the 21 days, from their marks. */
+/** What the person did in the challenge's days, from their marks. */
 export function guideSummary(goal: GuideGoal, marks: Marks): GuideSummary {
   const summary: GuideSummary = { daysDone: 0, mealsDone: 0, mealsTotal: 0, setsDone: 0, setsTotal: 0, bestStreak: 0 };
   let streak = 0;
@@ -66,7 +66,7 @@ export function guideSummary(goal: GuideGoal, marks: Marks): GuideSummary {
   return summary;
 }
 
-/** The summary shows once the 21 days are over, or as soon as day 21 is marked as done. */
+/** The summary shows once the challenge's days are over, or as soon as its last day is marked as done. */
 export function showSummary(currentDay: number, marks: Marks): boolean {
   return currentDay > GUIDE_DAYS || !!marks[dayTarget(GUIDE_DAYS)]?.done;
 }

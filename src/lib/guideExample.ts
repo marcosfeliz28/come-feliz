@@ -7,13 +7,14 @@ import type { GuideTemplate, TemplateCatalog } from './guideTemplate';
 import type { Locale, LocalizedText, MacroTotals, MealType } from './types';
 
 /*
- * The EXAMPLE 21-day guide of phase A (proposal v2, section 2): fictitious content to try the day view,
+ * The EXAMPLE 28-day guide of phase A (proposal v2, section 2): fictitious content to try the day view,
  * «Lo comí» and the exercise cards. It is not a validated template: the real ones come from Marcos and
  * replace this file. Foods are built-in foods (their values come from the app's base); the exercises
  * have text only, with room for an animation once there is a licence (section 3).
  */
 
-export const GUIDE_DAYS = 21;
+/** The challenge lasts 28 days (owner, 7 Dec 2026; it was 21). Same as TEMPLATE_DAYS (guideTemplate.ts). */
+export const GUIDE_DAYS = 28;
 /** Version of the example content, kept with the service like a real template version. */
 export const EXAMPLE_TEMPLATE = 'ejemplo-1';
 
@@ -206,7 +207,7 @@ export function exampleTemplate(): GuideTemplate {
       const rest = day % 7 === 0;
       return { rest, meals: mealsFor(goal, day), routine: rest ? REST_ROUTINE : ROUTINES[(day - 1) % ROUTINES.length]! };
     });
-  return { v: 1, id: EXAMPLE_TEMPLATE, title: 'Reto de 21 días (ejemplo)', cut: days('cut'), bulk: days('bulk') };
+  return { v: 1, id: EXAMPLE_TEMPLATE, title: 'Reto de 28 días (ejemplo)', cut: days('cut'), bulk: days('bulk') };
 }
 
 /** The ids a template may use: the built-in foods and the challenge's exercises. */

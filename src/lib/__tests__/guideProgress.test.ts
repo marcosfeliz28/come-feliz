@@ -1,7 +1,7 @@
 /// <reference types="jest" />
 /*
- * The 21-day challenge's rest timer (60 s, «+15 s» up to 5 minutes, counted from the clock) and the
- * summary at the end (days, meals and sets done, best streak; shown after day 21 or once it is done).
+ * The 28-day challenge's rest timer (60 s, «+15 s» up to 5 minutes, counted from the clock) and the
+ * summary at the end (days, meals and sets done, best streak; shown after day 28 or once it is done).
  */
 import { dayTarget, GUIDE_DAYS, guideDay, mealTarget, setTarget } from '../guideExample';
 import { formatRest, guideSummary, REST_MAX, REST_SECONDS, REST_STEP, restExtended, restLeft, showSummary } from '../guideProgress';
@@ -34,7 +34,7 @@ describe('rest timer', () => {
   });
 });
 
-describe('summary at the end of the 21 days', () => {
+describe('summary at the end of the 28 days', () => {
   const allMarks = (goal: 'cut' | 'bulk') => {
     const marks: Record<string, { done: boolean }> = {};
     for (let day = 1; day <= GUIDE_DAYS; day++) {
@@ -58,9 +58,9 @@ describe('summary at the end of the 21 days', () => {
     expect(s.setsTotal).toBeGreaterThan(0);
   });
 
-  it('everything marked: everything done and a 21-day streak', () => {
+  it('everything marked: everything done and a 28-day streak', () => {
     const s = guideSummary('bulk', allMarks('bulk'));
-    expect(s).toEqual({ daysDone: 21, mealsDone: s.mealsTotal, mealsTotal: s.mealsTotal, setsDone: s.setsTotal, setsTotal: s.setsTotal, bestStreak: 21 });
+    expect(s).toEqual({ daysDone: 28, mealsDone: s.mealsTotal, mealsTotal: s.mealsTotal, setsDone: s.setsTotal, setsTotal: s.setsTotal, bestStreak: 28 });
   });
 
   it('the best streak is the longest run of days done; an unmarked day or «not done» breaks it', () => {
@@ -78,10 +78,12 @@ describe('summary at the end of the 21 days', () => {
     expect([s.mealsDone, s.setsDone, s.daysDone]).toEqual([1, 1, 0]);
   });
 
-  it('shows after day 21, or once day 21 is done', () => {
+  it('shows after day 28, or once day 28 is done', () => {
     expect(showSummary(21, {})).toBe(false);
-    expect(showSummary(22, {})).toBe(true);
-    expect(showSummary(21, { [dayTarget(21)]: { done: true } })).toBe(true);
-    expect(showSummary(5, { [dayTarget(20)]: { done: true } })).toBe(false);
+    expect(showSummary(28, {})).toBe(false);
+    expect(showSummary(29, {})).toBe(true);
+    expect(showSummary(28, { [dayTarget(28)]: { done: true } })).toBe(true);
+    expect(showSummary(21, { [dayTarget(21)]: { done: true } })).toBe(false);
+    expect(showSummary(5, { [dayTarget(27)]: { done: true } })).toBe(false);
   });
 });

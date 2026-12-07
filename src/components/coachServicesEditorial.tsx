@@ -14,7 +14,7 @@ import { useDense } from './ui';
 import { ScreenImage } from './ScreenImage';
 
 /**
- * Building blocks of «Retos y planes», «Reto de 21 días» and «Plan personalizado» (Sesión 2 designs 23 to 28, 56 to 58):
+ * Building blocks of «Retos y planes», «Reto de 28 días» and «Plan personalizado» (Sesión 2 designs 23 to 28, 56 to 58):
  * a plain editorial page with a back bar, an eyebrow, a serif title, hairline-separated rows, bullet lists, a collapsible
  * block and the expected price. Colors are the `ed*` tokens, so light and dark share one layout.
  */

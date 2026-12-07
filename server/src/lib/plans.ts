@@ -18,10 +18,13 @@ export type PlanProduct =
   | "gluteos_12"
   | "gluteos_16";
 
-/** Store product id → app product id, kind and length in days. */
+/** Length of a challenge (owner, 7 Dec 2026: 28 days, it was 21); the app's TEMPLATE_DAYS and GUIDE_DAYS say the same. */
+export const GUIDE_DAYS = 28;
+
+/** Store product id → app product id, kind and length in days. The store ids never change. */
 export const PLAN_PRODUCTS: Readonly<Record<string, { product: PlanProduct; kind: PlanKind; days: number }>> = {
-  comefeliz_reto_secado: { product: "guide_cut", kind: "guide", days: 21 },
-  comefeliz_reto_aumento: { product: "guide_bulk", kind: "guide", days: 21 },
+  comefeliz_reto_secado: { product: "guide_cut", kind: "guide", days: GUIDE_DAYS },
+  comefeliz_reto_aumento: { product: "guide_bulk", kind: "guide", days: GUIDE_DAYS },
   comefeliz_plan_4: { product: "plan_4", kind: "plan", days: 28 },
   comefeliz_plan_8: { product: "plan_8", kind: "plan", days: 56 },
   comefeliz_plan_12: { product: "plan_12", kind: "plan", days: 84 },

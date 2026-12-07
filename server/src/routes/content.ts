@@ -1,5 +1,5 @@
 /**
- * The 21-day challenge as Marcos publishes it (docs/CENTRAL_COACH.md, batch C7; app: src/lib/guideTemplate.ts).
+ * The 28-day challenge as Marcos publishes it (docs/CENTRAL_COACH.md, batch C7; app: src/lib/guideTemplate.ts).
  *
  *   POST /v1/coach-app/template-put { template } → { ok, id, publishedAt }   (coach's program, signed)
  *   GET  /v1/content/guide-template               → { body, signature, publishedAt } or 404 none
@@ -12,7 +12,7 @@ import { type Env, perIpHourlyLimit } from "../env";
 import { bytesToBase64Url } from "../lib/base64url";
 import { hourBucket } from "../lib/dates";
 import { HttpError, isRecord, json, limiterIp, rateLimited } from "../lib/http";
-import { signingKey } from "../lib/plans";
+import { GUIDE_DAYS, signingKey } from "../lib/plans";
 import { reserveAttempt } from "../lib/usage";
 import { type ChatDeps, coachRequest } from "./chat";
 
@@ -26,10 +26,10 @@ export async function handleTemplatePut(request: Request, env: Env, deps: ChatDe
   if (!isRecord(t) || t.v !== 1 || typeof t.id !== "string" || !/^[a-z0-9-]{3,40}$/.test(t.id) || typeof t.title !== "string") {
     throw new HttpError(400, "bad_request", "El reto no es válido.");
   }
-  if (!Array.isArray(t.cut) || t.cut.length !== 21 || (t.bulk !== undefined && (!Array.isArray(t.bulk) || t.bulk.length !== 21))) {
-    throw new HttpError(400, "bad_request", "El reto debe tener 21 días.");
+  if (!Array.isArray(t.cut) || t.cut.length !== GUIDE_DAYS || (t.bulk !== undefined && (!Array.isArray(t.bulk) || t.bulk.length !== GUIDE_DAYS))) {
+    throw new HttpError(400, "bad_request", `El reto debe tener ${GUIDE_DAYS} días.`);
   }
-  if (t.messages !== undefined && (!Array.isArray(t.messages) || t.messages.length !== 21 || t.messages.some((m) => typeof m !== "string" || m.length > 600))) {
+  if (t.messages !== undefined && (!Array.isArray(t.messages) || t.messages.length !== GUIDE_DAYS || t.messages.some((m) => typeof m !== "string" || m.length > 600))) {
     throw new HttpError(400, "bad_request", "Los mensajes del reto no son válidos.");
   }
   const body = JSON.stringify(t);

@@ -10,6 +10,7 @@ import { answerText, type Answer } from '../../../src/lib/intakeForm';
 import { exerciseNameIndex } from '../../../src/lib/ownExercises';
 import { isPlanTemplateId, PLAN_TEMPLATE_LABELS, planTemplate, templatesForWeeks } from '../../../src/lib/planTemplates';
 import { type PlanContent } from '../../../src/lib/planContent';
+import { LEGACY_TEMPLATE_DAYS, TEMPLATE_DAYS } from '../../../src/lib/guideTemplate';
 import { COACH_IDS, COACHES, coachIdOf, filterByCoach, isCoachFilter, type CoachFilter, type CoachId } from '../../../src/lib/coaches';
 import { byUrgency, CHANGES_MAX, draftHasContent, draftToPlan, emptyDay, emptyDraft, groupServices, MEAL_NAMES as PLAN_MEALS, planProblem, planToDraft, productLabel, SERVICE_STATE_NAMES, todoCountdown, versionDraftToPlan, templateToDraft, type DayDraft, type LibraryExercise, type PlanDraft } from '../todoPlans';
 
@@ -730,21 +731,26 @@ function editor(t: Thread, e: { id: string | null; plan: Plan }): HTMLElement {
 }
 
 
-/* ---------- the 21-day challenge for everyone (batch C7) ---------- */
+/* ---------- the 28-day challenge for everyone (batch C7) ---------- */
 
 type TItem = { food: string; grams: number };
 type TMeal = { meal: 'breakfast' | 'lunch' | 'snack' | 'dinner'; items: TItem[] };
 type TRoutine = { exercise: string; sets: number; reps?: number; seconds?: number; minutes?: number; perSide?: boolean };
 type TDay = { rest: boolean; meals: TMeal[]; routine: TRoutine[] };
 type Template = { v: 1; id: string; title: string; cut: TDay[]; bulk?: TDay[]; messages?: string[] };
-type Catalog = { template: Template; source: 'published' | 'example'; foods: { id: string; name: string }[]; exercises: { id: string; name: string }[] };
+const CHALLENGE_SOURCE_LABELS: Record<Catalog['source'], string> = {
+  published: 'Versión publicada',
+  example: 'Ejemplo (todavía no has publicado)',
+  extended: `Tu reto publicado era de ${LEGACY_TEMPLATE_DAYS} días: los días ${LEGACY_TEMPLATE_DAYS + 1} a ${TEMPLATE_DAYS} vienen del ejemplo. Revísalos y vuelve a publicar.`,
+};
+type Catalog = { template: Template; source: 'published' | 'example' | 'extended'; foods: { id: string; name: string }[]; exercises: { id: string; name: string }[] };
 
 const MEAL_NAMES: Record<TMeal['meal'], string> = { breakfast: 'Desayuno', lunch: 'Almuerzo', snack: 'Merienda', dinner: 'Cena' };
 let challenge: Catalog | null = null;
 let challengeDay = 1;
 
 function challengeButton(): HTMLElement {
-  const b = el('button', { class: 'ghost', textContent: '🏆 Reto de 21 días' });
+  const b = el('button', { class: 'ghost', textContent: `🏆 Reto de ${TEMPLATE_DAYS} días` });
   b.onclick = async () => {
     section = 'challenge';
     current = null;
@@ -769,7 +775,7 @@ async function challengePane(): Promise<HTMLElement> {
   const title = el('input', { value: t.title, maxLength: 80 });
   title.oninput = () => (t.title = title.value);
   const picker = el('div', { class: 'row' });
-  for (let d = 1; d <= 21; d++) {
+  for (let d = 1; d <= TEMPLATE_DAYS; d++) {
     const b = el('button', { class: d === challengeDay ? '' : 'ghost', textContent: String(d) });
     b.onclick = () => {
       challengeDay = d;
@@ -778,7 +784,7 @@ async function challengePane(): Promise<HTMLElement> {
     picker.append(b);
   }
   // Marcos's message for this day: the phone shows it on that day of the challenge (coaching improvement 3).
-  const messages = (t.messages ??= Array.from({ length: 21 }, () => ''));
+  const messages = (t.messages ??= Array.from({ length: TEMPLATE_DAYS }, () => ''));
   const message = el('textarea', { rows: 3, value: messages[challengeDay - 1] ?? '', maxLength: 600, placeholder: 'Mensaje para este día (opcional). Ej.: «¡Día 1! Hoy empieza. Anota todo, aunque no sea perfecto.»' });
   message.setAttribute('aria-label', `Mensaje del día ${challengeDay}`);
   const warn = el('p', { class: 'error', role: 'status' });
@@ -896,7 +902,7 @@ async function challengePane(): Promise<HTMLElement> {
     void renderMain();
   };
   return el('section', { class: 'chat' },
-    el('header', {}, el('h2', { textContent: 'Reto de 21 días' }), el('span', { class: 'muted', textContent: c.source === 'published' ? 'Versión publicada' : 'Ejemplo (todavía no has publicado)' }), back),
+    el('header', {}, el('h2', { textContent: `Reto de ${TEMPLATE_DAYS} días` }), el('span', { class: 'muted', textContent: CHALLENGE_SOURCE_LABELS[c.source] }), back),
     el('div', { class: 'log' }, list, el('label', {}, 'Título ', title), picker, el('h2', { textContent: `Día ${challengeDay}` }), el('label', {}, rest, ' Día de descanso activo'), el('div', { class: 'msg wide' }, el('strong', { textContent: '💬 Mensaje de Marcos para este día' }), message, warn), meals, routine, el('p', { class: 'muted', textContent: 'Las cantidades son para Secado; Aumento come un 30 % más de lo mismo, como hasta ahora.' })),
     el('div', { class: 'compose' }, el('div', { class: 'row' }, publish, errorLine())),
   );
@@ -1192,7 +1198,7 @@ function versionSection(s: TodoService, body: HTMLElement, buttons: HTMLElement[
   const now = typeof known === 'number' ? `Versión entregada: ${known}.` : known === 'failed' ? 'No se pudo abrir el plan entregado.' : 'Abriendo el plan entregado…';
   body.append(el('p', { class: 'muted', textContent: now }));
   if (!draft || draft.version === undefined) {
-    body.append(el('p', { class: 'muted', textContent: 'Para ajustar el plan (cada 3 o 4 semanas, o un cambio menor), crea una versión nueva: el cliente verá la última con tu nota «Qué cambió» y podrá consultar las anteriores.' }));
+    body.append(el('p', { class: 'muted', textContent: 'Para ajustar el plan (cada 28 días, o un cambio menor), crea una versión nueva: el cliente verá la última con tu nota «Qué cambió» y podrá consultar las anteriores.' }));
     const fresh = el('button', { textContent: 'Nueva versión' });
     fresh.onclick = async () => {
       fresh.disabled = true;

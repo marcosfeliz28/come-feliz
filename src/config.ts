@@ -12,7 +12,7 @@ export const BRAND = {
   coachInitials: 'MF',
   /** Country code + number, digits only (wa.me format). */
   whatsappNumber: '18296101655',
-  /** The separate WhatsApp line of the 21-day challenges (marcosfeliz.com): never mixed with coaching. */
+  /** The separate WhatsApp line of the 28-day challenges (marcosfeliz.com): never mixed with coaching. */
   whatsappChallenges: '18096717597',
   whatsappDisplay: '+1 (829) 610-1655',
   /**

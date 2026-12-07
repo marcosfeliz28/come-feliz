@@ -1,6 +1,6 @@
 /// <reference types="jest" />
 /*
- * The example 21-day guide of phase A: every day has its meals and routine, every food exists in the
+ * The example 28-day guide of phase A: every day has its meals and routine, every food exists in the
  * app's base, «Aumento» eats more than «Secado», and «Lo comí» writes a fixed copy of the nutrients.
  */
 import {
@@ -21,7 +21,7 @@ const days = Array.from({ length: GUIDE_DAYS }, (_, i) => i + 1);
 const dayKcal = (goal: GuideGoal, day: number) => guideDay(goal, day).meals.reduce((sum, m) => sum + mealTotals(m, 'es').kcal, 0);
 
 describe('example guide', () => {
-  it('21 days, each with four meals of known foods and a routine of known exercises', () => {
+  it('28 days (owner, 7 Dec 2026; it was 21), each with four meals of known foods and a routine of known exercises', () => {
     for (const goal of ['cut', 'bulk'] as const) {
       for (const day of days) {
         const d = guideDay(goal, day);
@@ -32,11 +32,12 @@ describe('example guide', () => {
       }
     }
     expect(() => guideDay('cut', 0)).toThrow('guide_day:0');
-    expect(() => guideDay('cut', 22)).toThrow('guide_day:22');
+    expect(GUIDE_DAYS).toBe(28);
+    expect(() => guideDay('cut', 29)).toThrow('guide_day:29');
   });
 
   it('every seventh day is active rest', () => {
-    expect(days.filter((d) => guideDay('cut', d).rest)).toEqual([7, 14, 21]);
+    expect(days.filter((d) => guideDay('cut', d).rest)).toEqual([7, 14, 21, 28]);
     expect(guideDay('bulk', 14).routine.map((r) => r.exercise)).toEqual(['walk']);
   });
 

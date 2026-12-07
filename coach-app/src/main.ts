@@ -18,7 +18,7 @@ import { coachByClient, coachIdOf, isCoachFilter, isCoachId, type CoachFilter } 
 import { toDateKey } from '../../src/lib/dates';
 import { LOCAL_FOODS } from '../../src/data/foods-latam';
 import { EXERCISES, exampleTemplate, templateCatalog } from '../../src/lib/guideExample';
-import { parseGuideTemplate } from '../../src/lib/guideTemplate';
+import { extendLegacyTemplate, parseGuideTemplate } from '../../src/lib/guideTemplate';
 import { cleanByClient, cleanNote, cleanReplies, cleanTags, DEFAULT_REPLIES, isClientId, needsAttention } from './clientCare';
 import { checkClientKey, ClientKeyChanged, CoachClient, createCoachKeys, DEFAULT_SERVER, parseCoachKeys, publicKeys, samePlanApartFromPdf, ServerError, type ClientKeyBook, type ClientKeyChange, type CoachKeys, type CoachService } from './core';
 import { cleanDraft, cleanDrafts, draftHasContent, DRAFT_LIMITS, intakeLocale, planProblem, type PlanDraft } from './todoPlans';
@@ -522,13 +522,16 @@ function registerIpc(): void {
     const foods = LOCAL_FOODS.map((f) => ({ id: f.id, name: f.name.es })).sort((a, b) => a.name.localeCompare(b.name, 'es'));
     const exercises = EXERCISES.map((e) => ({ id: e.id, name: e.name.es }));
     let template = exampleTemplate();
-    let source: 'published' | 'example' = 'example';
+    let source: 'published' | 'example' | 'extended' = 'example';
     try {
       const res = await fetch(`${settings.server}/v1/content/guide-template`);
       if (res.ok) {
         const served = (await res.json()) as { body: string };
-        template = parseGuideTemplate(JSON.parse(served.body), templateCatalog());
-        source = 'published';
+        const raw: unknown = JSON.parse(served.body);
+        // A challenge published when it lasted 21 days: opened with days 22 to 28 from the example, to review and publish.
+        const legacy = extendLegacyTemplate(raw, template);
+        template = parseGuideTemplate(legacy ?? raw, templateCatalog());
+        source = legacy ? 'extended' : 'published';
       }
     } catch {
       // Offline or nothing published: start from the example.

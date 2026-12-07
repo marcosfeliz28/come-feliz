@@ -21,7 +21,7 @@ export const CHAT_LIMITS = {
   coachRequestsPerHour: 2000,
   planChars: 200_000,
   plansPerClient: 50,
-  /** Versions kept per plan (point 48): about one every 3–4 weeks, so 30 is more than any plan of 16 weeks needs. */
+  /** Versions kept per plan (point 48): about one every 28 days, so 30 is more than any plan of 16 weeks needs. */
   planVersions: 30,
   /** A PDF travels as small sealed parts (a D1 row holds at most 2 MB): each part is a box of at most this many characters. */
   pdfPartChars: 530_000,
@@ -134,7 +134,7 @@ export async function acceptCoachTimestamp(db: D1Database, ts: number): Promise<
 export const CHAT_GRACE_DAYS = 30;
 
 /**
- * Whether this client may use the chat: a personalized plan («plan», not a 21-day challenge) that is bought and not
+ * Whether this client may use the chat: a personalized plan («plan», not a 28-day challenge) that is bought and not
  * refunded or declared not viable: waiting for the form, in review, delivered, active or paused, or finished less
  * than CHAT_GRACE_DAYS ago. Read from the server's own tables, never from the phone.
  */

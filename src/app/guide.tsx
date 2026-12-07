@@ -78,7 +78,7 @@ async function newEvent(epoch = 0): Promise<EventMeta> {
 }
 
 /**
- * The 21-day guide, day by day (proposal v2, section 2; phase A), in the area's style: the EXAMPLE
+ * The 28-day guide, day by day (proposal v2, section 2; phase A), in the area's style: the EXAMPLE
  * guide, with the day's two rings, «Lo comí» (a fixed copy in the diary, portion and undo), the routine
  * as text cards and «day done». Every mark is an event in a queue that sends nothing yet.
  */
@@ -749,7 +749,7 @@ export function RestTimer({ endsAt, onExtend, onEnd }: { endsAt: number; onExten
   );
 }
 
-/** What the person did in the 21 days: shown once they are over, or as soon as day 21 is done. */
+/** What the person did in the challenge: shown once its days are over, or as soon as the last day is done. */
 function SummaryCard({ goal, marks, finished }: { goal: GuideGoal; marks: Record<string, Mark>; finished: boolean }) {
   const { t } = useTranslation();
   const s = guideSummary(goal, marks);

@@ -107,7 +107,7 @@ describe('refunds: plans', () => {
   });
 });
 
-describe('refunds: the 21-day challenge', () => {
+describe('refunds: the 28-day challenge', () => {
   it('not started: all of it when asked; started: nothing (it can be started again once)', () => {
     expect(refundFor(guide({ state: 'assigned' }))).toEqual({ rule: 'guide_not_started', cents: 3000, full: true, withoutAsking: false });
     expect(refundFor(guide({ state: 'paid' })).cents).toBe(3000);

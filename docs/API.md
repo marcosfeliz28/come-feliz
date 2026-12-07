@@ -982,12 +982,12 @@ Tablas `chat_keys`, `chat_messages` y `coach_app_state` (migración 0015).
 - **Comprobación:** la app y el programa comprueban el plan con `parsePlanContent`.
 - **Aviso al teléfono:** «Marcos Feliz te envió un plan.», sin el contenido.
 
-## Reto de 21 días publicado (`/v1/content/guide-template`)
+## Reto de 28 días publicado (`/v1/content/guide-template`)
 
 Tanda C7 de `docs/CENTRAL_COACH.md`. Migración 0017, tabla `content_templates`.
 
 - **`POST /v1/coach-app/template-put`** `{ template }`. Solo el programa del coach, con firma; no depende de `CHAT_ENABLED`.
-  - Guarda una versión nueva del reto: 21 días de Secado (y opcionalmente de Aumento), cada uno con sus comidas (alimentos de la app y gramos) y su rutina (ejercicios del reto con series y repeticiones, segundos o minutos).
+  - Guarda una versión nueva del reto: 28 días de Secado (21 hasta el 7 de diciembre de 2026: un reto publicado de 21 días ya no se acepta; la Central lo abre con los días 22 a 28 del ejemplo para revisarlo y publicarlo otra vez) (y opcionalmente de Aumento), cada uno con sus comidas (alimentos de la app y gramos) y su rutina (ejercicios del reto con series y repeticiones, segundos o minutos).
   - Tamaño máximo: 300 000 caracteres.
 - **`GET /v1/content/guide-template`**. Pública y sin datos personales.
   - Devuelve `{ body, signature, publishedAt }`, o `404` si no hay ninguno publicado.

@@ -16,7 +16,7 @@ Probar en local: `cd web/landing && python3 -m http.server 8765`.
 | Agua y peso | Registro y evolución a tu ritmo | Log and trend at your own pace |
 | Entrenamiento | Ejercicios con video y pasos, rutinas propias, ejercicios propios | Exercise library with video, own routines, own exercises |
 | Suplementos | Más de 500 fichas con fuentes oficiales; información, no receta | 500+ sheets with official sources; information, not a prescription |
-| Retos de 21 días | Tres semanas para crear el hábito | Three weeks to build the habit |
+| Retos de 28 días | Cuatro semanas para crear el hábito | Four weeks to build the habit |
 | Foto con IA | Opcional, solo con aceptación previa | Optional, only after consent |
 | Con Marcos | Plan personalizado de 4, 8, 12 o 16 semanas y chat (próximamente). «Precio en la app» | Personalized plan 4/8/12/16 weeks and chat (coming soon). «Price in the app» |
 | Privacidad | Diario, agua, peso, perfil, rutinas y fotos de progreso se quedan en el teléfono; sale solo lo que la persona usa (foto con IA, compras, anuncios del plan gratis, WhatsApp) | Same, in English |

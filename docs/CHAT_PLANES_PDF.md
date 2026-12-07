@@ -24,7 +24,7 @@ Pedido del dueño (29 de noviembre de 2026): que los clientes puedan hablar con 
 - Se exige en `key`, `send`, `list`, `read` y `file`. Sin plan: 403 `plan_required`. No se exigen `/v1/chat/plans` (dietas ya entregadas) ni `info` (solo dos llaves públicas): así «Mi plan» sigue mostrando las dietas entregadas aunque el chat esté cerrado (plan vencido hace más de 30 días o reembolsado).
 - «Esperando el formulario» y «en revisión» deben pasar: el cliente registra su llave del chat para mandar el formulario de salud.
 - La app solo muestra la pantalla «Disponible con un plan» (botón «Ver planes», va a Servicios/Planes) cuando el servidor responde `plan_required`.
-- **Pregunta para Marcos:** ¿los retos de 21 días también tienen chat? Hoy no (pidió «los planes»). Cambiarlo es una línea en `chatEligible`.
+- **Pregunta para Marcos:** ¿los retos de 28 días también tienen chat? Hoy no (pidió «los planes»). Cambiarlo es una línea en `chatEligible`.
 - **Pregunta para Marcos:** ¿30 días de chat después de terminar el plan? Está en `CHAT_GRACE_DAYS`.
 
 ### b) PDF de Marcos dentro de la conversación

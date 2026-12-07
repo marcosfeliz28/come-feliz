@@ -2,20 +2,25 @@ import type { GuideMeal, RoutineItem } from './guideExample';
 import type { MealType } from './types';
 
 /*
- * The 21-day challenge as Marcos writes it in his desktop program (docs/CENTRAL_COACH.md, batch C7): one day per
+ * The 28-day challenge (owner, 7 Dec 2026; it was 21) as Marcos writes it in his desktop program (docs/CENTRAL_COACH.md, batch C7): one day per
  * entry with its meals (built-in foods and grams) and its routine (the challenge's exercises with sets and
  * repetitions, seconds or minutes). The server publishes it signed with PLANS_SIGNING_KEY; the app checks the
  * signature and this shape before using it instead of the example (guideExample.ts). «Aumento» is derived from
  * these days as before (more of the same), unless the template brings its own.
  */
 
-export const TEMPLATE_DAYS = 21;
+export const TEMPLATE_DAYS = 28;
+/**
+ * A challenge published before it lasted 28 days has 21: the app no longer accepts it (it falls back to the example) and
+ * the Central opens it with days 22 to 28 filled from the example, for Marcos to review and publish again.
+ */
+export const LEGACY_TEMPLATE_DAYS = 21;
 export const TEMPLATE_SIGNED_PREFIX = 'come-feliz/guide-template/v1';
 const MEALS: readonly MealType[] = ['breakfast', 'lunch', 'snack', 'dinner'];
 
 export type TemplateDay = { rest: boolean; meals: GuideMeal[]; routine: RoutineItem[] };
 /**
- * `messages`: Marcos's message for each day (coaching improvement 3, «mensajes automáticos»), 21 entries, '' for a day
+ * `messages`: Marcos's message for each day (coaching improvement 3, «mensajes automáticos»), TEMPLATE_DAYS entries, '' for a day
  * without one. The phone shows it on that day of the challenge, without Marcos having to be online.
  */
 export type GuideTemplate = { v: 1; id: string; title: string; cut: TemplateDay[]; bulk?: TemplateDay[]; messages?: string[] };
@@ -86,7 +91,7 @@ export function parseGuideTemplate(raw: unknown, cat: TemplateCatalog): GuideTem
   return { v: 1, id: t.id as string, title: (t.title as string).trim(), cut, ...(bulk ? { bulk } : {}), ...(messages ? { messages } : {}) };
 }
 
-/** 21 texts ('' = no message that day); left out when every day is empty. */
+/** TEMPLATE_DAYS texts ('' = no message that day); left out when every day is empty. */
 function parseMessages(raw: unknown): string[] | undefined {
   if (!Array.isArray(raw) || raw.length !== TEMPLATE_DAYS) return fail('messages');
   const out = raw.map((m, i) => {
@@ -98,3 +103,21 @@ function parseMessages(raw: unknown): string[] | undefined {
 
 /** The exact text the server signs: the prefix and the template's JSON as published (byte for byte). */
 export const templateSignedText = (body: string) => `${TEMPLATE_SIGNED_PREFIX}\n${body}`;
+
+/**
+ * A challenge published when it lasted LEGACY_TEMPLATE_DAYS (21) days, made TEMPLATE_DAYS long with the missing days (and
+ * Aumento's, if it has its own) taken from `example`, and no message on them; null when `raw` is not such a challenge. It
+ * is only a starting point for the Central: the result still goes through parseGuideTemplate and must be published again.
+ */
+export function extendLegacyTemplate(raw: unknown, example: GuideTemplate): unknown {
+  if (typeof raw !== 'object' || raw === null) return null;
+  const t = raw as Record<string, unknown>;
+  if (!Array.isArray(t.cut) || t.cut.length !== LEGACY_TEMPLATE_DAYS) return null;
+  const pad = <T,>(days: readonly T[], from: readonly T[]): T[] => [...days, ...from.slice(days.length, TEMPLATE_DAYS)];
+  return {
+    ...t,
+    cut: pad(t.cut, example.cut),
+    ...(Array.isArray(t.bulk) ? { bulk: pad(t.bulk, example.bulk ?? example.cut) } : {}),
+    ...(Array.isArray(t.messages) ? { messages: [...t.messages, ...Array.from({ length: TEMPLATE_DAYS - t.messages.length }, () => '')] } : {}),
+  };
+}

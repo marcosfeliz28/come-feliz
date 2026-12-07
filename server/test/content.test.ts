@@ -8,6 +8,7 @@ import { CoachClient, createCoachKeys, publicKeys } from "../../coach-app/src/co
 import { exampleTemplate, templateCatalog } from "../../src/lib/guideExample";
 import { verifyPublishedTemplate } from "../../src/lib/guideTemplateSync";
 import { bytesToBase64Url } from "../src/lib/base64url";
+import { GUIDE_DAYS } from "../src/lib/plans";
 import { handleGuideTemplate, handleTemplatePut } from "../src/routes/content";
 import { makeEnv, NOW } from "./helpers/setup";
 
@@ -28,7 +29,7 @@ describe("published challenge", () => {
 
     const fetchImpl = (async (url: string, init?: RequestInit) => handleTemplatePut(new Request(url, init), env, { now: () => NOW })) as unknown as typeof fetch;
     const program = new CoachClient("https://w.test", coachKeys, random, fetchImpl, () => NOW);
-    const template = { ...exampleTemplate(), id: "marcos-nov-2026", title: "Reto Come Feliz", messages: Array.from({ length: 21 }, (_, i) => (i === 0 ? "¡Día 1! Hoy empieza." : "")) };
+    const template = { ...exampleTemplate(), id: "marcos-nov-2026", title: "Reto Come Feliz", messages: Array.from({ length: GUIDE_DAYS }, (_, i) => (i === 0 ? "¡Día 1! Hoy empieza." : "")) };
     template.cut[0]!.routine = [{ exercise: "squat", sets: 4, reps: 15 }];
     await program.request("/v1/coach-app/template-put", { template });
 
@@ -39,6 +40,9 @@ describe("published challenge", () => {
     expect(t!.messages?.[0]).toBe("¡Día 1! Hoy empieza.");
     // Messages of the wrong shape are refused by the server.
     await expect(program.request("/v1/coach-app/template-put", { template: { ...template, messages: ["solo uno"] } })).rejects.toMatchObject({ status: 400 });
+    // A challenge of the old length (21 days) is refused: it lasts 28 days now (owner, 7 Dec 2026).
+    expect(GUIDE_DAYS).toBe(28);
+    await expect(program.request("/v1/coach-app/template-put", { template: { ...template, cut: template.cut.slice(0, 21), messages: undefined } })).rejects.toMatchObject({ status: 400 });
 
     // A changed byte, another key, or an unknown food: not used.
     expect(verifyPublishedTemplate({ ...served, body: served.body.replace("Reto Come Feliz", "Reto falso") }, publicKey, templateCatalog())).toBeNull();
