@@ -30,7 +30,7 @@ export const SW15_APPROXIMATE = ['soleo', 'lumbar', 'abductores', 'aductores'] a
 
 /** Match reviewed labels, never an inferred neighbour, sport, or arbitrary substring ("tibial" != "isquiotibiales"). */
 const LABELS: Readonly<Record<string, RegExp>> = {
-  'deltoide-frontal': /\bdeltoides? anteriores?\b/,
+  'deltoide-frontal': /\bdeltoides? anterior(es)?\b/,
   pectoral: /\b(pectorales?|pecho)\b/,
   biceps: /\bbiceps\b/,
   antebrazo: /\bantebrazos?\b/,
@@ -38,8 +38,8 @@ const LABELS: Readonly<Record<string, RegExp>> = {
   abdomen: /\b(abdomen|abdominal(?:es)?)\b/,
   cuadriceps: /\bcuadriceps\b/,
   soleo: /\bsoleos?\b/,
-  'deltoide-lateral': /\bdeltoides? laterales?\b/,
-  'deltoide-posterior': /\bdeltoides? posteriores?\b/,
+  'deltoide-lateral': /\bdeltoides? lateral(es)?\b/,
+  'deltoide-posterior': /\bdeltoides? posterior(es)?\b/,
   triceps: /\btriceps\b/,
   dorsal: /\b(dorsal|dorsales)\b/,
   abductores: /\bgluteos? (medio|menor)\b/,

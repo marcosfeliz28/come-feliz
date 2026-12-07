@@ -379,6 +379,16 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     expect(sw15RegionExercises('abductores', 'all', 'es').map((e) => e.id).sort()).toEqual([
       'abduccion-en-maquina', 'cf-sw15-banded-fire-hydrant', 'cf-sw15-banded-lateral-walk', 'cf-sw15-banded-standing-hip-abduction', 'cf-sw15-side-lying-hip-abduction',
     ]);
+    // Every one of the 28 approved pairs is reachable from exactly its zone; singular labels («Deltoides lateral/posterior») count too.
+    const zonesOf: Record<string, string[]> = {};
+    for (const r of [...sw15ActiveRegions('front'), ...sw15ActiveRegions('back')]) {
+      for (const e of sw15RegionExercises(r.id, 'all', 'es')) if (e.id.startsWith('cf-sw15-')) (zonesOf[e.id] ??= []).push(r.id);
+    }
+    expect(Object.keys(zonesOf).sort()).toEqual(Object.keys(SW15_APPROVED_CATALOG_POSES).sort());
+    expect(zonesOf['cf-sw15-cable-lateral-raise']).toEqual(['deltoide-lateral']);
+    expect(zonesOf['cf-sw15-band-pull-apart']).toEqual(['deltoide-posterior']);
+    expect(sw15RegionExercises('deltoide-lateral', 'all', 'es')).toHaveLength(5);
+    expect(sw15RegionExercises('deltoide-posterior', 'all', 'es')).toHaveLength(4);
   });
 
   it.each([['front', 'tibial', 'Tibial anterior'], ['back', 'trapecio', 'Trapecio']])('ignora una zona inactiva por enlace y no ofrece resultados (%s)', async (side, zone, name) => {
