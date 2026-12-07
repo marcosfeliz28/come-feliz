@@ -168,6 +168,8 @@ async function renderBackup(): Promise<void> {
 
 async function renderMain(): Promise<void> {
   threads = (await call<Thread[]>('chat:threads')) ?? threads;
+  // The selected client follows the fresh list: its key (and a key change) must never come from an old copy.
+  if (current) current = threads.find((t) => t.client === current!.client) ?? current;
   const q = search.trim().toLowerCase();
   const shown = q ? threads.filter((t) => (t.name ?? shortId(t.client)).toLowerCase().includes(q) || t.tags.some((g) => g.includes(q))) : threads;
   const urgent = shown.filter((t) => t.attention).sort((a, b) => a.attention!.order - b.attention!.order);

@@ -6,6 +6,7 @@
  */
 import { describe, expect, it } from "vitest";
 
+import { latestMessages } from "../../coach-app/src/assistantMain";
 import { checkClientKey, ClientKeyChanged, CoachClient, createCoachKeys, parseCoachKeys, type ClientKeyBook } from "../../coach-app/src/core";
 import { encodeText } from "../../src/lib/chatPayload";
 import { generateBoxKeys, open, safetyCode, seal } from "../../src/lib/e2e";
@@ -98,6 +99,13 @@ describe("client keys on first use (B1)", () => {
     expect(res.messages.map((m) => [m.ok, m.text])).toEqual([[true, "del cliente"], [false, undefined]]);
     expect(res.keyChange?.offeredCode).toBe(safetyCode(swapped.publicKey));
     expect(book.data.c1).toBe(phone.publicKey);
+  });
+
+  it("the assistant is told the key changed, so it leaves those messages for after the key is accepted", async () => {
+    const { client } = program(memoryBook({ c1: phone.publicKey }), () => ({ clientKey: swapped.publicKey, more: false, messages: [] }));
+    expect((await latestMessages(client, "c1")).keyChanged).toBe(true);
+    const same = program(memoryBook({ c1: phone.publicKey }), () => ({ clientKey: phone.publicKey, more: false, messages: [] }));
+    expect((await latestMessages(same.client, "c1")).keyChanged).toBe(false);
   });
 
   it("a first look at the messages remembers the key", async () => {

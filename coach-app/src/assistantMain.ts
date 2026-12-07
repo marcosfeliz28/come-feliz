@@ -27,9 +27,9 @@ export type AssistantHost = {
  * The newest messages of a client (up to ~60): ONE request for the most recent window (`latest`), never paging
  * from the start of the thread (audit G03: with 20 pages of history a crisis word in the last message was missed).
  */
-export async function latestMessages(client: CoachClient, id: string): Promise<{ messages: OpenedMessage[]; clientKey: string }> {
+export async function latestMessages(client: CoachClient, id: string): Promise<{ messages: OpenedMessage[]; clientKey: string; keyChanged: boolean }> {
   const res = await client.messages(id, 0, { latest: true });
-  return { messages: res.messages.slice(-60), clientKey: res.clientKey };
+  return { messages: res.messages.slice(-60), clientKey: res.clientKey, keyChanged: res.keyChange !== undefined };
 }
 
 /** Said in Marcos's words: the assistant has its own switches on the server. */
@@ -218,7 +218,10 @@ export async function autoRound(h: AssistantHost, threads: readonly (CareThread 
     let seq = 0;
     let crisisNow = false;
     try {
-      const { messages, clientKey } = await latestMessages(client, t.client);
+      const { messages, clientKey, keyChanged } = await latestMessages(client, t.client);
+      // The client's chat key changed (audit B1): its new messages cannot be opened yet. Left untouched (not marked
+      // done) so they are judged, crisis words included, once Marcos checks and accepts the key; the window warns him.
+      if (keyChanged) continue;
       seq = messages[messages.length - 1]?.seq ?? 0;
       const pending = pendingForAuto(messages, s.done[t.client] ?? 0, now);
       if (!pending) {
@@ -275,7 +278,9 @@ async function localWall(h: AssistantHost, client: CoachClient, s0: AssistantSet
   for (const t of threads) {
     if (!only(t.client) || t.unread <= 0 || (s.seen[t.client] ?? 0) >= (t.lastSeq ?? 0)) continue;
     try {
-      const { messages } = await latestMessages(client, t.client);
+      const { messages, keyChanged } = await latestMessages(client, t.client);
+      // As in autoRound: not marked seen while the key is changed, so the local words read them after it is accepted.
+      if (keyChanged) continue;
       const seq = messages[messages.length - 1]?.seq ?? 0;
       const fresh = messages.filter((m) => m.sender === 'client' && m.seq > (s.seen[t.client] ?? 0) && m.ok && m.text !== undefined);
       const wall = redLine(fresh.map((m) => m.text).join('\n'));
