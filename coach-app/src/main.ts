@@ -16,7 +16,7 @@ import { LOCAL_FOODS } from '../../src/data/foods-latam';
 import { EXERCISES, exampleTemplate, templateCatalog } from '../../src/lib/guideExample';
 import { parseGuideTemplate } from '../../src/lib/guideTemplate';
 import { cleanNote, cleanReplies, cleanTags, DEFAULT_REPLIES, needsAttention } from './clientCare';
-import { CoachClient, createCoachKeys, DEFAULT_SERVER, publicKeys, ServerError, type CoachKeys, type CoachService } from './core';
+import { checkClientKey, ClientKeyChanged, CoachClient, createCoachKeys, DEFAULT_SERVER, parseCoachKeys, publicKeys, ServerError, type ClientKeyBook, type ClientKeyChange, type CoachKeys, type CoachService } from './core';
 import { planProblem } from './todoPlans';
 import { cleanAssistant, DEFAULT_ASSISTANT, type AssistantSettings } from './assistant';
 import { assistantApi, autoRound, type AssistantHost } from './assistantMain';
@@ -35,9 +35,14 @@ type Settings = {
   tags: Record<string, string[]>;
   replies: string[];
   assistant?: AssistantSettings;
+  /** Each client's chat key as first seen (audit B1): a different one from the server blocks sending to that client. */
+  clientKeys?: Record<string, string>;
 };
 
 let keys: CoachKeys | null = null;
+/** keys.bin on disk: none, readable and valid, or present but unreadable (another Windows user, a damaged file…). */
+type KeyFile = 'missing' | 'ok' | 'unreadable';
+let keyFile: KeyFile = 'missing';
 let settings: Settings = { server: DEFAULT_SERVER, names: {}, backupDone: false, notes: {}, tags: {}, replies: [...DEFAULT_REPLIES] };
 let client: CoachClient | null = null;
 let win: BrowserWindow | null = null;
@@ -60,11 +65,46 @@ async function writeProtected(name: string, value: unknown): Promise<void> {
   await fs.rename(tmp, file(name));
 }
 
-function connect(): void {
-  client = keys ? new CoachClient(settings.server, keys, random) : null;
+/** Whether a file exists at all, readable or not: anything but «not found» counts as there (audit F3). */
+async function fileExists(name: string): Promise<boolean> {
+  try {
+    await fs.stat(file(name));
+    return true;
+  } catch (error) {
+    return (error as NodeJS.ErrnoException)?.code !== 'ENOENT';
+  }
 }
 
+/** Reads keys.bin and checks its shape. Never creates or overwrites anything. */
+async function loadKeys(): Promise<{ keys: CoachKeys | null; state: KeyFile }> {
+  if (!(await fileExists('keys.bin'))) return { keys: null, state: 'missing' };
+  try {
+    return { keys: parseCoachKeys(await readProtected<unknown>('keys.bin')), state: 'ok' };
+  } catch {
+    return { keys: null, state: 'unreadable' };
+  }
+}
+
+const keyBook: ClientKeyBook = {
+  known: (id) => settings.clientKeys?.[id],
+  remember: async (id, key) => {
+    settings.clientKeys = { ...(settings.clientKeys ?? {}), [id]: key };
+    await writeProtected('settings.bin', settings);
+  },
+};
+
+function connect(): void {
+  client = keys ? new CoachClient(settings.server, keys, random, fetch, Date.now, keyBook) : null;
+}
+
+/** What the window shows for a client whose key changed: only the two safety codes, never the keys' use. */
+const changeForWindow = (c: ClientKeyChange) => ({ knownCode: c.knownCode, offeredCode: c.offeredCode });
+
 function friendly(error: unknown): string {
+  if (error instanceof ClientKeyChanged) {
+    return `La llave de chat de este cliente cambió: no se envió nada. Código que conocías: ${error.change.knownCode}. Código nuevo: ${error.change.offeredCode}. Compruébalo con tu cliente por otro medio antes de aceptarla.`;
+  }
+  if (error instanceof Error && error.message === 'bad_client_key') return 'El servidor envió una llave de cliente no válida: no se envió nada.';
   if (error instanceof ServerError) {
     if (error.code === 'not_enabled') return 'El chat todavía está apagado en el servidor.';
     if (error.code === 'coach_unauthorized') return 'El servidor no reconoce la llave de este programa. Revisa COACH_APP_PUBLIC_KEY.';
@@ -117,7 +157,8 @@ async function serviceWithKey(serviceId: string): Promise<{ service: CoachServic
   const { threads } = await needClient().threads();
   const thread = threads.find((t) => t.client === service.client);
   if (!thread) throw new Error('No encontramos la llave de chat de este cliente. Pídele que abra el chat de la app una vez.');
-  return { service, clientKey: thread.clientKey };
+  // The form is opened and the plan sealed only with the key this PC trusts for the client (audit B1).
+  return { service, clientKey: await needClient().trustClientKey(service.client, thread.clientKey) };
 }
 
 const assistantHost: AssistantHost = {
@@ -162,16 +203,24 @@ function registerIpc(): void {
   });
   handle('assistant:today', () => assistant.today());
 
-  handle('setup:status', async () => ({ hasKeys: keys !== null, backupDone: settings.backupDone, server: settings.server, encryption: await safeStorage.isAsyncEncryptionAvailable() }));
+  handle('setup:status', async () => ({ hasKeys: keys !== null, keyFile, backupDone: settings.backupDone, server: settings.server, encryption: await safeStorage.isAsyncEncryptionAvailable() }));
 
+  // A new key only on a PC that never had one: if keys.bin exists, even unreadable, it may be the only copy of the key
+  // that opens every client's messages, so it is never replaced here; only «recuperar» from a backup (audit F3).
   handle('setup:create', async () => {
     if (keys) throw new Error('Este programa ya tiene llave.');
-    keys = createCoachKeys(random);
-    await writeProtected('keys.bin', keys);
+    if (await fileExists('keys.bin')) {
+      keyFile = 'unreadable';
+      throw new Error('Ya hay un archivo de llave en esta PC y no se pudo abrir. No se crea otra llave encima: recupérala desde tu copia.');
+    }
+    const fresh = createCoachKeys(random);
+    await writeProtected('keys.bin', fresh);
+    keys = fresh;
+    keyFile = 'ok';
     settings.backupDone = false;
     await writeProtected('settings.bin', settings);
     connect();
-    return publicKeys(keys);
+    return publicKeys(fresh);
   });
 
   handle('setup:publicKeys', async () => {
@@ -196,15 +245,18 @@ function registerIpc(): void {
     if (!isText(passphrase, 500)) throw new Error('Escribe la frase.');
     const picked = await dialog.showOpenDialog(win!, { title: 'Abrir la copia de la llave', properties: ['openFile'], filters: [{ name: 'Copia', extensions: ['json'] }] });
     if (picked.canceled || !picked.filePaths[0]) return { restored: false };
-    const backup = JSON.parse(await fs.readFile(picked.filePaths[0], 'utf8')) as KeyBackup;
     let restored: CoachKeys;
     try {
-      restored = JSON.parse(restoreSecret(backup, passphrase)) as CoachKeys;
+      const backup = JSON.parse(await fs.readFile(picked.filePaths[0], 'utf8')) as KeyBackup;
+      restored = parseCoachKeys(JSON.parse(restoreSecret(backup, passphrase)));
     } catch {
       throw new Error('La frase no es correcta o el archivo no es una copia de la llave.');
     }
+    // An unreadable keys.bin is set aside, never overwritten: it may still open with the Windows user that made it.
+    if (await fileExists('keys.bin')) await fs.rename(file('keys.bin'), file(`keys.bin.no-se-pudo-abrir-${Date.now()}`));
+    await writeProtected('keys.bin', restored);
     keys = restored;
-    await writeProtected('keys.bin', keys);
+    keyFile = 'ok';
     settings.backupDone = true;
     await writeProtected('settings.bin', settings);
     connect();
@@ -230,13 +282,44 @@ function registerIpc(): void {
   handle('chat:threads', async () => {
     const { threads } = await needClient().threads();
     const attention = new Map(needsAttention(threads, settings.tags, Date.now()).map((a, i) => [a.client, { ...a, order: i }]));
+    // First use of each client's key is remembered here; a different one is shown with both safety codes.
+    const changes = new Map<string, ReturnType<typeof changeForWindow>>();
+    const fresh: Record<string, string> = {};
+    for (const t of threads) {
+      try {
+        const check = checkClientKey(keyBook, t.client, t.clientKey);
+        if (check.status === 'new') fresh[t.client] = t.clientKey;
+        if (check.status === 'changed') changes.set(t.client, changeForWindow(check.change));
+      } catch {
+        // A malformed key: nothing can be sealed for it (the send refuses it too).
+      }
+    }
+    if (Object.keys(fresh).length) {
+      settings.clientKeys = { ...(settings.clientKeys ?? {}), ...fresh };
+      await writeProtected('settings.bin', settings);
+    }
     return threads.map((t) => ({
       ...t,
       name: settings.names[t.client] ?? null,
       note: settings.notes[t.client] ?? '',
       tags: settings.tags[t.client] ?? [],
       attention: attention.get(t.client) ?? null,
+      keyChange: changes.get(t.client) ?? null,
     }));
+  });
+
+  // Marcos checked the new safety code with his client (WhatsApp, in person): the key the server offers NOW is trusted.
+  handle('clients:acceptKey', async (id: unknown, offeredCode: unknown) => {
+    if (!isText(id, 128) || !isText(offeredCode, 40)) throw new Error('Cliente no válido.');
+    const { threads } = await needClient().threads();
+    const thread = threads.find((t) => t.client === id);
+    if (!thread) throw new Error('No encontramos a este cliente.');
+    const check = checkClientKey(keyBook, id, thread.clientKey);
+    if (check.status !== 'changed') return { accepted: true };
+    // The code Marcos saw must be the key the server offers now: a key swapped meanwhile is not accepted blindly.
+    if (check.change.offeredCode !== offeredCode) throw new Error('La llave del cliente volvió a cambiar. Revisa el código nuevo antes de aceptarla.');
+    await keyBook.remember(id, thread.clientKey);
+    return { accepted: true };
   });
 
   handle('clients:care', async (id: unknown, note: unknown, tags: unknown) => {
@@ -267,7 +350,8 @@ function registerIpc(): void {
     const res = await needClient().messages(id, Number.isSafeInteger(after) ? (after as number) : 0, win);
     const lastClient = [...res.messages].reverse().find((m) => m.sender === 'client' && m.readAt === null);
     if (lastClient) await needClient().markRead(id, lastClient.seq);
-    return res;
+    const { keyChange, ...rest } = res;
+    return { ...rest, keyChange: keyChange ? changeForWindow(keyChange) : null };
   });
 
   handle('chat:sendText', async (id: unknown, clientKey: unknown, text: unknown) => {
@@ -437,7 +521,7 @@ app.whenReady().then(async () => {
   session.defaultSession.setPermissionRequestHandler((_wc, permission, done, details) => {
     done(permission === 'media' && (details as { mediaTypes?: string[] }).mediaTypes?.every((t) => t === 'audio') === true);
   });
-  keys = await readProtected<CoachKeys>('keys.bin');
+  ({ keys, state: keyFile } = await loadKeys());
   settings = { ...settings, ...((await readProtected<Settings>('settings.bin')) ?? {}) };
   settings.assistant = cleanAssistant(settings.assistant);
   connect();

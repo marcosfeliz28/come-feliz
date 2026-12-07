@@ -83,3 +83,4 @@ select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border
 
 /* Encryption notice inside each chat: it sat flush against the left edge (PC, 30 Nov). */
 .e2e-note { margin: 0 0 8px; padding: 0 16px; font-size: 13px; }
+.key-warning { border: 2px solid var(--danger); margin: 8px 0; }

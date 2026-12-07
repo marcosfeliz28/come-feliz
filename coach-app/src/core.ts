@@ -23,6 +23,62 @@ export function createCoachKeys(random: Random): CoachKeys {
   return { signingSecret: toBase64Url(random(32)), box: generateBoxKeys(random) };
 }
 
+const KEY = /^[A-Za-z0-9_-]{43}$/;
+
+/**
+ * The coach's keys as read from keys.bin or a restored copy, checked: both secrets are 32 bytes in base64url and the box
+ * public key is the one its secret gives. Anything else throws 'bad_keys' (audit of 7 December 2026, F3): a wrong file
+ * must never become the program's key.
+ */
+export function parseCoachKeys(raw: unknown): CoachKeys {
+  const k = raw as { signingSecret?: unknown; box?: { publicKey?: unknown; secretKey?: unknown } } | null;
+  if (!k || typeof k !== 'object' || !k.box || typeof k.box !== 'object') throw new Error('bad_keys');
+  const { signingSecret } = k;
+  const { publicKey, secretKey } = k.box;
+  if (typeof signingSecret !== 'string' || typeof publicKey !== 'string' || typeof secretKey !== 'string') throw new Error('bad_keys');
+  if (!KEY.test(signingSecret) || !KEY.test(publicKey) || !KEY.test(secretKey) || fromBase64Url(signingSecret)?.length !== 32) throw new Error('bad_keys');
+  try {
+    if (publicKeyOf(secretKey) !== publicKey) throw new Error('bad_keys');
+    ed25519.getPublicKey(bytes(signingSecret));
+  } catch {
+    throw new Error('bad_keys');
+  }
+  return { signingSecret, box: { publicKey, secretKey } };
+}
+
+/*
+ * Each client's chat key as this PC first saw it (audit of 7 December 2026, B1). The server hands the key over with the
+ * threads and messages; whoever controls the server could swap it to read what Marcos sends or to forge what a client
+ * wrote. The first key seen for a client is remembered (keyed by client id); a different one later blocks sending to that
+ * client, opens nothing with it, and shows both safety codes until Marcos checks with the client and accepts it.
+ */
+export type ClientKeyBook = {
+  known: (client: string) => string | undefined;
+  remember: (client: string, key: string) => Promise<void>;
+};
+
+export type ClientKeyChange = { known: string; offered: string; knownCode: string; offeredCode: string };
+export type ClientKeyCheck = { status: 'new' | 'same' } | { status: 'changed'; change: ClientKeyChange };
+
+export class ClientKeyChanged extends Error {
+  constructor(
+    readonly client: string,
+    readonly change: ClientKeyChange,
+  ) {
+    super('client_key_changed');
+    this.name = 'ClientKeyChanged';
+  }
+}
+
+/** Compares the key the server offers for a client with the one remembered. Throws 'bad_client_key' for a malformed key. */
+export function checkClientKey(book: ClientKeyBook, client: string, offered: string): ClientKeyCheck {
+  if (typeof offered !== 'string' || !KEY.test(offered)) throw new Error('bad_client_key');
+  const known = book.known(client);
+  if (known === undefined) return { status: 'new' };
+  if (known === offered) return { status: 'same' };
+  return { status: 'changed', change: { known, offered, knownCode: safetyCode(known), offeredCode: safetyCode(offered) } };
+}
+
 export function signingPublicKey(keys: CoachKeys): string {
   return toBase64Url(ed25519.getPublicKey(bytes(keys.signingSecret)));
 }
@@ -87,7 +143,21 @@ export class CoachClient {
     private readonly random: Random,
     private readonly fetchImpl: typeof fetch = fetch,
     private readonly now: () => number = Date.now,
+    /** The client keys this PC trusts. Without it (tests of the wire format) the server's key is used as given. */
+    private readonly keyBook?: ClientKeyBook,
   ) {}
+
+  /**
+   * The key to seal for this client: the one remembered (the first use remembers it). A different key from the server
+   * throws ClientKeyChanged and nothing is sealed or sent.
+   */
+  async trustClientKey(client: string, offered: string): Promise<string> {
+    if (!this.keyBook) return offered;
+    const check = checkClientKey(this.keyBook, client, offered);
+    if (check.status === 'changed') throw new ClientKeyChanged(client, check.change);
+    if (check.status === 'new') await this.keyBook.remember(client, offered);
+    return offered;
+  }
 
   /** Timestamps only go up, even for two requests in the same millisecond: the server refuses repeats. */
   private nextTimestamp(): number {
@@ -114,10 +184,21 @@ export class CoachClient {
   }
 
   /** `after`: by cursor (new messages). `{ latest: true }`: the newest page. `{ before: seq }`: the page before that message. */
-  async messages(client: string, after = 0, window?: { latest?: boolean; before?: number }): Promise<{ messages: OpenedMessage[]; more: boolean; clientKey: string }> {
+  async messages(client: string, after = 0, window?: { latest?: boolean; before?: number }): Promise<{ messages: OpenedMessage[]; more: boolean; clientKey: string; keyChange?: ClientKeyChange }> {
     const body: Record<string, unknown> = window?.latest === true ? { client, latest: true } : window?.before !== undefined ? { client, before: window.before } : { client, after };
     const res = await this.request<{ messages: WireMessage[]; more: boolean; clientKey: string }>('/v1/coach-app/messages', body);
-    return { ...res, messages: res.messages.map((m) => this.openMessage(m, res.clientKey)) };
+    let openWith = res.clientKey;
+    let keyChange: ClientKeyChange | undefined;
+    if (this.keyBook) {
+      const check = checkClientKey(this.keyBook, client, res.clientKey);
+      if (check.status === 'new') await this.keyBook.remember(client, res.clientKey);
+      if (check.status === 'changed') {
+        // Only the remembered key proves who wrote: boxes from the new one show as «no se pudo leer» until it is accepted.
+        openWith = check.change.known;
+        keyChange = check.change;
+      }
+    }
+    return { ...res, messages: res.messages.map((m) => this.openMessage(m, openWith)), ...(keyChange ? { keyChange } : {}) };
   }
 
   /** Opens a message: the client's must come from the client's key; the coach's own from his key. */
@@ -138,13 +219,15 @@ export class CoachClient {
     return toBase64Url(this.random(18));
   }
 
-  sendText(client: string, clientKey: string, text: string) {
-    const box = seal(encodeText(text), this.keys.box, [clientKey, this.keys.box.publicKey], this.random);
+  async sendText(client: string, clientKey: string, text: string) {
+    const to = await this.trustClientKey(client, clientKey);
+    const box = seal(encodeText(text), this.keys.box, [to, this.keys.box.publicKey], this.random);
     return this.request<{ seq: number; createdAt: number; notified: boolean }>('/v1/coach-app/send', { client, id: this.newId(), kind: 'text', box });
   }
 
-  sendAudio(client: string, clientKey: string, audio: { type: AudioType; seconds: number; bytes: Uint8Array }) {
-    const box = seal(encodeAudio(audio), this.keys.box, [clientKey, this.keys.box.publicKey], this.random);
+  async sendAudio(client: string, clientKey: string, audio: { type: AudioType; seconds: number; bytes: Uint8Array }) {
+    const to = await this.trustClientKey(client, clientKey);
+    const box = seal(encodeAudio(audio), this.keys.box, [to, this.keys.box.publicKey], this.random);
     return this.request<{ seq: number; createdAt: number; notified: boolean }>('/v1/coach-app/send', { client, id: this.newId(), kind: 'audio', box });
   }
 
@@ -156,7 +239,7 @@ export class CoachClient {
   async sendPdf(client: string, clientKey: string, name: string, bytes: Uint8Array, onPart?: (done: number, total: number) => void) {
     const header = pdfHeaderFor(name, bytes);
     const id = this.newId();
-    const to = [clientKey, this.keys.box.publicKey];
+    const to = [await this.trustClientKey(client, clientKey), this.keys.box.publicKey];
     const parts = splitPdf(bytes);
     for (let idx = 0; idx < parts.length; idx++) {
       await this.request('/v1/coach-app/file-part', { client, id, idx, total: parts.length, box: seal(parts[idx]!, this.keys.box, to, this.random) });
@@ -174,9 +257,10 @@ export class CoachClient {
    * Sends (or replaces, with the same id) a diet, a routine or a full plan (v:2, kind 'full') for one client. Checked
    * before it leaves the PC. With `serviceId`, the plan is linked to that purchase (the server then allows «Entregar»).
    */
-  sendPlan(client: string, clientKey: string, content: PlanContent, id?: string, serviceId?: string) {
+  async sendPlan(client: string, clientKey: string, content: PlanContent, id?: string, serviceId?: string) {
     const plan = parsePlanContent(content);
-    const box = seal(new TextEncoder().encode(JSON.stringify(plan)), this.keys.box, [clientKey, this.keys.box.publicKey], this.random);
+    const to = await this.trustClientKey(client, clientKey);
+    const box = seal(new TextEncoder().encode(JSON.stringify(plan)), this.keys.box, [to, this.keys.box.publicKey], this.random);
     return this.request<{ ok: boolean; notified: boolean }>('/v1/coach-app/plan-put', {
       client,
       id: id ?? this.newId(),

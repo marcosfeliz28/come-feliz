@@ -10,6 +10,7 @@ const CHANNELS = [
   'settings:server',
   'clients:name',
   'clients:care',
+  'clients:acceptKey',
   'replies:list',
   'replies:save',
   'chat:threads',

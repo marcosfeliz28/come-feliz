@@ -20,7 +20,9 @@ declare global {
 }
 
 type Attention = { reason: 'waiting' | 'quiet'; days: number; order: number };
-type Thread = { client: string; clientKey: string; lastAt: number | null; unread: number; name: string | null; note: string; tags: string[]; attention: Attention | null };
+/** A client whose chat key is not the one this PC first saw (audit B1): sending is blocked until Marcos accepts it. */
+type KeyChange = { knownCode: string; offeredCode: string };
+type Thread = { client: string; clientKey: string; lastAt: number | null; unread: number; name: string | null; note: string; tags: string[]; attention: Attention | null; keyChange: KeyChange | null };
 type Msg = { seq: number; sender: 'client' | 'coach'; kind: 'text' | 'audio' | 'pdf'; createdAt: number; ok: boolean; text?: string; pdf?: { name: string; size: number }; audio?: { type: string; seconds: number; base64: string } };
 
 const root = document.getElementById('app')!;
@@ -56,40 +58,77 @@ const shortId = (id: string) => `Cliente ${id.slice(-6)}`;
 
 /* ---------- first run: key, public keys, backup ---------- */
 
+type KeyFile = 'missing' | 'ok' | 'unreadable';
+
 async function setup(): Promise<void> {
-  const status = await call<{ hasKeys: boolean; backupDone: boolean; encryption: boolean }>('setup:status');
-  if (!status) return renderError();
+  const status = await call<{ hasKeys: boolean; keyFile: KeyFile; backupDone: boolean; encryption: boolean }>('setup:status');
+  if (!status) {
+    root.replaceChildren(el('div', { class: 'card' }, el('h1', { textContent: 'Central de Marcos' }), errorLine()));
+    return;
+  }
   if (!status.encryption) {
     root.replaceChildren(el('div', { class: 'card' }, el('h1', { textContent: 'No se puede guardar la llave' }), el('p', { textContent: 'Este equipo no ofrece la protección del sistema para guardar la llave. Usa una cuenta de Windows con contraseña.' })));
     return;
   }
-  if (!status.hasKeys) return renderWelcome();
+  if (!status.hasKeys) return renderWelcome(status.keyFile === 'unreadable');
   if (!status.backupDone) return renderBackup();
   await renderMain();
 }
 
-function renderWelcome(): void {
+/** Shows a message on the form that is open, without drawing the screen again (which would lose it). */
+function say(line: HTMLElement, text: string, tone: 'error' | 'muted'): void {
+  line.className = tone;
+  line.setAttribute('role', tone === 'error' ? 'alert' : 'status');
+  line.textContent = text;
+}
+
+/**
+ * First run, or a PC whose keys.bin cannot be opened. With an unreadable file there is no «Crear»: a new key would make
+ * every message sealed for the old one unreadable for good, so only the copy can bring it back (audit F3).
+ */
+function renderWelcome(unreadable = false): void {
   const create = el('button', { textContent: 'Crear la llave de este programa' });
   const restore = el('button', { textContent: 'Ya tengo una copia de la llave', class: 'ghost' });
   const phrase = el('input', { type: 'password', placeholder: 'Frase de la copia', autocomplete: 'off' });
+  const line = errorLine();
+  error = '';
+  line.textContent = '';
+  const busy = (on: boolean) => {
+    create.disabled = on;
+    restore.disabled = on;
+    phrase.disabled = on;
+  };
   create.onclick = async () => {
-    if ((await call('setup:create')) !== null) renderBackup();
-    else renderError();
+    busy(true);
+    say(line, 'Creando la llave…', 'muted');
+    const r = await call('setup:create');
+    busy(false);
+    if (r !== null) return void renderBackup();
+    say(line, error || 'No se pudo crear la llave.', 'error');
   };
   restore.onclick = async () => {
+    if (!phrase.value) return say(line, 'Escribe la frase de la copia.', 'error');
+    busy(true);
+    restore.textContent = 'Recuperando…';
+    say(line, '', 'muted');
     const r = await call<{ restored: boolean }>('setup:restore', phrase.value);
-    if (r?.restored) void renderMain();
-    else renderError();
+    busy(false);
+    restore.textContent = 'Ya tengo una copia de la llave';
+    if (r?.restored) return void renderMain();
+    if (r && !r.restored) return say(line, 'No elegiste ningún archivo. La llave no cambió.', 'muted');
+    say(line, error || 'No se pudo recuperar la llave.', 'error');
   };
   root.replaceChildren(
     el('div', { class: 'card' },
       el('h1', { textContent: 'Central de Marcos' }),
-      el('p', { textContent: 'Este programa guarda la llave que abre los mensajes de tus clientes. Solo existe en esta PC: ni el servidor ni nadie más puede leerlos.' }),
-      create,
-      el('p', { class: 'muted', textContent: 'Si ya la creaste en otra PC, abre su copia:' }),
+      unreadable
+        ? el('p', { class: 'error', role: 'alert', textContent: 'Esta PC ya tiene un archivo de llave, pero no se pudo abrir (otra cuenta de Windows o un archivo dañado). No se crea otra llave encima: recupérala desde tu copia. El archivo actual se guarda aparte, sin borrarlo.' })
+        : el('p', { textContent: 'Este programa guarda la llave que abre los mensajes de tus clientes. Solo existe en esta PC: ni el servidor ni nadie más puede leerlos.' }),
+      unreadable ? null : create,
+      el('p', { class: 'muted', textContent: unreadable ? 'Abre la copia de la llave:' : 'Si ya la creaste en otra PC, abre su copia:' }),
       phrase,
       restore,
-      errorLine(),
+      line,
     ),
   );
 }
@@ -99,14 +138,16 @@ async function renderBackup(): Promise<void> {
   const a = el('input', { type: 'password', placeholder: 'Frase de al menos 12 caracteres', autocomplete: 'new-password' });
   const b = el('input', { type: 'password', placeholder: 'Repite la frase', autocomplete: 'new-password' });
   const save = el('button', { textContent: 'Guardar la copia de la llave' });
+  const line = errorLine();
   save.onclick = async () => {
-    if (a.value !== b.value) {
-      error = 'Las dos frases no son iguales.';
-      return void renderBackup();
-    }
+    if (a.value !== b.value) return say(line, 'Las dos frases no son iguales.', 'error');
+    save.disabled = true;
+    say(line, '', 'muted');
     const r = await call<{ saved: boolean }>('setup:backup', a.value);
-    if (r?.saved) void renderMain();
-    else renderError();
+    save.disabled = false;
+    if (r?.saved) return void renderMain();
+    if (r && !r.saved) return say(line, 'No se guardó la copia: no elegiste dónde.', 'muted');
+    say(line, error || 'No se pudo guardar la copia.', 'error');
   };
   root.replaceChildren(
     el('div', { class: 'card' },
@@ -118,7 +159,7 @@ async function renderBackup(): Promise<void> {
       el('div', { class: 'code', textContent: `COACH_APP_PUBLIC_KEY = ${pub?.COACH_APP_PUBLIC_KEY ?? ''}` }),
       el('div', { class: 'code', textContent: `COACH_BOX_KEY = ${pub?.COACH_BOX_KEY ?? ''}` }),
       el('p', { class: 'muted', textContent: `Código de seguridad: ${pub?.safetyCode ?? ''}` }),
-      errorLine(),
+      line,
     ),
   );
 }
@@ -166,7 +207,8 @@ function clientList(list: Thread[], withReason: boolean): HTMLElement {
   const ul = el('ul', { role: 'list' });
   for (const t of list) {
     const label = el('span', { class: 'who' }, el('span', { textContent: t.name ?? shortId(t.client) }));
-    if (withReason && t.attention) label.append(el('small', { class: t.attention.reason, textContent: attentionText(t.attention) }));
+    if (t.keyChange) label.append(el('small', { class: 'error', textContent: 'Su llave cambió: revisa antes de escribirle' }));
+    else if (withReason && t.attention) label.append(el('small', { class: t.attention.reason, textContent: attentionText(t.attention) }));
     else if (t.tags.length) label.append(el('small', { class: 'muted', textContent: t.tags.join(' · ') }));
     const item = el('li', { tabIndex: 0 }, label, t.unread ? el('span', { class: 'badge', textContent: String(t.unread) }) : null);
     item.setAttribute('aria-current', String(current?.client === t.client));
@@ -184,7 +226,7 @@ function clientList(list: Thread[], withReason: boolean): HTMLElement {
 
 async function chatPane(t: Thread): Promise<HTMLElement> {
   // Open on the newest page (a long thread must not show only its oldest 100), then follow by cursor.
-  const res = await call<{ messages: Msg[]; more: boolean; clientKey: string }>('chat:messages', t.client, 0, { latest: true });
+  const res = await call<{ messages: Msg[]; more: boolean; clientKey: string; keyChange: KeyChange | null }>('chat:messages', t.client, 0, { latest: true });
   const log = el('div', { class: 'log' });
   const first = res?.messages ?? [];
   let lastSeq = first.at(-1)?.seq ?? 0;
@@ -220,8 +262,10 @@ async function chatPane(t: Thread): Promise<HTMLElement> {
   };
   const text = el('textarea', { rows: 3, placeholder: 'Escribe tu respuesta…', maxLength: 4000 });
   const send = el('button', { textContent: 'Enviar' });
+  const change = t.keyChange ?? res?.keyChange ?? null;
+  if (change) send.disabled = true;
   send.onclick = async () => {
-    if (!text.value.trim()) return;
+    if (change || !text.value.trim()) return;
     send.disabled = true;
     if ((await call('chat:sendText', t.client, t.clientKey, text.value)) !== null) text.value = '';
     void renderMain();
@@ -237,9 +281,36 @@ async function chatPane(t: Thread): Promise<HTMLElement> {
   setTimeout(() => (log.scrollTop = log.scrollHeight));
   return el('section', { class: 'chat with-notes' },
     el('header', {}, el('h2', { textContent: t.name ?? shortId(t.client) }), name, plansButton()),
+    change ? keyWarning(t, change) : null,
     el('p', { class: 'muted e2e-note', textContent: 'Cifrado de extremo a extremo: solo tú y tu cliente leen estos mensajes y PDF; el servidor guarda texto cifrado.' }),
     el('div', { class: 'split' }, log, notesPanel(t)),
     el('div', { class: 'compose' }, text, send, el('div', { class: 'row' }, quick, record, pdfButton(t), whatsapp, errorLine()), assistBar(assistantUi, t.client, text)),
+  );
+}
+
+/**
+ * The client's chat key is not the one this PC first saw: nothing is sent to it (the main process refuses too) and its
+ * new messages are not trusted, until Marcos compares the safety code with the client by another way and accepts it.
+ */
+function keyWarning(t: Thread, change: KeyChange): HTMLElement {
+  const accept = el('button', { class: 'ghost', textContent: 'Ya lo comprobé con mi cliente: aceptar la llave nueva' });
+  const line = el('p', { class: 'muted', textContent: '' });
+  accept.onclick = async () => {
+    if (!window.confirm(`¿Tu cliente te confirmó el código ${change.offeredCode}? Acepta solo si lo comprobaste por WhatsApp o en persona.`)) return;
+    accept.disabled = true;
+    const r = await call<{ accepted: boolean }>('clients:acceptKey', t.client, change.offeredCode);
+    accept.disabled = false;
+    if (!r) return say(line, error || 'No se pudo aceptar la llave.', 'error');
+    t.keyChange = null;
+    void renderMain();
+  };
+  return el('div', { class: 'card key-warning', role: 'alert' },
+    el('h3', { textContent: 'La llave de chat de este cliente cambió' }),
+    el('p', { textContent: 'No se le envía nada (mensajes, audios, PDF ni planes) y sus mensajes nuevos no se abren hasta que lo compruebes. Puede ser un teléfono nuevo o una app reinstalada, o alguien que se hace pasar por él.' }),
+    el('p', { class: 'code', textContent: `Código que conocías: ${change.knownCode}` }),
+    el('p', { class: 'code', textContent: `Código nuevo: ${change.offeredCode}` }),
+    accept,
+    line,
   );
 }
 
@@ -446,10 +517,6 @@ function pdfButton(t: Thread): HTMLElement {
 
 function errorLine(): HTMLElement {
   return el('p', { class: 'error', role: 'alert', textContent: error });
-}
-
-function renderError(): void {
-  void setup();
 }
 
 window.central.onChanged(() => {
