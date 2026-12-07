@@ -20,9 +20,22 @@ export type PlanDay = { label: string; meals?: DietMeal[]; exercises?: RoutineEx
  */
 export type PlanContent =
   | { v: 1; kind: PlanKind; title: string; notes?: string; days: PlanDay[] }
-  | { v: 2; kind: 'full'; title: string; notes?: string; weeks?: number; days: PlanDay[] };
+  | {
+      v: 2;
+      kind: 'full';
+      title: string;
+      notes?: string;
+      weeks?: number;
+      /**
+       * Point 48 (new versions after delivery): which version this is (2, 3…; missing on the plan as first delivered)
+       * and Marcos's short note «Qué cambió». Both travel inside the sealed box; an older app ignores them.
+       */
+      version?: number;
+      changes?: string;
+      days: PlanDay[];
+    };
 
-export const PLAN_LIMITS = { title: 80, text: 120, note: 1000, notes: 3000, days: 31, meals: 8, items: 20, exercises: 20 } as const;
+export const PLAN_LIMITS = { title: 80, text: 120, note: 1000, notes: 3000, changes: 500, days: 31, meals: 8, items: 20, exercises: 20, versions: 30 } as const;
 
 const fail = (why: string): never => {
   throw new Error(`bad_plan:${why}`);
@@ -114,7 +127,13 @@ export function parsePlanContent(raw: unknown): PlanContent {
       if (!Number.isInteger(p.weeks) || (p.weeks as number) < 1 || (p.weeks as number) > 16) fail('weeks');
       weeks = p.weeks as number;
     }
-    return { v: 2, kind: 'full', title, ...(notes ? { notes } : {}), ...(weeks ? { weeks } : {}), days };
+    let version: number | undefined;
+    if (p.version !== undefined) {
+      if (!Number.isInteger(p.version) || (p.version as number) < 1 || (p.version as number) > PLAN_LIMITS.versions) fail('planVersion');
+      version = p.version as number;
+    }
+    const changes = str(p.changes, PLAN_LIMITS.changes, 'changes', true);
+    return { v: 2, kind: 'full', title, ...(notes ? { notes } : {}), ...(weeks ? { weeks } : {}), ...(version ? { version } : {}), ...(changes ? { changes } : {}), days };
   }
   return { v: 1, kind: kind as PlanKind, title, ...(notes ? { notes } : {}), days };
 }

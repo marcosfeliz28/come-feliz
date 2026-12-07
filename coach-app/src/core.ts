@@ -274,6 +274,19 @@ export class CoachClient {
     });
   }
 
+  /**
+   * «Entregar versión N» (point 48): a new version of the plan delivered for a purchase (delivered, active or paused).
+   * The plan must say which version it is and carry the change note; the server keeps the earlier versions as they
+   * were and notifies the client without content. Retrying the same version is safe (nothing new, no second notice).
+   */
+  async sendPlanVersion(client: string, clientKey: string, serviceId: string, content: PlanContent) {
+    const plan = parsePlanContent(content);
+    if (plan.v !== 2 || !plan.version || plan.version < 2 || !plan.changes) throw new Error('bad_plan:planVersion');
+    const to = await this.trustClientKey(client, clientKey);
+    const box = seal(new TextEncoder().encode(JSON.stringify(plan)), this.keys.box, [to, this.keys.box.publicKey], this.random);
+    return this.request<{ ok: boolean; version: number; notified: boolean }>('/v1/coach-app/plan-version', { client, serviceId, version: plan.version, box });
+  }
+
   /** The plan purchases to work on (never their content). */
   services(): Promise<{ services: CoachService[] }> {
     return this.request('/v1/coach-app/services', {});
@@ -298,13 +311,15 @@ export class CoachClient {
     return this.request<{ ok: boolean; state: string; notified: boolean }>('/v1/coach-app/service-status', { serviceId, to });
   }
 
-  async plans(client: string): Promise<{ id: string; updatedAt: number; ok: boolean; plan?: PlanContent }[]> {
-    const res = await this.request<{ plans: { id: string; box: SealedBox; updatedAt: number }[] }>('/v1/coach-app/plan-list', { client });
+  /** The client's plans, opened with Marcos's key; `version` is 1 for a plan never revised (point 48). */
+  async plans(client: string): Promise<{ id: string; updatedAt: number; version: number; ok: boolean; plan?: PlanContent }[]> {
+    const res = await this.request<{ plans: { id: string; box: SealedBox; updatedAt: number; version?: number }[] }>('/v1/coach-app/plan-list', { client });
     return res.plans.map((p) => {
+      const version = typeof p.version === 'number' && p.version >= 1 ? p.version : 1;
       try {
-        return { id: p.id, updatedAt: p.updatedAt, ok: true, plan: parsePlanContent(JSON.parse(new TextDecoder().decode(open(p.box, this.keys.box, this.keys.box.publicKey)))) };
+        return { id: p.id, updatedAt: p.updatedAt, version, ok: true, plan: parsePlanContent(JSON.parse(new TextDecoder().decode(open(p.box, this.keys.box, this.keys.box.publicKey)))) };
       } catch {
-        return { id: p.id, updatedAt: p.updatedAt, ok: false };
+        return { id: p.id, updatedAt: p.updatedAt, version, ok: false };
       }
     });
   }

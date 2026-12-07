@@ -21,6 +21,8 @@ export const CHAT_LIMITS = {
   coachRequestsPerHour: 2000,
   planChars: 200_000,
   plansPerClient: 50,
+  /** Versions kept per plan (point 48): about one every 3–4 weeks, so 30 is more than any plan of 16 weeks needs. */
+  planVersions: 30,
   /** A PDF travels as small sealed parts (a D1 row holds at most 2 MB): each part is a box of at most this many characters. */
   pdfPartChars: 530_000,
   /** The sealed header of a PDF (name, size, parts, sha256). */

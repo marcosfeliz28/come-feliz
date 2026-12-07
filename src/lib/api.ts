@@ -313,6 +313,16 @@ export function chatFile(id: string, idx: number): Promise<{ box: SealedBox; tot
   return authorized('/v1/chat/file', { id, idx }, {}, 30_000);
 }
 
-export function chatPlans(): Promise<{ plans: { id: string; kind: 'diet' | 'routine'; box: SealedBox; createdAt: number; updatedAt: number }[] }> {
+export function chatPlans(): Promise<{ plans: { id: string; kind: 'diet' | 'routine' | 'full'; box: SealedBox; createdAt: number; updatedAt: number; version?: number }[] }> {
   return authorized('/v1/chat/plans', {}, {}, 20_000);
+}
+
+/** The versions of one plan, newest first, without content (point 48). */
+export function chatPlanVersions(id: string): Promise<{ versions: { version: number; createdAt: number }[] }> {
+  return authorized('/v1/chat/plan-versions', { id }, {}, 20_000);
+}
+
+/** One version of a plan, sealed as Marcos sent it. */
+export function chatPlanVersion(id: string, version: number): Promise<{ version: number; box: SealedBox; createdAt: number }> {
+  return authorized('/v1/chat/plan-version', { id, version }, {}, 20_000);
 }

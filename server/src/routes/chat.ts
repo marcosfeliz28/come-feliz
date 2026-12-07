@@ -19,11 +19,14 @@
  *   POST /v1/coach-app/file-part { client, id, idx, total, box } → { ok }   then /send with kind "pdf" and the same id
  *   POST /v1/coach-app/plan-put { client, id, kind: diet|routine|full, box, serviceId? } → { ok, notified }
  *   POST /v1/coach-app/plan-list { client }        → { plans }
- *   POST /v1/coach-app/plan-delete { client, id }  → { ok }
+ *   POST /v1/coach-app/plan-delete { client, id }  → { ok }   (its earlier versions go too)
+ *   POST /v1/coach-app/plan-version { client, serviceId, version, box } → { ok, version, notified }   (point 48)
  *   plan-put takes an optional serviceId (routes/intake.ts): the plan is then linked to that client's purchase.
  *   While that purchase is still «in_review» the client is not notified and does not see the plan yet: the one
- *   notice is the delivery's (service-status → delivered). A revision of a delivered, active or paused plan notifies.
- * Client: POST /v1/chat/plans → { plans } (diets and routines from the coach, encrypted).
+ *   notice is the delivery's (service-status → delivered). Replacing a plan the client already sees makes a new
+ *   version (the earlier ones are kept, never changed) and notifies «Tu plan se actualizó», without content.
+ * Client: POST /v1/chat/plans → { plans } (diets and routines from the coach, encrypted; each with its `version`).
+ *   POST /v1/chat/plan-versions { id } → { versions }   POST /v1/chat/plan-version { id, version } → { version, box, createdAt }
  * The coach's plan services and health forms: routes/intake.ts.
  *
  * When Marcos answers, the client's phone gets «Marcos te respondió», never the text. Nothing identifying is logged.
@@ -343,16 +346,18 @@ export async function handleChatFile(request: Request, env: Env, deps: ChatDeps 
 }
 
 /** «Marcos te respondió», without the text: the notification goes through Apple, Google and Expo. */
-export async function notifyClient(env: Env, appUserId: string, fetchImpl: typeof fetch, what: "chat" | "plan" | "status" = "chat"): Promise<boolean> {
+export async function notifyClient(env: Env, appUserId: string, fetchImpl: typeof fetch, what: "chat" | "plan" | "plan_update" | "status" = "chat"): Promise<boolean> {
   const row = await env.DB.prepare("SELECT token, locale FROM push_tokens WHERE app_user_id = ?").bind(appUserId).first<{ token: string; locale: string }>();
   if (!row) return false;
   const name = coachName(env);
-  const body =
-    what === "plan"
-      ? row.locale === "en" ? `${name} sent you a plan.` : `${name} te envió un plan.`
-      : what === "status"
-        ? row.locale === "en" ? `There is news about your plan.` : `Hay novedades sobre tu plan.`
-        : row.locale === "en" ? `${name} replied in the chat.` : `${name} te respondió en el chat.`;
+  const en = row.locale === "en";
+  const bodies = {
+    plan_update: en ? "Your plan was updated." : "Tu plan se actualizó.",
+    plan: en ? `${name} sent you a plan.` : `${name} te envió un plan.`,
+    status: en ? `There is news about your plan.` : `Hay novedades sobre tu plan.`,
+    chat: en ? `${name} replied in the chat.` : `${name} te respondió en el chat.`,
+  } as const;
+  const body = bodies[what];
   const headers: Record<string, string> = { "Content-Type": "application/json", Accept: "application/json" };
   const access = secret(env.EXPO_ACCESS_TOKEN);
   if (access) headers.Authorization = `Bearer ${access}`;
@@ -360,7 +365,8 @@ export async function notifyClient(env: Env, appUserId: string, fetchImpl: typeo
     const res = await fetchImpl(EXPO_PUSH_URL, {
       method: "POST",
       headers,
-      body: JSON.stringify([{ to: row.token, title: name, body, sound: "default", data: { type: what } }]),
+      // A new version opens «Mi plan» like a delivery: older apps know the type «plan», not a new one.
+      body: JSON.stringify([{ to: row.token, title: name, body, sound: "default", data: { type: what === "plan_update" ? "plan" : what } }]),
       signal: AbortSignal.timeout(PUSH_TIMEOUT_MS),
     });
     return res.ok;
@@ -372,16 +378,17 @@ export async function notifyClient(env: Env, appUserId: string, fetchImpl: typeo
 
 /* ---------- plans per client (batch C6) ---------- */
 
-type PlanRow = { id: string; kind: "diet" | "routine" | "full"; box: string; created_at: number; updated_at: number };
-const planView = (r: PlanRow) => ({ id: r.id, kind: r.kind, box: JSON.parse(r.box) as unknown, createdAt: r.created_at, updatedAt: r.updated_at });
+type PlanRow = { id: string; kind: "diet" | "routine" | "full"; box: string; created_at: number; updated_at: number; version: number | null };
+const planView = (r: PlanRow) => ({ id: r.id, kind: r.kind, box: JSON.parse(r.box) as unknown, createdAt: r.created_at, updatedAt: r.updated_at, version: r.version ?? 1 });
+
+/** States of a purchase whose plan the client does not see yet (or will never see). */
+const HIDDEN_STATES = "('form_pending', 'in_review', 'not_viable')";
 
 /** The client's plans; for the client (`forClient`), not those of a purchase Marcos has not delivered yet. */
 async function plansOf(db: D1Database, appUserId: string, forClient = false) {
-  const hidden = forClient
-    ? " AND NOT EXISTS (SELECT 1 FROM plan_services s WHERE s.id = coach_plans.service_id AND s.state IN ('form_pending', 'in_review', 'not_viable'))"
-    : "";
+  const hidden = forClient ? ` AND NOT EXISTS (SELECT 1 FROM plan_services s WHERE s.id = coach_plans.service_id AND s.state IN ${HIDDEN_STATES})` : "";
   const { results } = await db
-    .prepare(`SELECT id, kind, box, created_at, updated_at FROM coach_plans WHERE app_user_id = ? AND deleted_at IS NULL${hidden} ORDER BY updated_at DESC LIMIT ?`)
+    .prepare(`SELECT id, kind, box, created_at, updated_at, version FROM coach_plans WHERE app_user_id = ? AND deleted_at IS NULL${hidden} ORDER BY updated_at DESC LIMIT ?`)
     .bind(appUserId, CHAT_LIMITS.plansPerClient)
     .all<PlanRow>();
   return results.map(planView);
@@ -391,6 +398,33 @@ export async function handleChatPlans(request: Request, env: Env, deps: ChatDeps
   const c = await client(request, env, deps, SMALL_BODY, false);
   if ((await reserveAttempt(env.DB, `chat-plans:${c.appUserId}`, hourBucket(c.now), 120)) === null) throw rateLimited("chat_plans");
   return json({ plans: await plansOf(env.DB, c.appUserId, true) });
+}
+
+type PlanState = { app_user_id: string; version: number; deleted_at: number | null; service_id: string | null };
+
+/** Whether the client already sees this purchase's plan (no purchase, or one past «in_review»). */
+async function serviceVisible(db: D1Database, serviceId: string | null): Promise<boolean> {
+  if (serviceId === null) return true;
+  const row = await db.prepare(`SELECT 1 AS hidden FROM plan_services WHERE id = ? AND state IN ${HIDDEN_STATES}`).bind(serviceId).first();
+  return row === null;
+}
+
+/**
+ * Point 48: the plan the client already sees becomes version `row.version + 1`. In one transaction, conditional on
+ * the version read: the version it replaces is kept in coach_plan_versions (only inserted, never changed), then the
+ * latest is replaced in coach_plans and copied to the history too. False when another upload got there first.
+ */
+async function putNextVersion(db: D1Database, id: string, from: number, kind: string, text: string, serviceId: string | null, now: number): Promise<boolean> {
+  const copy = `INSERT OR IGNORE INTO coach_plan_versions (plan_id, version, app_user_id, box, bytes, created_at)
+    SELECT id, version, app_user_id, box, bytes, updated_at FROM coach_plans WHERE id = ? AND version = ? AND deleted_at IS NULL`;
+  const res = await db.batch([
+    db.prepare(copy).bind(id, from),
+    db
+      .prepare("UPDATE coach_plans SET kind = ?, box = ?, bytes = ?, updated_at = ?, version = ?, service_id = COALESCE(?, service_id) WHERE id = ? AND version = ? AND deleted_at IS NULL")
+      .bind(kind, text, text.length, now, from + 1, serviceId, id, from),
+    db.prepare(copy).bind(id, from + 1),
+  ]);
+  return (res[1]?.meta.changes ?? 0) === 1;
 }
 
 export async function handleCoachPlanPut(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
@@ -414,19 +448,29 @@ export async function handleCoachPlanPut(request: Request, env: Env, deps: ChatD
     }
     preparing = own.state === "in_review";
   }
-  const owner = await env.DB.prepare("SELECT app_user_id FROM coach_plans WHERE id = ?").bind(id).first<{ app_user_id: string }>();
+  const owner = await env.DB.prepare("SELECT app_user_id, version, deleted_at, service_id FROM coach_plans WHERE id = ?").bind(id).first<PlanState>();
   if (owner && owner.app_user_id !== who.id) throw new HttpError(409, "id_in_use", "Ese identificador ya se usó.");
+  const text = JSON.stringify(box);
+  // Point 48: replacing a plan the client already sees makes a new version and keeps the one before, never overwrites it.
+  if (owner && owner.deleted_at === null) {
+    if (serviceId !== null && owner.service_id !== null && owner.service_id !== serviceId) throw new HttpError(409, "id_in_use", "Ese identificador ya se usó.");
+    if (!preparing && (await serviceVisible(env.DB, owner.service_id ?? serviceId))) {
+      const version = await nextVersion(env.DB, id, owner.version, kind, text, serviceId, c.now);
+      const notified = await notifyClient(env, who.id, deps.fetchImpl ?? fetch, "plan_update");
+      return json({ ok: true, notified, version });
+    }
+  }
   if (!owner) {
     const count = await env.DB.prepare("SELECT COUNT(*) AS n FROM coach_plans WHERE app_user_id = ? AND deleted_at IS NULL").bind(who.id).first<{ n: number }>();
     if ((count?.n ?? 0) >= CHAT_LIMITS.plansPerClient) throw new HttpError(409, "too_many_plans", "Este cliente ya tiene demasiados planes: retira alguno.");
   }
-  const text = JSON.stringify(box);
   // The checks above give clear errors; this write repeats them atomically, so two uploads at the same moment
-  // can't put a plan under another client's id or go past the limit.
+  // can't put a plan under another client's id or go past the limit. A withdrawn plan starts again at version 1.
   const put = await env.DB.prepare(
     `INSERT INTO coach_plans (id, app_user_id, kind, box, bytes, created_at, updated_at, service_id)
      SELECT ?, ?, ?, ?, ?, ?, ?, ? WHERE (SELECT COUNT(*) FROM coach_plans WHERE app_user_id = ? AND deleted_at IS NULL AND id <> ?) < ?
-     ON CONFLICT(id) DO UPDATE SET kind = excluded.kind, box = excluded.box, bytes = excluded.bytes, updated_at = excluded.updated_at, deleted_at = NULL,
+     ON CONFLICT(id) DO UPDATE SET kind = excluded.kind, box = excluded.box, bytes = excluded.bytes, updated_at = excluded.updated_at,
+       version = CASE WHEN coach_plans.deleted_at IS NULL THEN coach_plans.version ELSE 1 END, deleted_at = NULL,
        service_id = COALESCE(excluded.service_id, coach_plans.service_id)
      WHERE coach_plans.app_user_id = excluded.app_user_id`,
   )
@@ -442,6 +486,100 @@ export async function handleCoachPlanPut(request: Request, env: Env, deps: ChatD
   return json({ ok: true, notified });
 }
 
+/** The next version of a plan the client sees, or 409 when the history is full or another upload got there first. */
+async function nextVersion(db: D1Database, id: string, from: number, kind: string, text: string, serviceId: string | null, now: number): Promise<number> {
+  if (from >= CHAT_LIMITS.planVersions) throw new HttpError(409, "too_many_versions", "Este plan ya tiene demasiadas versiones.", { version: from });
+  if (!(await putNextVersion(db, id, from, kind, text, serviceId, now))) {
+    const latest = await db.prepare("SELECT version FROM coach_plans WHERE id = ?").bind(id).first<{ version: number }>();
+    throw new HttpError(409, "version_conflict", "Otra versión de este plan se subió a la vez. Vuelve a abrirlo.", { version: latest?.version ?? null });
+  }
+  return from + 1;
+}
+
+/**
+ * POST /v1/coach-app/plan-version { client, serviceId, version, box } → { ok, version, notified } (point 48): «Entregar
+ * versión N» of the plan delivered for a purchase that is delivered, active or paused. `version` is the one the Central
+ * means to create (the current one + 1). Retrying after a lost answer is safe: a version that already exists answers
+ * ok again, stores nothing and sends no second notice. The client's phone gets «Tu plan se actualizó», no content.
+ */
+export async function handleCoachPlanVersion(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
+  const c = await coach(request, env, deps, SEND_BODY);
+  const who = await clientOf(env.DB, c.body.client);
+  const serviceId = c.body.serviceId;
+  if (typeof serviceId !== "string" || !SERVICE_ID.test(serviceId) || serviceId.length > 56) throw new HttpError(400, "bad_request", "El servicio no es válido.");
+  const version = c.body.version;
+  if (!Number.isSafeInteger(version) || (version as number) < 2) throw new HttpError(400, "bad_request", "La versión no es válida.");
+  const own = await env.DB.prepare("SELECT kind, state FROM plan_services WHERE id = ? AND app_user_id = ?").bind(serviceId, who.id).first<{ kind: string; state: string }>();
+  if (!own) throw new HttpError(404, "not_found", "Ese servicio no es de este cliente.");
+  if (own.kind !== "plan" || (own.state !== "delivered" && own.state !== "active" && own.state !== "paused")) {
+    throw new HttpError(409, "wrong_state", "Solo un plan entregado, activo o en pausa admite una versión nueva.", { state: own.state });
+  }
+  const id = `svcplan_${serviceId}`;
+  const row = await env.DB.prepare("SELECT app_user_id, version, deleted_at, service_id FROM coach_plans WHERE id = ? AND app_user_id = ? AND deleted_at IS NULL")
+    .bind(id, who.id)
+    .first<PlanState>();
+  if (!row) throw new HttpError(404, "not_found", "Ese plan no está entregado.");
+  // A retry of a version that was already stored: the same answer, nothing new, no second notice.
+  if ((version as number) <= row.version) return json({ ok: true, version: row.version, notified: false });
+  if (version !== row.version + 1) throw new HttpError(409, "version_conflict", "La versión no sigue a la última entregada. Vuelve a abrir el plan.", { version: row.version });
+  const box = parseBox(c.body.box, "plan");
+  checkParties(box, coachBoxKey(env), who.key);
+  try {
+    await nextVersion(env.DB, id, row.version, "full", JSON.stringify(box), null, c.now);
+  } catch (e) {
+    // Two clicks of the same delivery at once: the one that lost finds its version stored by the other.
+    const now = await env.DB.prepare("SELECT version FROM coach_plans WHERE id = ?").bind(id).first<{ version: number }>();
+    if (e instanceof HttpError && e.code === "version_conflict" && (now?.version ?? 0) >= (version as number)) return json({ ok: true, version: now!.version, notified: false });
+    throw e;
+  }
+  const notified = await notifyClient(env, who.id, deps.fetchImpl ?? fetch, "plan_update");
+  return json({ ok: true, version, notified });
+}
+
+/** A plan of this client that the client may read (not withdrawn, not of a purchase still being prepared). */
+async function readablePlan(db: D1Database, appUserId: string, raw: unknown) {
+  const id = idOf(raw);
+  const row = await db
+    .prepare(`SELECT id, kind, box, created_at, updated_at, version FROM coach_plans WHERE id = ? AND app_user_id = ? AND deleted_at IS NULL
+       AND NOT EXISTS (SELECT 1 FROM plan_services s WHERE s.id = coach_plans.service_id AND s.state IN ${HIDDEN_STATES})`)
+    .bind(id, appUserId)
+    .first<PlanRow>();
+  if (!row) throw new HttpError(404, "not_found", "Ese plan ya no está disponible.");
+  return row;
+}
+
+/**
+ * POST /v1/chat/plan-versions { id } → { versions: [{ version, createdAt }] } (newest first): the versions of one of
+ * the client's plans, without their content. Like /v1/chat/plans it needs no current plan: history stays readable.
+ */
+export async function handleChatPlanVersions(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
+  const c = await client(request, env, deps, SMALL_BODY, false);
+  if ((await reserveAttempt(env.DB, `chat-plan-versions:${c.appUserId}`, hourBucket(c.now), 120)) === null) throw rateLimited("chat_plan_versions");
+  const row = await readablePlan(env.DB, c.appUserId, c.body.id);
+  const { results } = await env.DB.prepare("SELECT version, created_at FROM coach_plan_versions WHERE plan_id = ? AND app_user_id = ? ORDER BY version DESC LIMIT ?")
+    .bind(row.id, c.appUserId, CHAT_LIMITS.planVersions)
+    .all<{ version: number; created_at: number }>();
+  const versions = results.map((r) => ({ version: r.version, createdAt: r.created_at }));
+  // A plan never revised has no history rows: its only version is the one in coach_plans.
+  if (!versions.some((v) => v.version === (row.version ?? 1))) versions.unshift({ version: row.version ?? 1, createdAt: row.updated_at });
+  return json({ versions });
+}
+
+/** POST /v1/chat/plan-version { id, version } → { version, box, createdAt }: one earlier version, sealed as it was sent. */
+export async function handleChatPlanVersion(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
+  const c = await client(request, env, deps, SMALL_BODY, false);
+  if ((await reserveAttempt(env.DB, `chat-plan-version:${c.appUserId}`, hourBucket(c.now), 240)) === null) throw rateLimited("chat_plan_version");
+  const row = await readablePlan(env.DB, c.appUserId, c.body.id);
+  const version = c.body.version;
+  if (!Number.isSafeInteger(version) || (version as number) < 1) throw new HttpError(400, "bad_request", "La versión no es válida.");
+  if (version === (row.version ?? 1)) return json({ version, box: JSON.parse(row.box) as unknown, createdAt: row.updated_at });
+  const old = await env.DB.prepare("SELECT box, created_at FROM coach_plan_versions WHERE plan_id = ? AND app_user_id = ? AND version = ?")
+    .bind(row.id, c.appUserId, version)
+    .first<{ box: string; created_at: number }>();
+  if (!old) throw new HttpError(404, "not_found", "Esa versión ya no está disponible.");
+  return json({ version, box: JSON.parse(old.box) as unknown, createdAt: old.created_at });
+}
+
 export async function handleCoachPlanList(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
   const c = await coach(request, env, deps, SMALL_BODY);
   const who = await clientOf(env.DB, c.body.client);
@@ -452,8 +590,11 @@ export async function handleCoachPlanDelete(request: Request, env: Env, deps: Ch
   const c = await coach(request, env, deps, SMALL_BODY);
   const who = await clientOf(env.DB, c.body.client);
   const id = idOf(c.body.id);
-  // Withdrawn plans keep no content: the box is replaced by an empty object.
-  await env.DB.prepare("UPDATE coach_plans SET deleted_at = ?, box = '{}', bytes = 2 WHERE id = ? AND app_user_id = ?").bind(c.now, id, who.id).run();
+  // Withdrawn plans keep no content: the box is replaced by an empty object, and every earlier version goes too.
+  await env.DB.batch([
+    env.DB.prepare("UPDATE coach_plans SET deleted_at = ?, box = '{}', bytes = 2, version = 1 WHERE id = ? AND app_user_id = ?").bind(c.now, id, who.id),
+    env.DB.prepare("DELETE FROM coach_plan_versions WHERE plan_id = ? AND app_user_id = ?").bind(id, who.id),
+  ]);
   return json({ ok: true });
 }
 

@@ -3,14 +3,18 @@
  * process. The window keeps a draft as plain text (what Marcos typed); draftToPlan turns it into a PlanContent v:2,
  * checked by parsePlanContent, and planProblem says in Spanish what is wrong. Nothing here touches the network.
  */
-import { parseExerciseLine, parseFoodLines, parsePlanContent, type DietMeal, type PlanContent, type RoutineExercise } from '../../src/lib/planContent';
+import { parseExerciseLine, parseFoodLines, parsePlanContent, PLAN_LIMITS, type DietItem, type DietMeal, type PlanContent, type RoutineExercise } from '../../src/lib/planContent';
 import { deliveryCountdown, type DeliveryLevel } from '../../src/lib/planDelivery';
 
 export const MEAL_NAMES = ['Desayuno', 'Almuerzo', 'Merienda', 'Cena'] as const;
 export type MealName = (typeof MEAL_NAMES)[number];
 
 export type DayDraft = { label: string; meals: Record<MealName, string>; exercises: string };
-export type PlanDraft = { title: string; notes: string; weeks: string; days: DayDraft[] };
+/**
+ * `version` and `changes` only in the draft of a new version of a delivered plan (point 48): the version it will be
+ * (fixed when «Nueva versión» is pressed, so a retry never makes two) and the note «Qué cambió».
+ */
+export type PlanDraft = { title: string; notes: string; weeks: string; days: DayDraft[]; version?: number; changes?: string };
 
 export type LibraryExercise = { id: string; name: string };
 
@@ -77,6 +81,53 @@ export function draftToPlan(draft: PlanDraft, library: readonly LibraryExercise[
   return parsePlanContent({ v: 2, kind: 'full', title: draft.title, ...(notes ? { notes } : {}), ...(weeks !== undefined ? { weeks } : {}), days });
 }
 
+/* ---------- new versions of a delivered plan (point 48) ---------- */
+
+/** The longest change note: the same limit as the app (PLAN_LIMITS.changes). */
+export const CHANGES_MAX = PLAN_LIMITS.changes;
+
+const foodLine = (it: DietItem) => (it.amount ? `${it.food} — ${it.amount}` : it.food);
+const exerciseLine = (e: RoutineExercise) =>
+  e.sets === '-' && e.reps === '-' ? e.name : `${e.name} ${e.sets}x${e.reps}${e.rest ? ` descanso ${e.rest}` : ''}`;
+
+/**
+ * The plan as delivered, back into the editor's plain text, as the draft of version `version`. For a plan made in the
+ * editor, draftToPlan(planToDraft(p)) gives p again. A meal with a name the editor does not have goes under «Cena»
+ * with its name in front, so nothing Marcos wrote is lost.
+ */
+export function planToDraft(plan: PlanContent, version: number): PlanDraft {
+  const days: DayDraft[] = plan.days.slice(0, DRAFT_LIMITS.days).map((d, i) => {
+    const day = emptyDay(i + 1);
+    day.label = d.label;
+    for (const meal of d.meals ?? []) {
+      const known = (MEAL_NAMES as readonly string[]).includes(meal.name) ? (meal.name as MealName) : null;
+      const lines = meal.items.map((it) => (known ? foodLine(it) : `${meal.name}: ${foodLine(it)}`));
+      const slot: MealName = known ?? 'Cena';
+      day.meals[slot] = [day.meals[slot], ...lines].filter(Boolean).join('\n').slice(0, DRAFT_LIMITS.text);
+    }
+    day.exercises = (d.exercises ?? []).map(exerciseLine).join('\n').slice(0, DRAFT_LIMITS.text);
+    return day;
+  });
+  return {
+    title: plan.title.slice(0, DRAFT_LIMITS.title),
+    notes: (plan.notes ?? '').slice(0, DRAFT_LIMITS.text),
+    weeks: plan.v === 2 && plan.weeks ? String(plan.weeks) : '',
+    days: days.length ? days : [emptyDay(1)],
+    version,
+    changes: '',
+  };
+}
+
+/** The draft of a new version as the plan to deliver: the plan of draftToPlan with its version and change note. */
+export function versionDraftToPlan(draft: PlanDraft, library: readonly LibraryExercise[]): PlanContent {
+  const version = draft.version;
+  if (!Number.isInteger(version) || (version as number) < 2 || (version as number) > PLAN_LIMITS.versions) throw new Error('bad_plan:planVersion');
+  const changes = (draft.changes ?? '').trim();
+  if (!changes) throw new Error('bad_plan:changes_missing');
+  const plan = draftToPlan(draft, library);
+  return parsePlanContent({ ...plan, version, changes });
+}
+
 /** What is wrong with a plan, in Spanish for Marcos. Anything not recognized gets a general line. */
 export function planProblem(e: unknown): string {
   const why = e instanceof Error ? e.message : '';
@@ -86,6 +137,9 @@ export function planProblem(e: unknown): string {
   if (field === 'weeks') return 'Las semanas deben ser un número entero entre 1 y 16, o déjalo vacío.';
   if (field === 'notes') return 'Las notas son demasiado largas (máximo 3000 caracteres).';
   if (field === 'days') return 'Añade al menos un día con comidas o ejercicios.';
+  if (field === 'changes_missing') return 'Escribe en «Qué cambió» una nota corta para el cliente.';
+  if (field === 'changes') return `La nota «Qué cambió» es demasiado larga (máximo ${PLAN_LIMITS.changes} caracteres).`;
+  if (field === 'planVersion') return 'El número de versión no es válido. Descarta el borrador y pulsa «Nueva versión» otra vez.';
   const day = /^day(\d+)/.exec(field);
   const n = day ? Number(day[1]) + 1 : 0;
   if (field.endsWith('.empty')) return `Al día ${n} no le pusiste comidas ni ejercicios.`;
@@ -116,7 +170,13 @@ export function cleanDraft(raw: unknown): PlanDraft | null {
       exercises: text(day.exercises, DRAFT_LIMITS.text),
     };
   });
-  return { title: text(d.title, DRAFT_LIMITS.title), notes: text(d.notes, DRAFT_LIMITS.text), weeks: text(d.weeks, DRAFT_LIMITS.weeks), days: days.length ? days : [emptyDay(1)] };
+  const out: PlanDraft = { title: text(d.title, DRAFT_LIMITS.title), notes: text(d.notes, DRAFT_LIMITS.text), weeks: text(d.weeks, DRAFT_LIMITS.weeks), days: days.length ? days : [emptyDay(1)] };
+  // The draft of a new version (point 48) keeps its number and its note.
+  if (Number.isInteger(d.version) && (d.version as number) >= 2 && (d.version as number) <= PLAN_LIMITS.versions) {
+    out.version = d.version as number;
+    out.changes = text(d.changes, PLAN_LIMITS.changes);
+  }
+  return out;
 }
 
 /** The drafts of drafts.bin, by purchase id: anything malformed is left out, never thrown. */
@@ -133,6 +193,8 @@ export function cleanDrafts(raw: unknown): Record<string, PlanDraft> {
 
 /** Whether a draft has anything typed in it (an untouched empty draft is not worth keeping). */
 export function draftHasContent(d: PlanDraft): boolean {
+  // The draft of a new version is a copy of the plan as delivered: worth keeping as it is.
+  if (d.version !== undefined) return true;
   return [d.title, d.notes, d.weeks, ...d.days.flatMap((x) => [...MEAL_NAMES.map((m) => x.meals[m]), x.exercises])].some((v) => v.trim() !== '');
 }
 

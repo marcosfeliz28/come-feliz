@@ -1011,8 +1011,14 @@ cliente (`/v1/chat/key`), así que hay que encender los dos interruptores.
 | `POST /v1/coach-app/service-status` | Central | `{ serviceId, to: "delivered" \| "not_viable" }` → `{ ok, state, notified }`. Solo desde `in_review`; `delivered` exige un plan enviado y no retirado (409 `plan_missing`). Aviso sin contenido: «te envió un plan» o «Hay novedades sobre tu plan» |
 | `POST /v1/coach-app/plan-put` | Central | Además de lo de C6: `kind` también `full` (plan v:2) y `serviceId` opcional, solo para un plan del mismo cliente en `in_review`, `delivered`, `active` o `paused` (409 `wrong_state`). Reenviar sin `serviceId` conserva el vínculo. Mientras la compra está en `in_review` no avisa (`notified: false`) y `/v1/chat/plans` no se lo muestra al cliente: el único aviso es el de `service-status` → `delivered` (la Central lo hace en un solo paso, «Entregar plan») |
 
-**Borrado:** «Borrar mis datos del plan» borra el formulario y el plan entregado para esa compra; «Borrar mi
-cuenta» borra todos los formularios.
+| `POST /v1/coach-app/plan-version` | Central | Punto 48. `{ client, serviceId, version, box }` → `{ ok, version, notified }`. Nueva versión del plan entregado para una compra en `delivered`, `active` o `paused` (409 `wrong_state`; 404 sin plan entregado). `version` = la actual + 1 (409 `version_conflict` con `{ version }` si no). Reintentar una versión ya guardada responde `ok` sin guardar ni avisar otra vez. La versión anterior se conserva tal cual en `coach_plan_versions` (solo se inserta) y el cliente recibe «Tu plan se actualizó», sin contenido (`data.type` sigue siendo `plan`). Máximo 30 versiones (409 `too_many_versions`). La nota «Qué cambió» va dentro de la caja cifrada (`changes`, plan v:2) |
+| `POST /v1/coach-app/plan-put` (punto 48) | Central | Reemplazar un plan que el cliente ya ve (sin compra, o con la compra entregada, activa o en pausa) también crea una versión nueva y conserva la anterior; la respuesta añade `version`. Mientras la compra está en `in_review` se reemplaza como borrador, sin historial |
+| `POST /v1/chat/plans` | Cliente | Cada plan lleva `version` (1 = tal como se entregó) |
+| `POST /v1/chat/plan-versions` | Cliente (sin exigir plan vigente, como `/v1/chat/plans`) | `{ id }` → `{ versions: [{ version, createdAt }] }`, la más nueva primero, sin contenido. 404 si el plan no es suyo, se retiró o su compra sigue en preparación. 120 por hora |
+| `POST /v1/chat/plan-version` | Cliente | `{ id, version }` → `{ version, box, createdAt }`: una versión tal como se envió (solo lectura en «Mi plan»). 240 por hora |
+
+**Borrado:** «Borrar mis datos del plan» borra el formulario y el plan entregado para esa compra, con todas sus
+versiones; «Borrar mi cuenta» borra todos los formularios, planes y versiones. Retirar un plan (`plan-delete`) borra también sus versiones.
 
 ## Variables de configuración (`server/wrangler.jsonc` → `vars`)
 

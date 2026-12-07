@@ -297,6 +297,7 @@ export async function deleteAccount(db: D1Database, accountId: string, plans?: {
       db.prepare("DELETE FROM chat_messages WHERE app_user_id = ?").bind(user),
       db.prepare("DELETE FROM chat_keys WHERE app_user_id = ?").bind(user),
       db.prepare("DELETE FROM coach_plans WHERE app_user_id = ?").bind(user),
+      db.prepare("DELETE FROM coach_plan_versions WHERE app_user_id = ?").bind(user),
       // Coach-notification token of this purchases id: in the same transaction (audit G02), so a completed
       // deletion can never be followed by a failing cleanup step.
       db.prepare("DELETE FROM push_tokens WHERE app_user_id = ?").bind(user),

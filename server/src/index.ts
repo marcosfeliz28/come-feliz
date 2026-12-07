@@ -37,9 +37,12 @@ import {
   handleChatFile,
   handleChatInfo,
   handleChatPlans,
+  handleChatPlanVersion,
+  handleChatPlanVersions,
   handleCoachPlanDelete,
   handleCoachPlanList,
   handleCoachPlanPut,
+  handleCoachPlanVersion,
   handleChatKey,
   handleChatList,
   handleChatRead,
@@ -143,9 +146,12 @@ const router = new Router<Env>()
   .post("/v1/chat/read", (req, env) => handleChatRead(req, env))
   .post("/v1/chat/file", (req, env) => handleChatFile(req, env))
   .post("/v1/chat/plans", (req, env) => handleChatPlans(req, env))
+  .post("/v1/chat/plan-versions", (req, env) => handleChatPlanVersions(req, env))
+  .post("/v1/chat/plan-version", (req, env) => handleChatPlanVersion(req, env))
   .post("/v1/coach-app/template-put", (req, env) => handleTemplatePut(req, env))
   .get("/v1/content/guide-template", (req, env) => handleGuideTemplate(env, req))
   .post("/v1/coach-app/plan-put", (req, env) => handleCoachPlanPut(req, env))
+  .post("/v1/coach-app/plan-version", (req, env) => handleCoachPlanVersion(req, env))
   .post("/v1/coach-app/plan-list", (req, env) => handleCoachPlanList(req, env))
   .post("/v1/coach-app/plan-delete", (req, env) => handleCoachPlanDelete(req, env))
   .post("/v1/coach-app/threads", (req, env) => handleCoachThreads(req, env))

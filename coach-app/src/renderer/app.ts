@@ -9,7 +9,7 @@ import { assistantPane, assistBar, type Ui } from './assistantUi';
 import { answerText, type Answer } from '../../../src/lib/intakeForm';
 import { challengeExercises } from '../../../src/lib/ownExercises';
 import { type PlanContent } from '../../../src/lib/planContent';
-import { byUrgency, draftToPlan, emptyDay, emptyDraft, groupServices, MEAL_NAMES as PLAN_MEALS, planProblem, productLabel, SERVICE_STATE_NAMES, todoCountdown, type DayDraft, type LibraryExercise, type PlanDraft } from '../todoPlans';
+import { byUrgency, CHANGES_MAX, draftToPlan, emptyDay, emptyDraft, groupServices, MEAL_NAMES as PLAN_MEALS, planProblem, planToDraft, productLabel, SERVICE_STATE_NAMES, todoCountdown, versionDraftToPlan, type DayDraft, type LibraryExercise, type PlanDraft } from '../todoPlans';
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 type Central = { invoke<T>(channel: string, ...args: unknown[]): Promise<Result<T>>; onChanged(fn: () => void): void };
@@ -958,7 +958,8 @@ function dueLine(s: TodoService): HTMLElement | null {
 
 function todoRow(s: TodoService): HTMLElement {
   const date = s.startDate ? `empieza ${s.startDate}` : `comprado ${when(s.createdAt)}`;
-  const draft = s.state === 'in_review' && todoDrafts.has(s.id) ? ' · borrador guardado' : '';
+  const kept = todoDrafts.get(s.id);
+  const draft = !kept ? '' : s.state === 'in_review' ? ' · borrador guardado' : kept.version !== undefined ? ` · borrador de la versión ${kept.version}` : '';
   const row = el('div', { class: 'msg wide todo-row', tabIndex: 0, role: 'button' },
     el('strong', { textContent: s.name ?? shortId(s.client) }),
     el('small', { class: 'muted', textContent: `${productLabel(s.product, s.weeks)} · ${date}${s.hasIntake ? '' : ' · sin formulario'}${draft}` }),
@@ -1029,10 +1030,91 @@ function servicePane(s: TodoService): HTMLElement {
     buttons.push(deliver, notViable);
   } else if (s.state === 'form_pending') {
     body.append(el('p', { class: 'muted', textContent: 'Todavía no ha enviado el formulario. Cuando lo envíe, aparecerá en «Por preparar».' }));
+  } else if (s.state === 'delivered' || s.state === 'active' || s.state === 'paused') {
+    versionSection(s, body, buttons);
   } else {
     body.append(el('p', { class: 'muted', textContent: 'Este plan ya no se prepara desde aquí. Para cambios, escríbele por el chat.' }));
   }
   return el('section', { class: 'chat plans-pane' }, header, body, el('div', { class: 'compose' }, el('div', { class: 'row' }, ...buttons, todoError())));
+}
+
+/** The version the client has now, by purchase: read when the pane opens (point 48). */
+const todoVersions = new Map<string, number | 'pending' | 'failed'>();
+
+/**
+ * Point 48, a plan already delivered, active or paused: «Nueva versión» copies the plan as the client has it into a
+ * draft of version N+1; Marcos edits it, writes «Qué cambió» and presses «Entregar versión N». The earlier versions
+ * stay on the server as they were; the client gets one notice without content.
+ */
+function versionSection(s: TodoService, body: HTMLElement, buttons: HTMLElement[]): void {
+  const draft = todoDrafts.get(s.id);
+  const known = todoVersions.get(s.id);
+  if (known === undefined) {
+    todoVersions.set(s.id, 'pending');
+    void call<{ version: number }>('services:currentPlan', s.id).then((r) => {
+      todoVersions.set(s.id, r ? r.version : 'failed');
+      void renderMain();
+    });
+  }
+  const now = typeof known === 'number' ? `Versión entregada: ${known}.` : known === 'failed' ? 'No se pudo abrir el plan entregado.' : 'Abriendo el plan entregado…';
+  body.append(el('p', { class: 'muted', textContent: now }));
+  if (!draft || draft.version === undefined) {
+    body.append(el('p', { class: 'muted', textContent: 'Para ajustar el plan (cada 3 o 4 semanas, o un cambio menor), crea una versión nueva: el cliente verá la última con tu nota «Qué cambió» y podrá consultar las anteriores.' }));
+    const fresh = el('button', { textContent: 'Nueva versión' });
+    fresh.onclick = async () => {
+      fresh.disabled = true;
+      const r = await todoAction<{ version: number; plan: PlanContent }>('services:currentPlan', s.id);
+      if (r) {
+        todoVersions.set(s.id, r.version);
+        todoDrafts.set(s.id, planToDraft(r.plan, r.version + 1));
+        await saveDraftNow(s.id);
+      }
+      void renderMain();
+    };
+    buttons.push(fresh);
+    return;
+  }
+  body.append(planEditor(s), changesEditor(s, draft), el('p', { class: 'muted', id: 'draft-note', role: 'status', textContent: draftNote }));
+  const deliver = el('button', { textContent: `Entregar versión ${draft.version}` });
+  deliver.onclick = async () => {
+    let plan: PlanContent;
+    try {
+      plan = versionDraftToPlan(draft, LIBRARY);
+    } catch (e) {
+      todoProblem = planProblem(e);
+      return void renderMain();
+    }
+    if (!confirm(`¿Entregar la versión ${draft.version}? Se envía cifrada al cliente con tu nota «Qué cambió». Recibe un solo aviso sin contenido y conserva las versiones anteriores para consultarlas.`)) return;
+    deliver.disabled = true;
+    await saveDraftNow(s.id);
+    const r = await todoAction<{ notified: boolean; version: number }>('services:deliverVersion', s.id, plan);
+    if (r) {
+      todoDrafts.delete(s.id);
+      todoVersions.set(s.id, r.version);
+      todoOpen = null;
+      todoNotice = r.notified ? `Versión ${r.version} entregada. El cliente recibió el aviso.` : `Versión ${r.version} entregada. No se pudo avisar a su teléfono; la verá al abrir «Mi plan».`;
+    }
+    void renderMain();
+  };
+  const discard = el('button', { class: 'ghost', textContent: 'Descartar borrador' });
+  discard.onclick = async () => {
+    if (!confirm('¿Descartar este borrador? El plan entregado no cambia.')) return;
+    todoDrafts.delete(s.id);
+    await window.central.invoke('drafts:save', s.id, null);
+    void renderMain();
+  };
+  buttons.push(deliver, discard);
+}
+
+/** «Qué cambió»: a short note the client sees above the new version (required to deliver it). */
+function changesEditor(s: TodoService, draft: PlanDraft): HTMLElement {
+  const area = el('textarea', { rows: 3, value: draft.changes ?? '', placeholder: 'Qué cambió, en una o dos frases: «Cambié la cena del martes y subí a 4 series la sentadilla.»', maxLength: CHANGES_MAX });
+  area.setAttribute('aria-label', 'Qué cambió');
+  area.oninput = () => {
+    draft.changes = area.value;
+    draftChanged(s.id);
+  };
+  return el('label', {}, `Qué cambió (versión ${draft.version}) `, area);
 }
 
 /** The health form and questionnaire as the client answered them. Decrypted here, once; never sent back. */

@@ -494,6 +494,44 @@ function registerIpc(): void {
     }),
   );
 
+  // «Nueva versión» (point 48): the plan as the client has it now (opened with Marcos's key) and its version number.
+  handle('services:currentPlan', (serviceId: unknown) =>
+    plansOnly(async () => {
+      if (!isServiceId(serviceId) || serviceId.length > 56) throw new Error('Plan no válido.');
+      const { service } = await serviceWithKey(serviceId);
+      if (service.state !== 'delivered' && service.state !== 'active' && service.state !== 'paused') throw new Error('Este plan todavía no se entregó.');
+      const current = (await needClient().plans(service.client)).find((p) => p.id === `svcplan_${serviceId}`);
+      if (!current) throw new Error('No encontramos el plan entregado para esta compra.');
+      if (!current.ok || !current.plan) throw new Error('No se pudo abrir el plan entregado con la llave de esta PC.');
+      return { version: current.version, plan: current.plan };
+    }),
+  );
+
+  // «Entregar versión N» (point 48): sealed for the client and uploaded as the next version; the earlier ones stay as
+  // they were on the server and the client gets «Tu plan se actualizó», without content. The version number comes from
+  // the draft (fixed when «Nueva versión» was pressed), so a retry after a lost answer never makes a second version.
+  handle('services:deliverVersion', (serviceId: unknown, content: unknown) =>
+    plansOnly(async () => {
+      if (!isServiceId(serviceId) || serviceId.length > 56) throw new Error('Plan no válido.');
+      let plan;
+      try {
+        plan = parsePlanContent(content);
+      } catch (e) {
+        throw new Error(planProblem(e));
+      }
+      if (plan.v !== 2 || !plan.version || plan.version < 2) throw new Error(planProblem(new Error('bad_plan:planVersion')));
+      if (!plan.changes) throw new Error(planProblem(new Error('bad_plan:changes_missing')));
+      const { service, clientKey } = await serviceWithKey(serviceId);
+      if (service.state !== 'delivered' && service.state !== 'active' && service.state !== 'paused') throw new Error('Este plan ya no admite versiones nuevas.');
+      const res = await needClient().sendPlanVersion(service.client, clientKey, serviceId, plan);
+      if (drafts[serviceId]) {
+        delete drafts[serviceId];
+        await saveDrafts().catch(() => undefined);
+      }
+      return { notified: res.notified, version: res.version };
+    }),
+  );
+
   handle('drafts:load', async () => drafts);
 
   // Autosave from the window: a draft with nothing typed is removed instead of kept.

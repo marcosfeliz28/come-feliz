@@ -168,17 +168,34 @@ export async function markChatRead(deps: ChatDeps, messages: readonly ChatMessag
   if (last) await deps.read(last.seq);
 }
 
-export type CoachPlan = { id: string; updatedAt: number; ok: boolean; plan?: PlanContent };
+/** `version`: 1 for a plan as first delivered, 2, 3… for each new version Marcos delivered after it (point 48). */
+export type CoachPlan = { id: string; updatedAt: number; version: number; ok: boolean; plan?: PlanContent };
+
+const versionOf = (v: unknown) => (typeof v === 'number' && Number.isInteger(v) && v >= 1 ? v : 1);
+
+function openCoachPlan(p: { id: string; box: SealedBox; updatedAt: number; version?: number }, s: ChatSession): CoachPlan {
+  const version = versionOf(p.version);
+  try {
+    const plan = parsePlanContent(JSON.parse(new TextDecoder().decode(open(p.box, s.me, s.coachKey))));
+    return { id: p.id, updatedAt: p.updatedAt, version, ok: true, plan };
+  } catch {
+    return { id: p.id, updatedAt: p.updatedAt, version, ok: false };
+  }
+}
 
 /** Opens the plans the coach sent: only from the coach's key, only if they pass the same checks as in his program. */
-export function openCoachPlans(plans: readonly { id: string; box: SealedBox; updatedAt: number }[], s: ChatSession): CoachPlan[] {
-  return plans.map((p) => {
-    try {
-      const plan = parsePlanContent(JSON.parse(new TextDecoder().decode(open(p.box, s.me, s.coachKey))));
-      return { id: p.id, updatedAt: p.updatedAt, ok: true, plan };
-    } catch {
-      return { id: p.id, updatedAt: p.updatedAt, ok: false };
-    }
-  });
+export function openCoachPlans(plans: readonly { id: string; box: SealedBox; updatedAt: number; version?: number }[], s: ChatSession): CoachPlan[] {
+  return plans.map((p) => openCoachPlan(p, s));
+}
+
+/** One earlier version of a plan (POST /v1/chat/plan-version), opened with the same checks; shown read only. */
+export function openPlanVersion(id: string, v: { version: number; box: SealedBox; createdAt: number }, s: ChatSession): CoachPlan {
+  return openCoachPlan({ id, box: v.box, updatedAt: v.createdAt, version: v.version }, s);
+}
+
+/** The «Qué cambió» note of a version, only when the plan says it is that version (the server can't add one). */
+export function planChanges(p: CoachPlan): string | null {
+  if (!p.ok || !p.plan || p.plan.v !== 2 || !p.plan.changes) return null;
+  return p.plan.changes;
 }
 

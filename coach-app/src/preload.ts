@@ -27,6 +27,8 @@ const CHANNELS = [
   'services:list',
   'services:intake',
   'services:deliver',
+  'services:currentPlan',
+  'services:deliverVersion',
   'drafts:load',
   'drafts:save',
   'services:status',

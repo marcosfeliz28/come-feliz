@@ -337,10 +337,11 @@ export function deleteAccountPlanStatements(db: D1Database, appUserId: string, n
   ];
 }
 
-/** «Borrar mis datos del plan»: its health form and the plan Marcos delivered for it (both health content). */
+/** «Borrar mis datos del plan»: its health form and the plan Marcos delivered for it, every version (all health content). */
 export async function deleteServiceIntake(db: D1Database, serviceId: string): Promise<void> {
   await db.batch([
     db.prepare("DELETE FROM plan_intakes WHERE service_id = ?").bind(serviceId),
+    db.prepare("DELETE FROM coach_plan_versions WHERE plan_id IN (SELECT id FROM coach_plans WHERE service_id = ?)").bind(serviceId),
     db.prepare("DELETE FROM coach_plans WHERE service_id = ?").bind(serviceId),
   ]);
 }

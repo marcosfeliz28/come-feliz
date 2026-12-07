@@ -1,5 +1,5 @@
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, View } from 'react-native';
 import { Text } from '../components/typography';
@@ -9,7 +9,7 @@ import { Button, Card, ErrorNote, InfoNote, PageHeader, Screen } from '../compon
 import { BRAND, FEATURES } from '../config';
 import { listBoughtServices, type PlanService } from '../db/planRepo';
 import { getLinkedAccount } from '../lib/accountState';
-import { ApiError, chatFile, chatInfo, chatList, chatPlans, chatRead, chatRegisterKey, chatSend, plansActivate, plansPause, plansResume } from '../lib/api';
+import { ApiError, chatFile, chatInfo, chatList, chatPlans, chatPlanVersion, chatPlanVersions, chatRead, chatRegisterKey, chatSend, plansActivate, plansPause, plansResume } from '../lib/api';
 import { todayKey } from '../lib/dates';
 import { personalRoutineOwnerSource } from '../lib/personalRoutineUi';
 import { importPlanRoutines, planVersionImported, type PlanImportOutcome } from '../lib/planRoutineImport';
@@ -19,7 +19,8 @@ import { storeServiceAnswer, syncPlans } from '../lib/planSyncRunner';
 import { ROUTINE_LIMITS } from '../lib/routines';
 import { chatKeys, chatRandom, coachKeyPin } from '../lib/chatKeys';
 import { coachKeyNotice } from '../lib/coachKeyPin';
-import { openCoachPlans, planSession, type ChatDeps, type CoachPlan } from '../lib/chatClient';
+import { openCoachPlans, openPlanVersion, planChanges, planSession, type ChatDeps, type ChatSession, type CoachPlan } from '../lib/chatClient';
+import type { PlanContent } from '../lib/planContent';
 import { font, spacing, useColors } from '../theme';
 
 /*
@@ -53,6 +54,10 @@ export default function MyPlanScreen() {
   /** Plans (by id and version) already added to «Mis rutinas», and the last answer of «Agregar a Mis rutinas». */
   const [imported, setImported] = useState<Record<string, boolean>>({});
   const [importNote, setImportNote] = useState<{ planId: string; outcome: PlanImportOutcome | 'error' } | null>(null);
+  /** Point 48: the earlier versions of a plan (read only), listed on demand, and the one open now. */
+  const session = useRef<ChatSession | null>(null);
+  const [history, setHistory] = useState<Record<string, { status: 'loading' | 'ready' | 'error'; versions: { version: number; createdAt: number }[] }>>({});
+  const [older, setOlder] = useState<CoachPlan | null>(null);
 
   const loadServices = useCallback(async () => {
     try {
@@ -73,8 +78,7 @@ export default function MyPlanScreen() {
     try {
       if (!(await getLinkedAccount())) return setState('no_account');
       // The diets already delivered don't need the chat: only the keys. A lapsed plan (403 plan_required) still reads them.
-      const session = await planSession(deps);
-      const opened = openCoachPlans((await chatPlans()).plans, session);
+      const opened = openCoachPlans((await chatPlans()).plans, (session.current = await planSession(deps)));
       setPlans(opened);
       setState('ready');
       void loadImported(opened);
@@ -135,6 +139,34 @@ export default function MyPlanScreen() {
     }
   };
 
+  /** «Ver versiones anteriores»: their numbers and dates first; a version is fetched and opened when tapped. */
+  const toggleHistory = async (p: CoachPlan) => {
+    if (history[p.id]) {
+      setHistory(({ [p.id]: _, ...rest }) => rest);
+      if (older?.id === p.id) setOlder(null);
+      return;
+    }
+    setHistory((h) => ({ ...h, [p.id]: { status: 'loading', versions: [] } }));
+    try {
+      const { versions } = await chatPlanVersions(p.id);
+      setHistory((h) => ({ ...h, [p.id]: { status: 'ready', versions: versions.filter((v) => v.version < p.version) } }));
+    } catch {
+      setHistory((h) => ({ ...h, [p.id]: { status: 'error', versions: [] } }));
+    }
+  };
+
+  const openOlder = async (p: CoachPlan, version: number) => {
+    if (busy || !session.current) return;
+    setBusy(`${p.id}:v${version}`);
+    try {
+      setOlder(openPlanVersion(p.id, await chatPlanVersion(p.id, version), session.current));
+    } catch {
+      setHistory((h) => ({ ...h, [p.id]: { status: 'error', versions: h[p.id]?.versions ?? [] } }));
+    } finally {
+      setBusy(null);
+    }
+  };
+
   const importText = (o: PlanImportOutcome | 'error'): string => {
     if (o === 'error') return t('myPlan.routines.error');
     if (o.status === 'already') return t('myPlan.routines.already');
@@ -170,6 +202,87 @@ export default function MyPlanScreen() {
   const body = { color: c.text, fontSize: font.body };
   const muted = { color: c.textMuted, fontSize: font.small };
 
+  /** The days of a plan. `live`: the latest version, with «Anotar peso y repeticiones»; an earlier version is read only. */
+  const planDays = (plan: PlanContent, live: boolean) =>
+    plan.days.map((d, i) => (
+      <View key={i} style={{ gap: spacing.md, padding: spacing.md, borderRadius: 12, backgroundColor: c.surfaceAlt }}>
+        <Text style={strong}>{d.label}</Text>
+        {d.meals?.map((m, j) => (
+          <View key={j} style={{ gap: 2 }}>
+            <Text style={{ ...body, fontWeight: '600' }}>{m.name}</Text>
+            {m.items.map((it, k) => (
+              <Text key={k} style={body}>{`• ${it.food}${it.amount ? ` — ${it.amount}` : ''}`}</Text>
+            ))}
+            {m.note ? <Text style={muted}>{m.note}</Text> : null}
+          </View>
+        ))}
+        {d.exercises?.map((e, j) => (
+          <View key={j} style={{ gap: 2 }}>
+            <Text style={body}>{`• ${e.name}: ${e.sets} × ${e.reps}${e.rest ? ` · ${t('myPlan.rest', { rest: e.rest })}` : ''}`}</Text>
+            {/* An exercise of the app's library: its sets go to the workout log, marked as from the plan. */}
+            {live && e.exercise ? (
+              <Pressable
+                onPress={() => router.push({ pathname: '/workout-exercise', params: { id: e.exercise!, source: 'plan' } })}
+                accessibilityRole="button"
+                accessibilityLabel={t('myPlan.logSetsA11y', { name: e.name })}
+                style={{ minHeight: 48, justifyContent: 'center' }}
+              >
+                <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '700' }}>{t('myPlan.logSets')}</Text>
+              </Pressable>
+            ) : null}
+          </View>
+        ))}
+        {d.note ? <Text style={muted}>{d.note}</Text> : null}
+      </View>
+    ));
+
+  /** Point 48: «Ver versiones anteriores» and the list of earlier versions of this plan. */
+  const historyBlock = (p: CoachPlan) => {
+    const h = history[p.id];
+    return (
+      <View style={{ gap: spacing.sm }}>
+        <Button variant="secondary" title={h ? t('myPlan.history.hide') : t('myPlan.history.open')} icon="time-outline" disabled={busy !== null} onPress={() => void toggleHistory(p)} />
+        {h?.status === 'loading' && <Text style={muted}>{t('myPlan.history.loading')}</Text>}
+        {h?.status === 'error' && (
+          <Text style={body} accessibilityRole="alert">
+            {t('myPlan.history.error')}
+          </Text>
+        )}
+        {h?.status === 'ready' && h.versions.length === 0 && <Text style={muted}>{t('myPlan.history.none')}</Text>}
+        {h?.status === 'ready' &&
+          h.versions.map((v) => {
+            const date = new Date(v.createdAt).toLocaleDateString();
+            return (
+              <Pressable
+                key={v.version}
+                onPress={() => void openOlder(p, v.version)}
+                disabled={busy !== null}
+                accessibilityRole="button"
+                accessibilityLabel={t('myPlan.history.itemA11y', { n: v.version, date })}
+                style={{ minHeight: 48, justifyContent: 'center' }}
+              >
+                <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '700' }}>{t('myPlan.history.item', { n: v.version, date })}</Text>
+              </Pressable>
+            );
+          })}
+      </View>
+    );
+  };
+
+  /** An earlier version, as it was sent: no buttons that log or add anything. */
+  const olderCard = (p: CoachPlan, plan: PlanContent) => (
+    <Card style={{ gap: spacing.md }}>
+      <Text style={strong} accessibilityRole="header">
+        {`${t('myPlan.version', { n: p.version })}: ${plan.title}`}
+      </Text>
+      <Text style={muted}>{t('myPlan.history.readOnly', { n: p.version, date: new Date(p.updatedAt).toLocaleDateString() })}</Text>
+      {planChanges(p) ? <Text style={body}>{`${t('myPlan.changesTitle')}: ${planChanges(p)}`}</Text> : null}
+      {plan.notes ? <Text style={body}>{plan.notes}</Text> : null}
+      {planDays(plan, false)}
+      <Button variant="secondary" title={t('myPlan.history.close')} icon="close-outline" onPress={() => setOlder(null)} />
+    </Card>
+  );
+
   return (
     <Screen>
       <PageHeader title={t('myPlan.title')} subtitle={t('myPlan.subtitle', { coach: BRAND.coachName })} />
@@ -197,38 +310,15 @@ export default function MyPlanScreen() {
                 <Text style={{ ...strong, fontSize: font.title }} accessibilityRole="header">
                   {`${p.plan.kind === 'diet' ? t('myPlan.diet') : p.plan.kind === 'routine' ? t('myPlan.routine') : t('myPlan.full')}: ${p.plan.title}`}
                 </Text>
-                {p.plan.notes ? <Text style={body}>{p.plan.notes}</Text> : null}
-                {p.plan.days.map((d, i) => (
-                  <View key={i} style={{ gap: spacing.md, padding: spacing.md, borderRadius: 12, backgroundColor: c.surfaceAlt }}>
-                    <Text style={strong}>{d.label}</Text>
-                    {d.meals?.map((m, j) => (
-                      <View key={j} style={{ gap: 2 }}>
-                        <Text style={{ ...body, fontWeight: '600' }}>{m.name}</Text>
-                        {m.items.map((it, k) => (
-                          <Text key={k} style={body}>{`• ${it.food}${it.amount ? ` — ${it.amount}` : ''}`}</Text>
-                        ))}
-                        {m.note ? <Text style={muted}>{m.note}</Text> : null}
-                      </View>
-                    ))}
-                    {d.exercises?.map((e, j) => (
-                      <View key={j} style={{ gap: 2 }}>
-                        <Text style={body}>{`• ${e.name}: ${e.sets} × ${e.reps}${e.rest ? ` · ${t('myPlan.rest', { rest: e.rest })}` : ''}`}</Text>
-                        {/* An exercise of the app's library: its sets go to the workout log, marked as from the plan. */}
-                        {e.exercise ? (
-                          <Pressable
-                            onPress={() => router.push({ pathname: '/workout-exercise', params: { id: e.exercise!, source: 'plan' } })}
-                            accessibilityRole="button"
-                            accessibilityLabel={t('myPlan.logSetsA11y', { name: e.name })}
-                            style={{ minHeight: 48, justifyContent: 'center' }}
-                          >
-                            <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '700' }}>{t('myPlan.logSets')}</Text>
-                          </Pressable>
-                        ) : null}
-                      </View>
-                    ))}
-                    {d.note ? <Text style={muted}>{d.note}</Text> : null}
+                {p.version > 1 && <Text style={muted}>{t('myPlan.version', { n: p.version })}</Text>}
+                {planChanges(p) ? (
+                  <View style={{ gap: 2, padding: spacing.md, borderRadius: 12, borderLeftWidth: 4, borderLeftColor: c.brand, backgroundColor: c.surfaceAlt }}>
+                    <Text style={strong}>{t('myPlan.changesTitle')}</Text>
+                    <Text style={body}>{planChanges(p)}</Text>
                   </View>
-                ))}
+                ) : null}
+                {p.plan.notes ? <Text style={body}>{p.plan.notes}</Text> : null}
+                {planDays(p.plan, true)}
                 <Text style={muted}>{t('myPlan.updated', { date: new Date(p.updatedAt).toLocaleDateString() })}</Text>
                 {/* Point 52: the plan's routine as editable copies in «Mis rutinas»; the plan here stays as Marcos sent it. */}
                 {p.plan.days.some((d) => d.exercises?.some((e) => e.exercise)) && (
@@ -246,7 +336,9 @@ export default function MyPlanScreen() {
                     )}
                   </View>
                 )}
+                {p.version > 1 && historyBlock(p)}
               </Card>
+              {older?.id === p.id && older.plan ? olderCard(older, older.plan) : null}
             </View>
           ),
         )}
