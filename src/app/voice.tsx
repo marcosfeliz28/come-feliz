@@ -11,6 +11,7 @@ import { LOCAL_FOODS } from '../data/foods-latam';
 import { addEntries, listCustomFoods, listRecipes } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { dateParam } from '../lib/dates';
+import { todayRoute } from '../lib/diaryNavigation';
 import { customFoodToItem, recipeToItem, rememberFood } from '../lib/foods';
 import { formatNumber } from '../lib/format';
 import { loadKeepingData } from '../lib/loadGuard';
@@ -59,6 +60,7 @@ export default function VoiceScreen() {
   const c = useColors();
   const locale = currentLocale();
   const touchData = useApp((s) => s.touchData);
+  const setUndo = useApp((s) => s.setUndo);
   const params = useLocalSearchParams<{ meal?: string; date?: string }>();
   const [meal, setMeal] = useState<MealType>(isMealType(params.meal) ? params.meal : suggestedMeal());
   const [said, setSaid] = useState('');
@@ -153,7 +155,7 @@ export default function VoiceScreen() {
     const date = dateParam(params.date);
     setSaving(true);
     try {
-      await addEntries(
+      const ids = await addEntries(
         selected.map((r) => {
           const grams = typedGrams(r)!;
           return {
@@ -172,7 +174,8 @@ export default function VoiceScreen() {
       );
       selected.forEach((r) => rememberFood(r.food!));
       touchData();
-      router.dismissTo('/');
+      setUndo({ message: t('plateBuilder.saved', { count: ids.length, meal: t(`meals.${meal}`) }), ids });
+      router.dismissTo(todayRoute(date));
     } finally {
       setSaving(false);
     }

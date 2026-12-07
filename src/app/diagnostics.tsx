@@ -2,6 +2,7 @@ import Constants from 'expo-constants';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, Share, View } from 'react-native';
+import { LibraryPdfQaButton } from '../components/LibraryPdfQaButton';
 import { Text } from '../components/typography';
 
 import { Body, Button, Card, Screen, Small, Title } from '../components/ui';
@@ -59,12 +60,12 @@ export default function DiagnosticsScreen() {
             {checks.map((check) => (
               <View key={check.id} style={{ gap: 2 }}>
                 <Text
-                  accessibilityLabel={t(check.ok ? 'diagnostics.checkOk' : 'diagnostics.checkFail', { id: check.id })}
-                  style={{ color: check.ok ? c.success : c.danger, fontSize: font.body, fontWeight: '700' }}
+                  accessibilityLabel={t(check.skipped ? 'diagnostics.checkSkipped' : check.ok ? 'diagnostics.checkOk' : 'diagnostics.checkFail', { id: check.id })}
+                  style={{ color: check.skipped ? c.textMuted : check.ok ? c.success : c.danger, fontSize: font.body, fontWeight: '700' }}
                 >
-                  {`${check.ok ? '✓' : '✗'} ${check.id}`}
+                  {`${check.skipped ? '—' : check.ok ? '✓' : '✗'} ${check.id}`}
                 </Text>
-                <Small>{check.detail}</Small>
+                <Small>{check.skipped ? t('diagnostics.skippedWeb') : check.detail}</Small>
               </View>
             ))}
           </Card>
@@ -78,6 +79,7 @@ export default function DiagnosticsScreen() {
           <Button title={t('diagnostics.share')} icon="share-outline" variant="secondary" onPress={share} />
         </>
       )}
+      <LibraryPdfQaButton />
       <Small>{header}</Small>
     </Screen>
   );

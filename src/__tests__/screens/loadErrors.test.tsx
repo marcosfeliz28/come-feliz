@@ -41,6 +41,7 @@ jest.mock('expo-router', () => {
   return {
     router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), navigate: jest.fn(), dismissTo: jest.fn(), canGoBack: () => true },
     Stack: { Screen: () => null },
+  useRoute: () => ({ key: undefined }),
     useFocusEffect: (cb: () => void) => mockReact.useEffect(cb, [cb]),
     useLocalSearchParams: () => mockParams,
     useNavigation: () => ({ addListener: () => () => undefined }),
@@ -69,6 +70,11 @@ jest.mock('../../db/repo', () => {
 });
 jest.mock('../../components/OwnExerciseMedia', () => ({ OwnExerciseMedia: () => null }));
 jest.mock('../../lib/routineStore', () => ({ readRoutines: jest.fn(), writeRoutines: jest.fn(), newRoutineId: () => 'new' }));
+jest.mock('../../lib/personalRoutineUi', () => ({
+  openPersonalRoutineUiSession: jest.fn(),
+  savePersonalRoutineUiSession: jest.fn(),
+  readPersonalRoutinesForUi: jest.fn(),
+}));
 jest.mock('../../lib/progressPhotos', () => ({ listProgressPhotos: jest.fn(), addProgressPhoto: jest.fn(), deleteProgressPhoto: jest.fn() }));
 
 const repo = (name: string): jest.Mock => {
@@ -113,7 +119,8 @@ beforeEach(async () => {
   jest.spyOn(console, 'warn').mockImplementation(() => undefined);
   for (const k of Object.keys(mockParams)) delete mockParams[k];
   (globalThis as { __repoMocks?: Map<string, jest.Mock> }).__repoMocks?.forEach((f) => f.mockReset());
-  routineStore().mockReset();
+  routineSession().mockReset();
+  routineReader().mockReset();
   jest.requireMock<{ listProgressPhotos: jest.Mock }>('../../lib/progressPhotos').listProgressPhotos.mockReset();
   useApp.setState({ ...initialState, profile: PROFILE, goals: GOALS }, true);
 });
@@ -139,7 +146,8 @@ type Case = {
   absent?: () => string;
 };
 
-const routineStore = () => jest.requireMock<{ readRoutines: jest.Mock }>('../../lib/routineStore').readRoutines;
+const routineSession = () => jest.requireMock<{ openPersonalRoutineUiSession: jest.Mock }>('../../lib/personalRoutineUi').openPersonalRoutineUiSession;
+const routineReader = () => jest.requireMock<{ readPersonalRoutinesForUi: jest.Mock }>('../../lib/personalRoutineUi').readPersonalRoutinesForUi;
 const ROUTINE = { id: 'r1', name: 'Pecho y espalda', items: [{ exercise: 'no-such-exercise', sets: 3, reps: 10 }], createdAt: 1, updatedAt: 1 };
 
 const CASES: Case[] = [
@@ -284,8 +292,8 @@ const CASES: Case[] = [
     name: 'Editar rutina',
     screen: () => <RoutineEditScreen />,
     params: { id: 'r1' },
-    fail: () => routineStore().mockRejectedValue(new Error('kv')),
-    ok: () => routineStore().mockResolvedValue([ROUTINE]),
+    fail: () => routineSession().mockRejectedValue(new Error('kv')),
+    ok: () => routineSession().mockResolvedValue({ ownerAppUserId: 'synthetic-owner', permit: {}, routines: [ROUTINE] }),
     after: () => i18n.t('routines.nameLabel'),
     absent: () => i18n.t('routines.notFound'),
   },
@@ -293,8 +301,8 @@ const CASES: Case[] = [
     name: 'Empezar rutina',
     screen: () => <RoutineRunScreen />,
     params: { id: 'r1' },
-    fail: () => routineStore().mockRejectedValue(new Error('kv')),
-    ok: () => routineStore().mockResolvedValue([ROUTINE]),
+    fail: () => routineReader().mockRejectedValue(new Error('kv')),
+    ok: () => routineReader().mockResolvedValue([ROUTINE]),
     after: () => ROUTINE.name,
     absent: () => i18n.t('routines.notFound'),
   },

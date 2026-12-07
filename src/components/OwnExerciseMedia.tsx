@@ -4,14 +4,16 @@ import { Image, View } from 'react-native';
 import { OWN_EXERCISE_STILLS } from '../data/ownExerciseStills';
 import { DEFAULT_CHARACTER, ownExerciseVideo } from '../lib/exerciseVideos';
 import { useReducedMotion } from '../lib/motion';
-import { canonicalOwnId } from '../lib/ownExercises';
+import { canonicalOwnId, CHALLENGE_EQUIVALENTS } from '../lib/ownExercises';
 import { spacing, useColors } from '../theme';
 import { ExerciseDemo, useDemoSlot } from './ExerciseDemo';
 import { Card, Small } from './ui';
 
 /** The still (start and end of the movement) of an own exercise, or null. */
 export function ownStills(id: string) {
-  return OWN_EXERCISE_STILLS[canonicalOwnId(id)] ?? null;
+  const canonicalId = canonicalOwnId(id);
+  const exactAlias = CHALLENGE_EQUIVALENTS[canonicalId];
+  return OWN_EXERCISE_STILLS[canonicalId] ?? (exactAlias ? OWN_EXERCISE_STILLS[exactAlias] : undefined) ?? null;
 }
 
 /**

@@ -146,6 +146,17 @@ export default function WorkoutScreen() {
         autoCorrect={false}
       />
 
+      {/* SW-1: the approved 2D HD sheets and their touch zones live in the shared SW-15 map.
+          This is a separate entry point; the rotating 3D atlas and its original fallback stay intact. */}
+      {!searching && (
+        <Button
+          title={locale === 'en' ? 'HD muscle map (2D)' : 'Mapa muscular HD (2D)'}
+          variant="secondary"
+          icon="body-outline"
+          onPress={() => router.push({ pathname: '/workout-map', params: { side } })}
+        />
+      )}
+
       {showGrid && <ZoneCards counts={zoneCounts} onSelect={setCard} />}
 
       {view === 'zones' && card && !searching && (

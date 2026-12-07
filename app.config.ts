@@ -252,4 +252,63 @@ const config: ExpoConfig = {
   },
 };
 
-export default config;
+// INTERNET stays in QA (QA encargo 32, A2): without it OkHttp throws a SecurityException on its own thread and
+// the app closes on the first network request (food search). The qa profile of eas.json leaves every
+// Come Feliz URL and key empty, so the QA app contacts no Come Feliz server (only Open Food Facts on request).
+const QA_BLOCKED_PERMISSIONS = [
+  'android.permission.ACCESS_NETWORK_STATE',
+  'android.permission.RECORD_AUDIO',
+  'android.permission.CAMERA',
+  'android.permission.READ_EXTERNAL_STORAGE',
+  'android.permission.WRITE_EXTERNAL_STORAGE',
+  'android.permission.READ_MEDIA_IMAGES',
+  'android.permission.POST_NOTIFICATIONS',
+  'android.permission.AD_ID',
+  'com.google.android.gms.permission.AD_ID',
+  'com.android.vending.BILLING',
+];
+
+const QA_UNSAFE_PLUGINS = new Set([
+  'react-native-google-mobile-ads',
+  'expo-apple-authentication',
+  '@react-native-google-signin/google-signin',
+  'expo-notifications',
+  'expo-tracking-transparency',
+  'expo-audio',
+  './plugins/withBackupRules',
+]);
+
+function qaConfig(base: ExpoConfig): ExpoConfig {
+  const identifier = `${BUNDLE_ID}.qa`;
+
+  return {
+    ...base,
+    name: 'Come Feliz QA',
+    slug: 'come-feliz-qa',
+    scheme: 'comefeliz-qa',
+    updates: { enabled: false },
+    extra: {},
+    ios: {
+      ...base.ios,
+      bundleIdentifier: identifier,
+      usesAppleSignIn: false,
+      privacyManifests: undefined,
+    },
+    android: {
+      ...base.android,
+      package: identifier,
+      permissions: [],
+      blockedPermissions: [
+        ...new Set([...(base.android?.blockedPermissions ?? []), ...QA_BLOCKED_PERMISSIONS]),
+      ],
+    },
+    plugins: [
+      ...(base.plugins ?? []).filter((plugin) =>
+        !QA_UNSAFE_PLUGINS.has(typeof plugin === 'string' ? plugin : (plugin[0] ?? '')),
+      ),
+      './plugins/withQaIsolation.cjs',
+    ],
+  };
+}
+
+export default process.env.APP_VARIANT === 'qa' ? qaConfig(config) : config;

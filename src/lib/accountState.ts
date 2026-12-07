@@ -19,6 +19,61 @@ export const APP_USER_ID_RE = /^cf_[A-Za-z0-9_-]{43}$/;
 let loaded: Promise<LinkedAccount | null> | null = null;
 let standalone: Promise<string | null> | null = null;
 const listeners = new Set<(account: LinkedAccount | null) => void>();
+export type AccountTransitionPhase = 'begin' | 'end';
+const transitionListeners = new Set<(phase: AccountTransitionPhase) => void>();
+let transitioning = false;
+let transitionVersion = 0;
+let transitionDepth = 0;
+
+function notifyTransition(phase: AccountTransitionPhase): void {
+  transitionListeners.forEach((listener) => {
+    try {
+      listener(phase);
+    } catch (error) {
+      console.warn('Account transition listener failed', error);
+    }
+  });
+}
+
+function notifyLinkedAccount(account: LinkedAccount | null): void {
+  listeners.forEach((listener) => {
+    try {
+      listener(account);
+    } catch (error) {
+      console.warn('Linked account listener failed', error);
+    }
+  });
+}
+
+export function beginAccountTransition(): void {
+  transitionDepth += 1;
+  if (transitionDepth !== 1) return;
+  transitionVersion += 1;
+  transitioning = true;
+  notifyTransition('begin');
+}
+
+export function endAccountTransition(): void {
+  if (transitionDepth === 0) return;
+  transitionDepth -= 1;
+  if (transitionDepth !== 0) return;
+  transitioning = false;
+  notifyTransition('end');
+}
+
+export function isAccountTransitioning(): boolean {
+  return transitioning;
+}
+
+/** Monotonic in-memory epoch: catches a complete begin/end transition across an awaited operation. */
+export function getAccountTransitionVersion(): number {
+  return transitionVersion;
+}
+
+export function subscribeAccountTransition(listener: (phase: AccountTransitionPhase) => void): () => void {
+  transitionListeners.add(listener);
+  return () => transitionListeners.delete(listener);
+}
 
 export function parseLinkedAccount(value: unknown): LinkedAccount | null {
   if (!value || typeof value !== 'object') return null;
@@ -44,12 +99,14 @@ export function getLinkedAccount(): Promise<LinkedAccount | null> {
 
 /** Saves (or clears) the linked account and tells the subscribers. */
 export async function setLinkedAccount(account: LinkedAccount | null): Promise<void> {
-  loaded = Promise.resolve(account);
+  beginAccountTransition();
   try {
+    loaded = Promise.resolve(account);
     if (account) await kvSet(LINKED_ACCOUNT_KV, account);
     else await kvDelete(LINKED_ACCOUNT_KV);
   } finally {
-    listeners.forEach((listener) => listener(account));
+    notifyLinkedAccount(account);
+    endAccountTransition();
   }
 }
 
@@ -85,13 +142,15 @@ export async function setStandaloneAppUserId(appUserId: string): Promise<void> {
   const before = await getStandaloneOverride();
   const value = appUserId === identity.appUserId ? null : appUserId;
   if (value === before) return;
-  standalone = Promise.resolve(value);
+  beginAccountTransition();
   try {
+    standalone = Promise.resolve(value);
     if (value) await kvSet(STANDALONE_ID_KV, value);
     else await kvDelete(STANDALONE_ID_KV);
   } finally {
     const linked = await getLinkedAccount();
-    if (!linked) listeners.forEach((listener) => listener(null));
+    if (!linked) notifyLinkedAccount(null);
+    endAccountTransition();
   }
 }
 

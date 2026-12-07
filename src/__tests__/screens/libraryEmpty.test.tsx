@@ -2,6 +2,7 @@
  * Store build: the RepDB data is replaced by { exercises: [] } (metro.store-stubs.js), so the Library has no content. The entry
  * points to /exercises are hidden, the RepDB credit disappears (Ajustes and the Library), and /exercises says so honestly.
  */
+import { router } from 'expo-router';
 import type { ReactElement } from 'react';
 import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
 
@@ -94,9 +95,16 @@ describe('Biblioteca sin contenido (tienda)', () => {
     expect(has(i18n.t('coachS2.resources'))).toBe(false);
   });
 
-  it('the Ejercicios area does not offer the Library either', async () => {
+  it('Lista de ejercicios opens the own library but never offers the empty RepDB library', async () => {
     await mount(<TrainingScreen />);
-    expect(has(i18n.t('areas.training.browseTitle'))).toBe(true);
+    const label = 'Lista de ejercicios';
+    expect(has(label)).toBe(true);
+    const ownLibrary = r!.root.findAll((node) => node.props.accessibilityRole === 'button' && node.props.accessibilityLabel === label && typeof node.props.onPress === 'function')[0];
+    expect(ownLibrary).toBeDefined();
+    jest.mocked(router.push).mockClear();
+    act(() => ownLibrary!.props.onPress());
+    expect(router.push).toHaveBeenCalledWith('/workout-library');
+    expect(router.push).not.toHaveBeenCalledWith('/exercises');
     expect(has(i18n.t('plans.library.title'))).toBe(false);
   });
 

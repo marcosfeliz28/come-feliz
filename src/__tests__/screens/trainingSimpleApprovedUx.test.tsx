@@ -1,0 +1,112 @@
+import { act, create, type ReactTestRenderer } from 'react-test-renderer';
+
+import TrainingScreen from '../../app/(tabs)/training';
+import i18n from '../../i18n';
+
+let mockAdvanced = false;
+const mockPush = jest.fn();
+
+jest.mock('expo-router', () => ({
+  router: { push: (...args: unknown[]) => mockPush(...args) },
+}));
+jest.mock('@expo/vector-icons', () => ({ Ionicons: () => null }));
+jest.mock('react-native-safe-area-context', () => ({
+  useSafeAreaInsets: () => ({ top: 24, bottom: 24, left: 0, right: 0 }),
+}));
+jest.mock('../../store/app', () => ({ useAdvanced: () => mockAdvanced }));
+jest.mock('../../components/approvedObjects', () => ({
+  HIGGSFIELD_OBJECTS: {},
+  TANDA3_OBJECTS: { inv28: {} },
+}));
+jest.mock('../../components/coachServicesEditorial', () => ({
+  ServiceHeading: () => null,
+  ListRow: () => null,
+}));
+jest.mock('../../components/editorial', () => {
+  const { Text, View } = jest.requireActual<typeof import('react-native')>('react-native');
+  return { EdBrand: () => null, ED: { group: 16, margin: 16, cardRadius: 12 }, EdScreen: View, DisplayText: Text };
+});
+jest.mock('../../theme', () => ({
+  font: { body: 16, title: 24 },
+  useColors: () => ({ border: '#aaa', primary: '#124', edCard: '#fff', text: '#111' }),
+}));
+jest.mock('../../lib/exerciseLibrary', () => ({ libraryAvailable: () => false }));
+
+let renderer: ReactTestRenderer | undefined;
+const label = (key: string) => i18n.t('areas.training.explore.tiles.' + key);
+const simpleLabel = (key: string, locale: 'es' | 'en') => {
+  if (key === 'routines') return locale === 'es' ? 'Mis rutinas' : 'My routines';
+  if (key === 'exercises') return locale === 'es' ? 'Lista de ejercicios' : 'Exercise list';
+  return label(key);
+};
+
+async function mount(advanced: boolean, locale: 'es' | 'en' = 'es') {
+  mockAdvanced = advanced;
+  await i18n.changeLanguage(locale);
+  await act(async () => { renderer = create(<TrainingScreen />); });
+}
+
+function tiles() {
+  return renderer!.root.findAll((node) =>
+    node.props.accessibilityRole === 'button' && typeof node.props.onPress === 'function',
+  );
+}
+
+function press(key: string) {
+  const target = tiles().find((node) => node.props.accessibilityLabel === (mockAdvanced ? label(key) : simpleLabel(key, 'es')));
+  expect(target).toBeDefined();
+  act(() => target!.props.onPress());
+}
+
+beforeEach(() => mockPush.mockClear());
+afterEach(async () => {
+  await act(async () => renderer?.unmount());
+  renderer = undefined;
+  await i18n.changeLanguage('es');
+});
+
+describe('approved Sencillo training entry', () => {
+  test.each(['es', 'en'] as const)('orders the accessible destinations in %s', async (locale) => {
+    await mount(false, locale);
+    expect(tiles().map((node) => node.props.accessibilityLabel)).toEqual(
+      ['routines', 'map', 'exercises', 'log', 'records'].map((key) => simpleLabel(key, locale)),
+    );
+    expect(renderer!.root.findAll((node) =>
+      node.props.accessibilityRole === 'header' &&
+      node.children.includes(locale === 'es' ? 'Explorar' : 'Explore'),
+    )).not.toHaveLength(0);
+  });
+
+  test('keeps exercise exploration and workout logging as different intents', async () => {
+    await mount(false);
+    press('routines');
+    press('map');
+    press('exercises');
+    press('log');
+    press('records');
+    expect(mockPush.mock.calls).toEqual([
+      ['/routines'],
+      ['/workout-map'],
+      ['/workout-library'],
+      [{ pathname: '/workout-library', params: { intent: 'log' } }],
+      ['/records'],
+    ]);
+  });
+
+  test('keeps advanced-only destinations in Avanzado', async () => {
+    await mount(true);
+    expect(tiles().map((node) => node.props.accessibilityLabel)).toEqual(
+      ['routines', 'exercises', 'map', 'create', 'log', 'records', 'agenda', 'progress', 'tools'].map(label),
+    );
+    press('create');
+    press('agenda');
+    press('progress');
+    press('tools');
+    expect(mockPush.mock.calls).toEqual([
+      ['/routine-edit'],
+      ['/workout-agenda'],
+      ['/progress'],
+      ['/workout-tools'],
+    ]);
+  });
+});

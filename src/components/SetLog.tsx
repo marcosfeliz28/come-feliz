@@ -1,16 +1,18 @@
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 
 import { addWorkoutSet, deleteWorkoutSet, listWorkoutSets, type WorkoutSet, type WorkoutSource } from '../db/repo';
 import { currentLocale } from '../i18n';
+import { getAccountTransitionVersion, isAccountTransitioning, subscribeAccountTransition } from '../lib/accountState';
 import { todayKey } from '../lib/dates';
 import { formatNumber } from '../lib/format';
 import type { OwnExercise } from '../lib/ownExercises';
 import { weightUnit } from '../lib/units';
 import { MAX_SETS_PER_DAY } from '../lib/validate';
 import { displayKg, groupSets, timedInputToSeconds, timedUnit, timedValue } from '../lib/workoutDisplay';
+import { getWorkoutJournalOwner } from '../lib/workoutJournalOwner';
 import { isNewRecord, lastSession, validateSetInput } from '../lib/workoutLog';
 import { useApp } from '../store/app';
 import { font, spacing, useColors } from '../theme';
@@ -20,14 +22,20 @@ import { Button, Card, ErrorNote, Field, IconButton, Loading, SectionTitle } fro
 /** What one set holds: weight and reps, or a time for the timed exercises. */
 type SetValues = { kg: number | null; reps: number | null; seconds: number | null };
 
-export type SetLogSaved = { setNo: number; records: string[] };
+export type SetLogSaved = { id: number; date: string; setNo: number; records: string[] };
+export type SetLogDeleted = { id: number; date: string };
 
 /**
  * The set log of one exercise: the last session's sets, today's sets and the form to log another. Used by
  * «Entrenar» (workout-exercise) and by a routine (routine-run). The weight is typed and shown in the person's unit
  * (pounds when imperial) and stored in kg.
  */
-export function SetLog({ exercise, source, onSaved }: { exercise: OwnExercise; source: WorkoutSource; onSaved?: (saved: SetLogSaved) => void }) {
+export function SetLog({ exercise, source, onSaved, onDeleted }: {
+  exercise: OwnExercise;
+  source: WorkoutSource;
+  onSaved?: (saved: SetLogSaved) => void;
+  onDeleted?: (deleted: SetLogDeleted) => void;
+}) {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
@@ -41,36 +49,103 @@ export function SetLog({ exercise, source, onSaved }: { exercise: OwnExercise; s
   const [sets, setSets] = useState<WorkoutSet[] | null>(null);
   // The day shown as «Hoy»: read again on every load, so a screen left open past midnight follows the new day.
   const [today, setToday] = useState(todayKey);
-  const [loadError, setLoadError] = useState(false);
+  const [loadError, setLoadError] = useState<'owner' | 'load' | null>(null);
+  const [saving, setSaving] = useState(false);
+  const owner = useRef<string | null>(null);
+  const verified = useRef(false);
+  const ownerEpoch = useRef<number | null>(null);
+  const generation = useRef(0);
+  const reading = useRef(0);
+  const operation = useRef<symbol | null>(null);
   const [weightText, setWeightText] = useState('');
   const [repsText, setRepsText] = useState('');
   const [timeText, setTimeText] = useState('');
   const [inputError, setInputError] = useState<string | null>(null);
   const [savedNo, setSavedNo] = useState<number | null>(null);
   const [records, setRecords] = useState<string[]>([]);
+  // Typed values or a save in flight when a profile switch begins: they are dropped (they may belong to the previous
+  // profile), and the form says so once it is back instead of coming back silently empty.
+  const [switchNotice, setSwitchNotice] = useState(false);
+  const hasDraft = useRef(false);
+  useEffect(() => {
+    hasDraft.current = Boolean(weightText || repsText || timeText) || saving;
+  }, [weightText, repsText, timeText, saving]);
 
-  const load = useCallback(() => {
-    setToday(todayKey());
-    return listWorkoutSets(id)
-      .then((rows) => {
-        setSets(rows);
-        setLoadError(false);
-      })
-      .catch((error) => {
-        console.warn('Workout sets not loaded', error);
-        setLoadError(true);
-      });
-  }, [id]);
+  const invalidate = useCallback(() => {
+    operation.current = null;
+    ++generation.current;
+    ++reading.current;
+  }, []);
 
-  // Loads again each time the screen comes back into focus (also after a midnight spent in another screen).
-  useFocusEffect(
-    useCallback(() => {
-      void load();
-    }, [load]),
-  );
+  const clearPrivate = useCallback(() => {
+    owner.current = null;
+    ownerEpoch.current = null;
+    verified.current = false;
+    invalidate();
+    setSets(null);
+    setLoadError(null);
+    setSaving(false);
+    setWeightText('');
+    setRepsText('');
+    setTimeText('');
+    setInputError(null);
+    setSavedNo(null);
+    setRecords([]);
+  }, [invalidate]);
 
-  if (!sets) {
-    return loadError ? <ErrorNote text={t('common.error')} onRetry={() => void load()} retryLabel={t('common.retry')} /> : <Loading />;
+  const load = useCallback(async () => {
+    if (isAccountTransitioning()) return;
+    const epoch = getAccountTransitionVersion();
+    if (ownerEpoch.current !== null && ownerEpoch.current !== epoch) clearPrivate();
+    const seq = ++reading.current;
+    const current = () => seq === reading.current && epoch === getAccountTransitionVersion() && !isAccountTransitioning();
+    let ownerResolved = false;
+    try {
+      const active = await getWorkoutJournalOwner();
+      if (!current()) return;
+      if (!active) { verified.current = false; setLoadError('owner'); return; }
+      if (owner.current && owner.current !== active) {
+        clearPrivate();
+        setLoadError('owner');
+        return;
+      }
+      ownerResolved = true;
+      const rows = await listWorkoutSets(id);
+      if (!current()) return;
+      owner.current = active;
+      verified.current = true;
+      ownerEpoch.current = epoch;
+      setToday(todayKey());
+      setSets(rows.filter((row) => row.ownerAppUserId === active));
+      setLoadError(null);
+    } catch (error) {
+      if (!current()) return;
+      const unavailable = error instanceof Error && error.message === 'workout_owner_unavailable';
+      if (!ownerResolved || unavailable) verified.current = false;
+      setLoadError(verified.current ? 'load' : 'owner');
+    }
+  }, [id, clearPrivate]);
+
+  useFocusEffect(useCallback(() => { void load(); }, [load]));
+
+  useEffect(() => {
+    const unsubscribe = subscribeAccountTransition((phase) => {
+      if (phase === 'begin') {
+        if (hasDraft.current || operation.current) setSwitchNotice(true);
+        clearPrivate();
+      } else void load();
+    });
+    return () => {
+      invalidate();
+      unsubscribe();
+    };
+  }, [clearPrivate, invalidate, load]);
+
+  const ownerNote = t('workout.ownerUnavailable');
+  if (!sets || loadError === 'owner') {
+    return loadError
+      ? <ErrorNote text={loadError === 'owner' ? ownerNote : t('common.loadError')} onRetry={() => void load()} retryLabel={t('common.retry')} />
+      : <Loading />;
   }
 
   const todaySets = sets.filter((s) => s.date === today);
@@ -101,7 +176,14 @@ export function SetLog({ exercise, source, onSaved }: { exercise: OwnExercise; s
     return input && { kg: input.kg, reps: input.reps, seconds: null };
   };
 
+  const stillCurrent = (ticket: number, epoch: number, expectedOwner: string) =>
+    generation.current === ticket && getAccountTransitionVersion() === epoch && !isAccountTransitioning() && owner.current === expectedOwner;
+
   const add = async () => {
+    const expectedOwner = owner.current;
+    if (!expectedOwner || !verified.current || ownerEpoch.current !== getAccountTransitionVersion() || operation.current || isAccountTransitioning()) return;
+    const ticket = generation.current;
+    const epoch = getAccountTransitionVersion();
     // The day is read now, at saving: the set goes to the day it is logged, even after midnight.
     const day = todayKey();
     const input = readInput();
@@ -120,6 +202,7 @@ export function SetLog({ exercise, source, onSaved }: { exercise: OwnExercise; s
       return;
     }
     setInputError(null);
+    setSwitchNotice(false);
     const flags = isNewRecord(input, sets);
     const won = [
       flags.kg && t('workout.recordKg'),
@@ -127,42 +210,62 @@ export function SetLog({ exercise, source, onSaved }: { exercise: OwnExercise; s
       flags.oneRm && t('workout.recordOneRm'),
       flags.seconds && t('workout.recordTime'),
     ].filter((x): x is string => Boolean(x));
+    const pending = Symbol();
+    operation.current = pending;
+    setSaving(true);
+    setSavedNo(null);
+    setRecords([]);
     try {
-      await addWorkoutSet({ date: day, exercise: id, setNo, ...input, source });
+      const savedId = await addWorkoutSet({ date: day, exercise: id, setNo, ...input, source }, expectedOwner);
+      if (!stillCurrent(ticket, epoch, expectedOwner)) return;
       setWeightText('');
       setRepsText('');
       setTimeText('');
       setSavedNo(setNo);
       setRecords(won);
       await load();
+      if (!stillCurrent(ticket, epoch, expectedOwner)) return;
       touchData();
-      onSaved?.({ setNo, records: won });
+      onSaved?.({ id: savedId, date: day, setNo, records: won });
     } catch (error) {
-      console.warn('Workout set not saved', error);
-      Alert.alert(t('workout.saveError'));
+      if (!stillCurrent(ticket, epoch, expectedOwner)) return;
+      // The profile could not be verified (or is no longer the one the form was opened for): the typed values stay.
+      const ownerProblem = error instanceof Error && ['workout_owner_unavailable', 'workout_owner_changed', 'workout_owner_transition'].includes(error.message);
+      setInputError(ownerProblem ? ownerNote : t('workout.saveError'));
+    } finally {
+      if (operation.current === pending) { operation.current = null; setSaving(false); }
     }
   };
 
-  const remove = (s: WorkoutSet) =>
+  const remove = (s: WorkoutSet) => {
+    const expectedOwner = owner.current;
+    const ticket = generation.current;
+    const epoch = getAccountTransitionVersion();
+    if (!expectedOwner || !verified.current || ownerEpoch.current !== epoch || s.ownerAppUserId !== expectedOwner || !stillCurrent(ticket, epoch, expectedOwner)) return;
     Alert.alert(t('workout.deleteConfirm'), t('workout.setNo', { n: s.setNo }), [
       { text: t('common.cancel'), style: 'cancel' },
       {
         text: t('common.delete'),
         style: 'destructive',
-        onPress: () => {
-          deleteWorkoutSet(s.id)
-            .then(load)
-            .then(() => touchData())
-            .catch((error) => {
-              console.warn('Workout set not deleted', error);
-              Alert.alert(t('workout.saveError'));
-            });
+        onPress: async () => {
+          if (!verified.current || !stillCurrent(ticket, epoch, expectedOwner)) return;
+          try {
+            await deleteWorkoutSet(s.id, expectedOwner);
+            if (!stillCurrent(ticket, epoch, expectedOwner)) return;
+            onDeleted?.({ id: s.id, date: s.date });
+            await load();
+            if (stillCurrent(ticket, epoch, expectedOwner)) touchData();
+          } catch {
+            if (stillCurrent(ticket, epoch, expectedOwner)) setInputError(t('workout.saveError'));
+          }
         },
       },
     ]);
+  };
 
   return (
     <>
+      {loadError && <ErrorNote text={t('common.loadError')} onRetry={() => void load()} retryLabel={t('common.retry')} />}
       <Card style={{ gap: spacing.sm }}>
         <SectionTitle>{t('workout.lastTime')}</SectionTitle>
         {previous.length === 0 ? (
@@ -199,6 +302,7 @@ export function SetLog({ exercise, source, onSaved }: { exercise: OwnExercise; s
             label={timed === 'minutes' ? t('workout.minutesLabel') : t('workout.secondsLabel')}
             value={timeText}
             onChangeText={setTimeText}
+            editable={!saving}
             keyboardType="number-pad"
             inputMode="numeric"
             accessibilityLabel={timed === 'minutes' ? t('workout.minutesLabel') : t('workout.secondsLabel')}
@@ -210,6 +314,7 @@ export function SetLog({ exercise, source, onSaved }: { exercise: OwnExercise; s
               label={t('workout.weightLabel', { unit })}
               value={weightText}
               onChangeText={setWeightText}
+              editable={!saving}
               keyboardType="decimal-pad"
               inputMode="decimal"
               accessibilityLabel={t('workout.weightLabel', { unit })}
@@ -219,18 +324,24 @@ export function SetLog({ exercise, source, onSaved }: { exercise: OwnExercise; s
               label={t('workout.repsLabel')}
               value={repsText}
               onChangeText={setRepsText}
+              editable={!saving}
               keyboardType="number-pad"
               inputMode="numeric"
               accessibilityLabel={t('workout.repsLabel')}
             />
           </View>
         )}
+        {switchNotice && inputError === null && (
+          <Text accessibilityLiveRegion="polite" style={{ color: c.danger, fontSize: font.small, fontWeight: '600' }}>
+            {t('workout.draftClearedBySwitch')}
+          </Text>
+        )}
         {inputError !== null && (
           <Text accessibilityLiveRegion="polite" style={{ color: c.danger, fontSize: font.small, fontWeight: '600' }}>
             {inputError}
           </Text>
         )}
-        <Button title={t('workout.addSet')} icon="add" onPress={() => void add()} />
+        <Button title={t('workout.addSet')} icon="add" loading={saving} onPress={() => void add()} />
         {savedNo !== null && (
           <Text accessibilityLiveRegion="polite" style={{ color: c.success, fontSize: font.small, fontWeight: '600' }}>
             {t('workout.saved', { n: savedNo })}

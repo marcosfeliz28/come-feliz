@@ -5,6 +5,10 @@
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 
 import SettingsScreen from '../../app/(tabs)/settings';
+import { ListRow, Segmented } from '../../components/ui';
+import { addEntry, getEntriesInRange, kvGet, kvSet } from '../../db/repo';
+import { createBackup, restoreBackup } from '../../lib/backup';
+import { useApp } from '../../store/app';
 import i18n from '../../i18n';
 import { REPDB_CREDIT } from '../../lib/exerciseLibrary';
 import { closeTestDb, openTestDb } from '../../testSupport/sqliteDb';
@@ -47,12 +51,88 @@ afterEach(async () => {
 });
 
 it('Ajustes does not show the RepDB credit or its link when the Library is empty', async () => {
+  const fixture = {
+    date: '2026-12-01',
+    meal: 'lunch' as const,
+    foodKey: 'fixture:arroz',
+    name: 'Arroz de prueba',
+    brand: null,
+    grams: 72.5,
+    servingLabel: 'g',
+    quantity: 1,
+    kcal: 95,
+    protein: 2,
+    carbs: 21,
+    fat: 0.2,
+    fiber: null,
+    sugar: null,
+    sodium: null,
+  };
+  await addEntry(fixture);
+  const historicalMarker = '2026-12-01T12:00:00.000Z';
+  await kvSet('lastAutoBackup', historicalMarker);
   await act(async () => {
     r = create(<SettingsScreen />);
   });
   await act(async () => { await new Promise((res) => setTimeout(res, 0)); });
   const json = JSON.stringify(r!.toJSON());
   expect(json).toContain(i18n.t('settings.fontCredit'));
+  // A copy kept by an earlier restore is offered again for «Deshacer la restauración»; the marker is left as it was.
+  expect(r!.root.findAllByType(ListRow).some((row) => row.props.title === i18n.t('settings.undoRestore'))).toBe(true);
+  expect(await kvGet('lastAutoBackup')).toBe(historicalMarker);
+  // The device data tools are available on the phone; the person confirms at each one.
+  const toolTitles = [i18n.t('settings.exportBackup'), i18n.t('settings.importBackup'), i18n.t('settings.exportCsv')];
+  const toolRows = r!.root.findAllByType(ListRow).filter((row) => toolTitles.includes(row.props.title as string));
+  expect(toolRows).toHaveLength(3);
+  for (const row of toolRows) {
+    expect(typeof row.props.onPress).toBe('function');
+    expect(row.props.subtitle).toBeUndefined();
+  }
+  expect(json).not.toContain(i18n.t('settings.deviceDataToolsUnavailable'));
+  expect(json).toContain(i18n.t('settings.deviceBackupScope'));
+  expect(json).toContain(i18n.t('settings.backupSetsRoutines'));
   expect(json).not.toContain(REPDB_CREDIT);
   expect(json).not.toContain('repdb.co');
+  expect(await getEntriesInRange('2026-12-01', '2026-12-01')).toMatchObject([{ ...fixture, grams: 72.5 }]);
+});
+
+it('does not offer an obsolete startup selector in either mode even after restoring the legacy preference', async () => {
+  const initial = useApp.getState();
+  try {
+    await kvSet('startTab', 'plans');
+    const legacyBackup = await createBackup();
+    await kvSet('startTab', 'today');
+    await restoreBackup(legacyBackup);
+    expect(await kvGet('startTab')).toBe('plans');
+
+    await act(async () => { r = create(<SettingsScreen />); });
+    for (const mode of ['simple', 'advanced'] as const) {
+      await act(async () => { useApp.setState({ mode, startTab: 'plans' }); });
+      expect(JSON.stringify(r!.toJSON())).not.toContain(i18n.t('settings.startTitle'));
+      const controls = r!.root.findAllByType(Segmented);
+      expect(controls.some((control) => control.props.options.some((option: { value: unknown }) => option.value === 'plans'))).toBe(false);
+      expect(controls.some((control) => control.props.value === mode)).toBe(true);
+      expect(await kvGet('startTab')).toBe('plans');
+    }
+  } finally {
+    await act(async () => { useApp.setState(initial); });
+  }
+});
+
+it('says, with the real count, how many routines of a backup could not be kept in «Rutinas de antes»', async () => {
+  const previousLanguage = i18n.language;
+  try {
+    await i18n.changeLanguage('es');
+    expect(i18n.t('settings.importRoutinesNotKept', { count: 1, max: 300 }))
+      .toBe('1 rutina del respaldo no cabe en «Rutinas de antes» (máximo 300) y no se guardará. Las que ya están ahí no se tocan.');
+    expect(i18n.t('settings.importRoutinesNotKept', { count: 4, max: 300 }))
+      .toBe('4 rutinas del respaldo no caben en «Rutinas de antes» (máximo 300) y no se guardarán. Las que ya están ahí no se tocan.');
+    await i18n.changeLanguage('en');
+    expect(i18n.t('settings.importRoutinesNotKept', { count: 1, max: 300 }))
+      .toBe('1 routine from the backup doesn’t fit in “Earlier routines” (up to 300) and won’t be kept. The ones already there are not touched.');
+    expect(i18n.t('settings.importRoutinesNotKept', { count: 4, max: 300 }))
+      .toBe('4 routines from the backup don’t fit in “Earlier routines” (up to 300) and won’t be kept. The ones already there are not touched.');
+  } finally {
+    await i18n.changeLanguage(previousLanguage);
+  }
 });

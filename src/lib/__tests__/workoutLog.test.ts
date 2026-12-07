@@ -3,6 +3,7 @@ import { estimatedOneRm, isNewRecord, lastSession, personalRecords, validateSetI
 
 const set = (over: Partial<WorkoutSet>): WorkoutSet => ({
   id: 1,
+  ownerAppUserId: null,
   date: '2026-11-01',
   exercise: 'squat',
   setNo: 1,

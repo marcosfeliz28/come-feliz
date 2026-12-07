@@ -8,6 +8,7 @@
 const mockSession = {
   getSessionToken: jest.fn(),
   dropSession: jest.fn(),
+  sessionBelongsTo: jest.fn(),
 };
 type Api = typeof import('../api');
 
@@ -19,6 +20,7 @@ function load(apiUrl = 'https://api.test'): Api {
     jest.doMock('../session', () => ({
       getSessionToken: (f: unknown) => mockSession.getSessionToken(f),
       dropSession: (t: string) => mockSession.dropSession(t),
+      sessionBelongsTo: (t: string, owner: string) => mockSession.sessionBelongsTo(t, owner),
     }));
     mod = require('../api') as Api;
   });
@@ -39,6 +41,16 @@ beforeEach(() => {
   mockSession.getSessionToken.mockResolvedValue('tok-1');
   (globalThis as { fetch: unknown }).fetch = fetchMock;
   fetchMock.mockResolvedValue(ok({}));
+});
+
+it('does not resend a pending chat message if session renewal switches profiles', async () => {
+  mockSession.getSessionToken.mockResolvedValueOnce('profile-A-token').mockResolvedValueOnce('profile-B-token');
+  mockSession.sessionBelongsTo.mockImplementation((token, owner) => token === 'profile-A-token' && owner === 'profile-A');
+  fetchMock.mockResolvedValueOnce(fail(401, { error: 'session_expired' }));
+  const box = {} as Parameters<Api['chatSend']>[2];
+  await expect(load().chatSend('same-operation-id', 'text', box, 'profile-A')).rejects.toMatchObject({ code: 'account_changed' });
+  expect(fetchMock).toHaveBeenCalledTimes(1);
+  expect(lastCall().init.headers.Authorization).toBe('Bearer profile-A-token');
 });
 
 describe('how a request is made', () => {
@@ -273,4 +285,21 @@ describe('ApiError', () => {
     expect(e.message).toBe('boom');
     expect(new ApiError('boom', 418, 'custom').message).toBe('custom');
   });
+});
+
+it('no despacha un mensaje de chequeo si su vigencia cambia mientras espera sesion', async () => {
+  let valid = true;
+  mockSession.getSessionToken.mockImplementationOnce(async () => { valid = false; return 'fixture-token'; });
+  const box = {} as Parameters<Api['chatSend']>[2];
+  await expect(load().chatSend('fixture-id', 'text', box, () => valid)).rejects.toMatchObject({ code: 'account_changed' });
+  expect(fetchMock).not.toHaveBeenCalled();
+});
+
+it('no reintenta el envio de chequeo si ya no corresponde a la misma vista', async () => {
+  let valid = true;
+  fetchMock.mockImplementationOnce(async () => { valid = false; return fail(401, { error: 'session_expired' }); });
+  const box = {} as Parameters<Api['chatSend']>[2];
+  await expect(load().chatSend('fixture-id', 'text', box, () => valid)).rejects.toMatchObject({ code: 'account_changed' });
+  expect(fetchMock).toHaveBeenCalledTimes(1);
+  expect(mockSession.getSessionToken).toHaveBeenCalledTimes(1);
 });

@@ -4,6 +4,7 @@ import { compareRecords, pickSessions, summarizeSession } from '../compareRecord
 let nextId = 1;
 const set = (date: string, setNo: number, kg: number | null, reps: number | null, seconds: number | null = null): WorkoutSet => ({
   id: nextId++,
+  ownerAppUserId: null,
   date,
   exercise: 'squat',
   setNo,

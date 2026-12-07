@@ -56,7 +56,9 @@ jest.mock('../../db', () => {
 /* eslint-disable import/first -- jest.mock must come before the imports it affects */
 import { MIGRATIONS } from '../../db/schema';
 import { deleteRecipe, getCachedFood, listLoggedDays } from '../../db/repo';
-import { createBackup, inspectBackup, restoreBackup, restoreBackupKeepingCopy } from '../backup';
+import { createBackup, inspectBackup, previewLegacyRoutineRestore, RESTORE_NO_SAFETY_COPY, restoreBackup, restoreBackupKeepingCopy } from '../backup';
+import { runRestore, type RestoreSteps } from '../restoreFlow';
+import { LEGACY_ROUTINES_MAX } from '../legacyRoutines';
 import { calculateGoals } from '../nutrition';
 import { computeStreak } from '../streak';
 import type { Profile } from '../types';
@@ -176,6 +178,120 @@ describe('backup and restore on real SQLite', () => {
     expect(b.food_cache).toEqual([{ food_key: 'off:local', data: '{}', updated_at: 2 }]);
   });
 
+  it('carries personal routines, brings them back only as «Rutinas anteriores», and keeps every local store', async () => {
+    const source = open('a.db');
+    seed(source, 'A');
+    const sourceStore = {
+      version: 1,
+      scope: 'personal',
+      ownerAppUserId: 'cf_synthetic_source',
+      routines: [{ id: 'r1', name: 'Piernas', items: [{ exercise: 'squat', sets: 3, reps: 10 }], createdAt: 1, updatedAt: 1 }],
+    };
+    source.prepare('INSERT INTO kv (key, value) VALUES (?, ?)').run('personalRoutines:v1:cf_synthetic_source', JSON.stringify(sourceStore));
+    source.prepare('INSERT INTO kv (key, value) VALUES (?, ?)').run(
+      'routines',
+      JSON.stringify([{ id: 'old', name: 'Brazos', items: [{ exercise: 'push-up', sets: 2, reps: 12 }], createdAt: 1, updatedAt: 1 }]),
+    );
+    mockState.db = source;
+    const file = (await exportJson()) as { tables: Record<string, Record<string, unknown>[]> };
+    expect(file.tables.kv.some((row) => row.key === 'personalRoutines:v1:cf_synthetic_source')).toBe(true);
+
+    const inspection = inspectBackup(file);
+    expect(inspection).toMatchObject({ ok: true, counts: { routines: 2 } });
+    expect(inspection.ok && inspection.backup.tables.kv.some((row) => String(row.key).startsWith('personalRoutines:v1:'))).toBe(false);
+
+    const target = open('b.db');
+    const localValue = '{"version":1,"scope":"personal","ownerAppUserId":"cf_synthetic_local","routines":[{"id":"local"}]}';
+    target.prepare('INSERT INTO kv (key, value) VALUES (?, ?)').run('personalRoutines:v1:cf_synthetic_local', localValue);
+    const localOld = [{ id: 'old', name: 'Espalda', items: [{ exercise: 'row', sets: 3, reps: 8 }], createdAt: 5, updatedAt: 5, extra: 'kept' }];
+    target.prepare('INSERT INTO kv (key, value) VALUES (?, ?)').run('routines', JSON.stringify(localOld));
+    mockState.db = target;
+    await restoreBackup(file);
+
+    // Every local store stays exactly; none is created from the file (whoever it names).
+    expect(target.prepare('SELECT value FROM kv WHERE key = ?').get('personalRoutines:v1:cf_synthetic_local')).toEqual({ value: localValue });
+    expect(target.prepare("SELECT key FROM kv WHERE key LIKE 'personalRoutines:v1:%'").all()).toEqual([{ key: 'personalRoutines:v1:cf_synthetic_local' }]);
+    // The old list keeps what it had, exactly, and gains the file's routines with free ids.
+    const old = JSON.parse(String(target.prepare("SELECT value FROM kv WHERE key = 'routines'").get()?.value)) as Record<string, unknown>[];
+    expect(old[0]).toEqual(localOld[0]);
+    expect(old.slice(1).map((r) => r.name)).toEqual(['Brazos', 'Piernas']);
+    expect(old[1].id).not.toBe('old');
+    expect(new Set(old.map((r) => r.id)).size).toBe(3);
+
+    // Restoring the same file again adds nothing.
+    await restoreBackup(file);
+    expect(JSON.parse(String(target.prepare("SELECT value FROM kv WHERE key = 'routines'").get()?.value))).toEqual(old);
+  });
+
+  it('at the cap of «Rutinas de antes» keeps every local entry, adds no more, and the preview gives the real counts', async () => {
+    const routineN = (i: number) => ({ id: `r${i}`, name: `Rutina ${i}`, items: [{ exercise: 'squat', sets: 3, reps: 10 }], createdAt: 1, updatedAt: 1 });
+    const source = open('a.db');
+    seed(source, 'A');
+    // The file brings 5 routines: 1 the target already has, 4 new ones.
+    source.prepare('INSERT INTO kv (key, value) VALUES (?, ?)').run('routines', JSON.stringify([0, 1000, 1001, 1002, 1003].map(routineN)));
+    mockState.db = source;
+    const file = await exportJson();
+    const inspection = inspectBackup(file);
+    expect(inspection).toMatchObject({ ok: true, counts: { routines: 5 } });
+    if (!inspection.ok) return;
+
+    const target = open('b.db');
+    const localOld = Array.from({ length: LEGACY_ROUTINES_MAX - 2 }, (_, i) => routineN(i));
+    target.prepare('INSERT INTO kv (key, value) VALUES (?, ?)').run('routines', JSON.stringify(localOld));
+    mockState.db = target;
+    // What the confirmation says: 2 new ones fit, 2 do not (the one already here is neither).
+    expect(await previewLegacyRoutineRestore(inspection)).toEqual({ added: 2, notKept: 2 });
+    await restoreBackup(file);
+    const old = JSON.parse(String(target.prepare("SELECT value FROM kv WHERE key = 'routines'").get()?.value)) as Record<string, unknown>[];
+    expect(old).toHaveLength(LEGACY_ROUTINES_MAX);
+    expect(old.slice(0, localOld.length)).toEqual(localOld);
+    expect(old.slice(localOld.length).map((r) => r.name)).toEqual(['Rutina 1000', 'Rutina 1001']);
+    // Full now: a second restore adds nothing and says so.
+    expect(await previewLegacyRoutineRestore(inspection)).toEqual({ added: 0, notKept: 2 });
+  });
+
+  it('merges workout history as unowned sets, never deleting, changing or duplicating local ones', async () => {
+    const OWNER = `cf_${'A'.repeat(43)}`;
+    const source = open('a.db');
+    seed(source, 'A');
+    source.prepare(
+      `INSERT INTO workout_sets
+       (id, owner_app_user_id, date, exercise, set_no, kg, reps, seconds, source, created_at)
+       VALUES (1, NULL, '2026-11-01', 'squat', 1, 20.25, 8, NULL, 'free', 1),
+              (2, ?, '2026-11-02', 'squat', 1, 30, 6, NULL, 'guide', 2),
+              (3, ?, '2026-11-03', 'plank', 1, NULL, NULL, 45, 'free', 3)`,
+    ).run(OWNER, OWNER);
+    mockState.db = source;
+    const file = (await exportJson()) as { schemaVersion: number; tables: Record<string, Record<string, unknown>[]> };
+    // The backup carries every set, with its owner column.
+    expect(file.tables.workout_sets.map((r) => [r.id, r.owner_app_user_id])).toEqual([[1, null], [2, OWNER], [3, OWNER]]);
+    expect(inspectBackup(file)).toMatchObject({ ok: true, counts: { workout_sets: 3 } });
+
+    const target = open('b.db');
+    target.prepare(
+      `INSERT INTO workout_sets
+       (id, owner_app_user_id, date, exercise, set_no, kg, reps, seconds, source, created_at)
+       VALUES (1, ?, '2026-11-02', 'squat', 1, 30, 6, NULL, 'guide', 2),
+              (9, NULL, '2026-10-01', 'squat', 1, 17.5, 10, NULL, 'free', 9)`,
+    ).run(`cf_${'B'.repeat(43)}`);
+    const before = target.prepare('SELECT * FROM workout_sets ORDER BY id').all();
+    mockState.db = target;
+    await restoreBackup(file);
+
+    const after = target.prepare('SELECT * FROM workout_sets ORDER BY id').all();
+    // Local rows untouched (the one equal to file row 2 is not duplicated, whoever owns it).
+    expect(after.slice(0, 2)).toEqual(before);
+    // The rest come in unowned, with this phone's ids, keeping their values, source and creation time.
+    expect(after.slice(2).map((r) => [r.owner_app_user_id, r.date, r.exercise, r.kg, r.reps, r.seconds, r.source, r.created_at])).toEqual([
+      [null, '2026-11-01', 'squat', 20.25, 8, null, 'free', 1],
+      [null, '2026-11-03', 'plank', null, null, 45, 'free', 3],
+    ]);
+    expect(after.slice(2).every((r) => (r.id as number) > 9)).toBe(true);
+    // A second import of the same file adds nothing.
+    await restoreBackup(file);
+    expect(target.prepare('SELECT * FROM workout_sets ORDER BY id').all()).toEqual(after);
+  });
+
   it('carries «Apariencia» and «Reducir movimiento» in a backup, and an older backup without them restores', async () => {
     const source = open('a.db');
     seed(source, 'A');
@@ -261,6 +377,118 @@ describe('backup and restore on real SQLite', () => {
     const reopened = open('a.db');
     mockState.db = reopened;
     expect(snapshot(reopened).entries).toEqual(original.entries);
+  });
+
+  /** The app's restore steps (src/app/(tabs)/settings.tsx) with an in-memory staged/committed safety copy and marker. */
+  function appSteps(db: Db) {
+    const files = { staged: null as string | null, committed: null as string | null, marker: false, dataWhenCopied: null as unknown };
+    const steps: RestoreSteps = {
+      requireCopy: true,
+      keepCopy: (json) => { files.dataWhenCopied = snapshot(db); files.staged = json; },
+      finishCopy: (committed) => { if (committed) files.committed = files.staged; files.staged = null; },
+      setUndoMarker: async (on) => { files.marker = on; },
+      refresh: () => undefined,
+    };
+    return { files, steps };
+  }
+  const addMeal = (db: Db) => db.prepare(
+    `INSERT INTO entries (id, date, meal, food_key, name, brand, grams, serving_label, quantity, kcal, protein, carbs, fat, created_at)
+     VALUES (2, '2026-10-01', 'dinner', 'local:do-sancocho', 'Sancocho nuevo', NULL, 300, '1 plato', 1, 420, 25, 40, 15, 2)`,
+  ).run();
+
+  it('round trip: data, export, a new meal, restore, undo gives back the original data with the new meal', async () => {
+    const db = open('a.db');
+    seed(db, 'A');
+    mockState.db = db;
+    const fileA = await exportJson();
+    addMeal(db);
+    const withNewMeal = snapshot(db);
+
+    const { files, steps } = appSteps(db);
+    await expect(runRestore(fileA, steps)).resolves.toEqual({ undoAvailable: true, warnings: [] });
+    // The safety copy was made before anything was written: it saw the data with the new meal.
+    expect(files.dataWhenCopied).toEqual(withNewMeal);
+    expect(files.marker).toBe(true);
+    expect((snapshot(db).entries as { name: string }[]).map((e) => e.name)).toEqual(['Mangú A']);
+
+    // «Deshacer la restauración»: the same path with the kept copy.
+    const undo = appSteps(db);
+    await runRestore(JSON.parse(files.committed!), undo.steps);
+    expect(snapshot(db)).toEqual(withNewMeal);
+  });
+
+  it('keeps an unsaved draft through a restore only when it names no custom food or recipe by id', async () => {
+    const db = open('a.db');
+    seed(db, 'A');
+    mockState.db = db;
+    const fileA = await exportJson();
+    const plate = JSON.stringify({ version: 1, meal: 'lunch', date: '2026-10-01', items: [{ foodKey: 'local:do-mangu', name: 'Mangú' }], updatedAt: 1 });
+    const draft = JSON.stringify({ id: null, name: 'Nueva', items: [{ foodKey: 'custom:2', name: 'Yogur A' }] });
+    db.prepare('INSERT INTO kv (key, value) VALUES (?, ?)').run('plateDraft:current', plate);
+    db.prepare("UPDATE kv SET value = ? WHERE key = 'recipeDraft:new'").run(draft);
+    await restoreBackup(fileA);
+    expect(db.prepare("SELECT value FROM kv WHERE key = 'plateDraft:current'").get()).toEqual({ value: plate });
+    // custom:2 is replaced by the file's row 2: the draft could point at another food, so it is not kept.
+    expect(db.prepare("SELECT value FROM kv WHERE key = 'recipeDraft:new'").get()).toBeUndefined();
+  });
+
+  it('undo after restoring another phone\'s file: the replaced data comes back exactly; merged sets and routines stay', async () => {
+    const other = open('b.db');
+    seed(other, 'B');
+    other.prepare("INSERT INTO workout_sets (owner_app_user_id, date, exercise, set_no, kg, reps, seconds, source, created_at) VALUES (NULL, '2026-08-01', 'squat', 1, 50, 8, NULL, 'free', 7)").run();
+    other.prepare('INSERT INTO kv (key, value) VALUES (?, ?)').run('routines', JSON.stringify([{ id: 'rb', name: 'Rutina de B', items: [{ exercise: 'squat', sets: 3, reps: 10 }], createdAt: 1, updatedAt: 1 }]));
+    mockState.db = other;
+    const fileB = await exportJson();
+    const db = open('a.db');
+    seed(db, 'A');
+    mockState.db = db;
+    const before = snapshot(db);
+    const { files, steps } = appSteps(db);
+    await runRestore(fileB, steps);
+    await runRestore(JSON.parse(files.committed!), appSteps(db).steps);
+    // Every replaced table is back exactly, except the kv `routines` that the restore merged into.
+    const after = snapshot(db);
+    expect({ ...after, kv: (after.kv as { key: string }[]).filter((row) => row.key !== 'routines') }).toEqual(before);
+    // What a restore adds to «Series/Rutinas de antes» is never deleted, not even by undo (importProfileDataKept).
+    expect(db.prepare('SELECT date, owner_app_user_id AS owner FROM workout_sets').all()).toEqual([{ date: '2026-08-01', owner: null }]);
+    expect(JSON.parse(String(db.prepare("SELECT value FROM kv WHERE key = 'routines'").get()?.value)).map((r: { name: string }) => r.name)).toEqual(['Rutina de B']);
+  });
+
+  it('refuses a restore whose safety copy cannot be made, before writing anything', async () => {
+    const other = open('b.db');
+    seed(other, 'B');
+    mockState.db = other;
+    const fileB = await exportJson();
+    const db = open('a.db');
+    seed(db, 'A');
+    // Left by an older version: an ingredient whose recipe was deleted (the current data is not a valid backup).
+    db.prepare(`INSERT INTO recipe_items (id, recipe_id, food_key, name, grams, kcal, protein, carbs, fat)
+      VALUES (9, 99, 'local:b-arroz', 'Arroz', 100, 130, 2.7, 28, 0.3)`).run();
+    mockState.db = db;
+    const before = snapshot(db);
+    const { files, steps } = appSteps(db);
+    await expect(runRestore(fileB, steps)).rejects.toThrow(RESTORE_NO_SAFETY_COPY);
+    expect(snapshot(db)).toEqual(before);
+    expect(files).toMatchObject({ staged: null, committed: null, marker: false });
+  });
+
+  it('a failure midway through the app\'s restore changes nothing and drops the staged copy', async () => {
+    const other = open('b.db');
+    seed(other, 'B');
+    mockState.db = other;
+    const fileB = await exportJson();
+    const db = open('a.db');
+    seed(db, 'A');
+    mockState.db = db;
+    addMeal(db);
+    const before = snapshot(db);
+    const { files, steps } = appSteps(db);
+    mockState.failOn = /^INSERT INTO weights/;
+    await expect(runRestore(fileB, steps)).rejects.toThrow('simulated disk error');
+    expect(snapshot(db)).toEqual(before);
+    // The copy was staged first, then dropped; an earlier undo copy and the marker are untouched.
+    expect(files.dataWhenCopied).toEqual(before);
+    expect(files).toMatchObject({ staged: null, committed: null, marker: false });
   });
 
   it('deleting a recipe removes its ingredients even where foreign keys are not enforced', async () => {

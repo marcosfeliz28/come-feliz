@@ -19,6 +19,7 @@ import { currentLocale } from '../i18n';
 import { analyzePhoto, ApiError, reportAiResult } from '../lib/api';
 import { AI_REPORT_NOTE_MAX, AI_REPORT_REASONS, aiReportPayload, type AiReportReason } from '../lib/aiReport';
 import { dateParam } from '../lib/dates';
+import { todayRoute } from '../lib/diaryNavigation';
 import { formatNumber } from '../lib/format';
 import { isMealType } from '../lib/meals';
 import { getAppUserId, refreshPurchases } from '../lib/purchases';
@@ -67,6 +68,7 @@ export default function PhotoScreen() {
   const hideNumbers = useApp((s) => s.hideNumbers);
   const setCredits = useApp((s) => s.setCredits);
   const touchData = useApp((s) => s.touchData);
+  const setUndo = useApp((s) => s.setUndo);
   // `pending`: the id of a photo saved earlier to log later (improvement 28), analyzed only if the user
   // asks. Only the id comes in the link; the file is looked up among this phone's saved photos.
   const params = useLocalSearchParams<{ meal?: string; date?: string; pending?: string }>();
@@ -301,7 +303,7 @@ export default function PhotoScreen() {
     if (rows.length === 0 || rows.some((r) => typedGrams(r) === null)) return;
     setSaving(true);
     try {
-      await addEntries(
+      const ids = await addEntries(
         rows.map((r, i) => {
           const s = scaled(r);
           return {
@@ -321,7 +323,8 @@ export default function PhotoScreen() {
         }),
       );
       touchData();
-      router.dismissTo('/');
+      setUndo({ message: t('plateBuilder.saved', { count: ids.length, meal: t(`meals.${meal}`) }), ids });
+      router.dismissTo(todayRoute(date));
     } finally {
       setSaving(false);
     }

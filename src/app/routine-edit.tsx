@@ -10,9 +10,10 @@ import { Button, Card, EmptyState, ErrorNote, Field, IconButton, ListRow, Loadin
 import { currentLocale } from '../i18n';
 import { exerciseThumb } from '../lib/exerciseThumb';
 import { loadKeepingData } from '../lib/loadGuard';
-import { ownExercise, searchOwn } from '../lib/ownExercises';
+import { canonicalOwnId, ownExercise, searchOwn } from '../lib/ownExercises';
+import { openPersonalRoutineUiSession, savePersonalRoutineUiSession, type PersonalRoutineUiSession } from '../lib/personalRoutineUi';
 import { draftProblem, addRoutine, moveItem, ROUTINE_LIMITS, type Routine, type RoutineDraft, type RoutineItem, updateRoutine } from '../lib/routines';
-import { newRoutineId, readRoutines, writeRoutines } from '../lib/routineStore';
+import { newRoutineId } from '../lib/routineStore';
 import { timedUnit } from '../lib/workoutDisplay';
 import { useApp } from '../store/app';
 import { font, spacing, useColors } from '../theme';
@@ -74,19 +75,26 @@ export default function RoutineEditScreen() {
   const addId = typeof params.add === 'string' ? params.add : null;
 
   const [routines, setRoutines] = useState<Routine[] | null>(null);
+  const [session, setSession] = useState<PersonalRoutineUiSession | null>(null);
   const [notFound, setNotFound] = useState(false);
   const [name, setName] = useState('');
   const [drafts, setDrafts] = useState<Draft[]>([]);
+  const [addNotice, setAddNotice] = useState<'duplicate' | 'full' | null>(null);
   const [query, setQuery] = useState('');
   const [errorKey, setErrorKey] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  /** The profile changed while editing: the draft stays visible and is saved only once the same profile is back. */
+  const [ownerChanged, setOwnerChanged] = useState(false);
 
   /** Reading the routines failed (not «it does not exist»): only the note is shown, never a blank form to save over it. */
   const [loadError, setLoadError] = useState(false);
   const alive = useRef(true);
   const load = useCallback(() => {
     void loadKeepingData(
-      readRoutines,
-      (list) => {
+      openPersonalRoutineUiSession,
+      (opened) => {
+        const list = opened.routines;
+        setSession(opened);
         const current = id ? list.find((r) => r.id === id) : undefined;
         if (id && !current) {
           setNotFound(true);
@@ -95,8 +103,12 @@ export default function RoutineEditScreen() {
         setRoutines(list);
         setName(current?.name ?? '');
         const existing = (current?.items ?? []).map(toDraft);
-        const added = addId && ownExercise(addId) ? [newDraft(addId)] : [];
-        setDrafts([...existing, ...added]);
+        const selected = addId ? ownExercise(addId) : undefined;
+        const canonical = selected ? canonicalOwnId(selected.id) : null;
+        const alreadyThere = canonical !== null && existing.some((item) => ownExercise(item.exercise) && canonicalOwnId(item.exercise) === canonical);
+        const fullForAdd = canonical !== null && existing.length >= ROUTINE_LIMITS.items;
+        setAddNotice(alreadyThere ? 'duplicate' : fullForAdd ? 'full' : null);
+        setDrafts(canonical && !alreadyThere && !fullForAdd ? [...existing, newDraft(canonical)] : existing);
       },
       setLoadError,
       () => alive.current,
@@ -127,7 +139,7 @@ export default function RoutineEditScreen() {
       </Screen>
     );
   }
-  if (!routines) return <Loading />;
+  if (!routines || !session) return <Loading />;
 
   const items = drafts.length;
   const full = items >= ROUTINE_LIMITS.items;
@@ -142,27 +154,90 @@ export default function RoutineEditScreen() {
     setDrafts((list) => [...list, newDraft(exercise)]);
   };
 
+  /** The list after saving this draft into `list`: null when a new routine no longer fits, 'missing' when the edited one is gone. */
+  const nextFor = (list: Routine[], draft: RoutineDraft, now: number): Routine[] | null | 'missing' => {
+    if (id) return list.some((r) => r.id === id) ? updateRoutine(list, id, draft, now) : 'missing';
+    // A new routine past the limit is refused with the same message as the list shows.
+    if (list.length >= ROUTINE_LIMITS.routines) return null;
+    return addRoutine(list, draft, { id: newRoutineId(), now });
+  };
+
   const save = async () => {
+    if (saving) return;
     const draft: RoutineDraft = { name, items: drafts.map(toItem) };
     const problem = draftProblem(draft);
     if (problem) {
       setErrorKey(`routines.problem.${problem}`);
       return;
     }
-    // A new routine past the limit is refused with the same message as the list shows.
-    if (!id && routines.length >= ROUTINE_LIMITS.routines) {
-      setErrorKey('routines.problem.full');
+    let list = routines;
+    let current = session;
+    if (ownerChanged) {
+      // After an account change the draft stays on screen, but it is only saved once the same profile is back.
+      let fresh: PersonalRoutineUiSession | null = null;
+      try {
+        fresh = await openPersonalRoutineUiSession();
+      } catch (reopenError) {
+        console.warn('Routines not reopened', reopenError);
+      }
+      if (!alive.current) return;
+      if (!fresh || fresh.ownerAppUserId !== session.ownerAppUserId) {
+        setErrorKey('routines.ownerChangedDraft');
+        return;
+      }
+      setOwnerChanged(false);
+      setSession(fresh);
+      setRoutines(fresh.routines);
+      list = fresh.routines;
+      current = fresh;
+    }
+    const first = nextFor(list, draft, Date.now());
+    if (first === null || first === 'missing') {
+      setErrorKey(first === null ? 'routines.problem.full' : 'routines.editedGone');
       return;
     }
-    const now = Date.now();
-    const next = id ? updateRoutine(routines, id, draft, now) : addRoutine(routines, draft, { id: newRoutineId(), now });
+    setSaving(true);
     try {
-      await writeRoutines(next);
+      try {
+        await savePersonalRoutineUiSession(current, first);
+      } catch (error) {
+        console.warn('Routine not saved', error);
+        // The permit may be stale (an account change since the editor opened): open the list again, keeping the draft.
+        let fresh: PersonalRoutineUiSession | null = null;
+        try {
+          fresh = await openPersonalRoutineUiSession();
+        } catch (reopenError) {
+          console.warn('Routines not reopened', reopenError);
+        }
+        if (!alive.current) return;
+        if (!fresh) {
+          Alert.alert(t('routines.saveError'));
+          return;
+        }
+        if (fresh.ownerAppUserId !== current.ownerAppUserId) {
+          setOwnerChanged(true);
+          setErrorKey('routines.ownerChangedDraft');
+          return;
+        }
+        setSession(fresh);
+        setRoutines(fresh.routines);
+        const retry = nextFor(fresh.routines, draft, Date.now());
+        if (retry === null || retry === 'missing') {
+          setErrorKey(retry === null ? 'routines.problem.full' : 'routines.editedGone');
+          return;
+        }
+        try {
+          await savePersonalRoutineUiSession(fresh, retry);
+        } catch (retryError) {
+          console.warn('Routine not saved after reopening', retryError);
+          if (alive.current) Alert.alert(t('routines.saveError'));
+          return;
+        }
+      }
       touchData();
       router.back();
-    } catch (error) {
-      console.warn('Routine not saved', error);
-      Alert.alert(t('routines.saveError'));
+    } finally {
+      if (alive.current) setSaving(false);
     }
   };
 
@@ -185,6 +260,13 @@ export default function RoutineEditScreen() {
 
       <Card style={{ gap: spacing.md }}>
         <SectionTitle>{t('routines.items')}</SectionTitle>
+        {addNotice && (
+          <Text accessibilityLiveRegion="polite" style={{ color: c.text, fontSize: font.small }}>
+            {addNotice === 'duplicate'
+              ? t('routines.alreadyInRoutine')
+              : t('routines.itemsFull')}
+          </Text>
+        )}
         {drafts.length === 0 && <Small>{t('routines.noItems')}</Small>}
         {drafts.map((d, i) => {
           const exercise = ownExercise(d.exercise);
@@ -283,7 +365,7 @@ export default function RoutineEditScreen() {
           {t(errorKey)}
         </Text>
       )}
-      <Button title={t('routines.save')} icon="checkmark-outline" onPress={() => void save()} />
+      <Button title={t('routines.save')} icon="checkmark-outline" disabled={saving} onPress={() => void save()} />
       <Small>{t('routines.privacy')}</Small>
     </Screen>
   );

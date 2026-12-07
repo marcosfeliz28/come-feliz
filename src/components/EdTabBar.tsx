@@ -8,6 +8,7 @@ import {
   Image,
   Modal,
   Pressable,
+  ScrollView,
   StyleSheet,
   useWindowDimensions,
   View,
@@ -19,7 +20,8 @@ import {
   MORE_TAB_ROUTES,
   SW16_TAB_BAR_HEIGHT,
   SW16_TAB_LABEL_SIZE,
-  SW16_TAB_MIN_CELL_WIDTH,
+  sw16BarLabelSize,
+  sw16Layout,
 } from '../lib/bottomTabs';
 import { useReducedMotion } from '../lib/motion';
 import { edType, useColors } from '../theme';
@@ -29,14 +31,14 @@ import { Text } from './typography';
 
 /**
  * SW-16 option 2 (selected by Marcos, 1 Dec 2026): five direct destinations plus More.
- * Only the active destination has a visible full name; every icon keeps its full accessible name.
- * More exposes Progress and Settings without crowding or abbreviating the 320 dp bar.
+ * Every direct destination keeps a one-line visible name at 16 dp or more.
+ * The direct rail scrolls when needed while More remains fixed and exposes Progress and Settings.
  */
 export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
   const c = useColors();
   const { i18n } = useTranslation();
   const insets = useSafeAreaInsets();
-  const { fontScale } = useWindowDimensions();
+  const { fontScale, width } = useWindowDimensions();
   const [moreOpen, setMoreOpen] = useState(false);
   const reducedMotion = useReducedMotion();
   const moreRef = useRef<React.ElementRef<typeof Pressable> | null>(null);
@@ -44,6 +46,7 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
   const language = i18n.resolvedLanguage ?? i18n.language ?? 'es';
   const spanish = !language.toLowerCase().startsWith('en');
   const moreLabel = spanish ? 'Más opciones' : 'More options';
+  const moreVisibleLabel = spanish ? 'Más' : 'More';
 
   const directRoutes = DIRECT_TAB_ROUTES.flatMap((name) => {
     const route = state.routes.find((candidate) => candidate.name === name);
@@ -55,12 +58,16 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
   });
   const current = state.routes[state.index];
   const moreSelected = moreRoutes.some((route) => route.key === current?.key);
-  const currentTitle = current ? String(descriptors[current.key]?.options.title ?? current.name) : '';
-  const activeTitle = moreOpen ? moreLabel : currentTitle;
   const labelSize = Math.max(SW16_TAB_LABEL_SIZE, edType('tab').fontSize ?? SW16_TAB_LABEL_SIZE);
   const labelLineHeight = Math.ceil(labelSize * 1.3);
   const systemScale = Math.min(Math.max(Number.isFinite(fontScale) ? fontScale : 1, 1), 2);
-  const barHeight = Math.max(SW16_TAB_BAR_HEIGHT, Math.ceil(54 + labelLineHeight * systemScale));
+  const directLabels = directRoutes.map((route) => String(descriptors[route.key]?.options.title ?? route.name));
+  // The bar follows the app text preference only while all destinations still fit (16 at Normal, so unchanged there);
+  // the More menu below keeps the full preferred size.
+  const barLabelSize = sw16BarLabelSize(directLabels, width, systemScale, moreVisibleLabel, labelSize);
+  const barLabelLineHeight = Math.ceil(barLabelSize * 1.3);
+  const layout = sw16Layout(directLabels, width, systemScale, moreVisibleLabel, barLabelSize);
+  const barHeight = Math.max(SW16_TAB_BAR_HEIGHT, Math.ceil(54 + barLabelLineHeight * systemScale));
 
   const accessibilityFocus = (ref: React.RefObject<React.ElementRef<typeof Pressable> | null>) => {
     const node = findNodeHandle(ref.current);
@@ -95,75 +102,82 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
           paddingBottom: insets.bottom,
         }}
       >
-        <Text
-          numberOfLines={1}
-          maxFontSizeMultiplier={2}
-          accessibilityLiveRegion="polite"
-          style={{
-            minHeight: labelLineHeight * systemScale,
-            paddingTop: 4,
-            paddingHorizontal: 12,
-            color: c.text,
-            fontSize: labelSize,
-            lineHeight: labelLineHeight,
-            fontWeight: '700',
-            textAlign: 'center',
-          }}
-        >
-          {activeTitle}
-        </Text>
         <View style={{ flex: 1, flexDirection: 'row', alignItems: 'stretch' }}>
-          {directRoutes.map((route) => {
-            const focused = route.key === current?.key;
-            const options = descriptors[route.key].options;
-            const fullTitle = String(options.title ?? route.name);
-            const isLog = route.name === 'log';
+          <ScrollView
+            horizontal
+            scrollEnabled={layout.scrollDirect}
+            showsHorizontalScrollIndicator={false}
+            bounces={false}
+            style={{ flex: 1 }}
+            contentContainerStyle={{ flexGrow: layout.scrollDirect ? 0 : 1, alignItems: 'stretch' }}
+          >
+            {directRoutes.map((route, index) => {
+              const focused = route.key === current?.key;
+              const options = descriptors[route.key].options;
+              const fullTitle = String(options.title ?? route.name);
+              const isLog = route.name === 'log';
 
-            return (
-              <Pressable
-                key={route.key}
-                onPress={() => pressRoute(route)}
-                accessibilityRole="tab"
-                accessibilityState={{ selected: focused }}
-                accessibilityLabel={String(options.tabBarAccessibilityLabel ?? fullTitle)}
-                style={({ pressed }) => ({
-                  flex: 1,
-                  minWidth: SW16_TAB_MIN_CELL_WIDTH,
-                  minHeight: 48,
-                  marginHorizontal: 1,
-                  marginVertical: 2,
-                  borderRadius: 14,
-                  borderWidth: focused ? 2 : 0,
-                  borderColor: focused ? c.edPeach : 'transparent',
-                  backgroundColor: focused ? c.edPeach : 'transparent',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  opacity: pressed ? 0.76 : 1,
-                  transform: [{ scale: pressed ? 0.96 : 1 }],
-                })}
-              >
-                {isLog ? (
-                  <View style={{ width: 38, height: 38, alignItems: 'center', justifyContent: 'center' }}>
-                    <Image source={TAB_PHOTOS.log} accessible={false} style={{ position: 'absolute', width: 36, height: 36 }} />
-                    <View
-                      style={{
-                        width: 20,
-                        height: 20,
-                        borderRadius: 10,
-                        backgroundColor: focused ? c.edOnPeach : c.edPeach,
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                      }}
-                    >
-                      <TabIcon name="registrar" size={13} color={focused ? c.edPeach : c.edOnPeach} focused />
+              return (
+                <Pressable
+                  key={route.key}
+                  onPress={() => pressRoute(route)}
+                  accessibilityRole="tab"
+                  accessibilityState={{ selected: focused }}
+                  accessibilityLabel={String(options.tabBarAccessibilityLabel ?? fullTitle)}
+                  style={({ pressed }) => ({
+                    flexGrow: layout.scrollDirect ? 0 : 1,
+                    flexShrink: 0,
+                    flexBasis: layout.directWidths[index],
+                    minWidth: layout.directWidths[index],
+                    minHeight: 48,
+                    marginHorizontal: 1,
+                    marginVertical: 2,
+                    paddingHorizontal: 8,
+                    borderRadius: 14,
+                    borderWidth: focused ? 2 : 0,
+                    borderColor: focused ? c.edPeach : 'transparent',
+                    backgroundColor: focused ? c.edPeach : 'transparent',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    opacity: pressed ? 0.76 : 1,
+                    transform: [{ scale: pressed ? 0.96 : 1 }],
+                  })}
+                >
+                  {isLog ? (
+                    <View style={{ width: 38, height: 38, alignItems: 'center', justifyContent: 'center' }}>
+                      <Image source={TAB_PHOTOS.log} accessible={false} style={{ position: 'absolute', width: 36, height: 36 }} />
+                      <View
+                        style={{
+                          width: 20,
+                          height: 20,
+                          borderRadius: 10,
+                          backgroundColor: focused ? c.edOnPeach : c.edPeach,
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}
+                      >
+                        <TabIcon name="registrar" size={13} color={focused ? c.edPeach : c.edOnPeach} focused />
+                      </View>
                     </View>
-                  </View>
-                ) : (
-                  <Image source={TAB_PHOTOS[route.name]} accessible={false} style={{ width: 36, height: 36 }} />
-                )}
-              </Pressable>
-            );
-          })}
+                  ) : (
+                    <Image source={TAB_PHOTOS[route.name]} accessible={false} style={{ width: 36, height: 36 }} />
+                  )}
+                  <Text
+                    numberOfLines={1}
+                    maxFontSizeMultiplier={2}
+                    style={{
+                      color: focused ? c.edOnPeach : c.text,
+                      fontSize: barLabelSize,
+                      lineHeight: barLabelLineHeight,
+                      fontWeight: '700',
+                    }}
+                  >
+                    {fullTitle}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </ScrollView>
           <Pressable
             ref={moreRef}
             onPress={moreOpen ? closeMore : openMore}
@@ -171,11 +185,12 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
             accessibilityState={{ expanded: moreOpen, selected: moreSelected }}
             accessibilityLabel={moreLabel}
             style={({ pressed }) => ({
-              flex: 1,
-              minWidth: SW16_TAB_MIN_CELL_WIDTH,
+              width: layout.moreWidth,
+              minWidth: layout.moreWidth,
               minHeight: 48,
               marginHorizontal: 1,
               marginVertical: 2,
+              paddingHorizontal: 8,
               borderRadius: 14,
               borderWidth: moreSelected || moreOpen ? 2 : 0,
               borderColor: moreSelected || moreOpen ? c.edPeach : 'transparent',
@@ -204,6 +219,18 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
                 importantForAccessibility="no"
               />
             </View>
+            <Text
+              numberOfLines={1}
+              maxFontSizeMultiplier={2}
+              style={{
+                color: moreSelected || moreOpen ? c.edOnPeach : c.text,
+                fontSize: barLabelSize,
+                lineHeight: barLabelLineHeight,
+                fontWeight: '700',
+              }}
+            >
+              {moreVisibleLabel}
+            </Text>
           </Pressable>
         </View>
       </View>

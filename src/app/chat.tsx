@@ -8,7 +8,7 @@ import { ChatUnavailable } from '../components/chatUnavailable';
 import { ChatView, type ChatAudioNote, type ChatPdfNote, type ChatViewState } from '../components/chatView';
 import { BRAND, FEATURES } from '../config';
 import { currentLocale } from '../i18n';
-import { getLinkedAccount } from '../lib/accountState';
+import { getLinkedAccount, subscribeLinkedAccount } from '../lib/accountState';
 import { servicesDestination } from '../lib/coachRoutes';
 import { ApiError } from '../lib/api';
 import {
@@ -27,7 +27,7 @@ import {
 } from '../lib/chatAudio';
 import { chatDeps as deps } from '../lib/chatDeps';
 import { clearChatPdfCache, saveChatPdf, viewChatPdf } from '../lib/chatFiles';
-import { fetchChatPdf, loadNewChat, loadOlderChat, loadRecentChat, markChatRead, mergeChat, sendChatAudio, sendChatText, startChat, type ChatMessage, type ChatSession } from '../lib/chatClient';
+import { fetchChatPdf, loadNewChat, loadOlderChat, loadRecentChat, markChatRead, mergeChat, sendChatAudio, prepareChatText, sendPendingChatText, startChat, type PendingChatText, type ChatMessage, type ChatSession } from '../lib/chatClient';
 import { AUDIO_MAX_SECONDS } from '../lib/chatPayload';
 import { registerChatPush } from '../lib/chatPush';
 import { kvGet, kvSet } from '../db/repo';
@@ -73,6 +73,10 @@ function ChatScreen() {
   // True while the chat screen has the focus: a PDF that finishes downloading after the person left is not opened.
   const focused = useRef(false);
   const [text, setText] = useState('');
+  const pendingText = useRef<PendingChatText | null>(null);
+  const textBusy = useRef<object | null>(null);
+  const chatEpoch = useRef(0);
+  const chatOwner = useRef<string | null>(null);
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState(false);
   const session = useRef<ChatSession | null>(null);
@@ -97,23 +101,34 @@ function ChatScreen() {
   const isWeb = Platform.OS === 'web';
 
   const refresh = useCallback(async () => {
+    const epoch = chatEpoch.current;
+    const isCurrent = () => mounted.current && chatEpoch.current === epoch;
     try {
-      if (!(await getLinkedAccount())) return setState('no_account');
-      session.current ??= await startChat(deps);
+      const owner = (await getLinkedAccount())?.appUserId;
+      if (!isCurrent()) return;
+      if (!owner) return setState('no_account');
+      chatOwner.current = owner;
+      const activeSession = session.current ?? await startChat(deps);
+      if ((await getLinkedAccount())?.appUserId !== owner || !isCurrent() || chatOwner.current !== owner) return;
+      session.current = activeSession;
       let all: ChatMessage[];
+      let older: boolean | undefined;
       if (loaded.current.length === 0) {
         const recent = await loadRecentChat(deps, session.current);
         all = mergeChat(loaded.current, recent.messages);
-        if (loaded.current.length === 0) setHasOlder(recent.hasOlder);
+        if (loaded.current.length === 0) older = recent.hasOlder;
       } else {
         const fresh = await loadNewChat(deps, session.current, loaded.current[loaded.current.length - 1]!.seq);
         all = fresh.length ? mergeChat(loaded.current, fresh) : loaded.current;
       }
+      if ((await getLinkedAccount())?.appUserId !== owner || !isCurrent() || chatOwner.current !== owner) return;
+      if (older !== undefined) setHasOlder(older);
       loaded.current = all;
       setMessages(all);
       setState('ready');
       await markChatRead(deps, all).catch(() => {});
     } catch (e) {
+      if (!isCurrent()) return;
       if (e instanceof ApiError && e.code === 'plan_required') return setState('plan_required');
       setState(e instanceof ApiError && (e.code === 'not_enabled' || e.code === 'not_configured') ? 'off' : 'error');
     }
@@ -121,8 +136,10 @@ function ChatScreen() {
 
   const loadOlder = async () => {
     if (!session.current || loaded.current.length === 0) return;
+    const epoch = chatEpoch.current;
     try {
       const older = await loadOlderChat(deps, session.current, loaded.current[0]!.seq);
+      if (!mounted.current || chatEpoch.current !== epoch) return;
       loaded.current = mergeChat(older.messages, loaded.current);
       setMessages(loaded.current);
       setHasOlder(older.hasOlder);
@@ -162,6 +179,22 @@ function ChatScreen() {
       mounted.current = false;
     };
   }, []);
+
+  useEffect(() => subscribeLinkedAccount((account) => {
+    if (chatOwner.current === account?.appUserId) return;
+    chatEpoch.current++;
+    chatOwner.current = null;
+    session.current = null;
+    pendingText.current = null;
+    textBusy.current = null;
+    loaded.current = [];
+    setMessages([]);
+    setHasOlder(false);
+    setText('');
+    setSendError(false);
+    setSending(false);
+    setState(account ? 'loading' : 'no_account');
+  }), []);
 
   // Turning the switch on asks for permission and registers the token; turning it off applies the rule in pushPrefs.ts.
   const toggleChatPush = async (on: boolean) => {
@@ -297,17 +330,30 @@ function ChatScreen() {
   };
 
   const send = async () => {
-    if (!session.current || !text.trim()) return;
+    const activeSession = session.current;
+    const owner = chatOwner.current;
+    if (!activeSession || !owner || !text.trim() || textBusy.current) return;
+    const operation = {};
+    textBusy.current = operation;
+    const stillCurrent = () => mounted.current && textBusy.current === operation && chatOwner.current === owner;
     setSending(true);
     setSendError(false);
     try {
-      await sendChatText(deps, session.current, text);
+      if ((await getLinkedAccount())?.appUserId !== owner || !stillCurrent()) return;
+      const pending = pendingText.current ?? prepareChatText(deps, activeSession, text, owner);
+      pendingText.current = pending;
+      await sendPendingChatText(deps, pending);
+      if (!stillCurrent()) return;
+      pendingText.current = null;
       setText('');
       await refresh();
     } catch {
-      setSendError(true);
+      if (stillCurrent()) setSendError(true);
     } finally {
-      setSending(false);
+      if (stillCurrent()) {
+        textBusy.current = null;
+        setSending(false);
+      }
     }
   };
 
@@ -317,7 +363,12 @@ function ChatScreen() {
       messages={messages}
       locale={locale}
       text={text}
-      onChangeText={setText}
+      onChangeText={(value) => {
+        if (textBusy.current || value === text) return;
+        pendingText.current = null;
+        setSendError(false);
+        setText(value);
+      }}
       sending={sending}
       sendError={sendError}
       canRecord={!isWeb}
@@ -335,7 +386,7 @@ function ChatScreen() {
       onRetryLoad={() => void refresh()}
       onGoSettings={() => router.push('/settings')}
       onWhatsApp={() => void Linking.openURL(`https://wa.me/${BRAND.whatsappNumber.replace(/\D/g, '')}`)}
-      onCheckin={() => router.push('/checkin')}
+      onCheckin={() => router.push({ pathname: '/checkin', params: { from: 'chat' } })}
       onTogglePush={(on) => void toggleChatPush(on)}
       onRecord={() => void startRecording()}
       onStopSend={() => void stopAndSend()}

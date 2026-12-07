@@ -6,6 +6,7 @@ import { Pressable, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BRAND } from '../config';
+import { backOrHome, goHome } from '../lib/navigation';
 import { useApp } from '../store/app';
 import { CONTENT_MAX_WIDTH, font, radius, screenPadding, spacing, useColors } from '../theme';
 import { Text } from './typography';
@@ -14,8 +15,8 @@ const TOUCH = 48;
 
 /**
  * The bar at the top of every screen in the redesign boards: the leaf and «Come Feliz» on the left,
- * the profile on the right. On a screen that was opened from another, the leaf becomes a back arrow
- * (as in the boards' food screen), and a screen may put its own button on the right (a favourite).
+ * the profile on the right. The brand is always the stable Inicio action; when history exists,
+ * a separate back arrow appears before it. A screen may put its own button on the right (a favourite).
  */
 export function BrandBar({ back, onBack, right }: { back?: boolean; onBack?: () => void; right?: ReactNode }) {
   const { t } = useTranslation();
@@ -30,23 +31,38 @@ export function BrandBar({ back, onBack, right }: { back?: boolean; onBack?: () 
     .join('');
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: TOUCH }}>
-      {back ? (
+      <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', minWidth: 0 }}>
+        {back ? (
+          <Pressable
+            onPress={
+              onBack ??
+              (() =>
+                backOrHome({
+                  canGoBack: () => router.canGoBack(),
+                  back: () => router.back(),
+                  replace: () => router.replace('/'),
+                }))
+            }
+            accessibilityRole="button"
+            accessibilityLabel={t('common.back')}
+            hitSlop={4}
+            style={({ pressed }) => ({ width: TOUCH, height: TOUCH, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
+          >
+            <Ionicons name="arrow-back" size={24} color={c.primary} />
+          </Pressable>
+        ) : null}
         <Pressable
-          onPress={onBack ?? (() => router.back())}
+          onPress={() => goHome({ dismissTo: () => router.dismissTo('/') })}
           accessibilityRole="button"
-          accessibilityLabel={t('common.back')}
-          hitSlop={4}
-          style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: TOUCH, paddingRight: spacing.sm, opacity: pressed ? 0.6 : 1 })}
+          accessibilityLabel={t('common.home', { defaultValue: 'Inicio' })}
+          style={({ pressed }) => ({ flex: 1, minWidth: 0, minHeight: TOUCH, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, opacity: pressed ? 0.6 : 1 })}
         >
-          <Ionicons name="arrow-back" size={24} color={c.primary} />
-          <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{BRAND.appName}</Text>
-        </Pressable>
-      ) : (
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }} accessible accessibilityRole="header" accessibilityLabel={BRAND.appName}>
           <Ionicons name="leaf-outline" size={22} color={c.primary} />
-          <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{BRAND.appName}</Text>
-        </View>
-      )}
+          <Text numberOfLines={1} accessibilityRole="header" style={{ flexShrink: 1, color: c.text, fontSize: font.large, fontWeight: '700' }}>
+            {BRAND.appName}
+          </Text>
+        </Pressable>
+      </View>
       {right ?? (
         <Pressable
           onPress={() => router.push('/profile')}

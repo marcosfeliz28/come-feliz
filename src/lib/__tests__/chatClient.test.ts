@@ -5,7 +5,7 @@
  * box from another key is shown as unreadable instead of being trusted.
  */
 import { decodeText, encodeText } from '../chatPayload';
-import { loadChat, loadNewChat, loadOlderChat, loadRecentChat, markChatRead, mergeChat, sendChatAudio, sendChatText, startChat, type ChatDeps, type ChatWireMessage } from '../chatClient';
+import { loadChat, loadNewChat, loadOlderChat, loadRecentChat, markChatRead, mergeChat, prepareChatText, sendPendingChatText, sendChatAudio, sendChatText, startChat, type ChatDeps, type ChatWireMessage } from '../chatClient';
 import { generateBoxKeys, open, seal, type SealedBox } from '../e2e';
 
 const random = (n: number) => globalThis.crypto.getRandomValues(new Uint8Array(n));
@@ -57,6 +57,30 @@ describe('chat client', () => {
     expect(server.state.registers).toBe(1);
     await sendChatText(d, s, '¿Puedo comer mangú en la cena?');
     expect(decodeText(open(server.state.messages[0]!.box, coach, phone.publicKey))).toBe('¿Puedo comer mangú en la cena?');
+  });
+
+  it('retries encrypted text with the same ID after a lost acknowledgement, but not a new send', async () => {
+    const d = deps(fakeServer(coach.publicKey));
+    const s = await startChat(d);
+    const rows = new Map<string, SealedBox>();
+    let first = true;
+    d.send = async (id, kind, box, owner) => {
+      expect(kind).toBe('text');
+      expect(owner).toBe('profile-A');
+      if (rows.has(id)) expect(rows.get(id)).toEqual(box);
+      else rows.set(id, box);
+      if (first) {
+        first = false;
+        throw new Error('lost acknowledgement');
+      }
+      return { seq: rows.size, createdAt: 1 };
+    };
+    const pending = prepareChatText(d, s, 'same text', 'profile-A');
+    await expect(sendPendingChatText(d, pending)).rejects.toThrow('lost acknowledgement');
+    await sendPendingChatText(d, pending);
+    expect(rows.size).toBe(1);
+    await sendPendingChatText(d, prepareChatText(d, s, 'same text', 'profile-A'));
+    expect(rows.size).toBe(2);
   });
 
   it('reads the conversation page by page; an untrusted box is shown as unreadable; marks the coach’s read', async () => {

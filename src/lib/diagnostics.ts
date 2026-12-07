@@ -6,15 +6,17 @@ import { ORPHAN_CHECKS, ORPHAN_CLEANUP_SQL } from '../db/integrity';
 import { runMigrations, userVersion } from '../db/migrate';
 import { MIGRATIONS, SCHEMA_VERSION } from '../db/schema';
 import { createBackup, inspectBackup } from './backup';
+import { deviceDataToolAvailable, deviceDataToolsPolicy } from './deviceDataPolicy';
 
 /**
  * Technical checks of the phone's database that the automated tests can't make, because they run on
  * Node's SQLite and not on expo-sqlite in a real Android or iPhone build (docs/AUDITORIA.md,
  * «Integridad de SQLite»). Everything that writes runs on a separate scratch file that is deleted at
- * the end; the user's own data is only READ (integrity, orphans, and whether a backup of it would be
- * valid). The result is plain text the user can share with the developer.
+ * the end. The person's own database is only READ (integrity, orphans, and whether a backup of it would be valid),
+ * and only where the device data tools are available (not on the web). Nothing is uploaded or logged: the result is
+ * plain text the person can choose to share, with technical states only (no food names, values or row counts).
  */
-export type DiagnosticCheck = { id: string; ok: boolean; detail: string };
+export type DiagnosticCheck = { id: string; ok: boolean; detail: string; skipped?: true };
 
 const SCRATCH = 'comefeliz-diagnostics.db';
 
@@ -30,6 +32,40 @@ async function orphanCounts(db: SQLiteDatabase): Promise<Record<string, number>>
 }
 
 const noOrphans = (counts: Record<string, number>) => Object.values(counts).every((n) => n === 0);
+
+const skippedReason = (): string => {
+  const policy = deviceDataToolsPolicy();
+  return policy.available ? 'unavailable' : policy.reason;
+};
+
+/** The person's own database, read only. Details are technical states, never data. */
+async function deviceChecks(): Promise<DiagnosticCheck[]> {
+  const checks: DiagnosticCheck[] = [];
+  if (!deviceDataToolAvailable('diagnostics_device_integrity')) {
+    checks.push({ id: 'your_data_integrity', ok: false, skipped: true, detail: skippedReason() });
+  } else {
+    checks.push(await check('your_data_integrity', async () => {
+      const real = await getDb();
+      const integrity = (await real.getFirstAsync<{ integrity_check: string }>('PRAGMA integrity_check'))?.integrity_check ?? '?';
+      const counts = await orphanCounts(real);
+      const version = await userVersion(real);
+      const orphans = Object.entries(counts).filter(([, n]) => n !== 0).map(([what]) => what);
+      return {
+        ok: integrity === 'ok' && noOrphans(counts) && version === SCHEMA_VERSION,
+        detail: `integrity=${integrity === 'ok' ? 'ok' : 'failed'} user_version=${version} orphans=${orphans.length === 0 ? 'none' : orphans.join(',')}`,
+      };
+    }));
+  }
+  if (!deviceDataToolAvailable('diagnostics_backup_check')) {
+    checks.push({ id: 'your_backup_is_valid', ok: false, skipped: true, detail: skippedReason() });
+  } else {
+    checks.push(await check('your_backup_is_valid', async () => {
+      const inspection = inspectBackup(await createBackup());
+      return inspection.ok ? { ok: true, detail: 'valid' } : { ok: false, detail: `invalid: ${inspection.reason}` };
+    }));
+  }
+  return checks;
+}
 
 /** One check: its function returns the detail, or throws (failed). */
 async function check(id: string, run: () => Promise<{ ok: boolean; detail: string }>): Promise<DiagnosticCheck> {
@@ -47,7 +83,7 @@ export async function runDatabaseDiagnostics(): Promise<DiagnosticCheck[]> {
   try {
     db = await openDatabaseAsync(SCRATCH);
   } catch (error) {
-    return [{ id: 'scratch_database', ok: false, detail: `error: ${message(error)}` }];
+    return [{ id: 'scratch_database', ok: false, detail: `error: ${message(error)}` }, ...(await deviceChecks())];
   }
   try {
     await db.execAsync('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
@@ -172,31 +208,18 @@ export async function runDatabaseDiagnostics(): Promise<DiagnosticCheck[]> {
     await deleteDatabaseAsync(SCRATCH).catch(() => undefined);
   }
 
-  // The user's own database: read only.
-  results.push(
-    await check('your_data_integrity', async () => {
-      const real = await getDb();
-      const integrity = (await real.getFirstAsync<{ integrity_check: string }>('PRAGMA integrity_check'))?.integrity_check ?? '?';
-      const counts = await orphanCounts(real);
-      const version = await userVersion(real);
-      return {
-        ok: integrity === 'ok' && noOrphans(counts) && version === SCHEMA_VERSION,
-        detail: `integrity=${integrity} user_version=${version} orphans=${JSON.stringify(counts)}`,
-      };
-    }),
-  );
-  results.push(
-    await check('your_backup_is_valid', async () => {
-      const inspection = inspectBackup(await createBackup());
-      return inspection.ok
-        ? { ok: true, detail: `rows=${JSON.stringify(inspection.counts)}` }
-        : { ok: false, detail: `invalid: ${inspection.reason}${inspection.detail ? ` (${inspection.detail})` : ""}` };
-    }),
-  );
+  results.push(...(await deviceChecks()));
   return results;
 }
 
-/** The checks as text to share (no personal data: counts and technical states only). */
+/** Text to share: technical states only; a check that did not run says so. */
 export function diagnosticsText(lines: { title: string; checks: DiagnosticCheck[] }[], header: string): string {
-  return [header, ...lines.flatMap(({ title, checks }) => [``, title, ...checks.map((c) => `${c.ok ? 'OK ' : 'FALLA'} ${c.id}: ${c.detail}`)])].join('\n');
+  return [
+    header,
+    ...lines.flatMap(({ title, checks }) => [
+      ``,
+      title,
+      ...checks.map((c) => `${c.skipped ? 'NO EJECUTADO' : c.ok ? 'OK ' : 'FALLA'} ${c.id}: ${c.detail}`),
+    ]),
+  ].join('\n');
 }

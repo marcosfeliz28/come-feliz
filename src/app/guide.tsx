@@ -5,7 +5,7 @@ import type { TFunction } from 'i18next';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, ActivityIndicator, Alert, Pressable, View, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Alert, AppState, Pressable, View, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 
 import { GBody, GButton, GCard, GChip, GEyebrow, GPill, GSwitchRow, GTitle, GalaxyScreen } from '../components/Galaxy';
 import { ExerciseDemo, useDemoSlot } from '../components/ExerciseDemo';
@@ -678,25 +678,55 @@ function ExerciseCard({
  * The rest between sets: counts down from the clock (a phone that sleeps loses nothing), «+15 s» and
  * «Saltar». At zero it vibrates once, tells the screen reader, says «on to the next set» and goes away.
  */
-function RestTimer({ endsAt, onExtend, onEnd }: { endsAt: number; onExtend: () => void; onEnd: () => void }) {
+export function RestTimer({ endsAt, onExtend, onEnd }: { endsAt: number; onExtend: () => void; onEnd: () => void }) {
   const { t } = useTranslation();
   const [now, setNow] = useState(() => Date.now());
   const left = restLeft(endsAt, now);
   const ended = left === 0;
+  const completion = useRef<{ deadline: number; dismissAt: number } | null>(null);
+  const callbacks = useRef({ onEnd, t });
+  useEffect(() => { callbacks.current = { onEnd, t }; }, [onEnd, t]);
 
-  useEffect(() => {
-    if (ended) return;
-    const id = setInterval(() => setNow(Date.now()), 250);
-    return () => clearInterval(id);
-  }, [ended, endsAt]);
-
-  useEffect(() => {
-    if (!ended) return;
-    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
-    AccessibilityInfo.announceForAccessibility(t('plans.guide.restDone'));
-    const id = setTimeout(onEnd, 4000);
-    return () => clearTimeout(id);
-  }, [ended, onEnd, t]);
+  useFocusEffect(useCallback(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let active = false;
+    const stop = () => {
+      active = false;
+      if (timer !== undefined) clearTimeout(timer);
+      timer = undefined;
+    };
+    const tick = () => {
+      if (!active) return;
+      const current = Date.now();
+      const remaining = restLeft(endsAt, current);
+      setNow((previous) => restLeft(endsAt, previous) === remaining ? previous : current);
+      if (remaining > 0) {
+        const nextSecond = endsAt - (remaining - 1) * 1000;
+        timer = setTimeout(tick, Math.max(1, nextSecond - current));
+        return;
+      }
+      if (completion.current?.deadline !== endsAt) {
+        completion.current = { deadline: endsAt, dismissAt: current + 4000 };
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
+        AccessibilityInfo.announceForAccessibility(callbacks.current.t('plans.guide.restDone'));
+      }
+      timer = setTimeout(() => {
+        if (active) callbacks.current.onEnd();
+      }, Math.max(0, completion.current.dismissAt - current));
+    };
+    const subscription = AppState.addEventListener('change', (state) => {
+      stop();
+      if (state === 'active') {
+        active = true;
+        tick();
+      }
+    });
+    if (AppState.currentState === 'active' || AppState.currentState == null) {
+      active = true;
+      tick();
+    }
+    return () => { stop(); subscription.remove(); };
+  }, [endsAt]));
 
   const time = formatRest(left);
   return (

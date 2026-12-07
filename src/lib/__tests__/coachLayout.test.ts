@@ -1,6 +1,6 @@
 import { en } from '../../i18n/en';
 import { es } from '../../i18n/es';
-import { capsWordWidth, cardTextColumn, shouldStackCard } from '../coachLayout';
+import { capsWordWidth, cardTextColumn, coachScrollBottomInset, SERVICES_BUTTON_FALLBACK_HEIGHT, SERVICES_BUTTON_GAP, shouldStackCard } from '../coachLayout';
 
 // Measured on the web build at 320 and 390 wide (audit of 28 Nov 2026): the words that broke were 14 and 9 letters long.
 const ROLE = { text: 'Coach de fitness y de transformación', size: 16, tracking: 1.4 };
@@ -45,4 +45,15 @@ describe('guide totals line', () => {
       for (const group of text.split(' · ')) expect(group).not.toContain(' ');
     });
   }
+});
+
+describe('coachScrollBottomInset («Enviar chequeo» never glued to «Ver servicios»)', () => {
+  it('uses the fallback height before measuring and never goes below the base padding', () => {
+    expect(coachScrollBottomInset(null)).toBe(SERVICES_BUTTON_FALLBACK_HEIGHT + SERVICES_BUTTON_GAP);
+    expect(coachScrollBottomInset(Number.NaN)).toBe(SERVICES_BUTTON_FALLBACK_HEIGHT + SERVICES_BUTTON_GAP);
+    expect(coachScrollBottomInset(0, 200)).toBe(200);
+  });
+  it.each([79, 96.2, 131.4, 180])('covers a measured block of %p dp plus the gap (320/360/390 dp, large text)', (h) => {
+    expect(coachScrollBottomInset(h)).toBeGreaterThanOrEqual(h + SERVICES_BUTTON_GAP);
+  });
 });

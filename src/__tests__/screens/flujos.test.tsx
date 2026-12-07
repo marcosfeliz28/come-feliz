@@ -6,14 +6,14 @@
 import { Appearance, Text, View } from 'react-native';
 import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
 
-import TodayScreen from '../../app/(tabs)/index';
+import TodayScreen from '../../app/(tabs)/today';
 import ProgressScreen from '../../app/(tabs)/progress';
 import SettingsScreen from '../../app/(tabs)/settings';
 import FoodScreen from '../../app/food';
 import WeightScreen from '../../app/weight';
 import { addEntry, getEntriesForDate, getWater, kvGet, listWeights } from '../../db/repo';
 import i18n from '../../i18n';
-import { formatNumber } from '../../lib/format';
+import { formatDateLong, formatNumber } from '../../lib/format';
 import { calculateGoals } from '../../lib/nutrition';
 import type { Goals, Profile } from '../../lib/types';
 import { useApp } from '../../store/app';
@@ -135,8 +135,8 @@ const kcal = (v: number) => `${n(v)} ${i18n.t('common.kcal')}`;
 const LUNCH_RICE = { key: 'local:b-arroz-blanco-hervido', meal: 'lunch', date: TODAY };
 
 /** The catalog food «Arroz blanco hervido»: 1 taza (158 g) = 205 kcal, 4.3 g protein, 44.6 g carbs, 0.5 g fat. */
-async function logRiceThroughFoodScreen() {
-  Object.assign(mockParams, LUNCH_RICE);
+async function logRiceThroughFoodScreen(date = TODAY) {
+  Object.assign(mockParams, LUNCH_RICE, { date });
   const food = await mount(<FoodScreen />);
   expect(screenText(food)).toContain('Arroz blanco hervido');
   await press(food, 'Agregar a Almuerzo');
@@ -164,10 +164,12 @@ describe('1. Log a meal → Hoy → Progreso', () => {
     expect(saved).toHaveLength(1);
     expect(saved[0]).toMatchObject({ name: 'Arroz blanco hervido (sin aceite)', meal: 'lunch' });
     expect(saved[0].kcal).toBeCloseTo(205.4, 1);
-    expect(mockRouter.dismissTo).toHaveBeenCalledWith('/');
+    expect(mockRouter.dismissTo).toHaveBeenCalledWith({ pathname: '/today', params: { date: TODAY } });
 
     const hoy = await mount(<TodayScreen />);
     expect(hasLoadError(hoy)).toBe(false);
+    expect(screenText(hoy)).toContain(i18n.t('common.today'));
+    expect(screenText(hoy)).toContain(i18n.t('common.undo'));
     const card = tuDiaWords(hoy);
     expect(card).toContain(i18n.t('diary.atAGlance'));
     expect(card).toContain('205');
@@ -197,6 +199,48 @@ describe('1. Log a meal → Hoy → Progreso', () => {
     const day = table.indexOf('Domingo, 29 de noviembre');
     expect(table.slice(day, day + 2)).toEqual(['Domingo, 29 de noviembre', '205 kcal']);
     expect(table[table.indexOf('Lunes, 23 de noviembre') + 1]).toBe(i18n.t('progress.noRecord'));
+  });
+
+  it('moves an already-mounted Hoy to the saved past date and Undo deletes only the new IDs', async () => {
+    await saveProfile();
+    const previous = '2026-11-28';
+    const controlId = await addEntry({
+      date: previous,
+      meal: 'lunch',
+      foodKey: 'control',
+      name: 'Entrada control',
+      brand: null,
+      grams: 50,
+      servingLabel: '1',
+      quantity: 1,
+      kcal: 50,
+      protein: 2,
+      carbs: 8,
+      fat: 1,
+    });
+
+    const hoy = await mount(<TodayScreen />);
+    expect(screenText(hoy)).not.toContain('Entrada control');
+
+    await logRiceThroughFoodScreen(previous);
+    await act(async () => hoy.update(<TodayScreen />));
+    await flush();
+
+    expect(mockRouter.dismissTo).toHaveBeenLastCalledWith({ pathname: '/today', params: { date: previous } });
+    expect(screenText(hoy)).toContain(formatDateLong(previous, 'es'));
+    expect(screenText(hoy)).toContain('Entrada control');
+    expect(screenText(hoy)).toContain('Arroz blanco hervido');
+    expect(screenText(hoy)).toContain(i18n.t('common.undo'));
+
+    const beforeUndo = await getEntriesForDate(previous);
+    const newIds = beforeUndo.filter((entry) => entry.id !== controlId).map((entry) => entry.id);
+    expect(newIds).toHaveLength(1);
+    expect(useApp.getState().undo?.ids).toEqual(newIds);
+
+    await press(hoy, i18n.t('common.undo'));
+    expect((await getEntriesForDate(previous)).map((entry) => entry.id)).toEqual([controlId]);
+    expect(screenText(hoy)).toContain('Entrada control');
+    expect(screenText(hoy)).not.toContain('Arroz blanco hervido');
   });
 });
 

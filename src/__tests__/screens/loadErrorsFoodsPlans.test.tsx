@@ -227,6 +227,51 @@ describe('Coach: mis planes', () => {
   });
 });
 
+let mockApplicationId: string | null = null;
+jest.mock('expo-application', () => ({ get applicationId() { return mockApplicationId; } }));
+
+describe('Coach: Enviar chequeo', () => {
+  afterEach(() => { mockApplicationId = null; });
+  it('a store build without the chat does not offer «Enviar chequeo» (no inert action)', async () => {
+    mockApplicationId = 'com.marcosfeliz.comefeliz';
+    account().mockResolvedValue(null);
+    planRepo().listBoughtServices.mockResolvedValue([]);
+    await mount(<CoachScreen />);
+    expect(has('Enviar chequeo')).toBe(false);
+  });
+
+  it('the QA app offers «Enviar chequeo» without the chat and opens /checkin from Coach', async () => {
+    mockApplicationId = 'com.marcosfeliz.comefeliz.qa';
+    const { FEATURES } = jest.requireActual<typeof import('../../config')>('../../config');
+    expect(FEATURES.chat).toBe(false);
+    account().mockResolvedValue(null);
+    planRepo().listBoughtServices.mockResolvedValue([]);
+    await mount(<CoachScreen />);
+    expect(has('Enviar chequeo')).toBe(true);
+    const row = r!.root.findAll((n) => typeof n.props.onPress === 'function' && n.findAll((m) => (m.type as unknown) === 'Text' && textOf(m) === 'Enviar chequeo').length > 0);
+    expect(row.length).toBeGreaterThan(0);
+    await act(async () => { row[0].props.onPress(); });
+    const push = jest.requireMock<{ router: { push: jest.Mock } }>('expo-router').router.push;
+    expect(push).toHaveBeenCalledWith({ pathname: '/checkin', params: { from: 'coach' } });
+  });
+
+  it('the scroll content ends at least the fixed «Ver servicios» height plus a gap above it (also with large text)', async () => {
+    mockApplicationId = 'com.marcosfeliz.comefeliz.qa';
+    account().mockResolvedValue(null);
+    planRepo().listBoughtServices.mockResolvedValue([]);
+    await mount(<CoachScreen />);
+    const bottomPadding = () => {
+      const scroll = r!.root.find((n) => (n.type as unknown) === 'RCTScrollView');
+      const style = ([] as unknown[]).concat(scroll.props.contentContainerStyle).flat(Infinity) as ({ paddingBottom?: number } | null | undefined)[];
+      return style.reduce<number>((acc, s) => (s && typeof s.paddingBottom === 'number' ? s.paddingBottom : acc), 0);
+    };
+    expect(bottomPadding()).toBeGreaterThanOrEqual(79 + 16); // Before measuring: fallback height + gap.
+    const bar = r!.root.find((n) => n.props.testID === 'coach-services-bar' && typeof n.props.onLayout === 'function');
+    await act(async () => { bar.props.onLayout({ nativeEvent: { layout: { x: 0, y: 0, width: 320, height: 131.4 } } }); }); // fontScale 2.
+    expect(bottomPadding()).toBeGreaterThanOrEqual(132 + 16);
+  });
+});
+
 describe('Guía', () => {
   it('a stored template that cannot be read ends in the error line with «Reintentar», not an endless spinner', async () => {
     const refresh = jest.requireMock<{ refreshTemplate: jest.Mock }>('../../lib/guideTemplateRuntime').refreshTemplate;

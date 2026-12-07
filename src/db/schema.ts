@@ -233,6 +233,13 @@ export const MIGRATIONS: string[] = [
   );
   CREATE INDEX IF NOT EXISTS idx_workout_sets_ex ON workout_sets(exercise, date);
   `,
+  // 11 (series by active app profile): old rows deliberately stay unowned. They remain in the database
+  // and in backups, but are never silently attributed to whichever account happens to be active later.
+  `
+  ALTER TABLE workout_sets ADD COLUMN owner_app_user_id TEXT;
+  CREATE INDEX IF NOT EXISTS idx_workout_sets_owner_ex
+    ON workout_sets(owner_app_user_id, exercise, date);
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;

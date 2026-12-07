@@ -3,6 +3,7 @@ import { displayKg, groupSets, TIMED_EXERCISES, timedInputToSeconds, timedUnit, 
 
 const set = (setNo: number, kg: number | null, reps: number | null, seconds: number | null = null): WorkoutSet => ({
   id: setNo,
+  ownerAppUserId: null,
   date: '2026-11-24',
   exercise: 'squat',
   setNo,

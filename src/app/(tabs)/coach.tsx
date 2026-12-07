@@ -9,13 +9,14 @@ import { HIGGSFIELD_ICONS, TANDA3_OBJECTS } from '../../components/approvedObjec
 import { PAQUETE_OBJECTS } from '../../components/paqueteUnico';
 import { CoachHero, CoachIdentity, CoachRows, ServicesButton } from '../../components/coachEditorial';
 import { ED, EdScreen, EdSectionTitle } from '../../components/editorial';
-import { PlansBanner } from '../../components/PlansBanner';
 import { Avatar, Button, DecorImage, ErrorNote, SectionTitle, StatusPill } from '../../components/ui';
+import { applicationId } from 'expo-application';
+
 import { BRAND, FEATURES } from '../../config';
 import { listBoughtServices, type PlanService } from '../../db/planRepo';
 import { currentLocale } from '../../i18n';
 import { getLinkedAccount } from '../../lib/accountState';
-import { cardTextColumn, shouldStackCard } from '../../lib/coachLayout';
+import { cardTextColumn, coachScrollBottomInset, shouldStackCard } from '../../lib/coachLayout';
 import { toDateKey } from '../../lib/dates';
 import { formatDateLong } from '../../lib/format';
 import { loadKeepingData } from '../../lib/loadGuard';
@@ -39,6 +40,8 @@ export default function CoachScreen() {
   const tier = useTier();
   const coachUntil = useApp((s) => s.coachUntil);
   const [howOpen, setHowOpen] = useState(false);
+  // Measured height of the fixed «Ver servicios» block (grows with large text): the scroll content ends that far plus a gap above it.
+  const [servicesHeight, setServicesHeight] = useState<number | null>(null);
   const unlocked = hasFeature(tier, 'coachAccess');
   const messagesHref = messagesRowDestination(FEATURES);
   const codeActive = !!coachUntil && coachTimeActive(coachUntil);
@@ -54,17 +57,21 @@ export default function CoachScreen() {
 
   return (
     <View style={{ flex: 1 }}>
-    <EdScreen contentStyle={{ paddingTop: 0 }}>
+    <EdScreen contentStyle={{ paddingTop: 0, paddingBottom: coachScrollBottomInset(servicesHeight, ED.group) }}>
       <CoachHero title={t('tabs.coach')} subtitle={t('editorial.coachSubtitleLight')} />
 
-      {/* The approved v2 designs (26 Nov 2026). Retos stays «Pronto»; Mensajes opens the «Chat no disponible» screen while the chat is off. */}
+      {/* Coach is for follow-up; catalog browsing stays in Planes. */}
       <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>
         <CoachIdentity />
         <CoachRows
           rows={[
-            { icon: 'planes', photo: TANDA3_OBJECTS.inv25.row, title: t('editorial.coachPlansTitle'), text: t('coachS2.plansText'), onPress: () => router.push(plansDestination(unlocked, FEATURES)) },
-            { icon: 'retos', photo: TANDA3_OBJECTS.inv26.row, title: t('editorial.coachChallenges'), text: t('coachS2.challengesText'), onPress: null },
+            { icon: 'planes', photo: TANDA3_OBJECTS.inv25.row, title: t('tabs.plans'), text: locale.startsWith('en') ? 'Browse available options in Plans.' : 'Consulta las opciones disponibles en Planes.', onPress: () => router.push(plansDestination(unlocked, FEATURES)) },
             { icon: 'mensajes', photo: HIGGSFIELD_ICONS.mensajes, title: t('editorial.coachMessages'), text: t('coachS2.messagesText'), onPress: messagesHref ? () => router.push(messagesHref) : null },
+            // «Enviar chequeo» (approved redesign; QA encargo 32 step 3): only where it can be sent (chat on) or in the
+            // internal QA app, so a store build never offers an action that cannot work.
+            ...(FEATURES.chat || applicationId === 'com.marcosfeliz.comefeliz.qa'
+              ? [{ icon: 'mensajes' as const, photo: HIGGSFIELD_ICONS.resumenEnviar, title: t('checkin.open'), text: t('checkin.rowText', { coach: BRAND.coachName }), onPress: () => router.push({ pathname: '/checkin', params: { from: 'coach' } }) }]
+              : []),
           ]}
         />
         <RoleNote />
@@ -87,7 +94,6 @@ export default function CoachScreen() {
         </View>
       </View>
 
-      {FEATURES.plansPreview && <PlansBanner />}
 
       <PersonalPlans />
 
@@ -99,7 +105,6 @@ export default function CoachScreen() {
       </View>
 
       {FEATURES.chat && <Button title={t('chat.title', { coach: BRAND.coachName })} icon="chatbubbles-outline" onPress={() => router.push('/chat')} />}
-      {FEATURES.chat && <Button title={t('checkin.open')} icon="clipboard-outline" variant="secondary" onPress={() => router.push('/checkin')} />}
       {FEATURES.chat && <Button title={t('myPlan.title')} icon="clipboard-outline" image={PAQUETE_OBJECTS.planPdf.row} variant="secondary" onPress={() => router.push('/my-plan')} />}
 
       {unlocked ? (
@@ -145,7 +150,10 @@ export default function CoachScreen() {
       </View>
       </View>
     </EdScreen>
-    <ServicesButton onPress={() => router.push(servicesDestination(FEATURES))} />
+    <ServicesButton
+      onPress={() => router.push(servicesDestination(FEATURES))}
+      onLayout={(e) => { const h = Math.ceil(e.nativeEvent.layout.height); setServicesHeight((prev) => (prev === h ? prev : h)); }}
+    />
     </View>
   );
 }

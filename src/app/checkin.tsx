@@ -1,33 +1,61 @@
-import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Switch, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { Button, Card, ErrorNote, Field, InfoNote, PageHeader, Screen, Segmented, Small } from '../components/ui';
 import { BRAND, FEATURES } from '../config';
-import { latestWeight, listLoggedDays } from '../db/repo';
+import { countCheckInLoggedDays, latestWeight } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { getLinkedAccount } from '../lib/accountState';
+import { isAccountIdentityEpochCurrent } from '../lib/accountIdentityEpoch';
 import { ApiError } from '../lib/api';
-import { chatDeps } from '../lib/chatDeps';
+import { checkInChatDeps } from '../lib/chatDeps';
 import { sendChatText, startChat } from '../lib/chatClient';
 import { CHECKIN_LIMITS, checkInText, weekStart, type CheckIn } from '../lib/checkin';
-import { addDays, todayKey } from '../lib/dates';
+import { todayKey } from '../lib/dates';
 import { formatDateLong, formatNumber } from '../lib/format';
 import { displayWeight, weightUnit } from '../lib/units';
+import { useAccountEpochVersion } from '../lib/useAccountEpochVersion';
 import { useApp } from '../store/app';
 import { font, spacing, useColors } from '../theme';
 
 type Feeling = CheckIn['feeling'];
 
 /**
- * «Revisión semanal» (coaching improvement 1): a few questions once a week, sent to Marcos through the encrypted
- * chat. The weight goes only if the client turns it on; the days logged come from the app. Nothing is sent until
- * «Enviar a Marcos».
+ * «Enviar chequeo» (coaching improvement 1; approved redesign, QA encargo 32 step 3): a few questions once a week,
+ * sent to Marcos through the encrypted chat. Coach always opens it; the form always renders, never a blank screen.
+ * The weight goes only if the client turns it on; the days logged come from the app. Nothing is sent until the
+ * confirmation. In a build without the chat (FEATURES.chat off: store and QA builds today) «Enviar» explains that
+ * this version can't send it yet, and nothing leaves the phone.
  */
 export default function CheckInScreen() {
+  const version = useAccountEpochVersion();
+  // While the phone's profile is switching, no owner's data is shown: an explanatory state, never a blank screen.
+  return version === null ? <CheckInSwitching /> : <CheckInForAccount key={version} version={version} />;
+}
+
+function CheckInSwitching() {
   const { t } = useTranslation();
+  return (
+    <Screen>
+      <PageHeader eyebrow={t('checkin.eyebrow')} title={t('checkin.open')} />
+      <InfoNote icon="time-outline" text={t('checkin.switching')} />
+    </Screen>
+  );
+}
+
+function CheckInForAccount({ version }: { version: number }) {
+  const { t } = useTranslation();
+  const { from } = useLocalSearchParams<{ from?: string | string[] }>();
+  const goBack = () => {
+    if (router.canGoBack()) router.back();
+    else router.replace(from === 'chat' ? '/chat' : '/coach');
+  };
+  const alive = useRef(true);
+  const sendLock = useRef(false);
+  const [confirming, setConfirming] = useState(false);
   const c = useColors();
   const locale = currentLocale();
   const units = useApp((s) => s.profile?.units ?? 'metric');
@@ -38,28 +66,36 @@ export default function CheckInScreen() {
   const [hardest, setHardest] = useState('');
   const [proud, setProud] = useState('');
   const [question, setQuestion] = useState('');
-  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error' | 'no_account' | 'off'>('idle');
+  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error' | 'no_account' | 'off' | 'unavailable'>('idle');
   const today = todayKey();
   const week = weekStart(today);
 
   useEffect(() => {
+    alive.current = true;
+    const current = () => alive.current && isAccountIdentityEpochCurrent({ version });
     latestWeight()
-      .then((w) => setWeight(w ? { kg: w.kg, date: w.date } : null))
+      .then((w) => { if (current()) setWeight(w ? { kg: w.kg, date: w.date } : null); })
       .catch(() => {});
     // The last 7 days, today included: what the client can see in their own diary.
-    listLoggedDays(today)
-      .then((days) => setDaysLogged(days.filter((d) => d > addDays(today, -7)).length))
+    countCheckInLoggedDays(today)
+      .then((days) => { if (current()) setDaysLogged(days); })
       .catch(() => {});
-  }, [today]);
-
-  if (!FEATURES.chat) return null;
+    return () => { alive.current = false; };
+  }, [today, version]);
 
   const shownWeight = (kg: number) => `${formatNumber(displayWeight(kg, units), locale, 1)} ${weightUnit(units)}`;
 
   const send = async () => {
+    const current = () => alive.current && isAccountIdentityEpochCurrent({ version });
+    if (sendLock.current || !current()) return;
+    // No chat in this build: say so plainly; no account read, no network.
+    if (!FEATURES.chat) return setState('unavailable');
+    sendLock.current = true;
     setState('sending');
     try {
-      if (!(await getLinkedAccount())) return setState('no_account');
+      const account = await getLinkedAccount();
+      if (!current()) return;
+      if (!account) return setState('no_account');
       const checkIn: CheckIn = {
         v: 1,
         week,
@@ -79,11 +115,15 @@ export default function CheckInScreen() {
         proud: t('checkin.proud'),
         question: t('checkin.question'),
       });
-      const session = await startChat(chatDeps);
-      await sendChatText(chatDeps, session, text);
-      setState('sent');
+      const deps = checkInChatDeps(current);
+      const session = await startChat(deps);
+      if (!current()) return;
+      await sendChatText(deps, session, text);
+      if (current()) setState('sent');
     } catch (e) {
-      setState(e instanceof ApiError && (e.code === 'not_enabled' || e.code === 'not_configured') ? 'off' : 'error');
+      if (current()) setState(e instanceof ApiError && (e.code === 'not_enabled' || e.code === 'not_configured') ? 'off' : 'error');
+    } finally {
+      sendLock.current = false;
     }
   };
 
@@ -91,14 +131,16 @@ export default function CheckInScreen() {
     return (
       <Screen>
         <PageHeader title={t('checkin.sentTitle')} subtitle={t('checkin.sentText', { coach: BRAND.coachName })} />
-        <Button title={t('checkin.toChat')} icon="chatbubbles-outline" onPress={() => router.replace('/chat')} />
+        <Button title={t('common.back')} icon="arrow-back-outline" onPress={goBack} />
       </Screen>
     );
   }
 
   return (
     <Screen>
+      <Button title={t('common.back')} icon="arrow-back-outline" onPress={goBack} variant="secondary" />
       <PageHeader eyebrow={t('checkin.eyebrow')} title={t('checkin.title')} subtitle={t('checkin.subtitle', { date: formatDateLong(week, locale), coach: BRAND.coachName })} />
+      <InfoNote icon="person-outline" text={t('checkin.recipient', { coach: BRAND.coachName })} />
       <InfoNote icon="lock-closed-outline" text={t('checkin.private', { coach: BRAND.coachName })} />
 
       <Card style={{ gap: spacing.md }}>
@@ -132,8 +174,20 @@ export default function CheckInScreen() {
 
       {state === 'no_account' && <InfoNote text={t('chat.needAccount')} />}
       {state === 'off' && <InfoNote text={t('chat.off')} />}
+      {state === 'unavailable' && <InfoNote icon="information-circle-outline" text={t('checkin.unavailable', { coach: BRAND.coachName })} />}
       {state === 'error' && <ErrorNote text={t('chat.sendError')} />}
-      <Button title={t('checkin.send', { coach: BRAND.coachName })} icon="send-outline" onPress={send} loading={state === 'sending'} />
+      {confirming ? (
+        <Card style={{ gap: spacing.sm }}>
+          <InfoNote icon="lock-closed-outline" text={t('checkin.private', { coach: BRAND.coachName })} />
+          <Button title={t('checkin.send', { coach: BRAND.coachName })} icon="send-outline" onPress={() => {
+            setConfirming(false);
+            void send();
+          }} />
+          <Button title={t('common.cancel')} variant="secondary" onPress={() => setConfirming(false)} />
+        </Card>
+      ) : (
+        <Button title={t('checkin.send', { coach: BRAND.coachName })} icon="send-outline" onPress={() => setConfirming(true)} loading={state === 'sending'} />
+      )}
     </Screen>
   );
 }

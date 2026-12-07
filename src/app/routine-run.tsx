@@ -1,20 +1,22 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { AccessibilityInfo, AppState, useWindowDimensions, View } from 'react-native';
 
 import { ExerciseThumb } from '../components/ExerciseThumb';
 import { OwnExerciseMedia } from '../components/OwnExerciseMedia';
 import { SetLog } from '../components/SetLog';
+import { TrainingRunBridgeLauncher } from '../components/TrainingRunBridgeLauncher';
 import { Text } from '../components/typography';
 import { Button, Card, EmptyState, ErrorNote, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { listWorkoutSetsForDate, type WorkoutSet } from '../db/repo';
+import { isAccountIdentityEpochCurrent } from '../lib/accountIdentityEpoch';
 import { currentLocale } from '../i18n';
-import { todayKey } from '../lib/dates';
 import { loadKeepingData } from '../lib/loadGuard';
-import { ownExercise } from '../lib/ownExercises';
-import { availableItems, setsDoneInRun, type Routine, type RoutineItem, unavailableItems } from '../lib/routines';
-import { readRoutines } from '../lib/routineStore';
+import { canonicalOwnId, ownExercise } from '../lib/ownExercises';
+import { readPersonalRoutinesForUi } from '../lib/personalRoutineUi';
+import { availableItems, type Routine, type RoutineItem, unavailableItems } from '../lib/routines';
+import { useAccountEpochVersion } from '../lib/useAccountEpochVersion';
 import { font, spacing, useColors } from '../theme';
 
 /** What the person records in one routine: the records beaten, with the exercise they belong to. */
@@ -35,6 +37,12 @@ function TargetLine({ item }: { item: RoutineItem }) {
  * the sets logged in this run (since it started) and the records beaten in it.
  */
 export default function RoutineRunScreen() {
+  const version = useAccountEpochVersion();
+  return version === null ? <Loading /> : <RoutineRunForAccount key={version} version={version} />;
+}
+
+function RoutineRunForAccount({ version }: { version: number }) {
+  const { width } = useWindowDimensions();
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
@@ -46,14 +54,20 @@ export default function RoutineRunScreen() {
   const [records, setRecords] = useState<RunRecord[]>([]);
   const [finished, setFinished] = useState(false);
   const [daySets, setDaySets] = useState<WorkoutSet[] | null>(null);
-  const [startedAt] = useState(() => Date.now());
-
+  // Only successful SetLog writes from this mounted run are part of its summary.
+  const runSets = useRef(new Map<number, { step: number; date: string }>());
+  const [summaryStepById, setSummaryStepById] = useState<ReadonlyMap<number, number>>(() => new Map());
+  const [techniqueOpen, setTechniqueOpen] = useState(false);
+  const [restUntil, setRestUntil] = useState<number | null>(null);
+  const runCopy = locale === 'es'
+    ? { open: 'Ver técnica', close: 'Volver a la serie', saved: 'Series registradas aquí', rest: 'Descanso', skip: 'Saltar', more: 'Añadir 15 segundos', ended: 'Descanso terminado' }
+    : { open: 'View technique', close: 'Return to set', saved: 'Sets logged here', rest: 'Rest', skip: 'Skip', more: 'Add 15 seconds', ended: 'Rest complete' };
   /** Reading the routine failed (not «it does not exist»): the note offers to try again. */
   const [loadError, setLoadError] = useState(false);
   const alive = useRef(true);
   const load = useCallback(() => {
-    void loadKeepingData(readRoutines, (list) => setRoutine(list.find((r) => r.id === id) ?? null), setLoadError, () => alive.current);
-  }, [id]);
+    void loadKeepingData(readPersonalRoutinesForUi, (list) => setRoutine(list.find((r) => r.id === id) ?? null), setLoadError, () => alive.current && isAccountIdentityEpochCurrent({ version }));
+  }, [id, version]);
   useEffect(() => {
     alive.current = true;
     load();
@@ -65,8 +79,13 @@ export default function RoutineRunScreen() {
   // The day's sets for the summary, read when the run ends. A failed read is not «0 sets done».
   const [setsError, setSetsError] = useState(false);
   const loadSets = useCallback(() => {
-    void loadKeepingData(() => listWorkoutSetsForDate(todayKey()), setDaySets, setSetsError, () => alive.current);
-  }, []);
+    const tracked = new Map(runSets.current);
+    void loadKeepingData(async () => {
+      const dates = [...new Set([...tracked.values()].map((set) => set.date))];
+      const rows = (await Promise.all(dates.map((date) => listWorkoutSetsForDate(date)))).flat();
+      return rows.filter((set) => tracked.get(set.id)?.date === set.date);
+    }, setDaySets, setSetsError, () => alive.current && isAccountIdentityEpochCurrent({ version }));
+  }, [version]);
   useEffect(() => {
     if (finished) loadSets();
   }, [finished, loadSets]);
@@ -105,7 +124,7 @@ export default function RoutineRunScreen() {
           {setsError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={loadSets} />}
           {!setsError && steps.map((item, i) => {
             const name = ownExercise(item.exercise)?.name[locale] ?? item.exercise;
-            const done = setsDoneInRun(daySets ?? [], item.exercise, startedAt);
+            const done = (daySets ?? []).filter((set) => summaryStepById.get(set.id) === i).length;
             return (
               <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
                 <ExerciseThumb id={item.exercise} />
@@ -147,15 +166,17 @@ export default function RoutineRunScreen() {
   }
 
   const last = index === steps.length - 1;
+  const savedHere = [...summaryStepById.values()].filter((step) => step === index).length;
 
   return (
-    <Screen>
+    <Screen contentStyle={width < 360 ? { gap: spacing.lg } : undefined}>
       <Stack.Screen options={{ title: '' }} />
       <PageHeader
         eyebrow={t('routines.run.step', { n: index + 1, total: steps.length })}
         title={exercise.name[locale]}
         subtitle={routine.name}
       />
+      <TrainingRunBridgeLauncher es={locale === 'es'} />
       {skippedNotice}
 
       <Card style={{ backgroundColor: c.surfaceAlt, borderLeftWidth: 4, borderLeftColor: c.brand }}>
@@ -164,29 +185,111 @@ export default function RoutineRunScreen() {
         </Text>
       </Card>
 
-      <OwnExerciseMedia key={`media-${index}-${item.exercise}`} id={exercise.id} label={exercise.name[locale]} />
+      <Small>{`${runCopy.saved}: ${savedHere} / ${item.sets}`}</Small>
+      {restUntil !== null && <RoutineRestClock restUntil={restUntil} labels={runCopy}
+        onExtend={() => setRestUntil((until) => until === null ? null : Math.max(Date.now(), until) + 15000)}
+        onSkip={() => setRestUntil(null)} />}
+
+      <Button title={techniqueOpen ? runCopy.close : runCopy.open} variant="secondary" icon="information-circle-outline"
+        onPress={() => setTechniqueOpen((open) => !open)} />
+      {techniqueOpen && (
+        <>
+          <OwnExerciseMedia key={`media-${index}-${item.exercise}`} id={exercise.id} label={exercise.name[locale]} />
+          <Button title={t('areas.training.explore.details')} variant="secondary" icon="information-circle-outline"
+            onPress={() => router.push({ pathname: '/workout-exercise', params: { id: canonicalOwnId(exercise.id), source: 'free', exerciseIds: [...new Set(steps.map((step) => canonicalOwnId(step.exercise)))].join(',') } })} />
+        </>
+      )}
 
       <SetLog
         key={`${index}-${item.exercise}`}
         exercise={exercise}
         source="free"
-        onSaved={({ records: won }) => {
+        onSaved={({ id: savedId, date, records: won }) => {
+          if (!alive.current || !isAccountIdentityEpochCurrent({ version }) || runSets.current.has(savedId)) return;
+          runSets.current.set(savedId, { step: index, date });
+          setSummaryStepById((ids) => new Map(ids).set(savedId, index));
+          setRestUntil(Date.now() + 60000);
           if (won.length) setRecords((list) => [...list, ...won.map((text) => ({ name: exercise.name[locale], text }))]);
+        }}
+        onDeleted={({ id: deletedId }) => {
+          if (!alive.current || !isAccountIdentityEpochCurrent({ version }) || !runSets.current.delete(deletedId)) return;
+          setSummaryStepById((ids) => {
+            if (!ids.has(deletedId)) return ids;
+            const next = new Map(ids);
+            next.delete(deletedId);
+            return next;
+          });
         }}
       />
 
       <View style={{ flexDirection: 'row', gap: spacing.md }}>
         <View style={{ flex: 1 }}>
-          <Button title={t('routines.run.prev')} variant="secondary" icon="arrow-back-outline" disabled={index === 0} onPress={() => setIndex((i) => i - 1)} />
+          <Button title={t('routines.run.prev')} variant="secondary" icon="arrow-back-outline" disabled={index === 0} onPress={() => { setTechniqueOpen(false); setRestUntil(null); setIndex((i) => i - 1); }} />
         </View>
         <View style={{ flex: 1 }}>
           <Button
             title={last ? t('routines.run.finish') : t('routines.run.next')}
             icon={last ? 'checkmark-outline' : 'arrow-forward-outline'}
-            onPress={() => (last ? setFinished(true) : setIndex((i) => i + 1))}
+            onPress={() => {
+              setTechniqueOpen(false);
+              setRestUntil(null);
+              if (last) setFinished(true);
+              else setIndex((i) => i + 1);
+            }}
           />
         </View>
       </View>
     </Screen>
+  );
+}
+
+/** Only this subtree redraws on the second boundary, never the series editor. */
+function RoutineRestClock({ restUntil, labels, onExtend, onSkip }: {
+  restUntil: number;
+  labels: { rest: string; more: string; skip: string; ended: string };
+  onExtend: () => void;
+  onSkip: () => void;
+}) {
+  const c = useColors();
+  const [now, setNow] = useState(() => Date.now());
+  const restSeconds = Math.max(0, Math.ceil((restUntil - now) / 1000));
+  const restDoneLabel = useRef(labels.ended);
+  useEffect(() => { restDoneLabel.current = labels.ended; }, [labels.ended]);
+  const announcedDeadline = useRef<number | null>(null);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const stop = () => { if (timer !== undefined) clearTimeout(timer); };
+    const tick = () => {
+      const current = Date.now();
+      setNow(current);
+      const left = restUntil - current;
+      if (left > 0) {
+        timer = setTimeout(tick, left % 1000 || 1000);
+      } else if (announcedDeadline.current !== restUntil) {
+        announcedDeadline.current = restUntil;
+        AccessibilityInfo.announceForAccessibility(restDoneLabel.current);
+      }
+    };
+    const subscription = AppState.addEventListener('change', (state) => {
+      stop();
+      if (state === 'active') tick();
+    });
+    if (AppState.currentState === 'active' || AppState.currentState == null) tick();
+    return () => { stop(); subscription.remove(); };
+  }, [restUntil]);
+
+
+  if (restSeconds === 0) return null;
+  return (
+    <Card style={{ gap: spacing.sm }}>
+      <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>
+        {`${labels.rest} · ${Math.floor(restSeconds / 60)}:${String(restSeconds % 60).padStart(2, '0')}`}
+      </Text>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+        <Button title="+15 s" accessibilityLabel={labels.more} variant="secondary"
+          onPress={onExtend} />
+        <Button title={labels.skip} variant="secondary" onPress={onSkip} />
+      </View>
+    </Card>
   );
 }

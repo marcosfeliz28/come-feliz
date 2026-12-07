@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View, type ImageSourcePropType } from 'react-native';
+import { Pressable, View, type ImageSourcePropType, type LayoutChangeEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BRAND } from '../config';
@@ -87,11 +87,11 @@ export function CoachRows({ rows }: { rows: Row[] }) {
 }
 
 /** «Ver servicios»: the wide button pinned above the tab bar (ink in light, cream in dark), with a hairline over it. */
-export function ServicesButton({ onPress }: { onPress: () => void }) {
+export function ServicesButton({ onPress, onLayout }: { onPress: () => void; onLayout?: (event: LayoutChangeEvent) => void }) {
   const { t } = useTranslation();
   const c = useColors();
   return (
-    <View style={{ borderTopWidth: 1, borderTopColor: c.edBorder, backgroundColor: c.edBackground, paddingHorizontal: ED.margin, paddingVertical: 12 }}>
+    <View testID="coach-services-bar" onLayout={onLayout} style={{ borderTopWidth: 1, borderTopColor: c.edBorder, backgroundColor: c.edBackground, paddingHorizontal: ED.margin, paddingVertical: 12 }}>
       <Pressable
         onPress={onPress}
         accessibilityRole="button"

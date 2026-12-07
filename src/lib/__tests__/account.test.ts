@@ -314,9 +314,30 @@ describe('active app user id (sessions and RevenueCat)', () => {
     await m.purchases.syncPurchasesUser();
     expect(mockRc.logIn.mock.calls).toEqual([[X]]);
   });
+
+  it('announces the complete local account transition before exposing the new identity', async () => {
+    const m = await start();
+    const phases: string[] = [];
+    m.state.subscribeAccountTransition((phase) => phases.push(phase));
+    const before = m.state.getAccountTransitionVersion();
+    await m.state.setLinkedAccount({ appUserId: X, provider: 'apple', linkedAt: '' });
+    expect(phases).toEqual(['begin', 'end']);
+    expect(m.state.isAccountTransitioning()).toBe(false);
+    expect(m.state.getAccountTransitionVersion()).toBe(before + 1);
+    expect(await m.state.getActiveAppUserId()).toBe(X);
+  });
 });
 
 describe('linkAccount', () => {
+  it('keeps one continuous transition around the complete linked-account switch', async () => {
+    const m = await start();
+    const phases: string[] = [];
+    m.state.subscribeAccountTransition((phase) => phases.push(phase));
+    expect((await m.account.linkAccount('apple')).status).toBe('linked');
+    expect(phases).toEqual(['begin', 'end']);
+    expect(m.state.isAccountTransitioning()).toBe(false);
+  });
+
   it('Apple, switched: nonce → Apple sign-in with that nonce and no scopes → link → sessions, RevenueCat and credits move to X', async () => {
     const m = await start();
     const result = await m.account.linkAccount('apple');

@@ -6,11 +6,17 @@
  */
 import library from '../../data/own-exercises.json';
 import { OWN_EXERCISE_STILLS } from '../../data/ownExerciseStills';
+import { ownStills } from '../../components/OwnExerciseMedia';
 import { bundledExerciseMedia } from '../../data/exerciseMediaBundled';
 import { ownVideoMedia } from '../../data/ownVideoMedia';
 import { GUIDE_VIDEOS, OWN_EXERCISE_VIDEOS, guideVideo, ownExerciseVideo, DEFAULT_CHARACTER, EASIER_VIDEOS } from '../exerciseVideos';
-import { canonicalOwnId, ownExercise, ownExercises } from '../ownExercises';
+import { CHALLENGE_EQUIVALENTS, canonicalOwnId, ownExercise, ownExercises } from '../ownExercises';
 import { initialSelection, selectionResults, selectMuscle } from '../workoutSelection';
+
+jest.mock('../../components/ExerciseDemo', () => ({
+  ExerciseDemo: () => null,
+  useDemoSlot: () => ({ active: null, play: jest.fn(), stop: jest.fn() }),
+}));
 
 /* eslint-disable @typescript-eslint/no-require-imports -- Node built-ins; the app's tsconfig has no Node types */
 const fs = require('node:fs') as { readFileSync(p: string, enc: string): string; existsSync(p: string): boolean };
@@ -20,6 +26,29 @@ const ROOT = process.cwd();
 const library_ids = (library as { id: string }[]).map((e) => e.id);
 
 describe('own exercise media', () => {
+  it('falls back only through the four exact challenge aliases when a video is absent', () => {
+    for (const [canonicalId, libraryId] of Object.entries(CHALLENGE_EQUIVALENTS)) {
+      const expected = OWN_EXERCISE_STILLS[libraryId];
+      expect([canonicalId, expected]).toEqual([canonicalId, expect.any(Array)]);
+      expect(ownStills(canonicalId)).toBe(expected);
+      expect(ownStills(libraryId)).toBe(expected);
+    }
+  });
+
+  it('prefers a canonical still, preserves ordinary ids, and invents no unknown alias', () => {
+    const canonical = [101, 102] as unknown as (typeof OWN_EXERCISE_STILLS)[string];
+    OWN_EXERCISE_STILLS.squat = canonical;
+    try {
+      expect(ownStills('squat')).toBe(canonical);
+      expect(ownStills('sentadilla-al-aire')).toBe(canonical);
+    } finally {
+      delete OWN_EXERCISE_STILLS.squat;
+    }
+
+    expect(ownStills('curl-martillo')).toBe(OWN_EXERCISE_STILLS['curl-martillo']);
+    expect(ownStills('id-desconocido')).toBeNull();
+  });
+
   it('every video maps to an own exercise id, through its canonical id', () => {
     for (const id of Object.keys(GUIDE_VIDEOS)) {
       expect(ownExercise(id)).toBeDefined();

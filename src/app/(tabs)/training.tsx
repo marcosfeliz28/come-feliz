@@ -1,50 +1,131 @@
-import { router } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { router, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Alert, View } from 'react-native';
+import { Pressable, View, useWindowDimensions } from 'react-native';
 
-import { HIGGSFIELD_ICONS, HIGGSFIELD_OBJECTS, TANDA3_OBJECTS, TOOL_OBJECTS } from '../../components/approvedObjects';
+import { HIGGSFIELD_OBJECTS, TANDA3_OBJECTS } from '../../components/approvedObjects';
 import { ListRow, ServiceHeading } from '../../components/coachServicesEditorial';
-import { ED, EdBrand, EdScreen } from '../../components/editorial';
+import { DisplayText, ED, EdBrand, EdScreen } from '../../components/editorial';
+import { Text } from '../../components/typography';
 import { BRAND, FEATURES } from '../../config';
+import { currentLocale } from '../../i18n';
 import { libraryAvailable, libraryExercises } from '../../lib/exerciseLibrary';
-import { ROUTINE_LIMITS } from '../../lib/routines';
-import { readRoutines } from '../../lib/routineStore';
+import { useAdvanced } from '../../store/app';
+import { font, useColors } from '../../theme';
 
-/**
- * The «Ejercicios» area (owner, 30 Nov 2026): see the exercises, the person's own routines and the coach's. Free to
- * use on its own or with a plan. The coach's routines arrive with a plan (/my-plan, with the chat); until then the row
- * goes to «Planes». The RepDB library shows only where its data ships (never in a store build).
- */
+type Tile = { key: string; href: Href; icon: keyof typeof Ionicons.glyphMap };
+
+const tileKey = 'areas.training.explore.tiles.';
+const stepKey = 'areas.training.explore.steps.';
+const logDestination = { key: 'log', href: { pathname: '/workout-library', params: { intent: 'log' } }, icon: 'create-outline' } as const satisfies Tile;
+
+const routineDestination = { key: 'routines', href: '/routines', icon: 'list-outline' } as const satisfies Tile;
+const exerciseDestination = { key: 'exercises', href: '/workout-library', icon: 'barbell-outline' } as const satisfies Tile;
+const mapDestination = { key: 'map', href: '/workout-map', icon: 'body-outline' } as const satisfies Tile;
+const recordsDestination = { key: 'records', href: '/records', icon: 'trophy-outline' } as const satisfies Tile;
+
+const destinations: readonly Tile[] = [
+  routineDestination,
+  exerciseDestination,
+  mapDestination,
+  { key: 'create', href: '/routine-edit', icon: 'add-outline' },
+  logDestination,
+  recordsDestination,
+  { key: 'agenda', href: '/workout-agenda', icon: 'calendar-outline' },
+  { key: 'progress', href: '/progress', icon: 'analytics-outline' },
+  { key: 'tools', href: '/workout-tools', icon: 'construct-outline' },
+];
+
 export default function TrainingScreen() {
   const { t } = useTranslation();
+  const c = useColors();
+  const advanced = useAdvanced();
+  const es = currentLocale() === 'es';
+  const { width, fontScale } = useWindowDimensions();
+  const largeType = fontScale > 1.4 || font.body >= 22;
+  const columns = width >= 320 && !largeType ? 2 : 1;
   const coach = BRAND.coachName.split(' ')[0];
-  // The same limit as /routines, said before writing a routine that could not be saved.
-  const createRoutine = async () => {
-    // If the list can't be read, the editor opens anyway: saving checks the limit again.
-    const routines = await readRoutines().catch(() => []);
-    if (routines.length >= ROUTINE_LIMITS.routines) Alert.alert(t('routines.full', { max: ROUTINE_LIMITS.routines }));
-    else router.push('/routine-edit');
+  const steps = [
+    { key: 'routines', href: '/routines' } as const,
+    { key: 'agenda', href: '/workout-agenda' } as const,
+    logDestination,
+    { key: 'records', href: '/records' } as const,
+  ];
+
+  const renderTile = (tile: Tile, priority = false, fullWidth = false) => {
+    const logging = tile.key === 'log';
+    const title = !advanced && tile.key === 'routines'
+      ? (es ? 'Mis rutinas' : 'My routines')
+      : !advanced && tile.key === 'exercises'
+        ? (es ? 'Lista de ejercicios' : 'Exercise list')
+        : t(tileKey + tile.key);
+    const hint = logging ? t(stepKey + 'log') : undefined;
+
+    return (
+      <Pressable
+        key={tile.key}
+        accessibilityRole="button"
+        accessibilityLabel={title}
+        accessibilityHint={hint}
+        onPress={() => router.push(tile.href)}
+        style={({ pressed }) => ({
+          width: fullWidth || priority || columns === 1 ? '100%' : '47%',
+          flexGrow: 1, minHeight: priority || advanced ? 76 : 48,
+          borderWidth: 1, borderRadius: ED.cardRadius,
+          borderColor: priority ? c.primary : c.border, backgroundColor: c.edCard,
+          padding: 12, gap: 6, justifyContent: 'center', opacity: pressed ? 0.7 : 1,
+        })}
+      >
+        <Ionicons name={tile.icon} size={20} color={c.primary} accessible={false} />
+        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
+        {hint && <Text style={{ color: c.text, fontSize: font.body }}>{hint}</Text>}
+      </Pressable>
+    );
   };
+
   return (
-    <EdScreen contentStyle={{ gap: 0 }}>
+    <EdScreen contentStyle={{ paddingBottom: ED.group }}>
       <EdBrand look="split" />
       <View style={{ paddingHorizontal: ED.margin, paddingTop: 12, gap: 22 }}>
-        <ServiceHeading eyebrow={t('areas.training.eyebrow')} title={t('tabs.exercises')} subtitle={t('areas.training.subtitle')} />
+        <ServiceHeading eyebrow={t('areas.training.eyebrow')} title={t('areas.training.explore.title')} subtitle={t('areas.training.explore.subtitle')} />
+        {advanced ? (
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+            {destinations.map((tile) => renderTile(tile))}
+          </View>
+        ) : (
+          <View style={{ gap: 16 }}>
+            {renderTile(routineDestination, true)}
+            <View style={{ gap: 8 }}>
+              <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: font.body }}>
+                {es ? 'Explorar' : 'Explore'}
+              </DisplayText>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+                {renderTile(mapDestination)}
+                {renderTile(exerciseDestination)}
+              </View>
+            </View>
+            {renderTile(logDestination, false, true)}
+            {renderTile(recordsDestination, false, true)}
+          </View>
+        )}
+        {advanced && <View style={{ gap: 6 }}>
+          <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: font.title }}>{t('areas.training.explore.guide')}</DisplayText>
+          {steps.map((tile, index) => (
+            <ListRow key={tile.key} first={index === 0} icon="planes"
+              title={String(index + 1) + '. ' + t(tileKey + tile.key)}
+              text={t(stepKey + tile.key)}
+              end="arrow" onPress={() => router.push(tile.href)} />
+          ))}
+        </View>}
         <View>
-          <ListRow icon="planes" photo={HIGGSFIELD_OBJECTS.workout} title={t('areas.training.browseTitle')} text={t('areas.training.browseText')} end="arrow" onPress={() => router.push('/workout')} />
-          <ListRow first={false} icon="planes" photo={TOOL_OBJECTS.routines} title={t('routines.title')} text={t('areas.training.mineText')} end="arrow" onPress={() => router.push('/routines')} />
-          <ListRow first={false} icon="planes" photo={TOOL_OBJECTS.routines} title={t('areas.training.createTitle')} text={t('areas.training.createText')} end="arrow" onPress={() => void createRoutine()} />
           <ListRow
-            first={false}
-            icon="mensajes"
-            title={t('areas.training.coachTitle', { coach })}
+            icon="mensajes" photo={HIGGSFIELD_OBJECTS.workout} title={t('areas.training.coachTitle', { coach })}
             text={t(FEATURES.chat ? 'areas.training.coachText' : 'areas.training.coachSoon', { coach })}
-            end="arrow"
-            onPress={() => (FEATURES.chat ? router.push('/my-plan') : router.navigate('/plans'))}
+            end="arrow" onPress={() => (FEATURES.chat ? router.push('/my-plan') : router.navigate('/plans'))}
           />
-          <ListRow first={false} icon="retos" photo={HIGGSFIELD_ICONS.avisoCoach} title={t('workout.myRecords')} end="arrow" onPress={() => router.push('/records')} />
-          {FEATURES.plansPreview && libraryAvailable() && (
-            <ListRow first={false} icon="planes" photo={TANDA3_OBJECTS.inv28.row} title={t('plans.library.title')} text={t('plans.library.card', { count: libraryExercises().length })} end="arrow" onPress={() => router.push('/exercises')} />
+          {advanced && FEATURES.plansPreview && libraryAvailable() && (
+            <ListRow first={false} icon="planes" photo={TANDA3_OBJECTS.inv28.row} title={t('plans.library.title')}
+              text={t('plans.library.card', { count: libraryExercises().length })} end="arrow" onPress={() => router.push('/exercises')} />
           )}
         </View>
       </View>

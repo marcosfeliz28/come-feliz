@@ -21,6 +21,12 @@ type Db = {
 };
 
 const mockState: { db: Db | null } = { db: null };
+const OWNER_A = `cf_${'A'.repeat(43)}`;
+const OWNER_B = `cf_${'B'.repeat(43)}`;
+let mockOwner: string | null = OWNER_A;
+let mockTransitioning = false;
+let mockTransitionVersion = 0;
+let mockOwnerReadHook: (() => void) | null = null;
 
 /** The expo-sqlite methods the app uses, on a node:sqlite connection. */
 function mockAsTx(db: Db) {
@@ -55,11 +61,21 @@ jest.mock('../../db', () => ({
   runInTransaction: (task: (tx: ReturnType<typeof mockAsTx>) => Promise<void>) => mockInTransaction(mockState.db!, task),
 }));
 
+jest.mock('../accountState', () => ({
+  APP_USER_ID_RE: /^cf_[A-Za-z0-9_-]{43}$/,
+  getActiveAppUserId: async () => {
+    mockOwnerReadHook?.();
+    return mockOwner;
+  },
+  getAccountTransitionVersion: () => mockTransitionVersion,
+  isAccountTransitioning: () => mockTransitioning,
+}));
+
 /* eslint-disable import/first -- jest.mock must come before the imports it affects */
 import { runMigrations } from '../../db/migrate';
 import { addWorkoutSet, deleteWorkoutSet, listWorkoutSets, listWorkoutSetsForDate, updateWorkoutSet } from '../../db/repo';
 import { MIGRATIONS, SCHEMA_VERSION } from '../../db/schema';
-import { createBackup, inspectBackup } from '../backup';
+import { createBackup, inspectBackup, restoreBackup } from '../backup';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const { DatabaseSync } = require('node:sqlite') as { DatabaseSync: new (file: string, opts?: object) => Db };
@@ -72,6 +88,10 @@ const columns = (db: Db, table: string) => db.prepare(`PRAGMA table_info(${table
 
 beforeEach(() => {
   dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cf-workout-'));
+  mockOwner = OWNER_A;
+  mockTransitioning = false;
+  mockTransitionVersion = 0;
+  mockOwnerReadHook = null;
 });
 afterEach(() => {
   mockState.db?.close();
@@ -96,8 +116,8 @@ const squat = (date: string, setNo: number, kg: number | null, reps: number | nu
   source: 'free' as const,
 });
 
-describe('migration 10: workout_sets', () => {
-  it('a phone on version 9 gets the table and keeps its data', async () => {
+describe('migrations 10-11: workout_sets and owner scope', () => {
+  it('a phone on version 9 gets the table and owner column and keeps its data', async () => {
     const db = openFile();
     await migrate(db, MIGRATIONS.slice(0, 9));
     db.exec("INSERT INTO water (date, ml) VALUES ('2026-10-01', 750)");
@@ -112,9 +132,22 @@ describe('migration 10: workout_sets', () => {
       'seconds',
       'source',
       'created_at',
+      'owner_app_user_id',
     ]);
     expect(db.prepare('SELECT ml FROM water').all()).toEqual([{ ml: 750 }]);
     db.close();
+  });
+
+  it('preserves pre-owner rows as unowned instead of assigning the active profile', async () => {
+    const db = openFile();
+    await migrate(db, MIGRATIONS.slice(0, 10));
+    db.exec("INSERT INTO workout_sets (date, exercise, set_no, kg, reps, seconds, source, created_at) VALUES ('2026-11-01', 'squat', 1, 81.375, 6, NULL, 'free', 10)");
+    expect(await migrate(db)).toBe(SCHEMA_VERSION);
+    expect(db.prepare('SELECT kg, owner_app_user_id FROM workout_sets').all()).toEqual([{ kg: 81.375, owner_app_user_id: null }]);
+    mockState.db = db;
+    expect(await listWorkoutSets('squat')).toEqual([]);
+    db.close();
+    mockState.db = null;
   });
 });
 
@@ -134,7 +167,7 @@ describe('workout sets on SQLite', () => {
       ['2026-11-05', 1, null, 15],
       ['2026-11-05', 2, 70, 8],
     ]);
-    expect(history[0]).toMatchObject({ id: b, exercise: 'squat', seconds: null, source: 'free' });
+    expect(history[0]).toMatchObject({ id: b, ownerAppUserId: OWNER_A, exercise: 'squat', seconds: null, source: 'free' });
     expect(history[0].createdAt).toBeGreaterThan(0);
 
     const day = await listWorkoutSetsForDate('2026-11-05');
@@ -143,14 +176,67 @@ describe('workout sets on SQLite', () => {
     mockState.db = null;
   });
 
-  it('updates only the fields given and keeps the creation time', async () => {
+  it('edits only its own set and preserves the exact stored weight when weight is not patched', async () => {
     const db = await phone();
-    const id = await addWorkoutSet(squat('2026-11-05', 1, 60, 8));
+    const id = await addWorkoutSet(squat('2026-11-05', 1, 60.123456789, 8));
     const before = (await listWorkoutSets('squat'))[0];
-    await updateWorkoutSet(id, { kg: null, seconds: 45 });
+    await updateWorkoutSet(id, { reps: 9 });
     await updateWorkoutSet(id, {});
     const after = (await listWorkoutSets('squat'))[0];
-    expect(after).toEqual({ ...before, kg: null, seconds: 45 });
+    expect(after).toEqual({ ...before, kg: 60.123456789, reps: 9 });
+    expect(db.prepare('SELECT kg FROM workout_sets WHERE id = ?').get(id)).toEqual({ kg: 60.123456789 });
+    db.close();
+    mockState.db = null;
+  });
+
+  it('isolates reads and rejects update/delete after an account switch', async () => {
+    const db = await phone();
+    const a = await addWorkoutSet(squat('2026-11-05', 1, 72.25, 8));
+    mockOwner = OWNER_B;
+    await expect(addWorkoutSet(squat('2026-11-05', 2, 99, 8), OWNER_A)).rejects.toThrow('workout_owner_changed');
+    const b = await addWorkoutSet(squat('2026-11-05', 1, 51.5, 12));
+    expect((await listWorkoutSets('squat')).map((s) => [s.id, s.kg])).toEqual([[b, 51.5]]);
+    await expect(updateWorkoutSet(a, { reps: 99 })).rejects.toThrow('workout_set_not_owned');
+    await expect(deleteWorkoutSet(a)).rejects.toThrow('workout_set_not_owned');
+    mockOwner = OWNER_A;
+    expect((await listWorkoutSets('squat')).map((s) => [s.id, s.kg, s.reps])).toEqual([[a, 72.25, 8]]);
+    db.close();
+    mockState.db = null;
+  });
+
+  it('fails closed when no active identity can be established', async () => {
+    const db = await phone();
+    mockOwner = null;
+    await expect(addWorkoutSet(squat('2026-11-05', 1, 60, 8))).rejects.toThrow('workout_owner_unavailable');
+    await expect(listWorkoutSets('squat')).rejects.toThrow('workout_owner_unavailable');
+    expect(db.prepare('SELECT COUNT(*) AS n FROM workout_sets').get()).toEqual({ n: 0 });
+    db.close();
+    mockState.db = null;
+  });
+
+  it('blocks an edit from the first instant of an account transition', async () => {
+    const db = await phone();
+    const id = await addWorkoutSet(squat('2026-11-05', 1, 67.25, 8));
+    mockTransitioning = true;
+    mockTransitionVersion += 1;
+    await expect(updateWorkoutSet(id, { reps: 9 })).rejects.toThrow('workout_owner_transition');
+    expect(db.prepare('SELECT reps FROM workout_sets WHERE id = ?').get(id)).toEqual({ reps: 8 });
+    mockTransitioning = false;
+    await updateWorkoutSet(id, { reps: 9 });
+    expect(db.prepare('SELECT reps FROM workout_sets WHERE id = ?').get(id)).toEqual({ reps: 9 });
+    db.close();
+    mockState.db = null;
+  });
+
+  it('rejects an edit if a complete profile transition occurs while identity is resolving', async () => {
+    const db = await phone();
+    const id = await addWorkoutSet(squat('2026-11-05', 1, 67.25, 8));
+    mockOwnerReadHook = () => {
+      mockOwnerReadHook = null;
+      mockTransitionVersion += 1;
+    };
+    await expect(updateWorkoutSet(id, { reps: 10 })).rejects.toThrow('workout_owner_transition');
+    expect(db.prepare('SELECT reps FROM workout_sets WHERE id = ?').get(id)).toEqual({ reps: 8 });
     db.close();
     mockState.db = null;
   });
@@ -166,29 +252,58 @@ describe('workout sets on SQLite', () => {
   });
 });
 
-describe('backups and migration 10', () => {
-  it('sets travel in backups; a version 9 backup restores none; a bad set is refused', async () => {
+describe('device backups and migration 10', () => {
+  it('carries owned and unowned sets in device backups, and brings sets of old (schema 10) files in unowned', async () => {
     const db = await phone();
     await addWorkoutSet(squat('2026-11-05', 1, 60, 8));
     await addWorkoutSet(squat('2026-11-05', 2, null, 12));
+    db.exec("INSERT INTO workout_sets (owner_app_user_id, date, exercise, set_no, kg, reps, seconds, source, created_at) VALUES (NULL, '2026-11-04', 'squat', 1, 55.75, 10, NULL, 'free', 9)");
     const backup = (await createBackup()) as unknown as {
       schemaVersion: number;
       tables: Record<string, Record<string, unknown>[]>;
     };
     expect(backup.schemaVersion).toBe(SCHEMA_VERSION);
-    expect(backup.tables.workout_sets).toHaveLength(2);
+    expect(backup.tables.workout_sets.map((r) => [r.kg, r.owner_app_user_id])).toEqual([[60, OWNER_A], [null, OWNER_A], [55.75, null]]);
+
+    const v10 = JSON.parse(JSON.stringify(backup));
+    v10.schemaVersion = 10;
+    v10.tables.workout_sets = [
+      { id: 91, date: '2026-11-01', exercise: 'squat', set_no: 1, kg: 55, reps: 8, seconds: null, source: 'free', created_at: 1 },
+    ];
+    const inspectedV10 = inspectBackup(v10);
+    expect(inspectedV10).toMatchObject({ ok: true, counts: { workout_sets: 1 } });
+    await restoreBackup(v10);
+    expect(db.prepare("SELECT owner_app_user_id AS owner, kg FROM workout_sets WHERE date = '2026-11-01'").all()).toEqual([{ owner: null, kg: 55 }]);
 
     const v9 = JSON.parse(JSON.stringify(backup));
     v9.schemaVersion = 9;
     delete v9.tables.workout_sets;
     expect(inspectBackup(v9)).toMatchObject({ ok: true, counts: { workout_sets: 0 } });
 
-    const tooHeavy = { ...backup, tables: { ...backup.tables, workout_sets: [{ ...backup.tables.workout_sets[0], kg: 1200 }] } };
-    expect(inspectBackup(tooHeavy)).toMatchObject({ ok: false, detail: 'workout_sets[0].kg' });
-    const badSource = { ...backup, tables: { ...backup.tables, workout_sets: [{ ...backup.tables.workout_sets[0], source: 'web' }] } };
-    expect(inspectBackup(badSource)).toMatchObject({ ok: false, detail: 'workout_sets[0].source' });
-    const badSetNo = { ...backup, tables: { ...backup.tables, workout_sets: [{ ...backup.tables.workout_sets[0], set_no: 0 }] } };
-    expect(inspectBackup(badSetNo)).toMatchObject({ ok: false, detail: 'workout_sets[0].set_no' });
+    // Rows are validated again: junk is refused, not interpreted.
+    const junk = { ...backup, tables: { ...backup.tables, workout_sets: [{ arbitrary: 'not interpreted' }] } };
+    expect(inspectBackup(junk)).toMatchObject({ ok: false, reason: 'invalid' });
+    db.close();
+    mockState.db = null;
+  });
+
+  it('a device restore preserves every local owner scope, does not adopt or delete legacy rows and duplicates none', async () => {
+    const db = await phone();
+    const owned = await addWorkoutSet(squat('2026-11-05', 1, 64.875, 7));
+    db.exec("INSERT INTO workout_sets (owner_app_user_id, date, exercise, set_no, kg, reps, seconds, source, created_at) VALUES (NULL, '2026-11-04', 'squat', 1, 55.125, 10, NULL, 'free', 9)");
+    mockOwner = OWNER_B;
+    const otherOwned = await addWorkoutSet(squat('2026-11-05', 1, 48.625, 12));
+    const backup = await createBackup();
+    const later = await addWorkoutSet(squat('2026-11-06', 1, 50, 12));
+    await restoreBackup(backup);
+    expect((await listWorkoutSets('squat')).map((set) => [set.id, set.kg, set.ownerAppUserId])).toEqual([
+      [otherOwned, 48.625, OWNER_B],
+      [later, 50, OWNER_B],
+    ]);
+    mockOwner = OWNER_A;
+    expect((await listWorkoutSets('squat')).map((set) => [set.id, set.kg, set.ownerAppUserId])).toEqual([[owned, 64.875, OWNER_A]]);
+    expect(db.prepare('SELECT kg, owner_app_user_id FROM workout_sets WHERE owner_app_user_id IS NULL').all())
+      .toEqual([{ kg: 55.125, owner_app_user_id: null }]);
     db.close();
     mockState.db = null;
   });

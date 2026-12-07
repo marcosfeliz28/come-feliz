@@ -11,6 +11,7 @@ import { Button, Card, EmptyState, IconButton, PageHeader, Screen, SectionTitle,
 import { addEntries } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { formatDateLong, formatNumber } from '../lib/format';
+import { todayRoute } from '../lib/diaryNavigation';
 import { foodArtFor } from '../lib/foodArt';
 import { foodPhotoFor } from '../lib/foodPhotoMatch';
 import { PLATE_DRAFT_MAX, plateDraftView, plateEntries } from '../lib/plateDraft';
@@ -50,7 +51,7 @@ export default function PlateScreen() {
       touchData();
       setUndo({ message: t('plateBuilder.saved', { count: ids.length, meal: mealName }), ids });
       clear();
-      router.dismissTo('/');
+      router.dismissTo(todayRoute(date));
     } catch (error) {
       console.warn('Plate not saved', error);
       Alert.alert(t('plateBuilder.saveError'));
