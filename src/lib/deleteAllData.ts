@@ -10,12 +10,13 @@ import { forgetChatOutbox } from './chatTextOutbox';
 import { getIdentity } from './identity';
 import { INTAKE_DRAFT_KV } from './intakeDraft';
 import { intakeDraftStore } from './intakeDraftSecure';
+import { SUPPLEMENTS_TAKING_KEY_PREFIX } from './supplementsTaking';
 
 /*
  * «Borrar todos mis datos de este teléfono» (Ajustes, security point 66 of the audit of 7 December 2026).
  *
  * Deletes everything this app keeps on THIS phone: the database (every table, the settings in kv, the favourites, the
- * photos' rows), the secure storage (chat keys, unsent chat text, the health-form draft, the coach key this install
+ * photos' rows, and «Mis suplementos» with its reminder: health data kept only here), the secure storage (chat keys, unsent chat text, the health-form draft, the coach key this install
  * first saw), the files the app wrote (exports, decrypted chat PDFs and voice notes, library PDF copies, the private
  * photos and the copy kept for «Deshacer la restauración») and the reminders scheduled on the phone.
  *
@@ -51,7 +52,7 @@ export const WIPE_DOCUMENT_FOLDERS = ['respaldos', 'progreso', 'por-anotar'] as 
 
 const APP_USER_ID = /^cf_[A-Za-z0-9_-]{43}$/;
 /** Where each profile's own rows live in kv: the owner id follows the prefix (the unsent chat text is keyed the same way). */
-const OWNER_KEY_PREFIXES = ['personalRoutines:v1:', 'sw15.exerciseFavorites.v1:', 'sw15.workoutSchedule.v1.'] as const;
+const OWNER_KEY_PREFIXES = ['personalRoutines:v1:', 'sw15.exerciseFavorites.v1:', 'sw15.workoutSchedule.v1.', SUPPLEMENTS_TAKING_KEY_PREFIX] as const;
 
 export async function collectOwners(): Promise<string[]> {
   const owners = new Set<string>();

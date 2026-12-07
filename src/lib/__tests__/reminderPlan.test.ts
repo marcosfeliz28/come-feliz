@@ -4,7 +4,7 @@
  * water reminders stop once the day's goal is reached. Times in the phone's own time zone.
  */
 import { DEFAULT_REMINDERS } from '../../store/app';
-import { inQuietHours, MEAL_DAYS, planReminders, WATER_DAYS, WATER_HOURS, waterHours } from '../reminderPlan';
+import { inQuietHours, MEAL_DAYS, planReminders, SUPPLEMENT_DAYS, WATER_DAYS, WATER_HOURS, waterHours } from '../reminderPlan';
 import { sanitizeReminders } from '../validate';
 
 const off = { enabled: false, hour: 0, minute: 0 };
@@ -144,5 +144,29 @@ describe('daylight saving time (the tests run in America/New_York)', () => {
     const mar7 = plan.find((r) => r.at.getDate() === 7)!.at.getTime();
     const mar8 = plan.find((r) => r.at.getDate() === 8)!.at.getTime();
     expect(mar8 - mar7).toBe(23 * 3_600_000);
+  });
+});
+
+describe('point 44: daily supplements reminder', () => {
+  const base = { settings: { ...settings, breakfast: off, lunch: off }, now, loggedMeals: {}, waterMl: {}, waterGoalMl: 2000 };
+  it('one a day for SUPPLEMENT_DAYS, never in the past, and none without a time', () => {
+    expect(planReminders(base).filter((p) => p.kind === 'supplements')).toHaveLength(0);
+    const plan = planReminders({ ...base, supplements: { hour: 9, minute: 15 } }).filter((p) => p.kind === 'supplements');
+    // Today's 9:15 already passed (it is 10:00).
+    expect(plan).toHaveLength(SUPPLEMENT_DAYS - 1);
+    expect(key(plan[0].at)).toBe('2026-10-03');
+    expect(plan[0].at.getHours() * 60 + plan[0].at.getMinutes()).toBe(9 * 60 + 15);
+    expect(planReminders({ ...base, supplements: { hour: 21, minute: 0 } }).filter((p) => p.kind === 'supplements')).toHaveLength(SUPPLEMENT_DAYS);
+  });
+  it('respects the rest time and the days without reminders', () => {
+    const quiet = { ...base, settings: { ...base.settings, quiet: { enabled: true, start: 22 * 60, end: 7 * 60 } } };
+    expect(planReminders({ ...quiet, supplements: { hour: 23, minute: 0 } }).filter((p) => p.kind === 'supplements')).toHaveLength(0);
+    expect(planReminders({ ...quiet, supplements: { hour: 8, minute: 0 } }).filter((p) => p.kind === 'supplements').length).toBeGreaterThan(0);
+    const weekdays = { ...base, settings: { ...base.settings, days: [1, 2, 3, 4, 5] } };
+    const plan = planReminders({ ...weekdays, supplements: { hour: 21, minute: 0 } }).filter((p) => p.kind === 'supplements');
+    expect(plan.every((p) => p.at.getDay() >= 1 && p.at.getDay() <= 5)).toBe(true);
+  });
+  it('keeps the whole plan inside the iOS budget of 64 (meals, water, a fast, the comeback notice and the supplements)', () => {
+    expect(3 * MEAL_DAYS + 6 * WATER_DAYS + 2 + SUPPLEMENT_DAYS).toBeLessThanOrEqual(64);
   });
 });

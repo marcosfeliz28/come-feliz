@@ -210,6 +210,10 @@ export default function SupplementsScreen() {
         {/* Always visible (point 33): who Marcos is; the full notice unfolds below it. */}
         <Meta style={{ marginBottom: 8 }}>{t('supplements.coachLine')}</Meta>
         <SuppNotice label={t('supplements.ed.generalInfo')} flush />
+        {/* Point 44: the person's own list, kept only on this phone. */}
+        <View style={{ marginTop: 16 }}>
+          <SuppButton title={t('supplements.mine.open')} onPress={() => router.push('/my-supplements')} />
+        </View>
         {/* 24 above the search, the same space as between the other blocks of the screen. */}
         <View style={{ gap: 7, marginTop: 24 }}>
           <Text style={{ color: c.text, fontSize: sz(16), lineHeight: sz(23), fontWeight: '600' }}>{t('supplements.ed.searchLabel')}</Text>

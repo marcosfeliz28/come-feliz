@@ -8,7 +8,7 @@ import { addDays, toDateKey } from './dates';
  * meal is logged, that day's reminder is no longer in the plan.
  */
 
-export type ReminderKind = 'breakfast' | 'lunch' | 'dinner' | 'water';
+export type ReminderKind = 'breakfast' | 'lunch' | 'dinner' | 'water' | 'supplements';
 
 export type PlanSettings = {
   breakfast: { enabled: boolean; hour: number; minute: number };
@@ -44,6 +44,11 @@ export const WATER_HOURS = waterHours(2);
 /** Days ahead planned each time. iOS keeps at most 64 scheduled: 3 × 10 + 6 × 4 = 54. */
 export const MEAL_DAYS = 10;
 export const WATER_DAYS = 4;
+/**
+ * Days planned for the daily supplements reminder (point 44). The iOS budget is 64: 3 × 10 meals + 6 × 4 water = 54, plus the
+ * end of a fast and the comeback notice = 56, plus 7 = 63.
+ */
+export const SUPPLEMENT_DAYS = 7;
 
 /** True when a time of day (minutes after midnight) falls inside the rest time. */
 export function inQuietHours(minutes: number, quiet: QuietHours | undefined): boolean {
@@ -61,6 +66,8 @@ export function planReminders(input: {
   /** Water drunk, by day, in ml. */
   waterMl: Readonly<Record<string, number>>;
   waterGoalMl: number;
+  /** Time of the daily supplements reminder, or null/absent when there is none (point 44). Obeys the rest time and the days. */
+  supplements?: { hour: number; minute: number } | null;
 }): PlannedReminder[] {
   const { settings, now } = input;
   const today = toDateKey(now);
@@ -95,6 +102,16 @@ export function planReminders(input: {
         const when = at(day, hour, 0);
         if (when > now) out.push({ kind: 'water', at: when });
       }
+    }
+  }
+
+  const sup = input.supplements;
+  if (sup && !quiet(sup.hour, sup.minute)) {
+    for (let i = 0; i < SUPPLEMENT_DAYS; i++) {
+      const day = addDays(today, i);
+      if (!dayOn(day)) continue;
+      const when = at(day, sup.hour, sup.minute);
+      if (when > now) out.push({ kind: 'supplements', at: when });
     }
   }
 

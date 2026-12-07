@@ -22,6 +22,7 @@ const mockDb = {
   kvSet: jest.fn(),
 };
 
+const mockSupp: { time: { hour: number; minute: number } | null; fail: boolean } = { time: null, fail: false };
 const mockGoals: { value: { waterMl: number } | null } = { value: { waterMl: 2500 } };
 
 type N = typeof import('../notifications');
@@ -35,6 +36,7 @@ function load(os = 'ios'): N {
       SchedulableTriggerInputTypes: { DATE: 'date' },
     }));
     jest.doMock('../../db/repo', () => mockDb);
+    jest.doMock('../supplementsTaking', () => ({ supplementReminderTime: async () => { if (mockSupp.fail) throw new Error('db'); return mockSupp.time; } }));
     jest.doMock('../../store/app', () => ({ useApp: { getState: () => ({ goals: mockGoals.value }) } }));
     mod = require('../notifications') as N;
   });
@@ -43,7 +45,7 @@ function load(os = 'ios'): N {
 
 const NOW = new Date(2026, 10, 29, 7, 0, 0); // Sunday 29 November 2026, 07:00 local
 const texts = {
-  breakfast: 'B', lunch: 'L', dinner: 'D', water: 'W', body: 'body', channel: 'Recordatorios',
+  breakfast: 'B', lunch: 'L', dinner: 'D', water: 'W', supplements: 'S', body: 'body', channel: 'Recordatorios',
   fastDone: (h: number) => `ayuno ${h}`, comebackTitle: 'CT', comebackBody: 'CB',
 };
 const off = { enabled: false, hour: 8, minute: 0 };
@@ -77,6 +79,8 @@ beforeEach(() => {
   mockDb.getWaterRange.mockResolvedValue([]);
   mockDb.kvSet.mockResolvedValue(undefined);
   mockGoals.value = { waterMl: 2500 };
+  mockSupp.time = null;
+  mockSupp.fail = false;
 });
 afterEach(() => jest.useRealTimers());
 
@@ -383,5 +387,28 @@ describe('applyReminders', () => {
     await expect(a).rejects.toThrow('native failure');
     await b;
     expect(order).toEqual(['first', 'second']);
+  });
+});
+
+
+describe('point 44: the daily supplements reminder', () => {
+  it('plans nothing without a time, and with one plans it even when every other reminder is off (generic text, never a supplement name)', async () => {
+    const n = load();
+    await n.applyReminders(settings(), texts);
+    expect(scheduled()).toHaveLength(0);
+    mockSupp.time = { hour: 9, minute: 0 };
+    await n.applyReminders(settings(), texts);
+    const mine = scheduled().filter((s) => s.content.title === 'S');
+    expect(mine).toHaveLength(7);
+    expect(mine[0]!.content.body).toBe('body');
+    expect(mine[0]!.trigger.date.getHours()).toBe(9);
+  });
+
+  it('a failing read of the list plans none and does not stop the other reminders', async () => {
+    const n = load();
+    mockSupp.time = { hour: 9, minute: 0 };
+    mockSupp.fail = true;
+    await expect(n.applyReminders(settings({ water: { enabled: true, everyHours: 2 } }), texts)).resolves.toBeUndefined();
+    expect(scheduled().some((s) => s.content.title === 'S')).toBe(false);
   });
 });

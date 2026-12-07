@@ -594,10 +594,12 @@ export const BACKUP_KV_KEYS: ReadonlySet<string> = new Set([
   'routines',
 ]);
 
-/** Keys one per profile, with the profile's id after the prefix (exercise favourites, workout schedule). */
+/** Keys one per profile, with the profile's id after the prefix (exercise favourites, workout schedule, «Mis suplementos»). */
 export const BACKUP_KV_KEY_PATTERNS: readonly RegExp[] = [
   /^sw15\.exerciseFavorites\.v1:[A-Za-z0-9_-]{1,100}$/,
   /^sw15\.workoutSchedule\.v1\.[A-Za-z0-9_-]{1,100}$/,
+  // «Mis suplementos» (point 44): the list and reminder of one profile. Health data: it travels only in the person's own backup file.
+  /^suppTaking\.v1:[A-Za-z0-9_-]{1,100}$/,
 ];
 
 export const isBackupKvKey = (key: unknown): key is string =>

@@ -24,6 +24,7 @@ import {
 import { Text } from '../components/typography';
 import { currentLocale } from '../i18n';
 import { openPage } from '../lib/links';
+import { useSupplementsTaking } from '../lib/useSupplementsTaking';
 import { allSupplements, supplementById } from '../lib/supplementCatalog';
 import { citationTitle, displaySubtitle, distinctNames, evidenceRow, isEvidenceFirst, isPdfUrl, linkSuffixKey, keepCitationTail, keepGroups, latinNames, primarySource, shownAka, sourceType, splitItalic, splitTitle, type SourceType } from '../lib/supplementDisplay';
 import { isDsldSearchUrl, isManufacturerOnly, relatedSupplements, sourceDisplayName, supplementName, type Supplement, type SupplementSource } from '../lib/supplements';
@@ -99,6 +100,44 @@ function Related({ items, locale }: { items: readonly Supplement[]; locale: 'es'
         ))}
       </View>
     </SuppSection>
+  );
+}
+
+/**
+ * «Lo tomo» (point 44): marks the entry in the person's own list, kept only on this phone. Hidden when this phone has no profile
+ * owner to keep a list for, and while it loads. A risk-flagged entry can be marked too: a doctor needs to see it.
+ */
+function TakeToggle({ id, name }: { id: string; name: string }) {
+  const { t } = useTranslation();
+  const c = useColors();
+  const { state, setTaking } = useSupplementsTaking();
+  if (state === null || state === 'unavailable') return null;
+  const on = state.ids.includes(id);
+  return (
+    <View style={{ marginBottom: 24, gap: 4 }}>
+      <Pressable
+        testID="supplement-take-toggle"
+        onPress={() => void setTaking(id, !on)}
+        accessibilityRole="switch"
+        accessibilityLabel={t('supplements.mine.takeA11y', { name })}
+        accessibilityState={{ checked: on }}
+        style={({ pressed }) => ({ minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, borderRadius: 13, borderWidth: on ? 2 : 1, borderColor: on ? c.edPeach : c.edBorder, backgroundColor: c.edCard, opacity: pressed ? 0.8 : 1 })}
+      >
+        <Ionicons name={on ? 'checkbox' : 'square-outline'} size={26} color={on ? c.edPeach : c.text} accessibilityElementsHidden importantForAccessibility="no" />
+        <Text style={{ flex: 1, color: c.text, fontSize: sz(17), lineHeight: sz(23), fontWeight: '600' }}>{t('supplements.mine.take')}</Text>
+      </Pressable>
+      {on ? (
+        <Pressable
+          testID="supplement-open-mine"
+          onPress={() => router.push('/my-supplements')}
+          accessibilityRole="button"
+          accessibilityLabel={t('supplements.mine.open')}
+          style={({ pressed }) => ({ minHeight: 48, justifyContent: 'center', opacity: pressed ? 0.7 : 1 })}
+        >
+          <Meta style={{ textDecorationLine: 'underline' }}>{t('supplements.mine.open')}</Meta>
+        </Pressable>
+      ) : null}
+    </View>
   );
 }
 
@@ -336,6 +375,7 @@ export default function SupplementScreen() {
               noPhoto
             )}
             {manufacturerLine}
+            <TakeToggle id={s.id} name={supplementName(s, locale)} />
             <View style={{ gap: 24 }}>
               {evidenceSection}
               {whatSection}
@@ -362,6 +402,7 @@ export default function SupplementScreen() {
               noPhoto
             )}
             {manufacturerLine}
+            <TakeToggle id={s.id} name={supplementName(s, locale)} />
             <View style={{ gap: 24 }}>
               {whatSection}
               {evidenceSection}

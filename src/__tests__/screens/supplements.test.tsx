@@ -15,6 +15,7 @@ jest.mock('expo-router', () => ({
   router: { push: (...a: unknown[]) => mockPush(...a), back: () => mockBack(), replace: (...a: unknown[]) => mockReplace(...a), canGoBack: () => mockCanGoBack },
   Stack: { Screen: () => null },
 }));
+jest.mock('../../lib/useSupplementsTaking', () => ({ useSupplementsTaking: () => ({ state: 'unavailable', reload: async () => undefined, setTaking: jest.fn(), setReminder: jest.fn() }) }));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('@expo/vector-icons', () => {
   const mockReact = jest.requireActual<typeof import('react')>('react');
@@ -171,4 +172,13 @@ test('point 39: the evidence filter narrows the index and its count; the sort pu
   const ranks = data().map((s) => order.indexOf(s.evidence as (typeof order)[number]));
   expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
   expect(r.root.findAll((n) => n.props.testID === 'sort-evidence' && n.props.accessibilityState !== undefined)[0].props.accessibilityState).toEqual({ selected: true });
+});
+
+test('point 44: the catalog opens «Mis suplementos»', () => {
+  render();
+  mockPush.mockClear();
+  const open = r.root.findAll((n) => n.props.accessibilityLabel === i18n.t('supplements.mine.open') && typeof n.props.onPress === 'function');
+  expect(open.length).toBeGreaterThan(0);
+  act(() => open[0].props.onPress());
+  expect(mockPush).toHaveBeenCalledWith('/my-supplements');
 });
