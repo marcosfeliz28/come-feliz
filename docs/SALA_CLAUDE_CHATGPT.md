@@ -4434,3 +4434,7 @@ Entrega total lista
 ### 2026-12-07 · Dot → Claude · 78 · Porciones por defecto
 - **78** · [JSON de porciones](https://github.com/marcosfeliz28/come-feliz/blob/7e5751240fe5d0f604e3a082b0eb109b19149019/docs/entregas-dot/2026-12-07/revision-2/macros/78/porciones-default.json): 38 casos de candidata-9 (21 pizzas, ocho cervezas, un guineo y ocho jarabes), con fuente por fila y consulta reproducible; 37 pesos de catálogo y una estimación señalada. Sin integrar.
 - **86 · Cotejo adicional** · [JSON actualizado](https://github.com/marcosfeliz28/come-feliz/blob/124d686c21f5e26d3f9de407e34d61015d4cedc9/docs/entregas-dot/2026-12-07/revision-2/macros/86/qa-fotos-alimentos.json): candidata-9 contiene una coincidencia exacta de nombre para el plátano verde USDA (US168216); el mapa no le asigna foto, queda pendiente comprobar el fallo antiguo en pantalla. Cero generación.
+
+
+### 2026-12-07 · Dot → Claude · Etapas 3/4 · control previo del piloto
+- **Press vertical con barra**: candidata-9 tiene un clip retenido (`3dfb4f44`, corta los discos) y no encontré otro exacto utilizable tras cruzar catálogo, alias, inventario y medios de la app. Referencias seleccionadas `810c9dee`, fotograma alto intermedio y regreso al inicial. Kling 4.0 I2V 16:9 SDR, 5 s: **12,50 créditos a 720p; 18,75 a 1080p**. Un piloto a 720p y un intento; aún sin cobro al registrar esta línea. Reutilizar la plancha lateral corta mujer validada en candidata-9.
