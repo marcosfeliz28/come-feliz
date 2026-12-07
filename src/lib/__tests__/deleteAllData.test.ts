@@ -114,6 +114,7 @@ describe('the real steps', () => {
     });
     await kvSet('profile', { x: 1 });
     await kvSet('chatPush', true);
+    await kvSet(`suppTaking.v1:${OWNER}`, { ids: ['creatine'], reminder: { enabled: true, hour: 9, minute: 0 } });
     const db = await getDb();
     await db.runAsync("INSERT INTO favorites (food_key, created_at) VALUES ('local:x', 1)");
     await db.runAsync("INSERT INTO food_cache (food_key, data, updated_at) VALUES ('off:1', '{}', 1)");
@@ -129,13 +130,16 @@ describe('the real steps', () => {
       expect({ name, n: row?.n }).toEqual({ name, n: 0 });
     }
     expect(await kvGet('profile')).toBeNull();
+    // «Mis suplementos» (point 44) is health data: it goes with the rest.
+    expect(await kvGet(`suppTaking.v1:${OWNER}`)).toBeNull();
   });
 
   it('finds the owners of unsent chat text from the profiles in kv, before the wipe', async () => {
     await kvSet(`personalRoutines:v1:${OWNER}`, {});
     await kvSet(`sw15.exerciseFavorites.v1:${OTHER}`, []);
     await kvSet('sw15.workoutSchedule.v1.not-an-app-user-id', {});
-    expect((await collectOwners()).sort()).toEqual([OWNER, OTHER].sort());
+    await kvSet(`suppTaking.v1:${'cf_' + 'C'.repeat(43)}`, { ids: ['creatine'] });
+    expect((await collectOwners()).sort()).toEqual([OWNER, OTHER, 'cf_' + 'C'.repeat(43)].sort());
   });
 
   it('removes the chat keys, the unsent text of every owner and the coach key pin from the secure storage', async () => {

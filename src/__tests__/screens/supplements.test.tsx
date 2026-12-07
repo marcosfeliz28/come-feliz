@@ -1,8 +1,10 @@
+import { StyleSheet } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 
 import i18n from '../../i18n';
+import { FEATURED_SUPPLEMENT_IDS } from '../../data/supplementsFeatured';
 import { allSupplements } from '../../lib/supplementCatalog';
-import { categoryCounts, SUPPLEMENT_CATEGORIES } from '../../lib/supplements';
+import { categoryCounts, SUPPLEMENT_CATEGORIES, SUPPLEMENT_EVIDENCE } from '../../lib/supplements';
 import SupplementsScreen from '../../app/supplements';
 
 const mockPush = jest.fn();
@@ -13,6 +15,7 @@ jest.mock('expo-router', () => ({
   router: { push: (...a: unknown[]) => mockPush(...a), back: () => mockBack(), replace: (...a: unknown[]) => mockReplace(...a), canGoBack: () => mockCanGoBack },
   Stack: { Screen: () => null },
 }));
+jest.mock('../../lib/useSupplementsTaking', () => ({ useSupplementsTaking: () => ({ state: 'unavailable', reload: async () => undefined, setTaking: jest.fn(), setReminder: jest.fn() }) }));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('@expo/vector-icons', () => {
   const mockReact = jest.requireActual<typeof import('react')>('react');
@@ -130,4 +133,53 @@ test('«Atrás» goes back through the stack (which keeps this screen, so the ca
   mockCanGoBack = false;
   press();
   expect(mockReplace).toHaveBeenCalledWith('/');
+});
+
+const featuredRows = () => r.root.findAll((n) => n.props.testID === 'supplement-featured-row' && typeof n.props.onPress === 'function');
+const press = (testID: string) => act(() => r.root.findAll((n) => n.props.testID === testID && typeof n.props.onPress === 'function')[0].props.onPress());
+
+test('point 39: «Lo más usado al entrenar» tops the catalog with the configured entries and an evidence badge, and hides while filtering', () => {
+  render();
+  const rowsNow = featuredRows();
+  expect(rowsNow).toHaveLength(FEATURED_SUPPLEMENT_IDS.length);
+  expect(r.root.findAll((n) => n.children.includes(i18n.t('supplements.ed.featuredTitle'))).length).toBeGreaterThan(0);
+  expect(r.root.findAll((n) => n.props.testID === 'supplement-evidence-badge' && typeof n.type === 'string')).toHaveLength(FEATURED_SUPPLEMENT_IDS.length);
+  FEATURED_SUPPLEMENT_IDS.forEach((id, i) => {
+    const s = allSupplements().find((x) => x.id === id)!;
+    expect(label(rowsNow[i])).toBe(`${i18n.t('supplements.ed.openEntry', { name: s.name.es })}, ${i18n.t(`supplements.evidence.${s.evidence}`)}`);
+  });
+  act(() => rowsNow[0].props.onPress());
+  expect(mockPush).toHaveBeenLastCalledWith({ pathname: '/supplement', params: { id: FEATURED_SUPPLEMENT_IDS[0] } });
+  act(() => search().props.onChangeText('creatina'));
+  expect(featuredRows()).toHaveLength(0);
+});
+
+test('point 39: the evidence filter narrows the index and its count; the sort puts the strongest evidence first; chips are 48 dp', () => {
+  render();
+  const countLabel = () => r.root.findAll((n) => n.props.testID === 'supplements-count' && typeof n.type === 'string')[0].props.accessibilityLabel;
+  const strong = allSupplements().filter((s) => s.evidence === 'fuerte' && !s.risk).length;
+  press('evidence-chip-fuerte');
+  expect(countLabel()).toBe(i18n.t('supplements.count', { count: strong }));
+  const data = () => r.root.findByProps({ testID: 'supplements-list' }).props.data as { evidence: string }[];
+  expect(data().every((s) => s.evidence === 'fuerte')).toBe(true);
+  expect(featuredRows()).toHaveLength(0);
+  const chip = r.root.findAll((n) => n.props.testID === 'evidence-chip-fuerte' && n.props.accessibilityState !== undefined && typeof n.props.onPress === 'function')[0];
+  expect(chip.props.accessibilityState).toEqual({ selected: true });
+  expect(StyleSheet.flatten(chip.props.style({ pressed: false })).minHeight).toBeGreaterThanOrEqual(48);
+  press('evidence-chip-fuerte');
+  expect(countLabel()).toBe(i18n.t('supplements.count', { count: allSupplements().filter((s) => !s.risk).length }));
+  press('sort-evidence');
+  const order = SUPPLEMENT_EVIDENCE.map((e) => e);
+  const ranks = data().map((s) => order.indexOf(s.evidence as (typeof order)[number]));
+  expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
+  expect(r.root.findAll((n) => n.props.testID === 'sort-evidence' && n.props.accessibilityState !== undefined)[0].props.accessibilityState).toEqual({ selected: true });
+});
+
+test('point 44: the catalog opens «Mis suplementos»', () => {
+  render();
+  mockPush.mockClear();
+  const open = r.root.findAll((n) => n.props.accessibilityLabel === i18n.t('supplements.mine.open') && typeof n.props.onPress === 'function');
+  expect(open.length).toBeGreaterThan(0);
+  act(() => open[0].props.onPress());
+  expect(mockPush).toHaveBeenCalledWith('/my-supplements');
 });

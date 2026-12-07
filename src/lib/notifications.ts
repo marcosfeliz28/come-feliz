@@ -6,6 +6,7 @@ import { getActiveFast, getEntriesInRange, getWaterRange, kvGet, kvSet } from '.
 import { useApp, type ReminderSettings } from '../store/app';
 import { addDays, todayKey } from './dates';
 import { fastStatus } from './fasting';
+import { supplementReminderTime } from './supplementsTaking';
 import { comebackAt, MEAL_DAYS, planReminders, WATER_DAYS } from './reminderPlan';
 
 export type ReminderTexts = {
@@ -13,6 +14,8 @@ export type ReminderTexts = {
   lunch: string;
   dinner: string;
   water: string;
+  /** Generic on purpose (point 44): the lock screen never shows which supplements a person takes. */
+  supplements: string;
   body: string;
   channel: string;
   /** «Terminaste tu ayuno de 16 horas». */
@@ -28,6 +31,7 @@ export const reminderTexts = (t: TFunction): ReminderTexts => ({
   lunch: t('reminders.notif.lunch'),
   dinner: t('reminders.notif.dinner'),
   water: t('reminders.notif.water'),
+  supplements: t('reminders.notif.supplements'),
   body: t('reminders.notif.body'),
   channel: t('reminders.title'),
   fastDone: (hours) => t('fasting.notifDone', { hours }),
@@ -146,8 +150,10 @@ async function reschedule(settings: ReminderSettings, texts: ReminderTexts): Pro
     requests.push(request('fast', { title: texts.fastDone(fast.targetHours), body: texts.body }, new Date(fastEnd.endsAt)));
   }
 
+  // The daily supplements reminder (point 44): its time is read from the phone's own list; a failed read plans none.
+  const supplementTime = await supplementReminderTime().catch(() => null);
   const anyEnabled =
-    settings.breakfast.enabled || settings.lunch.enabled || settings.dinner.enabled || settings.water.enabled;
+    settings.breakfast.enabled || settings.lunch.enabled || settings.dinner.enabled || settings.water.enabled || supplementTime !== null;
   // Without permission nothing is scheduled, and the screen says so instead of counting wishes.
   const allowed = anyEnabled && (await Notifications.getPermissionsAsync()).granted;
   let planned = 0;
@@ -162,7 +168,7 @@ async function reschedule(settings: ReminderSettings, texts: ReminderTexts): Pro
     const loggedMeals: Record<string, string[]> = {};
     for (const e of entries) (loggedMeals[e.date] ??= []).push(e.meal);
     const waterMl = Object.fromEntries(water.map((w) => [w.date, w.ml]));
-    const plan = planReminders({ settings, now, loggedMeals, waterMl, waterGoalMl: useApp.getState().goals?.waterMl ?? 2000 });
+    const plan = planReminders({ settings, now, loggedMeals, waterMl, waterGoalMl: useApp.getState().goals?.waterMl ?? 2000, supplements: supplementTime });
     for (const r of plan) requests.push(request(r.kind, { title: texts[r.kind], body: texts.body }, r.at));
     planned = plan.length;
     // The return message (improvement 14): one notice 3 days after the last logged day, if that is still ahead,

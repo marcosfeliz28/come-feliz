@@ -22,9 +22,10 @@ import {
 import { DisplayText } from '../components/editorial';
 import { Text } from '../components/typography';
 import { currentLocale } from '../i18n';
-import { allSupplements } from '../lib/supplementCatalog';
+import { FEATURED_SUPPLEMENT_IDS } from '../data/supplementsFeatured';
+import { allSupplements, supplementById } from '../lib/supplementCatalog';
 import { webPressed } from '../lib/webA11y';
-import { categoryCounts, partitionByRisk, searchSupplements, SUPPLEMENT_CATEGORIES, supplementName, type Supplement, type SupplementCategory } from '../lib/supplements';
+import { categoryCounts, filterByEvidence, partitionByRisk, resolveFeatured, searchSupplements, sortByEvidence, SUPPLEMENT_CATEGORIES, SUPPLEMENT_EVIDENCE, supplementName, type Supplement, type SupplementCategory, type SupplementEvidence } from '../lib/supplements';
 import { CONTENT_MAX_WIDTH, type, useColors, useIsLight } from '../theme';
 
 type RowProps = { id: string; title: string; meta: string; a11y: string; first: boolean };
@@ -59,6 +60,48 @@ const IndexRow = memo(function IndexRow({ id, title, meta, a11y, first }: RowPro
     </Pressable>
   );
 });
+
+/** One entry of «Lo más usado al entrenar»: name and its evidence level as a badge (point 39). */
+const FeaturedRow = memo(function FeaturedRow({ id, title, evidence, a11y, first }: { id: string; title: string; evidence: string; a11y: string; first: boolean }) {
+  const c = useColors();
+  const onPress = useCallback(() => router.push({ pathname: '/supplement', params: { id } }), [id]);
+  return (
+    <Pressable
+      onPress={onPress}
+      testID="supplement-featured-row"
+      accessibilityRole="button"
+      accessibilityLabel={a11y}
+      style={({ pressed }) => ({ minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, borderTopWidth: first ? 0 : 1, borderTopColor: c.edBorder, opacity: pressed ? 0.7 : 1 })}
+    >
+      <View style={{ flex: 1, minWidth: 0, gap: 6 }}>
+        <DisplayText style={{ color: c.text, fontSize: type.subtitle.fontSize, lineHeight: type.subtitle.lineHeight, fontWeight: '600' }}>{title}</DisplayText>
+        <View testID="supplement-evidence-badge" style={{ alignSelf: 'flex-start', borderWidth: 1, borderColor: c.edPeach, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 }}>
+          <Text style={{ color: c.edPeach, ...type.label }}>{evidence}</Text>
+        </View>
+      </View>
+      <Ionicons name="arrow-forward" size={22} color={c.edPeach} accessibilityElementsHidden importantForAccessibility="no" />
+    </Pressable>
+  );
+});
+
+/** A selectable chip (evidence filter, sort): 48 dp tall at least. */
+function Chip({ label, selected, onPress, testID }: { label: string; selected: boolean; onPress: () => void; testID?: string }) {
+  const c = useColors();
+  const control = useControlColor();
+  return (
+    <Pressable
+      testID={testID}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ selected }}
+      {...webPressed(selected)}
+      style={({ pressed }) => ({ minHeight: 48, paddingHorizontal: 14, justifyContent: 'center', borderRadius: 24, borderWidth: selected ? 2 : 1, borderColor: selected ? c.edPeach : control, backgroundColor: c.edCard, opacity: pressed ? 0.8 : 1 })}
+    >
+      <Text style={{ color: selected ? c.edPeach : c.text, ...type.button }}>{label}</Text>
+    </Pressable>
+  );
+}
 
 type TileProps = { category: SupplementCategory; name: string; count: number; a11y: string; selected: boolean; size: number; large: boolean; onPress: (c: SupplementCategory) => void };
 
@@ -122,8 +165,16 @@ export default function SupplementsScreen() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<SupplementCategory | null>(null);
   const [focused, setFocused] = useState(false);
+  const [evidence, setEvidence] = useState<SupplementEvidence | null>(null);
+  const [byEvidence, setByEvidence] = useState(false);
   // Risk-flagged entries (point 30) leave the ordinary index and its counts; they are listed apart at the end, under «Evita».
-  const { normal: list, avoid } = useMemo(() => partitionByRisk(searchSupplements(all, query, category, locale)), [all, query, category, locale]);
+  // The evidence filter and sort (point 39) apply before that split, so the count and the «Evita» list follow them.
+  const { normal: list, avoid } = useMemo(() => {
+    const found = filterByEvidence(searchSupplements(all, query, category, locale), evidence);
+    return partitionByRisk(byEvidence ? sortByEvidence(found) : found);
+  }, [all, query, category, locale, evidence, byEvidence]);
+  const featured = useMemo(() => resolveFeatured(FEATURED_SUPPLEMENT_IDS, supplementById), []);
+  const browsing = query.trim() === '' && category === null && evidence === null;
   const counts = useMemo(() => categoryCounts(all), [all]);
 
   const goBack = () => (router.canGoBack() ? router.back() : router.replace('/'));
@@ -131,6 +182,8 @@ export default function SupplementsScreen() {
   const clear = () => {
     setQuery('');
     setCategory(null);
+    setEvidence(null);
+    setByEvidence(false);
   };
 
   const column = Math.min(width, CONTENT_MAX_WIDTH) - pad * 2;
@@ -159,6 +212,10 @@ export default function SupplementsScreen() {
         {/* Always visible (point 33): who Marcos is; the full notice unfolds below it. */}
         <Meta style={{ marginBottom: 8 }}>{t('supplements.coachLine')}</Meta>
         <SuppNotice label={t('supplements.ed.generalInfo')} flush />
+        {/* Point 44: the person's own list, kept only on this phone. */}
+        <View style={{ marginTop: 16 }}>
+          <SuppButton title={t('supplements.mine.open')} onPress={() => router.push('/my-supplements')} />
+        </View>
         {/* 24 above the search, the same space as between the other blocks of the screen. */}
         <View style={{ gap: 7, marginTop: 24 }}>
           <Text style={{ color: c.text, ...type.bodyStrong }}>{t('supplements.ed.searchLabel')}</Text>
@@ -191,6 +248,25 @@ export default function SupplementsScreen() {
           />
         </View>
       </View>
+
+      {browsing && featured.length > 0 ? (
+        <View testID="supplements-featured" style={{ gap: 8 }}>
+          <SuppH2>{t('supplements.ed.featuredTitle')}</SuppH2>
+          <Meta>{t('supplements.ed.featuredNote')}</Meta>
+          <View>
+            {featured.map((s, i) => (
+              <FeaturedRow
+                key={s.id}
+                id={s.id}
+                title={supplementName(s, locale)}
+                evidence={t(`supplements.evidence.${s.evidence}`)}
+                a11y={`${t('supplements.ed.openEntry', { name: supplementName(s, locale) })}, ${t(`supplements.evidence.${s.evidence}`)}`}
+                first={i === 0}
+              />
+            ))}
+          </View>
+        </View>
+      ) : null}
 
       <View style={{ gap: 16 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
@@ -233,6 +309,20 @@ export default function SupplementsScreen() {
           </View>
         </View>
         <Meta>{t('supplements.ed.indexNote')}</Meta>
+        <View testID="supplements-evidence-filter" accessibilityLabel={t('supplements.ed.evidenceFilterLabel')} style={{ gap: 8 }}>
+          <Text style={{ color: c.text, ...type.bodyStrong }}>{t('supplements.ed.evidenceFilterLabel')}</Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+            <Chip testID="evidence-chip-all" label={t('supplements.ed.evidenceAll')} selected={evidence === null} onPress={() => setEvidence(null)} />
+            {SUPPLEMENT_EVIDENCE.map((level) => (
+              <Chip key={level} testID={`evidence-chip-${level}`} label={t(`supplements.evidence.${level}`)} selected={evidence === level} onPress={() => setEvidence((cur) => (cur === level ? null : level))} />
+            ))}
+          </View>
+          <Text style={{ color: c.text, ...type.bodyStrong, marginTop: 4 }}>{t('supplements.ed.sortLabel')}</Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+            <Chip testID="sort-name" label={t('supplements.ed.sortByName')} selected={!byEvidence} onPress={() => setByEvidence(false)} />
+            <Chip testID="sort-evidence" label={t('supplements.ed.sortByEvidence')} selected={byEvidence} onPress={() => setByEvidence(true)} />
+          </View>
+        </View>
       </View>
     </View>
   );

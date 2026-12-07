@@ -240,6 +240,7 @@ export default function RootLayout() {
             <Stack.Screen name="wins" options={{ title: '' }} />
             <Stack.Screen name="supplements" options={{ headerShown: false }} />
             <Stack.Screen name="supplement" options={{ headerShown: false }} />
+            <Stack.Screen name="my-supplements" options={{ headerShown: false }} />
             <Stack.Screen name="habits" options={{ title: '' }} />
             <Stack.Screen name="workout" options={{ title: '' }} />
             <Stack.Screen name="workout-library" options={{ title: '' }} />

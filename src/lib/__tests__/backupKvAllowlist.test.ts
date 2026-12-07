@@ -50,6 +50,7 @@ describe('backup kv allowlist', () => {
       { key: 'nonScaleWins', value: '[]' },
       { key: 'sw15.exerciseFavorites.v1:cf_abc-DEF_123', value: '[]' },
       { key: 'sw15.workoutSchedule.v1.cf_abc-DEF_123', value: '{}' },
+      { key: 'suppTaking.v1:cf_abc-DEF_123', value: '{"ids":["creatine"],"reminder":{"enabled":false,"hour":9,"minute":0}}' },
     ];
     const inspection = inspectBackup(file(kv));
     expect(inspection.ok && inspection.backup.tables.kv.map((r) => r.key)).toEqual(kv.map((r) => r.key));
@@ -64,6 +65,7 @@ describe('backup kv allowlist', () => {
         { key: '__proto__', value: '{}' },
         { key: 'sw15.exerciseFavorites.v1:../../x', value: '[]' },
         { key: 'sw15.somethingNew.v1:x', value: '[]' },
+        { key: 'suppTaking.v1:../../x', value: '{}' },
         // Not even valid JSON: an unknown key is dropped before its value is looked at.
         { key: 'garbage', value: '{not json' },
       ]),
@@ -72,7 +74,7 @@ describe('backup kv allowlist', () => {
     if (!inspection.ok) return;
     expect(inspection.backup.tables.kv.map((r) => r.key)).toEqual(['language']);
     expect(inspection.counts.kv).toBe(1);
-    expect(inspection.ignored.kv_unknown_keys).toBe(5);
+    expect(inspection.ignored.kv_unknown_keys).toBe(6);
   });
 
   it('still validates the value of an allowed key', () => {
@@ -136,6 +138,7 @@ describe('backup kv allowlist', () => {
     // Prefix-built keys (one per profile) are listed by hand: their prefix must match a pattern.
     expect(isBackupKvKey('sw15.exerciseFavorites.v1:cf_x')).toBe(true);
     expect(isBackupKvKey('sw15.workoutSchedule.v1.cf_x')).toBe(true);
+    expect(isBackupKvKey('suppTaking.v1:cf_x')).toBe(true);
     expect(BACKUP_KV_KEYS.size).toBeGreaterThan(25);
   });
 });

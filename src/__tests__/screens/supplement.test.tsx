@@ -14,6 +14,10 @@ jest.mock('expo-router', () => ({
   Stack: { Screen: () => null },
   useLocalSearchParams: () => ({ id: mockId }),
 }));
+const mockTaking: { state: unknown; setTaking: jest.Mock } = { state: { ids: [], reminder: { enabled: false, hour: 9, minute: 0 } }, setTaking: jest.fn() };
+jest.mock('../../lib/useSupplementsTaking', () => ({
+  useSupplementsTaking: () => ({ state: mockTaking.state, reload: async () => undefined, setTaking: mockTaking.setTaking, setReminder: jest.fn() }),
+}));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('@expo/vector-icons', () => {
   const mockReact = jest.requireActual<typeof import('react')>('react');
@@ -261,4 +265,51 @@ test('an entry in professional review shows the review title and no amounts', ()
   render(inReview!.id);
   expect(has(i18n.t('supplements.ed.inReviewTitle'))).toBe(true);
   expect(has(inReview!.dose!.text[i18n.language === 'en' ? 'en' : 'es'])).toBe(false);
+});
+
+test('point 45: a discreet line at the end of every entry points to the coaches and opens the Coach tab (no product, no sale)', () => {
+  const { router } = jest.requireMock('expo-router') as { router: { push: jest.Mock } };
+  for (const id of ['creatine', 'spirulina']) {
+    router.push.mockClear();
+    render(id);
+    expect(i18n.t('supplements.askCoachLine')).toBe('¿Dudas sobre tu caso? Habla con Marcos o Génesis (coaches)');
+    expect(has(i18n.t('supplements.askCoachLine'))).toBe(true);
+    const link = r.root.findAll((n) => n.props.testID === 'supplement-ask-coach' && typeof n.props.onPress === 'function');
+    expect(link).toHaveLength(1);
+    expect(StyleSheet.flatten(link[0].props.style({ pressed: false })).minHeight).toBeGreaterThanOrEqual(48);
+    act(() => link[0].props.onPress());
+    expect(router.push).toHaveBeenCalledWith('/coach');
+    act(() => r.unmount());
+  }
+  expect(i18n.getFixedT('en')('supplements.askCoachLine')).toContain('Marcos or Génesis');
+});
+
+test('point 44: «Lo tomo» marks the entry (a switch of 48 dp or more), shows the link to Mis suplementos once marked, and hides without a profile', () => {
+  const { router } = jest.requireMock('expo-router') as { router: { push: jest.Mock } };
+  const toggle = () => r.root.findAll((n) => n.props.testID === 'supplement-take-toggle' && n.props.accessibilityRole === 'switch' && typeof n.props.onPress === 'function');
+  mockTaking.state = { ids: [], reminder: { enabled: false, hour: 9, minute: 0 } };
+  render('creatine');
+  expect(toggle().length).toBeGreaterThan(0);
+  expect(toggle()[0].props.accessibilityState).toEqual({ checked: false });
+  expect(StyleSheet.flatten(toggle()[0].props.style({ pressed: false })).minHeight).toBeGreaterThanOrEqual(48);
+  expect(has(i18n.t('supplements.mine.take'))).toBe(true);
+  act(() => toggle()[0].props.onPress());
+  expect(mockTaking.setTaking).toHaveBeenCalledWith('creatine', true);
+  expect(r.root.findAll((n) => n.props.testID === 'supplement-open-mine')).toHaveLength(0);
+  act(() => r.unmount());
+
+  mockTaking.state = { ids: ['spirulina'], reminder: { enabled: false, hour: 9, minute: 0 } };
+  render('spirulina');
+  expect(toggle()[0].props.accessibilityState).toEqual({ checked: true });
+  act(() => toggle()[0].props.onPress());
+  expect(mockTaking.setTaking).toHaveBeenCalledWith('spirulina', false);
+  const mine = r.root.findAll((n) => n.props.testID === 'supplement-open-mine' && typeof n.props.onPress === 'function');
+  act(() => mine[0].props.onPress());
+  expect(router.push).toHaveBeenCalledWith('/my-supplements');
+  act(() => r.unmount());
+
+  mockTaking.state = 'unavailable';
+  render('creatine');
+  expect(toggle()).toHaveLength(0);
+  mockTaking.state = { ids: [], reminder: { enabled: false, hour: 9, minute: 0 } };
 });
