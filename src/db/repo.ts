@@ -1285,10 +1285,10 @@ export async function undoWorkoutSetAdoption(expectedOwner: string): Promise<num
     const record = await readAdoptions(tx);
     let index = -1;
     for (let i = record.batches.length - 1; i >= 0; i--) {
-      if (record.batches[i].owner === owner) { index = i; break; }
+      if (record.batches[i]?.owner === owner) { index = i; break; }
     }
-    if (index < 0) return;
-    const [batch] = record.batches.splice(index, 1);
+    const [batch] = index < 0 ? [] : record.batches.splice(index, 1);
+    if (!batch) return;
     // Grouped by the owner each row had before: null (unowned) or another id.
     const groups = new Map<string | null, number[]>();
     for (const id of batch.ids) {

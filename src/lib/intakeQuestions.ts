@@ -13,7 +13,9 @@ import type { Question, QuestionType } from './intakeForm';
 
 export type IntakeLocale = 'es' | 'en';
 
-const SHAPE: readonly { id: string; tipo: QuestionType; obligatoria: boolean }[] = [
+type QuestionId = 'objetivo' | 'experiencia' | 'dias' | 'lugar' | 'comidas' | 'no_come' | 'alergias' | 'limitaciones';
+
+const SHAPE: readonly { id: QuestionId; tipo: QuestionType; obligatoria: boolean }[] = [
   { id: 'objetivo', tipo: 'una', obligatoria: true },
   { id: 'experiencia', tipo: 'una', obligatoria: true },
   { id: 'dias', tipo: 'una', obligatoria: true },
@@ -25,9 +27,9 @@ const SHAPE: readonly { id: string; tipo: QuestionType; obligatoria: boolean }[]
 ];
 
 type Texts = { q: string; help?: string; options?: string[] };
-const TEXTS: Record<IntakeLocale, { questions: Record<string, Texts>; confirmation: string }> = {
-  es: es.intake as unknown as { questions: Record<string, Texts>; confirmation: string },
-  en: en.intake as unknown as { questions: Record<string, Texts>; confirmation: string },
+const TEXTS: Record<IntakeLocale, { questions: Record<QuestionId, Texts>; confirmation: string }> = {
+  es: es.intake as unknown as { questions: Record<QuestionId, Texts>; confirmation: string },
+  en: en.intake as unknown as { questions: Record<QuestionId, Texts>; confirmation: string },
 };
 
 /** The questionnaire in one language. */
