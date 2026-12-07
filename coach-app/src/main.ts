@@ -17,7 +17,7 @@ import { EXERCISES, exampleTemplate, templateCatalog } from '../../src/lib/guide
 import { parseGuideTemplate } from '../../src/lib/guideTemplate';
 import { cleanNote, cleanReplies, cleanTags, DEFAULT_REPLIES, needsAttention } from './clientCare';
 import { checkClientKey, ClientKeyChanged, CoachClient, createCoachKeys, DEFAULT_SERVER, parseCoachKeys, publicKeys, ServerError, type ClientKeyBook, type ClientKeyChange, type CoachKeys, type CoachService } from './core';
-import { planProblem } from './todoPlans';
+import { cleanDraft, cleanDrafts, draftHasContent, DRAFT_LIMITS, planProblem, type PlanDraft } from './todoPlans';
 import { cleanAssistant, DEFAULT_ASSISTANT, type AssistantSettings } from './assistant';
 import { assistantApi, autoRound, type AssistantHost } from './assistantMain';
 
@@ -45,6 +45,19 @@ type KeyFile = 'missing' | 'ok' | 'unreadable';
 let keyFile: KeyFile = 'missing';
 let settings: Settings = { server: DEFAULT_SERVER, names: {}, backupDone: false, notes: {}, tags: {}, replies: [...DEFAULT_REPLIES] };
 let client: CoachClient | null = null;
+/**
+ * The plans Marcos is preparing, by purchase (audit point 49): kept on this PC in drafts.bin, encrypted by the operating
+ * system like settings.bin, so closing the Central does not lose them. Removed once the plan is delivered.
+ */
+let drafts: Record<string, PlanDraft> = {};
+let draftsWrite: Promise<void> = Promise.resolve();
+
+/** Writes drafts.bin, one write at a time (two at once would race on the same temporary file). */
+function saveDrafts(): Promise<void> {
+  const next = draftsWrite.then(() => writeProtected('drafts.bin', drafts));
+  draftsWrite = next.catch(() => undefined);
+  return next;
+}
 let win: BrowserWindow | null = null;
 let lastUnread = -1;
 
@@ -456,9 +469,12 @@ function registerIpc(): void {
     }),
   );
 
-  handle('services:sendPlan', (serviceId: unknown, content: unknown) =>
+  // «Entregar plan» (audit point 51): one action. The plan is sealed and uploaded for this purchase (no notice while it
+  // is being prepared), then the purchase moves to «delivered», which sends the only notice. A retry is safe: the plan
+  // id is always the same, so a second upload replaces the first, and a plan already delivered is not moved again.
+  handle('services:deliver', (serviceId: unknown, content: unknown) =>
     plansOnly(async () => {
-      if (!isServiceId(serviceId)) throw new Error('Plan no válido.');
+      if (!isServiceId(serviceId) || serviceId.length > 56) throw new Error('Plan no válido.');
       let plan;
       try {
         plan = parsePlanContent(content);
@@ -467,12 +483,31 @@ function registerIpc(): void {
       }
       if (plan.v !== 2) throw new Error('Este plan se prepara en «Planes por hacer» con el formato nuevo (v:2).');
       const { service, clientKey } = await serviceWithKey(serviceId);
-      // One plan per purchase: the same id every time, so «Enviar plan» again replaces it instead of adding another.
-      if (serviceId.length > 56) throw new Error('Plan no válido.');
-      const planId = `svcplan_${serviceId}`;
-      return needClient().sendPlan(service.client, clientKey, plan, planId, serviceId);
+      if (service.state !== 'in_review') throw new Error('Este plan ya no está por preparar.');
+      await needClient().sendPlan(service.client, clientKey, plan, `svcplan_${serviceId}`, serviceId);
+      const res = await needClient().setServiceStatus(serviceId, 'delivered');
+      if (drafts[serviceId]) {
+        delete drafts[serviceId];
+        await saveDrafts().catch(() => undefined);
+      }
+      return { notified: res.notified };
     }),
   );
+
+  handle('drafts:load', async () => drafts);
+
+  // Autosave from the window: a draft with nothing typed is removed instead of kept.
+  handle('drafts:save', async (serviceId: unknown, raw: unknown) => {
+    if (!isServiceId(serviceId)) throw new Error('Plan no válido.');
+    const draft = raw === null ? null : cleanDraft(raw);
+    if (draft && draftHasContent(draft)) {
+      if (!(serviceId in drafts) && Object.keys(drafts).length >= DRAFT_LIMITS.plans) throw new Error('Hay demasiados borradores guardados.');
+      drafts[serviceId] = draft;
+    } else if (drafts[serviceId]) delete drafts[serviceId];
+    else return { saved: true };
+    await saveDrafts();
+    return { saved: true };
+  });
 
   handle('services:status', (serviceId: unknown, to: unknown) =>
     plansOnly(async () => {
@@ -524,6 +559,7 @@ app.whenReady().then(async () => {
   ({ keys, state: keyFile } = await loadKeys());
   settings = { ...settings, ...((await readProtected<Settings>('settings.bin')) ?? {}) };
   settings.assistant = cleanAssistant(settings.assistant);
+  drafts = cleanDrafts(await readProtected<unknown>('drafts.bin'));
   connect();
   registerIpc();
   await createWindow();

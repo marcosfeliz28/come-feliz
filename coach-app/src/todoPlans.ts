@@ -4,6 +4,7 @@
  * checked by parsePlanContent, and planProblem says in Spanish what is wrong. Nothing here touches the network.
  */
 import { parseExerciseLine, parseFoodLines, parsePlanContent, type DietMeal, type PlanContent, type RoutineExercise } from '../../src/lib/planContent';
+import { deliveryCountdown, type DeliveryLevel } from '../../src/lib/planDelivery';
 
 export const MEAL_NAMES = ['Desayuno', 'Almuerzo', 'Merienda', 'Cena'] as const;
 export type MealName = (typeof MEAL_NAMES)[number];
@@ -91,4 +92,68 @@ export function planProblem(e: unknown): string {
   if (field.endsWith('.label')) return `Ponle nombre al día ${n}.`;
   if (day) return `Revisa el día ${n}: hay una línea vacía o demasiado larga.`;
   return 'Revisa el plan: hay algún texto vacío o demasiado largo.';
+}
+
+/* ---------- drafts kept on this PC (audit point 49) ---------- */
+
+/** What drafts.bin may hold: at most this many plans, days per plan and characters per field (as the editor allows). */
+export const DRAFT_LIMITS = { plans: 200, days: 31, text: 3000, title: 80, label: 120, weeks: 4 } as const;
+
+const SERVICE_ID = /^[A-Za-z0-9_-]{8,64}$/;
+const text = (v: unknown, max: number) => (typeof v === 'string' ? v.slice(0, max) : '');
+
+/** One draft as stored or sent by the window, cut to the editor's limits; null if it is not a draft at all. */
+export function cleanDraft(raw: unknown): PlanDraft | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const d = raw as Record<string, unknown>;
+  if (!Array.isArray(d.days)) return null;
+  const days: DayDraft[] = d.days.slice(0, DRAFT_LIMITS.days).map((x, i) => {
+    const day = (x && typeof x === 'object' ? x : {}) as Record<string, unknown>;
+    const meals = (day.meals && typeof day.meals === 'object' ? day.meals : {}) as Record<string, unknown>;
+    return {
+      label: text(day.label, DRAFT_LIMITS.label) || `Día ${i + 1}`,
+      meals: Object.fromEntries(MEAL_NAMES.map((m) => [m, text(meals[m], DRAFT_LIMITS.text)])) as Record<MealName, string>,
+      exercises: text(day.exercises, DRAFT_LIMITS.text),
+    };
+  });
+  return { title: text(d.title, DRAFT_LIMITS.title), notes: text(d.notes, DRAFT_LIMITS.text), weeks: text(d.weeks, DRAFT_LIMITS.weeks), days: days.length ? days : [emptyDay(1)] };
+}
+
+/** The drafts of drafts.bin, by purchase id: anything malformed is left out, never thrown. */
+export function cleanDrafts(raw: unknown): Record<string, PlanDraft> {
+  const out: Record<string, PlanDraft> = {};
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+  for (const [id, value] of Object.entries(raw as Record<string, unknown>)) {
+    if (Object.keys(out).length >= DRAFT_LIMITS.plans) break;
+    const draft = SERVICE_ID.test(id) ? cleanDraft(value) : null;
+    if (draft) out[id] = draft;
+  }
+  return out;
+}
+
+/** Whether a draft has anything typed in it (an untouched empty draft is not worth keeping). */
+export function draftHasContent(d: PlanDraft): boolean {
+  return [d.title, d.notes, d.weeks, ...d.days.flatMap((x) => [...MEAL_NAMES.map((m) => x.meals[m]), x.exercises])].some((v) => v.trim() !== '');
+}
+
+/* ---------- delivery countdown: 2 business days from the form (audit points 55/56) ---------- */
+
+export type TodoCountdown = { text: string; level: DeliveryLevel; deadlineMs: number };
+
+const DAY_NAMES = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+
+/** «Entregar a más tardar el mar 15/12 · faltan 30 h» for a plan in «Por preparar»; null without a form. */
+export function todoCountdown(s: { state: string; intakeAt?: number | null }, now: number): TodoCountdown | null {
+  if (s.state !== 'in_review' || typeof s.intakeAt !== 'number') return null;
+  const c = deliveryCountdown(s.intakeAt, now);
+  const [, m, d] = c.date.split('-');
+  const day = DAY_NAMES[new Date(`${c.date}T12:00:00Z`).getUTCDay()];
+  const left = c.level === 'late' ? `atrasado ${-c.hoursLeft} h` : c.hoursLeft < 1 ? 'vence en menos de 1 h' : `faltan ${c.hoursLeft} h`;
+  return { text: `Entregar a más tardar el ${day} ${d}/${m} (18:00) · ${left}`, level: c.level, deadlineMs: c.deadlineMs };
+}
+
+/** «Por preparar» with the most urgent first (oldest deadline); the other groups keep the server's order. */
+export function byUrgency<T extends { state: string; intakeAt?: number | null; createdAt: number }>(list: readonly T[]): T[] {
+  const due = (s: T) => (typeof s.intakeAt === 'number' ? s.intakeAt : s.createdAt);
+  return [...list].sort((a, b) => due(a) - due(b));
 }

@@ -1,0 +1,54 @@
+import { deliveryDeadline } from './refunds';
+
+/*
+ * When a personalized plan is due (owner, 7 December 2026): within 2 business days (Monday to Friday) of the
+ * health form, in Dominican time. The working-day count is refunds.ts `deliveryDeadline` (one number for the
+ * promise, the «late» refund and the Central's countdown); this file only anchors it to the moment the server
+ * received the form (`plan_intakes.created_at`, which a corrected form does not move) and to the end of the
+ * coach's working day. Holidays are not counted. Pure: used by the phone and by the Central (coach-app).
+ */
+
+/** The Dominican Republic is UTC−4 all year (no daylight saving time). */
+export const DR_OFFSET_MS = -4 * 3600 * 1000;
+
+/** Coach hours (owner, 7 December 2026): Monday to Friday, 9:00 to 18:00, Dominican time. */
+export const COACH_HOURS = { firstDay: 1, lastDay: 5, open: 9, close: 18 } as const;
+
+const HOUR_MS = 3600 * 1000;
+
+/** The Dominican calendar day (YYYY-MM-DD) of a moment, wherever the device is. */
+export function drDateKey(ms: number): string {
+  return new Date(ms + DR_OFFSET_MS).toISOString().slice(0, 10);
+}
+
+/** The last day to deliver a plan whose form the server received at `intakeAt` (ms). */
+export function planDeliveryDate(intakeAt: number): string {
+  return deliveryDeadline(drDateKey(intakeAt));
+}
+
+/** The moment that day's working hours close (18:00 Dominican time). */
+export function planDeliveryDeadlineMs(intakeAt: number): number {
+  return Date.parse(`${planDeliveryDate(intakeAt)}T00:00:00Z`) + COACH_HOURS.close * HOUR_MS - DR_OFFSET_MS;
+}
+
+export type DeliveryLevel = 'ok' | 'soon' | 'late';
+
+/**
+ * For the Central's list: the deadline, the whole hours left (negative once late) and a level: «late» past the
+ * deadline, «soon» with 24 hours or less left, «ok» otherwise.
+ */
+export function deliveryCountdown(intakeAt: number, now: number): { date: string; deadlineMs: number; hoursLeft: number; level: DeliveryLevel } {
+  const deadlineMs = planDeliveryDeadlineMs(intakeAt);
+  const left = deadlineMs - now;
+  const hoursLeft = left >= 0 ? Math.floor(left / HOUR_MS) : -Math.ceil(-left / HOUR_MS);
+  const level: DeliveryLevel = left < 0 ? 'late' : left <= 24 * HOUR_MS ? 'soon' : 'ok';
+  return { date: planDeliveryDate(intakeAt), deadlineMs, hoursLeft, level };
+}
+
+/** Whether the coach is in working hours at `now` (Dominican time): the chat says when an answer can be expected. */
+export function withinCoachHours(now: number): boolean {
+  const dr = new Date(now + DR_OFFSET_MS);
+  const day = dr.getUTCDay();
+  const hour = dr.getUTCHours();
+  return day >= COACH_HOURS.firstDay && day <= COACH_HOURS.lastDay && hour >= COACH_HOURS.open && hour < COACH_HOURS.close;
+}

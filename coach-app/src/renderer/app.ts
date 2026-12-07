@@ -9,7 +9,7 @@ import { assistantPane, assistBar, type Ui } from './assistantUi';
 import { answerText, type Answer } from '../../../src/lib/intakeForm';
 import { challengeExercises } from '../../../src/lib/ownExercises';
 import { type PlanContent } from '../../../src/lib/planContent';
-import { draftToPlan, emptyDay, emptyDraft, groupServices, MEAL_NAMES as PLAN_MEALS, planProblem, productLabel, SERVICE_STATE_NAMES, type DayDraft, type LibraryExercise, type PlanDraft } from '../todoPlans';
+import { byUrgency, draftToPlan, emptyDay, emptyDraft, groupServices, MEAL_NAMES as PLAN_MEALS, planProblem, productLabel, SERVICE_STATE_NAMES, todoCountdown, type DayDraft, type LibraryExercise, type PlanDraft } from '../todoPlans';
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 type Central = { invoke<T>(channel: string, ...args: unknown[]): Promise<Result<T>>; onChanged(fn: () => void): void };
@@ -839,7 +839,7 @@ async function challengePane(): Promise<HTMLElement> {
 
 /* ---------- planes por hacer: personalized plans to prepare (phase C, docs/FASE_C_PLAN_PERSONALIZADO.md) ---------- */
 
-type TodoService = { id: string; client: string; product: string; state: string; weeks: number | null; createdAt: number; startDate: string | null; hasIntake: boolean; name: string | null };
+type TodoService = { id: string; client: string; product: string; state: string; weeks: number | null; createdAt: number; startDate: string | null; endDate?: string | null; hasIntake: boolean; intakeAt?: number | null; name: string | null };
 type TodoForm = { form: { items: { pregunta: string; respuesta: Answer | null }[]; confirmedAt: number }; updatedAt: number };
 
 const LIBRARY: LibraryExercise[] = challengeExercises().map((e) => ({ id: e.id, name: e.name.es }));
@@ -851,6 +851,49 @@ let todoNotice = '';
 /** Kept across redraws (the chat poll redraws every 30 s): the decrypted form, and the drafts Marcos is typing. */
 const todoForms = new Map<string, TodoForm | 'pending' | 'failed'>();
 const todoDrafts = new Map<string, PlanDraft>();
+/**
+ * The drafts are kept on this PC, encrypted (drafts.bin, audit point 49): read once before the first editor opens, then
+ * saved shortly after each change. If they could not be read, nothing is saved (an empty editor must never replace a
+ * stored draft).
+ */
+let draftsState: 'unread' | 'ready' | 'failed' = 'unread';
+const draftTimers = new Map<string, ReturnType<typeof setTimeout>>();
+let draftNote = '';
+const DRAFT_SAVE_MS = 600;
+
+async function loadDrafts(): Promise<void> {
+  if (draftsState !== 'unread') return;
+  const res = await window.central.invoke<Record<string, PlanDraft>>('drafts:load');
+  if (!res.ok) {
+    draftsState = 'failed';
+    return;
+  }
+  for (const [id, d] of Object.entries(res.data)) if (!todoDrafts.has(id)) todoDrafts.set(id, d);
+  draftsState = 'ready';
+}
+
+async function saveDraftNow(id: string): Promise<void> {
+  const t = draftTimers.get(id);
+  if (t) clearTimeout(t);
+  draftTimers.delete(id);
+  if (draftsState !== 'ready') return;
+  const res = await window.central.invoke('drafts:save', id, todoDrafts.get(id) ?? null);
+  draftNote = res.ok ? `Borrador guardado en esta PC (${new Date().toLocaleTimeString('es-DO', { timeStyle: 'short' })}).` : `No se pudo guardar el borrador: ${res.error}`;
+  const note = document.getElementById('draft-note');
+  if (note) note.textContent = draftNote;
+}
+
+/** Called on every change in the editor: saved after a short pause in the typing. */
+function draftChanged(id: string): void {
+  const t = draftTimers.get(id);
+  if (t) clearTimeout(t);
+  draftTimers.set(id, setTimeout(() => void saveDraftNow(id), DRAFT_SAVE_MS));
+}
+
+// Closing the window: whatever is still waiting to be saved goes now.
+window.addEventListener('beforeunload', () => {
+  for (const id of [...draftTimers.keys()]) void saveDraftNow(id);
+});
 
 function todoButton(): HTMLElement {
   const b = el('button', { class: 'ghost', textContent: '🗂 Planes por hacer' });
@@ -873,6 +916,7 @@ async function todoAction<T>(channel: string, ...args: unknown[]): Promise<T | n
 }
 
 async function todoPane(): Promise<HTMLElement> {
+  await loadDrafts();
   const res = await call<{ services: TodoService[] }>('services:list');
   if (res) todoServices = res.services;
   else todoProblem = error || 'No se pudieron cargar los planes.';
@@ -887,10 +931,13 @@ async function todoPane(): Promise<HTMLElement> {
   };
   const body = el('div', { class: 'log' }, el('p', { class: 'muted', role: 'status', textContent: todoNotice }));
   if (!todoServices.length && res) body.append(el('p', { class: 'muted', textContent: 'Todavía no hay planes personalizados comprados.' }));
+  if (draftsState === 'failed') body.append(el('p', { class: 'error', textContent: 'No se pudieron leer los borradores guardados en esta PC. Lo que escribas ahora no se guardará hasta que reinicies la Central.' }));
   for (const g of groupServices(todoServices)) {
     body.append(el('h2', { textContent: `${g.title} (${g.items.length})` }));
     if (!g.items.length) body.append(el('p', { class: 'muted', textContent: 'Nada por aquí.' }));
-    for (const s of g.items) body.append(todoRow(s));
+    // «Por preparar»: the closest deadline first (2 business days from the form).
+    const items = g.title === 'Por preparar' ? byUrgency(g.items) : g.items;
+    for (const s of items) body.append(todoRow(s));
   }
   return el('section', { class: 'chat plans-pane' },
     el('header', {}, el('h2', { textContent: 'Planes por hacer' }), el('span', { class: 'muted', textContent: 'Planes que los clientes han comprado.' }), back),
@@ -903,11 +950,19 @@ function todoError(): HTMLElement {
   return el('p', { class: 'error', role: 'alert', textContent: todoProblem });
 }
 
+/** The countdown line of a plan in «Por preparar», coloured by how close the deadline is. */
+function dueLine(s: TodoService): HTMLElement | null {
+  const due = todoCountdown(s, Date.now());
+  return due ? el('small', { class: `due due-${due.level}`, textContent: due.text }) : null;
+}
+
 function todoRow(s: TodoService): HTMLElement {
   const date = s.startDate ? `empieza ${s.startDate}` : `comprado ${when(s.createdAt)}`;
+  const draft = s.state === 'in_review' && todoDrafts.has(s.id) ? ' · borrador guardado' : '';
   const row = el('div', { class: 'msg wide todo-row', tabIndex: 0, role: 'button' },
     el('strong', { textContent: s.name ?? shortId(s.client) }),
-    el('small', { class: 'muted', textContent: `${productLabel(s.product, s.weeks)} · ${date}${s.hasIntake ? '' : ' · sin formulario'}` }),
+    el('small', { class: 'muted', textContent: `${productLabel(s.product, s.weeks)} · ${date}${s.hasIntake ? '' : ' · sin formulario'}${draft}` }),
+    dueLine(s),
   );
   const open = () => {
     // Always opened again: the client may have corrected the form while it was «en revisión».
@@ -938,9 +993,12 @@ function servicePane(s: TodoService): HTMLElement {
   const body = el('div', { class: 'log' }, el('p', { class: 'muted', role: 'status', textContent: todoNotice }), formCard(s));
   const buttons: HTMLElement[] = [];
   if (s.state === 'in_review') {
-    body.append(planEditor(s));
-    const send = el('button', { textContent: 'Enviar plan al cliente' });
-    send.onclick = async () => {
+    const due = dueLine(s);
+    if (due) body.append(due);
+    body.append(planEditor(s), el('p', { class: 'muted', id: 'draft-note', role: 'status', textContent: draftNote }));
+    // One action (audit point 51): upload the plan for this purchase and deliver it; the client gets one notice.
+    const deliver = el('button', { textContent: 'Entregar plan' });
+    deliver.onclick = async () => {
       let plan: PlanContent;
       try {
         plan = draftToPlan(todoDrafts.get(s.id) ?? emptyDraft(s.weeks), LIBRARY);
@@ -948,17 +1006,14 @@ function servicePane(s: TodoService): HTMLElement {
         todoProblem = planProblem(e);
         return void renderMain();
       }
-      send.disabled = true;
-      const r = await todoAction<{ ok: boolean; notified: boolean }>('services:sendPlan', s.id, plan);
-      todoNotice = r ? `Plan enviado al cliente.${r.notified ? '' : ' No se pudo avisar a su teléfono; lo verá al abrir la app.'}` : '';
-      void renderMain();
-    };
-    const deliver = el('button', { textContent: 'Entregar' });
-    deliver.onclick = async () => {
-      if (!confirm('¿Entregar el plan? El cliente recibe un aviso sin contenido y puede activar el día 1 desde «Mi plan».')) return;
-      if (await todoAction('services:status', s.id, 'delivered')) {
+      if (!confirm('¿Entregar el plan? Se envía cifrado al cliente, recibe un solo aviso sin contenido y puede empezar el día 1 desde «Mi plan». Después ya no se edita desde aquí.')) return;
+      deliver.disabled = true;
+      await saveDraftNow(s.id);
+      const r = await todoAction<{ notified: boolean }>('services:deliver', s.id, plan);
+      if (r) {
+        todoDrafts.delete(s.id);
         todoOpen = null;
-        todoNotice = 'Plan entregado.';
+        todoNotice = r.notified ? 'Plan entregado. El cliente recibió el aviso.' : 'Plan entregado. No se pudo avisar a su teléfono; lo verá al abrir la app.';
       }
       void renderMain();
     };
@@ -971,7 +1026,7 @@ function servicePane(s: TodoService): HTMLElement {
       }
       void renderMain();
     };
-    buttons.push(send, deliver, notViable);
+    buttons.push(deliver, notViable);
   } else if (s.state === 'form_pending') {
     body.append(el('p', { class: 'muted', textContent: 'Todavía no ha enviado el formulario. Cuando lo envíe, aparecerá en «Por preparar».' }));
   } else {
@@ -1010,18 +1065,29 @@ function planEditor(s: TodoService): HTMLElement {
     todoDrafts.set(s.id, d);
   }
   const draft = d;
+  const changed = () => draftChanged(s.id);
   const title = el('input', { value: draft.title, placeholder: 'Título, por ejemplo «Plan de 4 semanas»', maxLength: 80 });
-  title.oninput = () => (draft.title = title.value);
+  title.oninput = () => {
+    draft.title = title.value;
+    changed();
+  };
   const weeks = el('input', { type: 'number', value: draft.weeks, min: '1', max: '16' } as Partial<HTMLInputElement>);
   weeks.setAttribute('aria-label', 'Semanas');
-  weeks.oninput = () => (draft.weeks = weeks.value);
+  weeks.oninput = () => {
+    draft.weeks = weeks.value;
+    changed();
+  };
   const notes = el('textarea', { rows: 2, value: draft.notes, placeholder: 'Notas para el cliente (opcional)', maxLength: 3000 });
-  notes.oninput = () => (draft.notes = notes.value);
+  notes.oninput = () => {
+    draft.notes = notes.value;
+    changed();
+  };
   const days = el('div', { class: 'log' });
-  draft.days.forEach((day, i) => days.append(dayEditor(draft, day, i)));
+  draft.days.forEach((day, i) => days.append(dayEditor(draft, day, i, changed)));
   const addDay = el('button', { class: 'ghost', textContent: 'Añadir día' });
   addDay.onclick = () => {
     draft.days.push(emptyDay(draft.days.length + 1));
+    changed();
     void renderMain();
   };
   return el('div', { class: 'log' },
@@ -1034,25 +1100,35 @@ function planEditor(s: TodoService): HTMLElement {
   );
 }
 
-function dayEditor(draft: PlanDraft, day: DayDraft, i: number): HTMLElement {
+function dayEditor(draft: PlanDraft, day: DayDraft, i: number, changed: () => void): HTMLElement {
   const label = el('input', { value: day.label, maxLength: 120 });
   label.setAttribute('aria-label', `Nombre del día ${i + 1}`);
-  label.oninput = () => (day.label = label.value);
+  label.oninput = () => {
+    day.label = label.value;
+    changed();
+  };
   const remove = el('button', { class: 'ghost', textContent: 'Quitar día' });
   remove.onclick = () => {
     draft.days.splice(i, 1);
+    changed();
     void renderMain();
   };
   const box = el('div', { class: 'msg wide' }, el('div', { class: 'row' }, label, remove));
   for (const meal of PLAN_MEALS) {
     const area = el('textarea', { rows: 2, value: day.meals[meal], placeholder: 'Una línea por alimento: Mangú — 1 taza', maxLength: 3000 });
     area.setAttribute('aria-label', `${meal} del día ${i + 1}`);
-    area.oninput = () => (day.meals[meal] = area.value);
+    area.oninput = () => {
+      day.meals[meal] = area.value;
+      changed();
+    };
     box.append(el('strong', { textContent: meal }), area);
   }
   const routine = el('textarea', { rows: 4, value: day.exercises, placeholder: 'Una línea por ejercicio: Sentadilla 4x12 descanso 60 s', maxLength: 3000 });
   routine.setAttribute('aria-label', `Rutina del día ${i + 1}`);
-  routine.oninput = () => (day.exercises = routine.value);
+  routine.oninput = () => {
+    day.exercises = routine.value;
+    changed();
+  };
   box.append(el('strong', { textContent: 'Rutina' }), routine);
   return box;
 }

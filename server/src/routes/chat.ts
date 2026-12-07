@@ -21,6 +21,8 @@
  *   POST /v1/coach-app/plan-list { client }        → { plans }
  *   POST /v1/coach-app/plan-delete { client, id }  → { ok }
  *   plan-put takes an optional serviceId (routes/intake.ts): the plan is then linked to that client's purchase.
+ *   While that purchase is still «in_review» the client is not notified and does not see the plan yet: the one
+ *   notice is the delivery's (service-status → delivered). A revision of a delivered, active or paused plan notifies.
  * Client: POST /v1/chat/plans → { plans } (diets and routines from the coach, encrypted).
  * The coach's plan services and health forms: routes/intake.ts.
  *
@@ -373,9 +375,13 @@ export async function notifyClient(env: Env, appUserId: string, fetchImpl: typeo
 type PlanRow = { id: string; kind: "diet" | "routine" | "full"; box: string; created_at: number; updated_at: number };
 const planView = (r: PlanRow) => ({ id: r.id, kind: r.kind, box: JSON.parse(r.box) as unknown, createdAt: r.created_at, updatedAt: r.updated_at });
 
-async function plansOf(db: D1Database, appUserId: string) {
+/** The client's plans; for the client (`forClient`), not those of a purchase Marcos has not delivered yet. */
+async function plansOf(db: D1Database, appUserId: string, forClient = false) {
+  const hidden = forClient
+    ? " AND NOT EXISTS (SELECT 1 FROM plan_services s WHERE s.id = coach_plans.service_id AND s.state IN ('form_pending', 'in_review', 'not_viable'))"
+    : "";
   const { results } = await db
-    .prepare("SELECT id, kind, box, created_at, updated_at FROM coach_plans WHERE app_user_id = ? AND deleted_at IS NULL ORDER BY updated_at DESC LIMIT ?")
+    .prepare(`SELECT id, kind, box, created_at, updated_at FROM coach_plans WHERE app_user_id = ? AND deleted_at IS NULL${hidden} ORDER BY updated_at DESC LIMIT ?`)
     .bind(appUserId, CHAT_LIMITS.plansPerClient)
     .all<PlanRow>();
   return results.map(planView);
@@ -384,7 +390,7 @@ async function plansOf(db: D1Database, appUserId: string) {
 export async function handleChatPlans(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
   const c = await client(request, env, deps, SMALL_BODY, false);
   if ((await reserveAttempt(env.DB, `chat-plans:${c.appUserId}`, hourBucket(c.now), 120)) === null) throw rateLimited("chat_plans");
-  return json({ plans: await plansOf(env.DB, c.appUserId) });
+  return json({ plans: await plansOf(env.DB, c.appUserId, true) });
 }
 
 export async function handleCoachPlanPut(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
@@ -397,6 +403,7 @@ export async function handleCoachPlanPut(request: Request, env: Env, deps: ChatD
   checkParties(box, coachBoxKey(env), who.key);
   // An optional purchase («Retos y planes», phase C): it must be one of this client's services.
   const serviceId = c.body.serviceId === undefined || c.body.serviceId === null ? null : c.body.serviceId;
+  let preparing = false;
   if (serviceId !== null) {
     if (typeof serviceId !== "string" || !SERVICE_ID.test(serviceId)) throw new HttpError(400, "bad_request", "El servicio no es válido.");
     const own = await env.DB.prepare("SELECT kind, state FROM plan_services WHERE id = ? AND app_user_id = ?").bind(serviceId, who.id).first<{ kind: string; state: string }>();
@@ -405,6 +412,7 @@ export async function handleCoachPlanPut(request: Request, env: Env, deps: ChatD
     if (own.kind !== "plan" || (own.state !== "in_review" && own.state !== "delivered" && own.state !== "active" && own.state !== "paused")) {
       throw new HttpError(409, "wrong_state", "Ese plan ya no admite cambios.", { state: own.state });
     }
+    preparing = own.state === "in_review";
   }
   const owner = await env.DB.prepare("SELECT app_user_id FROM coach_plans WHERE id = ?").bind(id).first<{ app_user_id: string }>();
   if (owner && owner.app_user_id !== who.id) throw new HttpError(409, "id_in_use", "Ese identificador ya se usó.");
@@ -429,7 +437,8 @@ export async function handleCoachPlanPut(request: Request, env: Env, deps: ChatD
     if (latest && latest.app_user_id !== who.id) throw new HttpError(409, "id_in_use", "Ese identificador ya se usó.");
     throw new HttpError(409, "too_many_plans", "Este cliente ya tiene demasiados planes: retira alguno.");
   }
-  const notified = await notifyClient(env, who.id, deps.fetchImpl ?? fetch, "plan");
+  // Still being prepared: no notice now (the client can't see it yet); «Entregar» sends the only one.
+  const notified = preparing ? false : await notifyClient(env, who.id, deps.fetchImpl ?? fetch, "plan");
   return json({ ok: true, notified });
 }
 

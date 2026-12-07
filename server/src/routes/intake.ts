@@ -5,9 +5,12 @@
  * not_enabled before anything else.
  *
  *   Client (phone session + linked account):
- *   POST /v1/plans/intake { serviceId, box }                      → { ok, state, serverTime }
+ *   POST /v1/plans/intake { serviceId, box }                      → { ok, state, serverTime, intakeAt }
+ *     intakeAt: when the server first received this plan's form (a corrected form does not move it): the client
+ *     shows «Tu plan llega a más tardar el …» from it (src/lib/planDelivery.ts, 2 business days).
  *   Coach's desktop program (signed, like /v1/coach-app/threads):
  *   POST /v1/coach-app/services                                   → { services }
+ *     each { id, client, product, state, weeks, createdAt, startDate, endDate, hasIntake, intakeAt }
  *   POST /v1/coach-app/intake { serviceId }                       → { box, updatedAt } or 404
  *   POST /v1/coach-app/service-status { serviceId, to }           → { ok, state, notified }
  *     to: "delivered" | "not_viable", only from «in_review» (src/lib/planService.ts, the server's steps)
@@ -100,7 +103,8 @@ export async function handlePlansIntake(request: Request, env: Env, deps: PlansD
     const latest = await getService(env.DB, appUserId, id);
     throw new HttpError(409, "wrong_state", "El formulario ya no se puede cambiar.", { state: latest?.state ?? null });
   }
-  return json({ ok: true, state: s.state === "form_pending" ? "in_review" : s.state, serverTime: now });
+  const first = await env.DB.prepare("SELECT created_at FROM plan_intakes WHERE service_id = ?").bind(id).first<{ created_at: number }>();
+  return json({ ok: true, state: s.state === "form_pending" ? "in_review" : s.state, serverTime: now, intakeAt: first?.created_at ?? now });
 }
 
 /* ---------- coach's desktop program ---------- */
@@ -123,16 +127,19 @@ function productWeeks(product: string): number | null {
   return days ? days / 7 : null;
 }
 
-/** POST /v1/coach-app/services — the plans to work on: their state and whether they have a form. Never their content. */
+/**
+ * POST /v1/coach-app/services — the plans to work on: their state, whether they have a form and when it first arrived
+ * (the Central counts the 2 business days from it), and the dates of a started plan. Never their content.
+ */
 export async function handleCoachServices(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
   await coachGate(request, env, deps, SMALL_BODY_BYTES);
   const { results } = await env.DB.prepare(
     `SELECT s.id, s.app_user_id AS client, s.product, s.state, s.created_at AS createdAt, s.start_date AS startDate,
-            EXISTS (SELECT 1 FROM plan_intakes i WHERE i.service_id = s.id) AS hasIntake
-       FROM plan_services s
+            s.end_date AS endDate, i.created_at AS intakeAt
+       FROM plan_services s LEFT JOIN plan_intakes i ON i.service_id = s.id
       WHERE s.kind = 'plan' AND s.state <> 'deleted'
       ORDER BY s.created_at DESC, s.id LIMIT 1000`,
-  ).all<{ id: string; client: string; product: string; state: string; createdAt: number; startDate: string | null; hasIntake: number }>();
+  ).all<{ id: string; client: string; product: string; state: string; createdAt: number; startDate: string | null; endDate: string | null; intakeAt: number | null }>();
   return json({
     services: results.map((r) => ({
       id: r.id,
@@ -142,7 +149,9 @@ export async function handleCoachServices(request: Request, env: Env, deps: Chat
       weeks: productWeeks(r.product),
       createdAt: r.createdAt,
       startDate: r.startDate,
-      hasIntake: r.hasIntake === 1,
+      endDate: r.endDate,
+      hasIntake: r.intakeAt !== null,
+      intakeAt: r.intakeAt,
     })),
   });
 }

@@ -80,12 +80,13 @@ export function planStatus(services: readonly CoachService[], client: string, no
     .join('; ');
 }
 
-/** Days until a started plan ends (negative: it already ended); null without start date or length. */
-export function daysLeft(s: Pick<CoachService, 'startDate' | 'weeks' | 'state'>, now: number): number | null {
+/** Days until a started plan ends (negative: it already ended); null without start date or length. Pauses count. */
+export function daysLeft(s: Pick<CoachService, 'startDate' | 'weeks' | 'state' | 'endDate'>, now: number): number | null {
   if (!s.startDate || !s.weeks || (s.state !== 'active' && s.state !== 'delivered')) return null;
-  const start = Date.parse(`${s.startDate}T00:00:00Z`);
-  if (!Number.isFinite(start)) return null;
-  return Math.ceil((start + s.weeks * 7 * DAY_MS - now) / DAY_MS);
+  // The server's last day includes the days the plan was paused; without it (older server), day 1 + its weeks.
+  const end = s.endDate ? Date.parse(`${s.endDate}T00:00:00Z`) + DAY_MS : Date.parse(`${s.startDate}T00:00:00Z`) + s.weeks * 7 * DAY_MS;
+  if (!Number.isFinite(end)) return null;
+  return Math.ceil((end - now) / DAY_MS);
 }
 
 export function followUpFacts(messages: readonly OpenedMessage[], thread: CareThread, plan: string, now: number) {

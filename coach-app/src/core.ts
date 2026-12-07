@@ -121,7 +121,11 @@ export type CoachService = {
   weeks: number | null;
   createdAt: number;
   startDate: string | null;
+  /** Last day of a started plan, with its paused days (an older server leaves it out). */
+  endDate?: string | null;
   hasIntake: boolean;
+  /** When the server first received the form (the 2 business days count from it); null without a form. */
+  intakeAt?: number | null;
 };
 
 export class ServerError extends Error {

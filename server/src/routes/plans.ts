@@ -123,6 +123,18 @@ export function serviceIdOf(body: unknown): string {
   return id;
 }
 
+/**
+ * Reads the account's purchases from RevenueCat and applies them: new purchases get their service, refunds end
+ * theirs. Used by /v1/plans/sync and by the RevenueCat webhook (routes/webhooks.ts), so a refund or a purchase
+ * reaches the Central without waiting for the client to open the app. Idempotent. Throws RevenueCatError.
+ */
+export async function refreshPlanPurchases(env: Env, appUserId: string, rcKey: string, fetchImpl: typeof fetch, now: number): Promise<void> {
+  const info = await fetchSubscriber(appUserId, rcKey, fetchImpl, now, revenueCatTimeoutMs(env));
+  await recordPurchases(env.DB, appUserId, info.planPurchases, now);
+  await ensureServices(env.DB, appUserId, now);
+  await applyRefunds(env.DB, appUserId, now);
+}
+
 /** POST /v1/plans/sync — registers new purchases and refunds, then lists the account's services. */
 export async function handlePlansSync(request: Request, env: Env, deps: PlansDeps = {}): Promise<Response> {
   const caller = await start(request, env, deps, "sync");
@@ -133,10 +145,7 @@ export async function handlePlansSync(request: Request, env: Env, deps: PlansDep
 
   let purchasesChecked = true;
   try {
-    const info = await fetchSubscriber(caller.appUserId, rcKey, deps.fetchImpl ?? fetch, caller.now, revenueCatTimeoutMs(env));
-    await recordPurchases(env.DB, caller.appUserId, info.planPurchases, caller.now);
-    await ensureServices(env.DB, caller.appUserId, caller.now);
-    await applyRefunds(env.DB, caller.appUserId, caller.now);
+    await refreshPlanPurchases(env, caller.appUserId, rcKey, deps.fetchImpl ?? fetch, caller.now);
   } catch (err) {
     if (!(err instanceof RevenueCatError)) throw err;
     // What the server already has is still valid; new purchases and refunds wait for the next sync.

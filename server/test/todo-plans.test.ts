@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { CoachClient, createCoachKeys } from "../../coach-app/src/core";
-import { draftToPlan, emptyDraft, groupServices, planProblem, productLabel, type PlanDraft } from "../../coach-app/src/todoPlans";
+import { byUrgency, cleanDraft, cleanDrafts, DRAFT_LIMITS, draftHasContent, draftToPlan, emptyDraft, groupServices, planProblem, productLabel, todoCountdown, type PlanDraft } from "../../coach-app/src/todoPlans";
 import { generateBoxKeys, open, seal } from "../../src/lib/e2e";
 import type { IntakePayload } from "../../src/lib/intakeForm";
 import { parsePlanContent } from "../../src/lib/planContent";
@@ -142,5 +142,61 @@ describe("Planes por hacer: the coach client", () => {
     const calls: { url: string; body: string }[] = [];
     await clientWith({ ok: true, notified: false }, calls).sendPlan("cliente-1", clientBox.publicKey, draftToPlan(filled(), LIBRARY));
     expect(JSON.parse(calls[0]!.body)).not.toHaveProperty("serviceId");
+  });
+});
+
+describe("Planes por hacer: drafts kept on the PC (audit point 49)", () => {
+  it("a stored draft comes back as it was typed", () => {
+    const d = filled();
+    expect(cleanDrafts({ "svc-abc12345": d })).toEqual({ "svc-abc12345": d });
+    expect(draftHasContent(d)).toBe(true);
+    expect(draftHasContent(emptyDraft(4))).toBe(true); // the weeks are filled in from the purchase
+    expect(draftHasContent(emptyDraft(null))).toBe(false);
+  });
+
+  it("anything malformed is left out or cut to the editor's limits, never thrown", () => {
+    expect(cleanDrafts(null)).toEqual({});
+    expect(cleanDrafts([filled()])).toEqual({});
+    expect(cleanDrafts({ "bad id!": filled(), short: filled(), "svc-abc12345": "texto" })).toEqual({});
+    const big = cleanDraft({ title: "T".repeat(500), notes: 7, weeks: "123456", days: Array.from({ length: 40 }, () => ({ label: "", meals: { Desayuno: "x".repeat(5000), Otra: "y" }, exercises: null })) })!;
+    expect(big.title).toHaveLength(DRAFT_LIMITS.title);
+    expect(big.notes).toBe("");
+    expect(big.weeks).toBe("1234");
+    expect(big.days).toHaveLength(DRAFT_LIMITS.days);
+    expect(big.days[0]).toEqual({ label: "Día 1", meals: { Desayuno: "x".repeat(DRAFT_LIMITS.text), Almuerzo: "", Merienda: "", Cena: "" }, exercises: "" });
+    expect(cleanDraft({ title: "x", days: [] })!.days).toHaveLength(1);
+    const many = Object.fromEntries(Array.from({ length: DRAFT_LIMITS.plans + 5 }, (_, i) => [`svc-${String(i).padStart(8, "0")}`, filled()]));
+    expect(Object.keys(cleanDrafts(many))).toHaveLength(DRAFT_LIMITS.plans);
+  });
+});
+
+describe("Planes por hacer: 2 business days from the form (audit points 55/56)", () => {
+  // Monday 7 December 2026, 10:00 in Santo Domingo → due Wednesday 9 at 18:00.
+  const intakeAt = Date.parse("2026-12-07T10:00:00-04:00");
+  const svc = (over: Record<string, unknown> = {}) => ({ id: "x", state: "in_review", intakeAt, createdAt: intakeAt - 1000, ...over }) as { id: string; state: string; intakeAt: number | null; createdAt: number };
+
+  it("says the deadline and the hours left, coloured by urgency", () => {
+    expect(todoCountdown(svc(), Date.parse("2026-12-07T12:00:00-04:00"))).toMatchObject({ text: "Entregar a más tardar el mié 09/12 (18:00) · faltan 54 h", level: "ok" });
+    expect(todoCountdown(svc(), Date.parse("2026-12-09T09:00:00-04:00"))).toMatchObject({ text: "Entregar a más tardar el mié 09/12 (18:00) · faltan 9 h", level: "soon" });
+    expect(todoCountdown(svc(), Date.parse("2026-12-09T17:45:00-04:00"))).toMatchObject({ text: "Entregar a más tardar el mié 09/12 (18:00) · vence en menos de 1 h", level: "soon" });
+    expect(todoCountdown(svc(), Date.parse("2026-12-10T08:00:00-04:00"))).toMatchObject({ text: "Entregar a más tardar el mié 09/12 (18:00) · atrasado 14 h", level: "late" });
+  });
+
+  it("a form sent on Friday evening or the weekend is due on Tuesday", () => {
+    const friday = Date.parse("2026-12-11T19:00:00-04:00");
+    expect(todoCountdown(svc({ intakeAt: friday }), friday)!.text).toContain("mar 15/12");
+    const sunday = Date.parse("2026-12-13T10:00:00-04:00");
+    expect(todoCountdown(svc({ intakeAt: sunday }), sunday)!.text).toContain("mar 15/12");
+  });
+
+  it("only for plans to prepare with a form (an older server without intakeAt shows nothing)", () => {
+    expect(todoCountdown(svc({ state: "form_pending" }), intakeAt)).toBeNull();
+    expect(todoCountdown(svc({ state: "delivered" }), intakeAt)).toBeNull();
+    expect(todoCountdown(svc({ intakeAt: undefined }), intakeAt)).toBeNull();
+  });
+
+  it("the oldest form first", () => {
+    const list = [svc({ id: "b", intakeAt: intakeAt + 5000 }), svc({ id: "a" }), svc({ id: "c", intakeAt: null, createdAt: intakeAt + 1 })];
+    expect(byUrgency(list).map((s) => s.id)).toEqual(["a", "c", "b"]);
   });
 });

@@ -27,6 +27,8 @@ describe("assistant (program): clients for today", () => {
     // start 2026-10-14 + 4 weeks = 2026-11-11 → ends in 1 day
     expect(daysLeft(svc(), NOW)).toBe(1);
     expect(daysLeft(svc({ state: "form_pending" }), NOW)).toBeNull();
+    // A pause of 5 days moved the server's last day: the countdown follows it.
+    expect(daysLeft(svc({ endDate: "2026-11-15" }), NOW)).toBe(6);
     const threads = [
       { client: "c1", lastAt: NOW - 2 * DAY, unread: 0 },
       { client: "c2", lastAt: NOW - 1 * DAY, unread: 2 },

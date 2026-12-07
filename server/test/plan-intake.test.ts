@@ -11,7 +11,7 @@ import { bytesToBase64Url } from "../src/lib/base64url";
 import { coachSignedText, CHAT_LIMITS } from "../src/lib/chat";
 import { HttpError } from "../src/lib/http";
 import { canTransition, SERVICE_STATES } from "../../src/lib/planService";
-import { handleCoachPlanPut } from "../src/routes/chat";
+import { handleChatPlans, handleCoachPlanPut } from "../src/routes/chat";
 import { coachMayMove, handleCoachIntake, handleCoachServices, handleCoachServiceStatus, handlePlansIntake } from "../src/routes/intake";
 import { handlePlansDelete, PLANS_LIMITS } from "../src/routes/plans";
 import type { FakeD1 } from "./helpers/d1";
@@ -312,7 +312,9 @@ describe("plan intake: the coach's program", () => {
       weeks: 8,
       createdAt: NOW,
       startDate: null,
+      endDate: null,
       hasIntake: true,
+      intakeAt: NOW,
     });
     expect(byId[without]).toMatchObject({ client: OTHER, product: "plan_12", weeks: 12, hasIntake: false });
     expect(byId[gone]).toBeUndefined();
@@ -465,4 +467,57 @@ describe("plan intake: schema", () => {
     expect(d1.query("PRAGMA table_info(coach_plans)").map((c) => c.name)).toContain("service_id");
   });
 
+});
+
+describe("plan intake: one delivery, one notice, and the 2 business days (audit points 51 and 55/56)", () => {
+  const pushes = () => {
+    const sent: unknown[] = [];
+    const fetchImpl = (async (_url: string | URL | Request, init?: RequestInit) => {
+      sent.push(JSON.parse(String(init?.body)));
+      return new Response("{}", { status: 200 });
+    }) as unknown as typeof fetch;
+    return { sent, fetchImpl };
+  };
+
+  it("the coach's list says when the form first arrived (a correction does not move it) and the plan's dates", async () => {
+    const { d1, env } = world();
+    const id = addService(d1, OWNER, "plan_8", "form_pending");
+    const waiting = addService(d1, OWNER, "plan_4", "form_pending");
+    const first = await asApp(handlePlansIntake, env, { serviceId: id, box: formBox() }, { now: NOW + 1000 });
+    expect(first.json).toMatchObject({ intakeAt: NOW + 1000 });
+    const again = await asApp(handlePlansIntake, env, { serviceId: id, box: formBox() }, { now: NOW + 90_000 });
+    expect(again.json).toMatchObject({ intakeAt: NOW + 1000 });
+    d1.execSql("UPDATE plan_services SET start_date = '2026-10-02', end_date = '2026-11-26' WHERE id = ?", id);
+    const list = (await coachServices(env)).json.services as Record<string, unknown>[];
+    expect(list.find((s) => s.id === id)).toMatchObject({ hasIntake: true, intakeAt: NOW + 1000, startDate: "2026-10-02", endDate: "2026-11-26" });
+    expect(list.find((s) => s.id === waiting)).toMatchObject({ hasIntake: false, intakeAt: null, endDate: null });
+  });
+
+  it("a plan uploaded while «in_review» sends no notice and stays hidden from the client until «Entregar», which sends the only one", async () => {
+    const { d1, env } = world();
+    const id = addService(d1, OWNER, "plan_8", "form_pending");
+    await asApp(handlePlansIntake, env, { serviceId: id, box: formBox() });
+    d1.execSql("INSERT INTO push_tokens (app_user_id, token, locale, created_at, updated_at) VALUES (?, ?, 'es', ?, ?)", OWNER, "ExponentPushToken[abc]", NOW, NOW);
+    const { sent, fetchImpl } = pushes();
+    const put = await asCoach(handleCoachPlanPut, "/v1/coach-app/plan-put", env, { client: OWNER, id: `svcplan_${id}`, kind: "full", box: box(COACH_BOX, [OWNER_BOX]), serviceId: id }, { fetchImpl });
+    expect(put).toMatchObject({ status: 200, json: { ok: true, notified: false } });
+    expect(sent).toHaveLength(0);
+    expect((await asApp(handleChatPlans, env, {})).json.plans).toEqual([]);
+
+    const delivered = await asCoach(handleCoachServiceStatus, "/v1/coach-app/service-status", env, { serviceId: id, to: "delivered" }, { fetchImpl });
+    expect(delivered.json).toEqual({ ok: true, state: "delivered", notified: true });
+    expect(sent).toHaveLength(1);
+    expect((await asApp(handleChatPlans, env, {})).json.plans).toHaveLength(1);
+
+    // A revision of a delivered plan is news for the client: it notifies.
+    const revision = await asCoach(handleCoachPlanPut, "/v1/coach-app/plan-put", env, { client: OWNER, id: `svcplan_${id}`, kind: "full", box: box(COACH_BOX, [OWNER_BOX]), serviceId: id }, { fetchImpl });
+    expect(revision.json).toEqual({ ok: true, notified: true });
+    expect(sent).toHaveLength(2);
+  });
+
+  it("a plan sent by chat without a purchase is shown as before", async () => {
+    const { env } = world();
+    await asCoach(handleCoachPlanPut, "/v1/coach-app/plan-put", env, { client: OWNER, id: "plan-by-chat-0001", kind: "diet", box: box(COACH_BOX, [OWNER_BOX]) });
+    expect((await asApp(handleChatPlans, env, {})).json.plans).toHaveLength(1);
+  });
 });
