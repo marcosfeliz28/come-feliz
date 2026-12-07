@@ -301,8 +301,9 @@ export default function WorkoutScreen() {
             photoList && ESPALDA_V21_THUMBS[e.id] ? (
               <BackPhotoRow key={e.id} exercise={e} locale={locale} first={i === 0} compact={width <= 340} />
             ) : (
+            // The Espalda photo card has no padding; a plain row there (an approved SW-15 pair) gets the photo rows' inset.
+            <View key={e.id} style={photoList ? { paddingHorizontal: width <= 340 ? 10 : 13 } : undefined}>
             <ListRow
-              key={e.id}
               icon="barbell-outline"
               image={exerciseThumb(e.id)}
               title={e.name[locale]}
@@ -318,6 +319,7 @@ export default function WorkoutScreen() {
                 })
               }
             />
+            </View>
             ),
           )}
         </Card>
