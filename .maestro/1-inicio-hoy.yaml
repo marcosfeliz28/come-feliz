@@ -1,0 +1,27 @@
+# Flujos de Maestro de la QA (encargo 40), actualizados tras el encargo 44. Se corren en la PC:
+#   maestro test .maestro/            (o un archivo suelto)
+# Flujo 1: con datos en el diario (saludo, kcal) la tarjeta de Agua queda bajo la primera pantalla de Hoy,
+# así que el botón «+250 ml» (accessibilityLabel «Añadir 250 ml de agua», src/components/hoyEditorial.tsx)
+# se busca desplazando, no en la primera vista.
+appId: com.marcosfeliz.comefeliz.qa
+name: "1 Inicio a Tu dia a Hoy"
+---
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible: "¿Qué quieres hacer?"
+    timeout: 20000
+- waitForAnimationToEnd
+- tapOn:
+    text: "Tu día"
+    retryTapIfNoChange: true
+- extendedWaitUntil:
+    visible: "Hoy"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Añadir 250 ml de agua"
+    direction: DOWN
+    timeout: 20000
+    centerElement: true
+- assertVisible: "Añadir 250 ml de agua"
+- takeScreenshot: 1-hoy

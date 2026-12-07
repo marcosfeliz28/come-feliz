@@ -1,0 +1,10 @@
+appId: com.marcosfeliz.comefeliz.qa
+name: "5 Inicio a Ajustes"
+---
+- launchApp:
+    stopApp: true
+- tapOn: "Ajustes"
+- assertVisible: "Tu experiencia, a tu medida."
+- assertVisible: "Modo oscuro"
+- scroll
+- takeScreenshot: 5-ajustes

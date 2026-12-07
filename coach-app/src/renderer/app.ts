@@ -1019,10 +1019,10 @@ function todoError(): HTMLElement {
   return el('p', { class: 'error', role: 'alert', textContent: todoProblem });
 }
 
-/** The countdown line of a plan in «Por preparar», coloured by how close the deadline is. */
+/** The countdown line of a plan in «Por preparar», coloured by how close the deadline is: the same line in the list and in the plan. */
 function dueLine(s: TodoService): HTMLElement | null {
   const due = todoCountdown(s, Date.now());
-  return due ? el('small', { class: `due due-${due.level}`, textContent: due.text }) : null;
+  return due ? el('small', { class: due.className, textContent: due.text }) : null;
 }
 
 function todoRow(s: TodoService): HTMLElement {

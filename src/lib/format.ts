@@ -78,10 +78,10 @@ export function percentsTo100(values: readonly number[]): number[] {
   const exact = values.map((v) => ((v > 0 ? v : 0) / total) * 100);
   const out = exact.map(Math.floor);
   let left = 100 - out.reduce((s, v) => s + v, 0);
-  const order = exact.map((v, i) => ({ i, r: v - Math.floor(v) })).filter(({ i }) => exact[i] > 0).sort((a, b) => b.r - a.r || a.i - b.i);
-  for (const { i } of order) {
+  const order = exact.map((v, i) => ({ i, v, r: v - Math.floor(v) })).filter(({ v }) => v > 0).sort((a, b) => b.r - a.r || a.i - b.i);
+  for (const { i, v } of order) {
     if (left <= 0) break;
-    out[i] += 1;
+    out[i] = Math.floor(v) + 1;
     left -= 1;
   }
   return out;

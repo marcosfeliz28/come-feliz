@@ -274,7 +274,7 @@ export function proteinFromLeanMass(profile: Profile, now?: Date): boolean {
 
 /** The split actually shown: whole percentages of the calories coming from each macro, adding up to 100. */
 export function macroPercents(t: MacroTotals): { protein: number; carbs: number; fat: number } {
-  const [protein, carbs, fat] = percentsTo100([t.protein * 4, t.carbs * 4, t.fat * 9].map((v) => (Number.isFinite(v) ? v : 0)));
+  const [protein = 0, carbs = 0, fat = 0] = percentsTo100([t.protein * 4, t.carbs * 4, t.fat * 9].map((v) => (Number.isFinite(v) ? v : 0)));
   return { protein, carbs, fat };
 }
 
