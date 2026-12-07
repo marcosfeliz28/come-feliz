@@ -1,6 +1,7 @@
 import type { ExerciseCharacter, ExerciseMedia, ExerciseMediaKey } from '../../assets/come-feliz/exercises';
 import { exerciseNames } from '../../assets/come-feliz/exercises/names';
 import { bundledExerciseMedia } from '../data/exerciseMediaBundled';
+import { SELECTION_VIDEO_IDS } from '../data/higgsfieldSelection';
 import { ownVideoMedia } from '../data/ownVideoMedia';
 import { PASSING_VARIANTS, VIDEOS_UNDER_REVIEW } from '../data/videosUnderReview';
 import type { LocalizedText } from './types';
@@ -123,20 +124,26 @@ export function isCharacter(value: unknown): value is ExerciseCharacter {
 /**
  * The video and still for an exercise of the guide, or null if it has none (it keeps its drawing). Not gated by
  * src/data/videosUnderReview.ts: the guide's fallback is the Library drawing/poster, which a QA build may not carry,
- * so jumping_jack keeps its clip here until the lead decides (it is held back in the detail and the routine).
+ * so jumping_jack keeps its package clip here until the lead decides (the detail and the routine play its new approved
+ * Higgsfield selection video instead: linkedExerciseVideo).
  */
 export function guideVideo(exerciseId: string, character: ExerciseCharacter, easier = false): ExerciseMedia | null {
   const key = easier ? EASIER_VIDEOS[exerciseId] : GUIDE_VIDEOS[exerciseId];
   return (key && bundledExerciseMedia[key]?.[character]) ?? null;
 }
 
+const SELECTION_VIDEOS: ReadonlySet<string> = new Set(SELECTION_VIDEO_IDS);
+
 /**
  * The linked video and still of an own exercise (canonical id: a challenge exercise or a library one), or null.
  * Explicit tables only (GUIDE_VIDEOS for the challenge, OWN_EXERCISE_VIDEOS for the library): no name
  * matching. Without a package video, the library's own one (ownVideoMedia, by id; same for both characters).
+ * A video of the owner-approved Higgsfield selection (SELECTION_VIDEO_IDS, registered in ownVideoMedia) comes first:
+ * it replaces the package clip (jumping_jack, estiramiento-de-pantorrilla-en-pared) in the detail and the routine.
  * Nothing is loaded here; a video file is only read when a person plays it.
  */
 export function linkedExerciseVideo(exerciseId: string, character: ExerciseCharacter): ExerciseMedia | null {
+  if (SELECTION_VIDEOS.has(exerciseId)) return ownVideoMedia[exerciseId] ?? null;
   const key = GUIDE_VIDEOS[exerciseId] ?? OWN_EXERCISE_VIDEOS[exerciseId];
   return (key ? bundledExerciseMedia[key]?.[character] : ownVideoMedia[exerciseId]) ?? null;
 }
