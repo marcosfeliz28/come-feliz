@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="LZ0A56CODE3003563" tests="1" failures="1" time="42.643" timestamp="2026-12-07T10:12:53">
+    <testcase id="6 Diagnostico a Abrir PDF de prueba (hasta el selector)" name="6 Diagnostico a Abrir PDF de prueba (hasta el selector)" classname="6 Diagnostico a Abrir PDF de prueba (hasta el selector)" file="C:\Users\marco\cf-noche\qa20\assets\ui\qa\encargo-40\flujos\6-pdf.yaml" time="42.639" timestamp="2026-12-07T10:12:53" status="ERROR">
+      <failure>Assertion is false: ".*Abrir PDF de prueba.*" is visible</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

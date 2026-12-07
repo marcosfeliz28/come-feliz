@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="LZ0A56CODE3003563" tests="1" failures="0" time="28.606" timestamp="2026-12-07T10:07:27">
+    <testcase id="1 Inicio a Tu dia a Hoy" name="1 Inicio a Tu dia a Hoy" classname="1 Inicio a Tu dia a Hoy" file="C:\Users\marco\cf-noche\qa20\assets\ui\qa\encargo-40\flujos\1-inicio-hoy.yaml" time="28.593" timestamp="2026-12-07T10:07:27" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

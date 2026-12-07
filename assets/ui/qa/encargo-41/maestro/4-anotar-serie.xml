@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="LZ0A56CODE3003563" tests="1" failures="0" time="39.024" timestamp="2026-12-07T10:10:29">
+    <testcase id="4 Ficha a Registrar a Anotar serie (sin guardar)" name="4 Ficha a Registrar a Anotar serie (sin guardar)" classname="4 Ficha a Registrar a Anotar serie (sin guardar)" file="C:\Users\marco\cf-noche\qa20\assets\ui\qa\encargo-40\flujos\4-anotar-serie.yaml" time="39.011" timestamp="2026-12-07T10:10:29" status="SUCCESS"/>
+  </testsuite>
+</testsuites>
