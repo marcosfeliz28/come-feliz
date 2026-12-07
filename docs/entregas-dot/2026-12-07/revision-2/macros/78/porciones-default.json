@@ -1,0 +1,1278 @@
+{
+  "point": 78,
+  "status": "propuesta_no_integrada",
+  "candidate": "73403dba3d606fa7abc6c55599073a662872eb67",
+  "dataset": {
+    "path": "assets/data/generic-foods.db",
+    "blob": "9fc5d0a912eab5cf2f129ffcbcbe04eb920cfab6",
+    "sha256": "bfa453e006b3180738beddc7be1f75c2bd18926465ab883d6cdd566f6c96a5fd"
+  },
+  "method": {
+    "default": "Primera porción por rowid según genericFoods.ts y nutrition.ts",
+    "scope": "Barrido reproducible de todas las filas para las cuatro familias del encargo, no de todos los tipos de porción.",
+    "query": "WITH first AS (SELECT *,row_number() OVER(PARTITION BY food_id ORDER BY rowid) seq FROM portions) SELECT f.id,f.name_es,f.name_en,f.ref,f.kcal,first.label_es,first.label_en,first.grams FROM foods f JOIN first ON f.id=first.food_id AND first.seq=1 WHERE ((f.name_en LIKE '%pizza%' AND lower(first.label_en) LIKE '%pizza%' AND lower(first.label_en) NOT LIKE '%piece%' AND lower(first.label_en) NOT LIKE '%slice%' AND first.grams>=300) OR (f.name_en LIKE '%beer%' AND first.label_en='1 fl oz' AND (f.name_en LIKE 'Alcoholic%beer%' OR f.name_en LIKE 'Malt beverage%beer%')) OR (f.name_en LIKE '%banana%' AND first.label_en LIKE '%inch%') OR (f.id='US169660') OR (f.name_en LIKE '%syrup%' AND first.label_en='1 cup' AND f.kcal*first.grams/100>=900)) ORDER BY f.id",
+    "policy": "Conservar las medidas originales como alternativas. No modificar nutrientes, IDs o fotos. Las cantidades son editables, no recomendaciones de consumo. No equiparar g y mL ni sugerir alcohol; Presidente sigue como ficha de marca aparte en 79.",
+    "counts": {
+      "jarabe_taza": 8,
+      "cerveza_onza": 8,
+      "pizza_entera": 21,
+      "guineo_pulgada": 1
+    }
+  },
+  "entries": [
+    {
+      "id": "US167953",
+      "foodKey": "gen:US167953",
+      "name": {
+        "es": "Jarabe de frutas",
+        "en": "Fruit syrup"
+      },
+      "category": "jarabe_taza",
+      "kcalPer100g": 341,
+      "current": {
+        "label": {
+          "es": "1 taza",
+          "en": "1 cup"
+        },
+        "grams": 334,
+        "kcal": 1138.9
+      },
+      "proposed": {
+        "label": {
+          "es": "1 cda (aprox.)",
+          "en": "1 tbsp (approx.)"
+        },
+        "grams": 21,
+        "kcal": 71.6
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:167953",
+        "record": "https://fdc.nal.usda.gov/food-details/167953/nutrients",
+        "method": "estimación: 84 g por cuarto de taza ÷ 4 cucharadas por cuarto de taza"
+      },
+      "estimate": true
+    },
+    {
+      "id": "US168746",
+      "foodKey": "gen:US168746",
+      "name": {
+        "es": "Cerveza",
+        "en": "Alcoholic beverage, beer, regular, all"
+      },
+      "category": "cerveza_onza",
+      "kcalPer100g": 36.3,
+      "current": {
+        "label": {
+          "es": "1 oz líq",
+          "en": "1 fl oz"
+        },
+        "grams": 29.7,
+        "kcal": 10.8
+      },
+      "proposed": {
+        "label": {
+          "es": "1 lata",
+          "en": "1 can"
+        },
+        "grams": 356,
+        "kcal": 129.2
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "afcd:F000994",
+        "record": "https://fdc.nal.usda.gov/food-details/168746/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US168747",
+      "foodKey": "gen:US168747",
+      "name": {
+        "es": "Bebida alcohólica, cerveza, regular, BUDWEISER",
+        "en": "Alcoholic beverage, beer, regular, BUDWEISER"
+      },
+      "category": "cerveza_onza",
+      "kcalPer100g": 41,
+      "current": {
+        "label": {
+          "es": "1 oz líq",
+          "en": "1 fl oz"
+        },
+        "grams": 29.8,
+        "kcal": 12.2
+      },
+      "proposed": {
+        "label": {
+          "es": "12 oz líq",
+          "en": "12 fl oz"
+        },
+        "grams": 357,
+        "kcal": 146.4
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:168747",
+        "record": "https://fdc.nal.usda.gov/food-details/168747/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US168748",
+      "foodKey": "gen:US168748",
+      "name": {
+        "es": "Bebida alcohólica, cerveza, light, BUDWEISER SELECT",
+        "en": "Alcoholic beverage, beer, light, BUDWEISER SELECT"
+      },
+      "category": "cerveza_onza",
+      "kcalPer100g": 28,
+      "current": {
+        "label": {
+          "es": "1 oz líq",
+          "en": "1 fl oz"
+        },
+        "grams": 29.5,
+        "kcal": 8.3
+      },
+      "proposed": {
+        "label": {
+          "es": "12 oz líq",
+          "en": "12 fl oz"
+        },
+        "grams": 355,
+        "kcal": 99.4
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:168748",
+        "record": "https://fdc.nal.usda.gov/food-details/168748/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US168749",
+      "foodKey": "gen:US168749",
+      "name": {
+        "es": "Cerveza light",
+        "en": "Alcoholic beverage, beer, light"
+      },
+      "category": "cerveza_onza",
+      "kcalPer100g": 29,
+      "current": {
+        "label": {
+          "es": "1 oz líq",
+          "en": "1 fl oz"
+        },
+        "grams": 29.5,
+        "kcal": 8.6
+      },
+      "proposed": {
+        "label": {
+          "es": "1 lata o botella (12 oz líq)",
+          "en": "1 can or bottle (12 fl oz)"
+        },
+        "grams": 354,
+        "kcal": 102.7
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:168749",
+        "record": "https://fdc.nal.usda.gov/food-details/168749/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US168835",
+      "foodKey": "gen:US168835",
+      "name": {
+        "es": "Jarabes, chocolate, tipo fudge",
+        "en": "Syrups, chocolate, fudge-type"
+      },
+      "category": "jarabe_taza",
+      "kcalPer100g": 350,
+      "current": {
+        "label": {
+          "es": "1 taza",
+          "en": "1 cup"
+        },
+        "grams": 304,
+        "kcal": 1064
+      },
+      "proposed": {
+        "label": {
+          "es": "2 cda",
+          "en": "2 tbsp"
+        },
+        "grams": 38,
+        "kcal": 133
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:168835",
+        "record": "https://fdc.nal.usda.gov/food-details/168835/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US168836",
+      "foodKey": "gen:US168836",
+      "name": {
+        "es": "Jarabes, de maíz, oscuro",
+        "en": "Syrups, corn, dark"
+      },
+      "category": "jarabe_taza",
+      "kcalPer100g": 286,
+      "current": {
+        "label": {
+          "es": "1 taza",
+          "en": "1 cup"
+        },
+        "grams": 328,
+        "kcal": 938.1
+      },
+      "proposed": {
+        "label": {
+          "es": "1 cda",
+          "en": "1 tbsp"
+        },
+        "grams": 20,
+        "kcal": 57.2
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:168836",
+        "record": "https://fdc.nal.usda.gov/food-details/168836/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US168837",
+      "foodKey": "gen:US168837",
+      "name": {
+        "es": "Sirope de maíz",
+        "en": "Syrups, corn, light"
+      },
+      "category": "jarabe_taza",
+      "kcalPer100g": 283,
+      "current": {
+        "label": {
+          "es": "1 taza",
+          "en": "1 cup"
+        },
+        "grams": 341,
+        "kcal": 965
+      },
+      "proposed": {
+        "label": {
+          "es": "1 cda",
+          "en": "1 tbsp"
+        },
+        "grams": 22,
+        "kcal": 62.3
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:168837",
+        "record": "https://fdc.nal.usda.gov/food-details/168837/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US168839",
+      "foodKey": "gen:US168839",
+      "name": {
+        "es": "Jarabes, mezclas de mesa, de maíz, refinería y azúcar",
+        "en": "Syrups, table blends, corn, refiner, and sugar"
+      },
+      "category": "jarabe_taza",
+      "kcalPer100g": 319,
+      "current": {
+        "label": {
+          "es": "1 taza",
+          "en": "1 cup"
+        },
+        "grams": 316,
+        "kcal": 1008
+      },
+      "proposed": {
+        "label": {
+          "es": "1 cda",
+          "en": "1 tbsp"
+        },
+        "grams": 20,
+        "kcal": 63.8
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:168839",
+        "record": "https://fdc.nal.usda.gov/food-details/168839/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US169572",
+      "foodKey": "gen:US169572",
+      "name": {
+        "es": "Bebida alcohólica, cerveza, light, BUD LIGHT",
+        "en": "Alcoholic beverage, beer, light, BUD LIGHT"
+      },
+      "category": "cerveza_onza",
+      "kcalPer100g": 29,
+      "current": {
+        "label": {
+          "es": "1 oz líq",
+          "en": "1 fl oz"
+        },
+        "grams": 29.5,
+        "kcal": 8.6
+      },
+      "proposed": {
+        "label": {
+          "es": "12 oz líq",
+          "en": "12 fl oz"
+        },
+        "grams": 354,
+        "kcal": 102.7
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:169572",
+        "record": "https://fdc.nal.usda.gov/food-details/169572/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US169575",
+      "foodKey": "gen:US169575",
+      "name": {
+        "es": "Bebida alcohólica, cerveza, light, baja en carbohidratos",
+        "en": "Alcoholic beverage, beer, light, low carb"
+      },
+      "category": "cerveza_onza",
+      "kcalPer100g": 27,
+      "current": {
+        "label": {
+          "es": "1 oz líq",
+          "en": "1 fl oz"
+        },
+        "grams": 29.5,
+        "kcal": 8
+      },
+      "proposed": {
+        "label": {
+          "es": "12 oz líq",
+          "en": "12 fl oz"
+        },
+        "grams": 354,
+        "kcal": 95.6
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:169575",
+        "record": "https://fdc.nal.usda.gov/food-details/169575/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US169660",
+      "foodKey": "gen:US169660",
+      "name": {
+        "es": "Jarabes, de malta",
+        "en": "Syrups, malt"
+      },
+      "category": "jarabe_taza",
+      "kcalPer100g": 318,
+      "current": {
+        "label": {
+          "es": "1 taza",
+          "en": "1 cup"
+        },
+        "grams": 332,
+        "kcal": 1055.8
+      },
+      "proposed": {
+        "label": {
+          "es": "1 cda",
+          "en": "1 tbsp"
+        },
+        "grams": 21,
+        "kcal": 66.8
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:169660",
+        "record": "https://fdc.nal.usda.gov/food-details/169660/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US169662",
+      "foodKey": "gen:US169662",
+      "name": {
+        "es": "Jarabes, de sorgo",
+        "en": "Syrups, sorghum"
+      },
+      "category": "jarabe_taza",
+      "kcalPer100g": 290,
+      "current": {
+        "label": {
+          "es": "1 taza",
+          "en": "1 cup"
+        },
+        "grams": 330,
+        "kcal": 957
+      },
+      "proposed": {
+        "label": {
+          "es": "1 cda",
+          "en": "1 tbsp"
+        },
+        "grams": 21,
+        "kcal": 60.9
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:169662",
+        "record": "https://fdc.nal.usda.gov/food-details/169662/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US169666",
+      "foodKey": "gen:US169666",
+      "name": {
+        "es": "Coberturas, nueces en almíbar",
+        "en": "Toppings, nuts in syrup"
+      },
+      "category": "jarabe_taza",
+      "kcalPer100g": 448,
+      "current": {
+        "label": {
+          "es": "1 taza",
+          "en": "1 cup"
+        },
+        "grams": 328,
+        "kcal": 1469.4
+      },
+      "proposed": {
+        "label": {
+          "es": "2 cda",
+          "en": "2 tbsp"
+        },
+        "grams": 41,
+        "kcal": 183.7
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:169666",
+        "record": "https://fdc.nal.usda.gov/food-details/169666/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US171906",
+      "foodKey": "gen:US171906",
+      "name": {
+        "es": "Bebidas alcohólicas, cerveza, mayor contenido de alcohol",
+        "en": "Alcoholic beverages, beer, higher alcohol"
+      },
+      "category": "cerveza_onza",
+      "kcalPer100g": 58,
+      "current": {
+        "label": {
+          "es": "1 oz líq",
+          "en": "1 fl oz"
+        },
+        "grams": 30.6,
+        "kcal": 17.7
+      },
+      "proposed": {
+        "label": {
+          "es": "1 botella",
+          "en": "1 bottle"
+        },
+        "grams": 355,
+        "kcal": 205.9
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:171906",
+        "record": "https://fdc.nal.usda.gov/food-details/171906/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US174863",
+      "foodKey": "gen:US174863",
+      "name": {
+        "es": "Cerveza sin alcohol",
+        "en": "Malt beverage, includes non-alcoholic beer"
+      },
+      "category": "cerveza_onza",
+      "kcalPer100g": 37,
+      "current": {
+        "label": {
+          "es": "1 oz líq",
+          "en": "1 fl oz"
+        },
+        "grams": 29.6,
+        "kcal": 11
+      },
+      "proposed": {
+        "label": {
+          "es": "1 taza",
+          "en": "1 cup"
+        },
+        "grams": 237,
+        "kcal": 87.7
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:174863",
+        "record": "https://fdc.nal.usda.gov/food-details/174863/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US2708612",
+      "foodKey": "gen:US2708612",
+      "name": {
+        "es": "Pizza, de queso, congelada, masa delgada",
+        "en": "Pizza, cheese, from frozen, thin crust"
+      },
+      "category": "pizza_entera",
+      "kcalPer100g": 263,
+      "current": {
+        "label": {
+          "es": "1 pizza congelada pequeña (8-10\" de diámetro)",
+          "en": "1 frozen small pizza (8-10\" diameter)"
+        },
+        "grams": 320,
+        "kcal": 841.6
+      },
+      "proposed": {
+        "label": {
+          "es": "1 pieza, sin especificar",
+          "en": "1 piece, NFS"
+        },
+        "grams": 97,
+        "kcal": 255.1
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:2708612",
+        "record": "https://fdc.nal.usda.gov/food-details/2708612/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US2708624",
+      "foodKey": "gen:US2708624",
+      "name": {
+        "es": "Pizza, de queso, con vegetales, congelada, masa delgada",
+        "en": "Pizza, cheese, with vegetables, from frozen, thin crust"
+      },
+      "category": "pizza_entera",
+      "kcalPer100g": 240,
+      "current": {
+        "label": {
+          "es": "1 pizza congelada pequeña (8-10\" de diámetro)",
+          "en": "1 frozen small pizza (8-10\" diameter)"
+        },
+        "grams": 369,
+        "kcal": 885.6
+      },
+      "proposed": {
+        "label": {
+          "es": "1 pieza, sin especificar",
+          "en": "1 piece, NFS"
+        },
+        "grams": 109,
+        "kcal": 261.6
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:2708624",
+        "record": "https://fdc.nal.usda.gov/food-details/2708624/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US2708633",
+      "foodKey": "gen:US2708633",
+      "name": {
+        "es": "Pizza, de queso, con fruta, masa mediana",
+        "en": "Pizza, cheese, with fruit, medium crust"
+      },
+      "category": "pizza_entera",
+      "kcalPer100g": 239,
+      "current": {
+        "label": {
+          "es": "1 pizza grande (13-15\" de diámetro)",
+          "en": "1 large pizza (13-15\" diameter)"
+        },
+        "grams": 1098,
+        "kcal": 2624.2
+      },
+      "proposed": {
+        "label": {
+          "es": "1 pieza, pizza grande",
+          "en": "1 piece, large pizza"
+        },
+        "grams": 137,
+        "kcal": 327.4
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:2708633",
+        "record": "https://fdc.nal.usda.gov/food-details/2708633/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US2708636",
+      "foodKey": "gen:US2708636",
+      "name": {
+        "es": "Pizza con pepperoni, congelada, masa mediana",
+        "en": "Pizza with pepperoni, from frozen, medium crust"
+      },
+      "category": "pizza_entera",
+      "kcalPer100g": 275,
+      "current": {
+        "label": {
+          "es": "1 pizza congelada pequeña (8-10\" de diámetro)",
+          "en": "1 frozen small pizza (8-10\" diameter)"
+        },
+        "grams": 340,
+        "kcal": 935
+      },
+      "proposed": {
+        "label": {
+          "es": "1 pieza, sin especificar",
+          "en": "1 piece, NFS"
+        },
+        "grams": 102,
+        "kcal": 280.5
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:2708636",
+        "record": "https://fdc.nal.usda.gov/food-details/2708636/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US2708638",
+      "foodKey": "gen:US2708638",
+      "name": {
+        "es": "Pizza de pepperoni (pizzería)",
+        "en": "Pizza with pepperoni, from restaurant or fast food, NS as to type of crust"
+      },
+      "category": "pizza_entera",
+      "kcalPer100g": 282,
+      "current": {
+        "label": {
+          "es": "1 pizza pequeña (8-10\" de diámetro)",
+          "en": "1 small pizza (8-10\" diameter)"
+        },
+        "grams": 516,
+        "kcal": 1455.1
+      },
+      "proposed": {
+        "label": {
+          "es": "1 pieza, pizza pequeña",
+          "en": "1 piece, small pizza"
+        },
+        "grams": 86,
+        "kcal": 242.5
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:2708638",
+        "record": "https://fdc.nal.usda.gov/food-details/2708638/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US2708639",
+      "foodKey": "gen:US2708639",
+      "name": {
+        "es": "Pizza con pepperoni, de restaurante o comida rápida, masa delgada",
+        "en": "Pizza with pepperoni, from restaurant or fast food, thin crust"
+      },
+      "category": "pizza_entera",
+      "kcalPer100g": 282,
+      "current": {
+        "label": {
+          "es": "1 pizza pequeña (8-10\" de diámetro)",
+          "en": "1 small pizza (8-10\" diameter)"
+        },
+        "grams": 369,
+        "kcal": 1040.6
+      },
+      "proposed": {
+        "label": {
+          "es": "1 pieza, pizza pequeña",
+          "en": "1 piece, small pizza"
+        },
+        "grams": 62,
+        "kcal": 174.8
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:2708639",
+        "record": "https://fdc.nal.usda.gov/food-details/2708639/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US2708649",
+      "foodKey": "gen:US2708649",
+      "name": {
+        "es": "Pizza con carne (pizzería)",
+        "en": "Pizza with meat other than pepperoni, from restaurant or fast food, NS as to type of crust"
+      },
+      "category": "pizza_entera",
+      "kcalPer100g": 280,
+      "current": {
+        "label": {
+          "es": "1 pizza extra grande (16-18\" de diámetro)",
+          "en": "1 extra-large pizza (16-18\" diameter)"
+        },
+        "grams": 1428,
+        "kcal": 3998.4
+      },
+      "proposed": {
+        "label": {
+          "es": "1 pieza, pizza extra grande",
+          "en": "1 piece, extra-large pizza"
+        },
+        "grams": 143,
+        "kcal": 400.4
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:2708649",
+        "record": "https://fdc.nal.usda.gov/food-details/2708649/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US2708658",
+      "foodKey": "gen:US2708658",
+      "name": {
+        "es": "Pizza con carne extra, masa mediana",
+        "en": "Pizza with extra meat, medium crust"
+      },
+      "category": "pizza_entera",
+      "kcalPer100g": 274,
+      "current": {
+        "label": {
+          "es": "1 pizza mediana (11-12\" de diámetro)",
+          "en": "1 medium pizza (11-12\" diameter)"
+        },
+        "grams": 869,
+        "kcal": 2381.1
+      },
+      "proposed": {
+        "label": {
+          "es": "1 pieza, pizza mediana",
+          "en": "1 piece, medium pizza"
+        },
+        "grams": 109,
+        "kcal": 298.7
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:2708658",
+        "record": "https://fdc.nal.usda.gov/food-details/2708658/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US2708660",
+      "foodKey": "gen:US2708660",
+      "name": {
+        "es": "Pizza con carne y vegetales, congelada, masa delgada",
+        "en": "Pizza with meat and vegetables, from frozen, thin crust"
+      },
+      "category": "pizza_entera",
+      "kcalPer100g": 276,
+      "current": {
+        "label": {
+          "es": "1 pizza congelada grande (14-16\" de diámetro)",
+          "en": "1 frozen large pizza (14-16\" diameter)"
+        },
+        "grams": 961,
+        "kcal": 2652.4
+      },
+      "proposed": {
+        "label": {
+          "es": "1 pieza, sin especificar",
+          "en": "1 piece, NFS"
+        },
+        "grams": 103,
+        "kcal": 284.3
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:2708660",
+        "record": "https://fdc.nal.usda.gov/food-details/2708660/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US2708663",
+      "foodKey": "gen:US2708663",
+      "name": {
+        "es": "Pizza con carne y vegetales, de restaurante o comida rápida, masa delgada",
+        "en": "Pizza with meat and vegetables, from restaurant or fast food, thin crust"
+      },
+      "category": "pizza_entera",
+      "kcalPer100g": 241,
+      "current": {
+        "label": {
+          "es": "1 pizza grande (13-15\" de diámetro)",
+          "en": "1 large pizza (13-15\" diameter)"
+        },
+        "grams": 902,
+        "kcal": 2173.8
+      },
+      "proposed": {
+        "label": {
+          "es": "1 pieza, pizza extra grande",
+          "en": "1 piece, extra-large pizza"
+        },
+        "grams": 119,
+        "kcal": 286.8
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:2708663",
+        "record": "https://fdc.nal.usda.gov/food-details/2708663/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US2708665",
+      "foodKey": "gen:US2708665",
+      "name": {
+        "es": "Pizza con carne y vegetales, de restaurante o comida rápida, masa gruesa",
+        "en": "Pizza with meat and vegetables, from restaurant or fast food, thick crust"
+      },
+      "category": "pizza_entera",
+      "kcalPer100g": 259,
+      "current": {
+        "label": {
+          "es": "1 pizza mediana (11-12\" de diámetro)",
+          "en": "1 medium pizza (11-12\" diameter)"
+        },
+        "grams": 942,
+        "kcal": 2439.8
+      },
+      "proposed": {
+        "label": {
+          "es": "1 pieza, pizza extra grande",
+          "en": "1 piece, extra-large pizza"
+        },
+        "grams": 155,
+        "kcal": 401.5
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:2708665",
+        "record": "https://fdc.nal.usda.gov/food-details/2708665/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US2708666",
+      "foodKey": "gen:US2708666",
+      "name": {
+        "es": "Pizza con carne extra y vegetales extra, masa delgada",
+        "en": "Pizza with extra meat and extra vegetables, thin crust"
+      },
+      "category": "pizza_entera",
+      "kcalPer100g": 222,
+      "current": {
+        "label": {
+          "es": "1 pizza mediana (11-12\" de diámetro)",
+          "en": "1 medium pizza (11-12\" diameter)"
+        },
+        "grams": 796,
+        "kcal": 1767.1
+      },
+      "proposed": {
+        "label": {
+          "es": "1 pieza, sin especificar",
+          "en": "1 piece, NFS"
+        },
+        "grams": 129,
+        "kcal": 286.4
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:2708666",
+        "record": "https://fdc.nal.usda.gov/food-details/2708666/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US2708667",
+      "foodKey": "gen:US2708667",
+      "name": {
+        "es": "Pizza con carne extra y vegetales extra, masa gruesa",
+        "en": "Pizza with extra meat and extra vegetables, thick crust"
+      },
+      "category": "pizza_entera",
+      "kcalPer100g": 239,
+      "current": {
+        "label": {
+          "es": "1 pizza pequeña (8-10\" de diámetro)",
+          "en": "1 small pizza (8-10\" diameter)"
+        },
+        "grams": 706,
+        "kcal": 1687.3
+      },
+      "proposed": {
+        "label": {
+          "es": "1 pieza, pizza extra grande",
+          "en": "1 piece, extra-large pizza"
+        },
+        "grams": 181,
+        "kcal": 432.6
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:2708667",
+        "record": "https://fdc.nal.usda.gov/food-details/2708667/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US2708670",
+      "foodKey": "gen:US2708670",
+      "name": {
+        "es": "Pizza con carne y fruta, masa mediana",
+        "en": "Pizza with meat and fruit, medium crust"
+      },
+      "category": "pizza_entera",
+      "kcalPer100g": 234,
+      "current": {
+        "label": {
+          "es": "1 pizza pequeña (8-10\" de diámetro)",
+          "en": "1 small pizza (8-10\" diameter)"
+        },
+        "grams": 636,
+        "kcal": 1488.2
+      },
+      "proposed": {
+        "label": {
+          "es": "1 pieza, pizza pequeña",
+          "en": "1 piece, small pizza"
+        },
+        "grams": 106,
+        "kcal": 248
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:2708670",
+        "record": "https://fdc.nal.usda.gov/food-details/2708670/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US2708677",
+      "foodKey": "gen:US2708677",
+      "name": {
+        "es": "Pizza blanca, de queso, masa gruesa",
+        "en": "White pizza, cheese, thick crust"
+      },
+      "category": "pizza_entera",
+      "kcalPer100g": 280,
+      "current": {
+        "label": {
+          "es": "1 pizza grande (13-15\" de diámetro)",
+          "en": "1 large pizza (13-15\" diameter)"
+        },
+        "grams": 1112,
+        "kcal": 3113.6
+      },
+      "proposed": {
+        "label": {
+          "es": "1 pieza, sin especificar",
+          "en": "1 piece, NFS"
+        },
+        "grams": 141,
+        "kcal": 394.8
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:2708677",
+        "record": "https://fdc.nal.usda.gov/food-details/2708677/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US2708678",
+      "foodKey": "gen:US2708678",
+      "name": {
+        "es": "Pizza blanca, de queso, con vegetales, masa delgada",
+        "en": "White pizza, cheese, with vegetables, thin crust"
+      },
+      "category": "pizza_entera",
+      "kcalPer100g": 241,
+      "current": {
+        "label": {
+          "es": "1 pizza extra grande (16-18\" de diámetro)",
+          "en": "1 extra-large pizza (16-18\" diameter)"
+        },
+        "grams": 1218,
+        "kcal": 2935.4
+      },
+      "proposed": {
+        "label": {
+          "es": "1 pieza, pizza extra grande",
+          "en": "1 piece, extra-large pizza"
+        },
+        "grams": 122,
+        "kcal": 294
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:2708678",
+        "record": "https://fdc.nal.usda.gov/food-details/2708678/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US2708680",
+      "foodKey": "gen:US2708680",
+      "name": {
+        "es": "Pizza blanca, de queso, con carne, masa delgada",
+        "en": "White pizza, cheese, with meat, thin crust"
+      },
+      "category": "pizza_entera",
+      "kcalPer100g": 304,
+      "current": {
+        "label": {
+          "es": "1 pizza mediana (11-12\" de diámetro)",
+          "en": "1 medium pizza (11-12\" diameter)"
+        },
+        "grams": 571,
+        "kcal": 1735.8
+      },
+      "proposed": {
+        "label": {
+          "es": "1 pieza, pizza mediana",
+          "en": "1 piece, medium pizza"
+        },
+        "grams": 71,
+        "kcal": 215.8
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:2708680",
+        "record": "https://fdc.nal.usda.gov/food-details/2708680/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US2708688",
+      "foodKey": "gen:US2708688",
+      "name": {
+        "es": "Pizza, de queso, masa gruesa de trigo integral",
+        "en": "Pizza, cheese, whole wheat thick crust"
+      },
+      "category": "pizza_entera",
+      "kcalPer100g": 265,
+      "current": {
+        "label": {
+          "es": "1 pizza mediana (11-12\" de diámetro)",
+          "en": "1 medium pizza (11-12\" diameter)"
+        },
+        "grams": 744,
+        "kcal": 1971.6
+      },
+      "proposed": {
+        "label": {
+          "es": "1 pieza, pizza extra grande",
+          "en": "1 piece, extra-large pizza"
+        },
+        "grams": 139,
+        "kcal": 368.4
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:2708688",
+        "record": "https://fdc.nal.usda.gov/food-details/2708688/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US2708697",
+      "foodKey": "gen:US2708697",
+      "name": {
+        "es": "Pizza, de queso y vegetales, masa delgada sin gluten",
+        "en": "Pizza, cheese and vegetables, gluten-free thin crust"
+      },
+      "category": "pizza_entera",
+      "kcalPer100g": 223,
+      "current": {
+        "label": {
+          "es": "1 pizza extra grande (16-18\" de diámetro)",
+          "en": "1 extra-large pizza (16-18\" diameter)"
+        },
+        "grams": 1326,
+        "kcal": 2957
+      },
+      "proposed": {
+        "label": {
+          "es": "1 pieza, pizza extra grande",
+          "en": "1 piece, extra-large pizza"
+        },
+        "grams": 133,
+        "kcal": 296.6
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:2708697",
+        "record": "https://fdc.nal.usda.gov/food-details/2708697/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US2708698",
+      "foodKey": "gen:US2708698",
+      "name": {
+        "es": "Pizza, de queso y vegetales, masa gruesa sin gluten",
+        "en": "Pizza, cheese and vegetables, gluten-free thick crust"
+      },
+      "category": "pizza_entera",
+      "kcalPer100g": 228,
+      "current": {
+        "label": {
+          "es": "1 pizza extra grande (16-18\" de diámetro)",
+          "en": "1 extra-large pizza (16-18\" diameter)"
+        },
+        "grams": 1548,
+        "kcal": 3529.4
+      },
+      "proposed": {
+        "label": {
+          "es": "1 pieza, pizza extra grande",
+          "en": "1 piece, extra-large pizza"
+        },
+        "grams": 155,
+        "kcal": 353.4
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:2708698",
+        "record": "https://fdc.nal.usda.gov/food-details/2708698/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US2708699",
+      "foodKey": "gen:US2708699",
+      "name": {
+        "es": "Pizza de desayuno con huevo",
+        "en": "Breakfast pizza with egg"
+      },
+      "category": "pizza_entera",
+      "kcalPer100g": 292,
+      "current": {
+        "label": {
+          "es": "1 pizza pequeña (8-10\" de diámetro)",
+          "en": "1 small pizza (8-10\" diameter)"
+        },
+        "grams": 477,
+        "kcal": 1392.8
+      },
+      "proposed": {
+        "label": {
+          "es": "1 pieza, pizza pequeña",
+          "en": "1 piece, small pizza"
+        },
+        "grams": 79,
+        "kcal": 230.7
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:2708699",
+        "record": "https://fdc.nal.usda.gov/food-details/2708699/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    },
+    {
+      "id": "US2709224",
+      "foodKey": "gen:US2709224",
+      "name": {
+        "es": "Guineo, crudo",
+        "en": "Banana, raw"
+      },
+      "category": "guineo_pulgada",
+      "kcalPer100g": 97,
+      "current": {
+        "label": {
+          "es": "1 pulgada lineal",
+          "en": "1 linear inch"
+        },
+        "grams": 15,
+        "kcal": 14.6
+      },
+      "proposed": {
+        "label": {
+          "es": "1 guineo",
+          "en": "1 banana"
+        },
+        "grams": 126,
+        "kcal": 122.2
+      },
+      "source": {
+        "portionTable": "assets/data/generic-foods.db · portions",
+        "nutritionRef": "usda:2709224",
+        "record": "https://fdc.nal.usda.gov/food-details/2709224/nutrients",
+        "method": "alternativa del mismo food_id en la tabla portions"
+      },
+      "estimate": false
+    }
+  ]
+}
