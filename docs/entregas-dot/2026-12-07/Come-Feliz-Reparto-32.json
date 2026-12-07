@@ -1,0 +1,49 @@
+{
+  "estado": "borrador para revisión clínica y legal",
+  "consulta": "2026-12-07",
+  "aviso": {
+    "es": "Información para adultos. Para menores de 18 años, consulta con su pediatra antes de usar suplementos. Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de iniciar o cambiar un suplemento.",
+    "en": "Information for adults. For anyone under 18, check with their pediatrician before using supplements. If you are pregnant or breastfeeding, speak with your healthcare professional before starting or changing a supplement."
+  },
+  "fichas": [
+    {
+      "ids": [
+        "caffeine",
+        "caffeine-anhydrous",
+        "pre-workout-blend"
+      ],
+      "es": "Incluye la cafeína de todas las fuentes al revisar la etiqueta. En embarazo, lactancia y menores, evita trasladar protocolos deportivos de adultos.",
+      "en": "Account for caffeine from all sources when reviewing the label. Adult sports protocols do not apply to pregnancy, breastfeeding, or minors.",
+      "sources": [
+        "https://www.fda.gov/food/information-select-dietary-supplement-ingredients-and-other-substances/pure-and-highly-concentrated-caffeine",
+        "https://www.cdc.gov/breastfeeding-special-circumstances/hcp/diet-micronutrients/maternal-diet.html",
+        "https://ods.od.nih.gov/factsheets/pregnancy-healthprofessional/"
+      ]
+    },
+    {
+      "ids": [
+        "cod-liver-oil",
+        "vitamin-a"
+      ],
+      "es": "Revisa con el profesional de salud cuánto retinol aporta el producto y si se suma al prenatal. El exceso de vitamina A preformada durante el embarazo puede causar daño.",
+      "en": "Review the amount of retinol and any overlap with prenatal supplements with your healthcare professional. Excess preformed vitamin A during pregnancy can cause harm.",
+      "sources": [
+        "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"
+      ]
+    },
+    {
+      "ids": [
+        "niacin",
+        "copper",
+        "manganese"
+      ],
+      "es": "Si estás embarazada o dando pecho, revisa con tu profesional de salud los aportes combinados de suplementos y multivitamínicos antes de añadir un producto.",
+      "en": "If you are pregnant or breastfeeding, check the combined amounts from supplements and multivitamins with your healthcare professional before adding a product.",
+      "sources": [
+        "https://ods.od.nih.gov/factsheets/pregnancy-healthprofessional/",
+        "https://www.cdc.gov/breastfeeding-special-circumstances/hcp/diet-micronutrients/maternal-diet.html"
+      ]
+    }
+  ],
+  "verificacion": "Prueba de render ES/EN del aviso global en todas las fichas, prueba de los avisos específicos por ID y auditoría clínica del resto sin promover reviewed a true."
+}

@@ -1,0 +1,343 @@
+{
+  "estado": "borrador para revisión clínica y editorial",
+  "consulta": "2026-12-07",
+  "escala": {
+    "fuerte": "evidencia consistente para el uso definido",
+    "moderada": "apoyo condicionado por población o protocolo",
+    "limitada": "resultados mixtos o indirectos",
+    "insuficiente": "el uso formulado no está establecido por la fuente"
+  },
+  "alcance": "30 fichas de fitness seleccionadas por relevancia editorial. Una entrada por uso inicial; insuficiente no demuestra ineficacia.",
+  "fichas": [
+    {
+      "id": "creatine",
+      "evidenceByUse": [
+        {
+          "uso": "Fuerza y esfuerzos breves repetidos",
+          "nivel": "fuerte",
+          "nota": "Evidencia centrada en monohidrato.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "caffeine",
+      "evidenceByUse": [
+        {
+          "uso": "Resistencia aeróbica",
+          "nivel": "moderada",
+          "nota": "La respuesta depende del protocolo y tolerancia.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "whey-protein",
+      "evidenceByUse": [
+        {
+          "uso": "Masa muscular con entrenamiento de fuerza",
+          "nivel": "moderada",
+          "nota": "Contexto de proteína total y entrenamiento.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "casein",
+      "evidenceByUse": [
+        {
+          "uso": "Ventaja específica sobre otras proteínas",
+          "nivel": "limitada",
+          "nota": "La utilidad de cubrir ingesta no demuestra superioridad.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "soy-protein",
+      "evidenceByUse": [
+        {
+          "uso": "Aporte de proteína junto con fuerza",
+          "nivel": "moderada",
+          "nota": "Evidencia de proteína completa en contexto de ingesta total, no de superioridad.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "pea-protein",
+      "evidenceByUse": [
+        {
+          "uso": "Superioridad para ganancia muscular",
+          "nivel": "insuficiente",
+          "nota": "La fuente general no establece ventaja específica.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "rice-protein",
+      "evidenceByUse": [
+        {
+          "uso": "Superioridad para ganancia muscular",
+          "nivel": "insuficiente",
+          "nota": "La fuente general no establece ventaja específica.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "beta-alanine",
+      "evidenceByUse": [
+        {
+          "uso": "Esfuerzos intensos de duración intermedia",
+          "nivel": "moderada",
+          "nota": "Resultados heterogéneos y dependientes de la prueba.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "sodium-bicarbonate",
+      "evidenceByUse": [
+        {
+          "uso": "Esfuerzos intensos breves",
+          "nivel": "moderada",
+          "nota": "Resultados variables y efectos gastrointestinales.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "beet-root-powder",
+      "evidenceByUse": [
+        {
+          "uso": "Resistencia con nitrato dietético",
+          "nivel": "limitada",
+          "nota": "La evidencia de jugo con nitrato cuantificado no se transfiere automáticamente al polvo.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "bcaa",
+      "evidenceByUse": [
+        {
+          "uso": "Ganancia muscular adicional con proteína suficiente",
+          "nivel": "insuficiente",
+          "nota": "La evidencia no sostiene una ventaja clara.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "l-glutamine",
+      "evidenceByUse": [
+        {
+          "uso": "Mejorar fuerza o desempeño",
+          "nivel": "insuficiente",
+          "nota": "No hay apoyo claro para rendimiento.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "l-arginine",
+      "evidenceByUse": [
+        {
+          "uso": "Mejorar fuerza o resistencia",
+          "nivel": "insuficiente",
+          "nota": "Los estudios no muestran beneficio consistente.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "citrulline",
+      "evidenceByUse": [
+        {
+          "uso": "Rendimiento en fuerza o resistencia",
+          "nivel": "limitada",
+          "nota": "Ensayos pequeños y resultados inconsistentes.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "citrulline-malate",
+      "evidenceByUse": [
+        {
+          "uso": "Repeticiones en trabajo de fuerza",
+          "nivel": "limitada",
+          "nota": "La formulación y protocolos varían.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "hmb",
+      "evidenceByUse": [
+        {
+          "uso": "Fuerza y masa muscular",
+          "nivel": "limitada",
+          "nota": "Resultados heterogéneos según población y entrenamiento.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "hmb-free-acid",
+      "evidenceByUse": [
+        {
+          "uso": "Superioridad frente a otras formas de HMB",
+          "nivel": "insuficiente",
+          "nota": "La evidencia general de HMB no prueba ventaja de esta forma.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "betaine-anhydrous",
+      "evidenceByUse": [
+        {
+          "uso": "Fuerza y potencia",
+          "nivel": "limitada",
+          "nota": "Estudios pequeños con resultados contradictorios.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "creatine-hcl",
+      "evidenceByUse": [
+        {
+          "uso": "Superioridad frente a monohidrato",
+          "nivel": "insuficiente",
+          "nota": "No extrapolar resultados del monohidrato.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "creatine-nitrate",
+      "evidenceByUse": [
+        {
+          "uso": "Superioridad frente a monohidrato",
+          "nivel": "insuficiente",
+          "nota": "No extrapolar resultados del monohidrato.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "creatine-ethyl-ester",
+      "evidenceByUse": [
+        {
+          "uso": "Superioridad frente a monohidrato",
+          "nivel": "insuficiente",
+          "nota": "No extrapolar resultados del monohidrato.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "buffered-creatine",
+      "evidenceByUse": [
+        {
+          "uso": "Superioridad frente a monohidrato",
+          "nivel": "insuficiente",
+          "nota": "No extrapolar resultados del monohidrato.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "creatine-magnesium-chelate",
+      "evidenceByUse": [
+        {
+          "uso": "Superioridad frente a monohidrato",
+          "nivel": "insuficiente",
+          "nota": "No extrapolar resultados del monohidrato.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "creatine-citrate",
+      "evidenceByUse": [
+        {
+          "uso": "Superioridad frente a monohidrato",
+          "nivel": "insuficiente",
+          "nota": "No extrapolar resultados del monohidrato.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "creatine-malate",
+      "evidenceByUse": [
+        {
+          "uso": "Superioridad frente a monohidrato",
+          "nivel": "insuficiente",
+          "nota": "No extrapolar resultados del monohidrato.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "creatine-pyruvate",
+      "evidenceByUse": [
+        {
+          "uso": "Superioridad frente a monohidrato",
+          "nivel": "insuficiente",
+          "nota": "No extrapolar resultados del monohidrato.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "pre-workout-blend",
+      "evidenceByUse": [
+        {
+          "uso": "Mejorar el rendimiento con una mezcla genérica",
+          "nivel": "insuficiente",
+          "nota": "No extrapolar resultados de ingredientes aislados a proporciones y fórmulas distintas.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "electrolytes",
+      "evidenceByUse": [
+        {
+          "uso": "Rendimiento adicional en sesión corta",
+          "nivel": "limitada",
+          "nota": "El contexto de reposición depende de duración, calor y sudoración.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "maltodextrin",
+      "evidenceByUse": [
+        {
+          "uso": "Superioridad frente a otros carbohidratos",
+          "nivel": "insuficiente",
+          "nota": "La fuente no justifica una ventaja del ingrediente específico.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "dextrose",
+      "evidenceByUse": [
+        {
+          "uso": "Superioridad frente a otros carbohidratos",
+          "nivel": "insuficiente",
+          "nota": "La fuente no justifica una ventaja del ingrediente específico.",
+          "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    }
+  ]
+}
