@@ -53,7 +53,7 @@ function setup() {
     const res = await (h as Route)(new Request("https://w.test/x", { method: "POST", headers: { "Content-Type": "application/json", ...(await auth(who)) }, body: JSON.stringify(body) }), env as never, { now: () => clock }).catch((e: HttpError) => e);
     return res instanceof Response ? { status: res.status, data: (await res.json()) as Record<string, any> } : { status: res.status, code: res.code };
   };
-  const phones = { [A]: generateBoxKeys(random), [B]: generateBoxKeys(random) };
+  const phones: Record<string, ReturnType<typeof generateBoxKeys>> = { [A]: generateBoxKeys(random), [B]: generateBoxKeys(random) };
   return { d1, env, pub, program, call, phones };
 }
 
