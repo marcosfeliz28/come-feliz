@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { CoachClient, createCoachKeys } from "../../coach-app/src/core";
@@ -194,6 +195,28 @@ describe("Planes por hacer: 2 business days from the form (audit points 55/56)",
     expect(todoCountdown(svc({ state: "form_pending" }), intakeAt)).toBeNull();
     expect(todoCountdown(svc({ state: "delivered" }), intakeAt)).toBeNull();
     expect(todoCountdown(svc({ intakeAt: undefined }), intakeAt)).toBeNull();
+  });
+
+  it("the list and the plan colour the line alike: the colour rules beat the list row's muted `.msg small` (QA encargo 42)", () => {
+    expect(todoCountdown(svc(), Date.parse("2026-12-07T12:00:00-04:00"))!.className).toBe("due due-ok");
+    expect(todoCountdown(svc(), Date.parse("2026-12-09T09:00:00-04:00"))!.className).toBe("due due-soon");
+    expect(todoCountdown(svc(), Date.parse("2026-12-10T08:00:00-04:00"))!.className).toBe("due due-late");
+    const css = readFileSync(new URL("../../coach-app/src/renderer/style.css", import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    // Specificity as [classes, elements]; the rule colouring every <small> inside a list row.
+    const spec = (sel: string) => [(sel.match(/[.:][\w-]+/g) ?? []).length, (sel.replace(/[.:#][\w-]+/g, " ").match(/[a-z]+/gi) ?? []).length];
+    const beats = (a: number[], b: number[]) => a[0]! > b[0]! || (a[0] === b[0] && a[1]! >= b[1]!);
+    const rules = [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)].flatMap((m) => m[1]!.split(",").map((sel) => ({ sel: sel.trim(), body: m[2]! })));
+    const muted = rules.filter((r) => /(^|\s)small$/.test(r.sel) && /(^|;)\s*color\s*:/.test(r.body));
+    expect(muted.map((r) => r.sel)).toContain(".msg small");
+    for (const level of ["ok", "soon", "late"]) {
+      const rule = rules.find((r) => r.sel.includes(`.due-${level}`) && /color\s*:/.test(r.body));
+      expect(rule, level).toBeDefined();
+      for (const m of muted) expect(beats(spec(rule!.sel), spec(m.sel)), `${rule!.sel} vs ${m.sel}`).toBe(true);
+    }
+    // One function draws the line in both places.
+    const app = readFileSync(new URL("../../coach-app/src/renderer/app.ts", import.meta.url), "utf8");
+    expect(app.match(/dueLine\(s\)/g)).toHaveLength(2);
+    expect(app).toContain("class: due.className");
   });
 
   it("the oldest form first", () => {

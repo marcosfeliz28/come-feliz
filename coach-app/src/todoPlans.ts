@@ -201,7 +201,12 @@ export function draftHasContent(d: PlanDraft): boolean {
 
 /* ---------- delivery countdown: 2 business days from the form (audit points 55/56) ---------- */
 
-export type TodoCountdown = { text: string; level: DeliveryLevel; deadlineMs: number };
+/**
+ * `className` is the one class list the window puts on the line, in the list of «Planes por hacer» and inside the
+ * plan alike. Its colour rules (style.css) use two classes so the list row's `.msg small { color: muted }` cannot
+ * override them (QA encargo 42: the list showed the countdown without colour).
+ */
+export type TodoCountdown = { text: string; level: DeliveryLevel; deadlineMs: number; className: string };
 
 const DAY_NAMES = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 
@@ -212,7 +217,7 @@ export function todoCountdown(s: { state: string; intakeAt?: number | null }, no
   const [, m, d] = c.date.split('-');
   const day = DAY_NAMES[new Date(`${c.date}T12:00:00Z`).getUTCDay()];
   const left = c.level === 'late' ? `atrasado ${-c.hoursLeft} h` : c.hoursLeft < 1 ? 'vence en menos de 1 h' : `faltan ${c.hoursLeft} h`;
-  return { text: `Entregar a más tardar el ${day} ${d}/${m} (18:00) · ${left}`, level: c.level, deadlineMs: c.deadlineMs };
+  return { text: `Entregar a más tardar el ${day} ${d}/${m} (18:00) · ${left}`, level: c.level, deadlineMs: c.deadlineMs, className: `due due-${c.level}` };
 }
 
 /** «Por preparar» with the most urgent first (oldest deadline); the other groups keep the server's order. */

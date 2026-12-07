@@ -84,9 +84,10 @@ select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border
 /* Encryption notice inside each chat: it sat flush against the left edge (PC, 30 Nov). */
 .e2e-note { margin: 0 0 8px; padding: 0 16px; font-size: 13px; }
 .key-warning { border: 2px solid var(--danger); margin: 8px 0; }
-/* Delivery countdown in «Planes por hacer» (2 business days from the form): green, amber within 24 h, red when late. */
+/* Delivery countdown in «Planes por hacer» (2 business days from the form): green, amber within 24 h, red when late.
+   Two classes each, so in the list (a .msg row) they win over the muted colour of `.msg small` (QA encargo 42). */
 .due { font-weight: 600; }
-.due-ok { color: #2E6A4F; }
-.due-soon { color: #8A5A00; }
-.due-late { color: var(--danger); }
+.due.due-ok { color: #2E6A4F; }
+.due.due-soon { color: #8A5A00; }
+.due.due-late { color: var(--danger); }
 .checkin-photo { max-width: 220px; max-height: 300px; border-radius: 8px; object-fit: contain; }
