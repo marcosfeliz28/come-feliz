@@ -54,10 +54,10 @@ describe('planDelivery: 2 business days in Dominican time', () => {
 });
 
 describe('chat hours text (owner, 7 December 2026)', () => {
-  it('both languages say Monday to Friday, 9:00–18:00, Dominican time, as COACH_HOURS', () => {
-    expect(COACH_HOURS).toEqual({ firstDay: 1, lastDay: 5, open: 9, close: 18 });
-    expect(es.chat.hours).toBe('Respondemos de lunes a viernes, de 9:00 a 18:00 (hora de República Dominicana).');
-    expect(en.chat.hours).toBe('We reply Monday to Friday, 9:00 to 18:00 (Dominican Republic time).');
+  it('both languages give the coach hours (Mon–Fri 9–18, Sat 9–12, Sunday off), as COACH_HOURS', () => {
+    expect(COACH_HOURS).toEqual({ firstDay: 1, lastDay: 5, open: 9, close: 18, saturday: { open: 9, close: 12 } });
+    expect(es.chat.hours).toBe('Respondemos de lunes a viernes de 9:00 a 18:00 y los sábados de 9:00 a 12:00 (hora de República Dominicana). Domingo libre.');
+    expect(en.chat.hours).toBe('We reply Monday to Friday 9:00–18:00 and Saturdays 9:00–12:00 (Dominican Republic time). Closed on Sundays.');
   });
 
   it('the due date is kept per purchase', () => {

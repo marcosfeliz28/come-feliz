@@ -11,8 +11,11 @@ import { deliveryDeadline } from './refunds';
 /** The Dominican Republic is UTC−4 all year (no daylight saving time). */
 export const DR_OFFSET_MS = -4 * 3600 * 1000;
 
-/** Coach hours (owner, 7 December 2026): Monday to Friday, 9:00 to 18:00, Dominican time. */
-export const COACH_HOURS = { firstDay: 1, lastDay: 5, open: 9, close: 18 } as const;
+/**
+ * Coach hours (owner, 7 December 2026): Monday to Friday 9:00–18:00 and Saturday 9:00–12:00, Dominican time;
+ * Sunday off. Plan delivery still counts working days Monday to Friday only.
+ */
+export const COACH_HOURS = { firstDay: 1, lastDay: 5, open: 9, close: 18, saturday: { open: 9, close: 12 } } as const;
 
 const HOUR_MS = 3600 * 1000;
 

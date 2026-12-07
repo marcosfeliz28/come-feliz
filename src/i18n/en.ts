@@ -813,7 +813,7 @@ export const en: Translation = {
     pendingRetry: 'A message is awaiting confirmation. Retrying does not change what you are writing.',
     sending: 'Sending…',
     messagesLabel: 'Messages',
-    hours: 'We reply Monday to Friday, 9:00 to 18:00 (Dominican Republic time).'
+    hours: 'We reply Monday to Friday 9:00–18:00 and Saturdays 9:00–12:00 (Dominican Republic time). Closed on Sundays.',
   },
   checkin: {
     open: 'Send check-in',

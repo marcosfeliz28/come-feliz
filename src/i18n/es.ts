@@ -811,7 +811,7 @@ export const es = {
     pendingRetry: 'Hay un mensaje pendiente de confirmación. Reintentar no cambia lo que estás escribiendo.',
     sending: 'Enviando…',
     messagesLabel: 'Mensajes',
-    hours: 'Respondemos de lunes a viernes, de 9:00 a 18:00 (hora de República Dominicana).',
+    hours: 'Respondemos de lunes a viernes de 9:00 a 18:00 y los sábados de 9:00 a 12:00 (hora de República Dominicana). Domingo libre.',
   },
   checkin: {
     open: 'Enviar chequeo',
