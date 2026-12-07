@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack } from 'expo-router';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Image, Platform, Pressable, TextInput, useWindowDimensions, View } from 'react-native';
+import { FlatList, Platform, Pressable, TextInput, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { SupplementCategoryIcon } from '../components/SupplementCategoryIcon';
@@ -27,6 +27,7 @@ import { allSupplements, supplementById } from '../lib/supplementCatalog';
 import { webPressed } from '../lib/webA11y';
 import { categoryCounts, filterByEvidence, partitionByRisk, resolveFeatured, searchSupplements, sortByEvidence, SUPPLEMENT_CATEGORIES, SUPPLEMENT_EVIDENCE, supplementName, type Supplement, type SupplementCategory, type SupplementEvidence } from '../lib/supplements';
 import { CONTENT_MAX_WIDTH, type, useColors, useIsLight } from '../theme';
+import { ScreenImage } from '../components/ScreenImage';
 
 type RowProps = { id: string; title: string; meta: string; a11y: string; first: boolean };
 
@@ -126,7 +127,7 @@ const CategoryTile = memo(function CategoryTile({ category, name, count, a11y, s
       {/* The design's thumbnail: 13 radius, hairline border and the soft drop shadow (0 1 0 line, 0 3 6 shadow). */}
       <View style={{ width: size, height: size, borderRadius: 13, boxShadow: `0 1px 0 ${c.edBorder}, 0 3px 6px ${isLight ? '#183E3320' : '#00000055'}` }}>
         {photo ? (
-          <Image resizeMethod="resize"
+          <ScreenImage resizeMethod="resize"
             accessible={false}
             source={large ? photo.large : photo.small}
             style={{ width: size, height: size, borderRadius: 13, borderWidth: 1, borderColor: c.edBorder, backgroundColor: c.edChart }}

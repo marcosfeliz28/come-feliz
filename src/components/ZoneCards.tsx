@@ -1,9 +1,10 @@
-import { Image, Pressable, View, type ImageSourcePropType } from 'react-native';
+import { Pressable, View, type ImageSourcePropType } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { TRAINING_ZONES, type TrainingZone } from '../lib/trainingZones';
 import { font, radius, spacing, useColors } from '../theme';
 import { Text } from './typography';
+import { ScreenImage } from './ScreenImage';
 
 /* Static requires: each photo is a frame of an own exercise video (assets/zones/). 384 px is enough for the cards. */
 const PHOTOS: Record<TrainingZone, ImageSourcePropType> = {
@@ -43,7 +44,7 @@ export function ZoneCards({ counts, onSelect }: { counts: Record<TrainingZone, n
             })}
           >
             <View style={{ width: '100%', aspectRatio: 4 / 3, backgroundColor: c.surfaceAlt }}>
-              <Image resizeMethod="resize" source={PHOTOS[zone]} accessible={false} resizeMode="cover" style={{ width: '100%', height: '100%' }} />
+              <ScreenImage resizeMethod="resize" source={PHOTOS[zone]} accessible={false} resizeMode="cover" style={{ width: '100%', height: '100%' }} />
             </View>
             <View style={{ padding: spacing.md, gap: 2 }}>
               <Text

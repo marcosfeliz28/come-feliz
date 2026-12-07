@@ -4,13 +4,14 @@ import { useFocusEffect } from 'expo-router';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AppState, Image, Pressable, View } from 'react-native';
+import { AppState, Pressable, View } from 'react-native';
 
 import type { ExerciseMedia } from '../lib/exerciseVideos';
 import { useReducedMotion } from '../lib/motion';
 import { font, spacing } from '../theme';
 import { galaxy, galaxyRadius } from '../theme/galaxy';
 import { Text } from './typography';
+import { ScreenImage } from './ScreenImage';
 
 /** Background of the demonstration area: the videos' own dark. */
 const DEMO_BG = '#10201B';
@@ -77,7 +78,7 @@ function DemoBox({ children }: { children: ReactNode }) {
 }
 
 function Poster({ media }: { media: ExerciseMedia }) {
-  return <Image resizeMethod="resize" source={media.poster} resizeMode="contain" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }} accessible={false} />;
+  return <ScreenImage resizeMethod="resize" source={media.poster} resizeMode="contain" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }} accessible={false} />;
 }
 
 /** Mounted only for the active demo; «Retry» mounts a fresh player. */

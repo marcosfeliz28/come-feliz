@@ -34,6 +34,7 @@ import { useAddSession } from '../store/addSession';
 import { useApp } from '../store/app';
 import { usePlateDraft } from '../store/plateDraft';
 import { font, radius, spacing, type, typeSize, useColors, useIsLight } from '../theme';
+import { ScreenImage } from '../components/ScreenImage';
 
 type Tab = 'search' | 'recent' | 'favorites' | 'mine';
 
@@ -380,7 +381,7 @@ export default function AddScreen() {
     >
       {full ? (
         // The full-width «Arma tu plato» row carries its 3D object; as a lane chip it is the glyph.
-        <Image resizeMethod="resize" source={PAQUETE_OBJECTS.plato.row} style={{ width: REGISTRAR_ROW_ART, height: REGISTRAR_ROW_ART }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
+        <ScreenImage resizeMethod="resize" source={PAQUETE_OBJECTS.plato.row} style={{ width: REGISTRAR_ROW_ART, height: REGISTRAR_ROW_ART }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
       ) : chipObject(a.id) ? (
         <DecorImage source={chipObject(a.id)!} size={44} />
       ) : (
@@ -410,7 +411,7 @@ export default function AddScreen() {
         />
         {pendingUri ? (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-            <Image resizeMethod="resize"
+            <ScreenImage resizeMethod="resize"
               source={{ uri: pendingUri }}
               style={{ width: 88, height: 66, borderRadius: radius.md, backgroundColor: c.surfaceAlt }}
               resizeMode="cover"

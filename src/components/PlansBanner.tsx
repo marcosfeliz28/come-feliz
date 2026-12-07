@@ -1,13 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Image, Pressable, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
+import { Pressable, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
 
 import { cardTextColumn, shouldStackCard } from '../lib/coachLayout';
 
 import { CONTENT_MAX_WIDTH, font, spacing } from '../theme';
 import { galaxy, galaxyRadius } from '../theme/galaxy';
 import { Text } from './typography';
+import { ScreenImage } from './ScreenImage';
 
 const ART = require('../../assets/plans/reto-21.webp') as ImageSourcePropType;
 
@@ -25,7 +26,7 @@ export function PlansBanner() {
     [{ text: badge, size: font.meta, tracking: 1.6 }],
     fontScale,
   );
-  const art = <Image resizeMethod="resize" source={ART} accessible={false} style={{ width: 96, height: 48, borderRadius: 8 }} resizeMode="contain" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />;
+  const art = <ScreenImage resizeMethod="resize" source={ART} accessible={false} style={{ width: 96, height: 48, borderRadius: 8 }} resizeMode="contain" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />;
   const chevron = <Ionicons name="chevron-forward" size={20} color={galaxy.textMuted} />;
   return (
     <Pressable

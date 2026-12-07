@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Image, Pressable, StyleSheet, View, type ImageSourcePropType } from 'react-native';
+import { Pressable, StyleSheet, View, type ImageSourcePropType } from 'react-native';
 import { Text } from './typography';
 
 import { currentLocale } from '../i18n';
@@ -12,6 +12,7 @@ import { useApp } from '../store/app';
 import { font, radius, spacing, useColors } from '../theme';
 import { TOOL_OBJECTS } from './approvedObjects';
 import { Card, SectionTitle, type IconName } from './ui';
+import { ScreenImage } from './ScreenImage';
 
 /**
  * Hoy avanzado: the tools that only Avanzado shows, each a row that opens its screen. The fast's
@@ -116,7 +117,7 @@ function ToolRow({
       {/* A 56 cell for every row, so the texts line up whether the leading mark is an approved object picture or an icon tile. */}
       <View style={{ width: 56, height: 56, alignItems: 'center', justifyContent: 'center' }}>
         {image ? (
-          <Image resizeMethod="resize" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 56, height: 56 }} />
+          <ScreenImage resizeMethod="resize" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 56, height: 56 }} />
         ) : (
           <View style={{ width: 44, height: 44, borderRadius: radius.lg, backgroundColor: active ? c.primary : c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}>
             <Ionicons name={icon} size={22} color={active ? c.onPrimary : c.primary} />

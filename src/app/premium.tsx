@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Image, Platform, View } from 'react-native';
+import { Alert, Platform, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { PhotoPackCard } from '../components/PhotoPackCard';
@@ -17,6 +17,7 @@ import { loadProducts, PAID_TIERS, purchase, purchasesAvailable, restore, type P
 import { coachTimeActive, hasFeature, tierRank } from '../lib/tiers';
 import { useApp, useTier } from '../store/app';
 import { font, radius, spacing, useColors } from '../theme';
+import { ScreenImage } from '../components/ScreenImage';
 
 /**
  * Plans (redesign of 2 October 2026, PLA01–PLA03): Básico, Plus and Coach with what each brings and
@@ -132,7 +133,7 @@ export default function PremiumScreen() {
         return (
           // As on board 5: the icon on the left; name with its status (or price) on the right, and the benefits under them.
           <Card key={plan} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md }}>
-            <Image resizeMethod="resize"
+            <ScreenImage resizeMethod="resize"
               source={PLAN_PHOTOS[plan]}
               accessible={false}
               accessibilityElementsHidden

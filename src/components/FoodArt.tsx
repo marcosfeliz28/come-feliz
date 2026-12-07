@@ -1,5 +1,5 @@
 import { memo, useReducer } from 'react';
-import { Image, View, type ImageSourcePropType, type StyleProp, type ViewStyle } from 'react-native';
+import { View, type ImageSourcePropType, type StyleProp, type ViewStyle } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
 import type { FoodArtKind } from '../lib/foodArt';
@@ -9,6 +9,7 @@ import { foodArtXml } from './foodArtXml';
 import { FOOD_PHOTOS, type FoodPhotoFiles } from './foodPhotos';
 import { FOOD_ART_PHOTOS } from './higgsfieldFotos';
 import { FOOD_PHOTOS_BY_FOOD } from './foodPhotosByFood';
+import { ScreenImage } from './ScreenImage';
 
 /** The two files of a food's photo: its own, else that of its kind. */
 function filesFor(photo: FoodPhotoMatch | null | undefined): FoodPhotoFiles | undefined {
@@ -67,7 +68,7 @@ export const FoodArt = memo(function FoodArt({
       style={[{ width, height: h, borderRadius: rounded, overflow: 'hidden', backgroundColor: '#F1E7D6' }, style]}
     >
       {source && !failed.has(id) ? (
-        <Image resizeMethod="resize"
+        <ScreenImage resizeMethod="resize"
           source={source}
           accessible={false}
           style={{ width, height: h }}

@@ -41,7 +41,10 @@ describe('accessibility of components', () => {
   it('every Image is labelled or hidden from assistive tech', () => {
     const bad: string[] = [];
     for (const f of files) {
-      for (const { tag, line } of openingTags(readFileSync(join(dir, f), 'utf8'), 'Image')) {
+      const src = readFileSync(join(dir, f), 'utf8');
+      // ScreenImage forwards the caller's props to Image; the callers' <ScreenImage> tags are checked instead.
+      for (const { tag, line } of [...openingTags(src, 'Image'), ...openingTags(src, 'ScreenImage')]) {
+        if (f === 'ScreenImage.tsx' && tag === '<Image {...props} /') continue;
         if (!/accessible=\{false\}|accessibilityLabel|importantForAccessibility/.test(tag)) bad.push(`${f}:${line}`);
       }
     }

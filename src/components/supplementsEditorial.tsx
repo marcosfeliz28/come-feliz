@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Children, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, Pressable, useWindowDimensions, View, type ImageSourcePropType, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { Pressable, useWindowDimensions, View, type ImageSourcePropType, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BRAND } from '../config';
@@ -10,6 +10,7 @@ import { CONTENT_MAX_WIDTH, font, isWide, readingWidth, titleType, type, typeSiz
 import { DisplayText } from './editorial';
 import { useStackedHeader } from './useStackedHeader';
 import { Text } from './typography';
+import { ScreenImage } from './ScreenImage';
 
 /*
  * Building blocks of the supplements screens (catalog and entry), built to Marcos's approved designs of 27 Nov 2026
@@ -250,7 +251,7 @@ export function SuppPhoto({ source, caption }: { source: ImageSourcePropType; ca
   return (
     <View style={{ marginBottom: 22 }}>
       <View style={{ overflow: 'hidden', borderRadius: 17, backgroundColor: c.edChart, width: side, height: side }}>
-        <Image resizeMethod="resize" accessible={false} source={source} resizeMode="contain" style={{ width: side, height: side }} />
+        <ScreenImage resizeMethod="resize" accessible={false} source={source} resizeMode="contain" style={{ width: side, height: side }} />
       </View>
       <Meta style={{ marginTop: 7 }}>{caption}</Meta>
     </View>

@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
-import { Image, Platform, Pressable, View, useWindowDimensions, type ImageSourcePropType } from 'react-native';
+import { Platform, Pressable, View, useWindowDimensions, type ImageSourcePropType } from 'react-native';
 
 import { BRAND } from '../config';
 import type { StartTab } from '../lib/plans';
@@ -10,6 +10,7 @@ import { GBody, GButton, GalaxyScreen, GTitle, HeartbeatLine, Medallion } from '
 import { LogoCEntrance } from './LogoCEntrance';
 import { D1_CAMINATA, D1_COMPACT_BELOW, D1_RATIO } from './paqueteUnico';
 import { Text } from './typography';
+import { ScreenImage } from './ScreenImage';
 
 const MEDAL_PLAN = require('../../assets/plans/medalla-plan.webp') as ImageSourcePropType;
 const MEDAL_COUNTER = require('../../assets/plans/medalla-contador.webp') as ImageSourcePropType;
@@ -81,7 +82,7 @@ function WelcomePhoto() {
   const size = width < D1_COMPACT_BELOW ? 'compact' : 'large';
   return (
     <View accessible={false} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={{ width: '100%', maxWidth: 440, alignSelf: 'center', aspectRatio: D1_RATIO[size] }}>
-      <Image resizeMethod="resize"
+      <ScreenImage resizeMethod="resize"
         testID="welcome-d1-photo"
         source={D1_CAMINATA[light ? 'light' : 'dark'][size]}
         accessible={false}

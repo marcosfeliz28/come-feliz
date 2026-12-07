@@ -11,6 +11,7 @@ import { Button, Card, EmptyState, ErrorNote, IconButton, InfoNote, Screen, Sect
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
 import { formatDateLong, formatDateShort } from '../lib/format';
+import { withHeavyMediaReleased } from '../lib/heavyMedia';
 import { loadKeepingData } from '../lib/loadGuard';
 import { addProgressPhoto, deleteProgressPhoto, listProgressPhotos, type ProgressPhoto } from '../lib/progressPhotos';
 import { font, radius, spacing, useColors } from '../theme';
@@ -77,7 +78,7 @@ export default function ProgressPhotosScreen() {
   const save = async (photo: ProgressPhoto) => {
     try {
       if (!(await Sharing.isAvailableAsync())) throw new Error('sharing_unavailable');
-      await Sharing.shareAsync(photo.uri, { mimeType: 'image/jpeg', UTI: 'public.jpeg', dialogTitle: t('progressPhotos.saveTitle') });
+      await withHeavyMediaReleased(() => Sharing.shareAsync(photo.uri, { mimeType: 'image/jpeg', UTI: 'public.jpeg', dialogTitle: t('progressPhotos.saveTitle') }));
     } catch {
       Alert.alert(t('progressPhotos.saveFailed'));
     }

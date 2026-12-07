@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, View, useWindowDimensions } from 'react-native';
+import { View, useWindowDimensions } from 'react-native';
 
 import { sw15ApprovedPoses, sw15ExercisePoses } from '../lib/sw15ExerciseDetail';
 import { DEFAULT_CHARACTER, ownExerciseVideo, videoUnderReview } from '../lib/exerciseVideos';
@@ -9,6 +9,7 @@ import type { Locale } from '../lib/types';
 import { spacing, useColors } from '../theme';
 import { ExerciseDemo, useDemoSlot } from './ExerciseDemo';
 import { Card, SectionTitle, Small } from './ui';
+import { ScreenImage } from './ScreenImage';
 
 export function Sw15ExerciseMedia({ id, label, locale }: { id: string; label: string; locale: Locale }) {
   const { t } = useTranslation();
@@ -39,7 +40,7 @@ export function Sw15ExerciseMedia({ id, label, locale }: { id: string; label: st
             <Card key={position} style={{ flex: 1, minWidth: 0, gap: spacing.sm }}>
               <SectionTitle>{title}</SectionTitle>
               {pose && !failed[position] ? (
-                <Image resizeMethod="resize" source={pose.source} onError={() => setFailed((old) => ({ ...old, [position]: true }))} accessible accessibilityLabel={pose.alt[locale]} resizeMode="contain" style={{ width: '100%', height: 'auto', aspectRatio: pose.aspectRatio, borderRadius: 10, backgroundColor: colors.surfaceAlt }} />
+                <ScreenImage resizeMethod="resize" source={pose.source} onError={() => setFailed((old) => ({ ...old, [position]: true }))} accessible accessibilityLabel={pose.alt[locale]} resizeMode="contain" style={{ width: '100%', height: 'auto', aspectRatio: pose.aspectRatio, borderRadius: 10, backgroundColor: colors.surfaceAlt }} />
               ) : (
                 <View style={{ minHeight: 56, justifyContent: 'center', padding: spacing.sm, borderWidth: 1, borderColor: colors.border, borderRadius: 8, backgroundColor: colors.surfaceAlt }}>
                   <Small>{unavailable}</Small>
@@ -59,7 +60,7 @@ export function Sw15ExerciseMedia({ id, label, locale }: { id: string; label: st
       {media && motionReduced && (
         // Reduce motion: the video's still, no player (as in the routine in progress).
         <Card style={{ gap: spacing.sm }}>
-          <Image resizeMethod="resize" source={media.poster} resizeMode="contain" accessible={false} style={{ width: '100%', height: 'auto', aspectRatio: 16 / 9, borderRadius: 12, backgroundColor: colors.surfaceAlt }} />
+          <ScreenImage resizeMethod="resize" source={media.poster} resizeMode="contain" accessible={false} style={{ width: '100%', height: 'auto', aspectRatio: 16 / 9, borderRadius: 12, backgroundColor: colors.surfaceAlt }} />
         </Card>
       )}
     </View>

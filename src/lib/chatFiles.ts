@@ -3,6 +3,7 @@ import * as Sharing from 'expo-sharing';
 import { Platform } from 'react-native';
 
 import { cleanPdfName } from './chatPdf';
+import { withHeavyMediaReleased } from './heavyMedia';
 
 /*
  * Opening and saving the PDFs Marcos sends (docs/CHAT_PLANES_PDF.md). Everything that touches the device is here.
@@ -49,7 +50,8 @@ async function share(name: string, bytes: Uint8Array, title: string): Promise<Pd
     if (!(await Sharing.isAvailableAsync())) return 'unavailable';
     file = cacheFile(name);
     file.write(bytes);
-    await Sharing.shareAsync(file.uri, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf', dialogTitle: title });
+    const uri = file.uri;
+    await withHeavyMediaReleased(() => Sharing.shareAsync(uri, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf', dialogTitle: title }));
     return 'ok';
   } finally {
     // Android's viewer may still be reading the file when the call returns: it is removed on leaving the chat or at the next start.

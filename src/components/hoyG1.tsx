@@ -1,13 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useId, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { font } from '../theme';
 import { Text } from './typography';
 import { useTextScale } from './ui';
+import { ScreenImage } from './ScreenImage';
 
 /**
  * G1 «Tu día, de un vistazo» (ChatGPT, paquete único 30 Nov 2026, G/G1-tu-dia-final.css + SPEC-G.md): Hoy opens with the G2 photo of a
@@ -159,7 +160,7 @@ export function HoyG1Top({
           setBox((b) => (b && b.w === w && b.h === h ? b : { w, h }));
         }}
         style={{ minHeight, backgroundColor: HERO_GREEN, overflow: 'hidden', justifyContent: 'space-between', paddingTop: insets.top + (compact ? 12 : 16), paddingBottom: G1_SIZES.overlap + 12 }}>
-        <Image resizeMethod="resize" source={G2_PHOTO} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" resizeMode="cover" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, width: box?.w ?? '100%', height: box?.h ?? minHeight }} />
+        <ScreenImage resizeMethod="resize" source={G2_PHOTO} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" resizeMode="cover" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, width: box?.w ?? '100%', height: box?.h ?? minHeight }} />
         <HeroShade width={box?.w ?? width} height={box?.h ?? minHeight} />
         <View style={{ flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', paddingLeft: compact ? 16 : 20, paddingRight: compact ? 12 : 16, columnGap: 8 }}>
           <Text

@@ -1,11 +1,16 @@
-# Memoria en Android (A1 de los encargos QA 39 y 41)
+# Memoria en Android (A1 de los encargos QA 39 y 41, P1 del 44)
 
 **Problema.** En el ZTE Z2473 (4 GB) Android cierra la app por falta de memoria (`LOW_MEMORY`, RSS 550 MB) cuando se abre
 otra app encima: el visor de PDF de Drive, el selector de archivos de la restauración o Maestro. Base del encargo 38: PSS
 176 → 287 MB y RSS 284 → 399 MB en tres pantallas, sin bajar.
 
-**Estado: reducido, no comprobado en el teléfono.** Hay que repetir `dumpsys meminfo` (mismo recorrido del encargo 38 y,
-después, el PDF y el selector de archivos) antes de darlo por resuelto. Las cifras de abajo son estimaciones.
+**Estado: segunda tanda (encargo 44) hecha, no comprobada en el teléfono ni compilada aquí** (no hay SDK de Android en
+este entorno: el `MainApplication.kt` generado se revisó a mano tras un `expo prebuild` en una copia temporal). Hay que
+seguir «Cómo comprobarlo en el teléfono», abajo, antes de darlo por resuelto. Las cifras son estimaciones.
+
+Encargo 44 (ZTE Z2473, candidata-10): PSS 185 MB al arrancar, 267 MB tras Mapa → Glúteos → ficha y **307 MB de vuelta en
+Hoy, sin bajar**; Android cerró la QA (`LOW_MEMORY`, RSS ≈ 476 MB) con el visor de PDF de Drive o el selector de archivos
+abiertos.
 
 ## Dónde se va la memoria
 
@@ -52,14 +57,58 @@ En el recorrido del encargo 38 (Inicio → Hoy → Registrar → Mapa corporal) 
 bitmaps. Una ficha de ejercicio ahorra unos 13 MB y cada pantalla con fotos de comida o suplementos, unos 4 MB por foto a
 la vista. Además, la caché de Fresco guarda muchas más imágenes en el mismo espacio, así que se decodifica menos.
 
-## Pendiente (código nativo, no se puede compilar en este entorno)
+## Encargo 44: qué se añadió
 
-1. **Vaciar la caché de Fresco en `onTrimMemory`.** Al pasar a segundo plano (`TRIM_MEMORY_UI_HIDDEN` o un nivel mayor)
-   y en `onLowMemory`, llamar a `Fresco.getImagePipeline().clearMemoryCaches()`. Se hace con un módulo local de Expo cuyo
-   `ApplicationLifecycleListener.onCreate` registre un `ComponentCallbacks2`. Es lo que de verdad libera memoria antes del
-   visor de PDF y del selector de archivos (punto 7 del encargo 41): desde JS no hay forma de vaciar la caché de Fresco.
-2. Como alternativa, valorar `expo-image` (caché con `memory` / `disk` y `allowDownscaling`). Es una dependencia nueva y
-   habría que añadirla con `npx expo install`.
+Todas las pantallas viven en un solo Stack nativo (`src/app/_layout.tsx` y `(tabs)/_layout.tsx`, que también es un Stack;
+la barra inferior es `GlobalBottomNav` con `router.navigate`). Las pantallas de debajo de la actual siguen montadas con
+sus imágenes decodificadas, y Fresco solo puede soltar de su caché los bitmaps que ninguna vista usa.
+
+1. **`plugins/withLowMemoryRelief.js`** (en todas las variantes, QA incluida; no cambia identidad ni permisos). Añade al
+   `MainApplication.kt` generado:
+   - `onTrimMemory(level)`: desde `TRIM_MEMORY_UI_HIDDEN` (la app deja de verse: el visor de PDF o el selector la tapan) o
+     un nivel mayor, `Fresco.getImagePipeline().clearMemoryCaches()`;
+   - `onLowMemory()`: lo mismo;
+   - protegido con `FrescoModule.hasBeenInitialized()` (la marca de React Native, que inicializa Fresco de forma diferida)
+     y un `try/catch`: liberar memoria nunca debe cerrar la app.
+   Es idempotente (comentario `@generated withLowMemoryRelief`) y falla con un error claro si la plantilla de Expo cambia,
+   en vez de saltarse el cambio. Prueba: `src/lib/__tests__/lowMemoryRelief.test.ts` (sobre la plantilla del SDK 57);
+   `scripts/check-qa-config.cjs` comprueba que está en las cuatro variantes.
+2. **`ScreenImage`** (`src/components/ScreenImage.tsx`, `src/lib/heavyMedia.ts`), **solo en Android** (en iOS la
+   pantalla de debajo se ve al deslizar hacia atrás, y ni iOS ni la web tienen este problema). Las 46 imágenes del paquete con
+   `resizeMethod="resize"` (mapa corporal, fotos y miniaturas de ejercicios, listas de zonas, fotos editoriales, de comida
+   y de suplementos) se dibujan solo mientras se pueden ver. Si no, queda una caja vacía con el mismo estilo (nada se
+   mueve) y el bitmap se suelta:
+   - mientras su pantalla está debajo de otra, a los 600 ms de perder el foco (la transición termina antes, así que no se
+     ve el hueco) y vuelve al recuperar el foco. El estado de la pantalla (desplazamiento, zona elegida) se conserva;
+   - mientras otra app está abierta encima: `withHeavyMediaReleased` envuelve el visor de PDF (`libraryPdfIntent.ts`), el
+     selector de archivos de la restauración (`files.ts`, `pickJsonFile`) y las hojas de compartir (`files.ts`,
+     `chatFiles.ts`, `share.tsx`, `progress-photos.tsx`). El visor de PDF se abre en su propia tarea y la llamada vuelve en
+     seguida, así que ahí las imágenes siguen soltadas hasta que la app vuelve al primer plano (o 2 s si nada la tapó).
+     La otra app se abre 80 ms después de soltarlas: Fabric deja de aplicar cambios a las vistas nativas en cuanto la
+     actividad se pausa (`FabricUIManager.onHostPause`), así que hay que dibujar el cambio antes. Efecto visible: las
+     fotos de la pantalla actual desaparecen un instante antes de abrirse el visor, y con la hoja de compartir (que se
+     abre encima, con la app aún visible) se ven cajas vacías mientras está abierta.
+   Así, cuando llega `onTrimMemory(UI_HIDDEN)`, casi ningún bitmap está en uso y la caché se vacía de verdad.
+   Pruebas: `src/components/__tests__/screenImage.test.tsx` (la imagen y el atlas del mapa se desmontan al perder el foco
+   y vuelven al recuperarlo; se sueltan con el visor abierto). Las pruebas de accesibilidad revisan también `<ScreenImage>`.
+
+**Lo que no se hizo, y por qué:**
+
+- **Caché de bitmaps más pequeña (limitación principal).** React Native sí deja pasar una configuración (`PackageList(this, MainPackageConfig(…))`),
+  pero la suya (`FrescoModule.getDefaultConfigBuilder`) pide un `ReactContext`, que no existe aún en
+  `MainApplication`, y usa un `ReactOkHttpNetworkFetcher` interno. Una configuración hecha a mano perdería
+  `DownsampleMode.AUTO` (del que depende `resizeMethod="resize"`), el XML binario y las cookies. Sin compilar aquí, no
+  compensa. Tampoco hay forma de vaciar la caché desde JS. Consecuencia: **la fila «después, en Hoy» del encargo 44
+  (307 MB en primer plano) puede seguir casi igual**: los bitmaps soltados quedan en la caché de Fresco hasta su máximo
+  (≈ ¼ del heap de Java) mientras la app está delante. Lo que baja es la memoria con la app tapada (visor, selector), que
+  es cuando Android la cierra.
+- **`freezeOnBlur` / `detachInactiveScreens`.** `detachInactiveScreens` es del Stack de JS y de las pestañas; aquí todo es
+  Stack nativo y no hay `Tabs`. `freezeOnBlur` solo detiene los renders de las pantallas de debajo, no libera memoria, y
+  congelaría la pantalla justo antes del render que suelta sus imágenes (los 600 ms de `ScreenImage`). Se deja apagado.
+- **Un método nativo para vaciar la caché desde JS.** No hace falta: `UI_HIDDEN` llega en cuanto el visor o el selector
+  tapan la app. Excepción: la hoja de compartir de Android es una ventana encima que no oculta la app, así que hasta que
+  se elige un destino no hay `UI_HIDDEN` (las imágenes sí se sueltan, pero la caché se vacía al abrirse el destino).
+- **`expo-image`**: sería una dependencia nueva (`npx expo install`).
 
 ## Videos que se añaden al APK (QA 41)
 
@@ -68,11 +117,23 @@ unos **+12,6 MiB**. Solo la QA lleva además los 50 clips de los presentadores d
 pósteres, unos **+28 MiB**): siguen fuera de la tienda mientras falte el consentimiento escrito de la presentadora. Los
 videos no ocupan memoria hasta que se reproducen: el reproductor se crea solo para la demo activa.
 
-## Cómo medir
+## Cómo comprobarlo en el teléfono
 
 ```bash
-adb shell dumpsys meminfo com.marcosfeliz.comefeliz.qa | head -40   # PSS/RSS y «Graphics»
+PKG=com.marcosfeliz.comefeliz.qa
+adb shell dumpsys meminfo $PKG | sed -n '1,40p'      # «TOTAL PSS», «TOTAL RSS» y la fila «Graphics»/«Native Heap»
+adb shell dumpsys meminfo $PKG | grep -E 'TOTAL (PSS|RSS)'
 ```
 
-Mide en reposo en Inicio, tras Hoy, tras Registrar «arroz» y tras el Mapa corporal → Pectoral. Luego abre el PDF de prueba
-y vuelve atrás: la app debe seguir viva.
+1. Arranque en frío, 15 s en Inicio: anota PSS/RSS.
+2. Mapa → Glúteos → ficha (Puente de glúteos): anota. Luego Hoy y anota. El atlas y las fotos de la ficha dejan de
+   dibujarse 0,6 s después de salir, pero en primer plano siguen en la caché de Fresco hasta su máximo, así que aquí
+   puede bajar poco: lo que importa es el paso 3.
+3. Con la app en Hoy, pulsa Inicio del teléfono y espera 2–3 s (llega `onTrimMemory(UI_HIDDEN)`): `dumpsys meminfo`
+   debe dar bastante menos PSS que en primer plano (la caché de Fresco vacía). También se puede forzar, con la app ya en
+   segundo plano (pulsa Inicio antes; Android no lo acepta para la app en primer plano):
+   `adb shell am send-trim-memory $PKG HIDDEN` (`RUNNING_LOW` no vacía nada: solo cuentan `UI_HIDDEN` y mayores).
+4. Diagnóstico técnico → «Abrir PDF de prueba (QA)» tres veces, y Ajustes → «Restaurar respaldo del dispositivo» dos
+   veces sin `am kill-all`: la app debe seguir viva al volver (`adb logcat -b events | grep am_kill` no debe mostrar
+   `LOW_MEMORY` para `$PKG`). Mientras el visor está abierto: `dumpsys meminfo $PKG` y anota.
+5. Al volver, las imágenes reaparecen (se decodifican otra vez desde el APK: un instante en blanco es lo esperado).

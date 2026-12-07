@@ -13,6 +13,7 @@ import { BRAND } from '../config';
 import { getEntriesForDate, listLoggedDays } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { dateParam, todayKey } from '../lib/dates';
+import { withHeavyMediaReleased } from '../lib/heavyMedia';
 import { loadKeepingData } from '../lib/loadGuard';
 import { formatDateFull, formatDateLong, formatNumber } from '../lib/format';
 import { sumTotals } from '../lib/nutrition';
@@ -90,7 +91,8 @@ export default function ShareScreen() {
         link.click();
       } else {
         if (!(await Sharing.isAvailableAsync())) throw new Error('sharing_unavailable');
-        await Sharing.shareAsync(uri, { mimeType: 'image/png', UTI: 'public.png', dialogTitle: t('share.title') });
+        const captured = uri;
+        await withHeavyMediaReleased(() => Sharing.shareAsync(captured, { mimeType: 'image/png', UTI: 'public.png', dialogTitle: t('share.title') }));
       }
     } catch (e) {
       console.warn('Share card failed', e);

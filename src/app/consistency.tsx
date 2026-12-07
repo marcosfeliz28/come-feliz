@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, Platform, Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
+import { Platform, Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
 import { Text } from '../components/typography';
 
 import { LeafArt } from '../components/LeafArt';
@@ -19,6 +19,7 @@ import { buildDays, periodStats, rollingPeriods, type DayData, type PeriodStats 
 import { computeProtectedStreak, type Streak } from '../lib/streak';
 import { useApp } from '../store/app';
 import { font, isWide, radius, spacing, titleType, typeSize, useColors, useScheme } from '../theme';
+import { ScreenImage } from '../components/ScreenImage';
 
 /**
  * «Tu constancia»: habits seen in the user's own data (days logged, complete, with the water goal
@@ -272,7 +273,7 @@ function BadgeCard({ badge }: { badge: Badge }) {
       }}
     >
       {/* Earned: the photograph in full color. Not yet: the same photograph faded and desaturated (the text below says the state). */}
-      <Image resizeMethod="resize"
+      <ScreenImage resizeMethod="resize"
         source={BADGE_PHOTOS[badge.id]}
         accessible={false}
         accessibilityElementsHidden

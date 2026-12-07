@@ -8,6 +8,7 @@ import { edType, FONT_FAMILY, isWide, useColors, useIsLight } from '../theme';
 import { CoverPhoto, DisplayText, ED, EdCard, EdSectionTitle } from './editorial';
 import { ED_PHOTOS } from './editorialPhotos';
 import { Text } from './typography';
+import { ScreenImage } from './ScreenImage';
 
 /** The band that holds ChatGPT's approved photo of «Ajustes» (10: phone, glass and notebook), in the dark design. */
 export function SettingsPhotoBand() {
@@ -107,7 +108,7 @@ export function SettingsRow({
       {cell ? (
         <View style={{ width: 56, height: 56, alignItems: 'center', justifyContent: 'center' }}>
           {image ? (
-            <Image resizeMethod="resize" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 56, height: 56 }} />
+            <ScreenImage resizeMethod="resize" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 56, height: 56 }} />
           ) : (
             <Ionicons name={icon} size={28} color={c.text} />
           )}
@@ -158,7 +159,7 @@ export function SystemSettingRow({
     >
       {image ? (
         <View style={{ width: 56, height: 56, alignItems: 'center', justifyContent: 'center' }}>
-          <Image resizeMethod="resize" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 56, height: 56 }} />
+          <ScreenImage resizeMethod="resize" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 56, height: 56 }} />
         </View>
       ) : (
         <Ionicons name={icon} size={28} color={c.text} accessible={false} importantForAccessibility="no" />

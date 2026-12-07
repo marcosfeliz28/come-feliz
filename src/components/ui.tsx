@@ -3,7 +3,6 @@ import { Children, createContext, useContext, useState, type ComponentProps, typ
 import type React from 'react';
 import {
   ActivityIndicator,
-  Image,
   type ImageSourcePropType,
   PixelRatio,
   Platform,
@@ -27,6 +26,7 @@ import { webPressed } from '../lib/webA11y';
 import { CONTENT_MAX_WIDTH, DENSITY, font, isWide, radius, screenPadding, spacing, TOUCH, typeSize, useColors, useIsLight, WIDE_CONTENT_MAX_WIDTH } from '../theme';
 import { EMPTY_OBJECT_SIZE, type EmptyObject } from './approvedObjects';
 import { Text, TextInput } from './typography';
+import { ScreenImage } from './ScreenImage';
 
 export type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -137,7 +137,7 @@ export function LeadCell({ image, children }: { image?: ImageSourcePropType; chi
   return (
     <View style={{ width: LEAD_CELL, height: image ? LEAD_CELL : undefined, alignItems: 'center', justifyContent: 'center' }}>
       {image ? (
-        <Image resizeMethod="resize"
+        <ScreenImage resizeMethod="resize"
           accessible={false}
           accessibilityElementsHidden
           importantForAccessibility="no-hide-descendants"
@@ -155,7 +155,7 @@ export function LeadCell({ image, children }: { image?: ImageSourcePropType; chi
 /** A decorative object picture of `size` dp (hidden from screen readers; the text label always sits next to it). */
 export function DecorImage({ source, size = LEAD_CELL }: { source: ImageSourcePropType; size?: number }) {
   return (
-    <Image resizeMethod="resize"
+    <ScreenImage resizeMethod="resize"
       accessible={false}
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
@@ -771,7 +771,7 @@ export function EmptyState({
   return (
     <View style={{ alignItems: 'center', gap: spacing.md, paddingVertical: spacing.xxl, paddingHorizontal: spacing.md }}>
       {object ? (
-        <Image resizeMethod="resize"
+        <ScreenImage resizeMethod="resize"
           accessible={false}
           accessibilityElementsHidden
           importantForAccessibility="no-hide-descendants"

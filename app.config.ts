@@ -167,6 +167,9 @@ const config: ExpoConfig = {
     ['expo-video', { supportsBackgroundPlayback: false, supportsPictureInPicture: false }],
     // The phone's own backup on Android: only the diary, encrypted; photos only phone to phone.
     './plugins/withBackupRules',
+    // Android: empties the image memory cache (Fresco) when the app is hidden or memory runs low, so the system does
+    // not kill it behind the PDF viewer or the file picker (docs/MEMORIA_ANDROID.md). Every variant, QA included.
+    './plugins/withLowMemoryRelief',
     [
       'expo-splash-screen',
       {

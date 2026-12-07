@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Image, Pressable, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { SELECTION_POSES } from '../data/higgsfieldSelection';
 import { SW15_APPROVED_CATALOG_POSES } from '../data/sw15ApprovedCatalogPoses';
@@ -7,6 +7,7 @@ import { ESPALDA_V21_THUMBS } from '../data/espaldaV21Thumbs';
 import type { OwnExercise } from '../lib/ownExercises';
 import { font, spacing, type, typeSize, useColors } from '../theme';
 import { Text } from './typography';
+import { ScreenImage } from './ScreenImage';
 
 export function Sw15ExerciseLibraryRow({
   exercise,
@@ -51,7 +52,7 @@ export function Sw15ExerciseLibraryRow({
         style={{ width: 52, height: 52, borderRadius: 12, justifyContent: 'center', alignItems: 'center', overflow: 'hidden', backgroundColor: c.primarySoft }}
       >
         {image ? (
-          <Image resizeMethod="resize" source={image} accessible={false} resizeMode="cover" style={{ width: 52, height: 52 }} />
+          <ScreenImage resizeMethod="resize" source={image} accessible={false} resizeMode="cover" style={{ width: 52, height: 52 }} />
         ) : (
           <Ionicons name="barbell-outline" size={22} color={c.primary} accessible={false} importantForAccessibility="no" />
         )}

@@ -2,6 +2,7 @@
 import { Platform } from 'react-native';
 
 import { clearChatPdfCache, viewChatPdf } from '../chatFiles';
+import { LAUNCH_DELAY_MS } from '../heavyMedia';
 
 /*
  * The decrypted PDF kept for the system viewer (src/lib/chatFiles.ts, audit S03): deleted when the share ends, not
@@ -90,7 +91,8 @@ describe('decrypted PDF in the cache', () => {
     let release: () => void = () => undefined;
     mockShare = () => new Promise<void>((resolve) => (release = resolve));
     const open = viewChatPdf('dieta.pdf', PDF, 'Tu dieta');
-    await new Promise((r) => setTimeout(r, 0));
+    // On Android the share sheet opens once the app's images are let go (src/lib/heavyMedia.ts, LAUNCH_DELAY_MS).
+    await new Promise((r) => setTimeout(r, LAUNCH_DELAY_MS + 20));
     expect(cached()).toHaveLength(1);
     clearChatPdfCache(); // leaving the chat meanwhile
     expect(cached()).toHaveLength(1); // not removed under the viewer

@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
-import { Animated, Easing, Image, Pressable, View, type ImageSourcePropType } from 'react-native';
+import { Animated, Easing, Pressable, View, type ImageSourcePropType } from 'react-native';
 
 import { REPDB_CREDIT, REPDB_URL } from '../lib/exerciseLibrary';
 import { openPage } from '../lib/links';
@@ -8,6 +8,7 @@ import { NATIVE_DRIVER } from '../lib/motion';
 import { font } from '../theme';
 import { galaxy } from '../theme/galaxy';
 import { Text } from './typography';
+import { ScreenImage } from './ScreenImage';
 
 /** The drawings' own light background, so the frame and the drawing meet without a seam. */
 export const DRAWING_BG = '#D8F0FC';
@@ -68,7 +69,7 @@ export function ExerciseImage({ id, size, playing = false, frame = 1, radius = 1
     // The whole 16:9 frame, no crop of head, feet or equipment. Android needs height: 'auto' with aspectRatio.
     return (
       <View style={{ width: size, borderRadius: radius, overflow: 'hidden', backgroundColor: DRAWING_BG }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        <Image resizeMethod="resize" source={poster} resizeMode="contain" accessible={false} style={{ width: '100%', height: 'auto', aspectRatio: POSTER_RATIO }} />
+        <ScreenImage resizeMethod="resize" source={poster} resizeMode="contain" accessible={false} style={{ width: '100%', height: 'auto', aspectRatio: POSTER_RATIO }} />
       </View>
     );
   }
@@ -82,11 +83,11 @@ export function ExerciseImage({ id, size, playing = false, frame = 1, radius = 1
         <Ionicons name="body-outline" size={size * 0.45} color={galaxy.card} />
       ) : moving ? (
         <>
-          <Image resizeMethod="resize" source={frames[0]} style={box} accessible={false} />
+          <ScreenImage resizeMethod="resize" source={frames[0]} style={box} accessible={false} />
           <Animated.Image source={frames[1]} style={{ ...box, position: 'absolute', opacity: fade }} accessible={false} />
         </>
       ) : (
-        <Image resizeMethod="resize" source={frames[Math.min(frame, frames.length - 1)]} style={box} accessible={false} />
+        <ScreenImage resizeMethod="resize" source={frames[Math.min(frame, frames.length - 1)]} style={box} accessible={false} />
       )}
     </View>
   );
