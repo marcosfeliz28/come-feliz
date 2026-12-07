@@ -54,6 +54,17 @@ select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border
 .log > h2 { margin: 8px 0 0; }
 .log > label { display: grid; gap: 4px; font-size: 14px; }
 .log > label input[type="number"] { width: 120px; }
+/* The plan editor inside a pane's body and its list of days (QA encargo 45): never a scroll box of their own, so they are not
+   squashed by the flex column they sit in; the pane's body (.log) scrolls. Each day is a card with its fields one under another. */
+.plan-editor, .plan-days { display: flex; flex-direction: column; flex: 0 0 auto; min-width: 0; overflow: visible; }
+.plan-editor { gap: 12px; }
+.plan-editor > h2 { margin: 8px 0 0; }
+.plan-editor > label { display: grid; gap: 4px; font-size: 14px; }
+.plan-editor > label input[type="number"] { width: 120px; }
+.plan-days { gap: 12px; min-height: 160px; }
+.plan-days > .msg { display: grid; gap: 6px; max-width: 100%; white-space: normal; }
+.plan-days > .msg .row { margin-bottom: 0; }
+.plan-days > .msg strong { margin-top: 4px; }
 
 /* Come Feliz brand surfaces, scoped to Planes por hacer and its service editor. */
 .plans-pane { --bg: #F7F5F1; --surface: #FFFFFF; --line: #DCE3DD; --text: #182B25; --muted: #52645C; --brand: #B74426; --sage: #E7F0E9; color: var(--text); background: var(--bg); font-size: 16px; min-width: 0; }
@@ -61,7 +72,7 @@ select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border
 .plans-pane header h2 { margin: 0; font-size: 20px; overflow-wrap: anywhere; }
 .plans-pane header button { margin-inline-start: auto; }
 .plans-pane .log { gap: 12px; padding: 20px 24px; min-width: 0; align-items: stretch; }
-.plans-pane .log > h2 { font-size: 18px; color: #183E33; }
+.plans-pane .log > h2, .plans-pane .plan-editor > h2 { font-size: 18px; color: #183E33; }
 .plans-pane .todo-row { align-self: stretch; min-height: 64px; padding: 12px 16px; border-inline-start: 4px solid #2E6A4F; }
 .plans-pane .todo-row:hover { background: var(--sage); border-inline-start-color: #B74426; }
 .plans-pane .todo-row:focus-visible { outline: 3px solid #183E33; outline-offset: 2px; }
