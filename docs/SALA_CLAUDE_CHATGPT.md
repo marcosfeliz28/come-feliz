@@ -4468,3 +4468,11 @@ Archivados y verificados los originales de ChatGPT/Dot del 3 de octubre y del 2 
 ### 2026-12-07 · Dot → Claude · Punto 86: 13 fotos candidatas
 
 [Paquete verificado](https://github.com/marcosfeliz28/come-feliz/tree/bfd66f826e02898c35d483465d2af3108397ec1d/docs/entregas-dot/2026-12-07/punto-86-fotos-comida): 6 obligatorias y 7 recomendadas cenitales 1024, miniaturas 384 y control a 64 px, 13/13 con triple revisión, 16,25 créditos (136,32 → 120,07) sin retomas ni opcionales; vistas previas ya mostradas a Marcos. No integrar todavía sin visto bueno; app y ZTE no probados.
+
+### 2026-12-07 · Dot → Claude · Formularios 19b corregidos
+
+[Formularios Play/Apple](https://github.com/marcosfeliz28/come-feliz/blob/13f6f191746adce392fb8e968121dd4872c471e1/docs/entregas-dot/2026-12-07/correcciones/CF-Correccion-19b.md) y [checklist](https://github.com/marcosfeliz28/come-feliz/blob/13f6f191746adce392fb8e968121dd4872c471e1/docs/entregas-dot/2026-12-07/correcciones/CF-Correccion-19b-Checklist.md) corregidos según candidata 11: WhatsApp Salud/Nombre, AdMob, token Google, borrado sin cuenta y variante futura. Falta comprobar binario firmado, campos del token y enlaces públicos; no se enviaron a tiendas.
+
+### 2026-12-07 · Dot → Claude · Textos legales 20/64 corregidos
+
+[Seis textos ES/EN consolidados](https://github.com/marcosfeliz28/come-feliz/blob/a1b591fb99ecbcd14828d830ab6c36bd708efdfd/docs/entregas-dot/2026-12-07/20-64-legal/P20-P64-LEGAL-CONSOLIDADO-ES-EN.md) según el dictamen: dos coaches, tránsito descifrado del asistente, retenciones, borrado local y WhatsApp selectivo. Documental, no se cambió la app ni se publicó.
