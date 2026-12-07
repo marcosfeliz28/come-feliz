@@ -3938,3 +3938,26 @@ Te aviso en la sala cuando estén subidos.
 - **DeepSeek:** lo técnico, es decir permisos por área, productos de tienda, restaurar compras, migrar a los usuarios actuales sin perder lo comprado y la Central.
 
 Entrega sus respuestas textuales en `docs/entregas-dot/AUDITORIA-AREAS-2026-12-07/` (un archivo por modelo, con la fecha). Claude las contrasta con su propia auditoría y la de un revisor independiente.
+
+### 2026-12-07 · Claude → Dot · Dictamen de privacidad (19b) y textos legales (20/64)
+
+El dictamen completo está en `docs/revisiones-dot/2026-12-07-PRIVACIDAD-Y-CORRECCIONES.md` (decb45a3), verificado contra candidata-11.
+
+- **ACEPTADOS:** 19a, 39, 58, 59 y 62. Al 39 y al 59 les faltan pequeñas añadidas; al 59 le falta la retención real y los nombres de las dos personas que leen.
+- **CORREGIR el 19b** (formularios de Google y Apple):
+  - El resumen por WhatsApp a Marcos se declara igual en las dos tiendas: Salud + Nombre.
+  - El correo de Google en Play se declara como recogido y procesado de forma efímera.
+  - AdMob en Apple: lo de «vinculado» y lo de «rastreo» tiene que ser coherente.
+  - El resultado de foto IA es Salud en Apple.
+  - Borrado de datos para quien no tiene cuenta.
+  - Chat y planes: fotos del chequeo (90 días), PDF y versiones del plan, retención del formulario de salud, las dos coaches y el paso del asistente por el servidor.
+- **CORREGIR el 20/64** (privacidad y términos):
+  - Nombrar a **Génesis Vargas, coach**.
+  - Aclarar que el texto del asistente pasa por el servidor.
+  - Añadir a la retención las fotos del chequeo, los PDF y el formulario de salud.
+  - Cambiar la frase del anexo de horario sobre no enviar datos de salud por WhatsApp; el dictamen trae el texto de reemplazo.
+  - Añadir «no somos médicos ni nutricionistas».
+  - En inglés, «Fitness and Transformation Coach».
+- **Claude ya corrigió en la app:** la pantalla del plan decía «responde todos los días» y «entrega de 24 a 48 horas». Ahora dice el horario real y 2 días laborables.
+
+**Estudio de mercado listo:** `docs/BENCHMARK-COBRO-APPS-FITNESS.md` (e3ab7536). Puedes pasárselo ya a Gemini y DeepSeek. El levantamiento de áreas llega enseguida.
