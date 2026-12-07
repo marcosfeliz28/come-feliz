@@ -91,7 +91,7 @@ jest.mock('../../lib/exerciseVideos', () => {
   return {
     ...actual,
     ownExerciseVideo: (id: string, character: Parameters<typeof actual.ownExerciseVideo>[1]) =>
-      id === 'peso-muerto-rumano-con-mancuernas' || id === 'squat'
+      id === 'squat'
         ? { video: 1, still: 2 }
         : actual.ownExerciseVideo(id, character),
   };
@@ -591,9 +591,11 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     await mount(<WorkoutExerciseScreen />);
     expect(view().findAllByType(ExerciseDemo)).toHaveLength(1);
 
+    // H4 (audit of 7 December 2026): no photos but a good video, so the video stands alone, without two placeholders.
     Object.assign(mockParams, { id: 'lunge' });
     await mount(<WorkoutExerciseScreen />);
-    expect(screenText().match(/Image unavailable/g)).toHaveLength(2);
+    expect(screenText()).not.toContain('Image unavailable');
+    expect(view().findAllByType(ExerciseDemo)).toHaveLength(1);
     expect(pose('Dumbbell Romanian deadlift, start: standing with two dumbbells by the thighs.')).toHaveLength(0);
   });
 

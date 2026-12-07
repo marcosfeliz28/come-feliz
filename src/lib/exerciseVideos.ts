@@ -2,6 +2,7 @@ import type { ExerciseCharacter, ExerciseMedia, ExerciseMediaKey } from '../../a
 import { exerciseNames } from '../../assets/come-feliz/exercises/names';
 import { bundledExerciseMedia } from '../data/exerciseMediaBundled';
 import { ownVideoMedia } from '../data/ownVideoMedia';
+import { PASSING_VARIANTS, VIDEOS_UNDER_REVIEW } from '../data/videosUnderReview';
 import type { LocalizedText } from './types';
 
 export type { ExerciseCharacter, ExerciseMedia, ExerciseMediaKey };
@@ -122,18 +123,37 @@ export function isCharacter(value: unknown): value is ExerciseCharacter {
 /** The video and still for an exercise of the guide, or null if it has none (it keeps its drawing). */
 export function guideVideo(exerciseId: string, character: ExerciseCharacter, easier = false): ExerciseMedia | null {
   const key = easier ? EASIER_VIDEOS[exerciseId] : GUIDE_VIDEOS[exerciseId];
+  if (!easier && VIDEOS_UNDER_REVIEW.has(exerciseId)) {
+    const variant = PASSING_VARIANTS[exerciseId];
+    return (variant && key && bundledExerciseMedia[key]?.[variant]) || null;
+  }
   return (key && bundledExerciseMedia[key]?.[character]) ?? null;
 }
 
 /**
- * The video and still of an own exercise (canonical id: a challenge exercise or a library one), or null.
+ * The linked video and still of an own exercise (canonical id: a challenge exercise or a library one), or null.
  * Explicit tables only (GUIDE_VIDEOS for the challenge, OWN_EXERCISE_VIDEOS for the library): no name
  * matching. Without a package video, the library's own one (ownVideoMedia, by id; same for both characters).
  * Nothing is loaded here; a video file is only read when a person plays it.
  */
-export function ownExerciseVideo(exerciseId: string, character: ExerciseCharacter): ExerciseMedia | null {
+export function linkedExerciseVideo(exerciseId: string, character: ExerciseCharacter): ExerciseMedia | null {
   const key = GUIDE_VIDEOS[exerciseId] ?? OWN_EXERCISE_VIDEOS[exerciseId];
   return (key ? bundledExerciseMedia[key]?.[character] : ownVideoMedia[exerciseId]) ?? null;
+}
+
+/**
+ * The video an own exercise shows (canonical id), on every screen: its linked one, except a clip under review
+ * (src/data/videosUnderReview.ts), which is held back (null) unless the other presenter's clip passed and is bundled.
+ */
+export function ownExerciseVideo(exerciseId: string, character: ExerciseCharacter): ExerciseMedia | null {
+  if (!VIDEOS_UNDER_REVIEW.has(exerciseId)) return linkedExerciseVideo(exerciseId, character);
+  const variant = PASSING_VARIANTS[exerciseId];
+  return variant ? linkedExerciseVideo(exerciseId, variant) : null;
+}
+
+/** Whether an own exercise (canonical id) has a linked video that is held back under review (the screens say so). */
+export function videoUnderReview(exerciseId: string, character: ExerciseCharacter): boolean {
+  return VIDEOS_UNDER_REVIEW.has(exerciseId) && ownExerciseVideo(exerciseId, character) === null && linkedExerciseVideo(exerciseId, character) !== null;
 }
 
 /** Whether a box (its top and height, in the scroll content) still shows on screen. */

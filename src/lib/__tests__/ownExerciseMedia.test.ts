@@ -10,7 +10,8 @@ import { OWN_EXERCISE_STILLS } from '../../data/ownExerciseStills';
 import { ownStills } from '../../components/OwnExerciseMedia';
 import { bundledExerciseMedia } from '../../data/exerciseMediaBundled';
 import { ownVideoMedia } from '../../data/ownVideoMedia';
-import { GUIDE_VIDEOS, OWN_EXERCISE_VIDEOS, guideVideo, ownExerciseVideo, DEFAULT_CHARACTER, EASIER_VIDEOS } from '../exerciseVideos';
+import { GUIDE_VIDEOS, OWN_EXERCISE_VIDEOS, guideVideo, linkedExerciseVideo, ownExerciseVideo, DEFAULT_CHARACTER, EASIER_VIDEOS } from '../exerciseVideos';
+import { VIDEOS_UNDER_REVIEW } from '../../data/videosUnderReview';
 import { CHALLENGE_EQUIVALENTS, canonicalOwnId, ownExercise, ownExercises } from '../ownExercises';
 import { initialSelection, selectionResults, selectMuscle } from '../workoutSelection';
 
@@ -53,7 +54,9 @@ describe('own exercise media', () => {
   it('every video maps to an own exercise id, through its canonical id', () => {
     for (const id of Object.keys(GUIDE_VIDEOS)) {
       expect(ownExercise(id)).toBeDefined();
-      expect(guideVideo(canonicalOwnId(id), DEFAULT_CHARACTER)).not.toBeNull();
+      // Linked for every guide exercise; shown unless the clip is under review (src/data/videosUnderReview.ts).
+      expect(linkedExerciseVideo(canonicalOwnId(id), DEFAULT_CHARACTER)).not.toBeNull();
+      expect([id, guideVideo(canonicalOwnId(id), DEFAULT_CHARACTER) === null]).toEqual([id, VIDEOS_UNDER_REVIEW.has(id)]);
     }
     // A library id merged into a challenge exercise gets that exercise's video.
     expect(guideVideo(canonicalOwnId('sentadilla-al-aire'), 'marcos')).toEqual(guideVideo('squat', 'marcos'));
@@ -82,7 +85,7 @@ describe('own exercise media', () => {
       expect([id, ownExercise(id)]).not.toEqual([id, undefined]);
       expect([id, key in bundledExerciseMedia]).toEqual([id, true]);
       for (const character of ['marcos', 'mujer'] as const) {
-        const media = ownExerciseVideo(id, character);
+        const media = linkedExerciseVideo(id, character);
         expect([id, character, media]).not.toEqual([id, character, null]);
       }
     }
@@ -116,7 +119,7 @@ describe('own exercise media', () => {
     for (const id of ids) {
       expect([id, library_ids.includes(id), canonicalOwnId(id), OWN_EXERCISE_VIDEOS[id], GUIDE_VIDEOS[id]]).toEqual([id, true, id, undefined, undefined]);
       for (const f of [`assets/own-exercises/videos/${id}.mp4`, `assets/own-exercises/posters/${id}.jpg`]) expect([f, fs.existsSync(path.join(ROOT, f))]).toEqual([f, true]);
-      for (const character of ['marcos', 'mujer'] as const) expect(ownExerciseVideo(id, character)).toBe(ownVideoMedia[id]);
+      for (const character of ['marcos', 'mujer'] as const) expect(linkedExerciseVideo(id, character)).toBe(ownVideoMedia[id]);
     }
     for (const id of ['press-plano-con-barra', 'press-cerrado-con-barra']) expect(ids).not.toContain(id);
   });

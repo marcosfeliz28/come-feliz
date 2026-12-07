@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Image, View, useWindowDimensions } from 'react-native';
 
 import { sw15ExercisePoses } from '../lib/sw15ExerciseDetail';
-import { DEFAULT_CHARACTER, ownExerciseVideo } from '../lib/exerciseVideos';
+import { DEFAULT_CHARACTER, ownExerciseVideo, videoUnderReview } from '../lib/exerciseVideos';
 import { useReducedMotion } from '../lib/motion';
 import type { Locale } from '../lib/types';
 import { spacing, useColors } from '../theme';
@@ -17,16 +17,18 @@ export function Sw15ExerciseMedia({ id, label, locale }: { id: string; label: st
   const compact = width < 350 || fontScale >= 1.45;
   const motionReduced = useReducedMotion();
   const demo = useDemoSlot();
-  // The historical clip does not match the approved dumbbell demonstration.
-  const videoUnderReview = id === 'peso-muerto-rumano-con-mancuernas';
-  const media = videoUnderReview ? null : ownExerciseVideo(id, DEFAULT_CHARACTER);
+  // A clip under review (src/data/videosUnderReview.ts) is held back on every screen; its photos show instead.
+  const underReview = videoUnderReview(id, DEFAULT_CHARACTER);
+  const media = ownExerciseVideo(id, DEFAULT_CHARACTER);
   const pair = sw15ExercisePoses(id);
+  // With no photos at all, two «image unavailable» boxes next to a good video say nothing: the video stands alone.
+  const showPoses = pair !== null || media === null;
   const [failed, setFailed] = useState<Partial<Record<'start' | 'end', boolean>>>({});
   const unavailable = t('trainingCopy.imageUnavailable');
 
   return (
     <View style={{ gap: spacing.md }}>
-      <View style={{ flexDirection: compact ? 'column' : 'row', gap: spacing.sm }}>
+      {showPoses && <View style={{ flexDirection: compact ? 'column' : 'row', gap: spacing.sm }}>
         {(['start', 'end'] as const).map((position) => {
           const title = t(position === 'start' ? 'plans.exercise.start' : 'plans.exercise.end');
           const pose = pair?.[position];
@@ -43,12 +45,18 @@ export function Sw15ExerciseMedia({ id, label, locale }: { id: string; label: st
             </Card>
           );
         })}
-      </View>
-      {videoUnderReview && <Small>{t('workout.videoUnderReview')}</Small>}
+      </View>}
+      {underReview && <Small>{t('workout.videoUnderReview')}</Small>}
       {media && !motionReduced && (
         <Card style={{ gap: spacing.sm }}>
           <ExerciseDemo media={media} label={label} active={demo.active === id} onPlay={() => demo.play(id)} onStop={demo.stop} />
           <Small>{t('plans.demo.note')}</Small>
+        </Card>
+      )}
+      {media && motionReduced && (
+        // Reduce motion: the video's still, no player (as in the routine in progress).
+        <Card style={{ gap: spacing.sm }}>
+          <Image source={media.poster} resizeMode="contain" accessible={false} style={{ width: '100%', height: 'auto', aspectRatio: 16 / 9, borderRadius: 12, backgroundColor: colors.surfaceAlt }} />
         </Card>
       )}
     </View>
