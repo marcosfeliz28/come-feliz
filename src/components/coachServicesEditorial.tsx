@@ -2,7 +2,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, Pressable, View, useWindowDimensions, type ImageSourcePropType } from 'react-native';
+import { Pressable, View, useWindowDimensions, type ImageSourcePropType } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
@@ -11,6 +11,7 @@ import { DisplayText, ED, EdBrand, EdScreen } from './editorial';
 import { useStackedHeader } from './useStackedHeader';
 import { Text } from './typography';
 import { useDense } from './ui';
+import { ScreenImage } from './ScreenImage';
 
 /**
  * Building blocks of «Retos y planes», «Reto de 21 días» and «Plan personalizado» (Sesión 2 designs 23 to 28, 56 to 58):
@@ -228,12 +229,12 @@ export function ListRow({ icon, photo, photoTile = false, photoBare = false, tit
         {photo && photoTile ? (
           // Cream tile in light (approved mockup); in dark a cream square read as a white box on the phone (PC, 30 Nov), so it takes the soft dark surface.
           <View style={{ width: 56, height: 56, borderRadius: 16, backgroundColor: dark ? c.surfaceAlt : '#F7F5F1', borderWidth: 1, borderColor: c.edBorder, alignItems: 'center', justifyContent: 'center' }}>
-            <Image resizeMethod="resize" source={photo} accessible={false} resizeMode="contain" style={{ width: 43, height: 43 }} />
+            <ScreenImage resizeMethod="resize" source={photo} accessible={false} resizeMode="contain" style={{ width: 43, height: 43 }} />
           </View>
         ) : photo && photoBare ? (
-          <Image resizeMethod="resize" source={photo} accessible={false} resizeMode="contain" style={{ width: 52, height: 52 }} />
+          <ScreenImage resizeMethod="resize" source={photo} accessible={false} resizeMode="contain" style={{ width: 52, height: 52 }} />
         ) : photo ? (
-          <Image resizeMethod="resize" source={photo} accessible={false} style={{ width: 56, height: 56, borderRadius: 14 }} />
+          <ScreenImage resizeMethod="resize" source={photo} accessible={false} style={{ width: 56, height: 56, borderRadius: 14 }} />
         ) : (
           <Svg width={30} height={30} viewBox="0 0 34 34">
             <Path d={ICONS[icon]} stroke={c.edPeach} strokeWidth={1.8} fill="none" strokeLinecap="round" strokeLinejoin="round" />

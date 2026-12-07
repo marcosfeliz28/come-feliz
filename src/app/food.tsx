@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Image, KeyboardAvoidingView, Platform, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text } from '../components/typography';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -42,6 +42,7 @@ import { useRecipeDraft } from '../store/recipeDraft';
 import { font, radius, screenPadding, spacing, useColors } from '../theme';
 import { FoodLightCard } from '../components/FoodLight';
 import { evaluateFood } from '../lib/foodQuality';
+import { ScreenImage } from '../components/ScreenImage';
 
 export default function FoodScreen() {
   const { t } = useTranslation();
@@ -292,7 +293,7 @@ export default function FoodScreen() {
       />
       {/* The product's own photo, the app's photo or a drawing of the kind of food: never its portion. */}
       {food.imageUrl ? (
-        <Image resizeMethod="resize" source={{ uri: food.imageUrl }} accessible={false} resizeMode="contain" style={{ width: '100%', height: 168, borderRadius: radius.xl, backgroundColor: c.surface }} />
+        <ScreenImage resizeMethod="resize" source={{ uri: food.imageUrl }} accessible={false} resizeMode="contain" style={{ width: '100%', height: 168, borderRadius: radius.xl, backgroundColor: c.surface }} />
       ) : (
         <View style={{ gap: spacing.xs }}>
           <FoodArt kind={foodArtFor({ name: food.name, group: catalogFood?.quality?.group })} photo={photo} width={heroWidth} height={150} rounded={radius.xl} />

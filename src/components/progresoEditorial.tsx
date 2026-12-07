@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, useWindowDimensions, View, type TextStyle, type ViewStyle } from 'react-native';
+import { useWindowDimensions, View, type TextStyle, type ViewStyle } from 'react-native';
 import Svg, { Circle, Line, Polygon, Polyline, Text as SvgText } from 'react-native-svg';
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -17,6 +17,7 @@ import { ED_PHOTOS } from './editorialPhotos';
 import { GOALS_PHOTO, GOALS_PHOTO_SIZE } from './higgsfieldFotos';
 import { Text } from './typography';
 import { DecorImage } from './ui';
+import { ScreenImage } from './ScreenImage';
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -301,7 +302,7 @@ export function GoalsCard({ onPress }: { onPress: () => void }) {
         <Text style={[{ color: c.edMuted, marginTop: 3 }, edType('body'), { lineHeight: 23 }]}>{t('editorial.goalsText')}</Text>
         <EdButton title={t('editorial.goalsAction')} tone="peach" onPress={onPress} accessibilityHint={t('editorial.goalsHint')} style={{ marginTop: 12, marginBottom: -3 }} />
       </View>
-      <Image resizeMethod="resize"
+      <ScreenImage resizeMethod="resize"
         source={GOALS_PHOTO}
         accessible={false}
         accessibilityElementsHidden

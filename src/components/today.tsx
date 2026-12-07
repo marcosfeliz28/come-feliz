@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
 import { Text } from './typography';
 
 import { currentLocale } from '../i18n';
@@ -18,6 +18,7 @@ import { FoodArt } from './FoodArt';
 
 import { TANDA3_OBJECTS } from './approvedObjects';
 import { DecorImage, IconButton, useTextScale, WordFitText, type IconName } from './ui';
+import { ScreenImage } from './ScreenImage';
 
 /** A label part as a sentence: a period only if it doesn't already end in one, «?» or «!» (no «?.»). */
 const sentence = (s: string) => (/[.?!…]$/.test(s.trim()) ? s.trim() : `${s.trim()}.`);
@@ -285,7 +286,7 @@ export function QuickTiles({ quick }: { quick: { label: string; onPress: () => v
         >
           {q.art ? (
             // The approved 3D object (decorative): the label below is the button's name.
-            <Image resizeMethod="resize" source={q.art} style={{ width: 56, height: 56 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
+            <ScreenImage resizeMethod="resize" source={q.art} style={{ width: 56, height: 56 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
           ) : q.icon ? (
             <Ionicons name={q.icon} size={26} color={c.primary} />
           ) : null}
@@ -407,7 +408,7 @@ export function MealRow({
             importantForAccessibility="no-hide-descendants"
             style={{ width: thumb, height: thumb, borderRadius: radius.lg, backgroundColor: c.primarySoft, alignItems: 'center', justifyContent: 'center' }}
           >
-            <Image resizeMethod="resize" source={MEAL_ART[meal]} style={{ width: 52, height: 52 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
+            <ScreenImage resizeMethod="resize" source={MEAL_ART[meal]} style={{ width: 52, height: 52 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
           </View>
         ) : (
           <FoodArt kind={mealArtFor(entries)} photo={mealPhotoFor(entries)} width={thumb} rounded={radius.lg} />

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Image, Pressable, View, useWindowDimensions } from 'react-native';
+import { Pressable, View, useWindowDimensions } from 'react-native';
 import Svg, { Circle, G, Line, Path } from 'react-native-svg';
 
 import { sw15ActiveRegions, sw15Region, type Sw15Region, type Sw15Side } from '../data/sw15Atlas';
@@ -7,6 +7,7 @@ import { sw15ActiveRegions, sw15Region, type Sw15Region, type Sw15Side } from '.
 import { currentLocale } from '../i18n';
 import { Text } from './typography';
 import { useColors } from '../theme';
+import { ScreenImage } from './ScreenImage';
 
 const FRAMES = {
   front: require('../../assets/own-exercises/sw15-atlas/atlas-frente.webp'),
@@ -79,7 +80,7 @@ export function Sw15BodyMap({ side, selected, onSelect }: Props) {
     <View onLayout={({ nativeEvent }) => setWidth(nativeEvent.layout.width)}
       style={{ alignSelf: 'center', width: '100%', maxWidth: 500, height }}>
       <View style={{ position: 'absolute', alignSelf: 'center', top: topFigure, width: figure, height: figure * 2, borderRadius: 16, overflow: 'hidden', backgroundColor: '#F7F2EC' }}>
-      <Image resizeMethod="resize"
+      <ScreenImage resizeMethod="resize"
         source={FRAMES[side]}
         resizeMode="contain"
         accessible={false}

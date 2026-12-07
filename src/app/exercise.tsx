@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, Pressable, useWindowDimensions, View } from 'react-native';
+import { Pressable, useWindowDimensions, View } from 'react-native';
 
 import { ExerciseDemo, useDemoSlot } from '../components/ExerciseDemo';
 import { exerciseDrawings, ExerciseImage, libraryPoster, muscleImage, RepdbCredit } from '../components/ExerciseImage';
@@ -17,6 +17,7 @@ import { useReducedMotion } from '../lib/motion';
 import { ownExercise } from '../lib/ownExercises';
 import { font, screenPadding, spacing } from '../theme';
 import { ACCENTS, galaxy } from '../theme/galaxy';
+import { ScreenImage } from '../components/ScreenImage';
 
 /**
  * One exercise (owner's requests of 4 October 2026): RepDB's drawing doing it, start and end taking
@@ -146,7 +147,7 @@ export default function ExerciseScreen() {
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md }}>
             {mapped.map((m) => (
               <View key={m} style={{ width: 96, alignItems: 'center', gap: 4 }}>
-                <Image resizeMethod="resize" source={muscleImage(m)} style={{ width: 88, height: 88 }} resizeMode="contain" accessible={false} />
+                <ScreenImage resizeMethod="resize" source={muscleImage(m)} style={{ width: 88, height: 88 }} resizeMode="contain" accessible={false} />
                 <Text style={{ color: galaxy.text, fontSize: font.small, fontWeight: '700', textAlign: 'center' }}>{label('muscles', m)}</Text>
               </View>
             ))}

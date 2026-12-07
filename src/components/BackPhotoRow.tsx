@@ -1,13 +1,14 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, Pressable, View, type TextStyle } from 'react-native';
+import { Pressable, View, type TextStyle } from 'react-native';
 
 import { ESPALDA_V21_THUMBS } from '../data/espaldaV21Thumbs';
 import type { OwnExercise } from '../lib/ownExercises';
 import { ZONE_TILE_BOX } from '../lib/zoneTileLayout';
 import { edType, useColors } from '../theme';
 import { Text } from './typography';
+import { ScreenImage } from './ScreenImage';
 
 /**
  * Entrenar V2.1 (Espalda): a one-column row with the approved photo beside the name and the gear (entrenar-lista-v2_1.css).
@@ -56,7 +57,7 @@ export function BackPhotoRow({ exercise, locale, first, compact }: { exercise: O
         accessible={false}
         style={{ width: photoW, height: photoH, borderRadius: 11, overflow: 'hidden', borderWidth: 1, borderColor: c.edBorder, backgroundColor: V21_PHOTO_BG, alignItems: 'center', justifyContent: 'center' }}
       >
-        <Image resizeMethod="resize" source={ESPALDA_V21_THUMBS[exercise.id]!} accessible accessibilityLabel={pose} resizeMode="contain" style={{ width: '100%', height: '100%' }} />
+        <ScreenImage resizeMethod="resize" source={ESPALDA_V21_THUMBS[exercise.id]!} accessible accessibilityLabel={pose} resizeMode="contain" style={{ width: '100%', height: '100%' }} />
       </View>
       <View style={{ flex: 1, flexShrink: 1, minWidth: 0 }}>
         <Text {...({ lang: locale } as object)} style={[{ color: c.text }, edType('label'), { fontSize: 17, lineHeight: 20, fontWeight: '700', flexShrink: 1, minWidth: 0 }, ROW_NAME_WRAP]}>{name}</Text>

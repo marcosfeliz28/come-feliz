@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, Pressable, ScrollView, View, useWindowDimensions, type ImageSourcePropType } from 'react-native';
+import { Pressable, ScrollView, View, useWindowDimensions, type ImageSourcePropType } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
@@ -23,6 +23,7 @@ import { useStackedHeader } from './useStackedHeader';
 import { useTextScale, WordFitText } from './ui';
 import { ED_PHOTOS } from './editorialPhotos';
 import { Text } from './typography';
+import { ScreenImage } from './ScreenImage';
 
 /*
  * Zone detail of «Entrenar», built to ChatGPT's approved designs 12 to 17 (aprobados/12-pectorales.png and 13 to 17 in
@@ -202,7 +203,7 @@ function ExerciseTile({ exercise, locale }: { exercise: OwnExercise; locale: 'es
     >
       <View style={{ width: 48, height: 48, borderRadius: 12, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
         {thumb ? (
-          <Image resizeMethod="resize" source={thumb} accessible={false} resizeMode="contain" style={{ width: '100%', height: '100%', backgroundColor: c.edTile }} />
+          <ScreenImage resizeMethod="resize" source={thumb} accessible={false} resizeMode="contain" style={{ width: '100%', height: '100%', backgroundColor: c.edTile }} />
         ) : (
           <Ionicons name="barbell-outline" size={35} color={c.text} />
         )}
@@ -301,7 +302,7 @@ export function ZoneDetailScreen({ zone, onBack, onBrowseCatalog }: { zone: Deta
           style={{ position: 'absolute', top: spot.top, ...edge, width: size, height: size, borderRadius: size / 2, overflow: 'hidden', borderWidth: 2, borderColor: '#F7F5F1', backgroundColor: '#F7F1E7', alignItems: 'center', justifyContent: 'center' }}
         >
           {art.medallion ? (
-            <Image resizeMethod="resize"
+            <ScreenImage resizeMethod="resize"
               source={art.medallion}
               accessible={false}
               resizeMode="cover"

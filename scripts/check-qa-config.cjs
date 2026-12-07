@@ -66,6 +66,10 @@ for (const unsafe of [
 ]) assert(!qaPlugins.includes(unsafe));
 assert(qaPlugins.includes('./plugins/withQaIsolation.cjs'));
 assert.equal(qaPlugins[0], './plugins/withQaNoPush.cjs');
+// The memory relief (docs/MEMORIA_ANDROID.md) is in every variant: QA is the build Android kills for memory.
+for (const variant of [qa, qaLocal, development, production]) {
+  assert(variant.plugins.some((plugin) => (typeof plugin === 'string' ? plugin : plugin[0]) === './plugins/withLowMemoryRelief'));
+}
 assert(qa.android.blockedPermissions.includes('android.permission.POST_NOTIFICATIONS'));
 
 // QA with local notifications: the expo-notifications plugin and POST_NOTIFICATIONS stay; everything else is as above,

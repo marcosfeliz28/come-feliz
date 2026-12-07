@@ -2,6 +2,8 @@ import * as DocumentPicker from 'expo-document-picker';
 import { Directory, File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 
+import { withHeavyMediaReleased } from './heavyMedia';
+
 /** Folder in the cache that holds the exports (JSON/CSV with the person's diary) while the share sheet is open. */
 const EXPORT_FOLDER = 'exports';
 
@@ -25,7 +27,7 @@ export async function shareTextFile(fileName: string, content: string, mimeType:
     file.create({ overwrite: true });
     file.write(content);
     if (!(await Sharing.isAvailableAsync())) throw new Error('sharing_unavailable');
-    await Sharing.shareAsync(file.uri, { mimeType, dialogTitle });
+    await withHeavyMediaReleased(() => Sharing.shareAsync(file.uri, { mimeType, dialogTitle }));
   } finally {
     removeQuietly(file);
   }
@@ -49,7 +51,9 @@ export const MAX_BACKUP_BYTES = 20 * 1024 * 1024;
  * reading it into memory → Error('file_too_large').
  */
 export async function pickJsonFile(): Promise<string | null> {
-  const result = await DocumentPicker.getDocumentAsync({ type: ['application/json', 'text/plain', '*/*'], copyToCacheDirectory: true });
+  // The app's images are let go while the system picker covers it (src/lib/heavyMedia.ts; QA encargo 44, step 3).
+  const result = await withHeavyMediaReleased(() =>
+    DocumentPicker.getDocumentAsync({ type: ['application/json', 'text/plain', '*/*'], copyToCacheDirectory: true }));
   const asset = result.canceled ? undefined : result.assets?.[0];
   if (!asset) return null;
   const file = new File(asset.uri);

@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useId, useState, type ReactNode, type Ref } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewProps, type ViewProps, type ImageSourcePropType, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewProps, type ViewProps, type ImageSourcePropType, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
@@ -14,6 +14,7 @@ import { CONTENT_MAX_WIDTH, DENSITY, ED_RADIUS, edType, font, isWide, useColors,
 import { Text } from './typography';
 import { TopInsetCover } from './TopInsetCover';
 import { DenseContext } from './ui';
+import { ScreenImage } from './ScreenImage';
 
 /**
  * Building blocks of the five editorial screens (Hoy, Registrar, Progreso, Coach, Ajustes), built to match
@@ -119,7 +120,7 @@ export function EdIconButton({ icon, label, onPress, image }: { icon: keyof type
       style={({ pressed }) => ({ width: 48, height: 48, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
     >
       {image ? (
-        <Image resizeMethod="resize" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 40, height: 40 }} />
+        <ScreenImage resizeMethod="resize" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 40, height: 40 }} />
       ) : (
         <Ionicons name={icon} size={28} color={c.text} />
       )}
@@ -190,7 +191,7 @@ export function CoverPhoto({ source, ratio, focusX = 0.5, focusY = 0.5, style }:
       onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
       style={[StyleSheet.absoluteFill, { backgroundColor: c.edTile, overflow: 'hidden' }, style]}
     >
-      {img && <Image resizeMethod="resize" source={source} accessible={false} resizeMode="stretch" style={{ position: 'absolute', ...img }} />}
+      {img && <ScreenImage resizeMethod="resize" source={source} accessible={false} resizeMode="stretch" style={{ position: 'absolute', ...img }} />}
     </View>
   );
 }

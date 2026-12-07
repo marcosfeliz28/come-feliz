@@ -110,7 +110,10 @@ describe('accessibility of every screen and component (improvement 29)', () => {
     const missing: string[] = [];
     for (const file of files) {
       const text = fs.readFileSync(file, 'utf8');
-      for (const { tag, line } of openingTags(text, 'Image')) {
+      // ScreenImage (src/components/ScreenImage.tsx) is the same Image, drawn only while visible; its own forwarding
+      // <Image {...props} /> passes the caller's props, which are checked here at each <ScreenImage>.
+      for (const { tag, line } of [...openingTags(text, 'Image'), ...openingTags(text, 'ScreenImage')]) {
+        if (file.endsWith('ScreenImage.tsx') && tag === '<Image {...props} />') continue;
         const named = /\baccessible\b(?!=\{false\})/.test(tag) && tag.includes('accessibilityLabel');
         if (!named && !tag.includes('accessible={false}')) missing.push(`${file}:${line}`);
       }

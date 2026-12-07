@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Image, View } from 'react-native';
+import { View } from 'react-native';
 
 import { MEDIA_PROVISIONAL } from '../data/higgsfieldSelection';
 import { OWN_EXERCISE_STILLS } from '../data/ownExerciseStills';
@@ -10,6 +10,7 @@ import { sw15ApprovedPoses, sw15ExercisePoses } from '../lib/sw15ExerciseDetail'
 import { spacing, useColors } from '../theme';
 import { ExerciseDemo, useDemoSlot } from './ExerciseDemo';
 import { Card, Small } from './ui';
+import { ScreenImage } from './ScreenImage';
 
 /** The still (start and end of the movement) of an own exercise, or null. */
 export function ownStills(id: string) {
@@ -51,7 +52,7 @@ export function OwnExerciseMedia({ id, label }: { id: string; label: string }) {
     // Reduce motion: only the still of the video, no player.
     return (
       <Card style={{ gap: spacing.sm }}>
-        <Image resizeMethod="resize" source={media.poster} resizeMode="contain" accessible={false} style={{ width: '100%', height: 'auto', aspectRatio: 16 / 9, borderRadius: 12, backgroundColor: c.surfaceAlt }} />
+        <ScreenImage resizeMethod="resize" source={media.poster} resizeMode="contain" accessible={false} style={{ width: '100%', height: 'auto', aspectRatio: 16 / 9, borderRadius: 12, backgroundColor: c.surfaceAlt }} />
       </Card>
     );
   }
@@ -61,7 +62,7 @@ export function OwnExerciseMedia({ id, label }: { id: string; label: string }) {
       <View style={{ flexDirection: 'row', gap: spacing.sm }}>
         {[pair.start, pair.end].map((pose, i) => (
           <View key={i} style={{ flex: 1 }}>
-            <Image resizeMethod="resize" source={pose.source} resizeMode="contain" accessible={false} style={{ width: '100%', height: 'auto', aspectRatio: pose.aspectRatio, borderRadius: 12, backgroundColor: c.surfaceAlt }} />
+            <ScreenImage resizeMethod="resize" source={pose.source} resizeMode="contain" accessible={false} style={{ width: '100%', height: 'auto', aspectRatio: pose.aspectRatio, borderRadius: 12, backgroundColor: c.surfaceAlt }} />
           </View>
         ))}
       </View>

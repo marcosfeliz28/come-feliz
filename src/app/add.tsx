@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Image, Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType, type ListRenderItemInfo } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType, type ListRenderItemInfo } from 'react-native';
 import { RegistrarGlyph, type RegistrarGlyphId } from '../components/RegistrarGlyph';
 import { Text } from '../components/typography';
 
@@ -28,6 +28,7 @@ import { searchItems, searchLocalFoods } from '../lib/search';
 import type { FoodItem } from '../lib/types';
 import { usePlateDraft } from '../store/plateDraft';
 import { font, radius, spacing, useColors, useIsLight } from '../theme';
+import { ScreenImage } from '../components/ScreenImage';
 
 type Tab = 'search' | 'recent' | 'favorites' | 'mine';
 
@@ -302,7 +303,7 @@ export default function AddScreen() {
     >
       {full ? (
         // The full-width «Arma tu plato» row carries its 3D object; as a lane chip it is the glyph.
-        <Image resizeMethod="resize" source={PAQUETE_OBJECTS.plato.row} style={{ width: REGISTRAR_ROW_ART, height: REGISTRAR_ROW_ART }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
+        <ScreenImage resizeMethod="resize" source={PAQUETE_OBJECTS.plato.row} style={{ width: REGISTRAR_ROW_ART, height: REGISTRAR_ROW_ART }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
       ) : chipObject(a.id) ? (
         <DecorImage source={chipObject(a.id)!} size={44} />
       ) : (
@@ -332,7 +333,7 @@ export default function AddScreen() {
         />
         {pendingUri ? (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-            <Image resizeMethod="resize"
+            <ScreenImage resizeMethod="resize"
               source={{ uri: pendingUri }}
               style={{ width: 88, height: 66, borderRadius: radius.md, backgroundColor: c.surfaceAlt }}
               resizeMode="cover"

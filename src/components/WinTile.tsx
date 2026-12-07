@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Image, Pressable, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
+import { Pressable, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
 
 import { relief } from '../lib/relief';
 import type { WinKind } from '../lib/wins';
 import { font, radius, spacing, useColors, useIsLight } from '../theme';
 import { Text } from './typography';
+import { ScreenImage } from './ScreenImage';
 
 /** The achievement photos (assets/wins/sha256.json). Decorative: the label names the achievement. */
 const PHOTOS: Record<Exclude<WinKind, 'other'>, ImageSourcePropType> = {
@@ -38,7 +39,7 @@ export function WinTile({ kind, label, selected, onPress, accessibilityLabel }: 
         ...relief(selected ? 'forest' : 'neutral', pressed, light),
       })}
     >
-      <Image resizeMethod="resize" source={PHOTOS[kind]} resizeMode="cover" accessible={false} accessibilityElementsHidden importantForAccessibility="no" style={{ width: '100%', height: 'auto', aspectRatio: 1, borderTopLeftRadius: radius.lg - 2, borderTopRightRadius: radius.lg - 2 }} />
+      <ScreenImage resizeMethod="resize" source={PHOTOS[kind]} resizeMode="cover" accessible={false} accessibilityElementsHidden importantForAccessibility="no" style={{ width: '100%', height: 'auto', aspectRatio: 1, borderTopLeftRadius: radius.lg - 2, borderTopRightRadius: radius.lg - 2 }} />
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, padding: spacing.sm, minHeight: 56 }}>
         {selected && <Ionicons name="checkmark-circle" size={20} color={c.success} accessibilityElementsHidden importantForAccessibility="no" />}
         <Text style={{ flex: 1, color: c.text, fontSize: font.small + 1, fontWeight: selected ? '700' : '500' }}>{label}</Text>

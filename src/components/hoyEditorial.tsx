@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useId, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Image, Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType, type TextStyle } from 'react-native';
+import { Alert, Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType, type TextStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
@@ -22,6 +22,7 @@ import { FoodArt } from './FoodArt';
 import { Text } from './typography';
 import { TANDA3_OBJECTS } from './approvedObjects';
 import { Button, DecorImage, Field, IconButton } from './ui';
+import { ScreenImage } from './ScreenImage';
 
 const GLASS_ML = 250;
 const MAX_WATER_ML = 10000;
@@ -521,7 +522,7 @@ export function NutritionCard({ entries, onMeal }: { entries: LogEntry[]; onMeal
                   : { flex: 1, minHeight: 104, borderRadius: ED_RADIUS.field, backgroundColor: c.edTile, alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 10, paddingHorizontal: 2, opacity: pressed ? 0.8 : 1 }
               }
             >
-              <Image resizeMethod="resize" source={MEAL_ART[meal]} style={{ width: 48, height: 48 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
+              <ScreenImage resizeMethod="resize" source={MEAL_ART[meal]} style={{ width: 48, height: 48 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
               <Text numberOfLines={stacked ? 2 : 1} adjustsFontSizeToFit={!stacked} minimumFontScale={0.9} style={[{ color: c.text }, edType('label'), stacked && { flex: 1 }]}>
                 {name}
               </Text>
