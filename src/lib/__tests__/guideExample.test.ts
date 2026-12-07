@@ -180,6 +180,8 @@ describe('example guide, catalogue totals on all 28 days', () => {
           const es = mealFoods(m, 'es');
           const en = mealFoods(m, 'en');
           expect(en.map((f) => [f.food, f.grams])).toEqual(es.map((f) => [f.food, f.grams]));
+          // Each food once per meal (the guide keys its rows by food, and «Lo comí» writes one entry per food).
+          expect(new Set(m.items.map((i) => i.food)).size).toBe(m.items.length);
           for (const f of [...es, ...en]) {
             expect(Number.isInteger(f.grams) && f.grams > 0).toBe(true);
             expect(f.name.length).toBeGreaterThan(1);

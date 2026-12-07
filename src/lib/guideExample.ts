@@ -120,14 +120,25 @@ export const WEEK4_FIRST_DAY = 22;
 /** «Aumento»'s small step up in week 4: added to breakfast. */
 const WEEK4_BULK_EXTRA: GuideItem[] = [{ food: 'fr-guineo-maduro', grams: 80 }];
 
+/** The same food twice in a meal becomes one item with the grams added (a meal lists each food once). */
+function mergeSameFood(items: GuideItem[]): GuideItem[] {
+  const out: GuideItem[] = [];
+  for (const i of items) {
+    const same = out.find((o) => o.food === i.food);
+    if (same) same.grams += i.grams;
+    else out.push({ ...i });
+  }
+  return out;
+}
+
 const toBulk = (meals: GuideMeal[], extraBreakfast: GuideItem[] = []): GuideMeal[] =>
   meals.map((m) => ({
     meal: m.meal,
-    items: [
+    items: mergeSameFood([
       ...m.items.map((i) => ({ food: i.food, grams: round5(i.grams * BULK_FACTOR) })),
       ...(m.meal === 'snack' ? BULK_EXTRA : []),
       ...(m.meal === 'breakfast' ? extraBreakfast : []),
-    ],
+    ]),
   }));
 
 function mealsFor(goal: GuideGoal, day: number): GuideMeal[] {

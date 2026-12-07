@@ -11,7 +11,7 @@ Marca cada casilla cuando lo apruebes. Si quieres cambiar algo, escríbelo debaj
 - **No es copiar la semana 1.** Son comidas nuevas y la misma rutina con un poco más de trabajo.
 - **Entrenamiento:** los mismos ejercicios del reto, con su video. Una serie más en los ejercicios principales, unas repeticiones más, plancha de 40 s (antes 30 s) y caminata de 30 min el día 28 (antes 25 min).
 - **Secado:** come más o menos lo mismo que en la semana 3 (media de unas 1273 kcal al día; semana 3: unas 1252 kcal). El cambio de esta semana está en el entrenamiento, no en comer menos.
-- **Aumento:** lo mismo que Secado en más cantidad (como en las semanas 1 a 3), más un guineo maduro de 80 g en el desayuno. Es un paso pequeño: media de unas 1898 kcal al día (semana 3: unas 1794 kcal, un 6 % más).
+- **Aumento:** lo mismo que Secado en más cantidad (como en las semanas 1 a 3), más un guineo maduro de 80 g en el desayuno (el día 24, que ya lleva guineo, son 80 g más del mismo). Es un paso pequeño: media de unas 1898 kcal al día (semana 3: unas 1794 kcal, un 6 % más).
 - **Alimentos:** solo alimentos del catálogo de la app, en gramos, con comida dominicana: habichuelas rojas y negras, plátano verde y maduro, yuca, batata, auyama y lechosa.
 - Las cifras de kcal, proteína, carbohidratos y grasa son aproximadas y salen del catálogo de la app.
 - Es un ejemplo para adultos. No es una prescripción ni promete resultados.
@@ -362,8 +362,7 @@ Proteína 167 g · Carbohidratos 213 g · Grasa 31 g
 **Desayuno** (unas 446 kcal)
 - Yogur griego natural (descremado): 220 g
 - Avena en hojuelas (cruda): 40 g
-- Guineo maduro: 105 g
-- Guineo maduro: 80 g
+- Guineo maduro: 185 g
 
 **Almuerzo** (unas 520 kcal)
 - Pechuga de pavo asada: 170 g
