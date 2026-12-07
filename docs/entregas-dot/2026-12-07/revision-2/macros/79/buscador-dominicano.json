@@ -36,6 +36,15 @@
     "cnd": {
       "url": "https://www.cnd.com.do/marcas/cervezas",
       "alcance": "Listado de marca local; distingue Presidente Regular de Light."
+    },
+    "arepitasNestle": {
+      "url": "https://www.recetasnestle.com.do/recetas/arepitas-de-maiz",
+      "alcance": "Fuente primaria de su propia receta con leche evaporada Carnation; seis porciones, sin peso cocido individual ni cantidad de aceite incorporado.",
+      "seccion": "Información nutricional"
+    },
+    "arepitasCultural": {
+      "url": "https://www.saboresdominicanos.org/receta-y-preparacion-de/arepita-de-ma%C3%ADz",
+      "alcance": "Referencia culinaria local de la preparación, no composición química."
     }
   },
   "entradas": [
@@ -154,7 +163,8 @@
         "dominican corn fritters"
       ],
       "sources": [
-        "arepitas"
+        "arepitasCultural",
+        "arepitasNestle"
       ],
       "nutrition": {
         "status": "no_verificada",
@@ -163,6 +173,22 @@
           "protein": null,
           "carbs": null,
           "fat": null
+        },
+        "recipeSpecificReference": {
+          "source": "arepitasNestle",
+          "label": {
+            "es": "Receta con leche evaporada, 1/6 de la receta",
+            "en": "Evaporated milk recipe, 1/6 of recipe"
+          },
+          "notGeneric": true,
+          "servingGrams": null,
+          "byServing": {
+            "kcal": 118.7,
+            "protein": 4.1,
+            "carbs": 19,
+            "fat": 3.2
+          },
+          "note": "Valores publicados por el autor de la receta; se conservan tal como aparecen y no se trasladan al alimento genérico ni se normalizan por 100 g. La fuente no explica su cálculo de absorción de aceite, y sus macros suman aproximadamente 121,2 kcal por 4-4-9."
         }
       },
       "note": "No confundir con bollitos de yuca, arepa asada ni arepa dulce de horno. Falta rendimiento cocido y aceite realmente incorporado para calcular una ficha."
