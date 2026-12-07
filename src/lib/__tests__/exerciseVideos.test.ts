@@ -7,6 +7,7 @@
  * choice B): the rest of the package stays in the project, unlinked and unreviewed.
  */
 import { exerciseMedia } from '../../../assets/come-feliz/exercises';
+import { SELECTION_VIDEO_IDS } from '../../data/higgsfieldSelection';
 import { bundledExerciseMedia } from '../../data/exerciseMediaBundled';
 import { CHARACTERS, DEFAULT_CHARACTER, EASIER_VIDEOS, GLUTE_PLAN_VIDEOS, GUIDE_VIDEOS, OWN_EXERCISE_VIDEOS, guideVideo, isCharacter, isOnScreen, VIDEO_NAMES } from '../exerciseVideos';
 import { libraryExercise } from '../exerciseLibrary';
@@ -31,11 +32,11 @@ describe('exercise videos: which exercise shows which video', () => {
       pushup: 'flexiones',
       superman: 'superman',
       plank: 'plancha',
-      jumping_jack: 'saltos-tijera',
       walk: 'caminata',
     });
     for (const id of Object.keys(GUIDE_VIDEOS)) expect([id, exercise(id) !== undefined]).toEqual([id, true]);
-    for (const e of EXERCISES) expect([e.id, GUIDE_VIDEOS[e.id] !== undefined]).toEqual([e.id, true]);
+    // jumping_jack plays its approved selection clip in the guide instead (guideVideo), so it is not linked to a package one.
+    for (const e of EXERCISES) expect([e.id, GUIDE_VIDEOS[e.id] !== undefined || SELECTION_VIDEO_IDS.includes(e.id)]).toEqual([e.id, true]);
   });
 
   it('knee push-ups are only the easier version of push-ups, with their own page', () => {
@@ -61,9 +62,9 @@ describe('exercise videos: which exercise shows which video', () => {
     expect(guideVideo('Flexiones', 'marcos')).toBeNull();
   });
 
-  it('only the 26 linked exercises travel in the app; the rest of the package stays out', () => {
+  it('only the 25 linked exercises travel in the app; the rest of the package stays out', () => {
     const used = new Set([...Object.values(GUIDE_VIDEOS), ...Object.values(OWN_EXERCISE_VIDEOS), ...Object.values(EASIER_VIDEOS)]);
-    expect(used.size).toBe(26);
+    expect(used.size).toBe(25);
     expect(Object.keys(bundledExerciseMedia).sort()).toEqual([...used].sort());
     for (const key of used) expect(bundledExerciseMedia[key]).toEqual(exerciseMedia[key]);
     expect(Object.keys(exerciseMedia)).toHaveLength(61);
@@ -115,7 +116,7 @@ describe('exercise videos: the files', () => {
   it('the registry inside the app requires only the linked files, each with a literal path that exists', () => {
     const source = fs.readFileSync(path.join(ROOT, 'src/data/exerciseMediaBundled.ts'), 'utf8');
     const requires = [...source.matchAll(/require\(([^)]*)\)/g)].map((m) => m[1]);
-    expect(requires).toHaveLength(104);
+    expect(requires).toHaveLength(100);
     for (const arg of requires) {
       expect([arg, /^'\.\.\/\.\.\/assets\/come-feliz\/exercises\/(videos\/[a-z0-9-]+\.mp4|posters\/[a-z0-9-]+\.jpg)'$/.test(arg)]).toEqual([arg, true]);
       expect([arg, fs.existsSync(path.join(ROOT, arg.slice(7, -1)))]).toEqual([arg, true]);

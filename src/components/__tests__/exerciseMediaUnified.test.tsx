@@ -9,7 +9,7 @@ import { Image } from 'react-native';
 import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
 
 import { bundledExerciseMedia } from '../../data/exerciseMediaBundled';
-import { SELECTION_POSES, SELECTION_VIDEO_IDS } from '../../data/higgsfieldSelection';
+import { MEDIA_PROVISIONAL, SELECTION_POSES, SELECTION_VIDEO_IDS } from '../../data/higgsfieldSelection';
 import { OWN_EXERCISE_STILLS } from '../../data/ownExerciseStills';
 import { SW15_APPROVED_CATALOG_POSES } from '../../data/sw15ApprovedCatalogPoses';
 import { ownVideoMedia } from '../../data/ownVideoMedia';
@@ -17,7 +17,7 @@ import { PASSING_VARIANTS, VIDEOS_UNDER_REVIEW } from '../../data/videosUnderRev
 import i18n from '../../i18n';
 import { guideVideo, linkedExerciseVideo, ownExerciseVideo, videoUnderReview } from '../../lib/exerciseVideos';
 import { ownExercise } from '../../lib/ownExercises';
-import { sw15ExercisePoses } from '../../lib/sw15ExerciseDetail';
+import { sw15ApprovedPoses, sw15ExercisePoses } from '../../lib/sw15ExerciseDetail';
 import { OwnExerciseMedia } from '../OwnExerciseMedia';
 import { Sw15ExerciseMedia } from '../Sw15ExerciseMedia';
 
@@ -78,7 +78,11 @@ describe('the single list of videos under review', () => {
       expect([id, ownExerciseVideo(id, 'marcos'), ownExerciseVideo(id, 'mujer')]).toEqual([id, null, null]);
       expect([id, videoUnderReview(id, 'marcos')]).toEqual([id, true]);
     }
-    expect(guideVideo('jumping_jack', 'marcos')).toBe(bundledExerciseMedia['saltos-tijera']!.marcos);
+    // jumping_jack plays its new approved selection clip in the guide too (not the old package clip, which is no longer bundled).
+    expect(guideVideo('jumping_jack', 'marcos')).toBe(ownVideoMedia.jumping_jack);
+    expect(guideVideo('jumping_jack', 'mujer')).toBe(ownVideoMedia.jumping_jack);
+    expect(guideVideo('jumping_jack', 'marcos')).toBe(linkedExerciseVideo('jumping_jack', 'marcos'));
+    expect(bundledExerciseMedia['saltos-tijera']).toBeUndefined();
     expect(guideVideo('squat', 'marcos')).not.toBeNull();
     expect(ownExerciseVideo('curl-martillo', 'marcos')).not.toBeNull();
     expect(videoUnderReview('curl-martillo', 'marcos')).toBe(false);
@@ -100,8 +104,8 @@ describe('routine in progress (OwnExerciseMedia)', () => {
     for (const id of ids) {
       const root = await render(<OwnExerciseMedia id={id} label={id} />);
       const pair = SW15_APPROVED_CATALOG_POSES[id]!;
-      if (SELECTION_VIDEO_IDS.includes(id)) {
-        // step-ups and the banded lateral walk now have an approved video: the routine plays it.
+      if (SELECTION_VIDEO_IDS.includes(id) && !MEDIA_PROVISIONAL[id]?.video) {
+        // An approved (non-provisional) video: the routine plays it.
         expect([id, demos(root).map((d) => d.props.media)]).toEqual([id, [ownVideoMedia[id]]]);
         act(() => view?.unmount());
         view = null;
@@ -112,6 +116,28 @@ describe('routine in progress (OwnExerciseMedia)', () => {
       act(() => view?.unmount());
       view = null;
     }
+  });
+
+  it('a provisional (3D violet) video with an approved photo pair is replaced by the photos in the routine', async () => {
+    const ids = Object.keys(MEDIA_PROVISIONAL).filter((id) => MEDIA_PROVISIONAL[id]!.video && sw15ApprovedPoses(id));
+    expect(ids).toEqual(expect.arrayContaining(['cf-sw15-step-ups', 'cf-sw15-banded-lateral-walk']));
+    for (const id of ids) {
+      for (const reduced of [false, true]) {
+        mockReduced = reduced;
+        const root = await render(<OwnExerciseMedia id={id} label={id} />);
+        const pair = sw15ApprovedPoses(id)!;
+        expect([id, reduced, demos(root)]).toEqual([id, reduced, []]);
+        expect([id, reduced, sources(root)]).toEqual([id, reduced, [pair.start.source, pair.end.source]]);
+        act(() => view?.unmount());
+        view = null;
+      }
+    }
+  });
+
+  it('the detail keeps the provisional video below the photos', async () => {
+    const root = await render(<Sw15ExerciseMedia id="cf-sw15-step-ups" label="Step-ups" locale="es" />);
+    expect(demos(root).map((d) => d.props.media)).toEqual([ownVideoMedia['cf-sw15-step-ups']]);
+    expect(sources(root)).toEqual([sw15ExercisePoses('cf-sw15-step-ups')!.start.source, sw15ExercisePoses('cf-sw15-step-ups')!.end.source]);
   });
 
   it('H2: a clip under review is not played; its approved photos show with «Video en revisión»', async () => {
@@ -215,11 +241,12 @@ describe('the Higgsfield selection on both screens', () => {
         mockReduced = reduced;
         const root = await render(<OwnExerciseMedia id={id} label={id} />);
         expect([id, reduced, sources(root).some((s) => stills.has(s as never))]).toEqual([id, reduced, false]);
-        const media = ownExerciseVideo(id, 'marcos');
+        const provisional = MEDIA_PROVISIONAL[id]?.video !== undefined && sw15ApprovedPoses(id) !== null;
+        const media = provisional ? null : ownExerciseVideo(id, 'marcos');
         if (media) {
           expect([id, reduced ? sources(root) : demos(root).map((d) => d.props.media)]).toEqual([id, reduced ? [media.poster] : [media]]);
         } else {
-          expect([id, sources(root)]).toEqual([id, [SELECTION_POSES[id]!.start.source, SELECTION_POSES[id]!.end.source]]);
+          expect([id, sources(root)]).toEqual([id, [sw15ExercisePoses(id)!.start.source, sw15ExercisePoses(id)!.end.source]]);
         }
         act(() => view?.unmount());
         view = null;

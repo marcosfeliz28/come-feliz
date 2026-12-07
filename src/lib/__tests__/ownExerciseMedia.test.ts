@@ -140,8 +140,9 @@ describe('own exercise media', () => {
         expect(ownExerciseVideo(id, character)).toBe(ownVideoMedia[id]);
       }
     }
-    // The package clips of jumping_jack and the calf stretch stay linked (guide, bundle) but no longer play in the detail.
-    expect(linkedExerciseVideo('jumping_jack', 'marcos')).not.toBe(bundledExerciseMedia['saltos-tijera']?.marcos);
+    // jumping_jack's old package clip is no longer linked nor bundled; the calf stretch's stays linked but no longer plays in the detail.
+    expect(bundledExerciseMedia['saltos-tijera']).toBeUndefined();
+    expect(guideVideo('jumping_jack', 'marcos')).toBe(ownVideoMedia.jumping_jack);
     expect(linkedExerciseVideo('estiramiento-de-pantorrilla-en-pared', 'mujer')).not.toBe(bundledExerciseMedia['estiramiento-pantorrilla']?.mujer);
   });
 

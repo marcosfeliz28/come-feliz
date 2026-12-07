@@ -83,10 +83,6 @@ export const bundledExerciseMedia: Partial<Record<ExerciseMediaKey, Record<Exerc
     marcos: { video: require('../../assets/come-feliz/exercises/videos/28-remo-unilateral-banco-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/28-remo-unilateral-banco-marcos.jpg') },
     mujer: { video: require('../../assets/come-feliz/exercises/videos/28-remo-unilateral-banco-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/28-remo-unilateral-banco-mujer.jpg') },
   },
-  'saltos-tijera': {
-    marcos: { video: require('../../assets/come-feliz/exercises/videos/08-saltos-tijera-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/08-saltos-tijera-marcos.jpg') },
-    mujer: { video: require('../../assets/come-feliz/exercises/videos/08-saltos-tijera-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/08-saltos-tijera-mujer.jpg') },
-  },
   'sentadilla': {
     marcos: { video: require('../../assets/come-feliz/exercises/videos/01-sentadilla-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/01-sentadilla-marcos.jpg') },
     mujer: { video: require('../../assets/come-feliz/exercises/videos/01-sentadilla-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/01-sentadilla-mujer.jpg') },

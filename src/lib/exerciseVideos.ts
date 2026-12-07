@@ -24,7 +24,6 @@ export const GUIDE_VIDEOS: Readonly<Record<string, ExerciseMediaKey>> = {
   pushup: 'flexiones',
   superman: 'superman',
   plank: 'plancha',
-  jumping_jack: 'saltos-tijera',
   walk: 'caminata',
 };
 
@@ -121,25 +120,26 @@ export function isCharacter(value: unknown): value is ExerciseCharacter {
   return typeof value === 'string' && (CHARACTERS as readonly string[]).includes(value);
 }
 
+const SELECTION_VIDEOS: ReadonlySet<string> = new Set(SELECTION_VIDEO_IDS);
+
 /**
  * The video and still for an exercise of the guide, or null if it has none (it keeps its drawing). Not gated by
- * src/data/videosUnderReview.ts: the guide's fallback is the Library drawing/poster, which a QA build may not carry,
- * so jumping_jack keeps its package clip here until the lead decides (the detail and the routine play its new approved
- * Higgsfield selection video instead: linkedExerciseVideo).
+ * src/data/videosUnderReview.ts: the guide's fallback is the Library drawing/poster, which a QA build may not carry.
+ * An exercise of the owner-approved Higgsfield selection (jumping_jack) plays its selection clip here too, the same
+ * one as the detail and the routine (linkedExerciseVideo); its old package clip is no longer linked nor bundled.
  */
 export function guideVideo(exerciseId: string, character: ExerciseCharacter, easier = false): ExerciseMedia | null {
+  if (!easier && SELECTION_VIDEOS.has(exerciseId)) return ownVideoMedia[exerciseId] ?? null;
   const key = easier ? EASIER_VIDEOS[exerciseId] : GUIDE_VIDEOS[exerciseId];
   return (key && bundledExerciseMedia[key]?.[character]) ?? null;
 }
-
-const SELECTION_VIDEOS: ReadonlySet<string> = new Set(SELECTION_VIDEO_IDS);
 
 /**
  * The linked video and still of an own exercise (canonical id: a challenge exercise or a library one), or null.
  * Explicit tables only (GUIDE_VIDEOS for the challenge, OWN_EXERCISE_VIDEOS for the library): no name
  * matching. Without a package video, the library's own one (ownVideoMedia, by id; same for both characters).
  * A video of the owner-approved Higgsfield selection (SELECTION_VIDEO_IDS, registered in ownVideoMedia) comes first:
- * it replaces the package clip (jumping_jack, estiramiento-de-pantorrilla-en-pared) in the detail and the routine.
+ * it replaces the package clip (estiramiento-de-pantorrilla-en-pared) in the detail and the routine, and jumping_jack's in the guide too.
  * Nothing is loaded here; a video file is only read when a person plays it.
  */
 export function linkedExerciseVideo(exerciseId: string, character: ExerciseCharacter): ExerciseMedia | null {
