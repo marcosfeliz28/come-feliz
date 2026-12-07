@@ -74,9 +74,9 @@ describe('PlanRunCard (point 47)', () => {
 
   it('paused: when it resumes by itself, and «Reanudar»', () => {
     const onResume = jest.fn();
-    const r = render({ kind: 'paused', week: 2, weeks: 4, pausedOn: '2026-12-15', resumesBy: '2026-12-29' }, { onResume });
+    const r = render({ kind: 'paused', week: 2, weeks: 4, pausedOn: '2026-12-15', resumesBy: '2026-12-28' }, { onResume });
     expect(texts(r).join(' ')).toContain('Ibas por la semana 2 de 4.');
-    expect(texts(r).join(' ')).toMatch(/Se reanuda solo el .*29/);
+    expect(texts(r).join(' ')).toMatch(/Se reanuda solo el .*28/);
     press(r, 'Reanudar mi plan');
     expect(onResume).toHaveBeenCalled();
   });

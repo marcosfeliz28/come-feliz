@@ -559,7 +559,10 @@ app.whenReady().then(async () => {
   ({ keys, state: keyFile } = await loadKeys());
   settings = { ...settings, ...((await readProtected<Settings>('settings.bin')) ?? {}) };
   settings.assistant = cleanAssistant(settings.assistant);
-  drafts = cleanDrafts(await readProtected<unknown>('drafts.bin'));
+  const storedDrafts = await readProtected<unknown>('drafts.bin');
+  // A drafts.bin that exists but does not open (another Windows user, a damaged file) is set aside, never overwritten.
+  if (storedDrafts === null && (await fileExists('drafts.bin'))) await fs.rename(file('drafts.bin'), file(`drafts.bin.no-se-pudo-abrir-${Date.now()}`)).catch(() => undefined);
+  drafts = cleanDrafts(storedDrafts);
   connect();
   registerIpc();
   await createWindow();
@@ -567,4 +570,7 @@ app.whenReady().then(async () => {
   void poll();
 });
 
-app.on('window-all-closed', () => app.quit());
+// The last draft save (fired as the window closes) is let in and finished before quitting, so it is not cut off.
+app.on('window-all-closed', () => {
+  setTimeout(() => void draftsWrite.finally(() => app.quit()), 300);
+});

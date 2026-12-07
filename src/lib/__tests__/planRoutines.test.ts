@@ -46,10 +46,18 @@ describe('planRoutines: the plan routine into «Mis rutinas» (point 52)', () =>
   });
 
   it('a day with more than 20 exercises keeps 20 and counts the rest', () => {
-    const many = Array.from({ length: 23 }, () => ({ name: 'Sentadilla', sets: '3', reps: '10', exercise: 'squat' }));
+    const many = Array.from({ length: 23 }, (_, i) => ({ name: `Ejercicio ${i}`, sets: '3', reps: '10', exercise: `ex-${i}` }));
     const { drafts, skipped } = planToRoutineDrafts(plan([{ label: 'Día 1', exercises: many }]));
     expect(drafts[0]!.items).toHaveLength(ROUTINE_LIMITS.items);
     expect(skipped).toBe(3);
+  });
+
+  it('the same exercise twice in a day is kept once, as the routine editor allows', () => {
+    const { drafts, skipped } = planToRoutineDrafts(
+      plan([{ label: 'Día 1', exercises: [{ name: 'Sentadilla', sets: '4', reps: '12', exercise: 'squat' }, { name: 'Sentadilla', sets: '2', reps: '20', exercise: 'squat' }] }]),
+    );
+    expect(drafts[0]!.items).toEqual([{ exercise: 'squat', sets: 4, reps: 12 }]);
+    expect(skipped).toBe(1);
   });
 
   it('adds new routines without replacing any, as many as fit under 30', () => {

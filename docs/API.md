@@ -640,9 +640,15 @@ Webhook de RevenueCat (lo llama RevenueCat, no la app). Configuración: `server/
   reembolso, vencimiento, transferencia, `TEST`…) borra la caché de RevenueCat de todos los ids del evento
   (`app_user_id`, `original_app_user_id`, `aliases`, `transferred_from`, `transferred_to`; como id enviado
   por la app o como id canónico). La siguiente petición de ese usuario vuelve a leer RevenueCat, y una
-  compra reembolsada deja de contar. No toca créditos ni llama a RevenueCat.
-- Idempotente por `event.id` (tabla `revenuecat_events`, 30 días): una entrega repetida no hace nada.
-- Respuesta rápida: `200 { "ok": true, "duplicate": false }` (`true` si el evento ya se había recibido).
+  compra reembolsada deja de contar. No toca créditos.
+- «Retos y planes» (7 dic 2026): con `PLANS_ENABLED` y `REVENUECAT_SECRET_KEY`, para cada id del evento que
+  sea una cuenta vinculada (como mucho 3) vuelve a leer RevenueCat y aplica sus compras de retos y planes
+  como `/v1/plans/sync`: una compra nueva crea su servicio y un reembolso lo pasa a `refunded` al momento,
+  sin esperar a que el cliente abra la app. Nunca se fía del cuerpo del evento. Si RevenueCat no responde →
+  `503 revenuecat_unavailable`, para que RevenueCat reenvíe el evento; el reenvío (duplicado) repite este
+  paso, que es idempotente. Sin esas dos variables no llama a RevenueCat.
+- Idempotente por `event.id` (tabla `revenuecat_events`, 30 días): una entrega repetida no cambia nada más.
+- Respuesta: `200 { "ok": true, "duplicate": false }` (`true` si el evento ya se había recibido).
 - Registra solo el tipo de evento, nunca ids.
 
 ## Mensajes del coach (`COACH_MESSAGES_ENABLED`)
@@ -997,11 +1003,11 @@ cliente (`/v1/chat/key`), así que hay que encender los dos interruptores.
 
 | Ruta | Quién | Cuerpo → respuesta |
 |---|---|---|
-| `POST /v1/plans/intake` | Cliente (sesión y cuenta) | `{ serviceId, box }` → `{ ok, state, serverTime }`. Solo planes en `form_pending` o `in_review`; pasa a `in_review`. 10 por hora. Errores: 404, 409 `not_a_plan`, `wrong_state`, `key_required`; 400 caja inválida; 413; 429 |
-| `POST /v1/coach-app/services` | Central (firmada) | `{}` → `{ services: [{ id, client, product, state, weeks, createdAt, startDate, hasIntake }] }`. Solo planes, sin borrados ni contenido |
+| `POST /v1/plans/intake` | Cliente (sesión y cuenta) | `{ serviceId, box }` → `{ ok, state, serverTime, intakeAt }` (`intakeAt`: primer formulario recibido; el teléfono muestra «Tu plan llega a más tardar el …»). Solo planes en `form_pending` o `in_review`; pasa a `in_review`. 10 por hora. Errores: 404, 409 `not_a_plan`, `wrong_state`, `key_required`; 400 caja inválida; 413; 429 |
+| `POST /v1/coach-app/services` | Central (firmada) | `{}` → `{ services: [{ id, client, product, state, weeks, createdAt, startDate, endDate, hasIntake, intakeAt }] }`. Solo planes, sin borrados ni contenido. `intakeAt`: cuando llegó el primer formulario (no cambia al corregirlo); la Central cuenta desde ahí los 2 días laborables (`src/lib/planDelivery.ts`) |
 | `POST /v1/coach-app/intake` | Central | `{ serviceId }` → `{ box, updatedAt }` o 404 |
 | `POST /v1/coach-app/service-status` | Central | `{ serviceId, to: "delivered" \| "not_viable" }` → `{ ok, state, notified }`. Solo desde `in_review`; `delivered` exige un plan enviado y no retirado (409 `plan_missing`). Aviso sin contenido: «te envió un plan» o «Hay novedades sobre tu plan» |
-| `POST /v1/coach-app/plan-put` | Central | Además de lo de C6: `kind` también `full` (plan v:2) y `serviceId` opcional, solo para un plan del mismo cliente en `in_review`, `delivered`, `active` o `paused` (409 `wrong_state`). Reenviar sin `serviceId` conserva el vínculo |
+| `POST /v1/coach-app/plan-put` | Central | Además de lo de C6: `kind` también `full` (plan v:2) y `serviceId` opcional, solo para un plan del mismo cliente en `in_review`, `delivered`, `active` o `paused` (409 `wrong_state`). Reenviar sin `serviceId` conserva el vínculo. Mientras la compra está en `in_review` no avisa (`notified: false`) y `/v1/chat/plans` no se lo muestra al cliente: el único aviso es el de `service-status` → `delivered` (la Central lo hace en un solo paso, «Entregar plan») |
 
 **Borrado:** «Borrar mis datos del plan» borra el formulario y el plan entregado para esa compra; «Borrar mi
 cuenta» borra todos los formularios.

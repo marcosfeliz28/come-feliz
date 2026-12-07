@@ -56,7 +56,9 @@ export function planRunView(s: PlanRunService, today: string): PlanRunView | nul
   if (s.state === 'finished') return { kind: 'finished', endDate: s.endDate };
   if (s.state === 'paused' && s.startDate && s.pausedAt !== null) {
     const pausedOn = drDateKey(s.pausedAt);
-    return { kind: 'paused', week: weekOf(dayOn(s, pausedOn, days), weeks), weeks, pausedOn, resumesBy: drDateKey(s.pausedAt + PAUSE_MAX_DAYS * DAY_MS) };
+    // The server ends a pause once it has lasted PAUSE_MAX_DAYS started days (pauseDaysUsed rounds up): that is just past
+    // 13 full days after it began (server/src/lib/planStore.ts, applyTime).
+    return { kind: 'paused', week: weekOf(dayOn(s, pausedOn, days), weeks), weeks, pausedOn, resumesBy: drDateKey(s.pausedAt + (PAUSE_MAX_DAYS - 1) * DAY_MS + 1) };
   }
   if (s.state === 'active' && s.startDate) {
     if (today < s.startDate) return { kind: 'upcoming', startDate: s.startDate, weeks, endDate: s.endDate };

@@ -41,7 +41,10 @@ describe('planRun: «Mi plan» after delivery (point 47)', () => {
 
   it('while paused: the week stays where it was and the automatic end of the pause is shown', () => {
     const s = { ...base, state: 'paused' as const, startDate: '2026-12-07', endDate: '2027-01-03', pausedAt: dr('2026-12-15T20:00:00'), pausesUsed: 1 };
-    expect(planRunView(s, '2026-12-20')).toEqual({ kind: 'paused', week: 2, weeks: 4, pausedOn: '2026-12-15', resumesBy: '2026-12-29' });
+    // pauseDaysUsed (server) counts started days: 14 is reached just after 13 full days, on 28 Dec at 20:00.
+    expect(planRunView(s, '2026-12-20')).toEqual({ kind: 'paused', week: 2, weeks: 4, pausedOn: '2026-12-15', resumesBy: '2026-12-28' });
+    // A pause started at 23:30 ends just after 23:30 thirteen days later: still that day in Santo Domingo.
+    expect(planRunView({ ...s, pausedAt: dr('2026-12-15T23:30:00') }, '2026-12-20')).toMatchObject({ resumesBy: '2026-12-28' });
   });
 
   it('a finished plan says when it ended; other states show nothing', () => {

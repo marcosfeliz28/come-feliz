@@ -1,4 +1,5 @@
 import type { PlanContent, RoutineExercise } from './planContent';
+import { canonicalOwnId } from './ownExercises';
 import { ROUTINE_LIMITS, draftProblem, type Routine, type RoutineDraft, type RoutineItem } from './routines';
 
 /*
@@ -7,7 +8,8 @@ import { ROUTINE_LIMITS, draftProblem, type Routine, type RoutineDraft, type Rou
  * «Mi plan» as Marcos sent it. A routine of «Mis rutinas» has no field for where it came from (the store refuses
  * one: personalRoutineStore.ts), so the origin is in its name and in a separate record of what was added
  * (planRoutineImportKey). Exercises Marcos wrote as free text (no library id) cannot be a routine item: they are
- * counted and stay only in «Mi plan». Pure.
+ * counted and stay only in «Mi plan». The routine editor allows each exercise once per routine (routine-edit.tsx), so a
+ * repeat on the same day keeps its first line and the rest are counted too. Pure.
  */
 
 /** The kv row remembering which version of a plan was added to «Mis rutinas» for this owner (its updatedAt). */
@@ -46,16 +48,21 @@ export function routineName(planTitle: string, dayLabel: string): string {
   return full.length <= ROUTINE_LIMITS.nameChars ? full : `${full.slice(0, ROUTINE_LIMITS.nameChars - 1).trimEnd()}…`;
 }
 
-/** The plan's days as routine drafts, and how many exercises stay only in «Mi plan» (no library id, or past 20). */
+/** The plan's days as routine drafts, and how many exercises stay only in «Mi plan» (no library id, repeated, or past 20). */
 export function planToRoutineDrafts(plan: PlanContent): { drafts: RoutineDraft[]; skipped: number } {
   const drafts: RoutineDraft[] = [];
   let skipped = 0;
   for (const day of plan.days) {
     const items: RoutineItem[] = [];
+    const seen = new Set<string>();
     for (const e of day.exercises ?? []) {
       const item = itemFrom(e);
-      if (!item || items.length >= ROUTINE_LIMITS.items) skipped++;
-      else items.push(item);
+      const key = item ? canonicalOwnId(item.exercise) : '';
+      if (!item || seen.has(key) || items.length >= ROUTINE_LIMITS.items) skipped++;
+      else {
+        seen.add(key);
+        items.push(item);
+      }
     }
     if (items.length === 0) continue;
     const draft = { name: routineName(plan.title, day.label), items };
