@@ -97,7 +97,7 @@ export default function ExercisesScreen() {
         allLabel={t('plans.library.all')}
       />
 
-      <Text accessibilityLiveRegion="polite" style={{ color: galaxy.textMuted, fontSize: font.small }}>
+      <Text accessibilityLiveRegion="polite" style={{ color: galaxy.textMuted, fontSize: font.meta }}>
         {t('plans.library.count', { count: found.length })}
       </Text>
 
@@ -181,7 +181,7 @@ function ExerciseRow({ item }: { item: LibraryExercise }) {
       <ExerciseImage id={item.id} size={libraryPoster(item.id) ? 96 : 64} radius={12} />
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '700' }}>{name}</Text>
-        <Text style={{ color: galaxy.textMuted, fontSize: font.small }}>{meta}</Text>
+        <Text style={{ color: galaxy.textMuted, fontSize: font.meta }}>{meta}</Text>
       </View>
       <Ionicons name="chevron-forward" size={20} color={galaxy.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
     </Pressable>

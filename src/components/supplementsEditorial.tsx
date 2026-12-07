@@ -131,11 +131,11 @@ export function BodyText({ children, style }: { children: ReactNode; style?: Sty
   return <Text style={[{ color: c.text }, type.body, style]}>{grouped(children)}</Text>;
 }
 
-/** Heading of a section: the h2 role (display serif). */
+/** Heading of a section of the ficha: the title role (display serif, 20/25 at Normal). */
 export function SuppH2({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
   const c = useColors();
   return (
-    <DisplayText accessibilityRole="header" style={[{ color: c.text }, type.h2, style]}>
+    <DisplayText accessibilityRole="header" style={[{ color: c.text }, type.title, style]}>
       {children}
     </DisplayText>
   );

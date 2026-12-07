@@ -73,7 +73,7 @@ export default function HomeScreen() {
         <Ionicons name={action.icon} size={secondary ? 19 : 21} color={c.primary} accessible={false} importantForAccessibility="no" />
         <View style={{ flex: 1, minWidth: 0 }}>
           <Text style={{ color: c.text, fontSize: font.body, lineHeight: font.body + 5, fontWeight: '700' }}>{copy.title}</Text>
-          {!secondary && <Text style={{ color: c.textMuted, fontSize: font.small, lineHeight: font.small + 5 }}>{copy.body}</Text>}
+          {!secondary && <Text style={{ color: c.textMuted, fontSize: font.meta, lineHeight: font.meta + 5 }}>{copy.body}</Text>}
         </View>
         <Ionicons name="chevron-forward" size={18} color={c.primary} accessible={false} importantForAccessibility="no" />
       </Pressable>
@@ -131,7 +131,7 @@ export default function HomeScreen() {
               <Text style={{ color: c.text, fontSize: font.large, lineHeight: font.large + 5, fontWeight: '700' }}>
                 {spanish ? 'Tu día' : 'Your day'}
               </Text>
-              <Text style={{ color: c.textMuted, fontSize: font.small, lineHeight: font.small + 5 }}>
+              <Text style={{ color: c.textMuted, fontSize: font.meta, lineHeight: font.meta + 5 }}>
                 {spanish ? 'Tus comidas, agua y registro diario.' : 'Your meals, water and daily log.'}
               </Text>
             </View>
@@ -150,7 +150,7 @@ export default function HomeScreen() {
         </View>
 
         {!hasProfile ? (
-          <Text style={{ color: c.textMuted, fontSize: font.small, lineHeight: font.small + 5 }}>
+          <Text style={{ color: c.textMuted, fontSize: font.meta, lineHeight: font.meta + 5 }}>
             {spanish
               ? 'No se muestran registros, medidas, mensajes ni planes privados en modo invitado.'
               : 'Guest mode does not show private logs, measurements, messages, or plans.'}

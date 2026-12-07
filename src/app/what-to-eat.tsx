@@ -291,7 +291,7 @@ function BudgetCard({ remaining }: { remaining: MacroTotals }) {
     const over = v < 0;
     return (
       <View key={key} style={{ flexGrow: 1, flexBasis: 90, gap: 2 }}>
-        <Text style={{ color: c.onInverseMuted, fontSize: font.small }}>{t(`macros.${key}`)}</Text>
+        <Text style={{ color: c.onInverseMuted, fontSize: font.meta }}>{t(`macros.${key}`)}</Text>
         <Text style={{ color: c.onInverse, fontSize: font.body, fontWeight: '700', fontVariant: ['tabular-nums'] }}>
           {over ? t('whatToEat.over', { amount: -v }) : t('whatToEat.left', { amount: v })}
         </Text>
@@ -302,7 +302,7 @@ function BudgetCard({ remaining }: { remaining: MacroTotals }) {
     <View style={{ backgroundColor: c.inverse, borderRadius: radius.xl, padding: spacing.lg, gap: spacing.xs }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
         <View style={{ flex: 1 }}>
-          <Text style={{ color: c.onInverseMuted, fontSize: font.small }}>{t('whatToEat.fromToday')}</Text>
+          <Text style={{ color: c.onInverseMuted, fontSize: font.meta }}>{t('whatToEat.fromToday')}</Text>
           <Text style={{ color: c.onInverse, fontSize: typeSize('body'), fontVariant: ['tabular-nums'] }}>
             <Text style={{ fontSize: typeSize('numLg'), fontWeight: '700' }}>{formatNumber(Math.max(0, remaining.kcal), locale)}</Text>
             {`${NBSP}${t('diary.remainingKcal')}`}
@@ -373,8 +373,8 @@ const IdeaCard = memo(function IdeaCard({
           <FoodArt kind={foodArtFor({ name: item.name })} photo={foodPhotoFor(item.key)} width={128} height={92} rounded={radius.lg} style={{ alignSelf: 'flex-start' }} />
           <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
             <Text style={{ color: c.text, fontSize: typeSize('subtitle'), fontWeight: '700' }}>{item.name}</Text>
-            <Text style={{ color: c.textMuted, fontSize: font.small }}>{text.serving}</Text>
-            {!text.hideNumbers && <Text style={{ color: c.textMuted, fontSize: font.small, fontVariant: ['tabular-nums'] }}>{`${text.kcal} · ${text.protein}`}</Text>}
+            <Text style={{ color: c.textMuted, fontSize: font.meta }}>{text.serving}</Text>
+            {!text.hideNumbers && <Text style={{ color: c.textMuted, fontSize: font.meta, fontVariant: ['tabular-nums'] }}>{`${text.kcal} · ${text.protein}`}</Text>}
           </View>
           <Ionicons name="chevron-forward" size={20} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
         </View>

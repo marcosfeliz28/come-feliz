@@ -335,7 +335,7 @@ export default function TodayScreen() {
       </LeadCell>
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
-        <Text style={{ color: c.textMuted, fontSize: font.small }}>{subtitle}</Text>
+        <Text style={{ color: c.textMuted, fontSize: font.meta }}>{subtitle}</Text>
       </View>
       <Ionicons name="chevron-forward" size={18} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
     </Pressable>

@@ -175,7 +175,7 @@ export function DaySummaryCard({
           <Ionicons name={empty ? 'restaurant-outline' : 'leaf-outline'} size={32} color={empty ? c.textMuted : c.primary} />
           <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700', textAlign: 'center', maxWidth: ring - 40, marginTop: 4 }}>{words}</Text>
         </ProgressRing>
-        <Text style={{ color: c.textMuted, fontSize: font.small, textAlign: 'center' }}>{t('noNumbers.hint')}</Text>
+        <Text style={{ color: c.textMuted, fontSize: font.meta, textAlign: 'center' }}>{t('noNumbers.hint')}</Text>
       </View>
     );
   }
@@ -200,7 +200,7 @@ export function DaySummaryCard({
               {empty ? (
                 <>
                   <Ionicons name="restaurant-outline" size={28} color={c.textMuted} />
-                  <Text style={{ color: c.textMuted, fontSize: font.small, textAlign: 'center', maxWidth: ring - 40, marginTop: 4 }}>{t('diary.noEntriesShort')}</Text>
+                  <Text style={{ color: c.textMuted, fontSize: font.meta, textAlign: 'center', maxWidth: ring - 40, marginTop: 4 }}>{t('diary.noEntriesShort')}</Text>
                 </>
               ) : (
                 <>
@@ -211,7 +211,7 @@ export function DaySummaryCard({
                   >
                     {formatNumber(totals.kcal, locale)}
                   </Text>
-                  <Text style={{ color: c.textMuted, fontSize: font.small, textAlign: 'center', maxWidth: ring - 40 }}>{t('diary.kcalRegistered')}</Text>
+                  <Text style={{ color: c.textMuted, fontSize: font.meta, textAlign: 'center', maxWidth: ring - 40 }}>{t('diary.kcalRegistered')}</Text>
                 </>
               )}
             </ProgressRing>
@@ -237,7 +237,7 @@ export function DaySummaryCard({
             </Text>
             <Ionicons name="create-outline" size={16} color={c.primary} style={{ marginLeft: 4 }} />
           </Pressable>
-          <Text accessibilityLiveRegion="polite" style={{ color: c.textMuted, fontSize: font.small, fontVariant: ['tabular-nums'] }}>
+          <Text accessibilityLiveRegion="polite" style={{ color: c.textMuted, fontSize: font.meta, fontVariant: ['tabular-nums'] }}>
             {balance}
           </Text>
         </View>
@@ -317,7 +317,7 @@ export function WhatToEatCard({ idea, onPress }: { idea: { name: string; kind: F
       <View style={{ flex: 1, gap: 6, padding: spacing.lg, justifyContent: 'center' }}>
         <Eyebrow color={c.primary}>{t('diary.ideasEyebrow')}</Eyebrow>
         <Text style={{ color: c.text, fontSize: typeSize('subtitle'), fontWeight: '700', letterSpacing: -0.2 }}>{idea ? idea.name : t('whatToEat.title')}</Text>
-        <Text style={{ color: c.textMuted, fontSize: font.small, lineHeight: Math.round(font.small * 1.4) }}>{t('diary.whatToEatHint')}</Text>
+        <Text style={{ color: c.textMuted, fontSize: font.meta, lineHeight: Math.round(font.meta * 1.4) }}>{t('diary.whatToEatHint')}</Text>
         <View style={{ alignSelf: 'flex-start', marginTop: 6, paddingHorizontal: spacing.lg, minHeight: 44, justifyContent: 'center', borderRadius: radius.md, backgroundColor: c.primary }}>
           <Text style={{ color: c.onPrimary, fontSize: typeSize('label'), fontWeight: '700' }}>{t('diary.seeIdeas')}</Text>
         </View>
@@ -345,7 +345,7 @@ export function NextStepCard({ text, onPress }: { text: string; onPress: () => v
       <DecorImage source={TANDA3_OBJECTS.inv03.row} />
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('diary.nextStepTitle')}</Text>
-        <Text style={{ color: c.textMuted, fontSize: font.small }}>{text}</Text>
+        <Text style={{ color: c.textMuted, fontSize: font.meta }}>{text}</Text>
       </View>
       <Ionicons name="chevron-forward" size={20} color={c.textMuted} />
     </Pressable>
@@ -415,7 +415,7 @@ export function MealRow({
         )}
         <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
           <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{name}</Text>
-          <Text style={{ color: c.textMuted, fontSize: font.small }} numberOfLines={2}>
+          <Text style={{ color: c.textMuted, fontSize: font.meta }} numberOfLines={2}>
             {summary}
           </Text>
           {proteinLine && (

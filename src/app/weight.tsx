@@ -355,7 +355,7 @@ const HistoryRow = memo(function HistoryRow({
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 48 }}>
           <View style={{ flex: 1, gap: 2 }} accessible accessibilityLabel={`${formatWeight(row.kg, units, locale)}, ${formatDateLong(row.date, locale)}`}>
             <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{formatWeight(row.kg, units, locale)}</Text>
-            <Text style={{ color: c.textMuted, fontSize: font.small }}>{formatDateLong(row.date, locale)}</Text>
+            <Text style={{ color: c.textMuted, fontSize: font.meta }}>{formatDateLong(row.date, locale)}</Text>
           </View>
           <IconButton icon="create-outline" label={t('weight.editA11y', { date })} color={c.textMuted} size={20} onPress={() => onEdit(row)} />
           <IconButton icon="trash-outline" label={t('weight.deleteA11y', { date })} color={c.textMuted} size={20} onPress={() => onAskDelete(row)} />
@@ -380,7 +380,7 @@ function Stat({ label, value, color, first = false }: { label: string; value: st
   return (
     <View style={{ flex: 1, alignItems: 'center', gap: 2, borderLeftWidth: first ? 0 : StyleSheet.hairlineWidth, borderLeftColor: c.border }}>
       <Text style={{ color: color ?? c.text, fontSize: font.large, fontWeight: '700' }}>{value}</Text>
-      <Text style={{ color: c.textMuted, fontSize: font.small }}>{label}</Text>
+      <Text style={{ color: c.textMuted, fontSize: font.meta }}>{label}</Text>
     </View>
   );
 }

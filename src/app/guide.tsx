@@ -466,7 +466,7 @@ function TotalsLine({ totals, label }: { totals: MacroTotals; label?: string }) 
     carbs: Math.round(totals.carbs),
     fat: Math.round(totals.fat),
   });
-  return <Text style={{ color: galaxy.textMuted, fontSize: font.small }}>{label ? `${label}: ${text}` : text}</Text>;
+  return <Text style={{ color: galaxy.textMuted, fontSize: font.meta }}>{label ? `${label}: ${text}` : text}</Text>;
 }
 
 function ErrorLine({ text }: { text: string }) {
@@ -630,7 +630,7 @@ function ExerciseCard({
               {name}
             </Text>
             <Text style={{ color: galaxy.moveText, fontSize: font.body, fontWeight: '700' }}>{rx}</Text>
-            <Text style={{ color: galaxy.textMuted, fontSize: font.small }}>{t('plans.exercise.tapHint')}</Text>
+            <Text style={{ color: galaxy.textMuted, fontSize: font.meta }}>{t('plans.exercise.tapHint')}</Text>
           </View>
         </View>
       )}

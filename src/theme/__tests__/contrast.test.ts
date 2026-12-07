@@ -122,15 +122,15 @@ describe('Retos y planes wears the app tokens (no purple theme)', () => {
 });
 
 describe('type and touch sizes', () => {
-  it('nothing essential under 16 in the base table; Normal draws it at 14 (owner, Dec 2026)', () => {
-    // The 25 Nov 2026 rule still holds for the base table (1x). The owner asked for smaller type («la letra más pequeña»):
-    // Normal is 0.9 of it, so 14 dp, and the phone's own text size still enlarges it up to 1.5x.
-    expect(BASE_FONT.small).toBeGreaterThanOrEqual(16);
-    expect(BASE_FONT.meta).toBeGreaterThanOrEqual(16);
-    expect(BASE_FONT.body).toBeGreaterThanOrEqual(16);
-    expect(font.small).toBeGreaterThanOrEqual(14);
-    expect(font.meta).toBeGreaterThanOrEqual(14);
+  it('body 14 at Normal, captions 12 and nothing under 12 (typography system approved by the owner, Dec 2026)', () => {
+    // The owner approved the new scale (docs/LEVANTAMIENTO-TIPOGRAFIA.md): it replaces the 25 Nov 2026 «16 everywhere» rule.
+    // The phone's own text size still enlarges everything up to 1.5x (1.25x for large titles and numbers).
+    expect(BASE_FONT.body).toBe(14);
+    expect(BASE_FONT.small).toBe(13);
+    expect(BASE_FONT.meta).toBe(12);
     expect(font.body).toBeGreaterThanOrEqual(14);
+    expect(font.small).toBeGreaterThanOrEqual(12);
+    expect(font.meta).toBeGreaterThanOrEqual(12);
   });
   it('buttons 52, other targets 48', () => {
     expect(TOUCH.button).toBe(52);

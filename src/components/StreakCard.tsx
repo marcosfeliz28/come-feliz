@@ -83,7 +83,7 @@ export function MilestoneCard({ days, onClose }: { days: number; onClose: () => 
       <DecorImage source={TANDA3_OBJECTS.inv04.row} size={52} />
       <View style={{ flex: 1, gap: 4 }}>
         <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{t(milestoneMessageKey(days), { count: days })}</Text>
-        <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('streak.howItWorks')}</Text>
+        <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('streak.howItWorks')}</Text>
       </View>
       <IconButton icon="close" label={t('common.close')} color={c.textMuted} onPress={onClose} />
     </View>

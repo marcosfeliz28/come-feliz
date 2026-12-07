@@ -56,7 +56,7 @@ export function FoodRow({ item, onPress }: { item: FoodItem; onPress: () => void
           </Text>
           {tag && <Badge label={tag} />}
         </View>
-        <Text style={{ color: c.textMuted, fontSize: font.small }} numberOfLines={2}>
+        <Text style={{ color: c.textMuted, fontSize: font.meta }} numberOfLines={2}>
           {details}
         </Text>
         {!hideNumbers && stackKcal && (
@@ -67,7 +67,7 @@ export function FoodRow({ item, onPress }: { item: FoodItem; onPress: () => void
         {light && (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
             <LightDot light={light} />
-            <Text style={{ color: c.textMuted, fontSize: font.small }}>{lightText}</Text>
+            <Text style={{ color: c.textMuted, fontSize: font.meta }}>{lightText}</Text>
           </View>
         )}
       </View>

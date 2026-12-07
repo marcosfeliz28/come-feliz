@@ -188,7 +188,7 @@ export default function ConsistencyScreen() {
             {(['logged', 'complete', 'streak', 'badges'] as const).map((k) => (
               <View key={k} style={{ gap: 2 }}>
                 <Text style={{ color: c.text, fontSize: typeSize('label'), fontWeight: '700' }}>{t(`consistency.define.${k}.title`)}</Text>
-                <Text style={{ color: c.textMuted, fontSize: font.small, lineHeight: Math.round(font.small * 1.45) }}>{t(`consistency.define.${k}.text`)}</Text>
+                <Text style={{ color: c.textMuted, fontSize: font.meta, lineHeight: Math.round(font.meta * 1.45) }}>{t(`consistency.define.${k}.text`)}</Text>
               </View>
             ))}
           </View>
@@ -236,7 +236,7 @@ function Habit({ icon, image, title, hint, value, last }: { icon: IconName; imag
       )}
       <View style={{ flex: 1, minWidth: 0 }}>
         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
-        {hint ? <Text style={{ color: c.textMuted, fontSize: font.small }}>{hint}</Text> : null}
+        {hint ? <Text style={{ color: c.textMuted, fontSize: font.meta }}>{hint}</Text> : null}
       </View>
       <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700', fontVariant: ['tabular-nums'] }}>{value}</Text>
     </View>
@@ -280,7 +280,7 @@ function BadgeCard({ badge }: { badge: Badge }) {
         style={[{ width: 72, height: 72 }, badge.earned ? null : notEarned(dark)]}
       />
       <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
-      <Text style={{ color: c.textMuted, fontSize: font.small }}>{rule}</Text>
+      <Text style={{ color: c.textMuted, fontSize: font.meta }}>{rule}</Text>
       <Text style={{ color: badge.earned ? c.success : c.textMuted, fontSize: font.small, fontWeight: badge.earned ? '700' : '400' }}>{state}</Text>
       {!badge.earned && (
         <View style={{ height: 6, borderRadius: radius.pill, backgroundColor: c.track, overflow: 'hidden' }}>
@@ -336,7 +336,7 @@ function Legend({ kind, label }: { kind: 'complete' | 'logged' | 'none'; label: 
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       <Mark kind={kind} size={16} />
-      <Text style={{ color: c.textMuted, fontSize: font.small }}>{label}</Text>
+      <Text style={{ color: c.textMuted, fontSize: font.meta }}>{label}</Text>
     </View>
   );
 }

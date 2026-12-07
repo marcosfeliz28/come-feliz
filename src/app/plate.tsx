@@ -117,7 +117,7 @@ export default function PlateScreen() {
                 <FoodArt kind={foodArtFor({ name: e.name, group: e.group })} photo={foodPhotoFor(e.foodKey)} width={48} rounded={radius.md} />
                 <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
                   <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{e.name}</Text>
-                  <Text style={{ color: c.textMuted, fontSize: font.small }}>
+                  <Text style={{ color: c.textMuted, fontSize: font.meta }}>
                     {e.quantity === 1 ? e.servingLabel : `${formatNumber(e.quantity, locale, 2)} × ${e.servingLabel}`}
                     {hideNumbers ? '' : ` · ${n(e.kcal)}${NBSP}${t('common.kcal')}`}
                   </Text>

@@ -79,7 +79,7 @@ export function PlateCard({ plate }: { plate: Plate }) {
         <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>
           {t('plate.title')}
         </Text>
-        <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('plate.subtitle')}</Text>
+        <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('plate.subtitle')}</Text>
       </View>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.lg }}>
         <View accessible accessibilityLabel={`${t('plate.title')}: ${summary}`} style={{ width: size, height: size }}>
@@ -107,7 +107,7 @@ export function PlateCard({ plate }: { plate: Plate }) {
         {plate.classified > 0 && plate.classifiedPct === 0 ? t('plate.classifiedLess') : t('plate.classified', { pct: formatNumber(plate.classifiedPct, locale) })}
       </Text>
       <Text style={{ color: c.text, fontSize: font.body }}>{plateMessage(plate).map((k) => t(k)).join(' ')}</Text>
-      <Text style={{ color: c.textMuted, fontSize: font.small }}>
+      <Text style={{ color: c.textMuted, fontSize: font.meta }}>
         {[
           t('plate.note'),
           plate.unknown > 0 ? t('plate.unknown', { count: plate.unknown }) : null,

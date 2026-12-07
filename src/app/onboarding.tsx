@@ -181,7 +181,7 @@ function Goal({ label, value, color, share }: { label: string; value: string; co
       <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: color }} />
       <Text style={{ color: c.text, fontWeight: '700' }}>{value}</Text>
       {share !== undefined && <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '600' }}>{`${share} %`}</Text>}
-      <Text style={{ color: c.textMuted, fontSize: font.small }}>{label}</Text>
+      <Text style={{ color: c.textMuted, fontSize: font.meta }}>{label}</Text>
     </View>
   );
 }

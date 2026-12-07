@@ -383,11 +383,11 @@ export function LineChart({
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: spacing.lg }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
             <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: c.textMuted }} />
-            <Text style={{ color: c.textMuted, fontSize: font.small }}>{legend.points}</Text>
+            <Text style={{ color: c.textMuted, fontSize: font.meta }}>{legend.points}</Text>
           </View>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
             <View style={{ width: 14, height: 2, borderRadius: 1, backgroundColor: c.brand }} />
-            <Text style={{ color: c.textMuted, fontSize: font.small }}>{legend.trend}</Text>
+            <Text style={{ color: c.textMuted, fontSize: font.meta }}>{legend.trend}</Text>
           </View>
         </View>
       )}

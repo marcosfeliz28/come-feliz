@@ -42,9 +42,9 @@ export function PlansWelcome({
         </Text>
       </View>
       <WelcomePhoto />
-      <GTitle size={typeSize('h2')}>{t('onboarding.welcomeTitle')}</GTitle>
+      <GTitle size={typeSize('title')}>{t('onboarding.welcomeTitle')}</GTitle>
       <GBody muted>{t('onboarding.welcomeBodyPlans')}</GBody>
-      <Text style={{ color: galaxy.textMuted, fontSize: font.small }}>{t('onboarding.byCoach', { coach: BRAND.coachName })}</Text>
+      <Text style={{ color: galaxy.textMuted, fontSize: font.meta }}>{t('onboarding.byCoach', { coach: BRAND.coachName })}</Text>
       <HeartbeatLine />
       <GTitle size={font.title}>{t('onboarding.pathTitle')}</GTitle>
       <View accessibilityRole="radiogroup" style={{ gap: spacing.md }}>
@@ -117,7 +117,7 @@ function PathOption({ image, title, subtitle, selected, onPress }: { image: Imag
       <Medallion source={image} size={60} />
       <View style={{ flex: 1, gap: 4 }}>
         <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
-        <Text style={{ color: galaxy.textMuted, fontSize: font.small, lineHeight: Math.round(font.small * 1.4) }}>{subtitle}</Text>
+        <Text style={{ color: galaxy.textMuted, fontSize: font.meta, lineHeight: Math.round(font.meta * 1.4) }}>{subtitle}</Text>
       </View>
       <View
         style={{

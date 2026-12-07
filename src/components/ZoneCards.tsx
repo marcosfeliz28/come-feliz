@@ -55,7 +55,7 @@ export function ZoneCards({ counts, onSelect }: { counts: Record<TrainingZone, n
               >
                 {name}
               </Text>
-              <Text style={{ color: c.textMuted, fontSize: font.small }}>{count}</Text>
+              <Text style={{ color: c.textMuted, fontSize: font.meta }}>{count}</Text>
             </View>
           </Pressable>
         );

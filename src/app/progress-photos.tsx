@@ -119,7 +119,7 @@ export default function ProgressPhotosScreen() {
             {[first, last].map((p, i) => (
               <View key={p.id} style={{ flex: 1, gap: spacing.xs }}>
                 <Photo photo={p} height={220} />
-                <Text style={{ color: c.textMuted, fontSize: font.small, textAlign: 'center' }}>
+                <Text style={{ color: c.textMuted, fontSize: font.meta, textAlign: 'center' }}>
                   {`${t(i === 0 ? 'progressPhotos.first' : 'progressPhotos.latest')} · ${formatDateShort(p.date, locale)}`}
                 </Text>
               </View>
@@ -134,7 +134,7 @@ export default function ProgressPhotosScreen() {
           <View key={p.id} style={{ width: '47%', gap: spacing.xs }}>
             <Photo photo={p} height={180} />
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <Text style={{ flex: 1, color: c.textMuted, fontSize: font.small }}>{formatDateShort(p.date, locale)}</Text>
+              <Text style={{ flex: 1, color: c.textMuted, fontSize: font.meta }}>{formatDateShort(p.date, locale)}</Text>
               <IconButton icon="share-outline" label={t('progressPhotos.save', { date: formatDateLong(p.date, locale) })} color={c.textMuted} size={20} onPress={() => save(p)} />
               <IconButton icon="trash-outline" label={t('progressPhotos.delete', { date: formatDateLong(p.date, locale) })} color={c.textMuted} size={20} onPress={() => remove(p)} />
             </View>

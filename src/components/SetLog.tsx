@@ -269,7 +269,7 @@ export function SetLog({ exercise, source, onSaved, onDeleted }: {
       <Card style={{ gap: spacing.sm }}>
         <SectionTitle>{t('workout.lastTime')}</SectionTitle>
         {previous.length === 0 ? (
-          <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('workout.lastTimeNone')}</Text>
+          <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('workout.lastTimeNone')}</Text>
         ) : (
           <Text accessibilityLabel={t('workout.lastTime')} style={{ color: c.textMuted, fontSize: font.body }}>
             {groupSets(previous)
@@ -282,7 +282,7 @@ export function SetLog({ exercise, source, onSaved, onDeleted }: {
       <Card style={{ gap: spacing.sm }}>
         <SectionTitle>{t('workout.today')}</SectionTitle>
         {todaySets.length === 0 ? (
-          <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('workout.todayNone')}</Text>
+          <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('workout.todayNone')}</Text>
         ) : (
           todaySets.map((s) => (
             <View key={s.id} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 48 }}>

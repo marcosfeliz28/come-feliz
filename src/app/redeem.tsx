@@ -130,7 +130,7 @@ export default function RedeemScreen() {
           {(step === 'waiting' || step === 'checking') && (
             <View accessibilityLiveRegion="polite" style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'center' }}>
               <Ionicons name="hourglass-outline" size={18} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
-              <Text style={{ flex: 1, color: c.textMuted, fontSize: font.small }}>{t('redeem.waiting')}</Text>
+              <Text style={{ flex: 1, color: c.textMuted, fontSize: font.meta }}>{t('redeem.waiting')}</Text>
             </View>
           )}
           <Button

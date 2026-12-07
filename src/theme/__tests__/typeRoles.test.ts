@@ -1,4 +1,4 @@
-import { applyTextSize, edType, font, TEXT_SCALES, type, TYPE_ALIASES, TYPE_ROLES, typeSize, type TypeRole } from '..';
+import { applyTextSize, edType, font, TEXT_SCALES, type, TYPE_ALIASES, TYPE_MAX_MULTIPLIER, TYPE_ROLES, typeSize, type TypeRole } from '..';
 
 /** Typographic roles (docs/LEVANTAMIENTO-TIPOGRAFIA.md §3.2). */
 describe('type roles', () => {
@@ -13,25 +13,52 @@ describe('type roles', () => {
     }
   });
 
-  it('phase 0: each role draws what its alias draws at «Normal»', () => {
-    expect(typeSize('body')).toBe(font.body);
-    expect(typeSize('bodySmall')).toBe(font.small);
-    expect(typeSize('caption')).toBe(font.meta);
-    expect(typeSize('subtitle')).toBe(font.large);
-    expect(typeSize('display')).toBe(font.hero);
-    const pairs = [
-      ['h1', 'screenTitle'],
-      ['h2', 'sectionTitle'],
-      ['title', 'cardTitle'],
-      ['label', 'label'],
-      ['overline', 'overline'],
-      ['button', 'button'],
-      ['numLg', 'dataMain'],
-      ['numMd', 'dataSecondary'],
-      ['numSm', 'metric'],
-    ] as const;
-    for (const [role, key] of pairs) {
-      expect([role, type[role].fontSize, type[role].lineHeight]).toEqual([role, edType(key).fontSize, edType(key).lineHeight]);
+  it('draws the approved table at every text size (size / line height), with floors', () => {
+    // docs/LEVANTAMIENTO-TIPOGRAFIA.md §3.3: Pequeña · Normal · Grande · Muy grande.
+    const table: Record<TypeRole, [number, number][]> = {
+      display: [[39, 41], [42, 44], [50, 52], [57, 60]],
+      h1: [[33, 36], [35, 38], [42, 46], [47, 51]],
+      h2: [[22, 26], [24, 28], [29, 34], [32, 37]],
+      title: [[19, 24], [20, 25], [24, 30], [27, 34]],
+      subtitle: [[15, 21], [16, 22], [19, 26], [22, 30]],
+      body: [[13, 19], [14, 20], [17, 24], [19, 27]],
+      bodyStrong: [[13, 19], [14, 20], [17, 24], [19, 27]],
+      button: [[13, 19], [14, 20], [17, 24], [19, 27]],
+      bodySmall: [[12, 17], [13, 18], [16, 22], [18, 25]],
+      label: [[12, 17], [13, 18], [16, 22], [18, 25]],
+      caption: [[12, 16], [12, 16], [14, 19], [16, 21]],
+      overline: [[12, 16], [12, 16], [14, 19], [16, 21]],
+      numLg: [[27, 32], [29, 34], [35, 41], [39, 46]],
+      numMd: [[19, 23], [20, 24], [24, 29], [27, 32]],
+      numSm: [[13, 17], [14, 18], [17, 22], [19, 24]],
+    };
+    (['small', 'normal', 'large', 'xlarge'] as const).forEach((size, i) => {
+      applyTextSize(size);
+      for (const role of Object.keys(table) as TypeRole[]) {
+        expect([size, role, type[role].fontSize, type[role].lineHeight]).toEqual([size, role, ...table[role][i]]);
+        expect(typeSize(role)).toBeGreaterThanOrEqual(12);
+      }
+    });
+  });
+
+  it('keeps the floors: captions, labels and overlines 12, body and buttons 13, subtitles 14', () => {
+    applyTextSize('small');
+    for (const role of ['caption', 'label', 'bodySmall', 'overline'] as const) expect(typeSize(role)).toBeGreaterThanOrEqual(12);
+    for (const role of ['body', 'button'] as const) expect(typeSize(role)).toBeGreaterThanOrEqual(13);
+    expect(typeSize('subtitle')).toBeGreaterThanOrEqual(14);
+  });
+
+  it('caps the phone text size at 1.25 for h1, display, overline and num-lg, 1.5 for the rest', () => {
+    for (const role of ['h1', 'display', 'overline', 'numLg'] as const) expect(TYPE_MAX_MULTIPLIER[role]).toBe(1.25);
+    for (const role of ['body', 'bodySmall', 'label', 'caption', 'button'] as const) expect(TYPE_MAX_MULTIPLIER[role]).toBe(1.5);
+  });
+
+  it('font.* keys are aliases of roles', () => {
+    for (const size of Object.keys(TEXT_SCALES) as (keyof typeof TEXT_SCALES)[]) {
+      applyTextSize(size);
+      expect([font.meta, font.small, font.body, font.large, font.title, font.page, font.hero]).toEqual(
+        (['caption', 'bodySmall', 'body', 'subtitle', 'title', 'h2', 'numLg'] as const).map(typeSize),
+      );
     }
   });
 

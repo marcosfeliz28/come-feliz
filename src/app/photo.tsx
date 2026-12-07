@@ -415,7 +415,7 @@ export default function PhotoScreen() {
                       <Ionicons name={row.selected ? 'checkbox' : 'square-outline'} size={24} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
                       <View style={{ flex: 1, gap: 2 }}>
                         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{row.name}</Text>
-                        <Text style={{ color: c.textMuted, fontSize: font.small }}>{row.portion}</Text>
+                        <Text style={{ color: c.textMuted, fontSize: font.meta }}>{row.portion}</Text>
                       </View>
                       <Badge
                         label={t(`photo.confidence.${row.confidence}`)}

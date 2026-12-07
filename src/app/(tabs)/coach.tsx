@@ -135,7 +135,7 @@ export default function CoachScreen() {
           <DecorImage source={HIGGSFIELD_ICONS.comoFunciona} />
           <View style={{ flex: 1, gap: 2 }}>
             <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('coach.howTitle')}</Text>
-            <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('coach.howText')}</Text>
+            <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('coach.howText')}</Text>
           </View>
           <Ionicons name={howOpen ? 'chevron-up' : 'chevron-down'} size={20} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
         </Pressable>
@@ -274,7 +274,7 @@ function SoftRow({ image, title, text, href }: { image: ImageSourcePropType; tit
       <DecorImage source={image} />
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
-        <Text style={{ color: c.textMuted, fontSize: font.small }}>{text}</Text>
+        <Text style={{ color: c.textMuted, fontSize: font.meta }}>{text}</Text>
       </View>
       <Ionicons name="chevron-forward" size={20} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
     </Pressable>

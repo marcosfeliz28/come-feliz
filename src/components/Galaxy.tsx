@@ -330,7 +330,7 @@ export function GSwitchRow({ title, subtitle, value, onValueChange }: { title: s
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.sm }}>
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
-        {subtitle ? <Text style={{ color: galaxy.textMuted, fontSize: font.small }}>{subtitle}</Text> : null}
+        {subtitle ? <Text style={{ color: galaxy.textMuted, fontSize: font.meta }}>{subtitle}</Text> : null}
       </View>
       <Switch
         value={value}

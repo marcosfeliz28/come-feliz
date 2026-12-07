@@ -49,10 +49,10 @@ export function WeightTrendNote({ points, units }: { points: readonly TrendPoint
           <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>
             {t('trend.value', { value: `${formatNumber(displayWeight(last.trend, units), locale, 1)} ${unit}` })}
           </Text>
-          <Text style={{ color: c.textMuted, fontSize: font.small }}>
+          <Text style={{ color: c.textMuted, fontSize: font.meta }}>
             {direction === null ? t('trend.notEnough') : t(`trend.${direction}`, { perWeek })}
           </Text>
-          <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('trend.count', { count: points.length })}</Text>
+          <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('trend.count', { count: points.length })}</Text>
         </View>
       </View>
       <Small>{t('trend.explain')}</Small>

@@ -17,8 +17,28 @@ describe('editorial type scale (premium V1)', () => {
     expect(ED_TYPE.cardTitle.weight).toBe('600');
   });
 
-  it('keeps essential text at 16 or more and every token name', () => {
-    for (const t of Object.values(ED_TYPE)) expect(t.size).toBeGreaterThanOrEqual(16);
+  it('draws the editorial steps with the approved roles (smaller titles, Dec 2026) and nothing under 12', () => {
+    // docs/LEVANTAMIENTO-TIPOGRAFIA.md §3.2 at «Normal»: h1 35/38, h2 24/28, title 20/25, body 14/20, label 13/18, overline 12/16.
+    const drawn = (key: Parameters<typeof edType>[0]) => [edType(key).fontSize, edType(key).lineHeight];
+    expect(drawn('sectionTitle')).toEqual([24, 28]);
+    expect(drawn('cardTitle')).toEqual([20, 25]);
+    expect(drawn('body')).toEqual([14, 20]);
+    expect(drawn('note')).toEqual([14, 20]);
+    expect(drawn('label')).toEqual([13, 18]);
+    expect(drawn('button')).toEqual([14, 20]);
+    expect(drawn('overline')).toEqual([12, 16]);
+    expect(drawn('metric')).toEqual([14, 18]);
+    expect(drawn('dataMain')).toEqual([29, 34]);
+    expect(drawn('dataSecondary')).toEqual([20, 24]);
+    expect(edType('screenTitle').fontSize).toBe(35);
+    try {
+      for (const size of Object.keys(TEXT_SCALES) as (keyof typeof TEXT_SCALES)[]) {
+        applyTextSize(size);
+        for (const key of Object.keys(ED_TYPE) as (keyof typeof ED_TYPE)[]) expect(Number(edType(key).fontSize)).toBeGreaterThanOrEqual(12);
+      }
+    } finally {
+      applyTextSize('normal');
+    }
     for (const key of ['screenTitle', 'sectionTitle', 'cardTitle', 'brand', 'overline', 'dataMain', 'dataSecondary', 'body', 'label', 'button', 'tab', 'note'] as const) {
       expect(ED_TYPE[key]).toBeDefined();
     }

@@ -249,7 +249,7 @@ export default function MealScreen() {
                 <FoodArt kind={foodArtFor({ name: e.name, group: catalog.get(e.foodKey)?.quality?.group })} photo={foodPhotoFor(e.foodKey)} width={52} rounded={radius.md} />
                 <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
                   <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{e.name}</Text>
-                  <Text style={{ color: c.textMuted, fontSize: font.small }}>
+                  <Text style={{ color: c.textMuted, fontSize: font.meta }}>
                     {e.quantity === 1 ? e.servingLabel : `${n(e.quantity, 2)} × ${e.servingLabel}`}
                     {` · ${n(e.grams)}${NBSP}g`}
                     {e.brand ? ` · ${e.brand}` : ''}
@@ -257,7 +257,7 @@ export default function MealScreen() {
                   {lightOf(e) && (
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                       <LightDot light={lightOf(e)!.light} />
-                      <Text style={{ color: c.textMuted, fontSize: font.small }}>{lightOf(e)!.words}</Text>
+                      <Text style={{ color: c.textMuted, fontSize: font.meta }}>{lightOf(e)!.words}</Text>
                     </View>
                   )}
                 </View>

@@ -168,7 +168,7 @@ export default function MyPlanScreen() {
   if (!FEATURES.chat) return null;
   const strong = { color: c.text, fontSize: font.body, fontWeight: '700' as const };
   const body = { color: c.text, fontSize: font.body };
-  const muted = { color: c.textMuted, fontSize: font.small };
+  const muted = { color: c.textMuted, fontSize: font.meta };
 
   return (
     <Screen>

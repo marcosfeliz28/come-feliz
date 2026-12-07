@@ -36,7 +36,7 @@ export function CoachMessageCard({ message, onClose }: { message: LiveMessage; o
           <Avatar initials={BRAND.coachInitials} size={44} />
           <View style={{ flex: 1 }}>
             <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{BRAND.coachName}</Text>
-            <Text style={{ color: c.textMuted, fontSize: font.small }}>{date}</Text>
+            <Text style={{ color: c.textMuted, fontSize: font.meta }}>{date}</Text>
           </View>
         </View>
         <Text style={{ color: c.text, fontSize: font.large, lineHeight: Math.round(font.large * 1.4) }}>{message.text}</Text>

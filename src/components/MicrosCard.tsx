@@ -34,7 +34,7 @@ export function MicrosCard({ entries, title }: { entries: readonly LogEntry[]; t
         <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>
           {title}
         </Text>
-        <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('micros.none', { count: m.total })}</Text>
+        <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('micros.none', { count: m.total })}</Text>
       </View>
     );
   }
@@ -69,14 +69,14 @@ export function MicrosCard({ entries, title }: { entries: readonly LogEntry[]; t
               accessibilityLabel={coverage ? `${i.label}: ${amount}. ${coverage}` : `${i.label}: ${amount}`}
               style={{ flexGrow: 1, flexBasis: Math.round(90 * scale), gap: 2 }}
             >
-              <Text style={{ color: c.textMuted, fontSize: font.small }}>{i.label}</Text>
+              <Text style={{ color: c.textMuted, fontSize: font.meta }}>{i.label}</Text>
               <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700', fontVariant: ['tabular-nums'] }}>{amount}</Text>
-              {coverage ? <Text style={{ color: c.textMuted, fontSize: font.small }}>{coverage}</Text> : null}
+              {coverage ? <Text style={{ color: c.textMuted, fontSize: font.meta }}>{coverage}</Text> : null}
             </View>
           );
         })}
       </View>
-      <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('micros.note')}</Text>
+      <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('micros.note')}</Text>
     </View>
   );
 }

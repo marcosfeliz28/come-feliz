@@ -250,7 +250,7 @@ function MacrosResult({ goals, notes, units, onAdjust }: { goals: Goals; notes: 
         <Small style={{ color: c.primary, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 1 }}>{t('macrosArea.resultTitle')}</Small>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', gap: spacing.sm, marginTop: spacing.xs }}>
           <Text accessibilityRole="header" style={{ color: c.text, ...type.numLg }}>{goals.kcal.toLocaleString(currentLocale() === 'en' ? 'en-US' : 'es-DO')}</Text>
-          <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('macrosArea.dailyKcal')}</Text>
+          <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('macrosArea.dailyKcal')}</Text>
         </View>
       </View>
       {/* Point 76: below 400 dp (or with large text) one macro per row, so «Carbohidratos» never breaks inside the word. */}

@@ -143,14 +143,19 @@ describe('the app’s text size setting', () => {
     // `display` is the serif of the editorial titles (a font name, not a size): the scale never touches it.
     const { display, ...sizes } = normal;
     expect(typeof display).toBe('string');
-    // Owner's density decision (Dec 2026): Normal is 0.9 of the 25 Nov 2026 base table (16/16/16/18/22/28/36).
-    expect(TEXT_SCALES).toEqual({ small: 0.8, normal: 0.9, large: 1.05, xlarge: 1.2 });
-    expect(BASE_FONT).toEqual({ meta: 16, small: 16, body: 16, large: 18, title: 22, page: 28, hero: 36 });
-    expect(sizes).toEqual({ meta: 14, small: 14, body: 14, large: 16, title: 20, page: 25, hero: 32 });
+    // Typography system approved by the owner (Dec 2026, docs/LEVANTAMIENTO-TIPOGRAFIA.md §3.3): factors of «Normal», each
+    // `font.*` key an alias of a role (caption 12, body-small 13, body 14, subtitle 16, title 20, h2 24, num-lg 29), with floors.
+    expect(TEXT_SCALES).toEqual({ small: 0.93, normal: 1, large: 1.2, xlarge: 1.35 });
+    expect(BASE_FONT).toEqual({ meta: 12, small: 13, body: 14, large: 16, title: 20, page: 24, hero: 29 });
+    expect(sizes).toEqual(BASE_FONT);
+    const floors: Record<keyof typeof sizes, number> = { meta: 12, small: 12, body: 13, large: 14, title: 0, page: 0, hero: 0 };
     for (const scale of ['small', 'large', 'xlarge'] as const) {
       applyTextSize(scale);
-      for (const key of Object.keys(sizes) as (keyof typeof sizes)[]) expect(font[key]).toBe(Math.round(BASE_FONT[key] * TEXT_SCALES[scale]));
+      for (const key of Object.keys(sizes) as (keyof typeof sizes)[]) expect(font[key]).toBe(Math.max(floors[key], Math.round(BASE_FONT[key] * TEXT_SCALES[scale])));
     }
+    applyTextSize('small');
+    expect(font.meta).toBe(12);
+    expect(font.small).toBe(12);
     applyTextSize('small');
     expect(font.body).toBe(13);
     applyTextSize('large');
@@ -166,7 +171,8 @@ describe('the app’s text size setting', () => {
     jest.isolateModules(() => {
       // eslint-disable-next-line @typescript-eslint/no-require-imports
       const fresh = require('../../theme') as typeof import('../../theme');
-      expect(fresh.font.body).toBe(Math.round(16 * fresh.TEXT_SCALES.normal));
+      expect(fresh.font.body).toBe(14);
+      expect(fresh.TEXT_SCALES.normal).toBe(1);
     });
   });
 

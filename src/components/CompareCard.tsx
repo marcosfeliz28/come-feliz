@@ -99,10 +99,10 @@ export function CompareCard({ goals, units }: { goals: Goals; units: UnitSystem 
         ]}
       />
       <View style={{ flexDirection: 'row', gap: spacing.sm }}>
-        <Text style={{ flex: 2, color: c.textMuted, fontSize: font.small }} />
-        <Text style={{ flex: 1.2, color: c.textMuted, fontSize: font.small, textAlign: 'right' }}>{t(span === 7 ? 'compare.last7' : 'compare.last30')}</Text>
-        <Text style={{ flex: 1.2, color: c.textMuted, fontSize: font.small, textAlign: 'right' }}>{t(span === 7 ? 'compare.prev7' : 'compare.prev30')}</Text>
-        <Text style={{ flex: 1, color: c.textMuted, fontSize: font.small, textAlign: 'right' }}>{t('compare.diff')}</Text>
+        <Text style={{ flex: 2, color: c.textMuted, fontSize: font.meta }} />
+        <Text style={{ flex: 1.2, color: c.textMuted, fontSize: font.meta, textAlign: 'right' }}>{t(span === 7 ? 'compare.last7' : 'compare.last30')}</Text>
+        <Text style={{ flex: 1.2, color: c.textMuted, fontSize: font.meta, textAlign: 'right' }}>{t(span === 7 ? 'compare.prev7' : 'compare.prev30')}</Text>
+        <Text style={{ flex: 1, color: c.textMuted, fontSize: font.meta, textAlign: 'right' }}>{t('compare.diff')}</Text>
       </View>
       {visibleNutrientRows(rows, hideNumbers).map((r) => (
         <View key={r.key} style={{ flexDirection: 'row', gap: spacing.sm }} accessible accessibilityLabel={`${r.label}: ${r.a}, ${r.b}, ${r.d}`}>

@@ -97,7 +97,7 @@ export default function SaveMealScreen() {
               <Ionicons name={on ? 'checkbox' : 'square-outline'} size={24} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
               <View style={{ flex: 1 }}>
                 <Text style={{ color: c.text, fontSize: font.body }}>{e.name}</Text>
-                <Text style={{ color: c.textMuted, fontSize: font.small }}>{e.servingLabel}</Text>
+                <Text style={{ color: c.textMuted, fontSize: font.meta }}>{e.servingLabel}</Text>
               </View>
               {!hideNumbers && <Text style={{ color: c.text, fontSize: font.body }}>{formatNumber(e.kcal, locale)}</Text>}
             </Pressable>

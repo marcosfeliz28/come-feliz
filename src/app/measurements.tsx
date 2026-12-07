@@ -183,7 +183,7 @@ export default function MeasurementsScreen() {
               <Ionicons name="body-outline" size={22} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
               <View style={{ flex: 1, gap: 2 }}>
                 <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{formatDateLong(date, locale)}</Text>
-                <Text style={{ color: c.textMuted, fontSize: font.small }}>
+                <Text style={{ color: c.textMuted, fontSize: font.meta }}>
                   {list.map((r) => `${t(`measurements.kind.${r.kind}`)} ${show(r.cm)}`).join(' · ')}
                 </Text>
               </View>

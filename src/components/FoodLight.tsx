@@ -72,7 +72,7 @@ export function FoodLightCard({ evaluation: e }: { evaluation: FoodEvaluation })
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
         {detail ? <Text style={{ color: c.text, fontSize: font.small }}>{detail}</Text> : null}
-        <Text style={{ color: c.textMuted, fontSize: font.small }}>{how}</Text>
+        <Text style={{ color: c.textMuted, fontSize: font.meta }}>{how}</Text>
       </View>
     </View>
   );

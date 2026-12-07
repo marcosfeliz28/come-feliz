@@ -197,7 +197,7 @@ export function Body({
 
 export function Small({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
   const c = useColors();
-  return <Text style={[{ color: c.textMuted, fontSize: font.small, lineHeight: Math.round(font.small * 1.45) }, style]}>{children}</Text>;
+  return <Text style={[{ color: c.textMuted, fontSize: font.meta, lineHeight: Math.round(font.meta * 1.45) }, style]}>{children}</Text>;
 }
 
 /**
@@ -554,7 +554,7 @@ export function OptionCard({
       {image ? <DecorImage source={image} size={56} /> : icon && <Ionicons name={icon} size={24} color={selected ? c.primary : c.textMuted} accessible={false} importantForAccessibility="no" />}
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
-        {subtitle && <Text style={{ color: c.textMuted, fontSize: font.small }}>{subtitle}</Text>}
+        {subtitle && <Text style={{ color: c.textMuted, fontSize: font.meta }}>{subtitle}</Text>}
       </View>
       <Ionicons name={selected ? 'radio-button-on' : 'radio-button-off'} size={22} color={selected ? c.primary : c.textMuted} accessible={false} importantForAccessibility="no" />
     </Pressable>
@@ -611,7 +611,7 @@ export function ListRow({
           {title}
         </Text>
         {subtitle ? (
-          <Text style={{ color: c.textMuted, fontSize: font.small }} numberOfLines={lines + 2}>
+          <Text style={{ color: c.textMuted, fontSize: font.meta }} numberOfLines={lines + 2}>
             {subtitle}
           </Text>
         ) : null}
@@ -661,7 +661,7 @@ export function SwitchRow({
       {cell ? <LeadCell image={image}>{mark}</LeadCell> : mark}
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ color: c.text, fontSize: font.body }}>{title}</Text>
-        {subtitle ? <Text style={{ color: c.textMuted, fontSize: font.small }}>{subtitle}</Text> : null}
+        {subtitle ? <Text style={{ color: c.textMuted, fontSize: font.meta }}>{subtitle}</Text> : null}
       </View>
       <Switch
         value={value}
@@ -858,7 +858,7 @@ export function InfoNote({
       )}
       <View style={{ flex: 1, gap: 2, alignSelf: image ? 'center' : undefined }}>
         {title ? <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text> : null}
-        <Text style={{ color: c.textMuted, fontSize: font.small, lineHeight: Math.round(font.small * 1.45) }}>{text}</Text>
+        <Text style={{ color: c.textMuted, fontSize: font.meta, lineHeight: Math.round(font.meta * 1.45) }}>{text}</Text>
       </View>
       {onPress ? <Ionicons name="chevron-forward" size={18} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" accessible={false} /> : null}
     </View>

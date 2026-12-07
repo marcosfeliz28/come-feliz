@@ -360,26 +360,11 @@ export const DISPLAY_FONT = Platform.select({
 }) as string;
 
 /**
- * Sizes at a text scale of 1x (25 Nov 2026 plan: body, secondary and metadata 16, page titles 28, featured numbers 36). Since the
- * owner's density request (Dec 2026, «la letra más pequeña… que se vea más cosas en el celular») the app draws them at the
- * «Normal» scale of TEXT_SCALES (0.9), so Normal body text is 14 dp; the phone's own text size (up to the 1.5 multiplier of
- * components/typography.tsx) still enlarges everything on top.
+ * The app's text size setting (improvement 29), on top of the phone's own text size, as factors of «Normal»
+ * (docs/LEVANTAMIENTO-TIPOGRAFIA.md §3.3, owner's approval Dec 2026). Body text after rounding: 13 / 14 / 17 / 19, as before.
+ * Each role has a floor (caption 12, body 13, subtitle 14), so «Pequeña» never draws text under 12.
  */
-export const BASE_FONT = {
-  meta: 16,
-  small: 16,
-  body: 16,
-  large: 18,
-  title: 22,
-  page: 28,
-  hero: 36,
-};
-
-/**
- * The app's text size setting (improvement 29), on top of the phone's own text size. Owner's decision (Dec 2026): everything one
- * step smaller (was 0.875 / 1 / 1.15 / 1.3). Body text after rounding: 13 / 14 / 17 / 19.
- */
-export const TEXT_SCALES = { small: 0.8, normal: 0.9, large: 1.05, xlarge: 1.2 } as const;
+export const TEXT_SCALES = { small: 0.93, normal: 1, large: 1.2, xlarge: 1.35 } as const;
 
 /**
  * The bottom bar keeps the label sizes it had before the Dec 2026 density change (owner: do not change the bar): its `tab`
@@ -387,16 +372,6 @@ export const TEXT_SCALES = { small: 0.8, normal: 0.9, large: 1.05, xlarge: 1.2 }
  */
 const TAB_SCALES: Record<keyof typeof TEXT_SCALES, number> = { small: 14 / 16, normal: 1, large: 18 / 16, xlarge: 21 / 16 };
 let textSize: keyof typeof TEXT_SCALES = 'normal';
-
-const scaledFont = (k: number) =>
-  Object.fromEntries(Object.entries(BASE_FONT).map(([key, size]) => [key, Math.round(size * k)])) as typeof BASE_FONT;
-
-/**
- * Font sizes, read when each component renders. They start at «Normal» (so a screen drawn before the store applies the
- * setting already has the Normal sizes); `applyTextSize` changes them in place; the root layout then remounts the navigator
- * so every screen renders with the new sizes.
- */
-export const font = { ...scaledFont(TEXT_SCALES.normal), display: DISPLAY_FONT };
 
 /**
  * Type scale of the five editorial screens, from ChatGPT's ficha editorial 390 (assets/ui/FICHA-EDITORIAL-390.md): size and line
@@ -484,11 +459,10 @@ export function edType(key: EdTypeKey): TextStyle {
 }
 
 /**
- * Typographic roles (docs/LEVANTAMIENTO-TIPOGRAFIA.md, §3.2). One table of roles replaces the loose `font.*` keys, the `ED_TYPE`
- * steps and the fixed sizes: each screen asks for a role (`type.body`, `type.h1`) instead of a number.
- *
- * Phase 0: the roles carry the sizes the app draws today, so nothing changes on screen; `TYPE_ALIASES` says which current token
- * each role stands for. Size and line height are at text size 1x, like BASE_FONT, and follow TEXT_SCALES.
+ * Typographic roles (docs/LEVANTAMIENTO-TIPOGRAFIA.md §3.2, approved by the owner in Dec 2026 with the smaller titles). One table
+ * replaces the loose `font.*` keys, the `ED_TYPE` steps and the fixed sizes: each screen asks for a role (`type.body`, `type.h1`).
+ * Sizes and line heights are at «Normal»; TEXT_SCALES multiplies them, never below the role's floor, and the line height keeps
+ * the role's proportion. The phone's own text size enlarges them on top, up to the role's cap (components/typography.tsx).
  */
 export type TypeRole =
   | 'display'
@@ -511,6 +485,8 @@ type RoleSpec = {
   size: number;
   line: number;
   weight: TextStyle['fontWeight'];
+  /** Smallest size at any text size setting. */
+  floor?: number;
   /** Tracking in em (React Native takes dp: size × em). */
   track?: number;
   serif?: boolean;
@@ -519,50 +495,69 @@ type RoleSpec = {
 };
 
 export const TYPE_ROLES: Record<TypeRole, RoleSpec> = {
-  display: { size: 36, line: 40, weight: '700', tnum: true },
-  h1: { size: 50, line: 48, weight: '700', track: -0.045, serif: true },
-  h2: { size: 28, line: 32, weight: '600', track: -0.02, serif: true },
-  title: { size: 24, line: 26, weight: '600', track: -0.025, serif: true },
-  subtitle: { size: 18, line: 24, weight: '600' },
-  body: { size: 16, line: 22, weight: '400' },
-  bodyStrong: { size: 16, line: 22, weight: '600' },
-  bodySmall: { size: 16, line: 22, weight: '400' },
-  label: { size: 16, line: 21, weight: '500' },
-  caption: { size: 16, line: 22, weight: '400' },
-  overline: { size: 16, line: 20, weight: '700', track: 0.04, upper: true },
-  button: { size: 16, line: 21, weight: '600' },
-  numLg: { size: 33, line: 39, weight: '700', track: -0.045, tnum: true },
-  numMd: { size: 23, line: 29, weight: '600', tnum: true },
-  numSm: { size: 17, line: 20, weight: '700', track: -0.025, tnum: true },
+  display: { size: 42, line: 44, weight: '700', tnum: true },
+  h1: { size: 35, line: 38, weight: '700', track: -0.045, serif: true },
+  h2: { size: 24, line: 28, weight: '600', track: -0.02, serif: true },
+  title: { size: 20, line: 25, weight: '600', track: -0.025, serif: true },
+  subtitle: { size: 16, line: 22, weight: '600', floor: 14 },
+  body: { size: 14, line: 20, weight: '400', floor: 13 },
+  bodyStrong: { size: 14, line: 20, weight: '600', floor: 13 },
+  bodySmall: { size: 13, line: 18, weight: '400', floor: 12 },
+  label: { size: 13, line: 18, weight: '500', floor: 12 },
+  caption: { size: 12, line: 16, weight: '400', floor: 12 },
+  overline: { size: 12, line: 16, weight: '700', track: 0.04, upper: true, floor: 12 },
+  button: { size: 14, line: 20, weight: '600', floor: 13 },
+  numLg: { size: 29, line: 34, weight: '700', track: -0.045, tnum: true },
+  numMd: { size: 20, line: 24, weight: '600', tnum: true },
+  numSm: { size: 14, line: 18, weight: '700', track: -0.025, tnum: true, floor: 13 },
 };
 
-/** The current token each role replaces (phase 0); the migration moves those usages onto the role. */
+/** The token each role replaced in the migration (phases 0-2); `font.*` and `edType` are now aliases of these roles. */
 export const TYPE_ALIASES: Record<TypeRole, string> = {
-  display: 'font.hero',
+  display: 'fixed 48 / font.hero + 20',
   h1: "edType('screenTitle')",
-  h2: "edType('sectionTitle')",
-  title: "edType('cardTitle')",
+  h2: "edType('sectionTitle'), font.page",
+  title: "edType('cardTitle'), font.title",
   subtitle: 'font.large',
-  body: 'font.body',
+  body: "font.body, edType('body' | 'note')",
   bodyStrong: 'font.body + 600',
   bodySmall: 'font.small',
-  label: "edType('label')",
-  caption: 'font.meta',
+  label: "edType('label'), font.small + 1",
+  caption: 'font.meta, chart axes',
   overline: "edType('overline')",
   button: "edType('button')",
-  numLg: "edType('dataMain')",
+  numLg: "edType('dataMain'), font.hero, fixed 38",
   numMd: "edType('dataSecondary')",
   numSm: "edType('metric')",
 };
 
+/** Largest phone text size multiplier per role: 1.5 for body, labels and captions; 1.25 for h1, display, overline and num-lg. */
+export const TYPE_MAX_MULTIPLIER: Record<TypeRole, number> = {
+  display: 1.25,
+  h1: 1.25,
+  h2: 1.5,
+  title: 1.5,
+  subtitle: 1.5,
+  body: 1.5,
+  bodyStrong: 1.5,
+  bodySmall: 1.5,
+  label: 1.5,
+  caption: 1.5,
+  overline: 1.25,
+  button: 1.5,
+  numLg: 1.25,
+  numMd: 1.5,
+  numSm: 1.5,
+};
+
 const roleStyle = (role: TypeRole, k: number): TextStyle => {
   const r = TYPE_ROLES[role];
-  const fontSize = Math.round(r.size * k);
+  const fontSize = Math.max(r.floor ?? 0, Math.round(r.size * k));
   return {
     fontFamily: r.serif ? DISPLAY_FONT : FONT_FAMILY,
     fontWeight: r.weight,
     fontSize,
-    lineHeight: Math.round(r.line * k),
+    lineHeight: Math.round((r.line * fontSize) / r.size),
     ...(r.track ? { letterSpacing: Math.round(fontSize * r.track * 100) / 100 } : null),
     ...(r.tnum ? { fontVariant: ['tabular-nums'] as TextStyle['fontVariant'] } : null),
     ...(r.upper ? { textTransform: 'uppercase' as const } : null),
@@ -576,13 +571,29 @@ const scaledType = (k: number) =>
 export const type: Record<TypeRole, TextStyle> = scaledType(TEXT_SCALES.normal);
 
 /** Body size at «Normal»: sizes that are not roles (the brand) follow the body's ratio to it. */
-const NORMAL_BODY = 14;
+const NORMAL_BODY = TYPE_ROLES.body.size;
 
 /** Font size of a role at the current text size, as a number (for SVG text and size arithmetic). */
 export const typeSize = (role: TypeRole): number => Number(type[role].fontSize);
 
+/** The role behind each `font.*` key: the screens that still read `font.small` draw the body-small role, and so on. */
+const FONT_ROLE = { meta: 'caption', small: 'bodySmall', body: 'body', large: 'subtitle', title: 'title', page: 'h2', hero: 'numLg' } as const satisfies Record<string, TypeRole>;
+
+const scaledFont = () =>
+  Object.fromEntries(Object.entries(FONT_ROLE).map(([key, role]) => [key, typeSize(role)])) as Record<keyof typeof FONT_ROLE, number>;
+
+/** `font.*` sizes at «Normal» (the old 1x base no longer exists: TEXT_SCALES are factors of Normal). */
+export const BASE_FONT = scaledFont();
+
+/**
+ * Font sizes, read when each component renders. They start at «Normal» (so a screen drawn before the store applies the
+ * setting already has the Normal sizes); `applyTextSize` changes them in place; the root layout then remounts the navigator
+ * so every screen renders with the new sizes. Each key is an alias of a role (FONT_ROLE).
+ */
+export const font = { ...scaledFont(), display: DISPLAY_FONT };
+
 export function applyTextSize(size: keyof typeof TEXT_SCALES): void {
   textSize = size in TEXT_SCALES ? size : 'normal';
-  Object.assign(font, scaledFont(TEXT_SCALES[textSize]));
   Object.assign(type, scaledType(TEXT_SCALES[textSize]));
+  Object.assign(font, scaledFont());
 }

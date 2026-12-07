@@ -47,9 +47,9 @@ export function DayRing({ day, meals, routine, label, dayWord, ofTotal }: { day:
         {routine > 0 && <Circle cx={size / 2} cy={size / 2} r={inner} stroke={galaxy.move} strokeWidth={stroke} fill="none" strokeLinecap="round" {...arc(inner, routine)} />}
       </Svg>
       <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' }}>
-        <Text style={{ color: galaxy.textMuted, fontSize: font.small }}>{dayWord}</Text>
+        <Text style={{ color: galaxy.textMuted, fontSize: font.meta }}>{dayWord}</Text>
         <Text style={{ color: galaxy.text, ...type.display }}>{day}</Text>
-        <Text style={{ color: galaxy.textMuted, fontSize: font.small }}>{ofTotal}</Text>
+        <Text style={{ color: galaxy.textMuted, fontSize: font.meta }}>{ofTotal}</Text>
       </View>
     </View>
   );

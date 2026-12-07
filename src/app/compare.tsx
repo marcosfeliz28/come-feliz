@@ -134,7 +134,7 @@ export default function CompareScreen() {
               accessibilityLabel={t('compareFoods.rowA11y', { what: t(`compareFoods.row.${k}`), a: a.name, va: value(k, r.a), b: b.name, vb: value(k, r.b) })}
               style={{ flexDirection: 'row', gap: spacing.md, paddingTop: spacing.sm, borderTopWidth: i === 0 ? 0 : StyleSheet.hairlineWidth, borderTopColor: c.border }}
             >
-              <Text style={{ width: 96, color: c.textMuted, fontSize: font.small }}>{t(`compareFoods.row.${k}`)}</Text>
+              <Text style={{ width: 96, color: c.textMuted, fontSize: font.meta }}>{t(`compareFoods.row.${k}`)}</Text>
               {cellText('a')}
               {cellText('b')}
             </View>

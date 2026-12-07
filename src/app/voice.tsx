@@ -341,7 +341,7 @@ function VoiceCard({
           <Ionicons name={row.selected ? 'checkbox' : 'square-outline'} size={24} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
           <View style={{ flex: 1, gap: 2 }}>
             <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{food.name}</Text>
-            <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('voice.said', { phrase: row.phrase })}</Text>
+            <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('voice.said', { phrase: row.phrase })}</Text>
           </View>
           {row.confidence === 'low' && <Badge label={t('voice.lowMatch')} color={c.warningText} />}
         </Pressable>

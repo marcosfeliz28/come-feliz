@@ -166,7 +166,7 @@ function DemoPlayerAttempt({ media, label, onStop, onRetry }: { media: ExerciseM
           <ControlButton icon="play-skip-back" title={t('plans.demo.restart')} label={t('plans.demo.restartLabel', { exercise: label })} onPress={restart} />
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
             <Ionicons name={isPlaying ? 'radio-button-on' : 'pause-circle-outline'} size={16} color={galaxy.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
-            <Text accessibilityLiveRegion="polite" style={{ color: galaxy.textMuted, fontSize: font.small }}>
+            <Text accessibilityLiveRegion="polite" style={{ color: galaxy.textMuted, fontSize: font.meta }}>
               {stateText}
             </Text>
           </View>

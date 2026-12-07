@@ -160,7 +160,7 @@ export default function PendingPhotosScreen() {
               />
               <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
                 <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{t(`meals.${photo.meal}`)}</Text>
-                <Text style={{ color: c.textMuted, fontSize: font.small }}>{when}</Text>
+                <Text style={{ color: c.textMuted, fontSize: font.meta }}>{when}</Text>
                 <StatusPill label={t('pending.status')} icon="time-outline" />
               </View>
               <IconButton icon="trash-outline" color={c.textMuted} label={t('pending.removeA11y', { meal: t(`meals.${photo.meal}`) })} onPress={() => done(photo)} />

@@ -215,7 +215,7 @@ export default function FastingScreen() {
             <Text style={{ color: c.text, fontSize: typeSize('numLg'), fontWeight: '700', fontVariant: ['tabular-nums'] }}>
               {duration(status.elapsedMs)}
             </Text>
-            <Text style={{ color: c.textMuted, fontSize: font.small }}>{windowLabel(active.targetHours)}</Text>
+            <Text style={{ color: c.textMuted, fontSize: font.meta }}>{windowLabel(active.targetHours)}</Text>
           </ProgressRing>
           <Text style={{ color: status.reached ? c.success : c.text, fontSize: font.large, fontWeight: '700', textAlign: 'center' }}>
             {status.reached ? t('fasting.reached', { count: active.targetHours }) : t('fasting.remaining', { time: duration(status.remainingMs) })}
@@ -302,7 +302,7 @@ export default function FastingScreen() {
                   style={{ flex: 1, minWidth: 0 }}
                 >
                   <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{clock(f.startedAt)}</Text>
-                  <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('fasting.historyItem', { duration: duration(s.elapsedMs), hours: f.targetHours })}</Text>
+                  <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('fasting.historyItem', { duration: duration(s.elapsedMs), hours: f.targetHours })}</Text>
                 </View>
                 <IconButton icon="trash-outline" label={t('fasting.deleteA11y', { time: clock(f.startedAt) })} color={c.textMuted} onPress={() => remove(f)} />
               </View>

@@ -323,7 +323,7 @@ function AccessCard({
           <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>
             {t(blocked ? 'reminders.access.blockedTitle' : 'reminders.access.offTitle')}
           </Text>
-          <Text style={{ color: c.textMuted, fontSize: font.small }}>{t(blocked ? 'reminders.access.blockedText' : 'reminders.access.offText')}</Text>
+          <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t(blocked ? 'reminders.access.blockedText' : 'reminders.access.offText')}</Text>
         </View>
       </View>
       {blocked ? (
@@ -375,7 +375,7 @@ function ReminderRow({
         )}
         <View style={{ flex: 1, gap: 2, marginLeft: image ? 0 : spacing.xs }}>
           <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
-          <Text style={{ color: c.textMuted, fontSize: font.small }}>{value}</Text>
+          <Text style={{ color: c.textMuted, fontSize: font.meta }}>{value}</Text>
           {warning && (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
               <Ionicons name="alert-circle-outline" size={14} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />

@@ -180,11 +180,11 @@ export default function CoachSendScreen() {
             <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{BRAND.coachName}</Text>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
               <Ionicons name="logo-whatsapp" size={16} color={c.brand} accessibilityElementsHidden importantForAccessibility="no" />
-              <Text style={{ color: c.textMuted, fontSize: font.small }}>{BRAND.whatsappDisplay}</Text>
+              <Text style={{ color: c.textMuted, fontSize: font.meta }}>{BRAND.whatsappDisplay}</Text>
             </View>
           </View>
         </View>
-        <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('coachSend.toNote', { coach: BRAND.coachName })}</Text>
+        <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('coachSend.toNote', { coach: BRAND.coachName })}</Text>
       </Card>
 
       {unlocked ? (

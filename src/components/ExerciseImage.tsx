@@ -96,7 +96,7 @@ export function ExerciseImage({ id, size, playing = false, frame = 1, radius = 1
 export function RepdbCredit() {
   return (
     <Pressable onPress={() => void openPage(REPDB_URL)} accessibilityRole="link" hitSlop={8} style={{ alignSelf: 'center', minHeight: 48, justifyContent: 'center' }}>
-      <Text style={{ color: galaxy.textMuted, fontSize: font.small, textDecorationLine: 'underline' }}>{REPDB_CREDIT}</Text>
+      <Text style={{ color: galaxy.textMuted, fontSize: font.meta, textDecorationLine: 'underline' }}>{REPDB_CREDIT}</Text>
     </Pressable>
   );
 }

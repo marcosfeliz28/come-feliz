@@ -51,7 +51,8 @@ const IndexRow = memo(function IndexRow({ id, title, meta, a11y, first }: RowPro
       })}
     >
       <View style={{ flex: 1, minWidth: 0 }}>
-        <DisplayText style={{ color: c.text, ...type.title }}>{title}</DisplayText>
+        {/* A row of the list: the subtitle size (16/22) in the display serif of DisplayText. */}
+        <DisplayText style={{ color: c.text, fontSize: type.subtitle.fontSize, lineHeight: type.subtitle.lineHeight }}>{title}</DisplayText>
         <Meta style={{ marginTop: 4 }}>{meta}</Meta>
       </View>
       <Ionicons name="arrow-forward" size={22} color={c.edPeach} accessibilityElementsHidden importantForAccessibility="no" />
@@ -257,7 +258,7 @@ export default function SupplementsScreen() {
   const empty = avoid.length > 0 ? null : (
     <View style={{ gap: 12, paddingTop: 8 }}>
       <Ionicons name="search-outline" size={28} color={c.edMuted} accessibilityElementsHidden importantForAccessibility="no" />
-      <SuppH2 style={type.title}>{t('supplements.ed.noMatchTitle')}</SuppH2>
+      <SuppH2>{t('supplements.ed.noMatchTitle')}</SuppH2>
       <BodyText>{t('supplements.ed.noMatchText')}</BodyText>
       <SuppButton title={t('supplements.ed.clear')} onPress={clear} />
     </View>
