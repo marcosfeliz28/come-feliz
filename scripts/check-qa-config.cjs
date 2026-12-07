@@ -28,7 +28,11 @@ const QA_ENV = {
   EXPO_PUBLIC_INCLUDE_REPDB: '0',
   COME_FELIZ_CHAT: '0',
 };
+// QA_LOCAL_NOTIFICATIONS=1 (the qa profile of eas.json sets it): local reminders on the QA app, no push. Both modes are
+// checked; the variable is passed explicitly because the environment above is a whitelist.
+const QA_LOCAL_ENV = { ...QA_ENV, QA_LOCAL_NOTIFICATIONS: '1' };
 const qa = expoConfig(QA_ENV);
+const qaLocal = expoConfig(QA_LOCAL_ENV);
 const development = expoConfig({ APP_VARIANT: 'development' });
 const production = expoConfig();
 
@@ -61,6 +65,32 @@ for (const unsafe of [
   './plugins/withBackupRules',
 ]) assert(!qaPlugins.includes(unsafe));
 assert(qaPlugins.includes('./plugins/withQaIsolation.cjs'));
+assert.equal(qaPlugins[0], './plugins/withQaNoPush.cjs');
+assert(qa.android.blockedPermissions.includes('android.permission.POST_NOTIFICATIONS'));
+
+// QA with local notifications: the expo-notifications plugin and POST_NOTIFICATIONS stay; everything else is as above,
+// and nothing sets up push (no google-services file, no EAS project id for a push token).
+const qaLocalPlugins = qaLocal.plugins.map((plugin) => typeof plugin === 'string' ? plugin : plugin[0]);
+assert(qaLocalPlugins.includes('expo-notifications'));
+for (const unsafe of [
+  'react-native-google-mobile-ads',
+  'expo-apple-authentication',
+  '@react-native-google-signin/google-signin',
+  'expo-tracking-transparency',
+  'expo-audio',
+  './plugins/withBackupRules',
+]) assert(!qaLocalPlugins.includes(unsafe));
+assert(qaLocalPlugins.includes('./plugins/withQaIsolation.cjs'));
+assert.equal(qaLocalPlugins[0], './plugins/withQaNoPush.cjs');
+assert(!qaLocal.android.blockedPermissions.includes('android.permission.POST_NOTIFICATIONS'));
+assert.deepEqual(
+  [...qaLocal.android.blockedPermissions].sort(),
+  qa.android.blockedPermissions.filter((permission) => permission !== 'android.permission.POST_NOTIFICATIONS').sort(),
+);
+assert.equal(qaLocal.android.googleServicesFile, undefined);
+assert.equal(qaLocal.ios.googleServicesFile, undefined);
+assert.equal(qaLocal.extra?.eas, undefined);
+assert.equal(qaLocal.android.package, 'com.marcosfeliz.comefeliz.qa');
 
 // The app manifest after the config mods (introspect; the Gradle merge applies these directives to the libraries'
 // manifests): AdMob's init provider is removed and the SDK gets Google's sample app id
@@ -79,8 +109,23 @@ const qaMeta = Object.fromEntries((qaApp['meta-data'] ?? []).map((item) => [item
 assert.equal(qaMeta['com.google.android.gms.ads.APPLICATION_ID']['android:value'], QA_ADMOB_SAMPLE_ANDROID_APP_ID);
 assert.equal(qaMeta['com.google.android.gms.ads.APPLICATION_ID']['tools:replace'], 'android:value');
 assert.equal(qaApp.$['android:allowBackup'], 'false');
-const productionApp = manifestOf(expoConfig({}, 'introspect')).application[0];
+const qaIntrospect = expoConfig(QA_ENV, 'introspect');
+assert.equal(qaIntrospect._internal.modResults.ios.entitlements['aps-environment'], undefined);
+const qaLocalIntrospect = expoConfig(QA_LOCAL_ENV, 'introspect');
+const qaLocalManifest = manifestOf(qaLocalIntrospect);
+const qaLocalRemoved = (qaLocalManifest['uses-permission'] ?? [])
+  .filter((item) => item.$['tools:node'] === 'remove').map((item) => item.$['android:name']);
+assert(!qaLocalRemoved.includes('android.permission.POST_NOTIFICATIONS'));
+assert(qaLocalRemoved.includes('android.permission.ACCESS_NETWORK_STATE'));
+assert.equal(qaLocalManifest.application[0].$['android:allowBackup'], 'false');
+// No push entitlement on iOS, even with the notifications plugin.
+assert.equal(qaLocalIntrospect._internal.modResults.ios.entitlements['aps-environment'], undefined);
+
+const productionIntrospect = expoConfig({}, 'introspect');
+const productionApp = manifestOf(productionIntrospect).application[0];
 assert(!(productionApp.provider ?? []).some((item) => item.$['android:name'] === QA_ADMOB_PROVIDER));
+// The flag means nothing outside QA: the normal app's config is byte for byte the same with it.
+assert.deepEqual(expoConfig({ QA_LOCAL_NOTIFICATIONS: '1' }, 'introspect'), productionIntrospect);
 
 assert.equal(development.name, 'Come Feliz (Dev)');
 assert.equal(development.android.package, 'com.marcosfeliz.comefeliz.dev');
@@ -104,6 +149,10 @@ for (const key of [
   'EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID',
   'EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID',
 ]) assert.equal(eas.build.qa.env[key], '');
+assert.equal(eas.build.qa.env.QA_LOCAL_NOTIFICATIONS, '1');
+for (const [profile, build] of Object.entries(eas.build)) {
+  if (profile !== 'qa') assert.equal(build.env?.QA_LOCAL_NOTIFICATIONS, undefined);
+}
 
 console.log(JSON.stringify({
   qa: {
@@ -114,6 +163,10 @@ console.log(JSON.stringify({
     blockedPermissions: qa.android.blockedPermissions,
     removedProviders: (qaApp.provider ?? []).filter((item) => item.$['tools:node'] === 'remove').map((item) => item.$['android:name']),
     admobAppId: qaMeta['com.google.android.gms.ads.APPLICATION_ID']['android:value'],
+  },
+  qaLocalNotifications: {
+    plugins: qaLocalPlugins.filter((plugin) => plugin === 'expo-notifications' || plugin.startsWith('./plugins/')),
+    blockedPermissions: qaLocal.android.blockedPermissions,
   },
   development: { name: development.name, package: development.android.package },
   production: { name: production.name, package: production.android.package },

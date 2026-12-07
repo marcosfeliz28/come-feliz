@@ -40,7 +40,8 @@
         "EXPO_PUBLIC_QA_MACROS_ADVANCED": "1",
         "EXPO_PUBLIC_PLANS_PREVIEW": "0",
         "EXPO_PUBLIC_INCLUDE_REPDB": "0",
-        "COME_FELIZ_CHAT": "0"
+        "COME_FELIZ_CHAT": "0",
+        "QA_LOCAL_NOTIFICATIONS": "1"
       },
       "android": {
         "buildType": "apk"

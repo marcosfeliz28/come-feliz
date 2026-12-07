@@ -278,8 +278,17 @@ const QA_UNSAFE_PLUGINS = new Set([
   './plugins/withBackupRules',
 ]);
 
+// Opt-in for the qa profile (eas.json): QA_LOCAL_NOTIFICATIONS=1 keeps the reminders testable on the QA app. The
+// expo-notifications plugin stays (icon and colour on Android) and POST_NOTIFICATIONS is not blocked, so the app can ask
+// for it and schedule local reminders. Nothing for push: no google-services file (no FCM), no EAS project id (no push
+// token), and plugins/withQaNoPush.cjs removes the iOS aps-environment entitlement the plugin adds. Read only for QA.
+const QA_LOCAL_NOTIFICATION_PERMISSIONS = new Set(['android.permission.POST_NOTIFICATIONS']);
+
 function qaConfig(base: ExpoConfig): ExpoConfig {
   const identifier = `${BUNDLE_ID}.qa`;
+  const localNotifications = process.env.QA_LOCAL_NOTIFICATIONS === '1';
+  const blocked = localNotifications ? QA_BLOCKED_PERMISSIONS.filter((p) => !QA_LOCAL_NOTIFICATION_PERMISSIONS.has(p)) : QA_BLOCKED_PERMISSIONS;
+  const unsafe = (name: string) => QA_UNSAFE_PLUGINS.has(name) && !(localNotifications && name === 'expo-notifications');
 
   return {
     ...base,
@@ -299,12 +308,14 @@ function qaConfig(base: ExpoConfig): ExpoConfig {
       package: identifier,
       permissions: [],
       blockedPermissions: [
-        ...new Set([...(base.android?.blockedPermissions ?? []), ...QA_BLOCKED_PERMISSIONS]),
+        ...new Set([...(base.android?.blockedPermissions ?? []), ...blocked]),
       ],
     },
     plugins: [
+      // First on purpose: its mod runs last (plugins/withQaNoPush.cjs).
+      './plugins/withQaNoPush.cjs',
       ...(base.plugins ?? []).filter((plugin) =>
-        !QA_UNSAFE_PLUGINS.has(typeof plugin === 'string' ? plugin : (plugin[0] ?? '')),
+        !unsafe(typeof plugin === 'string' ? plugin : (plugin[0] ?? '')),
       ),
       './plugins/withQaIsolation.cjs',
     ],

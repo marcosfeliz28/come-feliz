@@ -12,6 +12,7 @@ type Manifest = {
     application?: { $: Record<string, string>; provider?: { $: Record<string, string> }[]; 'meta-data'?: { $: Record<string, string> }[] }[];
   };
 };
+const noPush = require(join(process.cwd(), 'plugins', 'withQaNoPush.cjs')) as { applyQaNoPush(e: Record<string, unknown>): Record<string, unknown> };
 const plugin = require(join(process.cwd(), 'plugins', 'withQaIsolation.cjs')) as {
   applyQaAndroidManifest(m: Manifest): Manifest;
   QA_ADMOB_PROVIDER: string;
@@ -21,10 +22,13 @@ const plugin = require(join(process.cwd(), 'plugins', 'withQaIsolation.cjs')) as
 
 type LoadedConfig = { android: { blockedPermissions: string[]; package: string }; plugins: (string | [string, unknown?])[] };
 
-function loadConfig(variant: string | undefined): LoadedConfig {
+function loadConfig(variant: string | undefined, localNotifications?: string): LoadedConfig {
   const previous = process.env.APP_VARIANT;
+  const previousLocal = process.env.QA_LOCAL_NOTIFICATIONS;
   if (variant === undefined) delete process.env.APP_VARIANT;
   else process.env.APP_VARIANT = variant;
+  if (localNotifications === undefined) delete process.env.QA_LOCAL_NOTIFICATIONS;
+  else process.env.QA_LOCAL_NOTIFICATIONS = localNotifications;
   try {
     let config!: LoadedConfig;
     jest.isolateModules(() => {
@@ -35,6 +39,8 @@ function loadConfig(variant: string | undefined): LoadedConfig {
   } finally {
     if (previous === undefined) delete process.env.APP_VARIANT;
     else process.env.APP_VARIANT = previous;
+    if (previousLocal === undefined) delete process.env.QA_LOCAL_NOTIFICATIONS;
+    else process.env.QA_LOCAL_NOTIFICATIONS = previousLocal;
   }
 }
 
@@ -96,5 +102,36 @@ describe('app.config.ts QA variant (A2: no crash on the first network request)',
     expect(names).not.toContain('./plugins/withQaIsolation.cjs');
     expect(names).toContain('react-native-google-mobile-ads');
     expect(normal.android.blockedPermissions).not.toContain('android.permission.INTERNET');
+  });
+});
+
+describe('QA local notifications (QA_LOCAL_NOTIFICATIONS=1, reminders on the QA app, no push)', () => {
+  const names = (c: LoadedConfig) => c.plugins.map((p) => (Array.isArray(p) ? p[0] : p));
+
+  it('off by default: no notifications plugin, POST_NOTIFICATIONS blocked', () => {
+    const qa = loadConfig('qa');
+    expect(names(qa)).not.toContain('expo-notifications');
+    expect(qa.android.blockedPermissions).toContain('android.permission.POST_NOTIFICATIONS');
+    expect(names(qa)[0]).toBe('./plugins/withQaNoPush.cjs');
+  });
+
+  it('on: keeps the notifications plugin and POST_NOTIFICATIONS, and nothing else changes', () => {
+    const qa = loadConfig('qa');
+    const local = loadConfig('qa', '1');
+    expect(names(local)).toContain('expo-notifications');
+    expect(names(local)).not.toContain('react-native-google-mobile-ads');
+    expect(names(local)).not.toContain('expo-audio');
+    expect(names(local)[0]).toBe('./plugins/withQaNoPush.cjs');
+    expect(local.android.blockedPermissions).not.toContain('android.permission.POST_NOTIFICATIONS');
+    expect([...local.android.blockedPermissions].sort()).toEqual(qa.android.blockedPermissions.filter((p) => p !== 'android.permission.POST_NOTIFICATIONS').sort());
+    expect(names(local).filter((n) => n !== 'expo-notifications')).toEqual(names(qa));
+  });
+
+  it('means nothing outside QA', () => {
+    expect(loadConfig(undefined, '1')).toEqual(loadConfig(undefined));
+  });
+
+  it('removes the iOS push entitlement and keeps the rest', () => {
+    expect(noPush.applyQaNoPush({ 'aps-environment': 'development', 'com.apple.developer.applesignin': ['Default'] })).toEqual({ 'com.apple.developer.applesignin': ['Default'] });
   });
 });
