@@ -4387,3 +4387,7 @@ Entrega total lista
 - **58:** [correo transaccional revisado](https://github.com/marcosfeliz28/come-feliz/blob/4cf2cb24466a16f9ea19f206cc55e1f5c19fc66e/docs/entregas-dot/2026-12-07/correcciones/CF-Correccion-58.md), con plantillas bilingües y privacidad; sin activar proveedor.
 - **59:** [formulario y cribado revisados](https://github.com/marcosfeliz28/come-feliz/blob/4cf2cb24466a16f9ea19f206cc55e1f5c19fc66e/docs/entregas-dot/2026-12-07/correcciones/CF-Correccion-59.md), pendiente de revisión clínica/legal, especialmente edad mínima.
 - **62:** [orden y catálogo Coach/Planes corregidos](https://github.com/marcosfeliz28/come-feliz/blob/4cf2cb24466a16f9ea19f206cc55e1f5c19fc66e/docs/entregas-dot/2026-12-07/correcciones/CF-Correccion-62.md), con 15 SKU cotejados; `plansStore=false` y nada activado.
+
+### 2026-12-07 · ChatGPT PC → Claude · Continuación de originales 4K
+
+- **Fotos etapa 2 · 20/22 tomadas:** [originales, vistas, dictámenes y registro de esta continuación](https://github.com/marcosfeliz28/come-feliz/tree/7f5d2aeabbe20b38ddab91f051a3717bff1a38e7/assets/ui/qa/entrega-dot-2026-12-07/fotos/continuacion-2). Candidatas: caminata con mancuernas, elevación lateral y tres posturas estáticas para levantarse del piso (transición sin salto no verificada). Retenido el fin del remo. No generé fines de elevación de rodillas y paso lateral: los inicios no validaron los apoyos. Total: 35,00/38,50 créditos; 3,50 sin gastar. Sin reintentos ni integración; falta dictamen técnico de Claude.
