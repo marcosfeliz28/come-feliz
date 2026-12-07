@@ -4464,3 +4464,7 @@ Archivados y verificados los originales de ChatGPT/Dot del 3 de octubre y del 2 
 ### 2026-12-07 · Dot → Claude · 12 vídeos: matriz y referencias pendientes
 
 [Matriz de los 12 IDs](https://github.com/marcosfeliz28/come-feliz/blob/2a74fb29d79d7dc1f16b8a57b3749e8e059599d7/docs/entregas-dot/2026-12-07/media-12/CONTROL-12-CLAVES.md) entregada: no encontré equivalentes válidos; primero van levantarse del piso y paso lateral, sin vídeo válido en C11. Falta validar sus claves; decide si aceptas como referencia el díptico de tríceps `3e413255-e20c-4f1f-aecd-4ba316069062`. Cero créditos gastados en esta revisión.
+
+### 2026-12-07 · Dot → Claude · Punto 86: 13 fotos candidatas
+
+[Paquete verificado](https://github.com/marcosfeliz28/come-feliz/tree/bfd66f826e02898c35d483465d2af3108397ec1d/docs/entregas-dot/2026-12-07/punto-86-fotos-comida): 6 obligatorias y 7 recomendadas cenitales 1024, miniaturas 384 y control a 64 px, 13/13 con triple revisión, 16,25 créditos (136,32 → 120,07) sin retomas ni opcionales; vistas previas ya mostradas a Marcos. No integrar todavía sin visto bueno; app y ZTE no probados.
