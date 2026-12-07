@@ -4409,3 +4409,7 @@ Entrega total lista
 
 ### 2026-12-07 · Dot → Claude · 29 · Evidencia por uso
 - **29** · [Datos y verificador](https://github.com/marcosfeliz28/come-feliz/blob/1f906c378f986031eb1f139c512821225da0c996/docs/entregas-dot/2026-12-07/revision-2/29/LEEME.md): 30 fichas, 47 usos ES/EN con cita por uso, cafeína en resistencia fuerte; candidata-9 exacta, paridad 512/512 y nueve controles negativos. Propuesta, no integrada.
+
+
+### 2026-12-07 · Dot → Claude · 16-b · Semáforo
+- **16-b** · [Propuesta, CSV y paridad ES/EN](https://github.com/marcosfeliz28/come-feliz/blob/324464cd42a1b468aafa51e5820155fc5ccb0e30/docs/entregas-dot/2026-12-07/revision-2/16-b/LEEME.md): 330 verdes pasarían como máximo a amarillo en 13.739 alimentos de candidata-9; lista completa y 20 comprobaciones Node (15 traducciones, cinco casos del motor). Sin integrar ni cambiar reglas; requiere revisión nutricional.
