@@ -551,6 +551,59 @@ export const BACKUP_TABLES_SINCE: Partial<Record<BackupTable, number>> = {
 };
 
 /**
+ * The kv keys a backup may bring back (security audit of 7 December 2026: an explicit allowlist, no longer a denylist).
+ * Every key the app itself writes and that is not device-only (src/lib/backup.ts DEVICE_ONLY_KV) or handled apart
+ * (the old routines `routines`, the personal stores and the adoption records, which inspectBackup separates before this
+ * check). Anything else in a file is ignored and counted (`ignored.kv_unknown_keys`), never written to this phone, so a
+ * file cannot plant a setting the app did not ask for. A new setting must be added here to travel in backups
+ * (src/lib/__tests__/backupKvAllowlist.test.ts scans the source for the keys the app writes and fails for one that is in no list).
+ */
+export const BACKUP_KV_KEYS: ReadonlySet<string> = new Set([
+  'profile',
+  'goals',
+  'language',
+  'reminders',
+  'celebrations',
+  'appMode',
+  'textSize',
+  'showBadges',
+  'proteinSplit',
+  'showFoodLight',
+  'showCoachTip',
+  'startTab',
+  'hideNumbers',
+  'weighFrequency',
+  'appearance',
+  'reduceMotion',
+  'ideasSort',
+  'fastingHours',
+  'fastingNotice',
+  'targetWeightKg',
+  'weeklyReview',
+  'weeklyReviewDay',
+  'streakCelebrated',
+  'nonScaleWins',
+  'habits',
+  'muscleNames',
+  'guideShowMacros',
+  // The challenge Marcos published: checked again against his key on every load (guideTemplateRuntime.ts).
+  'guideTemplate',
+  'coachShareInclude',
+  'coachMessageDismissed',
+  // The old routines list: the restore merges it (legacyRoutines.ts).
+  'routines',
+]);
+
+/** Keys one per profile, with the profile's id after the prefix (exercise favourites, workout schedule). */
+export const BACKUP_KV_KEY_PATTERNS: readonly RegExp[] = [
+  /^sw15\.exerciseFavorites\.v1:[A-Za-z0-9_-]{1,100}$/,
+  /^sw15\.workoutSchedule\.v1\.[A-Za-z0-9_-]{1,100}$/,
+];
+
+export const isBackupKvKey = (key: unknown): key is string =>
+  typeof key === 'string' && (BACKUP_KV_KEYS.has(key) || BACKUP_KV_KEY_PATTERNS.some((pattern) => pattern.test(key)));
+
+/**
  * Tables that older backups may contain but that are not restored: `food_cache` only holds product
  * data downloaded from Open Food Facts, which the app downloads again when needed. The exception is
  * the data of a favourite food that only the cache holds (`favoriteFoodRows`).
@@ -599,8 +652,17 @@ export type BackupCheck =
     }
   | { ok: false; reason: string };
 
-export function checkBackupTables(tables: unknown, schemaVersion = Number.MAX_SAFE_INTEGER): BackupCheck {
+/**
+ * `isKnownNotRestored`: kv keys a file may carry that were never meant to be restored (device-only settings, drafts):
+ * left out silently. Every other key outside the allowlist is left out and counted in `ignored.kv_unknown_keys`.
+ */
+export function checkBackupTables(
+  tables: unknown,
+  schemaVersion = Number.MAX_SAFE_INTEGER,
+  isKnownNotRestored: (key: string) => boolean = () => false,
+): BackupCheck {
   if (!isObj(tables)) return { ok: false, reason: 'tables' };
+  let unknownKvKeys = 0;
   const rows = {} as Record<BackupTable, Record<string, unknown>[]>;
   const counts = {} as Record<BackupTable, number>;
   for (const table of BACKUP_TABLES) {
@@ -613,6 +675,11 @@ export function checkBackupTables(tables: unknown, schemaVersion = Number.MAX_SA
       if (!parsed.success) {
         const col = parsed.error.issues[0]?.path[0];
         return { ok: false, reason: col === undefined ? `${table}[${i}]` : `${table}[${i}].${String(col)}` };
+      }
+      const kvKey = table === 'kv' ? (parsed.data as { key: string }).key : null;
+      if (kvKey !== null && !isBackupKvKey(kvKey)) {
+        if (!isKnownNotRestored(kvKey)) unknownKvKeys++;
+        continue;
       }
       clean.push(parsed.data);
     }
@@ -682,6 +749,7 @@ export function checkBackupTables(tables: unknown, schemaVersion = Number.MAX_SA
     const skipped = Array.isArray(list) ? list.length - (table === 'food_cache' ? favoriteFoods.length : 0) : 0;
     if (skipped > 0) ignored[table] = skipped;
   }
+  if (unknownKvKeys > 0) ignored.kv_unknown_keys = unknownKvKeys;
   if (danglingFavorites > 0) ignored.favorites = danglingFavorites;
   if (danglingPortions > 0) ignored.custom_portions = danglingPortions;
   return { ok: true, rows, counts, ignored, favoriteFoods };

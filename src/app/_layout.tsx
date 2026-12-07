@@ -18,6 +18,7 @@ import { sweepChatAudioLeftovers } from '../lib/chatAudioSweep';
 import { clearChatPdfCache } from '../lib/chatFiles';
 import { clearStaleExports } from '../lib/files';
 import { migrateIntakeDraft } from '../lib/intakeDraftSecure';
+import { expireUndoCopy } from '../lib/undoRetention';
 import { listenChatPushTaps, openLastChatPushTap } from '../lib/chatPush';
 import { useApp } from '../store/app';
 import { AppHeader } from '../components/AppHeader';
@@ -121,6 +122,11 @@ export default function RootLayout() {
   // A health-form draft an older version kept in the kv table moves to the secure storage once the database is open.
   useEffect(() => {
     if (ready && Platform.OS !== 'web') void migrateIntakeDraft();
+  }, [ready]);
+
+  // The copy kept before a restore («Deshacer la restauración») holds the whole diary: it goes by itself after 30 days.
+  useEffect(() => {
+    if (ready && Platform.OS !== 'web') void expireUndoCopy();
   }, [ready]);
 
   // The only listener of taps on «Marcos te respondió»: a tap while the app runs opens the chat (or the coach tab for a plan).

@@ -15,7 +15,7 @@ import { parsePlanContent } from '../../src/lib/planContent';
 import { LOCAL_FOODS } from '../../src/data/foods-latam';
 import { EXERCISES, exampleTemplate, templateCatalog } from '../../src/lib/guideExample';
 import { parseGuideTemplate } from '../../src/lib/guideTemplate';
-import { cleanNote, cleanReplies, cleanTags, DEFAULT_REPLIES, needsAttention } from './clientCare';
+import { cleanByClient, cleanNote, cleanReplies, cleanTags, DEFAULT_REPLIES, isClientId, needsAttention } from './clientCare';
 import { checkClientKey, ClientKeyChanged, CoachClient, createCoachKeys, DEFAULT_SERVER, parseCoachKeys, publicKeys, ServerError, type ClientKeyBook, type ClientKeyChange, type CoachKeys, type CoachService } from './core';
 import { cleanDraft, cleanDrafts, draftHasContent, DRAFT_LIMITS, planProblem, type PlanDraft } from './todoPlans';
 import { cleanAssistant, DEFAULT_ASSISTANT, type AssistantSettings } from './assistant';
@@ -285,7 +285,7 @@ function registerIpc(): void {
   });
 
   handle('clients:name', async (id: unknown, name: unknown) => {
-    if (!isText(id, 128) || typeof name !== 'string' || name.length > 80) throw new Error('Nombre no válido.');
+    if (!isClientId(id) || typeof name !== 'string' || name.length > 80) throw new Error('Nombre no válido.');
     if (name.trim()) settings.names[id] = name.trim();
     else delete settings.names[id];
     await writeProtected('settings.bin', settings);
@@ -323,7 +323,7 @@ function registerIpc(): void {
 
   // Marcos checked the new safety code with his client (WhatsApp, in person): the key the server offers NOW is trusted.
   handle('clients:acceptKey', async (id: unknown, offeredCode: unknown) => {
-    if (!isText(id, 128) || !isText(offeredCode, 40)) throw new Error('Cliente no válido.');
+    if (!isClientId(id) || !isText(offeredCode, 40)) throw new Error('Cliente no válido.');
     const { threads } = await needClient().threads();
     const thread = threads.find((t) => t.client === id);
     if (!thread) throw new Error('No encontramos a este cliente.');
@@ -336,7 +336,7 @@ function registerIpc(): void {
   });
 
   handle('clients:care', async (id: unknown, note: unknown, tags: unknown) => {
-    if (!isText(id, 128)) throw new Error('Cliente no válido.');
+    if (!isClientId(id)) throw new Error('Cliente no válido.');
     const n = cleanNote(note);
     const t = cleanTags(tags);
     if (n) settings.notes[id] = n;
@@ -563,6 +563,14 @@ app.whenReady().then(async () => {
   // A drafts.bin that exists but does not open (another Windows user, a damaged file) is set aside, never overwritten.
   if (storedDrafts === null && (await fileExists('drafts.bin'))) await fs.rename(file('drafts.bin'), file(`drafts.bin.no-se-pudo-abrir-${Date.now()}`)).catch(() => undefined);
   drafts = cleanDrafts(storedDrafts);
+  // The per-client maps are rebuilt with only real client ids as keys (a damaged or hand-edited file cannot add `__proto__` & co).
+  settings.names = cleanByClient(settings.names, (v) => (typeof v === 'string' && v.length <= 80 ? v : null));
+  settings.notes = cleanByClient(settings.notes, (v) => cleanNote(v) || null);
+  settings.tags = cleanByClient(settings.tags, (v) => {
+    const t = cleanTags(v);
+    return t.length > 0 ? t : null;
+  });
+  settings.clientKeys = cleanByClient(settings.clientKeys, (v) => (typeof v === 'string' && v.length > 0 && v.length <= 128 ? v : null));
   connect();
   registerIpc();
   await createWindow();

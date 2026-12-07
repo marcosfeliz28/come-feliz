@@ -8,10 +8,12 @@
  * the app checks it with its PLANS_PUBLIC_KEY and checks every food and exercise before using it. Public: it is the
  * same for everyone and has nothing personal.
  */
-import type { Env } from "../env";
+import { type Env, perIpHourlyLimit } from "../env";
 import { bytesToBase64Url } from "../lib/base64url";
-import { HttpError, isRecord, json } from "../lib/http";
+import { hourBucket } from "../lib/dates";
+import { HttpError, isRecord, json, limiterIp, rateLimited } from "../lib/http";
 import { signingKey } from "../lib/plans";
+import { reserveAttempt } from "../lib/usage";
 import { type ChatDeps, coachRequest } from "./chat";
 
 const MAX_TEMPLATE_CHARS = 300_000;
@@ -36,7 +38,15 @@ export async function handleTemplatePut(request: Request, env: Env, deps: ChatDe
   return json({ ok: true, id: t.id, publishedAt: c.now });
 }
 
-export async function handleGuideTemplate(env: Env): Promise<Response> {
+/**
+ * Reads of the published challenge per IP per clock hour (CONTENT_READS_PER_IP_PER_HOUR overrides it). The app reads it
+ * a few times a day and phones keep it for five minutes; the limit only stops a script (audit of 7 December 2026).
+ */
+export const CONTENT_READS_PER_IP_PER_HOUR = 120;
+
+export async function handleGuideTemplate(env: Env, request: Request, now: number = Date.now()): Promise<Response> {
+  const limit = perIpHourlyLimit(env.CONTENT_READS_PER_IP_PER_HOUR, CONTENT_READS_PER_IP_PER_HOUR);
+  if ((await reserveAttempt(env.DB, `content:${limiterIp(request)}`, hourBucket(now), limit)) === null) throw rateLimited("content_ip");
   const row = await env.DB.prepare("SELECT body, published_at FROM content_templates WHERE kind = 'guide' ORDER BY seq DESC LIMIT 1").first<{ body: string; published_at: number }>();
   if (!row) return json({ error: "not_found", message: "Todavía no hay un reto publicado." }, 404);
   const key = await signingKey(env.PLANS_SIGNING_KEY);

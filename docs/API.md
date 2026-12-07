@@ -598,6 +598,7 @@ marca»); sin ella responde 503 y la app pregunta directamente a Open Food Facts
   02, 04, 05, 2, 98 y 99, y EAN-8 que empiezan por 0 o 2) responden 404 sin consultar la base, porque
   el mismo número es otro producto en cada tienda.
 - Si el código está en las dos fuentes, gana la etiqueta del fabricante (USDA).
+- Límite por IP (IPv6: por /64) y hora de reloj: `PRODUCT_LOOKUPS_PER_IP_PER_HOUR` (600 por defecto). Pasado el límite responde `429 too_many_requests`. Los códigos mal formados (400) y el 503 por falta de la base no gastan cupo; los 404 por código de tienda o dígito de control sí (auditoría de seguridad del 7 dic. 2026).
 
 Respuesta `200` (`Cache-Control: public, max-age=86400`):
 
@@ -990,6 +991,7 @@ Tanda C7 de `docs/CENTRAL_COACH.md`. Migración 0017, tabla `content_templates`.
   - Tamaño máximo: 300 000 caracteres.
 - **`GET /v1/content/guide-template`**. Pública y sin datos personales.
   - Devuelve `{ body, signature, publishedAt }`, o `404` si no hay ninguno publicado.
+  - Límite por IP (IPv6: por /64) y hora de reloj: `CONTENT_READS_PER_IP_PER_HOUR` (120 por defecto); pasado el límite responde `429 too_many_requests`. La app lo guarda 5 minutos, así que un teléfono no se acerca.
   - `signature` es Ed25519 con `PLANS_SIGNING_KEY` sobre `come-feliz/guide-template/v1\n<body>`.
 - **En la app**, `src/lib/guideTemplateSync.ts` y `guideTemplateRuntime.ts`:
   - comprueban la firma con `PLANS_PUBLIC_KEY` y cada alimento y ejercicio (`parseGuideTemplate`);

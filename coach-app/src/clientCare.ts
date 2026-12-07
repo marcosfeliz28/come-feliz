@@ -6,6 +6,29 @@
 
 export const CARE_LIMITS = { noteChars: 4000, tags: 8, tagChars: 24, replies: 30, replyChars: 1000 } as const;
 
+/**
+ * A client id is the app user id the server gives each phone («cf_» + 43 base64url characters, server/src/lib/session.ts).
+ * It is the key of the names, notes, tags and chat keys kept in settings.bin: anything else (a name like `__proto__` or
+ * `constructor`, a long or odd string) is never used as a key (security audit of 7 December 2026).
+ */
+export const CLIENT_ID_RE = /^cf_[A-Za-z0-9_-]{43}$/;
+export const isClientId = (v: unknown): v is string => typeof v === 'string' && CLIENT_ID_RE.test(v);
+
+/**
+ * A per-client map read from settings.bin, rebuilt with only the entries whose key is a client id and whose value
+ * passes `clean` (null/undefined drops it). Never trusts the file's own object: the result has a plain prototype.
+ */
+export function cleanByClient<T>(raw: unknown, clean: (value: unknown) => T | null | undefined): Record<string, T> {
+  const out: Record<string, T> = {};
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+  for (const [id, value] of Object.entries(raw)) {
+    if (!isClientId(id)) continue;
+    const kept = clean(value);
+    if (kept !== null && kept !== undefined) out[id] = kept;
+  }
+  return out;
+}
+
 /** A client is «quiet» after this many days without any message in the chat. */
 export const QUIET_DAYS = 7;
 const DAY_MS = 86_400_000;

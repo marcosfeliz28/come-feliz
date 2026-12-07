@@ -6,9 +6,11 @@
  * of Open Food Facts) and stores nothing. When the product isn't here (404) or the database isn't
  * set up (503) the app asks Open Food Facts itself, as before.
  */
-import type { Env } from "../env";
+import { type Env, perIpHourlyLimit } from "../env";
 import { barcodeKeys } from "../lib/barcode";
-import { errorResponse, json } from "../lib/http";
+import { hourBucket } from "../lib/dates";
+import { errorResponse, json, limiterIp, rateLimited } from "../lib/http";
+import { reserveAttempt } from "../lib/usage";
 
 type Row = {
   source: "usda" | "off";
@@ -29,6 +31,13 @@ type Row = {
 
 const FIELDS = "gtin, name, brand, kcal, protein, carbs, fat, fiber, sugar, sodium, serving_label, serving_grams, ref";
 
+/**
+ * Lookups per IP per clock hour (PRODUCT_LOOKUPS_PER_IP_PER_HOUR overrides it). The route is public and reads a D1
+ * database, so it is counted (audit of 7 December 2026); high because a carrier's shared IP (CGNAT) carries many
+ * people and a person scanning a shopping cart makes dozens of lookups. Phones cache each answer for a day.
+ */
+export const PRODUCT_LOOKUPS_PER_IP_PER_HOUR = 600;
+
 /** The data doesn't change between loads, so phones may keep an answer for a day (a miss for an hour). */
 const FOUND_CACHE = "public, max-age=86400";
 const MISSING_CACHE = "public, max-age=3600";
@@ -42,9 +51,12 @@ const notFound = () => {
 const withoutNull = <T extends Record<string, unknown>>(o: T) =>
   Object.fromEntries(Object.entries(o).filter(([, v]) => v !== null)) as Partial<T>;
 
-export async function handleProduct(env: Env, code: string): Promise<Response> {
+export async function handleProduct(request: Request, env: Env, code: string, now: number = Date.now()): Promise<Response> {
   if (!/^\d{8,14}$/.test(code)) return errorResponse(400, "invalid_barcode", "Código de barras no válido.");
   if (!env.PRODUCTS) return errorResponse(503, "products_unavailable", "La búsqueda de productos no está activada.");
+  // Only requests that would read the products database are counted (the counters live in the main database).
+  const limit = perIpHourlyLimit(env.PRODUCT_LOOKUPS_PER_IP_PER_HOUR, PRODUCT_LOOKUPS_PER_IP_PER_HOUR);
+  if ((await reserveAttempt(env.DB, `products:${limiterIp(request)}`, hourBucket(now), limit)) === null) throw rateLimited("products_ip");
   // Wrong check digit, or a store/coupon code that names a different product in each shop.
   const keys = barcodeKeys(code);
   if (keys.length === 0) return notFound();

@@ -98,6 +98,15 @@ export function discardAutoBackup(): void {
   removeQuietly(stagedBackupFile());
 }
 
+/** Deletes the undo copy and any staged one (the folder stays). Throws if a file could not be deleted. */
+export function deleteAutoBackup(): void {
+  // Looked at without creating the folder: this also runs at every start.
+  if (!new Directory(Paths.document, 'respaldos').exists) return;
+  for (const file of [autoBackupFile(), stagedBackupFile()]) {
+    if (file.exists) file.delete();
+  }
+}
+
 export async function readAutoBackup(): Promise<string | null> {
   const file = autoBackupFile();
   return file.exists ? file.text() : null;

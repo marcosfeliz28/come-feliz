@@ -91,6 +91,9 @@ export interface Env {
   /** RevenueCat cache misses per hour in total (M-1): keeps RevenueCat and D1 within their quotas. */
   RC_LOOKUPS_PER_HOUR_TOTAL?: string;
   ACCOUNT_REQUESTS_PER_IP_PER_HOUR?: string;
+  /** Public reads without a session (security audit of 7 December 2026): barcode lookups and the published challenge, per IP and hour. */
+  PRODUCT_LOOKUPS_PER_IP_PER_HOUR?: string;
+  CONTENT_READS_PER_IP_PER_HOUR?: string;
 
   // Secrets (npx wrangler secret put NAME)
   ANTHROPIC_API_KEY?: string;

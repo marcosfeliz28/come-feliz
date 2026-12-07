@@ -1,0 +1,20 @@
+{
+  "_comment": "Electron fuses of Central de Marcos (security audit of 7 December 2026, point 66). Read by scripts/flip-fuses.mjs. Every name is a member of FuseV1Options in @electron/fuses (camel case here).",
+  "version": 1,
+  "strictlyRequireAllFuses": true,
+  "fuses": {
+    "runAsNode": false,
+    "enableCookieEncryption": true,
+    "enableNodeOptionsEnvironmentVariable": false,
+    "enableNodeCliInspectArguments": false,
+    "enableEmbeddedAsarIntegrityValidation": false,
+    "onlyLoadAppFromAsar": true,
+    "loadBrowserProcessSpecificV8Snapshot": false,
+    "grantFileProtocolExtraPrivileges": true
+  },
+  "notes": {
+    "enableEmbeddedAsarIntegrityValidation": "Off until a packaged build was seen to start with it: it only works if the packager embedded the app.asar digest in the exe. Turn it on with --asar-integrity in scripts/flip-fuses.mjs, and test the .exe on the PC first.",
+    "grantFileProtocolExtraPrivileges": "Stays on: the window loads dist/renderer/index.html with loadFile (file://). Turning it off breaks the window.",
+    "runAsNode": "Off: nobody can run the .exe as plain Node with ELECTRON_RUN_AS_NODE to read the key through the process. The program starts no child Node process."
+  }
+}

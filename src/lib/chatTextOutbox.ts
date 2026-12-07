@@ -117,3 +117,26 @@ export function confirmChatOutbox(owner: string, id: string): Promise<void> {
     await Promise.allSettled(Array.from({ length: p.count }, (_, i) => SecureStore.deleteItemAsync(partKey(slot, id, i), options)));
   });
 }
+
+/**
+ * «Borrar todos mis datos de este teléfono»: removes the unsent sealed text of each owner this phone has had, whatever
+ * state it is in (an unreadable pointer is deleted too: the chunks are unreachable without it). Owners that are not
+ * valid ids are skipped. Reports a failure only after trying every owner.
+ */
+export function forgetChatOutbox(owners: readonly string[]): Promise<void> {
+  return serial(async () => {
+    let failure: unknown = null;
+    for (const owner of new Set(owners)) {
+      if (!APP_USER_ID_RE.test(owner)) continue;
+      const slot = ownerSlot(owner);
+      try {
+        const p = await pointer(slot).catch(() => null);
+        await SecureStore.deleteItemAsync(slot, options);
+        if (p) await Promise.allSettled(Array.from({ length: p.count }, (_, i) => SecureStore.deleteItemAsync(partKey(slot, p.id, i), options)));
+      } catch (error) {
+        failure = error;
+      }
+    }
+    if (failure) throw failure;
+  });
+}
