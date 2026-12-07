@@ -106,6 +106,12 @@ describe('weekly review (improvement 3)', () => {
     expect(proposeGoals({ expenditureKcal: 2600, avgIntake: 1300, profile: { ...profile, goal: 'maintain' }, goals: appGoals(2000) })).toMatchObject({ kind: 'change', delta: 150 });
   });
 
+  it('point 68: with a BMI under 18.5 it never proposes a deficit, even with «Bajar» saved', () => {
+    const thin: Profile = { ...profile, weightKg: 45, heightCm: 170 };
+    const p = proposeGoals({ expenditureKcal: 1900, avgIntake: 1900, profile: thin, goals: { ...goalsForCalories(1900, thin), waterMl: 2000 } });
+    expect(p).toMatchObject({ kind: 'keep', target: 1900 });
+  });
+
   it('never proposes eating less when the expenditure is under the resting metabolism (meals are missing)', () => {
     const now = new Date(2026, 9, 1);
     // Resting metabolism of the profile: 1470 kcal. An estimate of 1210 means the diary is incomplete.

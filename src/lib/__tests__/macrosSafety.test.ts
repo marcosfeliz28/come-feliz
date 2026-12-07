@@ -8,6 +8,7 @@ import {
   bmi,
   caloriePlan,
   calculateGoals,
+  isCurrentCalculation,
   macroEnergyShare,
   macroPercents,
   MIN_KCAL,
@@ -196,5 +197,16 @@ describe('point 73 (C2): the Simple result carries the notes of the onboarding',
     const kinds = r.notes.map((n) => n.kind);
     expect(kinds).toContain('highProtein');
     expect(kinds).toContain('pregnancy');
+  });
+});
+
+describe('notes only go with the goals they describe', () => {
+  it('stored goals from the older formula (or the weekly review) are not the current calculation', () => {
+    const p: Profile = { ...woman({}), sex: 'male', weightKg: 60, heightCm: 175, birthYear: 1996, activity: 'moderate' };
+    const now = calculateGoals(p, NOW);
+    expect(isCurrentCalculation(now, p, NOW)).toBe(true);
+    expect(isCurrentCalculation({ ...now, carbs: 156, fat: 117 }, p, NOW)).toBe(false); // the old 44 % fat split
+    expect(isCurrentCalculation({ ...now, custom: true }, p, NOW)).toBe(false);
+    expect(isCurrentCalculation(null, p, NOW)).toBe(false);
   });
 });

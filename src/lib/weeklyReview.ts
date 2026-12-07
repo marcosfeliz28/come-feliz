@@ -1,5 +1,5 @@
 import { addDays, daysBetween, fromDateKey } from './dates';
-import { bmr, goalsForCalories, KCAL_PER_KG, MIN_KCAL } from './nutrition';
+import { bmr, goalsForCalories, isUnderweight, KCAL_PER_KG, MIN_KCAL } from './nutrition';
 import { weeklyRate, type TrendPoint } from './trend';
 import type { Goals, Profile } from './types';
 
@@ -125,7 +125,9 @@ export function proposeGoals(input: { expenditureKcal: number; avgIntake: number
   const dailyDelta = (profile.weeklyRateKg * KCAL_PER_KG) / 7;
   let target = expenditureKcal;
   // The minimum only shortens a deficit: losing never proposes more than the expenditure (point 67).
-  if (profile.goal === 'lose') target = Math.min(expenditureKcal, Math.max(expenditureKcal - dailyDelta, MIN_KCAL[profile.sex]));
+  // With a BMI under 18.5 no deficit is proposed either (point 68).
+  if (profile.goal === 'lose' && isUnderweight(profile)) target = expenditureKcal;
+  else if (profile.goal === 'lose') target = Math.min(expenditureKcal, Math.max(expenditureKcal - dailyDelta, MIN_KCAL[profile.sex]));
   else if (profile.goal === 'gain') target = expenditureKcal + dailyDelta;
   target = Math.round(target / 10) * 10;
 

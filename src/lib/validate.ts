@@ -392,10 +392,16 @@ export function macroEnergyMismatch(v: { kcal: number; protein: number; carbs: n
  * Warnings (never errors) for goals set by hand (point 83, audit C9): calories under the minimum the app uses
  * for calculated goals, and macros whose energy is more than 10 % (and 50 kcal) away from the calorie goal.
  */
-export function handGoalsWarnings(g: { kcal: number; protein: number; carbs: number; fat: number }, floor: number): { belowFloor: boolean; macroKcal: number | null } {
+export function handGoalsWarnings(
+  g: { kcal: number; protein: number; carbs: number; fat: number },
+  floor: number,
+  /** What the app calculates for the profile: never warn about a goal at or above it (point 67, low expenditure). */
+  calculatedKcal: number | null = null,
+): { belowFloor: boolean; macroKcal: number | null } {
   const macroKcal = g.protein * 4 + g.carbs * 4 + g.fat * 9;
   const off = Number.isFinite(macroKcal) && Number.isFinite(g.kcal) && g.kcal > 0 && Math.abs(macroKcal - g.kcal) > Math.max(0.1 * g.kcal, 50);
-  return { belowFloor: Number.isFinite(g.kcal) && g.kcal > 0 && g.kcal < floor, macroKcal: off ? Math.round(macroKcal) : null };
+  const below = Number.isFinite(g.kcal) && g.kcal > 0 && g.kcal < floor && !(calculatedKcal !== null && g.kcal >= calculatedKcal);
+  return { belowFloor: below, macroKcal: off ? Math.round(macroKcal) : null };
 }
 
 const zInt = z.number().int().min(0).max(Number.MAX_SAFE_INTEGER);

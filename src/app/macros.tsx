@@ -8,7 +8,7 @@ import { PageHeader, Screen, Segmented } from '../components/ui';
 import { FEATURES } from '../config';
 import type { AccessDecision } from '../lib/accessContract';
 import { goalNotes, type GoalNote } from '../lib/goalNotes';
-import { calculateGoals } from '../lib/nutrition';
+import { calculateGoals, isCurrentCalculation } from '../lib/nutrition';
 import type { Goals } from '../lib/types';
 import { useApp } from '../store/app';
 
@@ -36,8 +36,9 @@ export default function MacrosScreen() {
   const [mode, setMode] = useState<MacrosMode>('simple');
   const [ephemeral, setEphemeral] = useState<{ goals: Goals; notes: readonly GoalNote[] } | null>(null);
   const existingGoals = storedGoals ?? (profile ? calculateGoals(profile) : null);
-  // Goals set by hand only get the notes that do not depend on the calculation (pregnancy, high protein).
-  const existingNotes = profile ? goalNotes(profile, undefined, { calculated: !existingGoals?.custom, includeHighProtein: true }) : [];
+  // The calculation notes only go with goals that are the current calculation; goals set by hand, stored under an
+  // older formula or moved by the weekly review get only the notes that do not depend on it (pregnancy, high protein).
+  const existingNotes = profile ? goalNotes(profile, undefined, { calculated: isCurrentCalculation(existingGoals, profile), includeHighProtein: true }) : [];
   const advancedGoals = ephemeral?.goals ?? existingGoals;
   const advancedNotes = ephemeral?.notes ?? existingNotes;
 

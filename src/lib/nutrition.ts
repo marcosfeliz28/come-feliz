@@ -209,6 +209,13 @@ export function goalsForCalories(kcal: number, profile: Profile): Goals {
   return { kcal, protein, carbs, fat, waterMl: Math.min(Math.max(waterMl, 1500), 4500), custom: false };
 }
 
+/** True when `goals` are exactly what the app calculates for `profile` now (not hand-set, older or reviewed goals). */
+export function isCurrentCalculation(goals: Goals | null | undefined, profile: Profile, now?: Date): boolean {
+  if (!goals || goals.custom) return false;
+  const c = calculateGoals(profile, now);
+  return goals.kcal === c.kcal && goals.protein === c.protein && goals.carbs === c.carbs && goals.fat === c.fat;
+}
+
 /** Which ceiling lowers protein below 50 % for this profile, if any (the app explains each one). */
 export function proteinCap(profile: Profile, now?: Date): ProteinCap {
   if ((profile.macroStyle ?? DEFAULT_MACRO_STYLE) !== 'high_protein') return null;

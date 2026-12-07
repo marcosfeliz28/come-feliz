@@ -51,7 +51,8 @@ export default function GoalsScreen() {
   const macroKcal = (n('protein') || 0) * 4 + (n('carbs') || 0) * 4 + (n('fat') || 0) * 9;
   // Point 83 (audit C9): warnings, never errors. Without a profile, the lower minimum (women's) is the reference.
   const floor = MIN_KCAL[profile?.sex ?? 'female'];
-  const warnings = valid ? handGoalsWarnings({ kcal: n('kcal'), protein: n('protein'), carbs: n('carbs'), fat: n('fat') }, floor) : null;
+  const calculatedKcal = profile ? calculateGoals(profile).kcal : null;
+  const warnings = valid ? handGoalsWarnings({ kcal: n('kcal'), protein: n('protein'), carbs: n('carbs'), fat: n('fat') }, floor, calculatedKcal) : null;
 
   const set = (k: keyof Form) => (v: string) => setForm((f) => ({ ...f, [k]: v }));
 

@@ -4,7 +4,7 @@
  * screen refuse what a backup could not hold; the largest value the app can write passes the restore check.
  */
 import { customFoodToItem } from '../foods';
-import { microsForGrams, nutrientsForGrams } from '../nutrition';
+import { calculateGoals, microsForGrams, nutrientsForGrams } from '../nutrition';
 import { BACKUP_TABLE_SCHEMAS, CUSTOM_FOOD_LIMITS as L, customFoodProblems, handGoalsWarnings, macroEnergyMismatch, MAX_ENTRY_VALUE, withinBackupLimit } from '../validate';
 
 const food = (over: Partial<Record<'servingGrams' | 'kcal' | 'protein' | 'carbs' | 'fat', number>> = {}) => ({ servingGrams: 100, kcal: 250, protein: 10, carbs: 30, fat: 8, ...over });
@@ -45,6 +45,11 @@ describe('point 83 (audit C6, C9): macros against calories', () => {
     expect(handGoalsWarnings({ kcal: 800, protein: 500, carbs: 0, fat: 0 }, 1200)).toEqual({ belowFloor: true, macroKcal: 2000 });
     expect(handGoalsWarnings({ kcal: 2000, protein: 150, carbs: 200, fat: 67 }, 1200)).toEqual({ belowFloor: false, macroKcal: null });
     expect(handGoalsWarnings({ kcal: 1400, protein: 120, carbs: 150, fat: 40 }, 1500)).toEqual({ belowFloor: true, macroKcal: null });
+    // The audit's 45 kg / 150 cm / 80-year profile: «Recalcular» gives 990 kcal; the app never asks to raise its own goal.
+    const elder = calculateGoals({ sex: 'female', birthYear: 1946, heightCm: 150, weightKg: 45, activity: 'sedentary', goal: 'lose', weeklyRateKg: 0.5, units: 'metric' }, new Date(2026, 11, 7));
+    expect(elder.kcal).toBe(990);
+    expect(handGoalsWarnings(elder, 1200, elder.kcal).belowFloor).toBe(false);
+    expect(handGoalsWarnings({ ...elder, kcal: 900 }, 1200, elder.kcal).belowFloor).toBe(true);
   });
 });
 
