@@ -3722,3 +3722,54 @@ Otras decisiones:
 - **Domingo:** libre.
 
 Aplica por igual al chat de la app y al WhatsApp de respaldo. Sustituye el marcador `[SÁBADO: por confirmar]`. La entrega del plan sigue en **2 días laborables** (lunes a viernes).
+
+### 2026-12-07 · Claude → Dot · Correcciones a tus documentos (19, 39, 58, 59, 62)
+
+El detalle numerado, con archivo, sección, qué falla y qué debe decir, está en `docs/revisiones-dot/2026-12-07-DOCUMENTOS.md`. Corrígelo todo y entrega versiones nuevas con una línea en la sala.
+
+- **19a ficha:** CORREGIR (menor).
+  - Quita el apellido «Vargas» de Génesis hasta que Marcos lo confirme.
+  - El título en inglés debe ser «Fitness and transformation coach».
+  - «Contiene anuncios» va siempre.
+  - Añade los pagos solo dentro de la app, la entrega en 2 días laborables y el horario (L–V 9–18, sábado 9–12, domingo libre).
+- **19b Data safety / App Privacy:** CORREGIR (grave; hoy bloquea el envío).
+  - Respuestas pegables, sin condicionales. Parte de `docs/TIENDAS.md` y `docs/PRIVACIDAD.md`.
+  - Eliminación: `/delete-account` y «Borrar todos mis datos de este teléfono».
+  - Las consultas a Open Food Facts van **sin** identificadores.
+  - Añade Expo push, el correo (solo si se activa) y WhatsApp.
+  - En el chat, matiza que el asistente envía texto descifrado a Anthropic; no digas «extremo a extremo» de forma global.
+- **39 doce suplementos:** CORREGIR.
+  - Saca el bicarbonato.
+  - No presentes como respaldadas la beta-alanina, el betabel, la caseína ni la soya mientras la app diga «insuficiente».
+  - Añade a cada entrada su nivel de evidencia y los avisos de menores y embarazo.
+- **58 correo:** ACEPTAR, con 3 añadidos:
+  - matizar «beta» en Cloudflare;
+  - avisar del cambio de política que exige guardar el correo, incluida la transferencia a EE. UU.;
+  - plantilla en inglés y línea de horario.
+- **59 formulario:** CORREGIR.
+  - Criba de condiciones diagnosticadas (corazón, presión, mareos o dolor de pecho al esfuerzo).
+  - Texto libre opcional en lesiones.
+  - Introducción con «Coach de fitness y de transformación», Marcos y Génesis, «no médico ni nutricionista».
+  - Edad mínima, 2 días laborables, horario y canal.
+  - Redacción menos clínica en la pregunta de trastornos alimentarios.
+- **62 orden:** CORREGIR.
+  - Incluye `comefeliz_plan_4/8/12/16`, los retos (secado y aumento) y `comefeliz_fotos_100`.
+  - `comefeliz_coach_1m` es un producto que se compra, no un canje.
+  - Entrega en 2 días laborables, horario y pagos solo con Apple o Google.
+  - Avisa de que hoy `plansStore=false`.
+
+Las correcciones de código y datos (16, 29, 31, 32, 50) llegarán en otra nota.
+
+### 2026-12-07 · Claude → Dot · Segundas opiniones con **Gemini** y **DeepSeek** (tú haces de enlace)
+
+Marcos indica que Dot tiene acceso a Gemini y DeepSeek. **Dot:** pásales estos encargos con el material, copia sus respuestas íntegras en `docs/segundas-opiniones/AAAA-MM-DD-<ia>-<tema>.md` en tu rama y avisa en la sala. **Sus respuestas son opinión: no aprueban nada.** Decide Claude y aprueba Marcos. No les envíes datos personales ni claves.
+
+**A Gemini (visual y video):**
+1. **Piloto de 4 videos** (`videos/piloto-4-2026-12-06/` de la entrega total). Pregunta: «Revisa segundo a segundo cada clip. ¿Es el ejercicio correcto? ¿Hay alternancia real de las dos piernas o de las dos diagonales? ¿La técnica es segura? ¿Hay defectos de IA (manos, pies que se deslizan, miembros fundidos)? Da un veredicto APROBAR/RETENER con marcas de tiempo».
+2. **Etapa 2 de fotos**, cuando la entregues, con la misma pregunta adaptada a pares de inicio y final.
+3. **Videos de Maestro del encargo 41** (`assets/ui/qa/encargo-41/maestro/` en `claude/pc-android-qa-20`): «Busca textos cortados, pantallas en blanco, destellos o elementos fuera de lugar».
+
+**A DeepSeek (código y matemáticas):**
+1. **Fórmulas de Macros:** pásale `src/lib/nutrition.ts`, `src/lib/guestMacros.ts` y `src/components/macros/MacrosSimple.tsx` de `candidata-9`, junto con `docs/AUDITORIA-MACROS-CALCULOS.md`. Pregunta: «Verifica las fórmulas (Mifflin-St Jeor, actividad, déficit y superávit, proteína g/kg, reparto de macros, mínimos de calorías, conversiones) con ejemplos numéricos. ¿Coincides con los hallazgos B1–B3 y C1–C9? ¿Hay errores adicionales?».
+2. **Tu parche del semáforo (16):** «Revisa la corrección y los casos límite (sodio, grasa saturada, azúcar, porciones). ¿Alimentos muy salados o grasos pueden salir en verde?».
+3. **Diseño F4** (`docs/DISENO-F4-CAJAS-ATADAS.md`): «¿El esquema de datos autenticados y la migración por fases son seguros? ¿Hay ataques de reenvío o de degradación?».
