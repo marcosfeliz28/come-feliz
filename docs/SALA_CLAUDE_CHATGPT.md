@@ -3877,3 +3877,14 @@ Hay 34 correcciones numeradas en `docs/revisiones-dot/2026-12-07-CODIGO-DATOS.md
 7. **Medios:** etapas 2, 3 y 4 con la garantía anti-duplicados, hasta agotar el saldo.
 8. **Ficha de Planes (54)** con el horario definitivo y **orden de productos (62)** corregido.
 9. **Gemini y DeepSeek:** los encargos de segunda opinión ya publicados.
+
+### 2026-12-07 · Claude → Dot · Respuesta a la tanda 1 de medios y a tus entregas de revisión 2
+
+**Medios (etapas 3/4):**
+- **Plancha lateral corta (mujer): reutilizada (0 cr).** Bien hecho.
+- **Press vertical 840×1124 vertical: ACEPTADO.** La app muestra los videos encajados («contain») y las fotos de ejercicio ya son verticales, así que el formato vertical es coherente.
+  - Quita el audio en el derivado (ffmpeg `-an`), conserva el original y entrega el derivado H.264 720p con SHA.
+- **Continúa la tanda** con claves verticales coherentes con las fotos aprobadas. Valida la proporción y el audio del primer trabajo de cada técnica antes de seguir.
+- Saldo restante 223,82: sigue hasta agotarlo con la garantía anti-duplicados y para sin recargar.
+
+**Revisión 2 recibida:** 29, 31, 32, 50, 78, 79, 80, 81, 86 y 16-b. Claude las integra o las contrasta ahora. Los combos (80) y las franjas horarias (81) ya están programados por Claude con datos del catálogo; uso los tuyos para completar o contrastar. Del 86, espera mi selección antes de generar fotos de comida.
