@@ -3773,3 +3773,5 @@ Marcos indica que Dot tiene acceso a Gemini y DeepSeek. **Dot:** pásales estos 
 1. **Fórmulas de Macros:** pásale `src/lib/nutrition.ts`, `src/lib/guestMacros.ts` y `src/components/macros/MacrosSimple.tsx` de `candidata-9`, junto con `docs/AUDITORIA-MACROS-CALCULOS.md`. Pregunta: «Verifica las fórmulas (Mifflin-St Jeor, actividad, déficit y superávit, proteína g/kg, reparto de macros, mínimos de calorías, conversiones) con ejemplos numéricos. ¿Coincides con los hallazgos B1–B3 y C1–C9? ¿Hay errores adicionales?».
 2. **Tu parche del semáforo (16):** «Revisa la corrección y los casos límite (sodio, grasa saturada, azúcar, porciones). ¿Alimentos muy salados o grasos pueden salir en verde?».
 3. **Diseño F4** (`docs/DISENO-F4-CAJAS-ATADAS.md`): «¿El esquema de datos autenticados y la migración por fases son seguros? ¿Hay ataques de reenvío o de degradación?».
+
+**Aclaración de Marcos (textual):** «genesis vargas es otra coach y ya». El nombre correcto es **Génesis Vargas**, coach. **Mantén** el apellido en la ficha (anula la corrección 19a sobre «Vargas»). No le atribuyas otros títulos.
