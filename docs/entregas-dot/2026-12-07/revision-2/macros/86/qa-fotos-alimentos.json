@@ -225,7 +225,15 @@
         "group": "dairy",
         "decision": "icono_neutro_propuesto; no es error visual probado individualmente"
       }
-    ]
+    ],
+    "cotejoCandidata9": {
+      "base": "73403dba3d606fa7abc6c55599073a662872eb67",
+      "sqliteBlob": "9fc5d0a912eab5cf2f129ffcbcbe04eb920cfab6",
+      "key": "gen:US168216",
+      "source": "https://fdc.nal.usda.gov/food-details/168216/nutrients",
+      "match": "Única fila con nombre exacto «Plátano verde hervido» en la DB (Plantains, green, boiled; SR Legacy). Es una hipótesis sobre la captura antigua, no lectura del ID de la captura.",
+      "imageRoute": "El mapa estático exacto de candidata-9 no asigna una foto a esta key USDA; falta capturar en pantalla. No afirmar que la sopa sigue apareciendo ni sustituir este ID por el plátano maduro US2709558."
+    }
   },
   "style": {
     "look": "Foto realista de comida dominicana, plato neutro claro y fondo mate cálido uniforme, vista 45°, luz suave, sin bebida ni guarnición ajena a la ficha.",
