@@ -29,10 +29,10 @@ jest.mock('../ExerciseDemo', () => ({
 }));
 
 /**
- * The 21 RETENIDO clips of Dot's audit (matrix column estado_video = retained); REPLACED are the 5 that got a new approved
- * video from the Higgsfield selection (7 December 2026) and so left the list. The dumbbell RDL was suppressed before.
+ * The 21 RETENIDO clips of Dot's audit (matrix column estado_video = retained); REPLACED are the 6 that got a new approved
+ * video from the Higgsfield selection (7 December 2026; abdominal-en-maquina from Dot's tanda 2) and so left the list. The dumbbell RDL was suppressed before.
  */
-const REPLACED = ['toques-de-talon', 'estiramiento-de-pantorrilla-en-pared', 'extension-de-cadera-en-maquina', 'caminata-con-mancuernas', 'jumping_jack'];
+const REPLACED = ['toques-de-talon', 'estiramiento-de-pantorrilla-en-pared', 'extension-de-cadera-en-maquina', 'caminata-con-mancuernas', 'jumping_jack', 'abdominal-en-maquina'];
 const RETAINED = [
   'patada-de-gluteo-en-cuatro', 'extension-de-cadera-en-maquina', 'peso-muerto-rumano-en-smith', 'curl-femoral-sentado',
   'pantorrilla-en-maquina-sentado', 'pantorrilla-en-maquina-de-pie', 'extension-de-triceps-en-maquina', 'bicho-muerto',
@@ -62,7 +62,7 @@ afterEach(() => {
 });
 
 describe('the single list of videos under review', () => {
-  it('holds exactly the 16 retained clips without a new approved video and the dumbbell RDL, each a real exercise with a linked video', () => {
+  it('holds exactly the 15 retained clips without a new approved video and the dumbbell RDL, each a real exercise with a linked video', () => {
     expect(RETAINED).toHaveLength(21);
     expect([...REPLACED].sort()).toEqual(RETAINED.filter((id) => SELECTION_VIDEO_IDS.includes(id)).sort());
     expect([...VIDEOS_UNDER_REVIEW].sort()).toEqual([...RETAINED.filter((id) => !REPLACED.includes(id)), 'peso-muerto-rumano-con-mancuernas'].sort());

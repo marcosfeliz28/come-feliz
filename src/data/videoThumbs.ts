@@ -3,7 +3,7 @@ import type { ImageSourcePropType } from 'react-native';
 
 /** Square thumbnail of each own exercise's video, cut around the figure. */
 export const videoThumbs: Readonly<Record<string, ImageSourcePropType>> = {
-  'abdominal-en-maquina': require('../../assets/own-exercises/video-thumbs/abdominal-en-maquina.webp'),
+  'abdominal-en-maquina': require('../../assets/exercises/higgsfield-selection/video-thumbs/abdominal-en-maquina.webp'),
   'abduccion-en-maquina': require('../../assets/own-exercises/video-thumbs/abduccion-en-maquina.webp'),
   'apertura-en-maquina': require('../../assets/own-exercises/video-thumbs/apertura-en-maquina.webp'),
   'apertura-posterior-con-mancuernas': require('../../assets/own-exercises/video-thumbs/apertura-posterior-con-mancuernas.webp'),

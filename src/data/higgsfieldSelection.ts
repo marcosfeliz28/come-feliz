@@ -277,7 +277,7 @@ export const SELECTION_POSES: Readonly<Partial<Record<string, SelectionPair>>> =
 };
 
 /** The exercises whose video comes from the selection (registered in src/data/ownVideoMedia.ts; own media, shipped in every build, QA and store included: owner, QA 41). */
-export const SELECTION_VIDEO_IDS: readonly string[] = ['caminata-con-mancuernas', 'cf-sw15-banded-lateral-walk', 'cf-sw15-step-ups', 'estiramiento-de-pantorrilla-en-pared', 'extension-de-cadera-en-maquina', 'jumping_jack', 'press-cerrado-con-barra', 'press-plano-con-barra', 'toques-de-talon'];
+export const SELECTION_VIDEO_IDS: readonly string[] = ['abdominal-en-maquina', 'caminata-con-mancuernas', 'cf-sw15-banded-lateral-walk', 'cf-sw15-step-ups', 'estiramiento-de-pantorrilla-en-pared', 'extension-de-cadera-en-maquina', 'jumping_jack', 'press-cerrado-con-barra', 'press-plano-con-barra', 'toques-de-talon'];
 
 /**
  * Approved «con reserva»: in the app for now, to be replaced when better media exist. cgi-violeta = 3D violet render style;
@@ -288,7 +288,6 @@ export const MEDIA_PROVISIONAL: Readonly<Record<string, { photos?: string; video
   'cf-sw15-step-ups': { video: 'cgi-violeta' },
   'elevacion-lateral-con-mancuernas': { photos: 'cgi-violeta' },
   'estiramiento-de-cadera-arrodillado': { photos: 'diferencia-sutil' },
-  'estiramiento-de-pantorrilla-en-pared': { video: 'cgi-violeta' },
   'extension-de-cadera-en-maquina': { video: 'encuadre' },
   'glute_bridge': { photos: 'cgi-violeta' },
   'press-cerrado-con-barra': { video: 'cgi-violeta' },

@@ -3,7 +3,7 @@ import type { ExerciseMedia } from '../../assets/come-feliz/exercises';
 
 /** The own library's videos, by own exercise id (one presenter for both character choices, owner's decision). */
 export const ownVideoMedia: Readonly<Record<string, ExerciseMedia>> = {
-  'abdominal-en-maquina': { video: require('../../assets/own-exercises/videos/abdominal-en-maquina.mp4'), poster: require('../../assets/own-exercises/posters/abdominal-en-maquina.jpg') },
+  'abdominal-en-maquina': { video: require('../../assets/exercises/higgsfield-selection/videos/abdominal-en-maquina.mp4'), poster: require('../../assets/exercises/higgsfield-selection/posters/abdominal-en-maquina.webp') },
   'abduccion-en-maquina': { video: require('../../assets/own-exercises/videos/abduccion-en-maquina.mp4'), poster: require('../../assets/own-exercises/posters/abduccion-en-maquina.jpg') },
   'apertura-en-maquina': { video: require('../../assets/own-exercises/videos/apertura-en-maquina.mp4'), poster: require('../../assets/own-exercises/posters/apertura-en-maquina.jpg') },
   'apertura-posterior-en-maquina': { video: require('../../assets/own-exercises/videos/apertura-posterior-en-maquina.mp4'), poster: require('../../assets/own-exercises/posters/apertura-posterior-en-maquina.jpg') },
