@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Image, Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType, type ListRenderItemInfo } from 'react-native';
+import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ImageSourcePropType, type ListRenderItemInfo } from 'react-native';
 import { RegistrarGlyph, type RegistrarGlyphId } from '../components/RegistrarGlyph';
 import { Text } from '../components/typography';
 
@@ -13,9 +13,13 @@ import { HIGGSFIELD_EMPTY, TANDA3_OBJECTS } from '../components/approvedObjects'
 import { PAQUETE_OBJECTS, crearChipObjects } from '../components/paqueteUnico';
 import { DecorImage, Divider, EmptyState, ErrorNote, Field, IconButton, InfoNote, PageHeader, Segmented, Small, useTextScale } from '../components/ui';
 import { LOCAL_FOODS } from '../data/foods-latam';
-import { getRecentEntries, listCustomFoods, listRecipes } from '../db/repo';
+import { FOOD_COMBOS, type FoodCombo } from '../data/foodCombos';
+import { addEntries, copyMeal, getEntriesForDate, getRecentEntries, listCustomFoods, listRecipes } from '../db/repo';
 import { currentLocale } from '../i18n';
-import { dateParam } from '../lib/dates';
+import { comboEntries, combosForMeal, comboTotals } from '../lib/combos';
+import { addDays, dateParam } from '../lib/dates';
+import { todayRoute } from '../lib/diaryNavigation';
+import { formatNumber } from '../lib/format';
 import { customFoodToItem, entryToItem, listFavoriteFoods, recipeToItem, rememberFood } from '../lib/foods';
 import { genericDb, searchGenericFoods, withoutShownNames } from '../lib/genericFoods';
 import { isMealType } from '../lib/meals';
@@ -25,7 +29,8 @@ import { REGISTRAR_ART, REGISTRAR_GLYPH, REGISTRAR_ROW_ART, type RegistrarArtId,
 import { pendingPhotoUri } from '../lib/pendingPhotos';
 import { searchProducts } from '../lib/openfoodfacts';
 import { searchItems, searchLocalFoods } from '../lib/search';
-import type { FoodItem } from '../lib/types';
+import type { FoodItem, MealType } from '../lib/types';
+import { useApp } from '../store/app';
 import { usePlateDraft } from '../store/plateDraft';
 import { font, radius, spacing, useColors, useIsLight } from '../theme';
 
@@ -102,6 +107,8 @@ export default function AddScreen() {
   const abortRef = useRef<AbortController | null>(null);
 
   const servingLabel = t('food.servingLabel');
+
+  const oneTap = foodMode === 'log' && !compareWith;
 
   /** One of the lists (recent, favorites, mine) could not be read: say so instead of «nothing yet», and offer to try again. */
   const [listError, setListError] = useState(false);
@@ -377,6 +384,7 @@ export default function AddScreen() {
           // not fit on one line breaks between words, and with enlarged text each chip takes a whole row, so no word is ever split.
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>{lane.map((a) => chip(a, false, true))}</View>
         )}
+        {oneTap && !searching && <OneTapRow meal={meal} date={date} />}
         {!searching && (
           <Segmented<Tab>
             value={tab === 'search' ? 'recent' : tab}
@@ -467,6 +475,143 @@ const FoodListRow = memo(function FoodListRow({ item, divider, last, onOpen }: {
     </View>
   );
 });
+
+/** Point 80: one-tap combos and «Repetir ayer» (log mode only). One insert, one Undo on Today. */
+function OneTapRow({ meal, date }: { meal: MealType; date: string }) {
+  const { t } = useTranslation();
+  const c = useColors();
+  const locale = currentLocale();
+  const setUndo = useApp((s) => s.setUndo);
+  const touchData = useApp((s) => s.touchData);
+  const hideNumbers = useApp((s) => s.hideNumbers);
+  const yesterday = addDays(date, -1);
+  /** How many foods yesterday's same meal has (0: nothing to repeat, so no chip). */
+  const [yesterdayCount, setYesterdayCount] = useState(0);
+  const oneTapBusy = useRef(false);
+  const [oneTapBusyId, setOneTapBusyId] = useState<string | null>(null);
+  useFocusEffect(
+    useCallback(() => {
+      let alive = true;
+      // Through a promise, so a read that throws at once still leaves the row (without the chip).
+      Promise.resolve()
+        .then(() => getEntriesForDate(yesterday))
+        .then((entries) => alive && setYesterdayCount(entries.filter((e) => e.meal === meal).length))
+        .catch(() => alive && setYesterdayCount(0));
+      return () => {
+        alive = false;
+      };
+    }, [yesterday, meal]),
+  );
+  const runOneTap = async (id: string, action: () => Promise<{ ids: number[]; message: string }>) => {
+    if (oneTapBusy.current) return;
+    oneTapBusy.current = true;
+    setOneTapBusyId(id);
+    try {
+      const { ids, message } = await action();
+      if (ids.length === 0) return;
+      touchData();
+      setUndo({ message, ids });
+      router.dismissTo(todayRoute(date));
+    } catch (error) {
+      console.warn('One-tap logging failed', error);
+    } finally {
+      oneTapBusy.current = false;
+      setOneTapBusyId(null);
+    }
+  };
+  const logCombo = (combo: FoodCombo) =>
+    runOneTap(combo.id, async () => {
+      const ids = await addEntries(comboEntries(combo, { date, meal }, locale));
+      return { ids, message: t('add.comboDone', { name: combo.name[locale], count: ids.length, meal: t(`meals.${meal}`) }) };
+    });
+  const repeatYesterday = () =>
+    runOneTap('yesterday', async () => {
+      const ids = await copyMeal({ date: yesterday, meal }, { date, meal });
+      return { ids, message: t('copyMeal.done', { count: ids.length, meal: t(`meals.${meal}`) }) };
+    });
+  const combos = useMemo(() => combosForMeal(meal, FOOD_COMBOS), [meal]);
+
+  return (
+    <View style={{ gap: spacing.xs }}>
+      <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '700' }}>{t('add.combos')}</Text>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm, paddingVertical: 2 }}>
+        {yesterdayCount > 0 && (
+          <OneTapChip
+            icon="refresh-outline"
+            title={t('add.repeatYesterday')}
+            label={t('add.repeatYesterdayA11y', { count: yesterdayCount, meal: t(`meals.${meal}`) })}
+            busy={oneTapBusyId === 'yesterday'}
+            disabled={oneTapBusyId !== null}
+            onPress={repeatYesterday}
+          />
+        )}
+        {combos.map((combo) => (
+          <OneTapChip
+            key={combo.id}
+            icon="restaurant-outline"
+            title={combo.name[locale]}
+            detail={hideNumbers ? undefined : t('add.comboKcal', { kcal: formatNumber(comboTotals(combo).kcal, locale) })}
+            label={t('add.comboA11y', {
+              name: combo.name[locale],
+              foods: comboEntries(combo, { date, meal }, locale).map((e) => e.name).join(', '),
+              meal: t(`meals.${meal}`),
+            })}
+            busy={oneTapBusyId === combo.id}
+            disabled={oneTapBusyId !== null}
+            onPress={() => void logCombo(combo)}
+          />
+        ))}
+      </ScrollView>
+      <Small>{t('add.combosHint')}</Small>
+    </View>
+  );
+}
+
+/** One chip of the «Combos» row: logs at once (the Today screen offers to undo it). */
+function OneTapChip({ icon, title, detail, label, busy, disabled, onPress }: {
+  icon: 'refresh-outline' | 'restaurant-outline';
+  title: string;
+  detail?: string;
+  label: string;
+  busy: boolean;
+  disabled: boolean;
+  onPress: () => void;
+}) {
+  const c = useColors();
+  return (
+    <Pressable
+      onPress={onPress}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled, busy }}
+      style={({ pressed }) => ({
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 6,
+        minHeight: 48,
+        maxWidth: 260,
+        paddingHorizontal: spacing.md,
+        paddingVertical: spacing.xs,
+        borderRadius: radius.md,
+        borderWidth: 1.5,
+        borderColor: c.border,
+        backgroundColor: c.surface,
+        opacity: pressed || (disabled && !busy) ? 0.6 : 1,
+      })}
+    >
+      {busy ? (
+        <ActivityIndicator size="small" color={c.primary} />
+      ) : (
+        <Ionicons name={icon} size={18} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
+      )}
+      <View style={{ flexShrink: 1 }}>
+        <Text numberOfLines={2} style={{ color: c.text, fontWeight: '700', fontSize: font.small + 1 }}>{title}</Text>
+        {detail ? <Text style={{ color: c.textMuted, fontSize: font.small }}>{detail}</Text> : null}
+      </View>
+    </Pressable>
+  );
+}
 
 function SectionLabel({ text }: { text: string }) {
   const c = useColors();
