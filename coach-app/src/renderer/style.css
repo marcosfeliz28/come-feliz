@@ -56,6 +56,8 @@ select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border
 .log > label input[type="number"] { width: 120px; }
 /* The plan editor inside a pane's body and its list of days (QA encargo 45): never a scroll box of their own, so they are not
    squashed by the flex column they sit in; the pane's body (.log) scrolls. Each day is a card with its fields one under another. */
+/* A textarea is a scroll box too: as a direct child of a `.log` column it was squashed to one line (the chat editor's notes). */
+.log > textarea { flex-shrink: 0; }
 .plan-editor, .plan-days { display: flex; flex-direction: column; flex: 0 0 auto; min-width: 0; overflow: visible; }
 .plan-editor { gap: 12px; }
 .plan-editor > h2 { margin: 8px 0 0; }

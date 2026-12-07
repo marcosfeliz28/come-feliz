@@ -3,14 +3,14 @@
  * picker, the nine actions, the tabs and the combos are inside the list (its ListHeaderComponent), so they scroll with it.
  */
 import type { ReactElement } from 'react';
-import { FlatList } from 'react-native';
+import { FlatList, StyleSheet } from 'react-native';
 import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
 
 import AddScreen from '../../app/add';
 import i18n from '../../i18n';
 import type { Goals, Profile } from '../../lib/types';
 import { useApp } from '../../store/app';
-import { applyTextSize, font, TEXT_SCALES } from '../../theme';
+import { applyTextSize, TEXT_SCALES } from '../../theme';
 
 jest.setTimeout(30000);
 jest.mock('react-native-reanimated', () => ({ getUseOfValueInStyleWarning: () => null }));
@@ -128,11 +128,20 @@ describe('Registrar comida scrolls at every text size (QA encargo 45)', () => {
     expect(list.findAll((n) => typeof n.type === 'string' && n.props.accessibilityLabel === i18n.t('add.searchPlaceholder'))).toHaveLength(0);
   });
 
-  it('really renders at the largest factor', async () => {
-    applyTextSize('xlarge');
-    expect(TEXT_SCALES.xlarge).toBe(1.35);
-    const big = font.body;
-    applyTextSize('normal');
-    expect(big).toBeGreaterThan(font.body);
+  it('really draws the labels bigger at the largest factor', async () => {
+    const sizeOf = async (size: keyof typeof TEXT_SCALES) => {
+      applyTextSize(size);
+      Object.assign(mockParams, { meal: 'lunch', date: '2026-12-07' });
+      await mount(<AddScreen />);
+      const label = r!.root.findByType(FlatList).findAll((n) => (n.type as unknown) === 'Text' && n.children.includes(i18n.t('add.savedMeals')))[0];
+      const fontSize = StyleSheet.flatten(label.props.style)?.fontSize;
+      act(() => r!.unmount());
+      r = null;
+      return fontSize;
+    };
+    const normal = await sizeOf('normal');
+    const xlarge = await sizeOf('xlarge');
+    expect(typeof normal).toBe('number');
+    expect(xlarge).toBeGreaterThan(normal as number);
   });
 });
