@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ImageSourcePropType, type ListRenderItemInfo, type TextInput as RNTextInput } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ImageSourcePropType, type ListRenderItemInfo, type TextInput as RNTextInput } from 'react-native';
 import { RegistrarGlyph, type RegistrarGlyphId } from '../components/RegistrarGlyph';
 import { Text } from '../components/typography';
 
