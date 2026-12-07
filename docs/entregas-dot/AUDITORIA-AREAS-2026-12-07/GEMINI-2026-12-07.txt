@@ -1,0 +1,87 @@
+COME FELIZ — Segunda opinión de áreas y cobro
+Fecha: 2026-12-07
+Insumos: BENCHMARK-COBRO-APPS-FITNESS.md (e3ab7536); LEVANTAMIENTO-AREAS-Y-COBRO.md (0d6bb8d3; copia sanitizada).
+Transcripción íntegra del texto visible de la respuesta final. No implica aprobación de tiendas ni auditoría de código.
+Modelo: Gemini
+
+Confirmación de lectura y marco general: Confirmo que he leído ambos adjuntos —BENCHMARK-COBRO-APPS-FITNESS.md ([cite: 1]) y LEVANTAMIENTO-AREAS-Y-COBRO.md ([cite: 2])— y que no publicaré nada ([Decisión]). Este análisis adopta una mirada de producto y experiencia de usuario (UX) sobre la base real de Come Feliz al 7 de diciembre de 2026 ([Hecho]), sin tomar el benchmark como un veredicto automático sino como referencia de patrones y reglas de tienda ([Decisión]).
+
+Condiciones fijas vigentes (y corrección del punto 105): Todas las propuestas respetan estas reglas fijas:
+
+Comunicación con los dos coaches: lunes a viernes de 9:00 a 18:00 y sábados de 9:00 a 12:00; domingos sin atención, hora de República Dominicana (RD) ([Decisión]).
+
+El punto 105 del levantamiento es inconsistente al hablar de respuesta en menos de 24 horas y «WhatsApp todos los días» ([cite: 2]): se reemplaza por el horario fijo de atención con los dos coaches (lun–vie 9–18, sáb 9–12, dom sin atención, hora RD), alineando también las contradicciones de promesas señaladas en el punto 47 ([Decisión]).
+
+Entrega de planes personalizados en 2 días hábiles desde pago y formulario (punto 23 y punto 52) ([Decisión]).
+
+Cobro solo dentro de la app por ahora (Apple/Google), sin mensajes de pago externo dentro de la app (punto 52, punto 84, benchmark §3.1.3) ([cite: 1, 2], [Decisión]).
+
+Nada médico ni garantizado (punto 89) ([Decisión]).
+
+No se pierde nada comprado ni guardado por el usuario (puntos 59, 77–80) ([Decisión]).
+
+Hechos clave del estado actual (Levantamiento y Benchmark):
+
+Punto de partida limpio: hoy no hay ventas reales, cuentas de tienda ni RevenueCat creadas aún (punto 1), y en Rutina todo es gratis hoy sin controles de compra (puntos 13, 17, 39) ([cite: 2], [Hecho]).
+
+Desalineación de áreas y nombres: el cobro actual es una escalera única (Básico → Plus → Coach) que mezcla áreas (puntos 2, 37, 41), mientras «Básico», «Avanzado» y «Planes» tienen significados duplicados o invertidos (puntos 4, 8, 40) ([cite: 2], [Hecho]).
+
+Herramientas hoy en modo Avanzado o gratis: revisión semanal, reparto de proteína, micronutrientes, ayuno, agenda semanal, comparar récords y medidas/fotos de progreso existen hoy en modo Avanzado o en pantallas que no cobran por área (puntos 8, 10, 14, 27, 38) ([cite: 2], [Hecho]).
+
+Motor de planes avanzado pero apagado: existen 10 identificadores de planes/retos definidos (reto_secado, reto_aumento, plan_4/8/12/16, plan_gluteos_4/8/12/16), precios de referencia en código y flujo de compra/entrega/reembolsos en servidor, pero la compra está apagada, Glúteos dice «Aún no se ofrece» y faltan productos propios de «solo dieta» y «solo rutina» (puntos 3, 18–25, 44–45) ([cite: 2], [Hecho]).
+
+Restricciones de tiendas y moneda: Apple exige IAP para desbloquear funciones o contenido digital (3.1.1) y solo exime servicios 1:1 en tiempo real (3.1.3(d)); Google exige Play Billing para contenido digital y suscripciones y solo exime servicios 1:1 no reproducibles después; en RD las referencias apuntan a cobro en USD, sin tarifa en DOP verificada (benchmark §2.2, §3.1–3.3; puntos 82–83, 91) ([cite: 1, 2], [Hecho]).
+
+Hipótesis de producto y UX sobre el comportamiento del usuario:
+
+Separar claramente Macros, Rutina y Planes/Retos reduce la parálisis de decisión: quien busca registrar comida o entrenar gratis no se siente empujado a un paquete único que no necesita (puntos 40, 51, 53, 57) ([cite: 2], [Hipótesis]).
+
+El valor de pago en Macros y Rutina se entiende mejor cuando el usuario ya probó el registro/entrenamiento base y siente fricción al querer profundizar (análisis de 30/90 días, ajustes finos, >3 rutinas propias, programas estructurados) o ahorrar tiempo/esfuerzo (foto con IA, planes hechos a medida) (puntos 51, 54, 55, 58; benchmark §1.1–1.3) ([cite: 1, 2], [Hipótesis]).
+
+Si el usuario ve que sus datos de días pasados, rutinas creadas o medidas guardadas se conservan intactos aunque no pague el nivel avanzado, disminuye el rechazo y la desconfianza (puntos 53, 59, 80) ([cite: 2], [Hipótesis]).
+
+Organización y navegación clara entre Macros, Rutina y Planes/Retos:
+
+En Macros: distinguir con claridad Macros Básica (diario completo con comida dominicana, buscador, escáner, voz, «Arma tu plato», comidas guardadas, copiar, alimentos propios, recetas, agua, peso, Macros Simple, semáforo, «¿Qué como ahora?» y resumen de 7 días; recomiendo dejar accesible el historial de días pasados según punto 53 y decisión 92) de Macros Avanzada (revisión semanal, reparto de proteína por comida, micronutrientes, gráficas 30/90 días, comparar, distribución editable, historial de metas, ayuno con aviso de salud y medidas/fotos de progreso según punto 54 y decisión 111). Renombrar el interruptor visual de pantalla («Vista completa» o «Más datos», punto 56) para que no se confunda con la compra ([Decisión]).
+
+En Rutina: distinguir Rutina Básica (biblioteca propia de 88 ejercicios con videos propios, mapa corporal 2D, «Anotar series» sin límite, récords por ejercicio y hasta 3 rutinas propias según punto 57 y decisión 95) de Rutina Avanzada (rutinas propias ilimitadas, agenda semanal, comparar récords y progreso por ejercicio con gráficas, programas prediseñados casa/gimnasio de 3–6 días revisados por ti y atlas 3D cuando se apruebe, punto 58). Nunca incluir RepDB en producción (puntos 15, 86) ([Decisión]).
+
+En Planes/Retos: separar visualmente Retos prediseñados (entrega inmediata, sin formulario personal ni chat 1:1, con acompañamiento grupal por WhatsApp fuera de la app: Reto Secado y Reto Aumento de 21 días, puntos 24, 62–63, 99–100) de Planes personalizados (requieren formulario, entrega en 2 días hábiles, atención de los dos coaches en horario fijo lun–vie 9–18 y sáb 9–12 hora RD, sin atención domingos: Plan Personalizado dieta+rutina, Plan Aumento de Glúteo, Rutina Personalizada sola, Dieta Personalizada sola y Continuación Mensual tras terminar un plan, puntos 22–23, 52, 64–68, 101–103). Unificar la palabra «Planes» para que la pestaña de programas y la pantalla de compra no colisionen (puntos 4, 40) ([Decisión]).
+
+Delimitación Gratis vs. Pago (razones, fricción y eficiencia):
+
+Gratis (núcleo usable y retención): diario de comidas, registro de series ilimitado, 88 ejercicios propios, calculadora base y hasta 3 rutinas propias (puntos 51, 53, 57). Razón: permite sostener el hábito diario sin barrera inicial; fricción: baja en el inicio, alta solo cuando el usuario quiere análisis largo o muchas rutinas; eficiencia: alta retención orgánica sin coste de coach humano ([Decisión]).
+
+Pago de herramientas (Macros Avanzada, Rutina Avanzada y Versión Completa): análisis a largo plazo, ajuste de metas/proteína/micronutrientes, rutinas ilimitadas, programas prediseñados y paquetes/créditos de foto con IA (puntos 54–55, 58, 60, 70). Razón: monetiza profundidad analítica y coste computacional (como la foto con IA, punto 55); fricción: conviene activar el candado en momentos de intención clara (al abrir 30/90 días, crear la 4.ª rutina o usar foto IA) sin borrar datos previos (puntos 59, 80) ([Decisión]).
+
+Pago de planes y retos (tiempo y criterio humano): los dos coaches atienden en horario fijo (lun–vie 9–18, sáb 9–12, dom sin atención, hora RD) y entregan planes personalizados en 2 días hábiles (puntos 23, 52, 64–68). Razón: el tiempo y criterio de los coaches es un recurso limitado y de alto valor; fricción: el formulario de salud/objetivos y la espera de 2 días hábiles filtran a quien busca compromiso real; eficiencia: evita prometer atención 24/7 o «para siempre» con pago único (puntos 47–48, 69, 102) ([Decisión]).
+
+Pantalla de pago honesta y restauración de compras:
+
+Transparencia total antes de pagar: mostrar el precio exacto que devuelve la tienda (nunca inventado), si es pago único o qué duración/alcance incluye, el plazo de entrega (inmediato en retos; 2 días hábiles desde formulario en planes personalizados), el horario real de atención de los dos coaches (lun–vie 9–18, sáb 9–12, dom sin atención, hora RD) y el aviso claro de que no es asesoría médica ni garantiza resultados (puntos 23, 33, 47, 89; benchmark §3.1.2(c), §4) ([cite: 1, 2], [Decisión]).
+
+Sin patrones oscuros: evitar cargos ocultos, falsas urgencias o promesas contradictorias entre ficha y código (punto 47; benchmark §4) ([cite: 1, 2], [Decisión]).
+
+Restauración confiable y sin pérdidas: incluir botón visible de «Restaurar compras» (exigido por Apple en 3.1.1 y útil en Android), validar identidad de cuenta para no cruzar compras entre cuentas, sincronizar servicios con el servidor y mantener siempre intactos los datos guardados y las compras/créditos previos (puntos 33–35, 77–80; benchmark §3.1.1, §4) ([cite: 1, 2], [Decisión]).
+
+Riesgos en las tiendas (Apple App Store y Google Play):
+
+Obligación de IAP y zona gris de coaching: todo desbloqueo de funciones, herramientas o planes entregados dentro de la app debe ir por IAP/Billing; un plan escrito asíncrono con chat no encaja con seguridad en exenciones de servicio 1:1 en vivo, por lo que debe tratarse como compra dentro de la app (puntos 52, 82–84; benchmark §3.1–3.2) ([cite: 1, 2], [Decisión]).
+
+Contenido incompleto o de ejemplo en tienda: ocultar o desactivar en la versión de tienda las vistas previas de ejemplo, filas «Aún no se ofrece» o funciones a medias antes de vender (puntos 18, 50, 88) ([cite: 2], [Decisión]).
+
+Edad mínima, reembolsos y cambios irreversibles: corregir el cálculo de edad (no solo año de nacimiento ni calculadora abierta a menores sin filtro), alinear políticas de devolución entre ficha y servidor, y no crear productos en las consolas hasta fijar nombres, tipos y si se usa compartir en familia (que en Apple no se puede desactivar tras activarse) (puntos 25, 85, 87, 90; benchmark §3.4, §4) ([cite: 1, 2], [Decisión]).
+
+Prioridades de ejecución (sin publicar nada hasta estar listo):
+
+Prioridad 1 — Cerrar decisiones de producto, reglas y nombres: resolver choques de nombres («Básica» gratis vs. «Avanzada» de pago, unificar «Planes», retirar escalón Coach vitalicio y definir continuación mensual), unificar horario de atención (lun–vie 9–18, sáb 9–12, dom sin atención, hora RD) y 2 días hábiles, y ocultar «ejemplo»/«aún no se ofrece» en tienda (puntos 40, 47, 68–69, 88, 101–102) ([Decisión]).
+
+Prioridad 2 — Unificar modelo de permisos, catálogo y datos: migrar de escalera única a capacidades por área (macros.advanced, training.advanced, ads.off, photo.ai), crear un catálogo común de productos/servicios, añadir scope en servidor para solo dieta/rutina y garantizar cero pérdida de datos o compras (puntos 70–80) ([Decisión]).
+
+Prioridad 3 — Crear solo productos definitivos en tiendas y probar a fondo: dar de alta únicamente los identificadores finales, verificar precios/moneda en consolas, probar compras, restauraciones y webhooks de reembolso en sandbox/TestFlight, y encender planes/chat cuando el contenido esté revisado (puntos 76, 90–91) ([Decisión]).
+
+Qué validar con usuarios antes de fijar precios y diferencia EE. UU. vs. RD:
+
+Validación previa con usuarios: probar disposición a pagar y percepción de valor con usuarias/os reales (especialmente en RD y comunidad latina) frente a: (a) cuánto valoran Macros Avanzada y Rutina Avanzada frente a la Versión Completa, (b) cuántos créditos de foto con IA usan en una semana típica y qué les parece el límite de 3 rutinas gratis, (c) qué duración de plan o reto encaja mejor con su constancia y presupuesto, y (d) cómo entienden el plazo de 2 días hábiles y el horario de atención (lun–vie 9–18, sáb 9–12, dom sin atención, hora RD) ([Hipótesis], [Decisión]).
+
+EE. UU. vs. República Dominicana: en EE. UU. el usuario está habituado a precios en USD y a comparar con apps globales, pero con alta fatiga por suscripciones y mayor tolerancia a tickets más altos si hay personalización; en RD la sensibilidad al precio en dólares es mayor (por tipo de cambio y poder adquisitivo local), y la tienda puede mostrar el precio en USD o conversión según configuración de consola/cuenta sin un tarifario oficial verificado en DOP (benchmark §2.1–2.2; punto 91) ([cite: 1, 2], [Hecho]). Conviene fijar precios base en USD, revisar cómo se muestran exactamente en la tienda de RD dentro de App Store Connect y Play Console, y testear la aceptación real en RD antes de dar por definitivos los montos ([Decisión]).
