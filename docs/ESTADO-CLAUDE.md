@@ -8,8 +8,12 @@ Archivo de continuidad: si la conversación se compacta, leer esto primero.
   - Checks: tsc app y servidor limpios, Jest 301 suites/2831, vitest 927, verify:store y verify:qa-config OK.
 - Worktree de integración: `/home/user/wt/cand11` (rama local wt/cand11; ya contiene plan2b, plan2a, mem y fix11).
 
-## En curso
-- **Agente de datos** en `/home/user/wt/dat2` (rama wt/dat2, desde 3aac4db2). Integra la revisión 2 de Dot desde `origin/chatgpt/entrega-total`: 29 evidenceByUse, 31 ULs, 32 avisos de embarazo, 50 plantillas PlanContent v2, 78 porciones y 79 buscador dominicano; contrasta 80/81. Al terminar: unir wt/dat2 en wt/cand11, correr los checks y publicar **candidata-12**.
+## En curso (actualizado)
+- Los datos de Dot (29, 31, 32, 50, 78, 79 y 80) ya están unidos. **candidata-12** está publicada en `assets/ui/qa/candidata-12/`, rama wt/cand12, incremental sobre la 11, con todos los checks OK.
+- Va al teléfono **después del encargo 45**: escribir el encargo 46 según su resultado.
+- Pendiente para Marcos:
+  - Unas 14 fichas muestran un nivel general distinto de su mejor nivel por uso, como creatina, cafeína o l-arginina. ¿Se alinean?
+  - Diferencias con los horarios de Dot (81): cena hasta 21:30 o 22:00, y de noche merienda o nada.
 
 ## Siguiente
 1. Esperar `docs/QA_ENCARGO_45.md` en `origin/claude/pc-android-qa-20`. Clave: si la app ya no se cierra con el PDF y el selector, y si compila el Kotlin del plugin.
