@@ -97,14 +97,14 @@ export function MacrosSimple({
   };
 
   return (
-    <View style={{ gap: spacing.lg }}>
+    <View style={{ gap: spacing.md }}>
       {view === 'estimate' && (
         <>
           <View style={{ gap: spacing.xs }}>
             <SectionTitle>{t('macrosArea.estimateTitle')}</SectionTitle>
             <Small>{baseProfile ? t('macrosArea.existingProfile') : t('macrosArea.guestProfile')}</Small>
           </View>
-          <Card style={{ gap: spacing.lg }}>
+          <Card style={{ gap: spacing.md }}>
             <View style={{ gap: spacing.xs }}>
               <Small style={{ fontWeight: '700' }}>{t('macrosArea.formulaSex')}</Small>
               <Segmented<Sex | ''>
@@ -212,7 +212,7 @@ function MacrosResult({ goals, onAdjust }: { goals: Goals; onAdjust: () => void 
   const c = useColors();
   const percentages = macroPercents(goals);
   return (
-    <Card style={{ gap: spacing.lg }}>
+    <Card style={{ gap: spacing.md }}>
       <View>
         <Small style={{ color: c.primary, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 1 }}>{t('macrosArea.resultTitle')}</Small>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', gap: spacing.sm, marginTop: spacing.xs }}>

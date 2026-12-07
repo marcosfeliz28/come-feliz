@@ -124,7 +124,7 @@ export default function RoutineEditScreen() {
 
   if (loadError) {
     return (
-      <Screen>
+      <Screen dense>
         <Stack.Screen options={{ title: '' }} />
         <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />
       </Screen>
@@ -133,7 +133,7 @@ export default function RoutineEditScreen() {
 
   if (notFound) {
     return (
-      <Screen>
+      <Screen dense>
         <Stack.Screen options={{ title: '' }} />
         <EmptyState icon="list-outline" text={t('routines.notFound')} />
       </Screen>
@@ -244,7 +244,7 @@ export default function RoutineEditScreen() {
   const results = searchOwn(query, { locale });
 
   return (
-    <Screen>
+    <Screen dense>
       <Stack.Screen options={{ title: '' }} />
       <PageHeader eyebrow={t('routines.eyebrow')} title={id ? t('routines.editTitle') : t('routines.newTitle')} />
 
@@ -258,7 +258,7 @@ export default function RoutineEditScreen() {
         />
       </Card>
 
-      <Card style={{ gap: spacing.md }}>
+      <Card style={{ gap: spacing.sm }}>
         <SectionTitle>{t('routines.items')}</SectionTitle>
         {addNotice && (
           <Text accessibilityLiveRegion="polite" style={{ color: c.text, fontSize: font.small }}>
@@ -274,7 +274,7 @@ export default function RoutineEditScreen() {
           const label = exercise ? exercise.name[locale] : t('routines.unavailableName');
           const timed = d.timed;
           return (
-            <View key={d.key} style={{ gap: spacing.md, padding: spacing.md, borderRadius: 12, backgroundColor: c.surfaceAlt }}>
+            <View key={d.key} style={{ gap: spacing.sm, padding: spacing.sm + 2, borderRadius: 12, backgroundColor: c.surfaceAlt }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
                 <ExerciseThumb id={d.exercise} />
                 <Text style={{ flex: 1, color: c.text, fontSize: font.body, fontWeight: '700' }}>{`${i + 1}. ${label}`}</Text>
@@ -330,7 +330,7 @@ export default function RoutineEditScreen() {
         })}
       </Card>
 
-      <Card style={{ gap: spacing.md }}>
+      <Card style={{ gap: spacing.sm }}>
         <SectionTitle>{t('routines.addTitle')}</SectionTitle>
         <Field
           value={query}

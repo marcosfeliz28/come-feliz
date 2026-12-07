@@ -6,7 +6,7 @@ import { Alert, View } from 'react-native';
 import { ExerciseThumb } from '../components/ExerciseThumb';
 import { LegacyRoutinesCard } from '../components/LegacyRoutinesCard';
 import { Text } from '../components/typography';
-import { Button, Card, Chip, EmptyState, ErrorNote, IconButton, ListRow, Loading, PageHeader, Screen, Segmented, Small } from '../components/ui';
+import { Button, Card, Chip, Columns, EmptyState, ErrorNote, IconButton, ListRow, Loading, PageHeader, Screen, Segmented, Small } from '../components/ui';
 import { FEATURES } from '../config';
 import { currentLocale } from '../i18n';
 import { exerciseThumb } from '../lib/exerciseThumb';
@@ -77,7 +77,7 @@ export default function RoutinesScreen() {
   if (failed) {
     // The error is shown, and the routines from before are still listed (read-only, no button without a session).
     return (
-      <Screen>
+      <Screen dense>
         <Stack.Screen options={{ title: '' }} />
         <PageHeader eyebrow={t('routines.eyebrow')} title={t('routines.title')} />
         <ErrorNote text={t('common.error')} onRetry={() => void load()} retryLabel={t('common.retry')} />
@@ -121,7 +121,7 @@ export default function RoutinesScreen() {
   };
 
   return (
-    <Screen>
+    <Screen dense wide>
       <Stack.Screen options={{ title: '' }} />
       <PageHeader
         eyebrow={t('routines.eyebrow')}
@@ -194,7 +194,8 @@ export default function RoutinesScreen() {
       ) : visible.length === 0 ? (
         <EmptyState icon="list-outline" text={t('trainingCopy.noType')} />
       ) : (
-        visible.map((r) => {
+        // One column on phones, two from 768 dp (laptop, tablet, web).
+        <Columns>{visible.map((r) => {
           const categories = routineCategories(r).map((category) => typeLabel[category]);
           const level = commonRoutineExerciseLevel(r);
           const metadata = [...categories, ...(level ? [(t('trainingCopy.exerciseLevel')) + ': ' + levels[level]] : [])];
@@ -212,7 +213,7 @@ export default function RoutinesScreen() {
               </View>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
                 {r.items.map((item, i) => (
-                  <ExerciseThumb key={i} id={item.exercise} size={48} />
+                  <ExerciseThumb key={i} id={item.exercise} size={40} />
                 ))}
               </View>
               <Button title={t('routines.start')} icon="play-outline" onPress={() => router.push({ pathname: '/routine-run', params: { id: r.id } })} />
@@ -223,7 +224,7 @@ export default function RoutinesScreen() {
               </View>
             </Card>
           );
-        })
+        })}</Columns>
       )}
 
       <Small>{t('routines.privacy')}</Small>

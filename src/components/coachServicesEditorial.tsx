@@ -6,10 +6,11 @@ import { Image, Pressable, View, useWindowDimensions, type ImageSourcePropType }
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
-import { edType, useColors, useScheme } from '../theme';
+import { DENSITY, edType, useColors, useScheme } from '../theme';
 import { DisplayText, ED, EdBrand, EdScreen } from './editorial';
 import { useStackedHeader } from './useStackedHeader';
 import { Text } from './typography';
+import { useDense } from './ui';
 
 /**
  * Building blocks of «Retos y planes», «Reto de 21 días» and «Plan personalizado» (Sesión 2 designs 23 to 28, 56 to 58):
@@ -67,10 +68,13 @@ export function ServiceHeading({ eyebrow, title, subtitle }: { eyebrow: string; 
   const c = useColors();
   const { width } = useWindowDimensions();
   const narrow = width < 340;
+  // On a dense screen (owner, Dec 2026) the title is one step smaller (36 → 30) and the gaps 4.
+  const dense = useDense();
+  const size = dense ? (narrow ? 27 : 30) : narrow ? 31 : 36;
   return (
-    <View style={{ gap: 6 }}>
+    <View style={{ gap: dense ? DENSITY.header : 6 }}>
       <Text style={[{ color: c.edPeach, textTransform: 'uppercase' }, edType('overline')]}>{eyebrow}</Text>
-      <DisplayText accessibilityRole="header" style={[{ color: c.text }, edType('screenTitle'), { fontSize: narrow ? 31 : 36, lineHeight: narrow ? 35 : 40 }]}>
+      <DisplayText accessibilityRole="header" style={[{ color: c.text }, edType('screenTitle'), { fontSize: size, lineHeight: size + 4 }]}>
         {title}
       </DisplayText>
       <Text style={[{ color: c.edMuted }, edType('body')]}>{subtitle}</Text>

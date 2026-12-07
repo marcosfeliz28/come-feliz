@@ -31,7 +31,8 @@ export const G1_PALETTE = {
 } as const;
 
 /** Measures of the sheet: 390 (card margin 14, radius 28, ring 142, hero 215) and the real reflow at 320 (10, 24, 116, 174). The hero here is 28 taller than the sheet so the whole day pill stays above the card (in the sheet the card covers its lower third). */
-export const G1_SIZES = { ring: 142, ringCompact: 116, radius: 28, radiusCompact: 24, hero: 215, heroCompact: 174, margin: 14, marginCompact: 10, overlap: 34 } as const;
+// Density (owner, Dec 2026): the hero photo is 180 / 150 tall (was 215 / 174).
+export const G1_SIZES = { ring: 142, ringCompact: 116, radius: 28, radiusCompact: 24, hero: 180, heroCompact: 150, margin: 14, marginCompact: 10, overlap: 34 } as const;
 
 const HERO_GREEN = '#183E33';
 const SHADE = '#08130E';
@@ -169,7 +170,7 @@ export function HoyG1Top({
           </Text>
           <View style={{ flexDirection: 'row' }}>{right}</View>
         </View>
-        <View style={{ paddingHorizontal: 12, marginTop: 24 }}>
+        <View style={{ paddingHorizontal: 12, marginTop: 16 }}>
           <DayPill label={dayLabel} onPrev={onPrev} onNext={onNext} nextDisabled={nextDisabled} />
         </View>
       </View>

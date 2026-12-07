@@ -10,7 +10,6 @@ import type { AccessDecision } from '../lib/accessContract';
 import { calculateGoals } from '../lib/nutrition';
 import type { Goals } from '../lib/types';
 import { useApp } from '../store/app';
-import { spacing } from '../theme';
 
 type MacrosMode = 'simple' | 'advanced';
 
@@ -39,7 +38,7 @@ export default function MacrosScreen() {
   const advancedGoals = ephemeralGoals ?? existingGoals;
 
   return (
-    <Screen contentStyle={{ gap: spacing.lg }}>
+    <Screen dense>
       <PageHeader
         eyebrow={t('macrosArea.entryEyebrow')}
         title={t('macrosArea.entryTitle')}

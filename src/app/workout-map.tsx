@@ -19,7 +19,7 @@ import {
 } from '../data/sw15Atlas';
 import { currentLocale } from '../i18n';
 import { canonicalOwnId } from '../lib/ownExercises';
-import { font, useColors } from '../theme';
+import { DENSITY, font, isWide, useColors, WIDE_CONTENT_MAX_WIDTH } from '../theme';
 
 const COPY = {
   es: {
@@ -130,17 +130,21 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
     if (router.canGoBack()) router.back();
     else router.replace('/workout');
   };
-  const section = { borderWidth: 1, borderColor: c.edBorder, borderRadius: 18, backgroundColor: c.edCard, padding: 12, gap: 8 } as const;
+  // Density (owner, Dec 2026): sections padded 10 (was 12) with 6 between their parts (was 8).
+  const section = { borderWidth: 1, borderColor: c.edBorder, borderRadius: 16, backgroundColor: c.edCard, padding: 10, gap: 6 } as const;
   const heading = { color: c.text, fontWeight: '700', fontSize: font.large } as const;
+  // Laptop, tablet, web: filters and figure on the left, the muscle areas on the right; the results stay a direct child of the
+  // scroll content (below both), so `listY` from onLayout is still the scroll offset the focus request needs.
+  const wide = isWide(width);
 
   return (
     <ScrollView
       ref={scroll}
       style={{ backgroundColor: c.edBackground }}
-      contentContainerStyle={{ width: '100%', maxWidth: 640, alignSelf: 'center', paddingHorizontal: width < 350 ? 16 : 20, paddingTop: insets.top + 8, paddingBottom: 64 + insets.bottom, gap: 16 }}
+      contentContainerStyle={{ width: '100%', maxWidth: wide ? WIDE_CONTENT_MAX_WIDTH : 640, alignSelf: 'center', paddingHorizontal: width < 350 ? 16 : 20, paddingTop: insets.top + 4, paddingBottom: DENSITY.bottom + insets.bottom, gap: DENSITY.section - 2 }}
     >
       <Stack.Screen options={{ headerShown: false }} />
-      <View style={{ gap: 4 }}>
+      <View style={{ gap: 2 }}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={w.back}
@@ -150,11 +154,13 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
           <Ionicons name="chevron-back" size={22} color={c.edMint} accessible={false} />
           <Text style={{ color: c.edMint, fontSize: font.body, fontWeight: '700' }}>{w.back}</Text>
         </Pressable>
-        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.hero, fontWeight: '700', fontFamily: font.display }}>{w.title}</Text>
+        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.page, fontWeight: '700', fontFamily: font.display }}>{w.title}</Text>
         <Text style={{ color: c.edMuted, fontSize: font.body }}>{w.hint}</Text>
       </View>
 
-      <View style={{ gap: 8 }}>
+      <View style={wide ? { flexDirection: 'row', gap: DENSITY.section, alignItems: 'flex-start' } : { gap: DENSITY.section - 2 }}>
+      <View style={wide ? { flex: 1, minWidth: 0, gap: DENSITY.section - 2 } : { gap: DENSITY.section - 2 }}>
+      <View style={{ gap: 6 }}>
         <Text accessibilityRole="header" style={heading}>{w.discipline}</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
           {SW15_DISCIPLINES.map((value) => (
@@ -162,7 +168,7 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
           ))}
         </View>
       </View>
-      <View style={{ gap: 8 }}>
+      <View style={{ gap: 6 }}>
         <Text accessibilityRole="header" style={heading}>{w.views}</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
           <Option title={w.front} selected={side === 'front'} onPress={() => chooseSide('front')} />
@@ -179,7 +185,8 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
           </Pressable>
         )}
       </View>
-      <View style={section}>
+      </View>
+      <View style={[section, wide ? { flex: 1, minWidth: 0 } : null]}>
         <Text accessibilityRole="header" style={heading}>{w.areas}</Text>
         {sw15ActiveRegions(side).map((area) => (
           <Pressable
@@ -198,7 +205,7 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
               setFocusRequest({ zone: area.id });
             }}
             style={({ pressed }) => ({
-              minHeight: 48, justifyContent: 'center', paddingVertical: 8, paddingHorizontal: 10,
+              minHeight: 48, justifyContent: 'center', paddingVertical: 6, paddingHorizontal: 10,
               borderBottomColor: c.edBorder, borderBottomWidth: 1,
               backgroundColor: area.id === id ? c.edCream : pressed ? c.edTile : 'transparent',
             })}
@@ -208,6 +215,7 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
             </Text>
           </Pressable>
         ))}
+      </View>
       </View>
       <View onLayout={(event) => { listY.current = event.nativeEvent.layout.y; }} style={section}>
         <View
@@ -241,7 +249,7 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
               params: { id: canonicalOwnId(exercise.id), source: 'free', context: 'map', side, zone: region?.id ?? '', discipline, exerciseIds },
             })}
             style={({ pressed }) => ({
-              minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 8, paddingVertical: 8,
+              minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 8, paddingVertical: 6,
               borderBottomColor: c.edBorder, borderBottomWidth: 1, backgroundColor: pressed ? c.edTile : 'transparent',
             })}
           >

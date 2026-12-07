@@ -98,7 +98,7 @@ function RoutineRunForAccount({ version }: { version: number }) {
 
   if (loadError && routine === undefined) {
     return (
-      <Screen>
+      <Screen dense>
         <Stack.Screen options={{ title: '' }} />
         <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />
       </Screen>
@@ -107,7 +107,7 @@ function RoutineRunForAccount({ version }: { version: number }) {
   if (routine === undefined) return <Loading />;
   if (routine === null) {
     return (
-      <Screen>
+      <Screen dense>
         <Stack.Screen options={{ title: '' }} />
         <EmptyState icon="list-outline" text={t('routines.notFound')} />
       </Screen>
@@ -121,7 +121,7 @@ function RoutineRunForAccount({ version }: { version: number }) {
 
   if (finished) {
     return (
-      <Screen>
+      <Screen dense>
         <Stack.Screen options={{ title: '' }} />
         <PageHeader eyebrow={t('routines.run.eyebrow')} title={t('routines.run.doneTitle')} subtitle={t('routines.run.doneIntro', { name: routine.name })} />
 
@@ -161,7 +161,7 @@ function RoutineRunForAccount({ version }: { version: number }) {
   const exercise = item ? ownExercise(item.exercise) : undefined;
   if (!item || !exercise) {
     return (
-      <Screen>
+      <Screen dense>
         <Stack.Screen options={{ title: '' }} />
         <PageHeader eyebrow={t('routines.run.eyebrow')} title={routine.name} />
         <EmptyState icon="list-outline" text={t('routines.run.allUnavailable')} />
@@ -175,7 +175,7 @@ function RoutineRunForAccount({ version }: { version: number }) {
   const savedHere = [...summaryStepById.values()].filter((step) => step === index).length;
 
   return (
-    <Screen contentStyle={width < 360 ? { gap: spacing.lg } : undefined}>
+    <Screen dense contentStyle={width < 360 ? { gap: spacing.md } : undefined}>
       <Stack.Screen options={{ title: '' }} />
       <PageHeader
         eyebrow={t('routines.run.step', { n: index + 1, total: steps.length })}

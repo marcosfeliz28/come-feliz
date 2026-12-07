@@ -10,9 +10,10 @@ import { brandCaps, brandSplit } from '../lib/brandText';
 import { BRAND_EM, fitMultiplier } from '../lib/headerLayout';
 import { useReducedMotion } from '../lib/motion';
 import { relief } from '../lib/relief';
-import { CONTENT_MAX_WIDTH, ED_RADIUS, edType, font, useColors, useIsLight } from '../theme';
+import { CONTENT_MAX_WIDTH, DENSITY, ED_RADIUS, edType, font, isWide, useColors, useIsLight, WIDE_CONTENT_MAX_WIDTH } from '../theme';
 import { Text } from './typography';
 import { TopInsetCover } from './TopInsetCover';
+import { DenseContext } from './ui';
 
 /**
  * Building blocks of the five editorial screens (Hoy, Registrar, Progreso, Coach, Ajustes), built to match
@@ -43,9 +44,10 @@ export function DisplayText({ style, ...props }: React.ComponentProps<typeof Tex
 }
 
 /** A scrolling editorial screen: deep page color, side margins of 8, content kept to a phone-like column. */
-export function EdScreen({ children, contentStyle, scrollRef, ...rest }: ScrollViewProps & { contentStyle?: StyleProp<ViewStyle>; scrollRef?: Ref<ScrollView> }) {
+export function EdScreen({ children, contentStyle, scrollRef, dense, wide, ...rest }: ScrollViewProps & { contentStyle?: StyleProp<ViewStyle>; scrollRef?: Ref<ScrollView>; dense?: boolean; wide?: boolean }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
   return (
     <View style={{ flex: 1, backgroundColor: c.edBackground }}>
       <TopInsetCover color={c.edBackground} />
@@ -53,13 +55,15 @@ export function EdScreen({ children, contentStyle, scrollRef, ...rest }: ScrollV
         ref={scrollRef}
         style={{ flex: 1, backgroundColor: c.edBackground }}
         contentContainerStyle={[
-          { paddingTop: insets.top + 8, paddingBottom: ED.group, gap: ED.gap, width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center' },
+          { paddingTop: insets.top + 8, paddingBottom: ED.group, gap: ED.gap, width: '100%', maxWidth: wide && isWide(width) ? WIDE_CONTENT_MAX_WIDTH : CONTENT_MAX_WIDTH, alignSelf: 'center' },
+          // Dense (owner, Dec 2026): 4 on top, 32 at the bottom and 8 between blocks; its ui.tsx cards take the DENSITY paddings.
+          dense ? { paddingTop: insets.top + 4, paddingBottom: DENSITY.bottom, gap: DENSITY.item } : null,
           contentStyle,
         ]}
         keyboardShouldPersistTaps="handled"
         {...rest}
       >
-        {children}
+        {dense ? <DenseContext.Provider value>{children}</DenseContext.Provider> : children}
       </ScrollView>
     </View>
   );

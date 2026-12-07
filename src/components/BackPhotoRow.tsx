@@ -24,8 +24,9 @@ export function BackPhotoRow({ exercise, locale, first, compact }: { exercise: O
   const name = exercise.name[locale];
   const gear = t(`workout.gear.${exercise.gear}`);
   const pose = t(`editorial.backPose.${exercise.id}`);
-  const photoW = compact ? 90 : 104;
-  const photoH = compact ? 90 : 100;
+  // Density (owner, Dec 2026): photo 84 x 80 (was 104 x 100) and the row 96 (was 121); 72 / 88 at 320.
+  const photoW = compact ? 76 : 84;
+  const photoH = compact ? 72 : 80;
   const focusRing = focused
     ? ({ outlineStyle: 'solid', outlineWidth: 3, outlineColor: c.edPeach, outlineOffset: -4 } as object)
     : null;
@@ -41,8 +42,8 @@ export function BackPhotoRow({ exercise, locale, first, compact }: { exercise: O
         flexDirection: 'row',
         alignItems: 'center',
         gap: compact ? 9 : 11,
-        minHeight: compact ? 110 : 121,
-        paddingVertical: compact ? 8 : 9,
+        minHeight: compact ? 88 : 96,
+        paddingVertical: compact ? 6 : 7,
         paddingHorizontal: compact ? 10 : 13,
         borderTopWidth: first ? 0 : 1,
         borderTopColor: c.edBorder,

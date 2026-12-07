@@ -5,7 +5,7 @@ import { Pressable, Share, View } from 'react-native';
 
 import { Text } from '../components/typography';
 import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
-import { Button, Card, Chip, EmptyState, ErrorNote, Field, Loading, PageHeader, Screen, SectionTitle, Segmented, Small } from '../components/ui';
+import { Button, Card, Chip, Columns, EmptyState, ErrorNote, Field, Loading, PageHeader, Screen, SectionTitle, Segmented, Small } from '../components/ui';
 import {
   adoptUnownedWorkoutSets,
   deleteWorkoutSet,
@@ -142,7 +142,7 @@ export default function RecordsScreen() {
 
   if (failed) {
     return (
-      <Screen>
+      <Screen dense>
         <Stack.Screen options={{ title: '' }} />
         <ErrorNote text={t('common.error')} onRetry={() => void load()} retryLabel={t('common.retry')} />
       </Screen>
@@ -305,7 +305,7 @@ export default function RecordsScreen() {
   };
 
   return (
-    <Screen>
+    <Screen dense wide>
       <Stack.Screen options={{ title: '' }} />
       <PageHeader title={advanced ? (t('trainingCopy.history')) : t('workout.myRecords')} />
       <Small>{t('workout.records.legacySetsNotice')}</Small>
@@ -453,7 +453,7 @@ export default function RecordsScreen() {
             )
           ) : (
             byMuscle.length === 0 ? <EmptyState icon="body-outline" text={t('trainingCopy.noMuscles')} /> : (
-              byMuscle.map(([muscle, sets]) => (
+              <Columns>{byMuscle.map(([muscle, sets]) => (
                 <Card key={muscle} style={{ gap: spacing.sm }}>
                   <SectionTitle>{MUSCLE_INFO[muscle].technical[locale]}</SectionTitle>
                   <Small>{t('trainingCopy.setCount', { n: sets.length })}</Small>
@@ -462,7 +462,7 @@ export default function RecordsScreen() {
                       onPress={() => router.push({ pathname: '/workout-exercise', params: { id } })} />
                   ))}
                 </Card>
-              ))
+              ))}</Columns>
             )
           )}
         </>
@@ -476,7 +476,8 @@ export default function RecordsScreen() {
           {rows.length === 0 ? (
             <EmptyState icon="trophy-outline" object={HIGGSFIELD_EMPTY.records} text={t('workout.records.empty')} />
           ) : (
-            rows.map(({ id: exerciseId, exercise, records }) => {
+            // One column on phones, two from 768 dp (laptop, tablet, web).
+            <Columns>{rows.map(({ id: exerciseId, exercise, records }) => {
               const name = exercise?.name[locale] ?? exerciseId;
               const kg = records.bestKg;
               const reps = records.bestReps;
@@ -559,7 +560,7 @@ export default function RecordsScreen() {
                   </Card>
                 </Pressable>
               );
-            })
+            })}</Columns>
           )}
 
           {rows.length > 0 && <Small>{t('workout.records.oneRmNote')}</Small>}

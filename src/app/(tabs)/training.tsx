@@ -11,7 +11,7 @@ import { BRAND, FEATURES } from '../../config';
 import { currentLocale } from '../../i18n';
 import { libraryAvailable, libraryExercises } from '../../lib/exerciseLibrary';
 import { useAdvanced } from '../../store/app';
-import { font, useColors } from '../../theme';
+import { DENSITY, font, isWide, useColors } from '../../theme';
 
 type Tile = { key: string; href: Href; icon: keyof typeof Ionicons.glyphMap };
 
@@ -44,6 +44,8 @@ export default function TrainingScreen() {
   const { width, fontScale } = useWindowDimensions();
   const largeType = fontScale > 1.4 || font.body >= 22;
   const columns = width >= 320 && !largeType ? 2 : 1;
+  // Laptop, tablet, web (768 dp and wider): the advanced grid takes three columns, the simple one puts its cards in pairs.
+  const wide = isWide(width);
   const coach = BRAND.coachName.split(' ')[0];
   const steps = [
     { key: 'routines', href: '/routines' } as const,
@@ -69,37 +71,48 @@ export default function TrainingScreen() {
         accessibilityHint={hint}
         onPress={() => router.push(tile.href)}
         style={({ pressed }) => ({
-          width: fullWidth || priority || columns === 1 ? '100%' : '47%',
-          flexGrow: 1, minHeight: priority || advanced ? 76 : 48,
+          width: wide ? (advanced ? '31%' : '48%') : fullWidth || priority || columns === 1 ? '100%' : '47%',
+          // Density (owner, Dec 2026): the icon sits beside the title, so a card is 60 instead of 76 (48 for the plain ones).
+          flexGrow: 1, minHeight: priority || advanced ? DENSITY.card : 48,
           borderWidth: 1, borderRadius: ED.cardRadius,
           borderColor: priority ? c.primary : c.border, backgroundColor: c.edCard,
-          padding: 12, gap: 6, justifyContent: 'center', opacity: pressed ? 0.7 : 1,
+          paddingHorizontal: 12, paddingVertical: 8, gap: 10, flexDirection: 'row', alignItems: 'center', opacity: pressed ? 0.7 : 1,
         })}
       >
         <Ionicons name={tile.icon} size={20} color={c.primary} accessible={false} />
-        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
-        {hint && <Text style={{ color: c.text, fontSize: font.body }}>{hint}</Text>}
+        <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
+          <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
+          {hint && <Text style={{ color: c.text, fontSize: font.body }}>{hint}</Text>}
+        </View>
       </Pressable>
     );
   };
 
   return (
-    <EdScreen contentStyle={{ paddingBottom: ED.group }}>
+    <EdScreen dense wide>
       <EdBrand look="split" />
-      <View style={{ paddingHorizontal: ED.margin, paddingTop: 12, gap: 22 }}>
+      <View style={{ paddingHorizontal: ED.margin, paddingTop: DENSITY.item, gap: DENSITY.section }}>
         <ServiceHeading eyebrow={t('areas.training.eyebrow')} title={t('areas.training.explore.title')} subtitle={t('areas.training.explore.subtitle')} />
         {advanced ? (
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: DENSITY.item }}>
             {destinations.map((tile) => renderTile(tile))}
           </View>
-        ) : (
-          <View style={{ gap: 16 }}>
+        ) : wide ? (
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: DENSITY.item }}>
             {renderTile(routineDestination, true)}
-            <View style={{ gap: 8 }}>
+            {renderTile(mapDestination)}
+            {renderTile(exerciseDestination)}
+            {renderTile(logDestination)}
+            {renderTile(recordsDestination)}
+          </View>
+        ) : (
+          <View style={{ gap: DENSITY.item + 2 }}>
+            {renderTile(routineDestination, true)}
+            <View style={{ gap: 6 }}>
               <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: font.body }}>
                 {es ? 'Explorar' : 'Explore'}
               </DisplayText>
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: DENSITY.item }}>
                 {renderTile(mapDestination)}
                 {renderTile(exerciseDestination)}
               </View>

@@ -28,6 +28,8 @@ jest.mock('../../components/editorial', () => {
 });
 jest.mock('../../theme', () => ({
   font: { body: 16, title: 24 },
+  DENSITY: { section: 14, item: 8, card: 60 },
+  isWide: (width: number) => width >= 768,
   useColors: () => ({ border: '#aaa', primary: '#124', edCard: '#fff', text: '#111' }),
 }));
 jest.mock('../../lib/exerciseLibrary', () => ({ libraryAvailable: () => false }));

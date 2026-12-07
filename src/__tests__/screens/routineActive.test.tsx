@@ -61,7 +61,7 @@ jest.mock('../../lib/ownExercises', () => ({
 jest.mock('../../components/ExerciseThumb', () => ({ ExerciseThumb: () => null }));
 jest.mock('../../components/OwnExerciseMedia', () => ({ OwnExerciseMedia: () => null }));
 jest.mock('../../theme', () => ({
-  font: {}, spacing: { lg: 16 }, useColors: () => ({}),
+  font: {}, spacing: { md: 12, lg: 16 }, useColors: () => ({}),
 }));
 jest.mock('../../components/typography', () => ({ Text: jest.requireActual('react-native').Text }));
 jest.mock('../../components/ui', () => {
@@ -95,7 +95,7 @@ jest.mock('../../components/SetLog', () => {
   return { SetLog };
 });
 
-it.each([[320, 16], [359, 16], [360, undefined], [390, undefined]] as const)(
+it.each([[320, 12], [359, 12], [360, undefined], [390, undefined]] as const)(
   'solo reduce el espacio entre bloques debajo de 360 dp (ancho: %i)',
   async (width, gap) => {
     mockWindowWidth = width;

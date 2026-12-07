@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { createContext, useContext, useState, type ComponentProps, type ReactNode } from 'react';
+import { Children, createContext, useContext, useState, type ComponentProps, type ReactNode } from 'react';
 import type React from 'react';
 import {
   ActivityIndicator,
@@ -24,7 +24,7 @@ import {
 import { relief } from '../lib/relief';
 import { fitWordSize } from '../lib/textFit';
 import { webPressed } from '../lib/webA11y';
-import { CONTENT_MAX_WIDTH, font, radius, screenPadding, spacing, useColors, useIsLight } from '../theme';
+import { CONTENT_MAX_WIDTH, DENSITY, font, isWide, radius, screenPadding, spacing, TOUCH, useColors, useIsLight, WIDE_CONTENT_MAX_WIDTH } from '../theme';
 import { EMPTY_OBJECT_SIZE, type EmptyObject } from './approvedObjects';
 import { Text, TextInput } from './typography';
 
@@ -45,37 +45,74 @@ export const SWITCH_HIT_SLOP = { top: 12, bottom: 12, left: 2, right: 2 };
 export const SWITCH_THUMB = { thumbColor: '#FFFFFF', activeThumbColor: '#FFFFFF' } as { thumbColor: string };
 
 /**
- * A scrolling screen: 20 of side padding (16 on 320-wide phones), 24 between sections, and the
- * content centered and kept to a phone-like width on tablets and computers.
+ * A dense screen (owner, Dec 2026: smaller spaces on the working screens): its cards, headers and rows take the DENSITY
+ * paddings. Touch targets keep their 48 / 52 minimums.
  */
-export function Screen({ children, contentStyle, ...rest }: ScrollViewProps & { contentStyle?: StyleProp<ViewStyle> }) {
+export const DenseContext = createContext(false);
+export const useDense = () => useContext(DenseContext);
+
+/**
+ * A scrolling screen: 20 of side padding (16 on 320-wide phones), 24 between sections, and the
+ * content centered and kept to a phone-like width on tablets and computers. `dense`: 14 between sections, 12 on top and the
+ * DENSITY paddings in its cards. `wide`: a card-list screen that may use WIDE_CONTENT_MAX_WIDTH on a laptop or tablet.
+ */
+export function Screen({ children, contentStyle, dense, wide, ...rest }: ScrollViewProps & { contentStyle?: StyleProp<ViewStyle>; dense?: boolean; wide?: boolean }) {
   const c = useColors();
   const { width } = useWindowDimensions();
   const pad = screenPadding(width);
+  const column = wide && isWide(width) ? WIDE_CONTENT_MAX_WIDTH : CONTENT_MAX_WIDTH;
   return (
     <ScrollView
       style={{ flex: 1, backgroundColor: c.background }}
       contentContainerStyle={[
-        { padding: pad, paddingBottom: spacing.xxl * 2, gap: spacing.xl, width: '100%', maxWidth: CONTENT_MAX_WIDTH + pad * 2, alignSelf: 'center' },
+        { padding: pad, paddingBottom: spacing.xxl * 2, gap: spacing.xl, width: '100%', maxWidth: column + pad * 2, alignSelf: 'center' },
+        dense ? { paddingTop: DENSITY.top, paddingBottom: DENSITY.bottom, gap: DENSITY.section } : null,
         contentStyle,
       ]}
       keyboardShouldPersistTaps="handled"
       {...rest}
     >
-      {children}
+      {dense ? <DenseContext.Provider value>{children}</DenseContext.Provider> : children}
     </ScrollView>
+  );
+}
+
+/**
+ * A list of cards: one column on phones, two side by side from WIDE_MIN_WIDTH (laptops, tablets, the web), in reading order
+ * (left to right, then down). Empty children are skipped.
+ */
+export function Columns({ children, gap = DENSITY.item }: { children: ReactNode; gap?: number }) {
+  const { width } = useWindowDimensions();
+  const items = Children.toArray(children);
+  if (!isWide(width)) return <View style={{ gap }}>{items}</View>;
+  const rows: ReactNode[][] = [];
+  for (let i = 0; i < items.length; i += 2) rows.push(items.slice(i, i + 2));
+  return (
+    <View style={{ gap }}>
+      {rows.map((row, r) => (
+        <View key={r} style={{ flexDirection: 'row', gap, alignItems: 'stretch' }}>
+          {row.map((item, i) => (
+            <View key={i} style={{ flex: 1, minWidth: 0 }}>
+              {item}
+            </View>
+          ))}
+          {row.length === 1 && <View style={{ flex: 1 }} />}
+        </View>
+      ))}
+    </View>
   );
 }
 
 export function Card({ children, style, leadCell }: { children: ReactNode; style?: StyleProp<ViewStyle>; leadCell?: boolean }) {
   const c = useColors();
+  const dense = useDense();
   const body = (
     <View
       style={[
         {
           backgroundColor: c.surface,
-          borderRadius: radius.xl,
-          padding: spacing.lg + 4,
+          borderRadius: dense ? radius.lg : radius.xl,
+          padding: dense ? DENSITY.cardPad : spacing.lg + 4,
           borderWidth: StyleSheet.hairlineWidth,
           borderColor: c.border,
         },
@@ -169,8 +206,9 @@ export function Small({ children, style }: { children: ReactNode; style?: StyleP
  */
 export function PageHeader({ eyebrow, title, subtitle, right }: { eyebrow?: string; title: string; subtitle?: string; right?: ReactNode }) {
   const c = useColors();
+  const dense = useDense();
   return (
-    <View style={{ gap: 6 }}>
+    <View style={{ gap: dense ? DENSITY.header : 6 }}>
       {eyebrow ? (
         <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '700', letterSpacing: 1.4, textTransform: 'uppercase' }}>{eyebrow}</Text>
       ) : null}
@@ -180,7 +218,7 @@ export function PageHeader({ eyebrow, title, subtitle, right }: { eyebrow?: stri
         </Text>
         {right}
       </View>
-      {subtitle ? <Text style={{ color: c.textMuted, fontSize: font.body, lineHeight: Math.round(font.body * 1.4) }}>{subtitle}</Text> : null}
+      {subtitle ? <Text style={{ color: c.textMuted, fontSize: font.body, lineHeight: Math.round(font.body * (dense ? 1.35 : 1.4)) }}>{subtitle}</Text> : null}
     </View>
   );
 }
@@ -541,6 +579,7 @@ export function ListRow({
   const lead = iconNode ?? (icon && <Ionicons name={icon} size={22} color={iconColor ?? c.primary} />);
   // Enlarged text: a long name («Estiramiento de pantorrilla en pared») gets four lines instead of being cut at two. A subtitle gets two more (at 320 the goals' numbers need three).
   const lines = useTextScale() > 1.15 ? 4 : 2;
+  const dense = useDense();
   return (
     <Pressable
       disabled={!onPress}
@@ -551,8 +590,8 @@ export function ListRow({
         flexDirection: 'row',
         alignItems: 'center',
         gap: spacing.md,
-        minHeight: 56,
-        paddingVertical: image ? spacing.sm : spacing.md,
+        minHeight: dense ? 48 : 56,
+        paddingVertical: image || dense ? spacing.sm : spacing.md,
         opacity: pressed ? 0.6 : 1,
       })}
     >
@@ -649,6 +688,8 @@ export function Chip({
         alignItems: 'center',
         gap: 6,
         minHeight: 48,
+        // A one-character chip («1»…«5» in Chequeo) was 43-44 wide: every chip is at least the 48 target.
+        minWidth: TOUCH.target,
         // A long label wraps between words inside the chip instead of pushing it past the screen edge («I don’t want to weigh myself» at 320, «Muy grande»).
         maxWidth: '100%',
         paddingVertical: spacing.xs,

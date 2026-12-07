@@ -234,6 +234,33 @@ export const screenPadding = (width: number) => (width < 360 ? 16 : 20);
 /** Content stops growing here on tablets and computers; wider, it is centered. */
 export const CONTENT_MAX_WIDTH = 720;
 
+/**
+ * Density of the working screens (owner, Dec 2026: «el espacio más pequeño… que ocupe menos espacio las áreas», «que se vea más
+ * cosas en el celular»). Screens opt in (`Screen dense`, `EdScreen dense`); touch targets stay at TOUCH (48 / 52).
+ */
+export const DENSITY = {
+  /** Between the sections of a screen (was 22-24). */
+  section: 14,
+  /** Between the cards of a list (was 10-16). */
+  item: 8,
+  /** Padding inside a card (was 20). */
+  cardPad: 14,
+  /** A navigation card with icon and title (was 76): icon beside the title instead of above it. */
+  card: 60,
+  /** Under the title of a screen header (was 6). */
+  header: 4,
+  /** Top padding of a screen (was 20). */
+  top: 12,
+  /** Bottom padding of a scrolling screen (was 64; 32 on editorial screens). */
+  bottom: 32,
+} as const;
+
+/** Laptops, tablets and the web from this width: a wider column and two columns for lists of cards. */
+export const WIDE_MIN_WIDTH = 768;
+/** The column of a card-list screen on a wide window (forms and reading text keep CONTENT_MAX_WIDTH). */
+export const WIDE_CONTENT_MAX_WIDTH = 1080;
+export const isWide = (width: number) => width >= WIDE_MIN_WIDTH;
+
 /** Minimum sizes of touch targets (plan, 25 Nov 2026): buttons 52, rows, chips and hit areas 48. */
 export const TOUCH = { button: 52, target: 48 } as const;
 

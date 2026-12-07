@@ -39,7 +39,7 @@ export default function CheckInScreen() {
 function CheckInSwitching() {
   const { t } = useTranslation();
   return (
-    <Screen>
+    <Screen dense>
       <PageHeader eyebrow={t('checkin.eyebrow')} title={t('checkin.open')} />
       <InfoNote icon="time-outline" text={t('checkin.switching')} />
     </Screen>
@@ -129,7 +129,7 @@ function CheckInForAccount({ version }: { version: number }) {
 
   if (state === 'sent') {
     return (
-      <Screen>
+      <Screen dense>
         <PageHeader title={t('checkin.sentTitle')} subtitle={t('checkin.sentText', { coach: BRAND.coachName })} />
         <Button title={t('common.back')} icon="arrow-back-outline" onPress={goBack} />
       </Screen>
@@ -137,7 +137,7 @@ function CheckInForAccount({ version }: { version: number }) {
   }
 
   return (
-    <Screen>
+    <Screen dense>
       <Button title={t('common.back')} icon="arrow-back-outline" onPress={goBack} variant="secondary" />
       <PageHeader eyebrow={t('checkin.eyebrow')} title={t('checkin.title')} subtitle={t('checkin.subtitle', { date: formatDateLong(week, locale), coach: BRAND.coachName })} />
       <InfoNote icon="person-outline" text={t('checkin.recipient', { coach: BRAND.coachName })} />

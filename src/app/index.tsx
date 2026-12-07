@@ -5,9 +5,10 @@ import { Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Text } from '../components/typography';
+import { Columns } from '../components/ui';
 import { areaEntry, type AreaId } from '../lib/navigation';
 import { useApp } from '../store/app';
-import { CONTENT_MAX_WIDTH, font, radius, useColors } from '../theme';
+import { CONTENT_MAX_WIDTH, DENSITY, font, radius, useColors } from '../theme';
 
 type HomeAction = {
   id: AreaId | 'log';
@@ -56,9 +57,10 @@ export default function HomeScreen() {
         accessibilityLabel={copy.title}
         accessibilityHint={copy.body}
         style={({ pressed }) => ({
-          minHeight: secondary ? 48 : 58,
+          // Density (owner, Dec 2026): primary rows 58 → 52 (two short lines), secondary rows stay at the 48 target.
+          minHeight: secondary ? 48 : 52,
           paddingHorizontal: 12,
-          paddingVertical: secondary ? 8 : 9,
+          paddingVertical: secondary ? 6 : 7,
           borderRadius: radius.lg,
           borderWidth: 1,
           borderColor: c.border,
@@ -88,12 +90,12 @@ export default function HomeScreen() {
           alignSelf: 'center',
           paddingHorizontal: horizontal,
           paddingTop: Math.max(8, insets.top ? 4 : 12),
-          paddingBottom: Math.max(24, insets.bottom + 16),
-          gap: compact ? 10 : 14,
+          paddingBottom: Math.max(DENSITY.section, insets.bottom + 8),
+          gap: compact ? DENSITY.item + 2 : DENSITY.section,
         }}
       >
-        <View style={{ gap: compact ? 2 : 4 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: compact ? 40 : 44 }}>
+        <View style={{ gap: 2 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 36 }}>
             <Ionicons name="leaf-outline" size={compact ? 20 : 22} color={c.primary} />
             <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>
               Come Feliz
@@ -101,9 +103,6 @@ export default function HomeScreen() {
           </View>
           <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.title, lineHeight: font.title + 7, fontWeight: '700' }}>
             {spanish ? '¿Qué quieres hacer?' : 'What would you like to do?'}
-          </Text>
-          <Text style={{ color: c.textMuted, fontSize: font.body, lineHeight: font.body + 6 }}>
-            {spanish ? 'Todo lo que necesitas para tu día.' : 'Everything you need for your day.'}
           </Text>
         </View>
 
@@ -114,9 +113,9 @@ export default function HomeScreen() {
             accessibilityLabel={spanish ? 'Tu día' : 'Your day'}
             accessibilityHint={spanish ? 'Abre tus comidas y registros del día.' : "Opens today's meals and log."}
             style={({ pressed }) => ({
-              minHeight: 56,
+              minHeight: 52,
               paddingHorizontal: compact ? 12 : 14,
-              paddingVertical: 10,
+              paddingVertical: 7,
               borderRadius: radius.lg,
               borderWidth: 1,
               borderColor: c.primary,
@@ -140,15 +139,14 @@ export default function HomeScreen() {
           </Pressable>
         ) : null}
 
-        <View style={{ gap: 8 }}>
-          {PRIMARY.map((action) => actionRow(action, false))}
-        </View>
+        {/* Two columns from 768 dp (laptop, tablet, web); one on phones. */}
+        <Columns gap={DENSITY.item}>{PRIMARY.map((action) => actionRow(action, false))}</Columns>
 
         <View style={{ gap: 6 }}>
           <Text accessibilityRole="header" style={{ color: c.text, fontWeight: '700', fontSize: font.body }}>
             {spanish ? 'Más opciones' : 'More options'}
           </Text>
-          {SECONDARY.map((action) => actionRow(action, true))}
+          <Columns gap={6}>{SECONDARY.map((action) => actionRow(action, true))}</Columns>
         </View>
 
         {!hasProfile ? (

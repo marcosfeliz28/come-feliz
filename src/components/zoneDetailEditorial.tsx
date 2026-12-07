@@ -16,7 +16,7 @@ import { type DetailZone, exercisesForDetail } from '../lib/trainingZones';
 import { brandMultiplier, eyebrowMultiplier, titleMultiplier } from '../lib/headerLayout';
 import { MEDALLION_SPOTS, medallionBox } from '../lib/zoneMedallion';
 import { ZONE_TILE_BOX, ZONE_TILE_LETTER_EM, ZONE_TILE_TEXT } from '../lib/zoneTileLayout';
-import { CONTENT_MAX_WIDTH, edType, font, useColors } from '../theme';
+import { CONTENT_MAX_WIDTH, DENSITY, edType, font, useColors } from '../theme';
 import { BodyMap, type BodyCrop } from './BodyMap';
 import { CoverPhoto, DisplayText, ED, EdBrand, EdButton, EdCard, EdScreen } from './editorial';
 import { useStackedHeader } from './useStackedHeader';
@@ -187,7 +187,8 @@ function ExerciseTile({ exercise, locale }: { exercise: OwnExercise; locale: 'es
         width: '47%',
         flexGrow: 1,
         ...ZONE_TILE_BOX,
-        minHeight: 104,
+        // Density (owner, Dec 2026): 72 instead of 104 (48 picture + padding; two lines of name still fit).
+        minHeight: 72,
         flexDirection: 'row',
         alignItems: 'center',
         gap: 10,
@@ -244,7 +245,7 @@ export function ZoneDetailScreen({ zone, onBack, onBrowseCatalog }: { zone: Deta
   const size = spot.size;
   const crop = MEDALLION_SPOTS[zone].crop;
   return (
-    <EdScreen scrollRef={scroll} contentStyle={{ paddingBottom: ED.group + insets.bottom }}>
+    <EdScreen dense scrollRef={scroll} contentStyle={{ paddingBottom: DENSITY.bottom + insets.bottom }}>
       <View
         style={
           stacked
@@ -314,7 +315,7 @@ export function ZoneDetailScreen({ zone, onBack, onBrowseCatalog }: { zone: Deta
         </View>
       </View>
 
-      <EdCard style={{ marginHorizontal: ED.margin, gap: 12, minHeight: 180, paddingTop: 14, paddingHorizontal: ED.padCompact }}>
+      <EdCard style={{ marginHorizontal: ED.margin, gap: 10, minHeight: 150, paddingTop: 12, paddingHorizontal: ED.padCompact }}>
         {art.cardArt && (
           <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ position: 'absolute', top: 0, right: 0, width: '30%', height: Math.round(column * 0.25) }}>
             <CoverPhoto source={art.cardArt} ratio={1} focusX={0.5} focusY={0.35} />
@@ -395,7 +396,7 @@ export function ZoneDetailScreen({ zone, onBack, onBrowseCatalog }: { zone: Deta
             </View>
           )}
           {plainTiles.length > 0 && (
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, paddingHorizontal: ED.margin }}>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: DENSITY.item, paddingHorizontal: ED.margin }}>
               {plainTiles.map((e) => (
                 <ExerciseTile key={e.id} exercise={e} locale={locale} />
               ))}

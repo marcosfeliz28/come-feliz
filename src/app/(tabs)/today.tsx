@@ -65,7 +65,7 @@ import { computeProtectedStreak, milestoneToCelebrate, sanitizeCelebrated, type 
 import { MEAL_TYPES, type LogEntry, type MealType } from '../../lib/types';
 import { displayWeight, weightUnit } from '../../lib/units';
 import { useAdvanced, useApp, useTier } from '../../store/app';
-import { font, radius, spacing, useColors, useIsLight } from '../../theme';
+import { DENSITY, font, radius, spacing, useColors, useIsLight } from '../../theme';
 
 export default function TodayScreen() {
   const { t } = useTranslation();
@@ -472,7 +472,7 @@ export default function TodayScreen() {
 
   return (
     <View style={{ flex: 1 }}>
-      <EdScreen scrollRef={scrollRef} contentStyle={[wide ? { maxWidth: 1200 } : null, light || HOY_G1 ? { paddingTop: 0 } : null]}>
+      <EdScreen dense scrollRef={scrollRef} contentStyle={[wide ? { maxWidth: 1200 } : null, light || HOY_G1 ? { paddingTop: 0 } : null]}>
         {HOY_G1 ? (
           <>
             <HoyG1Top
@@ -518,7 +518,7 @@ export default function TodayScreen() {
         ) : (
           <>
             {/* The approved design (26 Nov 2026): movement + water, the meal of the day, nutrition and the plan. */}
-            <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>
+            <View style={{ paddingHorizontal: ED.margin, gap: DENSITY.item + 2 }}>
               {light ? (
                 // The approved light design: water and movement side by side under the hero photo.
                 <View style={{ flexDirection: stackCards ? 'column' : 'row', gap: ED.gap, alignItems: 'stretch' }}>
@@ -546,7 +546,7 @@ export default function TodayScreen() {
             </View>
 
             {/* What the app already did on this screen, kept below the design: summary, ideas, meals and the day's tools. */}
-            <View onLayout={(e) => (detailY.current = e.nativeEvent.layout.y)} style={{ paddingHorizontal: ED.margin, paddingTop: ED.group - ED.gap, gap: spacing.xl }}>
+            <View onLayout={(e) => (detailY.current = e.nativeEvent.layout.y)} style={{ paddingHorizontal: ED.margin, paddingTop: DENSITY.section - DENSITY.item, gap: DENSITY.section }}>
               <EdSectionTitle>
                 {t('editorial.detailTitle')}
               </EdSectionTitle>
@@ -565,9 +565,9 @@ export default function TodayScreen() {
               />
               {age === 0 && celebration && <MilestoneCard days={celebration.days} onClose={() => setCelebration(null)} />}
               {wide ? (
-                <View style={{ flexDirection: 'row', gap: spacing.xl, alignItems: 'flex-start' }}>
-                  <View style={{ flex: 1, gap: spacing.xl }}>{first}</View>
-                  <View style={{ flex: 1, gap: spacing.xl }}>{second}</View>
+                <View style={{ flexDirection: 'row', gap: DENSITY.section, alignItems: 'flex-start' }}>
+                  <View style={{ flex: 1, gap: DENSITY.section }}>{first}</View>
+                  <View style={{ flex: 1, gap: DENSITY.section }}>{second}</View>
                 </View>
               ) : (
                 <>

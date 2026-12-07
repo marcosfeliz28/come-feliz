@@ -7,7 +7,7 @@ import { Pressable, View } from 'react-native';
 import { SetLog } from '../components/SetLog';
 import { Sw15ExerciseMedia } from '../components/Sw15ExerciseMedia';
 import { Text } from '../components/typography';
-import { Button, Card, EmptyState, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
+import { Button, Card, Columns, EmptyState, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { SW15_DISCIPLINES, sw15Region } from '../data/sw15Atlas';
 import { type WorkoutSource } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -15,7 +15,7 @@ import { getActiveAppUserId, subscribeLinkedAccount } from '../lib/accountState'
 import { ownExercise, ownTexts, type OwnExercise } from '../lib/ownExercises';
 import { resolveSw15ExerciseNeighbors, SW15_LEVELS, sw15ExerciseEditorial, sw15ExerciseId } from '../lib/sw15ExerciseDetail';
 import { readSw15ExerciseFavorites, setSw15ExerciseFavorite } from '../lib/sw15ExerciseDetailFavorites';
-import { font, spacing, useColors } from '../theme';
+import { DENSITY, font, spacing, useColors } from '../theme';
 
 const SOURCES: WorkoutSource[] = ['free', 'guide', 'plan'];
 const COPY = {
@@ -114,7 +114,7 @@ export default function WorkoutExerciseScreen() {
   };
 
   return (
-    <Screen>
+    <Screen dense>
       <Stack.Screen options={{ title: '', headerBackTitle: copy.back }} />
       {exercise ? (
         <ExerciseDetail key={exercise.id + (logging ? ':log' : '')} exercise={exercise} initiallyShowLog={logging} source={source} neighbors={neighbors} openNeighbor={openNeighbor} openMap={openMap} />
@@ -166,7 +166,7 @@ function ExerciseDetail({
 
   return (
     <>
-      <View style={{ gap: spacing.md }}>
+      <View style={{ gap: spacing.sm }}>
         <PageHeader eyebrow={t(`workout.zone.${exercise.zone}`)} title={exercise.name[locale]} />
         {initiallyShowLog && <View style={{ gap: spacing.sm }}>
           {logButton}
@@ -197,6 +197,8 @@ function ExerciseDetail({
 
       <Sw15ExerciseMedia id={exercise.id} label={exercise.name[locale]} locale={locale} />
 
+      {/* Steps, tips and breathing: one column on phones, two from 768 dp (laptop, tablet, web). */}
+      <Columns gap={DENSITY.section}>
       <Card style={{ borderTopWidth: 4, borderTopColor: c.brand, gap: spacing.sm }}>
         <SectionTitle>{t('workout.steps')}</SectionTitle>
         {texts.steps.map((step, i) => (
@@ -238,6 +240,7 @@ function ExerciseDetail({
         <SectionTitle>{copy.breathing}</SectionTitle>
         <Text style={{ color: c.text, fontSize: font.body, lineHeight: font.body * 1.45 }}>{editorial.breathing[locale]}</Text>
       </Card>
+      </Columns>
 
       <View style={{ gap: spacing.sm }}>
         <Pressable
