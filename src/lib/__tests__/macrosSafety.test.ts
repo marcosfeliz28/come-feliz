@@ -165,6 +165,25 @@ describe('protein on lean body mass (owner, 7 Dec 2026: «a su peso de músculo,
     expect(sanitizeProfile({ ...man, units: 'metric', bodyFatPct: 90 }, NOW)).not.toHaveProperty('bodyFatPct');
   });
 
+  it('the own figure is used as typed (weight × (1 − bf %)), from 3 to 60 %; empty keeps the estimate', () => {
+    const man: Profile = { ...woman({}), sex: 'male', weightKg: 80, heightCm: 180, birthYear: 1996, macroStyle: 'balanced' };
+    // 5 % is below the estimate's floor for men (8 %), and is still used: 76 kg of lean mass.
+    expect(leanBodyMassKg({ ...man, bodyFatPct: 5 }, NOW)).toBeCloseTo(76, 5);
+    expect(leanBodyMassKg({ ...man, bodyFatPct: 55 }, NOW)).toBeCloseTo(36, 5);
+    // Without the field (or with a figure out of range) the estimate stays exactly as before.
+    expect(leanBodyMassKg(man, NOW)).toBeCloseTo(63.7, 1);
+    expect(calculateGoals({ ...man, bodyFatPct: undefined }, NOW)).toEqual(calculateGoals(man, NOW));
+    expect(leanBodyMassKg({ ...man, bodyFatPct: 2 }, NOW)).toBeCloseTo(leanBodyMassKg(man, NOW), 5);
+    expect(sanitizeProfile({ ...man, units: 'metric', bodyFatPct: 3 }, NOW)).toMatchObject({ bodyFatPct: 3 });
+    expect(sanitizeProfile({ ...man, units: 'metric', bodyFatPct: 60 }, NOW)).toMatchObject({ bodyFatPct: 60 });
+    expect(sanitizeProfile({ ...man, units: 'metric', bodyFatPct: 2.9 }, NOW)).not.toHaveProperty('bodyFatPct');
+    // Balanced: 2 g per kg of lean mass, capped by 1.6 g per kg of weight (128 g) for a lean person.
+    expect(calculateGoals({ ...man, bodyFatPct: 30 }, NOW).protein).toBe(112);
+    expect(calculateGoals({ ...man, bodyFatPct: 5 }, NOW).protein).toBe(128);
+    // The note says the lean mass comes from the person's own figure.
+    expect(goalNotes({ ...man, bodyFatPct: 30 }, NOW)).toContainEqual({ kind: 'leanMass', own: true });
+  });
+
   it('lean mass never goes down as weight goes up (the upper body-fat bound keeps it rising)', () => {
     for (const sex of ['male', 'female'] as const) {
       for (const birthYear of [2008, 1996, 1966, 1936]) {
@@ -185,15 +204,15 @@ describe('protein on lean body mass (owner, 7 Dec 2026: «a su peso de músculo,
     expect(leanBodyMassKg(big, NOW)).toBeCloseTo(87, 1);
     expect(g.protein).toBe(326);
     expect(goalNotes(big, NOW)).toContainEqual(expect.objectContaining({ kind: 'proteinCeiling' }));
-    expect(goalNotes(big, NOW)).toContainEqual({ kind: 'leanMass' });
+    expect(goalNotes(big, NOW)).toContainEqual({ kind: 'leanMass', own: false });
   });
 
   it('the lean-mass note only shows when protein really comes from the lean mass', () => {
     // High protein at 50 % of the calories (no ceiling): protein does not depend on lean mass.
     const losing: Profile = { ...woman({}), sex: 'male', weightKg: 80, heightCm: 180, birthYear: 1996, goal: 'lose', weeklyRateKg: 0.5 };
-    expect(goalNotes(losing, NOW)).not.toContainEqual({ kind: 'leanMass' });
-    expect(goalNotes({ ...losing, macroStyle: 'balanced' }, NOW)).toContainEqual({ kind: 'leanMass' });
-    expect(goalNotes(losing, NOW, { calculated: false })).not.toContainEqual({ kind: 'leanMass' });
+    expect(goalNotes(losing, NOW)).not.toContainEqual({ kind: 'leanMass', own: false });
+    expect(goalNotes({ ...losing, macroStyle: 'balanced' }, NOW)).toContainEqual({ kind: 'leanMass', own: false });
+    expect(goalNotes(losing, NOW, { calculated: false })).not.toContainEqual({ kind: 'leanMass', own: false });
   });
 
   it('the owner\'s examples (light activity, maintaining, high protein)', () => {

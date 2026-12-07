@@ -3,6 +3,7 @@ import {
   caloriePlan,
   calculateGoals,
   DEFAULT_MACRO_STYLE,
+  hasOwnBodyFat,
   macroPercents,
   MAX_PROTEIN_G,
   proteinCap,
@@ -30,7 +31,7 @@ export type GoalNote =
   /** Protein below 50 % because of the ceiling of 3.75 g per kg of lean mass. */
   | { kind: 'proteinCeiling'; protein: number; carbs: number; fat: number }
   /** Protein is calculated on the (estimated) lean body mass, not the total weight (owner, 7 Dec 2026). */
-  | { kind: 'leanMass' }
+  | { kind: 'leanMass'; /** The person typed their own body-fat %, so the lean mass is not an estimate. */ own: boolean }
   /** Protein at the app's 500 g storage maximum. */
   | { kind: 'proteinAppMax'; protein: number; carbs: number; fat: number; grams: number }
   /** The high-protein split goes above the official guides. */
@@ -71,7 +72,7 @@ export function goalNotes(profile: Profile, now?: Date, options: GoalNotesOption
           : { kind: 'proteinCeiling', ...percents },
       );
     }
-    if (proteinFromLeanMass(profile, now)) notes.push({ kind: 'leanMass' });
+    if (proteinFromLeanMass(profile, now)) notes.push({ kind: 'leanMass', own: hasOwnBodyFat(profile) });
   }
   if (includeHighProtein && highProtein) notes.push({ kind: 'highProtein' });
   if (profile.sex === 'female') notes.push({ kind: 'pregnancy' });

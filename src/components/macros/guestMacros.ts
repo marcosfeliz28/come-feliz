@@ -122,6 +122,8 @@ export function estimateGuestMacros(draft: MacrosSimpleDraft, existingProfile: P
     weeklyRateKg: rateCapped ? maxRateKg : requestedKg,
     units: draft.units,
     macroStyle: existingProfile?.macroStyle ?? DEFAULT_MACRO_STYLE,
+    // The person's own body-fat figure stays (protein on lean mass); the Simple calculator does not ask for it.
+    ...(existingProfile?.bodyFatPct !== undefined ? { bodyFatPct: existingProfile.bodyFatPct } : {}),
   };
 
   const outcome = estimateMacros(baseProfile, { weightKg: baseProfile.weightKg, activity: baseProfile.activity, goal: baseProfile.goal }, now);

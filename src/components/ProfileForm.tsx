@@ -6,11 +6,11 @@ import { Text } from './typography';
 
 import { currentLocale } from '../i18n';
 import { formatNumber } from '../lib/format';
-import { DEFAULT_MACRO_STYLE, isUnderweight } from '../lib/nutrition';
+import { DEFAULT_MACRO_STYLE, isOwnBodyFatPct, isUnderweight, OWN_BODY_FAT_RANGE } from '../lib/nutrition';
 import type { ActivityLevel, GoalType, MacroStyle, Profile, Sex, UnitSystem } from '../lib/types';
 import { cmToFtIn, displayWeight, ftInToCm, inputWeightToKg, kgToLb, parseDecimal, weightUnit } from '../lib/units';
 import { calculatedGoalsProblem, MIN_AGE } from '../lib/validate';
-import { font, spacing, useColors } from '../theme';
+import { font, spacing, type, useColors } from '../theme';
 import { PAQUETE_OBJECTS } from './paqueteUnico';
 import { Field, OptionCard, Segmented, Small, type IconName } from './ui';
 
@@ -40,6 +40,8 @@ type Values = {
   goal: GoalType;
   rateIndex: number;
   macroStyle: MacroStyle;
+  /** Optional body-fat % as typed; '' = not given (protein then uses the estimate). */
+  bodyFat: string;
 };
 
 function initialValues(p?: Profile | null): Values {
@@ -60,6 +62,7 @@ function initialValues(p?: Profile | null): Values {
     goal: p?.goal ?? 'lose',
     rateIndex,
     macroStyle: p?.macroStyle ?? DEFAULT_MACRO_STYLE,
+    bodyFat: p?.bodyFatPct !== undefined ? String(p.bodyFatPct) : '',
   };
 }
 
@@ -112,15 +115,18 @@ export function useProfileForm(initial?: Profile | null) {
       ? parseDecimal(values.heightCm)
       : ftInToCm(parseDecimal(values.heightFt || 'x'), parseDecimal(values.heightIn || '0'));
   const weightKg = inputWeightToKg(parseDecimal(values.weight), values.units);
+  const bodyFatText = values.bodyFat.trim();
+  const bodyFatPct = bodyFatText ? Math.round(parseDecimal(bodyFatText) * 10) / 10 : undefined;
 
   const errors = {
     birthYear: birthYearError(values.birthYear, year),
     height: Number.isFinite(heightCm) && heightCm >= 100 && heightCm <= 250 ? null : 'height',
     weight: Number.isFinite(weightKg) && weightKg >= 30 && weightKg <= 300 ? null : 'weight',
     adult: adultConfirmed ? null : 'adult',
+    bodyFat: bodyFatPct === undefined || isOwnBodyFatPct(bodyFatPct) ? null : 'bodyFat',
   };
 
-  const aboutValid = !errors.birthYear && !errors.height && !errors.weight && !errors.adult;
+  const aboutValid = !errors.birthYear && !errors.height && !errors.weight && !errors.adult && !errors.bodyFat;
   // Point 68: with a BMI under 18.5 «Bajar» is not offered; a profile that already had it must pick another goal.
   const underweight = !errors.height && !errors.weight && isUnderweight({ weightKg, heightCm });
   const lossBlocked = underweight && values.goal === 'lose';
@@ -138,6 +144,7 @@ export function useProfileForm(initial?: Profile | null) {
       weeklyRateKg: values.goal === 'maintain' ? 0 : RATES[values.goal][values.rateIndex],
       units: values.units,
       macroStyle: values.macroStyle,
+      ...(bodyFatPct !== undefined ? { bodyFatPct } : {}),
     };
   };
 
@@ -283,6 +290,31 @@ export function AboutYouFields({ form }: { form: ProfileFormState }) {
         placeholder={values.units === 'imperial' ? '160' : '72'}
         error={err('weight')}
       />
+      <BodyFatField form={form} />
+    </View>
+  );
+}
+
+/**
+ * Optional body-fat % (owner, 7 Dec 2026): with it, protein is calculated on the lean mass, weight × (1 − body fat);
+ * empty, the app keeps estimating it from BMI, age and sex.
+ */
+function BodyFatField({ form }: { form: ProfileFormState }) {
+  const { t } = useTranslation();
+  const c = useColors();
+  const error = form.showErrors && form.errors.bodyFat ? t('profile.bodyFatError', OWN_BODY_FAT_RANGE) : null;
+  return (
+    <View style={{ gap: spacing.xs }}>
+      <Field
+        label={`${t('profile.bodyFat')} (${t('common.optional')})`}
+        value={form.values.bodyFat}
+        onChangeText={(v) => form.set('bodyFat', v.replace(/[^\d.,]/g, '').slice(0, 4))}
+        keyboardType="decimal-pad"
+        suffix="%"
+        placeholder="25"
+        error={error}
+      />
+      <Text style={[{ color: c.textMuted }, type.caption]}>{t('profile.bodyFatHint')}</Text>
     </View>
   );
 }

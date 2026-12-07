@@ -416,6 +416,9 @@ export const es = {
     ageError: 'Come Feliz es para mayores de {{age}} años.',
     height: 'Estatura',
     weight: 'Peso actual',
+    bodyFat: 'Grasa corporal',
+    bodyFatHint: 'Si sabes tu % de grasa corporal, la proteína se calcula sobre tu peso de músculo y no sobre tu peso total. Si lo dejas vacío, la app lo estima con tu peso, estatura, edad y sexo.',
+    bodyFatError: 'Escribe un porcentaje entre {{min}} y {{max}}, o déjalo vacío.',
     units: 'Unidades',
     imperial: 'Libras y pies',
     metric: 'Kilos y cm',
@@ -472,6 +475,7 @@ export const es = {
     fastPace: "Ritmo rápido: puede costar más mantener la masa muscular y la energía; revisa cómo te sientes cada semana.",
     fastPaceOverOnePct: "Ritmo rápido: puede costar más mantener la masa muscular y la energía; revisa cómo te sientes cada semana. Con tu peso, este ritmo supera el 1 % de tu peso por semana.",
     leanMass: "Proteína calculada sobre tu masa magra estimada (sin la grasa corporal).",
+    leanMassOwn: "Proteína calculada sobre tu masa magra, con el % de grasa corporal que escribiste.",
     pregnancy: "Si estás embarazada o dando el pecho, estas cifras no aplican: tus necesidades cambian. Consulta con un profesional de la salud antes de usarlas.",
   },
   onboarding: {

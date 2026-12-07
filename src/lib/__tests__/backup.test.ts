@@ -37,7 +37,9 @@ jest.mock('../../db', () => ({ runInTransaction: (task: never) => mockRunInTrans
 
 /* eslint-disable import/first -- jest.mock must come before the imports it affects */
 import { createBackup, entriesToCsv, inspectBackup, isBackupFile, restoreBackup, restoreBackupKeepingCopy } from '../backup';
-import type { LogEntry } from '../types';
+import { hasOwnBodyFat } from '../nutrition';
+import type { LogEntry, Profile } from '../types';
+import { sanitizeProfile } from '../validate';
 
 const profile = { sex: 'female', birthYear: 1990, heightCm: 165, weightKg: 70, activity: 'light', goal: 'lose', weeklyRateKg: 0.5, units: 'imperial' };
 
@@ -163,6 +165,39 @@ describe('backup validation', () => {
     const dupWater = validBackup();
     dupWater.tables.water.push({ date: '2026-09-30', ml: 500 });
     expect(inspectBackup(dupWater)).toMatchObject({ ok: false, detail: 'water: duplicate date' });
+  });
+});
+
+describe('optional body-fat % in the profile (owner, 7 Dec 2026)', () => {
+  const kvProfile = (statements: typeof mockStatements) =>
+    statements.filter((st) => st.sql.startsWith('INSERT INTO kv') && st.params[0] === 'profile').map((st) => JSON.parse(String(st.params[1])));
+
+  it('a backup made before the field existed still restores, without a figure', async () => {
+    expect(inspectBackup(validBackup()).ok).toBe(true);
+    await restoreBackup(validBackup());
+    const [restored] = kvProfile(mockStatements);
+    expect(restored).toMatchObject({ weightKg: 70 });
+    expect(restored).not.toHaveProperty('bodyFatPct');
+  });
+
+  it('round trip: the figure leaves in the backup and comes back on restore', async () => {
+    mockDb.tables = { kv: [{ key: 'profile', value: JSON.stringify({ ...profile, bodyFatPct: 27.5 }) }] };
+    const made = await createBackup();
+    const file = { ...validBackup(), tables: { ...validBackup().tables, kv: made.tables.kv } };
+    expect(inspectBackup(JSON.parse(JSON.stringify(file))).ok).toBe(true);
+    mockStatements.length = 0;
+    await restoreBackup(JSON.parse(JSON.stringify(file)));
+    expect(kvProfile(mockStatements)[0]).toMatchObject({ bodyFatPct: 27.5 });
+  });
+
+  it('an implausible figure in a file does not block the restore and is never used (the estimate stays)', async () => {
+    const bad = validBackup();
+    bad.tables.kv[0].value = JSON.stringify({ ...profile, bodyFatPct: 95 });
+    expect(inspectBackup(bad).ok).toBe(true);
+    await restoreBackup(bad);
+    const stored = kvProfile(mockStatements)[0] as Profile;
+    expect(sanitizeProfile(stored)).not.toHaveProperty('bodyFatPct');
+    expect(hasOwnBodyFat(stored)).toBe(false);
   });
 });
 

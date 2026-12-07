@@ -37,7 +37,7 @@ export function goalNoteText(note: GoalNote, t: T, units: UnitSystem, locale: Lo
     case 'proteinCeiling':
       return t('onboarding.proteinCeiling', note);
     case 'leanMass':
-      return t('goalNotes.leanMass');
+      return t(note.own ? 'goalNotes.leanMassOwn' : 'goalNotes.leanMass');
     case 'proteinAppMax':
       return t('onboarding.proteinAppMax', note);
     case 'highProtein':

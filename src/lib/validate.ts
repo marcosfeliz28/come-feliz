@@ -5,7 +5,7 @@ import type { QuietHours } from './reminderPlan';
 import { isValidDateKey } from './dates';
 import { FASTING_HOURS } from './fasting';
 import { safeProductImageUrl } from './foodPlausibility';
-import { calculateGoals } from './nutrition';
+import { calculateGoals, isOwnBodyFatPct } from './nutrition';
 import { MEASUREMENT_KINDS } from './types';
 import type {
   ActivityLevel,
@@ -65,7 +65,8 @@ export function sanitizeProfile(v: unknown, now: Date = new Date()): Profile | n
     weeklyRateKg: v.weeklyRateKg,
     units: v.units,
     ...(oneOf(v.macroStyle, MACRO_STYLES) ? { macroStyle: v.macroStyle } : {}),
-    ...(num(v.bodyFatPct, 3, 60) ? { bodyFatPct: v.bodyFatPct } : {}),
+    // Optional: profiles and backups made before it existed simply have no figure (protein then uses the estimate).
+    ...(isOwnBodyFatPct(v.bodyFatPct) ? { bodyFatPct: v.bodyFatPct } : {}),
   };
 }
 

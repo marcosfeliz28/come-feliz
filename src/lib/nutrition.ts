@@ -149,14 +149,26 @@ export function estimatedBodyFatPct(profile: Pick<Profile, 'sex' | 'weightKg' | 
   return Number.isFinite(raw) ? Math.min(range.max, Math.max(range.min, raw)) : range.max;
 }
 
-/** The body fat protein is calculated with: the profile's own figure when it has one, else the estimate. */
+/** The body-fat figure a person may type in their profile (whole or decimal %): validate.ts and ProfileForm use the same range. */
+export const OWN_BODY_FAT_RANGE = { min: 3, max: 60 } as const;
+
+/** Whether `pct` is a body-fat figure the profile accepts (OWN_BODY_FAT_RANGE). */
+export function isOwnBodyFatPct(pct: unknown): pct is number {
+  return typeof pct === 'number' && Number.isFinite(pct) && pct >= OWN_BODY_FAT_RANGE.min && pct <= OWN_BODY_FAT_RANGE.max;
+}
+
+/**
+ * The body fat protein is calculated with: the profile's own figure when it has one (owner, 7 Dec 2026: lean mass =
+ * weight × (1 − body fat), with the figure as typed, not held to the estimate's range), else the estimate. The ceiling on
+ * total weight (MAX_PROTEIN_G_PER_KG) still caps protein for a very lean person.
+ */
 export function bodyFatPctForProtein(profile: Pick<Profile, 'sex' | 'weightKg' | 'heightCm' | 'birthYear' | 'bodyFatPct'>, now?: Date): number {
-  const own = profile.bodyFatPct;
-  if (typeof own === 'number' && Number.isFinite(own)) {
-    const range = BODY_FAT_RANGE[profile.sex];
-    return Math.min(range.max, Math.max(range.min, own));
-  }
-  return estimatedBodyFatPct(profile, now);
+  return hasOwnBodyFat(profile) ? profile.bodyFatPct : estimatedBodyFatPct(profile, now);
+}
+
+/** Whether the profile carries the person's own body-fat figure (else protein uses the estimate). */
+export function hasOwnBodyFat<P extends Pick<Profile, 'bodyFatPct'>>(profile: P): profile is P & { bodyFatPct: number } {
+  return isOwnBodyFatPct(profile.bodyFatPct);
 }
 
 /**

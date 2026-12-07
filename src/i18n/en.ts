@@ -418,6 +418,9 @@ export const en: Translation = {
     ageError: 'Come Feliz is for people aged {{age}} and over.',
     height: 'Height',
     weight: 'Current weight',
+    bodyFat: 'Body fat',
+    bodyFatHint: 'If you know your body-fat %, protein is calculated on your muscle weight instead of your total weight. Leave it empty and the app estimates it from your weight, height, age and sex.',
+    bodyFatError: 'Enter a percentage between {{min}} and {{max}}, or leave it empty.',
     units: 'Units',
     imperial: 'Pounds & feet',
     metric: 'Kilograms & cm',
@@ -474,6 +477,7 @@ export const en: Translation = {
     fastPace: "Fast pace: keeping your muscle mass and energy may be harder; check how you feel every week.",
     fastPaceOverOnePct: "Fast pace: keeping your muscle mass and energy may be harder; check how you feel every week. For your weight, this pace is more than 1 % of your weight a week.",
     leanMass: "Protein calculated on your estimated lean mass (without body fat).",
+    leanMassOwn: "Protein calculated on your lean mass, using the body-fat % you entered.",
     pregnancy: "If you are pregnant or breastfeeding, these numbers do not apply: your needs change. Talk to a health professional before using them.",
   },
   onboarding: {
