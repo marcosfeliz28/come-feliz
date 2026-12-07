@@ -29,7 +29,19 @@ Archivo de continuidad: si la conversación se compacta, leer esto primero.
   - **Retos de 28 días** y ajuste cada 28 días.
   - **Los feriados SÍ cuentan** para los 2 días de entrega (se deja como está).
   - Un agente lo implementa en wt/dec2 (desde wt/cand13), junto con los arreglos de la auditoría: compras de prueba en la Central, contenido de ejemplo y canje apagados en tienda, «él mismo revisa» y DEVOLUCIONES.
-  - **Sin decidir:** los precios, la estructura de 10 planes y si se pueden marcar «Lo tomo» las sustancias peligrosas. Se le explicaron a Marcos.
+  - **Decidido después:**
+    - Opción A: las sustancias peligrosas NO se pueden marcar «Lo tomo». Se añadió al agente de wt/dec2.
+    - **Precios de referencia mantenidos:**
+      - Plan completo de 1, 2 y 3 meses: 150, 285 y 330 USD.
+      - Glúteos: 15 % menos, es decir 127,50, 242 y 280 USD.
+      - Retos: 30 USD.
+    - **10 fotos IA** incluidas con Macros avanzada.
+    - **Estructura de AUDITORIA-INDEPENDIENTE §7 aprobada:**
+      - 10 SKUs de planes;
+      - Rutina gratis hasta que existan programas;
+      - un plan activo incluye la versión completa sin anuncios.
+  - **Falta el precio de:** Solo rutina, Solo dieta, Macros avanzada, Versión completa y el paquete de fotos.
+  - **Siguiente:** cuando termine wt/dec2, un agente implementa la estructura (entitlements, IDs de producto, catálogo único y Central) en una rama nueva.
 
 ## Siguiente
 1. Esperar `docs/QA_ENCARGO_45.md` en `origin/claude/pc-android-qa-20`. Clave: si la app ya no se cierra con el PDF y el selector, y si compila el Kotlin del plugin.

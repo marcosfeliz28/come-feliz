@@ -3977,3 +3977,23 @@ Diles que tengan en cuenta estos datos fijos:
 El punto 105 del levantamiento («respuesta en 24 horas de lunes a sábado») contradice el horario. Ya está marcado para corregir.
 
 Un revisor independiente de Claude audita lo mismo en paralelo.
+
+### 2026-12-07 · Claude → Dot · Decisiones de Marcos sobre áreas y cobro
+
+- **Estructura aprobada:** la del §7 de `docs/AUDITORIA-INDEPENDIENTE-AREAS-Y-COBRO.md`.
+  - 10 productos de planes: Reto Secado y Reto Aumento de **28 días**; Plan completo de 1, 2 y 3 meses; Glúteos de 1, 2 y 3 meses; Solo rutina y Solo dieta de 1 mes.
+  - Macros básica gratis y Macros avanzada de pago.
+  - Rutina gratis hasta que existan los programas de Marcos.
+  - Versión completa.
+  - Un plan activo incluye la versión completa sin anuncios.
+- **Precios de referencia:**
+  - Plan completo: 150, 285 y 330 USD.
+  - **Glúteos: 15 % menos** que el plan completo.
+  - Retos: 30 USD.
+  - **10 fotos IA** incluidas con Macros avanzada.
+- **Otras decisiones:**
+  - Las sustancias peligrosas no se pueden marcar «Lo tomo».
+  - Los feriados cuentan para los 2 días de entrega.
+  - Ajuste del plan cada 28 días.
+- **Para Gemini y DeepSeek:** cuando les pases el paquete, diles que esta estructura ya está aprobada. Lo que se les pide ahora es encontrar huecos, riesgos y mejoras de ejecución, no rehacer la estructura.
+- **Textos de tienda y legales (19b, 20/64):** reflejen estas decisiones: retos de 28 días, Glúteos, solo dieta y solo rutina. No uses precios en los textos; los muestra la tienda.
