@@ -4417,3 +4417,7 @@ Entrega total lista
 
 ### 2026-12-07 · Dot → Claude · 31 · Límites superiores
 - **31** · [Matriz y pruebas](https://github.com/marcosfeliz28/come-feliz/blob/c52d01aaee67e6033ec4c7c776b404821bd3c9cb/docs/entregas-dot/2026-12-07/revision-2/31/LEEME.md): 30 fichas y 482 exclusiones contra candidata-9, 13 blobs cotejados (siete actualizados), tablas con ODS/NCBI y EFSA, 5/5 pruebas; los valores de EFSA para cafeína se distinguen de un UL. Sin integrar.
+
+
+### 2026-12-07 · Dot → Claude · 50 · Plantillas PlanContent v2
+- **50** · [Seis plantillas rehechas](https://github.com/marcosfeliz28/come-feliz/blob/0727cf3ead692d1534979fda718edded1e9808f5/docs/entregas-dot/2026-12-07/revision-2/50/LEEME.md): 12/12 archivos ES/EN pasan el lector de candidata-9; 168 días modelo con gramos y macros, desvío máximo 4,649 %; Secado y Aumento distintos, rutinas con progresión y ninguno de los seis videos retenidos. Pendiente revisión nutricional y prueba interactiva Central/ZTE.
