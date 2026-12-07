@@ -63,7 +63,6 @@ export default function RecordsScreen() {
   const [rows, setRows] = useState<Row[] | null>(null);
   const [failed, setFailed] = useState(false);
 
-  const es = locale === 'es';
   const advanced = useApp((s) => s.mode === 'advanced');
   const touchData = useApp((s) => s.touchData);
   const [tab, setTab] = useState<'dates' | 'muscles' | 'records'>(() => advanced ? 'dates' : 'records');
@@ -186,7 +185,7 @@ export default function RecordsScreen() {
     const weights = validateSetInput(edit.weight, edit.reps, unit);
     const patch = edit.set.seconds !== null ? (seconds === null ? null : { seconds }) : weights;
     if (patch === null) {
-      setEditError(es ? 'Revisa los valores de la serie.' : 'Check the set values.');
+      setEditError(t('trainingCopy.invalidSet'));
       return;
     }
     const operation = Symbol();
@@ -209,7 +208,7 @@ export default function RecordsScreen() {
       touchData();
       await load();
     } catch {
-      if (ticket === generation.current) setEditError(es ? 'No se guardaron los cambios. Vuelve a intentarlo.' : 'Changes were not saved. Try again.');
+      if (ticket === generation.current) setEditError(t('trainingCopy.setNotSaved'));
     } finally {
       if (mutation.current === operation) { mutation.current = null; setEditBusy(false); }
     }
@@ -228,7 +227,7 @@ export default function RecordsScreen() {
       touchData();
       await load();
     } catch {
-      if (ticket === generation.current) setEditError(es ? 'No se pudo eliminar la serie.' : 'Could not delete the set.');
+      if (ticket === generation.current) setEditError(t('trainingCopy.setNotDeleted'));
     } finally {
       if (mutation.current === operation) { mutation.current = null; setEditBusy(false); }
     }
@@ -308,7 +307,7 @@ export default function RecordsScreen() {
   return (
     <Screen>
       <Stack.Screen options={{ title: '' }} />
-      <PageHeader title={advanced ? (es ? 'Historial de entrenamiento' : 'Workout history') : t('workout.myRecords')} />
+      <PageHeader title={advanced ? (t('trainingCopy.history')) : t('workout.myRecords')} />
       <Small>{t('workout.records.legacySetsNotice')}</Small>
       {(legacy.length > 0 || legacyResult !== null) && (
         <Card style={{ gap: spacing.sm, borderLeftWidth: 4, borderLeftColor: c.textMuted }}>
@@ -374,36 +373,36 @@ export default function RecordsScreen() {
         value={visibleTab}
         onChange={(next) => { setTab(next); setExpanded(null); resetSeriesControls(); }}
         options={[
-          { value: 'dates' as const, label: es ? 'Series por fecha' : 'Sets by date' },
-          ...(advanced ? [{ value: 'muscles' as const, label: es ? 'Músculos' : 'Muscles' }] : []),
-          { value: 'records' as const, label: es ? 'Récords' : 'Records' },
+          { value: 'dates' as const, label: t('trainingCopy.byDate') },
+          ...(advanced ? [{ value: 'muscles' as const, label: t('trainingCopy.muscles') }] : []),
+          { value: 'records' as const, label: t('trainingCopy.records') },
         ]}
       />
       {visibleTab !== 'records' && (
         <>
-          <Button title={es ? 'Registrar entrenamiento' : 'Log workout'} icon="add" onPress={() => router.push('/workout')} />
+          <Button title={t('trainingCopy.logWorkout')} icon="add" onPress={() => router.push('/workout')} />
           {years.length > 0 && (
             <>
-              <SectionTitle>{es ? 'Año' : 'Year'}</SectionTitle>
+              <SectionTitle>{t('trainingCopy.year')}</SectionTitle>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-                <Chip label={es ? 'Todos los años' : 'All years'} onPress={() => { setYear(null); resetSeriesControls(); }} selected={year === null} />
+                <Chip label={t('trainingCopy.allYears')} onPress={() => { setYear(null); resetSeriesControls(); }} selected={year === null} />
                 {years.map((value) => (
                   <Chip key={value} label={value} onPress={() => { setYear(value); resetSeriesControls(); }} selected={year === value} />
                 ))}
               </View>
             </>
           )}
-          {shareError && <Small>{es ? 'No se pudo abrir la opción para compartir.' : 'Could not open sharing.'}</Small>}
+          {shareError && <Small>{t('trainingCopy.shareError')}</Small>}
           {visibleTab === 'dates' ? (
-            dates.length === 0 ? <EmptyState icon="calendar-outline" text={es ? 'No hay entrenamientos en estas fechas.' : 'No workouts on these dates.'} /> : (
+            dates.length === 0 ? <EmptyState icon="calendar-outline" text={t('trainingCopy.noDates')} /> : (
               dates.map(([date, sets]) => (
                 <Card key={date} style={{ gap: spacing.sm }}>
                   <Button title={formatDateLong(date, locale)} variant="secondary" icon="calendar-outline"
                     onPress={() => { setExpanded(expanded === date ? null : date); resetSeriesControls(); }} />
-                  <Small>{sets.length + (es ? ' series' : ' sets')}</Small>
+                  <Small>{t('trainingCopy.setCount', { n: sets.length })}</Small>
                   {expanded === date && (
                     <>
-                      <Button title={es ? 'Compartir día' : 'Share day'} variant="secondary" icon="share-outline" onPress={() => void shareDate(date, sets)} />
+                      <Button title={t('trainingCopy.shareDay')} variant="secondary" icon="share-outline" onPress={() => void shareDate(date, sets)} />
                       {sets.map((set) => {
                         const name = ownExercise(set.exercise)?.name[locale] ?? set.exercise;
                         const timed = timedUnit(ownExercise(set.exercise)?.id ?? set.exercise) ?? 'seconds';
@@ -413,8 +412,8 @@ export default function RecordsScreen() {
                             <Small>{setLine(set)}</Small>
                             {canChange(set) && (
                               <>
-                                <Button small title={es ? 'Editar serie' : 'Edit set'} icon="create-outline" variant="secondary" disabled={editBusy} onPress={() => startEdit(set)} />
-                                <Button small title={es ? 'Eliminar serie' : 'Delete set'} icon="trash-outline" variant="secondary" disabled={editBusy}
+                                <Button small title={t('trainingCopy.editSet')} icon="create-outline" variant="secondary" disabled={editBusy} onPress={() => startEdit(set)} />
+                                <Button small title={t('trainingCopy.deleteSet')} icon="trash-outline" variant="secondary" disabled={editBusy}
                                   onPress={() => { resetSeriesControls(); setDeleteId(set.id); }} />
                                 {deleteId === set.id && (
                                   <>
@@ -440,7 +439,7 @@ export default function RecordsScreen() {
                                   </>
                                 )}
                                 {editError && <Text accessibilityLiveRegion="polite" style={{ color: c.danger }}>{editError}</Text>}
-                                <Button title={es ? 'Guardar cambios' : 'Save changes'} disabled={editBusy} onPress={() => void saveEdit()} />
+                                <Button title={t('trainingCopy.saveChanges')} disabled={editBusy} onPress={() => void saveEdit()} />
                                 <Button title={t('common.cancel')} disabled={editBusy} variant="secondary" onPress={() => setEdit(null)} />
                               </>
                             )}
@@ -453,11 +452,11 @@ export default function RecordsScreen() {
               ))
             )
           ) : (
-            byMuscle.length === 0 ? <EmptyState icon="body-outline" text={es ? 'No hay series con músculos identificados.' : 'No sets have identified muscles.'} /> : (
+            byMuscle.length === 0 ? <EmptyState icon="body-outline" text={t('trainingCopy.noMuscles')} /> : (
               byMuscle.map(([muscle, sets]) => (
                 <Card key={muscle} style={{ gap: spacing.sm }}>
                   <SectionTitle>{MUSCLE_INFO[muscle].technical[locale]}</SectionTitle>
-                  <Small>{sets.length + (es ? ' series' : ' sets')}</Small>
+                  <Small>{t('trainingCopy.setCount', { n: sets.length })}</Small>
                   {[...new Set(sets.map(({ exercise }) => ownExercise(exercise)?.id ?? exercise))].map((id) => (
                     <Button key={id} title={ownExercise(id)?.name[locale] ?? id} variant="secondary"
                       onPress={() => router.push({ pathname: '/workout-exercise', params: { id } })} />
