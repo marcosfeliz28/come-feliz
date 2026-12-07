@@ -183,7 +183,7 @@ export function inspectBackup(data: unknown): BackupInspection {
     recordRows.length + personalRows.length > 0
       ? { ...rawTables, kv: (rawKv as unknown[]).filter((row) => !recordRows.includes(row) && !personalRows.includes(row)) }
       : rawTables;
-  const check = checkBackupTables(tablesForCheck, data.schemaVersion);
+  const check = checkBackupTables(tablesForCheck, data.schemaVersion, (key) => notExported(key) || isPersonalRoutineKey(key));
   if (!check.ok) return { ok: false, reason: 'invalid', detail: check.reason };
   const legacyRow = check.rows.kv.find((row) => row.key === LEGACY_ROUTINES_KV);
   const envelopes = personalRows.map((row) => parseJson((row as { value?: unknown }).value));

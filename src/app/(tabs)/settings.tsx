@@ -11,6 +11,7 @@ import { SettingsHeroLight, SettingsPhotoBand, SettingsRow, SettingsSection, Sys
 import { EdBrand, EdScreen, EdTitle, ED } from '../../components/editorial';
 import { useReducedMotion } from '../../lib/motion';
 import { HIGGSFIELD_ICONS, HIGGSFIELD_OBJECTS, TANDA3_OBJECTS } from '../../components/approvedObjects';
+import { DeleteAllDataModal } from '../../components/DeleteAllDataModal';
 import { Card, DecorImage, Divider, ListRow, SectionTitle, Segmented, Small, SwitchRow } from '../../components/ui';
 import { AI_PROVIDER, BRAND, FEATURES, LEGAL_URLS } from '../../config';
 import { getEntriesInRange, kvDelete, kvGet, kvSet } from '../../db/repo';
@@ -21,6 +22,7 @@ import { aiConsentIsCurrent } from '../../lib/aiConsent';
 import { canKeepSafetyCopy, createBackup, entriesToCsv, inspectBackup, previewLegacyRoutineRestore, RESTORE_NO_SAFETY_COPY } from '../../lib/backup';
 import { LEGACY_ROUTINES_MAX } from '../../lib/legacyRoutines';
 import { setCoachPush } from '../../lib/coachMessages';
+import { deleteAllLocalData, type WipeStep } from '../../lib/deleteAllData';
 import { deviceDataToolsPolicy } from '../../lib/deviceDataPolicy';
 import { todayKey } from '../../lib/dates';
 import { commitAutoBackup, discardAutoBackup, pickJsonFile, readAutoBackup, saveAutoBackup, shareTextFile } from '../../lib/files';
@@ -28,9 +30,12 @@ import { formatDateFull, formatNumber } from '../../lib/format';
 import { libraryAvailable, REPDB_CREDIT, REPDB_URL } from '../../lib/exerciseLibrary';
 import { openPage } from '../../lib/links';
 import { runRestore } from '../../lib/restoreFlow';
+import { discardUndoCopy } from '../../lib/undoRetention';
 import type { AppMode, TextSize } from '../../lib/types';
 import type { WeighFrequency } from '../../lib/weighFrequency';
 import { useApp, useTier } from '../../store/app';
+import { usePlateDraft } from '../../store/plateDraft';
+import { useRecipeDraft } from '../../store/recipeDraft';
 import { usePaqueteThemed } from '../../components/paqueteUnico';
 import { font, spacing, useColors, useScheme } from '../../theme';
 
@@ -79,6 +84,8 @@ export default function SettingsScreen() {
   };
   const [showAdPrivacy, setShowAdPrivacy] = useState(false);
   const [hasUndo, setHasUndo] = useState(false);
+  const [wipeOpen, setWipeOpen] = useState(false);
+  const [wiping, setWiping] = useState(false);
   const [aiConsented, setAiConsented] = useState(false);
   const deviceDataPolicy = deviceDataToolsPolicy();
 
@@ -129,16 +136,21 @@ export default function SettingsScreen() {
     ]);
   };
 
-  const writeBackup = async () => {
-    if (!deviceDataToolsPolicy().available) return;
+  /** Returns whether the copy went through the share sheet (it may still have been cancelled there), not an error. */
+  const writeBackup = async (): Promise<boolean> => {
+    if (!deviceDataToolsPolicy().available) return false;
     try {
       const backup = await createBackup();
-      const share = () => {
-        if (!deviceDataToolsPolicy().available) return;
-        return shareTextFile(`comefeliz-respaldo-${todayKey()}.json`, JSON.stringify(backup), 'application/json', t('settings.exportBackup')).catch((e) => {
+      const share = async (): Promise<boolean> => {
+        if (!deviceDataToolsPolicy().available) return false;
+        try {
+          await shareTextFile(`comefeliz-respaldo-${todayKey()}.json`, JSON.stringify(backup), 'application/json', t('settings.exportBackup'));
+          return true;
+        } catch (e) {
           console.warn(e);
           Alert.alert(t('settings.shareError'));
-        });
+          return false;
+        }
       };
       // The same check a restore makes: a file the app could not load back is never shared silently.
       const check = inspectBackup(backup);
@@ -147,13 +159,74 @@ export default function SettingsScreen() {
           { text: t('common.cancel'), style: 'cancel' },
           { text: t('settings.exportAnyway'), onPress: () => void share() },
         ]);
-        return;
+        return false;
       }
-      await share();
+      return await share();
     } catch (e) {
       console.warn(e);
       Alert.alert(t('settings.shareError'));
+      return false;
     }
+  };
+
+  /** «Borrar todos mis datos de este teléfono»: what goes and what stays, the offer of a copy, then the typed word. */
+  const startWipe = () => {
+    if (!deviceDataToolsPolicy().available) return;
+    Alert.alert(t('settings.wipeTitle'), `${t('settings.wipeWhat')}\n\n${t('settings.wipeServer')}`, [
+      { text: t('common.cancel'), style: 'cancel' },
+      {
+        text: t('settings.wipeBackupFirst'),
+        onPress: () => {
+          void writeBackup().then((done) => {
+            if (done) setWipeOpen(true);
+          });
+        },
+      },
+      { text: t('settings.wipeContinue'), style: 'destructive', onPress: () => setWipeOpen(true) },
+    ]);
+  };
+
+  const wipeEverything = async () => {
+    if (!deviceDataToolsPolicy().available || wiping) return;
+    setWiping(true);
+    const result = await deleteAllLocalData();
+    // What the screens kept in memory: the plate and the recipe being edited, then the session read again from the empty database.
+    usePlateDraft.getState().clear();
+    useRecipeDraft.getState().start();
+    try {
+      await useApp.getState().load();
+      useApp.getState().touchData();
+    } catch (e) {
+      console.warn('Reload after wiping failed', e);
+    }
+    setHasUndo(false);
+    setWiping(false);
+    setWipeOpen(false);
+    if (result.ok) Alert.alert(t('settings.wipeDone'), t('settings.wipeDoneBody'));
+    else Alert.alert(t('settings.wipeTitle'), t('settings.wipePartial', { steps: result.failed.map((step: WipeStep) => t(`settings.wipeStep_${step}`)).join(', ') }));
+    router.replace('/onboarding');
+  };
+
+  /** The copy kept before a restore goes by itself after 30 days; this is the person saying they do not need it. */
+  const dismissUndo = () => {
+    if (!deviceDataToolsPolicy().available) return;
+    Alert.alert(t('settings.undoDismiss'), t('settings.undoDismissBody'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      {
+        text: t('settings.undoDismissConfirm'),
+        style: 'destructive',
+        onPress: async () => {
+          try {
+            await discardUndoCopy();
+            setHasUndo(false);
+            Alert.alert(t('settings.undoDismissDone'));
+          } catch (e) {
+            console.warn('Undo copy not deleted', e);
+            Alert.alert(t('settings.undoDismissFailed'));
+          }
+        },
+      },
+    ]);
   };
 
   /** Validates the file completely, shows what it contains and only then replaces the data. */
@@ -175,6 +248,7 @@ export default function SettingsScreen() {
     const cacheNote = inspection.ignored.food_cache
       ? `\n${t('settings.importCacheSkipped', { count: inspection.ignored.food_cache })}`
       : '';
+    const kvNote = inspection.ignored.kv_unknown_keys ? `\n${t('settings.importKvIgnored', { count: inspection.ignored.kv_unknown_keys })}` : '';
     // Sets and routines are merged, never attributed (src/lib/backup.ts MERGED_UNOWNED_TABLES, legacyRoutines): they
     // come in as «de antes» to add explicitly, and the local ones stay. The routines are said with the real count after
     // merging with this phone (new ones only), and those that would not fit in «Rutinas de antes» are said too.
@@ -196,7 +270,7 @@ export default function SettingsScreen() {
       Alert.alert(t('settings.importBackup'), t('settings.importNoSafetyCopy'));
       return;
     }
-    Alert.alert(t('settings.importBackup'), `${summary}${cacheNote}${profileNote}\n\n${t('settings.importConfirm')}\n\n${t('settings.importSafetyCopy')}`, [
+    Alert.alert(t('settings.importBackup'), `${summary}${cacheNote}${kvNote}${profileNote}\n\n${t('settings.importConfirm')}\n\n${t('settings.importSafetyCopy')}`, [
       { text: t('common.cancel'), style: 'cancel' },
       {
         text: t('common.confirm'),
@@ -579,6 +653,13 @@ export default function SettingsScreen() {
               subtitle={deviceDataPolicy.available ? undefined : t('settings.deviceDataToolsUnavailable')}
               onPress={deviceDataPolicy.available ? undoRestore : undefined}
             />
+            <Divider />
+            <ListRow
+              icon="trash-bin-outline"
+              title={t('settings.undoDismiss')}
+              subtitle={deviceDataPolicy.available ? t('settings.undoRetentionHint') : t('settings.deviceDataToolsUnavailable')}
+              onPress={deviceDataPolicy.available ? dismissUndo : undefined}
+            />
           </>
         )}
         <Divider />
@@ -646,7 +727,22 @@ export default function SettingsScreen() {
             />
           </>
         )}
+        {deviceDataPolicy.available && (
+          <>
+            <Divider />
+            <ListRow icon="trash-outline" title={t('settings.wipeRow')} subtitle={t('settings.wipeRowHint')} onPress={startWipe} />
+            <Divider />
+            <ListRow
+              icon="person-remove-outline"
+              title={t('settings.wipeAccountRow')}
+              subtitle={t('settings.wipeAccountHint')}
+              chevron
+              onPress={() => open(LEGAL_URLS.deleteAccount(locale))}
+            />
+          </>
+        )}
       </Card>
+      <DeleteAllDataModal visible={wipeOpen} busy={wiping} onCancel={() => setWipeOpen(false)} onConfirm={() => void wipeEverything()} />
 
       <Small>{t('settings.dataSources')}</Small>
       {/* The exercise library's credit, as RepDB's licence asks: visible and linked. */}

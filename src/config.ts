@@ -50,6 +50,8 @@ export const LEGAL_URLS = {
   support: (lang: string) => `${API_URL}/support${lang === 'en' ? '?lang=en' : ''}`,
   /** Sources and licences of the food data (Open Food Facts asks for it). */
   data: (lang: string) => `${API_URL}/data${lang === 'en' ? '?lang=en' : ''}`,
+  /** How to delete the account on the server, with or without the app (server/src/pages/legal.ts). */
+  deleteAccount: (lang: string) => `${API_URL}/delete-account${lang === 'en' ? '?lang=en' : ''}`,
 };
 
 export const REVENUECAT = {

@@ -44,3 +44,14 @@ export const coachKeyPin: CoachKeyPin = {
   get: () => SecureStore.getItemAsync(COACH_SEEN, seenOptions),
   set: (key) => SecureStore.setItemAsync(COACH_SEEN, key, seenOptions),
 };
+
+/**
+ * «Borrar todos mis datos de este teléfono» (src/lib/deleteAllData.ts): this phone's chat key and the coach key it
+ * first saw are removed from the secure storage and from memory. A new key is made on the next use of the chat.
+ */
+export async function forgetChatKeys(): Promise<void> {
+  cached = null;
+  const results = await Promise.allSettled([SecureStore.deleteItemAsync(KEY), SecureStore.deleteItemAsync(COACH_SEEN, seenOptions)]);
+  const failed = results.find((r) => r.status === 'rejected');
+  if (failed) throw (failed as PromiseRejectedResult).reason;
+}
