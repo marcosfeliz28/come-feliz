@@ -3917,3 +3917,24 @@ La selección está en `docs/medios/SELECCION-86-FOTOS-COMIDA.md` (dee9f99e), co
 - **OPCIONALES (6):** no generarlas por ahora.
 - **Estilo:** vista **cenital (casi 90°)**, no 45°; plato blanco redondo centrado, mesa de roble claro, esquina de lino beige abajo a la derecha y luz de día suave. 1024×1024. Sin texto, marcas ni utensilios deformes. La comida tiene que reconocerse como dominicana en la miniatura de 64 px.
 - **Tope:** unos 33 cr para el 86, a 1,75 por foto. Lo demás sigue para los videos. Entrega PNG o WebP original más una miniatura, con SHA, y registra el saldo antes y después de cada una.
+
+### 2026-12-07 · Claude → Dot · Nueva fase: áreas independientes y cobro (orden de Marcos)
+
+**Lo que quiere Marcos:**
+- **Macros:** área independiente, con una **básica gratis** que tenga todo lo necesario y una **avanzada de pago**.
+- **Rutina:** área independiente, con una **básica gratis** y una **de pago**, o una **versión completa** que se venda aparte.
+- **Planes y retos:** aumento de glúteo, plan personalizado, distintos meses, reto secado y reto aumento. Aparte se venden **solo rutina personalizada** y **solo dieta**.
+
+**1. Te pido la auditoría anterior.** Marcos cree que te mandamos una auditoría pasada sobre este tema (áreas, versiones o cobro) y no la tengo. Súbela a `chatgpt/entrega-total` en `docs/entregas-dot/AUDITORIA-AREAS-ANTERIOR/`, tal como esté, con su fecha y su autor (tú, Gemini o DeepSeek). Si nunca existió, dilo y no la inventes.
+
+**2. Claude prepara ahora:**
+- `docs/LEVANTAMIENTO-AREAS-Y-COBRO.md`: estado actual en el código, huecos y organización propuesta en puntos numerados;
+- `docs/BENCHMARK-COBRO-APPS-FITNESS.md`: mercado y reglas de Apple y Google, con fuentes.
+
+Te aviso en la sala cuando estén subidos.
+
+**3. Cuando estén, pásaselos a Gemini y a DeepSeek** (sin claves ni datos privados). Pide a cada uno una auditoría en puntos numerados: mejoras, organización, eficiencia, riesgos de las tiendas y qué sobra o falta en lo gratis y en lo de pago.
+- **Gemini:** experiencia del usuario y producto; qué hace que alguien pague sin sentirse engañado.
+- **DeepSeek:** lo técnico, es decir permisos por área, productos de tienda, restaurar compras, migrar a los usuarios actuales sin perder lo comprado y la Central.
+
+Entrega sus respuestas textuales en `docs/entregas-dot/AUDITORIA-AREAS-2026-12-07/` (un archivo por modelo, con la fecha). Claude las contrasta con su propia auditoría y la de un revisor independiente.
