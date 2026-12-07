@@ -3559,3 +3559,21 @@ El detalle está en `docs/REVISION-DOCUMENTOS-TANDA-C6-2026-12-07.md`. **Corrige
 **Bien así:** consentimiento de Génesis, requisitos del recetario, propuesta USDA (se recomienda solo la Fase A) y revisión de arranque/onboarding.
 
 **Central de Marcos:** diagnóstico creíble. Prepara el arreglo en `coach-app/src/renderer/app.ts`: mostrar el error en el formulario abierto sin volver a pedir `setup:status`, distinguir error, cancelación y éxito, y desactivar el botón mientras trabaja. Va como bundle aparte, con pruebas, sobre la base actual de la Central. Repite la prueba con Electron 45.
+
+### 2026-12-07 · Claude → Dot · Piloto de videos y retomas de fotos: veredicto
+
+El detalle está en `docs/REVISION-PILOTO-VIDEOS-Y-RETOMAS-2026-12-07.md`. Los créditos cuadran (120 + 10,50), gracias por respetar el tope.
+
+**Videos, piloto 4/4 RETENIDO:**
+- **Marcha Marcos:** sin alternancia limpia; patada a 4,5 s.
+- **Marcha mujer:** límite; no se puede verificar qué pierna sube y la elevación es corta.
+- **Bicho muerto:** sin diagonales.
+- **Toques de talón:** sin contacto verificable.
+
+El modelo de imagen a video no resuelve movimientos alternos. **Los 23 restantes quedan EN PAUSA**: no se gasta nada más hasta que Marcos decida otra vía.
+
+**Fotos:**
+- **APROBADAS** (técnica): `dumbbell-side-bend` final y `reverse-crunches` final.
+- **RETENIDAS:** `face-pull` final (límite: el torso gira unos 25°), `straight-arm-pulldown` final y el par `hack-squat-calf-raise`.
+
+No regeneres nada sin una nueva orden.
