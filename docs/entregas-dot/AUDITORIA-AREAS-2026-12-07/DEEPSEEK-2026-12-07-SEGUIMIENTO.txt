@@ -1,0 +1,183 @@
+DeepSeek · Seguimiento posterior a la aprobación · 2026-12-07
+Fuente: https://chat.deepseek.com/a/chat/s/9b75c79e-3ab9-4947-abd9-62a33a99a0ba
+Respuesta visible completa; no es evidencia de QA ni de aprobación de tiendas.
+
+Crítica — Catálogo definitivo contra productos existentes y estructura fija.
+
+Riesgo: el Levantamiento (puntos 1, 19 y 90) muestra productos con duraciones antiguas (_16, retos de 21 días) y advierte que identificador y tipo no se cambian después. La estructura fija pide retos de 28 días, Plan completo y Glúteos de 1–3 meses, y Solo rutina/Solo dieta de 1 mes. Crear primero y corregir después es irreversible.
+
+Cambio mínimo compatible: congelar por escrito la lista de los 10 identificadores con su duración fija antes de crear nada; no crear _16; mantener los IDs existentes y fijar la duración en servidor; actualizar el contenido de retos a 28 días.
+
+Prueba de aceptación: documento de catálogo con exactamente 10 IDs y duraciones; consolas y RevenueCat coinciden; no existe _16; la ficha muestra 28 días.
+
+No verificado: estado real de App Store Connect, Play Console y RevenueCat; si algún producto ya existe en sandbox.
+
+Crítica — Créditos de 10 fotos IA sin regla de idempotencia, acumulación y reembolso.
+
+Riesgo: duplicar créditos al restaurar o reinstalar, no revocarlos tras reembolso, o acumular sin decisión. El Levantamiento (punto 34) dice que las fotos se llevan por compra, pero no fija la regla de los 10 incluidos.
+
+Cambio mínimo compatible: libro de créditos por compra en servidor con clave idempotente; restaurar solo lee, nunca concede; reembolso marca y no devuelve; política escrita de 10 por compra, sin asumir frecuencia ni acumulación (decidirla y documentarla, no inventarla).
+
+Prueba de aceptación: restaurar dos veces deja el mismo saldo; reembolso no aumenta créditos; reinstalar conserva saldo; dos compras se comportan según la política documentada.
+
+No verificado: comportamiento actual del servidor y de RevenueCat con créditos.
+
+Crítica — «Sin anuncios mientras el plan con coach esté activo» sin vencimiento ni retorno definido.
+
+Riesgo: que los anuncios no vuelvan nunca, que vuelvan a mitad de sesión o que el permiso se confunda con la Versión completa. El Levantamiento (puntos 32–34) no describe este caso condicionado.
+
+Cambio mínimo compatible: derivar ads.off de la fecha de fin del servicio de plan activo; al vencer, los anuncios vuelven en la siguiente sesión; sin gracia no definida; mostrar fecha de fin al usuario.
+
+Prueba de aceptación: plan activo → sin anuncios; plan vence → anuncios vuelven; restaurar no extiende la fecha.
+
+No verificado: cómo calcula hoy el servidor «plan activo».
+
+Crítica — Restauración de planes no renovables y consumibles.
+
+Riesgo: el usuario reinstala y pierde el plan; «Restaurar compras» no aplica a suscripciones no renovables ni a consumibles. El Levantamiento (puntos 34–36) solo describe restauración clara para herramientas.
+
+Cambio mínimo compatible: acceso a planes por cuenta Apple/Google vinculada y relectura en servidor; «Restaurar compras» solo para herramientas; texto explícito de que los planes se recuperan con la cuenta.
+
+Prueba de aceptación: reinstalar con la misma cuenta muestra los planes; con otra cuenta no; no se duplica el servicio.
+
+No verificado: comportamiento de RevenueCat con no renovables en este flujo.
+
+Alta — Reembolsos y acceso al plan.
+
+Riesgo: plan entregado y reembolsado sigue con chat o Central sin marca; el Levantamiento (punto 85) dice que el webhook ya aplica reembolsos, pero no que la Central lo destaque ni que el chat se corte.
+
+Cambio mínimo compatible: el webhook marca el servicio como reembolsado; la Central lo resalta; el chat deja de ser elegible según la política; los datos se conservan y se pueden exportar.
+
+Prueba de aceptación: reembolso → estado reembolsado visible; chat no elegible; datos visibles y exportables.
+
+No verificado: reembolsos parciales de Google y su efecto en el servicio.
+
+Alta — Ajuste cada 28 días frente a duraciones de 1, 2 y 3 meses.
+
+Riesgo: desfase entre «mes» y 28 días; ajustes faltantes o sobrantes. El Levantamiento (punto 46) ya advierte que mes calendario no es 4 semanas.
+
+Cambio mínimo compatible: fijar hitos de ajuste en día 28, 56 y 84 desde el inicio del plan, no por mes calendario.
+
+Prueba de aceptación: plan de 1 mes tiene 1 ajuste; de 2 meses, 2; de 3 meses, 3.
+
+No verificado: planificador actual de ajustes.
+
+Alta — SLA de 2 días laborables con feriados y formulario incompleto.
+
+Riesgo: incumplir el plazo, generar devoluciones o discutir cuándo empieza a contar. El Levantamiento (puntos 23 y 52) fija el plazo, pero no el calendario de feriados ni el efecto de un formulario incompleto.
+
+Cambio mínimo compatible: calendario de feriados de RD configurado; el reloj inicia solo con pago y formulario completo; si falta uno, se pausa y la Central muestra el motivo; sábado y domingo no cuentan como laborables.
+
+Prueba de aceptación: pago sábado + formulario lunes → vence miércoles; feriado martes → vence jueves; formulario incompleto no avanza la cuenta.
+
+No verificado: fuente oficial de feriados y si la Central ya distingue ambos requisitos.
+
+Alta — Horario de atención frente a textos que prometen 24 horas o WhatsApp diario.
+
+Riesgo: prometer disponibilidad que no existe; el Levantamiento (puntos 47 y 105) detecta «24 a 48 horas» y «WhatsApp todos los días», incompatibles con L–V 9–18, sábado 9–12 y domingo libre.
+
+Cambio mínimo compatible: un solo texto en ficha, chat, PDF y Central con el horario fijo; auto-respuesta fuera de horario; eliminar «24 horas» y «todos los días».
+
+Prueba de aceptación: todas las pantallas muestran el mismo horario; auto-respuesta fuera de horario; ninguna mención a 24 horas.
+
+No verificado: copy actual en todas las pantallas y PDF.
+
+Alta — Versión completa cuando Rutina es gratis hasta que estén los programas.
+
+Riesgo: vender un permiso de Rutina Avanzada que aún no entrega nada, con riesgo de rechazo o reembolso. El Levantamiento (puntos 57–60) describe Rutina Avanzada, pero la estructura fija dice Rutina gratis hasta que estén los programas.
+
+Cambio mínimo compatible: definir en la ficha qué concede hoy la Versión completa (Macros Avanzada y sin anuncios mientras el plan con coach esté activo) y no prometer Rutina Avanzada hasta que exista; la pantalla de compra enumera solo lo activo.
+
+Prueba de aceptación: la pantalla de compra no promete funciones futuras; lo listado coincide con lo entregado.
+
+No verificado: decisión de producto sobre qué incluye la Versión completa al lanzar.
+
+Alta — Sustancias peligrosas y acción «Lo tomo».
+
+Riesgo: que la interfaz siga registrando consumo o sugiera ingesta; la estructura fija pide solo información. El Levantamiento (punto 26) describe «Mis suplementos» sin detallar esta acción.
+
+Cambio mínimo compatible: retirar la acción «Lo tomo»; dejar la ficha informativa y «Mis suplementos» como lista; revisar textos para que no indiquen consumo.
+
+Prueba de aceptación: no existe botón «Lo tomo»; no se registra ingesta; textos revisados.
+
+No verificado: UI actual de Suplementos.
+
+Media — Permisos por área y no creación de productos viejos.
+
+Riesgo: arrastrar basic, plus y coach, que mezclan áreas y contradicen la estructura fija. El Levantamiento (puntos 40, 70–72) ya lo advierte.
+
+Cambio mínimo compatible: matriz macros.advanced, training.advanced, ads.off, photo.ai; la Versión completa concede macros, training y ads; adaptador desde RevenueCat; no crear comefeliz_basic, _plus ni _coach.
+
+Prueba de aceptación: matriz documentada; restaurar mapea correctamente; no existen productos viejos en tiendas.
+
+No verificado: configuración actual de RevenueCat.
+
+Media — Lanzamiento por fase sin cambiar la estructura.
+
+Riesgo: abrir 10 planes, retos y herramientas a la vez con QA insuficiente.
+
+Cambio mínimo compatible: fase 1 herramientas y retos de entrega inmediata; fase 2 Plan completo y Glúteos con formulario y 2 días laborables; fase 3 Solo rutina y Solo dieta de 1 mes. Sin sustituir productos ni plazos.
+
+Prueba de aceptación: cada fase tiene subconjunto de catálogo, QA y rollback definidos.
+
+No verificado: capacidad real del equipo y fechas.
+
+Media — QA sintética defensiva para permisos, créditos y reembolsos.
+
+Riesgo: no cubrir restauración doble, reinstalación, dos cuentas, reembolso, vencimiento de plan, retorno de anuncios, feriados y formulario incompleto.
+
+Cambio mínimo compatible: matriz de casos en sandbox con datos sintéticos, sin producción; registrar resultado por caso.
+
+Prueba de aceptación: todos los casos pasan y quedan registrados; ningún caso usa datos reales.
+
+No verificado: acceso a sandbox y disponibilidad de casos.
+
+Media — Preservación de datos cuando una herramienta pasa a pago.
+
+Riesgo: borrar o bloquear datos de quien usaba gratis revisión semanal, ayuno, medidas o rutinas por encima del tope. El Levantamiento (puntos 59 y 80) pide no borrar y permitir exportar.
+
+Cambio mínimo compatible: lectura y exportación conservadas; aviso previo; bloqueo solo para seguir usando, no para ver.
+
+Prueba de aceptación: usuario antiguo ve y exporta sus datos; nada se borra; el aviso aparece antes del cambio.
+
+No verificado: modelo de datos actual y mecanismo de exportación.
+
+Media — Glúteos 15 % por debajo sin publicar cifras.
+
+Riesgo: filtrar la cifra en textos o mostrar precios inconsistentes entre tiendas.
+
+Cambio mínimo compatible: precio calculado en tienda, no en copy; sin «15 %» en la interfaz; la Central solo muestra la relación, no la cifra.
+
+Prueba de aceptación: ninguna pantalla muestra «15 %»; el precio coincide con la tienda.
+
+No verificado: configuración de precios por región.
+
+Baja — Retos de 28 días con contenido de ejemplo de 21 días.
+
+Riesgo: contenido incompleto o desalineado con la duración fija. El Levantamiento (punto 24) dice que hoy hay solo ejemplo-1.
+
+Cambio mínimo compatible: actualizar y validar el contenido a 28 días antes de encender la compra.
+
+Prueba de aceptación: contenido de 28 días revisado y aprobado.
+
+No verificado: estado real del contenido.
+
+Baja — Solo rutina y Solo dieta de 1 mes con scope.
+
+Riesgo: que el chat y la Central no los reconozcan por no ser plan clásico. El Levantamiento (puntos 44 y 74) propone kind='plan' más scope.
+
+Cambio mínimo compatible: mantener kind='plan', añadir scope y etiqueta en Central; chat elegible según servicio.
+
+Prueba de aceptación: la compra crea servicio con scope; el chat abre; la Central muestra la etiqueta.
+
+No verificado: esquema actual y reglas de elegibilidad del chat.
+
+Baja — Moneda y precios en República Dominicana.
+
+Riesgo: prometer pesos cuando las tiendas parecen cobrar en USD. El Benchmark (§2.2) y el Levantamiento (punto 91) lo dejan como no verificado.
+
+Cambio mínimo compatible: planificar en USD y revisar en cada consola antes de publicar textos de precio.
+
+Prueba de aceptación: el precio mostrado coincide con la tienda; no se promete DOP.
+
+No verificado: moneda real de las tiendas dominicanas.
