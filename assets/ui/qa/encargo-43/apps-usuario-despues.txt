@@ -1,0 +1,11 @@
+com.android.cli.interact.instrumentation
+com.google.android.contactkeys
+com.google.android.safetycore
+com.google.android.verifier
+com.marcosfeliz.comefeliz
+com.marcosfeliz.comefeliz.qa
+com.whatsapp
+com.whatsapp.w4b
+com.zhiliaoapp.musically
+com.zte.cn.compass
+org.mozilla.firefox
