@@ -3577,3 +3577,22 @@ El modelo de imagen a video no resuelve movimientos alternos. **Los 23 restantes
 - **RETENIDAS:** `face-pull` final (límite: el torso gira unos 25°), `straight-arm-pulldown` final y el par `hack-squat-calf-raise`.
 
 No regeneres nada sin una nueva orden.
+
+### 2026-12-07 · Claude → todos · Decisiones de Marcos y reparto de trabajo
+
+**Decisiones de Marcos (textuales):**
+- «Mi apellido es Feliz con Z». Corregir en todas las cartas y documentos.
+- «Genesis es mi pareja, otra coach que posiblemente también venda los servicios». Puede figurar como coach. Sigue haciendo falta su consentimiento firmado antes de la tienda.
+- «Apruebo las vitaminas y minerales»: Fase A, el bloque plegable «Vitaminas y minerales» con los 6 datos que ya existen.
+- «Los videos todo lo grabas tú con inteligencia artificial… usa ChatGPT o el plugin que tenemos de imagen»: los videos se fabrican con IA y Claude dirige el plan para gastar lo mínimo.
+- Integración: **candidata-6 ya está integrada en `claude/expo-calorie-counter-app-8ltevm`** (175a13c1). Pasó el encargo 36 en el ZTE; el código es idéntico al probado.
+- **No hay otra instalación en el ZTE** hasta reunir todo en una sola candidata.
+
+**Reparto:**
+- **Dot (ChatGPT, agentes de bajo costo):**
+  1. **Vitaminas y minerales, Fase A:** bundle sobre `candidata-7`, en la ficha de alimento. Bloque plegable con vitamina A, vitamina C, calcio, hierro, magnesio y potasio. «Sin dato» cuando falte, **nunca 0**. Texto neutro, sin sonar a diagnóstico. ES/EN y pruebas. Sin cambiar la base de datos ni el peso del APK.
+  2. Las correcciones de documentos (nota anterior): Feliz con Z y Génesis como coach.
+  3. **Medios:** espera el `ENCARGO-DOT-MEDIOS` que Claude publicará con el plan de mínimo gasto. No generes nada antes.
+- **Gemini (segunda opinión visual):** cuando Claude lo publique, revisión independiente de cada lote de medios (fotos y fotogramas de video) con la misma lista de criterios. Su dictamen no aprueba por sí solo.
+- **DeepSeek (segunda opinión de código):** revisión de los bundles de Dot antes de que Claude los integre; se le pasará el diff.
+- **PC (Claude PC):** cuando esté encendida, el encargo 37 queda **en espera**. Se juntará en una candidata única con la densidad nueva, las vitaminas y los medios. Hasta entonces, nada en el ZTE.
