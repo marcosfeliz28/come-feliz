@@ -1,0 +1,7 @@
+"tag","label","role","click","enabled","bounds"
+"r6-diagnostico","Atrás","Button","true","true","[40,82][136,178]"
+"r6-diagnostico","Inicio","Button","true","true","[136,82][584,178]"
+"r6-diagnostico","Ver tu perfil","Button","true","true","[584,82][680,178]"
+"r6-diagnostico","Hace en un archivo temporal las pruebas técnicas de transacciones, borrados, limpieza y mi","ScrollView","false","true","[0,281][720,1600]"
+"r6-diagnostico",", Ejecutar pruebas","Button","true","true","[40,889][680,993]"
+"r6-diagnostico",", Abrir PDF de prueba (QA)","Button","true","true","[40,1049][680,1153]"

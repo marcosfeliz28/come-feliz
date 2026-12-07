@@ -1,0 +1,7 @@
+"tag","label","role","click","enabled","bounds"
+"r4-registrar-serie","Atrás","Button","true","true","[40,82][136,178]"
+"r4-registrar-serie","Inicio","Button","true","true","[136,82][584,178]"
+"r4-registrar-serie","Ver tu perfil","Button","true","true","[584,82][680,178]"
+"r4-registrar-serie","Empuja el piso para ponerte de pie. Consejos Errores comunes • Despegar los talones. • Jun","ScrollView","false","true","[0,186][720,1600]"
+"r4-registrar-serie","Añadir a favoritos","Button","true","true","[40,956][680,1052]"
+"r4-registrar-serie",", Cerrar registro","Button","true","true","[40,1068][680,1172]"

@@ -1,0 +1,8 @@
+"tag","label","role","click","enabled","bounds"
+"r3b-ficha-abajo","Atrás","Button","true","true","[40,82][136,178]"
+"r3b-ficha-abajo","Inicio","Button","true","true","[136,82][584,178]"
+"r3b-ficha-abajo","Ver tu perfil","Button","true","true","[584,82][680,178]"
+"r3b-ficha-abajo","Empuja el piso para ponerte de pie. Consejos Errores comunes • Despegar los talones. • Jun","ScrollView","false","true","[0,186][720,1600]"
+"r3b-ficha-abajo","Añadir a favoritos","Button","true","true","[40,956][680,1052]"
+"r3b-ficha-abajo",", Registrar","Button","true","true","[40,1068][680,1172]"
+"r3b-ficha-abajo",", Añadir a una rutina","Button","true","true","[40,1220][680,1324]"
