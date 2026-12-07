@@ -1,0 +1,828 @@
+{
+  "consulta": "2026-12-07",
+  "alcance": "30 IDs exactos del punto 29 en el mismo orden; clasificación documental para revisión clínica y editorial. Referencias DRI de EE. UU./Canadá y FDA de EE. UU.",
+  "sha256Punto31V2": "88d9ee615cde67de6179d972bf66b65c1ecadfbdd6a9bd0b7a3138c799fc13bb",
+  "estadoDefiniciones": {
+    "ul_oficial": "Valor DRI aplicable al nutriente, edad, etapa vital y procedencia indicados",
+    "no_establecido": "La evaluación oficial consultada no fijó un UL en el alcance evaluado",
+    "no_verificado": "No se confirmó un UL oficial para el ingrediente o la forma exacta; no implica inexistencia ni seguridad",
+    "no_aplicable": "El ID describe una mezcla o una forma sin campo UL propio; los datos de la clase o componentes se mantienen aparte"
+  },
+  "fuentes": {
+    "ODS": {
+      "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+      "seccion": "Tabla 1 y seguridad de cada ingrediente. Para mezclas, Selected Ingredients.",
+      "name": "NIH ODS · Exercise and Athletic Performance"
+    },
+    "P": {
+      "name": "NASEM / NCBI Bookshelf · tablas DRI de macronutrientes",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK545442/?report=reader",
+      "seccion": "Recommended Dietary Allowances and Adequate Intakes, Total Water and Macronutrients; y Acceptable Macronutrient Distribution Ranges. No son límites para fórmulas proteicas ni aminoácidos aislados; fuente marco, no ensayo de producto."
+    },
+    "C": {
+      "name": "NASEM / NCBI Bookshelf · tablas DRI de macronutrientes",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK545442/?report=reader",
+      "seccion": "Recommended Dietary Allowances and Adequate Intakes, Total Water and Macronutrients, nota de azúcares añadidos. No establece un UL de producto para geles, dextrosa o maltodextrina."
+    },
+    "D": {
+      "url": "https://ods.od.nih.gov/healthinformation/nutrientrecommendations.aspx",
+      "seccion": "Tablas DRI y distinción de Daily Values",
+      "name": "NIH ODS · Nutrient Recommendations"
+    },
+    "FDA": {
+      "url": "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much",
+      "seccion": "Daily Caffeine Consumption for Most Adults",
+      "name": "FDA · Spilling the Beans: How Much Caffeine Is Too Much?"
+    },
+    "NASEM": {
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK545430/",
+      "seccion": "NASEM 2019, Sodium and Potassium, indicadores de toxicidad",
+      "name": "NASEM 2019 · Dietary Reference Intakes for Sodium and Potassium"
+    },
+    "E": {
+      "name": "NASEM 2019 / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK545442/?report=reader",
+      "seccion": "Dietary Reference Intakes (DRIs): Tolerable Upper Intake Levels, Elements"
+    },
+    "Mg": {
+      "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/",
+      "seccion": "Tabla 3",
+      "name": "NIH ODS · Magnesium, Health Professional"
+    },
+    "Ca": {
+      "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+      "seccion": "Tabla 3",
+      "name": "NIH ODS · Calcium, Health Professional"
+    },
+    "Ph": {
+      "name": "NASEM 2019 / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK545442/?report=reader",
+      "seccion": "UL Elements, columna Phosphorus (g/d), corroboración ODS ficha de fósforo, tabla 3"
+    },
+    "EFSA": {
+      "name": "EFSA · opinión científica sobre cafeína (2015)",
+      "url": "https://www.efsa.europa.eu/en/topics/topic/caffeine",
+      "seccion": "FAQ: How much caffeine is it safe to consume? Opinión EFSA Journal 13(5):4102, doi 10.2903/j.efsa.2015.4102; el portal EFSA enlaza al texto de la opinión."
+    }
+  },
+  "componentes": {
+    "magnesio": {
+      "estado": "ul_oficial",
+      "unidad": "mg/día",
+      "alcance": "magnesio elemental de suplementos y medicamentos; excluye el presente de forma natural en alimentos y bebidas",
+      "grupos": [
+        {
+          "poblacion": "0–12 meses: sin UL establecido",
+          "valor": null
+        },
+        {
+          "poblacion": "1–3 años",
+          "valor": 65
+        },
+        {
+          "poblacion": "4–8 años",
+          "valor": 110
+        },
+        {
+          "poblacion": "9+ años; embarazo y lactancia 14–50 años",
+          "valor": 350
+        }
+      ],
+      "fuentes": [
+        "Mg"
+      ],
+      "registroPrevio": {
+        "id": "magnesium",
+        "upperLimit": {
+          "value": 350,
+          "unit": "mg/día",
+          "scope": "magnesio de suplementos y medicamentos",
+          "ages": "19+",
+          "fuente": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/"
+        }
+      },
+      "evidenciaTabla": {
+        "fuente": "Mg",
+        "fechaActualizacionOPublicacion": "2026-01-06",
+        "citaLiteralEncabezado": "Tolerable Upper Intake Levels (ULs) for Supplemental Magnesium",
+        "celdasNumericasUnicas": [
+          65,
+          110,
+          350
+        ],
+        "unidadEnTabla": "mg"
+      }
+    },
+    "calcio": {
+      "estado": "ul_oficial",
+      "unidad": "mg/día",
+      "alcance": "calcio total de alimentos, bebidas y suplementos",
+      "grupos": [
+        {
+          "poblacion": "0–6 meses",
+          "valor": 1000
+        },
+        {
+          "poblacion": "7–12 meses",
+          "valor": 1500
+        },
+        {
+          "poblacion": "1–8 años",
+          "valor": 2500
+        },
+        {
+          "poblacion": "9–18 años; embarazo y lactancia 14–18",
+          "valor": 3000
+        },
+        {
+          "poblacion": "19–50 años; embarazo y lactancia 19–50",
+          "valor": 2500
+        },
+        {
+          "poblacion": "51+ años",
+          "valor": 2000
+        }
+      ],
+      "fuentes": [
+        "Ca"
+      ],
+      "registroPrevio": {
+        "id": "calcium",
+        "upperLimit": {
+          "byAge": [
+            {
+              "ages": "19–50",
+              "value": 2500
+            },
+            {
+              "ages": "51+",
+              "value": 2000
+            }
+          ],
+          "unit": "mg/día",
+          "scope": "ingesta total de alimentos, bebidas y suplementos",
+          "fuente": "https://ods.od.nih.gov/factsheets/Calcium-Consumer/"
+        }
+      },
+      "evidenciaTabla": {
+        "fuente": "Ca",
+        "fechaActualizacionOPublicacion": "2026-06-22",
+        "citaLiteralEncabezado": "Tolerable Upper Intake Levels (ULs) for Calcium",
+        "celdasNumericasUnicas": [
+          1000,
+          1500,
+          2500,
+          3000,
+          2000
+        ],
+        "unidadEnTabla": "mg"
+      }
+    },
+    "fosforo": {
+      "estado": "ul_oficial",
+      "unidad": "mg/día",
+      "alcance": "fósforo total de alimentos, bebidas y suplementos",
+      "grupos": [
+        {
+          "poblacion": "0–12 meses: sin UL establecido",
+          "valor": null
+        },
+        {
+          "poblacion": "1–8 y 71+ años",
+          "valor": 3000
+        },
+        {
+          "poblacion": "9–70 años, salvo embarazo; lactancia 14–50",
+          "valor": 4000
+        },
+        {
+          "poblacion": "embarazo 14–50 años",
+          "valor": 3500
+        }
+      ],
+      "fuentes": [
+        "Ph"
+      ],
+      "evidenciaTabla": {
+        "fuente": "Ph",
+        "fechaActualizacionOPublicacion": "2019",
+        "citaLiteralEncabezado": "Phosphorus (g/d)",
+        "celdasNumericasUnicas": [
+          3,
+          4,
+          3.5
+        ],
+        "unidadEnTabla": "g/d"
+      }
+    },
+    "cloruro": {
+      "estado": "ul_oficial",
+      "unidad": "g/día",
+      "alcance": "cloruro total, no masa de cloruro de sodio; DRI IOM reportada en tablas NASEM",
+      "grupos": [
+        {
+          "poblacion": "0–12 meses: sin UL establecido",
+          "valor": null
+        },
+        {
+          "poblacion": "1–3 años",
+          "valor": 2.3
+        },
+        {
+          "poblacion": "4–8 años",
+          "valor": 2.9
+        },
+        {
+          "poblacion": "9–13 años",
+          "valor": 3.4
+        },
+        {
+          "poblacion": "14+ años; embarazo y lactancia 14–50",
+          "valor": 3.6
+        }
+      ],
+      "fuentes": [
+        "E"
+      ],
+      "evidenciaTabla": {
+        "fuente": "E",
+        "fechaActualizacionOPublicacion": "2019",
+        "citaLiteralEncabezado": "Chloride (g/d)",
+        "celdasNumericasUnicas": [
+          2.3,
+          2.9,
+          3.4,
+          3.6
+        ],
+        "unidadEnTabla": "g/d"
+      }
+    },
+    "sodio": {
+      "estado": "no_establecido",
+      "upperLimit": null,
+      "alcance": "sodio total para población aparentemente sana, NASEM 2019; CDRR es referencia distinta",
+      "fuentes": [
+        "NASEM",
+        "E"
+      ]
+    },
+    "potasio": {
+      "estado": "no_establecido",
+      "upperLimit": null,
+      "alcance": "potasio en población aparentemente sana, NASEM 2019; la falta de UL no cubre riesgo renal o medicamentos",
+      "fuentes": [
+        "NASEM",
+        "E"
+      ]
+    }
+  },
+  "fichas": [
+    {
+      "id": "creatine",
+      "estado": "no_verificado",
+      "upperLimit": null,
+      "alcance": "Creatina; la evidencia de ODS se centra en monohidrato",
+      "nota": "Se reutiliza V2. ODS aporta protocolos estudiados de carga y mantenimiento. La ficha no fija un UL por edad ni etapa vital.",
+      "fuentes": [
+        "ODS"
+      ],
+      "componentes": [],
+      "doseKindInventario": "studied",
+      "registroPrevio": {
+        "id": "creatine",
+        "upperLimit": null,
+        "reason": "La ficha ODS sobre deporte describe protocolos estudiados, sin establecer UL. Separar carga de mantenimiento en el texto de evidencia para monohidrato.",
+        "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+      }
+    },
+    {
+      "id": "caffeine",
+      "estado": "no_verificado",
+      "upperLimit": null,
+      "alcance": "Cafeína de todas las fuentes",
+      "nota": "FDA (observación en adultos) y EFSA (evaluación de seguridad en poblaciones específicas) no han fijado un UL DRI para cafeína. Las referencias no son una recomendación de uso ni se extrapolan entre poblaciones.",
+      "fuentes": [
+        "FDA",
+        "ODS",
+        "EFSA"
+      ],
+      "componentes": [],
+      "doseKindInventario": "reference",
+      "referenciaNoUL": [
+        {
+          "tipo": "observacion_FDA",
+          "valor": 400,
+          "unidad": "mg/día",
+          "poblacion": "mayoría de adultos",
+          "alcance": "cafeína de todas las fuentes"
+        },
+        {
+          "tipo": "evaluacion_EFSA_2015",
+          "valor": 200,
+          "unidad": "mg/día",
+          "poblacion": "embarazo",
+          "alcance": "ingesta habitual desde todas las fuentes; no UL ni indicación de tomar cafeína"
+        },
+        {
+          "tipo": "evaluacion_EFSA_2015",
+          "valor": 200,
+          "unidad": "mg/día",
+          "poblacion": "lactancia",
+          "alcance": "opinión original: consumo habitual hasta 200 mg/día, o toma única hasta 200 mg; no UL"
+        },
+        {
+          "tipo": "nivel_EFSA_propuesto",
+          "valor": 3,
+          "unidad": "mg/kg/día",
+          "poblacion": "niños y adolescentes",
+          "alcance": "nivel propuesto a partir de evidencia limitada; no UL ni recomendación de consumo"
+        }
+      ]
+    },
+    {
+      "id": "whey-protein",
+      "estado": "no_aplicable",
+      "upperLimit": null,
+      "alcance": "Proteína de suero, fuente de la proteína total",
+      "nota": "La DRI evalúa proteína dietaria total y no pudo establecer su UL. RDA y rango de distribución de macronutrientes no son UL de esta forma. La fuente de macronutrientes clasifica ingestas y rangos, no fija un UL específico para esta ficha.",
+      "fuentes": [
+        "P",
+        "D"
+      ],
+      "componentes": [],
+      "doseKindInventario": "studied"
+    },
+    {
+      "id": "casein",
+      "estado": "no_aplicable",
+      "upperLimit": null,
+      "alcance": "Proteína de caseína, fuente de la proteína total",
+      "nota": "La DRI evalúa proteína dietaria total y no pudo establecer su UL. RDA y rango de distribución de macronutrientes no son UL de esta forma. La fuente de macronutrientes clasifica ingestas y rangos, no fija un UL específico para esta ficha.",
+      "fuentes": [
+        "P",
+        "D"
+      ],
+      "componentes": [],
+      "doseKindInventario": "reference"
+    },
+    {
+      "id": "soy-protein",
+      "estado": "no_aplicable",
+      "upperLimit": null,
+      "alcance": "Proteína de soja, fuente de la proteína total",
+      "nota": "La DRI evalúa proteína dietaria total y no pudo establecer su UL. RDA y rango de distribución de macronutrientes no son UL de esta forma. La fuente de macronutrientes clasifica ingestas y rangos, no fija un UL específico para esta ficha.",
+      "fuentes": [
+        "P",
+        "D"
+      ],
+      "componentes": [],
+      "doseKindInventario": "reference"
+    },
+    {
+      "id": "pea-protein",
+      "estado": "no_aplicable",
+      "upperLimit": null,
+      "alcance": "Proteína de guisante, fuente de la proteína total",
+      "nota": "La DRI evalúa proteína dietaria total y no pudo establecer su UL. RDA y rango de distribución de macronutrientes no son UL de esta forma. La fuente de macronutrientes clasifica ingestas y rangos, no fija un UL específico para esta ficha.",
+      "fuentes": [
+        "P",
+        "D"
+      ],
+      "componentes": [],
+      "doseKindInventario": "reference"
+    },
+    {
+      "id": "rice-protein",
+      "estado": "no_aplicable",
+      "upperLimit": null,
+      "alcance": "Proteína de arroz, fuente de la proteína total",
+      "nota": "La DRI evalúa proteína dietaria total y no pudo establecer su UL. RDA y rango de distribución de macronutrientes no son UL de esta forma. La fuente de macronutrientes clasifica ingestas y rangos, no fija un UL específico para esta ficha.",
+      "fuentes": [
+        "P",
+        "D"
+      ],
+      "componentes": [],
+      "doseKindInventario": "reference"
+    },
+    {
+      "id": "beta-alanine",
+      "estado": "no_verificado",
+      "upperLimit": null,
+      "alcance": "Beta-alanina suplementaria",
+      "nota": "Los protocolos y datos de tolerabilidad de ODS no fijan un UL por edad, embarazo o lactancia.",
+      "fuentes": [
+        "ODS"
+      ],
+      "componentes": [],
+      "doseKindInventario": "reference"
+    },
+    {
+      "id": "sodium-bicarbonate",
+      "estado": "no_verificado",
+      "upperLimit": null,
+      "alcance": "Bicarbonato de sodio como ingrediente deportivo",
+      "nota": "ODS describe protocolos y efectos adversos. NASEM 2019 no establece UL de sodio en población aparentemente sana. Su CDRR se refiere a sodio total y no se convierte a un UL del bicarbonato.",
+      "fuentes": [
+        "ODS",
+        "NASEM"
+      ],
+      "componentes": [
+        "sodio"
+      ],
+      "doseKindInventario": "none"
+    },
+    {
+      "id": "beet-root-powder",
+      "estado": "no_verificado",
+      "upperLimit": null,
+      "alcance": "Polvo de raíz de remolacha",
+      "nota": "ODS examina remolacha/jugo y nitrato. Un valor del nitrato no es un UL del polvo ni permite inferirlo sin composición.",
+      "fuentes": [
+        "ODS"
+      ],
+      "componentes": [],
+      "doseKindInventario": "label"
+    },
+    {
+      "id": "bcaa",
+      "estado": "no_aplicable",
+      "upperLimit": null,
+      "alcance": "Mezcla de leucina, isoleucina y valina",
+      "nota": "La mezcla carece de un UL DRI propio. El informe DRI no pudo establecer límites para los aminoácidos evaluados. Las dosis de estudios de mezclas se mantienen aparte. La fuente de macronutrientes clasifica ingestas y rangos, no fija un UL específico para esta ficha.",
+      "fuentes": [
+        "P",
+        "ODS"
+      ],
+      "componentes": [],
+      "doseKindInventario": "reference"
+    },
+    {
+      "id": "l-glutamine",
+      "estado": "no_establecido",
+      "upperLimit": null,
+      "alcance": "L-glutamina oral como aminoácido individual evaluado en DRI",
+      "nota": "El capítulo de aminoácidos no fija un UL. ODS recoge estudios en poblaciones concretas, sin un máximo que se pueda publicar por grupo. La fuente de macronutrientes clasifica ingestas y rangos, no fija un UL específico para esta ficha.",
+      "fuentes": [
+        "P",
+        "ODS"
+      ],
+      "componentes": [],
+      "doseKindInventario": "reference"
+    },
+    {
+      "id": "l-arginine",
+      "estado": "no_establecido",
+      "upperLimit": null,
+      "alcance": "L-arginina oral como aminoácido individual evaluado en DRI",
+      "nota": "El capítulo de aminoácidos no fija un UL. ODS recoge estudios en poblaciones concretas, sin un máximo que se pueda publicar por grupo. La fuente de macronutrientes clasifica ingestas y rangos, no fija un UL específico para esta ficha.",
+      "fuentes": [
+        "P",
+        "ODS"
+      ],
+      "componentes": [],
+      "doseKindInventario": "studied"
+    },
+    {
+      "id": "citrulline",
+      "estado": "no_verificado",
+      "upperLimit": null,
+      "alcance": "L-citrulina",
+      "nota": "Los datos de ODS sobre ingestas estudiadas o tolerabilidad no establecen UL por forma ni población.",
+      "fuentes": [
+        "ODS"
+      ],
+      "componentes": [],
+      "doseKindInventario": "reference"
+    },
+    {
+      "id": "citrulline-malate",
+      "estado": "no_verificado",
+      "upperLimit": null,
+      "alcance": "citrulina malato",
+      "nota": "Los datos de ODS sobre ingestas estudiadas o tolerabilidad no establecen UL por forma ni población.",
+      "fuentes": [
+        "ODS"
+      ],
+      "componentes": [],
+      "doseKindInventario": "reference"
+    },
+    {
+      "id": "hmb",
+      "estado": "no_verificado",
+      "upperLimit": null,
+      "alcance": "HMB, forma específica no definida en este ID",
+      "nota": "Los datos de ODS sobre ingestas estudiadas o tolerabilidad no establecen UL por forma ni población.",
+      "fuentes": [
+        "ODS"
+      ],
+      "componentes": [],
+      "doseKindInventario": "reference"
+    },
+    {
+      "id": "hmb-free-acid",
+      "estado": "no_verificado",
+      "upperLimit": null,
+      "alcance": "HMB en ácido libre",
+      "nota": "Los datos de ODS sobre ingestas estudiadas o tolerabilidad no establecen UL por forma ni población.",
+      "fuentes": [
+        "ODS"
+      ],
+      "componentes": [],
+      "doseKindInventario": "studied"
+    },
+    {
+      "id": "betaine-anhydrous",
+      "estado": "no_verificado",
+      "upperLimit": null,
+      "alcance": "Betaína anhidra oral como ingrediente deportivo",
+      "nota": "ODS recoge estudios e información de seguridad. Los protocolos y cantidades estudiadas no establecen UL.",
+      "fuentes": [
+        "ODS"
+      ],
+      "componentes": [],
+      "doseKindInventario": "reference"
+    },
+    {
+      "id": "creatine-hcl",
+      "estado": "no_verificado",
+      "upperLimit": null,
+      "alcance": "Creatina: clorhidrato",
+      "nota": "Sin UL oficial verificado de la forma exacta por población. Los protocolos de monohidrato quedan fuera de este campo.",
+      "fuentes": [
+        "ODS"
+      ],
+      "componentes": [],
+      "doseKindInventario": "reference"
+    },
+    {
+      "id": "creatine-nitrate",
+      "estado": "no_verificado",
+      "upperLimit": null,
+      "alcance": "Creatina: nitrato",
+      "nota": "Sin UL oficial verificado de la forma exacta por población. Los protocolos de monohidrato quedan fuera de este campo. Las referencias de exposición a nitrato no se trasladan a la sal.",
+      "fuentes": [
+        "ODS"
+      ],
+      "componentes": [],
+      "doseKindInventario": "none"
+    },
+    {
+      "id": "creatine-ethyl-ester",
+      "estado": "no_verificado",
+      "upperLimit": null,
+      "alcance": "Creatina: éster etílico",
+      "nota": "Sin UL oficial verificado de la forma exacta por población. Los protocolos de monohidrato quedan fuera de este campo. ODS cita esta forma; no asigna un UL.",
+      "fuentes": [
+        "ODS"
+      ],
+      "componentes": [],
+      "doseKindInventario": "none"
+    },
+    {
+      "id": "buffered-creatine",
+      "estado": "no_verificado",
+      "upperLimit": null,
+      "alcance": "Creatina: tamponada",
+      "nota": "Sin UL oficial verificado de la forma exacta por población. Los protocolos de monohidrato quedan fuera de este campo. ODS cita esta forma; no asigna un UL.",
+      "fuentes": [
+        "ODS"
+      ],
+      "componentes": [],
+      "doseKindInventario": "none"
+    },
+    {
+      "id": "creatine-magnesium-chelate",
+      "estado": "no_verificado",
+      "upperLimit": null,
+      "alcance": "Creatina: quelato con magnesio",
+      "nota": "Sin UL oficial verificado de la forma exacta por población. Los protocolos de monohidrato quedan fuera de este campo. El UL de magnesio elemental suplementario o de medicamentos solo se coteja con el aporte declarado de magnesio.",
+      "fuentes": [
+        "ODS",
+        "Mg"
+      ],
+      "componentes": [
+        "magnesio"
+      ],
+      "doseKindInventario": "none"
+    },
+    {
+      "id": "creatine-citrate",
+      "estado": "no_verificado",
+      "upperLimit": null,
+      "alcance": "Creatina: citrato",
+      "nota": "Sin UL oficial verificado de la forma exacta por población. Los protocolos de monohidrato quedan fuera de este campo.",
+      "fuentes": [
+        "ODS"
+      ],
+      "componentes": [],
+      "doseKindInventario": "none"
+    },
+    {
+      "id": "creatine-malate",
+      "estado": "no_verificado",
+      "upperLimit": null,
+      "alcance": "Creatina: malato",
+      "nota": "Sin UL oficial verificado de la forma exacta por población. Los protocolos de monohidrato quedan fuera de este campo.",
+      "fuentes": [
+        "ODS"
+      ],
+      "componentes": [],
+      "doseKindInventario": "none"
+    },
+    {
+      "id": "creatine-pyruvate",
+      "estado": "no_verificado",
+      "upperLimit": null,
+      "alcance": "Creatina: piruvato",
+      "nota": "Sin UL oficial verificado de la forma exacta por población. Los protocolos de monohidrato quedan fuera de este campo.",
+      "fuentes": [
+        "ODS"
+      ],
+      "componentes": [],
+      "doseKindInventario": "none"
+    },
+    {
+      "id": "pre-workout-blend",
+      "estado": "no_aplicable",
+      "upperLimit": null,
+      "alcance": "Mezcla de preentreno de composición variable",
+      "nota": "La formulación y las cantidades cambian por producto. Revisar cada ingrediente cuantificado, incluida cafeína total cuando esté presente. No se agrega ni extrapola un UL para la mezcla.",
+      "fuentes": [
+        "ODS",
+        "FDA"
+      ],
+      "componentes": [],
+      "doseKindInventario": "none"
+    },
+    {
+      "id": "electrolytes",
+      "estado": "no_aplicable",
+      "upperLimit": null,
+      "alcance": "Categoría de productos multicomponente",
+      "nota": "El catálogo enumera componentes posibles. El UL se interpreta para cada nutriente verificable y aplicable según etiqueta, forma, procedencia, edad y etapa vital.",
+      "fuentes": [
+        "NASEM",
+        "E",
+        "Ca",
+        "Mg",
+        "Ph"
+      ],
+      "componentes": [
+        "sodio",
+        "potasio",
+        "magnesio",
+        "calcio",
+        "fosforo",
+        "cloruro"
+      ],
+      "doseKindInventario": "none"
+    },
+    {
+      "id": "maltodextrin",
+      "estado": "no_aplicable",
+      "upperLimit": null,
+      "alcance": "Maltodextrina, carbohidrato derivado de almidón",
+      "nota": "La DRI no establece UL del carbohidrato digerible total. El rótulo y las orientaciones dietarias de azúcares quedan fuera del campo UL. La fuente de macronutrientes clasifica ingestas y rangos, no fija un UL específico para esta ficha.",
+      "fuentes": [
+        "C",
+        "D"
+      ],
+      "componentes": [],
+      "doseKindInventario": "reference"
+    },
+    {
+      "id": "dextrose",
+      "estado": "no_aplicable",
+      "upperLimit": null,
+      "alcance": "D-glucosa, incluida la forma monohidratada",
+      "nota": "La DRI no establece UL del carbohidrato digerible total. El rótulo y las orientaciones dietarias de azúcares quedan fuera del campo UL. La fuente de macronutrientes clasifica ingestas y rangos, no fija un UL específico para esta ficha.",
+      "fuentes": [
+        "C",
+        "D"
+      ],
+      "componentes": [],
+      "doseKindInventario": "reference"
+    }
+  ],
+  "inventario": {
+    "commit": "73403dba3d606fa7abc6c55599073a662872eb67",
+    "treeSuplementos": "a600c57af921b1fb3856762e651bc301d389d4b0",
+    "blobs": [
+      {
+        "path": "src/data/supplements/batch-01.json",
+        "gitBlob": "55eced1bdca41d9e1b84d7e13f196557045ccab7",
+        "sha256": "28e6b4a92825e8dfd616a525238c5cad067c0e3263280eb7406f19f27affe0a2",
+        "prevGitBlob": "8cf77c07f7647014b5bc1df987dd6c42aa79df0b",
+        "changed": true
+      },
+      {
+        "path": "src/data/supplements/batch-02.json",
+        "gitBlob": "197bc613ba138359300663f5e2ef5d0300942f9c",
+        "sha256": "6982ef6c1dd253107d5d2533da1de8d090b24eb49495a74b654bd8a5e010aa7b",
+        "prevGitBlob": "8fd870bbf03c4d8373885775768f114ed527c1b8",
+        "changed": true
+      },
+      {
+        "path": "src/data/supplements/batch-03.json",
+        "gitBlob": "9d177003c3df6cfa8de2f6ea4a3210a2f5aea426",
+        "sha256": "ec98e393d3429b786cb9e3049bf7719199a19b79bcb77c71db4befc9171415ab",
+        "prevGitBlob": "7e74cc83c180012a244256ece8f3be7a89111f66",
+        "changed": true
+      },
+      {
+        "path": "src/data/supplements/batch-04.json",
+        "gitBlob": "f8b5032cbd17f78ff78f2419bb6464e0f343878c",
+        "sha256": "a18eb3e0173ebf29f76ebe8c7af6faddaac3d85794fa777487be455d4138b7c4",
+        "prevGitBlob": "fab262a478ef45a9ed1a3e85a2863bbfbc7033e5",
+        "changed": true
+      },
+      {
+        "path": "src/data/supplements/batch-05.json",
+        "gitBlob": "3acdde36dfc331da130056a1efaa865a9631d60d",
+        "sha256": "49d09db4c51ca3e175654dc5a8d68ab3cbe84d0656768b768653ac905b920d5c",
+        "prevGitBlob": "3acdde36dfc331da130056a1efaa865a9631d60d",
+        "changed": false
+      },
+      {
+        "path": "src/data/supplements/batch-06.json",
+        "gitBlob": "452db7ff8064b9134c7f28a6dcee87b466f72b25",
+        "sha256": "79aaad73229b3b0ede82e0087a4fbab3adb657994b8ddf6e97033d623267c658",
+        "prevGitBlob": "452db7ff8064b9134c7f28a6dcee87b466f72b25",
+        "changed": false
+      },
+      {
+        "path": "src/data/supplements/batch-07.json",
+        "gitBlob": "859ac23fc4fd1189b3d8986a6839674a6ceb62b8",
+        "sha256": "7af76acfcc69195e3f41326b38cc8361ffe1fa53204b22a7f8d2e0cb5c9e1096",
+        "prevGitBlob": "859ac23fc4fd1189b3d8986a6839674a6ceb62b8",
+        "changed": false
+      },
+      {
+        "path": "src/data/supplements/batch-08.json",
+        "gitBlob": "eeb3195185e600d95be600510d2dc69aa2b5e27e",
+        "sha256": "48f9aeb9d72f5dd9fb8ce9f5956738888675db2ea976a178dee6dd60d0e4dd3f",
+        "prevGitBlob": "f59a3080a9603098d2e9101d56281495b00a3ee1",
+        "changed": true
+      },
+      {
+        "path": "src/data/supplements/batch-09.json",
+        "gitBlob": "37afec92bede54a6bff83f200db8ef729033f66b",
+        "sha256": "5ae5a010ccfbb960c349094feb6f745993a58db5a7554aa059117fa04e21a62d",
+        "prevGitBlob": "37afec92bede54a6bff83f200db8ef729033f66b",
+        "changed": false
+      },
+      {
+        "path": "src/data/supplements/batch-10.json",
+        "gitBlob": "af2ce3acc1c9783af4f4513e70c3f79066d20356",
+        "sha256": "3e5268e93c63cabb1c4cc50d9c7505e35f9f80b83b33accfd379de859c169c66",
+        "prevGitBlob": "af2ce3acc1c9783af4f4513e70c3f79066d20356",
+        "changed": false
+      },
+      {
+        "path": "src/data/supplements/batch-11.json",
+        "gitBlob": "f9645e7b45829f6fc669705ea9829a9a3c7b5099",
+        "sha256": "87c7a5983ab698b31f21be3e2be766786b45a2a4af082554fd570a3368bb8236",
+        "prevGitBlob": "88b38db9974512e2162bdd5d8719c9fa5a1e5daf",
+        "changed": true
+      },
+      {
+        "path": "src/data/supplements/batch-12.json",
+        "gitBlob": "afd97ee8d4886ec07fc71ae188ae300eeb43ed11",
+        "sha256": "421ba9c15c5e01af5c7ee75a8a89763f618e9a0a8d14ed47767f9728fba59301",
+        "prevGitBlob": "7514c1652259c9c765381258b1fd6e40c303a1e1",
+        "changed": true
+      },
+      {
+        "path": "src/data/supplements/batch-13.json",
+        "gitBlob": "f1629d066ffc228c571428325cd4e85f826de5d3",
+        "sha256": "541b66dd597f4592a3db6f947ba24dc65b400c7ae80e57235a2c5f5ed61857f7",
+        "prevGitBlob": "f1629d066ffc228c571428325cd4e85f826de5d3",
+        "changed": false
+      }
+    ]
+  },
+  "sha256Punto29Original": "3ca29597ed2c0bfe6a458851036e7d9b61864b5ea54d3976311bb30f538dd267",
+  "dependenciaPunto29": {
+    "commit": "1f906c378f986031eb1f139c512821225da0c996",
+    "path": "docs/entregas-dot/2026-12-07/revision-2/29/evidence-by-use.json",
+    "sha256": "78806e370f9e96af324ff876a310095dc3f1e1a91ed99fb30f555306e2791eae",
+    "verifiedIdOrder": 30
+  },
+  "propuestaPrecaucion": {
+    "id": "caffeine-anhydrous",
+    "replaceIndex": 4,
+    "current": {
+      "es": "Si estás embarazada o dando pecho, no pases de trescientos miligramos de cafeína en 24 horas y consulta con tu médico.",
+      "en": "If you are pregnant or breastfeeding, do not go over three hundred milligrams of caffeine in 24 hours and talk with your doctor."
+    },
+    "fuente": {
+      "name": "EFSA · opinión científica sobre cafeína (2015)",
+      "url": "https://www.efsa.europa.eu/en/topics/topic/caffeine"
+    },
+    "estado": "Referencia científica documental, no pegar el texto cuantificado al catálogo: el validador prohíbe instrucciones de dosis. Punto 32 propone la cautela pública no cuantificada que sustituye este índice; dejar la cifra en metadatos excluidos de la recomendación.",
+    "textoEditorialNoPegable": {
+      "es": "Embarazo o lactancia: la EFSA usa 200 mg al día de cafeína total como referencia de seguridad, no como meta. Consulta antes de usar cafeína concentrada.",
+      "en": "Pregnancy or breastfeeding: EFSA uses 200 mg/day of total caffeine as a safety reference, not a target. Get advice before using concentrated caffeine."
+    }
+  }
+}

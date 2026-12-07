@@ -1,0 +1,2050 @@
+{
+  "consulta": "2026-12-07",
+  "fuente": {
+    "commit": "73403dba3d606fa7abc6c55599073a662872eb67",
+    "treeSuplementos": "a600c57af921b1fb3856762e651bc301d389d4b0",
+    "blobs": [
+      {
+        "path": "src/data/supplements/batch-01.json",
+        "gitBlob": "55eced1bdca41d9e1b84d7e13f196557045ccab7",
+        "sha256": "28e6b4a92825e8dfd616a525238c5cad067c0e3263280eb7406f19f27affe0a2",
+        "prevGitBlob": "8cf77c07f7647014b5bc1df987dd6c42aa79df0b",
+        "changed": true
+      },
+      {
+        "path": "src/data/supplements/batch-02.json",
+        "gitBlob": "197bc613ba138359300663f5e2ef5d0300942f9c",
+        "sha256": "6982ef6c1dd253107d5d2533da1de8d090b24eb49495a74b654bd8a5e010aa7b",
+        "prevGitBlob": "8fd870bbf03c4d8373885775768f114ed527c1b8",
+        "changed": true
+      },
+      {
+        "path": "src/data/supplements/batch-03.json",
+        "gitBlob": "9d177003c3df6cfa8de2f6ea4a3210a2f5aea426",
+        "sha256": "ec98e393d3429b786cb9e3049bf7719199a19b79bcb77c71db4befc9171415ab",
+        "prevGitBlob": "7e74cc83c180012a244256ece8f3be7a89111f66",
+        "changed": true
+      },
+      {
+        "path": "src/data/supplements/batch-04.json",
+        "gitBlob": "f8b5032cbd17f78ff78f2419bb6464e0f343878c",
+        "sha256": "a18eb3e0173ebf29f76ebe8c7af6faddaac3d85794fa777487be455d4138b7c4",
+        "prevGitBlob": "fab262a478ef45a9ed1a3e85a2863bbfbc7033e5",
+        "changed": true
+      },
+      {
+        "path": "src/data/supplements/batch-05.json",
+        "gitBlob": "3acdde36dfc331da130056a1efaa865a9631d60d",
+        "sha256": "49d09db4c51ca3e175654dc5a8d68ab3cbe84d0656768b768653ac905b920d5c",
+        "prevGitBlob": "3acdde36dfc331da130056a1efaa865a9631d60d",
+        "changed": false
+      },
+      {
+        "path": "src/data/supplements/batch-06.json",
+        "gitBlob": "452db7ff8064b9134c7f28a6dcee87b466f72b25",
+        "sha256": "79aaad73229b3b0ede82e0087a4fbab3adb657994b8ddf6e97033d623267c658",
+        "prevGitBlob": "452db7ff8064b9134c7f28a6dcee87b466f72b25",
+        "changed": false
+      },
+      {
+        "path": "src/data/supplements/batch-07.json",
+        "gitBlob": "859ac23fc4fd1189b3d8986a6839674a6ceb62b8",
+        "sha256": "7af76acfcc69195e3f41326b38cc8361ffe1fa53204b22a7f8d2e0cb5c9e1096",
+        "prevGitBlob": "859ac23fc4fd1189b3d8986a6839674a6ceb62b8",
+        "changed": false
+      },
+      {
+        "path": "src/data/supplements/batch-08.json",
+        "gitBlob": "eeb3195185e600d95be600510d2dc69aa2b5e27e",
+        "sha256": "48f9aeb9d72f5dd9fb8ce9f5956738888675db2ea976a178dee6dd60d0e4dd3f",
+        "prevGitBlob": "f59a3080a9603098d2e9101d56281495b00a3ee1",
+        "changed": true
+      },
+      {
+        "path": "src/data/supplements/batch-09.json",
+        "gitBlob": "37afec92bede54a6bff83f200db8ef729033f66b",
+        "sha256": "5ae5a010ccfbb960c349094feb6f745993a58db5a7554aa059117fa04e21a62d",
+        "prevGitBlob": "37afec92bede54a6bff83f200db8ef729033f66b",
+        "changed": false
+      },
+      {
+        "path": "src/data/supplements/batch-10.json",
+        "gitBlob": "af2ce3acc1c9783af4f4513e70c3f79066d20356",
+        "sha256": "3e5268e93c63cabb1c4cc50d9c7505e35f9f80b83b33accfd379de859c169c66",
+        "prevGitBlob": "af2ce3acc1c9783af4f4513e70c3f79066d20356",
+        "changed": false
+      },
+      {
+        "path": "src/data/supplements/batch-11.json",
+        "gitBlob": "f9645e7b45829f6fc669705ea9829a9a3c7b5099",
+        "sha256": "87c7a5983ab698b31f21be3e2be766786b45a2a4af082554fd570a3368bb8236",
+        "prevGitBlob": "88b38db9974512e2162bdd5d8719c9fa5a1e5daf",
+        "changed": true
+      },
+      {
+        "path": "src/data/supplements/batch-12.json",
+        "gitBlob": "afd97ee8d4886ec07fc71ae188ae300eeb43ed11",
+        "sha256": "421ba9c15c5e01af5c7ee75a8a89763f618e9a0a8d14ed47767f9728fba59301",
+        "prevGitBlob": "7514c1652259c9c765381258b1fd6e40c303a1e1",
+        "changed": true
+      },
+      {
+        "path": "src/data/supplements/batch-13.json",
+        "gitBlob": "f1629d066ffc228c571428325cd4e85f826de5d3",
+        "sha256": "541b66dd597f4592a3db6f947ba24dc65b400c7ae80e57235a2c5f5ed61857f7",
+        "prevGitBlob": "f1629d066ffc228c571428325cd4e85f826de5d3",
+        "changed": false
+      }
+    ]
+  },
+  "motivo": "ID ajeno a las 30 fichas fijadas en el punto 29; se registra exclusivamente como exclusión.",
+  "totalCatalogo": 512,
+  "excluidos": 482,
+  "scopeReference": 233,
+  "scopeStudied": 62,
+  "excluidosV2Cotejados": [
+    "vitamin-a",
+    "vitamin-d",
+    "iron",
+    "vitamin-k",
+    "vitamin-e",
+    "magnesium",
+    "zinc",
+    "selenium",
+    "iodine",
+    "copper",
+    "manganese",
+    "niacin",
+    "calcium"
+  ],
+  "registros": [
+    {
+      "id": "5-htp",
+      "dose": "studied"
+    },
+    {
+      "id": "7-keto-dhea",
+      "dose": "studied"
+    },
+    {
+      "id": "acacia-fiber",
+      "dose": "reference"
+    },
+    {
+      "id": "acai",
+      "dose": "none"
+    },
+    {
+      "id": "acetyl-l-carnitine",
+      "dose": "reference"
+    },
+    {
+      "id": "activated-charcoal",
+      "dose": "none"
+    },
+    {
+      "id": "african-wild-mango",
+      "dose": "reference"
+    },
+    {
+      "id": "agaricus-blazei",
+      "dose": "reference"
+    },
+    {
+      "id": "agmatine",
+      "dose": "reference"
+    },
+    {
+      "id": "alfalfa",
+      "dose": "none"
+    },
+    {
+      "id": "aloe-vera",
+      "dose": "reference"
+    },
+    {
+      "id": "alpha-galactosidase",
+      "dose": "reference"
+    },
+    {
+      "id": "alpha-gpc",
+      "dose": "reference"
+    },
+    {
+      "id": "alpha-ketoglutarate",
+      "dose": "none"
+    },
+    {
+      "id": "alpha-lipoic-acid",
+      "dose": "studied"
+    },
+    {
+      "id": "american-ginseng",
+      "dose": "studied"
+    },
+    {
+      "id": "amla",
+      "dose": "reference"
+    },
+    {
+      "id": "andrographis",
+      "dose": "label"
+    },
+    {
+      "id": "angelica",
+      "dose": "reference"
+    },
+    {
+      "id": "antioxidants",
+      "dose": "none"
+    },
+    {
+      "id": "apigenin",
+      "dose": "label"
+    },
+    {
+      "id": "apple-cider-vinegar",
+      "dose": "none"
+    },
+    {
+      "id": "arginine-akg",
+      "dose": "reference"
+    },
+    {
+      "id": "arjuna",
+      "dose": "label"
+    },
+    {
+      "id": "arnica",
+      "dose": "none"
+    },
+    {
+      "id": "artichoke-leaf",
+      "dose": "reference"
+    },
+    {
+      "id": "ashwagandha",
+      "dose": "none"
+    },
+    {
+      "id": "asian-ginseng",
+      "dose": "none"
+    },
+    {
+      "id": "astragalus",
+      "dose": "reference"
+    },
+    {
+      "id": "avens",
+      "dose": "reference"
+    },
+    {
+      "id": "b-complex",
+      "dose": "none"
+    },
+    {
+      "id": "bacillus-coagulans",
+      "dose": "none"
+    },
+    {
+      "id": "bacopa",
+      "dose": "label"
+    },
+    {
+      "id": "banaba-leaf",
+      "dose": "label"
+    },
+    {
+      "id": "barley-grass",
+      "dose": "label"
+    },
+    {
+      "id": "bee-pollen",
+      "dose": "none"
+    },
+    {
+      "id": "beef-protein",
+      "dose": "reference"
+    },
+    {
+      "id": "benfotiamine",
+      "dose": "reference"
+    },
+    {
+      "id": "bentonite-clay",
+      "dose": "none"
+    },
+    {
+      "id": "berberine",
+      "dose": "studied"
+    },
+    {
+      "id": "beta-carotene",
+      "dose": "none"
+    },
+    {
+      "id": "beta-hydroxybutyrate-salts",
+      "dose": "none"
+    },
+    {
+      "id": "betaine-hcl",
+      "dose": "reference"
+    },
+    {
+      "id": "betaine-hcl-pepsin",
+      "dose": null
+    },
+    {
+      "id": "bibhitaki",
+      "dose": "label"
+    },
+    {
+      "id": "bifidobacterium-lactis",
+      "dose": "none"
+    },
+    {
+      "id": "bilberry",
+      "dose": "studied"
+    },
+    {
+      "id": "biotin",
+      "dose": "reference"
+    },
+    {
+      "id": "biotin-gummies",
+      "dose": null
+    },
+    {
+      "id": "birch",
+      "dose": "reference"
+    },
+    {
+      "id": "bitter-melon",
+      "dose": "studied"
+    },
+    {
+      "id": "bitter-orange",
+      "dose": "none"
+    },
+    {
+      "id": "black-cohosh",
+      "dose": "none"
+    },
+    {
+      "id": "black-horehound",
+      "dose": "reference"
+    },
+    {
+      "id": "black-pepper",
+      "dose": "reference"
+    },
+    {
+      "id": "black-seed",
+      "dose": "studied"
+    },
+    {
+      "id": "black-tea",
+      "dose": "reference"
+    },
+    {
+      "id": "black-walnut-hull",
+      "dose": "reference"
+    },
+    {
+      "id": "blessed-thistle",
+      "dose": "none"
+    },
+    {
+      "id": "blueberry",
+      "dose": "studied"
+    },
+    {
+      "id": "boldo",
+      "dose": "reference"
+    },
+    {
+      "id": "bone-broth-protein",
+      "dose": null
+    },
+    {
+      "id": "borage-oil",
+      "dose": "reference"
+    },
+    {
+      "id": "boron",
+      "dose": "reference"
+    },
+    {
+      "id": "boron-glycinate",
+      "dose": "reference"
+    },
+    {
+      "id": "boswellia",
+      "dose": "studied"
+    },
+    {
+      "id": "bovine-colostrum",
+      "dose": "reference"
+    },
+    {
+      "id": "bromelain",
+      "dose": "reference"
+    },
+    {
+      "id": "burdock",
+      "dose": "reference"
+    },
+    {
+      "id": "butchers-broom",
+      "dose": "reference"
+    },
+    {
+      "id": "butterbur",
+      "dose": "none"
+    },
+    {
+      "id": "caffeine-anhydrous",
+      "dose": "reference"
+    },
+    {
+      "id": "calcium",
+      "dose": "reference"
+    },
+    {
+      "id": "calcium-ascorbate",
+      "dose": "reference"
+    },
+    {
+      "id": "calcium-bisglycinate",
+      "dose": "reference"
+    },
+    {
+      "id": "calcium-carbonate",
+      "dose": "reference"
+    },
+    {
+      "id": "calcium-citrate",
+      "dose": "reference"
+    },
+    {
+      "id": "calcium-citrate-malate",
+      "dose": "reference"
+    },
+    {
+      "id": "calendula",
+      "dose": "none"
+    },
+    {
+      "id": "canola-protein",
+      "dose": "studied"
+    },
+    {
+      "id": "capsicum",
+      "dose": "none"
+    },
+    {
+      "id": "caralluma",
+      "dose": "studied"
+    },
+    {
+      "id": "caraway",
+      "dose": "reference"
+    },
+    {
+      "id": "carrot",
+      "dose": "reference"
+    },
+    {
+      "id": "cascara",
+      "dose": "reference"
+    },
+    {
+      "id": "catnip",
+      "dose": "reference"
+    },
+    {
+      "id": "cats-claw",
+      "dose": "none"
+    },
+    {
+      "id": "cbd",
+      "dose": "studied"
+    },
+    {
+      "id": "ceylon-cinnamon",
+      "dose": "reference"
+    },
+    {
+      "id": "chaga",
+      "dose": "reference"
+    },
+    {
+      "id": "chamomile",
+      "dose": "none"
+    },
+    {
+      "id": "chanca-piedra",
+      "dose": "label"
+    },
+    {
+      "id": "chasteberry",
+      "dose": "none"
+    },
+    {
+      "id": "chitosan",
+      "dose": "none"
+    },
+    {
+      "id": "chlorella",
+      "dose": "reference"
+    },
+    {
+      "id": "choline",
+      "dose": "reference"
+    },
+    {
+      "id": "chondroitin",
+      "dose": "none"
+    },
+    {
+      "id": "chromium",
+      "dose": "reference"
+    },
+    {
+      "id": "chromium-picolinate",
+      "dose": "reference"
+    },
+    {
+      "id": "cinnamon",
+      "dose": "none"
+    },
+    {
+      "id": "cissus-quadrangularis",
+      "dose": "none"
+    },
+    {
+      "id": "citicoline",
+      "dose": "reference"
+    },
+    {
+      "id": "citrus-bioflavonoids",
+      "dose": "reference"
+    },
+    {
+      "id": "clove",
+      "dose": "none"
+    },
+    {
+      "id": "coconut-oil",
+      "dose": "studied"
+    },
+    {
+      "id": "coconut-water",
+      "dose": "none"
+    },
+    {
+      "id": "cod-liver-oil",
+      "dose": "studied"
+    },
+    {
+      "id": "coenzyme-q10",
+      "dose": "none"
+    },
+    {
+      "id": "collagen-peptides",
+      "dose": "studied"
+    },
+    {
+      "id": "collagen-type-i-iii",
+      "dose": "reference"
+    },
+    {
+      "id": "colloidal-silver",
+      "dose": "none"
+    },
+    {
+      "id": "colon-cleanse-blend",
+      "dose": "none"
+    },
+    {
+      "id": "conjugated-linoleic-acid",
+      "dose": "reference"
+    },
+    {
+      "id": "copper",
+      "dose": "reference"
+    },
+    {
+      "id": "copper-bisglycinate",
+      "dose": "reference"
+    },
+    {
+      "id": "coral-calcium",
+      "dose": "reference"
+    },
+    {
+      "id": "cordyceps",
+      "dose": "reference"
+    },
+    {
+      "id": "cranberry",
+      "dose": "none"
+    },
+    {
+      "id": "creatyl-l-leucine",
+      "dose": "none"
+    },
+    {
+      "id": "cricket-protein",
+      "dose": "reference"
+    },
+    {
+      "id": "cyanocobalamin",
+      "dose": "reference"
+    },
+    {
+      "id": "cyclic-dextrin",
+      "dose": "reference"
+    },
+    {
+      "id": "d-aspartic-acid",
+      "dose": "none"
+    },
+    {
+      "id": "d-mannose",
+      "dose": "studied"
+    },
+    {
+      "id": "dandelion",
+      "dose": "none"
+    },
+    {
+      "id": "deer-antler-velvet",
+      "dose": "none"
+    },
+    {
+      "id": "devils-claw",
+      "dose": "studied"
+    },
+    {
+      "id": "dgl",
+      "dose": "reference"
+    },
+    {
+      "id": "dha",
+      "dose": "reference"
+    },
+    {
+      "id": "dhea",
+      "dose": "none"
+    },
+    {
+      "id": "digestive-bitters",
+      "dose": "reference"
+    },
+    {
+      "id": "digestive-enzymes",
+      "dose": "none"
+    },
+    {
+      "id": "dim",
+      "dose": "reference"
+    },
+    {
+      "id": "dl-phenylalanine",
+      "dose": "reference"
+    },
+    {
+      "id": "dmaa",
+      "dose": "none"
+    },
+    {
+      "id": "dmae",
+      "dose": "reference"
+    },
+    {
+      "id": "dmha",
+      "dose": "none"
+    },
+    {
+      "id": "dong-quai",
+      "dose": "studied"
+    },
+    {
+      "id": "eaa",
+      "dose": "reference"
+    },
+    {
+      "id": "ecdysterone",
+      "dose": "label"
+    },
+    {
+      "id": "echinacea",
+      "dose": "none"
+    },
+    {
+      "id": "egg-protein",
+      "dose": "reference"
+    },
+    {
+      "id": "eggshell-membrane",
+      "dose": "studied"
+    },
+    {
+      "id": "elderberry",
+      "dose": "none"
+    },
+    {
+      "id": "elderberry-gummies",
+      "dose": null
+    },
+    {
+      "id": "elderberry-syrup",
+      "dose": "label"
+    },
+    {
+      "id": "eleuthero",
+      "dose": "none"
+    },
+    {
+      "id": "ephedra",
+      "dose": "none"
+    },
+    {
+      "id": "epicatechin",
+      "dose": "studied"
+    },
+    {
+      "id": "eucalyptus",
+      "dose": "none"
+    },
+    {
+      "id": "evening-primrose-oil",
+      "dose": "none"
+    },
+    {
+      "id": "fadogia-agrestis",
+      "dose": "label"
+    },
+    {
+      "id": "fat-burner-blend",
+      "dose": "none"
+    },
+    {
+      "id": "fennel",
+      "dose": "reference"
+    },
+    {
+      "id": "fenugreek",
+      "dose": "none"
+    },
+    {
+      "id": "ferrous-sulfate",
+      "dose": "reference"
+    },
+    {
+      "id": "feverfew",
+      "dose": "none"
+    },
+    {
+      "id": "figwort",
+      "dose": "reference"
+    },
+    {
+      "id": "fisetin",
+      "dose": "label"
+    },
+    {
+      "id": "fish-protein",
+      "dose": "reference"
+    },
+    {
+      "id": "flaxseed",
+      "dose": "none"
+    },
+    {
+      "id": "flaxseed-oil",
+      "dose": "reference"
+    },
+    {
+      "id": "fluoride",
+      "dose": "reference"
+    },
+    {
+      "id": "folic-acid",
+      "dose": "reference"
+    },
+    {
+      "id": "fos",
+      "dose": "reference"
+    },
+    {
+      "id": "fucus",
+      "dose": "none"
+    },
+    {
+      "id": "gaba",
+      "dose": "reference"
+    },
+    {
+      "id": "garcinia-cambogia",
+      "dose": "none"
+    },
+    {
+      "id": "garlic",
+      "dose": "none"
+    },
+    {
+      "id": "garlic-oil",
+      "dose": "reference"
+    },
+    {
+      "id": "gelatin",
+      "dose": "none"
+    },
+    {
+      "id": "gentian",
+      "dose": "reference"
+    },
+    {
+      "id": "ginger",
+      "dose": "none"
+    },
+    {
+      "id": "ginger-turmeric-blend",
+      "dose": "label"
+    },
+    {
+      "id": "ginkgo",
+      "dose": "none"
+    },
+    {
+      "id": "glucomannan",
+      "dose": "reference"
+    },
+    {
+      "id": "glucosamine",
+      "dose": "none"
+    },
+    {
+      "id": "glucosamine-hcl",
+      "dose": "studied"
+    },
+    {
+      "id": "glucuronolactone",
+      "dose": "none"
+    },
+    {
+      "id": "glycerol",
+      "dose": "none"
+    },
+    {
+      "id": "glycine",
+      "dose": "reference"
+    },
+    {
+      "id": "glycine-propionyl-l-carnitine",
+      "dose": "studied"
+    },
+    {
+      "id": "goji",
+      "dose": "studied"
+    },
+    {
+      "id": "goldenseal",
+      "dose": "reference"
+    },
+    {
+      "id": "gos",
+      "dose": "reference"
+    },
+    {
+      "id": "gotu-kola",
+      "dose": "label"
+    },
+    {
+      "id": "grape",
+      "dose": "none"
+    },
+    {
+      "id": "grape-seed-extract",
+      "dose": "none"
+    },
+    {
+      "id": "grapefruit",
+      "dose": "none"
+    },
+    {
+      "id": "graviola",
+      "dose": "label"
+    },
+    {
+      "id": "green-coffee",
+      "dose": "studied"
+    },
+    {
+      "id": "green-superfood-blend",
+      "dose": "label"
+    },
+    {
+      "id": "green-tea-extract",
+      "dose": "none"
+    },
+    {
+      "id": "ground-ivy",
+      "dose": "reference"
+    },
+    {
+      "id": "guarana",
+      "dose": "studied"
+    },
+    {
+      "id": "guduchi",
+      "dose": "label"
+    },
+    {
+      "id": "gymnema",
+      "dose": "none"
+    },
+    {
+      "id": "haematococcus-pluvialis",
+      "dose": "reference"
+    },
+    {
+      "id": "hair-skin-nails-blend",
+      "dose": null
+    },
+    {
+      "id": "haritaki",
+      "dose": "label"
+    },
+    {
+      "id": "hawthorn",
+      "dose": "reference"
+    },
+    {
+      "id": "hemp-protein",
+      "dose": "reference"
+    },
+    {
+      "id": "hemp-seed-oil",
+      "dose": null
+    },
+    {
+      "id": "hibiscus",
+      "dose": "studied"
+    },
+    {
+      "id": "higenamine",
+      "dose": "none"
+    },
+    {
+      "id": "holy-basil",
+      "dose": "reference"
+    },
+    {
+      "id": "holy-basil-seed",
+      "dose": "reference"
+    },
+    {
+      "id": "honey",
+      "dose": "studied"
+    },
+    {
+      "id": "hoodia",
+      "dose": "none"
+    },
+    {
+      "id": "hops",
+      "dose": "studied"
+    },
+    {
+      "id": "hordenine",
+      "dose": "none"
+    },
+    {
+      "id": "horny-goat-weed",
+      "dose": "none"
+    },
+    {
+      "id": "horse-chestnut",
+      "dose": "reference"
+    },
+    {
+      "id": "horseradish",
+      "dose": "reference"
+    },
+    {
+      "id": "horsetail",
+      "dose": "none"
+    },
+    {
+      "id": "huperzine-a",
+      "dose": "reference"
+    },
+    {
+      "id": "hyaluronic-acid",
+      "dose": "studied"
+    },
+    {
+      "id": "hyssop",
+      "dose": "reference"
+    },
+    {
+      "id": "immune-support-blend",
+      "dose": null
+    },
+    {
+      "id": "indole-3-carbinol",
+      "dose": "reference"
+    },
+    {
+      "id": "inulin",
+      "dose": "reference"
+    },
+    {
+      "id": "iodine",
+      "dose": "reference"
+    },
+    {
+      "id": "iodine-drops",
+      "dose": "reference"
+    },
+    {
+      "id": "iron",
+      "dose": "reference"
+    },
+    {
+      "id": "iron-bisglycinate",
+      "dose": "reference"
+    },
+    {
+      "id": "iron-fumarate",
+      "dose": "reference"
+    },
+    {
+      "id": "iron-polysaccharide",
+      "dose": "reference"
+    },
+    {
+      "id": "isoleucine",
+      "dose": "reference"
+    },
+    {
+      "id": "isomaltulose",
+      "dose": "none"
+    },
+    {
+      "id": "jiaogulan",
+      "dose": "label"
+    },
+    {
+      "id": "joint-complex",
+      "dose": "reference"
+    },
+    {
+      "id": "juniper",
+      "dose": "reference"
+    },
+    {
+      "id": "kava",
+      "dose": "none"
+    },
+    {
+      "id": "kelp",
+      "dose": "reference"
+    },
+    {
+      "id": "keratin",
+      "dose": "studied"
+    },
+    {
+      "id": "keto-electrolyte-salts",
+      "dose": "none"
+    },
+    {
+      "id": "ketone-ester",
+      "dose": "studied"
+    },
+    {
+      "id": "kids-multivitamin",
+      "dose": null
+    },
+    {
+      "id": "krill-oil",
+      "dose": "reference"
+    },
+    {
+      "id": "kudzu",
+      "dose": "label"
+    },
+    {
+      "id": "kutki",
+      "dose": "reference"
+    },
+    {
+      "id": "l-alanine",
+      "dose": "reference"
+    },
+    {
+      "id": "l-asparagine",
+      "dose": "reference"
+    },
+    {
+      "id": "l-aspartic-acid",
+      "dose": "reference"
+    },
+    {
+      "id": "l-carnitine",
+      "dose": "reference"
+    },
+    {
+      "id": "l-carnitine-l-tartrate",
+      "dose": "reference"
+    },
+    {
+      "id": "l-cysteine",
+      "dose": "reference"
+    },
+    {
+      "id": "l-glutamic-acid",
+      "dose": "reference"
+    },
+    {
+      "id": "l-histidine",
+      "dose": "reference"
+    },
+    {
+      "id": "l-lysine",
+      "dose": "reference"
+    },
+    {
+      "id": "l-methionine",
+      "dose": "reference"
+    },
+    {
+      "id": "l-norvaline",
+      "dose": "label"
+    },
+    {
+      "id": "l-ornithine",
+      "dose": "reference"
+    },
+    {
+      "id": "l-phenylalanine",
+      "dose": "reference"
+    },
+    {
+      "id": "l-proline",
+      "dose": "reference"
+    },
+    {
+      "id": "l-serine",
+      "dose": "reference"
+    },
+    {
+      "id": "l-theanine",
+      "dose": "studied"
+    },
+    {
+      "id": "l-threonine",
+      "dose": "reference"
+    },
+    {
+      "id": "l-tryptophan",
+      "dose": "studied"
+    },
+    {
+      "id": "l-tyrosine",
+      "dose": "reference"
+    },
+    {
+      "id": "lactase",
+      "dose": "reference"
+    },
+    {
+      "id": "lactobacillus-acidophilus",
+      "dose": "none"
+    },
+    {
+      "id": "lactoferrin",
+      "dose": null
+    },
+    {
+      "id": "lavender",
+      "dose": "none"
+    },
+    {
+      "id": "laxogenin",
+      "dose": "none"
+    },
+    {
+      "id": "lecithin",
+      "dose": "reference"
+    },
+    {
+      "id": "lemon-balm",
+      "dose": "reference"
+    },
+    {
+      "id": "leucine",
+      "dose": "reference"
+    },
+    {
+      "id": "licorice-root",
+      "dose": "none"
+    },
+    {
+      "id": "linden",
+      "dose": "reference"
+    },
+    {
+      "id": "lions-mane",
+      "dose": "reference"
+    },
+    {
+      "id": "lipase",
+      "dose": "none"
+    },
+    {
+      "id": "liposomal-glutathione",
+      "dose": "label"
+    },
+    {
+      "id": "liposomal-vitamin-c",
+      "dose": "label"
+    },
+    {
+      "id": "liquid-trace-minerals",
+      "dose": "label"
+    },
+    {
+      "id": "lungwort",
+      "dose": "reference"
+    },
+    {
+      "id": "lutein",
+      "dose": "studied"
+    },
+    {
+      "id": "lutein-zeaxanthin",
+      "dose": "reference"
+    },
+    {
+      "id": "lycopene",
+      "dose": "studied"
+    },
+    {
+      "id": "maca",
+      "dose": "studied"
+    },
+    {
+      "id": "maca-negra",
+      "dose": "label"
+    },
+    {
+      "id": "maca-roja",
+      "dose": "label"
+    },
+    {
+      "id": "magnesium",
+      "dose": "reference"
+    },
+    {
+      "id": "magnesium-aspartate",
+      "dose": "reference"
+    },
+    {
+      "id": "magnesium-chloride",
+      "dose": "reference"
+    },
+    {
+      "id": "magnesium-citrate",
+      "dose": "reference"
+    },
+    {
+      "id": "magnesium-glycinate",
+      "dose": "reference"
+    },
+    {
+      "id": "magnesium-l-threonate",
+      "dose": "reference"
+    },
+    {
+      "id": "magnesium-malate",
+      "dose": "reference"
+    },
+    {
+      "id": "magnesium-melatonin-blend",
+      "dose": "reference"
+    },
+    {
+      "id": "magnesium-oxide",
+      "dose": "reference"
+    },
+    {
+      "id": "magnesium-taurate",
+      "dose": "reference"
+    },
+    {
+      "id": "maitake",
+      "dose": "reference"
+    },
+    {
+      "id": "manganese",
+      "dose": "reference"
+    },
+    {
+      "id": "mangosteen",
+      "dose": "studied"
+    },
+    {
+      "id": "marine-collagen",
+      "dose": "reference"
+    },
+    {
+      "id": "marshmallow-leaf",
+      "dose": "reference"
+    },
+    {
+      "id": "marshmallow-root",
+      "dose": "reference"
+    },
+    {
+      "id": "mass-gainer",
+      "dose": "reference"
+    },
+    {
+      "id": "mct-oil",
+      "dose": "label"
+    },
+    {
+      "id": "melatonin",
+      "dose": "none"
+    },
+    {
+      "id": "mens-multivitamin",
+      "dose": null
+    },
+    {
+      "id": "methylated-b-complex",
+      "dose": "reference"
+    },
+    {
+      "id": "methylcobalamin",
+      "dose": "reference"
+    },
+    {
+      "id": "methylfolate",
+      "dose": "reference"
+    },
+    {
+      "id": "micellar-casein",
+      "dose": "none"
+    },
+    {
+      "id": "milk-thistle",
+      "dose": "none"
+    },
+    {
+      "id": "mixed-tocopherols",
+      "dose": "reference"
+    },
+    {
+      "id": "molybdenum",
+      "dose": "reference"
+    },
+    {
+      "id": "monk-fruit",
+      "dose": "none"
+    },
+    {
+      "id": "moringa-leaf",
+      "dose": "label"
+    },
+    {
+      "id": "msm",
+      "dose": "studied"
+    },
+    {
+      "id": "mucuna-pruriens",
+      "dose": "label"
+    },
+    {
+      "id": "mugwort",
+      "dose": "reference"
+    },
+    {
+      "id": "multivitamin",
+      "dose": "none"
+    },
+    {
+      "id": "mushroom-blend",
+      "dose": "label"
+    },
+    {
+      "id": "n-acetyl-l-tyrosine",
+      "dose": "reference"
+    },
+    {
+      "id": "nac",
+      "dose": "studied"
+    },
+    {
+      "id": "nac-respiratory-blend",
+      "dose": null
+    },
+    {
+      "id": "nattokinase",
+      "dose": "studied"
+    },
+    {
+      "id": "niacin",
+      "dose": "reference"
+    },
+    {
+      "id": "niacinamide",
+      "dose": "reference"
+    },
+    {
+      "id": "nicotinamide-riboside",
+      "dose": "label"
+    },
+    {
+      "id": "nmn",
+      "dose": "reference"
+    },
+    {
+      "id": "noni",
+      "dose": "none"
+    },
+    {
+      "id": "nopal-cactus",
+      "dose": "label"
+    },
+    {
+      "id": "oat-beta-glucan",
+      "dose": "reference"
+    },
+    {
+      "id": "oats",
+      "dose": "reference"
+    },
+    {
+      "id": "olive-leaf",
+      "dose": "reference"
+    },
+    {
+      "id": "omega-3",
+      "dose": "studied"
+    },
+    {
+      "id": "omega-3-6-9-blend",
+      "dose": "reference"
+    },
+    {
+      "id": "omega-6",
+      "dose": "none"
+    },
+    {
+      "id": "omega-7",
+      "dose": "reference"
+    },
+    {
+      "id": "omega-9",
+      "dose": "reference"
+    },
+    {
+      "id": "oregano-leaf",
+      "dose": "label"
+    },
+    {
+      "id": "oregano-oil",
+      "dose": "none"
+    },
+    {
+      "id": "ornithine-alpha-ketoglutarate",
+      "dose": "studied"
+    },
+    {
+      "id": "ox-bile",
+      "dose": "none"
+    },
+    {
+      "id": "palm-oil",
+      "dose": "studied"
+    },
+    {
+      "id": "pantothenic-acid",
+      "dose": "reference"
+    },
+    {
+      "id": "papain",
+      "dose": "none"
+    },
+    {
+      "id": "papaya",
+      "dose": "none"
+    },
+    {
+      "id": "passionflower",
+      "dose": "none"
+    },
+    {
+      "id": "pau-darco",
+      "dose": "none"
+    },
+    {
+      "id": "peanut-oil",
+      "dose": "none"
+    },
+    {
+      "id": "pennyroyal",
+      "dose": "none"
+    },
+    {
+      "id": "peppermint-oil",
+      "dose": "reference"
+    },
+    {
+      "id": "phosphatidic-acid",
+      "dose": "studied"
+    },
+    {
+      "id": "phosphatidylserine",
+      "dose": "reference"
+    },
+    {
+      "id": "phosphorus",
+      "dose": "reference"
+    },
+    {
+      "id": "phytoceramides",
+      "dose": null
+    },
+    {
+      "id": "pine-bark-extract",
+      "dose": "studied"
+    },
+    {
+      "id": "pine-pollen",
+      "dose": "label"
+    },
+    {
+      "id": "plant-stanol-esters",
+      "dose": "reference"
+    },
+    {
+      "id": "plant-sterols",
+      "dose": "reference"
+    },
+    {
+      "id": "pomegranate",
+      "dose": "none"
+    },
+    {
+      "id": "potassium",
+      "dose": "reference"
+    },
+    {
+      "id": "potassium-citrate",
+      "dose": "reference"
+    },
+    {
+      "id": "potassium-gluconate",
+      "dose": "reference"
+    },
+    {
+      "id": "potato-protein",
+      "dose": "reference"
+    },
+    {
+      "id": "pqq",
+      "dose": "label"
+    },
+    {
+      "id": "probiotic-gummies",
+      "dose": null
+    },
+    {
+      "id": "probiotics",
+      "dose": "none"
+    },
+    {
+      "id": "propolis",
+      "dose": "studied"
+    },
+    {
+      "id": "psyllium-fiber",
+      "dose": "studied"
+    },
+    {
+      "id": "pterostilbene",
+      "dose": "label"
+    },
+    {
+      "id": "pumpkin-seed-oil",
+      "dose": "reference"
+    },
+    {
+      "id": "punarnava",
+      "dose": "label"
+    },
+    {
+      "id": "pygeum",
+      "dose": "reference"
+    },
+    {
+      "id": "pyridoxal-5-phosphate",
+      "dose": "reference"
+    },
+    {
+      "id": "quercetin",
+      "dose": "studied"
+    },
+    {
+      "id": "quercetin-bromelain",
+      "dose": "reference"
+    },
+    {
+      "id": "quercetin-lecithin",
+      "dose": "label"
+    },
+    {
+      "id": "r-lipoic-acid",
+      "dose": "reference"
+    },
+    {
+      "id": "raspberry-ketone",
+      "dose": "none"
+    },
+    {
+      "id": "red-clover",
+      "dose": "none"
+    },
+    {
+      "id": "red-wine-extract",
+      "dose": "reference"
+    },
+    {
+      "id": "red-yeast-rice",
+      "dose": "none"
+    },
+    {
+      "id": "reishi",
+      "dose": "studied"
+    },
+    {
+      "id": "resveratrol",
+      "dose": "studied"
+    },
+    {
+      "id": "rhodiola",
+      "dose": "none"
+    },
+    {
+      "id": "riboflavin",
+      "dose": "reference"
+    },
+    {
+      "id": "riboflavin-5-phosphate",
+      "dose": "reference"
+    },
+    {
+      "id": "roman-chamomile",
+      "dose": "reference"
+    },
+    {
+      "id": "rose-hip",
+      "dose": "studied"
+    },
+    {
+      "id": "rosemary",
+      "dose": "reference"
+    },
+    {
+      "id": "royal-jelly",
+      "dose": "reference"
+    },
+    {
+      "id": "rutin",
+      "dose": "reference"
+    },
+    {
+      "id": "saccharomyces-boulardii",
+      "dose": "studied"
+    },
+    {
+      "id": "safed-musli",
+      "dose": "label"
+    },
+    {
+      "id": "saffron-extract",
+      "dose": "label"
+    },
+    {
+      "id": "sage",
+      "dose": "none"
+    },
+    {
+      "id": "same",
+      "dose": "none"
+    },
+    {
+      "id": "sarms",
+      "dose": "none"
+    },
+    {
+      "id": "sarsaparilla",
+      "dose": "label"
+    },
+    {
+      "id": "saw-palmetto",
+      "dose": "none"
+    },
+    {
+      "id": "schisandra",
+      "dose": "label"
+    },
+    {
+      "id": "sea-buckthorn",
+      "dose": "label"
+    },
+    {
+      "id": "sea-moss",
+      "dose": "label"
+    },
+    {
+      "id": "selenium",
+      "dose": "reference"
+    },
+    {
+      "id": "selenium-yeast",
+      "dose": "reference"
+    },
+    {
+      "id": "selenomethionine",
+      "dose": "reference"
+    },
+    {
+      "id": "self-heal",
+      "dose": "reference"
+    },
+    {
+      "id": "senna",
+      "dose": "reference"
+    },
+    {
+      "id": "serrapeptase",
+      "dose": "reference"
+    },
+    {
+      "id": "shark-cartilage",
+      "dose": "none"
+    },
+    {
+      "id": "shatavari",
+      "dose": "label"
+    },
+    {
+      "id": "shiitake",
+      "dose": "reference"
+    },
+    {
+      "id": "shilajit",
+      "dose": "label"
+    },
+    {
+      "id": "silicon",
+      "dose": "none"
+    },
+    {
+      "id": "skullcap",
+      "dose": "reference"
+    },
+    {
+      "id": "sleep-support-blend",
+      "dose": "reference"
+    },
+    {
+      "id": "slippery-elm",
+      "dose": "none"
+    },
+    {
+      "id": "sodium-ascorbate",
+      "dose": "reference"
+    },
+    {
+      "id": "sodium-citrate",
+      "dose": "studied"
+    },
+    {
+      "id": "sodium-nitrate",
+      "dose": "none"
+    },
+    {
+      "id": "spearmint",
+      "dose": "studied"
+    },
+    {
+      "id": "spermidine",
+      "dose": "label"
+    },
+    {
+      "id": "spirulina",
+      "dose": "studied"
+    },
+    {
+      "id": "st-johns-wort",
+      "dose": "none"
+    },
+    {
+      "id": "stevia",
+      "dose": "none"
+    },
+    {
+      "id": "stinging-nettle",
+      "dose": "reference"
+    },
+    {
+      "id": "synephrine-hcl",
+      "dose": "none"
+    },
+    {
+      "id": "tart-cherry",
+      "dose": "studied"
+    },
+    {
+      "id": "taurine",
+      "dose": "reference"
+    },
+    {
+      "id": "testosterone-booster-blend",
+      "dose": "none"
+    },
+    {
+      "id": "theacrine",
+      "dose": "reference"
+    },
+    {
+      "id": "theobromine",
+      "dose": "none"
+    },
+    {
+      "id": "thiamine",
+      "dose": "reference"
+    },
+    {
+      "id": "thyme",
+      "dose": "reference"
+    },
+    {
+      "id": "tocotrienols",
+      "dose": "label"
+    },
+    {
+      "id": "tongkat-ali",
+      "dose": "reference"
+    },
+    {
+      "id": "trans-resveratrol",
+      "dose": "reference"
+    },
+    {
+      "id": "trehalose",
+      "dose": "studied"
+    },
+    {
+      "id": "tremella",
+      "dose": "reference"
+    },
+    {
+      "id": "tribulus",
+      "dose": "reference"
+    },
+    {
+      "id": "triphala",
+      "dose": "reference"
+    },
+    {
+      "id": "turkesterone",
+      "dose": "none"
+    },
+    {
+      "id": "turkey-tail",
+      "dose": "reference"
+    },
+    {
+      "id": "turmeric",
+      "dose": "none"
+    },
+    {
+      "id": "turmeric-black-pepper",
+      "dose": "label"
+    },
+    {
+      "id": "ubiquinol",
+      "dose": "reference"
+    },
+    {
+      "id": "urinary-support-blend",
+      "dose": "reference"
+    },
+    {
+      "id": "urolithin-a",
+      "dose": "label"
+    },
+    {
+      "id": "ursolic-acid",
+      "dose": "studied"
+    },
+    {
+      "id": "uva-ursi",
+      "dose": "reference"
+    },
+    {
+      "id": "valerian",
+      "dose": "studied"
+    },
+    {
+      "id": "valine",
+      "dose": "reference"
+    },
+    {
+      "id": "vanadium",
+      "dose": "reference"
+    },
+    {
+      "id": "vitamin-a",
+      "dose": "reference"
+    },
+    {
+      "id": "vitamin-a-palmitate",
+      "dose": "reference"
+    },
+    {
+      "id": "vitamin-b12",
+      "dose": "reference"
+    },
+    {
+      "id": "vitamin-b12-sublingual",
+      "dose": "reference"
+    },
+    {
+      "id": "vitamin-b6",
+      "dose": "reference"
+    },
+    {
+      "id": "vitamin-c",
+      "dose": "reference"
+    },
+    {
+      "id": "vitamin-d",
+      "dose": "reference"
+    },
+    {
+      "id": "vitamin-d2",
+      "dose": "reference"
+    },
+    {
+      "id": "vitamin-d3-k2",
+      "dose": "reference"
+    },
+    {
+      "id": "vitamin-e",
+      "dose": "reference"
+    },
+    {
+      "id": "vitamin-k",
+      "dose": "reference"
+    },
+    {
+      "id": "waxy-maize-starch",
+      "dose": "none"
+    },
+    {
+      "id": "wheat-protein",
+      "dose": "reference"
+    },
+    {
+      "id": "wheatgrass",
+      "dose": "label"
+    },
+    {
+      "id": "whey-hydrolysate",
+      "dose": "reference"
+    },
+    {
+      "id": "whey-isolate",
+      "dose": "reference"
+    },
+    {
+      "id": "white-kidney-bean",
+      "dose": "reference"
+    },
+    {
+      "id": "wild-yam",
+      "dose": "none"
+    },
+    {
+      "id": "willow-bark",
+      "dose": "studied"
+    },
+    {
+      "id": "womens-multivitamin",
+      "dose": null
+    },
+    {
+      "id": "womens-probiotic",
+      "dose": null
+    },
+    {
+      "id": "yeast-beta-glucan",
+      "dose": "reference"
+    },
+    {
+      "id": "yerba-mate",
+      "dose": "none"
+    },
+    {
+      "id": "yohimbe",
+      "dose": "none"
+    },
+    {
+      "id": "yohimbine-hcl",
+      "dose": "none"
+    },
+    {
+      "id": "zinc",
+      "dose": "reference"
+    },
+    {
+      "id": "zinc-bisglycinate",
+      "dose": "reference"
+    },
+    {
+      "id": "zinc-citrate",
+      "dose": "reference"
+    },
+    {
+      "id": "zinc-gluconate",
+      "dose": "reference"
+    },
+    {
+      "id": "zinc-lozenges",
+      "dose": "studied"
+    },
+    {
+      "id": "zinc-picolinate",
+      "dose": "reference"
+    },
+    {
+      "id": "zinc-sulfate",
+      "dose": "reference"
+    },
+    {
+      "id": "zma",
+      "dose": "reference"
+    }
+  ]
+}
