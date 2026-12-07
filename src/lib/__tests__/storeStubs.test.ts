@@ -109,7 +109,7 @@ describe('store builds: no RepDB media', () => {
   describe('the feature flags per build', () => {
     const features = (env: Record<string, string | undefined>) => {
       const saved = { ...process.env };
-      for (const k of ['EXPO_PUBLIC_PLANS_PREVIEW', 'EXPO_PUBLIC_INCLUDE_REPDB']) delete process.env[k];
+      for (const k of ['EXPO_PUBLIC_PLANS_PREVIEW', 'EXPO_PUBLIC_PREVIEW_CONTENT', 'EXPO_PUBLIC_INCLUDE_REPDB']) delete process.env[k];
       Object.assign(process.env, Object.fromEntries(Object.entries(env).filter(([, v]) => v !== undefined)));
       const devBefore = (globalThis as { __DEV__?: boolean }).__DEV__;
       (globalThis as { __DEV__?: boolean }).__DEV__ = false;
@@ -125,10 +125,10 @@ describe('store builds: no RepDB media', () => {
         (globalThis as { __DEV__?: boolean }).__DEV__ = devBefore;
       }
     };
-    it('production: plans preview ON, chat OFF, atlas3d OFF, stand-ins ON', () => {
+    it('production: plans preview OFF (audit of 7 Dec 2026), chat OFF, atlas3d OFF, stand-ins ON', () => {
       const eas = require('../../../eas.json') as { build: Record<string, { env?: Record<string, string> }> };
       const env = { NODE_ENV: 'production', ...eas.build.production.env };
-      expect(features(env)).toMatchObject({ plansPreview: true, chat: false, atlas3d: false });
+      expect(features(env)).toMatchObject({ plansPreview: false, chat: false, atlas3d: false });
       expect(storeResolver(env)).toBeDefined();
     });
     it('preview: chat ON, atlas3d ON, stand-ins OFF', () => {

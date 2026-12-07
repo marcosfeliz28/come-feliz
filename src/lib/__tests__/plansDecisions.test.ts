@@ -1,6 +1,6 @@
 /// <reference types="jest" />
 /*
- * Owner's decisions of 29 November 2026: «Retos y planes» preview on in every build (but with no real
+ * Owner's decisions of 29 November 2026: «Retos y planes» preview on in every build until 7 Dec 2026, now preview builds only (and no real
  * purchase), refunds by email and WhatsApp, and the glute plan as a product behind plansStore.
  */
 import { BRAND, FEATURES, PLAN_STORE_PRODUCTS } from '../../config';
@@ -8,7 +8,7 @@ import { en } from '../../i18n/en';
 import { es } from '../../i18n/es';
 import { glutesProduct, isProductId, PLAN_WEEKS, PRODUCT_IDS, productKind, REFERENCE_PRICES_USD } from '../plans';
 
-describe('plansPreview on by default', () => {
+describe('plansPreview: preview builds only (it was on by default until 7 Dec 2026)', () => {
   const load = (value: string | undefined, dev: boolean) => {
     const before = process.env.EXPO_PUBLIC_PLANS_PREVIEW;
     const devBefore = (globalThis as { __DEV__?: boolean }).__DEV__;
@@ -29,9 +29,11 @@ describe('plansPreview on by default', () => {
     }
   };
 
-  it('is on in a store build (not __DEV__, no variable) and with =1', () => {
-    expect(load(undefined, false).plansPreview).toBe(true);
+  it('is OFF in a store build (not __DEV__, no variable; audit of 7 Dec 2026) and on with =1 or in development', () => {
+    expect(load(undefined, false).plansPreview).toBe(false);
+    expect(load(undefined, false).codeRedemption).toBe(false);
     expect(load('1', false).plansPreview).toBe(true);
+    expect(load(undefined, true).plansPreview).toBe(true);
   });
 
   it('can be turned off with EXPO_PUBLIC_PLANS_PREVIEW=0', () => {

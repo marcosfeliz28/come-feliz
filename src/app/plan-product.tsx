@@ -6,9 +6,9 @@ import { View } from 'react-native';
 import { Block, Bullets, Disclosure, PreviewLine, PriceBlock, Segmented, ServiceHeading, ServicePage } from '../components/coachServicesEditorial';
 import { EdButton } from '../components/editorial';
 import { Text } from '../components/typography';
-import { BRAND, FEATURES } from '../config';
+import { BRAND, FEATURES, PREVIEW_CONTENT } from '../config';
 import { COACHES } from '../lib/coaches';
-import { guideProduct, PLAN_WEEKS, planProduct, REFERENCE_PRICES_USD, type GuideGoal, type PlanWeeks } from '../lib/plans';
+import { guideProduct, PLAN_WEEKS, planProduct, type GuideGoal, type PlanWeeks } from '../lib/plans';
 import { edType, useColors } from '../theme';
 
 /**
@@ -39,7 +39,8 @@ export default function PlanProductScreen() {
     // The alternative (owner, 29 November 2026): the same WhatsApp as the coach's, only to ask for the refund.
     t('plans.product.refundWhatsApp', { phone: BRAND.whatsappDisplay }),
   ];
-  const price = kind === 'guide' ? REFERENCE_PRICES_USD.guide : REFERENCE_PRICES_USD.plan[weeks];
+  // The reference price exists only in preview builds (PREVIEW_CONTENT is null in store builds).
+  const price = PREVIEW_CONTENT ? PREVIEW_CONTENT.referencePrice(kind, weeks) : null;
 
   return (
     <ServicePage>

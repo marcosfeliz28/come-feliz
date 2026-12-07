@@ -1,6 +1,6 @@
 // Hard rule (owner): RepDB drawings and data NEVER ship in store builds. The exclusion is tied to its own flag,
-// EXPO_PUBLIC_INCLUDE_REPDB, and not to the plans preview (EXPO_PUBLIC_PLANS_PREVIEW; plansPreview is on in every
-// build since 29 Nov 2026, src/config.ts). Stand-ins apply when NODE_ENV === 'production' and
+// EXPO_PUBLIC_INCLUDE_REPDB, and not to the plans preview (EXPO_PUBLIC_PLANS_PREVIEW / EXPO_PUBLIC_PREVIEW_CONTENT;
+// plansPreview is off in store builds since 7 Dec 2026, src/config.ts PREVIEW_BUILD). Stand-ins apply when NODE_ENV === 'production' and
 // EXPO_PUBLIC_INCLUDE_REPDB !== '1': only the eas.json «preview» profile sets it to '1'; «production» must never set it.
 // A store build gets empty stand-ins (src/data/store-stubs) for the Library posters, the RepDB drawings and the RepDB data, so
 // it does not carry them. Used by metro.config.js; kept apart so it can be tested without Metro.

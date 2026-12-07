@@ -2955,6 +2955,7 @@ export const es = {
       subtitle: 'Comida y entrenamiento, guiados por {{coach}}.',
       previewChip: 'Vista previa',
       exampleNote: 'Contenido de ejemplo: los textos y las preguntas finales están pendientes. Todavía no se puede comprar nada.',
+      storeEmpty: 'Aquí verás los retos y planes que tengas con tu coach.',
       unavailable: 'No disponible',
       glutesTitle: 'Plan aumento de glúteos',
       glutesCard: 'Dieta y rutina enfocada en glúteos',

@@ -4,8 +4,10 @@
  * Exports the Android bundle the way a store build is made (NODE_ENV=production, no EXPO_PUBLIC_INCLUDE_REPDB) and
  * scans the whole output (JS/Hermes bundle and assets) for RepDB markers taken from the data itself, and for the exact bytes
  * of the brand package photos listed in assets/supplements/category/sources.json: none may ship unless the cleared
- * `reuse_rights_clearance` record covers that exact file (the display sizes; the original source files never ship). Exits
- * nonzero if the rights gate blocks, a marker or an uncovered brand photo is found, or the export fails.
+ * `reuse_rights_clearance` record covers that exact file (the display sizes; the original source files never ship). It also
+ * looks for the preview-only texts (PREVIEW_MARKERS in src/lib/plansPreviewContent.ts: «Aún no se ofrece en la app», the
+ * reference price in USD): store builds have the plans preview off and must not carry them (audit of 7 Dec 2026, E6/T4).
+ * Exits nonzero if the rights gate blocks, a marker or an uncovered brand photo is found, or the export fails.
  *
  *   npm run verify:store          (or: node scripts/verify-store-bundle.mjs [--dir <existing export>])
  *
@@ -35,6 +37,15 @@ const OWN_VIDEO_MODULES = [
   'src/data/ownVideoMedia.ts', // the own library and the Higgsfield selection (owner, QA 41)
   'src/data/exerciseMediaBundled.ts', // the presenters' clips of «Retos y planes», AI-generated (owner, 7 Dec 2026)
 ];
+
+/** The preview-only strings (src/lib/plansPreviewContent.ts) a store bundle must not carry. */
+function previewMarkers() {
+  const text = readFileSync(join(root, 'src/lib/plansPreviewContent.ts'), 'utf8');
+  const list = /PREVIEW_MARKERS = \[([^\]]+)\]/.exec(text)?.[1];
+  const found = list ? [...list.matchAll(/'([^']+)'/g)].map((m) => m[1]) : [];
+  if (found.length < 3) throw new Error('PREVIEW_MARKERS not found in src/lib/plansPreviewContent.ts');
+  return found;
+}
 
 /** Distinctive strings of the RepDB data and of the media modules that store builds replace with stand-ins. */
 function markers() {
@@ -110,8 +121,13 @@ if (!dir) {
   dir = tmp;
   const env = { ...process.env, NODE_ENV: 'production', CI: '1' };
   delete env.EXPO_PUBLIC_INCLUDE_REPDB;
+  // As the «production» profile of eas.json: neither preview flag (src/config.ts PREVIEW_BUILD).
+  delete env.EXPO_PUBLIC_PLANS_PREVIEW;
+  delete env.EXPO_PUBLIC_PREVIEW_CONTENT;
   console.log(`Exporting a production Android bundle to ${dir} (no EXPO_PUBLIC_INCLUDE_REPDB)...`);
-  const r = spawnSync('npx', ['expo', 'export', '--platform', 'android', '--output-dir', dir], { cwd: root, env, stdio: 'inherit', shell: process.platform === 'win32' });
+  // --clear: Metro's cache does not key on the inlined EXPO_PUBLIC_* values, so a cache left by a preview export would
+  // otherwise put the preview-only texts (or hide them) in this bundle.
+  const r = spawnSync('npx', ['expo', 'export', '--clear', '--platform', 'android', '--output-dir', dir], { cwd: root, env, stdio: 'inherit', shell: process.platform === 'win32' });
   if (r.status !== 0) {
     console.error('The export failed: nothing was verified.');
     if (tmp) rmSync(tmp, { recursive: true, force: true });
@@ -119,7 +135,8 @@ if (!dir) {
   }
 }
 
-const wanted = markers();
+const preview = previewMarkers();
+const wanted = [...markers(), ...preview];
 const brandHashes = brandPhotoHashes();
 const videos = videoHashes();
 let ownVideosShipped = 0;
@@ -143,7 +160,7 @@ for (const file of files) {
 
 if (tmp) rmSync(tmp, { recursive: true, force: true });
 if (found.length) {
-  console.error(`FAIL: ${found.length} RepDB marker(s), uncovered brand package photo(s) or excluded video(s) in the store bundle:\n  ${found.slice(0, 40).join('\n  ')}`);
+  console.error(`FAIL: ${found.length} RepDB or preview-content marker(s), uncovered brand package photo(s) or excluded video(s) in the store bundle:\n  ${found.slice(0, 40).join('\n  ')}`);
   process.exit(1);
 }
-console.log(`OK: no RepDB marker, no uncovered brand package photo and no excluded video in ${files.length} files (${wanted.length} markers, ${brandHashes.size} excluded photo hashes, ${videos.other.size} excluded video hashes checked; ${ownVideosShipped} of ${videos.ownCount} own videos shipped). Still check the signed AAB/IPA by hand.`);
+console.log(`OK: no RepDB marker, no preview-only text, no uncovered brand package photo and no excluded video in ${files.length} files (${wanted.length} markers, ${preview.length} of them preview-only, ${brandHashes.size} excluded photo hashes, ${videos.other.size} excluded video hashes checked; ${ownVideosShipped} of ${videos.ownCount} own videos shipped). Still check the signed AAB/IPA by hand.`);

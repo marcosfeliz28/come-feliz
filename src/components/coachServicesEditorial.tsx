@@ -190,13 +190,17 @@ export function Disclosure({ title, children }: { title: string; children: React
   );
 }
 
-/** The expected price: label, big figure, «Verás el precio en la tienda antes de pagar.». Never a real store price. */
-export function PriceBlock({ label, price, note }: { label: string; price: number; note: string }) {
+/**
+ * The expected price: label, big figure, «Verás el precio en la tienda antes de pagar.». Never a real store price. Only in
+ * preview builds: the figure comes from src/lib/plansPreviewContent.ts (PREVIEW_CONTENT), which store builds do not carry.
+ */
+export function PriceBlock({ label, price, note }: { label: string; price: { text: string; a11y: string } | null; note: string }) {
   const c = useColors();
+  if (!price) return null;
   return (
     <View style={{ gap: 4 }}>
       <Text style={[{ color: c.edMuted }, edType('label')]}>{label}</Text>
-      <Text accessibilityLabel={`${price} USD`} style={[{ color: c.text }, edType('dataMain')]}>{`${price} USD`}</Text>
+      <Text accessibilityLabel={price.a11y} style={[{ color: c.text }, edType('dataMain')]}>{price.text}</Text>
       <Text style={[{ color: c.edMuted }, edType('body')]}>{note}</Text>
     </View>
   );

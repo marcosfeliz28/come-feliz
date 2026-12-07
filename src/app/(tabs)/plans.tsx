@@ -9,7 +9,7 @@ import { BlockTitle, ListRow, PreviewLine, ServiceHeading } from '../../componen
 import { ED, EdBrand, EdScreen } from '../../components/editorial';
 import { Text } from '../../components/typography';
 import { ErrorNote } from '../../components/ui';
-import { BRAND, FEATURES } from '../../config';
+import { BRAND, FEATURES, PREVIEW_CONTENT } from '../../config';
 import { getExampleService, type PlanService } from '../../db/planRepo';
 import { todayKey } from '../../lib/dates';
 import { loadKeepingData } from '../../lib/loadGuard';
@@ -44,20 +44,28 @@ export default function PlansScreen() {
   );
 
   const en = i18n.language.startsWith('en');
-  const notOffered = en ? 'Not offered in the app yet.' : 'Aún no se ofrece en la app.';
   const planFeatureOff = en ? 'This section is not active yet.' : 'Esta sección aún no está activa.';
   const preview = FEATURES.plansPreview;
   const planOpen = (FEATURES.plansStore && FEATURES.chat) || FEATURES.plansPreview;
+  // Store builds (preview off, audit of 7 Dec 2026): no example content, no «Aún no se ofrece», no row that only says it is
+  // not active; only what can be used. The preview-only texts are not even in their bundle (PREVIEW_CONTENT is null).
+  const notOffered = PREVIEW_CONTENT ? ' ' + PREVIEW_CONTENT.notOfferedText(en) : null;
+  const showGuide = preview;
+  const showMine = preview || FEATURES.chat;
+  const anyRow = showGuide || planOpen || notOffered !== null || showMine;
   return (
     <EdScreen contentStyle={{ gap: 0 }}>
       <EdBrand look="split" />
       <View style={{ paddingHorizontal: ED.margin, paddingTop: 12, gap: 22 }}>
       <ServiceHeading eyebrow={t('plans.hub.eyebrow')} title={t('plans.sectionTitle')} subtitle={t('plans.hub.subtitle', { coach })} />
-      <PreviewLine />
-      {/* Shown to everyone since 29 November 2026 (plansPreview is on in every build): say it is an example. */}
-      <Text style={[{ color: c.edMuted }, edType('body')]}>{t('plans.hub.exampleNote')}</Text>
+      {preview && <PreviewLine />}
+      {/* Preview builds only: say it is an example. */}
+      {preview && <Text style={[{ color: c.edMuted }, edType('body')]}>{t('plans.hub.exampleNote')}</Text>}
+      {!anyRow && <Text style={[{ color: c.edMuted }, edType('body')]}>{t('plans.hub.storeEmpty')}</Text>}
 
+      {anyRow && (
       <View>
+        {showGuide && (
         <ListRow
           icon="retos"
           photo={SERVICIOS_V3.trofeo}
@@ -67,9 +75,11 @@ export default function PlansScreen() {
           end={preview ? 'arrow' : t('plans.hub.unavailable')}
           onPress={preview ? () => router.push({ pathname: '/plan-product', params: { kind: 'guide' } }) : null}
         />
+        )}
         {/* Personalized plans (Fase C): 4 to 16 weeks, chosen on the plan's own screen. */}
+        {planOpen && (
         <ListRow
-          first={false}
+          first={!showGuide}
           icon="planes"
           photo={SERVICIOS_V3.checklist}
           photoTile
@@ -78,23 +88,31 @@ export default function PlansScreen() {
           end={planOpen ? 'arrow' : t('plans.hub.unavailable')}
           onPress={planOpen ? () => router.push({ pathname: '/plan-product', params: { kind: 'plan', weeks: '8' } }) : null}
         />
-        <ListRow first={false} icon="planes" photo={SERVICIOS_V3.gluteos} photoBare title={t('plans.hub.glutesTitle')} text={t('coachS2.glutesRow') + ' ' + notOffered} end={t('plans.hub.unavailable')} />
-        <ListRow first={false} icon="planes" title={t('areas.plans.dietTitle')} text={t('areas.plans.dietText') + ' ' + notOffered} end={t('plans.hub.unavailable')} />
-        <ListRow first={false} icon="planes" title={t('areas.plans.routineTitle')} text={t('areas.plans.routineText') + ' ' + notOffered} end={t('plans.hub.unavailable')} />
+        )}
+        {notOffered !== null && (
+          <>
+            <ListRow first={false} icon="planes" photo={SERVICIOS_V3.gluteos} photoBare title={t('plans.hub.glutesTitle')} text={t('coachS2.glutesRow') + notOffered} end={t('plans.hub.unavailable')} />
+            <ListRow first={false} icon="planes" title={t('areas.plans.dietTitle')} text={t('areas.plans.dietText') + notOffered} end={t('plans.hub.unavailable')} />
+            <ListRow first={false} icon="planes" title={t('areas.plans.routineTitle')} text={t('areas.plans.routineText') + notOffered} end={t('plans.hub.unavailable')} />
+          </>
+        )}
+        {showMine && (
         <ListRow
-          first={false}
+          first={!showGuide && !planOpen && notOffered === null}
           icon="mensajes"
           title={t('myPlan.title')}
           text={FEATURES.chat ? t('areas.plans.mineText', { coach }) : planFeatureOff}
           end={FEATURES.chat ? 'arrow' : t('plans.hub.unavailable')}
           onPress={FEATURES.chat ? () => router.push('/my-plan') : null}
         />
+        )}
       </View>
-      <Text style={[{ color: c.edMuted }, edType('body')]}>{t('areas.plans.noMacros')}</Text>
+      )}
+      {anyRow && <Text style={[{ color: c.edMuted }, edType('body')]}>{t('areas.plans.noMacros')}</Text>}
 
       <Text style={[{ color: c.edMuted }, edType('body')]}>{t('coachS2.roleNote')}</Text>
 
-      {(example || loadError) && (
+      {preview && (example || loadError) && (
       <View style={{ gap: 6 }}>
         <BlockTitle>{t('coachS2.resources')}</BlockTitle>
         {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}

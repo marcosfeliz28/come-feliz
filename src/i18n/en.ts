@@ -2957,6 +2957,7 @@ export const en: Translation = {
       subtitle: 'Food and training, guided by {{coach}}.',
       previewChip: 'Preview',
       exampleNote: 'Example content: the final texts and questions are still pending. Nothing can be bought yet.',
+      storeEmpty: 'Your challenges and plans with your coach will show here.',
       unavailable: 'Not available',
       glutesTitle: 'Glute-building plan',
       glutesCard: 'A diet and a workout focused on the glutes',

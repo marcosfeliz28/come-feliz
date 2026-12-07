@@ -95,6 +95,24 @@ export const ADMOB = {
  */
 export const AI_PROVIDER = { id: 'anthropic', name: 'Anthropic (Claude)' };
 
+/**
+ * Builds that may show example and preview content and redeem codes: development, the eas.json «preview» profile
+ * (EXPO_PUBLIC_PLANS_PREVIEW=1) and the QA app (EXPO_PUBLIC_PREVIEW_CONTENT=1; it keeps EXPO_PUBLIC_PLANS_PREVIEW=0, which its
+ * offline Macros fixture needs). The «production» profile (store builds) sets neither, so this is false there.
+ */
+const PREVIEW_BUILD = __DEV__ || process.env.EXPO_PUBLIC_PLANS_PREVIEW === '1' || process.env.EXPO_PUBLIC_PREVIEW_CONTENT === '1';
+
+/**
+ * The preview-only texts (src/lib/plansPreviewContent.ts), or null in a store build. The condition is written out (not
+ * PREVIEW_BUILD) so the build folds it to a constant and Metro leaves the module out of the store bundle; verify:store
+ * checks that its markers are not there.
+ */
+export const PREVIEW_CONTENT: typeof import('./lib/plansPreviewContent') | null =
+  __DEV__ || process.env.EXPO_PUBLIC_PLANS_PREVIEW === '1' || process.env.EXPO_PUBLIC_PREVIEW_CONTENT === '1'
+    ? // eslint-disable-next-line @typescript-eslint/no-require-imports -- conditional so store bundles leave it out
+      (require('./lib/plansPreviewContent') as typeof import('./lib/plansPreviewContent'))
+    : null;
+
 export const FEATURES = {
   /**
    * Offline-only Macros Advanced fixture for the internal QA APK. It cannot be enabled by the
@@ -111,8 +129,10 @@ export const FEATURES = {
   /**
    * In-app redemption of official Apple offer codes / Google Play promo codes for Coach months
    * (Plans screen and Coach tab). The app's own MF-XXXX codes stay off on the server.
+   * Off in store builds (audit of 7 Dec 2026, E14 and T3: the product it was for is being retired, and redeeming codes
+   * of clients who paid outside would be selling outside the store); on only where the preview content is (PREVIEW_BUILD).
    */
-  codeRedemption: true,
+  codeRedemption: PREVIEW_BUILD,
   /**
    * Messages from the coach sent from the server's panel, and their notifications (src/lib/coachMessages.ts).
    * Off until the server is deployed with COACH_MESSAGES_ENABLED = "true" (docs/API.md). The 200 reserve
@@ -121,14 +141,13 @@ export const FEATURES = {
   coachMessages: false,
   /**
    * «Retos y planes», phase A of the proposal of 3 October 2026: the two paths of the first screen, the
-   * products and their health requirements, with example content («contenido de ejemplo») and no real
-   * purchase (buying needs plansStore, still false). On in every build, store builds included.
-   * Owner's decision, 29 November 2026: «mantenla encendida así vamos viendo si hay más errores».
-   * Before that it was only on in development and in preview builds. EXPO_PUBLIC_PLANS_PREVIEW=0 turns it
-   * off. It does NOT decide whether RepDB ships: that is EXPO_PUBLIC_INCLUDE_REPDB (metro.store-stubs.js swaps the
-   * RepDB data and drawings for empty stand-ins in every production build without it, whatever this flag says).
+   * products and their health requirements, with example content («contenido de ejemplo»), reference prices and no real
+   * purchase (buying needs plansStore, still false). Only in preview builds (PREVIEW_BUILD): development, the internal
+   * «preview» profile and the QA app. Store builds have it off (audit of 7 Dec 2026, E6 and T4: Apple asks to scrub
+   * example content and not to show a price that cannot be paid); the owner had it on in every build from 29 November.
+   * It does NOT decide whether RepDB ships: that is EXPO_PUBLIC_INCLUDE_REPDB (metro.store-stubs.js).
    */
-  plansPreview: process.env.EXPO_PUBLIC_PLANS_PREVIEW !== '0',
+  plansPreview: PREVIEW_BUILD,
   /**
    * «Retos y planes», phase B (docs/FASE_B.md): buying a challenge with a linked account, syncing it with
    * the server and the signed validity. Off until the products exist in the stores, the server has

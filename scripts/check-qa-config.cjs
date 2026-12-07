@@ -154,6 +154,15 @@ for (const key of [
   'EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID',
 ]) assert.equal(eas.build.qa.env[key], '');
 assert.equal(eas.build.qa.env.QA_LOCAL_NOTIFICATIONS, '1');
+// Example content and code redemption (src/config.ts PREVIEW_BUILD): kept in the QA app with its own flag (its
+// EXPO_PUBLIC_PLANS_PREVIEW stays '0' for the offline Macros fixture); never in the store profile (audit of 7 Dec 2026).
+assert.equal(eas.build.qa.env.EXPO_PUBLIC_PLANS_PREVIEW, '0');
+assert.equal(eas.build.qa.env.EXPO_PUBLIC_PREVIEW_CONTENT, '1');
+assert.equal(eas.build.production.env?.EXPO_PUBLIC_PREVIEW_CONTENT, undefined);
+assert.notEqual(eas.build.production.env?.EXPO_PUBLIC_PLANS_PREVIEW, '1');
+for (const [profile, build] of Object.entries(eas.build)) {
+  if (profile !== 'qa') assert.equal(build.env?.EXPO_PUBLIC_PREVIEW_CONTENT, undefined);
+}
 for (const [profile, build] of Object.entries(eas.build)) {
   if (profile !== 'qa') assert.equal(build.env?.QA_LOCAL_NOTIFICATIONS, undefined);
 }
