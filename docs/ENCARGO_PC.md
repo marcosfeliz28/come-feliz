@@ -497,3 +497,18 @@ Sube `docs/QA_ENCARGO_37.md` a `claude/pc-android-qa-20`.
 
 ## Encargo 37 EN ESPERA (2026-12-07)
 Marcos pidió reunir todo antes de otra instalación en el ZTE. **No instales candidata-7.** El encargo 37 se sustituirá por uno único con la candidata final (densidad, vitaminas y medios).
+
+## Encargo 38 (2026-12-07): mediciones de base con la QA ya instalada (candidata-6) — no instalar nada
+
+Son los puntos 3 y 12 de los 12 frentes (velocidad y peso). **No compiles ni instales nada**: usa la «Come Feliz QA» que ya está en el ZTE (candidata-6) y el APK que compilaste para el encargo 36. La app normal no se toca.
+1. **Peso:** tamaño del APK de candidata-6 en MB. Con `aapt` o `apkanalyzer` si los tienes, desglosa assets, res, lib y `classes.dex`/Hermes. Lista también los 20 archivos más pesados dentro del APK.
+2. **Espacio instalado:** Ajustes de Android → Apps → Come Feliz QA → Almacenamiento (app, datos y caché).
+3. **Arranque en frío**, 10 veces: `adb shell am force-stop com.marcosfeliz.comefeliz.qa` y luego `adb shell am start -W -n com.marcosfeliz.comefeliz.qa/.MainActivity`. Anota TotalTime de cada intento; da la mediana y el rango. Si la actividad tiene otro nombre, búscalo con `adb shell cmd package resolve-activity --brief com.marcosfeliz.comefeliz.qa`.
+4. **Arranque en caliente**, 10 veces: botón Inicio y volver a abrir con `am start -W`.
+5. **Fluidez:** mide 3 recorridos con `adb shell dumpsys gfxinfo com.marcosfeliz.comefeliz.qa reset`, hazlos y luego `dumpsys gfxinfo …` (porcentaje de frames lentos o «janky»):
+   - Inicio → Tu día → Hoy;
+   - Entrenar → Mapa → tocar Glúteos → abrir una ficha;
+   - Mis rutinas → empezar una rutina → registrar 1 serie → terminar.
+6. **Memoria:** `adb shell dumpsys meminfo com.marcosfeliz.comefeliz.qa` (TOTAL PSS) en Inicio y después del recorrido del mapa.
+
+Sube `docs/QA_ENCARGO_38.md` con las cifras (sin datos personales) a `claude/pc-android-qa-20`. Es la línea base para comparar con la versión final.
