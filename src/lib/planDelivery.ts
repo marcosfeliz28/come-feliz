@@ -53,6 +53,7 @@ export function withinCoachHours(now: number): boolean {
   const dr = new Date(now + DR_OFFSET_MS);
   const day = dr.getUTCDay();
   const hour = dr.getUTCHours();
+  if (day === 6) return hour >= COACH_HOURS.saturday.open && hour < COACH_HOURS.saturday.close;
   return day >= COACH_HOURS.firstDay && day <= COACH_HOURS.lastDay && hour >= COACH_HOURS.open && hour < COACH_HOURS.close;
 }
 

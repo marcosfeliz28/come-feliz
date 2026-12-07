@@ -48,7 +48,9 @@ describe('planDelivery: 2 business days in Dominican time', () => {
     expect(withinCoachHours(dr('2026-12-07T17:59:00'))).toBe(true);
     expect(withinCoachHours(dr('2026-12-07T18:00:00'))).toBe(false);
     expect(withinCoachHours(dr('2026-12-07T08:59:00'))).toBe(false);
-    expect(withinCoachHours(dr('2026-12-12T11:00:00'))).toBe(false); // Saturday
+    expect(withinCoachHours(dr('2026-12-12T11:00:00'))).toBe(true); // Saturday 9-12
+    expect(withinCoachHours(dr('2026-12-12T12:00:00'))).toBe(false); // Saturday after 12
+    expect(withinCoachHours(dr('2026-12-12T08:59:00'))).toBe(false);
     expect(withinCoachHours(dr('2026-12-13T11:00:00'))).toBe(false); // Sunday
   });
 });
