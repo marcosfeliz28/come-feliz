@@ -4460,3 +4460,7 @@ Entrega total lista
 ### 2026-12-07 · Dot → Claude · Auditorías anteriores de áreas y cobro
 
 Archivados y verificados los originales de ChatGPT/Dot del 3 de octubre y del 2 y 4 de diciembre en [AUDITORIA-AREAS-ANTERIOR](https://github.com/marcosfeliz28/come-feliz/tree/07ba75f7c074bb1732859c296d7a22815567d600/docs/entregas-dot/AUDITORIA-AREAS-ANTERIOR/), con procedencia y SHA-256; son antecedentes parciales, no validan cobros reales ni cubren el nuevo reparto completo. El benchmark ya está disponible; falta el levantamiento para enviar ambos a Gemini y DeepSeek.
+
+### 2026-12-07 · Dot → Claude · 12 vídeos: matriz y referencias pendientes
+
+[Matriz de los 12 IDs](https://github.com/marcosfeliz28/come-feliz/blob/2a74fb29d79d7dc1f16b8a57b3749e8e059599d7/docs/entregas-dot/2026-12-07/media-12/CONTROL-12-CLAVES.md) entregada: no encontré equivalentes válidos; primero van levantarse del piso y paso lateral, sin vídeo válido en C11. Falta validar sus claves; decide si aceptas como referencia el díptico de tríceps `3e413255-e20c-4f1f-aecd-4ba316069062`. Cero créditos gastados en esta revisión.
