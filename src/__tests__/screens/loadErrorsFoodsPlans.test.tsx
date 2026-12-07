@@ -272,6 +272,20 @@ describe('Coach: Enviar chequeo', () => {
   });
 });
 
+describe('Coach: Suplementos (audit point 43)', () => {
+  it('offers a discreet row that opens Suplementos', async () => {
+    account().mockResolvedValue(null);
+    planRepo().listBoughtServices.mockResolvedValue([]);
+    await mount(<CoachScreen />);
+    const label = `${i18n.t('supplements.title')}. ${i18n.t('supplements.coachRowText')}`;
+    const row = r!.root.findAll((n) => n.props.accessibilityLabel === label && typeof n.props.onPress === 'function');
+    expect(row.length).toBeGreaterThan(0);
+    await act(async () => { row[0].props.onPress(); });
+    const push = jest.requireMock<{ router: { push: jest.Mock } }>('expo-router').router.push;
+    expect(push).toHaveBeenCalledWith('/supplements');
+  });
+});
+
 describe('Guía', () => {
   it('a stored template that cannot be read ends in the error line with «Reintentar», not an endless spinner', async () => {
     const refresh = jest.requireMock<{ refreshTemplate: jest.Mock }>('../../lib/guideTemplateRuntime').refreshTemplate;

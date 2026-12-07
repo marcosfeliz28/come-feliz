@@ -2,7 +2,8 @@ import { StyleSheet } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 
 import i18n from '../../i18n';
-import { APPROVED_SUPPLEMENT_PHOTO_IDS, approvedSupplementPhoto, SUPPLEMENT_PHOTOS } from '../../components/supplementImages';
+import { SupplementCategoryIcon } from '../../components/SupplementCategoryIcon';
+import { APPROVED_SUPPLEMENT_PHOTO_IDS, approvedSupplementPhoto, SUPPLEMENT_CATEGORY_PHOTOS, SUPPLEMENT_PHOTOS } from '../../components/supplementImages';
 import { allSupplements } from '../../lib/supplementCatalog';
 import { evidenceRow, isEvidenceFirst, splitTitle } from '../../lib/supplementDisplay';
 import SupplementScreen from '../../app/supplement';
@@ -69,10 +70,102 @@ test('only the approved photograph shows: spirulina has its own, whey and the re
   }
 });
 
-test('the files of unapproved photographs stay registered but are never offered to the card', () => {
-  expect(Object.keys(SUPPLEMENT_PHOTOS)).toContain('whey-protein');
+test('only approved photographs are bundled (point 41): the registry holds exactly the approved ids', () => {
+  expect(Object.keys(SUPPLEMENT_PHOTOS).sort()).toEqual([...APPROVED_SUPPLEMENT_PHOTO_IDS].sort());
   expect(approvedSupplementPhoto('whey-protein')).toBeNull();
   expect(approvedSupplementPhoto('spirulina')).not.toBeNull();
+  // No brand packshot is registered while its reuse rights are pending (point 27).
+  expect(Object.keys(SUPPLEMENT_CATEGORY_PHOTOS)).toEqual([]);
+});
+
+test('without an approved photograph the entry draws its category icon (point 46) beside the plain line', () => {
+  render('creatine');
+  expect(r.root.findAll((n) => n.type === SupplementCategoryIcon).length).toBe(1);
+  act(() => r.unmount());
+  render('spirulina');
+  expect(r.root.findAll((n) => n.type === SupplementCategoryIcon).length).toBe(0);
+});
+
+test('a risk-flagged entry opens with the warning card and the anti-doping note, before anything else; others have none', () => {
+  for (const s of allSupplements().filter((x) => x.risk)) {
+    render(s.id);
+    const card = r.root.findAll((n) => n.props.testID === 'supplement-risk-card' && typeof n.type === 'string');
+    expect(card).toHaveLength(1);
+    const k = s.risk === 'prohibido-dopaje' ? 'banned' : 'high';
+    expect(has(i18n.t(`supplements.risk.${k}.title`))).toBe(true);
+    expect(has(i18n.t('supplements.risk.antidoping'))).toBe(true);
+    expect(card[0].props.accessibilityRole).toBe('alert');
+    textOrder(i18n.t(`supplements.risk.${k}.title`), i18n.t('supplements.whatTitle'));
+    expect(r.root.findAll((n) => n.props.testID === 'supplement-related' && typeof n.type === 'string')).toHaveLength(0);
+    act(() => r.unmount());
+  }
+  expect(Object.fromEntries(allSupplements().filter((x) => x.risk).map((x) => [x.id, x.risk]))).toEqual({
+    dmaa: 'prohibido-dopaje',
+    sarms: 'prohibido-dopaje',
+    ephedra: 'prohibido-dopaje',
+    yohimbe: 'alto-riesgo',
+  });
+  render('creatine');
+  expect(r.root.findAll((n) => n.props.testID === 'supplement-risk-card')).toHaveLength(0);
+});
+
+test('the coach line is always visible on the entry, in both templates', () => {
+  for (const id of ['creatine', 'spirulina']) {
+    render(id);
+    expect(has(i18n.t('supplements.coachLine'))).toBe(true);
+    act(() => r.unmount());
+  }
+});
+
+test('«Relacionados» lists up to four entries of the same category, never a risky one, and opens them', () => {
+  const entry = allSupplements().find((x) => x.id === 'whey-protein')!;
+  render(entry.id);
+  const box = r.root.findAll((n) => n.props.testID === 'supplement-related' && typeof n.type === 'string');
+  expect(box).toHaveLength(1);
+  const buttons = box[0].findAll((n) => n.props.accessibilityRole === 'button' && typeof n.props.onPress === 'function');
+  expect(buttons.length).toBeGreaterThan(0);
+  expect(buttons.length).toBeLessThanOrEqual(4);
+  const byName = new Map(allSupplements().map((x) => [i18n.t('supplements.ed.openEntry', { name: x.name.es }), x]));
+  for (const b of buttons) {
+    const other = byName.get(b.props.accessibilityLabel as string)!;
+    expect(other.category).toBe(entry.category);
+    expect(other.risk).toBeUndefined();
+    expect(other.id).not.toBe(entry.id);
+  }
+});
+
+test('source links say «se abre en el navegador» on a phone (point 37) and the PDF mark comes from the translations', () => {
+  render('yohimbe');
+  const links = r.root.findAll((n) => n.props.accessibilityRole === 'link' && typeof n.props.onPress === 'function');
+  expect(links.length).toBeGreaterThan(0);
+  for (const l of links) {
+    expect(l.props.accessibilityLabel).toMatch(/se abre en el navegador$/);
+    expect(l.props.accessibilityLabel).not.toMatch(/pestaña/);
+  }
+  expect(links.some((l) => /PDF, se abre en el navegador$/.test(l.props.accessibilityLabel))).toBe(true);
+});
+
+test('a label amount that now points to a DSLD search page no longer claims «the linked label» (point 28)', () => {
+  const s = allSupplements().find((x) => x.dose?.kind === 'label' && !x.inReview && x.dose.source.startsWith('https://dsld.od.nih.gov/search/'));
+  expect(s).toBeDefined();
+  render(s!.id);
+  expect(has(i18n.t('supplements.ed.doseLabelSearch'))).toBe(true);
+  expect(has(i18n.t('supplements.ed.doseLabelLinked'))).toBe(false);
+  expect(has(i18n.t('supplements.dsldSearchName'))).toBe(true);
+});
+
+test('the English entry never shows a Spanish source title (point 35)', async () => {
+  await act(async () => { await i18n.changeLanguage('en'); });
+  try {
+    for (const id of ['vitamin-d', 'butchers-broom', 'creatine', 'mucuna-pruriens']) {
+      render(id);
+      const labels = r.root.findAll((n) => n.props.accessibilityRole === 'link').map((n) => n.props.accessibilityLabel as string);
+      for (const l of labels) expect(l).not.toMatch(/monograf[ií]a|revisi[oó]n|ensayo|\by\b|\bde\b/i);
+      act(() => r.unmount());
+    }
+  } finally {
+    await act(async () => { await i18n.changeLanguage('es'); });
+  }
 });
 
 const textOrder = (...texts: string[]) => {

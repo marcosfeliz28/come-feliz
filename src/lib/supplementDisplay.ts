@@ -1,4 +1,6 @@
-import type { Supplement, SupplementSource } from './supplements';
+import { en } from '../i18n/en';
+import { es } from '../i18n/es';
+import type { Supplement, SupplementEvidence, SupplementSource } from './supplements';
 
 /*
  * Display helpers of the supplement entry (pure: no React). They read only the catalog data, so the same screen serves
@@ -66,6 +68,28 @@ export function primarySource(s: Pick<Supplement, 'sources'>): SupplementSource 
   return s.sources.find((x) => x.kind !== 'fabricante') ?? s.sources[0];
 }
 
+/**
+ * The i18n key of a source link's a11y suffix (point 37): on the web a link opens a new tab; on a phone `openPage` opens the
+ * in-app browser, which has no tabs, so TalkBack/VoiceOver say «se abre en el navegador».
+ */
+export function linkSuffixKey(pdf: boolean, os: string): string {
+  if (os === 'web') return pdf ? 'supplements.ed.pdfNewTab' : 'supplements.ed.newTab';
+  return pdf ? 'supplements.ed.pdfOpensInBrowser' : 'supplements.ed.opensInBrowser';
+}
+
+/** Numbers the names that repeat within one entry («… · 1», «… · 2»), so two links never share a label (point 35). */
+export function distinctNames(names: readonly string[]): string[] {
+  const total = new Map<string, number>();
+  for (const n of names) total.set(n, (total.get(n) ?? 0) + 1);
+  const seen = new Map<string, number>();
+  return names.map((n) => {
+    if ((total.get(n) ?? 0) < 2) return n;
+    const k = (seen.get(n) ?? 0) + 1;
+    seen.set(n, k);
+    return `${n} · ${k}`;
+  });
+}
+
 export function isPdfUrl(url: string): boolean {
   return /\.pdf(?:$|[?#])/i.test(url);
 }
@@ -123,17 +147,23 @@ export function displaySubtitle(
 
 type Localized = { es: string; en: string };
 
-/** The approved evidence row of designs 39-42, 54, 62: the heading «Evidencia» / «Evidence» and the level alone on its right. */
-export const EVIDENCE_ROW_OVERRIDES: Readonly<Record<string, { title: Localized; levels: Readonly<Record<string, Localized>> }>> = {
-  spirulina: { title: { es: 'Evidencia', en: 'Evidence' }, levels: { limitada: { es: 'Limitada', en: 'Limited' } } },
-  valerian: { title: { es: 'Evidencia', en: 'Evidence' }, levels: { insuficiente: { es: 'Insuficiente', en: 'Insufficient' } } },
+/**
+ * The approved evidence row of designs 39-42, 54, 62: the heading «Evidencia» / «Evidence» and the level alone on its right. Which
+ * entry and level get it is decided here; the words live in the translations (`supplements.ed.evidenceRow*`, audit point 36).
+ */
+export const EVIDENCE_ROW_LEVELS: Readonly<Record<string, readonly SupplementEvidence[]>> = {
+  spirulina: ['limitada'],
+  valerian: ['insuficiente'],
 };
+
+const ROW_TEXT = { es: es.supplements.ed, en: en.supplements.ed } as const;
 
 /** The approved heading and level text of the evidence row, or null when the entry (or this level) has none. */
 export function evidenceRow(id: string, level: string, locale: 'es' | 'en'): { title: string; level: string } | null {
-  const o = EVIDENCE_ROW_OVERRIDES[id];
-  const l = o?.levels[level];
-  return o && l ? { title: o.title[locale], level: l[locale] } : null;
+  const levels = EVIDENCE_ROW_LEVELS[id];
+  if (!levels || !levels.includes(level as SupplementEvidence)) return null;
+  const words = ROW_TEXT[locale];
+  return { title: words.evidenceRowTitle, level: words.evidenceRowLevel[level as SupplementEvidence] };
 }
 
 /** Approved citation titles by entry id and source URL (the stored source name and the URL do not change). */

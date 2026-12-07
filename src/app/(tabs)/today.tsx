@@ -17,7 +17,7 @@ import { BalanceCard, HoyHeroLight, MealPhotoCard, MoveRoutineCard, MovementCard
 import { HeroButton, HOY_G1, HoyG1Top } from '../../components/hoyG1';
 import { TuDiaCard } from '../../components/TuDiaCard';
 import { DayHeader, MealRow, NextStepCard, WhatToEatCard } from '../../components/today';
-import { HIGGSFIELD_ICONS, TANDA3_OBJECTS } from '../../components/approvedObjects';
+import { HIGGSFIELD_ICONS, HIGGSFIELD_OBJECTS, TANDA3_OBJECTS } from '../../components/approvedObjects';
 import type { IconName } from '../../components/ui';
 import { Card, Divider, ErrorNote, LeadCell, SectionTitle, SwitchRow } from '../../components/ui';
 import { UndoBar } from '../../components/UndoBar';
@@ -463,6 +463,13 @@ export default function TodayScreen() {
               () => router.push('/weight'),
               HIGGSFIELD_ICONS.pesoHoy,
             )}
+          {/* A discreet way into Suplementos on today's page (audit point 43): the last row of «Tu día». */}
+          {age === 0 && (
+            <>
+              <Divider />
+              {dayRow('medkit-outline', t('supplements.title'), t('supplements.entryHint'), () => router.push('/supplements'), HIGGSFIELD_OBJECTS.supplements)}
+            </>
+          )}
         </Card>
       </View>
 

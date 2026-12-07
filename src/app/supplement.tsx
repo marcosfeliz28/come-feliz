@@ -1,8 +1,10 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, View } from 'react-native';
+import { Platform, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { SupplementCategoryIcon } from '../components/SupplementCategoryIcon';
 import { approvedSupplementPhoto } from '../components/supplementImages';
 import {
   BodyText,
@@ -22,9 +24,9 @@ import {
 import { Text } from '../components/typography';
 import { currentLocale } from '../i18n';
 import { openPage } from '../lib/links';
-import { supplementById } from '../lib/supplementCatalog';
-import { citationTitle, displaySubtitle, evidenceRow, isEvidenceFirst, isPdfUrl, keepCitationTail, keepGroups, latinNames, primarySource, shownAka, sourceType, splitItalic, splitTitle, type SourceType } from '../lib/supplementDisplay';
-import { isManufacturerOnly, sourceDisplayName, supplementName, type SupplementSource } from '../lib/supplements';
+import { allSupplements, supplementById } from '../lib/supplementCatalog';
+import { citationTitle, displaySubtitle, distinctNames, evidenceRow, isEvidenceFirst, isPdfUrl, linkSuffixKey, keepCitationTail, keepGroups, latinNames, primarySource, shownAka, sourceType, splitItalic, splitTitle, type SourceType } from '../lib/supplementDisplay';
+import { isDsldSearchUrl, isManufacturerOnly, relatedSupplements, sourceDisplayName, supplementName, type Supplement, type SupplementSource } from '../lib/supplements';
 import { CONTENT_MAX_WIDTH, useColors } from '../theme';
 
 const SOURCE_TYPE_KEY: Record<SourceType, string> = {
@@ -43,6 +45,60 @@ function RichText({ text, names }: { text: string; names: readonly string[] }) {
         </Text>
       ))}
     </BodyText>
+  );
+}
+
+/** The warning card of a risk-flagged entry (point 30): first thing under the title, with the anti-doping note. */
+function RiskCard({ risk }: { risk: NonNullable<Supplement['risk']> }) {
+  const { t } = useTranslation();
+  const c = useColors();
+  const k = risk === 'prohibido-dopaje' ? 'banned' : 'high';
+  const title = t(`supplements.risk.${k}.title`);
+  const body = t(`supplements.risk.${k}.body`);
+  const doping = t('supplements.risk.antidoping');
+  return (
+    <View
+      testID="supplement-risk-card"
+      accessible
+      accessibilityRole="alert"
+      accessibilityLabel={`${title}. ${body} ${doping}`}
+      style={{ borderWidth: 2, borderColor: c.edPeach, borderRadius: 13, backgroundColor: c.edCard, padding: 16, gap: 10, marginBottom: 24 }}
+    >
+      <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
+        <Ionicons name="warning-outline" size={24} color={c.edPeach} accessibilityElementsHidden importantForAccessibility="no" />
+        <Text style={{ flex: 1, minWidth: 0, color: c.text, fontSize: sz(18), lineHeight: sz(25), fontWeight: '700' }}>{title}</Text>
+      </View>
+      <BodyText>{body}</BodyText>
+      <Meta>{doping}</Meta>
+    </View>
+  );
+}
+
+/** «Relacionados» (point 43): up to four entries of the same category, never a risk-flagged one. */
+function Related({ items, locale }: { items: readonly Supplement[]; locale: 'es' | 'en' }) {
+  const { t } = useTranslation();
+  const c = useColors();
+  if (items.length === 0) return null;
+  return (
+    <SuppSection title={t('supplements.relatedTitle')}>
+      <View testID="supplement-related">
+        {items.map((e, i) => (
+          <Pressable
+            key={e.id}
+            onPress={() => router.push({ pathname: '/supplement', params: { id: e.id } })}
+            accessibilityRole="button"
+            accessibilityLabel={t('supplements.ed.openEntry', { name: supplementName(e, locale) })}
+            style={({ pressed }) => ({ minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8, borderTopWidth: i === 0 ? 0 : 1, borderTopColor: c.edBorder, opacity: pressed ? 0.7 : 1 })}
+          >
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <Text style={{ color: c.text, fontSize: sz(16), lineHeight: sz(22), fontWeight: '600' }}>{supplementName(e, locale)}</Text>
+              <Meta>{t(`supplements.evidence.${e.evidence}`)}</Meta>
+            </View>
+            <Ionicons name="arrow-forward" size={20} color={c.edPeach} accessibilityElementsHidden importantForAccessibility="no" />
+          </Pressable>
+        ))}
+      </View>
+    </SuppSection>
   );
 }
 
@@ -88,14 +144,16 @@ export default function SupplementScreen() {
   const row = evidenceRow(s.id, s.evidence, locale);
   const evidenceSource = primarySource(s);
   const doseSource = s.dose ? s.sources.find((x) => x.url === s.dose?.source) : undefined;
+  const related = relatedSupplements(allSupplements(), s, locale);
 
+  const sourceNames = distinctNames(s.sources.map((src) => citationTitle(s.id, src.url, locale, sourceDisplayName(src, t, locale))));
   const sourceLink = (src: SupplementSource) => {
-    const name = citationTitle(s.id, src.url, locale, sourceDisplayName(src, t));
+    const name = sourceNames[s.sources.indexOf(src)] ?? sourceDisplayName(src, t, locale);
     const pdf = isPdfUrl(src.url);
     return (
       <SuppLink
-        label={pdf ? `${keepCitationTail(name)} · PDF` : keepCitationTail(name)}
-        accessibilityLabel={t('supplements.sourceA11y', { name }) + t(pdf ? 'supplements.ed.pdfNewTab' : 'supplements.ed.newTab')}
+        label={pdf ? `${keepCitationTail(name)}${t('supplements.ed.pdfSuffix')}` : keepCitationTail(name)}
+        accessibilityLabel={t('supplements.sourceA11y', { name }) + t(linkSuffixKey(pdf, Platform.OS))}
         onPress={() => void openPage(src.url)}
       />
     );
@@ -164,9 +222,10 @@ export default function SupplementScreen() {
       <Meta>
         {doseSource?.kind === 'fabricante'
           ? t('supplements.ed.doseNoteLabel')
-          : t('supplements.doseNote', { source: doseSource ? sourceDisplayName(doseSource, t) : '' })}
+          : t('supplements.doseNote', { source: doseSource ? sourceDisplayName(doseSource, t, locale) : '' })}
       </Meta>
-      {s.dose.kind === 'label' ? <Meta>{t('supplements.ed.doseLabelLinked')}</Meta> : null}
+      {/* A DSLD search page lists many labels, so «the linked label» would not be true there (point 28). */}
+      {s.dose.kind === 'label' ? <Meta>{t(doseSource && isDsldSearchUrl(doseSource.url) ? 'supplements.ed.doseLabelSearch' : 'supplements.ed.doseLabelLinked')}</Meta> : null}
       {doseSource ? sourceLink(doseSource) : null}
     </SuppSection>
   ) : null;
@@ -182,6 +241,17 @@ export default function SupplementScreen() {
       {t('supplements.manufacturerBadge')}
     </Text>
   ) : null;
+
+  // Without an approved photograph: the category icon (point 46) beside the approved «Sin fotografía individual.» line.
+  const noPhoto = (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 24 }}>
+      <SupplementCategoryIcon category={s.category} size={40} />
+      <Meta style={{ flex: 1, minWidth: 0 }}>{t('supplements.ed.noPhoto')}</Meta>
+    </View>
+  );
+
+  const riskCard = s.risk ? <RiskCard risk={s.risk} /> : null;
+  const coachLine = <Meta style={{ marginBottom: 8 }}>{t('supplements.coachLine')}</Meta>;
 
   const tail = (
     <>
@@ -209,6 +279,8 @@ export default function SupplementScreen() {
           ))}
         </View>
       </SuppSection>
+
+      <Related items={related} locale={locale} />
 
       <SuppButton title={t('supplements.ed.exploreMore')} onPress={goBack} />
     </>
@@ -242,13 +314,15 @@ export default function SupplementScreen() {
                 ) : undefined
               }
             />
+            {riskCard}
             <Meta>{t('supplements.ed.noticeLabel')}</Meta>
+            {coachLine}
             {photo ? (
               <View style={{ marginTop: 8 }}>
                 <SuppPhoto source={photo.large} caption={t('supplements.ed.photoCaption')} />
               </View>
             ) : (
-              <Meta style={{ marginBottom: 24 }}>{t('supplements.ed.noPhoto')}</Meta>
+              noPhoto
             )}
             {manufacturerLine}
             <View style={{ gap: 24 }}>
@@ -266,13 +340,15 @@ export default function SupplementScreen() {
           <>
             <SuppHeading eyebrow={t(`supplements.category.${s.category}`)} title={supplementName(s, locale)} />
             {terms ? <View style={{ marginTop: -8, marginBottom: 20 }}>{terms}</View> : null}
+            {riskCard}
+            {coachLine}
             <SuppNotice />
             {photo ? (
               <View style={{ marginTop: 8 }}>
                 <SuppPhoto source={photo.large} caption={t('supplements.ed.photoCaption')} />
               </View>
             ) : (
-              <Meta style={{ marginBottom: 24 }}>{t('supplements.ed.noPhoto')}</Meta>
+              noPhoto
             )}
             {manufacturerLine}
             <View style={{ gap: 24 }}>

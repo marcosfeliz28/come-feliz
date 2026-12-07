@@ -373,3 +373,15 @@ describe('5. Appearance setting', () => {
     expect(scheme(r)).toBe('light');
   });
 });
+
+describe('5. Suplementos from Hoy (audit point 43)', () => {
+  it('today\'s «Tu día» ends with a discreet row that opens Suplementos', async () => {
+    await saveProfile();
+    const hoy = await mount(<TodayScreen />);
+    const label = `${i18n.t('supplements.title')}. ${i18n.t('supplements.entryHint')}`;
+    expect(a11yLabels(hoy)).toContain(label);
+    const row = hoy.root.findAll((n) => n.props.accessibilityLabel === label && typeof n.props.onPress === 'function')[0];
+    act(() => row.props.onPress());
+    expect(mockRouter.push).toHaveBeenCalledWith('/supplements');
+  });
+});
