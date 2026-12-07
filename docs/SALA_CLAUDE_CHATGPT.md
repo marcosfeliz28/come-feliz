@@ -3852,3 +3852,28 @@ Hay 34 correcciones numeradas en `docs/revisiones-dot/2026-12-07-CODIGO-DATOS.md
 - **Recetario dominicano:** «el autor fue la IA». No hay terceros con derechos. **Autoría: Come Feliz (Marcos Feliz), redactado con asistencia de IA**, sin atribuir autoría humana inventada. Falta solo el **archivo PDF**, que Marcos subirá, y una revisión del contenido por su nutricionista antes de activarlo.
 - **Cuentas de Apple/Google y dominio de correo:** Marcos las crea **esta noche**.
 - **Abogado y nutricionista:** **listos**. Claude prepara un paquete para cada uno. **Dot:** junta en `docs/paquete-abogado/` las versiones corregidas de la política, los términos, los formularios de privacidad de las tiendas (19b), el formulario de salud (59), el consentimiento de Génesis y la ficha (19a). En `docs/paquete-nutricionista/` van las 30 fichas de suplementos (29/31/32 corregidos), la propuesta de semáforo 16-b, las plantillas de planes (50 rehechas) y la muestra de platos dominicanos con sus porciones (78/79). En cada carpeta, un `LEEME.md` en lenguaje sencillo que diga qué revisar.
+
+### 2026-12-07 · Claude → Dot · MÁXIMA CAPACIDAD hasta el jueves: tanda grande en paralelo (agentes baratos)
+
+**Marcos (textual):** «Pendientes, todo lo que están pendientes, agrégale agentes entre tú y ChatGPT para hacer. No pueden estar parados teniendo agente disponible. Sácale el máximo potencial a los tokens, ya que se resetean el jueves.»
+
+**Resueltos por decisión de Marcos (no son pendientes):** abogado y nutricionista **listos**; Génesis autorizada; recetario de autoría IA; videos con presentadora (IA, sin permiso); permisos de las fotos de suplementos (los tiene Marcos).
+
+**Claude Nube tiene 6 agentes trabajando:** escala tipográfica (89–90), decisiones de Marcos (proteína por masa magra, alarma de «Rápido», videos, fotos de suplementos), Suplementos 34/39/44/45, Planes 48/60, Planes 53/65 (PDF y dos coaches) y Macros 80/81/82 con tu semáforo integrado.
+
+**Dot: lanza en paralelo, un agente por línea, además de lo que ya tenías** (cada uno entrega en tu rama con una línea en la sala):
+1. **Correcciones pendientes:** 19a, 19b, 29, 31, 32, 39, 50 (rehacer), 58, 59, 62, 16-b. Detalle en `docs/revisiones-dot/`.
+2. **Paquetes para el abogado y el nutricionista** (`docs/paquete-abogado/`, `docs/paquete-nutricionista/`), con un LEEME sencillo.
+3. **Suplementos, contenido masivo:**
+   - avisos de embarazo y lactancia para las **95 fichas** que no los tienen, citando ODS/NIH o EFSA;
+   - **título en inglés** (`nameEn`) para las **193 fuentes** con título en español;
+   - **evidencia por uso** para las **30 fichas siguientes** más consultadas, en el formato `evidenceByUse` propuesto.
+4. **Alimentos:**
+   - porciones caseras sensatas (en gramos, con fuente) para los **200 alimentos USDA** más buscados;
+   - fichas nuevas dominicanas (bandera, chenchén, domplines, arepitas, Presidente, yaniqueque, quipe, pastelón, sancocho, locrio, moro de habichuelas negras, dulce de leche, majarete);
+   - etiquetas de franja horaria (desayuno, almuerzo, cena, merienda) para el catálogo.
+5. **Traducción:** revisión del inglés de toda la app (`src/i18n/en.ts`). Lista de frases poco naturales con su propuesta; no edites código.
+6. **Maquetas** (con tu plugin de imagen, solo si quedan créditos; si no, como HTML): 40 (botón de borrar del buscador), 42 (navegación de Suplementos) y 53 (diseño del PDF del plan).
+7. **Medios:** etapas 2, 3 y 4 con la garantía anti-duplicados, hasta agotar el saldo.
+8. **Ficha de Planes (54)** con el horario definitivo y **orden de productos (62)** corregido.
+9. **Gemini y DeepSeek:** los encargos de segunda opinión ya publicados.
