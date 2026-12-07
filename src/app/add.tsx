@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, ActivityIndicator, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ImageSourcePropType, type ListRenderItemInfo, type TextInput as RNTextInput } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, FlatList, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ImageSourcePropType, type ListRenderItemInfo, type TextInput as RNTextInput } from 'react-native';
 import { RegistrarGlyph, type RegistrarGlyphId } from '../components/RegistrarGlyph';
 import { Text } from '../components/typography';
 
@@ -104,6 +104,7 @@ export default function AddScreen() {
   const [query, setQuery] = useState(params.q ?? '');
   const [tab, setTab] = useState<Tab>((params.q ?? '').trim().length >= 2 ? 'search' : 'recent');
   const searchRef = useRef<RNTextInput>(null);
+  const listRef = useRef<FlatList<Row>>(null);
   const touchData = useApp((s) => s.touchData);
   const setUndo = useApp((s) => s.setUndo);
   const added = useAddSession((s) => s.added);
@@ -121,6 +122,8 @@ export default function AddScreen() {
       setMeal(last.meal);
       setQuery('');
       setTab('recent');
+      // The confirmation (with «Deshacer») scrolls with the list now: back to the top so it can be seen.
+      listRef.current?.scrollToOffset({ offset: 0, animated: false });
       clearTimeout(timer);
       timer = setTimeout(() => searchRef.current?.focus(), 350);
     });
@@ -402,11 +405,11 @@ export default function AddScreen() {
       <EmptyState icon="time-outline" object={PAQUETE_OBJECTS.busquedaVacia.empty} text={t('add.emptyRecent')} />
     );
 
-  return (
-    <View style={{ flex: 1, backgroundColor: c.background }}>
-      {/* The bar keeps its title for screen readers and the back button; the page shows it big. */}
-      <Stack.Screen options={{ title: '' }} />
-      <View style={{ padding: spacing.lg + 4, gap: spacing.md, paddingBottom: spacing.sm, width: '100%', maxWidth: 760, alignSelf: 'center' }}>
+  const listHeader = (
+    // One stable root, so what is inside keeps its state when a search starts or ends.
+    <View testID="add-list-header">
+      {/* The old fixed header: the same 760 cap and side padding (spacing.lg + 4) as before, now inside the list's padding. */}
+      <View style={{ gap: spacing.md, paddingHorizontal: 4, paddingBottom: spacing.sm, width: '100%', maxWidth: 760 - 2 * spacing.lg, alignSelf: 'center' }}>
         <PageHeader
           eyebrow={recipeMode ? undefined : compareWith ? t('compareFoods.eyebrow') : plateMode ? t('plateBuilder.eyebrow') : t('diary.logFood')}
           title={recipeMode ? t('add.titleRecipe') : compareWith ? t('compareFoods.pickSecond') : plateMode ? t('plateBuilder.addTitle') : t('add.titleLog', { meal: t(`meals.${meal}`) })}
@@ -426,36 +429,7 @@ export default function AddScreen() {
         {diaryMode && (
           <Segmented<MealType> value={meal} onChange={setMeal} snug options={MEAL_TYPES.map((m) => ({ value: m, label: t(`meals.${m}`) }))} />
         )}
-        <Field
-          ref={searchRef}
-          autoFocus={params.focus === '1' && !params.q}
-          value={query}
-          onChangeText={(q) => {
-            setQuery(q);
-            if (q.trim().length >= 2) setTab('search');
-          }}
-          placeholder={t('add.searchPlaceholder')}
-          returnKeyType="search"
-          autoCorrect={false}
-          onSubmitEditing={() => searching && searchOnline()}
-          accessibilityLabel={t('add.searchPlaceholder')}
-          iconNode={<DecorImage source={PAQUETE_OBJECTS.buscar.row} size={30} />}
-          right={
-            query ? (
-              <IconButton
-                icon="close-circle"
-                size={22}
-                color={c.textMuted}
-                label={t('add.clearSearch')}
-                onPress={() => {
-                  setQuery('');
-                  setTab('recent');
-                }}
-              />
-            ) : null
-          }
-        />
-        {/* Under the search, so the focused field stays high on the screen (above the keyboard) for the next food. */}
+        {/* The confirmation: the search stays pinned above it, high on the screen (above the keyboard) for the next food. */}
         {lastAdded && !searching ? (
           <View
             style={{ gap: spacing.sm, padding: spacing.md, borderRadius: radius.lg, backgroundColor: c.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border }}
@@ -512,33 +486,75 @@ export default function AddScreen() {
           />
         )}
       </View>
+      {
+        searching && comboHits.length > 0 ? (
+          <View style={{ paddingBottom: spacing.lg }}>
+            <OneTapRow meal={meal} date={date} only={comboHits} />
+          </View>
+        ) : !searching && (oneTap || listError) ? (
+          <>
+            {/* Point 80: the one-tap combos, under the tabs. */}
+            {oneTap && (
+              <View style={{ paddingBottom: spacing.lg }}>
+                <OneTapRow meal={meal} date={date} />
+              </View>
+            )}
+            {listError && (
+              <View style={{ paddingBottom: spacing.lg }}>
+                <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={() => void loadLists()} />
+              </View>
+            )}
+          </>
+        ) : null
+      }
+    </View>
+  );
+
+  return (
+    <View style={{ flex: 1, backgroundColor: c.background }}>
+      {/* The bar keeps its title for screen readers and the back button; the page shows it big. */}
+      <Stack.Screen options={{ title: '' }} />
+      {/* QA encargo 45 (P1): only the search stays pinned. Everything else scrolls with the list (ListHeaderComponent),
+          so the whole screen can be scrolled at every text size on a small phone; the search stays high, above the keyboard. */}
+      <View style={{ paddingHorizontal: spacing.lg + 4, paddingTop: spacing.lg + 4, paddingBottom: spacing.sm, width: '100%', maxWidth: 760, alignSelf: 'center' }}>
+        <Field
+          ref={searchRef}
+          autoFocus={params.focus === '1' && !params.q}
+          value={query}
+          onChangeText={(q) => {
+            setQuery(q);
+            if (q.trim().length >= 2) setTab('search');
+          }}
+          placeholder={t('add.searchPlaceholder')}
+          returnKeyType="search"
+          autoCorrect={false}
+          onSubmitEditing={() => searching && searchOnline()}
+          accessibilityLabel={t('add.searchPlaceholder')}
+          iconNode={<DecorImage source={PAQUETE_OBJECTS.buscar.row} size={30} />}
+          right={
+            query ? (
+              <IconButton
+                icon="close-circle"
+                size={22}
+                color={c.textMuted}
+                label={t('add.clearSearch')}
+                onPress={() => {
+                  setQuery('');
+                  setTab('recent');
+                }}
+              />
+            ) : null
+          }
+        />
+      </View>
 
       <ListScreen
+        ref={listRef}
         data={rows}
         keyExtractor={keyExtractor}
         renderItem={renderItem}
         contentStyle={{ paddingTop: 0 }}
-        ListHeaderComponent={
-          searching && comboHits.length > 0 ? (
-            <View style={{ paddingBottom: spacing.lg }}>
-              <OneTapRow meal={meal} date={date} only={comboHits} />
-            </View>
-          ) : !searching && (oneTap || listError) ? (
-            <>
-              {/* Point 80: scrolls with the list, so the fixed header keeps its height on small phones. */}
-              {oneTap && (
-                <View style={{ paddingBottom: spacing.lg }}>
-                  <OneTapRow meal={meal} date={date} />
-                </View>
-              )}
-              {listError && (
-                <View style={{ paddingBottom: spacing.lg }}>
-                  <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={() => void loadLists()} />
-                </View>
-              )}
-            </>
-          ) : null
-        }
+        ListHeaderComponent={listHeader}
         ListEmptyComponent={searching || listError ? null : empty}
         ListFooterComponent={
           searching ? (
