@@ -24,6 +24,8 @@ import { loadKeepingData } from '../../lib/loadGuard';
 import { messagesRowDestination, plansDestination, servicesDestination } from '../../lib/coachRoutes';
 import { PlanProgress, type PlanProgressView } from '../../components/seguimientoEditorial';
 import { planDueKey } from '../../lib/planDelivery';
+import { planCoachKey } from '../../lib/planSyncRunner';
+import { COACHES, maybeCoachId, teamNames, type CoachId } from '../../lib/coaches';
 import { productKind } from '../../lib/plans';
 import { coachTimeActive, hasFeature } from '../../lib/tiers';
 import { useApp, useTier } from '../../store/app';
@@ -52,8 +54,8 @@ export default function CoachScreen() {
   const { width, fontScale } = useWindowDimensions();
   const roleTracking = 1.4;
   const stackCoach = shouldStackCard(
-    cardTextColumn(Math.min(width, CONTENT_MAX_WIDTH), ED.margin, spacing.xl, 72, spacing.lg),
-    [{ text: t('coach.role'), size: font.meta, tracking: roleTracking }],
+    cardTextColumn(Math.min(width, CONTENT_MAX_WIDTH), ED.margin, spacing.xl, 56 * 2 + spacing.sm, spacing.lg),
+    [{ text: t('coach.roleTeam'), size: font.meta, tracking: roleTracking }],
     fontScale,
   );
 
@@ -86,10 +88,14 @@ export default function CoachScreen() {
       </EdSectionTitle>
 
       <View style={{ flexDirection: stackCoach ? 'column' : 'row', alignItems: stackCoach ? 'flex-start' : 'center', gap: spacing.lg, padding: spacing.xl, borderRadius: radius.xl, backgroundColor: c.inverse }}>
-        <Avatar initials={BRAND.coachInitials} size={72} onDark />
+        {/* Audit point 65: the two coaches who attend the plans. */}
+        <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+          <Avatar initials={COACHES.marcos.initials} size={56} onDark />
+          <Avatar initials={COACHES.genesis.initials} size={56} onDark />
+        </View>
         <View style={stackCoach ? { alignSelf: 'stretch', gap: spacing.xs } : { flex: 1, gap: spacing.xs }}>
-          <Text style={{ color: c.onInverse, fontSize: font.title, fontWeight: '700' }}>{BRAND.coachName}</Text>
-          <Text style={{ color: c.onInverseMuted, fontSize: font.meta, fontWeight: '700', letterSpacing: roleTracking, textTransform: 'uppercase' }}>{t('coach.role')}</Text>
+          <Text style={{ color: c.onInverse, fontSize: font.title, fontWeight: '700' }}>{teamNames(locale)}</Text>
+          <Text style={{ color: c.onInverseMuted, fontSize: font.meta, fontWeight: '700', letterSpacing: roleTracking, textTransform: 'uppercase' }}>{t('coach.roleTeam')}</Text>
           <View style={{ marginTop: spacing.xs, paddingLeft: spacing.md, borderLeftWidth: 2, borderLeftColor: c.onInverseMuted }}>
             <Text style={{ color: c.onInverse, fontSize: font.body }}>{t('coach.tagline')}</Text>
           </View>
@@ -245,11 +251,25 @@ function PersonalPlanCard({ service }: { service: PlanService }) {
       alive = false;
     };
   }, [service.id, view]);
+  // Who attends this plan (audit point 65), as the last sync said (src/lib/planSyncRunner.ts).
+  const [coach, setCoach] = useState<CoachId | null>(null);
+  useEffect(() => {
+    let alive = true;
+    kvGet<unknown>(planCoachKey(service.id))
+      .then((v) => {
+        if (alive) setCoach(maybeCoachId(v));
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [service.id]);
   if (!view) return null;
   const form = { pathname: '/intake' as const, params: { serviceId: service.id } };
+  const coachText = coach ? t('planStatus.coachLine', { name: COACHES[coach].name }) : undefined;
   const dueText = dueBy ? t('planStatus.inReview.dueBy', { date: formatDateLongInline(dueBy, currentLocale()) }) : undefined;
   // «Seguimiento» as approved on 27 Nov 2026 (aprobados/sesion-2-62-pantallas-27, 33, 34 and 60).
-  return <PlanProgress view={view} dueText={dueText} onFillForm={() => router.push(form)} onOpenPlan={() => router.push('/my-plan')} />;
+  return <PlanProgress view={view} dueText={dueText} coachText={coachText} onFillForm={() => router.push(form)} onOpenPlan={() => router.push('/my-plan')} />;
 }
 
 function SoftRow({ image, title, text, href }: { image: ImageSourcePropType; title: string; text: string; href: Href }) {

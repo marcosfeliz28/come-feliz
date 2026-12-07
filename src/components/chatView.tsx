@@ -27,6 +27,8 @@ export type ChatAudioNote = 'error' | 'empty' | 'too_long' | 'too_big' | null;
 
 export type ChatViewProps = {
   state: ChatViewState;
+  /** Who attends this client (audit point 65: Marcos or Génesis), as the server says; else BRAND.coachName. */
+  coachName?: string;
   /** With state 'key_changed': which warning (i18n key) and the safety code of the key the server offered. */
   keyNotice?: { text: string; code: string | null } | null;
   messages: ChatMessage[];
@@ -151,7 +153,7 @@ function Notice({ children, error }: { children: ReactNode; error?: boolean }) {
 }
 
 /** The page title and the coach line under it. */
-function Head() {
+function Head({ coachName }: { coachName: string }) {
   const { t } = useTranslation();
   const c = useColors();
   const { width } = useWindowDimensions();
@@ -162,7 +164,7 @@ function Head() {
       <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: size, lineHeight: Math.round(size * 1.1), letterSpacing: -0.025 * size }}>
         {t('chat.headTitle')}
       </DisplayText>
-      <Text style={{ color: c.edMuted, fontSize: 16, lineHeight: 23 }}>{`${BRAND.coachName} · ${t('coach.role')}`}</Text>
+      <Text style={{ color: c.edMuted, fontSize: 16, lineHeight: 23 }}>{`${coachName} · ${t('coach.role')}`}</Text>
       {/* Coach hours (owner, 7 December 2026): the client knows when an answer can be expected. */}
       <Text style={{ color: c.edMuted, fontSize: 14, lineHeight: 20 }}>{t('chat.hours')}</Text>
     </View>
@@ -217,7 +219,7 @@ function Bar({ width = '100%', mine }: { width?: `${number}%`; mine?: boolean })
 }
 
 /** The collapsible «Privacidad y avisos» row: the end-to-end encryption notice and, in the phone app, the reply-notification switch. */
-function PrivacyRow(p: Pick<ChatViewProps, 'canNotify' | 'chatPush' | 'pushNote' | 'onTogglePush' | 'onOpenPhoneSettings'>) {
+function PrivacyRow(p: Pick<ChatViewProps, 'canNotify' | 'chatPush' | 'pushNote' | 'onTogglePush' | 'onOpenPhoneSettings'> & { coachName: string }) {
   const { t } = useTranslation();
   const c = useColors();
   const [open, setOpen] = useState(false);
@@ -238,12 +240,12 @@ function PrivacyRow(p: Pick<ChatViewProps, 'canNotify' | 'chatPush' | 'pushNote'
       </Pressable>
       {open && (
         <View style={{ paddingBottom: 18, gap: 4 }}>
-          <Text style={{ color: c.edMuted, fontSize: 16, lineHeight: 23 }}>{t('chat.private', { coach: BRAND.coachName })}</Text>
+          <Text style={{ color: c.edMuted, fontSize: 16, lineHeight: 23 }}>{t('chat.private', { coach: p.coachName })}</Text>
           {p.canNotify && (
             <>
               <SwitchRow
                 icon="notifications-outline"
-                title={t('chat.pushLabel', { coach: BRAND.coachName })}
+                title={t('chat.pushLabel', { coach: p.coachName })}
                 subtitle={t('chat.pushHint')}
                 value={p.chatPush}
                 onValueChange={p.onTogglePush}
@@ -265,6 +267,7 @@ function PrivacyRow(p: Pick<ChatViewProps, 'canNotify' | 'chatPush' | 'pushNote'
 
 type BubbleProps = {
   m: ChatMessage;
+  coachName: string;
   locale: string;
   playing: boolean;
   canRecord: boolean;
@@ -274,7 +277,7 @@ type BubbleProps = {
   onSavePdf: (m: ChatMessage) => void;
 };
 
-function Bubble({ m, locale, playing, canRecord, pdfBusy, onListen, onViewPdf, onSavePdf }: BubbleProps) {
+function Bubble({ m, coachName, locale, playing, canRecord, pdfBusy, onListen, onViewPdf, onSavePdf }: BubbleProps) {
   const { t } = useTranslation();
   const c = useColors();
   const mine = m.sender === 'client';
@@ -283,7 +286,7 @@ function Bubble({ m, locale, playing, canRecord, pdfBusy, onListen, onViewPdf, o
   const hasAudio = m.ok && m.audio !== undefined;
   const pdf = m.ok ? m.pdf : undefined;
   const audioSeconds = Math.round(m.audio?.seconds ?? 0);
-  const who = mine ? t('chat.you') : BRAND.coachName;
+  const who = mine ? t('chat.you') : coachName;
   const pdfLine = pdf ? t('chat.pdfLine', { name: pdf.name, size: formatSize(pdf.size, locale) }) : '';
   const label = `${who}: ${m.ok ? (pdf ? pdfLine : (shown ?? t('chat.audio', { seconds: audioSeconds }))) : t('chat.unreadable')}`;
   const when = new Date(m.createdAt).toLocaleString(locale === 'en' ? 'en-US' : 'es-DO', { dateStyle: 'short', timeStyle: 'short' });
@@ -339,6 +342,7 @@ export function ChatView(p: ChatViewProps) {
   const { width } = useWindowDimensions();
   const pad = screenPadding(width);
   const [focused, setFocused] = useState(false);
+  const coach = p.coachName || BRAND.coachName;
   const audioNoteText: Record<Exclude<ChatAudioNote, null>, string> = {
     error: t('chat.audioError'),
     empty: t('chat.audioEmpty'),
@@ -423,7 +427,7 @@ export function ChatView(p: ChatViewProps) {
     const canSend = (p.text.trim().length > 0 || p.hasPendingText || p.sendError) && !p.recording;
     body = (
       <>
-        <PrivacyRow canNotify={p.canNotify} chatPush={p.chatPush} pushNote={p.pushNote} onTogglePush={p.onTogglePush} onOpenPhoneSettings={p.onOpenPhoneSettings} />
+        <PrivacyRow coachName={coach} canNotify={p.canNotify} chatPush={p.chatPush} pushNote={p.pushNote} onTogglePush={p.onTogglePush} onOpenPhoneSettings={p.onOpenPhoneSettings} />
         {p.messages.length === 0 ? (
           <Text style={{ color: c.edMuted, fontSize: 16, lineHeight: 23, marginTop: 38 }}>{t('chat.noMessages')}</Text>
         ) : (
@@ -433,6 +437,7 @@ export function ChatView(p: ChatViewProps) {
               <Bubble
                 key={m.seq}
                 m={m}
+                coachName={coach}
                 locale={p.locale}
                 playing={p.playingSeq === m.seq}
                 canRecord={p.canRecord}
@@ -531,7 +536,7 @@ export function ChatView(p: ChatViewProps) {
       contentContainerStyle={{ padding: pad, paddingTop: 20, paddingBottom: 48, width: '100%', maxWidth: CONTENT_MAX_WIDTH + pad * 2, alignSelf: 'center' }}
       keyboardShouldPersistTaps="handled"
     >
-      <Head />
+      <Head coachName={coach} />
       {body}
     </ScrollView>
   );

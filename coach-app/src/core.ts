@@ -11,7 +11,9 @@ import { decodePdfHeader, encodePdfHeader, pdfHeaderFor, splitPdf, type PdfHeade
 import { decodeAudio, decodeText, encodeAudio, encodeText, type AudioType } from '../../src/lib/chatPayload';
 import { parseIntake, type IntakePayload } from '../../src/lib/intakeForm';
 import { generateBoxKeys, open, publicKeyOf, safetyCode, seal, type BoxKeys, type Random, type SealedBox } from '../../src/lib/e2e';
-import { parsePlanContent, type PlanContent } from '../../src/lib/planContent';
+import { parsePlanContent, type PlanContent, type PlanPdfRef } from '../../src/lib/planContent';
+import { planPdfId } from '../../src/lib/planPdf';
+import type { CoachId } from '../../src/lib/coaches';
 
 export const SIGNED_PREFIX = 'come-feliz/coach-app/v1';
 export const DEFAULT_SERVER = 'https://come-feliz-server.marcosfeliz.workers.dev';
@@ -126,6 +128,10 @@ export type CoachService = {
   hasIntake: boolean;
   /** When the server first received the form (the 2 business days count from it); null without a form. */
   intakeAt?: number | null;
+  /** Who attends it (audit point 65); an older server leaves it out (= the default coach). */
+  coach?: string;
+  /** The client's phone language as its push registration said, or null (the plan PDF's language, audit point 53). */
+  locale?: 'es' | 'en' | null;
 };
 
 export class ServerError extends Error {
@@ -244,13 +250,31 @@ export class CoachClient {
     const header = pdfHeaderFor(name, bytes);
     const id = this.newId();
     const to = [await this.trustClientKey(client, clientKey), this.keys.box.publicKey];
-    const parts = splitPdf(bytes);
-    for (let idx = 0; idx < parts.length; idx++) {
-      await this.request('/v1/coach-app/file-part', { client, id, idx, total: parts.length, box: seal(parts[idx]!, this.keys.box, to, this.random) });
-      onPart?.(idx + 1, parts.length);
-    }
+    await this.uploadParts(client, id, to, bytes, undefined, onPart);
     const box = seal(encodePdfHeader(header), this.keys.box, to, this.random);
     return this.request<{ seq: number; createdAt: number; notified: boolean }>('/v1/coach-app/send', { client, id, kind: 'pdf', box });
+  }
+
+  /** Each part of a file sealed for the client and for Marcos, and uploaded (with `planId`: as that plan's PDF). */
+  private async uploadParts(client: string, id: string, to: string[], bytes: Uint8Array, planId?: string, onPart?: (done: number, total: number) => void) {
+    const parts = splitPdf(bytes);
+    for (let idx = 0; idx < parts.length; idx++) {
+      await this.request('/v1/coach-app/file-part', { client, id, idx, total: parts.length, box: seal(parts[idx]!, this.keys.box, to, this.random), ...(planId ? { planId } : {}) });
+      onPart?.(idx + 1, parts.length);
+    }
+  }
+
+  /**
+   * Uploads the PDF of a plan (audit point 53) before the plan itself: no chat message and no notice. Returns the
+   * reference that goes inside the plan (src/lib/planContent.ts, PlanPdfRef), so the phone can fetch it from «Mi plan»
+   * and check it. The id is fixed per plan: a retried delivery replaces the same file.
+   */
+  async uploadPlanPdf(client: string, clientKey: string, planId: string, name: string, bytes: Uint8Array): Promise<PlanPdfRef> {
+    const header = pdfHeaderFor(name, bytes);
+    const id = planPdfId(planId);
+    const to = [await this.trustClientKey(client, clientKey), this.keys.box.publicKey];
+    await this.uploadParts(client, id, to, bytes, planId);
+    return { id, ...header };
   }
 
   markRead(client: string, upTo: number) {
@@ -294,6 +318,11 @@ export class CoachClient {
   }
 
   /** «Entregar» (delivered) or «No viable» (not_viable). The server checks the step and that the plan was sent. */
+  /** Who attends a plan (audit point 65): a label for the client and the Central's filter, not access. */
+  setServiceCoach(serviceId: string, coach: CoachId) {
+    return this.request<{ ok: boolean; coach: CoachId }>('/v1/coach-app/service-coach', { serviceId, coach });
+  }
+
   setServiceStatus(serviceId: string, to: 'delivered' | 'not_viable') {
     return this.request<{ ok: boolean; state: string; notified: boolean }>('/v1/coach-app/service-status', { serviceId, to });
   }

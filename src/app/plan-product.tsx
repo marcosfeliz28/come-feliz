@@ -7,6 +7,7 @@ import { Block, Bullets, Disclosure, PreviewLine, PriceBlock, Segmented, Service
 import { EdButton } from '../components/editorial';
 import { Text } from '../components/typography';
 import { BRAND, FEATURES } from '../config';
+import { COACHES } from '../lib/coaches';
 import { guideProduct, PLAN_WEEKS, planProduct, REFERENCE_PRICES_USD, type GuideGoal, type PlanWeeks } from '../lib/plans';
 import { edType, useColors } from '../theme';
 
@@ -78,6 +79,12 @@ export default function PlanProductScreen() {
       <Block title={t('plans.product.excludes')}>
         <Bullets items={excludes} />
       </Block>
+      {/* Audit point 65: a plan is attended by Marcos or Génesis (names only: their photo is approved for the Coach screen). */}
+      {kind === 'plan' && (
+        <Block title={t('plans.product.coachesTitle')}>
+          <Text style={[{ color: c.edMuted }, edType('body')]}>{t('plans.product.coachesText', { marcos: COACHES.marcos.name, genesis: COACHES.genesis.name })}</Text>
+        </Block>
+      )}
       <View>
         <Disclosure title={t('plans.product.needs')}>
           <Bullets items={needs} />

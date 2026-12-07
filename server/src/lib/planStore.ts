@@ -35,6 +35,8 @@ export interface ServiceRow {
   epoch: number;
   created_at: number;
   updated_at: number;
+  /** Who attends it (migration 0020, audit point 65); NULL or missing = the default coach. */
+  coach?: string | null;
 }
 
 export interface MarkRow {

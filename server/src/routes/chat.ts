@@ -10,13 +10,17 @@
  *                                              latest / before: the newest page / the page before a message, more = older exist)
  *   POST /v1/chat/read  { upTo }               → { ok }
  *   POST /v1/chat/file  { id, idx }            → { box, total }   one sealed part of a PDF (docs/CHAT_PLANES_PDF.md)
- * Every client route except info (two public keys) and /v1/chat/plans (diets already delivered) answers 403 plan_required without a personalized plan (chatEligible).
+ *   POST /v1/chat/plan-file { id, idx }        → { box, total }   one sealed part of a plan's PDF (audit point 53), only
+ *                                              while that plan is visible to the client (same rule as /v1/chat/plans)
+ *   /v1/chat/info also says who attends the client: coach { id, name } (audit point 65, docs/DISENO-DOS-COACHES.md).
+ * Every client route except info (two public keys), /v1/chat/plans (diets already delivered) and /v1/chat/plan-file answers 403 plan_required without a personalized plan (chatEligible).
  * Coach's desktop program (Ed25519 signature, X-Coach-Timestamp / X-Coach-Signature):
  *   POST /v1/coach-app/threads                     → { threads }
  *   POST /v1/coach-app/messages { client, after? } → { messages, more, clientKey }
  *   POST /v1/coach-app/send { client, id, kind, box } → { seq, createdAt, notified }
  *   POST /v1/coach-app/read { client, upTo }       → { ok }
- *   POST /v1/coach-app/file-part { client, id, idx, total, box } → { ok }   then /send with kind "pdf" and the same id
+ *   POST /v1/coach-app/file-part { client, id, idx, total, box, planId? } → { ok }   then /send with kind "pdf" and the same id;
+ *     with planId the file is that plan's PDF instead (no message, no notice; the plan's content carries its header)
  *   POST /v1/coach-app/plan-put { client, id, kind: diet|routine|full, box, serviceId? } → { ok, notified }
  *   POST /v1/coach-app/plan-list { client }        → { plans }
  *   POST /v1/coach-app/plan-delete { client, id }  → { ok }
@@ -29,7 +33,7 @@
  * When Marcos answers, the client's phone gets «Marcos te respondió», never the text. Nothing identifying is logged.
  */
 import type { Env } from "../env";
-import { chatEnabled, coachName, secret } from "../env";
+import { chatEnabled, secret } from "../env";
 import {
   acceptCoachTimestamp,
   CHAT_KINDS,
@@ -45,6 +49,7 @@ import {
   SERVICE_ID,
   verifyCoachRequest,
 } from "../lib/chat";
+import { attendingCoach, coachFullName } from "../lib/coaches";
 import { hourBucket } from "../lib/dates";
 import { HttpError, isRecord, json, rateLimited, readBodyLimited } from "../lib/http";
 import { isAccount } from "../lib/planStore";
@@ -163,7 +168,8 @@ async function client(request: Request, env: Env, deps: ChatDeps, maxBody: numbe
 export async function handleChatInfo(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
   // Not gated: «Mi plan» needs the coach's public key to open diets already delivered, also after a plan lapsed.
   const c = await client(request, env, deps, SMALL_BODY, false);
-  return json({ coachBoxKey: coachBoxKey(env), myKey: await clientKey(env.DB, c.appUserId) });
+  const coachId = await attendingCoach(env.DB, c.appUserId);
+  return json({ coachBoxKey: coachBoxKey(env), myKey: await clientKey(env.DB, c.appUserId), coach: { id: coachId, name: coachFullName(env, coachId) } });
 }
 
 export async function handleChatKey(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
@@ -286,7 +292,8 @@ export async function handleCoachRead(request: Request, env: Env, deps: ChatDeps
 
 /** A file must have all its parts before the message that carries it can be stored. */
 async function requireCompleteFile(db: D1Database, id: string, appUserId: string): Promise<void> {
-  const file = await db.prepare("SELECT total FROM chat_files WHERE id = ? AND app_user_id = ?").bind(id, appUserId).first<{ total: number }>();
+  // A plan's PDF (plan_id set) never becomes a chat message.
+  const file = await db.prepare("SELECT total FROM chat_files WHERE id = ? AND app_user_id = ? AND plan_id IS NULL").bind(id, appUserId).first<{ total: number }>();
   const have = await db.prepare("SELECT COUNT(*) AS n FROM chat_file_parts WHERE file_id = ?").bind(id).first<{ n: number }>();
   if (!file || (have?.n ?? 0) !== file.total) throw new HttpError(409, "file_incomplete", "El archivo no se subió completo.");
 }
@@ -302,12 +309,23 @@ export async function handleCoachFilePart(request: Request, env: Env, deps: Chat
   }
   const box = parseBox(c.body.box, "pdfpart");
   checkParties(box, coachBoxKey(env), who.key);
+  // A plan's PDF (audit point 53): linked to the plan's id, never to a chat message.
+  const planId = c.body.planId === undefined || c.body.planId === null ? null : idOf(c.body.planId);
   if ((await env.DB.prepare("SELECT 1 AS ok FROM chat_messages WHERE id = ?").bind(id).first()) !== null) {
     throw new HttpError(409, "id_in_use", "Ese identificador ya se usó.");
   }
   const text = JSON.stringify(box);
-  const prior = await env.DB.prepare("SELECT app_user_id, total FROM chat_files WHERE id = ?").bind(id).first<{ app_user_id: string; total: number }>();
-  if (prior && (prior.app_user_id !== who.id || prior.total !== total)) throw new HttpError(409, "id_in_use", "Ese identificador ya se usó.");
+  const prior = await env.DB.prepare("SELECT app_user_id, total, plan_id FROM chat_files WHERE id = ?").bind(id).first<{ app_user_id: string; total: number; plan_id: string | null }>();
+  if (prior && (prior.app_user_id !== who.id || (prior.plan_id ?? null) !== planId)) throw new HttpError(409, "id_in_use", "Ese identificador ya se usó.");
+  // A chat file keeps its number of parts; a plan's PDF may be generated again (a retried delivery, a new version):
+  // with another number of parts its old parts go first, so a shorter file never keeps a stale tail.
+  if (prior && prior.total !== total) {
+    if (planId === null) throw new HttpError(409, "id_in_use", "Ese identificador ya se usó.");
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM chat_file_parts WHERE file_id = ?").bind(id),
+      env.DB.prepare("UPDATE chat_files SET total = ?, bytes = 0, created_at = ? WHERE id = ?").bind(total, c.now, id),
+    ]);
+  }
   // Quota: everything already stored for this client (including the parts of THIS file id), minus only the
   // part being replaced, plus the new part (audit G04: the current file's own bytes used to be left out).
   const used = await env.DB.prepare("SELECT COALESCE(SUM(bytes), 0) AS n FROM chat_files WHERE app_user_id = ?").bind(who.id).first<{ n: number }>();
@@ -317,7 +335,7 @@ export async function handleCoachFilePart(request: Request, env: Env, deps: Chat
   if ((used?.n ?? 0) - (replaced?.n ?? 0) + text.length > CHAT_LIMITS.pdfBytesPerClient) throw new HttpError(409, "too_many_files", "Este cliente ya tiene demasiados archivos: espera a que se borren los viejos.");
   if ((await reserveAttempt(env.DB, "coach-file-parts", hourBucket(c.now), CHAT_LIMITS.pdfPartsPerHour)) === null) throw rateLimited("coach_file_parts");
   await env.DB.batch([
-    env.DB.prepare("INSERT OR IGNORE INTO chat_files (id, app_user_id, total, bytes, created_at) VALUES (?, ?, ?, 0, ?)").bind(id, who.id, total, c.now),
+    env.DB.prepare("INSERT OR IGNORE INTO chat_files (id, app_user_id, total, bytes, created_at, plan_id) VALUES (?, ?, ?, 0, ?, ?)").bind(id, who.id, total, c.now, planId),
     env.DB.prepare("INSERT OR REPLACE INTO chat_file_parts (file_id, idx, box) VALUES (?, ?, ?)").bind(id, idx, text),
     env.DB.prepare("UPDATE chat_files SET bytes = COALESCE((SELECT SUM(LENGTH(box)) FROM chat_file_parts WHERE file_id = ?), 0) WHERE id = ?").bind(id, id),
   ]);
@@ -342,11 +360,35 @@ export async function handleChatFile(request: Request, env: Env, deps: ChatDeps 
   return json({ box: JSON.parse(row.box) as unknown, total: row.total });
 }
 
+/**
+ * Client: one part of the PDF of one of its plans (audit point 53). Not gated by the chat's plan rule, like
+ * /v1/chat/plans: the PDF goes with a plan the client can already read. Hidden while that purchase is still being
+ * prepared or was not viable (the same rule as plansOf), and gone when the plan is withdrawn or after 90 days.
+ */
+export async function handleChatPlanFile(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
+  const c = await client(request, env, deps, SMALL_BODY, false);
+  const id = idOf(c.body.id);
+  const idx = c.body.idx;
+  if (!Number.isSafeInteger(idx) || (idx as number) < 0 || (idx as number) >= CHAT_LIMITS.pdfMaxParts) throw new HttpError(400, "bad_request", "La parte del archivo no es válida.");
+  if ((await reserveAttempt(env.DB, `chat-file:${c.appUserId}`, hourBucket(c.now), CHAT_LIMITS.pdfPartsPerHour)) === null) throw rateLimited("chat_file");
+  const row = await env.DB.prepare(
+    `SELECT p.box, f.total FROM chat_file_parts p JOIN chat_files f ON f.id = p.file_id
+       JOIN coach_plans cp ON cp.id = f.plan_id AND cp.app_user_id = f.app_user_id AND cp.deleted_at IS NULL
+      WHERE p.file_id = ? AND p.idx = ? AND f.app_user_id = ?
+        AND NOT EXISTS (SELECT 1 FROM plan_services s WHERE s.id = cp.service_id AND s.state IN ('form_pending', 'in_review', 'not_viable'))`,
+  )
+    .bind(id, idx, c.appUserId)
+    .first<{ box: string; total: number }>();
+  if (!row) throw new HttpError(404, "not_found", "Ese archivo ya no está disponible.");
+  return json({ box: JSON.parse(row.box) as unknown, total: row.total });
+}
+
 /** «Marcos te respondió», without the text: the notification goes through Apple, Google and Expo. */
 export async function notifyClient(env: Env, appUserId: string, fetchImpl: typeof fetch, what: "chat" | "plan" | "status" = "chat"): Promise<boolean> {
   const row = await env.DB.prepare("SELECT token, locale FROM push_tokens WHERE app_user_id = ?").bind(appUserId).first<{ token: string; locale: string }>();
   if (!row) return false;
-  const name = coachName(env);
+  // The coach who attends this client (audit point 65): Génesis's clients read her name, not Marcos's.
+  const name = coachFullName(env, await attendingCoach(env.DB, appUserId));
   const body =
     what === "plan"
       ? row.locale === "en" ? `${name} sent you a plan.` : `${name} te envió un plan.`

@@ -8,6 +8,7 @@ import { ChatUnavailable } from '../components/chatUnavailable';
 import { ChatView, type ChatAudioNote, type ChatPdfNote, type ChatViewState } from '../components/chatView';
 import { coachKeyNotice } from '../lib/coachKeyPin';
 import { BRAND, FEATURES } from '../config';
+import { COACHES, type CoachId } from '../lib/coaches';
 import { currentLocale } from '../i18n';
 import { getLinkedAccount, subscribeLinkedAccount } from '../lib/accountState';
 import { isAccountIdentityEpochCurrent, readAccountIdentityEpoch, subscribeAccountIdentityEpoch, type AccountIdentityEpoch } from '../lib/accountIdentityEpoch';
@@ -105,6 +106,8 @@ function ChatScreen() {
   const [playingSeq, setPlayingSeq] = useState<number | null>(null);
   const [pdfBusySeq, setPdfBusySeq] = useState<number | null>(null);
   const [pdfNote, setPdfNote] = useState<ChatPdfNote>(null);
+  /** Who attends this client (audit point 65), once the server said; the header falls back to BRAND.coachName. */
+  const [coachId, setCoachId] = useState<CoachId | null>(null);
   // The notification switch: off by default, read from the saved value when the screen opens.
   const [chatPush, setChatPush] = useState(false);
   const [pushNote, setPushNote] = useState<'denied' | 'failed' | null>(null);
@@ -142,6 +145,7 @@ function ChatScreen() {
       const activeSession = session.current ?? await startChat(deps);
       if ((await getLinkedAccount())?.appUserId !== owner || !isCurrent() || chatOwner.current !== owner) return;
       session.current = activeSession;
+      setCoachId(activeSession.coach ?? null);
       if (outboxLoaded.current !== activeSession) {
         const pending = await readChatOutbox(owner, activeSession.me.publicKey);
         if (!isCurrent() || chatOwner.current !== owner || session.current !== activeSession) return;
@@ -454,6 +458,7 @@ function ChatScreen() {
   return (
     <ChatView
       state={state}
+      coachName={coachId ? COACHES[coachId].name : undefined}
       keyNotice={keyNotice}
       messages={messages}
       locale={locale}

@@ -11,7 +11,10 @@ import path from 'node:path';
 import { backupSecret, restoreSecret, type KeyBackup } from '../../src/lib/e2e';
 import { whatsappReply } from '../../src/lib/chatPayload';
 import { PDF_MAX_BYTES } from '../../src/lib/chatPdf';
-import { parsePlanContent } from '../../src/lib/planContent';
+import { parsePlanContent, type PlanContent } from '../../src/lib/planContent';
+import { planPdfFooterHtml, planPdfHtml, planPdfName, type PlanPdfInput, type PlanPdfLocale } from '../../src/lib/planPdf';
+import { coachByClient, coachIdOf, isCoachFilter, isCoachId, type CoachFilter } from '../../src/lib/coaches';
+import { toDateKey } from '../../src/lib/dates';
 import { LOCAL_FOODS } from '../../src/data/foods-latam';
 import { EXERCISES, exampleTemplate, templateCatalog } from '../../src/lib/guideExample';
 import { parseGuideTemplate } from '../../src/lib/guideTemplate';
@@ -37,6 +40,8 @@ type Settings = {
   assistant?: AssistantSettings;
   /** Each client's chat key as first seen (audit B1): a different one from the server blocks sending to that client. */
   clientKeys?: Record<string, string>;
+  /** «Mis clientes» on this PC (audit point 65): everyone, or only Marcos's or Génesis's clients. */
+  coachFilter?: CoachFilter;
 };
 
 let keys: CoachKeys | null = null;
@@ -190,6 +195,82 @@ const assistantHost: AssistantHost = {
   now: () => Date.now(),
 };
 
+/* ---------- the plan's PDF (audit point 53) ---------- */
+
+/** The brand typefaces and logo copied next to main.js by build.mjs; without them the PDF uses system fonts. */
+let brandAssets: PlanPdfInput['assets'] | null = null;
+async function loadBrandAssets(): Promise<NonNullable<PlanPdfInput['assets']>> {
+  if (brandAssets) return brandAssets;
+  const read = async (name: string) => {
+    try {
+      return (await fs.readFile(path.join(__dirname, 'brand', name))).toString('base64');
+    } catch {
+      return undefined;
+    }
+  };
+  brandAssets = { serif: await read('DMSerifDisplay-Regular.ttf'), sans: await read('IBMPlexSans-Variable.ttf'), logo: await read('logo.png') };
+  return brandAssets;
+}
+
+/**
+ * Prints the plan as an A4 PDF (src/lib/planPdf.ts) in a hidden window with no JavaScript, no preload and nothing
+ * remote (the page's own CSP blocks it too). The page goes through a temporary file of this Windows user, deleted
+ * right after printing.
+ */
+async function printPlanPdf(input: Omit<PlanPdfInput, 'assets'>): Promise<Uint8Array> {
+  const html = planPdfHtml({ ...input, assets: await loadBrandAssets() });
+  const tmp = path.join(app.getPath('temp'), `central-plan-${randomBytes(8).toString('hex')}.html`);
+  const pdfWin = new BrowserWindow({ show: false, webPreferences: { javascript: false, sandbox: true, contextIsolation: true, nodeIntegration: false, webSecurity: true, spellcheck: false } });
+  pdfWin.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  pdfWin.webContents.on('will-navigate', (e) => e.preventDefault());
+  try {
+    await fs.writeFile(tmp, html, { mode: 0o600 });
+    await pdfWin.loadFile(tmp);
+    const pdf = await pdfWin.webContents.printToPDF({
+      pageSize: 'A4',
+      preferCSSPageSize: true,
+      printBackground: true,
+      displayHeaderFooter: true,
+      headerTemplate: '<span></span>',
+      footerTemplate: planPdfFooterHtml(input.locale),
+    });
+    return new Uint8Array(pdf);
+  } finally {
+    pdfWin.destroy();
+    await fs.rm(tmp, { force: true }).catch(() => undefined);
+  }
+}
+
+/**
+ * Who attends each client (audit point 65), from the plan services; with plans off nobody has one (= the default
+ * coach). Kept a minute: the list is redrawn often (search, poll) and each services call is a signed request.
+ */
+let coachCache: { at: number; map: Map<string, string> } | null = null;
+async function clientCoaches(): Promise<Map<string, string>> {
+  if (coachCache && Date.now() - coachCache.at < 60_000) return coachCache.map;
+  let map = new Map<string, string>();
+  try {
+    map = coachByClient((await needClient().services()).services);
+  } catch {
+    // Plans off or offline: the list still shows, without the coach.
+  }
+  coachCache = { at: Date.now(), map };
+  return map;
+}
+
+const pdfLocaleOf = (v: unknown, fallback: PlanPdfLocale): PlanPdfLocale => (v === 'es' || v === 'en' ? v : fallback);
+
+/** The PDF of one purchase's plan, in the language asked (else the client's phone language, else Spanish). */
+async function planPdfFor(service: CoachService, plan: PlanContent, locale: unknown): Promise<{ bytes: Uint8Array; name: string; locale: PlanPdfLocale }> {
+  const lang = pdfLocaleOf(locale, service.locale ?? 'es');
+  try {
+    const bytes = await printPlanPdf({ plan, locale: lang, coach: coachIdOf(service.coach), versionDate: toDateKey(new Date()), clientName: settings.names[service.client] ?? null });
+    return { bytes, name: planPdfName(plan, lang), locale: lang };
+  } catch {
+    throw new Error('No se pudo generar el PDF del plan en esta PC.');
+  }
+}
+
 function registerIpc(): void {
   const assistant = assistantApi(assistantHost);
   handle('assistant:settings', () => assistant.settings());
@@ -311,8 +392,10 @@ function registerIpc(): void {
       settings.clientKeys = { ...(settings.clientKeys ?? {}), ...fresh };
       await writeProtected('settings.bin', settings);
     }
+    const coaches = await clientCoaches();
     return threads.map((t) => ({
       ...t,
+      coach: coaches.get(t.client) ?? null,
       name: settings.names[t.client] ?? null,
       note: settings.notes[t.client] ?? '',
       tags: settings.tags[t.client] ?? [],
@@ -472,7 +555,11 @@ function registerIpc(): void {
   // «Entregar plan» (audit point 51): one action. The plan is sealed and uploaded for this purchase (no notice while it
   // is being prepared), then the purchase moves to «delivered», which sends the only notice. A retry is safe: the plan
   // id is always the same, so a second upload replaces the first, and a plan already delivered is not moved again.
-  handle('services:deliver', (serviceId: unknown, content: unknown) =>
+  //
+  // The plan's PDF (audit point 53) is printed here first, before anything leaves the PC (a print that fails leaves
+  // nothing half-delivered: Marcos may then deliver without it, `withPdf: false`). Its sealed parts go up as that plan's
+  // file (no message, no notice), and the plan carries the PDF's header, so «Mi plan» offers «Descargar PDF».
+  handle('services:deliver', (serviceId: unknown, content: unknown, options: unknown) =>
     plansOnly(async () => {
       if (!isServiceId(serviceId) || serviceId.length > 56) throw new Error('Plan no válido.');
       let plan;
@@ -482,17 +569,71 @@ function registerIpc(): void {
         throw new Error(planProblem(e));
       }
       if (plan.v !== 2) throw new Error('Este plan se prepara en «Planes por hacer» con el formato nuevo (v:2).');
+      const opts = (options && typeof options === 'object' ? options : {}) as { locale?: unknown; withPdf?: unknown };
       const { service, clientKey } = await serviceWithKey(serviceId);
       if (service.state !== 'in_review') throw new Error('Este plan ya no está por preparar.');
-      await needClient().sendPlan(service.client, clientKey, plan, `svcplan_${serviceId}`, serviceId);
+      const planId = `svcplan_${serviceId}`;
+      if (opts.withPdf !== false) {
+        let printed;
+        try {
+          printed = await planPdfFor(service, plan, opts.locale);
+        } catch {
+          throw new Error('No se pudo generar el PDF del plan en esta PC. No se envió nada. Puedes volver a intentarlo o entregar el plan sin PDF.');
+        }
+        const pdf = await needClient().uploadPlanPdf(service.client, clientKey, planId, printed.name, printed.bytes);
+        plan = { ...plan, pdf };
+      }
+      await needClient().sendPlan(service.client, clientKey, plan, planId, serviceId);
       const res = await needClient().setServiceStatus(serviceId, 'delivered');
       if (drafts[serviceId]) {
         delete drafts[serviceId];
         await saveDrafts().catch(() => undefined);
       }
-      return { notified: res.notified };
+      return { notified: res.notified, pdf: plan.v === 2 && plan.pdf !== undefined };
     }),
   );
+
+  // «Ver PDF»: the same PDF the client would get, saved where Marcos chooses and opened, before delivering.
+  handle('services:previewPdf', (serviceId: unknown, content: unknown, locale: unknown) =>
+    plansOnly(async () => {
+      if (!isServiceId(serviceId)) throw new Error('Plan no válido.');
+      if (!win) throw new Error('No hay ventana.');
+      let plan;
+      try {
+        plan = parsePlanContent(content);
+      } catch (e) {
+        throw new Error(planProblem(e));
+      }
+      const { services } = await needClient().services();
+      const service = services.find((x) => x.id === serviceId);
+      if (!service) throw new Error('No encontramos ese plan.');
+      const printed = await planPdfFor(service, plan, locale);
+      const target = await dialog.showSaveDialog(win, { title: 'Guardar el PDF del plan', defaultPath: printed.name, filters: [{ name: 'PDF', extensions: ['pdf'] }] });
+      if (target.canceled || !target.filePath) return { saved: false };
+      await fs.writeFile(target.filePath, printed.bytes);
+      void shell.openPath(target.filePath);
+      return { saved: true };
+    }),
+  );
+
+  // Who attends a plan (audit point 65): Marcos or Génesis. A label for the client and the filter, not access.
+  handle('services:setCoach', (serviceId: unknown, coach: unknown) =>
+    plansOnly(async () => {
+      if (!isServiceId(serviceId) || !isCoachId(coach)) throw new Error('Coach no válido.');
+      const res = await needClient().setServiceCoach(serviceId, coach);
+      coachCache = null;
+      return res;
+    }),
+  );
+
+  handle('settings:coachFilter', async (filter: unknown) => {
+    if (filter !== undefined) {
+      if (!isCoachFilter(filter)) throw new Error('Filtro no válido.');
+      settings.coachFilter = filter;
+      await writeProtected('settings.bin', settings);
+    }
+    return settings.coachFilter ?? 'all';
+  });
 
   handle('drafts:load', async () => drafts);
 
@@ -570,6 +711,7 @@ app.whenReady().then(async () => {
     const t = cleanTags(v);
     return t.length > 0 ? t : null;
   });
+  if (!isCoachFilter(settings.coachFilter)) delete settings.coachFilter;
   settings.clientKeys = cleanByClient(settings.clientKeys, (v) => (typeof v === 'string' && v.length > 0 && v.length <= 128 ? v : null));
   connect();
   registerIpc();

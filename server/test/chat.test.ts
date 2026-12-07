@@ -90,7 +90,8 @@ describe("chat with the coach", () => {
 
   it("a whole conversation: key, message, the coach reads and answers, the phone is told without the text", async () => {
     const w = world();
-    expect((await asClient(handleChatInfo, w.env, {})).data).toEqual({ coachBoxKey: COACH_BOX, myKey: null });
+    // coach: who attends this client (audit point 65); without a plan, the default coach.
+    expect((await asClient(handleChatInfo, w.env, {})).data).toEqual({ coachBoxKey: COACH_BOX, myKey: null, coach: { id: "marcos", name: "Marcos Feliz" } });
     expect((await asClient(handleChatKey, w.env, { publicKey: CLIENT_BOX })).status).toBe(200);
     // Without a registered key the phone can't send; now it can.
     const sent = await asClient(handleChatSend, w.env, { id: "msg-client-000001", kind: "text", box: box(CLIENT_BOX, [COACH_BOX, CLIENT_BOX]) });

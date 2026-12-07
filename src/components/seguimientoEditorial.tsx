@@ -32,6 +32,7 @@ export function PlanProgress({
   heading = false,
   example = false,
   dueText,
+  coachText,
 }: {
   view: PlanProgressView;
   onFillForm: () => void;
@@ -40,6 +41,8 @@ export function PlanProgress({
   example?: boolean;
   /** While Marcos prepares it: «Llega a más tardar el …» (2 business days from the form). */
   dueText?: string;
+  /** «Tu coach: Génesis Vargas» (audit point 65), once the server said who attends the plan. */
+  coachText?: string;
 }) {
   const { t } = useTranslation();
   const step = STEP[view];
@@ -49,6 +52,7 @@ export function PlanProgress({
       {example && <FormBadge label={t('planStatus.exampleBadge')} />}
       <FormSectionTitle>{t(`planStatus.${view}.title`)}</FormSectionTitle>
       <FormText>{t(`planStatus.${view}.text`)}</FormText>
+      {coachText ? <FormText>{coachText}</FormText> : null}
       {view === 'inReview' && dueText ? <FormText>{dueText}</FormText> : null}
       {step !== null && <PlanTimeline step={step} />}
       {view === 'formPending' && <FormButton title={t('planStatus.formPending.action')} onPress={onFillForm} />}

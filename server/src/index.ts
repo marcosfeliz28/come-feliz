@@ -36,6 +36,7 @@ import { handleGuideTemplate, handleTemplatePut } from "./routes/content";
 import {
   handleChatFile,
   handleChatInfo,
+  handleChatPlanFile,
   handleChatPlans,
   handleCoachPlanDelete,
   handleCoachPlanList,
@@ -55,7 +56,7 @@ import { handleAnalyzePhoto } from "./routes/analyze";
 import { handleCodeStatus, handleRedeemCode } from "./routes/coach";
 import { handleCoachMessage, handlePushRegister, handlePushUnregister } from "./routes/coachMessages";
 import { handleCredits } from "./routes/credits";
-import { handleCoachIntake, handleCoachServices, handleCoachServiceStatus, handlePlansIntake } from "./routes/intake";
+import { handleCoachIntake, handleCoachServiceCoach, handleCoachServices, handleCoachServiceStatus, handlePlansIntake } from "./routes/intake";
 import { handlePlansActivate, handlePlansDelete, handlePlansEvents, handlePlansPause, handlePlansResume, handlePlansSync } from "./routes/plans";
 import { handleCreateMessage, handleDeleteMessage, handleListMessages } from "./routes/panel";
 import { handleProduct } from "./routes/products";
@@ -143,6 +144,7 @@ const router = new Router<Env>()
   .post("/v1/chat/read", (req, env) => handleChatRead(req, env))
   .post("/v1/chat/file", (req, env) => handleChatFile(req, env))
   .post("/v1/chat/plans", (req, env) => handleChatPlans(req, env))
+  .post("/v1/chat/plan-file", (req, env) => handleChatPlanFile(req, env))
   .post("/v1/coach-app/template-put", (req, env) => handleTemplatePut(req, env))
   .get("/v1/content/guide-template", (req, env) => handleGuideTemplate(env, req))
   .post("/v1/coach-app/plan-put", (req, env) => handleCoachPlanPut(req, env))
@@ -156,6 +158,7 @@ const router = new Router<Env>()
   .post("/v1/coach-app/services", (req, env) => handleCoachServices(req, env))
   .post("/v1/coach-app/intake", (req, env) => handleCoachIntake(req, env))
   .post("/v1/coach-app/service-status", (req, env) => handleCoachServiceStatus(req, env))
+  .post("/v1/coach-app/service-coach", (req, env) => handleCoachServiceCoach(req, env))
   .post("/v1/coach-app/assistant/draft", (req, env) => handleAssistantDraft(req, env))
   .post("/v1/coach-app/assistant/summary", (req, env) => handleAssistantSummary(req, env))
   .post("/v1/coach-app/assistant/classify", (req, env) => handleAssistantClassify(req, env))

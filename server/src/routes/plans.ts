@@ -37,6 +37,7 @@ import {
   resume,
   type ServiceRow,
 } from "../lib/planStore";
+import { coachIdOf } from "../lib/coaches";
 import { isAllowedStartDate, MAX_EVENTS_PER_REQUEST, parseEvent, signFields, signingKey, validUntil } from "../lib/plans";
 import { fetchSubscriber, RevenueCatError } from "../lib/revenuecat";
 import { requireSession } from "../lib/session";
@@ -106,6 +107,9 @@ async function view(s: ServiceRow, marks: readonly MarkRow[], key: CryptoKey, no
     validUntil: until,
     serverTime: now,
     signature: await signFields(key, fields),
+    // Who attends it (audit point 65): shown to the client, outside the signed text on purpose (a display label; adding
+    // it to the signature would make every installed app reject the services as «bad_signature»).
+    coach: coachIdOf(s.coach),
     marks: s.state === "deleted" ? [] : marks.map((m) => ({ target: m.target, done: m.done === 1 })),
   };
 }
