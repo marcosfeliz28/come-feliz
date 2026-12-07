@@ -1,0 +1,429 @@
+{
+  "fecha": "2026-12-07",
+  "scope": "Punto 86, 6 obligatorias y 7 recomendadas",
+  "status": "Candidatas verificadas en archivo; no aprobadas para integrar ni probadas en app/ZTE",
+  "source": "docs/medios/SELECCION-86-FOTOS-COMIDA.md (dee9f99e)",
+  "model": "gpt_image_2_6",
+  "opening": 136.32,
+  "closing": 120.07,
+  "credits": 16.25,
+  "attempts": 13,
+  "items": [
+    {
+      "id": "do-mangu",
+      "group": "obligatoria",
+      "job_id": "81eda2ad-0a0e-4d63-b370-be251b9be699",
+      "attempt": 1,
+      "quoted": 1.25,
+      "charged": 1.25,
+      "before": 136.32,
+      "after": 135.07,
+      "qa": {
+        "tecnico": "PASS",
+        "editorial_independiente": "PASS",
+        "producto_independiente": "PASS"
+      },
+      "files": [
+        {
+          "name": "original.png",
+          "bytes": 1910377,
+          "sha256": "477503f4ad747c260bd3cf2f1a4906e1e73eb0b52301d673e2ef587de7e86108"
+        },
+        {
+          "name": "qa-64.png",
+          "bytes": 9367,
+          "sha256": "00ed27d75e82e9f8c17082879046784ecdb0baf4b45e149c7aef58fe9db6d6d2"
+        },
+        {
+          "name": "thumb-384.webp",
+          "bytes": 45780,
+          "sha256": "abee57f14e08406d8ece4739ad6a8934119d04c5920ca3cd72a95eba0f7d63c0"
+        }
+      ]
+    },
+    {
+      "id": "do-queso-frito",
+      "group": "obligatoria",
+      "job_id": "ad41b2ed-2d6e-4103-be6c-532443e8f007",
+      "attempt": 1,
+      "quoted": 1.25,
+      "charged": 1.25,
+      "before": 135.07,
+      "after": 133.82,
+      "qa": {
+        "tecnico": "PASS",
+        "editorial_independiente": "PASS",
+        "producto_independiente": "PASS"
+      },
+      "files": [
+        {
+          "name": "original.png",
+          "bytes": 1955475,
+          "sha256": "136032254fb169af7008d1540d4a3022b8e4fcde86ed750271de207395520d7e"
+        },
+        {
+          "name": "qa-64.png",
+          "bytes": 8944,
+          "sha256": "d525b4dc4094fccd9dadfd4bd830684b211b6568959f2e13164bc7b69819fa48"
+        },
+        {
+          "name": "thumb-384.webp",
+          "bytes": 47850,
+          "sha256": "9249f9a090bd50459df6090ae63795ef6aa1e309f48f2b5f378f6764a60cd6ba"
+        }
+      ]
+    },
+    {
+      "id": "do-guineitos-hervidos",
+      "group": "obligatoria",
+      "job_id": "eef2d3ba-ec78-44fa-b428-00550b67c1c4",
+      "attempt": 1,
+      "quoted": 1.25,
+      "charged": 1.25,
+      "before": 133.82,
+      "after": 132.57,
+      "qa": {
+        "tecnico": "PASS",
+        "editorial_independiente": "PASS",
+        "producto_independiente": "PASS"
+      },
+      "files": [
+        {
+          "name": "original.png",
+          "bytes": 1765391,
+          "sha256": "00004bec5882b8f5735cea1ac406cc7727a6618ec21daa0399148275c7430f71"
+        },
+        {
+          "name": "qa-64.png",
+          "bytes": 8774,
+          "sha256": "e76b927aa2d1c472c2ac41401f83e15b5146ab5afbfda5c140ef020aee771d97"
+        },
+        {
+          "name": "thumb-384.webp",
+          "bytes": 38462,
+          "sha256": "d83466aafbdbe0dd546faec8c331d1812a1640d2831190d569337023252a973e"
+        }
+      ]
+    },
+    {
+      "id": "do-concon",
+      "group": "obligatoria",
+      "job_id": "5dd5b402-d5a0-45dc-ad26-5b1559c065b7",
+      "attempt": 1,
+      "quoted": 1.25,
+      "charged": 1.25,
+      "before": 132.57,
+      "after": 131.32,
+      "qa": {
+        "tecnico": "PASS",
+        "editorial_independiente": "PASS",
+        "producto_independiente": "PASS"
+      },
+      "files": [
+        {
+          "name": "original.png",
+          "bytes": 2159426,
+          "sha256": "977daa38fa4f1b6bb7dac899c07628bfb34930c171e4c077d6b05293ac4fb696"
+        },
+        {
+          "name": "qa-64.png",
+          "bytes": 9666,
+          "sha256": "96f67b57f6b9b3804e796cb05e7aaf11302dc1825734b3f8026f9e03c646e3ad"
+        },
+        {
+          "name": "thumb-384.webp",
+          "bytes": 57192,
+          "sha256": "06abe9688660d92a012189f8b5431b8f6b8f23ad6b74ba087b67e6253018e9bc"
+        }
+      ]
+    },
+    {
+      "id": "do-platano-verde-hervido",
+      "group": "obligatoria",
+      "job_id": "04b4302f-e170-4e82-8e0f-0f3ccc061b6b",
+      "attempt": 1,
+      "quoted": 1.25,
+      "charged": 1.25,
+      "before": 131.32,
+      "after": 130.07,
+      "qa": {
+        "tecnico": "PASS",
+        "editorial_independiente": "PASS",
+        "producto_independiente": "PASS"
+      },
+      "files": [
+        {
+          "name": "original.png",
+          "bytes": 1946270,
+          "sha256": "4881738d7bf9cce2f0a396d491c94514db80ccff10e4c156b98290885e5758bf"
+        },
+        {
+          "name": "qa-64.png",
+          "bytes": 8880,
+          "sha256": "e4c5f1047d62f13c50946ca6b03627b0e478b08b28a29b6952177607be18a447"
+        },
+        {
+          "name": "thumb-384.webp",
+          "bytes": 45476,
+          "sha256": "5e08ec90ba643caa664100e4e3a5e718ac441e3e2bb60621883d55f620716d70"
+        }
+      ]
+    },
+    {
+      "id": "do-platano-maduro-hervido",
+      "group": "obligatoria",
+      "job_id": "ea2a5de6-2ed8-4903-a5a8-57276b9043be",
+      "attempt": 1,
+      "quoted": 1.25,
+      "charged": 1.25,
+      "before": 130.07,
+      "after": 128.82,
+      "qa": {
+        "tecnico": "PASS",
+        "editorial_independiente": "PASS",
+        "producto_independiente": "PASS"
+      },
+      "files": [
+        {
+          "name": "original.png",
+          "bytes": 1797172,
+          "sha256": "428c4bf11767ae3008349f68e7e20a4fc8f2dae508ff088fa9b7765c19c9a56b"
+        },
+        {
+          "name": "qa-64.png",
+          "bytes": 8676,
+          "sha256": "ae13565835e6d1baad163c34b39c0f54fd50917e570c7ee9acbb8f084a78ad3f"
+        },
+        {
+          "name": "thumb-384.webp",
+          "bytes": 39998,
+          "sha256": "a7413b84540d3c9e0ff0486d50ba8b21804bc2f16199576af8d49b82aceb5373"
+        }
+      ]
+    },
+    {
+      "id": "do-dulce-leche-cortada",
+      "group": "recomendada",
+      "job_id": "3a8f791e-dd21-4e30-9075-76205c44395b",
+      "attempt": 1,
+      "quoted": 1.25,
+      "charged": 1.25,
+      "before": 128.82,
+      "after": 127.57,
+      "qa": {
+        "tecnico": "PASS",
+        "editorial_independiente": "PASS",
+        "producto_independiente": "PASS"
+      },
+      "files": [
+        {
+          "name": "original.png",
+          "bytes": 1657136,
+          "sha256": "ad203e820507e9313e1b7bb8d860a05bf3bea52c6821a3b8c62ff3e90b14225d"
+        },
+        {
+          "name": "qa-64.png",
+          "bytes": 8398,
+          "sha256": "1aa38a4a69532068f6855373101ff33bacbc4c436ed67d4d209a9517a22e98ec"
+        },
+        {
+          "name": "thumb-384.webp",
+          "bytes": 35062,
+          "sha256": "28302ac9756a3ee811ebb0bd2e82c77908e3ec35c20953a9f2659ea3a22138ab"
+        }
+      ]
+    },
+    {
+      "id": "do-locrio-salami",
+      "group": "recomendada",
+      "job_id": "d72d4422-d676-47e0-87b8-63f146c648ca",
+      "attempt": 1,
+      "quoted": 1.25,
+      "charged": 1.25,
+      "before": 127.57,
+      "after": 126.32,
+      "qa": {
+        "tecnico": "PASS",
+        "editorial_independiente": "PASS",
+        "producto_independiente": "PASS"
+      },
+      "files": [
+        {
+          "name": "original.png",
+          "bytes": 2072678,
+          "sha256": "4b455f4dd1646f3257c86b5d06750e0aaa976ad7a85c5b9d9f5930563d4126c7"
+        },
+        {
+          "name": "qa-64.png",
+          "bytes": 9733,
+          "sha256": "530461f1e09a78b8c7981040392495976ce85b343f60a2640859546b611c9f20"
+        },
+        {
+          "name": "thumb-384.webp",
+          "bytes": 59298,
+          "sha256": "93c7831746c08aa3d0fa2b4dbfe5c52e1a2ffd8924965b8a319b4f9668849f86"
+        }
+      ]
+    },
+    {
+      "id": "do-habichuelas-negras",
+      "group": "recomendada",
+      "job_id": "f184c183-6cad-428f-9c73-7c8f249d5bf5",
+      "attempt": 1,
+      "quoted": 1.25,
+      "charged": 1.25,
+      "before": 126.32,
+      "after": 125.07,
+      "qa": {
+        "tecnico": "PASS",
+        "editorial_independiente": "PASS",
+        "producto_independiente": "PASS"
+      },
+      "files": [
+        {
+          "name": "original.png",
+          "bytes": 1825459,
+          "sha256": "4b84465af6a0b704c2f7d7a3e869ecf02dbf6a1d8499952bd514190810c4ee09"
+        },
+        {
+          "name": "qa-64.png",
+          "bytes": 9130,
+          "sha256": "9ef66c734902be481df484cd183718e38ac0894ca183cba5ffb64739cc9ba8fd"
+        },
+        {
+          "name": "thumb-384.webp",
+          "bytes": 43024,
+          "sha256": "425c03204ae16b15e772415331b7dd3a9d91eccc16ba74f7b24ea86600e929c4"
+        }
+      ]
+    },
+    {
+      "id": "do-guandules-guisados",
+      "group": "recomendada",
+      "job_id": "c1cf75f5-5d57-468b-a85c-c954f102419d",
+      "attempt": 1,
+      "quoted": 1.25,
+      "charged": 1.25,
+      "before": 125.07,
+      "after": 123.82,
+      "qa": {
+        "tecnico": "PASS",
+        "editorial_independiente": "PASS",
+        "producto_independiente": "PASS"
+      },
+      "files": [
+        {
+          "name": "original.png",
+          "bytes": 1841714,
+          "sha256": "db1edccc8ae117ca5d6acc34ab02b6cad431346bc97a2929c2b6f9dfad5fee77"
+        },
+        {
+          "name": "qa-64.png",
+          "bytes": 9023,
+          "sha256": "cd106a215943826aa89014715fa22af371e90fc1e2688b20c974aaa479aa2f1d"
+        },
+        {
+          "name": "thumb-384.webp",
+          "bytes": 41836,
+          "sha256": "885135d415d5b219a62df6826d58df7f8e45d8576e391d31519623acda36aea6"
+        }
+      ]
+    },
+    {
+      "id": "b-queso-blanco",
+      "group": "recomendada",
+      "job_id": "21a715d8-51a6-4cab-9a49-986e641aa8d6",
+      "attempt": 1,
+      "quoted": 1.25,
+      "charged": 1.25,
+      "before": 123.82,
+      "after": 122.57,
+      "qa": {
+        "tecnico": "PASS",
+        "editorial_independiente": "PASS",
+        "producto_independiente": "PASS"
+      },
+      "files": [
+        {
+          "name": "original.png",
+          "bytes": 1785631,
+          "sha256": "69d6e3e1aa9f7928a6ba037d6e6907445c359cc06b029224feabb07cac145bdc"
+        },
+        {
+          "name": "qa-64.png",
+          "bytes": 7821,
+          "sha256": "c2fcf8b819a2621204c2e1ed692b9f6adac086e4cf0bfcaeec5d9e45d4b54787"
+        },
+        {
+          "name": "thumb-384.webp",
+          "bytes": 37426,
+          "sha256": "0a6d5517bcbfed70e601b1aa28685ba7caa4969ddc09adccb8549bb227ad9474"
+        }
+      ]
+    },
+    {
+      "id": "do-cerdo-guisado",
+      "group": "recomendada",
+      "job_id": "21f284d8-1c0b-4512-b02d-8ccdc29a4dd1",
+      "attempt": 1,
+      "quoted": 1.25,
+      "charged": 1.25,
+      "before": 122.57,
+      "after": 121.32,
+      "qa": {
+        "tecnico": "PASS",
+        "editorial_independiente": "PASS",
+        "producto_independiente": "PASS"
+      },
+      "files": [
+        {
+          "name": "original.png",
+          "bytes": 2007698,
+          "sha256": "9a7e3a9f4ffe4f05724b645e094cfb3ea28d3bd86ec5853e6045e5d36cec4f30"
+        },
+        {
+          "name": "qa-64.png",
+          "bytes": 9440,
+          "sha256": "e9b8cc093a7f0caac60cd1efaf50dc825c648d475f971ce9833fb5073592855f"
+        },
+        {
+          "name": "thumb-384.webp",
+          "bytes": 55094,
+          "sha256": "d32791059927bd3702715129a69a797e991a50ce868566bd29ef60a3feded579"
+        }
+      ]
+    },
+    {
+      "id": "do-pan-sobao",
+      "group": "recomendada",
+      "job_id": "28da3043-f092-4f81-994e-6371dfe68039",
+      "attempt": 1,
+      "quoted": 1.25,
+      "charged": 1.25,
+      "before": 121.32,
+      "after": 120.07,
+      "qa": {
+        "tecnico": "PASS",
+        "editorial_independiente": "PASS",
+        "producto_independiente": "PASS"
+      },
+      "files": [
+        {
+          "name": "original.png",
+          "bytes": 1874677,
+          "sha256": "af2d9a505180e34d7519de5eab08b6c27c2b0e5405abee1ed6235cfad47d0f16"
+        },
+        {
+          "name": "qa-64.png",
+          "bytes": 8215,
+          "sha256": "1c78d13601ae84e1bc6ad8dc933756226fd1b7071cbd6f0542546d60fd061fc9"
+        },
+        {
+          "name": "thumb-384.webp",
+          "bytes": 38940,
+          "sha256": "3468ae822e531466fb821bfffbf617ad86469a28e2a1d39e96550cc87425dfb0"
+        }
+      ]
+    }
+  ]
+}
