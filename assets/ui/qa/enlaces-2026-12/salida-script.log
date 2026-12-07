@@ -1,0 +1,5 @@
+npm notice run come-feliz@1.0.0 check:supplement-links
+npm notice run node scripts/check-supplement-links.mjs --date=2026-12-07
+Comprobando 659 enlaces (concurrencia 6, tiempo máximo 15000 ms)...
+Informe: C:\Users\marco\cf-noche\cand13\docs\reportes\enlaces-suplementos-2026-12-07.md
+bien 387 · redirigidos 4 · rotos 106 · sin verificar 162
