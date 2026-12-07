@@ -47,11 +47,15 @@ export function initialMacrosDraft(profile: Profile | null): MacrosSimpleDraft {
  * «Ritmo aproximado por semana» as the field shows it: one decimal in kg and in lb (QA 41: 0.5 kg showed «1.10231 lb»). The
  * app's own quarter-kilo steps (0.25 / 0.75 kg) keep their two decimals in kg, so a stored plan does not move by rounding.
  */
+const LB_DISPLAY_STEP_KG = 0.05 / 2.20462 + 1e-9;
+
 export function formatWeeklyRate(rateKg: number, units: UnitSystem): string {
   if (units === 'imperial') return String(Math.round(kgToLb(rateKg) * 10) / 10);
-  const one = Math.round(rateKg * 10) / 10;
+  // A value within the lb display's rounding (±0.05 lb ≈ ±0.023 kg) of a quarter kilo is that quarter, so switching
+  // kg → lb → kg gives back 0.25 / 0.5 / 0.75 instead of drifting to 0.3 / 0.8.
   const quarter = Math.round(rateKg * 4) / 4;
-  return String(Math.abs(rateKg - quarter) < 1e-9 && Math.abs(one - rateKg) > 1e-9 ? quarter : one);
+  if (Math.abs(rateKg - quarter) <= LB_DISPLAY_STEP_KG) return String(quarter);
+  return String(Math.round(rateKg * 10) / 10);
 }
 
 /** Builds an ephemeral profile, then delegates validation and math to the reviewed calculator. */

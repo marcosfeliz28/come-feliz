@@ -13,6 +13,17 @@ const path = require('node:path');
 const FILES = ['exerciseImages.ts', 'exerciseMediaBundled.ts', 'exercises.json', 'libraryPosters.ts'];
 /** Own media: shipped in every build, never stubbed (see above). */
 const OWN_MEDIA_FILES = ['ownVideoMedia.ts', 'videoThumbs.ts'];
+/**
+ * Kept in the private QA build (APP_VARIANT=qa, internal distribution) but still out of store builds: the presenters'
+ * clips of «Retos y planes» are own media too, but the female presenter's written consent is still pending, so they cannot
+ * be published yet. The QA build needs them to show the linked clips and «Video en revisión» (QA 41).
+ */
+const QA_INCLUDED_FILES = ['exerciseMediaBundled.ts'];
+
+/** The files a build replaces with stand-ins: FILES, minus QA_INCLUDED_FILES in the QA build. */
+function stubbedFiles(env) {
+  return env.APP_VARIANT === 'qa' ? FILES.filter((file) => !QA_INCLUDED_FILES.includes(file)) : FILES;
+}
 
 function isStoreBuild(env) {
   return env.NODE_ENV === 'production' && env.EXPO_PUBLIC_INCLUDE_REPDB !== '1';
@@ -21,7 +32,7 @@ function isStoreBuild(env) {
 /** A Metro `resolveRequest` that swaps those files for their stand-ins, or undefined outside a store build. */
 function storeStubResolver(root, env, upstream) {
   if (!isStoreBuild(env)) return undefined;
-  const stubs = new Map(FILES.map((file) => [path.join(root, 'src', 'data', file), path.join(root, 'src', 'data', 'store-stubs', file)]));
+  const stubs = new Map(stubbedFiles(env).map((file) => [path.join(root, 'src', 'data', file), path.join(root, 'src', 'data', 'store-stubs', file)]));
   return (context, moduleName, platform) => {
     const resolved = (upstream ?? context.resolveRequest)(context, moduleName, platform);
     const stub = resolved.type === 'sourceFile' ? stubs.get(resolved.filePath) : undefined;
@@ -29,4 +40,4 @@ function storeStubResolver(root, env, upstream) {
   };
 }
 
-module.exports = { FILES, OWN_MEDIA_FILES, isStoreBuild, storeStubResolver };
+module.exports = { FILES, OWN_MEDIA_FILES, QA_INCLUDED_FILES, isStoreBuild, stubbedFiles, storeStubResolver };

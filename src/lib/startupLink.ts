@@ -10,18 +10,23 @@
 let settled = false;
 let pending: string | null = null;
 
-/** The in-app path of a deep link (`scheme:///path?q`, `scheme://path?q`, `https://host/path?q` or `/path`); null for the root. */
+/** The app's own link schemes (app.config.ts: store/dev and QA). Any other URL (a dev-client launch, an OAuth redirect) is not held. */
+const OWN_SCHEMES = new Set(['comefeliz', 'comefeliz-qa']);
+
+/** The in-app path of one of the app's own deep links (`comefeliz-qa:///path?q`, `comefeliz://path?q`) or a plain `/path`; null otherwise or for the root. */
 export function inAppPath(url: string): string | null {
   if (typeof url !== 'string' || !url.trim()) return null;
   let rest: string;
-  const web = /^https?:\/\/[^/?#]*(.*)$/i.exec(url);
-  const custom = /^[a-z][a-z0-9+.-]*:\/\/(.*)$/i.exec(url);
-  if (web) rest = web[1];
-  else if (custom) rest = custom[1];
-  else rest = url;
+  const scheme = /^([a-z][a-z0-9+.-]*):(.*)$/i.exec(url);
+  if (scheme) {
+    if (!OWN_SCHEMES.has(scheme[1].toLowerCase()) || !scheme[2].startsWith('//')) return null;
+    rest = scheme[2].slice(2);
+  } else if (url.startsWith('/')) {
+    rest = url;
+  } else {
+    return null;
+  }
   rest = rest.replace(/#.*$/, '');
-  // Expo Go / dev-client form: exp://host/--/path
-  rest = rest.replace(/^[^?]*?\/--\//, '/');
   if (!rest.startsWith('/')) rest = `/${rest}`;
   rest = rest.replace(/^\/{2,}/, '/');
   const path = rest.split('?')[0];

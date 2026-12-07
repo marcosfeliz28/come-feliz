@@ -1,6 +1,6 @@
 import { calculateGoals } from '../../../lib/nutrition';
 import type { Profile } from '../../../lib/types';
-import { kgToLb } from '../../../lib/units';
+import { inputWeightToKg, kgToLb, parseDecimal } from '../../../lib/units';
 import { es } from '../../../i18n/es';
 import { en } from '../../../i18n/en';
 import { estimateGuestMacros, formatWeeklyRate, initialMacrosDraft, type MacrosSimpleDraft } from '../guestMacros';
@@ -98,6 +98,14 @@ describe('weekly rate shown with one decimal (QA 41: «1.10231 lb»)', () => {
     expect(formatWeeklyRate(0.4536, 'metric')).toBe('0.5');
     expect(formatWeeklyRate(0.25, 'metric')).toBe('0.25');
     expect(formatWeeklyRate(0.75, 'metric')).toBe('0.75');
+  });
+  it('switching kg → lb → kg (and back) does not drift', () => {
+    for (const kg of [0.25, 0.5, 0.75, 1]) {
+      const lb = formatWeeklyRate(kg, 'imperial');
+      const back = formatWeeklyRate(inputWeightToKg(parseDecimal(lb), 'imperial'), 'metric');
+      expect([kg, back]).toEqual([kg, String(kg)]);
+      expect(formatWeeklyRate(inputWeightToKg(parseDecimal(back), 'metric'), 'imperial')).toBe(lb);
+    }
   });
   it('the draft made from a profile uses it', () => {
     const draft = initialMacrosDraft({ sex: 'female', birthYear: 1990, heightCm: 165, weightKg: 70, activity: 'light', goal: 'lose', weeklyRateKg: 0.5, units: 'imperial' });

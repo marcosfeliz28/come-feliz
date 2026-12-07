@@ -61,6 +61,13 @@ la vista. Además, la caché de Fresco guarda muchas más imágenes en el mismo 
 2. Como alternativa, valorar `expo-image` (caché con `memory` / `disk` y `allowDownscaling`). Es una dependencia nueva y
    habría que añadirla con `npx expo install`.
 
+## Videos que se añaden al APK (QA 41)
+
+La QA y la tienda llevan ahora los videos propios: 43 clips (10,2 MiB) más sus pósteres (1,9 MiB) y miniaturas (0,5 MiB),
+unos **+12,6 MiB**. Solo la QA lleva además los 50 clips de los presentadores de «Retos y planes» (26,9 MiB más 1,5 MiB de
+pósteres, unos **+28 MiB**): siguen fuera de la tienda mientras falte el consentimiento escrito de la presentadora. Los
+videos no ocupan memoria hasta que se reproducen: el reproductor se crea solo para la demo activa.
+
 ## Cómo medir
 
 ```bash

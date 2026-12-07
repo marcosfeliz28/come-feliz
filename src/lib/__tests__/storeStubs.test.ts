@@ -74,6 +74,19 @@ describe('store builds: no «Retos y planes» media', () => {
     }
   });
 
+  it('the QA build (APP_VARIANT=qa) keeps the presenters’ clips but still stubs RepDB; a store build stubs both', () => {
+    const eas = require('../../../eas.json') as { build: Record<string, { env?: Record<string, string> }> };
+    const qa = storeResolver({ NODE_ENV: 'production', ...eas.build.qa.env });
+    expect(qa).toBeDefined();
+    const media = path.join(DATA, 'exerciseMediaBundled.ts');
+    expect(qa!(found(media), 'x', 'android')).toEqual({ type: 'sourceFile', filePath: media });
+    for (const file of ['exerciseImages.ts', 'exercises.json', 'libraryPosters.ts']) {
+      expect(qa!(found(path.join(DATA, file)), 'x', 'android')).toEqual({ type: 'sourceFile', filePath: path.join(STUBS, file) });
+    }
+    const store = storeResolver({ NODE_ENV: 'production', ...eas.build.production.env });
+    expect(store!(found(media), 'x', 'android')).toEqual({ type: 'sourceFile', filePath: path.join(STUBS, 'exerciseMediaBundled.ts') });
+  });
+
   it('development and builds with INCLUDE_REPDB=1 keep everything', () => {
     expect(storeResolver({ NODE_ENV: 'development', EXPO_PUBLIC_INCLUDE_REPDB: undefined })).toBeUndefined();
     expect(storeResolver({ NODE_ENV: 'production', EXPO_PUBLIC_INCLUDE_REPDB: '1' })).toBeUndefined();

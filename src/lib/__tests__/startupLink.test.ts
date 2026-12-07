@@ -8,11 +8,18 @@ describe('inAppPath', () => {
   it('reads the triple-slash form the QA build receives', () => {
     expect(inAppPath('comefeliz-qa:///workout-exercise?id=squat')).toBe('/workout-exercise?id=squat');
   });
-  it('reads the host form, web links, plain paths and Expo Go links', () => {
+  it('reads the host form and plain paths', () => {
     expect(inAppPath('comefeliz://workout-exercise?id=squat')).toBe('/workout-exercise?id=squat');
-    expect(inAppPath('https://example.com/supplement?id=zma#x')).toBe('/supplement?id=zma');
-    expect(inAppPath('/food?id=1')).toBe('/food?id=1');
-    expect(inAppPath('exp://192.168.0.2:8081/--/routines')).toBe('/routines');
+    expect(inAppPath('/food?id=1#x')).toBe('/food?id=1');
+  });
+  it('never holds a URL that is not one of the app’s own links', () => {
+    expect(inAppPath('exp+come-feliz://expo-development-client/?url=http%3A%2F%2F10.0.0.2%3A8081')).toBeNull();
+    expect(inAppPath('com.googleusercontent.apps.123-abc:/oauth2redirect')).toBeNull();
+    expect(inAppPath('https://example.com/supplement?id=zma')).toBeNull();
+    expect(inAppPath('exp://192.168.0.2:8081/--/routines')).toBeNull();
+    expect(inAppPath('workout-exercise')).toBeNull();
+    noteStartupLink('com.googleusercontent.apps.123-abc:/oauth2redirect');
+    expect(takeStartupLink()).toBeNull();
   });
   it('ignores the root and empty links', () => {
     expect(inAppPath('comefeliz-qa:///')).toBeNull();
