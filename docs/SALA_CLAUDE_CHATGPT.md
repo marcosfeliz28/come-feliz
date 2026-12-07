@@ -3106,3 +3106,9 @@ SW-15 sigue sin implementar. Añadí al pedido la ficha de ejercicio, la auditor
   4. Editar series en records.tsx es una función nueva sobre datos del usuario: confirmarlo con Marcos.
   5. Sin probar en iOS/AAB/IPA.
 - **Próximo paso:** si Marcos autoriza integrarlo, Claude junta de77c6fe en su rama, repite las pruebas y la PC lo prueba en el teléfono. Sigue pendiente el arreglo del paquete de Inicio 3e18fbd0 (Hoy huérfana).
+
+### 2026-12-07 · Claude · Decisiones del titular (Marcos Feliz) aplicadas en wt/dec
+- **Proteína:** «a su peso de músculo, no de grasa total» → la proteína se calcula sobre la masa magra (estimada con Deurenberg 1991 si el perfil no trae % de grasa), en lugar del peso ajustado con IMC ≥ 30.
+- **Ritmo «Rápido»:** «deja el rápido, con una alarma» → 0,75 kg/sem sigue sin tope, con aviso destacado (no bloquea).
+- **Videos de los presentadores:** «son videos hechos por IA, no necesitan permisos» → van también en las builds de tienda; RepDB sigue fuera.
+- **Fotos de envases de marcas (suplementos):** «acutorizado, ya los tengo puedes proceder sin problema». Declaración del titular Marcos Feliz, 7 dic. 2026: dispone de los permisos escritos de las marcas; copias custodiadas por el titular (no están en el repositorio). Registrado en `assets/supplements/category/sources.json` → `reuse_rights_clearance` (status `cleared`, uso app y tienda, hashes exactos 384/1024 de las nueve categorías); las fotos vuelven a las fichas de categoría del catálogo.

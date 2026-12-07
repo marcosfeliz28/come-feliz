@@ -63,10 +63,11 @@ const IndexRow = memo(function IndexRow({ id, title, meta, a11y, first }: RowPro
 type TileProps = { category: SupplementCategory; name: string; count: number; a11y: string; selected: boolean; size: number; large: boolean; onPress: (c: SupplementCategory) => void };
 
 /**
- * One category tile: its picture, category and count. A press filters the index. The picture is the category icon while no cleared
- * photograph is registered (audit points 27 and 46: the brand packshots are not shipped until their reuse rights are recorded).
+ * One category tile: its picture, category and count. A press filters the index. The picture is the category's package reference
+ * photo (rights recorded in assets/supplements/category/sources.json), or the category icon when there is none.
  */
 const CategoryTile = memo(function CategoryTile({ category, name, count, a11y, selected, size, large, onPress }: TileProps) {
+  const { t } = useTranslation();
   const c = useColors();
   const isLight = useIsLight();
   const photo = SUPPLEMENT_CATEGORY_PHOTOS[category];
@@ -74,7 +75,7 @@ const CategoryTile = memo(function CategoryTile({ category, name, count, a11y, s
     <Pressable
       onPress={() => onPress(category)}
       accessibilityRole="button"
-      accessibilityLabel={a11y}
+      accessibilityLabel={photo ? `${a11y}. ${t('supplements.ed.packageReference')}` : a11y}
       accessibilityState={{ selected }}
       {...webPressed(selected)}
       style={({ pressed }) => ({ width: size, opacity: pressed ? 0.8 : 1 })}
@@ -96,6 +97,7 @@ const CategoryTile = memo(function CategoryTile({ category, name, count, a11y, s
       </View>
       <View style={{ alignItems: 'center', gap: 2, paddingTop: 10, minHeight: 78 }}>
         <Text style={{ width: '100%', color: selected ? c.edPeach : c.text, ...type.bodyStrong, textAlign: 'center' }}>{name}</Text>
+        {photo ? <Meta style={{ ...type.bodySmall, textAlign: 'center' }}>{t('supplements.ed.packageReference')}</Meta> : null}
         <Text style={{ color: c.edMuted, ...type.body, fontWeight: '500', fontVariant: ['tabular-nums'], textAlign: 'center' }}>{count}</Text>
       </View>
     </Pressable>
@@ -204,6 +206,7 @@ export default function SupplementsScreen() {
             <Text style={{ color: c.text, ...type.subtitle, textDecorationLine: 'underline' }}>{t('supplements.ed.all')}</Text>
           </Pressable>
         </View>
+        {Object.keys(SUPPLEMENT_CATEGORY_PHOTOS).length > 0 ? <Meta>{t('supplements.ed.photoNote')}</Meta> : null}
         <View accessibilityLabel={t('supplements.ed.categoryGroupA11y')} style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: gapX, rowGap: gapY, marginTop: 20, marginBottom: 26 }}>
           {SUPPLEMENT_CATEGORIES.map((k) => (
             <CategoryTile

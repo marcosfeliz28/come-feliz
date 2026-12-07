@@ -298,18 +298,11 @@ describe('QA 41: the 12 own exercises that still showed the drawn mannequin', ()
   });
 });
 
-describe('QA 41: «Video en revisión» in a build that stubs the presenters’ clips', () => {
-  it('a store build (stub) loses the notice; the QA build keeps the real module and shows it', () => {
-    // QA build: the real module (APP_VARIANT=qa exemption in metro.store-stubs.js).
+describe('QA 41: «Video en revisión» in every build (the presenters’ AI-generated clips ship in store builds too, 7 Dec 2026)', () => {
+  it('the real module is the only one: no store stand-in, so the notice shows in every build', () => {
     expect(videoUnderReview('patada-de-gluteo-en-cuatro', 'marcos')).toBe(true);
-    jest.isolateModules(() => {
-      jest.doMock('../../data/exerciseMediaBundled', () => jest.requireActual('../../data/store-stubs/exerciseMediaBundled'));
-      // eslint-disable-next-line @typescript-eslint/no-require-imports -- a fresh registry with the store stand-in
-      const stubbed = require('../../lib/exerciseVideos') as typeof import('../../lib/exerciseVideos');
-      expect(stubbed.videoUnderReview('patada-de-gluteo-en-cuatro', 'marcos')).toBe(false);
-      // The own library's clips and the Higgsfield selection ship in every build.
-      expect(stubbed.ownExerciseVideo('sentadilla-con-barra', 'marcos')).not.toBeNull();
-      expect(stubbed.ownExerciseVideo('jumping_jack', 'marcos')).not.toBeNull();
-    });
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { FILES } = require('../../../metro.store-stubs.js') as { FILES: string[] };
+    expect(FILES).not.toContain('exerciseMediaBundled.ts');
   });
 });

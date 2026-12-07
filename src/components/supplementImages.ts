@@ -25,14 +25,23 @@ export const SUPPLEMENT_CATEGORY_ICONS: Record<SupplementCategory, IconName> = {
 };
 
 /*
- * Category package photographs (audit points 27, 41, 46). The nine reference packshots in assets/supplements/category/ show real
- * brands, and their reuse-rights record (assets/supplements/category/sources.json, `reuse_rights_clearance`) is still pending, so
- * no build bundles them: nothing here requires those files, the catalog tiles draw `SupplementCategoryIcon` instead, and
- * `scripts/supplement-photo-rights.mjs` blocks any store build the moment a source file references them again without a cleared
- * record. The files stay on disk. To bring them back once the written permission is recorded, require them here (category ->
- * {small, large}) and the gate will check the record covers their exact bytes.
+ * Category package photographs (audit points 27, 41, 46): nine reference packshots of real brands (assets/supplements/category/),
+ * shown on the catalog's category tiles with the «Envase de referencia» label and the no-sponsorship note. Their reuse rights are
+ * recorded as cleared in assets/supplements/category/sources.json (`reuse_rights_clearance`: the owner's statement of 7 Dec 2026
+ * that he holds the brands' written permissions), and `scripts/supplement-photo-rights.mjs` blocks store builds if that record
+ * stops covering the exact bytes of these files. A category without a photo here falls back to `SupplementCategoryIcon`.
  */
-export const SUPPLEMENT_CATEGORY_PHOTOS: Partial<Record<SupplementCategory, SupplementPhotoFiles>> = {};
+export const SUPPLEMENT_CATEGORY_PHOTOS: Partial<Record<SupplementCategory, SupplementPhotoFiles>> = {
+  'proteinas': { small: require('../../assets/supplements/category/thumbs/proteinas.webp'), large: require('../../assets/supplements/category/webp/proteinas.webp') },
+  'aminoacidos': { small: require('../../assets/supplements/category/thumbs/aminoacidos.webp'), large: require('../../assets/supplements/category/webp/aminoacidos.webp') },
+  'vitaminas': { small: require('../../assets/supplements/category/thumbs/vitaminas.webp'), large: require('../../assets/supplements/category/webp/vitaminas.webp') },
+  'minerales': { small: require('../../assets/supplements/category/thumbs/minerales.webp'), large: require('../../assets/supplements/category/webp/minerales.webp') },
+  'acidos_grasos': { small: require('../../assets/supplements/category/thumbs/acidos_grasos.webp'), large: require('../../assets/supplements/category/webp/acidos_grasos.webp') },
+  'rendimiento': { small: require('../../assets/supplements/category/thumbs/rendimiento.webp'), large: require('../../assets/supplements/category/webp/rendimiento.webp') },
+  'plantas': { small: require('../../assets/supplements/category/thumbs/plantas.webp'), large: require('../../assets/supplements/category/webp/plantas.webp') },
+  'probioticos': { small: require('../../assets/supplements/category/thumbs/probioticos.webp'), large: require('../../assets/supplements/category/webp/probioticos.webp') },
+  'otros': { small: require('../../assets/supplements/category/thumbs/otros.webp'), large: require('../../assets/supplements/category/webp/otros.webp') },
+};
 
 /*
  * One illustration per supplement id (assets/supplements/<id>). Only the approved ones are bundled (audit point 41): the other

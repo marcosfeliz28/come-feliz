@@ -6,7 +6,7 @@ import {
   macroPercents,
   MAX_PROTEIN_G,
   proteinCap,
-  usesAdjustedWeight,
+  proteinFromLeanMass,
 } from './nutrition';
 import type { Profile } from './types';
 
@@ -25,8 +25,12 @@ export type GoalNote =
   | { kind: 'belowFloor'; floor: number }
   /** The Simple calculator lowered the typed weekly pace to its safe maximum. */
   | { kind: 'rateCapped'; requestedKg: number; appliedKg: number }
-  /** Protein below 50 % because of the 3 g/kg ceiling (`adjusted`: on the reference weight, BMI ≥ 30). */
-  | { kind: 'proteinCeiling'; protein: number; carbs: number; fat: number; adjusted: boolean }
+  /** Losing at the «Rápido» pace or faster (owner, 7 Dec 2026: not capped, but warned); `overOnePct`: above 1 % of the weight a week. */
+  | { kind: 'fastPace'; overOnePct: boolean }
+  /** Protein below 50 % because of the ceiling of 3.75 g per kg of lean mass. */
+  | { kind: 'proteinCeiling'; protein: number; carbs: number; fat: number }
+  /** Protein is calculated on the (estimated) lean body mass, not the total weight (owner, 7 Dec 2026). */
+  | { kind: 'leanMass' }
   /** Protein at the app's 500 g storage maximum. */
   | { kind: 'proteinAppMax'; protein: number; carbs: number; fat: number; grams: number }
   /** The high-protein split goes above the official guides. */
@@ -41,6 +45,9 @@ export type GoalNotesOptions = {
   includeHighProtein?: boolean;
 };
 
+/** The profile's «Rápido» weight-loss pace (kg/week; ProfileForm RATES.lose[2]): from here the app warns (no cap). */
+export const FAST_PACE_KG = 0.75;
+
 export function goalNotes(profile: Profile, now?: Date, options: GoalNotesOptions = {}): GoalNote[] {
   const { calculated = true, includeHighProtein = false } = options;
   const notes: GoalNote[] = [];
@@ -51,15 +58,20 @@ export function goalNotes(profile: Profile, now?: Date, options: GoalNotesOption
     else if (plan.case === 'no_deficit') notes.push({ kind: 'noDeficit', floor: plan.floor, maintenance: plan.maintenance });
     else if (plan.case === 'floor') notes.push({ kind: 'floor', floor: plan.floor, rateKg: plan.actualRateKg });
     else if (plan.case === 'below_floor') notes.push({ kind: 'belowFloor', floor: plan.floor });
+    // The pace the target really gives (the minimum can slow it), so the warning never contradicts the floor note.
+    if (profile.goal === 'lose' && plan.actualRateKg >= FAST_PACE_KG) {
+      notes.push({ kind: 'fastPace', overOnePct: plan.actualRateKg > profile.weightKg * 0.01 });
+    }
     const cap = proteinCap(profile, now);
     if (cap) {
       const percents = macroPercents(calculateGoals(profile, now));
       notes.push(
         cap === 'app_max'
           ? { kind: 'proteinAppMax', ...percents, grams: MAX_PROTEIN_G }
-          : { kind: 'proteinCeiling', ...percents, adjusted: usesAdjustedWeight(profile) },
+          : { kind: 'proteinCeiling', ...percents },
       );
     }
+    if (proteinFromLeanMass(profile, now)) notes.push({ kind: 'leanMass' });
   }
   if (includeHighProtein && highProtein) notes.push({ kind: 'highProtein' });
   if (profile.sex === 'female') notes.push({ kind: 'pregnancy' });

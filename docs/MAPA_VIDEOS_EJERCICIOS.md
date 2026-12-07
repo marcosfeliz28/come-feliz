@@ -150,6 +150,6 @@ Siguen con sus dos imágenes fijas propias. Son los que ChatGPT cubre en su punt
 
 1. `src/lib/exerciseVideos.ts`: `OWN_EXERCISE_VIDEOS` (id del ejercicio propio → clave del video, uno por uno) y `GUIDE_VIDEOS` (los 8 del reto). `ownExerciseVideo(id, personaje)` los consulta; `OwnExerciseMedia` lo usa con el id canónico (`canonicalOwnId`). No hay coincidencia por nombre.
 2. `node scripts/bundle-exercise-media.js` regenera `src/data/exerciseMediaBundled.ts` con los videos enlazados (26 movimientos, 52 MP4 y 52 portadas, ambos personajes). Los requires son rutas literales: Metro solo guarda la referencia al archivo; un MP4 se lee cuando la persona pulsa reproducir (un reproductor a la vez, `useDemoSlot`).
-3. Builds de tienda: sin cambios (`src/data/store-stubs/exerciseMediaBundled.ts` vacío, `metro.config.js` intacto): no llevan videos.
+3. Builds de tienda: desde el 7 dic. 2026 (decisión del titular: «son videos hechos por IA, no necesitan permisos») llevan también estos videos; ya no hay stand-in vacío para `exerciseMediaBundled.ts` (`metro.store-stubs.js` lo trata como medio propio y `verify:store` los admite por hash). RepDB sigue fuera.
 4. Pruebas: `src/lib/__tests__/ownExerciseMedia.test.ts` comprueba que cada id enlazado existe en la biblioteca, que sus archivos (video y portada, Marcos y mujer) existen y que los rechazados siguen sin video.
-5. Cada video conectado suma tamaño a la app; hoy son 52 MP4 (unos 36 MB) en preview/desarrollo. Conviene medir antes de publicar.
+5. Cada video conectado suma tamaño a la app; hoy `exerciseMediaBundled.ts` lleva 50 MP4 y 50 portadas (unos 29,8 MB en el export Android de tienda, medido el 7 dic. 2026), en todas las builds.
