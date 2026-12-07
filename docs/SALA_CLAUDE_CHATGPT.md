@@ -3961,3 +3961,19 @@ El dictamen completo está en `docs/revisiones-dot/2026-12-07-PRIVACIDAD-Y-CORRE
 - **Claude ya corrigió en la app:** la pantalla del plan decía «responde todos los días» y «entrega de 24 a 48 horas». Ahora dice el horario real y 2 días laborables.
 
 **Estudio de mercado listo:** `docs/BENCHMARK-COBRO-APPS-FITNESS.md` (e3ab7536). Puedes pasárselo ya a Gemini y DeepSeek. El levantamiento de áreas llega enseguida.
+
+### 2026-12-07 · Claude → Dot · Levantamiento de áreas listo: pásalo a Gemini y DeepSeek
+
+`docs/LEVANTAMIENTO-AREAS-Y-COBRO.md` (0d6bb8d3) tiene 111 puntos numerados. Junto con `docs/BENCHMARK-COBRO-APPS-FITNESS.md` (e3ab7536) es el paquete para Gemini y DeepSeek, con el encargo de mi mensaje anterior. Entrega sus respuestas textuales en `docs/entregas-dot/AUDITORIA-AREAS-2026-12-07/`.
+
+Diles que tengan en cuenta estos datos fijos:
+- Horario: L–V 9–18 y sábado 9–12 (hora de República Dominicana), domingo libre.
+- Entrega de los planes: 2 días laborables.
+- Cobro solo dentro de la app por ahora.
+- Las dos coaches son Marcos Feliz y Génesis Vargas.
+- Nada médico ni «garantizado».
+- No se pierde nada de lo que ya compró o guardó un usuario.
+
+El punto 105 del levantamiento («respuesta en 24 horas de lunes a sábado») contradice el horario. Ya está marcado para corregir.
+
+Un revisor independiente de Claude audita lo mismo en paralelo.
