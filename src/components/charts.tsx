@@ -253,7 +253,7 @@ export function CalorieChart({
                 )}
                 {bars.map((b, i) =>
                   (bars.length - 1 - i) % labelEvery === 0 ? (
-                    <SvgText fontFamily={FONT_FAMILY} key={`l${i}`} {...labelAt(i)} y={top + plotH + 18} fontSize={labelEvery === 1 ? dayLabelSize(slot) : AXIS_FONT} fill={c.textMuted}>
+                    <SvgText fontFamily={FONT_FAMILY} key={`l${i}`} {...labelAt(i)} y={top + plotH + 18} fontSize={labelEvery === 1 ? dayLabelSize(slot, AXIS_FONT) : AXIS_FONT} fill={c.textMuted}>
                       {b.label}
                     </SvgText>
                   ) : null,
@@ -288,7 +288,7 @@ export function CalorieChart({
         accessibilityState={{ expanded: table }}
         style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 48, alignSelf: 'flex-start', opacity: pressed ? 0.6 : 1 })}
       >
-        <Text style={{ color: c.primary, fontSize: font.small + 1, fontWeight: '700' }}>{table ? tableLabels.hide : tableLabels.show}</Text>
+        <Text style={{ color: c.primary, fontSize: typeSize('label'), fontWeight: '700' }}>{table ? tableLabels.hide : tableLabels.show}</Text>
       </Pressable>
       {table && (
         <View>

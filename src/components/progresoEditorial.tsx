@@ -6,11 +6,11 @@ import Svg, { Circle, Line, Polygon, Polyline, Text as SvgText } from 'react-nat
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { currentLocale } from '../i18n';
-import { dayLabelSize } from '../lib/chartLayout';
+import { axisFontSize, dayLabelSize } from '../lib/chartLayout';
 import { formatNumber, formatWeekdayShort } from '../lib/format';
 import type { Locale } from '../lib/types';
 import { BRAND } from '../config';
-import { ED_TYPE, edType, font, FONT_FAMILY, useColors, useIsLight } from '../theme';
+import { ED_TYPE, edType, font, FONT_FAMILY, typeSize, useColors, useIsLight } from '../theme';
 import { TANDA3_OBJECTS } from './approvedObjects';
 import { CoverPhoto, DisplayText, ED, EdButton, EdCard } from './editorial';
 import { ED_PHOTOS } from './editorialPhotos';
@@ -129,6 +129,9 @@ export function WeekWeightCard({
   const { t } = useTranslation();
   const c = useColors();
   const { card, cardRadius } = useProgressLayout();
+  const { fontScale } = useWindowDimensions();
+  // Axis text: the caption role with the phone's text size (was a fixed 16).
+  const axis = axisFontSize(typeSize('caption'), fontScale);
   const [width, setWidth] = useState(0);
   const n1 = (v: number) => formatNumber(v, locale, 1);
   // A weigh-in that is not a number never reaches the chart (it would break the scale and the lines).
@@ -168,12 +171,12 @@ export function WeekWeightCard({
               <Line key={i} x1={LEFT} x2={LEFT + plotW} y1={y(v)} y2={y(v)} stroke={c.edBorder} strokeWidth={1} />
             ))}
             {ticks.map((v, i) => (
-              <SvgText key={`l${i}`} x={LEFT - 6} y={y(v) + 5} fontSize={16} fill={c.edMuted} textAnchor="end" fontFamily={FONT_FAMILY}>
+              <SvgText key={`l${i}`} x={LEFT - 6} y={y(v) + 5} fontSize={axis} fill={c.edMuted} textAnchor="end" fontFamily={FONT_FAMILY}>
                 {n1(v)}
               </SvgText>
             ))}
             {days.map((d, i) => (
-              <SvgText key={`d${d}`} x={x(i)} y={H - 4} fontSize={dayLabelSize(plotW / days.length)} fill={c.edMuted} textAnchor="middle" fontFamily={FONT_FAMILY}>
+              <SvgText key={`d${d}`} x={x(i)} y={H - 4} fontSize={dayLabelSize(plotW / days.length, axis)} fill={c.edMuted} textAnchor="middle" fontFamily={FONT_FAMILY}>
                 {cap(formatWeekdayShort(d, locale))}
               </SvgText>
             ))}

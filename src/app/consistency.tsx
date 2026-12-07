@@ -18,7 +18,7 @@ import { currentLocale } from '../i18n';
 import { buildDays, periodStats, rollingPeriods, type DayData, type PeriodStats } from '../lib/periods';
 import { computeProtectedStreak, type Streak } from '../lib/streak';
 import { useApp } from '../store/app';
-import { font, radius, spacing, useColors, useScheme } from '../theme';
+import { font, radius, spacing, typeSize, useColors, useScheme } from '../theme';
 
 /**
  * «Tu constancia»: habits seen in the user's own data (days logged, complete, with the water goal
@@ -116,10 +116,10 @@ export default function ConsistencyScreen() {
           <>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
               <Ionicons name="flame" size={44} color={c.onInverse} accessibilityElementsHidden importantForAccessibility="no" />
-              <Text style={{ color: c.onInverse, fontSize: font.hero + 20, fontWeight: '700', letterSpacing: -1, fontVariant: ['tabular-nums'] }}>{streak.days}</Text>
+              <Text style={{ color: c.onInverse, fontSize: typeSize('display'), fontWeight: '700', letterSpacing: -1, fontVariant: ['tabular-nums'] }}>{streak.days}</Text>
             </View>
             <Text style={{ color: c.onInverse, fontSize: font.large, fontWeight: '700' }}>{t('consistency.streakLabel', { count: streak.days })}</Text>
-            <Text style={{ color: c.onInverseMuted, fontSize: font.small + 1 }}>
+            <Text style={{ color: c.onInverseMuted, fontSize: typeSize('label') }}>
               {streak.loggedToday ? t('consistency.best', { count: Math.max(best, streak.days) }) : t('consistency.keepGoing')}
             </Text>
           </>
@@ -187,7 +187,7 @@ export default function ConsistencyScreen() {
           <View style={{ gap: spacing.md, paddingHorizontal: spacing.lg, paddingBottom: spacing.lg }}>
             {(['logged', 'complete', 'streak', 'badges'] as const).map((k) => (
               <View key={k} style={{ gap: 2 }}>
-                <Text style={{ color: c.text, fontSize: font.small + 1, fontWeight: '700' }}>{t(`consistency.define.${k}.title`)}</Text>
+                <Text style={{ color: c.text, fontSize: typeSize('label'), fontWeight: '700' }}>{t(`consistency.define.${k}.title`)}</Text>
                 <Text style={{ color: c.textMuted, fontSize: font.small, lineHeight: Math.round(font.small * 1.45) }}>{t(`consistency.define.${k}.text`)}</Text>
               </View>
             ))}

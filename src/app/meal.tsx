@@ -26,7 +26,7 @@ import { menuText, whatsappShareUrl } from '../lib/menuShare';
 import { macroEnergyShare, sumTotals } from '../lib/nutrition';
 import type { FoodItem, LogEntry } from '../lib/types';
 import { useAdvanced, useApp } from '../store/app';
-import { font, radius, spacing, useColors } from '../theme';
+import { font, radius, spacing, typeSize, useColors } from '../theme';
 
 /**
  * «Tu plato»: one meal of one day. Its foods with their servings (each opens to change or delete
@@ -173,7 +173,7 @@ export default function MealScreen() {
           >
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: spacing.sm }}>
               <Text style={{ color: c.text, fontSize: font.body, fontVariant: ['tabular-nums'] }}>
-                <Text style={{ fontSize: font.hero + 6, fontWeight: '700', letterSpacing: -0.8 }}>{n(totals.kcal)}</Text>
+                <Text style={{ fontSize: typeSize('numLg'), fontWeight: '700', letterSpacing: -0.8 }}>{n(totals.kcal)}</Text>
                 {`${NBSP}${t('common.kcal')}`}
               </Text>
               {ofDay !== null && <Small>{t('meal.ofDay', { pct: n(ofDay, 1) })}</Small>}
@@ -280,7 +280,7 @@ export default function MealScreen() {
               <Card style={{ gap: spacing.sm }}>
                 <MacroBar label={t('proteinSplit.mealTitle')} value={totals.protein} goal={proteinSplit[meal]} color={c.protein} />
                 <Pressable onPress={() => router.push('/protein-split')} accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center' }}>
-                  <Text style={{ color: c.primary, fontSize: font.small + 1, fontWeight: '700' }}>{t('proteinSplit.change')}</Text>
+                  <Text style={{ color: c.primary, fontSize: typeSize('label'), fontWeight: '700' }}>{t('proteinSplit.change')}</Text>
                 </Pressable>
               </Card>
             ) : (

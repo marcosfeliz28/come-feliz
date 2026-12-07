@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Defs, LinearGradient, Path, Rect, Stop, G, Text as SvgText } from 'react-native-svg';
 import { useState } from 'react';
 
-import { edType, font, type, useColors, useIsLight } from '../theme';
+import { edType, type, typeSize, useColors, useIsLight } from '../theme';
 import { DisplayText } from './editorial';
 import { ServiceBackBar } from './coachServicesEditorial';
 import { TANDA3_OBJECTS } from './approvedObjects';
@@ -71,9 +71,8 @@ export function ChatUnavailable({ onServices }: { onServices: () => void }) {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const compact = width < 340;
-  // The app's text size setting scales the two serif titles as it does every `edType` step (the design's sizes are at 1x).
-  const k = font.body / 16;
-  const sz = (n: number) => Math.round(n * k);
+  // The two serif titles are the h1 and h2 roles (h1 a little smaller on the narrowest phones).
+  const h1 = typeSize('h1');
   const [focused, setFocused] = useState(false);
   const [pressed, setPressed] = useState(false);
   const buttonBg = light ? c.text : c.edPeach;
@@ -90,7 +89,7 @@ export function ChatUnavailable({ onServices }: { onServices: () => void }) {
         <Text accessible={false} style={[{ color: c.edPeach, textTransform: 'uppercase', marginBottom: 10 }, edType('overline')]}>
           {t('chatUnavailable.eyebrow')}
         </Text>
-        <DisplayText accessibilityRole="header" style={[{ color: c.text }, edType('screenTitle'), { fontSize: sz(compact ? 37 : 43), lineHeight: sz(compact ? 38 : 45), letterSpacing: -1.3, paddingBottom: 0, marginBottom: 13 }]}>
+        <DisplayText accessibilityRole="header" style={[{ color: c.text }, type.h1, { fontSize: compact ? Math.round(h1 * (37 / 43)) : h1, paddingBottom: 0, marginBottom: 13 }]}>
           {t('chatUnavailable.title')}
         </DisplayText>
         <Text style={[{ color: c.edMuted, marginBottom: 27 }, edType('body')]}>{t('chatUnavailable.lede')}</Text>
@@ -115,7 +114,7 @@ export function ChatUnavailable({ onServices }: { onServices: () => void }) {
             </View>
           </View>
           <Text style={[{ color: c.edPeach, textTransform: 'uppercase', marginBottom: 7 }, edType('overline')]}>{t('chatUnavailable.stateLabel')}</Text>
-          <DisplayText accessibilityRole="header" style={[{ color: c.text, marginBottom: 9 }, edType('sectionTitle'), { fontSize: sz(27), lineHeight: sz(29) }]}>
+          <DisplayText accessibilityRole="header" style={[{ color: c.text, marginBottom: 9 }, type.h2]}>
             {t('chatUnavailable.stateTitle')}
           </DisplayText>
           <Text style={[{ color: c.edMuted, marginBottom: 15 }, edType('note')]}>{t('chatUnavailable.detail')}</Text>

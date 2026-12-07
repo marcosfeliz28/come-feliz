@@ -12,7 +12,7 @@ import { foodPhotoFor, mealPhotoFor } from '../lib/foodPhotoMatch';
 import { shouldStackQuickTiles } from '../lib/hoyLayout';
 import { formatNumber } from '../lib/format';
 import type { Goals, LogEntry, MacroTotals, MealType } from '../lib/types';
-import { font, radius, spacing, useColors, useIsLight } from '../theme';
+import { font, radius, spacing, typeSize, useColors, useIsLight } from '../theme';
 import { MultiRing, ProgressRing } from './charts';
 import { FoodArt } from './FoodArt';
 
@@ -67,13 +67,13 @@ export function DayHeader({
   return (
     <View style={{ gap: 2 }}>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm }}>
-        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.page + 2, fontWeight: '700', letterSpacing: -0.5 }}>
+        <Text accessibilityRole="header" style={{ color: c.text, fontSize: typeSize('h2'), fontWeight: '700', letterSpacing: -0.5 }}>
           {title}
         </Text>
         {aside}
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
-        <Text style={{ flex: 1, color: c.textMuted, fontSize: font.small + 1 }}>{dateLabel}</Text>
+        <Text style={{ flex: 1, color: c.textMuted, fontSize: typeSize('label') }}>{dateLabel}</Text>
         <IconButton icon="chevron-back" size={24} label={t('diary.prevDay')} onPress={onPrev} />
         <IconButton icon="chevron-forward" size={24} label={t('diary.nextDay')} disabled={nextDisabled} onPress={onNext} />
       </View>
@@ -316,10 +316,10 @@ export function WhatToEatCard({ idea, onPress }: { idea: { name: string; kind: F
     >
       <View style={{ flex: 1, gap: 6, padding: spacing.lg, justifyContent: 'center' }}>
         <Eyebrow color={c.primary}>{t('diary.ideasEyebrow')}</Eyebrow>
-        <Text style={{ color: c.text, fontSize: font.title - 2, fontWeight: '700', letterSpacing: -0.2 }}>{idea ? idea.name : t('whatToEat.title')}</Text>
+        <Text style={{ color: c.text, fontSize: typeSize('subtitle'), fontWeight: '700', letterSpacing: -0.2 }}>{idea ? idea.name : t('whatToEat.title')}</Text>
         <Text style={{ color: c.textMuted, fontSize: font.small, lineHeight: Math.round(font.small * 1.4) }}>{t('diary.whatToEatHint')}</Text>
         <View style={{ alignSelf: 'flex-start', marginTop: 6, paddingHorizontal: spacing.lg, minHeight: 44, justifyContent: 'center', borderRadius: radius.md, backgroundColor: c.primary }}>
-          <Text style={{ color: c.onPrimary, fontSize: font.small + 1, fontWeight: '700' }}>{t('diary.seeIdeas')}</Text>
+          <Text style={{ color: c.onPrimary, fontSize: typeSize('label'), fontWeight: '700' }}>{t('diary.seeIdeas')}</Text>
         </View>
       </View>
       <FoodArt kind={idea?.kind ?? 'plate'} photo={foodPhotoFor(idea?.key)} width={picture} height={176} rounded={0} />
@@ -428,7 +428,7 @@ export function MealRow({
           <Ionicons name="chevron-forward" size={20} color={c.textMuted} />
         ) : (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-            <Text style={{ color: c.text, fontSize: font.small + 1, fontWeight: '700', fontVariant: ['tabular-nums'] }}>
+            <Text style={{ color: c.text, fontSize: typeSize('label'), fontWeight: '700', fontVariant: ['tabular-nums'] }}>
               {formatNumber(total, locale)}
               <Text style={{ fontWeight: '400', color: c.textMuted }}>{`\u00A0${t('common.kcal')}`}</Text>
             </Text>

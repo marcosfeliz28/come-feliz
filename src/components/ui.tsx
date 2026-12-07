@@ -24,7 +24,7 @@ import {
 import { relief } from '../lib/relief';
 import { fitWordSize } from '../lib/textFit';
 import { webPressed } from '../lib/webA11y';
-import { CONTENT_MAX_WIDTH, DENSITY, font, isWide, radius, screenPadding, spacing, TOUCH, useColors, useIsLight, WIDE_CONTENT_MAX_WIDTH } from '../theme';
+import { CONTENT_MAX_WIDTH, DENSITY, font, isWide, radius, screenPadding, spacing, TOUCH, typeSize, useColors, useIsLight, WIDE_CONTENT_MAX_WIDTH } from '../theme';
 import { EMPTY_OBJECT_SIZE, type EmptyObject } from './approvedObjects';
 import { Text, TextInput } from './typography';
 
@@ -302,7 +302,7 @@ export function Button({ title, onPress, variant = 'primary', icon, image, loadi
       ) : (
         <>
           {image ? <DecorImage source={image} size={32} /> : icon && <Ionicons name={icon} size={small ? 18 : 20} color={fg} accessible={false} accessibilityElementsHidden importantForAccessibility="no" />}
-          <Text style={{ color: fg, fontSize: small ? font.small + 1 : font.body, fontWeight: '700', flexShrink: 1, textAlign: 'center' }}>{title}</Text>
+          <Text style={{ color: fg, fontSize: small ? typeSize('label') : font.body, fontWeight: '700', flexShrink: 1, textAlign: 'center' }}>{title}</Text>
         </>
       )}
     </Pressable>
@@ -499,7 +499,7 @@ export function Segmented<T extends string | number>({
           >
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, maxWidth: '100%' }}>
               {o.iconNode}
-              <Text numberOfLines={1} style={{ flexShrink: 1, color: active ? c.onPrimary : c.text, fontWeight: active ? '700' : '500', fontSize: font.small + 1 }}>
+              <Text numberOfLines={1} style={{ flexShrink: 1, color: active ? c.onPrimary : c.text, fontWeight: active ? '700' : '500', fontSize: typeSize('label') }}>
                 {o.label}
               </Text>
             </View>
@@ -731,7 +731,7 @@ export function Chip({
       })}
     >
       {iconNode ?? (icon && <Ionicons name={icon} size={18} color={selected ? fg : c.primary} accessible={false} importantForAccessibility="no" />)}
-      <Text style={{ flexShrink: 1, color: fg, fontSize: font.small + 1, fontWeight: selected ? '700' : '500' }}>{label}</Text>
+      <Text style={{ flexShrink: 1, color: fg, fontSize: typeSize('label'), fontWeight: selected ? '700' : '500' }}>{label}</Text>
     </Pressable>
   );
 }

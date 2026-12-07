@@ -18,8 +18,11 @@ export function axisFontSize(caption: number, fontScale: number): number {
   return Math.round(caption * os);
 }
 
-/** Size of a day label for a slot `slot` dp wide. Unmeasured or bad widths keep the largest size. */
-export function dayLabelSize(slot: number): number {
-  if (!Number.isFinite(slot) || slot <= 0) return DAY_LABEL_MAX;
-  return Math.max(DAY_LABEL_MIN, Math.min(DAY_LABEL_MAX, Math.floor(slot / DAY_LABEL_SLOT_EM)));
+/**
+ * Size of a day label for a slot `slot` dp wide, at most `max` (the chart's axis size; DAY_LABEL_MAX by default). Unmeasured or
+ * bad widths keep the largest size; it never shrinks below DAY_LABEL_MIN, or below `max` when the axis is smaller than that.
+ */
+export function dayLabelSize(slot: number, max: number = DAY_LABEL_MAX): number {
+  if (!Number.isFinite(slot) || slot <= 0) return max;
+  return Math.max(Math.min(DAY_LABEL_MIN, max), Math.min(max, Math.floor(slot / DAY_LABEL_SLOT_EM)));
 }

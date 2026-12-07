@@ -4,7 +4,7 @@ import { Image, Platform, Pressable, View, useWindowDimensions, type ImageSource
 
 import { BRAND } from '../config';
 import type { StartTab } from '../lib/plans';
-import { edType, font, spacing, useIsLight } from '../theme';
+import { edType, font, spacing, typeSize, useIsLight } from '../theme';
 import { galaxy, galaxyRadius } from '../theme/galaxy';
 import { GBody, GButton, GalaxyScreen, GTitle, HeartbeatLine, Medallion } from './Galaxy';
 import { LogoCEntrance } from './LogoCEntrance';
@@ -42,7 +42,7 @@ export function PlansWelcome({
         </Text>
       </View>
       <WelcomePhoto />
-      <GTitle size={font.page - 2}>{t('onboarding.welcomeTitle')}</GTitle>
+      <GTitle size={typeSize('h2')}>{t('onboarding.welcomeTitle')}</GTitle>
       <GBody muted>{t('onboarding.welcomeBodyPlans')}</GBody>
       <Text style={{ color: galaxy.textMuted, fontSize: font.small }}>{t('onboarding.byCoach', { coach: BRAND.coachName })}</Text>
       <HeartbeatLine />

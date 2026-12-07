@@ -65,7 +65,7 @@ import { computeProtectedStreak, milestoneToCelebrate, sanitizeCelebrated, type 
 import { MEAL_TYPES, type LogEntry, type MealType } from '../../lib/types';
 import { displayWeight, weightUnit } from '../../lib/units';
 import { useAdvanced, useApp, useTier } from '../../store/app';
-import { DENSITY, font, radius, spacing, useColors, useIsLight } from '../../theme';
+import { DENSITY, font, radius, spacing, typeSize, useColors, useIsLight } from '../../theme';
 
 export default function TodayScreen() {
   const { t } = useTranslation();
@@ -382,7 +382,7 @@ export default function TodayScreen() {
     <>
       <View style={{ gap: spacing.md }}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: spacing.md }}>
-          <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.title + 2, fontWeight: '700', letterSpacing: -0.3 }}>
+          <Text accessibilityRole="header" style={{ color: c.text, fontSize: typeSize('title'), fontWeight: '700', letterSpacing: -0.3 }}>
             {t('diary.yourMeals')}
           </Text>
           <Pressable
@@ -390,7 +390,7 @@ export default function TodayScreen() {
             accessibilityRole="button"
             style={({ pressed }) => ({ minHeight: 48, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
           >
-            <Text style={{ color: c.primary, fontSize: font.small + 1, fontWeight: '700' }}>{t('add.savedMeals')}</Text>
+            <Text style={{ color: c.primary, fontSize: typeSize('label'), fontWeight: '700' }}>{t('add.savedMeals')}</Text>
           </Pressable>
         </View>
 

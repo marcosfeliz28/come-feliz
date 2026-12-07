@@ -18,7 +18,6 @@ import {
   SuppNotice,
   SuppPhoto,
   SuppSection,
-  sz,
   useSuppMetrics,
 } from '../components/supplementsEditorial';
 import { Text } from '../components/typography';
@@ -27,7 +26,7 @@ import { openPage } from '../lib/links';
 import { allSupplements, supplementById } from '../lib/supplementCatalog';
 import { citationTitle, displaySubtitle, distinctNames, evidenceRow, isEvidenceFirst, isPdfUrl, linkSuffixKey, keepCitationTail, keepGroups, latinNames, primarySource, shownAka, sourceType, splitItalic, splitTitle, type SourceType } from '../lib/supplementDisplay';
 import { isDsldSearchUrl, isManufacturerOnly, relatedSupplements, sourceDisplayName, supplementName, type Supplement, type SupplementSource } from '../lib/supplements';
-import { CONTENT_MAX_WIDTH, useColors } from '../theme';
+import { CONTENT_MAX_WIDTH, type, useColors } from '../theme';
 
 const SOURCE_TYPE_KEY: Record<SourceType, string> = {
   label: 'supplements.ed.sourceTypeLabel',
@@ -66,7 +65,7 @@ function RiskCard({ risk }: { risk: NonNullable<Supplement['risk']> }) {
     >
       <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
         <Ionicons name="warning-outline" size={24} color={c.edPeach} accessibilityElementsHidden importantForAccessibility="no" />
-        <Text style={{ flex: 1, minWidth: 0, color: c.text, fontSize: sz(18), lineHeight: sz(25), fontWeight: '700' }}>{title}</Text>
+        <Text style={{ flex: 1, minWidth: 0, color: c.text, ...type.subtitle, fontWeight: '700' }}>{title}</Text>
       </View>
       <BodyText>{body}</BodyText>
       <Meta>{doping}</Meta>
@@ -91,7 +90,7 @@ function Related({ items, locale }: { items: readonly Supplement[]; locale: 'es'
             style={({ pressed }) => ({ minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8, borderTopWidth: i === 0 ? 0 : 1, borderTopColor: c.edBorder, opacity: pressed ? 0.7 : 1 })}
           >
             <View style={{ flex: 1, minWidth: 0 }}>
-              <Text style={{ color: c.text, fontSize: sz(16), lineHeight: sz(22), fontWeight: '600' }}>{supplementName(e, locale)}</Text>
+              <Text style={{ color: c.text, ...type.bodyStrong }}>{supplementName(e, locale)}</Text>
               <Meta>{t(`supplements.evidence.${e.evidence}`)}</Meta>
             </View>
             <Ionicons name="arrow-forward" size={20} color={c.edPeach} accessibilityElementsHidden importantForAccessibility="no" />
@@ -121,7 +120,7 @@ export default function SupplementScreen() {
     paddingTop: narrow ? 18 : 20,
     paddingBottom: 32 + insets.bottom,
   };
-  const accentLine = { color: c.edPeach, fontSize: sz(16), lineHeight: sz(23), fontWeight: '600' as const };
+  const accentLine = { color: c.edPeach, ...type.bodyStrong };
 
   if (!s) {
     return (

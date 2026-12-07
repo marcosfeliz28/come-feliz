@@ -19,6 +19,14 @@ describe('dayLabelSize', () => {
     expect(dayLabelSize(34)).toBe(14);
     expect(dayLabelSize(10)).toBe(DAY_LABEL_MIN);
   });
+  it('follows a smaller axis size and never passes it', () => {
+    expect(dayLabelSize(60, 12)).toBe(12);
+    expect(dayLabelSize(10, 12)).toBe(12);
+    expect(dayLabelSize(60, 18)).toBe(18);
+    expect(dayLabelSize(34, 18)).toBe(14);
+    expect(dayLabelSize(0, 12)).toBe(12);
+  });
+
   it('keeps the largest size for unmeasured or bad widths', () => {
     expect(dayLabelSize(0)).toBe(DAY_LABEL_MAX);
     expect(dayLabelSize(NaN)).toBe(DAY_LABEL_MAX);

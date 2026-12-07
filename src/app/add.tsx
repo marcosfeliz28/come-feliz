@@ -30,7 +30,7 @@ import { MEAL_TYPES, type FoodItem, type MealType } from '../lib/types';
 import { useAddSession } from '../store/addSession';
 import { useApp } from '../store/app';
 import { usePlateDraft } from '../store/plateDraft';
-import { font, radius, spacing, useColors, useIsLight } from '../theme';
+import { font, radius, spacing, typeSize, useColors, useIsLight } from '../theme';
 
 type Tab = 'search' | 'recent' | 'favorites' | 'mine';
 
@@ -380,7 +380,7 @@ export default function AddScreen() {
       ) : (
         <RegistrarGlyph id={a.id as RegistrarGlyphId} size={REGISTRAR_GLYPH} />
       )}
-      <Text style={{ flexShrink: 1, color: c.primary, fontWeight: '700', fontSize: font.small + 1 }}>{a.label}</Text>
+      <Text style={{ flexShrink: 1, color: c.primary, fontWeight: '700', fontSize: typeSize('label') }}>{a.label}</Text>
     </Pressable>
   );
 

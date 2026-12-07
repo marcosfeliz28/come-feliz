@@ -3,7 +3,7 @@ import { Image, Pressable, useWindowDimensions, View, type ImageSourcePropType }
 
 import { relief } from '../lib/relief';
 import type { WinKind } from '../lib/wins';
-import { font, radius, spacing, useColors, useIsLight } from '../theme';
+import { radius, spacing, typeSize, useColors, useIsLight } from '../theme';
 import { Text } from './typography';
 
 /** The achievement photos (assets/wins/sha256.json). Decorative: the label names the achievement. */
@@ -41,7 +41,7 @@ export function WinTile({ kind, label, selected, onPress, accessibilityLabel }: 
       <Image resizeMethod="resize" source={PHOTOS[kind]} resizeMode="cover" accessible={false} accessibilityElementsHidden importantForAccessibility="no" style={{ width: '100%', height: 'auto', aspectRatio: 1, borderTopLeftRadius: radius.lg - 2, borderTopRightRadius: radius.lg - 2 }} />
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, padding: spacing.sm, minHeight: 56 }}>
         {selected && <Ionicons name="checkmark-circle" size={20} color={c.success} accessibilityElementsHidden importantForAccessibility="no" />}
-        <Text style={{ flex: 1, color: c.text, fontSize: font.small + 1, fontWeight: selected ? '700' : '500' }}>{label}</Text>
+        <Text style={{ flex: 1, color: c.text, fontSize: typeSize('label'), fontWeight: selected ? '700' : '500' }}>{label}</Text>
       </View>
     </Pressable>
   );

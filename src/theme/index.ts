@@ -432,22 +432,54 @@ export const ED_TYPE = {
 
 export type EdTypeKey = keyof typeof ED_TYPE;
 
-/** Text style of one step of `ED_TYPE`, scaled with the app's text size setting (and the phone's own). */
+/** The role each editorial step now draws with (docs/LEVANTAMIENTO-TIPOGRAFIA.md §3.2). `brand` and `tab` keep their own sizes. */
+export const ED_ROLE: Record<Exclude<EdTypeKey, 'brand' | 'tab'>, TypeRole> = {
+  screenTitle: 'h1',
+  sectionTitle: 'h2',
+  cardTitle: 'title',
+  overline: 'overline',
+  metric: 'numSm',
+  dataMain: 'numLg',
+  dataSecondary: 'numMd',
+  body: 'body',
+  label: 'label',
+  button: 'button',
+  note: 'body',
+};
+
+/** «COME FELIZ» is a logo: 22 at «Normal», following the body size (one factor for the whole app, not 0.875 and 0.9). */
+const BRAND_NORMAL = 22;
+
+/**
+ * Text style of one editorial step, scaled with the app's text size setting (and the phone's own). Every step except the brand
+ * and the bottom bar's `tab` is a role of `type`, so the editorial screens and the rest of the app share one scale.
+ */
 export function edType(key: EdTypeKey): TextStyle {
-  const t = ED_TYPE[key];
-  const k = key === 'tab' ? TAB_SCALES[textSize] : font.body / BASE_FONT.body;
+  if (key === 'tab' || key === 'brand') {
+    const t = ED_TYPE[key];
+    // The bar keeps its pre-density sizes (TAB_SCALES); the brand follows the body size.
+    const k = key === 'tab' ? TAB_SCALES[textSize] : (BRAND_NORMAL / t.size) * (Number(type.body.fontSize) / NORMAL_BODY);
+    const fontSize = Math.round(t.size * k);
+    return {
+      fontFamily: t.serif ? DISPLAY_FONT : FONT_FAMILY,
+      fontWeight: t.weight,
+      fontSize,
+      lineHeight: Math.round(t.line * k),
+      letterSpacing: Math.round(t.size * k * t.track * 100) / 100,
+    };
+  }
+  const style = type[ED_ROLE[key]];
+  if (key !== 'screenTitle') return { ...style };
+  const size = Number(style.fontSize);
   return {
-    fontFamily: t.serif ? DISPLAY_FONT : FONT_FAMILY,
-    fontWeight: t.weight,
-    fontSize: Math.round(t.size * k),
+    ...style,
     // Android clips the descender of a line shorter than its glyphs even with the padding below («g» of «Registrar comida»,
-    // phone tests 30 Nov), so there the 51 title gets a 60 line (56 still clipped the «g»); web and iOS keep the approved 51/49.
-    lineHeight: Math.round((key === 'screenTitle' && Platform.OS === 'android' ? t.size * 1.18 : t.line) * k),
-    ...('tnum' in t ? { fontVariant: ['tabular-nums'] as TextStyle['fontVariant'] } : null),
-    ...('track' in t ? { letterSpacing: Math.round(t.size * k * t.track * 100) / 100 } : null),
-    // The 51/49 title has a line shorter than its glyphs: a title clamped to some lines clips the descender of «Hoy» on the web.
+    // phone tests 30 Nov), so there the title gets a line of 1.18 × its size; web and iOS keep the role's line.
+    ...(Platform.OS === 'android' ? { lineHeight: Math.round(size * 1.18) } : null),
+    // A title line shorter than its glyphs clips the descender of «Hoy» on the web when the title is clamped to some lines.
     // Padding below the line keeps it whole, and the same negative margin leaves the layout where it was.
-    ...(key === 'screenTitle' ? { paddingBottom: Math.round(t.size * k * 0.16), marginBottom: -Math.round(t.size * k * 0.16) } : null),
+    paddingBottom: Math.round(size * 0.16),
+    marginBottom: -Math.round(size * 0.16),
   };
 }
 
@@ -542,6 +574,9 @@ const scaledType = (k: number) =>
 
 /** Text style of each role at the current text size; read when a component renders, updated in place by `applyTextSize`. */
 export const type: Record<TypeRole, TextStyle> = scaledType(TEXT_SCALES.normal);
+
+/** Body size at «Normal»: sizes that are not roles (the brand) follow the body's ratio to it. */
+const NORMAL_BODY = 14;
 
 /** Font size of a role at the current text size, as a number (for SVG text and size arithmetic). */
 export const typeSize = (role: TypeRole): number => Number(type[role].fontSize);

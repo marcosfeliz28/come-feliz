@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BRAND } from '../config';
 import { keepGroups } from '../lib/supplementDisplay';
-import { CONTENT_MAX_WIDTH, font, useColors, useIsLight } from '../theme';
+import { CONTENT_MAX_WIDTH, font, type, typeSize, useColors, useIsLight } from '../theme';
 import { DisplayText } from './editorial';
 import { useStackedHeader } from './useStackedHeader';
 import { Text } from './typography';
@@ -20,9 +20,6 @@ import { Text } from './typography';
 
 /** Phones of 350 px or less use the narrow variant of the design (16 side margin, title 32). */
 export const NARROW = 350;
-
-/** Scales a size in the design with the app's text size setting. */
-export const sz = (n: number): number => Math.round((n * font.body) / 16);
 
 /** True when the text size setting is above normal; the category grid then uses one column, as the design does at 200 %. */
 export function useLargeText(): boolean {
@@ -51,11 +48,11 @@ export function SuppHeader({ onBack, backSide = 'left' }: { onBack?: () => void;
   const { t } = useTranslation();
   const c = useColors();
   const insets = useSafeAreaInsets();
-  const { pad, narrow } = useSuppMetrics();
+  const { pad } = useSuppMetrics();
   // Without a back link there is nothing to stack the brand under.
   const stacked = useStackedHeader() && !!onBack;
   const words = BRAND.appName.split(' ');
-  const brandSize = sz(narrow ? 18 : 19);
+  const brandSize = typeSize('subtitle');
   const brand: TextStyle = { fontSize: brandSize, lineHeight: Math.round(brandSize * 1.1), fontWeight: '700', letterSpacing: brandSize * 0.025, textTransform: 'uppercase' };
   const back = onBack ? (
     <Pressable
@@ -66,7 +63,7 @@ export function SuppHeader({ onBack, backSide = 'left' }: { onBack?: () => void;
       style={({ pressed }) => ({ minHeight: 48, minWidth: 48, flexDirection: 'row', alignItems: 'center', gap: 3, opacity: pressed ? 0.6 : 1 })}
     >
       <Ionicons name="chevron-back" size={22} color={c.text} />
-      <Text style={{ color: c.text, fontSize: sz(16), fontWeight: '500' }}>{t('common.back')}</Text>
+      <Text style={{ color: c.text, ...type.body, fontWeight: '500' }}>{t('common.back')}</Text>
     </Pressable>
   ) : null;
   const logo = (
@@ -100,11 +97,11 @@ export function SuppHeader({ onBack, backSide = 'left' }: { onBack?: () => void;
 export function SuppHeading({ eyebrow, title, lede }: { eyebrow?: string; title: string; lede?: ReactNode }) {
   const c = useColors();
   const { narrow } = useSuppMetrics();
-  const size = sz(narrow ? 32 : 36);
+  const size = narrow ? Math.round(typeSize('h1') * (32 / 36)) : typeSize('h1');
   return (
     <View style={{ marginBottom: 22 }}>
       {eyebrow ? (
-        <Text style={{ color: c.edPeach, fontSize: sz(16), lineHeight: sz(21), fontWeight: '600', letterSpacing: sz(16) * 0.035, marginBottom: 9 }}>{eyebrow}</Text>
+        <Text style={{ color: c.edPeach, ...type.overline, marginBottom: 9 }}>{eyebrow}</Text>
       ) : null}
       <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: size, lineHeight: Math.round(size * 1.1), fontWeight: '700', letterSpacing: -size * 0.025 }}>
         {title}
@@ -122,23 +119,23 @@ function grouped(children: ReactNode): ReactNode {
   return Children.map(children, (ch) => (typeof ch === 'string' ? keepGroups(ch) : ch));
 }
 
-/** Secondary text: 16/1.45 in the muted ink. */
+/** Secondary text: the body role in the muted ink. */
 export function Meta({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
   const c = useColors();
-  return <Text style={[{ color: c.edMuted, fontSize: sz(16), lineHeight: sz(23) }, style]}>{grouped(children)}</Text>;
+  return <Text style={[{ color: c.edMuted }, type.body, style]}>{grouped(children)}</Text>;
 }
 
-/** Body text: 16/1.45 in the ink. */
+/** Body text: the body role in the ink. */
 export function BodyText({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
   const c = useColors();
-  return <Text style={[{ color: c.text, fontSize: sz(16), lineHeight: sz(23) }, style]}>{grouped(children)}</Text>;
+  return <Text style={[{ color: c.text }, type.body, style]}>{grouped(children)}</Text>;
 }
 
-/** Heading of a section: the display serif, 25/1.18. */
+/** Heading of a section: the h2 role (display serif). */
 export function SuppH2({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
   const c = useColors();
   return (
-    <DisplayText accessibilityRole="header" style={[{ color: c.text, fontSize: sz(25), lineHeight: Math.round(sz(25) * 1.18), fontWeight: '600', letterSpacing: -sz(25) * 0.025 }, style]}>
+    <DisplayText accessibilityRole="header" style={[{ color: c.text }, type.h2, style]}>
       {children}
     </DisplayText>
   );
@@ -166,7 +163,7 @@ export function SuppList({ items }: { items: readonly string[] }) {
     <View style={{ gap: 10 }}>
       {items.map((item, i) => (
         <View key={i} style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
-          <Text accessibilityElementsHidden importantForAccessibility="no" style={{ width: 21, color: c.text, fontSize: sz(16), lineHeight: sz(23) }}>
+          <Text accessibilityElementsHidden importantForAccessibility="no" style={{ width: 21, color: c.text, ...type.body }}>
             •
           </Text>
           <BodyText style={{ flex: 1, minWidth: 0 }}>{item}</BodyText>
@@ -186,7 +183,7 @@ export function SuppLink({ label, onPress, accessibilityLabel }: { label: string
       accessibilityLabel={accessibilityLabel}
       style={({ pressed }) => ({ minHeight: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, opacity: pressed ? 0.6 : 1 })}
     >
-      <Text style={{ flexShrink: 1, color: c.text, fontSize: sz(16), lineHeight: sz(22), fontWeight: '600', textDecorationLine: 'underline' }}>{label}</Text>
+      <Text style={{ flexShrink: 1, color: c.text, ...type.bodyStrong, textDecorationLine: 'underline' }}>{label}</Text>
       <Ionicons name="arrow-forward" size={22} color={c.text} accessibilityElementsHidden importantForAccessibility="no" />
     </Pressable>
   );
@@ -203,7 +200,7 @@ export function SuppButton({ title, onPress }: { title: string; onPress: () => v
       accessibilityLabel={title}
       style={({ pressed }) => ({ minHeight: 54, paddingHorizontal: 16, paddingVertical: 13, borderRadius: 13, borderWidth: 1, borderColor: control, backgroundColor: c.edCard, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.8 : 1 })}
     >
-      <Text style={{ color: c.text, fontSize: sz(17), lineHeight: sz(23), fontWeight: '600', textAlign: 'center' }}>{title}</Text>
+      <Text style={{ color: c.text, ...type.subtitle, textAlign: 'center' }}>{title}</Text>
     </Pressable>
   );
 }
@@ -226,7 +223,7 @@ export function SuppNotice({ label, flush }: { label?: string; flush?: boolean }
         accessibilityHint={open ? t('supplements.noticeLessA11y') : t('supplements.noticeMoreA11y')}
         style={({ pressed }) => ({ minHeight: 52, minWidth: 48, flexDirection: 'row', alignItems: 'center', gap: 12, opacity: pressed ? 0.7 : 1 })}
       >
-        <Text style={{ flex: 1, minWidth: 0, color: c.text, fontSize: sz(16), lineHeight: sz(23), fontWeight: '600' }}>{keepGroups(label ?? t('supplements.ed.noticeLabel'))}</Text>
+        <Text style={{ flex: 1, minWidth: 0, color: c.text, ...type.bodyStrong }}>{keepGroups(label ?? t('supplements.ed.noticeLabel'))}</Text>
         <Text accessibilityElementsHidden importantForAccessibility="no" style={{ color: c.text, fontSize: 24, lineHeight: 28, marginRight: 4 }}>
           {open ? '−' : '+'}
         </Text>
@@ -252,7 +249,7 @@ export function SuppPhoto({ source, caption }: { source: ImageSourcePropType; ca
       <View style={{ overflow: 'hidden', borderRadius: 17, backgroundColor: c.edChart, width: side, height: side }}>
         <Image resizeMethod="resize" accessible={false} source={source} resizeMode="contain" style={{ width: side, height: side }} />
       </View>
-      <Meta style={{ marginTop: 7, lineHeight: sz(22) }}>{caption}</Meta>
+      <Meta style={{ marginTop: 7 }}>{caption}</Meta>
     </View>
   );
 }

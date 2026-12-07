@@ -27,7 +27,7 @@ import { formatDateLong, formatTime } from '../lib/format';
 import { ensurePermission } from '../lib/notifications';
 import { useNow } from '../lib/useNow';
 import { useApp } from '../store/app';
-import { font, radius, spacing, useColors } from '../theme';
+import { font, radius, spacing, typeSize, useColors } from '../theme';
 
 /**
  * «Ayuno» (Avanzado, improvement 11): a timer for the fasting window the person picks (14:10, 16:8,
@@ -212,7 +212,7 @@ export default function FastingScreen() {
         >
           <ProgressRing progress={status.progress} size={220} stroke={14} color={status.reached ? c.success : c.primary}>
             <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '700' }}>{t('fasting.running')}</Text>
-            <Text style={{ color: c.text, fontSize: font.title + 6, fontWeight: '700', fontVariant: ['tabular-nums'] }}>
+            <Text style={{ color: c.text, fontSize: typeSize('numLg'), fontWeight: '700', fontVariant: ['tabular-nums'] }}>
               {duration(status.elapsedMs)}
             </Text>
             <Text style={{ color: c.textMuted, fontSize: font.small }}>{windowLabel(active.targetHours)}</Text>

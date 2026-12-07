@@ -35,6 +35,17 @@ describe('type roles', () => {
     }
   });
 
+  it('draws every editorial step with its role, with one factor for the whole app (no 0.875 next to 0.9)', () => {
+    for (const size of Object.keys(TEXT_SCALES) as (keyof typeof TEXT_SCALES)[]) {
+      applyTextSize(size);
+      expect(edType('body').fontSize).toBe(typeSize('body'));
+      expect(edType('note').fontSize).toBe(typeSize('body'));
+      expect(edType('label').fontSize).toBe(typeSize('label'));
+      expect(edType('cardTitle').fontSize).toBe(typeSize('title'));
+      expect(edType('brand').fontSize).toBe(Math.round((22 * typeSize('body')) / 14));
+    }
+  });
+
   it('follows the text size setting with the body at 13 / 14 / 17 / 19', () => {
     const body: Record<keyof typeof TEXT_SCALES, number> = { small: 13, normal: 14, large: 17, xlarge: 19 };
     for (const size of Object.keys(TEXT_SCALES) as (keyof typeof TEXT_SCALES)[]) {

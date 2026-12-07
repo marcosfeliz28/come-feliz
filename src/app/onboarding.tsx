@@ -21,7 +21,7 @@ import { calculateGoals, macroPercents } from '../lib/nutrition';
 import { backOrHome, sanitizeReturnTo } from '../lib/navigation';
 import type { AppMode } from '../lib/types';
 import { useApp } from '../store/app';
-import { font, spacing, type, useColors } from '../theme';
+import { font, spacing, type, typeSize, useColors } from '../theme';
 
 const STEPS = 5;
 
@@ -86,7 +86,7 @@ export default function OnboardingScreen() {
         {step === 0 && (
           <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: spacing.xl }}>
             <LogoCEntrance size={160} />
-            <Title style={{ textAlign: 'center', fontSize: font.hero - 4 }}>{t('onboarding.welcomeTitle')}</Title>
+            <Title style={{ textAlign: 'center', fontSize: typeSize('h2') }}>{t('onboarding.welcomeTitle')}</Title>
             <Body center muted>
               {t('onboarding.welcomeBody')}
             </Body>

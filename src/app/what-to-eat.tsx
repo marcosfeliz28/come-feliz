@@ -22,7 +22,7 @@ import { localFoodToItem } from '../lib/search';
 import { isSuggestionSort, remainingToday, suggestFoods, SUGGESTION_SORTS, type Suggestion, type SuggestionSort } from '../lib/suggest';
 import { MEAL_TYPES, type FoodCategory, type LogEntry, type MacroTotals, type MealType } from '../lib/types';
 import { useApp } from '../store/app';
-import { font, palettes, radius, spacing, useColors } from '../theme';
+import { font, palettes, radius, spacing, typeSize, useColors } from '../theme';
 
 /**
  * «¿Qué como ahora?» (improvement 22): foods from the app's list whose usual serving fits in what is
@@ -303,8 +303,8 @@ function BudgetCard({ remaining }: { remaining: MacroTotals }) {
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
         <View style={{ flex: 1 }}>
           <Text style={{ color: c.onInverseMuted, fontSize: font.small }}>{t('whatToEat.fromToday')}</Text>
-          <Text style={{ color: c.onInverse, fontSize: font.small + 2, fontVariant: ['tabular-nums'] }}>
-            <Text style={{ fontSize: font.title + 6, fontWeight: '700' }}>{formatNumber(Math.max(0, remaining.kcal), locale)}</Text>
+          <Text style={{ color: c.onInverse, fontSize: typeSize('body'), fontVariant: ['tabular-nums'] }}>
+            <Text style={{ fontSize: typeSize('numLg'), fontWeight: '700' }}>{formatNumber(Math.max(0, remaining.kcal), locale)}</Text>
             {`${NBSP}${t('diary.remainingKcal')}`}
           </Text>
         </View>
@@ -316,7 +316,7 @@ function BudgetCard({ remaining }: { remaining: MacroTotals }) {
         accessibilityState={{ expanded: showMacros }}
         style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 48, alignSelf: 'flex-start', opacity: pressed ? 0.7 : 1 })}
       >
-        <Text style={{ color: c.onInverse, fontSize: font.small + 1, fontWeight: '700' }}>{t(showMacros ? 'whatToEat.hideMacros' : 'whatToEat.showMacros')}</Text>
+        <Text style={{ color: c.onInverse, fontSize: typeSize('label'), fontWeight: '700' }}>{t(showMacros ? 'whatToEat.hideMacros' : 'whatToEat.showMacros')}</Text>
         <Ionicons name={showMacros ? 'chevron-up' : 'chevron-down'} size={16} color={c.onInverse} accessibilityElementsHidden importantForAccessibility="no" />
       </Pressable>
       {showMacros && <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md }}>{(['protein', 'carbs', 'fat'] as const).map(macro)}</View>}
@@ -372,7 +372,7 @@ const IdeaCard = memo(function IdeaCard({
           {/* At the top, so the heart button over it stays on the photo when the name takes several lines. */}
           <FoodArt kind={foodArtFor({ name: item.name })} photo={foodPhotoFor(item.key)} width={128} height={92} rounded={radius.lg} style={{ alignSelf: 'flex-start' }} />
           <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
-            <Text style={{ color: c.text, fontSize: font.body + 1, fontWeight: '700' }}>{item.name}</Text>
+            <Text style={{ color: c.text, fontSize: typeSize('subtitle'), fontWeight: '700' }}>{item.name}</Text>
             <Text style={{ color: c.textMuted, fontSize: font.small }}>{text.serving}</Text>
             {!text.hideNumbers && <Text style={{ color: c.textMuted, fontSize: font.small, fontVariant: ['tabular-nums'] }}>{`${text.kcal} · ${text.protein}`}</Text>}
           </View>

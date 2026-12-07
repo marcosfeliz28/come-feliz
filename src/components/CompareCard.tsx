@@ -14,7 +14,7 @@ import { weightTrend } from '../lib/trend';
 import type { Goals, UnitSystem } from '../lib/types';
 import { displayWeight, weightUnit } from '../lib/units';
 import { useApp } from '../store/app';
-import { font, spacing, useColors } from '../theme';
+import { font, spacing, typeSize, useColors } from '../theme';
 import { TANDA3_OBJECTS } from './approvedObjects';
 import { Card, DecorImage, Segmented, SectionTitle, Small } from './ui';
 
@@ -106,10 +106,10 @@ export function CompareCard({ goals, units }: { goals: Goals; units: UnitSystem 
       </View>
       {visibleNutrientRows(rows, hideNumbers).map((r) => (
         <View key={r.key} style={{ flexDirection: 'row', gap: spacing.sm }} accessible accessibilityLabel={`${r.label}: ${r.a}, ${r.b}, ${r.d}`}>
-          <Text style={{ flex: 2, color: c.text, fontSize: font.small + 1 }}>{r.label}</Text>
-          <Text style={{ flex: 1.2, color: c.text, fontSize: font.small + 1, fontWeight: '700', textAlign: 'right' }}>{r.a}</Text>
-          <Text style={{ flex: 1.2, color: c.textMuted, fontSize: font.small + 1, textAlign: 'right' }}>{r.b}</Text>
-          <Text style={{ flex: 1, color: c.textMuted, fontSize: font.small + 1, textAlign: 'right' }}>{r.d}</Text>
+          <Text style={{ flex: 2, color: c.text, fontSize: typeSize('label') }}>{r.label}</Text>
+          <Text style={{ flex: 1.2, color: c.text, fontSize: typeSize('label'), fontWeight: '700', textAlign: 'right' }}>{r.a}</Text>
+          <Text style={{ flex: 1.2, color: c.textMuted, fontSize: typeSize('label'), textAlign: 'right' }}>{r.b}</Text>
+          <Text style={{ flex: 1, color: c.textMuted, fontSize: typeSize('label'), textAlign: 'right' }}>{r.d}</Text>
         </View>
       ))}
       <Small>{t('compare.note')}</Small>

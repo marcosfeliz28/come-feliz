@@ -5,7 +5,7 @@ import { SELECTION_POSES } from '../data/higgsfieldSelection';
 import { SW15_APPROVED_CATALOG_POSES } from '../data/sw15ApprovedCatalogPoses';
 import { ESPALDA_V21_THUMBS } from '../data/espaldaV21Thumbs';
 import type { OwnExercise } from '../lib/ownExercises';
-import { font, spacing, useColors } from '../theme';
+import { font, spacing, type, typeSize, useColors } from '../theme';
 import { Text } from './typography';
 
 export function Sw15ExerciseLibraryRow({
@@ -58,7 +58,7 @@ export function Sw15ExerciseLibraryRow({
       </View>
       <View style={{ flex: 1, gap: 3 }}>
         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{name}</Text>
-        <Text style={{ color: c.textMuted, fontSize: Math.max(16, font.small), lineHeight: Math.max(20, font.small + 4) }}>{details}</Text>
+        <Text style={{ color: c.textMuted, fontSize: typeSize('bodySmall'), lineHeight: type.bodySmall.lineHeight }}>{details}</Text>
       </View>
       <Ionicons name="chevron-forward" size={18} color={c.primary} accessible={false} importantForAccessibility="no" />
     </Pressable>

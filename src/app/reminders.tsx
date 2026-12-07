@@ -22,7 +22,7 @@ import {
 } from '../lib/notifications';
 import { inQuietHours, WATER_EVERY, WATER_FROM, WATER_TO } from '../lib/reminderPlan';
 import { useApp, type ReminderSettings } from '../store/app';
-import { font, radius, spacing, useColors } from '../theme';
+import { font, radius, spacing, typeSize, useColors } from '../theme';
 
 const MEALS = ['breakfast', 'lunch', 'dinner'] as const;
 type Meal = (typeof MEALS)[number];
@@ -143,7 +143,7 @@ export default function RemindersScreen() {
             accessibilityRole="button"
             style={({ pressed }) => ({ minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 2, opacity: pressed ? 0.6 : 1 })}
           >
-            <Text style={{ color: c.primary, fontSize: font.small + 1, fontWeight: '700' }}>{t('reminders.editTimes')}</Text>
+            <Text style={{ color: c.primary, fontSize: typeSize('label'), fontWeight: '700' }}>{t('reminders.editTimes')}</Text>
             <Ionicons name="chevron-forward" size={16} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
           </Pressable>
         }

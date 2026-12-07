@@ -15,7 +15,6 @@ import {
   SuppHeader,
   SuppHeading,
   SuppNotice,
-  sz,
   useControlColor,
   useLargeText,
   useSuppMetrics,
@@ -26,7 +25,7 @@ import { currentLocale } from '../i18n';
 import { allSupplements } from '../lib/supplementCatalog';
 import { webPressed } from '../lib/webA11y';
 import { categoryCounts, partitionByRisk, searchSupplements, SUPPLEMENT_CATEGORIES, supplementName, type Supplement, type SupplementCategory } from '../lib/supplements';
-import { CONTENT_MAX_WIDTH, FONT_FAMILY, useColors, useIsLight } from '../theme';
+import { CONTENT_MAX_WIDTH, type, useColors, useIsLight } from '../theme';
 
 type RowProps = { id: string; title: string; meta: string; a11y: string; first: boolean };
 
@@ -52,7 +51,7 @@ const IndexRow = memo(function IndexRow({ id, title, meta, a11y, first }: RowPro
       })}
     >
       <View style={{ flex: 1, minWidth: 0 }}>
-        <DisplayText style={{ color: c.text, fontSize: sz(21), lineHeight: Math.round(sz(21) * 1.2), fontWeight: '600', letterSpacing: -sz(21) * 0.025 }}>{title}</DisplayText>
+        <DisplayText style={{ color: c.text, ...type.title }}>{title}</DisplayText>
         <Meta style={{ marginTop: 4 }}>{meta}</Meta>
       </View>
       <Ionicons name="arrow-forward" size={22} color={c.edPeach} accessibilityElementsHidden importantForAccessibility="no" />
@@ -95,8 +94,8 @@ const CategoryTile = memo(function CategoryTile({ category, name, count, a11y, s
         {selected ? <View pointerEvents="none" style={{ position: 'absolute', top: -6, left: -6, right: -6, bottom: -6, borderRadius: 16, borderWidth: 3, borderColor: c.edPeach }} /> : null}
       </View>
       <View style={{ alignItems: 'center', gap: 2, paddingTop: 10, minHeight: 78 }}>
-        <Text style={{ width: '100%', color: selected ? c.edPeach : c.text, fontSize: sz(16), lineHeight: Math.round(sz(16) * 1.4), fontWeight: '600', textAlign: 'center' }}>{name}</Text>
-        <Text style={{ color: c.edMuted, fontSize: sz(16), lineHeight: Math.round(sz(16) * 1.4), fontWeight: '500', fontVariant: ['tabular-nums'], textAlign: 'center' }}>{count}</Text>
+        <Text style={{ width: '100%', color: selected ? c.edPeach : c.text, ...type.bodyStrong, textAlign: 'center' }}>{name}</Text>
+        <Text style={{ color: c.edMuted, ...type.body, fontWeight: '500', fontVariant: ['tabular-nums'], textAlign: 'center' }}>{count}</Text>
       </View>
     </Pressable>
   );
@@ -159,7 +158,7 @@ export default function SupplementsScreen() {
         <SuppNotice label={t('supplements.ed.generalInfo')} flush />
         {/* 24 above the search, the same space as between the other blocks of the screen. */}
         <View style={{ gap: 7, marginTop: 24 }}>
-          <Text style={{ color: c.text, fontSize: sz(16), lineHeight: sz(23), fontWeight: '600' }}>{t('supplements.ed.searchLabel')}</Text>
+          <Text style={{ color: c.text, ...type.bodyStrong }}>{t('supplements.ed.searchLabel')}</Text>
           <TextInput
             value={query}
             onChangeText={setQuery}
@@ -181,8 +180,8 @@ export default function SupplementsScreen() {
                 paddingVertical: 13,
                 paddingHorizontal: focused ? 13 : 14,
                 color: c.text,
-                fontSize: sz(16),
-                fontFamily: FONT_FAMILY,
+                fontSize: type.body.fontSize,
+                fontFamily: type.body.fontFamily,
               },
               Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null,
             ]}
@@ -201,7 +200,7 @@ export default function SupplementsScreen() {
             {...webPressed(category === null)}
             style={({ pressed }) => ({ minHeight: 54, minWidth: 48, paddingHorizontal: 6, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
           >
-            <Text style={{ color: c.text, fontSize: sz(17), lineHeight: sz(23), fontWeight: '600', textDecorationLine: 'underline' }}>{t('supplements.ed.all')}</Text>
+            <Text style={{ color: c.text, ...type.subtitle, textDecorationLine: 'underline' }}>{t('supplements.ed.all')}</Text>
           </Pressable>
         </View>
         <View accessibilityLabel={t('supplements.ed.categoryGroupA11y')} style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: gapX, rowGap: gapY, marginTop: 20, marginBottom: 26 }}>
@@ -226,7 +225,7 @@ export default function SupplementsScreen() {
           <SuppH2 style={{ flex: 1, minWidth: 0 }}>{t('supplements.ed.index')}</SuppH2>
           {/* The result count is announced from a View region (point 38): Android reads a live View reliably, not a bare Text. */}
           <View testID="supplements-count" accessible accessibilityLiveRegion="polite" accessibilityLabel={t('supplements.count', { count: list.length })}>
-            <Text style={{ color: c.edMuted, fontSize: sz(16), lineHeight: sz(23), fontVariant: ['tabular-nums'] }}>{list.length}</Text>
+            <Text style={{ color: c.edMuted, ...type.body, fontVariant: ['tabular-nums'] }}>{list.length}</Text>
           </View>
         </View>
         <Meta>{t('supplements.ed.indexNote')}</Meta>
@@ -258,7 +257,7 @@ export default function SupplementsScreen() {
   const empty = avoid.length > 0 ? null : (
     <View style={{ gap: 12, paddingTop: 8 }}>
       <Ionicons name="search-outline" size={28} color={c.edMuted} accessibilityElementsHidden importantForAccessibility="no" />
-      <SuppH2 style={{ fontSize: sz(21), lineHeight: Math.round(sz(21) * 1.2) }}>{t('supplements.ed.noMatchTitle')}</SuppH2>
+      <SuppH2 style={type.title}>{t('supplements.ed.noMatchTitle')}</SuppH2>
       <BodyText>{t('supplements.ed.noMatchText')}</BodyText>
       <SuppButton title={t('supplements.ed.clear')} onPress={clear} />
     </View>
