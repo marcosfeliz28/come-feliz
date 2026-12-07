@@ -1,0 +1,14 @@
+appId: com.marcosfeliz.comefeliz.qa
+name: "3 Ficha de ejercicio (Sentadilla al aire)"
+---
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible: "¿Qué quieres hacer?"
+    timeout: 20000
+- openLink: "comefeliz-qa:///workout-exercise?id=sentadilla-al-aire"
+- assertVisible: "Sentadilla.*"
+- assertVisible: "Sentadilla al aire, inicio.*"
+- scrollUntilVisible:
+    element: "Respiración"
+- takeScreenshot: 3-ficha

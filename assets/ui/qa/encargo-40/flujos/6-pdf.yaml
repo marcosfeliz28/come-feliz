@@ -1,0 +1,16 @@
+appId: com.marcosfeliz.comefeliz.qa
+name: "6 Diagnostico a Abrir PDF de prueba (hasta el selector)"
+---
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible: "¿Qué quieres hacer?"
+    timeout: 20000
+- openLink: "comefeliz-qa:///diagnostics"
+- scrollUntilVisible:
+    element: '.*Abrir PDF de prueba.*'
+- tapOn: '.*Abrir PDF de prueba.*'
+- assertVisible: "Lector de PDF de Drive"
+- takeScreenshot: 6-selector
+- back
+- assertVisible: '.*Abrir PDF de prueba.*'

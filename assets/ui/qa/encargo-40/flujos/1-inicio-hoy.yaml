@@ -1,0 +1,12 @@
+appId: com.marcosfeliz.comefeliz.qa
+name: "1 Inicio a Tu dia a Hoy"
+---
+- launchApp:
+    stopApp: true
+- assertVisible: "¿Qué quieres hacer?"
+- tapOn: "Tu día"
+- assertVisible: "Hoy"
+- assertVisible: "Añadir 250 ml de agua"
+- scroll
+- scroll
+- takeScreenshot: 1-hoy

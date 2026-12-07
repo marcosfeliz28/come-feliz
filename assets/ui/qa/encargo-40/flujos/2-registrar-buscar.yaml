@@ -1,0 +1,16 @@
+appId: com.marcosfeliz.comefeliz.qa
+name: "2 Registrar a buscar arroz a ficha del alimento"
+---
+- launchApp:
+    stopApp: true
+- tapOn: "Registrar comida"
+- tapOn: "Busca.*"
+- inputText: "arroz"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "Arroz blanco hervido.*"
+    timeout: 15000
+- tapOn: "Arroz blanco hervido.*"
+- assertVisible: "Porción"
+- assertVisible: ".*Agregar a.*"
+- takeScreenshot: 2-alimento

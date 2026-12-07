@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="LZ0A56CODE3003563" tests="1" failures="0" time="20.167" timestamp="2026-12-07T08:17:05">
+    <testcase id="6 Diagnostico a Abrir PDF de prueba (hasta el selector)" name="6 Diagnostico a Abrir PDF de prueba (hasta el selector)" classname="6 Diagnostico a Abrir PDF de prueba (hasta el selector)" file="C:\Users\marco\cf-noche\qa20\assets\ui\qa\encargo-40\flujos\6-pdf.yaml" time="20.145" timestamp="2026-12-07T08:17:05" status="SUCCESS"/>
+  </testsuite>
+</testsuites>
