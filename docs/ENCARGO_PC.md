@@ -569,3 +569,29 @@ Cuando termines el 41: trae `assets/ui/qa/candidata-9/` (incremental sobre candi
 4. **Chat:** si se puede abrir, se ve el horario «lunes a viernes, 9:00–18:00».
 5. **Central de Marcos en Windows** (si la tienes compilada desde esta rama): escribe un borrador de plan, cierra y vuelve a abrir, y el borrador sigue. Un plan pendiente muestra la cuenta atrás de color. No envíes nada a clientes reales.
 Sube `docs/QA_ENCARGO_42.md` a `claude/pc-android-qa-20`.
+
+## Encargo 43 (2026-12-07): limpiar el ZTE — orden de Marcos
+
+**Marcos (textual):** «analisa aplicaciones, borralas todas menos googles aplicacition.... y deja todo lo demas limpio».
+
+**Reglas de seguridad (obligatorias):**
+- Solo se desinstalan **apps instaladas por el usuario** (`adb shell pm list packages -3`). **Nunca** apps del sistema ni del fabricante: no uses `pm uninstall --user 0` sobre paquetes de sistema, que puede dejar el teléfono inestable.
+- **Se conservan:**
+  - todas las apps de Google (`com.google.*`, `com.android.vending`, Chrome, Gmail, Drive, Fotos, YouTube, Maps, Meet, etc.);
+  - **Come Feliz QA** (`com.marcosfeliz.comefeliz.qa`), que hace falta para las pruebas;
+  - **TalkBack** (`com.google.android.marvin.talkback`).
+- **Come Feliz normal (`com.marcosfeliz.comefeliz`) tiene datos reales de Marcos: NO se desinstala en este encargo.** Antes hay que guardar una copia de sus datos y que Marcos lo confirme aparte.
+- No borres fotos, descargas ni documentos personales sin listarlos primero. No toques cuentas de Google.
+
+**Pasos:**
+1. **Análisis (solo lectura):** lista de las apps instaladas por el usuario con nombre, paquete, tamaño, última vez usada si se puede (`dumpsys usagestats`) y si es de Google. Lista aparte de las apps del sistema que se quedan.
+2. **Desinstalar:** las apps instaladas por el usuario que no son de Google, salvo las tres que se conservan (Come Feliz QA, Come Feliz normal y TalkBack). Incluye la **Come Feliz de desarrollo** (`com.marcosfeliz.comefeliz.dev` o similar) **solo si no tiene datos reales**: compruébalo antes; si tiene, déjala y avisa.
+3. **Limpiar:**
+   - borrar la caché de todas las apps (`pm trim-caches 999G`);
+   - cerrar las apps en segundo plano;
+   - vaciar `Download/` **solo** de los archivos de las pruebas (APK, respaldos de prueba, capturas de los encargos), listándolos antes;
+   - quitar del sistema las grabaciones de pantalla que hayan quedado.
+4. **Medir después:** almacenamiento libre y memoria RAM libre (`dumpsys meminfo` resumen) antes y después.
+5. **Come Feliz normal:** abre su Ajustes y comprueba si tiene «Guardar copia» o «Exportar». Anota qué opciones tiene, **sin borrar nada**. Claude preparará la copia de sus datos para cuando Marcos decida.
+
+Sube `docs/QA_ENCARGO_43.md` con las listas (antes y después) a `claude/pc-android-qa-20`.
