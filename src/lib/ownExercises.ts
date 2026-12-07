@@ -167,6 +167,8 @@ export function mergeInto(challenge: OwnExercise, library: OwnExercise): OwnExer
 }
 
 let catalog: OwnExercise[] = challengeExercises();
+/** The names of the library entries merged into a challenge one, with the challenge id (see exerciseNameIndex). */
+let absorbedNames: { id: string; name: { es: string; en: string } }[] = [];
 
 /** Adds the reviewed library (src/data/own-exercises.json): merged with the challenge where CHALLENGE_EQUIVALENTS says so. */
 export function setOwnLibrary(list: OwnExercise[]): void {
@@ -180,6 +182,15 @@ export function setOwnLibrary(list: OwnExercise[]): void {
   const absorbed = new Set(Object.values(CHALLENGE_EQUIVALENTS));
   const extra = list.filter((e) => !challengeIds.has(e.id) && !absorbed.has(e.id));
   catalog = [...merged, ...extra];
+  absorbedNames = list.filter((e) => absorbed.has(e.id)).map((e) => ({ id: canonicalOwnId(e.id), name: e.name }));
+}
+
+/**
+ * Every name an exercise is known by, Spanish and English, with the id it resolves to: the catalog's names plus those of the
+ * library entries merged into a challenge one («Sentadilla al aire» → squat). The Central matches typed lines with it.
+ */
+export function exerciseNameIndex(): { id: string; name: string }[] {
+  return [...catalog, ...absorbedNames].flatMap((e) => [{ id: e.id, name: e.name.es }, { id: e.id, name: e.name.en }]);
 }
 
 export function ownExercises(): OwnExercise[] {

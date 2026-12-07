@@ -82,6 +82,30 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/875.html"
     },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Rendimiento durante ejercicio",
+          "en": "Exercise performance"
+        },
+        "level": "insuficiente",
+        "note": {
+          "es": "La evidencia deportiva es escasa; no se están calificando los usos clínicos de la ficha.",
+          "en": "Sports evidence is sparse; this entry does not grade clinical uses from the card."
+        },
+        "source": {
+          "name": "NIH ODS: Dietary Supplements for Exercise and Athletic Performance (consumers)",
+          "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-established",
+      "source": {
+        "name": "NASEM: Dietary Reference Intakes summary tables (NCBI Bookshelf)",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK545442/"
+      }
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
@@ -637,6 +661,22 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/307.html"
     },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este producto; la orientación para adultos no indica que sea seguro en estas etapas.",
+        "en": "If pregnant or breastfeeding, check with a healthcare professional before using this product; guidance for adults does not establish safety at these stages."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
+    },
     "reviewed": false,
     "forms": {
       "es": "Se vende en cápsulas y en polvo.",
@@ -800,6 +840,22 @@
         "en": "Adults: according to the source, studies have used 10 to 20 mg a day for up to 3 years."
       },
       "source": "https://medlineplus.gov/druginfo/natural/754.html"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este producto; la orientación para adultos no indica que sea seguro en estas etapas.",
+        "en": "If pregnant or breastfeeding, check with a healthcare professional before using this product; guidance for adults does not establish safety at these stages."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
     },
     "reviewed": false,
     "forms": {
@@ -988,6 +1044,22 @@
         "en": "Adults: 16 mg NE a day (men) and 14 mg NE a day (women) according to the source."
       },
       "source": "https://medlineplus.gov/druginfo/natural/1534.html"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
     },
     "reviewed": false,
     "howToTake": {
@@ -1869,6 +1941,22 @@
         "en": "Adults: according to the source, studies have used 15 to 20 mL a day for up to 4 months."
       },
       "source": "https://medlineplus.gov/druginfo/natural/1040.html"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "Aporta vitamina A preformada y vitamina D. En embarazo o lactancia, revisa la etiqueta y el aporte de retinol del prenatal con tu profesional de salud.",
+        "en": "Provides preformed vitamin A and vitamin D. In pregnancy or while breastfeeding, review the label and the retinol in your prenatal supplement with your healthcare professional."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Vitamin A and Carotenoids",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Vitamin D",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        }
+      ]
     },
     "reviewed": false,
     "howToTake": {

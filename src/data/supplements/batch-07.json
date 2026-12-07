@@ -1046,6 +1046,22 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=tongkat.ali&lang=eng"
     },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este preparado vegetal; no se debe suponer que sea seguro.",
+        "en": "If pregnant or breastfeeding, ask a healthcare professional before using this botanical product; do not assume it is safe."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Por vía oral, como raíz seca en polvo o extracto.",

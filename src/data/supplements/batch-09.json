@@ -201,6 +201,22 @@
       },
       "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/270280.pdf"
     },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este preparado vegetal; no se debe suponer que sea seguro.",
+        "en": "If pregnant or breastfeeding, ask a healthcare professional before using this botanical product; do not assume it is safe."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
+    },
     "reviewed": false
   },
   {
@@ -498,6 +514,22 @@
       },
       "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/329928.pdf"
     },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este preparado vegetal; no se debe suponer que sea seguro.",
+        "en": "If pregnant or breastfeeding, ask a healthcare professional before using this botanical product; do not assume it is safe."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
+    },
     "reviewed": false,
     "interactions": {
       "es": [
@@ -584,6 +616,22 @@
         "en": "Per the manufacturer's label: 7 capsules once a day (they hold 5000 mg of red maca powder), or as a doctor directs."
       },
       "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/330069.pdf"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este preparado vegetal; no se debe suponer que sea seguro.",
+        "en": "If pregnant or breastfeeding, ask a healthcare professional before using this botanical product; do not assume it is safe."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
     },
     "reviewed": false,
     "interactions": {
@@ -859,6 +907,22 @@
       },
       "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/296194.pdf"
     },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este preparado vegetal; no se debe suponer que sea seguro.",
+        "en": "If pregnant or breastfeeding, ask a healthcare professional before using this botanical product; do not assume it is safe."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
+    },
     "reviewed": false
   },
   {
@@ -984,6 +1048,30 @@
         "en": "Per the manufacturer's label: 1 scoop (4 g) mixed with juice, yogurt or your favorite smoothie."
       },
       "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/254812.pdf"
+    },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Resistencia aeróbica con betabel en polvo",
+          "en": "Aerobic endurance with beetroot powder"
+        },
+        "level": "insuficiente",
+        "note": {
+          "es": "La fuente ensaya jugo, no evalúa este polvo; no se extrapola sin confirmar su contenido de nitrato.",
+          "en": "This source tested juice, not this powder; do not extrapolate without confirming nitrate content."
+        },
+        "source": {
+          "name": "Cermak et al., 2012 · PubMed 22805107",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22805107/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-verified",
+      "source": {
+        "name": "NIH ODS: Dietary Supplements for Exercise and Athletic Performance (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+      }
     },
     "reviewed": false
   },
@@ -1255,6 +1343,22 @@
       },
       "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/203153.pdf"
     },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este preparado vegetal; no se debe suponer que sea seguro.",
+        "en": "If pregnant or breastfeeding, ask a healthcare professional before using this botanical product; do not assume it is safe."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
+    },
     "reviewed": false
   },
   {
@@ -1466,6 +1570,22 @@
         "en": "Per the manufacturer's label: 1 vegetable capsule (600 mg of turmeric and 5 mg of black pepper), 1 to 2 times a day, with food and water."
       },
       "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/308833.pdf"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este preparado vegetal; no se debe suponer que sea seguro.",
+        "en": "If pregnant or breastfeeding, ask a healthcare professional before using this botanical product; do not assume it is safe."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
     },
     "reviewed": false,
     "foods": {
@@ -2849,6 +2969,22 @@
     "forms": {
       "es": "Gomitas masticables, a veces con otras vitaminas.",
       "en": "Chewable gummies, sometimes with other vitamins."
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
     },
     "reviewed": false
   },

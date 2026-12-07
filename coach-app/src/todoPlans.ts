@@ -9,7 +9,8 @@ import { deliveryCountdown, type DeliveryLevel } from '../../src/lib/planDeliver
 export const MEAL_NAMES = ['Desayuno', 'Almuerzo', 'Merienda', 'Cena'] as const;
 export type MealName = (typeof MEAL_NAMES)[number];
 
-export type DayDraft = { label: string; meals: Record<MealName, string>; exercises: string };
+/** `note`: the day's note (a template's daily totals, point 50); optional, so drafts saved before it still load. */
+export type DayDraft = { label: string; meals: Record<MealName, string>; exercises: string; note?: string };
 /**
  * `version` and `changes` only in the draft of a new version of a delivered plan (point 48): the version it will be
  * (fixed when «Nueva versión» is pressed, so a retry never makes two) and the note «Qué cambió».
@@ -74,7 +75,8 @@ export function draftToPlan(draft: PlanDraft, library: readonly LibraryExercise[
         const id = byName.get(fold(ex.name));
         return id ? { ...ex, exercise: id } : ex;
       });
-    return { label: d.label, ...(meals.length ? { meals } : {}), ...(exercises.length ? { exercises } : {}) };
+    const note = (d.note ?? '').trim();
+    return { label: d.label, ...(meals.length ? { meals } : {}), ...(exercises.length ? { exercises } : {}), ...(note ? { note } : {}) };
   });
   const weeks = draft.weeks.trim() === '' ? undefined : Number(draft.weeks);
   const notes = draft.notes.trim();
@@ -107,6 +109,7 @@ export function planToDraft(plan: PlanContent, version: number): PlanDraft {
       day.meals[slot] = [day.meals[slot], ...lines].filter(Boolean).join('\n').slice(0, DRAFT_LIMITS.text);
     }
     day.exercises = (d.exercises ?? []).map(exerciseLine).join('\n').slice(0, DRAFT_LIMITS.text);
+    if (d.note) day.note = d.note.slice(0, DRAFT_LIMITS.text);
     return day;
   });
   return {
@@ -117,6 +120,30 @@ export function planToDraft(plan: PlanContent, version: number): PlanDraft {
     version,
     changes: '',
   };
+}
+
+/* ---------- templates (point 50) ---------- */
+
+/** The meal names of an English template, in the editor's slots. */
+const MEAL_SLOT: Readonly<Record<string, MealName>> = { Breakfast: 'Desayuno', Lunch: 'Almuerzo', Snack: 'Merienda', Dinner: 'Cena' };
+
+/**
+ * A template (src/lib/planTemplates.ts) as a new draft for one purchase: the editor's text, with the day notes (the daily
+ * totals) kept. English meal names go to their slots; an exercise's own note («Repite por cada lado») has no line of its own
+ * in the editor, so it is added to the day's note. draftToPlan gives back the same days, foods, amounts and exercises.
+ */
+export function templateToDraft(plan: PlanContent): PlanDraft {
+  const days = plan.days.map((d) => {
+    const exNotes = (d.exercises ?? []).filter((e) => e.note).map((e) => `${e.name}: ${e.note}`);
+    const note = [d.note, ...exNotes].filter(Boolean).join('\n');
+    return {
+      ...d,
+      ...(d.meals ? { meals: d.meals.map((m) => ({ ...m, name: MEAL_SLOT[m.name] ?? m.name })) } : {}),
+      ...(note ? { note } : {}),
+    };
+  });
+  const { version: _version, changes: _changes, ...draft } = planToDraft({ ...plan, days } as PlanContent, 0);
+  return draft;
 }
 
 /** The draft of a new version as the plan to deliver: the plan of draftToPlan with its version and change note. */
@@ -169,6 +196,7 @@ export function cleanDraft(raw: unknown): PlanDraft | null {
       label: text(day.label, DRAFT_LIMITS.label) || `Día ${i + 1}`,
       meals: Object.fromEntries(MEAL_NAMES.map((m) => [m, text(meals[m], DRAFT_LIMITS.text)])) as Record<MealName, string>,
       exercises: text(day.exercises, DRAFT_LIMITS.text),
+      ...(typeof day.note === 'string' && day.note ? { note: text(day.note, DRAFT_LIMITS.text) } : {}),
     };
   });
   const out: PlanDraft = { title: text(d.title, DRAFT_LIMITS.title), notes: text(d.notes, DRAFT_LIMITS.text), weeks: text(d.weeks, DRAFT_LIMITS.weeks), days: days.length ? days : [emptyDay(1)] };
@@ -196,7 +224,7 @@ export function cleanDrafts(raw: unknown): Record<string, PlanDraft> {
 export function draftHasContent(d: PlanDraft): boolean {
   // The draft of a new version is a copy of the plan as delivered: worth keeping as it is.
   if (d.version !== undefined) return true;
-  return [d.title, d.notes, d.weeks, ...d.days.flatMap((x) => [...MEAL_NAMES.map((m) => x.meals[m]), x.exercises])].some((v) => v.trim() !== '');
+  return [d.title, d.notes, d.weeks, ...d.days.flatMap((x) => [...MEAL_NAMES.map((m) => x.meals[m]), x.exercises, x.note ?? ''])].some((v) => v.trim() !== '');
 }
 
 /* ---------- delivery countdown: 2 business days from the form (audit points 55/56) ---------- */

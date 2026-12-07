@@ -148,6 +148,15 @@ describe('Combos de un toque', () => {
     expect(useAddSession.getState().added).toEqual([]);
   });
 
+  it('point 79: searching «bandera» shows that combo above the results, without «Repetir ayer»', async () => {
+    Object.assign(mockParams, { meal: 'lunch', date: '2026-12-07', q: 'bandera con pollo' });
+    answering({ getEntriesForDate: [entry(1, 'lunch')], addEntries: [11, 12, 13, 14] });
+    await mount(<AddScreen />);
+    expect(button(banderaLabel(i18n.t('meals.lunch')))).toBeDefined();
+    expect(r!.root.findAll((n) => n.props.accessibilityLabel === i18n.t('add.repeatYesterdayA11y', { count: 1, meal: i18n.t('meals.lunch') }))).toHaveLength(0);
+    expect(r!.root.findAll((n) => n.props.children === i18n.t('add.noResults', { query: 'bandera con pollo' }))).toHaveLength(0);
+  });
+
   it('is not offered while building a recipe or a plate', async () => {
     Object.assign(mockParams, { mode: 'recipe' });
     answering({ getEntriesForDate: [] });

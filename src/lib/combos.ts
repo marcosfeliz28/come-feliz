@@ -1,6 +1,7 @@
 import { FOOD_COMBOS, type FoodCombo } from '../data/foodCombos';
 import { LOCAL_FOODS } from '../data/foods-latam';
 import { microsForGrams, nutrientsForGrams, sumTotals } from './nutrition';
+import { normalizeText } from './search';
 import type { Locale, LocalFood, LogEntry, MacroTotals, MealType } from './types';
 
 /**
@@ -47,4 +48,21 @@ export function comboTotals(combo: FoodCombo): MacroTotals {
 /** Every combo, those usually eaten at `meal` first (none is hidden: any can be logged at any meal). */
 export function combosForMeal(meal: MealType, combos: readonly FoodCombo[] = FOOD_COMBOS): FoodCombo[] {
   return [...combos].sort((a, b) => Number(b.meals.includes(meal)) - Number(a.meals.includes(meal)));
+}
+
+/**
+ * Point 79: the combos a search finds. A query finds a combo when it is one of its names (either language, with or without the
+ * leading article) or aliases, or when it has two words or more and is how one of them begins («la bandera», «pan sobao»).
+ * A single ingredient or a stray word («pollo», «con», «pan») finds none: those are food searches.
+ */
+export function combosMatching(query: string, combos: readonly FoodCombo[] = FOOD_COMBOS): FoodCombo[] {
+  const q = normalizeText(query);
+  if (!q) return [];
+  const multi = q.includes(' ');
+  return combos.filter((c) =>
+    [c.name.es, c.name.en, ...(c.aliases ?? [])]
+      .map(normalizeText)
+      .flatMap((n) => [n, n.replace(/^(?:la|el|los|las|the) /, '')])
+      .some((n) => n === q || (multi && n.startsWith(`${q} `))),
+  );
 }

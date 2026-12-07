@@ -124,3 +124,17 @@ test('«Compartir con tu médico» sends the names, the date and the notice thro
   expect(message).not.toMatch(/\d+\s?(mg|mcg|g|UI)\b/);
   share.mockRestore();
 });
+
+test('point 32: the pregnancy block of a marked entry shows for a woman and is left out for a man', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { useApp } = require('../../store/app') as typeof import('../../store/app');
+  const text = supplementById('caffeine-anhydrous')!.pregnancy!.text.es;
+  act(() => useApp.setState({ profile: { sex: 'female' } as never }));
+  render({ ids: ['caffeine-anhydrous'], reminder: off });
+  expect(has(text)).toBe(true);
+  act(() => r.unmount());
+  act(() => useApp.setState({ profile: { sex: 'male' } as never }));
+  render({ ids: ['caffeine-anhydrous'], reminder: off });
+  expect(has(text)).toBe(false);
+  act(() => useApp.setState({ profile: null }));
+});

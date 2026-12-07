@@ -252,6 +252,22 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
     },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud cuánto aporta el prenatal antes de añadir niacina en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, review what your prenatal supplement provides with a healthcare professional before adding separate niacin."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Niacin",
+          "url": "https://ods.od.nih.gov/factsheets/Niacin-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        }
+      ]
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Se toma por boca, sola o dentro de un complejo de vitaminas B. También hay productos recetados, que se usan bajo supervisión médica.",
@@ -551,6 +567,22 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
     },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Se toma por boca, en cápsula que se traga entera, sin masticar ni triturar, a la misma hora. Tu médico puede cambiar la cantidad según cómo respondas.",
@@ -835,6 +867,22 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
     },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Se toma por boca. El fabricante dice que el polvo se toma con un vaso de agua, y también se vende en cápsulas.",
@@ -933,6 +981,22 @@
         "en": "Adults: adequate intake of 5 mg per day, per the source."
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
     },
     "reviewed": false,
     "howToTake": {
@@ -1119,6 +1183,22 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud el cobre del prenatal antes de añadir otro suplemento con cobre.",
+        "en": "In pregnancy or while breastfeeding, review the copper in your prenatal supplement with a healthcare professional before adding another copper supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Copper",
+          "url": "https://ods.od.nih.gov/factsheets/Copper-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        }
+      ]
+    },
     "reviewed": false,
     "sideEffects": {
       "es": [
@@ -1213,6 +1293,22 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, consulta con tu profesional de salud antes de sumar manganeso de otro producto al que aporta tu prenatal.",
+        "en": "In pregnancy or while breastfeeding, speak with your healthcare professional before adding manganese from another product to what your prenatal supplement provides."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Manganese",
+          "url": "https://ods.od.nih.gov/factsheets/Manganese-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        }
+      ]
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Se toma por boca. El fabricante dice que el polvo se toma con un vaso de agua, medido con una báscula precisa.",
@@ -1304,6 +1400,22 @@
         "en": "Adults: 45 µg per day of molybdenum (recommended intake), per the source. Upper limit: 2000 µg per day."
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
     },
     "reviewed": false,
     "foods": {
@@ -1400,6 +1512,46 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
+    "upperLimit": {
+      "status": "official",
+      "nutrient": {
+        "es": "fósforo",
+        "en": "phosphorus"
+      },
+      "unit": "g",
+      "scope": "total",
+      "groups": [
+        {
+          "fromAge": 19,
+          "toAge": 70,
+          "value": 4
+        },
+        {
+          "fromAge": 71,
+          "value": 3
+        }
+      ],
+      "source": {
+        "name": "NASEM: Dietary Reference Intakes summary tables (NCBI Bookshelf)",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK545442/"
+      }
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Se toma por boca, separado de suplementos de calcio, hierro y magnesio, porque el fosfato se une a esos minerales y se absorbe menos. Según la fuente, hay que tener cuidado si tienes problemas de riñón.",
@@ -1491,6 +1643,22 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este producto; la orientación para adultos no indica que sea seguro en estas etapas.",
+        "en": "If pregnant or breastfeeding, check with a healthcare professional before using this product; guidance for adults does not establish safety at these stages."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
+    },
     "reviewed": false,
     "foods": {
       "es": "Plantas, granos integrales y agua.",
@@ -1566,6 +1734,22 @@
         "en": "Adults: upper limit of 1.8 mg per day, per the source. The source sets no recommended amount."
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este producto; la orientación para adultos no indica que sea seguro en estas etapas.",
+        "en": "If pregnant or breastfeeding, check with a healthcare professional before using this product; guidance for adults does not establish safety at these stages."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
     },
     "reviewed": false,
     "foods": {
@@ -1665,6 +1849,41 @@
         "en": "Adults: 420 mg per day of magnesium for men and 320 mg per day for women, per the source. Upper limit for supplements: 350 mg per day."
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+    },
+    "upperLimit": {
+      "status": "official",
+      "nutrient": {
+        "es": "magnesio",
+        "en": "magnesium"
+      },
+      "unit": "mg",
+      "scope": "supplemental",
+      "groups": [
+        {
+          "fromAge": 19,
+          "value": 350
+        }
+      ],
+      "source": {
+        "name": "NIH ODS: Magnesium (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/"
+      }
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
     },
     "reviewed": false,
     "howToTake": {
@@ -1768,6 +1987,41 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
+    "upperLimit": {
+      "status": "official",
+      "nutrient": {
+        "es": "magnesio",
+        "en": "magnesium"
+      },
+      "unit": "mg",
+      "scope": "supplemental",
+      "groups": [
+        {
+          "fromAge": 19,
+          "value": 350
+        }
+      ],
+      "source": {
+        "name": "NIH ODS: Magnesium (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/"
+      }
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Se toma por boca. El fabricante dice que el polvo se toma con un vaso de agua, y también se vende en cápsulas.",
@@ -1864,6 +2118,41 @@
         "en": "Adults: 420 mg per day of magnesium for men and 320 mg per day for women, per the source. Upper limit for supplements: 350 mg per day."
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+    },
+    "upperLimit": {
+      "status": "official",
+      "nutrient": {
+        "es": "magnesio",
+        "en": "magnesium"
+      },
+      "unit": "mg",
+      "scope": "supplemental",
+      "groups": [
+        {
+          "fromAge": 19,
+          "value": 350
+        }
+      ],
+      "source": {
+        "name": "NIH ODS: Magnesium (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/"
+      }
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
     },
     "reviewed": false,
     "howToTake": {
@@ -1963,6 +2252,41 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
+    "upperLimit": {
+      "status": "official",
+      "nutrient": {
+        "es": "magnesio",
+        "en": "magnesium"
+      },
+      "unit": "mg",
+      "scope": "supplemental",
+      "groups": [
+        {
+          "fromAge": 19,
+          "value": 350
+        }
+      ],
+      "source": {
+        "name": "NIH ODS: Magnesium (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/"
+      }
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
+    },
     "reviewed": false,
     "sideEffects": {
       "es": [
@@ -2061,6 +2385,46 @@
         "en": "Adults aged 19 to 50: 1000 mg of calcium per day. Women over 50 and men over 70: 1200 mg per day, per the source. Upper limit: 2000 to 2500 mg per day."
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+    },
+    "upperLimit": {
+      "status": "official",
+      "nutrient": {
+        "es": "calcio",
+        "en": "calcium"
+      },
+      "unit": "mg",
+      "scope": "total",
+      "groups": [
+        {
+          "fromAge": 19,
+          "toAge": 50,
+          "value": 2500
+        },
+        {
+          "fromAge": 51,
+          "value": 2000
+        }
+      ],
+      "source": {
+        "name": "NIH ODS: Calcium (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"
+      }
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
     },
     "reviewed": false,
     "howToTake": {
@@ -2162,6 +2526,46 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
+    "upperLimit": {
+      "status": "official",
+      "nutrient": {
+        "es": "calcio",
+        "en": "calcium"
+      },
+      "unit": "mg",
+      "scope": "total",
+      "groups": [
+        {
+          "fromAge": 19,
+          "toAge": 50,
+          "value": 2500
+        },
+        {
+          "fromAge": 51,
+          "value": 2000
+        }
+      ],
+      "source": {
+        "name": "NIH ODS: Calcium (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"
+      }
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Se toma por boca. El fabricante dice que el polvo se toma con un vaso de agua, y también se vende en cápsulas.",
@@ -2259,6 +2663,22 @@
         "en": "Adults: 8 mg per day for men and women over 50, and 18 mg per day for women aged 19 to 50, per the source. Upper limit: 45 mg per day."
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
     },
     "reviewed": false,
     "howToTake": {
@@ -2361,6 +2781,22 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Se toma por boca, de preferencia con comida o justo después de comer, a una hora parecida, siempre. Así suele causar menos molestias al estómago.",
@@ -2455,6 +2891,22 @@
         "en": "Adults: 11 mg per day for men and 8 mg per day for women, per the source. Upper limit: 40 mg per day."
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
     },
     "reviewed": false,
     "howToTake": {
@@ -2552,6 +3004,22 @@
         "en": "Adults: adequate intake of 3400 mg per day of potassium for men and 2600 mg per day for women, per the source."
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
     },
     "reviewed": false,
     "howToTake": {
@@ -2654,6 +3122,22 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, revisa con tu profesional de salud si este ingrediente ya está incluido en el prenatal o en otro suplemento.",
+        "en": "In pregnancy or while breastfeeding, ask your healthcare professional whether this ingredient is already in your prenatal or another supplement."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        }
+      ]
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Se toma por boca, una vez. El líquido se puede tomar directo o mezclado con cereal, jugo u otros alimentos; las tabletas se disuelven en la boca, se mastican o se agregan al agua o jugo. No tomes lácteos una hora antes ni una hora después.",
@@ -2749,6 +3233,22 @@
       },
       "source": "https://www.nccih.nih.gov/health/colloidal-silver-what-you-need-to-know"
     },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, no uses este producto por tu cuenta. Si ya lo usaste, informa a tu profesional de salud qué producto era.",
+        "en": "In pregnancy or while breastfeeding, do not use this product on your own. If you have already used it, tell your healthcare professional which product it was."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
+    },
     "reviewed": false,
     "sideEffects": {
       "es": [
@@ -2833,6 +3333,22 @@
         "en": "Adults: at least 3.6 g of soluble fiber per day, from whole oats, per the source."
       },
       "source": "https://medlineplus.gov/druginfo/natural/814.html"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este preparado vegetal; no se debe suponer que sea seguro.",
+        "en": "If pregnant or breastfeeding, ask a healthcare professional before using this botanical product; do not assume it is safe."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
     },
     "reviewed": false,
     "howToTake": {
@@ -2924,6 +3440,22 @@
         "en": "The source gives no specific amount and does not set a safe amount as medicine."
       },
       "source": "https://medlineplus.gov/druginfo/natural/1261.html"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este producto; la orientación para adultos no indica que sea seguro en estas etapas.",
+        "en": "If pregnant or breastfeeding, check with a healthcare professional before using this product; guidance for adults does not establish safety at these stages."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
     },
     "reviewed": false,
     "howToTake": {
@@ -3019,6 +3551,22 @@
         "en": "The source sets no safe amount: there is no reliable information on what would be appropriate."
       },
       "source": "https://medlineplus.gov/druginfo/natural/726.html"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este preparado vegetal; no se debe suponer que sea seguro.",
+        "en": "If pregnant or breastfeeding, ask a healthcare professional before using this botanical product; do not assume it is safe."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
     },
     "reviewed": false,
     "howToTake": {
@@ -3125,6 +3673,45 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Aporte de proteína antes de dormir con entrenamiento de fuerza",
+          "en": "Adding protein before sleep with resistance training"
+        },
+        "level": "limitada",
+        "note": {
+          "es": "Un ensayo en varones jóvenes estudió proteína nocturna; no separa horario de proteína adicional.",
+          "en": "One trial in young men studied bedtime protein; it does not isolate timing from added protein."
+        },
+        "source": {
+          "name": "Snijders et al., 2015 · PubMed 25926415",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25926415/"
+        }
+      },
+      {
+        "use": {
+          "es": "Ventaja específica de la caseína para recuperación nocturna",
+          "en": "Casein-specific advantage for overnight recovery"
+        },
+        "level": "insuficiente",
+        "note": {
+          "es": "Un ensayo agudo no confirma una ventaja en síntesis muscular; no demuestra superioridad frente a otras fuentes.",
+          "en": "An acute trial does not establish an advantage for muscle synthesis or superiority over other sources."
+        },
+        "source": {
+          "name": "Trommelen et al., 2018 · PubMed 28536184",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28536184/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-applicable",
+      "source": {
+        "name": "NASEM: Dietary Reference Intakes summary tables (NCBI Bookshelf)",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK545442/"
+      }
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Si el producto viene en polvo, mézclalo con suficiente líquido, como agua o jugo, justo antes de tomarlo. El fabricante dice que se toma con un vaso de agua.",
@@ -3229,6 +3816,30 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Aporte de proteína vegetal con entrenamiento de fuerza",
+          "en": "Adding plant protein during resistance training"
+        },
+        "level": "limitada",
+        "note": {
+          "es": "Un ensayo que igualó leucina no halló diferencias frente al suero; no implica beneficio adicional para todo el mundo.",
+          "en": "One leucine-matched trial found no difference from whey; this does not imply added benefit for everyone."
+        },
+        "source": {
+          "name": "Lynch et al., 2020 · PubMed 32486007",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32486007/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-applicable",
+      "source": {
+        "name": "NASEM: Dietary Reference Intakes summary tables (NCBI Bookshelf)",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK545442/"
+      }
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Si el producto viene en polvo, mézclalo con suficiente líquido, como agua o jugo, justo antes de tomarlo. El fabricante dice que se toma con un vaso de agua.",
@@ -3331,6 +3942,45 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Aporte de proteína vegetal con entrenamiento de fuerza",
+          "en": "Adding plant protein during resistance training"
+        },
+        "level": "limitada",
+        "note": {
+          "es": "La señal de grosor muscular se observó en un subgrupo del ensayo; falta confirmación independiente.",
+          "en": "The muscle thickness signal came from a trial subgroup; independent confirmation is needed."
+        },
+        "source": {
+          "name": "Babault et al., 2015 · PubMed 25628520",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25628520/"
+        }
+      },
+      {
+        "use": {
+          "es": "Ventaja frente al suero para masa muscular",
+          "en": "Advantage over whey for muscle mass"
+        },
+        "level": "insuficiente",
+        "note": {
+          "es": "El análisis de subgrupo no establece una ventaja sobre el suero.",
+          "en": "The subgroup analysis does not establish an advantage over whey."
+        },
+        "source": {
+          "name": "Babault et al., 2015 · PubMed 25628520",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25628520/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-applicable",
+      "source": {
+        "name": "NASEM: Dietary Reference Intakes summary tables (NCBI Bookshelf)",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK545442/"
+      }
+    },
     "reviewed": false,
     "howToTake": {
       "es": "Si el producto viene en polvo, mézclalo con suficiente líquido, como agua o jugo, justo antes de tomarlo. El fabricante dice que se toma con un vaso de agua.",
@@ -3431,6 +4081,45 @@
         "en": "Adults: between 2.6 g and 90 g of protein per day according to the source (total protein in the product)."
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Aporte de proteína vegetal con entrenamiento de fuerza",
+          "en": "Adding plant protein during resistance training"
+        },
+        "level": "limitada",
+        "note": {
+          "es": "Un ensayo pequeño comparó arroz y suero en adultos entrenados, sin grupo sin proteína.",
+          "en": "A small trial compared rice and whey in trained adults, with no no-protein group."
+        },
+        "source": {
+          "name": "Joy et al., 2013 · PMC3698202",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3698202/"
+        }
+      },
+      {
+        "use": {
+          "es": "Ventaja frente al suero para masa muscular",
+          "en": "Advantage over whey for muscle mass"
+        },
+        "level": "insuficiente",
+        "note": {
+          "es": "No se observó superioridad en ese ensayo; tampoco fue diseñado para demostrar equivalencia.",
+          "en": "The trial did not show superiority and was not designed to establish equivalence."
+        },
+        "source": {
+          "name": "Joy et al., 2013 · PMC3698202",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3698202/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-applicable",
+      "source": {
+        "name": "NASEM: Dietary Reference Intakes summary tables (NCBI Bookshelf)",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK545442/"
+      }
     },
     "reviewed": false,
     "howToTake": {

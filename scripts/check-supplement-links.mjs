@@ -41,6 +41,14 @@ export function collectSources(batches) {
         if (!row.ids.includes(entry.id)) row.ids.push(entry.id);
         byUrl.set(src.url, row);
       }
+      // The citations of the per-field blocks (points 29, 31, 32) are links too; they are checked but not counted as sources.
+      const refs = [...(entry.evidenceByUse ?? []).map((u) => u.source), entry.upperLimit?.source, ...(entry.pregnancy?.sources ?? [])];
+      for (const ref of refs) {
+        if (!ref || typeof ref.url !== 'string') continue;
+        const row = byUrl.get(ref.url) ?? { url: ref.url, ids: [] };
+        if (!row.ids.includes(entry.id)) row.ids.push(entry.id);
+        byUrl.set(ref.url, row);
+      }
     }
   }
   return { urls: [...byUrl.values()], sourceCount, withDate, oldest };

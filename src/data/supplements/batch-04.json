@@ -66,6 +66,30 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Rendimiento en ejercicio de resistencia",
+          "en": "Endurance exercise performance"
+        },
+        "level": "limitada",
+        "note": {
+          "es": "Los ensayos son pocos e inconsistentes; no hay respaldo sólido para un beneficio general.",
+          "en": "Trials are few and inconsistent; there is no strong support for a general benefit."
+        },
+        "source": {
+          "name": "NIH ODS: Dietary Supplements for Exercise and Athletic Performance (health professionals)",
+          "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-verified",
+      "source": {
+        "name": "NIH ODS: Dietary Supplements for Exercise and Athletic Performance (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+      }
+    },
     "reviewed": false,
     "sideEffects": {
       "es": [
@@ -1133,6 +1157,30 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Rendimiento en esfuerzos intensos de duración intermedia",
+          "en": "Performance during intermediate-duration high-intensity efforts"
+        },
+        "level": "moderada",
+        "note": {
+          "es": "La evidencia es específica del tipo y duración del esfuerzo, no de fuerza máxima; requiere revisión antes de mostrarse en la app.",
+          "en": "Evidence is specific to effort type and duration, not maximal strength; review is needed before showing it in the app."
+        },
+        "source": {
+          "name": "Trexler et al., 2015 · PubMed 26175657",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26175657/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-verified",
+      "source": {
+        "name": "NIH ODS: Dietary Supplements for Exercise and Athletic Performance (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+      }
+    },
     "reviewed": false,
     "sideEffects": {
       "es": [
@@ -1808,6 +1856,30 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Apoyo a masa y fuerza junto con entrenamiento",
+          "en": "Muscle mass and strength support with training"
+        },
+        "level": "limitada",
+        "note": {
+          "es": "Los datos son mixtos; este ensayo no confirmó una mejora adicional en hombres entrenados.",
+          "en": "Evidence is mixed; this trial did not confirm an added improvement in trained men."
+        },
+        "source": {
+          "name": "Tritto et al., 2019 · PubMed 30859862",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30859862/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-verified",
+      "source": {
+        "name": "NIH ODS: Dietary Supplements for Exercise and Athletic Performance (health professionals)",
+        "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+      }
+    },
     "reviewed": false,
     "interactions": {
       "es": [
@@ -1888,6 +1960,22 @@
       "source": "https://www.fda.gov/food/information-select-dietary-supplement-ingredients-and-other-substances/dmaa-products-marketed-dietary-supplements"
     },
     "risk": "prohibido-dopaje",
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, no uses este producto por tu cuenta. Si ya lo usaste, informa a tu profesional de salud qué producto era.",
+        "en": "In pregnancy or while breastfeeding, do not use this product on your own. If you have already used it, tell your healthcare professional which product it was."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
+    },
     "reviewed": false,
     "sideEffects": {
       "es": [
@@ -1964,6 +2052,22 @@
       },
       "source": "https://www.fda.gov/food/dietary-supplements/information-select-dietary-supplement-ingredients-and-other-substances"
     },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, no uses este producto por tu cuenta. Si ya lo usaste, informa a tu profesional de salud qué producto era.",
+        "en": "In pregnancy or while breastfeeding, do not use this product on your own. If you have already used it, tell your healthcare professional which product it was."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
+    },
     "reviewed": false
   },
   {
@@ -2032,6 +2136,22 @@
       "source": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/small-entity-compliance-guide-final-rule-declaring-dietary-supplements-containing-ephedrine"
     },
     "risk": "prohibido-dopaje",
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, no uses este producto por tu cuenta. Si ya lo usaste, informa a tu profesional de salud qué producto era.",
+        "en": "In pregnancy or while breastfeeding, do not use this product on your own. If you have already used it, tell your healthcare professional which product it was."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
+    },
     "reviewed": false,
     "sideEffects": {
       "es": [
@@ -2113,6 +2233,22 @@
       },
       "source": "https://www.fda.gov/food/dietary-supplements/information-select-dietary-supplement-ingredients-and-other-substances"
     },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, no uses este producto por tu cuenta. Si ya lo usaste, informa a tu profesional de salud qué producto era.",
+        "en": "In pregnancy or while breastfeeding, do not use this product on your own. If you have already used it, tell your healthcare professional which product it was."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
+    },
     "reviewed": false
   },
   {
@@ -2176,6 +2312,22 @@
         "en": "Adults: the source does not establish a safe amount. It is not recommended."
       },
       "source": "https://www.fda.gov/food/dietary-supplements/information-select-dietary-supplement-ingredients-and-other-substances"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, no uses este producto por tu cuenta. Si ya lo usaste, informa a tu profesional de salud qué producto era.",
+        "en": "In pregnancy or while breastfeeding, do not use this product on your own. If you have already used it, tell your healthcare professional which product it was."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
     },
     "reviewed": false,
     "forms": {
@@ -2252,6 +2404,22 @@
       "source": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/titan-sarms-llc-719645-12122025"
     },
     "risk": "prohibido-dopaje",
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, no uses este producto por tu cuenta. Si ya lo usaste, informa a tu profesional de salud qué producto era.",
+        "en": "In pregnancy or while breastfeeding, do not use this product on your own. If you have already used it, tell your healthcare professional which product it was."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
+    },
     "reviewed": false,
     "sideEffects": {
       "es": [
@@ -2333,6 +2501,22 @@
         "en": "Adults: the source does not establish a safe amount. It is not recommended."
       },
       "source": "https://www.nccih.nih.gov/health/garcinia-cambogia"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "Si estás embarazada o dando pecho, consulta con tu profesional de salud antes de usar este preparado vegetal; no se debe suponer que sea seguro.",
+        "en": "If pregnant or breastfeeding, ask a healthcare professional before using this botanical product; do not assume it is safe."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements and Life Stages – Pregnancy",
+          "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
     },
     "reviewed": false,
     "sideEffects": {
@@ -2962,6 +3146,22 @@
         "en": "Adults: according to the source, no safe amount is established because of the liver risk. Ask your doctor."
       },
       "source": "https://www.nccih.nih.gov/health/butterbur"
+    },
+    "pregnancy": {
+      "text": {
+        "es": "En embarazo o lactancia, no uses este producto por tu cuenta. Si ya lo usaste, informa a tu profesional de salud qué producto era.",
+        "en": "In pregnancy or while breastfeeding, do not use this product on your own. If you have already used it, tell your healthcare professional which product it was."
+      },
+      "sources": [
+        {
+          "name": "NIH ODS: Dietary Supplements – What You Need to Know",
+          "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/"
+        },
+        {
+          "name": "NIH LactMed: About Dietary Supplements",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547438/"
+        }
+      ]
     },
     "reviewed": false,
     "sideEffects": {
@@ -4053,6 +4253,30 @@
         "en": "Adults: 5 to 9 g per day according to the source (Health Canada)."
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=l.glutamine2&lang=eng"
+    },
+    "evidenceByUse": [
+      {
+        "use": {
+          "es": "Recuperación muscular con entrenamiento de fuerza",
+          "en": "Muscle recovery with resistance training"
+        },
+        "level": "insuficiente",
+        "note": {
+          "es": "Un ensayo no halló efecto adicional en rendimiento ni degradación proteica; no resuelve otras poblaciones.",
+          "en": "One trial showed no added effect on performance or protein breakdown; other populations remain uncertain."
+        },
+        "source": {
+          "name": "Candow et al., 2001 · PubMed 11822473",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11822473/"
+        }
+      }
+    ],
+    "upperLimit": {
+      "status": "not-established",
+      "source": {
+        "name": "NASEM: Dietary Reference Intakes summary tables (NCBI Bookshelf)",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK545442/"
+      }
     },
     "reviewed": false,
     "interactions": {

@@ -7,10 +7,11 @@ import { checkInDisplayText, parseCheckIn, type CheckIn } from '../../../src/lib
 import { brandWarnings, fillReply } from '../clientCare';
 import { assistantPane, assistBar, type Ui } from './assistantUi';
 import { answerText, type Answer } from '../../../src/lib/intakeForm';
-import { challengeExercises } from '../../../src/lib/ownExercises';
+import { exerciseNameIndex } from '../../../src/lib/ownExercises';
+import { isPlanTemplateId, PLAN_TEMPLATE_LABELS, planTemplate, templatesForWeeks } from '../../../src/lib/planTemplates';
 import { type PlanContent } from '../../../src/lib/planContent';
 import { COACH_IDS, COACHES, coachIdOf, filterByCoach, isCoachFilter, type CoachFilter, type CoachId } from '../../../src/lib/coaches';
-import { byUrgency, CHANGES_MAX, draftToPlan, emptyDay, emptyDraft, groupServices, MEAL_NAMES as PLAN_MEALS, planProblem, planToDraft, productLabel, SERVICE_STATE_NAMES, todoCountdown, versionDraftToPlan, type DayDraft, type LibraryExercise, type PlanDraft } from '../todoPlans';
+import { byUrgency, CHANGES_MAX, draftHasContent, draftToPlan, emptyDay, emptyDraft, groupServices, MEAL_NAMES as PLAN_MEALS, planProblem, planToDraft, productLabel, SERVICE_STATE_NAMES, todoCountdown, versionDraftToPlan, templateToDraft, type DayDraft, type LibraryExercise, type PlanDraft } from '../todoPlans';
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 type Central = { invoke<T>(channel: string, ...args: unknown[]): Promise<Result<T>>; onChanged(fn: () => void): void };
@@ -909,7 +910,9 @@ type TodoService = { id: string; client: string; product: string; state: string;
 const pdfLocales = new Map<string, 'es' | 'en'>();
 type TodoForm = { form: { items: { pregunta: string; respuesta: Answer | null }[]; confirmedAt: number }; updatedAt: number; locale?: 'es' | 'en' | null };
 
-const LIBRARY: LibraryExercise[] = challengeExercises().map((e) => ({ id: e.id, name: e.name.es }));
+// The whole exercise library (the challenge's and the reviewed one), by its Spanish and English names: a line whose name is in
+// it gets the id, so «Anotar series» opens it on the phone. English names too, for the English templates (point 50).
+const LIBRARY: LibraryExercise[] = exerciseNameIndex();
 let todoServices: TodoService[] = [];
 let todoOpen: string | null = null;
 /** What the last action of this section said (a plan that does not check, a send that failed…). */
@@ -1299,6 +1302,24 @@ function planEditor(s: TodoService): HTMLElement {
     draft.notes = notes.value;
     changed();
   };
+  // Point 50: start from one of the example plans (ES or EN) of the purchase's length. It replaces what the editor has, after asking.
+  const picker = el('select', {}) as HTMLSelectElement;
+  picker.setAttribute('aria-label', 'Plantilla');
+  picker.append(el('option', { value: '', textContent: 'Elige una plantilla…' }));
+  for (const id of templatesForWeeks(s.weeks)) {
+    picker.append(el('option', { value: `${id}|es`, textContent: `${PLAN_TEMPLATE_LABELS[id]} · español` }));
+    picker.append(el('option', { value: `${id}|en`, textContent: `${PLAN_TEMPLATE_LABELS[id]} · inglés` }));
+  }
+  const useTemplate = el('button', { class: 'ghost', textContent: 'Usar plantilla' });
+  useTemplate.onclick = () => {
+    const [id, locale] = picker.value.split('|');
+    if (!isPlanTemplateId(id) || (locale !== 'es' && locale !== 'en')) return;
+    if (draftHasContent(draft) && !confirm('¿Reemplazar lo que tiene este plan por la plantilla? Lo escrito se pierde.')) return;
+    const next = templateToDraft(planTemplate(id, locale));
+    Object.assign(draft, next);
+    changed();
+    void renderMain();
+  };
   const days = el('div', { class: 'log' });
   draft.days.forEach((day, i) => days.append(dayEditor(draft, day, i, changed)));
   const addDay = el('button', { class: 'ghost', textContent: 'Añadir día' });
@@ -1309,6 +1330,8 @@ function planEditor(s: TodoService): HTMLElement {
   };
   return el('div', { class: 'log' },
     el('h2', { textContent: 'Plan' }),
+    el('div', { class: 'row' }, picker, useTemplate),
+    el('p', { class: 'muted', textContent: 'Las plantillas son ejemplos para adultos: adáptalas a tu cliente (porciones, ejercicios y semanas) antes de entregar.' }),
     el('label', {}, 'Título ', title),
     el('label', {}, 'Semanas ', weeks),
     el('label', {}, 'Notas ', notes),
@@ -1347,5 +1370,12 @@ function dayEditor(draft: PlanDraft, day: DayDraft, i: number, changed: () => vo
     changed();
   };
   box.append(el('strong', { textContent: 'Rutina' }), routine);
+  const note = el('textarea', { rows: 2, value: day.note ?? '', placeholder: 'Nota del día (opcional): totales aproximados, indicaciones…', maxLength: 1000 });
+  note.setAttribute('aria-label', `Nota del día ${i + 1}`);
+  note.oninput = () => {
+    day.note = note.value;
+    changed();
+  };
+  box.append(el('strong', { textContent: 'Nota del día' }), note);
   return box;
 }

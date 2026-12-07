@@ -26,7 +26,8 @@ import { openPage } from '../lib/links';
 import { useSupplementsTaking } from '../lib/useSupplementsTaking';
 import { allSupplements, supplementById } from '../lib/supplementCatalog';
 import { citationTitle, displaySubtitle, distinctNames, evidenceRow, isEvidenceFirst, isPdfUrl, linkSuffixKey, keepCitationTail, keepGroups, latinNames, primarySource, shownAka, sourceType, splitItalic, splitTitle, type SourceType } from '../lib/supplementDisplay';
-import { isDsldSearchUrl, isManufacturerOnly, relatedSupplements, sourceDisplayName, supplementName, type Supplement, type SupplementSource } from '../lib/supplements';
+import { isDsldSearchUrl, isManufacturerOnly, relatedSupplements, sourceDisplayName, supplementName, type Supplement, type SupplementRef, type SupplementSource } from '../lib/supplements';
+import { useApp } from '../store/app';
 import { CONTENT_MAX_WIDTH, type, useColors } from '../theme';
 
 const SOURCE_TYPE_KEY: Record<SourceType, string> = {
@@ -149,6 +150,8 @@ export default function SupplementScreen() {
   const locale = currentLocale();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const s = typeof id === 'string' ? supplementById(id) : undefined;
+  // Point 32: the pregnancy and breastfeeding block is hidden only when the profile is a man's (shown with no profile).
+  const sex = useApp((st) => st.profile?.sex);
 
   const goBack = () => (router.canGoBack() ? router.back() : router.replace('/supplements'));
   const content = {
@@ -197,6 +200,19 @@ export default function SupplementScreen() {
     );
   };
 
+  // The citation of a per-field block (points 29, 31, 32): its own name and link, apart from the entry's sources.
+  const refLink = (r: SupplementRef, key?: number) => {
+    const pdf = isPdfUrl(r.url);
+    return (
+      <SuppLink
+        key={key}
+        label={pdf ? `${keepCitationTail(r.name)}${t('supplements.ed.pdfSuffix')}` : keepCitationTail(r.name)}
+        accessibilityLabel={t('supplements.sourceA11y', { name: r.name }) + t(linkSuffixKey(pdf, Platform.OS))}
+        onPress={() => void openPage(r.url)}
+      />
+    );
+  };
+
   const optional: { key: string; title: string; items?: readonly string[]; text?: string }[] = [];
   if (s.howToTake) optional.push({ key: 'how', title: t('supplements.howToTakeTitle'), text: s.howToTake[locale] });
   if (s.sideEffects) optional.push({ key: 'side', title: t('supplements.sideEffectsTitle'), items: s.sideEffects[locale] });
@@ -240,8 +256,53 @@ export default function SupplementScreen() {
       <BodyText>{s.evidenceNote[locale]}</BodyText>
       {sourceLink(evidenceSource)}
       <Meta>{t('supplements.ed.levelNote')}</Meta>
+      {s.evidenceByUse ? (
+        <View testID="supplement-evidence-by-use" style={{ gap: 16, marginTop: 8 }}>
+          <Text accessibilityRole="header" style={{ color: c.text, ...type.bodyStrong }}>
+            {t('supplements.ed.byUseTitle')}
+          </Text>
+          {s.evidenceByUse.map((u, i) => (
+            <View key={i} style={{ gap: 4 }}>
+              <Text style={{ color: c.text, ...type.bodyStrong }}>{u.use[locale]}</Text>
+              <Text style={accentLine}>{t(`supplements.evidence.${u.level}`)}</Text>
+              <BodyText>{u.note[locale]}</BodyText>
+              {refLink(u.source)}
+            </View>
+          ))}
+          <Meta>{t('supplements.ed.byUseNote')}</Meta>
+        </View>
+      ) : null}
     </SuppSection>
   );
+
+  // Point 31: the official UL as numbers from the data (never typed into a text), hidden with every other amount while in review.
+  const ul = s.upperLimit;
+  const ulSection =
+    !s.inReview && ul && (ul.status === 'official' || ul.status === 'not-established') ? (
+      <SuppSection title={t('supplements.ed.ulTitle')}>
+        <View testID="supplement-ul" style={{ gap: 8 }}>
+          {ul.status === 'official' ? (
+            <>
+              {ul.groups.map((g, i) => (
+                <BodyText key={i} style={{ fontWeight: '600' }}>
+                  {t('supplements.ed.ulRow', {
+                    group: g.toAge !== undefined ? t('supplements.ed.ulRange', { from: g.fromAge, to: g.toAge }) : t('supplements.ed.ulFrom', { from: g.fromAge }),
+                    value: g.value,
+                    unit: ul.unit,
+                    nutrient: ul.nutrient[locale],
+                  })}
+                </BodyText>
+              ))}
+              <Meta>{ul.scope === 'total' ? t('supplements.ed.ulScopeTotal') : t('supplements.ed.ulScopeSupplemental', { nutrient: ul.nutrient[locale] })}</Meta>
+              <Meta>{t('supplements.ed.ulNote')}</Meta>
+            </>
+          ) : (
+            <BodyText>{t('supplements.ed.ulNotEstablished')}</BodyText>
+          )}
+          {refLink(ul.source)}
+        </View>
+      </SuppSection>
+    ) : null;
 
   // An entry under professional review shows no amounts at all (audit T06–T10): the amount text is not
   // yet backed by its cited source.
@@ -273,6 +334,16 @@ export default function SupplementScreen() {
       <SuppList items={s.cautions[locale]} />
     </SuppSection>
   );
+
+  const pregnancySection =
+    s.pregnancy && sex !== 'male' ? (
+      <SuppSection title={t('supplements.ed.pregnancyTitle')} accent>
+        <View testID="supplement-pregnancy" style={{ gap: 8 }}>
+          <BodyText>{s.pregnancy.text[locale]}</BodyText>
+          {s.pregnancy.sources.map((r, i) => refLink(r, i))}
+        </View>
+      </SuppSection>
+    ) : null;
 
   const manufacturerLine = isManufacturerOnly(s) ? (
     <Text accessibilityRole="text" style={[accentLine, { borderLeftWidth: 2, borderLeftColor: c.edPeach, paddingLeft: 14, marginBottom: 24 }]}>
@@ -379,7 +450,9 @@ export default function SupplementScreen() {
               {evidenceSection}
               {whatSection}
               {doseSection}
+              {ulSection}
               {cautionsSection}
+              {pregnancySection}
               <SuppNotice label={t('supplements.ed.noticeFullLabel')} flush />
               {terms}
               {tail}
@@ -406,7 +479,9 @@ export default function SupplementScreen() {
               {whatSection}
               {evidenceSection}
               {doseSection}
+              {ulSection}
               {cautionsSection}
+              {pregnancySection}
               {tail}
               {sourcesAndExit}
             </View>

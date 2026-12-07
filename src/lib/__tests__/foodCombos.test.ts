@@ -36,6 +36,13 @@ describe('one-tap combos (point 80)', () => {
     expect(FOOD_COMBOS.some((c) => c.id === 'desayuno-tipico' && c.meals.includes('breakfast'))).toBe(true);
   });
 
+  it('include the five combos taken from Dot’s proposal (point 80, revision 2)', () => {
+    for (const id of ['mangu-huevo-aguacate', 'yuca-bacalao', 'guineitos-huevo-aguacate', 'pan-sobao-huevo-cafe', 'casabe-aguacate-lechosa']) {
+      expect(FOOD_COMBOS.some((c) => c.id === id)).toBe(true);
+    }
+    expect(FOOD_COMBOS.find((c) => c.id === 'casabe-aguacate-lechosa')!.meals).toEqual(['snack']);
+  });
+
   it('log the same entry the food screen would: own values for the grams, the serving’s label, amount 1', () => {
     const combo = FOOD_COMBOS.find((c) => c.id === 'mangu-tres-golpes')!;
     const entries = comboEntries(combo, { date: '2026-12-07', meal: 'breakfast' }, 'es');

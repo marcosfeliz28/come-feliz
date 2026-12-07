@@ -69,6 +69,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Habichuelas rojas guisadas', en: 'Stewed red beans' },
     aliases: [
       'habichuelas',
+      // Point 79: the singular alone must find the stewed beans before the dessert «Habichuelas con dulce».
+      'habichuela',
       'habichuela roja',
       'frijoles rojos',
       'porotos',
@@ -675,7 +677,8 @@ export const LOCAL_FOODS: LocalFood[] = [
   {
     id: 'dr-cerveza',
     name: { es: 'Cerveza', en: 'Beer (regular lager)' },
-    aliases: ['cerveza', 'fria', 'presidente', 'beer', 'lager', 'pilsner'],
+    // Point 79: «cerveza presidente» (both words) finds it too; «presidente light» does not (no light data here).
+    aliases: ['cerveza', 'fria', 'presidente', 'cerveza presidente', 'beer', 'lager', 'pilsner'],
     category: 'drink',
     // Includes ~3.9 g alcohol per 100 ml (≈ 5% ABV), which is not part of the macros.
     per100g: { kcal: 43, protein: 0.5, carbs: 3.5, fat: 0, sodium: 4 },
