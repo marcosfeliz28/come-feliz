@@ -1,0 +1,2909 @@
+{
+  "v": 2,
+  "kind": "full",
+  "title": "Aumento · ejemplo de 8 semanas",
+  "weeks": 8,
+  "notes": "Más porciones y trabajo de hipertrofia. La diferencia energética es entre dos ejemplos, no un superávit prescrito.\n\nEquipo: Máquinas, mancuernas, banco estable y barra para hip thrust.\n\nEjemplo para personas adultas; no es un diagnóstico, una meta personal ni una prescripción automática. Revisa tu situación, porciones y cargas con un profesional cualificado.\n\nRepite una vez cada semana etiquetada antes de pasar al bloque siguiente. Las 28 entradas representan cuatro bloques de dos semanas, no 56 días consecutivos.\n\nPesos de porción comestible tal como se sirve, salvo avena en seco; valores aproximados del catálogo.\n\nSemanas 1–2: Empezar cómodo: repeticiones limpias y distancia del fallo.\n\nSemanas 3–4: Si dominas el movimiento sin dolor, suma las repeticiones indicadas sin acortar descansos.\n\nSemanas 5–6: Bloque de práctica: usa las series y repeticiones indicadas; no aumentes carga y volumen a la vez.\n\nSemanas 7–8: Consolidación: baja el volumen, mantén control y revisa el registro antes de decidir cómo seguir.",
+  "days": [
+    {
+      "label": "Semanas 1–2 · Lunes",
+      "note": "Totales diarios aproximados: 2205 kcal · Proteína 180,8 g · Carbohidratos 258,5 g · Grasa 51,4 g.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
+      "meals": [
+        {
+          "name": "Desayuno",
+          "items": [
+            {
+              "food": "Plátano verde hervido",
+              "amount": "205 g"
+            },
+            {
+              "food": "Huevo hervido",
+              "amount": "125 g"
+            },
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "125 g"
+            },
+            {
+              "food": "Lechosa",
+              "amount": "130 g"
+            }
+          ]
+        },
+        {
+          "name": "Almuerzo",
+          "items": [
+            {
+              "food": "Pechuga de pavo asada",
+              "amount": "180 g"
+            },
+            {
+              "food": "Moro de guandules",
+              "amount": "245 g"
+            },
+            {
+              "food": "Vainitas hervidas",
+              "amount": "135 g"
+            },
+            {
+              "food": "Aguacate",
+              "amount": "60 g"
+            }
+          ]
+        },
+        {
+          "name": "Merienda",
+          "items": [
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "240 g"
+            },
+            {
+              "food": "Manzana",
+              "amount": "170 g"
+            },
+            {
+              "food": "Maní tostado",
+              "amount": "10 g"
+            }
+          ]
+        },
+        {
+          "name": "Cena",
+          "items": [
+            {
+              "food": "Atún en agua (escurrido)",
+              "amount": "160 g"
+            },
+            {
+              "food": "Pasta cocida",
+              "amount": "185 g"
+            },
+            {
+              "food": "Aguacate",
+              "amount": "70 g"
+            },
+            {
+              "food": "Tomate",
+              "amount": "110 g"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Prensa de piernas",
+          "sets": "3",
+          "reps": "8",
+          "rest": "120 s",
+          "exercise": "prensa-de-piernas"
+        },
+        {
+          "name": "Empuje de cadera con barra",
+          "sets": "3",
+          "reps": "8",
+          "rest": "120 s",
+          "exercise": "empuje-de-cadera-con-barra"
+        },
+        {
+          "name": "Zancada hacia atrás",
+          "sets": "2",
+          "reps": "8",
+          "rest": "90 s",
+          "exercise": "zancada-hacia-atras",
+          "note": "Repite por cada lado."
+        },
+        {
+          "name": "Pantorrilla en máquina sentado",
+          "sets": "2",
+          "reps": "10",
+          "rest": "70 s",
+          "exercise": "pantorrilla-en-maquina-sentado"
+        }
+      ]
+    },
+    {
+      "label": "Semanas 1–2 · Martes",
+      "note": "Totales diarios aproximados: 2108 kcal · Proteína 151,2 g · Carbohidratos 243,9 g · Grasa 60,9 g.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
+      "meals": [
+        {
+          "name": "Desayuno",
+          "items": [
+            {
+              "food": "Avena en hojuelas (cruda)",
+              "amount": "35 g"
+            },
+            {
+              "food": "Leche descremada",
+              "amount": "260 g"
+            },
+            {
+              "food": "Mango",
+              "amount": "125 g"
+            },
+            {
+              "food": "Mantequilla de maní",
+              "amount": "20 g"
+            }
+          ]
+        },
+        {
+          "name": "Almuerzo",
+          "items": [
+            {
+              "food": "Pechuga de pavo asada",
+              "amount": "185 g"
+            },
+            {
+              "food": "Pasta cocida",
+              "amount": "220 g"
+            },
+            {
+              "food": "Auyama hervida",
+              "amount": "140 g"
+            },
+            {
+              "food": "Aguacate",
+              "amount": "65 g"
+            }
+          ]
+        },
+        {
+          "name": "Merienda",
+          "items": [
+            {
+              "food": "Pan integral (de molde)",
+              "amount": "80 g"
+            },
+            {
+              "food": "Queso blanco / fresco",
+              "amount": "50 g"
+            },
+            {
+              "food": "China (naranja)",
+              "amount": "150 g"
+            }
+          ]
+        },
+        {
+          "name": "Cena",
+          "items": [
+            {
+              "food": "Salmón al horno",
+              "amount": "160 g"
+            },
+            {
+              "food": "Batata hervida",
+              "amount": "220 g"
+            },
+            {
+              "food": "Vainitas hervidas",
+              "amount": "145 g"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Press de pecho en máquina",
+          "sets": "3",
+          "reps": "8",
+          "rest": "115 s",
+          "exercise": "press-de-pecho-en-maquina"
+        },
+        {
+          "name": "Press de hombros con mancuernas",
+          "sets": "3",
+          "reps": "8",
+          "rest": "100 s",
+          "exercise": "press-de-hombros-con-mancuernas"
+        },
+        {
+          "name": "Apertura de pecho en máquina",
+          "sets": "2",
+          "reps": "10",
+          "rest": "75 s",
+          "exercise": "apertura-en-maquina"
+        },
+        {
+          "name": "Extensión de tríceps en máquina",
+          "sets": "2",
+          "reps": "10",
+          "rest": "70 s",
+          "exercise": "extension-de-triceps-en-maquina"
+        }
+      ]
+    },
+    {
+      "label": "Semanas 1–2 · Miércoles",
+      "note": "Totales diarios aproximados: 2215 kcal · Proteína 164,2 g · Carbohidratos 265,9 g · Grasa 60,9 g.\nRecuperación. Opcional: caminata suave según tolerancia; no es una sesión de fuerza.",
+      "meals": [
+        {
+          "name": "Desayuno",
+          "items": [
+            {
+              "food": "Batata hervida",
+              "amount": "225 g"
+            },
+            {
+              "food": "Huevos revueltos",
+              "amount": "145 g"
+            },
+            {
+              "food": "Queso blanco / fresco",
+              "amount": "40 g"
+            },
+            {
+              "food": "China (naranja)",
+              "amount": "155 g"
+            }
+          ]
+        },
+        {
+          "name": "Almuerzo",
+          "items": [
+            {
+              "food": "Pechuga de pollo a la plancha",
+              "amount": "180 g"
+            },
+            {
+              "food": "Arroz blanco (con aceite)",
+              "amount": "95 g"
+            },
+            {
+              "food": "Habichuelas rojas guisadas",
+              "amount": "135 g"
+            },
+            {
+              "food": "Repollo",
+              "amount": "115 g"
+            },
+            {
+              "food": "Aguacate",
+              "amount": "60 g"
+            }
+          ]
+        },
+        {
+          "name": "Merienda",
+          "items": [
+            {
+              "food": "Leche descremada",
+              "amount": "295 g"
+            },
+            {
+              "food": "Guineo maduro",
+              "amount": "140 g"
+            },
+            {
+              "food": "Avena en hojuelas (cruda)",
+              "amount": "30 g"
+            }
+          ]
+        },
+        {
+          "name": "Cena",
+          "items": [
+            {
+              "food": "Lomo de cerdo asado",
+              "amount": "175 g"
+            },
+            {
+              "food": "Yuca hervida",
+              "amount": "190 g"
+            },
+            {
+              "food": "Brócoli al vapor",
+              "amount": "130 g"
+            },
+            {
+              "food": "Tomate",
+              "amount": "105 g"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Semanas 1–2 · Jueves",
+      "note": "Totales diarios aproximados: 2166 kcal · Proteína 166,8 g · Carbohidratos 262,6 g · Grasa 53,8 g.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
+      "meals": [
+        {
+          "name": "Desayuno",
+          "items": [
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "285 g"
+            },
+            {
+              "food": "Granola",
+              "amount": "55 g"
+            },
+            {
+              "food": "Fresas",
+              "amount": "170 g"
+            },
+            {
+              "food": "Guineo maduro",
+              "amount": "110 g"
+            }
+          ]
+        },
+        {
+          "name": "Almuerzo",
+          "items": [
+            {
+              "food": "Salmón al horno",
+              "amount": "165 g"
+            },
+            {
+              "food": "Batata hervida",
+              "amount": "260 g"
+            },
+            {
+              "food": "Brócoli al vapor",
+              "amount": "140 g"
+            },
+            {
+              "food": "Arroz integral cocido",
+              "amount": "115 g"
+            }
+          ]
+        },
+        {
+          "name": "Merienda",
+          "items": [
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "195 g"
+            },
+            {
+              "food": "Fresas",
+              "amount": "175 g"
+            },
+            {
+              "food": "Maní tostado",
+              "amount": "10 g"
+            }
+          ]
+        },
+        {
+          "name": "Cena",
+          "items": [
+            {
+              "food": "Pechuga de pollo a la plancha",
+              "amount": "170 g"
+            },
+            {
+              "food": "Plátano verde hervido",
+              "amount": "190 g"
+            },
+            {
+              "food": "Brócoli al vapor",
+              "amount": "150 g"
+            },
+            {
+              "food": "Aguacate",
+              "amount": "60 g"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Sentadilla goblet",
+          "sets": "3",
+          "reps": "9",
+          "rest": "100 s",
+          "exercise": "sentadilla-goblet"
+        },
+        {
+          "name": "Extensión de cadera en máquina",
+          "sets": "3",
+          "reps": "8",
+          "rest": "90 s",
+          "exercise": "extension-de-cadera-en-maquina",
+          "note": "Repite por cada lado."
+        },
+        {
+          "name": "Abducción de cadera en máquina",
+          "sets": "2",
+          "reps": "12",
+          "rest": "75 s",
+          "exercise": "abduccion-en-maquina"
+        },
+        {
+          "name": "Pantorrilla en máquina de pie",
+          "sets": "2",
+          "reps": "10",
+          "rest": "80 s",
+          "exercise": "pantorrilla-en-maquina-de-pie"
+        }
+      ]
+    },
+    {
+      "label": "Semanas 1–2 · Viernes",
+      "note": "Totales diarios aproximados: 2196 kcal · Proteína 137,7 g · Carbohidratos 246,6 g · Grasa 80,4 g.\nRecuperación. Opcional: caminata suave según tolerancia; no es una sesión de fuerza.",
+      "meals": [
+        {
+          "name": "Desayuno",
+          "items": [
+            {
+              "food": "Yuca hervida",
+              "amount": "180 g"
+            },
+            {
+              "food": "Huevo hervido",
+              "amount": "125 g"
+            },
+            {
+              "food": "Aguacate",
+              "amount": "110 g"
+            },
+            {
+              "food": "Tomate",
+              "amount": "115 g"
+            }
+          ]
+        },
+        {
+          "name": "Almuerzo",
+          "items": [
+            {
+              "food": "Tilapia a la plancha",
+              "amount": "190 g"
+            },
+            {
+              "food": "Moro de habichuelas negras",
+              "amount": "235 g"
+            },
+            {
+              "food": "Vainitas hervidas",
+              "amount": "135 g"
+            },
+            {
+              "food": "Aguacate",
+              "amount": "65 g"
+            }
+          ]
+        },
+        {
+          "name": "Merienda",
+          "items": [
+            {
+              "food": "Pan integral (de molde)",
+              "amount": "35 g"
+            },
+            {
+              "food": "Mantequilla de maní",
+              "amount": "25 g"
+            },
+            {
+              "food": "Guineo maduro",
+              "amount": "115 g"
+            }
+          ]
+        },
+        {
+          "name": "Cena",
+          "items": [
+            {
+              "food": "Pollo al horno",
+              "amount": "135 g"
+            },
+            {
+              "food": "Arroz integral cocido",
+              "amount": "165 g"
+            },
+            {
+              "food": "Auyama hervida",
+              "amount": "145 g"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Semanas 1–2 · Sábado",
+      "note": "Totales diarios aproximados: 2144 kcal · Proteína 183,5 g · Carbohidratos 240,5 g · Grasa 54,3 g.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
+      "meals": [
+        {
+          "name": "Desayuno",
+          "items": [
+            {
+              "food": "Pan integral (de molde)",
+              "amount": "65 g"
+            },
+            {
+              "food": "Mantequilla de maní",
+              "amount": "20 g"
+            },
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "210 g"
+            },
+            {
+              "food": "Manzana",
+              "amount": "140 g"
+            }
+          ]
+        },
+        {
+          "name": "Almuerzo",
+          "items": [
+            {
+              "food": "Carne de res magra a la plancha",
+              "amount": "180 g"
+            },
+            {
+              "food": "Arroz integral cocido",
+              "amount": "215 g"
+            },
+            {
+              "food": "Habichuelas negras guisadas",
+              "amount": "130 g"
+            },
+            {
+              "food": "Brócoli al vapor",
+              "amount": "120 g"
+            }
+          ]
+        },
+        {
+          "name": "Merienda",
+          "items": [
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "200 g"
+            },
+            {
+              "food": "Mango",
+              "amount": "170 g"
+            },
+            {
+              "food": "Almendras",
+              "amount": "10 g"
+            }
+          ]
+        },
+        {
+          "name": "Cena",
+          "items": [
+            {
+              "food": "Pechuga de pavo asada",
+              "amount": "175 g"
+            },
+            {
+              "food": "Mangú",
+              "amount": "195 g"
+            },
+            {
+              "food": "Repollo",
+              "amount": "120 g"
+            },
+            {
+              "food": "Tomate",
+              "amount": "110 g"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Remo inclinado con mancuernas",
+          "sets": "3",
+          "reps": "8",
+          "rest": "110 s",
+          "exercise": "remo-inclinado-con-mancuernas"
+        },
+        {
+          "name": "Jalón al pecho en máquina",
+          "sets": "3",
+          "reps": "8",
+          "rest": "105 s",
+          "exercise": "jalon-al-pecho-en-maquina"
+        },
+        {
+          "name": "Apertura posterior en máquina",
+          "sets": "2",
+          "reps": "10",
+          "rest": "75 s",
+          "exercise": "apertura-posterior-en-maquina"
+        },
+        {
+          "name": "Curl martillo",
+          "sets": "2",
+          "reps": "9",
+          "rest": "70 s",
+          "exercise": "curl-martillo",
+          "note": "Repite por cada lado."
+        }
+      ]
+    },
+    {
+      "label": "Semanas 1–2 · Domingo",
+      "note": "Totales diarios aproximados: 2112 kcal · Proteína 175,4 g · Carbohidratos 235,2 g · Grasa 56,5 g.\nDescanso. Retoma el entrenamiento en el próximo día de fuerza.",
+      "meals": [
+        {
+          "name": "Desayuno",
+          "items": [
+            {
+              "food": "Avena en hojuelas (cruda)",
+              "amount": "35 g"
+            },
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "250 g"
+            },
+            {
+              "food": "Lechosa",
+              "amount": "160 g"
+            },
+            {
+              "food": "Maní tostado",
+              "amount": "10 g"
+            }
+          ]
+        },
+        {
+          "name": "Almuerzo",
+          "items": [
+            {
+              "food": "Pollo al horno",
+              "amount": "185 g"
+            },
+            {
+              "food": "Plátano maduro hervido",
+              "amount": "215 g"
+            },
+            {
+              "food": "Repollo",
+              "amount": "155 g"
+            },
+            {
+              "food": "Tomate",
+              "amount": "90 g"
+            }
+          ]
+        },
+        {
+          "name": "Merienda",
+          "items": [
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "195 g"
+            },
+            {
+              "food": "Lechosa",
+              "amount": "195 g"
+            },
+            {
+              "food": "Granola",
+              "amount": "35 g"
+            }
+          ]
+        },
+        {
+          "name": "Cena",
+          "items": [
+            {
+              "food": "Pechuga de pollo a la plancha",
+              "amount": "170 g"
+            },
+            {
+              "food": "Moro de guandules",
+              "amount": "175 g"
+            },
+            {
+              "food": "Lechuga",
+              "amount": "95 g"
+            },
+            {
+              "food": "Tomate",
+              "amount": "110 g"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Semanas 3–4 · Lunes",
+      "note": "Totales diarios aproximados: 2271 kcal · Proteína 151,2 g · Carbohidratos 265,4 g · Grasa 74 g.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
+      "meals": [
+        {
+          "name": "Desayuno",
+          "items": [
+            {
+              "food": "Batata hervida",
+              "amount": "230 g"
+            },
+            {
+              "food": "Huevos revueltos",
+              "amount": "145 g"
+            },
+            {
+              "food": "Queso blanco / fresco",
+              "amount": "40 g"
+            },
+            {
+              "food": "China (naranja)",
+              "amount": "145 g"
+            }
+          ]
+        },
+        {
+          "name": "Almuerzo",
+          "items": [
+            {
+              "food": "Salmón al horno",
+              "amount": "175 g"
+            },
+            {
+              "food": "Batata hervida",
+              "amount": "265 g"
+            },
+            {
+              "food": "Brócoli al vapor",
+              "amount": "130 g"
+            },
+            {
+              "food": "Arroz integral cocido",
+              "amount": "115 g"
+            }
+          ]
+        },
+        {
+          "name": "Merienda",
+          "items": [
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "205 g"
+            },
+            {
+              "food": "Mango",
+              "amount": "155 g"
+            },
+            {
+              "food": "Almendras",
+              "amount": "20 g"
+            }
+          ]
+        },
+        {
+          "name": "Cena",
+          "items": [
+            {
+              "food": "Lomo de cerdo asado",
+              "amount": "160 g"
+            },
+            {
+              "food": "Yuca hervida",
+              "amount": "200 g"
+            },
+            {
+              "food": "Brócoli al vapor",
+              "amount": "130 g"
+            },
+            {
+              "food": "Tomate",
+              "amount": "110 g"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Prensa de piernas",
+          "sets": "3",
+          "reps": "9",
+          "rest": "120 s",
+          "exercise": "prensa-de-piernas"
+        },
+        {
+          "name": "Empuje de cadera con barra",
+          "sets": "3",
+          "reps": "9",
+          "rest": "120 s",
+          "exercise": "empuje-de-cadera-con-barra"
+        },
+        {
+          "name": "Zancada hacia atrás",
+          "sets": "2",
+          "reps": "9",
+          "rest": "90 s",
+          "exercise": "zancada-hacia-atras",
+          "note": "Repite por cada lado."
+        },
+        {
+          "name": "Pantorrilla en máquina sentado",
+          "sets": "2",
+          "reps": "11",
+          "rest": "70 s",
+          "exercise": "pantorrilla-en-maquina-sentado"
+        }
+      ]
+    },
+    {
+      "label": "Semanas 3–4 · Martes",
+      "note": "Totales diarios aproximados: 2178 kcal · Proteína 179,9 g · Carbohidratos 260,2 g · Grasa 51,7 g.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
+      "meals": [
+        {
+          "name": "Desayuno",
+          "items": [
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "290 g"
+            },
+            {
+              "food": "Granola",
+              "amount": "55 g"
+            },
+            {
+              "food": "Fresas",
+              "amount": "175 g"
+            },
+            {
+              "food": "Guineo maduro",
+              "amount": "100 g"
+            }
+          ]
+        },
+        {
+          "name": "Almuerzo",
+          "items": [
+            {
+              "food": "Tilapia a la plancha",
+              "amount": "195 g"
+            },
+            {
+              "food": "Moro de habichuelas negras",
+              "amount": "170 g"
+            },
+            {
+              "food": "Vainitas hervidas",
+              "amount": "125 g"
+            },
+            {
+              "food": "Aguacate",
+              "amount": "65 g"
+            }
+          ]
+        },
+        {
+          "name": "Merienda",
+          "items": [
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "200 g"
+            },
+            {
+              "food": "Lechosa",
+              "amount": "180 g"
+            },
+            {
+              "food": "Granola",
+              "amount": "35 g"
+            }
+          ]
+        },
+        {
+          "name": "Cena",
+          "items": [
+            {
+              "food": "Pechuga de pollo a la plancha",
+              "amount": "155 g"
+            },
+            {
+              "food": "Plátano verde hervido",
+              "amount": "195 g"
+            },
+            {
+              "food": "Brócoli al vapor",
+              "amount": "155 g"
+            },
+            {
+              "food": "Aguacate",
+              "amount": "65 g"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Press de pecho en máquina",
+          "sets": "3",
+          "reps": "9",
+          "rest": "115 s",
+          "exercise": "press-de-pecho-en-maquina"
+        },
+        {
+          "name": "Press de hombros con mancuernas",
+          "sets": "3",
+          "reps": "9",
+          "rest": "100 s",
+          "exercise": "press-de-hombros-con-mancuernas"
+        },
+        {
+          "name": "Apertura de pecho en máquina",
+          "sets": "2",
+          "reps": "11",
+          "rest": "75 s",
+          "exercise": "apertura-en-maquina"
+        },
+        {
+          "name": "Extensión de tríceps en máquina",
+          "sets": "2",
+          "reps": "11",
+          "rest": "70 s",
+          "exercise": "extension-de-triceps-en-maquina"
+        }
+      ]
+    },
+    {
+      "label": "Semanas 3–4 · Miércoles",
+      "note": "Totales diarios aproximados: 2287 kcal · Proteína 150,3 g · Carbohidratos 246,9 g · Grasa 82,6 g.\nRecuperación. Opcional: caminata suave según tolerancia; no es una sesión de fuerza.",
+      "meals": [
+        {
+          "name": "Desayuno",
+          "items": [
+            {
+              "food": "Yuca hervida",
+              "amount": "185 g"
+            },
+            {
+              "food": "Huevo hervido",
+              "amount": "125 g"
+            },
+            {
+              "food": "Aguacate",
+              "amount": "110 g"
+            },
+            {
+              "food": "Tomate",
+              "amount": "105 g"
+            }
+          ]
+        },
+        {
+          "name": "Almuerzo",
+          "items": [
+            {
+              "food": "Carne de res magra a la plancha",
+              "amount": "185 g"
+            },
+            {
+              "food": "Arroz integral cocido",
+              "amount": "220 g"
+            },
+            {
+              "food": "Habichuelas negras guisadas",
+              "amount": "120 g"
+            },
+            {
+              "food": "Brócoli al vapor",
+              "amount": "120 g"
+            }
+          ]
+        },
+        {
+          "name": "Merienda",
+          "items": [
+            {
+              "food": "Queso blanco / fresco",
+              "amount": "60 g"
+            },
+            {
+              "food": "Guayaba",
+              "amount": "130 g"
+            },
+            {
+              "food": "Pan integral (de molde)",
+              "amount": "35 g"
+            }
+          ]
+        },
+        {
+          "name": "Cena",
+          "items": [
+            {
+              "food": "Pollo al horno",
+              "amount": "135 g"
+            },
+            {
+              "food": "Arroz integral cocido",
+              "amount": "170 g"
+            },
+            {
+              "food": "Auyama hervida",
+              "amount": "150 g"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Semanas 3–4 · Jueves",
+      "note": "Totales diarios aproximados: 2240 kcal · Proteína 176,6 g · Carbohidratos 252,2 g · Grasa 64,6 g.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
+      "meals": [
+        {
+          "name": "Desayuno",
+          "items": [
+            {
+              "food": "Pan integral (de molde)",
+              "amount": "100 g"
+            },
+            {
+              "food": "Mantequilla de maní",
+              "amount": "25 g"
+            },
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "215 g"
+            },
+            {
+              "food": "Manzana",
+              "amount": "130 g"
+            }
+          ]
+        },
+        {
+          "name": "Almuerzo",
+          "items": [
+            {
+              "food": "Pollo al horno",
+              "amount": "195 g"
+            },
+            {
+              "food": "Plátano maduro hervido",
+              "amount": "220 g"
+            },
+            {
+              "food": "Repollo",
+              "amount": "145 g"
+            },
+            {
+              "food": "Tomate",
+              "amount": "90 g"
+            }
+          ]
+        },
+        {
+          "name": "Merienda",
+          "items": [
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "215 g"
+            },
+            {
+              "food": "Piña",
+              "amount": "155 g"
+            },
+            {
+              "food": "Almendras",
+              "amount": "10 g"
+            }
+          ]
+        },
+        {
+          "name": "Cena",
+          "items": [
+            {
+              "food": "Pechuga de pavo asada",
+              "amount": "160 g"
+            },
+            {
+              "food": "Mangú",
+              "amount": "200 g"
+            },
+            {
+              "food": "Repollo",
+              "amount": "125 g"
+            },
+            {
+              "food": "Tomate",
+              "amount": "115 g"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Sentadilla goblet",
+          "sets": "3",
+          "reps": "10",
+          "rest": "100 s",
+          "exercise": "sentadilla-goblet"
+        },
+        {
+          "name": "Extensión de cadera en máquina",
+          "sets": "3",
+          "reps": "9",
+          "rest": "90 s",
+          "exercise": "extension-de-cadera-en-maquina",
+          "note": "Repite por cada lado."
+        },
+        {
+          "name": "Abducción de cadera en máquina",
+          "sets": "2",
+          "reps": "13",
+          "rest": "75 s",
+          "exercise": "abduccion-en-maquina"
+        },
+        {
+          "name": "Pantorrilla en máquina de pie",
+          "sets": "2",
+          "reps": "11",
+          "rest": "80 s",
+          "exercise": "pantorrilla-en-maquina-de-pie"
+        }
+      ]
+    },
+    {
+      "label": "Semanas 3–4 · Viernes",
+      "note": "Totales diarios aproximados: 2264 kcal · Proteína 191,8 g · Carbohidratos 253,8 g · Grasa 62 g.\nRecuperación. Opcional: caminata suave según tolerancia; no es una sesión de fuerza.",
+      "meals": [
+        {
+          "name": "Desayuno",
+          "items": [
+            {
+              "food": "Avena en hojuelas (cruda)",
+              "amount": "75 g"
+            },
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "255 g"
+            },
+            {
+              "food": "Lechosa",
+              "amount": "160 g"
+            },
+            {
+              "food": "Maní tostado",
+              "amount": "30 g"
+            }
+          ]
+        },
+        {
+          "name": "Almuerzo",
+          "items": [
+            {
+              "food": "Tilapia a la plancha",
+              "amount": "210 g"
+            },
+            {
+              "food": "Yuca hervida",
+              "amount": "200 g"
+            },
+            {
+              "food": "Tomate",
+              "amount": "115 g"
+            },
+            {
+              "food": "Lechuga",
+              "amount": "80 g"
+            },
+            {
+              "food": "Aguacate",
+              "amount": "75 g"
+            }
+          ]
+        },
+        {
+          "name": "Merienda",
+          "items": [
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "245 g"
+            },
+            {
+              "food": "Manzana",
+              "amount": "155 g"
+            },
+            {
+              "food": "Maní tostado",
+              "amount": "25 g"
+            }
+          ]
+        },
+        {
+          "name": "Cena",
+          "items": [
+            {
+              "food": "Pechuga de pollo a la plancha",
+              "amount": "155 g"
+            },
+            {
+              "food": "Moro de guandules",
+              "amount": "175 g"
+            },
+            {
+              "food": "Lechuga",
+              "amount": "100 g"
+            },
+            {
+              "food": "Tomate",
+              "amount": "115 g"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Semanas 3–4 · Sábado",
+      "note": "Totales diarios aproximados: 2217 kcal · Proteína 154,9 g · Carbohidratos 268,9 g · Grasa 61,5 g.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
+      "meals": [
+        {
+          "name": "Desayuno",
+          "items": [
+            {
+              "food": "Avena en hojuelas (cruda)",
+              "amount": "65 g"
+            },
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "230 g"
+            },
+            {
+              "food": "Guineo maduro",
+              "amount": "135 g"
+            },
+            {
+              "food": "Almendras",
+              "amount": "10 g"
+            }
+          ]
+        },
+        {
+          "name": "Almuerzo",
+          "items": [
+            {
+              "food": "Muslo de pollo sin piel",
+              "amount": "190 g"
+            },
+            {
+              "food": "Papa hervida",
+              "amount": "225 g"
+            },
+            {
+              "food": "Habichuelas blancas guisadas",
+              "amount": "120 g"
+            },
+            {
+              "food": "Vainitas hervidas",
+              "amount": "120 g"
+            }
+          ]
+        },
+        {
+          "name": "Merienda",
+          "items": [
+            {
+              "food": "Pan integral (de molde)",
+              "amount": "80 g"
+            },
+            {
+              "food": "Queso blanco / fresco",
+              "amount": "45 g"
+            },
+            {
+              "food": "China (naranja)",
+              "amount": "150 g"
+            }
+          ]
+        },
+        {
+          "name": "Cena",
+          "items": [
+            {
+              "food": "Huevos revueltos",
+              "amount": "155 g"
+            },
+            {
+              "food": "Batata hervida",
+              "amount": "225 g"
+            },
+            {
+              "food": "Vainitas hervidas",
+              "amount": "130 g"
+            },
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "185 g"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Remo inclinado con mancuernas",
+          "sets": "3",
+          "reps": "9",
+          "rest": "110 s",
+          "exercise": "remo-inclinado-con-mancuernas"
+        },
+        {
+          "name": "Jalón al pecho en máquina",
+          "sets": "3",
+          "reps": "9",
+          "rest": "105 s",
+          "exercise": "jalon-al-pecho-en-maquina"
+        },
+        {
+          "name": "Apertura posterior en máquina",
+          "sets": "2",
+          "reps": "11",
+          "rest": "75 s",
+          "exercise": "apertura-posterior-en-maquina"
+        },
+        {
+          "name": "Curl martillo",
+          "sets": "2",
+          "reps": "10",
+          "rest": "70 s",
+          "exercise": "curl-martillo",
+          "note": "Repite por cada lado."
+        }
+      ]
+    },
+    {
+      "label": "Semanas 3–4 · Domingo",
+      "note": "Totales diarios aproximados: 2186 kcal · Proteína 141,3 g · Carbohidratos 297,3 g · Grasa 50 g.\nDescanso. Retoma el entrenamiento en el próximo día de fuerza.",
+      "meals": [
+        {
+          "name": "Desayuno",
+          "items": [
+            {
+              "food": "Mangú",
+              "amount": "155 g"
+            },
+            {
+              "food": "Huevo hervido",
+              "amount": "125 g"
+            },
+            {
+              "food": "Tomate",
+              "amount": "105 g"
+            },
+            {
+              "food": "China (naranja)",
+              "amount": "150 g"
+            }
+          ]
+        },
+        {
+          "name": "Almuerzo",
+          "items": [
+            {
+              "food": "Pechuga de pollo a la plancha",
+              "amount": "190 g"
+            },
+            {
+              "food": "Plátano verde hervido",
+              "amount": "225 g"
+            },
+            {
+              "food": "Habichuelas rojas guisadas",
+              "amount": "125 g"
+            },
+            {
+              "food": "Auyama hervida",
+              "amount": "120 g"
+            }
+          ]
+        },
+        {
+          "name": "Merienda",
+          "items": [
+            {
+              "food": "Leche descremada",
+              "amount": "300 g"
+            },
+            {
+              "food": "Guineo maduro",
+              "amount": "130 g"
+            },
+            {
+              "food": "Avena en hojuelas (cruda)",
+              "amount": "30 g"
+            }
+          ]
+        },
+        {
+          "name": "Cena",
+          "items": [
+            {
+              "food": "Lentejas cocidas",
+              "amount": "185 g"
+            },
+            {
+              "food": "Arroz integral cocido",
+              "amount": "135 g"
+            },
+            {
+              "food": "Huevo hervido",
+              "amount": "125 g"
+            },
+            {
+              "food": "Tomate",
+              "amount": "120 g"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Semanas 5–6 · Lunes",
+      "note": "Totales diarios aproximados: 2268 kcal · Proteína 142,4 g · Carbohidratos 240,5 g · Grasa 87,7 g.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
+      "meals": [
+        {
+          "name": "Desayuno",
+          "items": [
+            {
+              "food": "Yuca hervida",
+              "amount": "185 g"
+            },
+            {
+              "food": "Huevo hervido",
+              "amount": "130 g"
+            },
+            {
+              "food": "Aguacate",
+              "amount": "100 g"
+            },
+            {
+              "food": "Tomate",
+              "amount": "110 g"
+            }
+          ]
+        },
+        {
+          "name": "Almuerzo",
+          "items": [
+            {
+              "food": "Pollo al horno",
+              "amount": "200 g"
+            },
+            {
+              "food": "Plátano maduro hervido",
+              "amount": "200 g"
+            },
+            {
+              "food": "Repollo",
+              "amount": "145 g"
+            },
+            {
+              "food": "Tomate",
+              "amount": "95 g"
+            }
+          ]
+        },
+        {
+          "name": "Merienda",
+          "items": [
+            {
+              "food": "Pan integral (de molde)",
+              "amount": "35 g"
+            },
+            {
+              "food": "Queso blanco / fresco",
+              "amount": "45 g"
+            },
+            {
+              "food": "China (naranja)",
+              "amount": "155 g"
+            }
+          ]
+        },
+        {
+          "name": "Cena",
+          "items": [
+            {
+              "food": "Pollo al horno",
+              "amount": "155 g"
+            },
+            {
+              "food": "Arroz integral cocido",
+              "amount": "175 g"
+            },
+            {
+              "food": "Auyama hervida",
+              "amount": "150 g"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Prensa de piernas",
+          "sets": "4",
+          "reps": "10",
+          "rest": "120 s",
+          "exercise": "prensa-de-piernas"
+        },
+        {
+          "name": "Empuje de cadera con barra",
+          "sets": "3",
+          "reps": "10",
+          "rest": "120 s",
+          "exercise": "empuje-de-cadera-con-barra"
+        },
+        {
+          "name": "Zancada hacia atrás",
+          "sets": "2",
+          "reps": "10",
+          "rest": "90 s",
+          "exercise": "zancada-hacia-atras",
+          "note": "Repite por cada lado."
+        },
+        {
+          "name": "Pantorrilla en máquina sentado",
+          "sets": "2",
+          "reps": "12",
+          "rest": "70 s",
+          "exercise": "pantorrilla-en-maquina-sentado"
+        }
+      ]
+    },
+    {
+      "label": "Semanas 5–6 · Martes",
+      "note": "Totales diarios aproximados: 2181 kcal · Proteína 169,1 g · Carbohidratos 286,7 g · Grasa 48 g.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
+      "meals": [
+        {
+          "name": "Desayuno",
+          "items": [
+            {
+              "food": "Pan integral (de molde)",
+              "amount": "110 g"
+            },
+            {
+              "food": "Mantequilla de maní",
+              "amount": "25 g"
+            },
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "195 g"
+            },
+            {
+              "food": "Manzana",
+              "amount": "135 g"
+            }
+          ]
+        },
+        {
+          "name": "Almuerzo",
+          "items": [
+            {
+              "food": "Tilapia a la plancha",
+              "amount": "215 g"
+            },
+            {
+              "food": "Yuca hervida",
+              "amount": "185 g"
+            },
+            {
+              "food": "Tomate",
+              "amount": "115 g"
+            },
+            {
+              "food": "Lechuga",
+              "amount": "80 g"
+            },
+            {
+              "food": "Aguacate",
+              "amount": "75 g"
+            }
+          ]
+        },
+        {
+          "name": "Merienda",
+          "items": [
+            {
+              "food": "Leche descremada",
+              "amount": "280 g"
+            },
+            {
+              "food": "Guineo maduro",
+              "amount": "135 g"
+            },
+            {
+              "food": "Avena en hojuelas (cruda)",
+              "amount": "30 g"
+            }
+          ]
+        },
+        {
+          "name": "Cena",
+          "items": [
+            {
+              "food": "Pechuga de pavo asada",
+              "amount": "165 g"
+            },
+            {
+              "food": "Mangú",
+              "amount": "200 g"
+            },
+            {
+              "food": "Repollo",
+              "amount": "125 g"
+            },
+            {
+              "food": "Tomate",
+              "amount": "115 g"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Press de pecho en máquina",
+          "sets": "4",
+          "reps": "10",
+          "rest": "115 s",
+          "exercise": "press-de-pecho-en-maquina"
+        },
+        {
+          "name": "Press de hombros con mancuernas",
+          "sets": "3",
+          "reps": "10",
+          "rest": "100 s",
+          "exercise": "press-de-hombros-con-mancuernas"
+        },
+        {
+          "name": "Apertura de pecho en máquina",
+          "sets": "2",
+          "reps": "12",
+          "rest": "75 s",
+          "exercise": "apertura-en-maquina"
+        },
+        {
+          "name": "Extensión de tríceps en máquina",
+          "sets": "2",
+          "reps": "12",
+          "rest": "70 s",
+          "exercise": "extension-de-triceps-en-maquina"
+        }
+      ]
+    },
+    {
+      "label": "Semanas 5–6 · Miércoles",
+      "note": "Totales diarios aproximados: 2285 kcal · Proteína 191,5 g · Carbohidratos 230,5 g · Grasa 70,4 g.\nRecuperación. Opcional: caminata suave según tolerancia; no es una sesión de fuerza.",
+      "meals": [
+        {
+          "name": "Desayuno",
+          "items": [
+            {
+              "food": "Avena en hojuelas (cruda)",
+              "amount": "75 g"
+            },
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "260 g"
+            },
+            {
+              "food": "Lechosa",
+              "amount": "150 g"
+            },
+            {
+              "food": "Maní tostado",
+              "amount": "30 g"
+            }
+          ]
+        },
+        {
+          "name": "Almuerzo",
+          "items": [
+            {
+              "food": "Muslo de pollo sin piel",
+              "amount": "195 g"
+            },
+            {
+              "food": "Papa hervida",
+              "amount": "210 g"
+            },
+            {
+              "food": "Habichuelas blancas guisadas",
+              "amount": "120 g"
+            },
+            {
+              "food": "Vainitas hervidas",
+              "amount": "125 g"
+            }
+          ]
+        },
+        {
+          "name": "Merienda",
+          "items": [
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "185 g"
+            },
+            {
+              "food": "Fresas",
+              "amount": "165 g"
+            },
+            {
+              "food": "Maní tostado",
+              "amount": "30 g"
+            }
+          ]
+        },
+        {
+          "name": "Cena",
+          "items": [
+            {
+              "food": "Pechuga de pollo a la plancha",
+              "amount": "160 g"
+            },
+            {
+              "food": "Moro de guandules",
+              "amount": "180 g"
+            },
+            {
+              "food": "Lechuga",
+              "amount": "100 g"
+            },
+            {
+              "food": "Tomate",
+              "amount": "115 g"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Semanas 5–6 · Jueves",
+      "note": "Totales diarios aproximados: 2227 kcal · Proteína 160 g · Carbohidratos 287,4 g · Grasa 52,2 g.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
+      "meals": [
+        {
+          "name": "Desayuno",
+          "items": [
+            {
+              "food": "Avena en hojuelas (cruda)",
+              "amount": "65 g"
+            },
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "230 g"
+            },
+            {
+              "food": "Guineo maduro",
+              "amount": "125 g"
+            },
+            {
+              "food": "Almendras",
+              "amount": "10 g"
+            }
+          ]
+        },
+        {
+          "name": "Almuerzo",
+          "items": [
+            {
+              "food": "Pechuga de pollo a la plancha",
+              "amount": "195 g"
+            },
+            {
+              "food": "Plátano verde hervido",
+              "amount": "210 g"
+            },
+            {
+              "food": "Habichuelas rojas guisadas",
+              "amount": "130 g"
+            },
+            {
+              "food": "Auyama hervida",
+              "amount": "125 g"
+            }
+          ]
+        },
+        {
+          "name": "Merienda",
+          "items": [
+            {
+              "food": "Pan integral (de molde)",
+              "amount": "60 g"
+            },
+            {
+              "food": "Mantequilla de maní",
+              "amount": "20 g"
+            },
+            {
+              "food": "Guineo maduro",
+              "amount": "120 g"
+            }
+          ]
+        },
+        {
+          "name": "Cena",
+          "items": [
+            {
+              "food": "Huevos revueltos",
+              "amount": "160 g"
+            },
+            {
+              "food": "Batata hervida",
+              "amount": "230 g"
+            },
+            {
+              "food": "Vainitas hervidas",
+              "amount": "135 g"
+            },
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "185 g"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Sentadilla goblet",
+          "sets": "4",
+          "reps": "11",
+          "rest": "100 s",
+          "exercise": "sentadilla-goblet"
+        },
+        {
+          "name": "Extensión de cadera en máquina",
+          "sets": "3",
+          "reps": "10",
+          "rest": "90 s",
+          "exercise": "extension-de-cadera-en-maquina",
+          "note": "Repite por cada lado."
+        },
+        {
+          "name": "Abducción de cadera en máquina",
+          "sets": "2",
+          "reps": "14",
+          "rest": "75 s",
+          "exercise": "abduccion-en-maquina"
+        },
+        {
+          "name": "Pantorrilla en máquina de pie",
+          "sets": "2",
+          "reps": "12",
+          "rest": "80 s",
+          "exercise": "pantorrilla-en-maquina-de-pie"
+        }
+      ]
+    },
+    {
+      "label": "Semanas 5–6 · Viernes",
+      "note": "Totales diarios aproximados: 2270 kcal · Proteína 131,7 g · Carbohidratos 269,5 g · Grasa 78,4 g.\nRecuperación. Opcional: caminata suave según tolerancia; no es una sesión de fuerza.",
+      "meals": [
+        {
+          "name": "Desayuno",
+          "items": [
+            {
+              "food": "Mangú",
+              "amount": "220 g"
+            },
+            {
+              "food": "Huevo hervido",
+              "amount": "130 g"
+            },
+            {
+              "food": "Tomate",
+              "amount": "95 g"
+            },
+            {
+              "food": "China (naranja)",
+              "amount": "150 g"
+            }
+          ]
+        },
+        {
+          "name": "Almuerzo",
+          "items": [
+            {
+              "food": "Pollo guisado",
+              "amount": "200 g"
+            },
+            {
+              "food": "Moro de habichuelas rojas",
+              "amount": "220 g"
+            },
+            {
+              "food": "Repollo",
+              "amount": "145 g"
+            },
+            {
+              "food": "Tomate",
+              "amount": "80 g"
+            }
+          ]
+        },
+        {
+          "name": "Merienda",
+          "items": [
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "190 g"
+            },
+            {
+              "food": "Mango",
+              "amount": "160 g"
+            },
+            {
+              "food": "Almendras",
+              "amount": "10 g"
+            }
+          ]
+        },
+        {
+          "name": "Cena",
+          "items": [
+            {
+              "food": "Lentejas cocidas",
+              "amount": "190 g"
+            },
+            {
+              "food": "Arroz integral cocido",
+              "amount": "150 g"
+            },
+            {
+              "food": "Huevo hervido",
+              "amount": "125 g"
+            },
+            {
+              "food": "Tomate",
+              "amount": "125 g"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Semanas 5–6 · Sábado",
+      "note": "Totales diarios aproximados: 2217 kcal · Proteína 162,7 g · Carbohidratos 242,1 g · Grasa 70,4 g.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
+      "meals": [
+        {
+          "name": "Desayuno",
+          "items": [
+            {
+              "food": "Pan integral (de molde)",
+              "amount": "65 g"
+            },
+            {
+              "food": "Huevos revueltos",
+              "amount": "135 g"
+            },
+            {
+              "food": "Aguacate",
+              "amount": "90 g"
+            },
+            {
+              "food": "Piña",
+              "amount": "135 g"
+            }
+          ]
+        },
+        {
+          "name": "Almuerzo",
+          "items": [
+            {
+              "food": "Lomo de cerdo asado",
+              "amount": "185 g"
+            },
+            {
+              "food": "Arroz blanco hervido (sin aceite)",
+              "amount": "195 g"
+            },
+            {
+              "food": "Guandules guisados",
+              "amount": "135 g"
+            },
+            {
+              "food": "Brócoli al vapor",
+              "amount": "110 g"
+            }
+          ]
+        },
+        {
+          "name": "Merienda",
+          "items": [
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "185 g"
+            },
+            {
+              "food": "Lechosa",
+              "amount": "180 g"
+            },
+            {
+              "food": "Granola",
+              "amount": "35 g"
+            }
+          ]
+        },
+        {
+          "name": "Cena",
+          "items": [
+            {
+              "food": "Carne de res magra a la plancha",
+              "amount": "145 g"
+            },
+            {
+              "food": "Papa hervida",
+              "amount": "215 g"
+            },
+            {
+              "food": "Repollo",
+              "amount": "145 g"
+            },
+            {
+              "food": "Aguacate",
+              "amount": "60 g"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Remo inclinado con mancuernas",
+          "sets": "4",
+          "reps": "10",
+          "rest": "110 s",
+          "exercise": "remo-inclinado-con-mancuernas"
+        },
+        {
+          "name": "Jalón al pecho en máquina",
+          "sets": "3",
+          "reps": "10",
+          "rest": "105 s",
+          "exercise": "jalon-al-pecho-en-maquina"
+        },
+        {
+          "name": "Apertura posterior en máquina",
+          "sets": "2",
+          "reps": "12",
+          "rest": "75 s",
+          "exercise": "apertura-posterior-en-maquina"
+        },
+        {
+          "name": "Curl martillo",
+          "sets": "2",
+          "reps": "11",
+          "rest": "70 s",
+          "exercise": "curl-martillo",
+          "note": "Repite por cada lado."
+        }
+      ]
+    },
+    {
+      "label": "Semanas 5–6 · Domingo",
+      "note": "Totales diarios aproximados: 2191 kcal · Proteína 170,8 g · Carbohidratos 241,8 g · Grasa 63,8 g.\nDescanso. Retoma el entrenamiento en el próximo día de fuerza.",
+      "meals": [
+        {
+          "name": "Desayuno",
+          "items": [
+            {
+              "food": "Plátano verde hervido",
+              "amount": "215 g"
+            },
+            {
+              "food": "Huevo hervido",
+              "amount": "130 g"
+            },
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "120 g"
+            },
+            {
+              "food": "Lechosa",
+              "amount": "120 g"
+            }
+          ]
+        },
+        {
+          "name": "Almuerzo",
+          "items": [
+            {
+              "food": "Pechuga de pavo asada",
+              "amount": "185 g"
+            },
+            {
+              "food": "Moro de guandules",
+              "amount": "210 g"
+            },
+            {
+              "food": "Vainitas hervidas",
+              "amount": "130 g"
+            },
+            {
+              "food": "Aguacate",
+              "amount": "60 g"
+            }
+          ]
+        },
+        {
+          "name": "Merienda",
+          "items": [
+            {
+              "food": "Queso blanco / fresco",
+              "amount": "55 g"
+            },
+            {
+              "food": "Guayaba",
+              "amount": "135 g"
+            },
+            {
+              "food": "Pan integral (de molde)",
+              "amount": "35 g"
+            }
+          ]
+        },
+        {
+          "name": "Cena",
+          "items": [
+            {
+              "food": "Tilapia a la plancha",
+              "amount": "180 g"
+            },
+            {
+              "food": "Papa hervida",
+              "amount": "210 g"
+            },
+            {
+              "food": "Auyama hervida",
+              "amount": "145 g"
+            },
+            {
+              "food": "Aguacate",
+              "amount": "90 g"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Semanas 7–8 · Lunes",
+      "note": "Totales diarios aproximados: 2190 kcal · Proteína 186,1 g · Carbohidratos 267,7 g · Grasa 42,5 g.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
+      "meals": [
+        {
+          "name": "Desayuno",
+          "items": [
+            {
+              "food": "Avena en hojuelas (cruda)",
+              "amount": "75 g"
+            },
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "240 g"
+            },
+            {
+              "food": "Lechosa",
+              "amount": "150 g"
+            },
+            {
+              "food": "Maní tostado",
+              "amount": "10 g"
+            }
+          ]
+        },
+        {
+          "name": "Almuerzo",
+          "items": [
+            {
+              "food": "Pechuga de pollo a la plancha",
+              "amount": "180 g"
+            },
+            {
+              "food": "Plátano verde hervido",
+              "amount": "215 g"
+            },
+            {
+              "food": "Habichuelas rojas guisadas",
+              "amount": "130 g"
+            },
+            {
+              "food": "Auyama hervida",
+              "amount": "125 g"
+            }
+          ]
+        },
+        {
+          "name": "Merienda",
+          "items": [
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "190 g"
+            },
+            {
+              "food": "Lechosa",
+              "amount": "185 g"
+            },
+            {
+              "food": "Granola",
+              "amount": "35 g"
+            }
+          ]
+        },
+        {
+          "name": "Cena",
+          "items": [
+            {
+              "food": "Pechuga de pollo a la plancha",
+              "amount": "160 g"
+            },
+            {
+              "food": "Moro de guandules",
+              "amount": "180 g"
+            },
+            {
+              "food": "Lechuga",
+              "amount": "105 g"
+            },
+            {
+              "food": "Tomate",
+              "amount": "105 g"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Prensa de piernas",
+          "sets": "2",
+          "reps": "8",
+          "rest": "120 s",
+          "exercise": "prensa-de-piernas"
+        },
+        {
+          "name": "Empuje de cadera con barra",
+          "sets": "2",
+          "reps": "8",
+          "rest": "120 s",
+          "exercise": "empuje-de-cadera-con-barra"
+        },
+        {
+          "name": "Zancada hacia atrás",
+          "sets": "2",
+          "reps": "8",
+          "rest": "90 s",
+          "exercise": "zancada-hacia-atras",
+          "note": "Repite por cada lado."
+        },
+        {
+          "name": "Pantorrilla en máquina sentado",
+          "sets": "2",
+          "reps": "10",
+          "rest": "70 s",
+          "exercise": "pantorrilla-en-maquina-sentado"
+        }
+      ]
+    },
+    {
+      "label": "Semanas 7–8 · Martes",
+      "note": "Totales diarios aproximados: 2097 kcal · Proteína 136,1 g · Carbohidratos 235,8 g · Grasa 72,6 g.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
+      "meals": [
+        {
+          "name": "Desayuno",
+          "items": [
+            {
+              "food": "Avena en hojuelas (cruda)",
+              "amount": "35 g"
+            },
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "215 g"
+            },
+            {
+              "food": "Guineo maduro",
+              "amount": "130 g"
+            },
+            {
+              "food": "Almendras",
+              "amount": "10 g"
+            }
+          ]
+        },
+        {
+          "name": "Almuerzo",
+          "items": [
+            {
+              "food": "Pollo guisado",
+              "amount": "185 g"
+            },
+            {
+              "food": "Moro de habichuelas rojas",
+              "amount": "220 g"
+            },
+            {
+              "food": "Repollo",
+              "amount": "150 g"
+            },
+            {
+              "food": "Tomate",
+              "amount": "80 g"
+            }
+          ]
+        },
+        {
+          "name": "Merienda",
+          "items": [
+            {
+              "food": "Queso blanco / fresco",
+              "amount": "55 g"
+            },
+            {
+              "food": "Guayaba",
+              "amount": "135 g"
+            },
+            {
+              "food": "Pan integral (de molde)",
+              "amount": "45 g"
+            }
+          ]
+        },
+        {
+          "name": "Cena",
+          "items": [
+            {
+              "food": "Huevos revueltos",
+              "amount": "160 g"
+            },
+            {
+              "food": "Batata hervida",
+              "amount": "235 g"
+            },
+            {
+              "food": "Vainitas hervidas",
+              "amount": "135 g"
+            },
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "175 g"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Press de pecho en máquina",
+          "sets": "2",
+          "reps": "8",
+          "rest": "115 s",
+          "exercise": "press-de-pecho-en-maquina"
+        },
+        {
+          "name": "Press de hombros con mancuernas",
+          "sets": "2",
+          "reps": "8",
+          "rest": "100 s",
+          "exercise": "press-de-hombros-con-mancuernas"
+        },
+        {
+          "name": "Apertura de pecho en máquina",
+          "sets": "2",
+          "reps": "10",
+          "rest": "75 s",
+          "exercise": "apertura-en-maquina"
+        },
+        {
+          "name": "Extensión de tríceps en máquina",
+          "sets": "2",
+          "reps": "10",
+          "rest": "70 s",
+          "exercise": "extension-de-triceps-en-maquina"
+        }
+      ]
+    },
+    {
+      "label": "Semanas 7–8 · Miércoles",
+      "note": "Totales diarios aproximados: 2198 kcal · Proteína 144,8 g · Carbohidratos 270,8 g · Grasa 62,4 g.\nRecuperación. Opcional: caminata suave según tolerancia; no es una sesión de fuerza.",
+      "meals": [
+        {
+          "name": "Desayuno",
+          "items": [
+            {
+              "food": "Mangú",
+              "amount": "190 g"
+            },
+            {
+              "food": "Huevo hervido",
+              "amount": "120 g"
+            },
+            {
+              "food": "Tomate",
+              "amount": "95 g"
+            },
+            {
+              "food": "China (naranja)",
+              "amount": "155 g"
+            }
+          ]
+        },
+        {
+          "name": "Almuerzo",
+          "items": [
+            {
+              "food": "Lomo de cerdo asado",
+              "amount": "175 g"
+            },
+            {
+              "food": "Arroz blanco hervido (sin aceite)",
+              "amount": "200 g"
+            },
+            {
+              "food": "Guandules guisados",
+              "amount": "135 g"
+            },
+            {
+              "food": "Brócoli al vapor",
+              "amount": "115 g"
+            }
+          ]
+        },
+        {
+          "name": "Merienda",
+          "items": [
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "200 g"
+            },
+            {
+              "food": "Piña",
+              "amount": "160 g"
+            },
+            {
+              "food": "Almendras",
+              "amount": "10 g"
+            }
+          ]
+        },
+        {
+          "name": "Cena",
+          "items": [
+            {
+              "food": "Lentejas cocidas",
+              "amount": "190 g"
+            },
+            {
+              "food": "Arroz integral cocido",
+              "amount": "145 g"
+            },
+            {
+              "food": "Huevo hervido",
+              "amount": "130 g"
+            },
+            {
+              "food": "Tomate",
+              "amount": "115 g"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Semanas 7–8 · Jueves",
+      "note": "Totales diarios aproximados: 2151 kcal · Proteína 167,2 g · Carbohidratos 223,5 g · Grasa 70,5 g.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
+      "meals": [
+        {
+          "name": "Desayuno",
+          "items": [
+            {
+              "food": "Pan integral (de molde)",
+              "amount": "75 g"
+            },
+            {
+              "food": "Huevos revueltos",
+              "amount": "125 g"
+            },
+            {
+              "food": "Aguacate",
+              "amount": "90 g"
+            },
+            {
+              "food": "Piña",
+              "amount": "135 g"
+            }
+          ]
+        },
+        {
+          "name": "Almuerzo",
+          "items": [
+            {
+              "food": "Pechuga de pavo asada",
+              "amount": "175 g"
+            },
+            {
+              "food": "Moro de guandules",
+              "amount": "235 g"
+            },
+            {
+              "food": "Vainitas hervidas",
+              "amount": "130 g"
+            },
+            {
+              "food": "Aguacate",
+              "amount": "65 g"
+            }
+          ]
+        },
+        {
+          "name": "Merienda",
+          "items": [
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "230 g"
+            },
+            {
+              "food": "Manzana",
+              "amount": "160 g"
+            },
+            {
+              "food": "Maní tostado",
+              "amount": "10 g"
+            }
+          ]
+        },
+        {
+          "name": "Cena",
+          "items": [
+            {
+              "food": "Carne de res magra a la plancha",
+              "amount": "150 g"
+            },
+            {
+              "food": "Papa hervida",
+              "amount": "220 g"
+            },
+            {
+              "food": "Repollo",
+              "amount": "150 g"
+            },
+            {
+              "food": "Aguacate",
+              "amount": "55 g"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Sentadilla goblet",
+          "sets": "2",
+          "reps": "9",
+          "rest": "100 s",
+          "exercise": "sentadilla-goblet"
+        },
+        {
+          "name": "Extensión de cadera en máquina",
+          "sets": "2",
+          "reps": "8",
+          "rest": "90 s",
+          "exercise": "extension-de-cadera-en-maquina",
+          "note": "Repite por cada lado."
+        },
+        {
+          "name": "Abducción de cadera en máquina",
+          "sets": "2",
+          "reps": "12",
+          "rest": "75 s",
+          "exercise": "abduccion-en-maquina"
+        },
+        {
+          "name": "Pantorrilla en máquina de pie",
+          "sets": "2",
+          "reps": "10",
+          "rest": "80 s",
+          "exercise": "pantorrilla-en-maquina-de-pie"
+        }
+      ]
+    },
+    {
+      "label": "Semanas 7–8 · Viernes",
+      "note": "Totales diarios aproximados: 2171 kcal · Proteína 169,8 g · Carbohidratos 256,1 g · Grasa 53,9 g.\nRecuperación. Opcional: caminata suave según tolerancia; no es una sesión de fuerza.",
+      "meals": [
+        {
+          "name": "Desayuno",
+          "items": [
+            {
+              "food": "Plátano verde hervido",
+              "amount": "220 g"
+            },
+            {
+              "food": "Huevo hervido",
+              "amount": "120 g"
+            },
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "120 g"
+            },
+            {
+              "food": "Lechosa",
+              "amount": "125 g"
+            }
+          ]
+        },
+        {
+          "name": "Almuerzo",
+          "items": [
+            {
+              "food": "Pechuga de pavo asada",
+              "amount": "180 g"
+            },
+            {
+              "food": "Pasta cocida",
+              "amount": "215 g"
+            },
+            {
+              "food": "Auyama hervida",
+              "amount": "135 g"
+            },
+            {
+              "food": "Aguacate",
+              "amount": "70 g"
+            }
+          ]
+        },
+        {
+          "name": "Merienda",
+          "items": [
+            {
+              "food": "Pan integral (de molde)",
+              "amount": "40 g"
+            },
+            {
+              "food": "Queso blanco / fresco",
+              "amount": "50 g"
+            },
+            {
+              "food": "China (naranja)",
+              "amount": "160 g"
+            }
+          ]
+        },
+        {
+          "name": "Cena",
+          "items": [
+            {
+              "food": "Tilapia a la plancha",
+              "amount": "185 g"
+            },
+            {
+              "food": "Papa hervida",
+              "amount": "215 g"
+            },
+            {
+              "food": "Auyama hervida",
+              "amount": "150 g"
+            },
+            {
+              "food": "Aguacate",
+              "amount": "85 g"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Semanas 7–8 · Sábado",
+      "note": "Totales diarios aproximados: 2133 kcal · Proteína 156,4 g · Carbohidratos 286,9 g · Grasa 48,2 g.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
+      "meals": [
+        {
+          "name": "Desayuno",
+          "items": [
+            {
+              "food": "Avena en hojuelas (cruda)",
+              "amount": "35 g"
+            },
+            {
+              "food": "Leche descremada",
+              "amount": "250 g"
+            },
+            {
+              "food": "Mango",
+              "amount": "120 g"
+            },
+            {
+              "food": "Mantequilla de maní",
+              "amount": "20 g"
+            }
+          ]
+        },
+        {
+          "name": "Almuerzo",
+          "items": [
+            {
+              "food": "Pechuga de pollo a la plancha",
+              "amount": "175 g"
+            },
+            {
+              "food": "Arroz blanco (con aceite)",
+              "amount": "165 g"
+            },
+            {
+              "food": "Habichuelas rojas guisadas",
+              "amount": "130 g"
+            },
+            {
+              "food": "Repollo",
+              "amount": "120 g"
+            },
+            {
+              "food": "Aguacate",
+              "amount": "60 g"
+            }
+          ]
+        },
+        {
+          "name": "Merienda",
+          "items": [
+            {
+              "food": "Leche descremada",
+              "amount": "285 g"
+            },
+            {
+              "food": "Guineo maduro",
+              "amount": "135 g"
+            },
+            {
+              "food": "Avena en hojuelas (cruda)",
+              "amount": "35 g"
+            }
+          ]
+        },
+        {
+          "name": "Cena",
+          "items": [
+            {
+              "food": "Tilapia a la plancha",
+              "amount": "180 g"
+            },
+            {
+              "food": "Plátano maduro hervido",
+              "amount": "210 g"
+            },
+            {
+              "food": "Vainitas hervidas",
+              "amount": "130 g"
+            },
+            {
+              "food": "Aguacate",
+              "amount": "70 g"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Remo inclinado con mancuernas",
+          "sets": "2",
+          "reps": "8",
+          "rest": "110 s",
+          "exercise": "remo-inclinado-con-mancuernas"
+        },
+        {
+          "name": "Jalón al pecho en máquina",
+          "sets": "2",
+          "reps": "8",
+          "rest": "105 s",
+          "exercise": "jalon-al-pecho-en-maquina"
+        },
+        {
+          "name": "Apertura posterior en máquina",
+          "sets": "2",
+          "reps": "10",
+          "rest": "75 s",
+          "exercise": "apertura-posterior-en-maquina"
+        },
+        {
+          "name": "Curl martillo",
+          "sets": "2",
+          "reps": "9",
+          "rest": "70 s",
+          "exercise": "curl-martillo",
+          "note": "Repite por cada lado."
+        }
+      ]
+    },
+    {
+      "label": "Semanas 7–8 · Domingo",
+      "note": "Totales diarios aproximados: 2111 kcal · Proteína 148 g · Carbohidratos 238,6 g · Grasa 64,2 g.\nDescanso. Retoma el entrenamiento en el próximo día de fuerza.",
+      "meals": [
+        {
+          "name": "Desayuno",
+          "items": [
+            {
+              "food": "Batata hervida",
+              "amount": "240 g"
+            },
+            {
+              "food": "Huevos revueltos",
+              "amount": "135 g"
+            },
+            {
+              "food": "Queso blanco / fresco",
+              "amount": "40 g"
+            },
+            {
+              "food": "China (naranja)",
+              "amount": "150 g"
+            }
+          ]
+        },
+        {
+          "name": "Almuerzo",
+          "items": [
+            {
+              "food": "Salmón al horno",
+              "amount": "165 g"
+            },
+            {
+              "food": "Batata hervida",
+              "amount": "250 g"
+            },
+            {
+              "food": "Brócoli al vapor",
+              "amount": "135 g"
+            },
+            {
+              "food": "Arroz integral cocido",
+              "amount": "120 g"
+            }
+          ]
+        },
+        {
+          "name": "Merienda",
+          "items": [
+            {
+              "food": "Yogur griego natural (descremado)",
+              "amount": "190 g"
+            },
+            {
+              "food": "Fresas",
+              "amount": "165 g"
+            },
+            {
+              "food": "Maní tostado",
+              "amount": "10 g"
+            }
+          ]
+        },
+        {
+          "name": "Cena",
+          "items": [
+            {
+              "food": "Atún en agua (escurrido)",
+              "amount": "155 g"
+            },
+            {
+              "food": "Pasta cocida",
+              "amount": "190 g"
+            },
+            {
+              "food": "Aguacate",
+              "amount": "75 g"
+            },
+            {
+              "food": "Tomate",
+              "amount": "105 g"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
