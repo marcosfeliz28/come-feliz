@@ -1,0 +1,327 @@
+Gemini · Consulta abierta de Come Feliz · 2026-12-07
+Fuente: https://gemini.google.com/u/1/app/166da5fa16a7f1c3
+Respuesta visible completa; segunda opinión sin verificación directa de la app.
+
+1. Lectura de archivos, lo no comprobado y observación histórica vs. hecho verificado hoy
+
+Pude leer íntegramente los tres archivos adjuntos de esta consulta:
+
+01-CONSULTA-Y-AREAS.txt (consulta abierta del 7 de diciembre de 2026, extractos de Anexos 1 y 3, y Anexo 2 sobre benchmark de cobro, mercado y tiendas)
+.   
+01-CONSULTA-Y-AREAS.txt
+
+02-MACROS-RUTINA-PLANES-SUPLEMENTOS.txt (extractos de Anexo 4a sobre diseño y UX de Macros, resúmenes defensivos de Anexos 4b y 4c, e índice y contexto de Anexo 4d sobre Suplementos)
+.   
+02-MACROS-RUTINA-PLANES-SUPLEMENTOS.txt
+
+03-SEGURIDAD-Y-PRIVACIDAD.txt (resúmenes defensivos externos de Anexos 5a y 5b sobre seguridad y privacidad)
+.   
+03-SEGURIDAD-Y-PRIVACIDAD.txt
+
+Lo que no se pudo comprobar:
+
+El código fuente real del cliente móvil (Expo/React Native), del servidor (Cloudflare Worker con D1/R2) y de la Central (Electron), así como las pantallas renderizadas o capturas actuales de Rutina, Progreso, Chat, Central, accesibilidad ES/EN y memoria en un equipo ZTE de gama baja
+.   
+01-CONSULTA-Y-AREAS.txt
++ 2
+
+Las consolas activas de Apple App Store Connect, Google Play Console y RevenueCat (que aún no existen o no están certificadas en los extractos), ni la confirmación oficial de precios en DOP o aprobaciones legales/médicas/de tienda
+.   
+LEVANTAMIENTO-AREAS-Y-COBRO.md
++ 2
+
+Los textos truncados al final de los extractos de UX (por ejemplo, el cierre de U8 en el Anexo 4a) y los detalles internos omitidos por seguridad/anonimización en los resúmenes defensivos
+.   
+02-MACROS-RUTINA-PLANES-SUPLEMENTOS.txt
++ 1
+
+Observación histórica vs. hecho verificado hoy (7 de diciembre de 2026):
+
+Hecho verificado hoy: Come Feliz es una app móvil (Expo/React Native, Android/iOS) con servidor (Cloudflare Worker, D1/R2) y escritorio «la Central» (Electron) con dos coaches; rigen las decisiones aprobadas (10 productos, retos de 28 días, Macros Básica gratis, Macros Avanzada con 10 análisis de fotos IA, Rutina gratis hasta que existan programas del equipo de coaching, Versión completa e inclusión sin anuncios mientras haya plan con coach activo, ajuste cada 28 días, entrega en 2 días laborables tras pago y formulario completo contando feriados L–V, horario de atención L–V 9–18 y sábado 9–12 hora RD con domingo libre, seguimiento por chat en la app, cobro solo en app por ahora, suplementos solo con evidencia fuerte/moderada sin frases negativas, sustancias peligrosas sin «Lo tomo» y sin prometer resultados ni perder compras/datos)
+.   
+01-CONSULTA-Y-AREAS.txt
+
+Observación histórica: hallazgos y estados previos documentados en los anexos —como escaleras antiguas de pago, duraciones o referencias anteriores en borradores/auditorías, vistas previas o comportamientos de pruebas anteriores, y datos de mercado/tiendas de la fecha de investigación— que no prevalecen sobre las decisiones aprobadas ni sustituyen una verificación en vivo del binario actual
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+2. Auditoría priorizada de la aplicación
+
+Alta prioridad · Esfuerzo grande · MODIFICAR — Alinear navegación, arquitectura y etiquetas de Macros, Rutina, Planes/Retos y Coach con las decisiones aprobadas
+.
+
+Impacto para público dominicano/latino: evita que una persona que busca registrar comida o entrenar gratis se tope con muros o nombres confusos, y hace que quien busca un reto de 28 días o un plan con coach entienda qué compra y cómo se atiende
+.   
+LEVANTAMIENTO-AREAS-Y-COBRO.md
++ 1
+
+Cambio mínimo recomendado: separar con claridad en la UI el flujo de retos de 28 días (Reto Secado y Reto Aumento) del flujo de planes con coach (Plan completo 1, 2 y 3 meses; Glúteos 1, 2 y 3 meses al 15 % menos que la duración equivalente del Plan completo sin publicar cifras en texto; Solo rutina y Solo dieta de 1 mes), unificar el seguimiento en el chat de la app bajo el horario L–V 9–18 y sábado 9–12 (hora RD, domingo libre), evitar que el interruptor visual de pantalla se confunda con el nivel de pago y mantener Rutina gratis hasta que existan los programas del equipo de coaching
+.   
+LEVANTAMIENTO-AREAS-Y-COBRO.md
++ 2
+
+Prueba de aceptación: comprobar en un recorrido de navegación que los 10 productos tienen alcance y duración coherentes, que la distinción entre reto de 28 días y plan con coach es explícita, que el chat de planes es el canal de seguimiento y que el horario y plazo de 2 días laborables (lun–vie contando feriados) coinciden en todas las vistas
+.   
+LEVANTAMIENTO-AREAS-Y-COBRO.md
++ 2
+
+Supuesto: se asume que las pantallas y menús actuales permiten separar estas vistas y etiquetas sin alterar las reglas de negocio ya fijadas
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Alta prioridad · Esfuerzo medio · CORREGIR — Eliminar contradicciones de tienda, estados apagados o de prueba y promesas no aprobadas en fichas y checkout
+.
+
+Impacto para público dominicano/latino: protege la confianza del usuario ante cobros en tienda y evita expectativas falsas sobre horarios, canales o resultados garantizados
+.   
+LEVANTAMIENTO-AREAS-Y-COBRO.md
++ 2
+
+Cambio mínimo recomendado: retirar o desactivar en la compilación de tienda cualquier función o ejemplo inactivo que induzca a engaño, asegurar que la compra se realice dentro de la app (Apple/Google), mostrar de forma transparente los plazos y horarios vigentes (2 días laborables desde pago y formulario completo, lun–vie contando feriados; atención L–V 9–18 y sábado 9–12, hora RD, domingo libre), no publicar cifras de descuento en texto para Glúteos y mantener el lenguaje sin promesas médicas ni de resultados
+.   
+LEVANTAMIENTO-AREAS-Y-COBRO.md
++ 3
+
+Prueba de aceptación: revisar las pantallas de catálogo, ficha de producto, checkout y textos legales/informativos para confirmar que no hay funciones apagadas anunciadas como activas, que el cobro es dentro de la app, que el horario y entrega coinciden y que no aparecen promesas de resultados ni cifras prohibidas en texto
+.   
+LEVANTAMIENTO-AREAS-Y-COBRO.md
++ 3
+
+Supuesto: se asume que las flags de compilación y los textos de tienda/checkout se gestionan desde configuración centralizada antes del envío
+.   
+LEVANTAMIENTO-AREAS-Y-COBRO.md
++ 2
+
+Alta prioridad · Esfuerzo medio · CORREGIR — Garantizar seguridad, privacidad y no pérdida de compras ni datos en planes, chat, Central y borrado de cuenta
+.
+
+Impacto para público dominicano/latino: genera seguridad al compartir datos de salud, fotos de chequeo o historial personal, y evita frustración si el usuario cambia de equipo, restaura compras o solicita borrar su cuenta
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Cambio mínimo recomendado: verificar separación estricta de sesiones y permisos entre usuarios y las dos coaches, aplicar acceso mínimo y retención definida a chats, fotos de chequeo y PDFs, evitar usar «cifrado» en textos públicos si no corresponde al transporte y tratamiento real, no incluir datos médicos en notificaciones, permitir borrado de cuenta también en cuentas gratuitas sin exigir comprobante de compra y preservar siempre compras y datos guardados
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Prueba de aceptación: ejecutar pruebas con datos sintéticos verificando aislamiento de roles/usuarios, conservación de datos y compras tras restauración o cambio de estado, borrado efectivo en cuenta gratuita y ausencia de datos sensibles en notificaciones y textos públicos
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Supuesto: se asume que el servidor (Cloudflare Worker con D1/R2) y la Central (Electron) disponen de controles de autorización y retención configurables
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Alta prioridad · Esfuerzo medio · CORREGIR — Aplicar reglas estrictas de Suplementos (evidencia, sustancias peligrosas sin «Lo tomo» y enlaces/avisos)
+.
+
+Impacto para público dominicano/latino: reduce el riesgo de que alguien confunda una sustancia peligrosa con un suplemento cotidiano o interprete mal la evidencia y las dosis
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Cambio mínimo recomendado: mostrar únicamente «Evidencia fuerte» y «Evidencia moderada» sin frases negativas de evidencia, bloquear por completo la acción «Lo tomo» y el seguimiento de consumo en sustancias peligrosas manteniéndolas solo informativas, hacer visibles los avisos de «coach, no médico», «en revisión», menores y embarazo, y revisar enlaces a etiquetas para no enviar a páginas de compra indebidas ni mezclar idiomas en fuentes
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Prueba de aceptación: comprobar en fichas de suplementos y sustancias peligrosas que no existe «Lo tomo» en sustancias peligrosas, que solo aparecen las etiquetas de evidencia aprobadas, que los avisos de seguridad son visibles y que los enlaces/textos respetan idioma y propósito
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Supuesto: se asume que el catálogo de 512 fichas y las sustancias peligrosas están clasificadas o etiquetadas de forma distinguible en los datos de la app
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Alta prioridad · Esfuerzo grande · MODIFICAR — Reducir la fricción del registro diario en Macros y Hoy para el público dominicano y latino
+.
+
+Impacto para público dominicano/latino: facilita registrar comidas típicas locales y desayunos o almuerzos completos sin perder tiempo en pantallas intermedias o porciones poco realistas
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Cambio mínimo recomendado: evitar que cada alimento añadido expulse al usuario a una pantalla sin retorno antes de completar la comida, permitir elegir o ajustar la comida y porción con facilidad, unificar vocabularios y unidades cercanas al público local y al onboarding, ajustar las sugerencias de «¿Qué como ahora?» a la hora del día y corregir porciones o resultados confusos en búsquedas y platos
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Prueba de aceptación: medir en un flujo de prueba de registro de una comida de varios ítems y de consulta de sugerencias que el usuario puede completar el registro sin bucles de navegación, con unidades comprensibles y sugerencias acordes al horario
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Supuesto: se asume que las listas de alimentos, porciones y sugerencias horarias pueden ajustarse sin romper el cálculo de macros ni el «Deshacer»
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Media prioridad · Esfuerzo grande · CORREGIR — Optimizar memoria, rendimiento y estabilidad en Android básico / gama baja (ZTE)
+.
+
+Impacto para público dominicano/latino: es decisivo en teléfonos Android de gama baja o memoria limitada (como el ZTE de prueba) donde los cierres por memoria o las listas pesadas hacen abandonar la app
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Cambio mínimo recomendado: auditar el peso de recursos empaquetados (imágenes, fotos y animaciones), evitar cargas masivas de activos en memoria al abrir pantallas, mantener la exclusión de bibliotecas pesadas de prueba en producción y revisar el comportamiento en listas largas y flujos de registro en un dispositivo Android con poca memoria
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Prueba de aceptación: observar en un equipo Android de gama baja / poca memoria el uso de memoria y la fluidez al navegar entre Hoy, Macros, Rutina y Suplementos y al registrar comidas, verificando ausencia de cierres inesperados o esperas prolongadas
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Supuesto: se asume que la prueba se realiza con un perfil de compilación y datos representativos en un equipo Android con memoria restringida
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Media prioridad · Esfuerzo medio · CORREGIR — Corregir accesibilidad ES/EN, legibilidad tipográfica, contraste y etiquetas de lector de pantalla
+.
+
+Impacto para público dominicano/latino: asegura que personas con baja visión, lectores de pantalla o pantallas estrechas/altas puedan leer y operar la app sin textos cortados, etiquetas engañosas o traducciones inconsistentes
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Cambio mínimo recomendado: corregir etiquetas de accesibilidad para que los lectores de pantalla no anuncien controles inexistentes (como «nueva pestaña» donde no hay pestañas), evitar el truncamiento o partición brusca de palabras en anchos reducidos, unificar textos ES/EN y nombres de fuentes/etiquetas, y verificar contraste y áreas táctiles
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Prueba de aceptación: revisar las vistas principales en español e inglés con lector de pantalla activo y en distintos anchos de pantalla, comprobando etiquetas descriptivas, ausencia de recortes ilegibles y coherencia de idioma
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Supuesto: se asume que los componentes de UI admiten etiquetas de accesibilidad y escalado de texto configurables por pantalla
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Media prioridad · Esfuerzo medio · MODIFICAR — Clarificar el paso de Macros Básica a Macros Avanzada (10 fotos IA) y el beneficio sin anuncios del plan activo
+.
+
+Impacto para público dominicano/latino: motiva la compra y la renovación al mostrar con honestidad qué aporta Macros Avanzada (incluidos los 10 análisis de fotos IA, sin asumir frecuencia ni acumulación) y qué incluye tener un plan con coach activo (versión completa sin anuncios)
+.   
+LEVANTAMIENTO-AREAS-Y-COBRO.md
++ 2
+
+Cambio mínimo recomendado: explicar de forma directa qué incluye Macros Básica gratis, qué suma Macros Avanzada junto con sus 10 análisis de fotos IA (sin prometer frecuencia ni acumulación no aprobada) y cómo opera la inclusión de la versión completa sin anuncios mientras el plan con coach esté activo, resolviendo cualquier conflicto de visualización o estado
+.   
+LEVANTAMIENTO-AREAS-Y-COBRO.md
++ 2
+
+Prueba de aceptación: verificar en el flujo de Macros y en el estado de plan activo que el usuario ve con claridad qué obtiene en cada caso, cómo se reflejan los 10 análisis de fotos IA y cómo se aplican o retiran los anuncios sin perder datos ni compras
+.   
+LEVANTAMIENTO-AREAS-Y-COBRO.md
++ 2
+
+Supuesto: se asume que el estado de plan activo y el contador de análisis de fotos IA se sincronizan de forma consistente entre cliente y servidor
+.   
+LEVANTAMIENTO-AREAS-Y-COBRO.md
++ 2
+
+Media prioridad · Esfuerzo pequeño · MODIFICAR — Mejorar el diseño visual, la jerarquía de información y la coherencia de fotografías de comida y rutinas
+.
+
+Impacto para público dominicano/latino: hace que los platos dominicanos, las porciones caseras y los 88 ejercicios propios con foto y video se vean reconocibles, apetecibles y fáciles de escanear de un vistazo
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Cambio mínimo recomendado: colocar primero las acciones principales antes de elementos decorativos pesados, unificar el estilo visual y el encuadre de miniaturas de platos y categorías, corregir fotos o miniaturas confusas o desalineadas y mantener visible la jerarquía entre información útil y elementos secundarios
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Prueba de aceptación: inspeccionar visualmente las pantallas de registro, resultados, fichas y rutinas para confirmar que la acción principal es visible sin exceso de desplazamiento y que las imágenes representan de forma clara cada alimento o ejercicio
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Supuesto: se asume que se dispone de recursos gráficos revisados para reemplazar o ajustar las imágenes problemáticas
+.   
+02-MACROS-RUTINA-PLANES-SUPLEMENTOS.txt
+
+Baja prioridad · Esfuerzo medio · AGREGAR — Incorporar apoyos de hábito y motivación con sabor dominicano/latino sin saturar la experiencia
+.
+
+Impacto para público dominicano/latino: ayuda a sostener la constancia en el día a día (comidas habituales, rutinas y metas) con un tono cercano y realista, sin promesas exageradas
+.   
+01-CONSULTA-Y-AREAS.txt
+
+Cambio mínimo recomendado: añadir accesos rápidos a comidas frecuentes o habituales, recordatorios suaves y mensajes de constancia alineados con el horario de atención (L–V 9–18 y sábado 9–12, hora RD, domingo libre) y el principio de no prometer resultados
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Prueba de aceptación: comprobar que los atajos de hábito o recordatorios funcionan de forma opcional, respetan el tono y horario aprobados y no añaden complejidad innecesaria al registro diario
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Supuesto: se asume que las funciones de hábito se integran de forma ligera sobre los registros de comida, rutina y progreso ya existentes
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Baja prioridad · Esfuerzo grande · AGREGAR — Evaluar integración con reloj/wearables y funciones de comunidad o resúmenes compartibles respetando privacidad
+.
+
+Impacto para público dominicano/latino: amplía el valor percibido para quienes entrenan con reloj o quieren compartir avances, siempre que no exponga datos sensibles ni prometa funciones no listas
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Cambio mínimo recomendado: tratar la integración con relojes y las funciones sociales o de resúmenes como fases posteriores y modulares, exigiendo consentimiento explícito, evitando datos médicos en notificaciones o resúmenes compartidos y manteniendo todo bajo compra en la app cuando corresponda
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Prueba de aceptación: verificar en el diseño funcional de estas iniciativas que existen controles explícitos de privacidad/consentimiento, que no se filtran datos sensibles y que no bloquean ni ralentizan el núcleo de la app
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Supuesto: se asume que estas integraciones se planifican tras estabilizar el núcleo de Macros, Rutina, Planes/Retos y cobro en tienda
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+3. Las 5 prioridades para el próximo corte
+
+Unificar reglas, textos y navegación de los 10 productos, retos de 28 días, planes con coach, horarios y anuncios sin alterar las decisiones aprobadas ni mostrar elementos de ejemplo o inactivos en tienda
+.   
+LEVANTAMIENTO-AREAS-Y-COBRO.md
++ 2
+
+Asegurar el flujo de compra en tienda, conservación de compras/datos, privacidad y controles de acceso en cliente, servidor y Central antes de abrir ventas
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Cerrar las reglas de Suplementos (solo evidencia fuerte y moderada, sustancias peligrosas solo informativas sin «Lo tomo», avisos visibles y enlaces/textos coherentes)
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Simplificar la navegación y el registro en Macros y Hoy para eliminar bucles y fricción en comidas y porciones del público dominicano/latino
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
+
+Validar memoria y rendimiento en el dispositivo Android básico / ZTE junto con la accesibilidad ES/EN antes de dar por listo el corte
+.   
+01-CONSULTA-Y-AREAS.txt
++ 1
