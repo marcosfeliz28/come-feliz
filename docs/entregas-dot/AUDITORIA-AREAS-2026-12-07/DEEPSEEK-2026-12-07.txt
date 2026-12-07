@@ -1,0 +1,95 @@
+COME FELIZ — Segunda opinión de áreas y cobro
+Fecha: 2026-12-07
+Insumos: BENCHMARK-COBRO-APPS-FITNESS.md (e3ab7536); LEVANTAMIENTO-AREAS-Y-COBRO.md (0d6bb8d3; copia sanitizada).
+Transcripción íntegra del texto visible de la respuesta final. No implica aprobación de tiendas ni auditoría de código.
+Modelo: DeepSeek
+
+Confirmación de lectura y alcance. Confirmo que puedo leer ambos adjuntos: BENCHMARK-COBRO-APPS-FITNESS.md y LEVANTAMIENTO-AREAS-Y-COBRO.md con sus 111 puntos. No he revisado código, consolas de Apple/Google ni RevenueCat, y no existe aprobación de tienda alguna; lo que sigue es revisión de producto y diseño defensivo, no auditoría técnica ni legal. No publico nada.
+
+[Hecho] Hoy no hay ventas reales ni productos creados. El Levantamiento punto 1 dice que las cuentas de Apple Developer y RevenueCat no existen y que no hay productos en tiendas. Eso permite corregir nombres, tipos y permisos antes de que sean inmutables; el punto 90 recuerda que el identificador y el tipo no se cambian después. El Benchmark §3.4 y §4 confirman que el tipo de compra debe elegirse antes de crear productos.
+
+[Hecho] El cobro actual no sigue las áreas. El Levantamiento puntos 2–4 describe una escalera Básico → Plus → Coach que mezcla anuncios, historial, foto con IA y WhatsApp; ningún escalón es «Macros» ni «Rutina». El Benchmark §5, recomendación 1, recomienda separar registro gratuito de automatización, análisis y persona.
+
+[Hecho] Planes y retos tienen motor, pero compra apagada. Levantamiento puntos 3, 19, 21–25: hay 10 productos con identificador, servidor, formulario, entrega, chat, versiones y PDF; la compra está apagada. Glúteos está listo por dentro y apagado por fuera (punto 45). «Solo dieta» y «solo rutina» no tienen producto ni ficha (punto 44).
+
+[Hecho] Las herramientas actuales son pago único y solo leen compras no suscripción. Levantamiento puntos 32–36: comefeliz_basic, comefeliz_plus, comefeliz_coach y paquetes de fotos; permisos basic, plus, coach; restauración con RevenueCat; el servidor solo lee non_subscriptions. Eso encaja con el Benchmark §3.4, pero no con una suscripción auto-renovable.
+
+[Hecho] Ya existe la pieza correcta para permisos por área. Levantamiento puntos 12 y 70–71: resolveAccess con estados concedido/denegado/pendiente/reembolsado/caducado/sin conexión, hoy usado solo por Macros con una decisión fija. La propuesta es convertirlo en permisos por capacidad.
+
+[Hecho] La migración no requiere compras reales. Levantamiento puntos 77–80: no hay compras reales; la regla principal es no crear los productos viejos; los 10 identificadores de planes no cambian; las columnas nuevas tienen valor por defecto; los datos guardados no se borran y se pueden ver/exportar. El Benchmark §5, recomendación 5, insiste en paywall honesto y restauración.
+
+[Hecho] La Central no ve qué compró cada cliente. Levantamiento puntos 30–31, 49 y 75: la Central ve solo servicios de tipo plan, no retos, escalones, fotos ni meses de Coach. La ruta firmada propuesta en el punto 75 devolvería permisos, retos y planes sin datos de pago ni recibos.
+
+[Hecho del Benchmark] Apple exige IAP para desbloquear funciones o contenido digital. Benchmark §3.1: regla 3.1.1; suscripciones auto-renovables en 3.1.2; 3.1.3(d) permite pago externo solo para servicios persona-a-persona en tiempo real, con ejemplo de fitness training, pero uno-a-pocos y uno-a-muchos deben usar IAP.
+
+[Hipótesis] Un plan escrito con chat asíncrono probablemente no es «tiempo real» para Apple. El Benchmark §3.1 y el Levantamiento puntos 82–83 lo marcan como no confirmado por Apple. Por diseño defensivo, todo plan entregado dentro de la app debe tratarse como IAP hasta confirmación escrita de App Review.
+
+[Hecho del Benchmark] Google exige Play Billing para contenido digital y servicios de suscripción, incluido fitness. Benchmark §3.2. La exención 1:1 citada exige servicio entre dos personas y no disponible para replay; un plan escrito sí se puede volver a ver. La cláusula exacta está «no verificada» en el Benchmark §3.2 y en el Levantamiento punto 83.
+
+[Decisión propuesta] Cobro solo dentro de la app por ahora. Alinea con Benchmark §5, recomendación 2, y Levantamiento puntos 52, 84 y 109. Corregir PUBLICAR.md para que no contradiga «solo compra en la app»; no usar códigos que se tecleen dentro de la app para saltarse la tienda. Pago externo, solo más adelante y con revisión legal/App Review.
+
+[Decisión propuesta] Corregir el Levantamiento punto 105. El punto 105 recomienda respuesta en menos de 24 horas de lunes a sábado; eso es inconsistente con el horario fijo: lunes a viernes 9–18, sábado 9–12, domingo sin atención, hora RD. Sustituirlo por: acuse de recibo automático con horario visible y respuesta humana en el siguiente bloque de atención; nunca prometer 24 horas corridas. También corregir el punto 47, que detecta «24 a 48 horas» y «WhatsApp todos los días» frente al diseño real.
+
+[Decisión propuesta] Definir «día laborable» para entrega. Los planes se entregan en dos días laborables desde que se cumplen pago y formulario (Levantamiento puntos 23, 52 y 105). Recomiendo que el plazo corra de lunes a viernes; el sábado sea solo atención de soporte y no cuente como día laborable, salvo que el equipo decida lo contrario. Debe quedar escrito en la ficha y en la Central con la misma frase.
+
+[Decisión propuesta] Modelo de permisos por área. Usar macros.advanced, training.advanced, ads.off y photo.ai, con un adaptador desde RevenueCat, como en Levantamiento puntos 70–71. La Versión completa concede los tres primeros; la foto sigue por créditos o permiso photo.ai. Así macros.tsx deja de usar la decisión fija «no lo tiene».
+
+[Decisión propuesta] Productos de tienda definitivos. Herramientas no consumibles: comefeliz_macros_avanzada, comefeliz_rutina_avanzada, comefeliz_completa (Levantamiento punto 72). No crear comefeliz_basic, comefeliz_plus ni comefeliz_coach (puntos 72 y 77). Mantener los 10 productos de planes y retos del punto 19.
+
+[Decisión propuesta] Productos nuevos de planes. Rutina sola: comefeliz_rutina_pers_4, _8, _12. Dieta sola: comefeliz_dieta_pers_4, _8, _12 (Levantamiento punto 72). Para «Continuación mensual», si el producto no existe todavía, recomiendo crear un identificador nuevo y semánticamente claro, por ejemplo comefeliz_continuacion_4s, en lugar de reutilizar comefeliz_coach_1m, que nace con otro significado y otro alcance (puntos 68 y 101).
+
+[Decisión propuesta] Tipos de compra. Herramientas: no consumible en Apple y compra única en Google. Planes y retos: mantener el diseño del Levantamiento punto 19 —Apple como suscripción no renovable y Google como consumible—, pero con restauración explícita por cuenta vinculada y servidor, porque una suscripción no renovable no se restaura sola. El Benchmark §3.4 admite no consumible o suscripción no renovable para programas fijos; la decisión debe quedar escrita antes de crear productos.
+
+[Decisión propuesta] Un solo catálogo de servicios. Levantamiento punto 73: un archivo común con identificador, área, tipo, alcance (full, glutes, diet, routine, continuation), días, inclusiones y plazo. Sin precios: el precio lo pone la tienda. Esto reduce la duplicación actual en tres sitios y evita que app, servidor y Central se desalineen.
+
+[Decisión propuesta] Mantener kind = 'plan' y añadir scope. Levantamiento punto 74: no ampliar la regla CHECK (kind IN ('guide','plan')); añadir columna scope. Así el chat, la Central y las devoluciones siguen funcionando; la Central solo añade la etiqueta del alcance.
+
+[Decisión propuesta] Restauración sin duplicar. Levantamiento puntos 34–35: herramientas con «Restaurar compras» tras confirmar misma cuenta; planes con cuenta Apple/Google vinculada y relectura en servidor; servicios firmados válidos 7 días sin conexión. Criterio de aceptación: restaurar dos veces no duplica fotos, días ni servicios; el servidor es la fuente de verdad y el teléfono no concede permisos por sí solo.
+
+[Decisión propuesta] Migración sin pérdida. Levantamiento puntos 77–80: no crear productos viejos; si algún producto sandbox llegara a existir, mapearlo en RevenueCat a los permisos nuevos sin tocar código; conservar los 10 identificadores de planes; scope con valor por defecto; nunca borrar datos. Criterio de aceptación: todo dato guardado se puede ver y exportar; lo comprado o guardado no desaparece; si una herramienta gratuita pasa a pago, se avisa y no se borra nada.
+
+[Decisión propuesta] Central de coaches con resumen, no con recibos. Levantamiento puntos 30–31 y 75: ruta firmada que devuelva permisos de herramientas con nombre y fecha, retos y rondas, y planes con alcance; nunca datos de pago ni recibos. «Planes por hacer» ordenado por plazo de dos días laborables desde pago y formulario. Añadir etiqueta de alcance para dieta, rutina, glúteos y continuación.
+
+[Decisión propuesta] Eficiencia operativa. Un catálogo común, tres herramientas, los 10 planes existentes, seis planes simples nuevos, una continuación y un paquete de fotos es suficiente; no crear productos puente ni mejoras «paga la diferencia» al principio (Levantamiento punto 96). La Central debe ver solo lo necesario para atender, no todo el historial comercial (punto 31). La suscripción auto-renovable queda para después, porque hoy no hay camino de lectura de suscripciones (punto 36) y cambiaría el mensaje «Sin mensualidades» (punto 81).
+
+[Decisión propuesta] Límites gratis/pago. Macros Básica: diario completo, buscador, dominicana, escáner, voz, plato, comidas guardadas, copiar, propios, recetas, agua, peso, Macros Simple, semáforo, resumen de 7 días y, recomendado, ver días pasados (Levantamiento puntos 53 y 92). Macros Avanzada: revisión semanal, proteína por comida, micronutrientes, gráficas 30/90, comparar, distribución editable, historial de metas, ayuno, medidas/fotos, sin anuncios (punto 54). Rutina Básica: 88 ejercicios, mapa 2D, series ilimitadas, récords y hasta 3 rutinas propias (punto 57). Rutina Avanzada: rutinas ilimitadas, agenda, comparar récords, progreso por ejercicio, programas prediseñados, atlas 3D cuando se apruebe, sin anuncios (punto 58). Versión completa: ambas (punto 60). Suplementos gratis (punto 26). Nunca RepDB en tienda (punto 86).
+
+[Riesgo de producto] Nombres que chocan. «Básico» de pago frente a «Básica» gratis; «Avanzado» modo gratis frente a «Macros Avanzada» de pago; dos «Planes»; tres «coach» que se pisan (Levantamiento punto 40). Resolver antes de crear productos, porque después el identificador y el tipo no se cambian (puntos 1 y 90).
+
+[Riesgo de tienda] Ambigüedad Apple/Google. Apple 3.1.3(d) habla de tiempo real; Google exige «no replay» para exención 1:1. Un plan escrito con chat asíncrono no encaja claramente en ninguna exención (Benchmark §3.1–§3.2; Levantamiento puntos 82–83). Tratarlo como IAP es la opción defensiva.
+
+[Riesgo de tienda] Contenido de ejemplo y «próximamente». Levantamiento puntos 50 y 88: la vista previa con «Aún no se ofrece» y «Precio por definir» está encendida en la versión de tienda. Recomiendo apagarla o esconder lo no comprable antes de enviar, para no arriesgar rechazo por funciones a medias.
+
+[Riesgo de producto] Devoluciones. Levantamiento punto 85: 14 días para cambiar de opinión; en iPhone decide Apple; el webhook ya aplica reembolsos. La ficha debe decir lo mismo que la regla interna y no prometer devolución automática si no lo es (punto 47). Criterio: reembolso visible en Central y en el servicio, sin borrar datos.
+
+[Riesgo de producto] Edad y menores. Levantamiento punto 87: la edad se calcula solo con el año; la calculadora de invitado no confirma mayoría de edad; la clasificación 18+ está por verificar. Para vender planes, añadir pregunta que marque menores como «no viable» y revisar el cálculo antes de abrir compras.
+
+[Riesgo de producto] Lenguaje médico o garantizado. Levantamiento punto 89: siempre «Coach de fitness y de transformación»; nada «garantizado»; resultados individuales; menús de retos con revisión profesional. Criterio de aceptación: ficha, PDF, chat y Central usan el mismo lenguaje y no prometen resultados ni sustituyen atención médica.
+
+[Riesgo de tienda] Moneda. Benchmark §2.2 y Levantamiento punto 91: en RD las tiendas parecen cobrar en USD, sin DOP verificado. Planificar precios en USD y revisar en App Store Connect/Play Console antes de prometer pesos.
+
+[Riesgo de producto] «Coach para siempre» por pago único. Levantamiento puntos 48, 69 y 102: un servicio personal sin fecha de fin por pago único, con datos de salud por WhatsApp, es insostenible. Retirar el escalón Coach y sustituirlo por plan personalizado y continuación mensual.
+
+[Riesgo de producto] Promesas de ficha contra realidad. Levantamiento punto 47: «WhatsApp todos los días», «24 a 48 horas» y «ajuste cada 21 días» no coinciden con el código ni con el horario fijo. Unificar: entrega en dos días laborables desde pago y formulario; atención lunes–viernes 9–18, sábado 9–12, domingo cerrado; ajuste cada 3 o 4 semanas con decisión escrita (punto 105).
+
+[Riesgo de tienda] Family Sharing irreversible. Levantamiento puntos 90 y 108: activarlo no se puede desactivar. Recomiendo no activarlo al principio; si se activa, decidirlo con la misma seriedad que un producto.
+
+[Riesgo técnico de producto] Suscripciones no soportadas. Levantamiento punto 36: hoy solo se leen compras no suscripción. No prometer suscripción auto-renovable hasta que exista camino de código, verificación y restauración; el punto 81 lo deja para después.
+
+[Riesgo de producto] «Solo dieta» y «solo rutina» con kind limitado. Levantamiento punto 44: el servidor guarda diet/routine, pero la tabla solo admite guide/plan y el chat/Central solo miran plan. Usar scope (punto 74) antes de vender estos planes.
+
+[Criterio de aceptación no invasivo] Catálogo y tienda. Verificar en documentación y sandbox, sin atacar sistemas: que existan exactamente los identificadores aprobados; que no existan basic, plus, coach; que tipos y permisos coincidan con la matriz; que los 10 planes conserven su ID.
+
+[Criterio de aceptación no invasivo] Compra y restauración. En sandbox: una compra crea un solo servicio; restaurar dos veces no duplica fotos, días ni permisos; una compra de plan no se da por buena hasta que el servidor ve el servicio; «Revisar de nuevo» no compra otra vez (Levantamiento punto 21). Sin revisar código, solo comportamiento observable.
+
+[Criterio de aceptación no invasivo] Migración. Con datos de prueba: los permisos antiguos mapeados en RevenueCat no borran créditos ni días; los servicios existentes conservan versiones, formularios y chat; los datos de herramientas que pasan a pago se pueden ver y exportar; se avisa antes del cambio (Levantamiento puntos 77–80).
+
+[Criterio de aceptación no invasivo] Central. La Central muestra permisos, retos y planes con alcance; no muestra recibos ni datos de pago; la cuenta atrás de dos días laborables empieza con pago y formulario; los retos aparecen solo para lectura (Levantamiento puntos 30–31 y 75).
+
+[Criterio de aceptación no invasivo] Copy y horario. Ficha, PDF, chat y Central dicen el mismo horario y plazo; no hay «24 horas» ni «WhatsApp todos los días»; no hay promesas médicas ni de resultados; la entrega se explica como dos días laborables desde pago y formulario (Levantamiento puntos 47, 89 y 105).
+
+[Decisión pendiente] Precios y duraciones. Puntos 97–104 y 110–111: precios de herramientas, plan y retos; duraciones en meses; si se mantiene 16 semanas; si se enciende Glúteos; si se apaga la vista previa; si se activa Family Sharing. Mi recomendación: pago único por ahora, duraciones 4/8/12/16 donde ya existen, 1/2/3 meses para solo dieta y solo rutina, Glúteos encendido tras revisar rutina, vista previa apagada y Family Sharing no por ahora.
+
+[Hipótesis de mercado] Los rangos del Benchmark sirven de referencia, no de validación. Benchmark §2.1: herramientas de registro $4–$20/mes y $24–$80/año; coach humano $150–$200+/mes; retos de 8 semanas ~$100–$225, con varios «no verificado». No inventar precios de 4 y 12 semanas; validar con ventas propias.
+
+Cierre. La ruta defensiva es: primero decisiones y catálogo único; después permisos por área y productos definitivos; después sandbox y restauración; al final encender compra, planes y chat. Sin aprobación de tiendas asumida, sin revisión de código inventada y sin publicar nada.
