@@ -5,7 +5,8 @@ import { deliveryDeadline } from './refunds';
  * health form, in Dominican time. The working-day count is refunds.ts `deliveryDeadline` (one number for the
  * promise, the «late» refund and the Central's countdown); this file only anchors it to the moment the server
  * received the form (`plan_intakes.created_at`, which a corrected form does not move) and to the end of the
- * coach's working day. Holidays are not counted. Pure: used by the phone and by the Central (coach-app).
+ * coach's working day. Holidays DO count as working days (owner's decision, 7 Dec 2026): a weekday holiday is not
+ * skipped, so the 2 days run through it (pinned in planDelivery.test.ts). Pure: used by the phone and by the Central (coach-app).
  */
 
 /** The Dominican Republic is UTC−4 all year (no daylight saving time). */

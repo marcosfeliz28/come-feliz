@@ -31,6 +31,16 @@ describe('planDelivery: 2 business days in Dominican time', () => {
     expect(planDeliveryDate(Date.parse('2026-12-12T01:00:00Z'))).toBe('2026-12-15');
   });
 
+  it('holidays DO count as working days (owner, 7 Dec 2026): a weekday holiday is not skipped', () => {
+    // Friday 25 December (Navidad) and Friday 1 January (Año Nuevo) are working days for the count.
+    expect(planDeliveryDate(dr('2026-12-23T10:00:00'))).toBe('2026-12-25');
+    expect(planDeliveryDate(dr('2026-12-24T10:00:00'))).toBe('2026-12-28');
+    expect(planDeliveryDate(dr('2026-12-30T10:00:00'))).toBe('2027-01-01');
+    // Wednesday 6 January (Día de Reyes) and Thursday 21 January (Altagracia) are counted too.
+    expect(planDeliveryDate(dr('2027-01-05T10:00:00'))).toBe('2027-01-07');
+    expect(planDeliveryDate(dr('2027-01-20T10:00:00'))).toBe('2027-01-22');
+  });
+
   it('the deadline is 18:00 Dominican time of the last day', () => {
     expect(planDeliveryDeadlineMs(dr('2026-12-07T10:00:00'))).toBe(dr('2026-12-09T18:00:00'));
   });

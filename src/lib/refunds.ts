@@ -73,7 +73,11 @@ export type RefundDecision = {
 const NONE = (rule: RefundRule): RefundDecision => ({ rule, cents: 0, full: false, withoutAsking: false });
 const FULL = (rule: RefundRule, cents: number, withoutAsking: boolean): RefundDecision => ({ rule, cents, full: cents > 0, withoutAsking });
 
-/** The last day Marcos has to send the plan: `DELIVERY_WORKING_DAYS` working days after the form. */
+/**
+ * The last day the coach has to send the plan: `DELIVERY_WORKING_DAYS` working days after the form. Working days are
+ * Monday to Friday only. Holidays DO count as working days (owner's decision, 7 Dec 2026): a Dominican holiday that
+ * falls on a weekday is not skipped. Do not add a holiday calendar here; planDelivery.test.ts pins this.
+ */
 export function deliveryDeadline(formSentOn: string, workingDays = DELIVERY_WORKING_DAYS): string {
   let day = formSentOn;
   let left = workingDays;
