@@ -9,7 +9,7 @@ import { TEXT_MAX_CHARS } from '../lib/chatPayload';
 import { formatSize } from '../lib/chatPdf';
 import { checkInDisplayText } from '../lib/checkin';
 import { BRAND } from '../config';
-import { CONTENT_MAX_WIDTH, font, screenPadding, useColors, useIsLight } from '../theme';
+import { CONTENT_MAX_WIDTH, font, screenPadding, type, useColors, useIsLight } from '../theme';
 import { DisplayText } from './editorial';
 import { Text, TextInput } from './typography';
 import { SwitchRow } from './ui';
@@ -127,7 +127,7 @@ function ChatButton({
       {busy ? <ActivityIndicator color={fg} /> : icon ? <Ionicons name={icon} size={22} color={fg} /> : null}
       <Text
         style={[
-          { color: fg, fontSize: 17, lineHeight: 23, fontWeight: '600', textAlign: 'center', flexShrink: 1 },
+          { color: fg, ...type.button, textAlign: 'center', flexShrink: 1 },
           tone === 'quiet' ? { textDecorationLine: 'underline' } : null,
         ]}
       >
@@ -145,7 +145,7 @@ function Notice({ children, error }: { children: ReactNode; error?: boolean }) {
       accessibilityRole={error ? 'alert' : undefined}
       style={{ paddingVertical: 12, paddingLeft: 14, borderLeftWidth: 2, borderLeftColor: c.edPeach }}
     >
-      <Text style={{ color: error ? c.edPeach : c.edMuted, fontSize: 16, lineHeight: 23 }}>{children}</Text>
+      <Text style={{ color: error ? c.edPeach : c.edMuted, ...type.body }}>{children}</Text>
     </View>
   );
 }
@@ -162,9 +162,9 @@ function Head() {
       <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: size, lineHeight: Math.round(size * 1.1), letterSpacing: -0.025 * size }}>
         {t('chat.headTitle')}
       </DisplayText>
-      <Text style={{ color: c.edMuted, fontSize: 16, lineHeight: 23 }}>{`${BRAND.coachName} · ${t('coach.role')}`}</Text>
+      <Text style={{ color: c.edMuted, ...type.body }}>{`${BRAND.coachName} · ${t('coach.role')}`}</Text>
       {/* Coach hours (owner, 7 December 2026): the client knows when an answer can be expected. */}
-      <Text style={{ color: c.edMuted, fontSize: 14, lineHeight: 20 }}>{t('chat.hours')}</Text>
+      <Text style={{ color: c.edMuted, ...type.caption }}>{t('chat.hours')}</Text>
     </View>
   );
 }
@@ -184,7 +184,7 @@ function StateBlock({ icon, title, text, action }: { icon: keyof typeof Ionicons
       <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: Math.round(25 * (font.body / 16)), lineHeight: Math.round(30 * (font.body / 16)), letterSpacing: -0.6 }}>
         {title}
       </DisplayText>
-      <Text style={{ color: c.edMuted, fontSize: 16, lineHeight: 23 }}>{text}</Text>
+      <Text style={{ color: c.edMuted, ...type.body }}>{text}</Text>
       <View style={{ marginTop: 6 }}>{action}</View>
     </View>
   );
@@ -231,14 +231,14 @@ function PrivacyRow(p: Pick<ChatViewProps, 'canNotify' | 'chatPush' | 'pushNote'
         style={({ pressed }) => ({ minHeight: 54, paddingVertical: 14, flexDirection: 'row', alignItems: 'center', gap: 12, opacity: pressed ? 0.7 : 1 })}
       >
         <Ionicons name="lock-closed-outline" size={26} color={c.text} />
-        <Text style={{ flex: 1, color: c.text, fontSize: 16, lineHeight: 22, fontWeight: '600' }}>{t('chat.privacyRow')}</Text>
+        <Text style={{ flex: 1, color: c.text, ...type.bodyStrong }}>{t('chat.privacyRow')}</Text>
         <Text accessibilityElementsHidden importantForAccessibility="no" style={{ color: c.edPeach, fontSize: 26, lineHeight: 28, fontWeight: '400' }}>
           {open ? '−' : '+'}
         </Text>
       </Pressable>
       {open && (
         <View style={{ paddingBottom: 18, gap: 4 }}>
-          <Text style={{ color: c.edMuted, fontSize: 16, lineHeight: 23 }}>{t('chat.private', { coach: BRAND.coachName })}</Text>
+          <Text style={{ color: c.edMuted, ...type.body }}>{t('chat.private', { coach: BRAND.coachName })}</Text>
           {p.canNotify && (
             <>
               <SwitchRow
@@ -307,7 +307,7 @@ function Bubble({ m, locale, playing, canRecord, pdfBusy, onListen, onViewPdf, o
         gap: 7,
       }}
     >
-      <Text style={{ color: c.text, fontSize: 16, lineHeight: 23 }} accessibilityLabel={hasAudio || pdf ? label : undefined}>
+      <Text style={{ color: c.text, ...type.body }} accessibilityLabel={hasAudio || pdf ? label : undefined}>
         {!m.ok
           ? t('chat.unreadable')
           : pdf
@@ -327,7 +327,7 @@ function Bubble({ m, locale, playing, canRecord, pdfBusy, onListen, onViewPdf, o
           <ChatButton title={t('chat.pdfSave')} icon="download-outline" tone="secondary" disabled={pdfBusy} onPress={() => onSavePdf(m)} style={{ flex: 1 }} />
         </View>
       )}
-      <Text style={{ color: c.edMuted, fontSize: 16, lineHeight: 23 }}>{`${who} · ${when}`}</Text>
+      <Text style={{ color: c.edMuted, ...type.body }}>{`${who} · ${when}`}</Text>
     </View>
   );
 }
@@ -350,7 +350,7 @@ export function ChatView(p: ChatViewProps) {
   if (p.state === 'loading') {
     body = (
       <View accessibilityState={{ busy: true }} accessibilityLabel={t('chat.loading')} style={{ gap: 16 }}>
-        <Text accessibilityLiveRegion="polite" style={{ color: c.edMuted, fontSize: 16, lineHeight: 23 }}>
+        <Text accessibilityLiveRegion="polite" style={{ color: c.edMuted, ...type.body }}>
           {t('chat.loading')}
         </Text>
         <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ gap: 12 }}>
@@ -425,7 +425,7 @@ export function ChatView(p: ChatViewProps) {
       <>
         <PrivacyRow canNotify={p.canNotify} chatPush={p.chatPush} pushNote={p.pushNote} onTogglePush={p.onTogglePush} onOpenPhoneSettings={p.onOpenPhoneSettings} />
         {p.messages.length === 0 ? (
-          <Text style={{ color: c.edMuted, fontSize: 16, lineHeight: 23, marginTop: 38 }}>{t('chat.noMessages')}</Text>
+          <Text style={{ color: c.edMuted, ...type.body, marginTop: 38 }}>{t('chat.noMessages')}</Text>
         ) : (
           <View accessibilityRole="list" accessibilityLabel={t('chat.messagesLabel')} style={{ gap: 12, marginTop: 20 }}>
             {p.hasOlder && p.onLoadOlder ? <ChatButton title={t('chat.olderMessages')} tone="secondary" onPress={p.onLoadOlder} /> : null}
@@ -447,7 +447,7 @@ export function ChatView(p: ChatViewProps) {
 
         <View style={{ gap: 12, marginTop: 23 }}>
           <View style={{ gap: 7 }}>
-            <Text style={{ color: c.text, fontSize: 16, lineHeight: 22, fontWeight: '600' }}>{t('chat.write')}</Text>
+            <Text style={{ color: c.text, ...type.bodyStrong }}>{t('chat.write')}</Text>
             <TextInput
               value={p.text}
               onChangeText={p.onChangeText}
@@ -468,8 +468,7 @@ export function ChatView(p: ChatViewProps) {
                   borderColor: focused ? c.edPeach : c.controlBorder,
                   backgroundColor: c.edCard,
                   color: c.text,
-                  fontSize: 16,
-                  lineHeight: 23,
+                  ...type.body,
                   textAlignVertical: 'top',
                 },
                 // Web: the box shows the focus, not the browser's own ring around the inner text.
@@ -478,14 +477,14 @@ export function ChatView(p: ChatViewProps) {
             />
           </View>
           {p.sendError && (
-            <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={{ color: c.edPeach, fontSize: 16, lineHeight: 23 }}>
+            <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={{ color: c.edPeach, ...type.body }}>
               {t(p.hasPendingText ? 'chat.pendingRetry' : 'chat.sendErrorDraft')}
             </Text>
           )}
 
           {p.recording ? (
             <View style={{ gap: 12 }}>
-              <Text accessibilityLiveRegion="polite" style={{ color: c.text, fontSize: 16, lineHeight: 23 }}>
+              <Text accessibilityLiveRegion="polite" style={{ color: c.text, ...type.body }}>
                 {p.recordingLine}
               </Text>
               <ChatButton title={t('chat.stopSend')} icon="stop-circle-outline" onPress={p.onStopSend} />

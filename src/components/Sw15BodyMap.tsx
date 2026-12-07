@@ -6,7 +6,7 @@ import { sw15ActiveRegions, sw15Region, type Sw15Region, type Sw15Side } from '.
 
 import { currentLocale } from '../i18n';
 import { Text } from './typography';
-import { useColors } from '../theme';
+import { type, useColors } from '../theme';
 
 const FRAMES = {
   front: require('../../assets/own-exercises/sw15-atlas/atlas-frente.webp'),
@@ -156,7 +156,7 @@ export function Sw15BodyMap({ side, selected, onSelect }: Props) {
             adjustsFontSizeToFit
             minimumFontScale={0.7}
             android_hyphenationFrequency="none"
-            style={{ fontSize: 13, fontWeight: '700', color: c.text, textDecorationLine: region.id === selected?.id ? 'underline' : 'none', textAlign: right ? 'left' : 'right' }}
+            style={{ fontSize: type.label.fontSize, fontWeight: '700', color: c.text, textDecorationLine: region.id === selected?.id ? 'underline' : 'none', textAlign: right ? 'left' : 'right' }}
           >
             {region[locale]}
           </Text>

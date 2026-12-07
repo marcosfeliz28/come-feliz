@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Pressable, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 
-import { font, spacing } from '../theme';
+import { font, spacing, type } from '../theme';
 import { galaxy } from '../theme/galaxy';
 import { Text } from './typography';
 
@@ -48,7 +48,7 @@ export function DayRing({ day, meals, routine, label, dayWord, ofTotal }: { day:
       </Svg>
       <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' }}>
         <Text style={{ color: galaxy.textMuted, fontSize: font.small }}>{dayWord}</Text>
-        <Text style={{ color: galaxy.text, fontSize: 48, fontWeight: '700', lineHeight: 54 }}>{day}</Text>
+        <Text style={{ color: galaxy.text, ...type.display }}>{day}</Text>
         <Text style={{ color: galaxy.textMuted, fontSize: font.small }}>{ofTotal}</Text>
       </View>
     </View>

@@ -9,6 +9,15 @@ export const DAY_LABEL_MIN = 14;
 /** Width of a three-letter name in em, with room for an accent and a gap of about half an em. */
 export const DAY_LABEL_SLOT_EM = 2.3;
 
+/**
+ * Size of the axis text of the SVG charts: the caption role (`typeSize('caption')`) times the phone's own text size, capped at
+ * the 1.5 of components/typography.tsx. SVG text does not get the phone's multiplier by itself. Pure, for tests.
+ */
+export function axisFontSize(caption: number, fontScale: number): number {
+  const os = Number.isFinite(fontScale) ? Math.min(1.5, Math.max(1, fontScale)) : 1;
+  return Math.round(caption * os);
+}
+
 /** Size of a day label for a slot `slot` dp wide. Unmeasured or bad widths keep the largest size. */
 export function dayLabelSize(slot: number): number {
   if (!Number.isFinite(slot) || slot <= 0) return DAY_LABEL_MAX;

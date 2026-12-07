@@ -4,7 +4,7 @@ import { Pressable, View, type ImageSourcePropType, type LayoutChangeEvent } fro
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BRAND } from '../config';
-import { ED_RADIUS, edType, useColors } from '../theme';
+import { ED_RADIUS, edType, type, useColors } from '../theme';
 import { CoverPhoto, DisplayText, ED, EdBrand, useColumnWidth } from './editorial';
 import { ED_PHOTOS } from './editorialPhotos';
 import { ListRow, type ListIcon } from './coachServicesEditorial';
@@ -52,7 +52,7 @@ export function CoachIdentity() {
         <DisplayText style={[{ color: c.text }, edType('cardTitle'), { fontSize: 26, lineHeight: 30, letterSpacing: 0 }]}>{BRAND.coachInitials}</DisplayText>
       </View>
       <View style={{ flex: 1, gap: 2 }}>
-        <DisplayText style={[{ color: c.text }, edType('cardTitle'), { fontSize: 25, lineHeight: 29 }]}>{BRAND.coachName}</DisplayText>
+        <DisplayText style={[{ color: c.text }, type.title]}>{BRAND.coachName}</DisplayText>
         <Text style={[{ color: c.edMuted }, edType('body')]}>{t('coach.role')}</Text>
       </View>
     </View>

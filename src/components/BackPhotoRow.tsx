@@ -6,7 +6,7 @@ import { Image, Pressable, View, type TextStyle } from 'react-native';
 import { ESPALDA_V21_THUMBS } from '../data/espaldaV21Thumbs';
 import type { OwnExercise } from '../lib/ownExercises';
 import { ZONE_TILE_BOX } from '../lib/zoneTileLayout';
-import { edType, useColors } from '../theme';
+import { type, useColors } from '../theme';
 import { Text } from './typography';
 
 /**
@@ -59,8 +59,8 @@ export function BackPhotoRow({ exercise, locale, first, compact }: { exercise: O
         <Image resizeMethod="resize" source={ESPALDA_V21_THUMBS[exercise.id]!} accessible accessibilityLabel={pose} resizeMode="contain" style={{ width: '100%', height: '100%' }} />
       </View>
       <View style={{ flex: 1, flexShrink: 1, minWidth: 0 }}>
-        <Text {...({ lang: locale } as object)} style={[{ color: c.text }, edType('label'), { fontSize: 17, lineHeight: 20, fontWeight: '700', flexShrink: 1, minWidth: 0 }, ROW_NAME_WRAP]}>{name}</Text>
-        <Text style={[{ color: c.edMuted, marginTop: 5 }, edType('label'), { fontSize: 16, lineHeight: 20 }]}>{gear}</Text>
+        <Text {...({ lang: locale } as object)} style={[{ color: c.text }, type.subtitle, { fontWeight: '700', flexShrink: 1, minWidth: 0 }, ROW_NAME_WRAP]}>{name}</Text>
+        <Text style={[{ color: c.edMuted, marginTop: 5 }, type.bodySmall]}>{gear}</Text>
       </View>
       <Text accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ color: c.edPeach, fontSize: 25, lineHeight: 28 }}>›</Text>
     </Pressable>

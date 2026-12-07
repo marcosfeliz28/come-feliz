@@ -8,7 +8,7 @@ import { currentLocale } from '../../i18n';
 import { GoalNotes } from '../GoalNotes';
 import type { ActivityLevel, GoalType, Goals, Profile, Sex, UnitSystem } from '../../lib/types';
 import { ftInToCm, inputWeightToKg, kgToLb, parseDecimal } from '../../lib/units';
-import { font, radius, spacing, useColors } from '../../theme';
+import { font, radius, spacing, type, useColors } from '../../theme';
 import { Text } from '../typography';
 import { Body, Button, Card, Field, OptionCard, SectionTitle, Segmented, Small, WordFitText } from '../ui';
 import { draftIsUnderweight, estimateGuestMacros, formatWeeklyRate, initialMacrosDraft, type MacrosSimpleDraft } from './guestMacros';
@@ -249,7 +249,7 @@ function MacrosResult({ goals, notes, units, onAdjust }: { goals: Goals; notes: 
       <View>
         <Small style={{ color: c.primary, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 1 }}>{t('macrosArea.resultTitle')}</Small>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', gap: spacing.sm, marginTop: spacing.xs }}>
-          <Text accessibilityRole="header" style={{ color: c.text, fontSize: 38, fontWeight: '700' }}>{goals.kcal.toLocaleString(currentLocale() === 'en' ? 'en-US' : 'es-DO')}</Text>
+          <Text accessibilityRole="header" style={{ color: c.text, ...type.numLg }}>{goals.kcal.toLocaleString(currentLocale() === 'en' ? 'en-US' : 'es-DO')}</Text>
           <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('macrosArea.dailyKcal')}</Text>
         </View>
       </View>

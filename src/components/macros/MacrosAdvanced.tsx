@@ -8,7 +8,7 @@ import type { GoalNote } from '../../lib/goalNotes';
 import { macroPercents } from '../../lib/nutrition';
 import type { Goals, UnitSystem } from '../../lib/types';
 import { GoalNotes } from '../GoalNotes';
-import { font, radius, spacing, useColors } from '../../theme';
+import { font, radius, spacing, type, useColors } from '../../theme';
 import { Text } from '../typography';
 import { Body, Card, SectionTitle, Small } from '../ui';
 import { MacrosAreaNav, type MacrosAreaNavItem } from './MacrosAreaNav';
@@ -95,7 +95,7 @@ function AdvancedContent({ view, goals, notes, units }: { view: AdvancedView; go
     return (
       <Card style={{ gap: spacing.lg }}>
         <View><Small style={{ color: c.primary, fontWeight: '800' }}>{t('macrosArea.goalsHeading')}</Small><SectionTitle>{t('macrosArea.goalsReference')}</SectionTitle></View>
-        <Text style={{ color: c.text, fontSize: 38, fontWeight: '800' }}>{goals.kcal.toLocaleString(currentLocale() === 'en' ? 'en-US' : 'es-DO')}</Text>
+        <Text style={{ color: c.text, ...type.numLg }}>{goals.kcal.toLocaleString(currentLocale() === 'en' ? 'en-US' : 'es-DO')}</Text>
         <Small>{t('macrosArea.goalsDaily')}</Small>
         <Small>{t('macrosArea.goalsEditing')}</Small>
         <GoalNotes notes={notes} units={units} />

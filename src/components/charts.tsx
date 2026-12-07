@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View, type LayoutChangeEvent } from 'react-native';
+import { Pressable, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
 import { Text } from './typography';
 import Svg, { Circle, Line, Path, Text as SvgText } from 'react-native-svg';
 
@@ -8,11 +8,10 @@ import { axisTicks, rangeTicks } from '../lib/chartData';
 import { percentsTo100 } from '../lib/format';
 import { useTween } from '../lib/motion';
 import { webPressed } from '../lib/webA11y';
-import { font, FONT_FAMILY, radius, spacing, useColors } from '../theme';
-import { dayLabelSize } from '../lib/chartLayout';
+import { font, FONT_FAMILY, radius, spacing, typeSize, useColors } from '../theme';
+import { axisFontSize, dayLabelSize } from '../lib/chartLayout';
 
 /** Size of the text inside charts (axes, values, dates): nothing under 16 (plan of 25 Nov 2026). */
-const AXIS_FONT = 16;
 
 /** One ring of a progress chart; the arc moves smoothly to a new value (at once with reduced motion). */
 function Arc({ center, r, stroke, progress, color }: { center: number; r: number; stroke: number; progress: number; color: string }) {
@@ -183,6 +182,9 @@ export function CalorieChart({
   height?: number;
 }) {
   const c = useColors();
+  const { fontScale } = useWindowDimensions();
+  // Axis text: the caption role with the phone's text size (was a fixed 16, larger than the body).
+  const AXIS_FONT = axisFontSize(typeSize('caption'), fontScale);
   const [width, onLayout] = useWidth();
   const [selected, setSelected] = useState<number | null>(null);
   const [table, setTable] = useState(false);
@@ -340,6 +342,8 @@ export function LineChart({
 }) {
   const c = useColors();
   const { t } = useTranslation();
+  const { fontScale } = useWindowDimensions();
+  const AXIS_FONT = axisFontSize(typeSize('caption'), fontScale);
   const [width, onLayout] = useWidth();
   if (points.length === 0) return null;
   const smooth = trend && trend.length === points.length ? trend : null;

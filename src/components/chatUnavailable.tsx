@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Defs, LinearGradient, Path, Rect, Stop, G, Text as SvgText } from 'react-native-svg';
 import { useState } from 'react';
 
-import { edType, font, useColors, useIsLight } from '../theme';
+import { edType, font, type, useColors, useIsLight } from '../theme';
 import { DisplayText } from './editorial';
 import { ServiceBackBar } from './coachServicesEditorial';
 import { TANDA3_OBJECTS } from './approvedObjects';
@@ -168,7 +168,7 @@ export function ChatUnavailable({ onServices }: { onServices: () => void }) {
           <Svg width={19} height={19} viewBox="0 0 24 24" fill="none" stroke={buttonInk} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
             <Path d="m14 5-7 7 7 7" />
           </Svg>
-          <Text style={[{ color: buttonInk, textAlign: 'center', flexShrink: 1 }, edType('button'), { fontSize: 17, fontWeight: '700' }]}>{t('chatUnavailable.button')}</Text>
+          <Text style={[{ color: buttonInk, textAlign: 'center', flexShrink: 1 }, type.button, { fontWeight: '700' }]}>{t('chatUnavailable.button')}</Text>
         </Pressable>
       </View>
     </View>

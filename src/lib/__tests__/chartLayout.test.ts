@@ -1,4 +1,14 @@
-import { DAY_LABEL_MAX, DAY_LABEL_MIN, dayLabelSize } from '../chartLayout';
+import { axisFontSize, DAY_LABEL_MAX, DAY_LABEL_MIN, dayLabelSize } from '../chartLayout';
+
+describe('axisFontSize', () => {
+  it('is the caption size times the phone text size, capped at 1.5 and never below the caption', () => {
+    expect(axisFontSize(12, 1)).toBe(12);
+    expect(axisFontSize(12, 1.3)).toBe(16);
+    expect(axisFontSize(12, 3)).toBe(18);
+    expect(axisFontSize(12, 0.85)).toBe(12);
+    expect(axisFontSize(12, NaN)).toBe(12);
+  });
+});
 
 describe('dayLabelSize', () => {
   it('keeps 16 when the slot is wide', () => {

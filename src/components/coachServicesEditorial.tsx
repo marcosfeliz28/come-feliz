@@ -6,7 +6,7 @@ import { Image, Pressable, View, useWindowDimensions, type ImageSourcePropType }
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
-import { DENSITY, edType, useColors, useScheme } from '../theme';
+import { DENSITY, edType, type, useColors, useScheme } from '../theme';
 import { DisplayText, ED, EdBrand, EdScreen } from './editorial';
 import { useStackedHeader } from './useStackedHeader';
 import { Text } from './typography';
@@ -98,7 +98,7 @@ export function PreviewLine() {
 export function BlockTitle({ children }: { children: string }) {
   const c = useColors();
   return (
-    <DisplayText accessibilityRole="header" style={[{ color: c.text }, edType('sectionTitle'), { fontSize: 26, lineHeight: 31 }]}>
+    <DisplayText accessibilityRole="header" style={[{ color: c.text }, type.h2]}>
       {children}
     </DisplayText>
   );
@@ -241,7 +241,7 @@ export function ListRow({ icon, photo, photoTile = false, photoBare = false, tit
         )}
       </View>
       <View style={{ flex: 1, gap: 3 }}>
-        <Text style={[{ color: c.text }, edType('button'), { fontSize: 17, fontWeight: '700' }]}>{title}</Text>
+        <Text style={[{ color: c.text }, type.button, { fontWeight: '700' }]}>{title}</Text>
         {text ? <Text style={[{ color: c.edMuted }, edType('body')]}>{text}</Text> : null}
         {stateBelow ? stateText : null}
       </View>
