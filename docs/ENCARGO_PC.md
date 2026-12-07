@@ -636,3 +636,24 @@ Mientras preparo la candidata-14 (arreglo de «Registrar comida», el editor de 
 2. Ejecuta `npm run check:supplement-links` desde la red de casa.
 3. Sube `docs/QA_ENLACES_2026-12.md` a `claude/pc-android-qa-20` con: total revisados, OK, rotos (404/410), bloqueados o 503 (por ejemplo Health Canada) y la lista de rotos con su ficha.
 4. No instales nada en el ZTE para esto.
+
+## Encargo 46 (2026-12-07): candidatas 12, 13 y 14 en el ZTE (después del 46-A)
+
+Trae `assets/ui/qa/candidata-12/`, `-13/` y `-14/` en orden (cada una incremental sobre la anterior; la rama final es `wt/cand14`). Lee los tres LEEME. **`npm ci` real**, compila **solo** QA con `prebuild --clean` y anota el tamaño del APK. No toques Come Feliz normal y **no reinicies el teléfono** durante el encargo; si hace falta, anótalo con la hora.
+
+Primero los 6 flujos de Maestro desde `.maestro/`. Después, **PASA / FALLA** con captura:
+1. **«Registrar comida»** con letra Normal y Muy grande: se llega por desplazamiento a «Crear receta», «Recientes», «Favoritos», «Míos» y los combos. Prueba también agregar un alimento: debe salir «Deshacer».
+2. **Memoria sin reiniciar:** abre antes Chrome, YouTube y Maps en segundo plano. Luego en la QA: PDF con Drive 3 veces y restaurar copia 2 veces. Sin cierres; anota `am_kill` y `dumpsys meminfo`.
+3. **Toque perdido:** en Suplementos, toca un chip justo después de deslizar y otra vez esperando 2 s. Anota en cuál se pierde (sirve para saber si es la inercia del deslizamiento).
+4. **% de grasa:** Ajustes → Sobre ti, escribe 20 %. La proteína de Macros cambia y la nota dice «con el % de grasa corporal que escribiste». Bórralo y vuelve al cálculo anterior.
+5. **Suplementos:**
+   - solo se ve «Evidencia fuerte» o «moderada» y el filtro tiene Todos, Fuerte y Moderada;
+   - la creatina dice «fuerte»;
+   - DMAA o efedra no se pueden marcar «Lo tomo» y muestran el aviso;
+   - busca en 5 fichas al azar frases como «sin evidencia» o «insuficiente»: no debe haber ninguna.
+6. **Fotos de comida:** busca mangú, queso frito, guineítos hervidos, concón, plátano maduro hervido y habichuelas negras; anota si cada foto corresponde. Revisa también los combos «La bandera» y «Mangú con los tres golpes».
+7. **Videos:** abdominal en máquina y estiramiento de pantorrilla en pared se reproducen, en vertical con barras y sin audio.
+8. **Planes (vista previa en QA):** la tarjeta del plan dice «Seguimiento por el chat de la app», el horario con «(hora de República Dominicana)», «2 días laborables» y «28 días» en los retos. «Mi plan» muestra el aviso, no una pantalla en blanco.
+9. **Central:** la caja de días del editor se ve con varios días legibles a 1366×768. En el arnés simulado, una compra de prueba no aparece salvo con «Mostrar compras de prueba», y entonces sale «[Prueba]».
+10. **TalkBack:** un recorrido corto por «Registrar comida».
+Sube `docs/QA_ENCARGO_46.md` a `claude/pc-android-qa-20`.

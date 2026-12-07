@@ -43,6 +43,21 @@ Archivo de continuidad: si la conversación se compacta, leer esto primero.
   - **Falta el precio de:** Solo rutina, Solo dieta, Macros avanzada, Versión completa y el paquete de fotos.
   - **Siguiente:** cuando termine wt/dec2, un agente implementa la estructura (entitlements, IDs de producto, catálogo único y Central) en una rama nueva.
 
+- **candidata-14** publicada (wt/cand14, incremental sobre la 13). Trae los arreglos del 45, las decisiones de Marcos (wt/dec2), 12 fotos del 86 y 2 videos. El **encargo 46** cubre la 12, la 13 y la 14.
+- Encargo 45: la memoria PASÓ (PDF 3/3, restaurar 2/2). P1 de «Registrar comida» arreglado en la 14.
+- **Servidor:** plan en docs/DESPLIEGUE-SERVIDOR-2026-12-07.md.
+  - Pendientes: migraciones 0019 a 0022. La base de producción no tiene usuarios. Las funciones nuevas suben apagadas.
+  - **Bloqueado:** wrangler no tiene sesión y Marcos rechazó el formulario del token de Cloudflare. No volver a pedirlo; Marcos puede añadirlo en la configuración del entorno.
+- **Síntesis de Gemini, DeepSeek y la auditoría anterior:** docs/SINTESIS-GEMINI-DEEPSEEK-AREAS-2026-12-07.md, con una lista de 13 puntos. Decisiones pendientes de Marcos:
+  - precios que faltan y cómo redondear Glúteos;
+  - los 7 días que faltan de contenido de los retos de 28 días, y quién los revisa;
+  - si «1 mes» son 4 semanas;
+  - la hora límite del formulario;
+  - fotos IA con planes;
+  - límite semanal de planes;
+  - a nombre de quién van las cuentas de desarrollador.
+- **Siguiente código:** la estructura de cobro (10 SKUs exactos, sin plan de 16 semanas, Solo rutina y Solo dieta, plan activo sin anuncios y 10 fotos).
+
 ## Siguiente
 1. Esperar `docs/QA_ENCARGO_45.md` en `origin/claude/pc-android-qa-20`. Clave: si la app ya no se cierra con el PDF y el selector, y si compila el Kotlin del plugin.
 2. Si el 45 pasa: desplegar el servidor (aprobado por Marcos, «HAZLO») con checklist y rollback: migraciones 0020–0022, después el Worker y después la Central.
