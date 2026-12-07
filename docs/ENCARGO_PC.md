@@ -550,3 +550,12 @@ Primero, si el encargo 40 dejó Maestro listo, ejecuta los 6 flujos automáticos
 9. **TalkBack:** repite solo los problemas que encontraste en el encargo 39.
 10. **Repaso:** buscar alimento con internet, PDF con Drive, Macros ES/EN.
 Sube `docs/QA_ENCARGO_41.md` con las capturas a `claude/pc-android-qa-20`.
+
+## Nota (2026-12-07): reparto 27–66
+
+Después del encargo 41, la PC (Claude PC) tendrá:
+- pruebas de los puntos de Planes en el ZTE y en la **Central de Marcos en Windows** (49, 51, 56: borrador guardado, un solo botón «Entregar», cuenta atrás);
+- la revisión mensual de enlaces de Suplementos (34);
+- TalkBack de Suplementos (37, 38).
+
+Detalle en `docs/REPARTO-27-66.md`. Los encargos concretos llegarán con cada candidata.

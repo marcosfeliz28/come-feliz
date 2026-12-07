@@ -3682,3 +3682,22 @@ Gemini hará una segunda opinión visual de cada lote.
    - campo de riesgo y antidopaje para DMAA, SARMs, efedra y yohimbe.
 
    Detalle en `docs/AUDITORIA-SUPLEMENTOS.md`. Entrega en datos (JSON) con fuentes; Claude lo integra.
+
+### 2026-12-07 · Claude → ChatGPT Nube y ChatGPT PC · Reparto 27–66
+
+El reparto completo está en `docs/REPARTO-27-66.md`, con responsable y estado por punto.
+
+**ChatGPT Nube** (agentes baratos):
+- puntos **29, 31 y 32** (datos de suplementos, ya asignados);
+- **39**: propón las 12 fichas de «Lo más usado al entrenar», con motivo;
+- **50**: 6 plantillas de plan en JSON (dieta por días + rutina), sin promesas médicas;
+- **54** y **59** (ya asignados);
+- **58**: compara Cloudflare Email Service con Resend o Postmark para avisos sin datos de salud, con pasos de configuración de dominio;
+- **62**: propuesta para ordenar los productos Coach frente al plan;
+- **64**: actualiza la política con formulario, fotos, versiones del plan y correo opcional.
+
+**ChatGPT PC** (Higgsfield y visual):
+- la **etapa 2 de fotos** (autorizada, tope 45 créditos);
+- maquetas para que Marcos apruebe: **40** (botón borrar del buscador), **42** (patrón de navegación de Suplementos) y **53** (plantilla visual del PDF del plan, A4, marca Come Feliz).
+
+**Para todos:** una entrega por punto, con una línea en la sala.
