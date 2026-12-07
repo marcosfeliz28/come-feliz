@@ -687,7 +687,8 @@ function editor(t: Thread, e: { id: string | null; plan: Plan }): HTMLElement {
   title.oninput = () => (p.title = title.value);
   const notes = el('textarea', { rows: 2, value: p.notes ?? '', placeholder: 'Notas para el cliente (opcional)', maxLength: 3000 });
   notes.oninput = () => (p.notes = notes.value || undefined);
-  const days = el('div', { class: 'log' });
+  // Not a `.log` (QA encargo 45): a scroll box inside the editor's scroll box was squashed to a sliver; the days take their full height.
+  const days = el('div', { class: 'plan-days' });
   p.days.forEach((d, i) => {
     const label = el('input', { value: d.label, maxLength: 120 });
     label.oninput = () => (d.label = label.value);
@@ -1339,7 +1340,9 @@ function planEditor(s: TodoService): HTMLElement {
     changed();
     void renderMain();
   };
-  const days = el('div', { class: 'log' });
+  // QA encargo 45: the editor and its days are not scroll boxes of their own (`.log`) inside the pane's body (a `.log`):
+  // nested, they shrank to 40 px. They take their full height and the pane's body is the one place that scrolls.
+  const days = el('div', { class: 'plan-days' });
   draft.days.forEach((day, i) => days.append(dayEditor(draft, day, i, changed)));
   const addDay = el('button', { class: 'ghost', textContent: 'Añadir día' });
   addDay.onclick = () => {
@@ -1347,7 +1350,7 @@ function planEditor(s: TodoService): HTMLElement {
     changed();
     void renderMain();
   };
-  return el('div', { class: 'log' },
+  return el('div', { class: 'plan-editor' },
     el('h2', { textContent: 'Plan' }),
     el('div', { class: 'row' }, picker, useTemplate),
     el('p', { class: 'muted', textContent: 'Las plantillas son ejemplos para adultos: adáptalas a tu cliente (porciones, ejercicios y semanas) antes de entregar.' }),

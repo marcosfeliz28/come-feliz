@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref } from 'react';
 import { FlatList, StyleSheet, View, type FlatListProps, type StyleProp, type ViewStyle } from 'react-native';
 
 import { radius, spacing, useColors } from '../theme';
@@ -9,10 +9,11 @@ import { Divider } from './ui';
  * Never nest it inside `Screen` (or any vertical ScrollView), that disables virtualization.
  * There is no `gap` here: FlatList would apply it between every row, so headers and sections space themselves.
  */
-export function ListScreen<T>({ contentStyle, ...rest }: FlatListProps<T> & { contentStyle?: StyleProp<ViewStyle> }) {
+export function ListScreen<T>({ contentStyle, ref, ...rest }: FlatListProps<T> & { contentStyle?: StyleProp<ViewStyle>; ref?: Ref<FlatList<T>> }) {
   const c = useColors();
   return (
     <FlatList
+      ref={ref}
       style={{ flex: 1, backgroundColor: c.background }}
       contentContainerStyle={[{ padding: spacing.lg, paddingBottom: spacing.xxl * 2 }, contentStyle]}
       keyboardShouldPersistTaps="handled"

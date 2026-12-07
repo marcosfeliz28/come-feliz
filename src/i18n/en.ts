@@ -942,6 +942,8 @@ export const en: Translation = {
   myPlan: {
     title: 'My plan',
     subtitle: 'The diets and routines {{coach}} sent you.',
+    offTitle: 'Your plan will show up here',
+    offText: 'You will see your coach’s plan here once the coach service is active.',
     empty: '{{coach}} has not sent you a plan yet. We will let you know when it arrives.',
     unreadable: 'This plan could not be opened.',
     diet: 'Diet',
