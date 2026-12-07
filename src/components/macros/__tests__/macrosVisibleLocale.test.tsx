@@ -60,11 +60,11 @@ describe('Macros visible language', () => {
       renderer = create(<MacrosAdvanced goals={null} decision={{ access: 'denied', reason: 'not_owned', verification: 'none', needsRefresh: false }} />);
     });
     try {
-      expect(visibleText(renderer.root)).toContain('Compras desactivadas');
+      expect(visibleText(renderer.root)).toContain('Avanzado todavía no se puede comprar');
       await act(async () => { await i18n.changeLanguage('en'); });
-      expect(visibleText(renderer.root)).toContain('Advanced is not yet available for this profile.');
-      expect(visibleText(renderer.root)).toContain('Purchases are disabled');
-      expect(visibleText(renderer.root)).not.toContain('Compras desactivadas');
+      expect(visibleText(renderer.root)).toContain('Advanced is not available yet.');
+      expect(visibleText(renderer.root)).toContain('Advanced cannot be bought yet');
+      expect(visibleText(renderer.root)).not.toContain('Avanzado todavía no se puede comprar');
       expect(renderer.root.findByType(MacrosAreaNav).props.items.map((item: { label: string }) => item.label)).toEqual(['Goals', 'Distribution', 'History']);
       expect(renderer.root.findAllByType(Button)).toHaveLength(0);
     } finally {
@@ -80,11 +80,11 @@ describe('Macros visible language', () => {
     });
     try {
       expect(visibleText(renderer.root)).toContain('Tu punto de referencia');
-      expect(visibleText(renderer.root)).not.toContain('Compras desactivadas');
+      expect(visibleText(renderer.root)).not.toContain('Avanzado todavía no se puede comprar');
       expect(renderer.root.findAllByType(Button)).toHaveLength(0);
       await act(async () => { await i18n.changeLanguage('en'); });
       expect(visibleText(renderer.root)).toContain('Your starting targets');
-      expect(visibleText(renderer.root)).not.toContain('Purchases are disabled');
+      expect(visibleText(renderer.root)).not.toContain('Advanced cannot be bought yet');
       expect(renderer.root.findByType(MacrosAreaNav).props.items.map((item: { label: string }) => item.label)).toEqual(['Goals', 'Distribution', 'History']);
       expect(renderer.root.findAllByType(Button)).toHaveLength(0);
     } finally {

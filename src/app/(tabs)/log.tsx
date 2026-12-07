@@ -57,7 +57,8 @@ export default function LogScreen() {
 
   const search = () => {
     const q = query.trim();
-    router.push({ pathname: '/add', params: q.length >= 2 ? { meal, date, q } : { meal, date } });
+    // Without a word typed, the search opens with the cursor in it (point 70: one tap less per meal).
+    router.push({ pathname: '/add', params: q.length >= 2 ? { meal, date, q } : { meal, date, focus: '1' } });
     setQuery('');
   };
   const photo = (
@@ -72,7 +73,7 @@ export default function LogScreen() {
     return (
       <Pressable
         key={m}
-        onPress={() => (items.length > 0 ? router.push({ pathname: '/meal', params: { meal: m, date } }) : router.push({ pathname: '/add', params: { meal: m, date } }))}
+        onPress={() => (items.length > 0 ? router.push({ pathname: '/meal', params: { meal: m, date } }) : router.push({ pathname: '/add', params: { meal: m, date, focus: '1' } }))}
         accessibilityRole="button"
         accessibilityLabel={t('editorial.mealRowA11y', { meal: name, text: summary })}
         style={({ pressed }) => ({
@@ -108,7 +109,7 @@ export default function LogScreen() {
   const open = (pathname: '/scan' | '/voice' | '/custom-food') => router.push({ pathname, params: { meal, date } });
 
   if (light) {
-    // The approved light design: title, photo, search card, three ways to add, and the day's meals.
+    // The approved light design: title, search card, three ways to add, the photo, and the day's meals.
     // Each way to add carries its approved 3D object.
     const rows: { art: ImageSourcePropType; title: string; onPress: () => void }[] = [
       { art: REGISTRAR_ART['registrar-escanear'], title: t('editorial.scanRow'), onPress: () => open('/scan') },
@@ -118,7 +119,6 @@ export default function LogScreen() {
     return (
       <EdScreen>
         <EdTitle title={t('editorial.logTitle')} subtitle={t('editorial.logSubtitle')} />
-        {photo}
         {loadErrorNote}
         <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>
           <EdCard style={{ gap: ED.gap }}>
@@ -160,11 +160,14 @@ export default function LogScreen() {
             </Pressable>
           ))}
         </View>
+        {/* Point 88: the same order as the dark design (search and ways to add first, then the approved photo), so the
+            decorative picture never pushes the search down. */}
+        {photo}
         <EdSectionTitle style={{ paddingHorizontal: ED.inset, paddingTop: ED.group - ED.gap }}>{t('editorial.mealsToday')}</EdSectionTitle>
         <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>
           {entries.length === 0 ? (
             <Pressable
-              onPress={() => router.push({ pathname: '/add', params: { meal, date } })}
+              onPress={() => router.push({ pathname: '/add', params: { meal, date, focus: '1' } })}
               accessibilityRole="button"
               accessibilityLabel={`${t('editorial.mealsTodayEmpty')} ${t('editorial.addFood')}`}
               style={({ pressed }) => ({ minHeight: 130, borderRadius: ED.cardRadius, backgroundColor: c.edTile, alignItems: 'center', justifyContent: 'center', gap: 8, padding: ED.pad, opacity: pressed ? 0.8 : 1 })}
@@ -234,7 +237,7 @@ export default function LogScreen() {
       <EdSectionTitle style={{ paddingHorizontal: ED.inset, paddingTop: ED.group - ED.gap }}>{t('editorial.mealsToday')}</EdSectionTitle>
       <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>
         {mealRows}
-        <EdButton title={t('editorial.addFood')} icon="add" onPress={() => router.push({ pathname: '/add', params: { meal, date } })} style={{ marginTop: ED.gap }} />
+        <EdButton title={t('editorial.addFood')} icon="add" onPress={() => router.push({ pathname: '/add', params: { meal, date, focus: '1' } })} style={{ marginTop: ED.gap }} />
       </View>
     </EdScreen>
   );

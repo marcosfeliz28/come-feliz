@@ -58,22 +58,19 @@ jest.mock('../MacrosAdvanced', () => ({
   },
 }));
 
-test('guest result survives Simple → Advanced → Simple without profile writes', () => {
-  let renderer: ReactTestRenderer;
+test('point 75: without a way to unlock it, Avanzado is not shown at all (no locked teaser, no Simple/Avanzado switch)', () => {
+  let renderer!: ReactTestRenderer;
   act(() => { renderer = create(<MacrosScreen />); });
-
-  expect(renderer!.root.findAllByProps({ children: 'guest-ready' }).length).toBeGreaterThan(0);
-  act(() => renderer!.root.findByProps({ accessibilityLabel: 'calculate' }).props.onPress());
-  expect(renderer!.root.findAllByProps({ children: 'advanced-2100-denied-not_owned' }).length).toBeGreaterThan(0);
-
-  act(() => renderer!.root.findByProps({ accessibilityLabel: 'Avanzado · De pago' }).props.onPress());
-  const wrappersAfterAdvance = renderer!.root.findAll((node) => node.type === View && node.props.style?.display === 'none');
-  expect(wrappersAfterAdvance).toHaveLength(1);
-
-  act(() => renderer!.root.findByProps({ accessibilityLabel: 'Simple · Gratis' }).props.onPress());
-  expect(renderer!.root.findAllByProps({ children: 'advanced-2100-denied-not_owned' }).length).toBeGreaterThan(0);
-
-  act(() => renderer!.unmount());
+  try {
+    expect(renderer.root.findAllByProps({ children: 'guest-ready' }).length).toBeGreaterThan(0);
+    act(() => renderer.root.findByProps({ accessibilityLabel: 'calculate' }).props.onPress());
+    expect(JSON.stringify(renderer.toJSON())).not.toContain('advanced-');
+    expect(renderer.root.findAllByProps({ accessibilityLabel: 'Avanzado · De pago' })).toHaveLength(0);
+    expect(renderer.root.findAllByProps({ accessibilityLabel: 'Simple · Gratis' })).toHaveLength(0);
+    expect(renderer.root.findAll((node) => node.type === View && node.props.style?.display === 'none')).toHaveLength(0);
+  } finally {
+    act(() => renderer.unmount());
+  }
 });
 
 test('an existing custom goal is preserved instead of being recalculated', () => {
@@ -84,35 +81,37 @@ test('an existing custom goal is preserved instead of being recalculated', () =>
     },
     goals: { ...mockGoals, kcal: 1999, custom: true },
   };
+  mockFeatures.qaMacrosAdvanced = true;
   let renderer: ReactTestRenderer;
   act(() => { renderer = create(<MacrosScreen />); });
 
   expect(renderer!.root.findAllByProps({ children: 'profile-ready' }).length).toBeGreaterThan(0);
   expect(renderer!.root.findAllByProps({ children: 'initial-1999' }).length).toBeGreaterThan(0);
-  expect(renderer!.root.findAllByProps({ children: 'advanced-1999-denied-not_owned' }).length).toBeGreaterThan(0);
+  expect(renderer!.root.findAllByProps({ children: 'advanced-1999-granted-local_capability' }).length).toBeGreaterThan(0);
 
   act(() => renderer!.unmount());
 });
 
-test('the Macros entry updates its copy and preserves the guest result when changing language', async () => {
+test('where Avanzado can be opened, the guest result survives Simple → Avanzado → Simple and the copy follows the language', async () => {
+  mockFeatures.qaMacrosAdvanced = true;
   let renderer!: ReactTestRenderer;
   act(() => { renderer = create(<MacrosScreen />); });
   try {
     expect(renderer.root.findAllByProps({ eyebrow: 'Área Macros', title: 'Una guía clara, a tu ritmo' })).not.toHaveLength(0);
-    // QA 41: the internal Simple/Avanzado note is no longer shown.
     expect(JSON.stringify(renderer.toJSON())).not.toContain('Simple funciona sin cuenta');
     act(() => renderer.root.findByProps({ accessibilityLabel: 'calculate' }).props.onPress());
     act(() => renderer.root.findByProps({ accessibilityLabel: 'Avanzado · De pago' }).props.onPress());
+    expect(renderer.root.findAll((node) => node.type === View && node.props.style?.display === 'none')).toHaveLength(1);
 
     await act(async () => { await i18n.changeLanguage('en'); });
 
     expect(renderer.root.findAllByProps({ eyebrow: 'Macros', title: 'Clear guidance, at your pace' })).not.toHaveLength(0);
-    expect(JSON.stringify(renderer.toJSON())).not.toContain('Simple works without an account');
     expect(renderer.root.findByProps({ accessibilityLabel: 'Advanced · Paid' })).toBeDefined();
-    expect(renderer.root.findAllByProps({ children: 'advanced-2100-denied-not_owned' }).length).toBeGreaterThan(0);
+    expect(renderer.root.findAllByProps({ children: 'advanced-2100-granted-local_capability' }).length).toBeGreaterThan(0);
     act(() => renderer.root.findByProps({ accessibilityLabel: 'Simple · Free' }).props.onPress());
     expect(renderer.root.findAllByProps({ children: 'guest-ready' }).length).toBeGreaterThan(0);
     expect(renderer.root.findAllByProps({ accessibilityLabel: 'Avanzado · De pago' })).toHaveLength(0);
+    expect(mockStoreState).toEqual({ profile: null, goals: null });
   } finally {
     act(() => renderer.unmount());
   }

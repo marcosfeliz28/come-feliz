@@ -655,7 +655,8 @@ export function SwitchRow({
       accessibilityHint={subtitle}
       accessibilityState={{ checked: value }}
       onPress={() => onValueChange(!value)}
-      style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.md }}
+      // The whole row is the target, at least 48 tall (point 87: «Terminé de anotar» measured only its 40×20 switch).
+      style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.md, minHeight: 48 }}
     >
       {cell ? <LeadCell image={image}>{mark}</LeadCell> : mark}
       <View style={{ flex: 1, gap: 2 }}>

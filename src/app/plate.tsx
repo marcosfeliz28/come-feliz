@@ -7,7 +7,7 @@ import { Text } from '../components/typography';
 import { FoodArt } from '../components/FoodArt';
 import { PlateCard } from '../components/PlateCard';
 import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
-import { Button, Card, EmptyState, IconButton, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
+import { Button, Card, EmptyState, IconButton, PageHeader, Screen, SectionTitle, Segmented, Small } from '../components/ui';
 import { addEntries } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { formatDateLong, formatNumber } from '../lib/format';
@@ -15,6 +15,7 @@ import { todayRoute } from '../lib/diaryNavigation';
 import { foodArtFor } from '../lib/foodArt';
 import { foodPhotoFor } from '../lib/foodPhotoMatch';
 import { PLATE_DRAFT_MAX, plateDraftView, plateEntries } from '../lib/plateDraft';
+import { MEAL_TYPES, type MealType } from '../lib/types';
 import { useApp } from '../store/app';
 import { usePlateDraft } from '../store/plateDraft';
 import { font, radius, spacing, useColors } from '../theme';
@@ -30,7 +31,7 @@ export default function PlateScreen() {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
-  const { meal, date, items, remove, clear } = usePlateDraft();
+  const { meal, date, items, remove, clear, setMeal } = usePlateDraft();
   const touchData = useApp((s) => s.touchData);
   const setUndo = useApp((s) => s.setUndo);
   const hideNumbers = useApp((s) => s.hideNumbers);
@@ -80,6 +81,8 @@ export default function PlateScreen() {
     <Screen>
       <Stack.Screen options={{ title: '' }} />
       <PageHeader eyebrow={t('plateBuilder.eyebrow')} title={t('plateBuilder.title', { meal: mealName })} subtitle={date ? formatDateLong(date, locale) : undefined} />
+      {/* The meal of the plate can be changed before saving (point 77); it starts as the one of this time of day. */}
+      <Segmented<MealType> value={meal} onChange={setMeal} snug options={MEAL_TYPES.map((m) => ({ value: m, label: t(`meals.${m}`) }))} />
       <Small>{t('plateBuilder.intro')}</Small>
 
       {items.length === 0 ? (

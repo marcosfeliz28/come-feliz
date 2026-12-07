@@ -41,6 +41,15 @@ const TEXT_PAIRS: Pair[] = [
   ['water', 'surface'],
   ['water', 'waterSoft'],
   ['onInverse', 'inverse'],
+  // Macro names drawn in their own color (point 87): the text variants, never the bar colors.
+  ['carbsText', 'background'],
+  ['carbsText', 'surface'],
+  ['carbsText', 'surfaceAlt'],
+  ['carbsText', 'edTile'],
+  ['fatText', 'background'],
+  ['fatText', 'surface'],
+  ['fatText', 'surfaceAlt'],
+  ['fatText', 'edTile'],
   ['onInverseMuted', 'inverse'],
   // Editorial screens (26 Nov 2026).
   ['text', 'edBackground'],

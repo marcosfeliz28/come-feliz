@@ -13,7 +13,9 @@ export function MacrosAreaNav<T extends string>({ items, value, onChange }: { it
   const { t } = useTranslation();
   const c = useColors();
   return (
+    // Tabs for screen readers (point 87): «Resultado, pestaña, seleccionada».
     <View
+      accessibilityRole="tablist"
       accessibilityLabel={t('macrosArea.sections')}
       style={{ flexDirection: 'row', gap: spacing.xs, padding: spacing.xs, borderRadius: radius.lg, backgroundColor: c.surfaceAlt }}
     >
@@ -22,7 +24,7 @@ export function MacrosAreaNav<T extends string>({ items, value, onChange }: { it
         return (
           <Pressable
             key={item.id}
-            accessibilityRole="button"
+            accessibilityRole="tab"
             accessibilityState={{ selected: active }}
             onPress={() => onChange(item.id)}
             style={({ pressed }) => ({
@@ -39,8 +41,8 @@ export function MacrosAreaNav<T extends string>({ items, value, onChange }: { it
               opacity: pressed ? 0.78 : 1,
             })}
           >
-            <Ionicons name={item.icon} size={18} color={active ? c.onPrimary : c.textMuted} />
-            <Text numberOfLines={1} style={{ color: active ? c.onPrimary : c.textMuted, fontSize: 11, fontWeight: '700' }}>
+            <Ionicons name={item.icon} size={18} color={active ? c.onPrimary : c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
+            <Text numberOfLines={1} style={{ color: active ? c.onPrimary : c.textMuted, fontSize: 12, fontWeight: '700' }}>
               {item.label}
             </Text>
           </Pressable>

@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Image, Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType, type ListRenderItemInfo } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Image, Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType, type ListRenderItemInfo, type TextInput as RNTextInput } from 'react-native';
 import { RegistrarGlyph, type RegistrarGlyphId } from '../components/RegistrarGlyph';
 import { Text } from '../components/typography';
 
@@ -11,21 +11,24 @@ import { ListScreen } from '../components/ListScreen';
 import { QuickTiles } from '../components/today';
 import { HIGGSFIELD_EMPTY, TANDA3_OBJECTS } from '../components/approvedObjects';
 import { PAQUETE_OBJECTS, crearChipObjects } from '../components/paqueteUnico';
-import { DecorImage, Divider, EmptyState, ErrorNote, Field, IconButton, InfoNote, PageHeader, Segmented, Small, useTextScale } from '../components/ui';
+import { Button, DecorImage, Divider, EmptyState, ErrorNote, Field, IconButton, InfoNote, PageHeader, Segmented, Small, useTextScale } from '../components/ui';
 import { LOCAL_FOODS } from '../data/foods-latam';
-import { getRecentEntries, listCustomFoods, listRecipes } from '../db/repo';
+import { getRecentEntries, listCustomFoods, listRecipes, undoEntries } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { dateParam } from '../lib/dates';
 import { customFoodToItem, entryToItem, listFavoriteFoods, recipeToItem, rememberFood } from '../lib/foods';
 import { genericDb, searchGenericFoods, withoutShownNames } from '../lib/genericFoods';
-import { isMealType } from '../lib/meals';
+import { isMealType, suggestedMeal } from '../lib/meals';
+import { todayRoute } from '../lib/diaryNavigation';
 import { shouldStackQuickTiles } from '../lib/hoyLayout';
 import { relief } from '../lib/relief';
 import { REGISTRAR_ART, REGISTRAR_GLYPH, REGISTRAR_ROW_ART, type RegistrarArtId, type RegistrarIconId } from '../lib/registrarIcons';
 import { pendingPhotoUri } from '../lib/pendingPhotos';
 import { searchProducts } from '../lib/openfoodfacts';
 import { searchItems, searchLocalFoods } from '../lib/search';
-import type { FoodItem } from '../lib/types';
+import { MEAL_TYPES, type FoodItem, type MealType } from '../lib/types';
+import { useAddSession } from '../store/addSession';
+import { useApp } from '../store/app';
 import { usePlateDraft } from '../store/plateDraft';
 import { font, radius, spacing, useColors, useIsLight } from '../theme';
 
@@ -68,7 +71,8 @@ export default function AddScreen() {
   const locale = currentLocale();
   // `photo`: a photo saved to log later (improvement 28), shown as a reminder of what was eaten.
   // `pending`: the id of a photo saved to log later; its file is looked up on this phone (never taken from the link).
-  const params = useLocalSearchParams<{ meal?: string; date?: string; mode?: string; q?: string; pending?: string; a?: string }>();
+  // `focus=1`: the cursor starts in the search (from «Registrar comida»), so the first food is one tap away.
+  const params = useLocalSearchParams<{ meal?: string; date?: string; mode?: string; q?: string; pending?: string; a?: string; focus?: string }>();
   const [pendingUri, setPendingUri] = useState<string | null>(null);
   useEffect(() => {
     if (!params.pending) return;
@@ -80,7 +84,8 @@ export default function AddScreen() {
       alive = false;
     };
   }, [params.pending]);
-  const meal = isMealType(params.meal) ? params.meal : 'snack';
+  // The meal can be changed here (point 77): by default the one asked for, or the one of this time of day.
+  const [meal, setMeal] = useState<MealType>(() => (isMealType(params.meal) ? params.meal : suggestedMeal()));
   const date = dateParam(params.date);
   const recipeMode = params.mode === 'recipe';
   /** «Arma tu plato»: foods go to the plate being put together (src/app/plate.tsx), not to the diary. */
@@ -88,10 +93,41 @@ export default function AddScreen() {
   const foodMode = recipeMode ? 'recipe' : plateMode ? 'plate' : 'log';
   /** «Comparar»: picking a food opens the comparison with food `a` (src/app/compare.tsx). */
   const compareWith = params.mode === 'compare' && params.a ? params.a : null;
+  /** Logging to the diary: the meal can be chosen and, after «Agregar», the search stays open for the next food (point 70). */
+  const diaryMode = foodMode === 'log' && !compareWith;
 
   // A search can arrive already typed (from «¿Qué como ahora?»: "search it in all foods").
   const [query, setQuery] = useState(params.q ?? '');
   const [tab, setTab] = useState<Tab>((params.q ?? '').trim().length >= 2 ? 'search' : 'recent');
+  const searchRef = useRef<RNTextInput>(null);
+  const touchData = useApp((s) => s.touchData);
+  const setUndo = useApp((s) => s.setUndo);
+  const added = useAddSession((s) => s.added);
+  const lastAdded = diaryMode ? added[added.length - 1] ?? null : null;
+  const [undoBusy, setUndoBusy] = useState(false);
+  // A food was just saved from this search: clear it, keep the meal it went to, and put the cursor back in the search so the
+  // next food is typed straight away (no tap on «Añadir otro» needed).
+  useEffect(() => {
+    // Only the diary search owns the visit: a compare or recipe search opened on top must not touch it.
+    if (!diaryMode) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const unsubscribe = useAddSession.subscribe((state, prev) => {
+      const last = state.added.at(-1);
+      if (state.nonce === prev.nonce || !last) return;
+      setMeal(last.meal);
+      setQuery('');
+      setTab('recent');
+      clearTimeout(timer);
+      timer = setTimeout(() => searchRef.current?.focus(), 350);
+    });
+    return () => {
+      unsubscribe();
+      clearTimeout(timer);
+    };
+  }, [diaryMode]);
+  // The visit ends with this screen: what was added stays in the diary, only the confirmation goes.
+  useEffect(() => (diaryMode ? () => useAddSession.getState().reset() : undefined), [diaryMode]);
+
   const [recent, setRecent] = useState<FoodItem[]>([]);
   const [favorites, setFavorites] = useState<FoodItem[]>([]);
   const [mine, setMine] = useState<FoodItem[]>([]);
@@ -189,9 +225,9 @@ export default function AddScreen() {
         return;
       }
       rememberFood(item);
-      router.push({ pathname: '/food', params: { key: item.key, meal, date, mode: foodMode } });
+      router.push({ pathname: '/food', params: { key: item.key, meal, date, mode: foodMode, ...(diaryMode ? { from: 'add' } : null) } });
     },
-    [meal, date, foodMode, compareWith],
+    [meal, date, foodMode, compareWith, diaryMode],
   );
 
   const onlineItems = online?.query === trimmed ? online.items : null;
@@ -238,6 +274,42 @@ export default function AddScreen() {
       ),
     [open, t, recipeMode, meal, date],
   );
+
+  const addAnother = () => {
+    setQuery('');
+    setTab('recent');
+    searchRef.current?.focus();
+  };
+  /** «Listo»: to Hoy on the day of the entries, which offers to undo all of them at once. */
+  const finish = () => {
+    const session = useAddSession.getState().added;
+    if (session.length > 0) {
+      const meals = new Set(session.map((f) => f.meal));
+      const count = session.length;
+      const message =
+        meals.size === 1 ? t('add.sessionSaved', { count, meal: t(`meals.${session[0].meal}`) }) : t('add.sessionSavedMixed', { count });
+      setUndo({ message, ids: session.map((f) => f.id) });
+    }
+    const day = session.at(-1)?.date ?? date;
+    useAddSession.getState().reset();
+    router.dismissTo(todayRoute(day));
+  };
+  /** «Deshacer» on the confirmation: removes exactly the food just added. */
+  const undoLast = async () => {
+    if (!lastAdded || undoBusy) return;
+    setUndoBusy(true);
+    try {
+      await undoEntries([lastAdded.id]);
+      useAddSession.getState().forget(lastAdded.id);
+      touchData();
+      AccessibilityInfo.announceForAccessibility(t('add.sessionUndone', { name: lastAdded.name }));
+    } catch (error) {
+      console.warn('Undo failed', error);
+      AccessibilityInfo.announceForAccessibility(t('common.undoFailed'));
+    } finally {
+      setUndoBusy(false);
+    }
+  };
 
   const startPlate = () => {
     usePlateDraft.getState().start(meal, date);
@@ -342,7 +414,12 @@ export default function AddScreen() {
             <Small style={{ flex: 1 }}>{t('pending.logHint')}</Small>
           </View>
         ) : null}
+        {diaryMode && (
+          <Segmented<MealType> value={meal} onChange={setMeal} snug options={MEAL_TYPES.map((m) => ({ value: m, label: t(`meals.${m}`) }))} />
+        )}
         <Field
+          ref={searchRef}
+          autoFocus={params.focus === '1' && !params.q}
           value={query}
           onChangeText={(q) => {
             setQuery(q);
@@ -369,6 +446,41 @@ export default function AddScreen() {
             ) : null
           }
         />
+        {/* Under the search, so the focused field stays high on the screen (above the keyboard) for the next food. */}
+        {lastAdded && !searching ? (
+          <View
+            style={{ gap: spacing.sm, padding: spacing.md, borderRadius: radius.lg, backgroundColor: c.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border }}
+          >
+            <View accessible accessibilityLiveRegion="polite" style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+              <Ionicons name="checkmark-circle" size={24} color={c.success} accessibilityElementsHidden importantForAccessibility="no" />
+              <View style={{ flex: 1, minWidth: 0 }}>
+                <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('food.addedTo', { name: lastAdded.name, meal: t(`meals.${lastAdded.meal}`) })}</Text>
+                {added.length > 1 && <Small>{t('add.sessionCount', { count: added.length })}</Small>}
+              </View>
+              <Pressable
+                onPress={undoLast}
+                disabled={undoBusy}
+                accessibilityRole="button"
+                accessibilityLabel={t('common.undo')}
+                accessibilityState={{ disabled: undoBusy, busy: undoBusy }}
+                style={{ minHeight: 48, minWidth: 48, justifyContent: 'center', alignItems: 'center', paddingHorizontal: spacing.xs }}
+              >
+                <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '700', textDecorationLine: 'underline' }}>{t('common.undo')}</Text>
+              </Pressable>
+            </View>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+              <Button
+                title={t('add.addAnother', { meal: t(`meals.${meal}`) })}
+                accessibilityLabel={t('add.addAnotherA11y', { meal: t(`meals.${meal}`) })}
+                icon="add"
+                variant="secondary"
+                onPress={addAnother}
+                style={{ flexGrow: 1, flexBasis: 150 }}
+              />
+              <Button title={t('add.sessionDone')} accessibilityLabel={t('add.sessionDoneA11y')} icon="checkmark" onPress={finish} style={{ flexGrow: 1, flexBasis: 96 }} />
+            </View>
+          </View>
+        ) : null}
         <QuickTiles quick={tiles} />
         {/* While searching, the shortcuts give way to the results (the three tiles stay). */}
         {plateAction && !searching ? chip(plateAction, true) : null}
