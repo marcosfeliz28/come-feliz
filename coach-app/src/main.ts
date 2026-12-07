@@ -543,7 +543,16 @@ function registerIpc(): void {
       if (!plan.changes) throw new Error(planProblem(new Error('bad_plan:changes_missing')));
       const { service, clientKey } = await serviceWithKey(serviceId);
       if (service.state !== 'delivered' && service.state !== 'active' && service.state !== 'paused') throw new Error('Este plan ya no admite versiones nuevas.');
-      const res = await needClient().sendPlanVersion(service.client, clientKey, serviceId, plan);
+      // TODO(point 53, plan2b): when merged, attach the version's PDF here as services:deliver does
+      // (planPdfFor → uploadPlanPdf → plan = { ...plan, pdf }) before sealing; nothing else changes.
+      let res;
+      try {
+        res = await needClient().sendPlanVersion(service.client, clientKey, serviceId, plan);
+      } catch (e) {
+        if (e instanceof Error && e.message === 'version_conflict') throw new Error(`La versión ${plan.version} ya se entregó con otro contenido. Este borrador se conserva: descártalo y pulsa «Nueva versión» para partir de la última.`);
+        if (e instanceof ServerError && e.code === 'version_conflict') throw new Error('La versión no sigue a la última entregada. Descarta este borrador y pulsa «Nueva versión» otra vez.');
+        throw e;
+      }
       if (drafts[serviceId]) {
         delete drafts[serviceId];
         await saveDrafts().catch(() => undefined);

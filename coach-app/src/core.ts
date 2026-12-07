@@ -299,7 +299,13 @@ export class CoachClient {
     if (plan.v !== 2 || !plan.version || plan.version < 2 || !plan.changes) throw new Error('bad_plan:planVersion');
     const to = await this.trustClientKey(client, clientKey);
     const box = seal(new TextEncoder().encode(JSON.stringify(plan)), this.keys.box, [to, this.keys.box.publicKey], this.random);
-    return this.request<{ ok: boolean; version: number; notified: boolean }>('/v1/coach-app/plan-version', { client, serviceId, version: plan.version, box });
+    const res = await this.request<{ ok: boolean; version: number; notified: boolean; replay?: boolean }>('/v1/coach-app/plan-version', { client, serviceId, version: plan.version, box });
+    if (!res.replay) return { ok: res.ok, version: res.version, notified: res.notified };
+    // The server already had this version number: delivered only if what it holds is exactly this plan (a retry after
+    // a lost answer). Otherwise another delivery got there first and this draft must stay.
+    const stored = (await this.plans(client)).find((p) => p.id === `svcplan_${serviceId}`);
+    if (!stored?.plan || stored.version !== plan.version || JSON.stringify(stored.plan) !== JSON.stringify(plan)) throw new Error('version_conflict');
+    return { ok: true, version: res.version, notified: false };
   }
 
   /** The plan purchases to work on (never their content). */

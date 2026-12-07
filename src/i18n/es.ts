@@ -848,6 +848,7 @@ export const es = {
     msgHip: 'Cadera: {{value}}',
     msgPhotos_one: '📷 1 foto de progreso (cifrada)',
     msgPhotos_other: '📷 {{count}} fotos de progreso (cifradas)',
+    tooLong: 'Tus respuestas son demasiado largas para enviarlas juntas. Acorta alguna y vuelve a intentarlo; no se envió nada.',
     measure: {
       title: 'Medidas (opcional)',
       hint: 'Solo si quieres medirte. Se envían con tu revisión tal como las escribas.',
@@ -868,7 +869,7 @@ export const es = {
       cameraDenied: 'Sin permiso de cámara. Puedes elegir una foto de la galería.',
       error: 'No se pudo preparar o enviar una foto, así que la revisión no se envió. Inténtalo otra vez.',
       savedLocal: 'Tus fotos se guardaron solo en este teléfono, en «Fotos de progreso».',
-      localError: 'La revisión se envió, pero no se pudieron guardar las fotos en este teléfono.',
+      localError: 'No se pudieron guardar las fotos en este teléfono.',
       web: 'Las fotos solo se pueden añadir en la app del teléfono.',
     },
     reminder: {

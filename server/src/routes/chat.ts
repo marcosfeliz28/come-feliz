@@ -22,7 +22,7 @@
  *   POST /v1/coach-app/plan-put { client, id, kind: diet|routine|full, box, serviceId? } → { ok, notified }
  *   POST /v1/coach-app/plan-list { client }        → { plans }
  *   POST /v1/coach-app/plan-delete { client, id }  → { ok }   (its earlier versions go too)
- *   POST /v1/coach-app/plan-version { client, serviceId, version, box } → { ok, version, notified }   (point 48)
+ *   POST /v1/coach-app/plan-version { client, serviceId, version, box } → { ok, version, notified, replay? }   (point 48)
  *   plan-put takes an optional serviceId (routes/intake.ts): the plan is then linked to that client's purchase.
  *   While that purchase is still «in_review» the client is not notified and does not see the plan yet: the one
  *   notice is the delivery's (service-status → delivered). Replacing a plan the client already sees makes a new
@@ -580,7 +580,9 @@ export async function handleCoachPlanVersion(request: Request, env: Env, deps: C
     .first<PlanState>();
   if (!row) throw new HttpError(404, "not_found", "Ese plan no está entregado.");
   // A retry of a version that was already stored: the same answer, nothing new, no second notice.
-  if ((version as number) <= row.version) return json({ ok: true, version: row.version, notified: false });
+  // `replay: true`: the version number alone can't tell a retry from a different draft, so the Central compares the
+  // stored plan with the one it meant to send before it calls it delivered.
+  if ((version as number) <= row.version) return json({ ok: true, version: row.version, notified: false, replay: true });
   if (version !== row.version + 1) throw new HttpError(409, "version_conflict", "La versión no sigue a la última entregada. Vuelve a abrir el plan.", { version: row.version });
   const box = parseBox(c.body.box, "plan");
   checkParties(box, coachBoxKey(env), who.key);
@@ -589,7 +591,7 @@ export async function handleCoachPlanVersion(request: Request, env: Env, deps: C
   } catch (e) {
     // Two clicks of the same delivery at once: the one that lost finds its version stored by the other.
     const now = await env.DB.prepare("SELECT version FROM coach_plans WHERE id = ?").bind(id).first<{ version: number }>();
-    if (e instanceof HttpError && e.code === "version_conflict" && (now?.version ?? 0) >= (version as number)) return json({ ok: true, version: now!.version, notified: false });
+    if (e instanceof HttpError && e.code === "version_conflict" && (now?.version ?? 0) >= (version as number)) return json({ ok: true, version: now!.version, notified: false, replay: true });
     throw e;
   }
   const notified = await notifyClient(env, who.id, deps.fetchImpl ?? fetch, "plan_update");

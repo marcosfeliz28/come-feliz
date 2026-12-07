@@ -850,6 +850,7 @@ export const en: Translation = {
     msgHip: 'Hip: {{value}}',
     msgPhotos_one: '📷 1 progress photo (encrypted)',
     msgPhotos_other: '📷 {{count}} progress photos (encrypted)',
+    tooLong: 'Your answers are too long to send together. Shorten one and try again; nothing was sent.',
     measure: {
       title: 'Measurements (optional)',
       hint: 'Only if you want to measure yourself. They are sent with your check-in as you type them.',
@@ -870,7 +871,7 @@ export const en: Translation = {
       cameraDenied: 'No camera permission. You can choose a photo from the gallery.',
       error: 'A photo could not be prepared or sent, so the check-in was not sent. Try again.',
       savedLocal: 'Your photos were kept only on this phone, in «Progress photos».',
-      localError: 'The check-in was sent, but the photos could not be saved on this phone.',
+      localError: 'The photos could not be saved on this phone.',
       web: 'Photos can only be added in the phone app.',
     },
     reminder: {

@@ -74,8 +74,8 @@ export type CheckInPhotoUpload = {
 };
 
 /** Seals each part for the coach and for this phone and uploads it; returns the reference for the check-in text. */
-export async function uploadCheckInPhoto(deps: CheckInPhotoUpload, session: { me: BoxKeys; coachKey: string }, bytes: Uint8Array): Promise<CheckInPhotoRef> {
-  const ref = checkInPhotoRef(newCheckInPhotoId(deps.random), bytes);
+export async function uploadCheckInPhoto(deps: CheckInPhotoUpload, session: { me: BoxKeys; coachKey: string }, bytes: Uint8Array, id = newCheckInPhotoId(deps.random)): Promise<CheckInPhotoRef> {
+  const ref = checkInPhotoRef(id, bytes);
   const parts = splitCheckInPhoto(bytes);
   for (let idx = 0; idx < parts.length; idx++) {
     await deps.part(ref.id, idx, parts.length, seal(parts[idx]!, session.me, [session.coachKey, session.me.publicKey], deps.random));

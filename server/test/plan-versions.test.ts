@@ -172,6 +172,20 @@ describe("point 48: a new version of a delivered plan", () => {
     await expect(w.program.sendPlanVersion(A, clientKey, SVC, plan("Plan", { version: 3 }))).rejects.toThrow("bad_plan:planVersion");
   });
 
+  it("the same version number with different content is refused, not called delivered; v2 as first sent stays", async () => {
+    const w = setup();
+    const clientKey = await deliverFirst(w);
+    const x = plan("Plan", { version: 2, changes: "Contenido X" });
+    await w.program.sendPlanVersion(A, clientKey, SVC, x);
+    await expect(w.program.sendPlanVersion(A, clientKey, SVC, plan("Plan", { version: 2, changes: "Contenido Y" }))).rejects.toThrow("version_conflict");
+    expect((await w.program.plans(A))[0]).toMatchObject({ version: 2, plan: { changes: "Contenido X" } });
+    // A stale draft of v2 after a plain re-send already made v2 is refused too.
+    const w2 = setup();
+    const key2 = await deliverFirst(w2);
+    await w2.program.sendPlan(A, key2, plan("Corregido"), `svcplan_${SVC}`);
+    await expect(w2.program.sendPlanVersion(A, key2, SVC, plan("Plan", { version: 2, changes: "Borrador viejo" }))).rejects.toThrow("version_conflict");
+  });
+
   it("only for a plan delivered, active or paused, and only for that client's purchase", async () => {
     const w = setup();
     await w.call(handleChatKey, A, { publicKey: w.phone.publicKey });

@@ -338,7 +338,7 @@ export default function MyPlanScreen() {
                 )}
                 {p.version > 1 && historyBlock(p)}
               </Card>
-              {older?.id === p.id && older.plan ? olderCard(older, older.plan) : null}
+              {older?.id === p.id ? (older.ok && older.plan ? olderCard(older, older.plan) : <InfoNote text={t('myPlan.unreadable')} />) : null}
             </View>
           ),
         )}

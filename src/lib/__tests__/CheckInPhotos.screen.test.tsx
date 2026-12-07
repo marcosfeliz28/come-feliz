@@ -10,6 +10,8 @@ import CheckInScreen from '../../app/checkin';
 import { parseCheckIn } from '../checkin';
 
 jest.mock('../../config', () => ({ FEATURES: { chat: true }, BRAND: { coachName: 'QA' } }));
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const features = () => (require('../../config') as { FEATURES: { chat: boolean } }).FEATURES;
 jest.mock('../../db/repo', () => ({ countCheckInLoggedDays: jest.fn(async () => 2), latestWeight: jest.fn(async () => null), kvGet: jest.fn(async () => null), kvSet: jest.fn() }));
 jest.mock('../../store/app', () => ({ useApp: Object.assign((pick: (s: unknown) => unknown) => pick({ profile: { units: 'metric' }, reminders: { quiet: { enabled: false, start: 0, end: 0 } } }), { getState: () => ({ reminders: {} }) }) }));
 jest.mock('../../lib/chatDeps', () => ({ checkInChatDeps: () => ({}) }));
@@ -44,6 +46,7 @@ let screen: ReactTestRenderer;
 afterEach(async () => {
   await act(async () => screen?.unmount());
   jest.clearAllMocks();
+  features().chat = true;
 });
 
 const press = async (title: string) => {
@@ -70,7 +73,9 @@ it('with «Enviar las fotos» on: uploaded sealed first, then the text names the
   await press('checkin.send');
   expect(mockUpload).toHaveBeenCalledTimes(1);
   expect(mockUpload.mock.invocationCallOrder[0]!).toBeLessThan(mockSendChatText.mock.invocationCallOrder[0]!);
-  expect(parseCheckIn(sentText())).toMatchObject({ waistCm: 82.5, photos: [ref] });
+  // The text names exactly the photo that was uploaded (same id, the size of the prepared JPEG).
+  const sent = parseCheckIn(sentText());
+  expect(sent).toMatchObject({ waistCm: 82.5, photos: [{ id: mockUpload.mock.calls[0]![3], size: 4, parts: 1 }] });
   expect(mockAddLocal).not.toHaveBeenCalled();
 });
 
@@ -97,4 +102,35 @@ it('a photo that fails stops the check-in: nothing is sent', async () => {
   await press('checkin.send');
   expect(mockSendChatText).not.toHaveBeenCalled();
   expect(JSON.stringify(screen.toJSON())).toContain('checkin.photos.error');
+});
+
+it('in a build without the chat the photos are kept on the phone and the send switch is not offered', async () => {
+  features().chat = false;
+  await act(async () => {
+    screen = create(<CheckInScreen />);
+  });
+  await press('checkin.photos.library');
+  expect(screen.root.findAllByType(Switch).some((s) => s.props.accessibilityLabel === 'checkin.photos.send')).toBe(false);
+  await press('checkin.send');
+  await press('checkin.send');
+  expect(mockSendChatText).not.toHaveBeenCalled();
+  expect(mockAddLocal).toHaveBeenCalledTimes(1);
+  expect(JSON.stringify(screen.toJSON())).toContain('checkin.photos.savedLocal');
+});
+
+it('answers too long for one message: nothing is uploaded or sent, and the screen says so', async () => {
+  await act(async () => {
+    screen = create(<CheckInScreen />);
+  });
+  await press('checkin.photos.library');
+  await act(async () => screen.root.findAllByType(Switch).find((s) => s.props.accessibilityLabel === 'checkin.photos.send')!.props.onValueChange(true));
+  const long = '"'.repeat(500);
+  await type('checkin.hardest', long);
+  await type('checkin.proud', long);
+  await type('checkin.question', long);
+  await press('checkin.send');
+  await press('checkin.send');
+  expect(mockUpload).not.toHaveBeenCalled();
+  expect(mockSendChatText).not.toHaveBeenCalled();
+  expect(JSON.stringify(screen.toJSON())).toContain('checkin.tooLong');
 });
