@@ -171,7 +171,8 @@ async function plansOnly<T>(fn: () => Promise<T>): Promise<T> {
 
 /** A purchase, and the chat key of its client (the key its plan and form are sealed for). */
 async function serviceWithKey(serviceId: string): Promise<{ service: CoachService; clientKey: string }> {
-  const { services } = await needClient().services();
+  // Test purchases included: Marcos may open one he chose to show («Mostrar compras de prueba»).
+  const { services } = await needClient().services({ includeTest: true });
   const service = services.find((s) => s.id === serviceId);
   if (!service) throw new Error('No encontramos ese plan.');
   const { threads } = await needClient().threads();
@@ -572,9 +573,10 @@ function registerIpc(): void {
 
   /* Planes por hacer (phase C): the purchases, their form, the plan and the two steps out of «in_review». */
 
-  handle('services:list', () =>
+  handle('services:list', (includeTest: unknown) =>
     plansOnly(async () => {
-      const { services } = await needClient().services();
+      // Sandbox (test) purchases only when the window asks for them; they come marked «test».
+      const { services } = await needClient().services({ includeTest: includeTest === true });
       return { services: services.map((s) => ({ ...s, name: settings.names[s.client] ?? null })) };
     }),
   );

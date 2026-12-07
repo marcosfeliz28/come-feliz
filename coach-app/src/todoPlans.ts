@@ -239,8 +239,9 @@ export type TodoCountdown = { text: string; level: DeliveryLevel; deadlineMs: nu
 const DAY_NAMES = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 
 /** «Entregar a más tardar el mar 15/12 · faltan 30 h» for a plan in «Por preparar»; null without a form. */
-export function todoCountdown(s: { state: string; intakeAt?: number | null }, now: number): TodoCountdown | null {
-  if (s.state !== 'in_review' || typeof s.intakeAt !== 'number') return null;
+export function todoCountdown(s: { state: string; intakeAt?: number | null; test?: boolean }, now: number): TodoCountdown | null {
+  // A test purchase is never due nor late: it is not a real job.
+  if (s.test || s.state !== 'in_review' || typeof s.intakeAt !== 'number') return null;
   const c = deliveryCountdown(s.intakeAt, now);
   const [, m, d] = c.date.split('-');
   const day = DAY_NAMES[new Date(`${c.date}T12:00:00Z`).getUTCDay()];

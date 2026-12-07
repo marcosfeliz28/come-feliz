@@ -133,19 +133,28 @@ function productWeeks(product: string): number | null {
 }
 
 /**
- * POST /v1/coach-app/services — the plans to work on: their state, whether they have a form and when it first arrived
- * (the Central counts the 2 business days from it), and the dates of a started plan. Never their content.
+ * POST /v1/coach-app/services { includeTest? } — the plans to work on: their state, whether they have a form and when it
+ * first arrived (the Central counts the 2 business days from it), and the dates of a started plan. Never their content.
+ *
+ * Sandbox purchases (Apple's reviewer, TestFlight, Google's test accounts: `plan_purchases.sandbox`, planStore.ts) are not
+ * real jobs: left out unless `includeTest: true`, and then marked `test: true` so the Central shows them as «Prueba» and
+ * never counts them as late. A service whose purchase row is missing (none today) counts as real.
  */
 export async function handleCoachServices(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
-  await coachGate(request, env, deps, SMALL_BODY_BYTES);
+  const c = await coachGate(request, env, deps, SMALL_BODY_BYTES);
+  const includeTest = c.body.includeTest === true;
   const { results } = await env.DB.prepare(
     `SELECT s.id, s.app_user_id AS client, s.product, s.state, s.created_at AS createdAt, s.start_date AS startDate,
-            s.end_date AS endDate, i.created_at AS intakeAt, s.coach AS coach, t.locale AS locale
+            s.end_date AS endDate, i.created_at AS intakeAt, s.coach AS coach, t.locale AS locale,
+            COALESCE(p.sandbox, 0) AS sandbox
        FROM plan_services s LEFT JOIN plan_intakes i ON i.service_id = s.id
        LEFT JOIN push_tokens t ON t.app_user_id = s.app_user_id
-      WHERE s.kind = 'plan' AND s.state <> 'deleted'
+       LEFT JOIN plan_purchases p ON p.purchase_key = s.purchase_key
+      WHERE s.kind = 'plan' AND s.state <> 'deleted' AND (? = 1 OR COALESCE(p.sandbox, 0) = 0)
       ORDER BY s.created_at DESC, s.id LIMIT 1000`,
-  ).all<{ id: string; client: string; product: string; state: string; createdAt: number; startDate: string | null; endDate: string | null; intakeAt: number | null; coach: string | null; locale: string | null }>();
+  )
+    .bind(includeTest ? 1 : 0)
+    .all<{ id: string; client: string; product: string; state: string; createdAt: number; startDate: string | null; endDate: string | null; intakeAt: number | null; coach: string | null; locale: string | null; sandbox: number }>();
   return json({
     services: results.map((r) => ({
       id: r.id,
@@ -160,6 +169,7 @@ export async function handleCoachServices(request: Request, env: Env, deps: Chat
       intakeAt: r.intakeAt,
       coach: coachIdOf(r.coach),
       locale: r.locale === "en" || r.locale === "es" ? r.locale : null,
+      test: r.sandbox === 1,
     })),
   });
 }

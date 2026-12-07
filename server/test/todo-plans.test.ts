@@ -186,6 +186,11 @@ describe("Planes por hacer: 2 business days from the form (audit points 55/56)",
     expect(todoCountdown(svc(), Date.parse("2026-12-10T08:00:00-04:00"))).toMatchObject({ text: "Entregar a más tardar el mié 09/12 (18:00) · atrasado 14 h", level: "late" });
   });
 
+  it("a test (sandbox) purchase never has a deadline nor shows as late", () => {
+    expect(todoCountdown({ ...svc(), test: true }, Date.parse("2026-12-10T08:00:00-04:00"))).toBeNull();
+    expect(todoCountdown({ ...svc(), test: false }, Date.parse("2026-12-10T08:00:00-04:00"))).toMatchObject({ level: "late" });
+  });
+
   it("a form sent on Friday evening or the weekend is due on Tuesday", () => {
     const friday = Date.parse("2026-12-11T19:00:00-04:00");
     expect(todoCountdown(svc({ intakeAt: friday }), friday)!.text).toContain("mar 15/12");

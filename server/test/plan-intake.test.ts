@@ -318,6 +318,7 @@ describe("plan intake: the coach's program", () => {
       // Audit points 65 and 53: who attends it (the default coach) and the phone's language (no push registration here).
       coach: "marcos",
       locale: null,
+      test: false,
     });
     expect(byId[without]).toMatchObject({ client: OTHER, product: "plan_12", weeks: 12, hasIntake: false });
     expect(byId[gone]).toBeUndefined();
@@ -325,6 +326,37 @@ describe("plan intake: the coach's program", () => {
     expect(JSON.stringify(res.json)).not.toContain(SECRET_CT);
     expect(JSON.stringify(res.json)).not.toContain(OWNER_BOX);
     expect(res.json.services.every((s: any) => !("box" in s))).toBe(true);
+  });
+
+  it("sandbox (test) purchases stay out of the real queue; asked for, they come marked «test»", async () => {
+    const { d1, env } = world();
+    const real = addService(d1, OWNER, "plan_8", "form_pending");
+    const tested = addService(d1, OTHER, "plan_4", "form_pending");
+    const purchase = (id: string, sandbox: 0 | 1) =>
+      d1.execSql(
+        `INSERT INTO plan_purchases (purchase_key, app_user_id, product, store, sandbox, purchased_at, refunded_at, created_at)
+         VALUES (?, ?, ?, 'app_store', ?, ?, NULL, ?)`,
+        `test:${id}`,
+        id === real ? OWNER : OTHER,
+        id === real ? "comefeliz_plan_8" : "comefeliz_plan_4",
+        sandbox,
+        NOW,
+        NOW,
+      );
+    purchase(real, 0);
+    purchase(tested, 1);
+    // A service whose purchase row is missing counts as real.
+    const noRow = addService(d1, OWNER, "plan_12", "form_pending");
+
+    const byDefault = (await coachServices(env)).json.services as { id: string; test: boolean }[];
+    expect(byDefault.map((s) => s.id).sort()).toEqual([real, noRow].sort());
+    expect(byDefault.every((s) => s.test === false)).toBe(true);
+
+    const all = (await asCoach(handleCoachServices, "/v1/coach-app/services", env, { includeTest: true })).json.services as { id: string; test: boolean }[];
+    expect(Object.fromEntries(all.map((s) => [s.id, s.test]))).toEqual({ [real]: false, [tested]: true, [noRow]: false });
+    // Only a literal true asks for them.
+    const loose = (await asCoach(handleCoachServices, "/v1/coach-app/services", env, { includeTest: "yes" })).json.services as { id: string }[];
+    expect(loose.map((s) => s.id)).not.toContain(tested);
   });
 
   it("intake returns the form's box and when it was updated; a service without a form is 404", async () => {

@@ -911,7 +911,7 @@ async function challengePane(): Promise<HTMLElement> {
 
 /* ---------- planes por hacer: personalized plans to prepare (phase C, docs/FASE_C_PLAN_PERSONALIZADO.md) ---------- */
 
-type TodoService = { id: string; client: string; product: string; state: string; weeks: number | null; createdAt: number; startDate: string | null; endDate?: string | null; hasIntake: boolean; intakeAt?: number | null; name: string | null; coach?: string; locale?: 'es' | 'en' | null };
+type TodoService = { id: string; client: string; product: string; state: string; weeks: number | null; createdAt: number; startDate: string | null; endDate?: string | null; hasIntake: boolean; intakeAt?: number | null; name: string | null; coach?: string; locale?: 'es' | 'en' | null; test?: boolean };
 /** The language of each plan's PDF as Marcos picked it in this window (else the client's phone language). */
 const pdfLocales = new Map<string, 'es' | 'en'>();
 type TodoForm = { form: { items: { pregunta: string; respuesta: Answer | null }[]; confirmedAt: number }; updatedAt: number; locale?: 'es' | 'en' | null };
@@ -920,6 +920,8 @@ type TodoForm = { form: { items: { pregunta: string; respuesta: Answer | null }[
 // it gets the id, so «Anotar series» opens it on the phone. English names too, for the English templates (point 50).
 const LIBRARY: LibraryExercise[] = exerciseNameIndex();
 let todoServices: TodoService[] = [];
+/** «Mostrar compras de prueba»: off by default, so sandbox purchases (Apple's reviewer, TestFlight) never sit in the real queue. */
+let todoShowTest = false;
 let todoOpen: string | null = null;
 /** What the last action of this section said (a plan that does not check, a send that failed…). */
 let todoProblem = '';
@@ -993,7 +995,7 @@ async function todoAction<T>(channel: string, ...args: unknown[]): Promise<T | n
 
 async function todoPane(): Promise<HTMLElement> {
   await loadDrafts();
-  const res = await call<{ services: TodoService[] }>('services:list');
+  const res = await call<{ services: TodoService[] }>('services:list', todoShowTest);
   if (res) todoServices = res.services;
   else todoProblem = error || 'No se pudieron cargar los planes.';
   const open = todoOpen ? todoServices.find((s) => s.id === todoOpen) : undefined;
@@ -1008,6 +1010,7 @@ async function todoPane(): Promise<HTMLElement> {
   const body = el('div', { class: 'log' }, el('p', { class: 'muted', role: 'status', textContent: todoNotice }));
   if (!todoServices.length && res) body.append(el('p', { class: 'muted', textContent: 'Todavía no hay planes personalizados comprados.' }));
   if (coachFilter !== 'all') body.append(el('p', { class: 'muted', textContent: `Solo los planes que atiende ${COACHES[coachFilter].name}.` }));
+  if (todoShowTest) body.append(el('p', { class: 'muted', textContent: 'Se ven también las compras de prueba (marcadas «Prueba»): no son clientes reales y no tienen plazo.' }));
   if (draftsState === 'failed') body.append(el('p', { class: 'error', textContent: 'No se pudieron leer los borradores guardados en esta PC. Lo que escribas ahora no se guardará hasta que reinicies la Central.' }));
   const mineTodo = coachFilter === 'all' ? todoServices : todoServices.filter((x) => coachIdOf(x.coach) === coachFilter);
   for (const g of groupServices(mineTodo)) {
@@ -1018,10 +1021,20 @@ async function todoPane(): Promise<HTMLElement> {
     for (const s of items) body.append(todoRow(s));
   }
   return el('section', { class: 'chat plans-pane' },
-    el('header', {}, el('h2', { textContent: 'Planes por hacer' }), el('span', { class: 'muted', textContent: 'Planes que los clientes han comprado.' }), coachFilterPicker(), back),
+    el('header', {}, el('h2', { textContent: 'Planes por hacer' }), el('span', { class: 'muted', textContent: 'Planes que los clientes han comprado.' }), coachFilterPicker(), testToggle(), back),
     body,
     el('div', { class: 'compose' }, el('div', { class: 'row' }, todoError())),
   );
+}
+
+/** «Mostrar compras de prueba»: sandbox purchases are left out of the queue unless Marcos asks to see them. */
+function testToggle(): HTMLElement {
+  const box = el('input', { type: 'checkbox', checked: todoShowTest });
+  box.onchange = () => {
+    todoShowTest = box.checked;
+    void renderMain();
+  };
+  return el('label', { class: 'muted' }, box, ' Mostrar compras de prueba');
 }
 
 function todoError(): HTMLElement {
@@ -1039,7 +1052,7 @@ function todoRow(s: TodoService): HTMLElement {
   const kept = todoDrafts.get(s.id);
   const draft = !kept ? '' : s.state === 'in_review' ? ' · borrador guardado' : kept.version !== undefined ? ` · borrador de la versión ${kept.version}` : '';
   const row = el('div', { class: 'msg wide todo-row', tabIndex: 0, role: 'button' },
-    el('strong', { textContent: s.name ?? shortId(s.client) }),
+    el('strong', { textContent: `${s.test ? '[Prueba] ' : ''}${s.name ?? shortId(s.client)}` }),
     el('small', { class: 'muted', textContent: `${productLabel(s.product, s.weeks)} · ${date}${s.hasIntake ? '' : ' · sin formulario'}${draft} · atiende ${COACHES[coachIdOf(s.coach)].first}` }),
     dueLine(s),
   );
@@ -1068,7 +1081,7 @@ function servicePane(s: TodoService): HTMLElement {
     todoProblem = '';
     void renderMain();
   };
-  const header = el('header', {}, el('h2', { textContent: `${productLabel(s.product, s.weeks)} · ${s.name ?? shortId(s.client)}` }), el('span', { class: 'muted', textContent: SERVICE_STATE_NAMES[s.state] ?? s.state }), back);
+  const header = el('header', {}, el('h2', { textContent: `${productLabel(s.product, s.weeks)} · ${s.name ?? shortId(s.client)}` }), el('span', { class: 'muted', textContent: `${s.test ? 'Prueba (compra de prueba, no es un cliente real) · ' : ''}${SERVICE_STATE_NAMES[s.state] ?? s.state}` }), back);
   const body = el('div', { class: 'log' }, el('p', { class: 'muted', role: 'status', textContent: todoNotice }), coachPicker(s), formCard(s));
   const buttons: HTMLElement[] = [];
   if (s.state === 'in_review') {

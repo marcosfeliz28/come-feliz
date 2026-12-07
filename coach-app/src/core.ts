@@ -139,6 +139,8 @@ export type CoachService = {
   coach?: string;
   /** The client's phone language as its push registration said, or null (the plan PDF's language, audit point 53). */
   locale?: 'es' | 'en' | null;
+  /** A sandbox purchase (Apple's reviewer, TestFlight, a Google test account): «Prueba», never a real job (only listed when asked). */
+  test?: boolean;
 };
 
 export class ServerError extends Error {
@@ -338,9 +340,12 @@ export class CoachClient {
     return { ok: true, version: res.version, notified: false };
   }
 
-  /** The plan purchases to work on (never their content). */
-  services(): Promise<{ services: CoachService[] }> {
-    return this.request('/v1/coach-app/services', {});
+  /**
+   * The plan purchases to work on (never their content). Sandbox (test) purchases only with `includeTest`: the real
+   * queue never shows them by default.
+   */
+  services(options: { includeTest?: boolean } = {}): Promise<{ services: CoachService[] }> {
+    return this.request('/v1/coach-app/services', options.includeTest ? { includeTest: true } : {});
   }
 
   /**
