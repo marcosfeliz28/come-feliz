@@ -451,7 +451,103 @@ export function edType(key: EdTypeKey): TextStyle {
   };
 }
 
+/**
+ * Typographic roles (docs/LEVANTAMIENTO-TIPOGRAFIA.md, §3.2). One table of roles replaces the loose `font.*` keys, the `ED_TYPE`
+ * steps and the fixed sizes: each screen asks for a role (`type.body`, `type.h1`) instead of a number.
+ *
+ * Phase 0: the roles carry the sizes the app draws today, so nothing changes on screen; `TYPE_ALIASES` says which current token
+ * each role stands for. Size and line height are at text size 1x, like BASE_FONT, and follow TEXT_SCALES.
+ */
+export type TypeRole =
+  | 'display'
+  | 'h1'
+  | 'h2'
+  | 'title'
+  | 'subtitle'
+  | 'body'
+  | 'bodyStrong'
+  | 'bodySmall'
+  | 'label'
+  | 'caption'
+  | 'overline'
+  | 'button'
+  | 'numLg'
+  | 'numMd'
+  | 'numSm';
+
+type RoleSpec = {
+  size: number;
+  line: number;
+  weight: TextStyle['fontWeight'];
+  /** Tracking in em (React Native takes dp: size × em). */
+  track?: number;
+  serif?: boolean;
+  tnum?: boolean;
+  upper?: boolean;
+};
+
+export const TYPE_ROLES: Record<TypeRole, RoleSpec> = {
+  display: { size: 36, line: 40, weight: '700', tnum: true },
+  h1: { size: 50, line: 48, weight: '700', track: -0.045, serif: true },
+  h2: { size: 28, line: 32, weight: '600', track: -0.02, serif: true },
+  title: { size: 24, line: 26, weight: '600', track: -0.025, serif: true },
+  subtitle: { size: 18, line: 24, weight: '600' },
+  body: { size: 16, line: 22, weight: '400' },
+  bodyStrong: { size: 16, line: 22, weight: '600' },
+  bodySmall: { size: 16, line: 22, weight: '400' },
+  label: { size: 16, line: 21, weight: '500' },
+  caption: { size: 16, line: 22, weight: '400' },
+  overline: { size: 16, line: 20, weight: '700', track: 0.04, upper: true },
+  button: { size: 16, line: 21, weight: '600' },
+  numLg: { size: 33, line: 39, weight: '700', track: -0.045, tnum: true },
+  numMd: { size: 23, line: 29, weight: '600', tnum: true },
+  numSm: { size: 17, line: 20, weight: '700', track: -0.025, tnum: true },
+};
+
+/** The current token each role replaces (phase 0); the migration moves those usages onto the role. */
+export const TYPE_ALIASES: Record<TypeRole, string> = {
+  display: 'font.hero',
+  h1: "edType('screenTitle')",
+  h2: "edType('sectionTitle')",
+  title: "edType('cardTitle')",
+  subtitle: 'font.large',
+  body: 'font.body',
+  bodyStrong: 'font.body + 600',
+  bodySmall: 'font.small',
+  label: "edType('label')",
+  caption: 'font.meta',
+  overline: "edType('overline')",
+  button: "edType('button')",
+  numLg: "edType('dataMain')",
+  numMd: "edType('dataSecondary')",
+  numSm: "edType('metric')",
+};
+
+const roleStyle = (role: TypeRole, k: number): TextStyle => {
+  const r = TYPE_ROLES[role];
+  const fontSize = Math.round(r.size * k);
+  return {
+    fontFamily: r.serif ? DISPLAY_FONT : FONT_FAMILY,
+    fontWeight: r.weight,
+    fontSize,
+    lineHeight: Math.round(r.line * k),
+    ...(r.track ? { letterSpacing: Math.round(fontSize * r.track * 100) / 100 } : null),
+    ...(r.tnum ? { fontVariant: ['tabular-nums'] as TextStyle['fontVariant'] } : null),
+    ...(r.upper ? { textTransform: 'uppercase' as const } : null),
+  };
+};
+
+const scaledType = (k: number) =>
+  Object.fromEntries((Object.keys(TYPE_ROLES) as TypeRole[]).map((role) => [role, roleStyle(role, k)])) as Record<TypeRole, TextStyle>;
+
+/** Text style of each role at the current text size; read when a component renders, updated in place by `applyTextSize`. */
+export const type: Record<TypeRole, TextStyle> = scaledType(TEXT_SCALES.normal);
+
+/** Font size of a role at the current text size, as a number (for SVG text and size arithmetic). */
+export const typeSize = (role: TypeRole): number => Number(type[role].fontSize);
+
 export function applyTextSize(size: keyof typeof TEXT_SCALES): void {
   textSize = size in TEXT_SCALES ? size : 'normal';
   Object.assign(font, scaledFont(TEXT_SCALES[textSize]));
+  Object.assign(type, scaledType(TEXT_SCALES[textSize]));
 }
