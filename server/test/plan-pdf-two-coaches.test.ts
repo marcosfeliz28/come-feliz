@@ -13,7 +13,7 @@ import { HttpError } from "../src/lib/http";
 import { cleanup, RETENTION } from "../src/lib/usage";
 import { handleChatFile, handleChatInfo, handleChatPlanFile, handleCoachFilePart, handleCoachPlanDelete, handleCoachPlanPut, handleCoachSend } from "../src/routes/chat";
 import { handleCoachServiceCoach, handleCoachServices, handleCoachServiceStatus } from "../src/routes/intake";
-import { handlePlansActivate } from "../src/routes/plans";
+import { handlePlansActivate, handlePlansDelete } from "../src/routes/plans";
 import type { FakeD1 } from "./helpers/d1";
 import { auth, DAY_MS, makeEnv, NOW } from "./helpers/setup";
 
@@ -157,9 +157,25 @@ describe("plan PDF (point 53): upload linked to a plan", () => {
     expect((await asApp(handleChatPlanFile, env, { id, idx: 0 }, OTHER)).status).toBe(404);
     expect((await asApp(handleChatFile, env, { id, idx: 0 })).status).toBe(404);
     expect((await asApp(handleChatPlanFile, env, { id, idx: 99 })).status).toBe(400);
-    // Withdrawn plan: gone.
+    // Withdrawn plan: gone, and its sealed parts with it at once (withdrawn plans keep no content).
     await asCoach(handleCoachPlanDelete, "/v1/coach-app/plan-delete", env, { client: OWNER, id: planId });
     expect((await asApp(handleChatPlanFile, env, { id, idx: 0 })).status).toBe(404);
+    expect(d1.query("SELECT COUNT(*) AS n FROM chat_files WHERE id = ?", id)[0]!.n).toBe(0);
+    expect(d1.query("SELECT COUNT(*) AS n FROM chat_file_parts WHERE file_id = ?", id)[0]!.n).toBe(0);
+  });
+
+  it("goes with «Borrar mis datos del plan», and never takes another plan's PDF", async () => {
+    const { d1, env } = world();
+    const mine = addService(d1, OWNER, "in_review");
+    const keep = addService(d1, OWNER, "in_review");
+    for (const svc of [mine, keep]) {
+      await part(env, { id: `planpdf_${svc}`, idx: 0, total: 1, planId: `svcplan_${svc}` });
+      await planPut(env, `svcplan_${svc}`, svc);
+      await asCoach(handleCoachServiceStatus, "/v1/coach-app/service-status", env, { serviceId: svc, to: "delivered" });
+    }
+    expect((await asApp(handlePlansDelete, env, { serviceId: mine })).status).toBe(200);
+    expect(d1.query("SELECT id FROM chat_files").map((r) => r.id)).toEqual([`planpdf_${keep}`]);
+    expect(d1.query("SELECT file_id FROM chat_file_parts").map((r) => r.file_id)).toEqual([`planpdf_${keep}`]);
   });
 
   it("is swept after 90 days, or a day after its plan is gone; a live plan's PDF stays", async () => {

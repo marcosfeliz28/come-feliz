@@ -157,3 +157,20 @@ export function byUrgency<T extends { state: string; intakeAt?: number | null; c
   const due = (s: T) => (typeof s.intakeAt === 'number' ? s.intakeAt : s.createdAt);
   return [...list].sort((a, b) => due(a) - due(b));
 }
+
+/* ---------- the plan PDF's language (audit point 53) ---------- */
+
+/**
+ * The language the client filled the form in, from the exact question texts the form carries (src/lib/intakeForm.ts):
+ * the language whose questionnaire matches more of them, or null when neither does (another questionnaire) or it is a tie.
+ * Used when the server does not know the phone's language (no push registration).
+ */
+export function intakeLocale(items: readonly { pregunta: string }[], catalogs: Readonly<Record<'es' | 'en', readonly { pregunta: string }[]>>): 'es' | 'en' | null {
+  const hits = (lang: 'es' | 'en') => {
+    const known = new Set(catalogs[lang].map((q) => q.pregunta.trim()));
+    return items.filter((it) => known.has(it.pregunta.trim())).length;
+  };
+  const es = hits('es');
+  const en = hits('en');
+  return es === en ? null : es > en ? 'es' : 'en';
+}

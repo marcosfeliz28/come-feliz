@@ -869,7 +869,7 @@ async function challengePane(): Promise<HTMLElement> {
 type TodoService = { id: string; client: string; product: string; state: string; weeks: number | null; createdAt: number; startDate: string | null; endDate?: string | null; hasIntake: boolean; intakeAt?: number | null; name: string | null; coach?: string; locale?: 'es' | 'en' | null };
 /** The language of each plan's PDF as Marcos picked it in this window (else the client's phone language). */
 const pdfLocales = new Map<string, 'es' | 'en'>();
-type TodoForm = { form: { items: { pregunta: string; respuesta: Answer | null }[]; confirmedAt: number }; updatedAt: number };
+type TodoForm = { form: { items: { pregunta: string; respuesta: Answer | null }[]; confirmedAt: number }; updatedAt: number; locale?: 'es' | 'en' | null };
 
 const LIBRARY: LibraryExercise[] = challengeExercises().map((e) => ({ id: e.id, name: e.name.es }));
 let todoServices: TodoService[] = [];
@@ -1043,7 +1043,7 @@ function servicePane(s: TodoService): HTMLElement {
       const plan = currentPlan();
       if (!plan) return;
       preview.disabled = true;
-      await todoAction('services:previewPdf', s.id, plan, pdfLocaleFor(s));
+      await todoAction('services:previewPdf', s.id, plan, pdfLocaleKnown(s));
       preview.disabled = false;
       if (todoProblem) void renderMain();
     };
@@ -1056,7 +1056,7 @@ function servicePane(s: TodoService): HTMLElement {
       if (!confirm('¿Entregar el plan? Se envía cifrado al cliente con su PDF, recibe un solo aviso sin contenido y puede empezar el día 1 desde «Mi plan». Después ya no se edita desde aquí.')) return;
       deliver.disabled = true;
       await saveDraftNow(s.id);
-      let r = await todoAction<{ notified: boolean; pdf: boolean }>('services:deliver', s.id, plan, { locale: pdfLocaleFor(s) });
+      let r = await todoAction<{ notified: boolean; pdf: boolean }>('services:deliver', s.id, plan, { locale: pdfLocaleKnown(s) });
       // The PDF could not be made on this PC (nothing was sent): Marcos may deliver the plan without it.
       if (!r && todoProblem.startsWith('No se pudo generar el PDF') && confirm(`${todoProblem}\n\n¿Entregar el plan sin PDF?`)) {
         r = await todoAction<{ notified: boolean; pdf: boolean }>('services:deliver', s.id, plan, { withPdf: false });
@@ -1103,7 +1103,15 @@ function coachPicker(s: TodoService): HTMLElement {
   return el('label', { class: 'muted' }, 'Lo atiende ', pick);
 }
 
-const pdfLocaleFor = (s: TodoService): 'es' | 'en' => pdfLocales.get(s.id) ?? s.locale ?? 'es';
+/** The language the client filled the form in, once it was opened in this window (null: unknown). */
+function formLocaleOf(s: TodoService): 'es' | 'en' | null {
+  const f = todoForms.get(s.id);
+  return f && typeof f === 'object' ? f.locale ?? null : null;
+}
+
+/** Marcos's pick; else the phone's language (push registration); else the form's language; null: the main process finds out. */
+const pdfLocaleKnown = (s: TodoService): 'es' | 'en' | null => pdfLocales.get(s.id) ?? s.locale ?? formLocaleOf(s);
+const pdfLocaleFor = (s: TodoService): 'es' | 'en' => pdfLocaleKnown(s) ?? 'es';
 
 /** The PDF's language: the client's phone language when the server knows it, which Marcos can change. */
 function pdfLanguagePicker(s: TodoService): HTMLElement {
@@ -1113,7 +1121,9 @@ function pdfLanguagePicker(s: TodoService): HTMLElement {
   pick.onchange = () => {
     if (pick.value === 'es' || pick.value === 'en') pdfLocales.set(s.id, pick.value);
   };
-  const known = s.locale ? `su teléfono está en ${s.locale === 'en' ? 'inglés' : 'español'}` : 'no sabemos el idioma de su teléfono';
+  const lang = (l: 'es' | 'en') => (l === 'en' ? 'inglés' : 'español');
+  const form = formLocaleOf(s);
+  const known = s.locale ? `su teléfono está en ${lang(s.locale)}` : form ? `llenó el formulario en ${lang(form)}` : 'no sabemos su idioma';
   return el('label', { class: 'muted' }, 'Idioma del PDF ', pick, ` (${known})`);
 }
 

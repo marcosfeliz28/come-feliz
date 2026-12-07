@@ -20,7 +20,8 @@ import { EXERCISES, exampleTemplate, templateCatalog } from '../../src/lib/guide
 import { parseGuideTemplate } from '../../src/lib/guideTemplate';
 import { cleanByClient, cleanNote, cleanReplies, cleanTags, DEFAULT_REPLIES, isClientId, needsAttention } from './clientCare';
 import { checkClientKey, ClientKeyChanged, CoachClient, createCoachKeys, DEFAULT_SERVER, parseCoachKeys, publicKeys, ServerError, type ClientKeyBook, type ClientKeyChange, type CoachKeys, type CoachService } from './core';
-import { cleanDraft, cleanDrafts, draftHasContent, DRAFT_LIMITS, planProblem, type PlanDraft } from './todoPlans';
+import { cleanDraft, cleanDrafts, draftHasContent, DRAFT_LIMITS, intakeLocale, planProblem, type PlanDraft } from './todoPlans';
+import { provisionalQuestions } from '../../src/lib/intakeQuestions';
 import { cleanAssistant, DEFAULT_ASSISTANT, type AssistantSettings } from './assistant';
 import { assistantApi, autoRound, type AssistantHost } from './assistantMain';
 
@@ -260,11 +261,24 @@ async function clientCoaches(): Promise<Map<string, string>> {
 
 const pdfLocaleOf = (v: unknown, fallback: PlanPdfLocale): PlanPdfLocale => (v === 'es' || v === 'en' ? v : fallback);
 
-/** The PDF of one purchase's plan, in the language asked (else the client's phone language, else Spanish). */
-async function planPdfFor(service: CoachService, plan: PlanContent, locale: unknown): Promise<{ bytes: Uint8Array; name: string; locale: PlanPdfLocale }> {
-  const lang = pdfLocaleOf(locale, service.locale ?? 'es');
+/** The language a client filled the form in (the questions it carries), or null when unknown or it does not open. */
+async function formLocale(serviceId: string, clientKey: string): Promise<PlanPdfLocale | null> {
   try {
-    const bytes = await printPlanPdf({ plan, locale: lang, coach: coachIdOf(service.coach), versionDate: toDateKey(new Date()), clientName: settings.names[service.client] ?? null });
+    const res = await needClient().intake(serviceId, clientKey);
+    return res.ok ? intakeLocale(res.form.items, { es: provisionalQuestions('es'), en: provisionalQuestions('en') }) : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The PDF of one purchase's plan, in the language Marcos picked; else the client's phone language (push registration),
+ * else the language of the form, else Spanish. The Central's private name for the client never goes in it.
+ */
+async function planPdfFor(service: CoachService, clientKey: string, plan: PlanContent, locale: unknown): Promise<{ bytes: Uint8Array; name: string; locale: PlanPdfLocale }> {
+  const lang = pdfLocaleOf(locale, service.locale ?? (await formLocale(service.id, clientKey)) ?? 'es');
+  try {
+    const bytes = await printPlanPdf({ plan, locale: lang, coach: coachIdOf(service.coach), versionDate: toDateKey(new Date()) });
     return { bytes, name: planPdfName(plan, lang), locale: lang };
   } catch {
     throw new Error('No se pudo generar el PDF del plan en esta PC.');
@@ -548,7 +562,8 @@ function registerIpc(): void {
       const { clientKey } = await serviceWithKey(serviceId);
       const res = await needClient().intake(serviceId, clientKey);
       if (!res.ok) throw new Error('No se pudo abrir el formulario de este cliente.');
-      return { form: res.form, updatedAt: res.updatedAt };
+      // The language the client filled it in: the plan PDF's default when the server does not know the phone's (point 53).
+      return { form: res.form, updatedAt: res.updatedAt, locale: intakeLocale(res.form.items, { es: provisionalQuestions('es'), en: provisionalQuestions('en') }) };
     }),
   );
 
@@ -576,7 +591,7 @@ function registerIpc(): void {
       if (opts.withPdf !== false) {
         let printed;
         try {
-          printed = await planPdfFor(service, plan, opts.locale);
+          printed = await planPdfFor(service, clientKey, plan, opts.locale);
         } catch {
           throw new Error('No se pudo generar el PDF del plan en esta PC. No se envió nada. Puedes volver a intentarlo o entregar el plan sin PDF.');
         }
@@ -604,10 +619,8 @@ function registerIpc(): void {
       } catch (e) {
         throw new Error(planProblem(e));
       }
-      const { services } = await needClient().services();
-      const service = services.find((x) => x.id === serviceId);
-      if (!service) throw new Error('No encontramos ese plan.');
-      const printed = await planPdfFor(service, plan, locale);
+      const { service, clientKey } = await serviceWithKey(serviceId);
+      const printed = await planPdfFor(service, clientKey, plan, locale);
       const target = await dialog.showSaveDialog(win, { title: 'Guardar el PDF del plan', defaultPath: printed.name, filters: [{ name: 'PDF', extensions: ['pdf'] }] });
       if (target.canceled || !target.filePath) return { saved: false };
       await fs.writeFile(target.filePath, printed.bytes);

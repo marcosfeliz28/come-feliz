@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import { CoachClient, createCoachKeys } from "../../coach-app/src/core";
-import { byUrgency, cleanDraft, cleanDrafts, DRAFT_LIMITS, draftHasContent, draftToPlan, emptyDraft, groupServices, planProblem, productLabel, todoCountdown, type PlanDraft } from "../../coach-app/src/todoPlans";
+import { byUrgency, cleanDraft, cleanDrafts, DRAFT_LIMITS, draftHasContent, draftToPlan, emptyDraft, groupServices, intakeLocale, planProblem, productLabel, todoCountdown, type PlanDraft } from "../../coach-app/src/todoPlans";
+import { provisionalQuestions } from "../../src/lib/intakeQuestions";
 import { generateBoxKeys, open, seal } from "../../src/lib/e2e";
 import type { IntakePayload } from "../../src/lib/intakeForm";
 import { parsePlanContent } from "../../src/lib/planContent";
@@ -198,5 +199,22 @@ describe("Planes por hacer: 2 business days from the form (audit points 55/56)",
   it("the oldest form first", () => {
     const list = [svc({ id: "b", intakeAt: intakeAt + 5000 }), svc({ id: "a" }), svc({ id: "c", intakeAt: null, createdAt: intakeAt + 1 })];
     expect(byUrgency(list).map((s) => s.id)).toEqual(["a", "c", "b"]);
+  });
+});
+
+describe("Planes por hacer: the plan PDF's language from the form (audit point 53)", () => {
+  const catalogs = { es: provisionalQuestions("es"), en: provisionalQuestions("en") };
+  const asFilled = (lang: "es" | "en") => catalogs[lang].map((q) => ({ pregunta: q.pregunta }));
+
+  it("is the language whose questions the form carries", () => {
+    expect(intakeLocale(asFilled("es"), catalogs)).toBe("es");
+    expect(intakeLocale(asFilled("en"), catalogs)).toBe("en");
+    expect(intakeLocale(asFilled("en").slice(0, 2), catalogs)).toBe("en");
+  });
+
+  it("is unknown for another questionnaire or a tie", () => {
+    expect(intakeLocale([{ pregunta: "¿Pregunta nueva?" }], catalogs)).toBeNull();
+    expect(intakeLocale([], catalogs)).toBeNull();
+    expect(intakeLocale([asFilled("es")[0]!, asFilled("en")[1]!], catalogs)).toBeNull();
   });
 });

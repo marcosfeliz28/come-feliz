@@ -494,8 +494,12 @@ export async function handleCoachPlanDelete(request: Request, env: Env, deps: Ch
   const c = await coach(request, env, deps, SMALL_BODY);
   const who = await clientOf(env.DB, c.body.client);
   const id = idOf(c.body.id);
-  // Withdrawn plans keep no content: the box is replaced by an empty object.
-  await env.DB.prepare("UPDATE coach_plans SET deleted_at = ?, box = '{}', bytes = 2 WHERE id = ? AND app_user_id = ?").bind(c.now, id, who.id).run();
+  // Withdrawn plans keep no content: the box is replaced by an empty object, and the plan's PDF (audit point 53) goes.
+  await env.DB.batch([
+    env.DB.prepare("UPDATE coach_plans SET deleted_at = ?, box = '{}', bytes = 2 WHERE id = ? AND app_user_id = ?").bind(c.now, id, who.id),
+    env.DB.prepare("DELETE FROM chat_file_parts WHERE file_id IN (SELECT id FROM chat_files WHERE plan_id = ? AND app_user_id = ?)").bind(id, who.id),
+    env.DB.prepare("DELETE FROM chat_files WHERE plan_id = ? AND app_user_id = ?").bind(id, who.id),
+  ]);
   return json({ ok: true });
 }
 
