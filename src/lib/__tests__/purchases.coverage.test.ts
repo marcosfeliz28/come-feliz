@@ -11,10 +11,10 @@ jest.mock('../../config', () => ({
     get apiKey() {
       return mockCfg.apiKey;
     },
-    products: { basic: 'comefeliz_basic', plus: 'comefeliz_plus', coach: 'comefeliz_coach' },
+    tools: { macrosAvanzada: 'comefeliz_macros_avanzada', rutinaAvanzada: 'comefeliz_rutina_avanzada', completa: 'comefeliz_completa' },
     photoPack: 'comefeliz_fotos_100',
-    coachMonth: 'comefeliz_coach_1m',
-    entitlements: { basic: 'basic', plus: 'plus', coach: 'coach' },
+    entitlements: { macrosAvanzada: 'macros_avanzada', rutinaAvanzada: 'rutina_avanzada' },
+    legacy: { entitlements: { basic: 'basic', plus: 'plus', coach: 'coach' }, coachMonth: 'comefeliz_coach_1m' },
   },
 }));
 
@@ -121,7 +121,7 @@ describe('starting purchases', () => {
     const seen: unknown[] = [];
     expect(await p.initPurchases((s) => seen.push(s))).toBe(true);
     expect(mockRc.configure).toHaveBeenCalledWith({ apiKey: 'test_key', appUserID: 'cf_active' });
-    expect(seen).toEqual([{ tier: 'coach', coachUntil: null }]);
+    expect(seen).toEqual([{ tier: 'coach', coachUntil: null, entitlements: [] }]);
     expect(p.purchasesAvailable()).toBe(true);
 
     mockAccount.id = null;
@@ -139,7 +139,7 @@ describe('starting purchases', () => {
     const customerListener = mockRc.addCustomerInfoUpdateListener.mock.calls[0]![0] as (i: Info) => void;
     customerListener(info(['plus']));
     await new Promise<void>((r) => setImmediate(() => r()));
-    expect(b).toEqual([{ tier: 'plus', coachUntil: null }]);
+    expect(b).toEqual([{ tier: 'plus', coachUntil: null, entitlements: [] }]);
     expect(a).toHaveLength(1);
   });
 
@@ -172,7 +172,7 @@ describe('refreshPurchases', () => {
     mockRc.getCustomerInfo.mockResolvedValue(info(['plus'], [{ productIdentifier: 'comefeliz_coach_1m', purchaseDate: '2026-11-01T00:00:00Z' }]));
     const state = await p.refreshPurchases();
     expect(mockRc.invalidateCustomerInfoCache).toHaveBeenCalled();
-    expect(state).toEqual({ tier: 'plus', coachUntil: '2026-12-01T00:00:00.000Z' });
+    expect(state).toEqual({ tier: 'plus', coachUntil: '2026-12-01T00:00:00.000Z', entitlements: [] });
     expect(updates).toEqual([state]);
   });
 
@@ -197,14 +197,21 @@ describe('getAppUserId', () => {
 describe('the store catalog', () => {
   const product = (identifier: string) => ({ identifier });
 
-  it('loadProducts maps each plan and the photo pack by identifier, ignoring unknown products', async () => {
+  it('loadProducts asks only for the published tools and the photo pack (never Rutina Avanzada nor a retired tier)', async () => {
     const p = await start();
-    mockRc.getProducts.mockResolvedValue([product('comefeliz_plus'), product('comefeliz_fotos_100'), product('other'), product('comefeliz_basic')]);
+    mockRc.getProducts.mockResolvedValue([
+      product('comefeliz_macros_avanzada'),
+      product('comefeliz_fotos_100'),
+      product('other'),
+      product('comefeliz_basic'),
+      product('comefeliz_rutina_avanzada'),
+    ]);
     const map = await p.loadProducts();
-    expect(mockRc.getProducts).toHaveBeenCalledWith(['comefeliz_basic', 'comefeliz_plus', 'comefeliz_coach', 'comefeliz_fotos_100'], 'NON_SUBSCRIPTION');
-    expect(Object.keys(map).sort()).toEqual(['basic', 'photoPack', 'plus']);
-    expect(map.plus).toEqual(product('comefeliz_plus'));
-    expect(map.coach).toBeUndefined();
+    expect(mockRc.getProducts).toHaveBeenCalledWith(['comefeliz_macros_avanzada', 'comefeliz_completa', 'comefeliz_fotos_100'], 'NON_SUBSCRIPTION');
+    expect(Object.keys(map).sort()).toEqual(['macrosAvanzada', 'photoPack']);
+    expect(map.macrosAvanzada).toEqual(product('comefeliz_macros_avanzada'));
+    expect(map.completa).toBeUndefined();
+    expect(map.rutinaAvanzada).toBeUndefined();
   });
 
   it('loadProducts with nothing in the store is empty; a store error is thrown to the screen', async () => {
@@ -253,10 +260,10 @@ describe('redeemStoreCode', () => {
   });
 });
 
-describe('purchaseStateFrom and PAID_TIERS', () => {
-  it('lists the three paid tiers in order, and reads Coach days from the month product only', async () => {
+describe('purchaseStateFrom and offeredTools', () => {
+  it('offers the published tools only, and reads Coach days from the retired month product only', async () => {
     const p = load();
-    expect(p.PAID_TIERS).toEqual(['basic', 'plus', 'coach']);
-    expect(p.purchaseStateFrom(info([], [{ productIdentifier: 'comefeliz_fotos_100', purchaseDate: '2026-11-01T00:00:00Z' }]) as never)).toEqual({ tier: 'free', coachUntil: null });
+    expect(p.offeredTools()).toEqual(['macrosAvanzada', 'completa']);
+    expect(p.purchaseStateFrom(info([], [{ productIdentifier: 'comefeliz_fotos_100', purchaseDate: '2026-11-01T00:00:00Z' }]) as never)).toEqual({ tier: 'free', coachUntil: null, entitlements: [] });
   });
 });

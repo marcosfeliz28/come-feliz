@@ -103,7 +103,7 @@ test('the coach line is always visible and the full notice (with the minors line
   render();
   const has = (text: string) => r.root.findAll((n) => n.children.some((ch) => typeof ch === 'string' && ch.replace(/\u00A0/g, ' ') === text)).length > 0;
   expect(has(i18n.t('supplements.coachLine'))).toBe(true);
-  expect(i18n.t('supplements.coachLine')).toBe('Marcos es Coach de fitness y de transformación, no médico ni nutricionista.');
+  expect(i18n.t('supplements.coachLine')).toBe('Marcos Feliz y Génesis Vargas son Coaches de fitness y de transformación, no médicos ni nutricionistas.');
   expect(has(i18n.t('supplements.notice'))).toBe(false);
   const toggle = r.root.findAll((n) => n.props.accessibilityState?.expanded === false && typeof n.props.onPress === 'function')[0];
   act(() => toggle.props.onPress());

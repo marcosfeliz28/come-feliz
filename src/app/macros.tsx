@@ -11,6 +11,7 @@ import { goalNotes, type GoalNote } from '../lib/goalNotes';
 import { calculateGoals, isCurrentCalculation } from '../lib/nutrition';
 import type { Goals } from '../lib/types';
 import { useApp } from '../store/app';
+import { useAccess } from '../store/access';
 
 type MacrosMode = 'simple' | 'advanced';
 
@@ -18,6 +19,14 @@ const MACROS_ADVANCED_UNAVAILABLE: AccessDecision = Object.freeze({
   access: 'denied',
   reason: 'not_owned',
   verification: 'none',
+  needsRefresh: false,
+});
+
+/** Macros Avanzada owned (entitlement macros_avanzada) or included by a running coach plan: src/lib/access.ts. */
+const MACROS_ADVANCED_OWNED: AccessDecision = Object.freeze({
+  access: 'granted',
+  reason: 'cached_last_verified',
+  verification: 'stale',
   needsRefresh: false,
 });
 
@@ -37,6 +46,7 @@ export default function MacrosScreen() {
   const { t } = useTranslation();
   const profile = useApp((state) => state.profile);
   const storedGoals = useApp((state) => state.goals);
+  const access = useAccess();
   const [mode, setMode] = useState<MacrosMode>('simple');
   const [ephemeral, setEphemeral] = useState<{ goals: Goals; notes: readonly GoalNote[] } | null>(null);
   const existingGoals = storedGoals ?? (profile ? calculateGoals(profile) : null);
@@ -45,8 +55,9 @@ export default function MacrosScreen() {
   const existingNotes = profile ? goalNotes(profile, undefined, { calculated: isCurrentCalculation(existingGoals, profile), includeHighProtein: true }) : [];
   const advancedGoals = ephemeral?.goals ?? existingGoals;
   const advancedNotes = ephemeral?.notes ?? existingNotes;
-  // The only way to open Avanzado in this build is the offline QA capability; purchases are not wired yet.
-  const advancedDecision: AccessDecision = FEATURES.qaMacrosAdvanced ? MACROS_ADVANCED_QA_LOCAL : MACROS_ADVANCED_UNAVAILABLE;
+  // Avanzado opens with the offline QA capability, or with Macros Avanzada (bought, or included by a running plan; the store
+  // purchase itself stays off until FEATURES/plansStore and the products exist).
+  const advancedDecision: AccessDecision = FEATURES.qaMacrosAdvanced ? MACROS_ADVANCED_QA_LOCAL : access.macrosAdvanced ? MACROS_ADVANCED_OWNED : MACROS_ADVANCED_UNAVAILABLE;
   const showAdvanced = advancedDecision.access === 'granted';
   const shownMode: MacrosMode = showAdvanced ? mode : 'simple';
 

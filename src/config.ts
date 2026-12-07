@@ -1,5 +1,8 @@
 import { Platform } from 'react-native';
 
+import type { ProductId } from './lib/plans';
+import { ENTITLEMENTS, SERVICE_ENTRIES } from './lib/serviceCatalog';
+
 /**
  * Everything brand- or account-specific lives here so it can be changed in one place.
  * Values read from `process.env.EXPO_PUBLIC_*` are set in `.env` (see `.env.example`)
@@ -59,24 +62,26 @@ export const REVENUECAT = {
     Platform.OS === 'ios'
       ? (process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY ?? '')
       : (process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY ?? ''),
-  /** One-time (non-consumable) products. Create them with these ids in App Store Connect and Google Play. */
-  products: {
-    basic: 'comefeliz_basic',
-    plus: 'comefeliz_plus',
-    coach: 'comefeliz_coach',
-  },
-  /** Consumable: 100 AI photo credits. */
-  photoPack: 'comefeliz_fotos_100',
   /**
-   * One month of Coach (Apple: non-renewing subscription; Google: consumable). Given to coaching
-   * clients with official Apple offer codes / Google Play promo codes. Not shown in the paywall.
+   * Tools (non-consumable, one payment; src/lib/serviceCatalog.ts). Only the published ones are requested from the store
+   * (Rutina Avanzada waits for Marcos's programmes).
    */
-  coachMonth: 'comefeliz_coach_1m',
-  /** Entitlement ids configured in RevenueCat. */
-  entitlements: {
-    basic: 'basic',
-    plus: 'plus',
-    coach: 'coach',
+  tools: {
+    macrosAvanzada: 'comefeliz_macros_avanzada',
+    rutinaAvanzada: 'comefeliz_rutina_avanzada',
+    completa: 'comefeliz_completa',
+  },
+  /** Consumable: 100 AI photo credits, for anyone. */
+  photoPack: 'comefeliz_fotos_100',
+  /** Entitlement ids configured in RevenueCat: the only two (no ads is computed: src/lib/access.ts). */
+  entitlements: ENTITLEMENTS,
+  /**
+   * RETIRED (owner, 7 Dec 2026: never created in the stores). Kept only to read what QA/test accounts may already have:
+   * the old tiers keep no ads and their photo credits (src/lib/access.ts). Never requested, never offered.
+   */
+  legacy: {
+    entitlements: { basic: 'basic', plus: 'plus', coach: 'coach' },
+    coachMonth: 'comefeliz_coach_1m',
   },
 };
 
@@ -185,20 +190,13 @@ export const PLANS_PUBLIC_KEY = '3H3LHm-JBfTnijCkmpStdVRy2tyefWEBgYeV7YCpmuY';
  */
 export const COACH_BOX_PUBLIC_KEY = (process.env.EXPO_PUBLIC_COACH_BOX_KEY ?? '').trim();
 
-/** Store product of each challenge and plan (docs/FASE_B.md). Personalized plans are sold in phase C. */
-export const PLAN_STORE_PRODUCTS = {
-  guide_cut: 'comefeliz_reto_secado',
-  guide_bulk: 'comefeliz_reto_aumento',
-  plan_4: 'comefeliz_plan_4',
-  plan_8: 'comefeliz_plan_8',
-  plan_12: 'comefeliz_plan_12',
-  plan_16: 'comefeliz_plan_16',
-  // Glute plan, 4 to 16 weeks (owner, 29 November 2026: «Crear su producto»). Same pattern as the plans above.
-  gluteos_4: 'comefeliz_plan_gluteos_4',
-  gluteos_8: 'comefeliz_plan_gluteos_8',
-  gluteos_12: 'comefeliz_plan_gluteos_12',
-  gluteos_16: 'comefeliz_plan_gluteos_16',
-} as const;
+/**
+ * Store product of each challenge and plan that can be bought, from the one catalogue (src/lib/serviceCatalog.ts): the 10
+ * SKUs. The retired 16-week plans have none (owner, 7 Dec 2026), so they can never be requested from the store.
+ */
+export const PLAN_STORE_PRODUCTS: Readonly<Partial<Record<ProductId, string>>> = Object.fromEntries(
+  SERVICE_ENTRIES.filter((e) => !e.retired && e.appId).map((e) => [e.appId, e.storeId]),
+);
 
 /** Days of history available on the free tier (today included). */
 export const FREE_HISTORY_DAYS = 7;

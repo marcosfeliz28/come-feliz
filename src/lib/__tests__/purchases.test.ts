@@ -15,10 +15,10 @@ jest.mock('../accountState', () => ({
 jest.mock('../../config', () => ({
   REVENUECAT: {
     apiKey: 'test_key',
-    products: { basic: 'comefeliz_basic', plus: 'comefeliz_plus', coach: 'comefeliz_coach' },
+    tools: { macrosAvanzada: 'comefeliz_macros_avanzada', rutinaAvanzada: 'comefeliz_rutina_avanzada', completa: 'comefeliz_completa' },
     photoPack: 'comefeliz_fotos_100',
-    coachMonth: 'comefeliz_coach_1m',
-    entitlements: { basic: 'basic', plus: 'plus', coach: 'coach' },
+    entitlements: { macrosAvanzada: 'macros_avanzada', rutinaAvanzada: 'rutina_avanzada' },
+    legacy: { entitlements: { basic: 'basic', plus: 'plus', coach: 'coach' }, coachMonth: 'comefeliz_coach_1m' },
   },
 }));
 
@@ -73,13 +73,23 @@ describe('purchaseStateFrom', () => {
   beforeEach(start);
 
   it('free without entitlements or Coach months', () => {
-    expect(p.purchaseStateFrom(info() as never)).toEqual({ tier: 'free', coachUntil: null });
+    expect(p.purchaseStateFrom(info() as never)).toEqual({ tier: 'free', coachUntil: null, entitlements: [] });
   });
 
   it('the highest active entitlement wins', () => {
     expect(p.purchaseStateFrom(info(['basic', 'plus']) as never).tier).toBe('plus');
     expect(p.purchaseStateFrom(info(['basic', 'coach', 'plus']) as never).tier).toBe('coach');
     expect(p.purchaseStateFrom(info(['unknown']) as never).tier).toBe('free');
+  });
+
+  it('reads the two new entitlements apart from the retired tiers, and ignores unknown ones', () => {
+    const state = p.purchaseStateFrom(info(['rutina_avanzada', 'macros_avanzada', 'unknown', 'plus']) as never);
+    expect(state.entitlements).toEqual(['macros_avanzada', 'rutina_avanzada']);
+    expect(state.tier).toBe('plus');
+    expect(p.ownsSomething(state)).toBe(true);
+    expect(p.ownsSomething(p.purchaseStateFrom(info(['macros_avanzada']) as never))).toBe(true);
+    expect(p.ownsSomething(p.purchaseStateFrom(info() as never))).toBe(false);
+    expect(p.ownsSomething(null)).toBe(false);
   });
 
   it('Coach months come only from comefeliz_coach_1m transactions and stack', () => {
@@ -107,8 +117,8 @@ describe('purchase', () => {
   it('success returns and reports the new state', async () => {
     await start();
     mockRc.purchaseStoreProduct.mockResolvedValue({ customerInfo: info(['plus']) });
-    expect(await p.purchase(product)).toEqual({ status: 'success', state: { tier: 'plus', coachUntil: null } });
-    expect(updates).toEqual([{ tier: 'plus', coachUntil: null }]);
+    expect(await p.purchase(product)).toEqual({ status: 'success', state: { tier: 'plus', coachUntil: null, entitlements: [] } });
+    expect(updates).toEqual([{ tier: 'plus', coachUntil: null, entitlements: [] }]);
   });
 
   it.each([
@@ -154,14 +164,14 @@ describe('restore', () => {
   it('with purchases: returns and reports them', async () => {
     await start();
     mockRc.restorePurchases.mockResolvedValue(info(['basic']));
-    expect(await p.restore()).toEqual({ tier: 'basic', coachUntil: null });
-    expect(updates).toEqual([{ tier: 'basic', coachUntil: null }]);
+    expect(await p.restore()).toEqual({ tier: 'basic', coachUntil: null, entitlements: [] });
+    expect(updates).toEqual([{ tier: 'basic', coachUntil: null, entitlements: [] }]);
   });
 
   it('with no purchases: free state, so the screen says «nothing to restore»', async () => {
     await start();
     mockRc.restorePurchases.mockResolvedValue(info());
-    expect(await p.restore()).toEqual({ tier: 'free', coachUntil: null });
+    expect(await p.restore()).toEqual({ tier: 'free', coachUntil: null, entitlements: [] });
   });
 
   it('a store failure rejects (premium.tsx catches it and shows the error)', async () => {
@@ -205,9 +215,9 @@ describe('syncPurchasesUser', () => {
       rcCurrent = id;
       return { customerInfo: info(['coach']), created: false };
     });
-    expect(await p.syncPurchasesUser()).toEqual({ tier: 'coach', coachUntil: null });
+    expect(await p.syncPurchasesUser()).toEqual({ tier: 'coach', coachUntil: null, entitlements: [] });
     expect(mockRc.logIn).toHaveBeenCalledWith('cf_linked');
-    expect(updates).toEqual([{ tier: 'coach', coachUntil: null }]);
+    expect(updates).toEqual([{ tier: 'coach', coachUntil: null, entitlements: [] }]);
   });
 
   it('a failed logIn gives null, and the next call still works', async () => {
@@ -230,7 +240,7 @@ describe('syncPurchasesUser', () => {
       followLogIn();
       mockRc.logIn.mockRejectedValue({ code: 'NET' });
       await p.syncPurchasesUser();
-      expect(updates).toEqual([{ tier: 'free', coachUntil: null }]);
+      expect(updates).toEqual([{ tier: 'free', coachUntil: null, entitlements: [] }]);
     });
 
     it('a logIn that leaves RevenueCat on another id is not confirmed', async () => {
@@ -239,7 +249,7 @@ describe('syncPurchasesUser', () => {
       followLogIn();
       mockRc.logIn.mockResolvedValue({ customerInfo: info(['coach']), created: false });
       expect(await p.syncPurchasesUser()).toBeNull();
-      expect(updates).toEqual([{ tier: 'free', coachUntil: null }]);
+      expect(updates).toEqual([{ tier: 'free', coachUntil: null, entitlements: [] }]);
     });
 
     it('refresh, purchase and restore do nothing while the identity is unconfirmed', async () => {

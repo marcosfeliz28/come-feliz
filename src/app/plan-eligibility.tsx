@@ -14,7 +14,7 @@ import { confirmPurchasedService, knownServiceIds } from '../lib/planPurchaseCon
 import { syncPlans } from '../lib/planSyncRunner';
 import { offerPlanPush, planPushTexts } from '../lib/planPush';
 import { currentLocale } from '../i18n';
-import { evaluateEligibility, isProductId, productKind, questionsFor, type Answers } from '../lib/plans';
+import { evaluateEligibility, isProductId, planConflict, productKind, questionsFor, type Answers } from '../lib/plans';
 import { loadPlanProduct, purchase } from '../lib/purchases';
 import { useApp } from '../store/app';
 
@@ -133,8 +133,15 @@ export default function PlanEligibilityScreen() {
         setBuyProblem('account');
         return;
       }
+      // Never two plans at once (audit E9): checked before paying, with what the phone knows from the server.
+      const conflict = planConflict(product, await listBoughtServices(account.appUserId));
+      if (conflict) {
+        setBuyProblem(conflict === 'other_line' ? 'otherPlan' : 'planNotStarted');
+        return;
+      }
       const before = await knownServiceIds(() => listBoughtServices(account.appUserId), product);
-      const storeProduct = await loadPlanProduct(PLAN_STORE_PRODUCTS[product]);
+      const storeId = PLAN_STORE_PRODUCTS[product];
+      const storeProduct = storeId ? await loadPlanProduct(storeId) : null;
       if (!storeProduct) {
         setBuyProblem('store');
         return;
@@ -219,7 +226,7 @@ export default function PlanEligibilityScreen() {
   );
 }
 
-type BuyProblem = 'account' | 'store' | 'pending' | 'identity';
+type BuyProblem = 'account' | 'store' | 'pending' | 'identity' | 'otherPlan' | 'planNotStarted';
 const PENDING_KV = 'planPurchasePending';
 /** A «paid, confirming» note older than this is dropped, so a lost answer for a payment that never happened cannot lock the button. */
 const PENDING_MAX_MS = 24 * 3_600_000;

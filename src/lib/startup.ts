@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { FEATURES } from '../config';
-import { useApp, useTier } from '../store/app';
+import { useApp } from '../store/app';
+import { useAccess } from '../store/access';
 import { restorePlateDraft } from '../store/plateDraft';
 import { initAds, refreshAdSignals } from './ads';
 import { refreshCredits } from './credits';
@@ -12,7 +13,7 @@ import { checkinReminderPlan } from './checkinReminderSource';
 import { applyReminders, reminderTexts } from './notifications';
 import { syncPlans } from './planSyncRunner';
 import { initPurchases, refreshPurchases } from './purchases';
-import { hasFeature } from './tiers';
+import { refreshAccessServices } from './accessServices';
 
 // The weekly check-in reminder (point 60) is planned with the others.
 setCheckinReminderSource(checkinReminderPlan);
@@ -20,13 +21,14 @@ setCheckinReminderSource(checkinReminderPlan);
 /** Plan sync with the server: a no-op while the plans store is off; syncPlans never throws (offline is a status). */
 export function syncPlansInBackground() {
   if (!FEATURES.plansStore) return;
-  void syncPlans();
+  // Once the services are saved, the plans and retos that are running grant what they include (src/lib/access.ts).
+  void syncPlans().then(() => refreshAccessServices());
 }
 
 /** Background work once local data is loaded: purchases, coach code refresh, ads, reminders. */
 export function useStartup(ready: boolean) {
   const { t, i18n } = useTranslation();
-  const tier = useTier();
+  const access = useAccess();
 
   const coachUntil = useApp((st) => st.coachUntil);
 
@@ -42,7 +44,9 @@ export function useStartup(ready: boolean) {
 
   // «Retos y planes»: sync once at startup and again each time the app returns to the front.
   useEffect(() => {
-    if (ready) syncPlansInBackground();
+    if (!ready) return;
+    void refreshAccessServices();
+    syncPlansInBackground();
   }, [ready]);
 
   // «Arma tu plato»: the plate that was being put together when the app was closed.
@@ -54,6 +58,7 @@ export function useStartup(ready: boolean) {
   useForeground(() => {
     if (!ready) return;
     useApp.getState().tick();
+    void refreshAccessServices();
     syncPlansInBackground();
     refreshPurchases().then((state) => {
       if (state) refreshCredits();
@@ -71,10 +76,19 @@ export function useStartup(ready: boolean) {
     return () => clearTimeout(id);
   }, [coachUntil]);
 
-  // Ads only for the free plan.
+  // Re-render when the soonest plan or reto stops granting (its signed «valid until»), so ads and tools follow at once.
   useEffect(() => {
-    if (ready && !hasFeature(tier, 'noAds')) initAds();
-  }, [ready, tier]);
+    if (access.nextChange === null) return;
+    const ms = access.nextChange - Date.now();
+    if (!Number.isFinite(ms) || ms <= 0) return;
+    const id = setTimeout(() => useApp.getState().tick(), Math.min(ms + 1000, 24 * 3600 * 1000));
+    return () => clearTimeout(id);
+  }, [access.nextChange]);
+
+  // Ads only while nothing bought removes them (tools, a running plan or reto, a retired tier: src/lib/access.ts).
+  useEffect(() => {
+    if (ready && !access.noAds) initAds();
+  }, [ready, access.noAds]);
 
   // Reminders: their texts follow the app language, and they are planned again whenever the diary
   // changes (a meal logged today drops today's reminder for it) or the app comes back to the front.

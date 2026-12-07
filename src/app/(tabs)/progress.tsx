@@ -23,9 +23,9 @@ import { formatDateLong, formatDateShort, formatDayMonth, formatFixed, formatNum
 import { macroEnergyShare, sumTotals } from '../../lib/nutrition';
 import { buildDays, type PeriodStats, periodStats, previousWeek } from '../../lib/periods';
 import { type TrendPoint, trendShown, weightTrend } from '../../lib/trend';
-import { hasFeature } from '../../lib/tiers';
 import { displayWeight, weightUnit } from '../../lib/units';
-import { useAdvanced, useApp, useTier } from '../../store/app';
+import { useAdvanced, useApp } from '../../store/app';
+import { useAccess } from '../../store/access';
 import { usePaqueteThemed } from '../../components/paqueteUnico';
 import { font, radius, spacing, useColors } from '../../theme';
 
@@ -38,7 +38,7 @@ export default function ProgressScreen() {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
-  const tier = useTier();
+  const access = useAccess();
   const goals = useApp((s) => s.goals);
   const profile = useApp((s) => s.profile);
   // «Ocultar calorías y números»: no calorie or macro figures or charts here either.
@@ -55,7 +55,8 @@ export default function ProgressScreen() {
   const days7 = lastNDays(todayKey(), 7);
   const { margin } = useProgressLayout();
 
-  const locked = range > 7 && !hasFeature(tier, 'advancedStats');
+  // 30 and 90 days and comparing are Macros Avanzada (or a running plan, or a retired tier): src/lib/access.ts.
+  const locked = range > 7 && !access.macrosAdvanced;
 
   /** Which reads failed (last week, last 7 days, the chosen range): say so and keep what is on screen. */
   const [failed, setFailed] = useState({ week: false, week7: false, range: false });
@@ -329,7 +330,7 @@ export default function ProgressScreen() {
 
       {advanced &&
         goals &&
-        (hasFeature(tier, 'advancedStats') ? (
+        (access.macrosAdvanced ? (
           <CompareCard goals={goals} units={units} />
         ) : (
           <LockedCard title={t('compare.lockedTitle')} body={t('compare.lockedBody')} icon="git-compare-outline" />

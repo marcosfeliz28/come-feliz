@@ -10,8 +10,10 @@ describe('Coach «Planes» destination', () => {
     expect(plansDestination(true, { chat: false, plansPreview: true })).toBe('/plans');
     expect(plansDestination(true, { chat: false, plansPreview: false })).toBe('/workout');
   });
-  it('sends users without access to Premium, and users with access never to the paywall', () => {
-    expect(plansDestination(false, { chat: true, plansPreview: true })).toBe('/premium');
+  it('sends users without access to the coach services (Versión completa only where those are not shown), users with access never to the paywall', () => {
+    // The retired «WhatsApp with the coach» is not sold any more: no dead end on /premium where the coach plans are shown.
+    expect(plansDestination(false, { chat: true, plansPreview: true })).toBe('/plans');
+    expect(plansDestination(false, { chat: false, plansPreview: false })).toBe('/premium');
     for (const chat of [true, false]) for (const plansPreview of [true, false]) expect(plansDestination(true, { chat, plansPreview })).not.toBe('/premium');
   });
 });

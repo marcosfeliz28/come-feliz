@@ -3,14 +3,17 @@ import type { CustomerInfo, PurchasesStoreProduct } from 'react-native-purchases
 
 import { REVENUECAT } from '../config';
 import { getActiveAppUserId, subscribeLinkedAccount } from './accountState';
-import { coachUntilFrom, tierFromEntitlements } from './tiers';
+import { entryByStoreId, ENTITLEMENT_IDS } from './serviceCatalog';
+import { coachTimeActive, coachUntilFrom, tierFromEntitlements } from './tiers';
 import type { Tier } from './types';
 
 /**
- * In-app purchases through RevenueCat:
- * - one-time plans (non-consumables with entitlements basic / plus / coach),
+ * In-app purchases through RevenueCat (src/lib/serviceCatalog.ts):
+ * - tools bought once (non-consumables with the entitlements macros_avanzada / rutina_avanzada),
  * - AI photo packs (consumable),
- * - Coach months (redeemed with official Apple offer codes / Google Play promo codes).
+ * - challenges and plans (loadPlanProduct; the server reads them and signs each service).
+ * The retired tiers (basic / plus / coach entitlements, Coach months) are still READ, never sold: only QA/test accounts
+ * can have them, and they keep no ads and their photo credits (src/lib/access.ts).
  * The native module isn't available in Expo Go, so it's loaded lazily and every call
  * degrades gracefully when purchases can't be used (no API key, Expo Go, web).
  */
@@ -33,18 +36,27 @@ function load(): PurchasesModule | null {
 
 export const purchasesAvailable = () => configured;
 
-export type PaidTier = Exclude<Tier, 'free'>;
+/** The tools the paywall offers: only the published ones (Rutina Avanzada waits for Marcos's programmes). */
+export type ToolKey = keyof typeof REVENUECAT.tools;
+export function offeredTools(): ToolKey[] {
+  return (Object.keys(REVENUECAT.tools) as ToolKey[]).filter((k) => entryByStoreId(REVENUECAT.tools[k])?.published === true);
+}
 
-export const PAID_TIERS: PaidTier[] = ['basic', 'plus', 'coach'];
-
-/** What the store says the user owns. */
-export type PurchaseState = { tier: Tier; coachUntil: string | null };
+/** What the store says the user owns: the retired tier (QA/test data only), Coach months and the active entitlements. */
+export type PurchaseState = { tier: Tier; coachUntil: string | null; entitlements: string[] };
 
 export function purchaseStateFrom(info: CustomerInfo): PurchaseState {
+  const active = Object.keys(info.entitlements.active);
   return {
-    tier: tierFromEntitlements(Object.keys(info.entitlements.active), REVENUECAT.entitlements),
-    coachUntil: coachUntilFrom(info.nonSubscriptionTransactions, REVENUECAT.coachMonth),
+    tier: tierFromEntitlements(active, REVENUECAT.legacy.entitlements),
+    coachUntil: coachUntilFrom(info.nonSubscriptionTransactions, REVENUECAT.legacy.coachMonth),
+    entitlements: ENTITLEMENT_IDS.filter((id) => active.includes(id)),
   };
+}
+
+/** Whether a restore found anything the person owns. */
+export function ownsSomething(state: PurchaseState | null): boolean {
+  return !!state && (state.tier !== 'free' || coachTimeActive(state.coachUntil) || state.entitlements.length > 0);
 }
 
 let onUpdate: ((state: PurchaseState) => void) | null = null;
@@ -150,7 +162,7 @@ export function syncPurchasesUser(): Promise<PurchaseState | null> {
     } catch (error) {
       console.warn('RevenueCat logIn failed', errorCode(error));
       // Identity not confirmed: the previous account's entitlements must not stay on screen for the new one.
-      onUpdate?.({ tier: 'free', coachUntil: null });
+      onUpdate?.({ tier: 'free', coachUntil: null, entitlements: [] });
       return null;
     }
   });
@@ -166,21 +178,22 @@ export async function getAppUserId(): Promise<string | null> {
   }
 }
 
-export type ProductMap = Partial<Record<PaidTier | 'photoPack', PurchasesStoreProduct>>;
+export type ProductMap = Partial<Record<ToolKey | 'photoPack', PurchasesStoreProduct>>;
 
-/** Loads store products (waits for RevenueCat to be configured). Throws on network/store errors. */
+/**
+ * Loads the store products the paywall offers (waits for RevenueCat to be configured): the published tools and the photo
+ * pack. An unpublished product is never requested. Throws on network/store errors.
+ */
 export async function loadProducts(): Promise<ProductMap> {
   await whenPurchasesReady();
   if (!configured || !mod) return {};
-  const ids = REVENUECAT.products;
-  const products = await mod.default.getProducts(
-    [ids.basic, ids.plus, ids.coach, REVENUECAT.photoPack],
-    mod.PRODUCT_CATEGORY.NON_SUBSCRIPTION,
-  );
+  const offered = offeredTools();
+  const ids = [...offered.map((k) => REVENUECAT.tools[k]), REVENUECAT.photoPack];
+  const products = await mod.default.getProducts(ids, mod.PRODUCT_CATEGORY.NON_SUBSCRIPTION);
   const map: ProductMap = {};
-  for (const tier of PAID_TIERS) {
-    const product = products.find((p) => p.identifier === ids[tier]);
-    if (product) map[tier] = product;
+  for (const key of offered) {
+    const product = products.find((p) => p.identifier === REVENUECAT.tools[key]);
+    if (product) map[key] = product;
   }
   const pack = products.find((p) => p.identifier === REVENUECAT.photoPack);
   if (pack) map.photoPack = pack;

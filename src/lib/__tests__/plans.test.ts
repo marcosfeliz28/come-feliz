@@ -17,28 +17,35 @@ import {
   resetStartRedirect,
   sanitizeStartTab,
   takeStartRedirect,
+  PURCHASABLE_PRODUCT_IDS,
 } from '../plans';
 
 const allNo = (ids: string[]) => Object.fromEntries(ids.map((id) => [id, false]));
 
 describe('products', () => {
-  it('six products: two guides and four plan lengths (the glute plan is separate: plansDecisions.test.ts)', () => {
+  it('two guides and three plan lengths (1, 2 and 3 months; the 16 weeks are retired but still read)', () => {
     expect(guideProduct('cut')).toBe('guide_cut');
     expect(guideProduct('bulk')).toBe('guide_bulk');
-    expect(PLAN_WEEKS.map(planProduct)).toEqual(['plan_4', 'plan_8', 'plan_12', 'plan_16']);
+    expect(PLAN_WEEKS.map(planProduct)).toEqual(['plan_4', 'plan_8', 'plan_12']);
     expect(productKind('guide_bulk')).toBe('guide');
     expect(productKind('plan_12')).toBe('plan');
+    expect(productKind('rutina_4')).toBe('plan');
+    expect(productKind('dieta_4')).toBe('plan');
+    // A retired 16-week service a tester already has is still understood (nothing local is dropped), never sold.
     expect(isProductId('plan_16')).toBe(true);
+    expect(PURCHASABLE_PRODUCT_IDS).not.toContain('plan_16');
+    expect(PURCHASABLE_PRODUCT_IDS).not.toContain('gluteos_16');
     expect(isProductId('plan_31')).toBe(false);
     expect(isProductId(undefined)).toBe(false);
   });
 
-  it('reference prices in USD: the flyers for 4 to 12 weeks, and the owner\'s 16 weeks', () => {
+  it('reference prices in USD (QA preview only): retos 30, Plan completo 150/285/330 and Glúteos 15 % less', () => {
     expect(REFERENCE_PRICES_USD).toEqual({
       guide: 30,
-      plan: { 4: 150, 8: 285, 12: 330, 16: 420 },
-      glutes: { 4: 95, 8: 145, 12: 185, 16: 255 },
+      plan: { 4: 150, 8: 285, 12: 330 },
+      glutes: { 4: 127.5, 8: 242.25, 12: 280.5 },
     });
+    for (const weeks of PLAN_WEEKS) expect(REFERENCE_PRICES_USD.glutes[weeks]).toBeCloseTo(REFERENCE_PRICES_USD.plan[weeks] * 0.85, 6);
     // Every length of a plan has its price.
     for (const weeks of PLAN_WEEKS) expect([weeks, REFERENCE_PRICES_USD.plan[weeks] > 0, REFERENCE_PRICES_USD.glutes[weeks] > 0]).toEqual([weeks, true, true]);
   });

@@ -7,7 +7,8 @@ import { Text } from '../components/typography';
 
 import { HIGGSFIELD_ICONS } from '../components/approvedObjects';
 import { Avatar, Button, Card, Divider, ErrorNote, InfoNote, PageHeader, Screen, SectionTitle, Segmented, SwitchRow } from '../components/ui';
-import { BRAND } from '../config';
+import { BRAND, FEATURES } from '../config';
+import { servicesDestination } from '../lib/coachRoutes';
 import { getDailyTotals, getWaterRange, kvGet, kvSet, listWeights, type DayTotals } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { lastNDays, todayKey } from '../lib/dates';
@@ -196,7 +197,7 @@ export default function CoachSendScreen() {
       ) : (
         <>
           <InfoNote tone="peach" icon="star-outline" image={HIGGSFIELD_ICONS.avisoCoach} title={t('coachSend.lockedTitle')} text={t('coachSend.lockedText', { coach: BRAND.coachName })} />
-          <Button title={t('common.seePlans')} icon="star" onPress={() => router.push('/premium')} />
+          <Button title={t('common.seePlans')} icon="star" onPress={() => router.push(servicesDestination(FEATURES))} />
         </>
       )}
       <Button title={t('common.cancel')} variant="ghost" onPress={() => (router.canGoBack() ? router.back() : router.replace('/coach'))} />

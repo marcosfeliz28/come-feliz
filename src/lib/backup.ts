@@ -26,6 +26,8 @@ export const DEVICE_ONLY_KV = new Set([
   'coachAccess',
   'coachUntil',
   'purchasedTier',
+  // Active store entitlements of this phone's purchases (src/store/app.ts); restored from the store, never from a backup.
+  'toolEntitlements',
   'aiConsent',
   'photoAttempt',
   'lastAutoBackup',

@@ -65,7 +65,7 @@ test('point 75: without a way to unlock it, Avanzado is not shown at all (no loc
     expect(renderer.root.findAllByProps({ children: 'guest-ready' }).length).toBeGreaterThan(0);
     act(() => renderer.root.findByProps({ accessibilityLabel: 'calculate' }).props.onPress());
     expect(JSON.stringify(renderer.toJSON())).not.toContain('advanced-');
-    expect(renderer.root.findAllByProps({ accessibilityLabel: 'Avanzado · De pago' })).toHaveLength(0);
+    expect(renderer.root.findAllByProps({ accessibilityLabel: 'Macros Avanzada · De pago' })).toHaveLength(0);
     expect(renderer.root.findAllByProps({ accessibilityLabel: 'Simple · Gratis' })).toHaveLength(0);
     expect(renderer.root.findAll((node) => node.type === View && node.props.style?.display === 'none')).toHaveLength(0);
   } finally {
@@ -100,17 +100,17 @@ test('where Avanzado can be opened, the guest result survives Simple → Avanzad
     expect(renderer.root.findAllByProps({ eyebrow: 'Área Macros', title: 'Una guía clara, a tu ritmo' })).not.toHaveLength(0);
     expect(JSON.stringify(renderer.toJSON())).not.toContain('Simple funciona sin cuenta');
     act(() => renderer.root.findByProps({ accessibilityLabel: 'calculate' }).props.onPress());
-    act(() => renderer.root.findByProps({ accessibilityLabel: 'Avanzado · De pago' }).props.onPress());
+    act(() => renderer.root.findByProps({ accessibilityLabel: 'Macros Avanzada · De pago' }).props.onPress());
     expect(renderer.root.findAll((node) => node.type === View && node.props.style?.display === 'none')).toHaveLength(1);
 
     await act(async () => { await i18n.changeLanguage('en'); });
 
     expect(renderer.root.findAllByProps({ eyebrow: 'Macros', title: 'Clear guidance, at your pace' })).not.toHaveLength(0);
-    expect(renderer.root.findByProps({ accessibilityLabel: 'Advanced · Paid' })).toBeDefined();
+    expect(renderer.root.findByProps({ accessibilityLabel: 'Advanced Macros · Paid' })).toBeDefined();
     expect(renderer.root.findAllByProps({ children: 'advanced-2100-granted-local_capability' }).length).toBeGreaterThan(0);
     act(() => renderer.root.findByProps({ accessibilityLabel: 'Simple · Free' }).props.onPress());
     expect(renderer.root.findAllByProps({ children: 'guest-ready' }).length).toBeGreaterThan(0);
-    expect(renderer.root.findAllByProps({ accessibilityLabel: 'Avanzado · De pago' })).toHaveLength(0);
+    expect(renderer.root.findAllByProps({ accessibilityLabel: 'Macros Avanzada · De pago' })).toHaveLength(0);
     expect(mockStoreState).toEqual({ profile: null, goals: null });
   } finally {
     act(() => renderer.unmount());

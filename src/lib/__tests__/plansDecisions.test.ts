@@ -84,7 +84,8 @@ describe('glute plan product', () => {
   });
 
   it('every product has a store id and the prices are the ones already written', () => {
-    expect(Object.keys(PLAN_STORE_PRODUCTS).sort()).toEqual([...PRODUCT_IDS].sort());
-    expect(REFERENCE_PRICES_USD.glutes).toEqual({ 4: 95, 8: 145, 12: 185, 16: 255 });
+    // Every product that can be bought has a store id; the retired 16-week ids have none (never requested).
+    expect(Object.keys(PLAN_STORE_PRODUCTS).sort()).toEqual(PRODUCT_IDS.filter((id) => !id.endsWith('_16')).sort());
+    expect(REFERENCE_PRICES_USD.glutes).toEqual({ 4: 127.5, 8: 242.25, 12: 280.5 });
   });
 });

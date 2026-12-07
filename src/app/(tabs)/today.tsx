@@ -9,7 +9,6 @@ import { AdBanner } from '../../components/AdBanner';
 import { AdvancedTools } from '../../components/AdvancedTools';
 import { CoachMessageCard, CoachTipCard } from '../../components/CoachCard';
 import { Confetti } from '../../components/Confetti';
-import { LockedCard } from '../../components/LockedCard';
 import { MicrosCard } from '../../components/MicrosCard';
 import { MilestoneCard, StreakLine } from '../../components/StreakCard';
 import { ED, EdBrand, EdIconButton, EdScreen, EdSectionTitle, EdTitle } from '../../components/editorial';
@@ -21,7 +20,7 @@ import { HIGGSFIELD_ICONS, HIGGSFIELD_OBJECTS, TANDA3_OBJECTS } from '../../comp
 import type { IconName } from '../../components/ui';
 import { Card, Divider, ErrorNote, LeadCell, SectionTitle, SwitchRow } from '../../components/ui';
 import { UndoBar } from '../../components/UndoBar';
-import { FEATURES, FREE_HISTORY_DAYS } from '../../config';
+import { FEATURES } from '../../config';
 import {
   getActiveFast,
   getDailyTotals,
@@ -55,7 +54,6 @@ import { useForeground } from '../../lib/foreground';
 import { useReducedMotion } from '../../lib/motion';
 import { sumTotals } from '../../lib/nutrition';
 import { shouldShowWeightRow } from '../../lib/weighFrequency';
-import { hasFeature } from '../../lib/tiers';
 import { suggestedMeal } from '../../lib/meals';
 import { mealSlotAt } from '../../lib/mealSlots';
 import { foodArtFor } from '../../lib/foodArt';
@@ -65,7 +63,7 @@ import { localFoodGroup } from '../../data/foodGroups';
 import { computeProtectedStreak, milestoneToCelebrate, sanitizeCelebrated, type Streak } from '../../lib/streak';
 import { MEAL_TYPES, type LogEntry, type MealType } from '../../lib/types';
 import { displayWeight, weightUnit } from '../../lib/units';
-import { useAdvanced, useApp, useTier } from '../../store/app';
+import { useAdvanced, useApp } from '../../store/app';
 import { DENSITY, font, radius, spacing, typeSize, useColors, useIsLight } from '../../theme';
 
 export default function TodayScreen() {
@@ -77,7 +75,6 @@ export default function TodayScreen() {
   // also stack below 600 (the 320 / large-text rule of shouldStackHoyCards stays); side by side only on tablets.
   const stackCards = shouldStackHoyCards(width, fontScale) || width < 600;
   const locale = currentLocale();
-  const tier = useTier();
   const goals = useApp((s) => s.goals);
   const profile = useApp((s) => s.profile);
   const celebrations = useApp((s) => s.celebrations);
@@ -125,7 +122,6 @@ export default function TodayScreen() {
 
   const today = todayKey();
   const age = daysBetween(date, today);
-  const locked = age >= FREE_HISTORY_DAYS && !hasFeature(tier, 'fullHistory');
   const showWeightRow = shouldShowWeightRow(weighFrequency, weight?.date ?? null, today);
 
   const reload = useCallback(async () => {
@@ -493,7 +489,7 @@ export default function TodayScreen() {
               onNext={() => goTo(addDays(date, 1))}
               nextDisabled={date >= today}
             >
-              {locked ? null : tuDia}
+              {tuDia}
             </HoyG1Top>
             <View style={{ paddingHorizontal: ED.inset }}>
               {age <= 1 ? <Text style={{ color: c.text, fontSize: font.body }}>{age === 0 ? greeting : formatDateLong(date, locale)}</Text> : null}
@@ -520,11 +516,7 @@ export default function TodayScreen() {
           </View>
         )}
 
-        {locked ? (
-          <View style={{ paddingHorizontal: ED.margin }}>
-            <LockedCard title={t('diary.historyLockedTitle')} body={t('diary.historyLocked')} icon="calendar" />
-          </View>
-        ) : (
+        {/* Any past day is free (approved structure, audit §7.2: the diary is the person's own data). */}
           <>
             {/* The approved design (26 Nov 2026): movement + water, the meal of the day, nutrition and the plan. */}
             <View style={{ paddingHorizontal: ED.margin, gap: DENSITY.item + 2 }}>
@@ -587,7 +579,6 @@ export default function TodayScreen() {
               )}
             </View>
           </>
-        )}
       </EdScreen>
       <UndoBar />
       {age === 0 && celebration?.confetti && celebrations && !reducedMotion && (

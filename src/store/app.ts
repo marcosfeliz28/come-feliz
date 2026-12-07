@@ -9,6 +9,8 @@ import { sanitizeStartTab, type StartTab } from '../lib/plans';
 import { sanitizeProteinSplit, type ProteinSplit } from '../lib/proteinSplit';
 import type { QuietHours, WaterEvery } from '../lib/reminderPlan';
 import { resolveTier } from '../lib/tiers';
+import type { AccessService } from '../lib/access';
+import { ENTITLEMENT_IDS } from '../lib/serviceCatalog';
 import type { AppMode, Goals, Profile, TextSize, Tier } from '../lib/types';
 import { DEFAULT_WEIGH_FREQUENCY, sanitizeWeighFrequency, WEIGH_KV, type WeighFrequency } from '../lib/weighFrequency';
 import { goalOutOfRange, goalsForProfile, sanitizeDateTime, sanitizeGoals, sanitizeLanguage, sanitizeMode, sanitizeProfile, sanitizeReminders, sanitizeTextSize, sanitizeTier } from '../lib/validate';
@@ -48,6 +50,10 @@ type AppState = {
   purchasedTier: Tier;
   /** End of the Coach months redeemed with official store codes (cached for offline starts). */
   coachUntil: string | null;
+  /** Active store entitlements (macros_avanzada, rutina_avanzada), cached for offline starts. */
+  toolEntitlements: string[];
+  /** The account's bought services, as stored on the phone (signed by the server): plans and retos grant while they last. */
+  accessServices: AccessService[];
   /** AI photo credits as last reported by the server (null = unknown). */
   credits: { granted: number; used: number; remaining: number } | null;
   /** Increments whenever diary data changes so screens can reload. */
@@ -87,7 +93,8 @@ type AppState = {
   saveGoals: (goals: Goals) => Promise<void>;
   setLanguage: (language: LanguageSetting) => Promise<void>;
   setReminders: (reminders: ReminderSettings) => Promise<void>;
-  setPurchaseState: (state: { tier: Tier; coachUntil: string | null }) => Promise<void>;
+  setPurchaseState: (state: { tier: Tier; coachUntil: string | null; entitlements?: string[] }) => Promise<void>;
+  setAccessServices: (services: AccessService[]) => void;
   setCredits: (credits: AppState['credits']) => void;
   setCelebrations: (on: boolean) => Promise<void>;
   setShowBadges: (on: boolean) => Promise<void>;
@@ -116,6 +123,8 @@ export const useApp = create<AppState>((set, get) => ({
   reminders: DEFAULT_REMINDERS,
   purchasedTier: 'free',
   coachUntil: null,
+  toolEntitlements: [],
+  accessServices: [],
   credits: null,
   dataVersion: 0,
   celebrations: true,
@@ -136,7 +145,7 @@ export const useApp = create<AppState>((set, get) => ({
   load: async () => {
     // A diary restored from another phone's backup drops what belonged to that phone (deviceBinding.ts).
     await checkDeviceBinding().catch((error: unknown) => console.warn('Device binding check failed', error));
-    const [rawProfile, rawGoals, rawLanguage, rawReminders, rawTier, rawCoachUntil, rawCelebrations, rawMode, rawTextSize, rawShowBadges, rawProteinSplit, rawShowFoodLight, rawShowCoachTip, rawStartTab, rawHideNumbers, rawWeighFrequency, rawAppearance, rawReduceMotion] = await Promise.all([
+    const [rawProfile, rawGoals, rawLanguage, rawReminders, rawTier, rawCoachUntil, rawCelebrations, rawMode, rawTextSize, rawShowBadges, rawProteinSplit, rawShowFoodLight, rawShowCoachTip, rawStartTab, rawHideNumbers, rawWeighFrequency, rawAppearance, rawReduceMotion, rawEntitlements] = await Promise.all([
       kvGet<unknown>('profile'),
       kvGet<unknown>('goals'),
       kvGet<unknown>('language'),
@@ -155,6 +164,7 @@ export const useApp = create<AppState>((set, get) => ({
       kvGet<unknown>(WEIGH_KV),
       kvGet<unknown>(APPEARANCE_KV),
       kvGet<unknown>(MOTION_KV),
+      kvGet<unknown>('toolEntitlements'),
     ]);
     // Stored values are checked at runtime: anything invalid falls back to a safe default.
     const profile = sanitizeProfile(rawProfile);
@@ -176,6 +186,7 @@ export const useApp = create<AppState>((set, get) => ({
       reminders: sanitizeReminders(rawReminders, DEFAULT_REMINDERS),
       purchasedTier: sanitizeTier(rawTier),
       coachUntil: sanitizeDateTime(rawCoachUntil),
+      toolEntitlements: sanitizeEntitlements(rawEntitlements),
       celebrations: rawCelebrations !== false,
       showBadges: rawShowBadges !== false,
       showFoodLight: rawShowFoodLight === true,
@@ -217,12 +228,15 @@ export const useApp = create<AppState>((set, get) => ({
     set({ reminders });
   },
 
-  setPurchaseState: async ({ tier, coachUntil }) => {
+  setPurchaseState: async ({ tier, coachUntil, entitlements }) => {
     const current = get();
-    if (tier === current.purchasedTier && coachUntil === current.coachUntil) return;
-    await kvSetMany({ purchasedTier: tier, coachUntil });
-    set({ purchasedTier: tier, coachUntil, clock: Date.now() });
+    const tools = entitlements === undefined ? current.toolEntitlements : sanitizeEntitlements(entitlements);
+    if (tier === current.purchasedTier && coachUntil === current.coachUntil && tools.join() === current.toolEntitlements.join()) return;
+    await kvSetMany({ purchasedTier: tier, coachUntil, toolEntitlements: tools });
+    set({ purchasedTier: tier, coachUntil, toolEntitlements: tools, clock: Date.now() });
   },
+
+  setAccessServices: (services) => set({ accessServices: services, clock: Date.now() }),
 
   setCredits: (credits) => set({ credits }),
 
@@ -306,7 +320,13 @@ export function useTier(): Tier {
   return resolveTier(purchasedTier, coachUntil, new Date(clock));
 }
 
-/** True in Avanzado mode (types.ts AppMode). */
+/** Only the store entitlement ids the app knows; anything else stored is dropped without error. */
+export function sanitizeEntitlements(v: unknown): string[] {
+  if (!Array.isArray(v)) return [];
+  return ENTITLEMENT_IDS.filter((id) => v.includes(id));
+}
+
+/** True in Vista completa mode (types.ts AppMode «advanced»: free, a display choice; not the paid Avanzadas). */
 export function useAdvanced(): boolean {
   return useApp((s) => s.mode === 'advanced');
 }

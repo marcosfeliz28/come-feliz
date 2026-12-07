@@ -34,6 +34,8 @@ import { discardUndoCopy } from '../../lib/undoRetention';
 import type { AppMode, TextSize } from '../../lib/types';
 import type { WeighFrequency } from '../../lib/weighFrequency';
 import { useApp, useTier } from '../../store/app';
+import { useAccess } from '../../store/access';
+import { accessLabelKey } from '../../lib/accessLabel';
 import { usePlateDraft } from '../../store/plateDraft';
 import { useRecipeDraft } from '../../store/recipeDraft';
 import { usePaqueteThemed } from '../../components/paqueteUnico';
@@ -52,6 +54,7 @@ export default function SettingsScreen() {
   const c = useColors();
   const locale = currentLocale();
   const tier = useTier();
+  const access = useAccess();
   const goals = useApp((s) => s.goals);
   const language = useApp((s) => s.language);
   const setLanguage = useApp((s) => s.setLanguage);
@@ -461,7 +464,7 @@ export default function SettingsScreen() {
         <DecorImage source={TANDA3_OBJECTS.inv34.row} size={48} />
         <View style={{ flex: 1, minWidth: 110 }}>
           <Small>{t('settings.plan')}</Small>
-          <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>{t(`tiers.${tier}`)}</Text>
+          <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>{t(accessLabelKey(access, tier))}</Text>
         </View>
         <Pressable
           onPress={() => router.push('/premium')}

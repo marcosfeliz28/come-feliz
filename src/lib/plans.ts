@@ -1,3 +1,4 @@
+import { entryByAppId, lineOf, storedKind, type ServiceLine, type StoredServiceKind } from './serviceCatalog';
 import type { Profile } from './types';
 
 /*
@@ -7,14 +8,15 @@ import type { Profile } from './types';
  */
 
 export type GuideGoal = 'cut' | 'bulk';
-export const PLAN_WEEKS = [4, 8, 12, 16] as const;
+/** Plan lengths: 1, 2 and 3 months of 4 weeks (owner, 7 Dec 2026: the 16-week plans are removed). */
+export const PLAN_WEEKS = [4, 8, 12] as const;
 export type PlanWeeks = (typeof PLAN_WEEKS)[number];
 
 /**
- * Reference prices in US dollars (owner, 5 October 2026: 4 to 12 weeks from the flyers, 16 weeks set
- * the same day), the ones to set up in the stores. The store sets the real price in each currency and
- * shows it before paying. The glute plan became a product on 29 November 2026 (owner: «Crear su producto»,
- * `gluteos_*`); it stays behind plansStore like the other plans, with the prices written here.
+ * Reference prices in US dollars, used ONLY by the QA/preview builds (src/lib/plansPreviewContent.ts; store builds show the
+ * store's own price). Owner, 7 Dec 2026: retos 30; Plan completo 150 / 285 / 330 for 1 / 2 / 3 months; Glúteos 15 % less
+ * than Plan completo (127.50 / 242.25 / 280.50, to be rounded to a price each console accepts). Solo rutina and Solo dieta
+ * have no price yet (and are unpublished), so they have no reference price.
  */
 export const REFERENCE_PRICES_USD: {
   guide: number;
@@ -22,20 +24,54 @@ export const REFERENCE_PRICES_USD: {
   glutes: Record<PlanWeeks, number>;
 } = {
   guide: 30,
-  plan: { 4: 150, 8: 285, 12: 330, 16: 420 },
-  glutes: { 4: 95, 8: 145, 12: 185, 16: 255 },
+  plan: { 4: 150, 8: 285, 12: 330 },
+  glutes: { 4: 127.5, 8: 242.25, 12: 280.5 },
 };
 
-export const PRODUCT_IDS = ['guide_cut', 'guide_bulk', 'plan_4', 'plan_8', 'plan_12', 'plan_16', 'gluteos_4', 'gluteos_8', 'gluteos_12', 'gluteos_16'] as const;
+/**
+ * Every coach-service id the app understands (src/lib/serviceCatalog.ts is the source; a test keeps both equal): the 10
+ * SKUs plus the retired 16-week ids, kept so a service a tester already has is still shown (nothing local is dropped).
+ */
+export const PRODUCT_IDS = [
+  'guide_cut',
+  'guide_bulk',
+  'plan_4',
+  'plan_8',
+  'plan_12',
+  'gluteos_4',
+  'gluteos_8',
+  'gluteos_12',
+  'rutina_4',
+  'dieta_4',
+  'plan_16',
+  'gluteos_16',
+] as const;
 export type ProductId = (typeof PRODUCT_IDS)[number];
-export type ProductKind = 'guide' | 'plan';
+export type ProductKind = StoredServiceKind;
+
+/** The ids that may be bought (not retired). */
+export const PURCHASABLE_PRODUCT_IDS: readonly ProductId[] = PRODUCT_IDS.filter((id) => !entryByAppId(id)?.retired);
 
 export function isProductId(value: unknown): value is ProductId {
   return typeof value === 'string' && (PRODUCT_IDS as readonly string[]).includes(value);
 }
 
+/** «guide» for a reto, «plan» for every plan line (solo rutina and solo dieta too), as the server stores it. */
 export function productKind(id: ProductId): ProductKind {
-  return id.startsWith('guide_') ? 'guide' : 'plan';
+  const entry = entryByAppId(id);
+  return entry ? storedKind(entry) : id.startsWith('guide_') ? 'guide' : 'plan';
+}
+
+/** The line of a product (reto, plan, gluteos, solo-rutina, solo-dieta): renewals re-buy the same line. */
+export function productLine(id: ProductId): ServiceLine {
+  return lineOf(id) ?? (id.startsWith('guide_') ? 'reto' : 'plan');
+}
+
+/** Store product id of a coach service (comefeliz_*). */
+export function storeProductOf(id: ProductId): string {
+  const entry = entryByAppId(id);
+  if (!entry) throw new Error('unknown_product');
+  return entry.storeId;
 }
 
 export function guideProduct(goal: GuideGoal): ProductId {
@@ -48,6 +84,27 @@ export function planProduct(weeks: PlanWeeks): ProductId {
 
 export function glutesProduct(weeks: PlanWeeks): ProductId {
   return `gluteos_${weeks}` as ProductId;
+}
+
+/** Plan states in which a plan is still open: paid and not finished, refunded, not viable or deleted. */
+const OPEN_PLAN_STATES: readonly string[] = ['paid', 'form_pending', 'in_review', 'delivered', 'active', 'paused'];
+/** Open, but not started yet: re-buying the same line now would only queue a second form. */
+const NOT_STARTED_PLAN_STATES: readonly string[] = ['paid', 'form_pending', 'in_review', 'delivered'];
+
+/**
+ * Whether buying `product` now would give the client two plans at once (owner, 7 Dec 2026; audit E9), checked BEFORE paying
+ * (the server cannot refuse a purchase that is already paid; the Central refuses to deliver a second one):
+ *   - «other_line»: another plan line is still open (a Plan completo running and a Glúteos bought);
+ *   - «not_started»: a plan of the same line is paid but not started yet;
+ *   - null: nothing open, or the same line running (that is a renewal: same line, the form is not asked again).
+ * Retos never conflict.
+ */
+export function planConflict(product: ProductId, services: readonly { product: ProductId; state: string }[]): 'other_line' | 'not_started' | null {
+  if (productKind(product) !== 'plan') return null;
+  const open = services.filter((s) => productKind(s.product) === 'plan' && OPEN_PLAN_STATES.includes(s.state));
+  if (open.some((s) => productLine(s.product) !== productLine(product))) return 'other_line';
+  if (open.some((s) => NOT_STARTED_PLAN_STATES.includes(s.state))) return 'not_started';
+  return null;
 }
 
 /** What a «yes» does: «exclude» = not this product; «review» = a health professional first. */
