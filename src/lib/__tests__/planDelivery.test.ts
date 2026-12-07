@@ -1,5 +1,7 @@
 /// <reference types="jest" />
-import { deliveryCountdown, drDateKey, planDeliveryDate, planDeliveryDeadlineMs, withinCoachHours } from '../planDelivery';
+import { en } from '../../i18n/en';
+import { es } from '../../i18n/es';
+import { COACH_HOURS, deliveryCountdown, drDateKey, planDeliveryDate, planDeliveryDeadlineMs, planDueKey, withinCoachHours } from '../planDelivery';
 
 // Moments written in Dominican time (UTC−4).
 const dr = (local: string) => Date.parse(`${local}-04:00`);
@@ -48,5 +50,17 @@ describe('planDelivery: 2 business days in Dominican time', () => {
     expect(withinCoachHours(dr('2026-12-07T08:59:00'))).toBe(false);
     expect(withinCoachHours(dr('2026-12-12T11:00:00'))).toBe(false); // Saturday
     expect(withinCoachHours(dr('2026-12-13T11:00:00'))).toBe(false); // Sunday
+  });
+});
+
+describe('chat hours text (owner, 7 December 2026)', () => {
+  it('both languages say Monday to Friday, 9:00–18:00, Dominican time, as COACH_HOURS', () => {
+    expect(COACH_HOURS).toEqual({ firstDay: 1, lastDay: 5, open: 9, close: 18 });
+    expect(es.chat.hours).toBe('Respondemos de lunes a viernes, de 9:00 a 18:00 (hora de República Dominicana).');
+    expect(en.chat.hours).toBe('We reply Monday to Friday, 9:00 to 18:00 (Dominican Republic time).');
+  });
+
+  it('the due date is kept per purchase', () => {
+    expect(planDueKey('svc1')).toBe('planDueBy:svc1');
   });
 });

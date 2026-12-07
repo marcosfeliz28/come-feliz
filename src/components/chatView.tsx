@@ -163,6 +163,8 @@ function Head() {
         {t('chat.headTitle')}
       </DisplayText>
       <Text style={{ color: c.edMuted, fontSize: 16, lineHeight: 23 }}>{`${BRAND.coachName} · ${t('coach.role')}`}</Text>
+      {/* Coach hours (owner, 7 December 2026): the client knows when an answer can be expected. */}
+      <Text style={{ color: c.edMuted, fontSize: 14, lineHeight: 20 }}>{t('chat.hours')}</Text>
     </View>
   );
 }

@@ -17,6 +17,11 @@ import { allProvisionalQuestions, intakeConfirmation, provisionalQuestions } fro
 import { sendIntake } from '../lib/intakeSend';
 import { coachKeyNotice } from '../lib/coachKeyPin';
 import { syncPlans } from '../lib/planSyncRunner';
+import { kvSet } from '../db/repo';
+import { currentLocale } from '../i18n';
+import { formatDateLongInline } from '../lib/format';
+import { planDeliveryDate, planDueKey } from '../lib/planDelivery';
+import { offerPlanPush, planPushTexts, type PlanPushResult } from '../lib/planPush';
 
 /*
  * The health form of a personalized plan (docs/FASE_C_PLAN_PERSONALIZADO.md): one question per screen, a review of
@@ -55,6 +60,9 @@ export default function IntakeScreen() {
   // The coach's key did not match (src/lib/coachKeyPin.ts): which warning, and the safety code that arrived.
   const [keyNotice, setKeyNotice] = useState<ReturnType<typeof coachKeyNotice>>(null);
   const [sent, setSent] = useState(false);
+  /** The last day the plan arrives (2 business days from the form, Dominican time), and the notification answer. */
+  const [dueBy, setDueBy] = useState<string | null>(null);
+  const [push, setPush] = useState<PlanPushResult | null>(null);
   const [returnToReview, setReturnToReview] = useState(false);
   const [askClear, setAskClear] = useState(false);
   // True only once the storage confirmed the write of the LATEST answers: every edit clears it, and only the save that
@@ -154,10 +162,16 @@ export default function IntakeScreen() {
     setSending(true);
     setProblem(null);
     try {
-      await sendIntake({ chat: chatDeps, plansIntake }, serviceId, QUESTIONS, answers, Date.now());
+      const res = await sendIntake({ chat: chatDeps, plansIntake }, serviceId, QUESTIONS, answers, Date.now());
       draftReady.current = false;
       await clearIntakeDraft(draftStore);
+      const due = planDeliveryDate(typeof res?.intakeAt === 'number' ? res.intakeAt : Date.now());
+      setDueBy(due);
+      // Coach shows the same date while the plan is being prepared (a corrected form keeps the first date).
+      void kvSet(planDueKey(serviceId), due).catch(() => undefined);
       setSent(true);
+      // «Tu plan está listo» must reach the phone (audit point 57): ask now, without holding the screen.
+      void offerPlanPush(planPushTexts(t), currentLocale()).then(setPush);
       // The service is «in_review» on the server now: the phone's copy follows, so Coach shows it right away.
       void syncPlans();
     } catch (e) {
@@ -173,6 +187,8 @@ export default function IntakeScreen() {
       <FormScreen>
         <FormHeading title={t('intake.doneTitle')} />
         <FormState icon="checkmark-circle-outline" title={t('intake.done')} text={t('intake.doneNext')}>
+          {dueBy && <FormText>{t('intake.dueBy', { date: formatDateLongInline(dueBy, currentLocale()) })}</FormText>}
+          {push === 'denied' && <FormText muted>{t('intake.pushDenied')}</FormText>}
           <FormButton title={t('intake.toCoach')} onPress={() => router.replace('/coach')} />
         </FormState>
       </FormScreen>

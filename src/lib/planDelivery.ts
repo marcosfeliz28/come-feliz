@@ -52,3 +52,8 @@ export function withinCoachHours(now: number): boolean {
   const hour = dr.getUTCHours();
   return day >= COACH_HOURS.firstDay && day <= COACH_HOURS.lastDay && hour >= COACH_HOURS.open && hour < COACH_HOURS.close;
 }
+
+/** kv key of the date a plan arrives at the latest (set when the form is sent), shown in Coach while it is prepared. */
+export function planDueKey(serviceId: string): string {
+  return `planDueBy:${serviceId}`;
+}

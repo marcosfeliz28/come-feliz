@@ -46,6 +46,12 @@ export function formatDateLong(key: string, locale: Locale): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
+/** formatDateLong inside a sentence: «el miércoles, 9 de diciembre» in Spanish (weekdays are not capitalized there). */
+export function formatDateLongInline(key: string, locale: Locale): string {
+  const s = formatDateLong(key, locale);
+  return locale === 'es' ? s.charAt(0).toLowerCase() + s.slice(1) : s;
+}
+
 /** e.g. "30/09" or "9/30". */
 export function formatDateShort(key: string, locale: Locale): string {
   return new Intl.DateTimeFormat(intlLocale(locale), { day: 'numeric', month: 'numeric' }).format(fromDateKey(key));

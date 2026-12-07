@@ -12,6 +12,8 @@ import { getLinkedAccount } from '../lib/accountState';
 import { EXAMPLE_TEMPLATE } from '../lib/guideExample';
 import { confirmPurchasedService, knownServiceIds } from '../lib/planPurchaseConfirm';
 import { syncPlans } from '../lib/planSyncRunner';
+import { offerPlanPush, planPushTexts } from '../lib/planPush';
+import { currentLocale } from '../i18n';
 import { evaluateEligibility, isProductId, productKind, questionsFor, type Answers } from '../lib/plans';
 import { loadPlanProduct, purchase } from '../lib/purchases';
 import { useApp } from '../store/app';
@@ -75,11 +77,13 @@ export default function PlanEligibilityScreen() {
       }
       setConfirming(null);
       await kvDelete(PENDING_KV).catch(() => undefined);
+      // «Tu plan está listo» must reach the phone (audit point 57): offered right after paying, without holding the form.
+      if (kind === 'plan') void offerPlanPush(planPushTexts(t), currentLocale());
       // The server moves a bought plan to «form_pending»: its form opens now.
       if (kind === 'plan') router.push(result.service.state === 'form_pending' ? { pathname: '/intake', params: { serviceId: result.service.id } } : '/coach');
       else router.push('/guide');
     },
-    [product, kind],
+    [product, kind, t],
   );
 
   const recheck = async () => {

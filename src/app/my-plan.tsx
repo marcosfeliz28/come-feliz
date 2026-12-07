@@ -1,13 +1,22 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { Alert, Pressable, View } from 'react-native';
 import { Text } from '../components/typography';
 
-import { Card, ErrorNote, InfoNote, PageHeader, Screen } from '../components/ui';
+import { PlanRunCard } from '../components/PlanRunCard';
+import { Button, Card, ErrorNote, InfoNote, PageHeader, Screen } from '../components/ui';
 import { BRAND, FEATURES } from '../config';
+import { listBoughtServices, type PlanService } from '../db/planRepo';
 import { getLinkedAccount } from '../lib/accountState';
-import { ApiError, chatFile, chatInfo, chatList, chatPlans, chatRead, chatRegisterKey, chatSend } from '../lib/api';
+import { ApiError, chatFile, chatInfo, chatList, chatPlans, chatRead, chatRegisterKey, chatSend, plansActivate, plansPause, plansResume } from '../lib/api';
+import { todayKey } from '../lib/dates';
+import { personalRoutineOwnerSource } from '../lib/personalRoutineUi';
+import { importPlanRoutines, planVersionImported, type PlanImportOutcome } from '../lib/planRoutineImport';
+import { planRunView, startDateFor } from '../lib/planRun';
+import { productKind } from '../lib/plans';
+import { storeServiceAnswer, syncPlans } from '../lib/planSyncRunner';
+import { ROUTINE_LIMITS } from '../lib/routines';
 import { chatKeys, chatRandom, coachKeyPin } from '../lib/chatKeys';
 import { coachKeyNotice } from '../lib/coachKeyPin';
 import { openCoachPlans, planSession, type ChatDeps, type CoachPlan } from '../lib/chatClient';
@@ -20,20 +29,55 @@ import { font, spacing, useColors } from '../theme';
 
 const deps: ChatDeps = { random: chatRandom, keys: chatKeys, info: chatInfo, registerKey: chatRegisterKey, send: chatSend, list: chatList, read: chatRead, file: chatFile, coachKeyPin };
 
+/** The plan delivered for a purchase has the id `svcplan_<serviceId>` (coach-app/src/main.ts, services:deliver). */
+const planIdOf = (serviceId: string) => `svcplan_${serviceId}`;
+
+/** The plans bought in the store that have something to start, run or show as finished (audit point 47). */
+async function runnableServices(): Promise<PlanService[]> {
+  if (!FEATURES.plansStore) return [];
+  const account = await getLinkedAccount();
+  if (!account) return [];
+  return (await listBoughtServices(account.appUserId)).filter((s) => productKind(s.product) === 'plan' && planRunView(s, todayKey()) !== null);
+}
+
 export default function MyPlanScreen() {
   const { t } = useTranslation();
   const c = useColors();
   const [state, setState] = useState<'loading' | 'no_account' | 'off' | 'ready' | 'error' | 'key_changed'>('loading');
   const [keyNotice, setKeyNotice] = useState<ReturnType<typeof coachKeyNotice>>(null);
   const [plans, setPlans] = useState<CoachPlan[]>([]);
+  const [services, setServices] = useState<PlanService[]>([]);
+  const [tomorrow, setTomorrow] = useState(false);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [runError, setRunError] = useState<string | null>(null);
+  /** Plans (by id and version) already added to «Mis rutinas», and the last answer of «Agregar a Mis rutinas». */
+  const [imported, setImported] = useState<Record<string, boolean>>({});
+  const [importNote, setImportNote] = useState<{ planId: string; outcome: PlanImportOutcome | 'error' } | null>(null);
+
+  const loadServices = useCallback(async () => {
+    try {
+      setServices(await runnableServices());
+    } catch {
+      // The plan itself still shows; its controls come back on the next visit.
+    }
+  }, []);
+
+  const loadImported = useCallback(async (list: CoachPlan[]) => {
+    const owner = await personalRoutineOwnerSource.current().catch(() => null);
+    if (!owner) return;
+    const entries = await Promise.all(list.map(async (p) => [p.id, await planVersionImported(owner, p.id, p.updatedAt).catch(() => false)] as const));
+    setImported(Object.fromEntries(entries));
+  }, []);
 
   const load = useCallback(async () => {
     try {
       if (!(await getLinkedAccount())) return setState('no_account');
       // The diets already delivered don't need the chat: only the keys. A lapsed plan (403 plan_required) still reads them.
       const session = await planSession(deps);
-      setPlans(openCoachPlans((await chatPlans()).plans, session));
+      const opened = openCoachPlans((await chatPlans()).plans, session);
+      setPlans(opened);
       setState('ready');
+      void loadImported(opened);
     } catch (e) {
       // A coach key this phone does not trust: no plan is opened with it.
       const notice = coachKeyNotice(e);
@@ -43,13 +87,83 @@ export default function MyPlanScreen() {
       }
       setState(e instanceof ApiError && (e.code === 'not_enabled' || e.code === 'not_configured') ? 'off' : 'error');
     }
-  }, []);
+  }, [loadImported]);
 
   useFocusEffect(
     useCallback(() => {
       void load();
-    }, [load]),
+      void loadServices();
+      // What the server has now (Marcos delivered, a pause ended by itself, the plan finished…).
+      if (FEATURES.plansStore) void syncPlans().then(loadServices);
+    }, [load, loadServices]),
   );
+
+  /** One change of a service on the server; its signed answer is stored, then the card is drawn again. */
+  const change = async (serviceId: string, task: () => Promise<{ service: unknown }>) => {
+    if (busy) return;
+    setBusy(serviceId);
+    setRunError(null);
+    try {
+      const answer = await task();
+      if (!(await storeServiceAnswer(answer.service))) throw new Error('bad_signature');
+    } catch {
+      setRunError(serviceId);
+      void syncPlans().then(loadServices);
+    } finally {
+      setBusy(null);
+      await loadServices();
+    }
+  };
+
+  const confirmPause = (serviceId: string) =>
+    Alert.alert(t('myPlan.run.pauseConfirmTitle'), t('myPlan.run.pauseConfirmText'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('myPlan.run.pauseConfirm'), onPress: () => void change(serviceId, () => plansPause(serviceId)) },
+    ]);
+
+  const addRoutines = async (p: CoachPlan) => {
+    if (!p.plan || busy) return;
+    setBusy(p.id);
+    try {
+      const outcome = await importPlanRoutines(personalRoutineOwnerSource, p.id, p.updatedAt, p.plan);
+      setImportNote({ planId: p.id, outcome });
+      if (outcome.status === 'added' || outcome.status === 'already') setImported((m) => ({ ...m, [p.id]: true }));
+    } catch {
+      setImportNote({ planId: p.id, outcome: 'error' });
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const importText = (o: PlanImportOutcome | 'error'): string => {
+    if (o === 'error') return t('myPlan.routines.error');
+    if (o.status === 'already') return t('myPlan.routines.already');
+    if (o.status === 'none') return t('myPlan.routines.none');
+    const parts =
+      o.status === 'full'
+        ? [t('myPlan.routines.full', { max: ROUTINE_LIMITS.routines })]
+        : [t('myPlan.routines.added', { count: o.added }), o.noRoom > 0 ? t('myPlan.routines.noRoom', { count: o.noRoom, max: ROUTINE_LIMITS.routines }) : ''];
+    if (o.skipped > 0) parts.push(t('myPlan.routines.skipped', { count: o.skipped }));
+    return parts.filter(Boolean).join(' ');
+  };
+
+  const runCard = (svc: PlanService) => {
+    const view = planRunView(svc, todayKey());
+    if (!view) return null;
+    return (
+      <PlanRunCard
+        key={`run-${svc.id}`}
+        view={view}
+        tomorrow={tomorrow}
+        busy={busy === svc.id}
+        error={runError === svc.id}
+        onPickTomorrow={setTomorrow}
+        onStart={() => void change(svc.id, () => plansActivate(svc.id, startDateFor(todayKey(), tomorrow)))}
+        onPause={() => confirmPause(svc.id)}
+        onResume={() => void change(svc.id, () => plansResume(svc.id))}
+      />
+    );
+  };
 
   if (!FEATURES.chat) return null;
   const strong = { color: c.text, fontSize: font.body, fontWeight: '700' as const };
@@ -69,50 +183,71 @@ export default function MyPlanScreen() {
           retryLabel={t('common.retry')}
         />
       )}
+      {/* Point 47: a purchase whose plan is not shown below (not readable yet) still gets its controls, at the top. */}
+      {services.filter((svc) => !(state === 'ready' && plans.some((p) => p.id === planIdOf(svc.id)))).map(runCard)}
       {state === 'ready' && plans.length === 0 && <InfoNote text={t('myPlan.empty', { coach: BRAND.coachName })} />}
       {state === 'ready' &&
         plans.map((p) =>
           !p.ok || !p.plan ? (
             <InfoNote key={p.id} text={t('myPlan.unreadable')} />
           ) : (
-            <Card key={p.id} style={{ borderTopWidth: 4, borderTopColor: c.brand, gap: spacing.md }}>
-              <Text style={{ ...strong, fontSize: font.title }} accessibilityRole="header">
-                {`${p.plan.kind === 'diet' ? t('myPlan.diet') : p.plan.kind === 'routine' ? t('myPlan.routine') : t('myPlan.full')}: ${p.plan.title}`}
-              </Text>
-              {p.plan.notes ? <Text style={body}>{p.plan.notes}</Text> : null}
-              {p.plan.days.map((d, i) => (
-                <View key={i} style={{ gap: spacing.md, padding: spacing.md, borderRadius: 12, backgroundColor: c.surfaceAlt }}>
-                  <Text style={strong}>{d.label}</Text>
-                  {d.meals?.map((m, j) => (
-                    <View key={j} style={{ gap: 2 }}>
-                      <Text style={{ ...body, fontWeight: '600' }}>{m.name}</Text>
-                      {m.items.map((it, k) => (
-                        <Text key={k} style={body}>{`• ${it.food}${it.amount ? ` — ${it.amount}` : ''}`}</Text>
-                      ))}
-                      {m.note ? <Text style={muted}>{m.note}</Text> : null}
-                    </View>
-                  ))}
-                  {d.exercises?.map((e, j) => (
-                    <View key={j} style={{ gap: 2 }}>
-                      <Text style={body}>{`• ${e.name}: ${e.sets} × ${e.reps}${e.rest ? ` · ${t('myPlan.rest', { rest: e.rest })}` : ''}`}</Text>
-                      {/* An exercise of the app's library: its sets go to the workout log, marked as from the plan. */}
-                      {e.exercise ? (
-                        <Pressable
-                          onPress={() => router.push({ pathname: '/workout-exercise', params: { id: e.exercise!, source: 'plan' } })}
-                          accessibilityRole="button"
-                          accessibilityLabel={t('myPlan.logSetsA11y', { name: e.name })}
-                          style={{ minHeight: 48, justifyContent: 'center' }}
-                        >
-                          <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '700' }}>{t('myPlan.logSets')}</Text>
-                        </Pressable>
-                      ) : null}
-                    </View>
-                  ))}
-                  {d.note ? <Text style={muted}>{d.note}</Text> : null}
-                </View>
-              ))}
-              <Text style={muted}>{t('myPlan.updated', { date: new Date(p.updatedAt).toLocaleDateString() })}</Text>
-            </Card>
+            <View key={p.id} style={{ gap: spacing.md }}>
+              {services.filter((svc) => planIdOf(svc.id) === p.id).map(runCard)}
+              <Card style={{ borderTopWidth: 4, borderTopColor: c.brand, gap: spacing.md }}>
+                <Text style={{ ...strong, fontSize: font.title }} accessibilityRole="header">
+                  {`${p.plan.kind === 'diet' ? t('myPlan.diet') : p.plan.kind === 'routine' ? t('myPlan.routine') : t('myPlan.full')}: ${p.plan.title}`}
+                </Text>
+                {p.plan.notes ? <Text style={body}>{p.plan.notes}</Text> : null}
+                {p.plan.days.map((d, i) => (
+                  <View key={i} style={{ gap: spacing.md, padding: spacing.md, borderRadius: 12, backgroundColor: c.surfaceAlt }}>
+                    <Text style={strong}>{d.label}</Text>
+                    {d.meals?.map((m, j) => (
+                      <View key={j} style={{ gap: 2 }}>
+                        <Text style={{ ...body, fontWeight: '600' }}>{m.name}</Text>
+                        {m.items.map((it, k) => (
+                          <Text key={k} style={body}>{`• ${it.food}${it.amount ? ` — ${it.amount}` : ''}`}</Text>
+                        ))}
+                        {m.note ? <Text style={muted}>{m.note}</Text> : null}
+                      </View>
+                    ))}
+                    {d.exercises?.map((e, j) => (
+                      <View key={j} style={{ gap: 2 }}>
+                        <Text style={body}>{`• ${e.name}: ${e.sets} × ${e.reps}${e.rest ? ` · ${t('myPlan.rest', { rest: e.rest })}` : ''}`}</Text>
+                        {/* An exercise of the app's library: its sets go to the workout log, marked as from the plan. */}
+                        {e.exercise ? (
+                          <Pressable
+                            onPress={() => router.push({ pathname: '/workout-exercise', params: { id: e.exercise!, source: 'plan' } })}
+                            accessibilityRole="button"
+                            accessibilityLabel={t('myPlan.logSetsA11y', { name: e.name })}
+                            style={{ minHeight: 48, justifyContent: 'center' }}
+                          >
+                            <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '700' }}>{t('myPlan.logSets')}</Text>
+                          </Pressable>
+                        ) : null}
+                      </View>
+                    ))}
+                    {d.note ? <Text style={muted}>{d.note}</Text> : null}
+                  </View>
+                ))}
+                <Text style={muted}>{t('myPlan.updated', { date: new Date(p.updatedAt).toLocaleDateString() })}</Text>
+                {/* Point 52: the plan's routine as editable copies in «Mis rutinas»; the plan here stays as Marcos sent it. */}
+                {p.plan.days.some((d) => d.exercises?.some((e) => e.exercise)) && (
+                  <View style={{ gap: spacing.sm }}>
+                    {imported[p.id] ? (
+                      <Button variant="secondary" title={t('myPlan.routines.open')} icon="barbell-outline" onPress={() => router.push('/routines')} />
+                    ) : (
+                      <Button variant="secondary" title={t('myPlan.routines.add')} icon="add-circle-outline" loading={busy === p.id} disabled={busy !== null} onPress={() => void addRoutines(p)} />
+                    )}
+                    <Text style={muted}>{t('myPlan.routines.hint')}</Text>
+                    {importNote?.planId === p.id && (
+                      <Text style={body} accessibilityRole="alert">
+                        {importText(importNote.outcome)}
+                      </Text>
+                    )}
+                  </View>
+                )}
+              </Card>
+            </View>
           ),
         )}
     </Screen>
