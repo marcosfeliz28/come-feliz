@@ -534,3 +534,19 @@ Para cada problema: pantalla | elemento | qué lee (o «nada») | qué debería 
 3. Ejecútalos contra la QA instalada y guarda las capturas que tome Maestro. Si un paso falla porque la pantalla es distinta, ajusta el selector; no cambies la app.
 4. Sube los YAML, el informe `docs/QA_ENCARGO_40.md` (versión de Maestro, qué pasó, cuánto tardó cada flujo) y las capturas a `claude/pc-maestro`.
 Desde ahora, cada candidata se probará primero con estos flujos y después a mano.
+
+## Encargo 41 (2026-12-07): candidata-8 — prueba completa de la versión final en el ZTE
+
+Sustituye al 37. Trae `assets/ui/qa/candidata-8/`, haz `npm ci` y compila **solo** QA (`com.marcosfeliz.comefeliz.qa`) sin parches. **Anota el tamaño del APK** y compáralo con el del encargo 38. Instala encima de la QA anterior; la app normal no se toca.
+Primero, si el encargo 40 dejó Maestro listo, ejecuta los 6 flujos automáticos y anota el resultado. Después, **PASA / FALLA** con captura:
+1. **Arranque:** en modo oscuro, sin pantalla blanca, 3 veces. Repite las mediciones de arranque en frío y caliente del encargo 38 (10 veces cada una).
+2. **Pantalla compacta:** con letra Normal, Hoy, Entrenar, Mapa, ficha y Chequeo. Captura y compara con el encargo 36. Con Grande y Muy grande, la barra sigue legible.
+3. **Fotos nuevas:** abre 10 ejercicios distintos desde el mapa y la biblioteca. Cada uno debe tener foto de inicio y final reales, nítidas y sin muñecos. Empieza una rutina y comprueba que las fotos salen también durante la rutina.
+4. **Videos:** saltos de tijera, press plano con barra y caminata con mancuernas se reproducen. Patada de glúteo en cuatro muestra «Video en revisión» con fotos.
+5. **Primer uso:** borra los datos de la QA (Ajustes de Android → Almacenamiento → Borrar datos; **solo la QA**). La bienvenida tiene «Volver», y en el paso 1 un año o una altura inválidos dan un mensaje claro.
+6. **Recordatorios:** activa uno para dentro de 2 minutos, acepta el permiso y comprueba que llega. Desactívalo y comprueba que no llega otro.
+7. **Coach:** se ve el retrato de Marcos y Génesis, y «Enviar chequeo» funciona y vuelve.
+8. **Cambio de teléfono (punto 18):** Ajustes → Guardar copia, compártela a la PC, borra los datos de la QA y restaura esa copia. Todo vuelve (comidas, series como «de antes», rutinas), y «Deshacer restauración» también funciona.
+9. **TalkBack:** repite solo los problemas que encontraste en el encargo 39.
+10. **Repaso:** buscar alimento con internet, PDF con Drive, Macros ES/EN.
+Sube `docs/QA_ENCARGO_41.md` con las capturas a `claude/pc-android-qa-20`.
