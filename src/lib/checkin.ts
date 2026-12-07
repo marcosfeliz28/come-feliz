@@ -5,8 +5,11 @@
  * the coach's program (coach-app) can show them as a card. Shared by the app and the program.
  */
 
+import { CHECKIN_PHOTO_LIMITS, sanitizeCheckInPhotoRef, type CheckInPhotoRef } from './checkinPhotos';
+
 export const CHECKIN_TAG = 'cf-checkin-v1';
-export const CHECKIN_LIMITS = { textChars: 500 } as const;
+/** Waist and hip in centimetres (point 60): only plausible values are kept, never interpreted. */
+export const CHECKIN_LIMITS = { textChars: 500, cmMin: 40, cmMax: 250 } as const;
 
 export type CheckIn = {
   v: 1;
@@ -21,6 +24,14 @@ export type CheckIn = {
   hardest?: string;
   proud?: string;
   question?: string;
+  /**
+   * Point 60, optional and only when the client adds them: waist and hip (cm) and up to 3 progress photos. Still v:1:
+   * an older Central ignores what it does not know. The photos themselves travel sealed (src/lib/checkinPhotos.ts);
+   * here only their references.
+   */
+  waistCm?: number;
+  hipCm?: number;
+  photos?: CheckInPhotoRef[];
 };
 
 export type CheckInWords = {
@@ -31,6 +42,9 @@ export type CheckInWords = {
   hardest: string;
   proud: string;
   question: string;
+  waist?: (cm: number) => string;
+  hip?: (cm: number) => string;
+  photos?: (n: number) => string;
 };
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -50,6 +64,18 @@ export function sanitizeCheckIn(raw: unknown): CheckIn | null {
     const v = cleanText(r[k]);
     if (v) out[k] = v;
   }
+  for (const k of ['waistCm', 'hipCm'] as const) {
+    const v = r[k];
+    if (typeof v === 'number' && v >= CHECKIN_LIMITS.cmMin && v <= CHECKIN_LIMITS.cmMax) out[k] = Math.round(v * 10) / 10;
+  }
+  if (Array.isArray(r.photos)) {
+    const photos = r.photos
+      .slice(0, 10)
+      .map(sanitizeCheckInPhotoRef)
+      .filter((p): p is CheckInPhotoRef => p !== null)
+      .slice(0, CHECKIN_PHOTO_LIMITS.photos);
+    if (photos.length) out.photos = photos;
+  }
   return out;
 }
 
@@ -63,6 +89,9 @@ export function checkInText(c: CheckIn, words: CheckInWords): string {
   if (clean.hardest) lines.push(`${words.hardest}: ${clean.hardest}`);
   if (clean.proud) lines.push(`${words.proud}: ${clean.proud}`);
   if (clean.question) lines.push(`${words.question}: ${clean.question}`);
+  if (clean.waistCm !== undefined) lines.push(words.waist ? words.waist(clean.waistCm) : `Waist: ${clean.waistCm} cm`);
+  if (clean.hipCm !== undefined) lines.push(words.hip ? words.hip(clean.hipCm) : `Hip: ${clean.hipCm} cm`);
+  if (clean.photos) lines.push(words.photos ? words.photos(clean.photos.length) : `Photos: ${clean.photos.length}`);
   lines.push(`[${CHECKIN_TAG} ${JSON.stringify(clean)}]`);
   return lines.join('\n');
 }

@@ -18,6 +18,7 @@ const CHANNELS = [
   'chat:sendText',
   'chat:sendAudio',
   'chat:sendPdf',
+  'chat:checkinPhoto',
   'chat:whatsappText',
   'plans:list',
   'plans:send',

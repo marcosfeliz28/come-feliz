@@ -1,7 +1,8 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import * as ImagePicker from 'expo-image-picker';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Switch, View } from 'react-native';
+import { Alert, Image, Platform, Switch, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { CheckInReminderCard } from '../components/CheckInReminderCard';
@@ -11,21 +12,26 @@ import { countCheckInLoggedDays, latestWeight } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { getLinkedAccount } from '../lib/accountState';
 import { isAccountIdentityEpochCurrent } from '../lib/accountIdentityEpoch';
-import { ApiError } from '../lib/api';
+import { ApiError, chatPhotoPart } from '../lib/api';
 import { checkInChatDeps } from '../lib/chatDeps';
 import { sendChatText, startChat } from '../lib/chatClient';
 import { coachKeyNotice } from '../lib/coachKeyPin';
 import { CHECKIN_LIMITS, checkInText, weekStart, type CheckIn } from '../lib/checkin';
+import { prepareCheckInPhoto } from '../lib/checkinPhotoPrep';
+import { CHECKIN_PHOTO_LIMITS, uploadCheckInPhoto, type CheckInPhotoRef } from '../lib/checkinPhotos';
+import { chatRandom } from '../lib/chatKeys';
+import { addProgressPhoto } from '../lib/progressPhotos';
 import { markCheckinSent } from '../lib/checkinReminderSource';
 import { applyReminders, reminderTexts } from '../lib/notifications';
 import { todayKey } from '../lib/dates';
 import { formatDateLong, formatNumber } from '../lib/format';
-import { displayWeight, weightUnit } from '../lib/units';
+import { CM_PER_IN, displayWeight, parseDecimal, weightUnit } from '../lib/units';
 import { useAccountEpochVersion } from '../lib/useAccountEpochVersion';
 import { useApp } from '../store/app';
 import { font, spacing, useColors } from '../theme';
 
 type Feeling = CheckIn['feeling'];
+type PickedPhoto = { uri: string; width: number; height: number };
 
 /**
  * «Enviar chequeo» (coaching improvement 1; approved redesign, QA encargo 32 step 3): a few questions once a week,
@@ -70,7 +76,13 @@ function CheckInForAccount({ version }: { version: number }) {
   const [hardest, setHardest] = useState('');
   const [proud, setProud] = useState('');
   const [question, setQuestion] = useState('');
-  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error' | 'no_account' | 'off' | 'unavailable' | 'key_changed'>('idle');
+  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error' | 'photo_error' | 'no_account' | 'off' | 'unavailable' | 'key_changed'>('idle');
+  /** Point 60: optional measurements (typed in the person's units) and up to 3 photos, sent only if they turn it on. */
+  const [waist, setWaist] = useState('');
+  const [hip, setHip] = useState('');
+  const [photos, setPhotos] = useState<PickedPhoto[]>([]);
+  const [sendPhotos, setSendPhotos] = useState(false);
+  const [localPhotos, setLocalPhotos] = useState<'saved' | 'failed' | null>(null);
   const [keyNotice, setKeyNotice] = useState<ReturnType<typeof coachKeyNotice>>(null);
   const today = todayKey();
   const week = weekStart(today);
@@ -89,6 +101,40 @@ function CheckInForAccount({ version }: { version: number }) {
   }, [today, version]);
 
   const shownWeight = (kg: number) => `${formatNumber(displayWeight(kg, units), locale, 1)} ${weightUnit(units)}`;
+  const lengthUnit = units === 'imperial' ? 'in' : 'cm';
+  const shownLength = (cm: number) => `${formatNumber(units === 'imperial' ? cm / CM_PER_IN : cm, locale, 1)} ${lengthUnit}`;
+  /** A typed measurement in cm, or null when empty; 'bad' when it is out of the range the check-in keeps. */
+  const cmOf = (typed: string): number | null | 'bad' => {
+    if (!typed.trim()) return null;
+    const n = parseDecimal(typed);
+    const cm = units === 'imperial' ? n * CM_PER_IN : n;
+    return Number.isFinite(cm) && cm >= CHECKIN_LIMITS.cmMin && cm <= CHECKIN_LIMITS.cmMax ? Math.round(cm * 10) / 10 : 'bad';
+  };
+  const waistCm = cmOf(waist);
+  const hipCm = cmOf(hip);
+  const rangeText = t('checkin.measure.invalid', {
+    min: formatNumber(units === 'imperial' ? CHECKIN_LIMITS.cmMin / CM_PER_IN : CHECKIN_LIMITS.cmMin, locale, 0),
+    max: formatNumber(units === 'imperial' ? CHECKIN_LIMITS.cmMax / CM_PER_IN : CHECKIN_LIMITS.cmMax, locale, 0),
+    unit: lengthUnit,
+  });
+
+  const pickPhoto = async (source: 'camera' | 'library') => {
+    if (photos.length >= CHECKIN_PHOTO_LIMITS.photos) return;
+    let result: ImagePicker.ImagePickerResult;
+    try {
+      if (source === 'camera') {
+        const perm = await ImagePicker.requestCameraPermissionsAsync();
+        if (!perm.granted) return Alert.alert(t('checkin.photos.cameraDenied'));
+        result = await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.9 });
+      } else {
+        result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.9 });
+      }
+    } catch {
+      return;
+    }
+    const asset = result.canceled ? undefined : result.assets?.[0];
+    if (asset && alive.current) setPhotos((list) => [...list, { uri: asset.uri, width: asset.width, height: asset.height }].slice(0, CHECKIN_PHOTO_LIMITS.photos));
+  };
 
   const send = async () => {
     const current = () => alive.current && isAccountIdentityEpochCurrent({ version });
@@ -101,6 +147,25 @@ function CheckInForAccount({ version }: { version: number }) {
       const account = await getLinkedAccount();
       if (!current()) return;
       if (!account) return setState('no_account');
+      const deps = checkInChatDeps(current);
+      const session = await startChat(deps);
+      if (!current()) return;
+      // Photos the client chose to send: re-encoded, sealed like every chat attachment and uploaded before the text that
+      // names them. If one fails, the check-in is not sent (nothing half sent to Marcos).
+      let refs: CheckInPhotoRef[] = [];
+      if (sendPhotos && photos.length > 0) {
+        try {
+          for (const p of photos) {
+            const bytes = await prepareCheckInPhoto(p);
+            if (!current()) return;
+            refs = [...refs, await uploadCheckInPhoto({ random: chatRandom, part: (id, idx, total, box) => chatPhotoPart(id, idx, total, box, current) }, session, bytes)];
+          }
+        } catch (e) {
+          if (coachKeyNotice(e)) throw e;
+          if (current()) setState('photo_error');
+          return;
+        }
+      }
       const checkIn: CheckIn = {
         v: 1,
         week,
@@ -110,6 +175,9 @@ function CheckInForAccount({ version }: { version: number }) {
         ...(hardest.trim() ? { hardest } : {}),
         ...(proud.trim() ? { proud } : {}),
         ...(question.trim() ? { question } : {}),
+        ...(typeof waistCm === 'number' ? { waistCm } : {}),
+        ...(typeof hipCm === 'number' ? { hipCm } : {}),
+        ...(refs.length ? { photos: refs } : {}),
       };
       const text = checkInText(checkIn, {
         title: (w) => t('checkin.msgTitle', { date: formatDateLong(w, locale) }),
@@ -119,11 +187,20 @@ function CheckInForAccount({ version }: { version: number }) {
         hardest: t('checkin.hardest'),
         proud: t('checkin.proud'),
         question: t('checkin.question'),
+        waist: (cm) => t('checkin.msgWaist', { value: shownLength(cm) }),
+        hip: (cm) => t('checkin.msgHip', { value: shownLength(cm) }),
+        photos: (n) => t('checkin.msgPhotos', { count: n }),
       });
-      const deps = checkInChatDeps(current);
-      const session = await startChat(deps);
-      if (!current()) return;
       await sendChatText(deps, session, text);
+      // Photos not sent stay only on this phone, with the other progress photos.
+      if (!sendPhotos && photos.length > 0) {
+        try {
+          for (const p of photos) await addProgressPhoto(p, today);
+          if (current()) setLocalPhotos('saved');
+        } catch {
+          if (current()) setLocalPhotos('failed');
+        }
+      }
       // This week's reminder is no longer needed (point 60); the next one stays.
       void markCheckinSent(account.appUserId, week)
         .then(() => applyReminders(useApp.getState().reminders, reminderTexts(t)))
@@ -145,6 +222,8 @@ function CheckInForAccount({ version }: { version: number }) {
     return (
       <Screen dense>
         <PageHeader title={t('checkin.sentTitle')} subtitle={t('checkin.sentText', { coach: BRAND.coachName })} />
+        {localPhotos === 'saved' && <InfoNote icon="images-outline" text={t('checkin.photos.savedLocal')} />}
+        {localPhotos === 'failed' && <ErrorNote text={t('checkin.photos.localError')} />}
         <Button title={t('common.back')} icon="arrow-back-outline" onPress={goBack} />
         {FEATURES.chat && <CheckInReminderCard />}
       </Screen>
@@ -187,10 +266,56 @@ function CheckInForAccount({ version }: { version: number }) {
       <Field label={t('checkin.proud')} value={proud} onChangeText={setProud} multiline maxLength={CHECKIN_LIMITS.textChars} placeholder={t('checkin.proudHint')} />
       <Field label={t('checkin.question')} value={question} onChangeText={setQuestion} multiline maxLength={CHECKIN_LIMITS.textChars} />
 
+      <Card style={{ gap: spacing.sm }}>
+        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('checkin.measure.title')}</Text>
+        <Small>{t('checkin.measure.hint')}</Small>
+        <Field label={t('checkin.measure.waist', { unit: lengthUnit })} value={waist} onChangeText={setWaist} keyboardType="decimal-pad" maxLength={6} />
+        {waistCm === 'bad' && <Small>{rangeText}</Small>}
+        <Field label={t('checkin.measure.hip', { unit: lengthUnit })} value={hip} onChangeText={setHip} keyboardType="decimal-pad" maxLength={6} />
+        {hipCm === 'bad' && <Small>{rangeText}</Small>}
+      </Card>
+
+      <Card style={{ gap: spacing.sm }}>
+        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('checkin.photos.title')}</Text>
+        {Platform.OS === 'web' ? (
+          <Small>{t('checkin.photos.web')}</Small>
+        ) : (
+          <>
+            <Small>{t('checkin.photos.hint')}</Small>
+            {photos.length > 0 && (
+              <View style={{ flexDirection: 'row', gap: spacing.sm, flexWrap: 'wrap' }}>
+                {photos.map((p, i) => (
+                  <View key={p.uri} style={{ gap: 2, alignItems: 'center' }}>
+                    <Image source={{ uri: p.uri }} style={{ width: 88, height: 88, borderRadius: 8 }} accessibilityIgnoresInvertColors />
+                    <Button title="✕" variant="secondary" accessibilityLabel={t('checkin.photos.removeA11y', { n: i + 1 })} onPress={() => setPhotos((list) => list.filter((_, j) => j !== i))} />
+                  </View>
+                ))}
+              </View>
+            )}
+            {photos.length < CHECKIN_PHOTO_LIMITS.photos && (
+              <View style={{ gap: spacing.xs }}>
+                <Button title={t('checkin.photos.camera')} icon="camera-outline" variant="secondary" onPress={() => void pickPhoto('camera')} />
+                <Button title={t('checkin.photos.library')} icon="images-outline" variant="secondary" onPress={() => void pickPhoto('library')} />
+              </View>
+            )}
+            {photos.length > 0 && (
+              <>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+                  <Text style={{ flex: 1, color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('checkin.photos.send', { coach: BRAND.coachName })}</Text>
+                  <Switch value={sendPhotos} onValueChange={setSendPhotos} accessibilityLabel={t('checkin.photos.send', { coach: BRAND.coachName })} />
+                </View>
+                <Small>{sendPhotos ? t('checkin.photos.sendOn', { coach: BRAND.coachName }) : t('checkin.photos.sendOff')}</Small>
+              </>
+            )}
+          </>
+        )}
+      </Card>
+
       {state === 'no_account' && <InfoNote text={t('chat.needAccount')} />}
       {state === 'off' && <InfoNote text={t('chat.off')} />}
       {state === 'unavailable' && <InfoNote icon="information-circle-outline" text={t('checkin.unavailable', { coach: BRAND.coachName })} />}
       {state === 'error' && <ErrorNote text={t('chat.sendError')} />}
+      {state === 'photo_error' && <ErrorNote text={t('checkin.photos.error')} />}
       {state === 'key_changed' && keyNotice && (
         <ErrorNote text={[t('coachKey.title'), t(keyNotice.text), keyNotice.code ? t('coachKey.code', { code: keyNotice.code }) : ''].filter(Boolean).join('\n')} />
       )}

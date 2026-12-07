@@ -11,6 +11,7 @@ import { decodePdfHeader, encodePdfHeader, pdfHeaderFor, splitPdf, type PdfHeade
 import { decodeAudio, decodeText, encodeAudio, encodeText, type AudioType } from '../../src/lib/chatPayload';
 import { parseIntake, type IntakePayload } from '../../src/lib/intakeForm';
 import { generateBoxKeys, open, publicKeyOf, safetyCode, seal, type BoxKeys, type Random, type SealedBox } from '../../src/lib/e2e';
+import { fetchCheckInPhoto, type CheckInPhotoRef } from '../../src/lib/checkinPhotos';
 import { parsePlanContent, type PlanContent } from '../../src/lib/planContent';
 
 export const SIGNED_PREFIX = 'come-feliz/coach-app/v1';
@@ -203,6 +204,20 @@ export class CoachClient {
       }
     }
     return { ...res, messages: res.messages.map((m) => this.openMessage(m, openWith)), ...(keyChange ? { keyChange } : {}) };
+  }
+
+  /**
+   * One progress photo of a client's check-in (point 60): its parts fetched, opened only with the client key this PC
+   * trusts (the remembered one if the server offers another), joined and checked against the reference that came in
+   * the encrypted check-in (size, SHA-256, JPEG). Kept in memory only; never written to disk.
+   */
+  async checkInPhoto(client: string, offeredKey: string, ref: CheckInPhotoRef): Promise<Uint8Array> {
+    let openWith = offeredKey;
+    if (this.keyBook) {
+      const check = checkClientKey(this.keyBook, client, offeredKey);
+      if (check.status === 'changed') openWith = check.change.known;
+    }
+    return fetchCheckInPhoto((id, idx) => this.request<{ box: SealedBox; total: number }>('/v1/coach-app/photo-part', { client, id, idx }), this.keys.box, openWith, ref);
   }
 
   /** Opens a message: the client's must come from the client's key; the coach's own from his key. */

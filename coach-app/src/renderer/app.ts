@@ -327,7 +327,7 @@ function bubble(m: Msg): HTMLElement {
   if (!m.ok) box.append(el('em', { textContent: 'No se pudo leer este mensaje.' }));
   else if (m.text !== undefined) {
     const checkIn = m.sender === 'client' ? parseCheckIn(m.text) : null;
-    if (checkIn) box.append(checkInCard(checkIn));
+    if (checkIn) box.append(checkInCard(checkIn, current?.client ?? null));
     else box.append(checkInDisplayText(m.text));
   }
   else if (m.audio) {
@@ -455,17 +455,55 @@ function repliesPane(): HTMLElement {
 
 const FEELING = ['', 'Muy difícil', 'Difícil', 'Normal', 'Bien', 'Muy bien'];
 
-/** A weekly check-in from the client, as a card (src/lib/checkin.ts). Every value goes in with textContent. */
-function checkInCard(c: CheckIn): HTMLElement {
+/** Check-in photos opened in this session (point 60), by photo id: kept in memory only, never on disk. */
+const checkInPhotos = new Map<string, { status: 'pending' } | { status: 'ready'; url: string } | { status: 'failed'; why: string }>();
+
+/**
+ * A weekly check-in from the client, as a card (src/lib/checkin.ts). Every value goes in with textContent. Measurements
+ * are shown as the client typed them, without any reading of them; photos open on request («Ver fotos»).
+ */
+function checkInCard(c: CheckIn, client: string | null): HTMLElement {
   const rows: [string, string][] = [['Cómo se sintió', `${c.feeling} de 5 · ${FEELING[c.feeling]}`]];
   if (c.daysLogged !== undefined) rows.push(['Días anotados', `${c.daysLogged} de los últimos 7`]);
   if (c.weightKg !== undefined) rows.push(['Peso', `${c.weightKg} kg (${Math.round(c.weightKg * 2.20462 * 10) / 10} lb)`]);
+  if (c.waistCm !== undefined) rows.push(['Cintura', `${c.waistCm} cm (${Math.round((c.waistCm / 2.54) * 10) / 10} in)`]);
+  if (c.hipCm !== undefined) rows.push(['Cadera', `${c.hipCm} cm (${Math.round((c.hipCm / 2.54) * 10) / 10} in)`]);
   if (c.hardest) rows.push(['Lo que más le costó', c.hardest]);
   if (c.proud) rows.push(['Lo que le salió bien', c.proud]);
   if (c.question) rows.push(['Su pregunta', c.question]);
   const table = el('dl', { class: 'checkin' });
   for (const [k, v] of rows) table.append(el('dt', { textContent: k }), el('dd', { textContent: v }));
-  return el('div', {}, el('strong', { textContent: `📋 Revisión semanal · semana del ${c.week}` }), table);
+  const card = el('div', {}, el('strong', { textContent: `📋 Revisión semanal · semana del ${c.week}` }), table);
+  if (c.photos?.length && client) card.append(checkInPhotoRow(c, client));
+  return card;
+}
+
+function checkInPhotoRow(c: CheckIn, client: string): HTMLElement {
+  const photos = c.photos ?? [];
+  const row = el('div', { class: 'row' });
+  const opened = photos.map((p) => checkInPhotos.get(p.id));
+  if (opened.every((o) => o === undefined)) {
+    const show = el('button', { class: 'ghost', textContent: `📷 Ver fotos (${photos.length})` });
+    show.onclick = () => {
+      for (const p of photos) {
+        checkInPhotos.set(p.id, { status: 'pending' });
+        void window.central.invoke<{ base64: string }>('chat:checkinPhoto', client, p).then((r) => {
+          checkInPhotos.set(p.id, r.ok ? { status: 'ready', url: `data:image/jpeg;base64,${r.data.base64}` } : { status: 'failed', why: r.error });
+          void renderMain();
+        });
+      }
+      void renderMain();
+    };
+    row.append(show);
+    return row;
+  }
+  photos.forEach((p, i) => {
+    const o = checkInPhotos.get(p.id);
+    if (o?.status === 'ready') row.append(el('img', { src: o.url, alt: `Foto de progreso ${i + 1} de la semana del ${c.week}`, className: 'checkin-photo' }));
+    else if (o?.status === 'failed') row.append(el('small', { class: 'error', textContent: `Foto ${i + 1}: ${o.why}` }));
+    else row.append(el('small', { class: 'muted', textContent: `Abriendo la foto ${i + 1}…` }));
+  });
+  return row;
 }
 
 /** Voice note: up to 2 minutes, in MP4/AAC when the system allows it (iPhone plays it), else WebM. */

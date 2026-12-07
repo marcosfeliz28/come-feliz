@@ -16,7 +16,7 @@ import { font, spacing, useColors } from '../theme';
  */
 const SECTIONS = [
   { title: 'privacyInfo.stayTitle', image: HIGGSFIELD_OBJECTS.privacy, items: ['stay1', 'stay2', 'stay3', 'stay4', 'stay5'] },
-  { title: 'privacyInfo.leaveTitle', image: HIGGSFIELD_OBJECTS.privacy, items: ['leave1', 'leave2', 'leave3', 'leave4', 'leave5', 'leave6', 'leave7', 'leave8', 'leave9', 'leave10', 'leave11'] },
+  { title: 'privacyInfo.leaveTitle', image: HIGGSFIELD_OBJECTS.privacy, items: ['leave1', 'leave2', 'leave3', 'leave4', 'leave5', 'leave6', 'leave7', 'leave8', 'leave9', 'leave10', 'leave11', 'leave12'] },
   { title: 'privacyInfo.backupTitle', image: TANDA3_OBJECTS.inv47.row, items: ['backup1', 'backup2', 'backup3', 'backup4'] },
 ] as const;
 

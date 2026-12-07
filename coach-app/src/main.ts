@@ -11,6 +11,7 @@ import path from 'node:path';
 import { backupSecret, restoreSecret, type KeyBackup } from '../../src/lib/e2e';
 import { whatsappReply } from '../../src/lib/chatPayload';
 import { PDF_MAX_BYTES } from '../../src/lib/chatPdf';
+import { sanitizeCheckInPhotoRef } from '../../src/lib/checkinPhotos';
 import { parsePlanContent } from '../../src/lib/planContent';
 import { LOCAL_FOODS } from '../../src/data/foods-latam';
 import { EXERCISES, exampleTemplate, templateCatalog } from '../../src/lib/guideExample';
@@ -365,6 +366,25 @@ function registerIpc(): void {
     if (lastClient) await needClient().markRead(id, lastClient.seq);
     const { keyChange, ...rest } = res;
     return { ...rest, keyChange: keyChange ? changeForWindow(keyChange) : null };
+  });
+
+  // A progress photo of a check-in (point 60): opened in this process, handed to the window as base64 for an <img>
+  // (data: URL), never saved to disk. The reference comes from the client's encrypted check-in and is checked again.
+  handle('chat:checkinPhoto', async (id: unknown, raw: unknown) => {
+    if (!isText(id, 128)) throw new Error('Cliente no válido.');
+    const ref = sanitizeCheckInPhotoRef(raw);
+    if (!ref) throw new Error('Foto no válida.');
+    const { threads } = await needClient().threads();
+    const thread = threads.find((t) => t.client === id);
+    if (!thread) throw new Error('No encontramos la llave de chat de este cliente.');
+    try {
+      const bytes = await needClient().checkInPhoto(id, thread.clientKey, ref);
+      return { base64: Buffer.from(bytes).toString('base64') };
+    } catch (e) {
+      if (e instanceof ServerError && e.status === 404) throw new Error('Esta foto ya no está en el servidor (se borran a los 90 días).');
+      if (e instanceof Error && e.message === 'bad_photo') throw new Error('La foto no coincide con la que envió el cliente: no se muestra.');
+      throw e;
+    }
   });
 
   handle('chat:sendText', async (id: unknown, clientKey: unknown, text: unknown) => {

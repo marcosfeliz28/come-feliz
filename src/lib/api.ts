@@ -309,6 +309,11 @@ export function chatRead(upTo: number): Promise<{ ok: boolean }> {
   return authorized('/v1/chat/read', { upTo }, {}, 15_000);
 }
 
+/** One sealed part of a check-in photo (point 60). */
+export function chatPhotoPart(id: string, idx: number, total: number, box: SealedBox, guard?: RequestGuard): Promise<{ ok: boolean }> {
+  return authorized('/v1/chat/photo-part', { id, idx, total, box }, {}, 60_000, guard);
+}
+
 export function chatFile(id: string, idx: number): Promise<{ box: SealedBox; total: number }> {
   return authorized('/v1/chat/file', { id, idx }, {}, 30_000);
 }

@@ -10,6 +10,7 @@
  *                                              latest / before: the newest page / the page before a message, more = older exist)
  *   POST /v1/chat/read  { upTo }               → { ok }
  *   POST /v1/chat/file  { id, idx }            → { box, total }   one sealed part of a PDF (docs/CHAT_PLANES_PDF.md)
+ *   POST /v1/chat/photo-part { id, idx, total, box } → { ok }    one sealed part of a check-in photo (point 60)
  * Every client route except info (two public keys) and /v1/chat/plans (diets already delivered) answers 403 plan_required without a personalized plan (chatEligible).
  * Coach's desktop program (Ed25519 signature, X-Coach-Timestamp / X-Coach-Signature):
  *   POST /v1/coach-app/threads                     → { threads }
@@ -17,6 +18,7 @@
  *   POST /v1/coach-app/send { client, id, kind, box } → { seq, createdAt, notified }
  *   POST /v1/coach-app/read { client, upTo }       → { ok }
  *   POST /v1/coach-app/file-part { client, id, idx, total, box } → { ok }   then /send with kind "pdf" and the same id
+ *   POST /v1/coach-app/photo-part { client, id, idx } → { box, total }   a part of a client's check-in photo (point 60)
  *   POST /v1/coach-app/plan-put { client, id, kind: diet|routine|full, box, serviceId? } → { ok, notified }
  *   POST /v1/coach-app/plan-list { client }        → { plans }
  *   POST /v1/coach-app/plan-delete { client, id }  → { ok }   (its earlier versions go too)
@@ -289,7 +291,7 @@ export async function handleCoachRead(request: Request, env: Env, deps: ChatDeps
 
 /** A file must have all its parts before the message that carries it can be stored. */
 async function requireCompleteFile(db: D1Database, id: string, appUserId: string): Promise<void> {
-  const file = await db.prepare("SELECT total FROM chat_files WHERE id = ? AND app_user_id = ?").bind(id, appUserId).first<{ total: number }>();
+  const file = await db.prepare("SELECT total FROM chat_files WHERE id = ? AND app_user_id = ? AND sender = 'coach'").bind(id, appUserId).first<{ total: number }>();
   const have = await db.prepare("SELECT COUNT(*) AS n FROM chat_file_parts WHERE file_id = ?").bind(id).first<{ n: number }>();
   if (!file || (have?.n ?? 0) !== file.total) throw new HttpError(409, "file_incomplete", "El archivo no se subió completo.");
 }
@@ -309,11 +311,12 @@ export async function handleCoachFilePart(request: Request, env: Env, deps: Chat
     throw new HttpError(409, "id_in_use", "Ese identificador ya se usó.");
   }
   const text = JSON.stringify(box);
-  const prior = await env.DB.prepare("SELECT app_user_id, total FROM chat_files WHERE id = ?").bind(id).first<{ app_user_id: string; total: number }>();
-  if (prior && (prior.app_user_id !== who.id || prior.total !== total)) throw new HttpError(409, "id_in_use", "Ese identificador ya se usó.");
+  const prior = await env.DB.prepare("SELECT app_user_id, total, sender FROM chat_files WHERE id = ?").bind(id).first<{ app_user_id: string; total: number; sender: string }>();
+  if (prior && (prior.app_user_id !== who.id || prior.total !== total || prior.sender !== "coach")) throw new HttpError(409, "id_in_use", "Ese identificador ya se usó.");
   // Quota: everything already stored for this client (including the parts of THIS file id), minus only the
   // part being replaced, plus the new part (audit G04: the current file's own bytes used to be left out).
-  const used = await env.DB.prepare("SELECT COALESCE(SUM(bytes), 0) AS n FROM chat_files WHERE app_user_id = ?").bind(who.id).first<{ n: number }>();
+  // The client's own check-in photos have their own quota (point 60).
+  const used = await env.DB.prepare("SELECT COALESCE(SUM(bytes), 0) AS n FROM chat_files WHERE app_user_id = ? AND sender = 'coach'").bind(who.id).first<{ n: number }>();
   const replaced = prior
     ? await env.DB.prepare("SELECT LENGTH(box) AS n FROM chat_file_parts WHERE file_id = ? AND idx = ?").bind(id, idx).first<{ n: number }>()
     : null;
@@ -337,11 +340,68 @@ export async function handleChatFile(request: Request, env: Env, deps: ChatDeps 
   const row = await env.DB.prepare(
     `SELECT p.box, f.total FROM chat_file_parts p JOIN chat_files f ON f.id = p.file_id
        JOIN chat_messages m ON m.id = f.id AND m.kind = 'pdf'
-      WHERE p.file_id = ? AND p.idx = ? AND f.app_user_id = ? AND m.app_user_id = ?`,
+      WHERE p.file_id = ? AND p.idx = ? AND f.app_user_id = ? AND m.app_user_id = ? AND f.sender = 'coach'`,
   )
     .bind(id, idx, c.appUserId, c.appUserId)
     .first<{ box: string; total: number }>();
   if (!row) throw new HttpError(404, "not_found", "Ese archivo ya no está disponible.");
+  return json({ box: JSON.parse(row.box) as unknown, total: row.total });
+}
+
+/* ---------- check-in photos from the client (point 60) ---------- */
+
+function partOf(body: Record<string, unknown>, maxParts: number): { idx: number; total: number } {
+  const { idx, total } = body;
+  if (!Number.isSafeInteger(idx) || !Number.isSafeInteger(total) || (total as number) < 1 || (total as number) > maxParts || (idx as number) < 0 || (idx as number) >= (total as number)) {
+    throw new HttpError(400, "bad_request", "La parte del archivo no es válida.");
+  }
+  return { idx: idx as number, total: total as number };
+}
+
+/**
+ * Client: POST /v1/chat/photo-part { id, idx, total, box } → { ok }. One part of a check-in photo, sealed by the phone
+ * for Marcos and for itself (the server can't open it). The photo is named only inside the encrypted check-in text
+ * (src/lib/checkin.ts), so nothing here says what it shows or which check-in it belongs to. Retrying a part replaces it.
+ */
+export async function handleChatPhotoPart(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
+  const c = await client(request, env, deps, SEND_BODY);
+  const coach = coachBoxKey(env);
+  const id = idOf(c.body.id);
+  const { idx, total } = partOf(c.body, CHAT_LIMITS.photoMaxParts);
+  const mine = await clientKey(env.DB, c.appUserId);
+  if (!mine) throw new HttpError(409, "key_required", "Primero registra la llave del teléfono.");
+  const box = parseBox(c.body.box, "pdfpart");
+  checkParties(box, mine, coach);
+  if ((await env.DB.prepare("SELECT 1 AS ok FROM chat_messages WHERE id = ?").bind(id).first()) !== null) throw new HttpError(409, "id_in_use", "Ese identificador ya se usó.");
+  const prior = await env.DB.prepare("SELECT app_user_id, total, sender FROM chat_files WHERE id = ?").bind(id).first<{ app_user_id: string; total: number; sender: string }>();
+  if (prior && (prior.app_user_id !== c.appUserId || prior.total !== total || prior.sender !== "client")) throw new HttpError(409, "id_in_use", "Ese identificador ya se usó.");
+  const text = JSON.stringify(box);
+  const used = await env.DB.prepare("SELECT COALESCE(SUM(bytes), 0) AS n FROM chat_files WHERE app_user_id = ? AND sender = 'client'").bind(c.appUserId).first<{ n: number }>();
+  const replaced = prior ? await env.DB.prepare("SELECT LENGTH(box) AS n FROM chat_file_parts WHERE file_id = ? AND idx = ?").bind(id, idx).first<{ n: number }>() : null;
+  if ((used?.n ?? 0) - (replaced?.n ?? 0) + text.length > CHAT_LIMITS.photoBytesPerClient) throw new HttpError(409, "too_many_files", "Ya hay demasiadas fotos guardadas: espera a que se borren las viejas.");
+  if ((await reserveAttempt(env.DB, `chat-photo:${c.appUserId}`, hourBucket(c.now), CHAT_LIMITS.photoPartsPerHour)) === null) throw rateLimited("chat_photo");
+  await env.DB.batch([
+    env.DB.prepare("INSERT OR IGNORE INTO chat_files (id, app_user_id, total, bytes, created_at, sender) VALUES (?, ?, ?, 0, ?, 'client')").bind(id, c.appUserId, total, c.now),
+    env.DB.prepare("INSERT OR REPLACE INTO chat_file_parts (file_id, idx, box) VALUES (?, ?, ?)").bind(id, idx, text),
+    env.DB.prepare("UPDATE chat_files SET bytes = COALESCE((SELECT SUM(LENGTH(box)) FROM chat_file_parts WHERE file_id = ?), 0) WHERE id = ?").bind(id, id),
+  ]);
+  return json({ ok: true });
+}
+
+/** Coach: POST /v1/coach-app/photo-part { client, id, idx } → { box, total }: one part of that client's check-in photo. */
+export async function handleCoachPhotoPart(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
+  const c = await coach(request, env, deps, SMALL_BODY);
+  const who = await clientOf(env.DB, c.body.client);
+  const id = idOf(c.body.id);
+  const idx = c.body.idx;
+  if (!Number.isSafeInteger(idx) || (idx as number) < 0 || (idx as number) >= CHAT_LIMITS.photoMaxParts) throw new HttpError(400, "bad_request", "La parte del archivo no es válida.");
+  const row = await env.DB.prepare(
+    `SELECT p.box, f.total FROM chat_file_parts p JOIN chat_files f ON f.id = p.file_id
+      WHERE p.file_id = ? AND p.idx = ? AND f.app_user_id = ? AND f.sender = 'client'`,
+  )
+    .bind(id, idx, who.id)
+    .first<{ box: string; total: number }>();
+  if (!row) throw new HttpError(404, "not_found", "Esa foto ya no está disponible.");
   return json({ box: JSON.parse(row.box) as unknown, total: row.total });
 }
 

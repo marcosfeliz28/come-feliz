@@ -104,6 +104,8 @@ export const RETENTION = {
   chatAudioDays: 90,
   /** PDF files (diets): the message and its parts. Parts of a file that never got its message go after a day. */
   chatPdfDays: 90,
+  /** Check-in photos sent by the client (point 60). */
+  checkinPhotoDays: 90,
 } as const;
 
 /** Deletes stale rows. Called once a day by the cron trigger. */
@@ -142,7 +144,12 @@ export async function cleanup(db: D1Database, now: number = Date.now()): Promise
   // Its own batch too (migration 0019): old PDF messages, their parts, and uploads that never became a message.
   await db.batch([
     db.prepare("DELETE FROM chat_messages WHERE kind = 'pdf' AND created_at < ?").bind(now - RETENTION.chatPdfDays * day),
-    db.prepare("DELETE FROM chat_file_parts WHERE file_id NOT IN (SELECT id FROM chat_messages WHERE kind = 'pdf') AND file_id IN (SELECT id FROM chat_files WHERE created_at < ?)").bind(now - day),
-    db.prepare("DELETE FROM chat_files WHERE id NOT IN (SELECT id FROM chat_messages WHERE kind = 'pdf') AND created_at < ?").bind(now - day),
+    db.prepare("DELETE FROM chat_file_parts WHERE file_id NOT IN (SELECT id FROM chat_messages WHERE kind = 'pdf') AND file_id IN (SELECT id FROM chat_files WHERE sender = 'coach' AND created_at < ?)").bind(now - day),
+    db.prepare("DELETE FROM chat_files WHERE sender = 'coach' AND id NOT IN (SELECT id FROM chat_messages WHERE kind = 'pdf') AND created_at < ?").bind(now - day),
+  ]);
+  // Its own batch too (migration 0021): the client's check-in photos are not carried by a message; they go by age.
+  await db.batch([
+    db.prepare("DELETE FROM chat_file_parts WHERE file_id IN (SELECT id FROM chat_files WHERE sender = 'client' AND created_at < ?)").bind(now - RETENTION.checkinPhotoDays * day),
+    db.prepare("DELETE FROM chat_files WHERE sender = 'client' AND created_at < ?").bind(now - RETENTION.checkinPhotoDays * day),
   ]);
 }

@@ -89,3 +89,4 @@ select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border
 .due-ok { color: #2E6A4F; }
 .due-soon { color: #8A5A00; }
 .due-late { color: var(--danger); }
+.checkin-photo { max-width: 220px; max-height: 300px; border-radius: 8px; object-fit: contain; }

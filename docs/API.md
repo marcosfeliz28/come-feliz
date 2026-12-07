@@ -1017,6 +1017,9 @@ cliente (`/v1/chat/key`), así que hay que encender los dos interruptores.
 | `POST /v1/chat/plan-versions` | Cliente (sin exigir plan vigente, como `/v1/chat/plans`) | `{ id }` → `{ versions: [{ version, createdAt }] }`, la más nueva primero, sin contenido. 404 si el plan no es suyo, se retiró o su compra sigue en preparación. 120 por hora |
 | `POST /v1/chat/plan-version` | Cliente | `{ id, version }` → `{ version, box, createdAt }`: una versión tal como se envió (solo lectura en «Mi plan»). 240 por hora |
 
+| `POST /v1/chat/photo-part` | Cliente (con plan, como el resto del chat) | Punto 60. `{ id, idx, total, box }` → `{ ok }`: una parte de una foto de progreso de la revisión semanal, sellada por el teléfono para el coach y para sí mismo (400 `wrong_sender` / `wrong_recipient`). Como mucho 3 partes de 384 KB por foto, 30 partes por hora (429) y unos 20 MB de texto cifrado por cliente (409 `too_many_files`). Un id ya usado por un mensaje, un PDF del coach u otro cliente: 409 `id_in_use`. La foto solo se nombra dentro del texto cifrado de la revisión (id, tamaño, partes, SHA-256); se borra a los 90 días |
+| `POST /v1/coach-app/photo-part` | Central | `{ client, id, idx }` → `{ box, total }`: una parte de una foto de ese cliente; 404 si no existe, es de otro cliente o es un PDF. La Central la abre con la llave del cliente y comprueba tamaño, SHA-256 y que sea JPEG; no la guarda en disco |
+
 **Borrado:** «Borrar mis datos del plan» borra el formulario y el plan entregado para esa compra, con todas sus
 versiones; «Borrar mi cuenta» borra todos los formularios, planes y versiones. Retirar un plan (`plan-delete`) borra también sus versiones.
 

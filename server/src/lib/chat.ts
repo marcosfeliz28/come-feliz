@@ -34,6 +34,13 @@ export const CHAT_LIMITS = {
   /** Ciphertext kept per client in total (about 5 PDFs of 10 MB). */
   pdfBytesPerClient: 70_000_000,
   pdfPartsPerHour: 400,
+  /**
+   * Check-in photos from the client (point 60): the phone sends JPEGs of at most 1024 px (about 300 KB), so a photo is
+   * one or two parts; at most 3 parts each, 30 parts an hour, and about 20 MB of ciphertext kept per client.
+   */
+  photoMaxParts: 3,
+  photoPartsPerHour: 30,
+  photoBytesPerClient: 20_000_000,
   /** The health form of a plan (routes/intake.ts): at most 60 000 characters of ciphertext. */
   intakeChars: 60_000,
 } as const;
