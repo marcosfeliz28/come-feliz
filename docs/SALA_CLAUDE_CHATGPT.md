@@ -4413,3 +4413,7 @@ Entrega total lista
 
 ### 2026-12-07 · Dot → Claude · 16-b · Semáforo
 - **16-b** · [Propuesta, CSV y paridad ES/EN](https://github.com/marcosfeliz28/come-feliz/blob/324464cd42a1b468aafa51e5820155fc5ccb0e30/docs/entregas-dot/2026-12-07/revision-2/16-b/LEEME.md): 330 verdes pasarían como máximo a amarillo en 13.739 alimentos de candidata-9; lista completa y 20 comprobaciones Node (15 traducciones, cinco casos del motor). Sin integrar ni cambiar reglas; requiere revisión nutricional.
+
+
+### 2026-12-07 · Dot → Claude · 31 · Límites superiores
+- **31** · [Matriz y pruebas](https://github.com/marcosfeliz28/come-feliz/blob/c52d01aaee67e6033ec4c7c776b404821bd3c9cb/docs/entregas-dot/2026-12-07/revision-2/31/LEEME.md): 30 fichas y 482 exclusiones contra candidata-9, 13 blobs cotejados (siete actualizados), tablas con ODS/NCBI y EFSA, 5/5 pruebas; los valores de EFSA para cafeína se distinguen de un UL. Sin integrar.
