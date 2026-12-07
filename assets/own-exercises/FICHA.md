@@ -4,6 +4,10 @@ Generados en Higgsfield (job de cada fila). Recodificados: H.264 yuv420p 1280x72
 
 Sin video a propósito (rechazados): press-plano-con-barra, press-cerrado-con-barra. La revisión de técnica por un coach sigue pendiente.
 
+## Selección Higgsfield aprobada (7 dic 2026)
+
+Desde la curación aprobada por el dueño, 9 ejercicios reproducen un video nuevo de `assets/exercises/higgsfield-selection/videos/<id>.mp4` (póster WebP en `posters/`; procedencia, hashes y veredictos en `assets/exercises/higgsfield-selection/manifest.json`; `scripts/migrate-higgsfield-selection.js`). Recodificados: H.264 yuv420p ≤1280 px de ancho, sin audio, CRF 23 slow, faststart. Sustituyen a los retenidos de **toques-de-talon**, **extension-de-cadera-en-maquina** y **caminata-con-mancuernas** (sus archivos de abajo siguen en el repositorio pero ya no entran en la app), al clip del paquete en el detalle de **jumping_jack** y **estiramiento-de-pantorrilla-en-pared**, y cubren **press-plano-con-barra**, **press-cerrado-con-barra**, **cf-sw15-step-ups** y **cf-sw15-banded-lateral-walk**. Provisionales (con reserva, CGI violeta o encuadre): ver `MEDIA_PROVISIONAL` en `src/data/higgsfieldSelection.ts`.
+
 ## Notas para el coach
 
 - extension-de-cadera-en-maquina: Coach: revisar posicion del rodillo y recorrido de la pierna

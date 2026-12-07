@@ -1,0 +1,2289 @@
+{
+  "description": "Owner-approved selection of existing Higgsfield media (curation of 7 December 2026). Written by scripts/migrate-higgsfield-selection.js; no generation or credits.",
+  "encoding": {
+    "photos": "WebP via Chromium canvas toDataURL quality 0.92, long side <= 1600 px (no upscaling); list thumbnail 384 px long side of the start photo",
+    "videos": "H.264 yuv420p, width <= 1280, CRF 23, preset slow, +faststart, audio removed; poster = first frame (or POSTER_AT) WebP 0.92; list thumbnail 336 px square centre cut"
+  },
+  "exercises": {
+    "bicho-muerto": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "88516094-ab37-46ec-b4b2-ec4d9ef60b29",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_080041_88516094-ab37-46ec-b4b2-ec4d9ef60b29.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "3843641fc4a1bfe135af7d4a63110b0125ee4b6ea9aa3ffaea32eaa5b9955789",
+          "input_sha256": "0765287f74862929ed4711b5bcf5629d51b5a1b0d42e81af5b9372196cf3f6a0",
+          "output": "assets/exercises/higgsfield-selection/bicho-muerto-start.webp",
+          "output_sha256": "f77d01d270fadcdb7701ccd4fdaebeb7cdaa2c6517eae70d9c40f827da82925b",
+          "bytes": 136756,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "88516094-ab37-46ec-b4b2-ec4d9ef60b29",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_080041_88516094-ab37-46ec-b4b2-ec4d9ef60b29.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "3843641fc4a1bfe135af7d4a63110b0125ee4b6ea9aa3ffaea32eaa5b9955789",
+          "input_sha256": "b3fa249b318e160376cc08c82133f889cfe0d29e173b825b96f7fc776729a806",
+          "output": "assets/exercises/higgsfield-selection/bicho-muerto-end.webp",
+          "output_sha256": "55b29076d9be57cc7873fe74a2e35371a8ba50eba8b13e4fa1db6a35dad2ca8b",
+          "bytes": 130050,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/bicho-muerto-thumb.webp",
+          "output_sha256": "054cc946285baadba4373e6192fff4f7883b0f52b9dcaa419d4d2cdd2d03fbba",
+          "bytes": 12530,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "curl-femoral-sentado": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "8762d794-708e-4d4e-b67d-d2f258c03c72",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261205_044513_8762d794-708e-4d4e-b67d-d2f258c03c72.webp",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "d31dd6c522841a2dc0ac291a0fb9ee2e44820642575690a2979ee68c1fa817e8",
+          "input_sha256": "4dd37a347b670114ca372356e4e053c7a19596c1d7a8c631a31f329cd1d7530e",
+          "output": "assets/exercises/higgsfield-selection/curl-femoral-sentado-start.webp",
+          "output_sha256": "f96b40f63c16a943f45cd83d818f5c1c7715e51bcadba04fe7d6868eabfe461a",
+          "bytes": 215474,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "8762d794-708e-4d4e-b67d-d2f258c03c72",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261205_044513_8762d794-708e-4d4e-b67d-d2f258c03c72.webp",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "d31dd6c522841a2dc0ac291a0fb9ee2e44820642575690a2979ee68c1fa817e8",
+          "input_sha256": "17c23b3420357ed44538a4fd82a7cf2c9bb6b249c5e9fc43ce7a178517f5894a",
+          "output": "assets/exercises/higgsfield-selection/curl-femoral-sentado-end.webp",
+          "output_sha256": "414d8d74647be9925c14118773471df8827f1722244185ef9151ce6feacddb3a",
+          "bytes": 221438,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/curl-femoral-sentado-thumb.webp",
+          "output_sha256": "47702491ec6a683a77c288266d168b5f50e1ee8b49afb2bc2a04d5f4a38b76a8",
+          "bytes": 22336,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "extension-de-triceps-en-maquina": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "62ed308e-1133-4116-8322-3b200f5766dd",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261205_044658_62ed308e-1133-4116-8322-3b200f5766dd.webp",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "e81cb1fcc22424762be2b5b15eebb1108137df7b383fbfcd87d019736dd89d35",
+          "input_sha256": "9f3cb2ec7685d751f2473e98eda41883ae2953832b58c67eaacbb7db23c7c828",
+          "output": "assets/exercises/higgsfield-selection/extension-de-triceps-en-maquina-start.webp",
+          "output_sha256": "0b9f5e28b81f002c758eff005f60ac4c584f98a6cbf0c8029c883ab45d984530",
+          "bytes": 257742,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "62ed308e-1133-4116-8322-3b200f5766dd",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261205_044658_62ed308e-1133-4116-8322-3b200f5766dd.webp",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "e81cb1fcc22424762be2b5b15eebb1108137df7b383fbfcd87d019736dd89d35",
+          "input_sha256": "7d5e3bbbe7f609ab34e8d664571286d8d531f485e8e7ad3f98b55f3125785ef9",
+          "output": "assets/exercises/higgsfield-selection/extension-de-triceps-en-maquina-end.webp",
+          "output_sha256": "594751c53c7b9f487e21ff09c40d227407a9f038f983fc738028ff75b5d81e17",
+          "bytes": 254250,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/extension-de-triceps-en-maquina-thumb.webp",
+          "output_sha256": "875f61f7f75edc73e431b8dc52732c3b0c8a55989059e9f23bf89393cecab9f6",
+          "bytes": 24760,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "pantorrilla-en-maquina-de-pie": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "b3e621b8-c5b5-487c-9b9d-5c54d19822f4",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_071624_b3e621b8-c5b5-487c-9b9d-5c54d19822f4.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "73b4c5c8802c9dfb83ddc79357f4114ef231cafc652f585caf989c5b95741f60",
+          "input_sha256": "cf7b14b4ab7a6820d095d4b72601e0ba4c92dae815fe994692e4a71bfc8bd274",
+          "output": "assets/exercises/higgsfield-selection/pantorrilla-en-maquina-de-pie-start.webp",
+          "output_sha256": "cfefa2e53a98eed083ea8f543a560e1da8abeebf92ad39a2a9831b8e93e85df4",
+          "bytes": 149882,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "b3e621b8-c5b5-487c-9b9d-5c54d19822f4",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_071624_b3e621b8-c5b5-487c-9b9d-5c54d19822f4.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "73b4c5c8802c9dfb83ddc79357f4114ef231cafc652f585caf989c5b95741f60",
+          "input_sha256": "26e9e8ca2471dfb97b1fa83fb34e92bf699b79a9ba00a49270970667b56890fe",
+          "output": "assets/exercises/higgsfield-selection/pantorrilla-en-maquina-de-pie-end.webp",
+          "output_sha256": "ca6ed5873f39d14aa1a440c9b8b1e15f5e4744a17352ee8a07c5d8f2f1dd9d43",
+          "bytes": 148368,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/pantorrilla-en-maquina-de-pie-thumb.webp",
+          "output_sha256": "99993a8660680468e5e93e591562b8561dd53a957f7e343cdc6e71e6f658f7cc",
+          "bytes": 16580,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "patada-de-gluteo-en-cuatro": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "ae5285b4-5b05-404d-99cc-11a58d5b750b",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_090058_ae5285b4-5b05-404d-99cc-11a58d5b750b.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "cfcbb87425bac7c5b392af13d4ed9e82e8c29e4aa33b00fd917fee7c30d4348d",
+          "input_sha256": "d2c4751fddecb302164031c900a2cfff17c835be8ff0f047e73b65d1daa62fb7",
+          "output": "assets/exercises/higgsfield-selection/patada-de-gluteo-en-cuatro-start.webp",
+          "output_sha256": "e93a391c8bb284944a37167906bbf097e9b5cd4c0f289514635ccbf268cf6602",
+          "bytes": 120284,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "ae5285b4-5b05-404d-99cc-11a58d5b750b",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_090058_ae5285b4-5b05-404d-99cc-11a58d5b750b.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "cfcbb87425bac7c5b392af13d4ed9e82e8c29e4aa33b00fd917fee7c30d4348d",
+          "input_sha256": "0aa21b29ce354c60bb2b428cc967ede96e00035aa07c6a4c37c02284c08e4327",
+          "output": "assets/exercises/higgsfield-selection/patada-de-gluteo-en-cuatro-end.webp",
+          "output_sha256": "f2696422f4b8c55fd9a13f497a72e8e5df54685ec6b3d9ffd529eb84cf38e9ae",
+          "bytes": 125912,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/patada-de-gluteo-en-cuatro-thumb.webp",
+          "output_sha256": "132263ddc4e8e3519639c4dfc52ad0a0a499a84acb197e08aba5fbd98217a71b",
+          "bytes": 12064,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "peso-muerto-rumano-en-smith": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "fe91a847-5c2f-40f4-b170-3d5df8f21667",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_093031_fe91a847-5c2f-40f4-b170-3d5df8f21667.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "3a02d134e0af206dec727c77de5083f44439865cc26b92fe77eda3d2cf325bfb",
+          "input_sha256": "46320ed5b1f5221a4b947a5df342844240552a11702c3d4a7a60bac736ce3b06",
+          "output": "assets/exercises/higgsfield-selection/peso-muerto-rumano-en-smith-start.webp",
+          "output_sha256": "7afa87415e633cf8c2d2214906904561ddfd265bc077c8695e7aeb6a9411a86d",
+          "bytes": 163538,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "fe91a847-5c2f-40f4-b170-3d5df8f21667",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_093031_fe91a847-5c2f-40f4-b170-3d5df8f21667.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "3a02d134e0af206dec727c77de5083f44439865cc26b92fe77eda3d2cf325bfb",
+          "input_sha256": "9a0aba03acef7847c2270cc63ff6685900a9f5c089d03bd04e1f9d5bbd674afc",
+          "output": "assets/exercises/higgsfield-selection/peso-muerto-rumano-en-smith-end.webp",
+          "output_sha256": "9abff8482d6da3cea96ea44eee75dc2ab48a235a5b9fb9ab746d78921b1f30eb",
+          "bytes": 162544,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/peso-muerto-rumano-en-smith-thumb.webp",
+          "output_sha256": "511b51d30bb2569f755d215ebbfe857a21e99cf8b6ab6673c01c03c8c2af7f18",
+          "bytes": 18408,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "plancha-lateral-corta": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "43411c1a-f65b-4e7c-a0e1-5575d1d08a06",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_090056_43411c1a-f65b-4e7c-a0e1-5575d1d08a06.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "0c47a129d5f3f52da2aa2771e6312216dad1d0943b63e5442797387c8d6599db",
+          "input_sha256": "05304c0fed121cf3b5eff94e52bbb27fd2fb41c355497fb2be9000acd7fac6b6",
+          "output": "assets/exercises/higgsfield-selection/plancha-lateral-corta-start.webp",
+          "output_sha256": "73ba51b9ac35be6c280d520f44a9bc0633ac1344a720295e5742a62202678c2a",
+          "bytes": 122986,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "43411c1a-f65b-4e7c-a0e1-5575d1d08a06",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_090056_43411c1a-f65b-4e7c-a0e1-5575d1d08a06.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "0c47a129d5f3f52da2aa2771e6312216dad1d0943b63e5442797387c8d6599db",
+          "input_sha256": "293e345bcd4971df720c5ef061b14de560138eb632811117d3af9abe7b547e92",
+          "output": "assets/exercises/higgsfield-selection/plancha-lateral-corta-end.webp",
+          "output_sha256": "5f883d923988888ff83636814d8cc9e51924dbfe45b0e099be5673afeefbcd8b",
+          "bytes": 124458,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/plancha-lateral-corta-thumb.webp",
+          "output_sha256": "f9a661215814730a5dcadc8b4bab21a1112c70ab964fc93639c008d62687f474",
+          "bytes": 11548,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "toques-de-talon": {
+      "photos": {
+        "provisional": true,
+        "provisional_reason": "diferencia-sutil",
+        "start": {
+          "verdict": "APROBAR CON RESERVA (diferencia sutil)",
+          "generation_id": "1bdad3c1-72ad-4883-88f1-60c8ece65623",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_091507_1bdad3c1-72ad-4883-88f1-60c8ece65623.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "7b5d956682c4677160cc3ac9a89969019f4d06e2c464b4c2eba9416deefa2d84",
+          "input_sha256": "a9ab78014255345931257a2b01b8d5f7f7a325fb0503c7202896b9279c2ee2a6",
+          "output": "assets/exercises/higgsfield-selection/toques-de-talon-start.webp",
+          "output_sha256": "10b9f3f0c62cdf0cecc8a32e22e3c4d79fde8b117b4805d58970da2009075e96",
+          "bytes": 144824,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR CON RESERVA (diferencia sutil)",
+          "generation_id": "1bdad3c1-72ad-4883-88f1-60c8ece65623",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_091507_1bdad3c1-72ad-4883-88f1-60c8ece65623.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "7b5d956682c4677160cc3ac9a89969019f4d06e2c464b4c2eba9416deefa2d84",
+          "input_sha256": "405ee16facd5595a370e233fc97f8af081ed94ed5a92d8bb7cfe293616d3855e",
+          "output": "assets/exercises/higgsfield-selection/toques-de-talon-end.webp",
+          "output_sha256": "2586b48dd30cd1e4321cc9896cee174506c4e0af8eb870850818782b668c6786",
+          "bytes": 146612,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/toques-de-talon-thumb.webp",
+          "output_sha256": "ba6c6cb9573cbb368c6140504697e4def265a6912633389bb3545f3bccc91c78",
+          "bytes": 12840,
+          "width": 287,
+          "height": 384
+        }
+      },
+      "video": {
+        "verdict": "APROBAR CON RESERVA (CGI violeta): ciclo visible, cuerpo entero, >=720p",
+        "provisional": true,
+        "provisional_reason": "cgi-violeta",
+        "generation_id": "0bdea321-8158-4f60-8856-4aaa36fc912a",
+        "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261206_182641_0bdea321-8158-4f60-8856-4aaa36fc912a.mp4",
+        "source_sha256": "bd85b41af1c0568a7616d18b7971f817425d18e9a6363b6130625dc179935f04",
+        "input_sha256": "bd85b41af1c0568a7616d18b7971f817425d18e9a6363b6130625dc179935f04",
+        "output": "assets/exercises/higgsfield-selection/videos/toques-de-talon.mp4",
+        "output_sha256": "e15c76b08ad86760bc6f46af0cb2aabd9d142a9fa60625671362cc676f6479bf",
+        "bytes": 378532,
+        "width": 1280,
+        "height": 720,
+        "duration": 8.041667,
+        "poster": {
+          "output": "assets/exercises/higgsfield-selection/posters/toques-de-talon.webp",
+          "output_sha256": "2cc6778e6899522984d404a812f93e59c697edfa72017eb3d1206076a2822d71",
+          "bytes": 45258,
+          "width": 1280,
+          "height": 720
+        },
+        "list_thumb": {
+          "output": "assets/exercises/higgsfield-selection/video-thumbs/toques-de-talon.webp",
+          "output_sha256": "f98b64714bcbc058c185510f4a588dbf500d95d2e6cf3181acabafae9539304b",
+          "bytes": 13958,
+          "width": 336,
+          "height": 336
+        }
+      }
+    },
+    "abdominal-en-maquina": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "dbd97308-0d14-4a49-bb47-0cd001a8f6e7",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_083246_dbd97308-0d14-4a49-bb47-0cd001a8f6e7.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "e6b4d2bfefe946ed963f29bab8137bfb657f5dea68e3a0e586718b5070523bd4",
+          "input_sha256": "71dfdca4f81e5cfb59eca6bc324bba21964a5d20c85faa8dee948eabb3686bd4",
+          "output": "assets/exercises/higgsfield-selection/abdominal-en-maquina-start.webp",
+          "output_sha256": "55614e54f4f116e6c36d3fe3dc66a23b4f4fc34e739215fba9b526b2f7b1cf9b",
+          "bytes": 179810,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "dbd97308-0d14-4a49-bb47-0cd001a8f6e7",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_083246_dbd97308-0d14-4a49-bb47-0cd001a8f6e7.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "e6b4d2bfefe946ed963f29bab8137bfb657f5dea68e3a0e586718b5070523bd4",
+          "input_sha256": "54cb4f025268524385e67f3bc144b01fc0dd000d6ede056997f01affbb54284e",
+          "output": "assets/exercises/higgsfield-selection/abdominal-en-maquina-end.webp",
+          "output_sha256": "f2e76629a7c8cef1bab996fcaa0aee83e11376dbdf2f4ed538655163467e2fb2",
+          "bytes": 179000,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/abdominal-en-maquina-thumb.webp",
+          "output_sha256": "243f3102cc732e66b8ce5a417a2bf68a379132c1166ece9d43896101b94ce46c",
+          "bytes": 20674,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "estiramiento-de-pantorrilla-en-pared": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "225c53fc-0e76-4584-b30b-0f8b10779c3d",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_074533_225c53fc-0e76-4584-b30b-0f8b10779c3d.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "896afa54bfa18b9c22404946e304665eb98af58bc2e77492130217383815eee5",
+          "input_sha256": "5a3f376da26adf3905644c0aa085ee4e9cb4efc58acd5a59755bc556d863a6aa",
+          "output": "assets/exercises/higgsfield-selection/estiramiento-de-pantorrilla-en-pared-start.webp",
+          "output_sha256": "cd8407487e98948af4d7874002732e5916bcdf1f8cdfda9ac2437979b82a3482",
+          "bytes": 149728,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "225c53fc-0e76-4584-b30b-0f8b10779c3d",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_074533_225c53fc-0e76-4584-b30b-0f8b10779c3d.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "896afa54bfa18b9c22404946e304665eb98af58bc2e77492130217383815eee5",
+          "input_sha256": "c64dd241ed1dbd16356d710d310737ba54e598ad49db13106e64b9e843026676",
+          "output": "assets/exercises/higgsfield-selection/estiramiento-de-pantorrilla-en-pared-end.webp",
+          "output_sha256": "66b8a6e72a1686d3abcfd8cee8a612a9f784101ca92a8502d3e67393a398c659",
+          "bytes": 150914,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/estiramiento-de-pantorrilla-en-pared-thumb.webp",
+          "output_sha256": "462d3fa95245f305b3408c9665176bf61e12789424224b39702ff53e994dac27",
+          "bytes": 14036,
+          "width": 287,
+          "height": 384
+        }
+      },
+      "video": {
+        "verdict": "APROBAR CON RESERVA (CGI violeta): ciclo visible, cuerpo entero, >=720p",
+        "provisional": true,
+        "provisional_reason": "cgi-violeta",
+        "generation_id": "d082899e-d285-402d-a51d-d2275ad856d8",
+        "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261004_163848_d082899e-d285-402d-a51d-d2275ad856d8.mp4",
+        "source_sha256": "022c415c400222742ef99601666afc901f36aecb446b4a54ecba969e5e0fa0b9",
+        "input_sha256": "022c415c400222742ef99601666afc901f36aecb446b4a54ecba969e5e0fa0b9",
+        "output": "assets/exercises/higgsfield-selection/videos/estiramiento-de-pantorrilla-en-pared.mp4",
+        "output_sha256": "e191024b2e501c08b38ee1d1f4bbd9a50884d94525f6dcd40076e7b004ae88d5",
+        "bytes": 200432,
+        "width": 1280,
+        "height": 724,
+        "duration": 3.041667,
+        "poster": {
+          "output": "assets/exercises/higgsfield-selection/posters/estiramiento-de-pantorrilla-en-pared.webp",
+          "output_sha256": "ac0bd8f70b4350575ba0232c6a50fd85f368ea7aa0462c0eb08f0e98e8116786",
+          "bytes": 33800,
+          "width": 1280,
+          "height": 724
+        },
+        "list_thumb": {
+          "output": "assets/exercises/higgsfield-selection/video-thumbs/estiramiento-de-pantorrilla-en-pared.webp",
+          "output_sha256": "b0c6ffdd8d73b768e90652bc92476fe76924dfd445ed29f7b0b7cf1a1f2947f3",
+          "bytes": 10062,
+          "width": 336,
+          "height": 336
+        }
+      }
+    },
+    "extension-de-cadera-en-maquina": {
+      "video": {
+        "verdict": "APROBAR CON RESERVA: fotorrealista 1080p, cabeza/torso fuera de cuadro",
+        "provisional": true,
+        "provisional_reason": "encuadre",
+        "generation_id": "357eab80-19af-4c17-96db-6b81a6a0162b",
+        "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261206_005242_357eab80-19af-4c17-96db-6b81a6a0162b.mp4",
+        "source_sha256": "5b73b465ade3198a5929cac088504e80e60fedb5e2bb9ccfba52fff0eebcd163",
+        "input_sha256": "5b73b465ade3198a5929cac088504e80e60fedb5e2bb9ccfba52fff0eebcd163",
+        "output": "assets/exercises/higgsfield-selection/videos/extension-de-cadera-en-maquina.mp4",
+        "output_sha256": "f03f500cad240f35a34355b57fc9ce11a46a56dd2c6efe9cefe595e699355de6",
+        "bytes": 563133,
+        "width": 1280,
+        "height": 720,
+        "duration": 6.16,
+        "poster": {
+          "output": "assets/exercises/higgsfield-selection/posters/extension-de-cadera-en-maquina.webp",
+          "output_sha256": "2be13260e14fbd0c5f7c3a3131d467183c5ac0b3caddb0dede762b7a47b575c0",
+          "bytes": 91576,
+          "width": 1280,
+          "height": 720
+        },
+        "list_thumb": {
+          "output": "assets/exercises/higgsfield-selection/video-thumbs/extension-de-cadera-en-maquina.webp",
+          "output_sha256": "ce3b8042290aafa07c954f93c1ae7524a94886e67eef42c536b69a5e4834bcc7",
+          "bytes": 20838,
+          "width": 336,
+          "height": 336
+        }
+      }
+    },
+    "pantorrilla-en-maquina-sentado": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "d5875aca-6b76-4db7-a8bf-7f7cee579a82",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261205_044515_d5875aca-6b76-4db7-a8bf-7f7cee579a82.webp",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "2de49714300c0b440c9a09f01ff88e1a8c7145c8065edff3bc57f6b73d95c038",
+          "input_sha256": "8191657fcc3a4cb5f39426e9863841d65e91f9a0f37f69814971e9c2f0b880d1",
+          "output": "assets/exercises/higgsfield-selection/pantorrilla-en-maquina-sentado-start.webp",
+          "output_sha256": "8133e5be69024250f2f50585000fc4068bf7ec9e2aa7179c5319947b1c9369d5",
+          "bytes": 180968,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "d5875aca-6b76-4db7-a8bf-7f7cee579a82",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261205_044515_d5875aca-6b76-4db7-a8bf-7f7cee579a82.webp",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "2de49714300c0b440c9a09f01ff88e1a8c7145c8065edff3bc57f6b73d95c038",
+          "input_sha256": "eaf2514b8430bb2af988568827442bc25f61dffca645ea5b626ba1063da89e43",
+          "output": "assets/exercises/higgsfield-selection/pantorrilla-en-maquina-sentado-end.webp",
+          "output_sha256": "fdf0f065882048853137d263abf8bdcc82da32f4e325205d09c22222f7547b29",
+          "bytes": 179278,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/pantorrilla-en-maquina-sentado-thumb.webp",
+          "output_sha256": "119a313bddb3427e2f3e201c0936226483dc9a147017a7fe5d37ea60b6c3a1e3",
+          "bytes": 17410,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "rodar-barra-desde-rodillas": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "48a041e1-cbd8-4eef-afbc-7dc2ebc2f8b4",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_081613_48a041e1-cbd8-4eef-afbc-7dc2ebc2f8b4.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "9a69b72b97f4b6ea73fb6f331e73a332d3a85da882a8a242b6bbbe8b65718eca",
+          "input_sha256": "27dd46dee6c77a13899eff443be4ad2114b40fa59554f62c33a13b34f9a7eb1b",
+          "output": "assets/exercises/higgsfield-selection/rodar-barra-desde-rodillas-start.webp",
+          "output_sha256": "b1fc53d13d682bb4de466fa7d309f86a5fdd5897252751e4c5b8ded3e85d7c26",
+          "bytes": 147090,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "48a041e1-cbd8-4eef-afbc-7dc2ebc2f8b4",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_081613_48a041e1-cbd8-4eef-afbc-7dc2ebc2f8b4.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "9a69b72b97f4b6ea73fb6f331e73a332d3a85da882a8a242b6bbbe8b65718eca",
+          "input_sha256": "839b0f55b52deaffad3d03e4ac20601f97a65972b269b9f19fa1efcadc81d9c2",
+          "output": "assets/exercises/higgsfield-selection/rodar-barra-desde-rodillas-end.webp",
+          "output_sha256": "582da12a4b2771989233d1672fe85f84f4b8254b1f1bcc21426fe6837aa83f99",
+          "bytes": 146698,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/rodar-barra-desde-rodillas-thumb.webp",
+          "output_sha256": "62495b9a2c4977e5b543e96df36a929e5e0a3636b21506aa9ea9a3f696c5c26d",
+          "bytes": 15592,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "rotacion-de-torso-en-maquina": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "af0db404-0830-49be-a780-ded7e0b78175",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261205_044704_af0db404-0830-49be-a780-ded7e0b78175.webp",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "b911ccdd7f0ff6ede6034ca498d9e22d2719a7628224bb9d53ee3bd84a2f3b7b",
+          "input_sha256": "25e6872bbb5413e8b4439651bf7ab8456ef4cad525695fd5bb614802b47eac9a",
+          "output": "assets/exercises/higgsfield-selection/rotacion-de-torso-en-maquina-start.webp",
+          "output_sha256": "6717943586989c75ec4b30ffef08feed30cfc454c1df2c8e9dff9810bccefdc9",
+          "bytes": 216128,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "af0db404-0830-49be-a780-ded7e0b78175",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261205_044704_af0db404-0830-49be-a780-ded7e0b78175.webp",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "b911ccdd7f0ff6ede6034ca498d9e22d2719a7628224bb9d53ee3bd84a2f3b7b",
+          "input_sha256": "c88b7f8c67ce50a4ba6d4a133fd8b3b266a6e3513d5956e90b55ff532e6863d6",
+          "output": "assets/exercises/higgsfield-selection/rotacion-de-torso-en-maquina-end.webp",
+          "output_sha256": "09dffb1625b30566b3e4ff20ac7bc35ba034d8cba7f43d64a0dfb4f3fdfc1b42",
+          "bytes": 215792,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/rotacion-de-torso-en-maquina-thumb.webp",
+          "output_sha256": "d9d4955eba0caf375f4ba658b949b404e480750e82121e9cb7cce5a709b44d71",
+          "bytes": 23162,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "cf-sw15-step-ups": {
+      "video": {
+        "verdict": "APROBAR CON RESERVA (CGI violeta): ciclo visible, cuerpo entero, >=720p",
+        "provisional": true,
+        "provisional_reason": "cgi-violeta",
+        "generation_id": "1f9383a7-d8ce-4d93-a613-97cd6b167eb1",
+        "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261004_113041_1f9383a7-d8ce-4d93-a613-97cd6b167eb1.mp4",
+        "source_sha256": "89bf08349ecddd9daad317675df29016f5546c93fc9b314288fe0c1e368c3ae6",
+        "input_sha256": "89bf08349ecddd9daad317675df29016f5546c93fc9b314288fe0c1e368c3ae6",
+        "output": "assets/exercises/higgsfield-selection/videos/cf-sw15-step-ups.mp4",
+        "output_sha256": "5242f12fcea8362867aa6dda06bbeb89c5b8eaa2b931cae45ce68f9edbdc7242",
+        "bytes": 187172,
+        "width": 1280,
+        "height": 724,
+        "duration": 3.041667,
+        "poster": {
+          "output": "assets/exercises/higgsfield-selection/posters/cf-sw15-step-ups.webp",
+          "output_sha256": "b3b6c179ee1b8a24912a566d5c18986f0c8aad694958e5e408f70474936378a6",
+          "bytes": 26686,
+          "width": 1280,
+          "height": 724
+        },
+        "list_thumb": {
+          "output": "assets/exercises/higgsfield-selection/video-thumbs/cf-sw15-step-ups.webp",
+          "output_sha256": "2bd42fe81ce874640ed8825877c4c0cc8961e711dd06942cc3edb72af8d01d23",
+          "bytes": 7806,
+          "width": 336,
+          "height": 336
+        }
+      }
+    },
+    "glute_bridge": {
+      "photos": {
+        "provisional": true,
+        "provisional_reason": "cgi-violeta",
+        "start": {
+          "verdict": "APROBAR CON RESERVA (CGI violeta)",
+          "generation_id": "111eb926-c4a2-4312-851c-722812d586e1",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261004_043442_111eb926-c4a2-4312-851c-722812d586e1.mp4",
+          "extraction": "fotograma t=0.0s",
+          "source_sha256": "c4b10494dfd5215a73ac9b0514ee742284083e72ce66ae5a8990b80b85f7ca0e",
+          "input_sha256": "bdf30cbb786806444c86a241ea7d2920aa0ba2a57f2c8e1f88e3e7f805899128",
+          "output": "assets/exercises/higgsfield-selection/glute_bridge-start.webp",
+          "output_sha256": "1d86a589e88d58cd0a3b046e069ded95bf50ce556dbba47d520dfc03b86b4784",
+          "bytes": 54678,
+          "width": 1600,
+          "height": 904
+        },
+        "end": {
+          "verdict": "APROBAR CON RESERVA (CGI violeta)",
+          "generation_id": "272f86a5-0d15-416f-a313-38a7ea2a1bb9",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261004_044022_272f86a5-0d15-416f-a313-38a7ea2a1bb9.png",
+          "source_sha256": "6a715f3c6ad15b8a82a6166005d6712df3e5f43966c84a1eaadba4fd943529aa",
+          "input_sha256": "a9852b2133d0880d4fd37a70f7e15b6073278097e5652abbd04ecb281e379a46",
+          "output": "assets/exercises/higgsfield-selection/glute_bridge-end.webp",
+          "output_sha256": "3f7ee6e99eeccd96af9434976e601f7d2f01f14af6123f7a6827157fa10507a5",
+          "bytes": 94700,
+          "width": 1600,
+          "height": 905
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/glute_bridge-thumb.webp",
+          "output_sha256": "6d62a20e86ed2e8a911a74e7839fa0adec7551b80288f32af4511e701ccac8ac",
+          "bytes": 7432,
+          "width": 384,
+          "height": 217
+        }
+      }
+    },
+    "lunge": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "d7cc0823-166f-4048-b95c-c69f375d3c92",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_080041_d7cc0823-166f-4048-b95c-c69f375d3c92.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "6a8268568c4f46680495053d5ca149d5eb66ab0c0604437e84e628204c0a3f61",
+          "input_sha256": "f185dc199ecdaea71bc8db87c52e37a81027e0022abd2bcdb7ae08ac5cd61a09",
+          "output": "assets/exercises/higgsfield-selection/lunge-start.webp",
+          "output_sha256": "a2b5bded0b9cb5999615225b979927495e6c2e7a74519524cdc6718f125ff478",
+          "bytes": 112068,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "d7cc0823-166f-4048-b95c-c69f375d3c92",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_080041_d7cc0823-166f-4048-b95c-c69f375d3c92.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "6a8268568c4f46680495053d5ca149d5eb66ab0c0604437e84e628204c0a3f61",
+          "input_sha256": "0377c43d5a8d7c6ed8be7d42f35acfa13f493ffc363b2f9b8bfd42864cd7ea86",
+          "output": "assets/exercises/higgsfield-selection/lunge-end.webp",
+          "output_sha256": "e587cf506d3fb28a64a520169e530c4ea20a0713754af66a543d32882fa28802",
+          "bytes": 118880,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/lunge-thumb.webp",
+          "output_sha256": "2461f2a8828ce76acb0d6de3e66a9e5a0c6b4d6c9fd6715f1ed56a2b54b46a89",
+          "bytes": 11870,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "plank": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "e64ca181-7073-4c13-bdce-a4d47bcb5c80",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_081614_e64ca181-7073-4c13-bdce-a4d47bcb5c80.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "1f2db3b367ffa6fa13fec344ff7876150d970f0412eb6d180cc956bbc581fed3",
+          "input_sha256": "605500df45e52a3fe684a1808dce4d7b8509e7af545f18479c5b792db89f4114",
+          "output": "assets/exercises/higgsfield-selection/plank-start.webp",
+          "output_sha256": "e3460521697ec28080afd3d8c845ad726c0810098711a2e5e69df76a80c3d12f",
+          "bytes": 113964,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "e64ca181-7073-4c13-bdce-a4d47bcb5c80",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_081614_e64ca181-7073-4c13-bdce-a4d47bcb5c80.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "1f2db3b367ffa6fa13fec344ff7876150d970f0412eb6d180cc956bbc581fed3",
+          "input_sha256": "4b86c01201aa1819f6645fc38581a93fc70cf78ad855401d6e6c2f3745dc5daa",
+          "output": "assets/exercises/higgsfield-selection/plank-end.webp",
+          "output_sha256": "0debd7f8911ae5be36c86a7fec1fe4767a232496c6eb96c7061aafd696750921",
+          "bytes": 109826,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/plank-thumb.webp",
+          "output_sha256": "7c48944a3978400c5fdab4f5c1cbb34d2d4ec34345145aaa584c8792f03f17da",
+          "bytes": 10360,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "pushup": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "4c898b8f-7535-4067-8090-077ef8e7905a",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_081611_4c898b8f-7535-4067-8090-077ef8e7905a.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "7b55ef4d2aab0adcb1a96d869276c385369f67bf5dfc2a3f17289abe4dba74f3",
+          "input_sha256": "f8fab97079f901dce3e338d7d72d4f34b26f1aa69f21cdd97e1676edeb0110c4",
+          "output": "assets/exercises/higgsfield-selection/pushup-start.webp",
+          "output_sha256": "84411239b21cb41ed616d7f63d3a9ccdec9b0e80ea54bccf80e1ac217a28f2f3",
+          "bytes": 129054,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "4c898b8f-7535-4067-8090-077ef8e7905a",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_081611_4c898b8f-7535-4067-8090-077ef8e7905a.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "7b55ef4d2aab0adcb1a96d869276c385369f67bf5dfc2a3f17289abe4dba74f3",
+          "input_sha256": "63c1cc18d722b644dd2ed17b394fb4fbcab13734e59cd8b20ed04df4caf2e573",
+          "output": "assets/exercises/higgsfield-selection/pushup-end.webp",
+          "output_sha256": "7818f1f33fef2d01a9e5d7ced82f8bbf2b78fe18772d290d81f0fa78ac3baa61",
+          "bytes": 121374,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/pushup-thumb.webp",
+          "output_sha256": "e3913828521e909b94378688561114709d56e521e3034000b0695c25b18f8b11",
+          "bytes": 11908,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "walk": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "8b2e9775-11ec-48d0-815d-f51ad01382e5",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_084556_8b2e9775-11ec-48d0-815d-f51ad01382e5.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "92918fbb4c11ec70c5aca52bae2ae264bd0c5b53e710c231488015d7750d1d4c",
+          "input_sha256": "99213fa3ee95f7740082862c86ab48fd3f16c4d3488daf07596c36e25371ce09",
+          "output": "assets/exercises/higgsfield-selection/walk-start.webp",
+          "output_sha256": "6abd5bd4f1bfb4c0a33a7089ce32059d5dee4710d1c24f241b0a1252b65daf3c",
+          "bytes": 124044,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "8b2e9775-11ec-48d0-815d-f51ad01382e5",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_084556_8b2e9775-11ec-48d0-815d-f51ad01382e5.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "92918fbb4c11ec70c5aca52bae2ae264bd0c5b53e710c231488015d7750d1d4c",
+          "input_sha256": "9bdf84a5390efbfbc73ca3dbb471d9e2c89bea17410c7f5c587f55df74cab3c8",
+          "output": "assets/exercises/higgsfield-selection/walk-end.webp",
+          "output_sha256": "bc6799650f1eaa282f22e6bf62d90478ffff453ac21a6c3859d456450e294153",
+          "bytes": 125352,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/walk-thumb.webp",
+          "output_sha256": "689378874dd072c620f23d37da2e7719983fe2518aba945484f1a57e6c831809",
+          "bytes": 13870,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "abduccion-en-maquina": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "9e94a2c0-96f3-4d4a-91fc-fc38414016c0",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_091508_9e94a2c0-96f3-4d4a-91fc-fc38414016c0.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "fbefa68dc8c9f8dee9601619e8e3cb931139237b89d9392d8cd21503235e3731",
+          "input_sha256": "59c6f2932d8fde0c146a54906b267cb2b1c0ce832fbfb6818d8a3a9bb81d78c7",
+          "output": "assets/exercises/higgsfield-selection/abduccion-en-maquina-start.webp",
+          "output_sha256": "cc3adfe8ec6c4cba234d3da811e98828ea97e1e6523679fc5cf172581d7ef9b5",
+          "bytes": 143438,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "9e94a2c0-96f3-4d4a-91fc-fc38414016c0",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_091508_9e94a2c0-96f3-4d4a-91fc-fc38414016c0.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "fbefa68dc8c9f8dee9601619e8e3cb931139237b89d9392d8cd21503235e3731",
+          "input_sha256": "5ac3a44702e913cd6224ebfcfdb99ae11f70d1ed46b8fd99f8d301c267ee7320",
+          "output": "assets/exercises/higgsfield-selection/abduccion-en-maquina-end.webp",
+          "output_sha256": "7209aed3df27b443061d06d4142760a02d840f7e71ccb357f38f2547a99fa170",
+          "bytes": 145892,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/abduccion-en-maquina-thumb.webp",
+          "output_sha256": "f73b1a528395507c8577cddca89d761fe5cfd23cf07b79c3718ac19010f2198f",
+          "bytes": 16528,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "apertura-en-maquina": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "870a5848-0417-419d-9d9a-e0255e383c1d",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_091509_870a5848-0417-419d-9d9a-e0255e383c1d.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "98fba3c348dfd304a4e379d7b2fd3b7473b8be7c2deb54a06c17bc91212cf15e",
+          "input_sha256": "11d30782cc9b1b7da62e75e6a8a830ed7912b4c124f6f1c0082788feb982491f",
+          "output": "assets/exercises/higgsfield-selection/apertura-en-maquina-start.webp",
+          "output_sha256": "e88d6678196e649cb6a3a6978d157599ea9f4c1b390e929dc7dc7919b42ac822",
+          "bytes": 172942,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "870a5848-0417-419d-9d9a-e0255e383c1d",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_091509_870a5848-0417-419d-9d9a-e0255e383c1d.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "98fba3c348dfd304a4e379d7b2fd3b7473b8be7c2deb54a06c17bc91212cf15e",
+          "input_sha256": "aa5494a833d3a58fff2ee6014c7f6eaf7c2ce18d7fd1b54075dfd0c1f7cf91df",
+          "output": "assets/exercises/higgsfield-selection/apertura-en-maquina-end.webp",
+          "output_sha256": "8983785fed912de96e14a4333580103eb7d7561333de98e8568f18c4b3a26db3",
+          "bytes": 165910,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/apertura-en-maquina-thumb.webp",
+          "output_sha256": "a390c48a89c98b04b72cfb1e9cf171afd66819de0d59297f7dfce24bae3a1606",
+          "bytes": 19926,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "apertura-posterior-con-mancuernas": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "582f10dc-ff98-4365-8c3b-a8443614bf93",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_062851_582f10dc-ff98-4365-8c3b-a8443614bf93.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "5df714fb0b00ff499d7135d16f15e853062f639f3e7d6ee8ae96ff8cd54578de",
+          "input_sha256": "abcaaacafb9608055fdbda316f6c54a72209aa982b400fcd0a0ca40fea7f86e3",
+          "output": "assets/exercises/higgsfield-selection/apertura-posterior-con-mancuernas-start.webp",
+          "output_sha256": "c0c66bf78b92c648a819f11461a3c9542a7cb813ab75522332ba97773cb6d8c6",
+          "bytes": 100984,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "582f10dc-ff98-4365-8c3b-a8443614bf93",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_062851_582f10dc-ff98-4365-8c3b-a8443614bf93.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "5df714fb0b00ff499d7135d16f15e853062f639f3e7d6ee8ae96ff8cd54578de",
+          "input_sha256": "45354233faabd7ac107981550b869e07423d5e60ed3bb653290ded28b9f80ec1",
+          "output": "assets/exercises/higgsfield-selection/apertura-posterior-con-mancuernas-end.webp",
+          "output_sha256": "fe31b42434351a2f64125b7a6a7defd0d545ba4965f4ce4420e6cea75b058adc",
+          "bytes": 101830,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/apertura-posterior-con-mancuernas-thumb.webp",
+          "output_sha256": "d5e3ec58c565186f7e33570dbfc9c5441a6adafd2ba3cfbfd442e95caab3ccbc",
+          "bytes": 11074,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "apertura-posterior-en-maquina": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "3728600e-4855-424e-b412-dae6c5a768f4",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_093033_3728600e-4855-424e-b412-dae6c5a768f4.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "de0ae320d1e6d20df47927de3474e49a72e0f12ef99f4632ad9a13bfa922aede",
+          "input_sha256": "c103b2951a2573a30361afc6ee6af38e5cb420d275752d80cee80cb9804ac85a",
+          "output": "assets/exercises/higgsfield-selection/apertura-posterior-en-maquina-start.webp",
+          "output_sha256": "5ffae7a9c8b631a6e2ce9931db5404d85d6cb7e8b54d3e245fdf939e978d4d9c",
+          "bytes": 149614,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "3728600e-4855-424e-b412-dae6c5a768f4",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_093033_3728600e-4855-424e-b412-dae6c5a768f4.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "de0ae320d1e6d20df47927de3474e49a72e0f12ef99f4632ad9a13bfa922aede",
+          "input_sha256": "ab6a01d9de0a9efa72324ffc83c60bda5ba07a8e720c1f1ac09394ad88e6f1ce",
+          "output": "assets/exercises/higgsfield-selection/apertura-posterior-en-maquina-end.webp",
+          "output_sha256": "7a63e8c077fe1a1f6e60cbd7fa8807b77ad67c948e732b8765ff8e5551c4e9c3",
+          "bytes": 162970,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/apertura-posterior-en-maquina-thumb.webp",
+          "output_sha256": "5e5f4e6c2e4bd81a64e125a8770e83079d6dc0bb309ef4dafddbafbbd0a38487",
+          "bytes": 15374,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "curl-con-barra": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "f1ce5293-bc53-4413-bd20-90d1ec65a116",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_070051_f1ce5293-bc53-4413-bd20-90d1ec65a116.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "2ce05dcc07abbdc7700dd86493a9b66e9d16f9da4453ce461b6bbac7aaa73033",
+          "input_sha256": "278787a53e412a26fca975784648988eb885e02ee3b6f03b376226dabf420d0e",
+          "output": "assets/exercises/higgsfield-selection/curl-con-barra-start.webp",
+          "output_sha256": "6a4dc34e3a6259d20b0e7e7a79ff389761d12389a2850385565d64099b1d2f9d",
+          "bytes": 122424,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "f1ce5293-bc53-4413-bd20-90d1ec65a116",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_070051_f1ce5293-bc53-4413-bd20-90d1ec65a116.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "2ce05dcc07abbdc7700dd86493a9b66e9d16f9da4453ce461b6bbac7aaa73033",
+          "input_sha256": "b87ccce1c2933e2283513f4ab20aa604e772d42066710b5c4f6ba18e58d87086",
+          "output": "assets/exercises/higgsfield-selection/curl-con-barra-end.webp",
+          "output_sha256": "53daaa4def8e7849dabc043c2920d6667abcf361e49a7a7a65ebfa3e508a2eaa",
+          "bytes": 123956,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/curl-con-barra-thumb.webp",
+          "output_sha256": "aff5b865a12014b6757b6e6197a95de53d3d6e6d165cf8de8e67b2084db17153",
+          "bytes": 13114,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "curl-con-mancuernas": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "17474944-ffa3-4dff-b14c-74d968f2dc1e",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_064557_17474944-ffa3-4dff-b14c-74d968f2dc1e.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "6992f14031baf1ef0cd288d8989a350485f9616e63d9e16b31b75dbfba4622f4",
+          "input_sha256": "7ff5be358b531c56ad7df9da78177a3c766d9267b309f46c1fb86786bca09a27",
+          "output": "assets/exercises/higgsfield-selection/curl-con-mancuernas-start.webp",
+          "output_sha256": "86f98aa0b7b400c088037433698f380c097a0f2147f4cde6311603f76413e92e",
+          "bytes": 119812,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "17474944-ffa3-4dff-b14c-74d968f2dc1e",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_064557_17474944-ffa3-4dff-b14c-74d968f2dc1e.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "6992f14031baf1ef0cd288d8989a350485f9616e63d9e16b31b75dbfba4622f4",
+          "input_sha256": "d3780a7f8436ec7ad83d1810d56d70b3348d3b7fb594327f84e80ff681e676d7",
+          "output": "assets/exercises/higgsfield-selection/curl-con-mancuernas-end.webp",
+          "output_sha256": "e9bedf296684ad26e7718791177fc619133f63cc314b936da95b02f98a2b275d",
+          "bytes": 118906,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/curl-con-mancuernas-thumb.webp",
+          "output_sha256": "018c213ec5e3e8fdc8947d0e4944546199970952f29eb38b35195dce7f4d74ba",
+          "bytes": 12600,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "curl-en-maquina": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "5b3405dc-a506-4776-83e4-6e71579ba5ad",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_072126_5b3405dc-a506-4776-83e4-6e71579ba5ad.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "f344d097b840ec955abdaa8528fcab5adb80441ff43b310ca714051ba7fb20d8",
+          "input_sha256": "ba95caff971e595f21e54240b238ccdb38f3fa4c024a67a91f222f908dd2e933",
+          "output": "assets/exercises/higgsfield-selection/curl-en-maquina-start.webp",
+          "output_sha256": "266e0a1aa8841460f295cb521da50146516e00c6d223def1f5e9c42ee6fdc84a",
+          "bytes": 166494,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "5b3405dc-a506-4776-83e4-6e71579ba5ad",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_072126_5b3405dc-a506-4776-83e4-6e71579ba5ad.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "f344d097b840ec955abdaa8528fcab5adb80441ff43b310ca714051ba7fb20d8",
+          "input_sha256": "518ce8fbd66e4c205748b599e1b9569fa8a4c1054848c3013bdcd2f8229a437e",
+          "output": "assets/exercises/higgsfield-selection/curl-en-maquina-end.webp",
+          "output_sha256": "1839231c196e62d9ceebd55df80443940497897e5e16d11e850c1196b21e2e12",
+          "bytes": 168938,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/curl-en-maquina-thumb.webp",
+          "output_sha256": "3bf1456b174148c67d5c69a6ff6f9fed1f80ce9b60fff1768c9b59df88c7b61a",
+          "bytes": 18234,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "curl-martillo": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "1d73a482-495b-4392-8e38-3a361b35a43e",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_065108_1d73a482-495b-4392-8e38-3a361b35a43e.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "b5c434f8960caa4aa95b7804d5ef02a2cf31119607d748346d81154faf5afad9",
+          "input_sha256": "9b52e9f053e8246200ecb264fde206224ff080ebe6a89d302d93d38078822f08",
+          "output": "assets/exercises/higgsfield-selection/curl-martillo-start.webp",
+          "output_sha256": "e40247c760913d598c612e36c09f521545eb413efd51e4b9528c8d2e0ca7410b",
+          "bytes": 101176,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "1d73a482-495b-4392-8e38-3a361b35a43e",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_065108_1d73a482-495b-4392-8e38-3a361b35a43e.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "b5c434f8960caa4aa95b7804d5ef02a2cf31119607d748346d81154faf5afad9",
+          "input_sha256": "bdc24ed42210ab02385a7c9fb759d346b375f880a9f62ea9b89efa3f8134ae20",
+          "output": "assets/exercises/higgsfield-selection/curl-martillo-end.webp",
+          "output_sha256": "2ae3b826f9a8833e51d0d732e47155530a515013d72056e94c49313ced48ba44",
+          "bytes": 102472,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/curl-martillo-thumb.webp",
+          "output_sha256": "067dbd11da0585724fcfac9e4ac1bd2dd31fd2910b13b45ccdc9977b2e12afe3",
+          "bytes": 11740,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "dominada-asistida": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "22420eaa-606a-4887-8015-730ccb10fcd0",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261205_044723_22420eaa-606a-4887-8015-730ccb10fcd0.webp",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "26354fe20f2d24c91b7c955fbbf976cae0f25aa566d071db8ffb28e6df2adab2",
+          "input_sha256": "03e8f19a31c507dff7272db177259e3977d7fe17f990b02abcfc696425df53b1",
+          "output": "assets/exercises/higgsfield-selection/dominada-asistida-start.webp",
+          "output_sha256": "b837ae27ef24cb1b812986d9b7405611301e7860a617a38de0ae148c87830006",
+          "bytes": 172016,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "22420eaa-606a-4887-8015-730ccb10fcd0",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261205_044723_22420eaa-606a-4887-8015-730ccb10fcd0.webp",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "26354fe20f2d24c91b7c955fbbf976cae0f25aa566d071db8ffb28e6df2adab2",
+          "input_sha256": "9274b514cf3be869683251a78d253415775537bb5432a814f90dbcfe8d7ee7e2",
+          "output": "assets/exercises/higgsfield-selection/dominada-asistida-end.webp",
+          "output_sha256": "56c1301a8c110c463b3b481caacad968c5c6e486defc609b893455622c9a25bb",
+          "bytes": 171176,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/dominada-asistida-thumb.webp",
+          "output_sha256": "ff85970729e8abc0632d7ef8f2c55a46e127375dcf4a1497de6ca34c3ba002f2",
+          "bytes": 18376,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "elevacion-de-talones-de-pie": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "6cfeb361-c961-46b0-a02f-231b22c42d9d",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_074532_6cfeb361-c961-46b0-a02f-231b22c42d9d.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "b7260178eade305cdf49a0ad0fc7947f8892ad2e1b9f5dedc7236db80aaaa6f7",
+          "input_sha256": "bce10681c52704e37da5e7db1f65fa2dbe498995244980910847ebf50ce4190a",
+          "output": "assets/exercises/higgsfield-selection/elevacion-de-talones-de-pie-start.webp",
+          "output_sha256": "885aada6529e93769dfac73d03e803ffbe4a4fd0ee9b88746cf2373d0e387635",
+          "bytes": 119750,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "6cfeb361-c961-46b0-a02f-231b22c42d9d",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_074532_6cfeb361-c961-46b0-a02f-231b22c42d9d.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "b7260178eade305cdf49a0ad0fc7947f8892ad2e1b9f5dedc7236db80aaaa6f7",
+          "input_sha256": "76317f8c12acd70150e7acf6ea4594f9375f01f8df2140983a4c95688acf24a5",
+          "output": "assets/exercises/higgsfield-selection/elevacion-de-talones-de-pie-end.webp",
+          "output_sha256": "a81ce7506eaa5aa9aa768b5234ccc91d6050c684baac768d556febe216aa22bd",
+          "bytes": 120498,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/elevacion-de-talones-de-pie-thumb.webp",
+          "output_sha256": "2960e4d88f8e9f0b55ea3cd280743b83bda22a275c856ff3687c564d8e153b6c",
+          "bytes": 11592,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "elevacion-lateral-con-mancuernas": {
+      "photos": {
+        "provisional": true,
+        "provisional_reason": "cgi-violeta",
+        "start": {
+          "verdict": "APROBAR CON RESERVA (CGI violeta)",
+          "generation_id": "1d521c31-a505-4172-93f0-92feac087355",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261004_161718_1d521c31-a505-4172-93f0-92feac087355.png",
+          "source_sha256": "67ce7ec899a15165f45d64cb8c5aeb48d55f96380133b31279e080615a9a8609",
+          "input_sha256": "e98095b8c3b89d3d88596c52a738ed21df10ef08c0254f1087dccdf859500d3c",
+          "output": "assets/exercises/higgsfield-selection/elevacion-lateral-con-mancuernas-start.webp",
+          "output_sha256": "447d24287f563a19cee883183a990114e4c4f8476acacd9352a203f76e2ec042",
+          "bytes": 66014,
+          "width": 1600,
+          "height": 905
+        },
+        "end": {
+          "verdict": "APROBAR CON RESERVA (CGI violeta)",
+          "generation_id": "a635d6ef-9e0e-41a0-a44d-289bc81dd49e",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261004_162509_a635d6ef-9e0e-41a0-a44d-289bc81dd49e.png",
+          "source_sha256": "6e692ed9601eab73352f265db51e9908a0728a587ad9ee63c9cda12114554cb4",
+          "input_sha256": "34c838be0037d21b53598826ad10622791a4b9e592db41f651952a2b2bdaefa7",
+          "output": "assets/exercises/higgsfield-selection/elevacion-lateral-con-mancuernas-end.webp",
+          "output_sha256": "a25d21fcada1e02a1954830715654b873b50b1e1c32fae59d84a0e048a4e833a",
+          "bytes": 73162,
+          "width": 1600,
+          "height": 905
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/elevacion-lateral-con-mancuernas-thumb.webp",
+          "output_sha256": "09b161e630b0454c42504bd72eb319de8e1bb2081ec9fb186cb78164b873ab70",
+          "bytes": 6358,
+          "width": 384,
+          "height": 217
+        }
+      }
+    },
+    "empuje-de-cadera-con-barra": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "8904d929-1e4e-43d4-957d-807da7acd6f3",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_062435_8904d929-1e4e-43d4-957d-807da7acd6f3.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "89ae6dc838caffd8eedc71374ca5f8e4ec7f90ddc9bea6e2b97eaebdce371f45",
+          "input_sha256": "ddb8520dfe39b4cd5592645e3424daeaefd03b32b1838e83e51d38ff4293d643",
+          "output": "assets/exercises/higgsfield-selection/empuje-de-cadera-con-barra-start.webp",
+          "output_sha256": "c443e966af72a64a5b9dfc9b6adbc7c33bf16cbdf0ad9313a3ebaa82b5b962c3",
+          "bytes": 124980,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "8904d929-1e4e-43d4-957d-807da7acd6f3",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_062435_8904d929-1e4e-43d4-957d-807da7acd6f3.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "89ae6dc838caffd8eedc71374ca5f8e4ec7f90ddc9bea6e2b97eaebdce371f45",
+          "input_sha256": "374386eb5c6186abfadae96aafb56d4614adbf821be9f252c0613cf509a2b33e",
+          "output": "assets/exercises/higgsfield-selection/empuje-de-cadera-con-barra-end.webp",
+          "output_sha256": "13dc87440f67186ba28f1d4a0789ea7c1badd5b3d8d84c566c43ee6b4c39ebda",
+          "bytes": 124544,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/empuje-de-cadera-con-barra-thumb.webp",
+          "output_sha256": "3010e3f04b92012a44710ec0475d39abff62f6a3f200c75eeb3eb4410abb392b",
+          "bytes": 12356,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "estiramiento-de-cadera-arrodillado": {
+      "photos": {
+        "provisional": true,
+        "provisional_reason": "diferencia-sutil",
+        "start": {
+          "verdict": "APROBAR CON RESERVA (diferencia sutil)",
+          "generation_id": "7556d71f-036f-4478-b7e2-48a63a909232",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_074533_7556d71f-036f-4478-b7e2-48a63a909232.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "9fa14f951b62256a0545b2fa9f3dd4fec8a90b707f7ae3cd1375832af9084b22",
+          "input_sha256": "4b393a6b1844476c3e5b9c4e2e45dbe88487eac62bacd2bec3250c5052c7ba7b",
+          "output": "assets/exercises/higgsfield-selection/estiramiento-de-cadera-arrodillado-start.webp",
+          "output_sha256": "35815146ac5d0c6070fe54d831e0b45d0ddcd7aec616ebfd503e1c3d1d6a1331",
+          "bytes": 136532,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR CON RESERVA (diferencia sutil)",
+          "generation_id": "7556d71f-036f-4478-b7e2-48a63a909232",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_074533_7556d71f-036f-4478-b7e2-48a63a909232.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "9fa14f951b62256a0545b2fa9f3dd4fec8a90b707f7ae3cd1375832af9084b22",
+          "input_sha256": "989454398c7514fdaae011201162bd3f04aed1c7b79c78dc481bc18a2ac33820",
+          "output": "assets/exercises/higgsfield-selection/estiramiento-de-cadera-arrodillado-end.webp",
+          "output_sha256": "63c586c5c3475c10710472ba534b56cc8666706bf8ab79a3300b9bafaba58b2c",
+          "bytes": 135734,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/estiramiento-de-cadera-arrodillado-thumb.webp",
+          "output_sha256": "2e855ead02335ccd52ca1d1878971e3d724f3be7bcbfcc35f38007c04885c8d0",
+          "bytes": 12872,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "extension-de-rodilla": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "26cfa797-6b6d-473f-895c-694f2a900657",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261205_044517_26cfa797-6b6d-473f-895c-694f2a900657.webp",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "2fd7df38412ceeb3b126559510bd1025fcdc66093009a62bfe4a3594479f2e0a",
+          "input_sha256": "c222502eb8e03017ebe31990979e71269af98557d0f8f8ed5a988d1d651e2ea2",
+          "output": "assets/exercises/higgsfield-selection/extension-de-rodilla-start.webp",
+          "output_sha256": "83a0834d78f461df5c8fbfb422ff35ec764adfdfd2b766978b9fd69de212cfa4",
+          "bytes": 170876,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "26cfa797-6b6d-473f-895c-694f2a900657",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261205_044517_26cfa797-6b6d-473f-895c-694f2a900657.webp",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "2fd7df38412ceeb3b126559510bd1025fcdc66093009a62bfe4a3594479f2e0a",
+          "input_sha256": "21bc06f7400d5180243e09e5cd866b908097a10fcb1a788de0137bcfc8958537",
+          "output": "assets/exercises/higgsfield-selection/extension-de-rodilla-end.webp",
+          "output_sha256": "1c4f66897e85434f03e977c8526cf45cdd40bd0307c9c3d683aceab001b98961",
+          "bytes": 176796,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/extension-de-rodilla-thumb.webp",
+          "output_sha256": "75a1f22b9b37f05ad8660a97698ca79441c40b13ddd9febcf4b26239a9fefb4a",
+          "bytes": 19030,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "extension-de-triceps-con-mancuerna": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "4c6e69d3-9046-4f4f-9b84-01734b0cd0f5",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_070050_4c6e69d3-9046-4f4f-9b84-01734b0cd0f5.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "cb940691d8f6340509e37e6bf43ae4b5c727b45864c3249183b5bf942a588160",
+          "input_sha256": "708ee01d4990f70fa4cb7d32e04f1b254986787f6b9117408524a84503218cad",
+          "output": "assets/exercises/higgsfield-selection/extension-de-triceps-con-mancuerna-start.webp",
+          "output_sha256": "0b94d172b52be681ea190505cf12e50ff35ad8aa69f689baac778e88c68d95b3",
+          "bytes": 111516,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "4c6e69d3-9046-4f4f-9b84-01734b0cd0f5",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_070050_4c6e69d3-9046-4f4f-9b84-01734b0cd0f5.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "cb940691d8f6340509e37e6bf43ae4b5c727b45864c3249183b5bf942a588160",
+          "input_sha256": "6d58bd19f54ad756933d08d2c8238fbd4f2e9a8c3181d4c784ab4f0f0ec827f4",
+          "output": "assets/exercises/higgsfield-selection/extension-de-triceps-con-mancuerna-end.webp",
+          "output_sha256": "648affa373ce4a00eddad00475e377c011215f9720ee3993742ac8ffbcfbba39",
+          "bytes": 107280,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/extension-de-triceps-con-mancuerna-thumb.webp",
+          "output_sha256": "21fb7dd454dabd1c9747bc9d98a2f47dae591066b0526a36916874774a943a1d",
+          "bytes": 11484,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "flexion-inclinada": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "8d695fed-aad3-42d2-96c5-e721e94cd696",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_064558_8d695fed-aad3-42d2-96c5-e721e94cd696.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "83cae9c5524cc5224e47d104db7509fd2fe5b316404dba5bb98d15121ad5f0a2",
+          "input_sha256": "007ca9eb157fab0781eddb752601c43c4aaf31794864f322b34ec2fcb076f930",
+          "output": "assets/exercises/higgsfield-selection/flexion-inclinada-start.webp",
+          "output_sha256": "166b96c5677e1be69ba28d8a8566e5fef1fd60f431b9451edf45b10edf98a2bd",
+          "bytes": 133492,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "8d695fed-aad3-42d2-96c5-e721e94cd696",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_064558_8d695fed-aad3-42d2-96c5-e721e94cd696.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "83cae9c5524cc5224e47d104db7509fd2fe5b316404dba5bb98d15121ad5f0a2",
+          "input_sha256": "77fb326e9f275d03fb4255a69e8f12254fa4357c383c92158b79c39522b65f8c",
+          "output": "assets/exercises/higgsfield-selection/flexion-inclinada-end.webp",
+          "output_sha256": "2353a403c4646b9b7d3b7ae06ef47ab1e18ffc5e32dd34ea8e273600dcf5529c",
+          "bytes": 128924,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/flexion-inclinada-thumb.webp",
+          "output_sha256": "753c4274aac9aa7221588e4ef5b8c44db60169a92a18f233c0ef0018255b6114",
+          "bytes": 13918,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "jalon-al-pecho-en-maquina": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "31469b6b-c836-4b6e-b83e-051d7b0866c5",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_083246_31469b6b-c836-4b6e-b83e-051d7b0866c5.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "af0021c87ed367024bbda5c91d5984c791eff8ddf3477fdccd8d6a65b6cd7c54",
+          "input_sha256": "901cdeca691c7c286414e2eb5e1395e977c82cfbd8d9cf228b2aea1e11f5551f",
+          "output": "assets/exercises/higgsfield-selection/jalon-al-pecho-en-maquina-start.webp",
+          "output_sha256": "87dcac22c591a3731a601d7cd3c75ccb7e7b408f7bed879e009fef7938308786",
+          "bytes": 163664,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "31469b6b-c836-4b6e-b83e-051d7b0866c5",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_083246_31469b6b-c836-4b6e-b83e-051d7b0866c5.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "af0021c87ed367024bbda5c91d5984c791eff8ddf3477fdccd8d6a65b6cd7c54",
+          "input_sha256": "cba9eca67edc7197396e14b3625954a15c3065fc5a3dcbd86256005886abd126",
+          "output": "assets/exercises/higgsfield-selection/jalon-al-pecho-en-maquina-end.webp",
+          "output_sha256": "c77e78a68e5c6d9f0aa023c3e996daf875531e0024a07b5b1df52e18b98ea95a",
+          "bytes": 161586,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/jalon-al-pecho-en-maquina-thumb.webp",
+          "output_sha256": "8c4b891059262ceac80074fb7a8a830090cebc4e2226d641a27fc6727a9f636c",
+          "bytes": 17834,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "levantamiento-en-w": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "99e92eba-cab8-4d52-85ec-712305fae924",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_091508_99e92eba-cab8-4d52-85ec-712305fae924.png",
+          "extraction": "diptico: mitad ARRIBA",
+          "source_sha256": "65b3450a8dc616fa30f6edee74cc71b7e3f10b704e99605ea63fd87c5c0ace27",
+          "input_sha256": "83fbcca88f351e9b64d7b8914e298790b55d9fbd3a2bfffdf956f690c2f4f692",
+          "output": "assets/exercises/higgsfield-selection/levantamiento-en-w-start.webp",
+          "output_sha256": "aa8ad2fcb5d5de0980bc1bdbdf128b6e866be04915e0009a68ee02c9db935dfd",
+          "bytes": 119296,
+          "width": 1600,
+          "height": 527
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "99e92eba-cab8-4d52-85ec-712305fae924",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_091508_99e92eba-cab8-4d52-85ec-712305fae924.png",
+          "extraction": "diptico: mitad ABAJO",
+          "source_sha256": "65b3450a8dc616fa30f6edee74cc71b7e3f10b704e99605ea63fd87c5c0ace27",
+          "input_sha256": "da1dffc2457d6a6a1e0ea37e2f0b6d5786fca10ec7cb54fc28a074b3d17665c6",
+          "output": "assets/exercises/higgsfield-selection/levantamiento-en-w-end.webp",
+          "output_sha256": "775c83d4c693d9a19cff68a7e24e49e471e57dd135d48eaf9044b19414065c9c",
+          "bytes": 120446,
+          "width": 1600,
+          "height": 527
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/levantamiento-en-w-thumb.webp",
+          "output_sha256": "7d3046e1278458c249377817269bbfb59647206886635814c7e8dc3e0a4d090b",
+          "bytes": 8422,
+          "width": 384,
+          "height": 126
+        }
+      }
+    },
+    "prensa-de-piernas": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "8ee8c098-0d17-4aa8-9ebc-b467e1005212",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_093031_8ee8c098-0d17-4aa8-9ebc-b467e1005212.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "d72c7de4a7b310ace5be1bce0add98745d8ca340870f9d1d53ef8c00051918b3",
+          "input_sha256": "e47236afe02336e57f8e3c3d4f11cee88ba1302237fd5da8e399ba02ade41405",
+          "output": "assets/exercises/higgsfield-selection/prensa-de-piernas-start.webp",
+          "output_sha256": "322279d04a4f27ca2b90e140b1a86dbad89b00b038a2cdf765b233dd29ae298e",
+          "bytes": 157036,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "8ee8c098-0d17-4aa8-9ebc-b467e1005212",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_093031_8ee8c098-0d17-4aa8-9ebc-b467e1005212.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "d72c7de4a7b310ace5be1bce0add98745d8ca340870f9d1d53ef8c00051918b3",
+          "input_sha256": "fc0d551b76d3c62cb1ad6e7dfde2fd22d2168659005c20eebd275ab6cc720949",
+          "output": "assets/exercises/higgsfield-selection/prensa-de-piernas-end.webp",
+          "output_sha256": "77c713970e2c21e521601857661491f94d0fcd2e1f7e317b8c61c28d8de82b1b",
+          "bytes": 157842,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/prensa-de-piernas-thumb.webp",
+          "output_sha256": "90529064d9469ce86824e608f472ee1e0ac049094d9e723d79c7370362cfe42e",
+          "bytes": 18622,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "press-de-hombros-con-mancuernas": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "db01f6ac-be9b-4d27-b895-9c3eb5ee0496",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_064559_db01f6ac-be9b-4d27-b895-9c3eb5ee0496.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "ecf4464167c60d0477d0792332c75bc8707a607df26adb71bed1b31f4c7fb58f",
+          "input_sha256": "3c5abea139e454a621d2c92eb03e3cb804e50471ae220fb904980d59d808f155",
+          "output": "assets/exercises/higgsfield-selection/press-de-hombros-con-mancuernas-start.webp",
+          "output_sha256": "fa22ce2ce28ec5d26b97daafb2b470060d009b207c0a717a897e06a0919f44d9",
+          "bytes": 135244,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "db01f6ac-be9b-4d27-b895-9c3eb5ee0496",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_064559_db01f6ac-be9b-4d27-b895-9c3eb5ee0496.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "ecf4464167c60d0477d0792332c75bc8707a607df26adb71bed1b31f4c7fb58f",
+          "input_sha256": "c4529e0f315187e69b47a4e590d30351c5f65b0baa627205519c1fd0ee0d3889",
+          "output": "assets/exercises/higgsfield-selection/press-de-hombros-con-mancuernas-end.webp",
+          "output_sha256": "17600285207c159f2b0ce3d08095dcb496faa241cb6b070f09649c0a8f05d1fe",
+          "bytes": 137904,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/press-de-hombros-con-mancuernas-thumb.webp",
+          "output_sha256": "240fd2d4b9cdce4596865db961fd61f02974e74923dc67a053f29996c12fcf24",
+          "bytes": 14926,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "press-de-hombros-en-maquina": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "4d18627d-10e6-4021-9254-1f504d167fdf",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261205_044517_4d18627d-10e6-4021-9254-1f504d167fdf.webp",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "d6fc90fd9f0d8b454cfe36ba485b0b09fb79b17eda855b71db7a9c3858f69e08",
+          "input_sha256": "a7f3b50b56cc1c803ad3cdd567f31cdf15fca59cf6c7147a261c723047a6d779",
+          "output": "assets/exercises/higgsfield-selection/press-de-hombros-en-maquina-start.webp",
+          "output_sha256": "334c63c927e6fabf04b762d84b685253a91d3e5ec1a836bf757d7907816039d1",
+          "bytes": 207926,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "4d18627d-10e6-4021-9254-1f504d167fdf",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261205_044517_4d18627d-10e6-4021-9254-1f504d167fdf.webp",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "d6fc90fd9f0d8b454cfe36ba485b0b09fb79b17eda855b71db7a9c3858f69e08",
+          "input_sha256": "2ca97af0bb834c9abd08a5a871a7b92c8744d8c292067ec4b39ae34ca49a825d",
+          "output": "assets/exercises/higgsfield-selection/press-de-hombros-en-maquina-end.webp",
+          "output_sha256": "c04fd8171eb3a64adfa87d4b1c67c9a45a70cdd8b483a4c525c6963a0750753c",
+          "bytes": 222290,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/press-de-hombros-en-maquina-thumb.webp",
+          "output_sha256": "6f98283e749e17d5f86cf37c8143fbb445e466d7d8cdcb1b22b05d4e1639e3a0",
+          "bytes": 21202,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "press-de-pecho-en-el-piso": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "5ce513bd-db51-4b32-867e-b6bcdd063a2f",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_062852_5ce513bd-db51-4b32-867e-b6bcdd063a2f.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "f21d476cd50661323f44861c3387d4b75461c6339e4c9cfa17478cd891663db3",
+          "input_sha256": "8fdaf4cae321f827871721ae5471867c4ca256e84ad9f07811f5ff2892659a34",
+          "output": "assets/exercises/higgsfield-selection/press-de-pecho-en-el-piso-start.webp",
+          "output_sha256": "23c53922416713561de538130ec25ff08fd11ff1c4afd2a137c914d0b66a5923",
+          "bytes": 98316,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "5ce513bd-db51-4b32-867e-b6bcdd063a2f",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_062852_5ce513bd-db51-4b32-867e-b6bcdd063a2f.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "f21d476cd50661323f44861c3387d4b75461c6339e4c9cfa17478cd891663db3",
+          "input_sha256": "a94db9f063e115549487e47959178b8200f59c43e5e633257b884ce8439e0bb6",
+          "output": "assets/exercises/higgsfield-selection/press-de-pecho-en-el-piso-end.webp",
+          "output_sha256": "744cc88b31c1c048df4e2982b1d6fe981d06e629258afab5360cac179ec23229",
+          "bytes": 92870,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/press-de-pecho-en-el-piso-thumb.webp",
+          "output_sha256": "02f5d91111aea06bb54b6050b815fce25b1c3f24053b9e9fbbb440f988c5277b",
+          "bytes": 10706,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "press-de-pecho-en-maquina": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "ca4e8a30-7c26-4ded-b0b3-ddca33a42b83",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261205_044723_ca4e8a30-7c26-4ded-b0b3-ddca33a42b83.webp",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "bde9fe09ed95e6cad4b1da50c544ff708db263f2935b61dc3116e693131f2697",
+          "input_sha256": "fea227929d72b91b873a3ecda6227e98015906562fa5d9e2927a0f9f060a33fd",
+          "output": "assets/exercises/higgsfield-selection/press-de-pecho-en-maquina-start.webp",
+          "output_sha256": "7edaf92b6ede4d5da51a2f3e90353989cfd691d6d22aeb15f12b304ec3ae3bdc",
+          "bytes": 223742,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "ca4e8a30-7c26-4ded-b0b3-ddca33a42b83",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261205_044723_ca4e8a30-7c26-4ded-b0b3-ddca33a42b83.webp",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "bde9fe09ed95e6cad4b1da50c544ff708db263f2935b61dc3116e693131f2697",
+          "input_sha256": "b7510267cbc55f2167cae08863a8aae22bd95625ade01d011f5ff38948b641f0",
+          "output": "assets/exercises/higgsfield-selection/press-de-pecho-en-maquina-end.webp",
+          "output_sha256": "4359669ec44abfbcf9387762849e005d1bb6c6f584a4c495d4989aeccc1121a2",
+          "bytes": 217130,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/press-de-pecho-en-maquina-thumb.webp",
+          "output_sha256": "7bab5e100095d867bd06b8cd3a665f81f83e685d75670fadc06e29ab9e77ebf8",
+          "bytes": 22456,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "puente-con-mancuerna": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "8746a2dc-ef2a-4185-a208-edadd488940d",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_062852_8746a2dc-ef2a-4185-a208-edadd488940d.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "32f99beccec65c2ee93284bba623c2017e946c64645d53ea18cf759d10f15402",
+          "input_sha256": "7123a2fe5a1cc07a7e6c57187a4234442fa91ac035ada714bc14f97e28bc3a65",
+          "output": "assets/exercises/higgsfield-selection/puente-con-mancuerna-start.webp",
+          "output_sha256": "d57c53711ff89aa110ff2cd4ee1d557263a0044c64c85e1acfc3374de7ef3a2c",
+          "bytes": 90176,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "8746a2dc-ef2a-4185-a208-edadd488940d",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_062852_8746a2dc-ef2a-4185-a208-edadd488940d.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "32f99beccec65c2ee93284bba623c2017e946c64645d53ea18cf759d10f15402",
+          "input_sha256": "7475cc57607312491041380368abb37c5fba030161d410ca332a0ffe3686ae9c",
+          "output": "assets/exercises/higgsfield-selection/puente-con-mancuerna-end.webp",
+          "output_sha256": "be183c7c3c98fbcdbda8e33929abdbe24daf14380a8de0e97ea9307fa418502b",
+          "bytes": 90296,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/puente-con-mancuerna-thumb.webp",
+          "output_sha256": "103a125a7781825bdde4f8abc57da9d102b2f3ba80cca0118e0ef17fd25f2289",
+          "bytes": 8720,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "remo-a-una-mano": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "5283c1bb-5619-4d3c-8ccb-a1a485afc54c",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_070051_5283c1bb-5619-4d3c-8ccb-a1a485afc54c.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "e998409c55e0efbfba33106b69f7627dd767640f454e50eb55ae881b2a775b0e",
+          "input_sha256": "d71a352a3742209f23e00b5bc16fe630b388a180ba487759305e0879e62e7010",
+          "output": "assets/exercises/higgsfield-selection/remo-a-una-mano-start.webp",
+          "output_sha256": "49da4a90f48e5e4aa41752e39f230aa72304581d64c22d4d6e82ac08e5495d17",
+          "bytes": 155206,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "5283c1bb-5619-4d3c-8ccb-a1a485afc54c",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_070051_5283c1bb-5619-4d3c-8ccb-a1a485afc54c.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "e998409c55e0efbfba33106b69f7627dd767640f454e50eb55ae881b2a775b0e",
+          "input_sha256": "4e158cc85931fbd0828c49ce950eb728ea859df66aa64f8e31f08911c4ccf0ef",
+          "output": "assets/exercises/higgsfield-selection/remo-a-una-mano-end.webp",
+          "output_sha256": "443b907605f57cccd1e6a366562c3c7278ae6fd1fd0ee4b27bc573b52b786160",
+          "bytes": 149084,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/remo-a-una-mano-thumb.webp",
+          "output_sha256": "9e8b7c16d6f3156cad63e231030f9c8e50311964660d72a89ede3f3344d008c7",
+          "bytes": 15990,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "remo-con-barra": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "7b0d0867-8fb3-4bbe-97b2-76790615c074",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_070050_7b0d0867-8fb3-4bbe-97b2-76790615c074.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "96ecef463c3f1c239d3a3a99b64bf876b1bef7a8a52d9bd502e5bcc86ef49929",
+          "input_sha256": "a3d37f9fd28b7e1712c55a60e09bdba7023d440f23a62ba8e9af56b6334212bb",
+          "output": "assets/exercises/higgsfield-selection/remo-con-barra-start.webp",
+          "output_sha256": "16624bfcac937ce3fd67cc92febf24086a69f831c067a9479b7aacd59107e817",
+          "bytes": 138718,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "7b0d0867-8fb3-4bbe-97b2-76790615c074",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_070050_7b0d0867-8fb3-4bbe-97b2-76790615c074.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "96ecef463c3f1c239d3a3a99b64bf876b1bef7a8a52d9bd502e5bcc86ef49929",
+          "input_sha256": "026512f0c113e819cac26d32fcb7dbf1dba7d9d4b3cbbe7641887440044bf197",
+          "output": "assets/exercises/higgsfield-selection/remo-con-barra-end.webp",
+          "output_sha256": "8583ed584041f7f9555e1acf11e9b66f9ef84b536c35167d7ff2e049d4463626",
+          "bytes": 134630,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/remo-con-barra-thumb.webp",
+          "output_sha256": "6abb6c99e8746f549053ceb83419eda9c5dbd61495d24c1eb47791aec765b04d",
+          "bytes": 14340,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "remo-en-maquina-de-aire": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "7dcf7d6f-ff21-42eb-9f74-7b1812d5f639",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_083246_7dcf7d6f-ff21-42eb-9f74-7b1812d5f639.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "5f9e3f1edb90491048f9726fa606b93af19df18c9631c464406aa289464e90d8",
+          "input_sha256": "b61deb4f43152acdfb8ea62428c1abcf87ca5e23ff57601bc54fc8cf36c8150d",
+          "output": "assets/exercises/higgsfield-selection/remo-en-maquina-de-aire-start.webp",
+          "output_sha256": "704ee78e21b934db952233a809b5ebfbfe58a10b7842aee03668465a2e540f80",
+          "bytes": 142568,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "7dcf7d6f-ff21-42eb-9f74-7b1812d5f639",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_083246_7dcf7d6f-ff21-42eb-9f74-7b1812d5f639.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "5f9e3f1edb90491048f9726fa606b93af19df18c9631c464406aa289464e90d8",
+          "input_sha256": "5254428a8a1bd80cc0ff14f96dd089353170596f706378bda1f52daf8bd68685",
+          "output": "assets/exercises/higgsfield-selection/remo-en-maquina-de-aire-end.webp",
+          "output_sha256": "55f077128ad5241d2f33354007ffcf5a8d59bc43b36aec937e23d9f79b03fc0e",
+          "bytes": 141018,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/remo-en-maquina-de-aire-thumb.webp",
+          "output_sha256": "ddea44a0afe927866db733d44129fd3e310c047c0fdb708a11ced14c4a8cb747",
+          "bytes": 13942,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "sentadilla-goblet": {
+      "photos": {
+        "provisional": true,
+        "provisional_reason": "cgi-violeta",
+        "start": {
+          "verdict": "APROBAR CON RESERVA (CGI violeta)",
+          "generation_id": "8fdc6852-87da-4104-a254-a39b83d98864",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261004_160350_8fdc6852-87da-4104-a254-a39b83d98864.png",
+          "source_sha256": "968d240d65d1ddc2397b62e7a6d0a972e806bb1343e45775bc8fecaa976e4960",
+          "input_sha256": "a6f609925ab6e8ac6f87c9a6a50fa342b78c8334c61d4d239fa5514b3a1102f0",
+          "output": "assets/exercises/higgsfield-selection/sentadilla-goblet-start.webp",
+          "output_sha256": "0b8f50f4513a4ef019b2b0afb959fa6d70cf07bc0a5521c3f6788994283a1a9a",
+          "bytes": 55974,
+          "width": 1600,
+          "height": 905
+        },
+        "end": {
+          "verdict": "APROBAR CON RESERVA (CGI violeta)",
+          "generation_id": "db34284c-1129-4021-ba86-e8c53abd7c61",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261004_160639_db34284c-1129-4021-ba86-e8c53abd7c61.png",
+          "source_sha256": "b40f00f9fb12cbdc0a01a90b5c16d8706a9d1700711f95261319a2de23596925",
+          "input_sha256": "3e5de375f118731b8aa082fd87ace0241086e30ef74042770a97b796fc367309",
+          "output": "assets/exercises/higgsfield-selection/sentadilla-goblet-end.webp",
+          "output_sha256": "4318fa5ebf2107a3b37e95230ec1e8fd6c9f2de2c329afd1c2186eb2256a9681",
+          "bytes": 60672,
+          "width": 1600,
+          "height": 905
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/sentadilla-goblet-thumb.webp",
+          "output_sha256": "3dfe278fed5c12a363d3581b5847afb908acad70973edddf947c3d44c6c7991a",
+          "bytes": 5210,
+          "width": 384,
+          "height": 217
+        }
+      }
+    },
+    "zancada-hacia-atras": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "e7c3fccc-3d49-42e2-af52-f96f4e479483",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_084556_e7c3fccc-3d49-42e2-af52-f96f4e479483.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "a3fca40b66daf356f974db787c9a401f939f0ed0976141553f00f0790b8ec30f",
+          "input_sha256": "6b43e568b73efb7eccb7faf23a78bd707468f596fa3f7153db82d2305bf5a0bf",
+          "output": "assets/exercises/higgsfield-selection/zancada-hacia-atras-start.webp",
+          "output_sha256": "a7a685a7f365a3fdd3f257747b9e935af8777662e88c8f12d3f605e39d5db333",
+          "bytes": 117086,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "e7c3fccc-3d49-42e2-af52-f96f4e479483",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_084556_e7c3fccc-3d49-42e2-af52-f96f4e479483.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "a3fca40b66daf356f974db787c9a401f939f0ed0976141553f00f0790b8ec30f",
+          "input_sha256": "57371b8c6dd62b07c9762ed6da472427886da5dad85023838a88a0174cd0689c",
+          "output": "assets/exercises/higgsfield-selection/zancada-hacia-atras-end.webp",
+          "output_sha256": "6ba32f84ae01f7e7ec73e715de6c1c1479dd1045eb2ebb3dc697fe82a219f4f6",
+          "bytes": 118708,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/zancada-hacia-atras-thumb.webp",
+          "output_sha256": "4d09fa40cae1354e751ee1f958182935cc81a8ed70b79121fc3c1153de7e6f89",
+          "bytes": 11864,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "press-cerrado-con-barra": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "d7233944-7246-453a-a867-4464b40132b6",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_063000_d7233944-7246-453a-a867-4464b40132b6.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "337f6d8629b77a6e5b41f11ad9a539cb9cf890dc34c8bfda81769a8932635a02",
+          "input_sha256": "566e9ea6f5b5ce49a40b93a32c9e73e6848f6e56a3aeaf37677df03f0935f704",
+          "output": "assets/exercises/higgsfield-selection/press-cerrado-con-barra-start.webp",
+          "output_sha256": "0d2dc6bbefa5e6bfb1ee63392f88834ad039a955b96e5cfb67db56200f3b5a9e",
+          "bytes": 152174,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "d7233944-7246-453a-a867-4464b40132b6",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_063000_d7233944-7246-453a-a867-4464b40132b6.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "337f6d8629b77a6e5b41f11ad9a539cb9cf890dc34c8bfda81769a8932635a02",
+          "input_sha256": "7bcc763e7fb741f760a00558837dd7fee93932e5cf09331ce3f1e2ef70270e74",
+          "output": "assets/exercises/higgsfield-selection/press-cerrado-con-barra-end.webp",
+          "output_sha256": "69bad1eca5fd91e61550519a8f8fb4eac36f6d908be0fbc190374c75cc4655c0",
+          "bytes": 142658,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/press-cerrado-con-barra-thumb.webp",
+          "output_sha256": "7a69c5fd0b8bbc455b09af9b0e0a7f5a8a92ba3d4e1f60f321379a3bba766ce5",
+          "bytes": 17164,
+          "width": 287,
+          "height": 384
+        }
+      },
+      "video": {
+        "verdict": "APROBAR CON RESERVA (CGI violeta): ciclo visible, cuerpo entero, >=720p",
+        "provisional": true,
+        "provisional_reason": "cgi-violeta",
+        "generation_id": "2b7b092d-217e-4dc6-acf9-6dbdf4b6cfe9",
+        "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261130_050116_2b7b092d-217e-4dc6-acf9-6dbdf4b6cfe9.mp4",
+        "source_sha256": "8ba7620b2551d6b794295075b4444e97628ae1ede536d3b294c21206d5e2d94c",
+        "input_sha256": "8ba7620b2551d6b794295075b4444e97628ae1ede536d3b294c21206d5e2d94c",
+        "output": "assets/exercises/higgsfield-selection/videos/press-cerrado-con-barra.mp4",
+        "output_sha256": "597fe0081c254e9ab77752726d28c72e9245aadd4dea62fcdf753ce7034845c6",
+        "bytes": 500822,
+        "width": 1280,
+        "height": 720,
+        "duration": 5.041667,
+        "poster": {
+          "output": "assets/exercises/higgsfield-selection/posters/press-cerrado-con-barra.webp",
+          "output_sha256": "0f7aed6d3da91de8647a0f24798904b73bc7ca9d795939cc8eb1561284039fc1",
+          "bytes": 65380,
+          "width": 1280,
+          "height": 720
+        },
+        "list_thumb": {
+          "output": "assets/exercises/higgsfield-selection/video-thumbs/press-cerrado-con-barra.webp",
+          "output_sha256": "9ca577f51313626bc7cf4cfcdfe3469547fc32ce82f0676975f4f69c26cc991b",
+          "bytes": 18168,
+          "width": 336,
+          "height": 336
+        }
+      }
+    },
+    "press-plano-con-barra": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "0d4bdadd-43be-4302-bf4d-27f31cb03cbf",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261205_044428_0d4bdadd-43be-4302-bf4d-27f31cb03cbf.webp",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "2f65578bd2d3a0bc1ccf03c81ada54ba6209cc7b6000f8db8a1a394d8f5ee962",
+          "input_sha256": "2b7566fb256fbb80de05d2f5408085ebec491cf3f3baf8ac8d43e9dc4e32e2aa",
+          "output": "assets/exercises/higgsfield-selection/press-plano-con-barra-start.webp",
+          "output_sha256": "14d79db90f711f07139a29e0fde4428a2ffb4fd85c23ffd1fa9aebf60fcf6183",
+          "bytes": 228464,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "0d4bdadd-43be-4302-bf4d-27f31cb03cbf",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261205_044428_0d4bdadd-43be-4302-bf4d-27f31cb03cbf.webp",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "2f65578bd2d3a0bc1ccf03c81ada54ba6209cc7b6000f8db8a1a394d8f5ee962",
+          "input_sha256": "21970a15b4d392b2a63a1c106530c873b8cd172cdae91c81b2f8b47bfa49e174",
+          "output": "assets/exercises/higgsfield-selection/press-plano-con-barra-end.webp",
+          "output_sha256": "0d1ceb4af39e3e4ffa900a957a3a265cb4485190c48d55136b8232ce12a6b00a",
+          "bytes": 219466,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/press-plano-con-barra-thumb.webp",
+          "output_sha256": "33bac3002175a0b4be08a7b7e18035ce6dd2b112b6a9ac90cad3f5e3f098e3eb",
+          "bytes": 19710,
+          "width": 287,
+          "height": 384
+        }
+      },
+      "video": {
+        "verdict": "APROBAR: ciclo completo, cuerpo entero, 1080p, personaje fotorrealista",
+        "provisional": false,
+        "generation_id": "5a6c2a26-17e2-46d6-88eb-5e70589dec1f",
+        "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261205_044451_5a6c2a26-17e2-46d6-88eb-5e70589dec1f.mp4",
+        "source_sha256": "cd04b7dbf16e67b2e1556769faeaba02b3f512fc9a7849cde3d3b8636736fd69",
+        "input_sha256": "cd04b7dbf16e67b2e1556769faeaba02b3f512fc9a7849cde3d3b8636736fd69",
+        "output": "assets/exercises/higgsfield-selection/videos/press-plano-con-barra.mp4",
+        "output_sha256": "1fafb4946344054927410a9b9813a470940bd30262e860aec9f231f4b8e8a574",
+        "bytes": 493848,
+        "width": 1280,
+        "height": 720,
+        "duration": 5.2,
+        "poster": {
+          "output": "assets/exercises/higgsfield-selection/posters/press-plano-con-barra.webp",
+          "output_sha256": "cfb3fa45e88c9459a518465751a4076eb67515a9382674192b767756518f36e3",
+          "bytes": 59760,
+          "width": 1280,
+          "height": 720
+        },
+        "list_thumb": {
+          "output": "assets/exercises/higgsfield-selection/video-thumbs/press-plano-con-barra.webp",
+          "output_sha256": "dd447550f3128e785965912acf7af4b81b294d66f5973fe2b9ed9116c9969b0a",
+          "bytes": 17870,
+          "width": 336,
+          "height": 336
+        }
+      }
+    },
+    "caminata-con-mancuernas": {
+      "video": {
+        "verdict": "APROBAR: ciclo completo, cuerpo entero, 1080p, personaje fotorrealista",
+        "provisional": false,
+        "generation_id": "69a6e9f1-8f2e-4d36-adf8-69b29c98dc1e",
+        "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261206_005107_69a6e9f1-8f2e-4d36-adf8-69b29c98dc1e.mp4",
+        "source_sha256": "d9ab9b2eb74f4ea421a6d04b98fef59710413a8f0aec3aee65ecc2524dff0c20",
+        "input_sha256": "d9ab9b2eb74f4ea421a6d04b98fef59710413a8f0aec3aee65ecc2524dff0c20",
+        "output": "assets/exercises/higgsfield-selection/videos/caminata-con-mancuernas.mp4",
+        "output_sha256": "7653c3fb67b79f132b3a702e404737c273b831494bfada47d886e795af344c20",
+        "bytes": 366962,
+        "width": 1280,
+        "height": 720,
+        "duration": 7.12,
+        "poster": {
+          "output": "assets/exercises/higgsfield-selection/posters/caminata-con-mancuernas.webp",
+          "output_sha256": "58e02aa1ea3d346c23bf76b9b6d9504fb9d9613e1e02571e897da795c51c16ce",
+          "bytes": 24340,
+          "width": 1280,
+          "height": 720
+        },
+        "list_thumb": {
+          "output": "assets/exercises/higgsfield-selection/video-thumbs/caminata-con-mancuernas.webp",
+          "output_sha256": "5f1847b522f3ce327f2d6d3231df7132417e3bb3280ab5b40c9a989c1ee5b429",
+          "bytes": 6742,
+          "width": 336,
+          "height": 336
+        }
+      }
+    },
+    "estiramiento-de-pecho-en-marco": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "920c6e41-d35b-4bcf-8121-0e32c85610db",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_074535_920c6e41-d35b-4bcf-8121-0e32c85610db.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "56a00341206834ccbde50f9f56a50cef5a2edf6356f2f07d219f40dba6e1e1c2",
+          "input_sha256": "f907d1aa3eeb70eb659a1efbc17b8032918a648f19297c3020b24cb610187d96",
+          "output": "assets/exercises/higgsfield-selection/estiramiento-de-pecho-en-marco-start.webp",
+          "output_sha256": "8ceca7cdeb1d67cb866c2b475ae473ebf8120e36245807357fb84eb943cca846",
+          "bytes": 127890,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "920c6e41-d35b-4bcf-8121-0e32c85610db",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_074535_920c6e41-d35b-4bcf-8121-0e32c85610db.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "56a00341206834ccbde50f9f56a50cef5a2edf6356f2f07d219f40dba6e1e1c2",
+          "input_sha256": "6efd89407b6de5bc3195e0661f1ff97e0efb4824e8020702e0fb7e93e81e6d6b",
+          "output": "assets/exercises/higgsfield-selection/estiramiento-de-pecho-en-marco-end.webp",
+          "output_sha256": "49e61942083a2bc714f931876a19b8f32a15b02457bcc61cbf068570b464563b",
+          "bytes": 130620,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/estiramiento-de-pecho-en-marco-thumb.webp",
+          "output_sha256": "f7dda3e1154b75ee57fcc7ab3e6345f2136e592761d55347d50e26d2e829473f",
+          "bytes": 12598,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "jumping_jack": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "a94c4437-19ad-4e7d-b661-c22c68f504e9",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_074532_a94c4437-19ad-4e7d-b661-c22c68f504e9.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "3df6ba4de666fdc7a69b2b7c159a904f82fd07a47901ec012992b890ca857695",
+          "input_sha256": "9047e45412223bfb43c8ef82ca8ee15db8379e42b5e7df62801250832f59ac4d",
+          "output": "assets/exercises/higgsfield-selection/jumping_jack-start.webp",
+          "output_sha256": "e06332455322297fac9b6fbbbe48a7f56ca7523fbf8da2971a2de1b6f66eaae1",
+          "bytes": 113632,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "a94c4437-19ad-4e7d-b661-c22c68f504e9",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_074532_a94c4437-19ad-4e7d-b661-c22c68f504e9.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "3df6ba4de666fdc7a69b2b7c159a904f82fd07a47901ec012992b890ca857695",
+          "input_sha256": "997efc117c0751a1a9da3308fa327c4a948d35f6295d9f8ad06d38b817ea37a6",
+          "output": "assets/exercises/higgsfield-selection/jumping_jack-end.webp",
+          "output_sha256": "bac266ee0c86e537c9c50df15b69bbfed13f75abce41659727078ec46999099c",
+          "bytes": 121958,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/jumping_jack-thumb.webp",
+          "output_sha256": "788b2fae79f34af7449b6f37ec85e7e80e4a83c1e31871057813771e50b2f1b5",
+          "bytes": 11042,
+          "width": 287,
+          "height": 384
+        }
+      },
+      "video": {
+        "verdict": "APROBAR: ciclo completo, cuerpo entero, 1080p, personaje fotorrealista",
+        "provisional": false,
+        "generation_id": "444ec5f9-aafd-4367-90cf-f9bffd784662",
+        "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261206_004747_444ec5f9-aafd-4367-90cf-f9bffd784662.mp4",
+        "source_sha256": "bc86befb4e99e467664616faaf733bb18f3f66d861e6c04bdf3a9b3dc7b10a02",
+        "input_sha256": "bc86befb4e99e467664616faaf733bb18f3f66d861e6c04bdf3a9b3dc7b10a02",
+        "output": "assets/exercises/higgsfield-selection/videos/jumping_jack.mp4",
+        "output_sha256": "6cbfd4bbb05c9ef6b840ceec2c2faecad138d59e6cc36a218e2db99564d25738",
+        "bytes": 541649,
+        "width": 1280,
+        "height": 720,
+        "duration": 6.16,
+        "poster": {
+          "output": "assets/exercises/higgsfield-selection/posters/jumping_jack.webp",
+          "output_sha256": "a05e637dbd61099c682f2651f888c66cb75e191cda64310f313950a13a99ad81",
+          "bytes": 26612,
+          "width": 1280,
+          "height": 720
+        },
+        "list_thumb": {
+          "output": "assets/exercises/higgsfield-selection/video-thumbs/jumping_jack.webp",
+          "output_sha256": "8d1ffbdebaa6de48acb1f16135a446ac3d6f6a0870ea396dca0bc219873f511e",
+          "bytes": 8296,
+          "width": 336,
+          "height": 336
+        }
+      }
+    },
+    "press-vertical-con-barra": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "810c9dee-b819-4dd6-80e3-3a5acab6ca80",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_070050_810c9dee-b819-4dd6-80e3-3a5acab6ca80.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "7d843b6bcd3ded4fa4a7c2e38edc2892e5da9e5e8f001e72e9a4e5c070f68ee1",
+          "input_sha256": "27cbfed936556eba93991412868dda8d4c65f1a51c3e05bb7134f5cbe37506be",
+          "output": "assets/exercises/higgsfield-selection/press-vertical-con-barra-start.webp",
+          "output_sha256": "996773146bd20301519327035285327aa163179427cfcae6edebbdff509317cb",
+          "bytes": 116342,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "810c9dee-b819-4dd6-80e3-3a5acab6ca80",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_070050_810c9dee-b819-4dd6-80e3-3a5acab6ca80.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "7d843b6bcd3ded4fa4a7c2e38edc2892e5da9e5e8f001e72e9a4e5c070f68ee1",
+          "input_sha256": "51f52123760562f57486fb039e5952c3136c1ba28f259e9af0e42b5620fcb1d4",
+          "output": "assets/exercises/higgsfield-selection/press-vertical-con-barra-end.webp",
+          "output_sha256": "6ef36e5d15d7f9306f3bd7a212eef47ab68a0b892a05a8f1c4cebf48cc0a2133",
+          "bytes": 118606,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/press-vertical-con-barra-thumb.webp",
+          "output_sha256": "521916a33342514ccce233ab28a8e7a2583eb30907baf02793a5804fd5276498",
+          "bytes": 12350,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "remo-inclinado-con-mancuernas": {
+      "photos": {
+        "provisional": false,
+        "start": {
+          "verdict": "APROBAR: foto fotorrealista, equipo y posicion correctos, sin artefactos visibles a 700 px",
+          "generation_id": "a8370dea-321d-4656-ae3b-7eaadc1e1b9f",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_070049_a8370dea-321d-4656-ae3b-7eaadc1e1b9f.png",
+          "extraction": "diptico: mitad IZQ",
+          "source_sha256": "f005860e03c6ab7cc7f7fb93cbebe465c0dddcdb3c64e0a5822c1a6074779268",
+          "input_sha256": "42d8a0569434c91e1547d2565547996b4f94bb2a2e88f43db9a6385aed8c7ae8",
+          "output": "assets/exercises/higgsfield-selection/remo-inclinado-con-mancuernas-start.webp",
+          "output_sha256": "21e690061838b55c7753d7d8d58f9ceb1c38a36bee6f3f03c6b8c648a60835ea",
+          "bytes": 129580,
+          "width": 1018,
+          "height": 1360
+        },
+        "end": {
+          "verdict": "APROBAR: coherente con el inicio, mismo sujeto y escena",
+          "generation_id": "a8370dea-321d-4656-ae3b-7eaadc1e1b9f",
+          "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261203_070049_a8370dea-321d-4656-ae3b-7eaadc1e1b9f.png",
+          "extraction": "diptico: mitad DER",
+          "source_sha256": "f005860e03c6ab7cc7f7fb93cbebe465c0dddcdb3c64e0a5822c1a6074779268",
+          "input_sha256": "733255da29d83d92a2f2a040d18c36fc4de903f8a7a21c5b5262e943c7de41c3",
+          "output": "assets/exercises/higgsfield-selection/remo-inclinado-con-mancuernas-end.webp",
+          "output_sha256": "7639a47a1b4ab427b212b24cf212cfe487012041f62766036f1a2f4c3f1cce10",
+          "bytes": 124374,
+          "width": 1018,
+          "height": 1360
+        },
+        "thumb": {
+          "output": "assets/exercises/higgsfield-selection/remo-inclinado-con-mancuernas-thumb.webp",
+          "output_sha256": "4fdce120e34d15c9b1bd12adf06cdd4fdc66c2cc39504a0df01d9110155ddaa2",
+          "bytes": 13158,
+          "width": 287,
+          "height": 384
+        }
+      }
+    },
+    "cf-sw15-banded-lateral-walk": {
+      "video": {
+        "verdict": "APROBAR CON RESERVA (CGI violeta): ciclo visible, cuerpo entero, >=720p",
+        "provisional": true,
+        "provisional_reason": "cgi-violeta",
+        "generation_id": "474a3780-260c-4631-8b9e-00bfdf259e36",
+        "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261004_111809_474a3780-260c-4631-8b9e-00bfdf259e36.mp4",
+        "source_sha256": "ec92a0863e7303f662761c203fa639161d3a42cea2f836ba450309a3fb017dfd",
+        "input_sha256": "ec92a0863e7303f662761c203fa639161d3a42cea2f836ba450309a3fb017dfd",
+        "output": "assets/exercises/higgsfield-selection/videos/cf-sw15-banded-lateral-walk.mp4",
+        "output_sha256": "c7cff7b9bb3faa9d63d9beb07e306c82616b7653852dc354b4102c2e879437e2",
+        "bytes": 271943,
+        "width": 1280,
+        "height": 724,
+        "duration": 3.041667,
+        "poster": {
+          "output": "assets/exercises/higgsfield-selection/posters/cf-sw15-banded-lateral-walk.webp",
+          "output_sha256": "ec2db24529e51a50c65f453c715124078700a346a3215af55a4c723b3e9ed0c7",
+          "bytes": 22322,
+          "width": 1280,
+          "height": 724
+        },
+        "list_thumb": {
+          "output": "assets/exercises/higgsfield-selection/video-thumbs/cf-sw15-banded-lateral-walk.webp",
+          "output_sha256": "64eadcd91aee9713478fab9a1f4119e425c81a7706e1e3aa0ba2c15fc5662cf9",
+          "bytes": 8016,
+          "width": 336,
+          "height": 336
+        }
+      }
+    }
+  }
+}

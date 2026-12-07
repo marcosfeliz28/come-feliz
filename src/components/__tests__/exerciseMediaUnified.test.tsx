@@ -9,6 +9,7 @@ import { Image } from 'react-native';
 import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
 
 import { bundledExerciseMedia } from '../../data/exerciseMediaBundled';
+import { SELECTION_POSES, SELECTION_VIDEO_IDS } from '../../data/higgsfieldSelection';
 import { OWN_EXERCISE_STILLS } from '../../data/ownExerciseStills';
 import { SW15_APPROVED_CATALOG_POSES } from '../../data/sw15ApprovedCatalogPoses';
 import { ownVideoMedia } from '../../data/ownVideoMedia';
@@ -27,7 +28,11 @@ jest.mock('../ExerciseDemo', () => ({
   useDemoSlot: () => ({ active: null, play: jest.fn(), stop: jest.fn() }),
 }));
 
-/** The 21 RETENIDO clips of Dot's audit (matrix column estado_video = retained) and the dumbbell RDL suppressed before. */
+/**
+ * The 21 RETENIDO clips of Dot's audit (matrix column estado_video = retained); REPLACED are the 5 that got a new approved
+ * video from the Higgsfield selection (7 December 2026) and so left the list. The dumbbell RDL was suppressed before.
+ */
+const REPLACED = ['toques-de-talon', 'estiramiento-de-pantorrilla-en-pared', 'extension-de-cadera-en-maquina', 'caminata-con-mancuernas', 'jumping_jack'];
 const RETAINED = [
   'patada-de-gluteo-en-cuatro', 'extension-de-cadera-en-maquina', 'peso-muerto-rumano-en-smith', 'curl-femoral-sentado',
   'pantorrilla-en-maquina-sentado', 'pantorrilla-en-maquina-de-pie', 'extension-de-triceps-en-maquina', 'bicho-muerto',
@@ -57,8 +62,10 @@ afterEach(() => {
 });
 
 describe('the single list of videos under review', () => {
-  it('holds exactly the 21 retained clips and the dumbbell RDL, each a real exercise with a linked video', () => {
-    expect([...VIDEOS_UNDER_REVIEW].sort()).toEqual([...RETAINED, 'peso-muerto-rumano-con-mancuernas'].sort());
+  it('holds exactly the 16 retained clips without a new approved video and the dumbbell RDL, each a real exercise with a linked video', () => {
+    expect(RETAINED).toHaveLength(21);
+    expect([...REPLACED].sort()).toEqual(RETAINED.filter((id) => SELECTION_VIDEO_IDS.includes(id)).sort());
+    expect([...VIDEOS_UNDER_REVIEW].sort()).toEqual([...RETAINED.filter((id) => !REPLACED.includes(id)), 'peso-muerto-rumano-con-mancuernas'].sort());
     for (const id of VIDEOS_UNDER_REVIEW) {
       expect([id, ownExercise(id)?.id]).toEqual([id, id]);
       expect([id, linkedExerciseVideo(id, 'marcos') !== null]).toEqual([id, true]);
@@ -93,6 +100,13 @@ describe('routine in progress (OwnExerciseMedia)', () => {
     for (const id of ids) {
       const root = await render(<OwnExerciseMedia id={id} label={id} />);
       const pair = SW15_APPROVED_CATALOG_POSES[id]!;
+      if (SELECTION_VIDEO_IDS.includes(id)) {
+        // step-ups and the banded lateral walk now have an approved video: the routine plays it.
+        expect([id, demos(root).map((d) => d.props.media)]).toEqual([id, [ownVideoMedia[id]]]);
+        act(() => view?.unmount());
+        view = null;
+        continue;
+      }
       expect([id, sources(root)]).toEqual([id, [pair.start.source, pair.end.source]]);
       expect(root.findAllByType(Image)[0]!.props.style.aspectRatio).toBe(pair.start.aspectRatio);
       act(() => view?.unmount());
@@ -100,10 +114,10 @@ describe('routine in progress (OwnExerciseMedia)', () => {
     }
   });
 
-  it('H2: a clip under review is not played; the stills show with «Video en revisión»', async () => {
+  it('H2: a clip under review is not played; its approved photos show with «Video en revisión»', async () => {
     const root = await render(<OwnExerciseMedia id="bicho-muerto" label="Bicho muerto" />);
     expect(demos(root)).toHaveLength(0);
-    expect(sources(root)).toEqual([...OWN_EXERCISE_STILLS['bicho-muerto']!]);
+    expect(sources(root)).toEqual([SELECTION_POSES['bicho-muerto']!.start.source, SELECTION_POSES['bicho-muerto']!.end.source]);
     expect(text(root)).toContain('Video en revisión');
   });
 
@@ -125,10 +139,17 @@ describe('routine in progress (OwnExerciseMedia)', () => {
 });
 
 describe('exercise detail (Sw15ExerciseMedia)', () => {
-  it('H2: a retained clip is hidden and its stills fill the start/end boxes, never an empty block', async () => {
-    const root = await render(<Sw15ExerciseMedia id="patada-de-gluteo-en-cuatro" label="Patada" locale="es" />);
+  it('H2: a retained clip is hidden and its photos fill the start/end boxes, never an empty block', async () => {
+    let root = await render(<Sw15ExerciseMedia id="patada-de-gluteo-en-cuatro" label="Patada" locale="es" />);
     expect(demos(root)).toHaveLength(0);
-    expect(sources(root)).toEqual([...OWN_EXERCISE_STILLS['patada-de-gluteo-en-cuatro']!]);
+    expect(sources(root)).toEqual([SELECTION_POSES['patada-de-gluteo-en-cuatro']!.start.source, SELECTION_POSES['patada-de-gluteo-en-cuatro']!.end.source]);
+    expect(text(root)).toContain('Video en revisión');
+    expect(text(root)).not.toContain('Imagen no disponible');
+    act(() => view?.unmount());
+    // Without approved photos, the own stills still fill the boxes.
+    root = await render(<Sw15ExerciseMedia id="paso-lateral-en-semisentadilla" label="Paso lateral" locale="es" />);
+    expect(demos(root)).toHaveLength(0);
+    expect(sources(root)).toEqual([...OWN_EXERCISE_STILLS['paso-lateral-en-semisentadilla']!]);
     expect(text(root)).toContain('Video en revisión');
     expect(text(root)).not.toContain('Imagen no disponible');
   });
@@ -145,18 +166,64 @@ describe('exercise detail (Sw15ExerciseMedia)', () => {
     expect(text(root)).not.toContain('Imagen no disponible');
   });
 
-  it('jumping_jack (no photos, clip under review) keeps the placeholders and says why: never an empty block', async () => {
+  it('jumping_jack (new approved photos and video) shows both, without the review notice or placeholders', async () => {
     const root = await render(<Sw15ExerciseMedia id="jumping_jack" label="Saltos" locale="es" />);
-    expect(demos(root)).toHaveLength(0);
-    expect(text(root).match(/Imagen no disponible/g)).toHaveLength(2);
-    expect(text(root)).toContain('Video en revisión');
+    expect(demos(root).map((d) => d.props.media)).toEqual([ownVideoMedia.jumping_jack]);
+    expect(sources(root)).toEqual([SELECTION_POSES.jumping_jack!.start.source, SELECTION_POSES.jumping_jack!.end.source]);
+    expect(text(root)).not.toContain('Imagen no disponible');
+    expect(text(root)).not.toContain('Video en revisión');
+  });
+
+  it('superman (no approved photos, a good video) keeps the video alone', async () => {
+    const root = await render(<Sw15ExerciseMedia id="superman" label="Superman" locale="es" />);
+    expect(SELECTION_POSES.superman).toBeUndefined();
+    expect(sources(root)).toEqual([]);
+    expect(demos(root)).toHaveLength(1);
   });
 
   it('H5: with reduce motion the detail shows the video’s still instead of dropping the block', async () => {
     mockReduced = true;
     const root = await render(<Sw15ExerciseMedia id="lunge" label="Zancada" locale="es" />);
     expect(demos(root)).toHaveLength(0);
-    expect(sources(root)).toEqual([bundledExerciseMedia.zancada!.marcos.poster]);
+    expect(sources(root)).toEqual([SELECTION_POSES.lunge!.start.source, SELECTION_POSES.lunge!.end.source, bundledExerciseMedia.zancada!.marcos.poster]);
     expect(text(root)).not.toContain('Imagen no disponible');
+  });
+});
+
+describe('the Higgsfield selection on both screens', () => {
+  const stills = new Set(Object.values(OWN_EXERCISE_STILLS).flat());
+
+  it('every exercise with a selection pair shows it in the detail (with «Inicio/Final» alt text), never a mannequin still', async () => {
+    const ids = Object.keys(SELECTION_POSES);
+    expect(ids).toHaveLength(53);
+    for (const id of ids) {
+      const pair = SELECTION_POSES[id]!;
+      const root = await render(<Sw15ExerciseMedia id={id} label={id} locale="es" />);
+      const images = root.findAllByType(Image);
+      expect([id, images.slice(0, 2).map((n) => n.props.source as unknown)]).toEqual([id, [pair.start.source, pair.end.source]]);
+      expect([id, images.some((n) => stills.has(n.props.source))]).toEqual([id, false]);
+      const name = ownExercise(id)!.name.es;
+      expect([id, images[0]!.props.accessibilityLabel, images[1]!.props.accessibilityLabel]).toEqual([id, `Inicio: ${name}.`, `Final: ${name}.`]);
+      act(() => view?.unmount());
+      view = null;
+    }
+  });
+
+  it('the routine in progress shows the selection video or pair, never a mannequin still', async () => {
+    for (const id of new Set([...Object.keys(SELECTION_POSES), ...SELECTION_VIDEO_IDS])) {
+      for (const reduced of [false, true]) {
+        mockReduced = reduced;
+        const root = await render(<OwnExerciseMedia id={id} label={id} />);
+        expect([id, reduced, sources(root).some((s) => stills.has(s as never))]).toEqual([id, reduced, false]);
+        const media = ownExerciseVideo(id, 'marcos');
+        if (media) {
+          expect([id, reduced ? sources(root) : demos(root).map((d) => d.props.media)]).toEqual([id, reduced ? [media.poster] : [media]]);
+        } else {
+          expect([id, sources(root)]).toEqual([id, [SELECTION_POSES[id]!.start.source, SELECTION_POSES[id]!.end.source]]);
+        }
+        act(() => view?.unmount());
+        view = null;
+      }
+    }
   });
 });

@@ -1,5 +1,6 @@
 import { kvGet, kvSet } from '../db/repo';
 import { getActiveAppUserId } from './accountState';
+import { SELECTION_POSES } from '../data/higgsfieldSelection';
 import { OWN_EXERCISE_STILLS } from '../data/ownExerciseStills';
 import { resolveSw15ExerciseNeighbors, sw15ApprovedPoses, sw15ExerciseEditorial, sw15ExercisePoses } from './sw15ExerciseDetail';
 import { readSw15ExerciseFavorites, setSw15ExerciseFavorite } from './sw15ExerciseDetailFavorites';
@@ -46,27 +47,40 @@ describe('SW-15 detail boundaries', () => {
       aspectRatio: 760 / 1016,
     });
     expect(sw15ApprovedPoses('peso-muerto-con-barra')).not.toBe(pair);
-    expect(sw15ApprovedPoses('peso-muerto-rumano-en-smith')).toBeNull();
+    // The Smith variant has its own (Higgsfield selection) pair, never the dumbbell one.
+    expect(sw15ApprovedPoses('peso-muerto-rumano-en-smith')?.start.source).toBe(SELECTION_POSES['peso-muerto-rumano-en-smith']!.start.source);
   });
 
   test('does not substitute for lunge or unknown media', () => {
-    expect(sw15ApprovedPoses('lunge')).toBeNull();
+    // lunge has its own approved pair (Higgsfield selection), never zancada-hacia-atras' one.
+    expect(sw15ApprovedPoses('lunge')?.start.source).toBe(SELECTION_POSES.lunge!.start.source);
+    expect(sw15ApprovedPoses('lunge')?.start.source).not.toBe(SELECTION_POSES['zancada-hacia-atras']!.start.source);
     expect(sw15ApprovedPoses('conventional-deadlift')).toBeNull();
     expect(sw15ApprovedPoses('unknown')).toBeNull();
   });
 
-  // QA 35: the detail screen showed «Imagen no disponible» for these although their own stills ship.
+  // QA 35: the detail screen showed «Imagen no disponible» for these although their own stills ship. Since the Higgsfield
+  // selection (7 December 2026) they show their owner-approved photos, never the mannequin stills.
   test.each([
-    ['glute_bridge', 'puente-de-gluteos'],
-    ['puente-de-gluteos', 'puente-de-gluteos'],
-    ['pushup', 'flexion-en-el-piso'],
-    ['flexion-en-el-piso', 'flexion-en-el-piso'],
-    ['plank', 'plancha-en-antebrazos'],
-    ['plancha-en-antebrazos', 'plancha-en-antebrazos'],
-  ])('detail poses for %s fall back to the own stills of %s', (id, stillsId) => {
+    ['glute_bridge', 'glute_bridge', 'puente-de-gluteos'],
+    ['puente-de-gluteos', 'glute_bridge', 'puente-de-gluteos'],
+    ['pushup', 'pushup', 'flexion-en-el-piso'],
+    ['flexion-en-el-piso', 'pushup', 'flexion-en-el-piso'],
+    ['plank', 'plank', 'plancha-en-antebrazos'],
+    ['plancha-en-antebrazos', 'plank', 'plancha-en-antebrazos'],
+  ])('detail poses for %s are the approved photos of %s, not the stills of %s', (id, pairId, stillsId) => {
     const pair = sw15ExercisePoses(id);
-    expect(pair?.start.source).toBe(OWN_EXERCISE_STILLS[stillsId]![0]);
-    expect(pair?.end.source).toBe(OWN_EXERCISE_STILLS[stillsId]![1]);
+    expect(pair?.start.source).toBe(SELECTION_POSES[pairId]!.start.source);
+    expect(pair?.end.source).toBe(SELECTION_POSES[pairId]!.end.source);
+    expect(pair?.start.source).not.toBe(OWN_EXERCISE_STILLS[stillsId]![0]);
+    expect(pair?.start.alt.es).toMatch(/^Inicio: /);
+    expect(pair?.end.alt.en).toMatch(/^End: /);
+  });
+
+  test.each(['paso-lateral-en-semisentadilla', 'remo-en-maquina-con-apoyo'])('detail poses for %s (no approved photos) fall back to its own stills', (id) => {
+    const pair = sw15ExercisePoses(id);
+    expect(pair?.start.source).toBe(OWN_EXERCISE_STILLS[id]![0]);
+    expect(pair?.end.source).toBe(OWN_EXERCISE_STILLS[id]![1]);
     expect(pair?.start.alt.es).toMatch(/inicio del movimiento/);
     expect(pair?.end.alt.en).toMatch(/end of the movement/);
     expect(pair?.start.aspectRatio).toBe(1);
@@ -76,8 +90,8 @@ describe('SW-15 detail boundaries', () => {
     expect(sw15ExercisePoses(id)).toBe(sw15ApprovedPoses(id));
   });
 
-  test('detail poses invent nothing for lunge (not the same movement as zancada-hacia-atras) or unknown ids', () => {
-    expect(sw15ExercisePoses('lunge')).toBeNull();
+  test('detail poses invent nothing for unknown ids, and lunge keeps its own pair (not zancada-hacia-atras)', () => {
+    expect(sw15ExercisePoses('lunge')?.end.source).toBe(SELECTION_POSES.lunge!.end.source);
     expect(sw15ExercisePoses('unknown')).toBeNull();
     expect(sw15ExercisePoses('../squat')).toBeNull();
   });

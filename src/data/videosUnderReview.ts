@@ -7,12 +7,14 @@ import type { ExerciseCharacter } from '../../assets/come-feliz/exercises';
  * never by name. The files stay in the repository and in the bundle; only their display is held back. Media audit of
  * 7 December 2026 (docs/medios/MATRIZ-MEDIOS.csv in the main checkout): Dot's verdict RETENIDO (audits 48 and 159) for 21 clips, plus the
  * dumbbell Romanian deadlift, whose historical clip does not match the approved dumbbell demonstration. Where such an
- * exercise has photos (an approved pair or its own stills), those show instead.
+ * exercise has photos (an approved pair or its own stills), those show instead. Taken off the list only when the
+ * owner-approved Higgsfield selection (src/data/higgsfieldSelection.ts, SELECTION_VIDEO_IDS) gave the exercise a new
+ * video: toques-de-talon, estiramiento-de-pantorrilla-en-pared, extension-de-cadera-en-maquina, caminata-con-mancuernas
+ * and jumping_jack (7 December 2026).
  */
 export const VIDEOS_UNDER_REVIEW: ReadonlySet<string> = new Set([
-  // On the SW-15 map (14).
+  // On the SW-15 map (11).
   'patada-de-gluteo-en-cuatro',
-  'extension-de-cadera-en-maquina',
   'peso-muerto-rumano-en-smith',
   'curl-femoral-sentado',
   'pantorrilla-en-maquina-sentado',
@@ -20,19 +22,15 @@ export const VIDEOS_UNDER_REVIEW: ReadonlySet<string> = new Set([
   'extension-de-triceps-en-maquina',
   'bicho-muerto',
   'plancha-lateral-corta',
-  'toques-de-talon',
   'abdominal-en-maquina',
   'rotacion-de-torso-en-maquina',
   'rodar-barra-desde-rodillas',
-  'estiramiento-de-pantorrilla-en-pared',
-  // Off the map (7).
+  // Off the map (5).
   'paso-lateral-en-semisentadilla',
   'remo-inclinado-con-mancuernas',
   'press-vertical-con-barra',
   'estiramiento-de-pecho-en-marco',
   'levantarse-del-piso-sin-salto',
-  'caminata-con-mancuernas',
-  'jumping_jack',
   // Suppressed earlier in the detail only (now everywhere).
   'peso-muerto-rumano-con-mancuernas',
 ]);

@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Image, Pressable, View } from 'react-native';
 
+import { SELECTION_POSES } from '../data/higgsfieldSelection';
 import { SW15_APPROVED_CATALOG_POSES } from '../data/sw15ApprovedCatalogPoses';
 import { ESPALDA_V21_THUMBS } from '../data/espaldaV21Thumbs';
 import type { OwnExercise } from '../lib/ownExercises';
@@ -23,9 +24,10 @@ export function Sw15ExerciseLibraryRow({
   const c = useColors();
   // Use individually approved photos only, with an exact own-catalog binding and a dedicated small thumbnail.
   // «superman» in that map was bound to a preview ID; do not borrow it from a different namespace.
+  // Last, the owner-approved Higgsfield selection's start photo (src/data/higgsfieldSelection.ts).
   const image = exercise.id === 'superman'
     ? undefined
-    : ESPALDA_V21_THUMBS[exercise.id] ?? SW15_APPROVED_CATALOG_POSES[exercise.id]?.thumb;
+    : ESPALDA_V21_THUMBS[exercise.id] ?? SW15_APPROVED_CATALOG_POSES[exercise.id]?.thumb ?? SELECTION_POSES[exercise.id]?.thumb;
   return (
     <Pressable
       accessibilityRole="button"

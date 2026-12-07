@@ -10,6 +10,7 @@ import { OWN_EXERCISE_STILLS } from '../../data/ownExerciseStills';
 import { ownStills } from '../../components/OwnExerciseMedia';
 import { bundledExerciseMedia } from '../../data/exerciseMediaBundled';
 import { ownVideoMedia } from '../../data/ownVideoMedia';
+import { SELECTION_VIDEO_IDS } from '../../data/higgsfieldSelection';
 import { GUIDE_VIDEOS, OWN_EXERCISE_VIDEOS, guideVideo, linkedExerciseVideo, ownExerciseVideo, DEFAULT_CHARACTER, EASIER_VIDEOS } from '../exerciseVideos';
 import { VIDEOS_UNDER_REVIEW } from '../../data/videosUnderReview';
 import { CHALLENGE_EQUIVALENTS, canonicalOwnId, ownExercise, ownExercises } from '../ownExercises';
@@ -61,7 +62,7 @@ describe('own exercise media', () => {
     // A library id merged into a challenge exercise gets that exercise's video.
     expect(guideVideo(canonicalOwnId('sentadilla-al-aire'), 'marcos')).toEqual(guideVideo('squat', 'marcos'));
     // An exercise without a delivered video keeps none: nothing is matched by name.
-    expect(ownExerciseVideo(canonicalOwnId('press-plano-con-barra'), 'marcos')).toBeNull();
+    expect(ownExerciseVideo(canonicalOwnId('cf-sw15-front-squat'), 'marcos')).toBeNull();
     expect(ownExerciseVideo(canonicalOwnId('curl-martillo'), 'marcos')).not.toBeNull();
     expect(Object.keys(bundledExerciseMedia).length).toBeGreaterThan(0);
   });
@@ -114,14 +115,34 @@ describe('own exercise media', () => {
   });
 
   it('every own video is for an own exercise without a package video, has its files, and serves both characters', () => {
-    const ids = Object.keys(ownVideoMedia);
-    expect(ids).toHaveLength(37);
+    const selection = new Set(SELECTION_VIDEO_IDS);
+    const ids = Object.keys(ownVideoMedia).filter((id) => !selection.has(id));
+    // The own library's 37 clips, minus the 3 the Higgsfield selection replaced (same id, new file).
+    expect(ids).toHaveLength(34);
     for (const id of ids) {
       expect([id, library_ids.includes(id), canonicalOwnId(id), OWN_EXERCISE_VIDEOS[id], GUIDE_VIDEOS[id]]).toEqual([id, true, id, undefined, undefined]);
       for (const f of [`assets/own-exercises/videos/${id}.mp4`, `assets/own-exercises/posters/${id}.jpg`]) expect([f, fs.existsSync(path.join(ROOT, f))]).toEqual([f, true]);
       for (const character of ['marcos', 'mujer'] as const) expect(linkedExerciseVideo(id, character)).toBe(ownVideoMedia[id]);
     }
-    for (const id of ['press-plano-con-barra', 'press-cerrado-con-barra']) expect(ids).not.toContain(id);
+  });
+
+  it('every video of the Higgsfield selection is registered from its own folder, wins over the package clip, and serves both characters', () => {
+    expect(SELECTION_VIDEO_IDS).toHaveLength(9);
+    const src = fs.readFileSync(path.join(ROOT, 'src/data/ownVideoMedia.ts'), 'utf8');
+    for (const id of SELECTION_VIDEO_IDS) {
+      expect([id, ownExercise(id)?.id]).toEqual([id, id]);
+      for (const f of [`assets/exercises/higgsfield-selection/videos/${id}.mp4`, `assets/exercises/higgsfield-selection/posters/${id}.webp`]) {
+        expect([f, src.includes(`require('../../${f}')`), fs.existsSync(path.join(ROOT, f))]).toEqual([f, true, true]);
+      }
+      for (const character of ['marcos', 'mujer'] as const) {
+        expect(linkedExerciseVideo(id, character)).toBe(ownVideoMedia[id]);
+        // A new approved video is never held back as «under review».
+        expect(ownExerciseVideo(id, character)).toBe(ownVideoMedia[id]);
+      }
+    }
+    // The package clips of jumping_jack and the calf stretch stay linked (guide, bundle) but no longer play in the detail.
+    expect(linkedExerciseVideo('jumping_jack', 'marcos')).not.toBe(bundledExerciseMedia['saltos-tijera']?.marcos);
+    expect(linkedExerciseVideo('estiramiento-de-pantorrilla-en-pared', 'mujer')).not.toBe(bundledExerciseMedia['estiramiento-pantorrilla']?.mujer);
   });
 
   it('the stills cover the whole own library, each id and file exists, and none is a RepDB drawing', () => {

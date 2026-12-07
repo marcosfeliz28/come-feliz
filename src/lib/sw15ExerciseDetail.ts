@@ -1,5 +1,6 @@
 import type { ImageSourcePropType } from 'react-native';
 
+import { SELECTION_POSES } from '../data/higgsfieldSelection';
 import { SW15_APPROVED_CATALOG_POSES } from '../data/sw15ApprovedCatalogPoses';
 import { OWN_EXERCISE_STILLS } from '../data/ownExerciseStills';
 import { canonicalOwnId, CHALLENGE_EQUIVALENTS, ownExercise, type OwnLevel } from './ownExercises';
@@ -74,9 +75,24 @@ const APPROVED_POSES: Readonly<Partial<Record<string, ApprovedPair>>> = {
     },
   },
 };
+/**
+ * The owner-approved photo pair of the curated Higgsfield selection (src/data/higgsfieldSelection.ts), with its alt text
+ * built from the exercise name («Inicio: …» / «Final: …»). After APPROVED_POSES and SW15_APPROVED_CATALOG_POSES, which
+ * always win (the 31 pairs approved earlier are never replaced).
+ */
+function selectionPoses(canonical: string): ApprovedPair | null {
+  const pair = SELECTION_POSES[canonical];
+  const name = ownExercise(canonical)?.name;
+  if (!pair || !name) return null;
+  return {
+    start: { source: pair.start.source, aspectRatio: pair.start.aspectRatio, alt: { es: `Inicio: ${name.es}.`, en: `Start: ${name.en}.` } },
+    end: { source: pair.end.source, aspectRatio: pair.end.aspectRatio, alt: { es: `Final: ${name.es}.`, en: `End: ${name.en}.` } },
+  };
+}
+
 export function sw15ApprovedPoses(id: unknown): ApprovedPair | null {
   const canonical = sw15ExerciseId(id);
-  return canonical ? APPROVED_POSES[canonical] ?? SW15_APPROVED_CATALOG_POSES[canonical] ?? null : null;
+  return canonical ? APPROVED_POSES[canonical] ?? SW15_APPROVED_CATALOG_POSES[canonical] ?? selectionPoses(canonical) : null;
 }
 
 /**
