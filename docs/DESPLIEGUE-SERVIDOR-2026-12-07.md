@@ -88,8 +88,10 @@ Comparando las rutas del código nuevo con las del bundle desplegado hoy (versi�
 | `POST /v1/chat/photo-part`, `POST /v1/coach-app/photo-part` | 0022 | 503 `not_enabled` |
 | `POST /v1/coach-app/assistant/{draft,summary,classify}` | asistente | 503 `not_enabled` (`ASSISTANT_ENABLED` sin definir) |
 
-Todas comprueban el interruptor **antes** de leer la sesión o tocar la base. No se quitó ninguna ruta.
-Cambios en rutas existentes (todos aditivos): `/v1/chat/info` añade `coach: {id, name}`; `/v1/coach-app/services`
+Todas comprueban el interruptor **antes** de leer la sesión o tocar la base (verificado handler por handler: las de
+chat llaman primero a `enabledOrFail`, `service-coach` a la de planes y las del asistente a `assistantEnabled`). No se quitó ninguna ruta.
+Cambios en rutas existentes (aditivos, salvo un caso más estricto: `plan-put` responde 409 `id_in_use` si se reutiliza
+el id de un plan con otro `serviceId`): `/v1/chat/info` añade `coach: {id, name}`; `/v1/coach-app/services`
 añade `coach` y `locale`; las vistas de `/v1/plans/*` añaden `coach` **fuera** de la firma; `plan-list` /
 `/v1/chat/plans` añaden `version`. La limpieza diaria (`cleanup`) ahora borra en `chat_files` usando `sender` y
 `plan_id`, y el borrado de cuenta borra `coach_plan_versions`: **el Worker nuevo necesita 0019–0022 aplicadas**.
@@ -114,9 +116,11 @@ Cuenta `875b3a7f9fedd9dc99ac6fe723ad8dd5` (usuario del propietario). Lecturas he
 - **D1 `come-feliz`** (`d9d9d303-c88f-4402-ba2f-ae7c7eecaf4f`, región ENAM): `d1_migrations` tiene 18 filas (0001–0018).
   No existen `chat_files`, `chat_file_parts` ni `coach_plan_versions`; `plan_services` no tiene `coach`;
   `coach_plans` no tiene `version`; el `CHECK` de `chat_messages.kind` es `('text', 'audio')`.
-- **Datos en producción (recuento del 7-dic):** `chat_messages` 0, `coach_plans` 0, `plan_services` 0, `accounts` 0,
-  `usage` 0, `ai_requests` 0, `session_timestamps` 0, `push_tokens` 0, `revenuecat_events` 0. **La base de
-  producción está vacía: no hay ningún usuario real todavía.**
+- **Datos en producción (recuento del 7-dic, 15 de 31 tablas):** `chat_messages` 0, `coach_plans` 0, `plan_services` 0,
+  `accounts` 0, `usage` 0, `ai_requests` 0, `ai_calls` 0, `session_timestamps` 0, `push_tokens` 0,
+  `revenuecat_events` 0, `credit_pools` 0, `plan_purchases` 0, `content_templates` 0, `chat_keys` 0, `codes` 0;
+  `coach_app_state` 1 fila (estado de la Central). **No hay usuarios ni compras reales todavía**; el resto de tablas
+  no se contó una por una.
 
 ### Secretos: presentes vs. necesarios
 
@@ -248,6 +252,10 @@ intentaría repetirlas.
   Confirmar en la salida del deploy: binding `DB` → `come-feliz`, crons `17 8 * * *` y `*/10 * * * *`, sin R2.
 - **W3.** Vigilar errores unos minutos: `npx wrangler tail --format pretty` (pasar al menos un `*/10`, el cron de
   reconciliación).
+- **W4. Al día siguiente (después de las 08:17 UTC):** con chat y planes apagados, el único código que usa el esquema
+  nuevo es la limpieza diaria (`chat_files.sender`, `plan_id`). Revisar en Cloudflare → Workers → come-feliz-server →
+  Logs que el evento programado `17 8 * * *` terminó sin errores (`no such table` / `no such column` = falta una
+  migración).
 
 ### Pruebas de humo (no crean datos)
 
@@ -285,13 +293,15 @@ Solo después de W1–W3. Según `coach-app/README.md`, en una PC con Windows (o
 cd coach-app            # del mismo commit 2212a1c4
 npm ci
 npm run typecheck
-npm run package:win:secure   # = package:win + apagar los fuses de Electron
-#   necesita @electron/fuses, que todavía no está instalada; si no se instala, usar `npm run package:win`
-#   (programa sin fuses) y anotarlo
+npm run package:win     # fabrica out/Central de Marcos-win32-x64 (sin fuses)
 ```
 
-Sale `coach-app/out/Central de Marcos-win32-x64/`. Comprimir esa carpeta como `Central-de-Marcos-win64.zip`
-(nombre que usa el README) y entregarla a Marcos (y a Génesis si va a usarla). Instalar: descomprimir y abrir
+`npm run package:win:secure` (apaga los fuses de Electron) **fallará tal cual**: `@electron/fuses` no está en
+`devDependencies`. Usarlo solo si el propietario decide instalarla antes
+(`npm install --save-dev @electron/fuses`, que cambia `package.json`; mejor hacerlo en un commit aparte).
+
+Sale `coach-app/out/Central de Marcos-win32-x64/`. Comprimir esa carpeta a mano (no hay script en el repo) como
+`Central-de-Marcos-win64.zip` (nombre que usa el README) y entregarla a Marcos (y a Génesis si va a usarla). Instalar: descomprimir y abrir
 `Central de Marcos.exe` (sin firma de código: Windows avisará «Windows protegió su PC»). La Central apunta por defecto
 a `https://come-feliz-server.marcosfeliz.workers.dev`. Mientras `CHAT_ENABLED` siga en `false` y las llaves vacías,
 la Central abre pero el servidor responde `not_enabled`.
@@ -304,7 +314,11 @@ la Central abre pero el servidor responde `not_enabled`.
 | Errores del Worker nuevo (W2–W3 o pruebas de humo) | **Solo rollback de código** (abajo). **No** hace falta tocar la base: el Worker viejo funciona sobre el esquema nuevo (§3.3). |
 | Datos dañados después del deploy | Time Travel, pero sabiendo que rebobina **toda** la base, incluidos los datos escritos después del marcador. |
 
-**Rollback de código** (vuelve a la versión 12, que estaba activa antes):
+**Rollback de código** (vuelve a la versión 12, que estaba activa antes). Según la documentación de Cloudflare
+(Workers → Rollbacks), un rollback solo se rechaza si la versión destino enlaza un bucket R2, KV o cola que ya no
+existe, o si hubo un cambio de clases de Durable Objects; nada de eso aplica (la versión 12 solo enlaza la misma D1).
+Cambiar el esquema de D1 no lo impide, pero **el rollback no toca la base**. Como no se sabe de qué commit salió la
+versión 12, `wrangler rollback` es la única forma de volver a ese código:
 
 ```bash
 npx wrangler rollback 7f833246-2ed7-44c5-9b18-41a796b5067f --message "rollback deploy 2026-12-07"
