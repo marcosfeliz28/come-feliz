@@ -24,7 +24,7 @@ describe("published challenge", () => {
   it("Marcos publishes it from his program; the app verifies and uses it", async () => {
     const coachKeys = createCoachKeys(random);
     const { env } = makeEnv({ COACH_APP_PUBLIC_KEY: publicKeys(coachKeys).COACH_APP_PUBLIC_KEY, PLANS_SIGNING_KEY: privateKey });
-    expect((await handleGuideTemplate(env)).status).toBe(404);
+    expect((await handleGuideTemplate(env, new Request("https://w.test/v1/content/guide-template"))).status).toBe(404);
 
     const fetchImpl = (async (url: string, init?: RequestInit) => handleTemplatePut(new Request(url, init), env, { now: () => NOW })) as unknown as typeof fetch;
     const program = new CoachClient("https://w.test", coachKeys, random, fetchImpl, () => NOW);
@@ -32,7 +32,7 @@ describe("published challenge", () => {
     template.cut[0]!.routine = [{ exercise: "squat", sets: 4, reps: 15 }];
     await program.request("/v1/coach-app/template-put", { template });
 
-    const served = (await (await handleGuideTemplate(env)).json()) as { body: string; signature: string };
+    const served = (await (await handleGuideTemplate(env, new Request("https://w.test/v1/content/guide-template"))).json()) as { body: string; signature: string };
     const t = verifyPublishedTemplate(served, publicKey, templateCatalog());
     expect(t).toMatchObject({ id: "marcos-nov-2026", title: "Reto Come Feliz" });
     expect(t!.cut[0]!.routine).toEqual([{ exercise: "squat", sets: 4, reps: 15 }]);
@@ -46,7 +46,7 @@ describe("published challenge", () => {
     expect(verifyPublishedTemplate(served, bytesToBase64Url(new Uint8Array(await crypto.subtle.exportKey("raw", other.publicKey))), templateCatalog())).toBeNull();
     const bad = { ...template, cut: template.cut.map((d, i) => (i === 0 ? { ...d, meals: [{ meal: "lunch", items: [{ food: "no-existe", grams: 100 }] }] } : d)) };
     await program.request("/v1/coach-app/template-put", { template: bad });
-    expect(verifyPublishedTemplate((await (await handleGuideTemplate(env)).json()) as never, publicKey, templateCatalog())).toBeNull();
+    expect(verifyPublishedTemplate((await (await handleGuideTemplate(env, new Request("https://w.test/v1/content/guide-template"))).json()) as never, publicKey, templateCatalog())).toBeNull();
   });
 
   it("nobody else can publish", async () => {
@@ -55,6 +55,27 @@ describe("published challenge", () => {
     const fetchImpl = (async (url: string, init?: RequestInit) => handleTemplatePut(new Request(url, init), env, { now: () => NOW }).catch((e: { status: number }) => new Response("{}", { status: e.status }))) as unknown as typeof fetch;
     const program = new CoachClient("https://w.test", intruder, random, fetchImpl, () => NOW);
     await expect(program.request("/v1/coach-app/template-put", { template: exampleTemplate() })).rejects.toMatchObject({ status: 401 });
-    expect((await handleGuideTemplate(env)).status).toBe(404);
+    expect((await handleGuideTemplate(env, new Request("https://w.test/v1/content/guide-template"))).status).toBe(404);
+  });
+});
+
+describe("rate limit of the public read", () => {
+  const read = (env: ReturnType<typeof makeEnv>["env"], ip: string, now = NOW) =>
+    handleGuideTemplate(env, new Request("https://w.test/v1/content/guide-template", { headers: { "CF-Connecting-IP": ip } }), now);
+
+  it("answers 429 after CONTENT_READS_PER_IP_PER_HOUR reads from one IP in the same hour, and starts again the next hour", async () => {
+    const { env } = makeEnv({ CONTENT_READS_PER_IP_PER_HOUR: "2" });
+    expect((await read(env, "198.51.100.1")).status).toBe(404);
+    expect((await read(env, "198.51.100.1")).status).toBe(404);
+    // The route throws the 429; the Worker's fetch turns it into the JSON answer (test/products.test.ts covers it end to end).
+    await expect(read(env, "198.51.100.1")).rejects.toMatchObject({ status: 429, code: "too_many_requests" });
+    await expect(read(env, "198.51.100.1")).rejects.toMatchObject({ status: 429 });
+    expect((await read(env, "198.51.100.2")).status).toBe(404);
+    expect((await read(env, "198.51.100.1", NOW + 3_600_000)).status).toBe(404);
+  });
+
+  it("has a default that a phone never reaches (it keeps the answer for five minutes)", async () => {
+    const { CONTENT_READS_PER_IP_PER_HOUR } = await import("../src/routes/content");
+    expect(CONTENT_READS_PER_IP_PER_HOUR).toBeGreaterThanOrEqual(60);
   });
 });

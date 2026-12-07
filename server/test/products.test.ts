@@ -133,6 +133,42 @@ describe("GET /v1/products/:code", () => {
   });
 });
 
+describe("rate limit of the public lookup", () => {
+  const ip = (n: string) => ({ "CF-Connecting-IP": n });
+  const lookup = (env: ReturnType<typeof makeEnv>["env"], headers: Record<string, string>, code = "049000028904") =>
+    worker.fetch(new Request(`https://api.example/v1/products/${code}`, { headers }) as never, env, ctx);
+
+  it("answers 429 after PRODUCT_LOOKUPS_PER_IP_PER_HOUR lookups from one IP, and other IPs are not affected", async () => {
+    const { env } = makeEnv({ PRODUCTS: productsDb().asD1(), PRODUCT_LOOKUPS_PER_IP_PER_HOUR: "3" });
+    const statuses: number[] = [];
+    for (let i = 0; i < 5; i++) statuses.push((await lookup(env, ip("198.51.100.9"))).status);
+    expect(statuses).toEqual([200, 200, 200, 429, 429]);
+    const limited = await lookup(env, ip("198.51.100.9"));
+    expect(await limited.json()).toMatchObject({ error: "too_many_requests" });
+    expect((await lookup(env, ip("198.51.100.10"))).status).toBe(200);
+  });
+
+  it("counts an IPv6 client by its /64, so rotating addresses inside it does not help", async () => {
+    const { env } = makeEnv({ PRODUCTS: productsDb().asD1(), PRODUCT_LOOKUPS_PER_IP_PER_HOUR: "2" });
+    const statuses: number[] = [];
+    for (const last of ["1", "2", "3"]) statuses.push((await lookup(env, ip(`2001:db8:1:2::${last}`))).status);
+    expect(statuses).toEqual([200, 200, 429]);
+  });
+
+  it("does not spend the limit on malformed codes or while the database is off", async () => {
+    const { env } = makeEnv({ PRODUCTS: productsDb().asD1(), PRODUCT_LOOKUPS_PER_IP_PER_HOUR: "1" });
+    for (let i = 0; i < 3; i++) expect((await lookup(env, ip("198.51.100.20"), "abc")).status).toBe(400);
+    expect((await lookup(env, ip("198.51.100.20"))).status).toBe(200);
+    const off = makeEnv({ PRODUCT_LOOKUPS_PER_IP_PER_HOUR: "1" });
+    for (let i = 0; i < 3; i++) expect((await lookup(off.env, ip("198.51.100.20"))).status).toBe(503);
+  });
+
+  it("has a generous default (a carrier's shared IP and a shopping cart of scans)", async () => {
+    const { PRODUCT_LOOKUPS_PER_IP_PER_HOUR } = await import("../src/routes/products");
+    expect(PRODUCT_LOOKUPS_PER_IP_PER_HOUR).toBeGreaterThanOrEqual(300);
+  });
+});
+
 describe("/data and the privacy policy", () => {
   it("credits every source and explains how the Open Food Facts copy was made", () => {
     const { env } = makeEnv();
