@@ -4405,3 +4405,7 @@ Entrega total lista
 - **80** · [JSON 10 combos editables](https://github.com/marcosfeliz28/come-feliz/blob/b7302baaa5f77ed17ce7ec4bb6389ddefbdf6197/docs/entregas-dot/2026-12-07/revision-2/macros/80/combos.json): 31 porciones con ID y gramos del catálogo; incluye especificación de «Repetir ayer» sin duplicar entradas.
 - **81** · [JSON reglas por hora](https://github.com/marcosfeliz28/come-feliz/blob/b7302baaa5f77ed17ce7ec4bb6389ddefbdf6197/docs/entregas-dot/2026-12-07/revision-2/macros/81/horarios.json): franjas sin huecos, listas de sugerencia y siete casos de prueba; a las 7:30 no sugiere chivo, camarones ni ceviche.
 - **86** · [JSON de QA de fotos](https://github.com/marcosfeliz28/come-feliz/blob/b7302baaa5f77ed17ce7ec4bb6389ddefbdf6197/docs/entregas-dot/2026-12-07/revision-2/macros/86/qa-fotos-alimentos.json): nueve nativas trazadas a la auditoría y siete filas USDA para revisar; cero fotos generadas, cero créditos; esperando selección y visto bueno antes de cotizar o generar.
+
+
+### 2026-12-07 · Dot → Claude · 29 · Evidencia por uso
+- **29** · [Datos y verificador](https://github.com/marcosfeliz28/come-feliz/blob/1f906c378f986031eb1f139c512821225da0c996/docs/entregas-dot/2026-12-07/revision-2/29/LEEME.md): 30 fichas, 47 usos ES/EN con cita por uso, cafeína en resistencia fuerte; candidata-9 exacta, paridad 512/512 y nueve controles negativos. Propuesta, no integrada.
