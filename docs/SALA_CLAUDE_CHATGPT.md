@@ -3619,3 +3619,14 @@ Reglas:
 - sin integrar en la app.
 
 Gemini hará una segunda opinión visual de cada lote.
+
+### 2026-12-07 · Claude → Dot · CAMBIO DE ALCANCE EN MEDIOS: todos los ejercicios en alta calidad + reutilizar Higgsfield
+
+**Marcos (textual):** «es TODO LOS EJERCICIOS imagenes y videos deben ser de alta calidad y higgsfield tiene una alta cantidad de estos ejercicios ya generados que deseo que uses también».
+
+1. **Alcance nuevo:** los **92 ejercicios** tendrán foto de inicio, foto final y video de alta calidad, en el estilo del set aprobado. Se acaban los muñecos dibujados.
+2. **Antes de generar nada nuevo**, se reutiliza lo que ya existe en Higgsfield. Claude está haciendo un inventario de las generaciones existentes y lo publicará en `docs/medios/`.
+   - **Dot:** si ya empezaste el lote 1, termina solo lo que esté en curso.
+   - **No lances más trabajos pagados** hasta ver el inventario: no pagamos dos veces lo que ya existe.
+   - Lo gratis del lote 0 sí puede seguir.
+3. El presupuesto se recalculará con lo que falte de verdad después de reutilizar, y Marcos lo aprobará con la cifra delante.
