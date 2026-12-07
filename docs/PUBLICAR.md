@@ -46,7 +46,7 @@ El número de WhatsApp está en `src/config.ts` (`BRAND.whatsappNumber`) y en `s
    *Enroll*. Necesitas un Apple ID con verificación en dos pasos. Como persona individual, en la
    tienda aparecerá tu nombre como vendedor.
 2. **Google**: entra en [play.google.com/console](https://play.google.com/console) → crea una cuenta
-   **personal** (o de organización si tienes empresa registrada), paga los US$25 y completa la
+   **personal** a nombre de Marcos Feliz (decisión del 7 dic 2026: las cuentas van a su nombre personal), paga los US$25 y completa la
    verificación de identidad.
 3. En las dos, completa los datos de **pagos, impuestos y banco** (Apple: App Store Connect →
    *Business*/*Agreements, Tax, and Banking*, acepta el acuerdo de **Paid Apps**; Google: *Perfil de
@@ -464,14 +464,13 @@ teléfono; anota lo que falle y compártelo antes de enviar.
 
 ## Reglas de las tiendas que conviene conocer
 
-- **Clientes de coaching:** las funciones digitales (Coach, fotos con IA, sin anuncios) solo se
-  desbloquean con productos de las tiendas: compras o **códigos oficiales** de Apple y Google. Tu
-  coaching online se cobra fuera de la app, porque es un servicio persona a persona (Apple 3.1.3(d)),
-  y los códigos que le das al cliente son de la propia tienda. No añadas en la app enlaces ni precios
-  para pagar fuera.
-- **A VERIFICAR con la revisión:** `comefeliz_coach_1m` solo se obtiene con código y no se muestra a
-  la venta. Si Apple o Google piden verlo a la venta, se puede añadir en *Planes* una opción «Coach 1
-  mes» (decisión tuya: cambia el modelo de precios).
+- **Todo se cobra dentro de la app** (decisión del 7 dic 2026): herramientas, fotos con IA, retos y planes con
+  coach son compras de Apple o Google. Un plan escrito con chat sin cita no es un servicio «en tiempo real» de
+  persona a persona (Apple 3.1.3(d)), así que va con compra de la app. No añadas en la app enlaces, precios ni
+  WhatsApp para pagar fuera. El catálogo y los identificadores están en `src/lib/serviceCatalog.ts` y en
+  `docs/FASE_B.md`.
+- **Retirados:** `comefeliz_basic`, `comefeliz_plus`, `comefeliz_coach` y `comefeliz_coach_1m` no se crean nunca;
+  el canje de códigos está apagado en la versión de tienda.
 - **IA de terceros (Apple 5.1.2):** antes del primer envío, la app pide permiso explícito para mandar
   la foto a Anthropic y explica para qué se usa. No quites ese paso.
 - **Salud:** la app muestra que no sustituye a un profesional (onboarding, términos). No prometas

@@ -104,6 +104,36 @@ describe('deleteAllLocalData', () => {
     const noOwners = await deleteAllLocalData(fakeDeps({ collectOwners: async () => { throw new Error('db'); }, cancelNotifications: async () => { throw new Error('x'); } }));
     expect(noOwners).toEqual({ ok: false, failed: ['notifications'] });
   });
+  it('a free phone without a linked account: the server data goes first, before the database (no purchase needed)', async () => {
+    const deps = fakeDeps({ deleteServerData: async () => void deps.calls.push('server') });
+    expect(await deleteAllLocalData(deps)).toEqual({ ok: true, failed: [] });
+    expect(deps.calls.indexOf('server')).toBeLessThan(deps.calls.indexOf('database'));
+    // Offline: the local wipe still runs and the server step is reported, so the person can try again.
+    const offline = fakeDeps({ deleteServerData: async () => { throw new Error('network'); } });
+    expect(await deleteAllLocalData(offline)).toEqual({ ok: false, failed: ['server'] });
+    expect(offline.calls).toEqual(expect.arrayContaining(['database', 'files', 'notifications']));
+  });
+
+  it('the real server step: nothing without a server; nothing for a linked account; otherwise the device delete', async () => {
+    jest.resetModules();
+    const calls: string[] = [];
+    const run = async (apiUrl: string, linked: boolean) => {
+      jest.resetModules();
+      jest.doMock('../../config', () => ({ API_URL: apiUrl }));
+      jest.doMock('../api', () => ({ deviceDeleteData: async () => void calls.push(`delete:${apiUrl}`) }));
+      jest.doMock('../accountState', () => ({
+        getLinkedAccount: async () => (linked ? { appUserId: OWNER, provider: 'apple', linkedAt: '' } : null),
+        getStandaloneAppUserId: async () => null,
+        resetAccountStateCache: () => undefined,
+      }));
+      // eslint-disable-next-line @typescript-eslint/no-require-imports -- fresh module per case
+      await (require('../deleteAllData') as typeof import('../deleteAllData')).deleteServerDeviceData();
+    };
+    await run('', false);
+    await run('https://api.test', true);
+    await run('https://api.test', false);
+    expect(calls).toEqual(['delete:https://api.test']);
+  });
 });
 
 describe('the real steps', () => {

@@ -436,7 +436,7 @@ Sin claves en este documento: las pegas tú en las pantallas de cada servicio (`
 | 5 | **Precio de `comefeliz_coach_1m`** (la tienda exige un precio aunque no se venda en la app) | Marcos | `docs/PAQUETE_TIENDA.md` §9 punto 4 |
 | 6 | **Decisión: «Biblioteca propia» para tienda** y qué línea de Entrenar se anuncia | Marcos | `docs/HANDOFF.md` («Esperando a Marcos») |
 | 7 | **Aprobar estos textos y las capturas** | Marcos | este documento |
-| 8 | **Nombre del vendedor** que verá el público (persona o empresa) y, si se vende en la Unión Europea, la **declaración de comerciante** que piden las dos tiendas **[VERIFICAR]** | Marcos | — |
+| 8 | **Nombre del vendedor**: decidido (7 dic 2026), **Marcos Feliz**, a nombre personal. Falta, si se vende en la Unión Europea, si se vende en la Unión Europea, la **declaración de comerciante** que piden las dos tiendas **[VERIFICAR]** | Marcos | — |
 | 9 | **Informe del abogado** sobre devoluciones, retención de datos y datos de salud (necesario antes de encender chat y planes, no para la 1.0 base) | Marcos | `docs/PASOS_DEL_DUENO.md` 6.1 |
 
 ### 6.2 Valores que ya existen en el código: confirma que son los que quieres mostrar al público

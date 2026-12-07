@@ -912,7 +912,11 @@ async function challengePane(): Promise<HTMLElement> {
 
 /* ---------- planes por hacer: personalized plans to prepare (phase C, docs/FASE_C_PLAN_PERSONALIZADO.md) ---------- */
 
-type TodoService = { id: string; client: string; product: string; state: string; weeks: number | null; createdAt: number; startDate: string | null; endDate?: string | null; hasIntake: boolean; intakeAt?: number | null; name: string | null; coach?: string; locale?: 'es' | 'en' | null; test?: boolean };
+type TodoService = { id: string; client: string; product: string; state: string; weeks: number | null; createdAt: number; startDate: string | null; endDate?: string | null; hasIntake: boolean; intakeAt?: number | null; name: string | null; coach?: string; locale?: 'es' | 'en' | null; test?: boolean; renewalOf?: string | null; concurrent?: boolean };
+/** A client's reto or tool/photo purchase, read-only (retos and tools per client, migration 0023). */
+type ClientPurchaseRow = { client: string; name: string | null; kind: 'reto' | 'tool'; label: string; state: string | null; purchasedAt: number; refunded: boolean; test: boolean };
+let todoPurchases: ClientPurchaseRow[] = [];
+let planLimit: { limit: number; usedThisWeek: number } | null = null;
 /** The language of each plan's PDF as Marcos picked it in this window (else the client's phone language). */
 const pdfLocales = new Map<string, 'es' | 'en'>();
 type TodoForm = { form: { items: { pregunta: string; respuesta: Answer | null }[]; confirmedAt: number }; updatedAt: number; locale?: 'es' | 'en' | null };
@@ -996,9 +1000,12 @@ async function todoAction<T>(channel: string, ...args: unknown[]): Promise<T | n
 
 async function todoPane(): Promise<HTMLElement> {
   await loadDrafts();
-  const res = await call<{ services: TodoService[] }>('services:list', todoShowTest);
-  if (res) todoServices = res.services;
-  else todoProblem = error || 'No se pudieron cargar los planes.';
+  const res = await call<{ services: TodoService[]; clientPurchases?: ClientPurchaseRow[] }>('services:list', todoShowTest);
+  if (res) {
+    todoServices = res.services;
+    todoPurchases = res.clientPurchases ?? [];
+  } else todoProblem = error || 'No se pudieron cargar los planes.';
+  planLimit = (await call<{ limit: number; usedThisWeek: number }>('services:planLimit')) ?? planLimit;
   const open = todoOpen ? todoServices.find((s) => s.id === todoOpen) : undefined;
   if (open) return servicePane(open);
   todoOpen = null;
@@ -1021,11 +1028,49 @@ async function todoPane(): Promise<HTMLElement> {
     const items = g.title === 'Por preparar' ? byUrgency(g.items) : g.items;
     for (const s of items) body.append(todoRow(s));
   }
+  body.append(...purchasesPerClient(), ...planLimitControl());
   return el('section', { class: 'chat plans-pane' },
     el('header', {}, el('h2', { textContent: 'Planes por hacer' }), el('span', { class: 'muted', textContent: 'Planes que los clientes han comprado.' }), coachFilterPicker(), testToggle(), back),
     body,
     el('div', { class: 'compose' }, el('div', { class: 'row' }, todoError())),
   );
+}
+
+/** Retos and tool/photo purchases of each client (read-only): who bought what, refunds marked, test purchases only when shown. */
+function purchasesPerClient(): HTMLElement[] {
+  const mine = coachFilter === 'all' ? todoPurchases : filterByCoach(todoPurchases, coachMap(todoServices), coachFilter);
+  const out: HTMLElement[] = [el('h2', { textContent: `Retos y herramientas por cliente (${mine.length})` })];
+  if (!mine.length) out.push(el('p', { class: 'muted', textContent: 'Nada por aquí.' }));
+  for (const p of mine) {
+    out.push(
+      el('div', { class: 'msg wide' },
+        el('strong', { textContent: `${p.test ? '[Prueba] ' : ''}${p.name ?? shortId(p.client)}` }),
+        el('small', { class: 'muted', textContent: `${p.kind === 'reto' ? 'Reto' : 'Herramienta'}: ${p.label} · ${when(p.purchasedAt)}${p.refunded ? ' · reembolsado' : ''}${p.state && p.kind === 'reto' ? ` · ${SERVICE_STATE_NAMES[p.state] ?? p.state}` : ''}` }),
+      ),
+    );
+  }
+  return out;
+}
+
+/** The weekly limit on new coach plans (default 10): when it is reached, the app does not let anyone pay for a plan. */
+function planLimitControl(): HTMLElement[] {
+  if (!planLimit) return [];
+  const input = el('input', { type: 'number', min: '0', max: '500', value: String(planLimit.limit), ariaLabel: 'Cupo semanal de planes nuevos' });
+  const save = el('button', { textContent: 'Guardar cupo' });
+  save.onclick = async () => {
+    const n = Number(input.value);
+    const r = await todoAction<{ limit: number; usedThisWeek: number }>('services:planLimit', n);
+    if (r) {
+      planLimit = r;
+      todoNotice = `Cupo semanal: ${r.limit} planes nuevos.`;
+    }
+    void renderMain();
+  };
+  return [
+    el('h2', { textContent: 'Cupo semanal de planes nuevos' }),
+    el('p', { class: 'muted', textContent: `Esta semana: ${planLimit.usedThisWeek} de ${planLimit.limit}. Al llegar al cupo, la app muestra «Cupos de esta semana completos» y nadie puede pagar un plan hasta el lunes. Los retos no tienen cupo.` }),
+    el('div', { class: 'row' }, input, save),
+  ];
 }
 
 /** «Mostrar compras de prueba»: sandbox purchases are left out of the queue unless Marcos asks to see them. */
@@ -1054,8 +1099,10 @@ function todoRow(s: TodoService): HTMLElement {
   const draft = !kept ? '' : s.state === 'in_review' ? ' · borrador guardado' : kept.version !== undefined ? ` · borrador de la versión ${kept.version}` : '';
   const row = el('div', { class: 'msg wide todo-row', tabIndex: 0, role: 'button' },
     el('strong', { textContent: `${s.test ? '[Prueba] ' : ''}${s.name ?? shortId(s.client)}` }),
-    el('small', { class: 'muted', textContent: `${productLabel(s.product, s.weeks)} · ${date}${s.hasIntake ? '' : ' · sin formulario'}${draft} · atiende ${COACHES[coachIdOf(s.coach)].first}` }),
+    el('small', { class: 'muted', textContent: `${productLabel(s.product, s.weeks)}${s.renewalOf ? ' · renovación (usa el formulario anterior)' : ''} · ${date}${s.hasIntake ? '' : ' · sin formulario'}${draft} · atiende ${COACHES[coachIdOf(s.coach)].first}` }),
     dueLine(s),
+    // Never two plans at once (audit E9): the server refuses to deliver this one while the other is open.
+    s.concurrent ? el('small', { class: 'error', textContent: 'Este cliente ya tiene otro plan abierto: un cliente no puede tener dos planes a la vez. No se puede entregar este hasta que el otro termine o se marque como no viable.' }) : null,
   );
   const open = () => {
     // Always opened again: the client may have corrected the form while it was «en revisión».

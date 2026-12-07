@@ -13,19 +13,27 @@ export const PLAN_WEEKS = [4, 8, 12] as const;
 export type PlanWeeks = (typeof PLAN_WEEKS)[number];
 
 /**
- * Reference prices in US dollars, used ONLY by the QA/preview builds (src/lib/plansPreviewContent.ts; store builds show the
- * store's own price). Owner, 7 Dec 2026: retos 30; Plan completo 150 / 285 / 330 for 1 / 2 / 3 months; Glúteos 15 % less
- * than Plan completo (127.50 / 242.25 / 280.50, to be rounded to a price each console accepts). Solo rutina and Solo dieta
- * have no price yet (and are unpublished), so they have no reference price.
+ * Reference prices in US dollars, used ONLY by the QA/preview builds (src/lib/plansPreviewContent.ts); store builds show the
+ * store's own price, never these. Owner, 7 Dec 2026: retos 30; Plan completo 150 / 285 / 330 for 1 / 2 / 3 months; Glúteos
+ * 15 % less, rounded to 128 / 242 / 280; Solo rutina and Solo dieta 70; Macros Avanzada 19.99; Versión completa 29.99;
+ * Rutina Avanzada 14.99 (not published yet); the 30-photo pack 4.99.
  */
 export const REFERENCE_PRICES_USD: {
   guide: number;
   plan: Record<PlanWeeks, number>;
   glutes: Record<PlanWeeks, number>;
+  soloRutina: number;
+  soloDieta: number;
+  tools: { macrosAvanzada: number; rutinaAvanzada: number; completa: number };
+  photoPack: number;
 } = {
   guide: 30,
   plan: { 4: 150, 8: 285, 12: 330 },
-  glutes: { 4: 127.5, 8: 242.25, 12: 280.5 },
+  glutes: { 4: 128, 8: 242, 12: 280 },
+  soloRutina: 70,
+  soloDieta: 70,
+  tools: { macrosAvanzada: 19.99, rutinaAvanzada: 14.99, completa: 29.99 },
+  photoPack: 4.99,
 };
 
 /**

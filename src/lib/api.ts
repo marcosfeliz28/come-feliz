@@ -250,6 +250,22 @@ export function plansSync(): Promise<PlansSyncResult> {
   return authorized<PlansSyncResult>('/v1/plans/sync', {}, {}, 20_000);
 }
 
+/**
+ * «Borrar todos mis datos de este teléfono» on a phone without a linked account: the server deletes what it holds for this
+ * device id (AI photo reports, notifications token, photo counters, cached store answer). Refused (`account_linked`) for a
+ * linked account, whose data goes with the account deletion.
+ */
+export function deviceDeleteData(): Promise<{ deleted: true }> {
+  return authorized<{ deleted: true }>('/v1/device/delete-data', {}, {}, 15_000);
+}
+
+export type PlansCapacityResult = { serverTime: number; limit: number; used: number; full: boolean; resetsAt: number; held: boolean; limited: boolean };
+
+/** Whether a new coach plan can be bought this week; with `hold`, holds a slot for 30 minutes (server lib/planCapacity.ts). */
+export function plansCapacity(product: string, hold: boolean): Promise<PlansCapacityResult> {
+  return authorized<PlansCapacityResult>('/v1/plans/capacity', { product, hold }, {}, 15_000);
+}
+
 export function plansActivate(serviceId: string, startDate: string): Promise<PlansServiceResult> {
   return authorized<PlansServiceResult>('/v1/plans/activate', { serviceId, startDate }, {}, 15_000);
 }

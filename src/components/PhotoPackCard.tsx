@@ -10,7 +10,7 @@ import { loadProducts, purchase, purchasesAvailable, restore } from '../lib/purc
 import { font, spacing, useColors } from '../theme';
 import { Body, Button, Card, Small } from './ui';
 
-/** Offers the 100 AI photo pack (consumable). Shown when credits run out and on the Plans screen. */
+/** Offers the 30 AI photo pack (consumable, for anyone). Shown when credits run out and on the Versión completa screen. */
 export function PhotoPackCard({ emphasis }: { emphasis?: boolean }) {
   const { t } = useTranslation();
   const c = useColors();

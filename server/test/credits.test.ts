@@ -72,7 +72,8 @@ describe("pools computed from a RevenueCat response", () => {
   });
 
   it("uses the defaults 150 / 100 / 60 / 30", () => {
-    expect(CONFIG).toEqual({ plusIncludedPhotos: 150, packPhotos: 100, coachMonthPhotos: 60, coachMonthDays: 30 });
+    // 10 photos with Macros Avanzada / the Versión completa and 30 per pack (owner, 7 Dec 2026); the retired products keep theirs.
+    expect(CONFIG).toEqual({ plusIncludedPhotos: 150, macrosIncludedPhotos: 10, packPhotos: 100, pack30Photos: 30, coachMonthPhotos: 60, coachMonthDays: 30 });
   });
 
   it("one pool per purchase (sandbox yes, refunded no) and stacked Coach months", () => {
@@ -152,7 +153,7 @@ describe("pools computed from a RevenueCat response", () => {
   });
 
   it("ignores malformed non_subscriptions", () => {
-    const empty = { included: [], packs: [], coachMonths: [], skipped: 0 };
+    const empty = { included: [], packs: [], coachMonths: [], macrosIncluded: [], skipped: 0 };
     expect(parseCreditPurchases(null)).toEqual(empty);
     expect(parseCreditPurchases({ non_subscriptions: [] })).toEqual(empty);
     expect(parseCreditPurchases({ non_subscriptions: { comefeliz_fotos_100: "x", comefeliz_coach_1m: [null, 3] } })).toEqual(

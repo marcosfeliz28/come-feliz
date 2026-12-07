@@ -1,7 +1,9 @@
 import { Directory, Paths } from 'expo-file-system';
 import * as Notifications from 'expo-notifications';
 
+import { API_URL } from '../config';
 import { getDb, runInTransaction } from '../db';
+import { deviceDeleteData } from './api';
 import { kvListByPrefix } from '../db/repo';
 import { getLinkedAccount, getStandaloneAppUserId, resetAccountStateCache } from './accountState';
 import { sweepChatAudioLeftovers } from './chatAudioSweep';
@@ -20,8 +22,12 @@ import { SUPPLEMENTS_TAKING_KEY_PREFIX } from './supplementsTaking';
  * first saw), the files the app wrote (exports, decrypted chat PDFs and voice notes, library PDF copies, the private
  * photos and the copy kept for «Deshacer la restauración») and the reminders scheduled on the phone.
  *
- * It does NOT delete what the server holds (the linked account, its devices, purchases, plans, chat messages the coach
- * already received) and does not remove the device's identity key (cf_identity_seed_v1): it is a random key with no
+ * On a phone WITHOUT a linked account (a free user: no purchase or receipt needed) it first asks the server to delete what
+ * it holds for this device id (POST /v1/device/delete-data: AI photo reports, notifications token, photo counters, the
+ * cached store answer; plans and chat need a linked account, so there are none). What has no content (the AI request
+ * ledger, 2 days; session timestamps, 1 day; hourly attempt counters, 48 h) expires on its own.
+ * With a linked account it does NOT delete what the server holds (the account, its devices, purchases, plans, chat
+ * messages the coach already received): that is «Eliminar cuenta vinculada». It does not remove the device's identity key (cf_identity_seed_v1): it is a random key with no
  * personal data, and the store ties purchases to it, so a person who wipes the phone and starts again keeps what they
  * bought. The account is deleted from Ajustes › Cuenta, or without the app at /delete-account.
  *
@@ -29,7 +35,7 @@ import { SUPPLEMENTS_TAKING_KEY_PREFIX } from './supplementsTaking';
  * deleted); the result names the steps that failed so the screen can say so and the person can try again.
  */
 
-export type WipeStep = 'database' | 'secure_storage' | 'files' | 'notifications';
+export type WipeStep = 'server' | 'database' | 'secure_storage' | 'files' | 'notifications';
 
 export type WipeDeps = {
   /** App user ids this phone has had (to find the unsent chat text of each). Read before the database is emptied. */
@@ -44,7 +50,16 @@ export type WipeDeps = {
   cancelNotifications: () => Promise<void>;
   /** Forgets what modules kept in memory about the deleted data (account state, caches). */
   resetMemory: () => void;
+  /** Deletes this device's data on the server when no account is linked (no server configured: nothing to do). */
+  deleteServerData?: () => Promise<void>;
 };
+
+/** The server side of the wipe for a phone without a linked account; a linked account is deleted apart (Ajustes › Cuenta). */
+export async function deleteServerDeviceData(): Promise<void> {
+  if (!API_URL) return;
+  if (await getLinkedAccount()) return;
+  await deviceDeleteData();
+}
 
 /** Cache folders (decrypted or exported copies) and document folders (private photos, the undo copy) the app writes. */
 export const WIPE_CACHE_FOLDERS = ['exports', 'chat-pdf', 'library-pdf'] as const;
@@ -135,6 +150,7 @@ const realDeps = (): WipeDeps => ({
   wipeFiles,
   cancelNotifications,
   resetMemory: resetAccountStateCache,
+  deleteServerData: deleteServerDeviceData,
 });
 
 export type WipeResult = { ok: boolean; failed: WipeStep[] };
@@ -158,6 +174,8 @@ export async function deleteAllLocalData(deps: WipeDeps = realDeps()): Promise<W
   } catch (error) {
     console.warn('Could not list the profiles of this phone', error);
   }
+  // The server first: it needs the linked-account state, which lives in the database about to be emptied.
+  if (deps.deleteServerData) await attempt('server', deps.deleteServerData);
   await attempt('database', deps.wipeDatabase);
   await attempt('secure_storage', async () => {
     const results = await Promise.allSettled([deps.forgetChatKeys(), deps.forgetChatOutbox(owners), deps.forgetIntakeDraft()]);

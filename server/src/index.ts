@@ -25,6 +25,7 @@ import {
 } from "./routes/admin";
 import {
   handleAccountDelete,
+  handleDeviceDataDelete,
   handleAccountDevices,
   handleAccountLink,
   handleAccountNonce,
@@ -61,8 +62,8 @@ import { handleAnalyzePhoto } from "./routes/analyze";
 import { handleCodeStatus, handleRedeemCode } from "./routes/coach";
 import { handleCoachMessage, handlePushRegister, handlePushUnregister } from "./routes/coachMessages";
 import { handleCredits } from "./routes/credits";
-import { handleCoachIntake, handleCoachServiceCoach, handleCoachServices, handleCoachServiceStatus, handlePlansIntake } from "./routes/intake";
-import { handlePlansActivate, handlePlansDelete, handlePlansEvents, handlePlansPause, handlePlansResume, handlePlansSync } from "./routes/plans";
+import { handleCoachIntake, handleCoachPlanLimit, handleCoachServiceCoach, handleCoachServices, handleCoachServiceStatus, handlePlansIntake } from "./routes/intake";
+import { handlePlansActivate, handlePlansDelete, handlePlansEvents, handlePlansPause, handlePlansCapacity, handlePlansResume, handlePlansSync } from "./routes/plans";
 import { handleCreateMessage, handleDeleteMessage, handleListMessages } from "./routes/panel";
 import { handleProduct } from "./routes/products";
 import { handleSession } from "./routes/session";
@@ -169,6 +170,7 @@ const router = new Router<Env>()
   .post("/v1/coach-app/intake", (req, env) => handleCoachIntake(req, env))
   .post("/v1/coach-app/service-status", (req, env) => handleCoachServiceStatus(req, env))
   .post("/v1/coach-app/service-coach", (req, env) => handleCoachServiceCoach(req, env))
+  .post("/v1/coach-app/plan-limit", (req, env) => handleCoachPlanLimit(req, env))
   .post("/v1/coach-app/assistant/draft", (req, env) => handleAssistantDraft(req, env))
   .post("/v1/coach-app/assistant/summary", (req, env) => handleAssistantSummary(req, env))
   .post("/v1/coach-app/assistant/classify", (req, env) => handleAssistantClassify(req, env))
@@ -179,12 +181,14 @@ const router = new Router<Env>()
   .post("/v1/account/link", (req, env) => handleAccountLink(req, env))
   .post("/v1/account/unlink", (req, env) => handleAccountUnlink(req, env))
   .post("/v1/account/delete", (req, env) => handleAccountDelete(req, env))
+  .post("/v1/device/delete-data", (req, env) => handleDeviceDataDelete(req, env))
   .post("/v1/account/devices", (req, env) => handleAccountDevices(req, env))
   .post("/v1/account/revoke", (req, env) => handleAccountRevoke(req, env))
   .post("/v1/coach/messages", (req, env) => handleCoachMessage(req, env))
   .post("/v1/push/register", (req, env) => handlePushRegister(req, env))
   .post("/v1/push/unregister", (req, env) => handlePushUnregister(req, env))
   .post("/v1/plans/sync", (req, env) => handlePlansSync(req, env))
+  .post("/v1/plans/capacity", (req, env) => handlePlansCapacity(req, env))
   .post("/v1/plans/activate", (req, env) => handlePlansActivate(req, env))
   .post("/v1/plans/pause", (req, env) => handlePlansPause(req, env))
   .post("/v1/plans/resume", (req, env) => handlePlansResume(req, env))

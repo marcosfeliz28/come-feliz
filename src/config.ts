@@ -71,8 +71,8 @@ export const REVENUECAT = {
     rutinaAvanzada: 'comefeliz_rutina_avanzada',
     completa: 'comefeliz_completa',
   },
-  /** Consumable: 100 AI photo credits, for anyone. */
-  photoPack: 'comefeliz_fotos_100',
+  /** Consumable: 30 AI photo credits, for anyone (the 100-photo pack is retired). */
+  photoPack: 'comefeliz_fotos_30',
   /** Entitlement ids configured in RevenueCat: the only two (no ads is computed: src/lib/access.ts). */
   entitlements: ENTITLEMENTS,
   /**

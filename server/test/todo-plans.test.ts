@@ -42,13 +42,16 @@ describe("Planes por hacer: the list", () => {
     ]);
   });
 
-  it("names the product in weeks", () => {
-    expect(productLabel("plan_4", 4)).toBe("4 semanas");
-    expect(productLabel("plan_4", null)).toBe("4 semanas");
+  it("names the plan type and its length from the catalogue (weeks for an unknown product)", () => {
+    expect(productLabel("plan_4", 4)).toBe("Plan completo · 1 mes (4 semanas)");
+    expect(productLabel("plan_4", null)).toBe("Plan completo · 1 mes (4 semanas)");
+    expect(productLabel("gluteos_8", 8)).toBe("Plan Glúteos · 2 meses (8 semanas)");
+    expect(productLabel("gluteos_12", null)).toBe("Plan Glúteos · 3 meses (12 semanas)");
+    expect(productLabel("rutina_4", 4)).toBe("Solo rutina · 1 mes (4 semanas)");
+    expect(productLabel("dieta_4", 4)).toBe("Solo dieta · 1 mes (4 semanas)");
+    expect(productLabel("guide_bulk", 4)).toBe("Reto Aumento · 28 días");
     expect(productLabel("plan_1", 1)).toBe("1 semana");
     expect(productLabel("otro", null)).toBe("Plan personalizado");
-    expect(productLabel("gluteos_8", 8)).toBe("Glúteos · 8 semanas");
-    expect(productLabel("gluteos_12", null)).toBe("Glúteos · 12 semanas");
   });
 });
 

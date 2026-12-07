@@ -20,24 +20,54 @@ planes — propuesta de trabajo», secciones 5, 7, 9 y 10, y las decisiones del 
 
 ## Productos en las tiendas
 
-IDs fijados en la fase B. En Apple, «suscripción no renovable»; en Google, «producto de compra única»
-consumible (la propuesta, sección 9). Precios de referencia en `REFERENCE_PRICES_USD`.
+Catálogo aprobado por el dueño el 7 de diciembre de 2026 (auditoría §7). La fuente única es `src/lib/serviceCatalog.ts`
+(la app, el servidor y la Central leen de ahí). Retos y planes: en Apple, «suscripción no renovable»; en Google, producto
+de compra única consumible. Herramientas: no consumibles. Fotos: consumible. Los precios los pone cada tienda; los de
+referencia (solo la vista previa de QA) están en `REFERENCE_PRICES_USD` (`src/lib/plans.ts`).
 
-| ID en la tienda | ID en la app | Qué es | Duración |
+**Los 10 SKU de planes:**
+
+| ID en la tienda | ID en la app | Tipo (línea) | Duración | Referencia USD |
+|---|---|---|---|---|
+| `comefeliz_reto_secado` | `guide_cut` | reto | 28 días | 30 |
+| `comefeliz_reto_aumento` | `guide_bulk` | reto | 28 días | 30 |
+| `comefeliz_plan_4` | `plan_4` | plan (Plan completo) | 1 mes (4 semanas) | 150 |
+| `comefeliz_plan_8` | `plan_8` | plan (Plan completo) | 2 meses (8 semanas) | 285 |
+| `comefeliz_plan_12` | `plan_12` | plan (Plan completo) | 3 meses (12 semanas) | 330 |
+| `comefeliz_plan_gluteos_4` | `gluteos_4` | plan (glúteos) | 1 mes | 128 |
+| `comefeliz_plan_gluteos_8` | `gluteos_8` | plan (glúteos) | 2 meses | 242 |
+| `comefeliz_plan_gluteos_12` | `gluteos_12` | plan (glúteos) | 3 meses | 280 |
+| `comefeliz_rutina_4` | `rutina_4` | solo-rutina | 1 mes | 70 |
+| `comefeliz_dieta_4` | `dieta_4` | solo-dieta | 1 mes | 70 |
+
+**Herramientas y fotos** (permisos de RevenueCat: `macros_avanzada` y `rutina_avanzada`; «sin anuncios» se calcula):
+
+| ID en la tienda | Da | Publicado | Referencia USD |
 |---|---|---|---|
-| `comefeliz_reto_secado` | `guide_cut` | Reto de 28 días, secado | 28 días |
-| `comefeliz_reto_aumento` | `guide_bulk` | Reto de 28 días, aumento | 28 días |
-| `comefeliz_plan_4` | `plan_4` | Plan personalizado | 4 semanas |
-| `comefeliz_plan_8` | `plan_8` | Plan personalizado | 8 semanas |
-| `comefeliz_plan_12` | `plan_12` | Plan personalizado | 12 semanas |
-| `comefeliz_plan_16` | `plan_16` | Plan personalizado | 16 semanas |
-| `comefeliz_plan_gluteos_4` | `gluteos_4` | Plan aumento de glúteos | 4 semanas |
-| `comefeliz_plan_gluteos_8` | `gluteos_8` | Plan aumento de glúteos | 8 semanas |
-| `comefeliz_plan_gluteos_12` | `gluteos_12` | Plan aumento de glúteos | 12 semanas |
-| `comefeliz_plan_gluteos_16` | `gluteos_16` | Plan aumento de glúteos | 16 semanas |
+| `comefeliz_macros_avanzada` | `macros_avanzada` + 10 fotos con IA | sí | 19.99 |
+| `comefeliz_rutina_avanzada` | `rutina_avanzada` | no (hasta que existan los programas de Marcos) | 14.99 |
+| `comefeliz_completa` | `macros_avanzada` + `rutina_avanzada` + 10 fotos | sí | 29.99 |
+| `comefeliz_fotos_30` | 30 fotos con IA que no vencen | sí | 4.99 |
 
-El plan de glúteos tiene sus IDs desde el 29 de noviembre de 2026 (dueño: «Crear su producto»); sigue detrás de
-`plansStore` como los demás planes y le falta su rutina.
+Un plan con coach da la Versión completa y quita los anuncios mientras dura (entregado, en curso o pausado); no incluye
+fotos con IA. Un reto quita los anuncios mientras dura. Los permisos se suman: al terminar uno, los anuncios no vuelven si
+otro sigue vigente.
+
+**Retirados** (no se crean nunca; solo pueden tenerlos datos de prueba, que siguen leyéndose): `comefeliz_basic`,
+`comefeliz_plus`, `comefeliz_coach`, `comefeliz_coach_1m` (conservan sin anuncios y sus fotos), `comefeliz_fotos_100`
+(conserva sus 100 fotos), `comefeliz_plan_16` y `comefeliz_plan_gluteos_16` (un servicio ya guardado sigue hasta terminar).
+
+**Versiones viejas de la app:** una versión que no conoce un producto descarta en silencio su servicio
+(`src/lib/planSync.ts`, `src/db/planRepo.ts`). Por eso los 10 SKU ya están en el código antes de la primera versión de
+tienda. Cada producto nuevo que se añada después exige una versión nueva de la app antes de venderlo.
+
+**Renovar:** comprar otra vez la misma línea cuando el plan anterior ya se entregó. El servidor marca el servicio nuevo con
+`renewal_of` (migración 0023), lo pasa directo a revisión sin pedir el formulario (la Central abre el del plan anterior; no se
+copia) y no deja empezarlo mientras el anterior sigue en curso. Nunca dos planes a la vez: la app no deja comprar otra línea
+con un plan abierto y la Central no deja entregar un segundo plan.
+
+**Cupo semanal:** como máximo 10 planes nuevos por semana (lunes a domingo, hora dominicana), editable en la Central. La
+app pide al servidor reservar un cupo 30 minutos antes de abrir el pago; sin cupo, no se puede pagar. Los retos no tienen cupo.
 
 ## Reglas
 

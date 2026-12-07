@@ -207,7 +207,7 @@ export default function PremiumScreen() {
         <Small style={{ textAlign: 'center' }}>{`${t('premium.subtitle')} ${t('premium.separateNote')}`}</Small>
       ) : null}
 
-      {/* AI photos are for anyone (audit §7.7): packs of 100 that never expire. */}
+      {/* AI photos are for anyone (audit §7.7): packs of 30 that never expire. */}
       {!web && <PhotoPackCard />}
 
       {!web && <Button title={t('premium.restore')} variant="ghost" icon="refresh" loading={restoring} onPress={doRestore} />}

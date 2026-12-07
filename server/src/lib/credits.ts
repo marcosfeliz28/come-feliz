@@ -3,7 +3,17 @@
  * on a new install (new anonymous RevenueCat id) or using an alias never grants the same credits
  * twice: the new id sees the same transactions, hence the same pools and the same `used` counters.
  *
- * Products (RevenueCat product ids, fixed):
+ * Products (RevenueCat product ids, fixed; the one catalogue is src/lib/serviceCatalog.ts):
+ *   comefeliz_macros_avanzada → entitlement macros_avanzada + MACROS_INCLUDED_PHOTOS (non-consumable)
+ *   comefeliz_completa        → entitlements macros_avanzada + rutina_avanzada + MACROS_INCLUDED_PHOTOS (non-consumable)
+ *   comefeliz_rutina_avanzada → entitlement rutina_avanzada, no photos (non-consumable; not published yet)
+ *   comefeliz_fotos_30        → PHOTO_PACK_SIZE (30) credits per purchase (consumable, no entitlement)
+ *   Plans with a coach include NO photos (owner, 7 Dec 2026).
+ *   One "macros" pool per ACCOUNT (10 by default), keyed by the earliest non-refunded comefeliz_macros_avanzada /
+ *   comefeliz_completa transaction (a production one if there is any), whatever entitlement is active: buying both, or
+ *   restoring, never gives it twice, and it never expires while the purchase is not refunded.
+ * RETIRED products (owner, 7 Dec 2026: never created in the stores; only QA/test data can have them). They keep working
+ * exactly as before so whoever has one keeps no ads and their photo credits:
  *   comefeliz_basic     → entitlement basic                     (non-consumable)
  *   comefeliz_plus      → entitlements basic + plus             (non-consumable)
  *   comefeliz_coach     → entitlements basic + plus + coach     (non-consumable)
@@ -32,13 +42,19 @@
  * promise «no vencen» for packs and no end date for the month's photos). They stay usable without
  * Plus/Coach (lib/identity.ts). The included Plus credits exist while the entitlement does.
  */
+import { MACROS_INCLUDED_PHOTOS, PHOTO_PACK_SIZE } from "../../../src/lib/serviceCatalog";
 import type { CreditConfig } from "../env";
 
 export const PRODUCT_BASIC = "comefeliz_basic";
 export const PRODUCT_PLUS = "comefeliz_plus";
 export const PRODUCT_COACH = "comefeliz_coach";
+/** RETIRED 100-photo pack (QA/test purchases keep their 100 credits, PACK_PHOTOS). */
 export const PRODUCT_PHOTO_PACK = "comefeliz_fotos_100";
+/** The photo pack on sale: PHOTO_PACK_SIZE (30) credits per purchase, for anyone (owner, 7 Dec 2026). */
+export const PRODUCT_PHOTO_PACK_30 = "comefeliz_fotos_30";
 export const PRODUCT_COACH_MONTH = "comefeliz_coach_1m";
+export const PRODUCT_MACROS_AVANZADA = "comefeliz_macros_avanzada";
+export const PRODUCT_COMPLETA = "comefeliz_completa";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -64,10 +80,12 @@ export interface Purchase {
 export interface CreditPurchases {
   /** comefeliz_plus and comefeliz_coach purchases (for the "included" pool). */
   included: Purchase[];
-  /** comefeliz_fotos_100 purchases. */
+  /** comefeliz_fotos_30 and (retired) comefeliz_fotos_100 purchases. */
   packs: Purchase[];
   /** comefeliz_coach_1m purchases. */
   coachMonths: Purchase[];
+  /** comefeliz_macros_avanzada and comefeliz_completa purchases (for the "macros" included pool). Absent in old caches. */
+  macrosIncluded?: Purchase[];
   /** Non-refunded entries of those products left out because they have no transaction id nor RevenueCat id. */
   skipped: number;
 }
@@ -95,7 +113,7 @@ export function spendablePools(pools: readonly PoolSpec[]): { budget: Budget; po
   return { budget: "production", pools: pools.filter((p) => p.sandbox !== true) };
 }
 
-export const NO_PURCHASES: CreditPurchases = { included: [], packs: [], coachMonths: [], skipped: 0 };
+export const NO_PURCHASES: CreditPurchases = { included: [], packs: [], coachMonths: [], macrosIncluded: [], skipped: 0 };
 
 function str(value: unknown): string | null {
   return typeof value === "string" && value.trim() !== "" ? value.trim() : typeof value === "number" ? String(value) : null;
@@ -144,13 +162,18 @@ export function parseCreditPurchases(subscriber: Record<string, unknown> | null)
   const nonSubs = ns as Record<string, unknown>;
   const plus = purchasesOf(nonSubs, PRODUCT_PLUS);
   const coach = purchasesOf(nonSubs, PRODUCT_COACH);
-  const packs = purchasesOf(nonSubs, PRODUCT_PHOTO_PACK);
+  const packs100 = purchasesOf(nonSubs, PRODUCT_PHOTO_PACK);
+  const packs30 = purchasesOf(nonSubs, PRODUCT_PHOTO_PACK_30);
+  const packs = { purchases: [...packs100.purchases, ...packs30.purchases], skipped: packs100.skipped + packs30.skipped };
   const months = purchasesOf(nonSubs, PRODUCT_COACH_MONTH);
+  const macros = purchasesOf(nonSubs, PRODUCT_MACROS_AVANZADA);
+  const completa = purchasesOf(nonSubs, PRODUCT_COMPLETA);
   return {
     included: [...plus.purchases, ...coach.purchases].sort(byDate),
     packs: packs.purchases.sort(byDate),
     coachMonths: months.purchases.sort(byDate),
-    skipped: plus.skipped + coach.skipped + packs.skipped + months.skipped,
+    macrosIncluded: [...macros.purchases, ...completa.purchases].sort(byDate),
+    skipped: plus.skipped + coach.skipped + packs.skipped + months.skipped + macros.skipped + completa.skipped,
   };
 }
 
@@ -209,7 +232,11 @@ export function computeAccess(
         : { key: fallbackIncludedKey, product: "entitlement", granted: config.plusIncludedPhotos, purchasedAt: null },
     );
   }
-  for (const p of purchases.packs) pools.push(spec(p, config.packPhotos));
+  // Macros Avanzada / Versión completa: one pool per account, from the earliest (production first) non-refunded purchase.
+  const macros = purchases.macrosIncluded ?? [];
+  const firstMacros = macros.find((p) => !p.sandbox) ?? macros[0];
+  if (firstMacros) pools.push(spec(firstMacros, config.macrosIncludedPhotos ?? MACROS_INCLUDED_PHOTOS));
+  for (const p of purchases.packs) pools.push(spec(p, p.product === PRODUCT_PHOTO_PACK_30 ? (config.pack30Photos ?? PHOTO_PACK_SIZE) : config.packPhotos));
   for (const p of purchases.coachMonths) pools.push(spec(p, config.coachMonthPhotos));
   // The same transaction can only be one pool; pools worth 0 credits are left out.
   const unique = [...new Map(pools.filter((p) => p.granted > 0).map((p) => [p.key, p])).values()];

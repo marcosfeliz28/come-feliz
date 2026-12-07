@@ -15,6 +15,7 @@ import {
   type PlanEventInput,
   type PlanPurchase,
   productInfo,
+  type ToolPurchase,
   targetDay,
 } from "./plans";
 
@@ -37,6 +38,8 @@ export interface ServiceRow {
   updated_at: number;
   /** Who attends it (migration 0020, audit point 65); NULL or missing = the default coach. */
   coach?: string | null;
+  /** The service this one renews (migration 0023): same line, the earlier form is reused. */
+  renewal_of?: string | null;
 }
 
 export interface MarkRow {
@@ -75,6 +78,80 @@ export async function recordPurchases(db: D1Database, appUserId: string, purchas
   );
 }
 
+/**
+ * Records the tool and photo purchases RevenueCat lists for this account (migration 0023), for the Central to show, read-only.
+ * Like plan purchases: a transaction keeps its first owner, a refund is added once, nothing is ever deleted here.
+ */
+export async function recordToolPurchases(db: D1Database, appUserId: string, purchases: readonly ToolPurchase[], now: number): Promise<void> {
+  if (purchases.length === 0) return;
+  await db.batch(
+    purchases.map((p) =>
+      db
+        .prepare(
+          `INSERT INTO tool_purchases (purchase_key, app_user_id, product, store, sandbox, purchased_at, refunded_at, created_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+           ON CONFLICT(purchase_key) DO UPDATE SET refunded_at = excluded.refunded_at
+           WHERE tool_purchases.refunded_at IS NULL AND excluded.refunded_at IS NOT NULL`,
+        )
+        .bind(p.key, appUserId, p.storeProduct, p.store, p.sandbox ? 1 : 0, p.purchasedAt, p.refundedAt, now),
+    ),
+  );
+}
+
+/** Most hops followed through renewal_of (a chain of renewals) before giving up. */
+const MAX_RENEWAL_HOPS = 24;
+
+/** The service whose health form a service uses: its own, or the one of the plan it renews (followed back). Null if none. */
+export async function intakeOwner(db: D1Database, serviceId: string): Promise<string | null> {
+  let id: string | null = serviceId;
+  for (let hop = 0; id && hop < MAX_RENEWAL_HOPS; hop++) {
+    if (await db.prepare("SELECT 1 AS one FROM plan_intakes WHERE service_id = ?").bind(id).first()) return id;
+    const row: { renewal_of: string | null } | null = await db.prepare("SELECT renewal_of FROM plan_services WHERE id = ?").bind(id).first<{ renewal_of: string | null }>();
+    id = row?.renewal_of ?? null;
+  }
+  return null;
+}
+
+/** Plan states from which a re-buy of the same line is a renewal: the earlier plan was delivered (running or over). */
+const RENEWABLE_STATES = ["delivered", "active", "paused", "finished"];
+
+/**
+ * The service a new plan purchase renews (owner, 7 Dec 2026; audit §7.14): the account's latest plan of the SAME line that
+ * was delivered (running, paused or finished) and whose form can still be found. Null: not a renewal, the form is asked.
+ */
+async function renewalSource(db: D1Database, appUserId: string, product: string): Promise<string | null> {
+  const line = productInfo(product)?.line;
+  if (!line) return null;
+  const rows = (
+    await db
+      .prepare(
+        `SELECT s.id, s.product FROM plan_services s LEFT JOIN plan_purchases p ON p.purchase_key = s.purchase_key
+         WHERE s.app_user_id = ? AND s.kind = 'plan' AND s.state IN (${RENEWABLE_STATES.map(() => "?").join(",")})
+         ORDER BY p.purchased_at DESC, s.created_at DESC`,
+      )
+      .bind(appUserId, ...RENEWABLE_STATES)
+      .all<{ id: string; product: string }>()
+  ).results;
+  for (const r of rows) {
+    if (productInfo(r.product)?.line !== line) continue;
+    if (await intakeOwner(db, r.id)) return r.id;
+  }
+  return null;
+}
+
+/**
+ * Another plan of the same account that is running (active or paused), other than `s`: a client never has two plans at
+ * once, so a renewal starts only once the plan it continues has ended.
+ */
+export async function otherRunningPlan(db: D1Database, s: Pick<ServiceRow, "id" | "app_user_id" | "kind">): Promise<string | null> {
+  if (s.kind !== "plan") return null;
+  const row = await db
+    .prepare("SELECT product FROM plan_services WHERE app_user_id = ? AND kind = 'plan' AND state IN ('active', 'paused') AND id <> ? LIMIT 1")
+    .bind(s.app_user_id, s.id)
+    .first<{ product: string }>();
+  return row?.product ?? null;
+}
+
 function newServiceId(): string {
   return bytesToBase64Url(randomBytes(18));
 }
@@ -104,14 +181,16 @@ export async function ensureServices(db: D1Database, appUserId: string, now: num
     if (info.kind === "guide") guideRound++;
     if (existing.has(p.purchase_key)) continue;
     const guide = info.kind === "guide";
+    // Re-buying the same plan line is a renewal: the earlier form is reused (not copied) and it goes straight to review.
+    const renews = guide ? null : await renewalSource(db, appUserId, p.product);
     inserts.push(
       db
         .prepare(
-          `INSERT INTO plan_services (id, app_user_id, purchase_key, product, kind, state, round, template, created_at, updated_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          `INSERT INTO plan_services (id, app_user_id, purchase_key, product, kind, state, round, template, created_at, updated_at, renewal_of)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
            ON CONFLICT(purchase_key) DO NOTHING`,
         )
-        .bind(newServiceId(), appUserId, p.purchase_key, p.product, info.kind, guide ? "assigned" : "form_pending", guide ? guideRound : 1, guide ? GUIDE_TEMPLATE : null, now, now),
+        .bind(newServiceId(), appUserId, p.purchase_key, p.product, info.kind, guide ? "assigned" : renews ? "in_review" : "form_pending", guide ? guideRound : 1, guide ? GUIDE_TEMPLATE : null, now, now, renews),
     );
   }
   if (inserts.length > 0) await db.batch(inserts);

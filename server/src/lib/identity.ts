@@ -35,7 +35,7 @@ export const RC_LOOKUPS_PER_HOUR_TOTAL = 5000;
 /** Forced RevenueCat refreshes allowed per app user id per hour. */
 export const RC_REFRESHES_PER_HOUR = 10;
 
-const NOT_ENTITLED_MESSAGE = "Esta función requiere Come Feliz Plus o el plan Coach.";
+const NOT_ENTITLED_MESSAGE = "Te quedaste sin fotos con IA. Macros Avanzada incluye 10, y puedes comprar un paquete de fotos.";
 
 export interface IdentityDeps {
   fetchImpl?: typeof fetch;

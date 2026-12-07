@@ -27,8 +27,10 @@ import { parseBox, SERVICE_ID } from "../lib/chat";
 import { coachIdOf, isCoachId } from "../lib/coaches";
 import { hourBucket } from "../lib/dates";
 import { HttpError, isRecord, json, rateLimited, readJsonBody } from "../lib/http";
-import { getService, isAccount } from "../lib/planStore";
+import { getService, intakeOwner, isAccount } from "../lib/planStore";
 import { productInfo } from "../lib/plans";
+import { isPlanLimit, setWeeklyPlanLimit, weekBounds, weeklyPlanLimit } from "../lib/planCapacity";
+import { lineOf, serviceLabel, toolLabel } from "../../../src/lib/serviceCatalog";
 import { requireSession } from "../lib/session";
 import { reserveAttempt } from "../lib/usage";
 import { type ChatDeps, coachBoxKey, coachRequest, notifyClient } from "./chat";
@@ -146,7 +148,7 @@ export async function handleCoachServices(request: Request, env: Env, deps: Chat
   const { results } = await env.DB.prepare(
     `SELECT s.id, s.app_user_id AS client, s.product, s.state, s.created_at AS createdAt, s.start_date AS startDate,
             s.end_date AS endDate, i.created_at AS intakeAt, s.coach AS coach, t.locale AS locale,
-            COALESCE(p.sandbox, 0) AS sandbox
+            COALESCE(p.sandbox, 0) AS sandbox, s.renewal_of AS renewalOf
        FROM plan_services s LEFT JOIN plan_intakes i ON i.service_id = s.id
        LEFT JOIN push_tokens t ON t.app_user_id = s.app_user_id
        LEFT JOIN plan_purchases p ON p.purchase_key = s.purchase_key
@@ -154,31 +156,83 @@ export async function handleCoachServices(request: Request, env: Env, deps: Chat
       ORDER BY s.created_at DESC, s.id LIMIT 1000`,
   )
     .bind(includeTest ? 1 : 0)
-    .all<{ id: string; client: string; product: string; state: string; createdAt: number; startDate: string | null; endDate: string | null; intakeAt: number | null; coach: string | null; locale: string | null; sandbox: number }>();
+    .all<{ id: string; client: string; product: string; state: string; createdAt: number; startDate: string | null; endDate: string | null; intakeAt: number | null; coach: string | null; locale: string | null; sandbox: number; renewalOf: string | null }>();
+  // Plans that are still open, per client: a second one at the same time is flagged (audit E9) unless it renews the first.
+  const open = new Map<string, { id: string; renewalOf: string | null }[]>();
+  for (const r of results) {
+    if (!OPEN_PLAN_STATES.includes(r.state)) continue;
+    open.set(r.client, [...(open.get(r.client) ?? []), { id: r.id, renewalOf: r.renewalOf }]);
+  }
+  const concurrent = (r: { id: string; client: string; renewalOf: string | null; state: string }) =>
+    OPEN_PLAN_STATES.includes(r.state) && (open.get(r.client) ?? []).some((o) => o.id !== r.id && o.id !== r.renewalOf && o.renewalOf !== r.id);
   return json({
     services: results.map((r) => ({
       id: r.id,
       client: r.client,
       product: r.product,
+      // The plan type (Plan completo, Plan Glúteos, Solo rutina, Solo dieta) and its Central label, from the one catalogue.
+      line: lineOf(r.product),
+      label: serviceLabel(r.product),
+      renewalOf: r.renewalOf,
+      concurrent: concurrent(r),
       state: r.state,
       weeks: productWeeks(r.product),
       createdAt: r.createdAt,
       startDate: r.startDate,
       endDate: r.endDate,
-      hasIntake: r.intakeAt !== null,
+      // A renewal reuses the form of the plan it renews (no new form, no new 2-day countdown from a form).
+      hasIntake: r.intakeAt !== null || r.renewalOf !== null,
       intakeAt: r.intakeAt,
       coach: coachIdOf(r.coach),
       locale: r.locale === "en" || r.locale === "es" ? r.locale : null,
       test: r.sandbox === 1,
     })),
+    clientPurchases: await clientPurchases(env.DB, includeTest),
   });
+}
+
+/** Plan states in which a plan is still open (paid and not over). */
+const OPEN_PLAN_STATES = ["form_pending", "in_review", "delivered", "active", "paused"];
+
+/**
+ * What else each client bought, for the Central to show read-only (audit §5.5.3): retos (with their state) and tools / photo
+ * packs (tool_purchases, migration 0023; refunded ones kept and marked). Test purchases only with includeTest, marked.
+ */
+async function clientPurchases(db: D1Database, includeTest: boolean) {
+  const retos = (
+    await db
+      .prepare(
+        `SELECT s.app_user_id AS client, s.product, s.state, COALESCE(p.purchased_at, s.created_at) AS purchasedAt, p.refunded_at AS refundedAt,
+                COALESCE(p.sandbox, 0) AS sandbox
+           FROM plan_services s LEFT JOIN plan_purchases p ON p.purchase_key = s.purchase_key
+          WHERE s.kind = 'guide' AND s.state <> 'deleted' AND (? = 1 OR COALESCE(p.sandbox, 0) = 0)
+          ORDER BY purchasedAt DESC LIMIT 1000`,
+      )
+      .bind(includeTest ? 1 : 0)
+      .all<{ client: string; product: string; state: string; purchasedAt: number; refundedAt: number | null; sandbox: number }>()
+  ).results;
+  const tools = (
+    await db
+      .prepare(
+        `SELECT app_user_id AS client, product, purchased_at AS purchasedAt, refunded_at AS refundedAt, sandbox FROM tool_purchases
+          WHERE (? = 1 OR sandbox = 0) ORDER BY purchased_at DESC LIMIT 1000`,
+      )
+      .bind(includeTest ? 1 : 0)
+      .all<{ client: string; product: string; purchasedAt: number; refundedAt: number | null; sandbox: number }>()
+  ).results;
+  return [
+    ...retos.map((r) => ({ client: r.client, kind: "reto" as const, product: r.product, label: serviceLabel(r.product), state: r.state, purchasedAt: r.purchasedAt, refunded: r.refundedAt !== null, test: r.sandbox === 1 })),
+    ...tools.map((r) => ({ client: r.client, kind: "tool" as const, product: r.product, label: toolLabel(r.product), state: null, purchasedAt: r.purchasedAt, refunded: r.refundedAt !== null, test: r.sandbox === 1 })),
+  ];
 }
 
 /** POST /v1/coach-app/intake — the box of a plan's health form, for the coach to open. */
 export async function handleCoachIntake(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
   const c = await coachGate(request, env, deps, SMALL_BODY_BYTES);
   const id = serviceIdFromCoach(c.body);
-  const row = await env.DB.prepare("SELECT box, updated_at AS updatedAt FROM plan_intakes WHERE service_id = ?").bind(id).first<{ box: string; updatedAt: number }>();
+  // A renewal has no form of its own: it reuses the one of the plan it renews (migration 0023).
+  const owner = (await intakeOwner(env.DB, id)) ?? id;
+  const row = await env.DB.prepare("SELECT box, updated_at AS updatedAt FROM plan_intakes WHERE service_id = ?").bind(owner).first<{ box: string; updatedAt: number }>();
   if (!row) throw new HttpError(404, "not_found", "Ese plan no tiene formulario.");
   return json({ box: JSON.parse(row.box) as unknown, updatedAt: row.updatedAt });
 }
@@ -191,11 +245,29 @@ export async function handleCoachServiceStatus(request: Request, env: Env, deps:
   if (typeof to !== "string" || !(COACH_TARGETS as readonly string[]).includes(to)) {
     throw new HttpError(400, "bad_request", "Estado no válido.");
   }
-  const s = await env.DB.prepare("SELECT app_user_id, kind, state FROM plan_services WHERE id = ?")
+  const s = await env.DB.prepare("SELECT app_user_id, kind, state, renewal_of FROM plan_services WHERE id = ?")
     .bind(id)
-    .first<{ app_user_id: string; kind: string; state: string }>();
+    .first<{ app_user_id: string; kind: string; state: string; renewal_of: string | null }>();
   if (!s || s.kind !== "plan") throw new HttpError(404, "not_found", "No encontramos ese plan.");
   if (!coachMayMove(s.state, to)) throw new HttpError(409, "wrong_state", "Este plan no se puede cambiar a ese estado.", { state: s.state });
+  // Never two plans at once for the same client (audit E9): another plan delivered or running blocks delivering this one,
+  // unless this one renews it (the renewal then starts when that one ends).
+  if (to === "delivered") {
+    const other = await env.DB.prepare(
+      `SELECT product FROM plan_services WHERE app_user_id = ? AND kind = 'plan' AND state IN ('delivered', 'active', 'paused')
+         AND id <> ? AND id IS NOT ? LIMIT 1`,
+    )
+      .bind(s.app_user_id, id, s.renewal_of)
+      .first<{ product: string }>();
+    if (other) {
+      throw new HttpError(
+        409,
+        "plan_concurrent",
+        `Este cliente ya tiene otro plan en curso (${serviceLabel(other.product)}). Un cliente no puede tener dos planes a la vez: espera a que termine o márcalo como no viable antes de entregar este.`,
+        { other: other.product },
+      );
+    }
+  }
   // «Entregar» only once the plan itself was sent and linked to this purchase (plan-put with serviceId).
   if (to === "delivered") {
     const plan = await env.DB.prepare("SELECT 1 AS one FROM coach_plans WHERE service_id = ? AND deleted_at IS NULL LIMIT 1").bind(id).first<{ one: number }>();
@@ -224,4 +296,24 @@ export async function handleCoachServiceCoach(request: Request, env: Env, deps: 
     .run();
   if ((moved.meta.changes ?? 0) === 0) throw new HttpError(404, "not_found", "No encontramos ese plan.");
   return json({ ok: true, coach });
+}
+
+/**
+ * POST /v1/coach-app/plan-limit { limit? } — the weekly limit on new coach plans (owner, 7 Dec 2026; default 10). Without
+ * `limit` it only reads it; with an integer 0–500 it changes it. Also says how many plans were created this week.
+ */
+export async function handleCoachPlanLimit(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
+  const c = await coachGate(request, env, deps, SMALL_BODY_BYTES);
+  if (c.body.limit !== undefined) {
+    if (!isPlanLimit(c.body.limit)) throw new HttpError(400, "bad_request", "El cupo debe ser un número entero entre 0 y 500.");
+    await setWeeklyPlanLimit(env.DB, c.body.limit, c.now);
+  }
+  const { start, end } = weekBounds(c.now);
+  const created = await env.DB.prepare(
+    `SELECT COUNT(*) AS n FROM plan_services s LEFT JOIN plan_purchases p ON p.purchase_key = s.purchase_key
+      WHERE s.kind = 'plan' AND s.created_at >= ? AND s.created_at < ? AND COALESCE(p.sandbox, 0) = 0`,
+  )
+    .bind(start, end)
+    .first<{ n: number }>();
+  return json({ limit: await weeklyPlanLimit(env.DB), usedThisWeek: created?.n ?? 0, resetsAt: end });
 }

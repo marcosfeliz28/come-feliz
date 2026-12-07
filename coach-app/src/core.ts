@@ -141,7 +141,17 @@ export type CoachService = {
   locale?: 'es' | 'en' | null;
   /** A sandbox purchase (Apple's reviewer, TestFlight, a Google test account): «Prueba», never a real job (only listed when asked). */
   test?: boolean;
+  /** The plan type from the catalogue (plan, gluteos, solo-rutina, solo-dieta) and its label (an older server leaves them out). */
+  line?: string | null;
+  label?: string;
+  /** The service this one renews (same line, the earlier form is reused). */
+  renewalOf?: string | null;
+  /** The client has another plan open at the same time (not a renewal): the server refuses to deliver this one. */
+  concurrent?: boolean;
 };
+
+/** A reto or a tool/photo purchase of a client, read-only (migration 0023). */
+export type ClientPurchase = { client: string; kind: 'reto' | 'tool'; product: string; label: string; state: string | null; purchasedAt: number; refunded: boolean; test: boolean };
 
 export class ServerError extends Error {
   constructor(
@@ -344,8 +354,13 @@ export class CoachClient {
    * The plan purchases to work on (never their content). Sandbox (test) purchases only with `includeTest`: the real
    * queue never shows them by default.
    */
-  services(options: { includeTest?: boolean } = {}): Promise<{ services: CoachService[] }> {
+  services(options: { includeTest?: boolean } = {}): Promise<{ services: CoachService[]; clientPurchases?: ClientPurchase[] }> {
     return this.request('/v1/coach-app/services', options.includeTest ? { includeTest: true } : {});
+  }
+
+  /** The weekly limit on new coach plans (default 10): read it, or change it with `limit` (0–500). */
+  planLimit(limit?: number): Promise<{ limit: number; usedThisWeek: number; resetsAt: number }> {
+    return this.request('/v1/coach-app/plan-limit', limit === undefined ? {} : { limit });
   }
 
   /**

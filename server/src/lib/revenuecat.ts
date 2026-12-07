@@ -27,7 +27,7 @@
  */
 import type { CreditConfig } from "../env";
 import { DEFAULT_RC_TIMEOUT_MS } from "../env";
-import { type PlanPurchase, parsePlanPurchases } from "./plans";
+import { type PlanPurchase, parsePlanPurchases, parseToolPurchases, type ToolPurchase } from "./plans";
 import {
   type CreditPurchases,
   computeAccess,
@@ -93,6 +93,8 @@ export interface SubscriberInfo {
   purchases: CreditPurchases;
   /** Challenges and plans (non_subscriptions), refunded ones included: phase B, lib/plans.ts. */
   planPurchases: PlanPurchase[];
+  /** Tools and photo packs (non_subscriptions), refunded ones included: shown in the Central, never used to grant. */
+  toolPurchases?: ToolPurchase[];
 }
 
 /** Result of a lookup (cached or fresh). */
@@ -171,6 +173,7 @@ export function parseSubscriber(body: unknown, now: number = Date.now()): Subscr
     photoAccessUntil: until === null || until === Number.POSITIVE_INFINITY ? null : until,
     purchases: parseCreditPurchases(subscriber),
     planPurchases: parsePlanPurchases(subscriber),
+    toolPurchases: parseToolPurchases(subscriber),
   };
 }
 

@@ -8,6 +8,7 @@
  *   POST /v1/plans/resume    { serviceId }                    → { serverTime, service }
  *   POST /v1/plans/events    { events: [...] }                → { serverTime, accepted, rejected }
  *   POST /v1/plans/delete    { serviceId }                    → { ok: true, epoch }
+ *   POST /v1/plans/capacity  { product, hold? }               → { serverTime, limit, used, full, resetsAt, held, limited }
  *
  * With PLANS_ENABLED off every route answers 503 not_enabled before anything else. The purchases come from
  * RevenueCat, never from the phone; if RevenueCat fails, sync still answers with what the server has
@@ -32,13 +33,16 @@ import {
   listServices,
   marksOf,
   type MarkRow,
+  otherRunningPlan,
   pause,
   recordPurchases,
+  recordToolPurchases,
   resume,
   type ServiceRow,
 } from "../lib/planStore";
 import { coachIdOf } from "../lib/coaches";
-import { isAllowedStartDate, MAX_EVENTS_PER_REQUEST, parseEvent, signFields, signingKey, validUntil } from "../lib/plans";
+import { checkCapacity, releaseHold } from "../lib/planCapacity";
+import { isAllowedStartDate, MAX_EVENTS_PER_REQUEST, parseEvent, productInfo, signFields, signingKey, validUntil } from "../lib/plans";
 import { fetchSubscriber, RevenueCatError } from "../lib/revenuecat";
 import { requireSession } from "../lib/session";
 import { reserveAttempt } from "../lib/usage";
@@ -135,8 +139,25 @@ export function serviceIdOf(body: unknown): string {
 export async function refreshPlanPurchases(env: Env, appUserId: string, rcKey: string, fetchImpl: typeof fetch, now: number): Promise<void> {
   const info = await fetchSubscriber(appUserId, rcKey, fetchImpl, now, revenueCatTimeoutMs(env));
   await recordPurchases(env.DB, appUserId, info.planPurchases, now);
-  await ensureServices(env.DB, appUserId, now);
+  await recordToolPurchases(env.DB, appUserId, info.toolPurchases ?? [], now);
+  // A plan bought with a held slot (planCapacity.ts) now counts as a service: its hold is released.
+  if ((await ensureServices(env.DB, appUserId, now)) > 0) await releaseHold(env.DB, appUserId);
   await applyRefunds(env.DB, appUserId, now);
+}
+
+/**
+ * POST /v1/plans/capacity { product, hold? } — whether a new coach plan can be bought this week (owner, 7 Dec 2026: weekly
+ * limit, 10 by default, set in the Central). With `hold: true` and a free slot, the slot is held for 30 minutes so the client
+ * can pay; the app never opens the store's sheet when `full` is true. Retos: never limited.
+ */
+export async function handlePlansCapacity(request: Request, env: Env, deps: PlansDeps = {}): Promise<Response> {
+  const caller = await start(request, env, deps, "change");
+  const body = await readJsonBody(request, SMALL_BODY_BYTES, "payload_too_large");
+  const product = isRecord(body) ? body.product : undefined;
+  if (typeof product !== "string" || !productInfo(product)) throw new HttpError(400, "bad_request", "Producto no válido.");
+  const hold = isRecord(body) && body.hold === true;
+  const cap = await checkCapacity(env.DB, caller.appUserId, product, hold, caller.now);
+  return json({ serverTime: caller.now, ...cap });
 }
 
 /** POST /v1/plans/sync — registers new purchases and refunds, then lists the account's services. */
@@ -180,6 +201,10 @@ export async function handlePlansActivate(request: Request, env: Env, deps: Plan
   const key = await keyOrFail(env);
   const s = await getService(env.DB, caller.appUserId, id);
   if (!s) throw new HttpError(404, "not_found", "No encontramos ese reto o plan.");
+  // Never two plans at once (audit E9): a renewal starts once the plan it continues has ended.
+  if (s.state === "delivered" && (await otherRunningPlan(env.DB, s))) {
+    throw new HttpError(409, "plan_running", "Ya tienes otro plan en curso. Este empieza cuando termine el actual.", { state: s.state });
+  }
   if (!(await activate(env.DB, s, startDate, caller.now))) {
     throw new HttpError(409, "wrong_state", "Este reto o plan no se puede empezar ahora.", { state: s.state });
   }

@@ -14,6 +14,7 @@ import { confirmPurchasedService, knownServiceIds } from '../lib/planPurchaseCon
 import { syncPlans } from '../lib/planSyncRunner';
 import { offerPlanPush, planPushTexts } from '../lib/planPush';
 import { currentLocale } from '../i18n';
+import { plansCapacity } from '../lib/api';
 import { evaluateEligibility, isProductId, planConflict, productKind, questionsFor, type Answers } from '../lib/plans';
 import { loadPlanProduct, purchase } from '../lib/purchases';
 import { useApp } from '../store/app';
@@ -139,6 +140,15 @@ export default function PlanEligibilityScreen() {
         setBuyProblem(conflict === 'other_line' ? 'otherPlan' : 'planNotStarted');
         return;
       }
+      // The weekly limit on new plans (owner, 7 Dec 2026): a slot is held on the server BEFORE paying; full, or no answer,
+      // means no purchase sheet at all, so nobody pays without a slot. Retos are never limited.
+      if (kind === 'plan') {
+        const cap = await plansCapacity(product, true).catch(() => null);
+        if (!cap || cap.full) {
+          setBuyProblem(cap ? 'weekFull' : 'store');
+          return;
+        }
+      }
       const before = await knownServiceIds(() => listBoughtServices(account.appUserId), product);
       const storeId = PLAN_STORE_PRODUCTS[product];
       const storeProduct = storeId ? await loadPlanProduct(storeId) : null;
@@ -226,7 +236,7 @@ export default function PlanEligibilityScreen() {
   );
 }
 
-type BuyProblem = 'account' | 'store' | 'pending' | 'identity' | 'otherPlan' | 'planNotStarted';
+type BuyProblem = 'account' | 'store' | 'pending' | 'identity' | 'otherPlan' | 'planNotStarted' | 'weekFull';
 const PENDING_KV = 'planPurchasePending';
 /** A «paid, confirming» note older than this is dropped, so a lost answer for a payment that never happened cannot lock the button. */
 const PENDING_MAX_MS = 24 * 3_600_000;

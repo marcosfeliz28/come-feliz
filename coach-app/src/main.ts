@@ -576,8 +576,21 @@ function registerIpc(): void {
   handle('services:list', (includeTest: unknown) =>
     plansOnly(async () => {
       // Sandbox (test) purchases only when the window asks for them; they come marked «test».
-      const { services } = await needClient().services({ includeTest: includeTest === true });
-      return { services: services.map((s) => ({ ...s, name: settings.names[s.client] ?? null })) };
+      const { services, clientPurchases } = await needClient().services({ includeTest: includeTest === true });
+      return {
+        services: services.map((s) => ({ ...s, name: settings.names[s.client] ?? null })),
+        clientPurchases: (clientPurchases ?? []).map((p) => ({ ...p, name: settings.names[p.client] ?? null })),
+      };
+    }),
+  );
+
+  // The weekly limit on new coach plans (owner, 7 Dec 2026): read it, or change it (an integer 0–500).
+  handle('services:planLimit', (limit: unknown) =>
+    plansOnly(async () => {
+      if (limit !== undefined && limit !== null && !(Number.isInteger(limit) && (limit as number) >= 0 && (limit as number) <= 500)) {
+        throw new Error('El cupo debe ser un número entero entre 0 y 500.');
+      }
+      return needClient().planLimit(typeof limit === 'number' ? limit : undefined);
     }),
   );
 

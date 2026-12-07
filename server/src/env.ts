@@ -1,3 +1,5 @@
+import { MACROS_INCLUDED_PHOTOS, PHOTO_PACK_SIZE } from "../../src/lib/serviceCatalog";
+
 /** Bindings, variables and secrets available to the Worker. */
 export interface Env {
   DB: D1Database;
@@ -34,6 +36,8 @@ export interface Env {
   /** D-3: photos one user may have being analyzed at once. Default 2. */
   PARALLEL_PHOTOS_PER_USER?: string;
   PLUS_INCLUDED_PHOTOS?: string;
+  /** AI photos included with Macros Avanzada / the Versión completa (one pool per account). Default 10 (owner, 7 Dec 2026). */
+  MACROS_INCLUDED_PHOTOS?: string;
   PACK_PHOTOS?: string;
   COACH_MONTH_PHOTOS?: string;
   COACH_MONTH_DAYS?: string;
@@ -162,10 +166,14 @@ function intVar(value: string | undefined, fallback: number): number {
 }
 
 export interface CreditConfig {
-  /** Credits included with an active plus or coach entitlement. */
+  /** Credits included with an active plus or coach entitlement (RETIRED tiers: only QA/test data). */
   plusIncludedPhotos: number;
-  /** Credits per comefeliz_fotos_100 purchase. */
+  /** Credits included with comefeliz_macros_avanzada / comefeliz_completa (once per account). Default 10. */
+  macrosIncludedPhotos?: number;
+  /** Credits per (retired) comefeliz_fotos_100 purchase. */
   packPhotos: number;
+  /** Credits per comefeliz_fotos_30 purchase. Default 30. */
+  pack30Photos?: number;
   /** Credits per comefeliz_coach_1m purchase. */
   coachMonthPhotos: number;
   /** Days of Coach access per comefeliz_coach_1m purchase. */
@@ -175,7 +183,9 @@ export interface CreditConfig {
 export function creditConfig(env: Env): CreditConfig {
   return {
     plusIncludedPhotos: intVar(env.PLUS_INCLUDED_PHOTOS, 150),
+    macrosIncludedPhotos: intVar(env.MACROS_INCLUDED_PHOTOS, MACROS_INCLUDED_PHOTOS),
     packPhotos: intVar(env.PACK_PHOTOS, 100),
+    pack30Photos: PHOTO_PACK_SIZE,
     coachMonthPhotos: intVar(env.COACH_MONTH_PHOTOS, 60),
     coachMonthDays: intVar(env.COACH_MONTH_DAYS, 30),
   };

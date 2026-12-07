@@ -21,6 +21,7 @@ import {
   consumeNonce,
   createNonce,
   deleteAccount,
+  deviceDataStatements,
   linkIdentity,
   listDevices,
   markTokenUsed,
@@ -294,4 +295,21 @@ export async function handleAccountRevoke(request: Request, env: Env, deps: Acco
     // The id this phone uses now: unchanged unless it removed itself.
     appUserId: thisDevice ? await standaloneAppUserId(env.DB, keyHash) : session.appUserId,
   });
+}
+
+/**
+ * POST /v1/device/delete-data — «Borrar todos mis datos de este teléfono» for a phone WITHOUT a linked account (a free user;
+ * no purchase or receipt needed: the session proves the device id). Deletes what the server holds for that id
+ * (lib/accounts.ts deviceDataStatements) in one batch. A linked account is refused with `account_linked`: its data goes with
+ * POST /v1/account/delete (re-authentication), never through this route. Idempotent: nothing left → { deleted: true }.
+ */
+export async function handleDeviceDataDelete(request: Request, env: Env, deps: AccountDeps = {}): Promise<Response> {
+  const now = (deps.now ?? Date.now)();
+  const session = await requireSessionIdentity(request, env, now);
+  if (await env.DB.prepare("SELECT 1 AS one FROM accounts WHERE app_user_id = ?").bind(session.appUserId).first()) {
+    throw new HttpError(409, "account_linked", "Este teléfono tiene una cuenta vinculada: bórrala en Ajustes › Cuenta.");
+  }
+  await env.DB.batch(deviceDataStatements(env.DB, session.appUserId));
+  console.log("device_data_delete");
+  return json({ deleted: true });
 }

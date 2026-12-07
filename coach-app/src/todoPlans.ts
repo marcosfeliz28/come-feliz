@@ -4,6 +4,7 @@
  * checked by parsePlanContent, and planProblem says in Spanish what is wrong. Nothing here touches the network.
  */
 import { parseExerciseLine, parseFoodLines, parsePlanContent, PLAN_LIMITS, type DietItem, type DietMeal, type PlanContent, type RoutineExercise } from '../../src/lib/planContent';
+import { entryByAppId, serviceLabel } from '../../src/lib/serviceCatalog';
 import { deliveryCountdown, type DeliveryLevel } from '../../src/lib/planDelivery';
 
 export const MEAL_NAMES = ['Desayuno', 'Almuerzo', 'Merienda', 'Cena'] as const;
@@ -40,8 +41,12 @@ export function groupServices<T extends { state: string }>(list: readonly T[]): 
   return TODO_GROUPS.map((g) => ({ title: g.title, items: list.filter((s) => (g.states as readonly string[]).includes(s.state)) }));
 }
 
-/** «4 semanas» for a plan_4 (the server gives the weeks; the product id is the fallback). */
+/**
+ * The plan type and its length, from the one catalogue (src/lib/serviceCatalog.ts): «Plan Glúteos · 2 meses (8 semanas)»,
+ * «Solo dieta · 1 mes (4 semanas)», «Reto Secado · 28 días». A product the catalogue does not know falls back to the weeks.
+ */
 export function productLabel(product: string, weeks: number | null): string {
+  if (entryByAppId(product)) return serviceLabel(product);
   const glutes = product.startsWith('gluteos_') ? 'Glúteos · ' : '';
   if (weeks && weeks > 0) return glutes + (weeks === 1 ? '1 semana' : `${weeks} semanas`);
   const m = /^(plan|gluteos)_(\d+)$/.exec(product);

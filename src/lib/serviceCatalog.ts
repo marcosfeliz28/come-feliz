@@ -11,13 +11,13 @@
  * | comefeliz_macros_avanzada      | –          | tool         | –           | –     | macros_avanzada + 10 AI photos           | yes       |
  * | comefeliz_rutina_avanzada      | –          | tool         | –           | –     | rutina_avanzada                          | no        |
  * | comefeliz_completa             | –          | tool         | –           | –     | macros_avanzada + rutina_avanzada + 10   | yes       |
- * | comefeliz_fotos_100            | –          | photos       | –           | –     | 100 AI photos, never expire              | yes       |
+ * | comefeliz_fotos_30             | –          | photos       | –           | –     | 30 AI photos, never expire               | yes       |
  * | comefeliz_reto_secado          | guide_cut  | reto         | reto        | 4     | no ads while the reto lasts              | yes       |
  * | comefeliz_reto_aumento         | guide_bulk | reto         | reto        | 4     | no ads while the reto lasts              | yes       |
  * | comefeliz_plan_4 / _8 / _12    | plan_N     | plan         | plan        | N     | Versión completa + no ads while it lasts | yes       |
  * | comefeliz_plan_gluteos_4/8/12  | gluteos_N  | plan         | gluteos     | N     | Versión completa + no ads while it lasts | yes       |
- * | comefeliz_rutina_4             | rutina_4   | solo-rutina  | solo-rutina | 4     | Versión completa + no ads while it lasts | no (price TBD) |
- * | comefeliz_dieta_4              | dieta_4    | solo-dieta   | solo-dieta  | 4     | Versión completa + no ads while it lasts | no (price TBD) |
+ * | comefeliz_rutina_4             | rutina_4   | solo-rutina  | solo-rutina | 4     | Versión completa + no ads while it lasts | yes       |
+ * | comefeliz_dieta_4              | dieta_4    | solo-dieta   | solo-dieta  | 4     | Versión completa + no ads while it lasts | yes       |
  *
  * The 10 plan SKUs are PLAN_SKUS below (2 retos, 3 plans, 3 glúteos, solo rutina, solo dieta). 1 month = 4 weeks = 28 days.
  * The app id (guide_cut, plan_4…) is the id the server stores in plan_services.product and signs; it keeps the repo's
@@ -25,9 +25,12 @@
  * version already knows it, audit E11) but is never requested from the store nor shown.
  *
  * Retired (never created in the stores; only QA/test data can have them): comefeliz_basic, comefeliz_plus, comefeliz_coach,
- * comefeliz_coach_1m (old tier ladder) and the 16-week plans comefeliz_plan_16 / comefeliz_plan_gluteos_16. They are kept
- * here, marked `retired`, ONLY so existing rows and purchases keep mapping safely: the old tiers keep no ads and their photo
- * credits; a 16-week service already stored keeps working until it ends. They are never offered, never in PLAN_SKUS.
+ * comefeliz_coach_1m (old tier ladder), the 16-week plans comefeliz_plan_16 / comefeliz_plan_gluteos_16 and the 100-photo
+ * pack comefeliz_fotos_100 (replaced by the 30-photo pack, owner 7 Dec 2026). They are kept here, marked `retired`, ONLY so
+ * existing rows and purchases keep mapping safely: the old tiers keep no ads and their photo credits; a 100-photo pack keeps
+ * its 100 credits; a 16-week service already stored keeps working until it ends. Never offered, never in PLAN_SKUS.
+ *
+ * Plans with a coach do NOT include AI photos (owner, 7 Dec 2026): only Macros Avanzada / the Versión completa include 10.
  */
 
 /** RevenueCat entitlement ids (the only two; «no ads» is computed, never an entitlement of its own: audit §5.1). */
@@ -66,8 +69,10 @@ export interface CatalogEntry {
 
 /** AI photos included with Macros Avanzada (and so with the Versión completa): owner, 7 Dec 2026. */
 export const MACROS_INCLUDED_PHOTOS = 10;
-/** AI photos in one pack. */
-export const PHOTO_PACK_SIZE = 100;
+/** AI photos in one pack (owner, 7 Dec 2026: 30). */
+export const PHOTO_PACK_SIZE = 30;
+/** AI photos of the retired 100-photo pack (QA/test purchases keep them). */
+export const LEGACY_PHOTO_PACK_SIZE = 100;
 export const WEEK_DAYS = 7;
 
 const plan = (storeId: string, appId: string, kind: CatalogKind, line: ServiceLine, weeks: number, published: boolean, retired = false): CatalogEntry => ({
@@ -91,7 +96,7 @@ export const CATALOG: readonly CatalogEntry[] = [
   { storeId: 'comefeliz_rutina_avanzada', kind: 'tool', entitlements: [ENTITLEMENTS.rutinaAvanzada], published: false },
   { storeId: 'comefeliz_completa', kind: 'tool', entitlements: [ENTITLEMENTS.macrosAvanzada, ENTITLEMENTS.rutinaAvanzada], photos: MACROS_INCLUDED_PHOTOS, published: true },
   // AI photos (consumable).
-  { storeId: 'comefeliz_fotos_100', kind: 'photos', photos: PHOTO_PACK_SIZE, published: true },
+  { storeId: 'comefeliz_fotos_30', kind: 'photos', photos: PHOTO_PACK_SIZE, published: true },
   // Retos, 28 days.
   reto('comefeliz_reto_secado', 'guide_cut'),
   reto('comefeliz_reto_aumento', 'guide_bulk'),
@@ -102,12 +107,13 @@ export const CATALOG: readonly CatalogEntry[] = [
   plan('comefeliz_plan_gluteos_4', 'gluteos_4', 'plan', 'gluteos', 4, true),
   plan('comefeliz_plan_gluteos_8', 'gluteos_8', 'plan', 'gluteos', 8, true),
   plan('comefeliz_plan_gluteos_12', 'gluteos_12', 'plan', 'gluteos', 12, true),
-  // 1 month each; price to be decided, so not published.
-  plan('comefeliz_rutina_4', 'rutina_4', 'solo-rutina', 'solo-rutina', 4, false),
-  plan('comefeliz_dieta_4', 'dieta_4', 'solo-dieta', 'solo-dieta', 4, false),
+  // 1 month each (owner, 7 Dec 2026: published like the other plans).
+  plan('comefeliz_rutina_4', 'rutina_4', 'solo-rutina', 'solo-rutina', 4, true),
+  plan('comefeliz_dieta_4', 'dieta_4', 'solo-dieta', 'solo-dieta', 4, true),
   // Retired: never created, never offered.
   plan('comefeliz_plan_16', 'plan_16', 'plan', 'plan', 16, false, true),
   plan('comefeliz_plan_gluteos_16', 'gluteos_16', 'plan', 'gluteos', 16, false, true),
+  { storeId: 'comefeliz_fotos_100', kind: 'photos', photos: LEGACY_PHOTO_PACK_SIZE, published: false, retired: true },
   { storeId: 'comefeliz_basic', kind: 'legacy-tier', published: false, retired: true },
   { storeId: 'comefeliz_plus', kind: 'legacy-tier', published: false, retired: true },
   { storeId: 'comefeliz_coach', kind: 'legacy-tier', published: false, retired: true },
@@ -179,8 +185,10 @@ export function toolLabel(storeId: string): string {
       return 'Rutina Avanzada';
     case 'comefeliz_completa':
       return 'Versión completa';
+    case 'comefeliz_fotos_30':
+      return 'Fotos con IA (30)';
     case 'comefeliz_fotos_100':
-      return 'Fotos con IA (100)';
+      return 'Fotos con IA (100, retirado)';
     case 'comefeliz_basic':
       return 'Básico (retirado)';
     case 'comefeliz_plus':

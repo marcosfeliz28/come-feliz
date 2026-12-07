@@ -308,6 +308,11 @@ describe("plan intake: the coach's program", () => {
       id: withForm,
       client: OWNER,
       product: "plan_8",
+      // The plan type and its Central label (one catalogue), and whether it renews an earlier plan or runs beside another.
+      line: "plan",
+      label: "Plan completo · 2 meses (8 semanas)",
+      renewalOf: null,
+      concurrent: false,
       state: "in_review",
       weeks: 8,
       createdAt: NOW,

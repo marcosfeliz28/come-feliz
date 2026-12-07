@@ -65,8 +65,8 @@ Para Marcos y para ChatGPT. Cada pendiente tiene un dueño: **ChatGPT**, **Marco
 1. Cuenta de Apple Developer (99 dólares al año).
 2. Cuenta de Google Play terminada y 12 probadores durante 14 días.
 3. Cuentas de RevenueCat, AdMob y Anthropic. Sus claves van en la configuración segura, nunca por el chat.
-4. Precio del plan Coach de 1 mes.
-5. Nombre del vendedor (persona o empresa).
+4. ~~Precio del plan Coach de 1 mes~~: el escalón Coach se retira (7 dic 2026); el catálogo nuevo está en `src/lib/serviceCatalog.ts`.
+5. Nombre del vendedor: decidido el 7 dic 2026, las cuentas de desarrollador van a nombre personal de **Marcos Feliz**.
 6. Aprobar los textos de la tienda y las capturas.
 7. Abogado: devoluciones y datos de salud, antes de encender el chat y los planes de pago.
 8. Nutricionista: revisar los 6 suplementos marcados «en revisión».

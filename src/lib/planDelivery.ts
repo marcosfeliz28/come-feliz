@@ -4,8 +4,8 @@ import { deliveryDeadline } from './refunds';
  * When a personalized plan is due (owner, 7 December 2026): within 2 business days (Monday to Friday) of the
  * health form, in Dominican time. The working-day count is refunds.ts `deliveryDeadline` (one number for the
  * promise, the «late» refund and the Central's countdown); this file only anchors it to the moment the server
- * received the form (`plan_intakes.created_at`, which a corrected form does not move) and to the end of the
- * coach's working day. Holidays DO count as working days (owner's decision, 7 Dec 2026): a weekday holiday is not
+ * received the form (`plan_intakes.created_at`, which a corrected form does not move), to the 18:00 cut-off (a form
+ * received at 18:00 or later counts from the next day: owner, 7 Dec 2026) and to the end of the coach's working day. Holidays DO count as working days (owner's decision, 7 Dec 2026): a weekday holiday is not
  * skipped, so the 2 days run through it (pinned in planDelivery.test.ts). Pure: used by the phone and by the Central (coach-app).
  */
 
@@ -25,9 +25,23 @@ export function drDateKey(ms: number): string {
   return new Date(ms + DR_OFFSET_MS).toISOString().slice(0, 10);
 }
 
+/** Forms received at or after this hour (18:00 Dominican time) count from the next day (owner, 7 Dec 2026). */
+export const FORM_CUTOFF_HOUR = COACH_HOURS.close;
+
+/**
+ * The Dominican day a form counts from: the day it arrived, or the next calendar day when it arrived at 18:00 or later
+ * (Monday 18:30 counts from Tuesday). Holidays still count as days.
+ */
+export function formCountingDay(intakeAt: number): string {
+  const dr = new Date(intakeAt + DR_OFFSET_MS);
+  const day = dr.toISOString().slice(0, 10);
+  if (dr.getUTCHours() < FORM_CUTOFF_HOUR) return day;
+  return new Date(Date.parse(`${day}T00:00:00Z`) + 24 * HOUR_MS).toISOString().slice(0, 10);
+}
+
 /** The last day to deliver a plan whose form the server received at `intakeAt` (ms). */
 export function planDeliveryDate(intakeAt: number): string {
-  return deliveryDeadline(drDateKey(intakeAt));
+  return deliveryDeadline(formCountingDay(intakeAt));
 }
 
 /** The moment that day's working hours close (18:00 Dominican time). */

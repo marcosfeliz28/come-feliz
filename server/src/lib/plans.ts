@@ -3,41 +3,28 @@
  * dates of a service, its signed validity and the shape of a progress event. Pure functions; the
  * database side is in planStore.ts and the routes in routes/plans.ts.
  */
+import { CATALOG, SERVICE_ENTRIES, type ServiceLine, serviceDays, storedKind } from "../../../src/lib/serviceCatalog";
 import { base64UrlToBytes, bytesToBase64Url } from "./base64url";
 
 export type PlanKind = "guide" | "plan";
-export type PlanProduct =
-  | "guide_cut"
-  | "guide_bulk"
-  | "plan_4"
-  | "plan_8"
-  | "plan_12"
-  | "plan_16"
-  | "gluteos_4"
-  | "gluteos_8"
-  | "gluteos_12"
-  | "gluteos_16";
+/** A coach-service id as stored in plan_services.product (the catalogue's app id: guide_cut, plan_4, gluteos_8, rutina_4…). */
+export type PlanProduct = string;
 
 /** Length of a challenge (owner, 7 Dec 2026: 28 days, it was 21); the app's TEMPLATE_DAYS and GUIDE_DAYS say the same. */
 export const GUIDE_DAYS = 28;
 
-/** Store product id → app product id, kind and length in days. The store ids never change. */
-export const PLAN_PRODUCTS: Readonly<Record<string, { product: PlanProduct; kind: PlanKind; days: number }>> = {
-  comefeliz_reto_secado: { product: "guide_cut", kind: "guide", days: GUIDE_DAYS },
-  comefeliz_reto_aumento: { product: "guide_bulk", kind: "guide", days: GUIDE_DAYS },
-  comefeliz_plan_4: { product: "plan_4", kind: "plan", days: 28 },
-  comefeliz_plan_8: { product: "plan_8", kind: "plan", days: 56 },
-  comefeliz_plan_12: { product: "plan_12", kind: "plan", days: 84 },
-  comefeliz_plan_16: { product: "plan_16", kind: "plan", days: 112 },
-  // Glute plan (owner, 29 November 2026: «Crear su producto»).
-  comefeliz_plan_gluteos_4: { product: "gluteos_4", kind: "plan", days: 28 },
-  comefeliz_plan_gluteos_8: { product: "gluteos_8", kind: "plan", days: 56 },
-  comefeliz_plan_gluteos_12: { product: "gluteos_12", kind: "plan", days: 84 },
-  comefeliz_plan_gluteos_16: { product: "gluteos_16", kind: "plan", days: 112 },
-};
+/**
+ * Store product id → app product id, kind and length in days, from the one catalogue (src/lib/serviceCatalog.ts, shared with
+ * the app and the Central). The store ids never change. Solo rutina and solo dieta are kind «plan» (the services table only
+ * allows guide/plan, migration 0013; the line says which plan it is). The retired 16-week plans stay here, read-only, so a
+ * purchase or a row that a tester already has keeps mapping; they are never sold (they are not in PLAN_SKUS).
+ */
+export const PLAN_PRODUCTS: Readonly<Record<string, { product: PlanProduct; kind: PlanKind; days: number; line: ServiceLine }>> = Object.fromEntries(
+  SERVICE_ENTRIES.map((e) => [e.storeId, { product: e.appId ?? e.storeId, kind: storedKind(e), days: e.kind === "reto" ? GUIDE_DAYS : serviceDays(e), line: e.line ?? "plan" }]),
+);
 
-export function productInfo(product: string): { kind: PlanKind; days: number } | null {
-  for (const info of Object.values(PLAN_PRODUCTS)) if (info.product === product) return { kind: info.kind, days: info.days };
+export function productInfo(product: string): { kind: PlanKind; days: number; line: ServiceLine } | null {
+  for (const info of Object.values(PLAN_PRODUCTS)) if (info.product === product) return { kind: info.kind, days: info.days, line: info.line };
   return null;
 }
 
@@ -69,16 +56,21 @@ function str(value: unknown): string | null {
   return typeof value === "string" && value.trim() !== "" ? value.trim() : typeof value === "number" ? String(value) : null;
 }
 
-/**
- * The challenge and plan purchases in a RevenueCat v1 `subscriber.non_subscriptions` object, oldest first.
- * Refunded ones are kept, with their date, so a refund reaches the service. An entry without a store
- * transaction id or a RevenueCat id, or without a purchase date, is left out: it cannot be told apart.
- */
-export function parsePlanPurchases(subscriber: Record<string, unknown> | null): PlanPurchase[] {
+/** One store transaction of the given products in a RevenueCat v1 `subscriber.non_subscriptions` object. */
+interface RawPurchase {
+  key: string;
+  storeProduct: string;
+  store: string;
+  sandbox: boolean;
+  purchasedAt: number;
+  refundedAt: number | null;
+}
+
+function parsePurchasesOf(subscriber: Record<string, unknown> | null, storeProducts: readonly string[]): RawPurchase[] {
   const ns = subscriber?.non_subscriptions;
   if (typeof ns !== "object" || ns === null || Array.isArray(ns)) return [];
-  const purchases: PlanPurchase[] = [];
-  for (const [storeProduct, info] of Object.entries(PLAN_PRODUCTS)) {
+  const purchases: RawPurchase[] = [];
+  for (const storeProduct of storeProducts) {
     const list = (ns as Record<string, unknown>)[storeProduct];
     if (!Array.isArray(list)) continue;
     for (const entry of list) {
@@ -90,19 +82,32 @@ export function parsePlanPurchases(subscriber: Record<string, unknown> | null): 
       const purchasedAt = typeof e.purchase_date === "string" ? Date.parse(e.purchase_date) : Number.NaN;
       if (key === null || !Number.isFinite(purchasedAt)) continue;
       const refunded = typeof e.refunded_at === "string" ? Date.parse(e.refunded_at) : e.refunded_at === true ? purchasedAt : Number.NaN;
-      purchases.push({
-        key,
-        storeProduct,
-        product: info.product,
-        kind: info.kind,
-        store: str(e.store) ?? "store",
-        sandbox: e.is_sandbox === true,
-        purchasedAt,
-        refundedAt: Number.isFinite(refunded) ? refunded : null,
-      });
+      purchases.push({ key, storeProduct, store: str(e.store) ?? "store", sandbox: e.is_sandbox === true, purchasedAt, refundedAt: Number.isFinite(refunded) ? refunded : null });
     }
   }
   return purchases.sort((a, b) => a.purchasedAt - b.purchasedAt || a.key.localeCompare(b.key));
+}
+
+/**
+ * The challenge and plan purchases in a RevenueCat v1 `subscriber.non_subscriptions` object, oldest first.
+ * Refunded ones are kept, with their date, so a refund reaches the service. An entry without a store
+ * transaction id or a RevenueCat id, or without a purchase date, is left out: it cannot be told apart.
+ */
+export function parsePlanPurchases(subscriber: Record<string, unknown> | null): PlanPurchase[] {
+  return parsePurchasesOf(subscriber, Object.keys(PLAN_PRODUCTS)).flatMap((p) => {
+    const info = PLAN_PRODUCTS[p.storeProduct];
+    return info ? [{ ...p, product: info.product, kind: info.kind }] : [];
+  });
+}
+
+/** Store products the Central lists per client, read-only: the tools, the photo pack and the retired tiers. */
+export const TOOL_STORE_PRODUCTS: readonly string[] = CATALOG.filter((e) => e.kind === "tool" || e.kind === "photos" || e.kind === "legacy-tier").map((e) => e.storeId);
+
+export type ToolPurchase = RawPurchase;
+
+/** The tool and photo purchases (refunded ones included, with their date), oldest first. */
+export function parseToolPurchases(subscriber: Record<string, unknown> | null): ToolPurchase[] {
+  return parsePurchasesOf(subscriber, TOOL_STORE_PRODUCTS);
 }
 
 /* ---------- dates (date keys YYYY-MM-DD, Dominican time) ---------- */

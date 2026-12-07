@@ -438,7 +438,7 @@ async function refreshedPools(
   // Only the pools of the budget this attempt runs on (its global unit is already on that budget).
   if (spend.budget !== identity.budget && spend.pools.length > 0) return null;
   if (!allowsPhotos(rc.tier) && spend.pools.length === 0) {
-    throw new HttpError(401, "not_entitled", "Esta función requiere Come Feliz Plus o el plan Coach.");
+    throw new HttpError(401, "not_entitled", "Te quedaste sin fotos con IA. Macros Avanzada incluye 10, y puedes comprar un paquete de fotos.");
   }
   return spend.pools;
 }

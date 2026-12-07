@@ -39,13 +39,18 @@ describe('products', () => {
     expect(isProductId(undefined)).toBe(false);
   });
 
-  it('reference prices in USD (QA preview only): retos 30, Plan completo 150/285/330 and Glúteos 15 % less', () => {
+  it('reference prices in USD (QA preview only; the owner, 7 Dec 2026)', () => {
     expect(REFERENCE_PRICES_USD).toEqual({
       guide: 30,
       plan: { 4: 150, 8: 285, 12: 330 },
-      glutes: { 4: 127.5, 8: 242.25, 12: 280.5 },
+      glutes: { 4: 128, 8: 242, 12: 280 },
+      soloRutina: 70,
+      soloDieta: 70,
+      tools: { macrosAvanzada: 19.99, rutinaAvanzada: 14.99, completa: 29.99 },
+      photoPack: 4.99,
     });
-    for (const weeks of PLAN_WEEKS) expect(REFERENCE_PRICES_USD.glutes[weeks]).toBeCloseTo(REFERENCE_PRICES_USD.plan[weeks] * 0.85, 6);
+    // Glúteos: 15 % less than Plan completo, rounded to whole dollars.
+    for (const weeks of PLAN_WEEKS) expect(Math.abs(REFERENCE_PRICES_USD.glutes[weeks] - REFERENCE_PRICES_USD.plan[weeks] * 0.85)).toBeLessThanOrEqual(0.5);
     // Every length of a plan has its price.
     for (const weeks of PLAN_WEEKS) expect([weeks, REFERENCE_PRICES_USD.plan[weeks] > 0, REFERENCE_PRICES_USD.glutes[weeks] > 0]).toEqual([weeks, true, true]);
   });
