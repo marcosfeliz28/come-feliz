@@ -1,6 +1,7 @@
+import { mealsOf } from '../data/foodMeals';
 import { nutrientsForGrams, sumTotals } from './nutrition';
 import { localFoodScore, normalizeText } from './search';
-import type { FoodCategory, Goals, Locale, LocalFood, MacroTotals } from './types';
+import type { FoodCategory, Goals, Locale, LocalFood, MacroTotals, MealType } from './types';
 
 /**
  * Improvement 22, «¿Qué como ahora?»: foods from the app's own list (no AI, no internet) whose usual
@@ -75,6 +76,11 @@ export function suggestFoods(
     favorites?: ReadonlySet<string>;
     /** Only favorites, instead of a kind of food. */
     onlyFavorites?: boolean;
+    /**
+     * Point 81: only foods usually eaten at this meal (src/data/foodMeals.ts) — no goat stew at
+     * breakfast. A typed search still looks in every food: the person asked for it by name.
+     */
+    meal?: MealType;
   } = {},
 ): { order: SuggestionOrder; categories: FoodCategory[]; hasFavorites: boolean; items: Suggestion[] } {
   const order: SuggestionOrder = remaining.protein > 0 ? 'protein' : 'light';
@@ -91,18 +97,22 @@ export function suggestFoods(
     fitting.push({ s, food });
   }
 
+  const query = normalizeText(options.query ?? '');
+  const meal = options.meal;
+  const forMeal = meal ? fitting.filter((f) => mealsOf(f.food).includes(meal)) : fitting;
   // Chips only for categories that have something that fits (before the search, so they don't jump while typing).
-  const present = new Set(fitting.map((f) => f.food.category));
+  const present = new Set(forMeal.map((f) => f.food.category));
   const categories = CATEGORY_ORDER.filter((cat) => present.has(cat));
   // A favorite is offered like any other idea: only when its serving fits, with the same values.
   const isFavorite = (f: { s: Suggestion }) => options.favorites?.has(f.s.key) ?? false;
-  const hasFavorites = fitting.some(isFavorite);
+  const hasFavorites = forMeal.some(isFavorite);
 
+  const pool = query ? fitting : forMeal;
   const inCategory = options.onlyFavorites
-    ? fitting.filter(isFavorite)
+    ? pool.filter(isFavorite)
     : options.category
-      ? fitting.filter((f) => f.food.category === options.category)
-      : fitting;
+      ? pool.filter((f) => f.food.category === options.category)
+      : pool;
   const density = (s: Suggestion) => (s.kcal > 0 ? s.protein / s.kcal : 0);
   const byNutrition = (a: Suggestion, b: Suggestion) =>
     order === 'protein' ? density(b) - density(a) || a.kcal - b.kcal : a.kcal - b.kcal || density(b) - density(a);
@@ -115,7 +125,6 @@ export function suggestFoods(
         ? isLocal(b) - isLocal(a) || byNutrition(a, b)
         : byNutrition(a, b);
 
-  const query = normalizeText(options.query ?? '');
   const items = query
     ? inCategory
         .map((f) => ({ s: f.s, score: localFoodScore(f.food, query, locale) }))

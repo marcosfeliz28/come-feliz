@@ -17,7 +17,8 @@ import { loadKeepingData } from '../lib/loadGuard';
 import { foodArtFor } from '../lib/foodArt';
 import { foodPhotoFor } from '../lib/foodPhotoMatch';
 import { formatNumber } from '../lib/format';
-import { isMealType, suggestedMeal } from '../lib/meals';
+import { isMealType } from '../lib/meals';
+import { mealSlotAt } from '../lib/mealSlots';
 import { localFoodToItem } from '../lib/search';
 import { isSuggestionSort, remainingToday, suggestFoods, SUGGESTION_SORTS, type Suggestion, type SuggestionSort } from '../lib/suggest';
 import { MEAL_TYPES, type FoodCategory, type LogEntry, type MacroTotals, type MealType } from '../lib/types';
@@ -69,7 +70,8 @@ export default function WhatToEatScreen() {
   /** A kind of food, or only the person's favorites (the same list as the heart on a food's screen). */
   const [category, setCategory] = useState<FoodCategory | 'favorites' | null>(null);
   const [favorites, setFavorites] = useState<ReadonlySet<string>>(new Set());
-  const [meal, setMeal] = useState<MealType>(isMealType(params.meal) ? params.meal : suggestedMeal());
+  // Point 81: by the clock (breakfast 5:00–10:30, lunch 11:30–15:00, dinner 18:00–21:30, else a snack); the ideas follow the chosen meal.
+  const [meal, setMeal] = useState<MealType>(isMealType(params.meal) ? params.meal : mealSlotAt());
   /** What to see first (kept on this phone between visits; food from here until chosen, as on board 3) and how often each food was logged. */
   const [sort, setSortState] = useState<SuggestionSort>('local');
   const [uses, setUses] = useState<Map<string, number>>(new Map());
@@ -110,12 +112,12 @@ export default function WhatToEatScreen() {
     [goals, entries],
   );
   // Every kind that has something that fits (and the favorites, when one fits); a chosen one that no longer has anything goes back to all.
-  const { categories, hasFavorites } = useMemo(() => suggestFoods(LOCAL_FOODS, remaining, locale, { favorites }), [remaining, locale, favorites]);
+  const { categories, hasFavorites } = useMemo(() => suggestFoods(LOCAL_FOODS, remaining, locale, { favorites, meal }), [remaining, locale, favorites, meal]);
   const onlyFavorites = category === 'favorites' && hasFavorites;
   const activeCategory = category && category !== 'favorites' && categories.includes(category) ? category : null;
   const result = useMemo(
-    () => suggestFoods(LOCAL_FOODS, remaining, locale, { query, category: activeCategory, limit: 20, sort, uses, favorites, onlyFavorites }),
-    [remaining, locale, query, activeCategory, sort, uses, favorites, onlyFavorites],
+    () => suggestFoods(LOCAL_FOODS, remaining, locale, { query, category: activeCategory, limit: 20, sort, uses, favorites, onlyFavorites, meal }),
+    [remaining, locale, query, activeCategory, sort, uses, favorites, onlyFavorites, meal],
   );
 
   const open = useCallback((s: Suggestion) => router.push({ pathname: '/food', params: { key: s.key, meal, date } }), [meal, date]);

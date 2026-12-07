@@ -57,6 +57,7 @@ import { sumTotals } from '../../lib/nutrition';
 import { shouldShowWeightRow } from '../../lib/weighFrequency';
 import { hasFeature } from '../../lib/tiers';
 import { suggestedMeal } from '../../lib/meals';
+import { mealSlotAt } from '../../lib/mealSlots';
 import { foodArtFor } from '../../lib/foodArt';
 import { remainingToday, suggestFoods } from '../../lib/suggest';
 import { LOCAL_FOODS } from '../../data/foods-latam';
@@ -251,8 +252,9 @@ export default function TodayScreen() {
     const left = remainingToday(dayGoals, entries);
     // A Dominican dish first (as on the board); any dish from here when none fits.
     const first =
-      suggestFoods(LOCAL_FOODS, left, locale, { limit: 1, sort: 'local', category: 'dominican' }).items[0] ??
-      suggestFoods(LOCAL_FOODS, left, locale, { limit: 1, sort: 'local' }).items[0];
+      // Point 81: only what fits the time of day (no camarones guisados at 7:30).
+      suggestFoods(LOCAL_FOODS, left, locale, { limit: 1, sort: 'local', category: 'dominican', meal: mealSlotAt() }).items[0] ??
+      suggestFoods(LOCAL_FOODS, left, locale, { limit: 1, sort: 'local', meal: mealSlotAt() }).items[0];
     if (!first) return null;
     const food = LOCAL_FOODS.find((f) => `local:${f.id}` === first.key);
     return { name: first.name, key: first.key, kind: foodArtFor({ name: food?.name.es ?? first.name, group: food ? localFoodGroup(food.id, food.category).group : null }) };
