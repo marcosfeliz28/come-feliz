@@ -1,0 +1,282 @@
+{
+  "0 bloqueo de red verificado antes de abrir la app": {
+    "ok": true,
+    "detail": {
+      "global fetch https://example.com": "blocked (blocked_by_harness)",
+      "electron.net.fetch": "blocked (blocked_by_harness)",
+      "https.get": "blocked (blocked_by_harness)",
+      "node:net socket": "blocked (blocked_by_harness)",
+      "dns.lookup": "blocked (blocked_by_harness)",
+      "chromium session (original net.fetch)": "blocked (blocked_by_harness)"
+    }
+  },
+  "userData": "C:\\Users\\marco\\cf-noche\\central-harness\\run42\\userdata",
+  "B cuenta atrás con color por nivel (ok / soon / late)": {
+    "ok": false,
+    "detail": {
+      "dues": [
+        {
+          "cls": "due due-late",
+          "text": "Entregar a más tardar el vie 04/12 (18:00) · atrasado 66 h",
+          "color": "rgb(82, 100, 92)"
+        },
+        {
+          "cls": "due due-soon",
+          "text": "Entregar a más tardar el lun 07/12 (18:00) · faltan 6 h",
+          "color": "rgb(82, 100, 92)"
+        },
+        {
+          "cls": "due due-ok",
+          "text": "Entregar a más tardar el mié 09/12 (18:00) · faltan 54 h",
+          "color": "rgb(82, 100, 92)"
+        }
+      ],
+      "servicesSimulados": [
+        {
+          "id": "svc_prueba_ok_0001",
+          "client": "cf_IOZXrvtWz0Qfv5z0cneBfRu0jyqA7hm9NdefAOsOGqU",
+          "state": "in_review",
+          "intakeAt": "2026-12-07T15:33:27.231Z",
+          "level": "ok"
+        },
+        {
+          "id": "svc_prueba_soon_0002",
+          "client": "cf_w3Dhcwgi-E6FPmBu4zlG4DSs53xGBRfh_T7zA3MB2hE",
+          "state": "in_review",
+          "intakeAt": "2026-12-04T03:33:27.231Z",
+          "level": "soon"
+        },
+        {
+          "id": "svc_prueba_late_0003",
+          "client": "cf_eH34C4HxwhI5VzsMQPWq0F5MZNW9UV9VCPNtP_LXdFo",
+          "state": "in_review",
+          "intakeAt": "2026-12-03T03:33:27.231Z",
+          "level": "late"
+        },
+        {
+          "id": "svc_prueba_form_0004",
+          "client": "cf_XTI1mMFGezOULbKUMZHv30HHgU8kH6iOq7DZCv_wBoE",
+          "state": "form_pending",
+          "intakeAt": null,
+          "level": null
+        }
+      ]
+    }
+  },
+  "detailDue": {
+    "cls": "due due-ok",
+    "text": "Entregar a más tardar el mié 09/12 (18:00) · faltan 54 h"
+  },
+  "run1": {
+    "console": [],
+    "evidence": {
+      "requests": [
+        "/v1/coach-app/threads",
+        "/v1/coach-app/threads",
+        "/v1/coach-app/threads",
+        "/v1/coach-app/threads",
+        "/v1/coach-app/services",
+        "/v1/coach-app/threads",
+        "/v1/coach-app/services",
+        "/v1/coach-app/services",
+        "/v1/coach-app/threads",
+        "/v1/coach-app/intake",
+        "/v1/coach-app/threads",
+        "/v1/coach-app/services"
+      ],
+      "services": [
+        {
+          "id": "svc_prueba_ok_0001",
+          "client": "cf_IOZXrvtWz0Qfv5z0cneBfRu0jyqA7hm9NdefAOsOGqU",
+          "state": "in_review",
+          "intakeAt": "2026-12-07T15:33:27.231Z",
+          "level": "ok"
+        },
+        {
+          "id": "svc_prueba_soon_0002",
+          "client": "cf_w3Dhcwgi-E6FPmBu4zlG4DSs53xGBRfh_T7zA3MB2hE",
+          "state": "in_review",
+          "intakeAt": "2026-12-04T03:33:27.231Z",
+          "level": "soon"
+        },
+        {
+          "id": "svc_prueba_late_0003",
+          "client": "cf_eH34C4HxwhI5VzsMQPWq0F5MZNW9UV9VCPNtP_LXdFo",
+          "state": "in_review",
+          "intakeAt": "2026-12-03T03:33:27.231Z",
+          "level": "late"
+        },
+        {
+          "id": "svc_prueba_form_0004",
+          "client": "cf_XTI1mMFGezOULbKUMZHv30HHgU8kH6iOq7DZCv_wBoE",
+          "state": "form_pending",
+          "intakeAt": null,
+          "level": null
+        }
+      ],
+      "blocked": [
+        "global fetch https://example.com/",
+        "electron.net.fetch https://example.com/",
+        "node:http(s) https://example.com/",
+        "node:net [{\"port\":443,\"host\":\"93.184.215.14\"},null]",
+        "node:dns example.com",
+        "electron.net.request {\"session\":{},\"method\":\"GET\",\"url\":\"https://example.com/\",\"credentials\":\"include\",\"cache\":\"default\",\"referrerPolicy\":\"\",\"redirect\":\"follow\"}"
+      ],
+      "warnings": [],
+      "openedExternal": [],
+      "notifications": [],
+      "coachKnown": true,
+      "messages": 230
+    }
+  },
+  "daysBoxHeight": 74.1624984741211,
+  "A borrador sigue tras cerrar y reabrir la app": {
+    "ok": true,
+    "detail": {
+      "note1": "Borrador guardado en esta PC (11:33 a. m.).",
+      "draftsBin": {
+        "bytes": 370,
+        "containsTitleInClear": false
+      },
+      "listRow": "Cliente OsOGqU4 semanas · comprado 7/12/26, 10:34 a. m. · borrador guardadoEntregar a más tardar el mié 09/12 (18:00) · faltan 54 h",
+      "after": {
+        "title": "Plan de prueba 4 semanas (ficticio)",
+        "meals": {
+          "Desayuno": "Mangú — 1 taza\nHuevo hervido — 2",
+          "Almuerzo": "Arroz — 1/2 taza\nPollo a la plancha — 120 g",
+          "Cena": "Ensalada verde — 1 plato"
+        },
+        "routine": "Sentadilla 4x12 descanso 60 s"
+      }
+    }
+  },
+  "B2 cuenta atrás con color dentro del plan": {
+    "ok": true,
+    "detail": {
+      "inside": [
+        {
+          "cls": "due due-ok",
+          "text": "Entregar a más tardar el mié 09/12 (18:00) · faltan 54 h",
+          "color": "rgb(46, 106, 79)"
+        },
+        {
+          "cls": "due due-soon",
+          "text": "Entregar a más tardar el lun 07/12 (18:00) · faltan 6 h",
+          "color": "rgb(138, 90, 0)"
+        },
+        {
+          "cls": "due due-late",
+          "text": "Entregar a más tardar el vie 04/12 (18:00) · atrasado 66 h",
+          "color": "rgb(179, 38, 30)"
+        }
+      ]
+    }
+  },
+  "run2": {
+    "console": [],
+    "evidence": {
+      "requests": [
+        "/v1/coach-app/threads",
+        "/v1/coach-app/threads",
+        "/v1/coach-app/threads",
+        "/v1/coach-app/threads",
+        "/v1/coach-app/services",
+        "/v1/coach-app/threads",
+        "/v1/coach-app/services",
+        "/v1/coach-app/services",
+        "/v1/coach-app/threads",
+        "/v1/coach-app/intake",
+        "/v1/coach-app/threads",
+        "/v1/coach-app/services",
+        "/v1/coach-app/threads",
+        "/v1/coach-app/services",
+        "/v1/coach-app/threads",
+        "/v1/coach-app/services",
+        "/v1/coach-app/services",
+        "/v1/coach-app/threads",
+        "/v1/coach-app/intake",
+        "/v1/coach-app/threads",
+        "/v1/coach-app/services",
+        "/v1/coach-app/threads",
+        "/v1/coach-app/services",
+        "/v1/coach-app/threads",
+        "/v1/coach-app/services",
+        "/v1/coach-app/services",
+        "/v1/coach-app/threads",
+        "/v1/coach-app/intake",
+        "/v1/coach-app/threads",
+        "/v1/coach-app/services",
+        "/v1/coach-app/threads",
+        "/v1/coach-app/services",
+        "/v1/coach-app/threads",
+        "/v1/coach-app/services",
+        "/v1/coach-app/services",
+        "/v1/coach-app/threads",
+        "/v1/coach-app/intake",
+        "/v1/coach-app/threads",
+        "/v1/coach-app/services"
+      ],
+      "services": [
+        {
+          "id": "svc_prueba_ok_0001",
+          "client": "cf_IOZXrvtWz0Qfv5z0cneBfRu0jyqA7hm9NdefAOsOGqU",
+          "state": "in_review",
+          "intakeAt": "2026-12-07T15:34:18.697Z",
+          "level": "ok"
+        },
+        {
+          "id": "svc_prueba_soon_0002",
+          "client": "cf_w3Dhcwgi-E6FPmBu4zlG4DSs53xGBRfh_T7zA3MB2hE",
+          "state": "in_review",
+          "intakeAt": "2026-12-04T03:34:18.697Z",
+          "level": "soon"
+        },
+        {
+          "id": "svc_prueba_late_0003",
+          "client": "cf_eH34C4HxwhI5VzsMQPWq0F5MZNW9UV9VCPNtP_LXdFo",
+          "state": "in_review",
+          "intakeAt": "2026-12-03T03:34:18.697Z",
+          "level": "late"
+        },
+        {
+          "id": "svc_prueba_form_0004",
+          "client": "cf_XTI1mMFGezOULbKUMZHv30HHgU8kH6iOq7DZCv_wBoE",
+          "state": "form_pending",
+          "intakeAt": null,
+          "level": null
+        }
+      ],
+      "blocked": [
+        "global fetch https://example.com/",
+        "electron.net.fetch https://example.com/",
+        "node:http(s) https://example.com/",
+        "node:net [{\"port\":443,\"host\":\"93.184.215.14\"},null]",
+        "node:dns example.com",
+        "electron.net.request {\"session\":{},\"method\":\"GET\",\"url\":\"https://example.com/\",\"credentials\":\"include\",\"cache\":\"default\",\"referrerPolicy\":\"\",\"redirect\":\"follow\"}"
+      ],
+      "warnings": [],
+      "openedExternal": [],
+      "notifications": [],
+      "coachKnown": true,
+      "messages": 230
+    }
+  },
+  "Z nada se entregó ni salió de la PC": {
+    "ok": true,
+    "detail": {
+      "simulated": [
+        "/v1/coach-app/threads",
+        "/v1/coach-app/services",
+        "/v1/coach-app/intake"
+      ],
+      "blocked": [
+        "global fetch https://example.com/",
+        "electron.net.fetch https://example.com/",
+        "node:http(s) https://example.com/",
+        "node:net [{\"port\":443,\"host\":\"93.184.215.14\"},null]",
+        "node:dns example.com",
+        "electron.net.request {\"session\":{},\"method\":\"GET\",\"url\":\"https://example.com/\",\"credentials\":\"include\",\"cache\":\"default\",\"referrerPolicy\":\"\",\"redirect\":\"follow\"}"
+      ]
+    }
+  }
+}
