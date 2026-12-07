@@ -1,0 +1,20 @@
+appId: com.marcosfeliz.comefeliz.qa
+name: "4 Ficha a Registrar a Anotar serie (sin guardar)"
+---
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible: "¿Qué quieres hacer?"
+    timeout: 20000
+- openLink: "comefeliz-qa:///workout-exercise?id=sentadilla-al-aire"
+- scrollUntilVisible:
+    element: ".*Añadir a una rutina"
+- tapOn: ".*Registrar"
+- scrollUntilVisible:
+    element: "Repeticiones"
+- tapOn:
+    text: "Repeticiones"
+    index: 1
+- inputText: "10"
+- assertVisible: ".*Anotar serie"
+- takeScreenshot: 4-anotar-serie

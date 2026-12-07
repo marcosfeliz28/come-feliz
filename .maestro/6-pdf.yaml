@@ -1,0 +1,40 @@
+# Flujo 6: desde el encargo 43 el teléfono de QA solo tiene el visor de Drive, y Android abre el PDF ahí
+# directamente, sin el selector «Abrir con». Si el selector aparece (otro visor instalado), se elige Drive.
+# Lo que se comprueba es que el PDF sale de la app (el botón deja de verse) y que «Atrás» vuelve a Diagnóstico.
+# El primer toque tras cargar una pantalla puede perderse (encargo 44, P2): se espera a que termine la
+# animación y se repite el toque si no cambia nada.
+appId: com.marcosfeliz.comefeliz.qa
+name: "6 Diagnostico a Abrir PDF de prueba (hasta el visor)"
+---
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible: "¿Qué quieres hacer?"
+    timeout: 20000
+- openLink: "comefeliz-qa:///diagnostics"
+- scrollUntilVisible:
+    element: '.*Abrir PDF de prueba.*'
+    centerElement: true
+- waitForAnimationToEnd
+- tapOn:
+    text: '.*Abrir PDF de prueba.*'
+    retryTapIfNoChange: true
+- runFlow:
+    when:
+      visible: "Lector de PDF de Drive"
+    commands:
+      - takeScreenshot: 6-selector
+      - tapOn: "Lector de PDF de Drive"
+      - runFlow:
+          when:
+            visible: "Solo una vez"
+          commands:
+            - tapOn: "Solo una vez"
+- extendedWaitUntil:
+    notVisible: '.*Abrir PDF de prueba.*'
+    timeout: 20000
+- takeScreenshot: 6-visor
+- back
+- extendedWaitUntil:
+    visible: '.*Abrir PDF de prueba.*'
+    timeout: 15000
