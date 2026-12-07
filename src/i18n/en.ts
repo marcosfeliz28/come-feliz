@@ -2358,7 +2358,7 @@ export const en: Translation = {
       photoCaption: 'Illustrative photograph; it does not identify a product’s composition.',
       levelNote: 'The level is a catalogue classification, not a recommendation for use.',
       byUseTitle: 'Evidence by use',
-      byUseNote: 'Each use has its own level; it does not change the entry’s overall level.',
+      byUseNote: 'Each use has its own level; the entry’s overall level is that of its best-rated use.',
       ulTitle: 'Tolerable upper intake level (UL)',
       ulFrom: 'From age {{from}}',
       ulRange: 'Ages {{from}} to {{to}}',

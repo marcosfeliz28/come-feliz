@@ -71,9 +71,13 @@ describe('batch-01.json', () => {
   });
 
   it('never says a supplement is "fuerte" without a source rating or a clear effective rating', () => {
-    // Only these three have an "effective / likely effective" rating on the page consulted.
+    // folic-acid and psyllium have an "effective / likely effective" rating on the page consulted; caffeine and creatine are
+    // «fuerte» because their best-rated use is (owner's rule «el nivel de mejor uso», 7 Dec 2026; graded in evidenceByUse).
     const strong = list.filter((s) => s.evidence === 'fuerte').map((s) => s.id).sort();
-    expect(strong).toEqual(['folic-acid', 'psyllium-fiber']);
+    expect(strong).toEqual(['caffeine', 'creatine', 'folic-acid', 'psyllium-fiber']);
+    for (const s of list.filter((x) => x.evidence === 'fuerte' && !['folic-acid', 'psyllium-fiber'].includes(x.id))) {
+      expect(s.evidenceByUse?.some((u) => u.level === 'fuerte')).toBe(true);
+    }
   });
 });
 

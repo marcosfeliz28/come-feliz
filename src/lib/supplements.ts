@@ -71,7 +71,8 @@ export type Supplement = {
   risk?: SupplementRisk;
   /**
    * Evidence for each use (point 29, Dot's revision 2 checked 7 Dec 2026): 1-4 uses, each with its own level and the study or
-   * official page that grades it. It never replaces `evidence`, the entry's overall level (featured list, filter and sort use that).
+   * official page that grades it. Owner's decision (7 Dec 2026, «el nivel de mejor uso»): when present, the entry's overall
+   * `evidence` must equal the best level among its uses (`bestUseLevel`); the parser refuses any other value.
    */
   evidenceByUse?: SupplementUseEvidence[];
   /** The official tolerable upper intake level (UL) of the nutrient, or why none is given (point 31). */
@@ -439,6 +440,13 @@ function ref(v: unknown, path: string): SupplementRef {
   return { name, url: url as string };
 }
 
+/** The strongest level among the uses (owner's rule «el nivel de mejor uso»): the overall level an entry with uses must carry. */
+export function bestUseLevel(uses: readonly Pick<SupplementUseEvidence, 'level'>[]): SupplementEvidence {
+  let best = SUPPLEMENT_EVIDENCE.length - 1;
+  for (const u of uses) best = Math.min(best, SUPPLEMENT_EVIDENCE.indexOf(u.level));
+  return SUPPLEMENT_EVIDENCE[best]!;
+}
+
 export const USE_EVIDENCE_LIMITS = { min: 1, max: 4, use: [5, 120], note: [20, 220] } as const;
 
 function parseEvidenceByUse(v: unknown, at: string): SupplementUseEvidence[] {
@@ -655,7 +663,11 @@ function parseOne(raw: unknown, index: number): Supplement {
   if (dose) out.dose = dose;
   if (raw.inReview === true) out.inReview = true;
   if (raw.risk !== undefined) out.risk = raw.risk as SupplementRisk;
-  if (raw.evidenceByUse !== undefined) out.evidenceByUse = parseEvidenceByUse(raw.evidenceByUse, at);
+  if (raw.evidenceByUse !== undefined) {
+    out.evidenceByUse = parseEvidenceByUse(raw.evidenceByUse, at);
+    const best = bestUseLevel(out.evidenceByUse);
+    if (out.evidence !== best) fail(`${at}.evidence`, `must be the best level of its evidenceByUse ('${best}'), the owner's rule «el nivel de mejor uso»`);
+  }
   if (raw.upperLimit !== undefined) out.upperLimit = parseUpperLimit(raw.upperLimit, at);
   if (raw.pregnancy !== undefined) out.pregnancy = parsePregnancy(raw.pregnancy, at);
   return out;

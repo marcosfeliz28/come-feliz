@@ -2356,7 +2356,7 @@ export const es = {
       photoCaption: 'Fotografía ilustrativa; no identifica la composición de un producto.',
       levelNote: 'El nivel es una clasificación del catálogo, no una recomendación de uso.',
       byUseTitle: 'Evidencia por uso',
-      byUseNote: 'Cada uso tiene su propio nivel; no cambia el nivel general de la ficha.',
+      byUseNote: 'Cada uso tiene su propio nivel; el nivel general de la ficha es el del uso mejor calificado.',
       ulTitle: 'Límite superior tolerable (UL)',
       ulFrom: 'Desde los {{from}} años',
       ulRange: 'De {{from}} a {{to}} años',

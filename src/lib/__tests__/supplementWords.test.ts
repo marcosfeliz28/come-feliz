@@ -78,6 +78,8 @@ describe('wide information and manufacturer-label sources (owner decision, 24 No
     ...base,
     sources: [mf],
     evidence: 'insuficiente',
+    // The base entry's uses are rated from official sources; a label-only entry carries none (its level is the best use's).
+    evidenceByUse: undefined,
     evidenceNote: { es: 'No hay una revisión oficial; esta información viene de la etiqueta del fabricante.', en: 'There is no official review; this information comes from the manufacturer label (no official review).' },
     dose: labelDose,
   };

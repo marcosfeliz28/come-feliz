@@ -1,5 +1,5 @@
 import { allSupplements, supplementById } from '../supplementCatalog';
-import { isAllowedSourceUrl, parseSupplements, SUPPLEMENT_EVIDENCE, SupplementValidationError, type Supplement } from '../supplements';
+import { bestUseLevel, isAllowedSourceUrl, isManufacturerOnly, parseSupplements, SUPPLEMENT_EVIDENCE, SupplementValidationError, type Supplement } from '../supplements';
 import batch01 from '../../data/supplements/batch-01.json';
 
 /*
@@ -7,15 +7,16 @@ import batch01 from '../../data/supplements/batch-01.json';
  * pregnancy and breastfeeding block. The data invariants live here; the validator rules are in supplements.ts.
  */
 
-// The 30 training supplements of point 29 (and of the UL inventory of point 31), with their overall level, which must not move.
+// The 30 training supplements of point 29 (and of the UL inventory of point 31), with their overall level: since the owner's rule
+// «el nivel de mejor uso» (7 Dec 2026) it is the best level among the entry's uses.
 const FITNESS_30: Record<string, string> = {
-  creatine: 'moderada', caffeine: 'limitada', 'whey-protein': 'moderada', casein: 'insuficiente', 'soy-protein': 'insuficiente',
-  'pea-protein': 'insuficiente', 'rice-protein': 'insuficiente', 'beta-alanine': 'insuficiente', 'sodium-bicarbonate': 'moderada',
-  'beet-root-powder': 'insuficiente', bcaa: 'limitada', 'l-glutamine': 'insuficiente', 'l-arginine': 'moderada', citrulline: 'insuficiente',
-  'citrulline-malate': 'limitada', hmb: 'insuficiente', 'hmb-free-acid': 'limitada', 'betaine-anhydrous': 'limitada', 'creatine-hcl': 'moderada',
-  'creatine-nitrate': 'limitada', 'creatine-ethyl-ester': 'limitada', 'buffered-creatine': 'limitada', 'creatine-magnesium-chelate': 'limitada',
+  creatine: 'fuerte', caffeine: 'fuerte', 'whey-protein': 'moderada', casein: 'limitada', 'soy-protein': 'limitada',
+  'pea-protein': 'limitada', 'rice-protein': 'limitada', 'beta-alanine': 'moderada', 'sodium-bicarbonate': 'moderada',
+  'beet-root-powder': 'insuficiente', bcaa: 'insuficiente', 'l-glutamine': 'insuficiente', 'l-arginine': 'insuficiente', citrulline: 'limitada',
+  'citrulline-malate': 'limitada', hmb: 'limitada', 'hmb-free-acid': 'limitada', 'betaine-anhydrous': 'limitada', 'creatine-hcl': 'limitada',
+  'creatine-nitrate': 'limitada', 'creatine-ethyl-ester': 'insuficiente', 'buffered-creatine': 'limitada', 'creatine-magnesium-chelate': 'limitada',
   'creatine-citrate': 'limitada', 'creatine-malate': 'insuficiente', 'creatine-pyruvate': 'limitada', 'pre-workout-blend': 'insuficiente',
-  electrolytes: 'limitada', maltodextrin: 'limitada', dextrose: 'limitada',
+  electrolytes: 'moderada', maltodextrin: 'moderada', dextrose: 'moderada',
 };
 
 const get = (id: string): Supplement => {
@@ -25,10 +26,29 @@ const get = (id: string): Supplement => {
 };
 
 describe('point 29: evidence by use', () => {
-  it('covers exactly the 30 training supplements, and their overall level is unchanged', () => {
+  it('covers exactly the 30 training supplements, each with the overall level of its best use', () => {
     const withUses = allSupplements().filter((s) => s.evidenceByUse).map((s) => s.id).sort();
     expect(withUses).toEqual(Object.keys(FITNESS_30).sort());
     for (const [id, level] of Object.entries(FITNESS_30)) expect(get(id).evidence).toBe(level);
+  });
+
+  it('«el nivel de mejor uso»: every entry with uses carries the best of their levels, and the parser refuses any other', () => {
+    for (const s of allSupplements()) {
+      if (!s.evidenceByUse) continue;
+      expect({ id: s.id, evidence: s.evidence }).toEqual({ id: s.id, evidence: bestUseLevel(s.evidenceByUse) });
+    }
+    const raw = JSON.parse(JSON.stringify(get('creatine'))) as Record<string, unknown>;
+    expect(parseSupplements([raw])[0]!.evidence).toBe('fuerte');
+    for (const other of SUPPLEMENT_EVIDENCE.filter((l) => l !== 'fuerte')) {
+      expect(() => parseSupplements([{ ...raw, evidence: other }])).toThrow(/best level of its evidenceByUse/);
+    }
+    expect(bestUseLevel([{ level: 'insuficiente' }, { level: 'moderada' }, { level: 'limitada' }])).toBe('moderada');
+  });
+
+  it('a manufacturer-only entry with uses can only have uses rated «insuficiente», so the two rules never collide', () => {
+    for (const s of allSupplements()) {
+      if (s.evidenceByUse && isManufacturerOnly(s)) expect(s.evidenceByUse.every((u) => u.level === 'insuficiente')).toBe(true);
+    }
   });
 
   it('caffeine: strong for aerobic endurance, moderate for strength and short efforts', () => {

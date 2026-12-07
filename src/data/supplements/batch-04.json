@@ -30,7 +30,7 @@
         "Ingredient in sports products"
       ]
     },
-    "evidence": "insuficiente",
+    "evidence": "limitada",
     "evidenceNote": {
       "es": "Health Canada fija rangos de uso para productos con este ingrediente; no evalúa si funciona para los usos mencionados.",
       "en": "Health Canada sets usage ranges for products with this ingredient; it does not assess whether it works for the uses listed."
@@ -1123,7 +1123,7 @@
         "Ingredient in sports products"
       ]
     },
-    "evidence": "insuficiente",
+    "evidence": "moderada",
     "evidenceNote": {
       "es": "Health Canada fija rangos de uso para productos con este ingrediente; no evalúa si funciona para los usos mencionados.",
       "en": "Health Canada sets usage ranges for products with this ingredient; it does not assess whether it works for the uses listed."
@@ -1822,7 +1822,7 @@
         "Ingredient in sports products"
       ]
     },
-    "evidence": "insuficiente",
+    "evidence": "limitada",
     "evidenceNote": {
       "es": "Health Canada fija rangos de uso para productos con este ingrediente; no evalúa si funciona para los usos mencionados.",
       "en": "Health Canada sets usage ranges for products with this ingredient; it does not assess whether it works for the uses listed."
