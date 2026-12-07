@@ -9,7 +9,8 @@ import { seal, type SealedBox } from './e2e';
  * the phone: a missing answer throws `missing:<id>` and nothing is sent.
  */
 
-export type PlansIntakeResult = { ok: boolean; state: string; serverTime: number };
+/** `intakeAt`: when the server first received this plan's form (the 2 business days count from it); older servers leave it out. */
+export type PlansIntakeResult = { ok: boolean; state: string; serverTime: number; intakeAt?: number };
 
 export type IntakeSendDeps = {
   /** The chat's dependencies: they give the coach's key and register this phone's key on the server. */

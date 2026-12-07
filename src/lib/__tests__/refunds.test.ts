@@ -14,18 +14,23 @@ const plan = (over: Partial<RefundCase>): RefundCase => ({ kind: 'plan', state: 
 const guide = (over: Partial<RefundCase>): RefundCase => ({ kind: 'guide', state: 'assigned', paidCents: 3000, paidOn: '2026-09-01', today: '2026-10-05', ...over });
 
 describe('refunds: the delivery deadline', () => {
-  it('counts three working days after the form, skipping the weekend', () => {
-    // Friday 2 October → Monday 5, Tuesday 6, Wednesday 7.
-    expect(deliveryDeadline('2026-10-02')).toBe('2026-10-07');
-    // Wednesday 7 October → Thursday 8, Friday 9, Monday 12.
-    expect(deliveryDeadline('2026-10-07')).toBe('2026-10-12');
-    // A form sent on Saturday starts counting on Monday.
-    expect(deliveryDeadline('2026-10-03')).toBe('2026-10-07');
+  it('counts two working days after the form, skipping the weekend (owner, 7 December 2026)', () => {
+    // Friday 2 October → Monday 5, Tuesday 6.
+    expect(deliveryDeadline('2026-10-02')).toBe('2026-10-06');
+    // Wednesday 7 October → Thursday 8, Friday 9.
+    expect(deliveryDeadline('2026-10-07')).toBe('2026-10-09');
+    // Thursday 8 October → Friday 9, Monday 12.
+    expect(deliveryDeadline('2026-10-08')).toBe('2026-10-12');
+    // A form sent on Saturday or Sunday starts counting on Monday.
+    expect(deliveryDeadline('2026-10-03')).toBe('2026-10-06');
+    expect(deliveryDeadline('2026-10-04')).toBe('2026-10-06');
+    // The old three days can still be asked for explicitly.
+    expect(deliveryDeadline('2026-10-02', 3)).toBe('2026-10-07');
   });
 
   it('is late only after the last day, and never without a form', () => {
-    expect(isDeliveryLate('2026-10-02', '2026-10-07')).toBe(false);
-    expect(isDeliveryLate('2026-10-02', '2026-10-08')).toBe(true);
+    expect(isDeliveryLate('2026-10-02', '2026-10-06')).toBe(false);
+    expect(isDeliveryLate('2026-10-02', '2026-10-07')).toBe(true);
     expect(isDeliveryLate(null, '2026-12-31')).toBe(false);
   });
 });
@@ -69,8 +74,8 @@ describe('refunds: plans', () => {
   });
 
   it('nothing sent yet: all of it when asked; without asking once Marcos is late', () => {
-    expect(refundFor(plan({ state: 'in_review', today: '2026-10-07' }))).toEqual({ rule: 'nothing_sent', cents: 33000, full: true, withoutAsking: false });
-    expect(refundFor(plan({ state: 'in_review', today: '2026-10-08' }))).toEqual({ rule: 'late', cents: 33000, full: true, withoutAsking: true });
+    expect(refundFor(plan({ state: 'in_review', today: '2026-10-06' }))).toEqual({ rule: 'nothing_sent', cents: 33000, full: true, withoutAsking: false });
+    expect(refundFor(plan({ state: 'in_review', today: '2026-10-07' }))).toEqual({ rule: 'late', cents: 33000, full: true, withoutAsking: true });
     // Before the form there is nothing for Marcos to be late with.
     expect(refundFor(plan({ state: 'form_pending', formSentOn: null, today: '2026-12-01' })).rule).toBe('nothing_sent');
     expect(refundFor(plan({ state: 'paid', formSentOn: null })).cents).toBe(33000);

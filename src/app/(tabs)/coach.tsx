@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect, type Href } from 'expo-router';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
 import { Text } from '../../components/typography';
@@ -14,14 +14,16 @@ import { applicationId } from 'expo-application';
 
 import { BRAND, FEATURES } from '../../config';
 import { listBoughtServices, type PlanService } from '../../db/planRepo';
+import { kvGet } from '../../db/repo';
 import { currentLocale } from '../../i18n';
 import { getLinkedAccount } from '../../lib/accountState';
 import { cardTextColumn, coachScrollBottomInset, shouldStackCard } from '../../lib/coachLayout';
 import { toDateKey } from '../../lib/dates';
-import { formatDateLong } from '../../lib/format';
+import { formatDateLong, formatDateLongInline } from '../../lib/format';
 import { loadKeepingData } from '../../lib/loadGuard';
 import { messagesRowDestination, plansDestination, servicesDestination } from '../../lib/coachRoutes';
-import { PlanProgress } from '../../components/seguimientoEditorial';
+import { PlanProgress, type PlanProgressView } from '../../components/seguimientoEditorial';
+import { planDueKey } from '../../lib/planDelivery';
 import { productKind } from '../../lib/plans';
 import { coachTimeActive, hasFeature } from '../../lib/tiers';
 import { useApp, useTier } from '../../store/app';
@@ -215,22 +217,39 @@ function PersonalPlans() {
 }
 
 /** What each state of a plan says, and the one button it may have. No button for «not_viable» or «refunded». */
-const PLAN_VIEW: Record<string, 'formPending' | 'inReview' | 'delivered' | 'notViable' | 'refunded'> = {
+const PLAN_VIEW: Record<string, PlanProgressView> = {
   form_pending: 'formPending',
   in_review: 'inReview',
   delivered: 'delivered',
   active: 'delivered',
   paused: 'delivered',
+  finished: 'finished',
   not_viable: 'notViable',
   refunded: 'refunded',
 };
 
 function PersonalPlanCard({ service }: { service: PlanService }) {
+  const { t } = useTranslation();
   const view = PLAN_VIEW[service.state];
+  // The date shown when the form was sent (src/app/intake.tsx): «Llega a más tardar el …».
+  const [dueBy, setDueBy] = useState<string | null>(null);
+  useEffect(() => {
+    if (view !== 'inReview') return;
+    let alive = true;
+    kvGet<unknown>(planDueKey(service.id))
+      .then((v) => {
+        if (alive && typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) setDueBy(v);
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [service.id, view]);
   if (!view) return null;
   const form = { pathname: '/intake' as const, params: { serviceId: service.id } };
+  const dueText = dueBy ? t('planStatus.inReview.dueBy', { date: formatDateLongInline(dueBy, currentLocale()) }) : undefined;
   // «Seguimiento» as approved on 27 Nov 2026 (aprobados/sesion-2-62-pantallas-27, 33, 34 and 60).
-  return <PlanProgress view={view} onFillForm={() => router.push(form)} onOpenPlan={() => router.push('/my-plan')} />;
+  return <PlanProgress view={view} dueText={dueText} onFillForm={() => router.push(form)} onOpenPlan={() => router.push('/my-plan')} />;
 }
 
 function SoftRow({ image, title, text, href }: { image: ImageSourcePropType; title: string; text: string; href: Href }) {

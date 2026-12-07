@@ -22,8 +22,12 @@ import type { ServiceState } from './planService';
  */
 export const CHANGE_OF_MIND_DAYS = 14;
 
-/** Marcos sends the plan within this many working days (Monday to Friday) of receiving the form. */
-export const DELIVERY_WORKING_DAYS = 3;
+/**
+ * Marcos sends the plan within this many working days (Monday to Friday) of receiving the form. Owner, 7 December
+ * 2026: 2 business days (it was 3). The same number drives the «late» refund, the date the client sees after
+ * sending the form and the countdown in the Central (src/lib/planDelivery.ts).
+ */
+export const DELIVERY_WORKING_DAYS = 2;
 /** Instead of a refund, a plan can be paused once, for up to this many days (illness, travel, injury). */
 export const PAUSE_MAX_DAYS = 14;
 export const PAUSES_PER_PLAN = 1;

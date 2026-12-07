@@ -15,17 +15,32 @@ import { Text } from './typography';
  */
 
 /** The views of a plan, as Coach maps the server's states to them. */
-export type PlanProgressView = 'formPending' | 'inReview' | 'delivered' | 'notViable' | 'refunded';
+export type PlanProgressView = 'formPending' | 'inReview' | 'delivered' | 'finished' | 'notViable' | 'refunded';
 
 /** Stage reached on the line: 0 form, 1 preparation, 2 delivery. A plan Marcos could not take on, or a refunded one, has no line. */
-const STEP: Record<PlanProgressView, number | null> = { formPending: 0, inReview: 1, delivered: 2, notViable: null, refunded: null };
+const STEP: Record<PlanProgressView, number | null> = { formPending: 0, inReview: 1, delivered: 2, finished: null, notViable: null, refunded: null };
 
 /**
  * What each view says comes only from `view`, which Coach takes from the state the server reports: «Tu formulario ya está con
  * Marcos» is the text of `inReview` alone (the form was received), never of `formPending`. `heading` adds the page title and
  * subtitle (localized); `example` marks a demonstration with the design's «Ejemplo de seguimiento» badge.
  */
-export function PlanProgress({ view, onFillForm, onOpenPlan, heading = false, example = false }: { view: PlanProgressView; onFillForm: () => void; onOpenPlan: () => void; heading?: boolean; example?: boolean }) {
+export function PlanProgress({
+  view,
+  onFillForm,
+  onOpenPlan,
+  heading = false,
+  example = false,
+  dueText,
+}: {
+  view: PlanProgressView;
+  onFillForm: () => void;
+  onOpenPlan: () => void;
+  heading?: boolean;
+  example?: boolean;
+  /** While Marcos prepares it: «Llega a más tardar el …» (2 business days from the form). */
+  dueText?: string;
+}) {
   const { t } = useTranslation();
   const step = STEP[view];
   return (
@@ -34,10 +49,11 @@ export function PlanProgress({ view, onFillForm, onOpenPlan, heading = false, ex
       {example && <FormBadge label={t('planStatus.exampleBadge')} />}
       <FormSectionTitle>{t(`planStatus.${view}.title`)}</FormSectionTitle>
       <FormText>{t(`planStatus.${view}.text`)}</FormText>
+      {view === 'inReview' && dueText ? <FormText>{dueText}</FormText> : null}
       {step !== null && <PlanTimeline step={step} />}
       {view === 'formPending' && <FormButton title={t('planStatus.formPending.action')} onPress={onFillForm} />}
       {view === 'inReview' && <FormButton variant="secondary" title={t('planStatus.inReview.action')} onPress={onFillForm} />}
-      {view === 'delivered' && FEATURES.chat && <FormButton title={t('planStatus.delivered.action')} onPress={onOpenPlan} />}
+      {(view === 'delivered' || view === 'finished') && FEATURES.chat && <FormButton title={t(`planStatus.${view}.action`)} onPress={onOpenPlan} />}
       <FormText muted>{t('intake.notMedical')}</FormText>
     </View>
   );

@@ -41,6 +41,8 @@ jest.mock('../../lib/accountState', () => ({ getLinkedAccount: async () => ({ ap
 jest.mock('../../lib/chatDeps', () => ({ chatDeps: {} }));
 jest.mock('../../lib/planSyncRunner', () => ({ syncPlans: async () => undefined }));
 jest.mock('../../lib/intakeSend', () => ({ sendIntake: (...a: unknown[]) => mockSend(...a) }));
+const mockOffer = jest.fn(async (..._a: unknown[]) => 'denied');
+jest.mock('../../lib/planPush', () => ({ offerPlanPush: (...a: unknown[]) => mockOffer(...a), planPushTexts: () => ({ title: 't', text: 'x', yes: 'y', no: 'n' }) }));
 
 const flush = () => act(async () => { await new Promise((r) => setTimeout(r, 0)); });
 let r: ReactTestRenderer;
@@ -176,5 +178,27 @@ describe('a failed send', () => {
     await press('Enviar a Marcos');
     expect(textOf()).toContain('Reintentar');
     expect(textOf()).not.toContain('La confirmación es necesaria para continuar.');
+  });
+});
+
+describe('a sent form (points 55 and 57)', () => {
+  beforeAll(() => i18n.changeLanguage('es'));
+
+  it('says by when the plan arrives (2 business days from the form), keeps that date for Coach, and offers notifications', async () => {
+    const q = provisionalQuestions('es');
+    const answers = { objetivo: q[0].opciones![0], experiencia: q[1].opciones![0], dias: '3', lugar: q[3].opciones![0], comidas: '3', alergias: false };
+    mockStore.set(INTAKE_DRAFT_KV, { v: 1, serviceId: 'svc1', step: 8, answers });
+    // Friday 11 December 2026, 15:00 in Santo Domingo → Tuesday 15.
+    mockSend.mockResolvedValue({ ok: true, state: 'in_review', serverTime: 1, intakeAt: Date.parse('2026-12-11T15:00:00-04:00') });
+    await mount();
+    const confirmation = r.root.find((n) => n.props.accessibilityRole === 'checkbox' && typeof n.props.onPress === 'function');
+    await act(async () => confirmation.props.onPress());
+    await press('Enviar a Marcos');
+    const out = textOf().join(' ');
+    expect(out).toContain('Tu plan llega a más tardar el martes, 15 de diciembre.');
+    expect(mockStore.get('planDueBy:svc1')).toBe('2026-12-15');
+    expect(mockOffer).toHaveBeenCalledTimes(1);
+    // A «no» is said gracefully, with where to turn it on later.
+    expect(out).toContain('Los avisos están desactivados.');
   });
 });

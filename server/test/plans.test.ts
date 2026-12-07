@@ -19,6 +19,8 @@ import {
   PLANS_LIMITS,
 } from "../src/routes/plans";
 import { HttpError } from "../src/lib/http";
+import { applyTime } from "../src/lib/planStore";
+import { handleRevenueCatWebhook, WEBHOOK_PLAN_ACCOUNTS } from "../src/routes/webhooks";
 import type { FakeD1 } from "./helpers/d1";
 import { auth, DAY_MS, makeEnv, NOW } from "./helpers/setup";
 
@@ -412,5 +414,94 @@ describe("plans: deleting", () => {
     expect(w.d1.query("SELECT state, epoch FROM plan_services WHERE id = ?", s.id)).toEqual([{ state: "deleted", epoch: 1 }]);
     expect(marksOf(w.d1, s.id)).toEqual([]);
     expect(w.d1.query("SELECT epoch FROM plan_accounts WHERE app_user_id = ?", ACCOUNT)).toEqual([{ epoch: 1 }]);
+  });
+});
+
+describe("plans: a personalized plan from delivery to its end (audit point 47)", () => {
+  it("delivered → day 1 tomorrow → pause → resume → finished after its (moved) last day; only from «delivered»", async () => {
+    const w = world();
+    w.rc.state.purchases[ACCOUNT] = [plan8("p1")];
+    const p = (await synced(w)).services[0];
+    // Not before Marcos delivers it.
+    expect((await call(handlePlansActivate, w.env, { serviceId: p.id, startDate: TODAY })).json.error).toBe("wrong_state");
+    w.d1.execSql("UPDATE plan_services SET state = 'delivered' WHERE id = ?", p.id);
+    const tomorrow = "2026-10-02";
+    const started = await call(handlePlansActivate, w.env, { serviceId: p.id, startDate: tomorrow });
+    expect([started.json.service.state, started.json.service.startDate, started.json.service.endDate]).toEqual(["active", tomorrow, "2026-11-26"]);
+    expect(await verifies(started.json.service)).toBe(true);
+    const paused = await call(handlePlansPause, w.env, { serviceId: p.id }, { now: NOW + 10 * DAY_MS });
+    expect([paused.json.service.state, paused.json.service.pausesUsed]).toEqual(["paused", 1]);
+    const resumed = await call(handlePlansResume, w.env, { serviceId: p.id }, { now: NOW + 14 * DAY_MS });
+    expect([resumed.json.service.state, resumed.json.service.endDate]).toEqual(["active", "2026-11-30"]);
+    // On its last day it still runs; the day after, the server says «finished» (the chat's 30 days of grace start then).
+    await applyTime(w.env.DB, ACCOUNT, Date.parse("2026-11-30T16:00:00Z"));
+    expect(w.d1.query("SELECT state FROM plan_services WHERE id = ?", p.id)[0]?.state).toBe("active");
+    await applyTime(w.env.DB, ACCOUNT, Date.parse("2026-12-01T16:00:00Z"));
+    expect(w.d1.query("SELECT state FROM plan_services WHERE id = ?", p.id)[0]?.state).toBe("finished");
+  });
+});
+
+describe("plans: the RevenueCat webhook applies purchases and refunds at once (audit point 47)", () => {
+  const SECRET = "whsec-plans-0123456789abcdef";
+
+  async function hook(w: ReturnType<typeof world>, ev: Record<string, unknown>, now = NOW) {
+    const request = new Request("https://worker.test/v1/webhooks/revenuecat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${SECRET}` },
+      body: JSON.stringify({ event: { id: "EVT-1", type: "NON_RENEWING_PURCHASE", app_user_id: ACCOUNT, ...ev } }),
+    });
+    try {
+      const res = await handleRevenueCatWebhook(request, w.env, { now: () => now, fetchImpl: w.rc.fetchImpl });
+      return { status: res.status, json: (await res.json()) as Record<string, any> };
+    } catch (err) {
+      if (err instanceof HttpError) return { status: err.status, json: { error: err.code } as Record<string, any> };
+      throw err;
+    }
+  }
+  const servicesOf = (d1: FakeD1, id = ACCOUNT) => d1.query("SELECT product, state FROM plan_services WHERE app_user_id = ? ORDER BY created_at, id", id);
+
+  it("a purchase gets its service and a refund ends it, without the client opening the app", async () => {
+    const w = world({ REVENUECAT_WEBHOOK_SECRET: SECRET });
+    w.rc.state.purchases[ACCOUNT] = [plan8("p1")];
+    expect(await hook(w, { id: "EVT-buy" })).toMatchObject({ status: 200, json: { ok: true, duplicate: false } });
+    expect(servicesOf(w.d1)).toEqual([{ product: "plan_8", state: "form_pending" }]);
+    w.rc.state.purchases[ACCOUNT] = [{ ...plan8("p1"), refunded: "2026-10-01T15:30:00Z" }];
+    expect(await hook(w, { id: "EVT-refund", type: "CANCELLATION", cancel_reason: "CUSTOMER_SUPPORT" })).toMatchObject({ status: 200 });
+    expect(servicesOf(w.d1)).toEqual([{ product: "plan_8", state: "refunded" }]);
+  });
+
+  it("only linked accounts are read, at most a few per event; aliases and anonymous ids never get a purchase", async () => {
+    const w = world({ REVENUECAT_WEBHOOK_SECRET: SECRET });
+    w.rc.state.purchases["cf_not_an_account"] = [plan8("p9")];
+    await hook(w, { id: "EVT-anon", app_user_id: "cf_not_an_account", aliases: ["$RCAnonymousID:abc"] });
+    expect(w.rc.state.calls).toBe(0);
+    expect(w.d1.query("SELECT COUNT(*) AS n FROM plan_services")[0]?.n).toBe(0);
+    const many = Array.from({ length: 6 }, (_, i) => `acct-extra-${i}`);
+    for (const [i, id] of many.entries()) w.d1.execSql("INSERT INTO accounts (id, app_user_id, created_at) VALUES (?, ?, ?)", `x${i}`, id, NOW);
+    await hook(w, { id: "EVT-many", app_user_id: many[0], aliases: many });
+    expect(w.rc.state.calls).toBe(WEBHOOK_PLAN_ACCOUNTS);
+  });
+
+  it("with plans off or without the RevenueCat key, RevenueCat is not called", async () => {
+    for (const over of [{ PLANS_ENABLED: "false" }, { REVENUECAT_SECRET_KEY: "" }]) {
+      const w = world({ REVENUECAT_WEBHOOK_SECRET: SECRET, ...over });
+      w.rc.state.purchases[ACCOUNT] = [plan8("p1")];
+      expect((await hook(w, { id: "EVT-off" })).status).toBe(200);
+      expect(w.rc.state.calls).toBe(0);
+    }
+  });
+
+  it("if RevenueCat fails: 503 so it is sent again, and the repeat (a duplicate) applies it", async () => {
+    const w = world({ REVENUECAT_WEBHOOK_SECRET: SECRET });
+    w.rc.state.purchases[ACCOUNT] = [plan8("p1")];
+    w.rc.state.fail = true;
+    expect(await hook(w, { id: "EVT-retry" })).toMatchObject({ status: 503, json: { error: "revenuecat_unavailable" } });
+    expect(servicesOf(w.d1)).toEqual([]);
+    w.rc.state.fail = false;
+    expect(await hook(w, { id: "EVT-retry" })).toMatchObject({ status: 200, json: { duplicate: true } });
+    expect(servicesOf(w.d1)).toEqual([{ product: "plan_8", state: "form_pending" }]);
+    // Repeating it again changes nothing (idempotent).
+    await hook(w, { id: "EVT-retry" });
+    expect(servicesOf(w.d1)).toHaveLength(1);
   });
 });

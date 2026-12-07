@@ -203,7 +203,10 @@ Cómo se calculan los créditos de cada usuario:
 Cuando alguien compra, se le devuelve el dinero (reembolso), se cancela, vence o se transfiere una
 compra, RevenueCat puede avisar al servidor al momento. El servidor entonces olvida lo que tenía guardado
 de ese usuario (la caché de hasta 1 hora) y en su siguiente foto vuelve a preguntar a RevenueCat; así un
-reembolso deja de contar enseguida. El aviso no cambia créditos por sí mismo.
+reembolso deja de contar enseguida. El aviso no cambia créditos por sí mismo. Con los retos y planes
+encendidos (`PLANS_ENABLED`), además vuelve a leer en RevenueCat las compras de la cuenta vinculada y aplica al
+momento una compra nueva (crea su servicio) o un reembolso (lo pasa a «reembolsado»); si RevenueCat no
+responde, contesta `503` y RevenueCat reenvía el aviso.
 
 1. En RevenueCat → tu proyecto → **Project settings** → **Integrations** → **Webhooks** → **Add new
    configuration** (o *+ New*).
@@ -217,7 +220,8 @@ reembolso deja de contar enseguida. El aviso no cambia créditos por sí mismo.
 5. Guarda y pulsa **Send test event**: debe responder `200`. En los registros verás
    `revenuecat_webhook` con el tipo de evento (nunca ids).
 
-Si RevenueCat reintenta el mismo evento, el servidor lo reconoce por su id y no hace nada más.
+Si RevenueCat reintenta el mismo evento, el servidor lo reconoce por su id y no cambia nada más (solo repite,
+sin efecto doble, la lectura de compras de retos y planes).
 
 > Los nombres de los menús de RevenueCat cambian de vez en cuando; si no encuentras una opción, busca
 > «webhooks» en su documentación.
