@@ -362,9 +362,6 @@ export default function FoodScreen() {
         />
       )}
 
-      {/* The traffic light of the food as it is in the catalog (improvement 24). */}
-      {lightEvaluation && <FoodLightCard evaluation={lightEvaluation} />}
-
       {/* Portion, amount and meal straight on the page, as on board 2. */}
       <View style={{ gap: spacing.md }}>
         <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '600' }}>{t('food.serving')}</Text>
@@ -481,6 +478,9 @@ export default function FoodScreen() {
           </>
         )}
       </View>
+
+      {/* The traffic light of the food as it is in the catalog (improvement 24), below the portion so the main task comes first (point 82). */}
+      {lightEvaluation && <FoodLightCard evaluation={lightEvaluation} />}
 
       {food.missing && food.missing.length > 0 && (
         <Card style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'center', borderColor: c.warning }}>

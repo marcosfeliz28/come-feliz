@@ -34,17 +34,17 @@ export function LightDot({ light, size = 10 }: { light: Light; size?: number }) 
   );
 }
 
-/** Why there is no color, in words (missing nutrients named; the range when added sugar decides). */
-function noColorDetail(t: TFunction, e: FoodEvaluation): string | null {
-  switch (e.rule) {
-    case 'missingNutrients':
-      return t('light.missing', { list: e.missing.map((k) => t(`light.nutrient.${k}`)).join(', ') });
-    case 'addedSugarUnknown':
-      return e.lightRange ? t('light.sugarRange', { worst: t(`light.short.${e.lightRange[0]}`), best: t(`light.short.${e.lightRange[1]}`) }) : null;
-    case 'noGroup':
-      return t('light.noGroupHint');
-    default:
-      return null;
+/** Translate the engine's explanation without deriving rules again in the UI. */
+function reasonDetail(t: TFunction, reason: FoodEvaluation['reason']): string | null {
+  switch (reason.kind) {
+    case 'missing':
+      return t(reason.detailKey, { list: reason.nutrients.map((k) => t(`light.nutrient.${k}`)).join(', ') });
+    case 'range':
+      return t(reason.detailKey, { worst: t(`light.short.${reason.colors[0]}`), best: t(`light.short.${reason.colors[1]}`) });
+    case 'color':
+      return t(reason.key);
+    case 'noColor':
+      return reason.detailKey ? t(reason.detailKey) : null;
   }
 }
 
@@ -52,9 +52,10 @@ function noColorDetail(t: TFunction, e: FoodEvaluation): string | null {
 export function FoodLightCard({ evaluation: e }: { evaluation: FoodEvaluation }) {
   const { t } = useTranslation();
   const c = useColors();
-  const title = e.light ? lightWords(t, e, 'long') : t(`light.none.${e.rule}`);
-  const detail = e.light ? (e.rule in RULE_TEXT ? t(`light.rule.${e.rule}`) : null) : noColorDetail(t, e);
-  const how = t('light.how', { version: e.version });
+  const title = e.reason.kind === 'color' ? lightWords(t, e, 'long') : t(e.reason.key);
+  const detail = reasonDetail(t, e.reason);
+  // Plain words only: the NRF index and the criterion's version stay in the code and the review workbook (point 82).
+  const how = t('light.how');
   return (
     <View
       accessible
@@ -77,6 +78,3 @@ export function FoodLightCard({ evaluation: e }: { evaluation: FoodEvaluation })
     </View>
   );
 }
-
-/** Rules with their own sentence on the card (light.rule.*). */
-const RULE_TEXT = { score: 1, proteinCut: 1, drinkCap: 1, processedCap: 1, treatCap: 1, sweetenedCap: 1, deepFriedCap: 1, alcohol: 1 } as const;
