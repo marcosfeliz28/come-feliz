@@ -1,0 +1,756 @@
+{
+  "schemaVersion": 1,
+  "estado": "borrador_editorial_pendiente_revision_nutricional_y_tecnica",
+  "alcance": "Ejemplos para la Central. Porciones, metas, carga y aptitud quedan para revisión profesional según el caso. Evitar activar como prescripción automática.",
+  "interpretacion": "Cuatro semanas para Secado, Glúteos casa y Base. Ocho para Aumento, Glúteos gimnasio y Continuidad. Las duraciones de los cuatro primeros son una propuesta editorial.",
+  "fuentes": [
+    "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+    "https://www.who.int/initiatives/behealthy/physical-activity/"
+  ],
+  "plantillas": [
+    {
+      "id": "secado",
+      "titulo": "Secado",
+      "semanas": 4,
+      "enfoque": "Organización de comidas y registro de hábitos",
+      "semanaTipo": [
+        {
+          "dia": 1,
+          "comidas": {
+            "desayuno": "Avena, yogur natural y guineo",
+            "almuerzo": "Pollo, arroz integral, habichuelas y ensalada",
+            "merienda": "Fruta y yogur natural",
+            "cena": "Tortilla de huevo, verduras y batata"
+          },
+          "rutina": {
+            "tipo": "fuerza",
+            "ejercicios": [
+              "sentadilla-goblet",
+              "flexion-inclinada",
+              "remo-a-una-mano"
+            ]
+          }
+        },
+        {
+          "dia": 2,
+          "comidas": {
+            "desayuno": "Mangú y huevo con tomate",
+            "almuerzo": "Pescado, yuca y ensalada",
+            "merienda": "Papaya y yogur natural",
+            "cena": "Garbanzos con arroz integral y verduras"
+          },
+          "rutina": {
+            "tipo": "actividad_suave_opcional",
+            "ejercicios": []
+          }
+        },
+        {
+          "dia": 3,
+          "comidas": {
+            "desayuno": "Pan integral, aguacate y huevo",
+            "almuerzo": "Moro de guandules, pollo y repollo",
+            "merienda": "Mandarina y nueces",
+            "cena": "Sopa de lentejas con verduras"
+          },
+          "rutina": {
+            "tipo": "descanso",
+            "ejercicios": []
+          }
+        },
+        {
+          "dia": 4,
+          "comidas": {
+            "desayuno": "Avena, leche y papaya",
+            "almuerzo": "Pavo, batata y brócoli",
+            "merienda": "Yogur natural y guineo",
+            "cena": "Pescado con arroz integral y vegetales"
+          },
+          "rutina": {
+            "tipo": "fuerza",
+            "ejercicios": [
+              "peso-muerto-rumano-con-mancuernas",
+              "zancada-hacia-atras",
+              "plancha-lateral-corta"
+            ]
+          }
+        },
+        {
+          "dia": 5,
+          "comidas": {
+            "desayuno": "Yogur natural, avena y piña",
+            "almuerzo": "Habichuelas, arroz integral y ensalada",
+            "merienda": "Fruta y nueces",
+            "cena": "Pollo, plátano hervido y verduras"
+          },
+          "rutina": {
+            "tipo": "descanso",
+            "ejercicios": []
+          }
+        },
+        {
+          "dia": 6,
+          "comidas": {
+            "desayuno": "Arepa de maíz, huevo y fruta",
+            "almuerzo": "Ensalada de garbanzos y arroz integral",
+            "merienda": "Yogur natural y fruta",
+            "cena": "Pescado, batata y repollo"
+          },
+          "rutina": {
+            "tipo": "actividad_suave_opcional",
+            "ejercicios": []
+          }
+        },
+        {
+          "dia": 7,
+          "comidas": {
+            "desayuno": "Pan integral, huevo y papaya",
+            "almuerzo": "Pollo, moro de guandules y ensalada",
+            "merienda": "Guineo y yogur natural",
+            "cena": "Lentejas, verduras y yuca"
+          },
+          "rutina": {
+            "tipo": "descanso",
+            "ejercicios": []
+          }
+        }
+      ],
+      "bloques": [
+        {
+          "desdeSemana": 1,
+          "hastaSemana": 2,
+          "revision": "Conocer los movimientos y registrar dudas"
+        },
+        {
+          "desdeSemana": 3,
+          "hastaSemana": 4,
+          "revision": "Revisar tolerancia y técnica con el coach"
+        }
+      ]
+    },
+    {
+      "id": "aumento",
+      "titulo": "Aumento",
+      "semanas": 8,
+      "enfoque": "Organización de comidas y seguimiento de fuerza",
+      "semanaTipo": [
+        {
+          "dia": 1,
+          "comidas": {
+            "desayuno": "Mangú y huevo con tomate",
+            "almuerzo": "Pescado, yuca y ensalada",
+            "merienda": "Papaya y yogur natural",
+            "cena": "Garbanzos con arroz integral y verduras"
+          },
+          "rutina": {
+            "tipo": "fuerza",
+            "ejercicios": [
+              "prensa-de-piernas",
+              "press-de-pecho-en-maquina",
+              "remo-en-maquina-con-apoyo"
+            ]
+          }
+        },
+        {
+          "dia": 2,
+          "comidas": {
+            "desayuno": "Pan integral, aguacate y huevo",
+            "almuerzo": "Moro de guandules, pollo y repollo",
+            "merienda": "Mandarina y nueces",
+            "cena": "Sopa de lentejas con verduras"
+          },
+          "rutina": {
+            "tipo": "actividad_suave_opcional",
+            "ejercicios": []
+          }
+        },
+        {
+          "dia": 3,
+          "comidas": {
+            "desayuno": "Avena, leche y papaya",
+            "almuerzo": "Pavo, batata y brócoli",
+            "merienda": "Yogur natural y guineo",
+            "cena": "Pescado con arroz integral y vegetales"
+          },
+          "rutina": {
+            "tipo": "descanso",
+            "ejercicios": []
+          }
+        },
+        {
+          "dia": 4,
+          "comidas": {
+            "desayuno": "Yogur natural, avena y piña",
+            "almuerzo": "Habichuelas, arroz integral y ensalada",
+            "merienda": "Fruta y nueces",
+            "cena": "Pollo, plátano hervido y verduras"
+          },
+          "rutina": {
+            "tipo": "fuerza",
+            "ejercicios": [
+              "curl-femoral-sentado",
+              "press-de-hombros-en-maquina",
+              "jalon-al-pecho-en-maquina"
+            ]
+          }
+        },
+        {
+          "dia": 5,
+          "comidas": {
+            "desayuno": "Arepa de maíz, huevo y fruta",
+            "almuerzo": "Ensalada de garbanzos y arroz integral",
+            "merienda": "Yogur natural y fruta",
+            "cena": "Pescado, batata y repollo"
+          },
+          "rutina": {
+            "tipo": "descanso",
+            "ejercicios": []
+          }
+        },
+        {
+          "dia": 6,
+          "comidas": {
+            "desayuno": "Pan integral, huevo y papaya",
+            "almuerzo": "Pollo, moro de guandules y ensalada",
+            "merienda": "Guineo y yogur natural",
+            "cena": "Lentejas, verduras y yuca"
+          },
+          "rutina": {
+            "tipo": "actividad_suave_opcional",
+            "ejercicios": []
+          }
+        },
+        {
+          "dia": 7,
+          "comidas": {
+            "desayuno": "Avena, yogur natural y guineo",
+            "almuerzo": "Pollo, arroz integral, habichuelas y ensalada",
+            "merienda": "Fruta y yogur natural",
+            "cena": "Tortilla de huevo, verduras y batata"
+          },
+          "rutina": {
+            "tipo": "descanso",
+            "ejercicios": []
+          }
+        }
+      ],
+      "bloques": [
+        {
+          "desdeSemana": 1,
+          "hastaSemana": 2,
+          "revision": "Conocer los movimientos y registrar dudas"
+        },
+        {
+          "desdeSemana": 3,
+          "hastaSemana": 4,
+          "revision": "Revisar tolerancia y técnica con el coach"
+        },
+        {
+          "desdeSemana": 5,
+          "hastaSemana": 6,
+          "revision": "Revisar consistencia y adaptar el borrador"
+        },
+        {
+          "desdeSemana": 7,
+          "hastaSemana": 8,
+          "revision": "Evaluar el bloque y decidir continuidad con el coach"
+        }
+      ]
+    },
+    {
+      "id": "gluteos-casa",
+      "titulo": "Glúteos · casa",
+      "semanas": 4,
+      "enfoque": "Práctica de movimientos de cadera con material de casa",
+      "semanaTipo": [
+        {
+          "dia": 1,
+          "comidas": {
+            "desayuno": "Pan integral, aguacate y huevo",
+            "almuerzo": "Moro de guandules, pollo y repollo",
+            "merienda": "Mandarina y nueces",
+            "cena": "Sopa de lentejas con verduras"
+          },
+          "rutina": {
+            "tipo": "fuerza",
+            "ejercicios": [
+              "sentadilla-goblet",
+              "puente-con-mancuerna",
+              "paso-lateral-en-semisentadilla"
+            ]
+          }
+        },
+        {
+          "dia": 2,
+          "comidas": {
+            "desayuno": "Avena, leche y papaya",
+            "almuerzo": "Pavo, batata y brócoli",
+            "merienda": "Yogur natural y guineo",
+            "cena": "Pescado con arroz integral y vegetales"
+          },
+          "rutina": {
+            "tipo": "actividad_suave_opcional",
+            "ejercicios": []
+          }
+        },
+        {
+          "dia": 3,
+          "comidas": {
+            "desayuno": "Yogur natural, avena y piña",
+            "almuerzo": "Habichuelas, arroz integral y ensalada",
+            "merienda": "Fruta y nueces",
+            "cena": "Pollo, plátano hervido y verduras"
+          },
+          "rutina": {
+            "tipo": "descanso",
+            "ejercicios": []
+          }
+        },
+        {
+          "dia": 4,
+          "comidas": {
+            "desayuno": "Arepa de maíz, huevo y fruta",
+            "almuerzo": "Ensalada de garbanzos y arroz integral",
+            "merienda": "Yogur natural y fruta",
+            "cena": "Pescado, batata y repollo"
+          },
+          "rutina": {
+            "tipo": "fuerza",
+            "ejercicios": [
+              "peso-muerto-rumano-con-mancuernas",
+              "zancada-hacia-atras",
+              "patada-de-gluteo-en-cuatro"
+            ]
+          }
+        },
+        {
+          "dia": 5,
+          "comidas": {
+            "desayuno": "Pan integral, huevo y papaya",
+            "almuerzo": "Pollo, moro de guandules y ensalada",
+            "merienda": "Guineo y yogur natural",
+            "cena": "Lentejas, verduras y yuca"
+          },
+          "rutina": {
+            "tipo": "descanso",
+            "ejercicios": []
+          }
+        },
+        {
+          "dia": 6,
+          "comidas": {
+            "desayuno": "Avena, yogur natural y guineo",
+            "almuerzo": "Pollo, arroz integral, habichuelas y ensalada",
+            "merienda": "Fruta y yogur natural",
+            "cena": "Tortilla de huevo, verduras y batata"
+          },
+          "rutina": {
+            "tipo": "actividad_suave_opcional",
+            "ejercicios": []
+          }
+        },
+        {
+          "dia": 7,
+          "comidas": {
+            "desayuno": "Mangú y huevo con tomate",
+            "almuerzo": "Pescado, yuca y ensalada",
+            "merienda": "Papaya y yogur natural",
+            "cena": "Garbanzos con arroz integral y verduras"
+          },
+          "rutina": {
+            "tipo": "descanso",
+            "ejercicios": []
+          }
+        }
+      ],
+      "bloques": [
+        {
+          "desdeSemana": 1,
+          "hastaSemana": 2,
+          "revision": "Conocer los movimientos y registrar dudas"
+        },
+        {
+          "desdeSemana": 3,
+          "hastaSemana": 4,
+          "revision": "Revisar tolerancia y técnica con el coach"
+        }
+      ]
+    },
+    {
+      "id": "gluteos-gimnasio",
+      "titulo": "Glúteos · gimnasio",
+      "semanas": 8,
+      "enfoque": "Sesiones de cadera y pierna con máquinas y barra",
+      "semanaTipo": [
+        {
+          "dia": 1,
+          "comidas": {
+            "desayuno": "Avena, leche y papaya",
+            "almuerzo": "Pavo, batata y brócoli",
+            "merienda": "Yogur natural y guineo",
+            "cena": "Pescado con arroz integral y vegetales"
+          },
+          "rutina": {
+            "tipo": "fuerza",
+            "ejercicios": [
+              "empuje-de-cadera-con-barra",
+              "prensa-de-piernas",
+              "abduccion-en-maquina"
+            ]
+          }
+        },
+        {
+          "dia": 2,
+          "comidas": {
+            "desayuno": "Yogur natural, avena y piña",
+            "almuerzo": "Habichuelas, arroz integral y ensalada",
+            "merienda": "Fruta y nueces",
+            "cena": "Pollo, plátano hervido y verduras"
+          },
+          "rutina": {
+            "tipo": "actividad_suave_opcional",
+            "ejercicios": []
+          }
+        },
+        {
+          "dia": 3,
+          "comidas": {
+            "desayuno": "Arepa de maíz, huevo y fruta",
+            "almuerzo": "Ensalada de garbanzos y arroz integral",
+            "merienda": "Yogur natural y fruta",
+            "cena": "Pescado, batata y repollo"
+          },
+          "rutina": {
+            "tipo": "descanso",
+            "ejercicios": []
+          }
+        },
+        {
+          "dia": 4,
+          "comidas": {
+            "desayuno": "Pan integral, huevo y papaya",
+            "almuerzo": "Pollo, moro de guandules y ensalada",
+            "merienda": "Guineo y yogur natural",
+            "cena": "Lentejas, verduras y yuca"
+          },
+          "rutina": {
+            "tipo": "fuerza",
+            "ejercicios": [
+              "peso-muerto-rumano-en-smith",
+              "extension-de-cadera-en-maquina",
+              "curl-femoral-sentado"
+            ]
+          }
+        },
+        {
+          "dia": 5,
+          "comidas": {
+            "desayuno": "Avena, yogur natural y guineo",
+            "almuerzo": "Pollo, arroz integral, habichuelas y ensalada",
+            "merienda": "Fruta y yogur natural",
+            "cena": "Tortilla de huevo, verduras y batata"
+          },
+          "rutina": {
+            "tipo": "descanso",
+            "ejercicios": []
+          }
+        },
+        {
+          "dia": 6,
+          "comidas": {
+            "desayuno": "Mangú y huevo con tomate",
+            "almuerzo": "Pescado, yuca y ensalada",
+            "merienda": "Papaya y yogur natural",
+            "cena": "Garbanzos con arroz integral y verduras"
+          },
+          "rutina": {
+            "tipo": "actividad_suave_opcional",
+            "ejercicios": []
+          }
+        },
+        {
+          "dia": 7,
+          "comidas": {
+            "desayuno": "Pan integral, aguacate y huevo",
+            "almuerzo": "Moro de guandules, pollo y repollo",
+            "merienda": "Mandarina y nueces",
+            "cena": "Sopa de lentejas con verduras"
+          },
+          "rutina": {
+            "tipo": "descanso",
+            "ejercicios": []
+          }
+        }
+      ],
+      "bloques": [
+        {
+          "desdeSemana": 1,
+          "hastaSemana": 2,
+          "revision": "Conocer los movimientos y registrar dudas"
+        },
+        {
+          "desdeSemana": 3,
+          "hastaSemana": 4,
+          "revision": "Revisar tolerancia y técnica con el coach"
+        },
+        {
+          "desdeSemana": 5,
+          "hastaSemana": 6,
+          "revision": "Revisar consistencia y adaptar el borrador"
+        },
+        {
+          "desdeSemana": 7,
+          "hastaSemana": 8,
+          "revision": "Evaluar el bloque y decidir continuidad con el coach"
+        }
+      ]
+    },
+    {
+      "id": "base-4",
+      "titulo": "Base · 4 semanas",
+      "semanas": 4,
+      "enfoque": "Familiarización con dos sesiones de cuerpo completo",
+      "semanaTipo": [
+        {
+          "dia": 1,
+          "comidas": {
+            "desayuno": "Yogur natural, avena y piña",
+            "almuerzo": "Habichuelas, arroz integral y ensalada",
+            "merienda": "Fruta y nueces",
+            "cena": "Pollo, plátano hervido y verduras"
+          },
+          "rutina": {
+            "tipo": "fuerza",
+            "ejercicios": [
+              "sentadilla-goblet",
+              "flexion-inclinada",
+              "remo-a-una-mano"
+            ]
+          }
+        },
+        {
+          "dia": 2,
+          "comidas": {
+            "desayuno": "Arepa de maíz, huevo y fruta",
+            "almuerzo": "Ensalada de garbanzos y arroz integral",
+            "merienda": "Yogur natural y fruta",
+            "cena": "Pescado, batata y repollo"
+          },
+          "rutina": {
+            "tipo": "actividad_suave_opcional",
+            "ejercicios": []
+          }
+        },
+        {
+          "dia": 3,
+          "comidas": {
+            "desayuno": "Pan integral, huevo y papaya",
+            "almuerzo": "Pollo, moro de guandules y ensalada",
+            "merienda": "Guineo y yogur natural",
+            "cena": "Lentejas, verduras y yuca"
+          },
+          "rutina": {
+            "tipo": "descanso",
+            "ejercicios": []
+          }
+        },
+        {
+          "dia": 4,
+          "comidas": {
+            "desayuno": "Avena, yogur natural y guineo",
+            "almuerzo": "Pollo, arroz integral, habichuelas y ensalada",
+            "merienda": "Fruta y yogur natural",
+            "cena": "Tortilla de huevo, verduras y batata"
+          },
+          "rutina": {
+            "tipo": "fuerza",
+            "ejercicios": [
+              "peso-muerto-rumano-con-mancuernas",
+              "zancada-hacia-atras",
+              "plancha-lateral-corta"
+            ]
+          }
+        },
+        {
+          "dia": 5,
+          "comidas": {
+            "desayuno": "Mangú y huevo con tomate",
+            "almuerzo": "Pescado, yuca y ensalada",
+            "merienda": "Papaya y yogur natural",
+            "cena": "Garbanzos con arroz integral y verduras"
+          },
+          "rutina": {
+            "tipo": "descanso",
+            "ejercicios": []
+          }
+        },
+        {
+          "dia": 6,
+          "comidas": {
+            "desayuno": "Pan integral, aguacate y huevo",
+            "almuerzo": "Moro de guandules, pollo y repollo",
+            "merienda": "Mandarina y nueces",
+            "cena": "Sopa de lentejas con verduras"
+          },
+          "rutina": {
+            "tipo": "actividad_suave_opcional",
+            "ejercicios": []
+          }
+        },
+        {
+          "dia": 7,
+          "comidas": {
+            "desayuno": "Avena, leche y papaya",
+            "almuerzo": "Pavo, batata y brócoli",
+            "merienda": "Yogur natural y guineo",
+            "cena": "Pescado con arroz integral y vegetales"
+          },
+          "rutina": {
+            "tipo": "descanso",
+            "ejercicios": []
+          }
+        }
+      ],
+      "bloques": [
+        {
+          "desdeSemana": 1,
+          "hastaSemana": 2,
+          "revision": "Conocer los movimientos y registrar dudas"
+        },
+        {
+          "desdeSemana": 3,
+          "hastaSemana": 4,
+          "revision": "Revisar tolerancia y técnica con el coach"
+        }
+      ]
+    },
+    {
+      "id": "continuidad-8",
+      "titulo": "Continuidad · 8 semanas",
+      "semanas": 8,
+      "enfoque": "Registro de técnica y consistencia por bloques",
+      "semanaTipo": [
+        {
+          "dia": 1,
+          "comidas": {
+            "desayuno": "Arepa de maíz, huevo y fruta",
+            "almuerzo": "Ensalada de garbanzos y arroz integral",
+            "merienda": "Yogur natural y fruta",
+            "cena": "Pescado, batata y repollo"
+          },
+          "rutina": {
+            "tipo": "fuerza",
+            "ejercicios": [
+              "prensa-de-piernas",
+              "press-de-pecho-en-maquina",
+              "remo-en-maquina-con-apoyo"
+            ]
+          }
+        },
+        {
+          "dia": 2,
+          "comidas": {
+            "desayuno": "Pan integral, huevo y papaya",
+            "almuerzo": "Pollo, moro de guandules y ensalada",
+            "merienda": "Guineo y yogur natural",
+            "cena": "Lentejas, verduras y yuca"
+          },
+          "rutina": {
+            "tipo": "actividad_suave_opcional",
+            "ejercicios": []
+          }
+        },
+        {
+          "dia": 3,
+          "comidas": {
+            "desayuno": "Avena, yogur natural y guineo",
+            "almuerzo": "Pollo, arroz integral, habichuelas y ensalada",
+            "merienda": "Fruta y yogur natural",
+            "cena": "Tortilla de huevo, verduras y batata"
+          },
+          "rutina": {
+            "tipo": "descanso",
+            "ejercicios": []
+          }
+        },
+        {
+          "dia": 4,
+          "comidas": {
+            "desayuno": "Mangú y huevo con tomate",
+            "almuerzo": "Pescado, yuca y ensalada",
+            "merienda": "Papaya y yogur natural",
+            "cena": "Garbanzos con arroz integral y verduras"
+          },
+          "rutina": {
+            "tipo": "fuerza",
+            "ejercicios": [
+              "curl-femoral-sentado",
+              "press-de-hombros-en-maquina",
+              "jalon-al-pecho-en-maquina"
+            ]
+          }
+        },
+        {
+          "dia": 5,
+          "comidas": {
+            "desayuno": "Pan integral, aguacate y huevo",
+            "almuerzo": "Moro de guandules, pollo y repollo",
+            "merienda": "Mandarina y nueces",
+            "cena": "Sopa de lentejas con verduras"
+          },
+          "rutina": {
+            "tipo": "descanso",
+            "ejercicios": []
+          }
+        },
+        {
+          "dia": 6,
+          "comidas": {
+            "desayuno": "Avena, leche y papaya",
+            "almuerzo": "Pavo, batata y brócoli",
+            "merienda": "Yogur natural y guineo",
+            "cena": "Pescado con arroz integral y vegetales"
+          },
+          "rutina": {
+            "tipo": "actividad_suave_opcional",
+            "ejercicios": []
+          }
+        },
+        {
+          "dia": 7,
+          "comidas": {
+            "desayuno": "Yogur natural, avena y piña",
+            "almuerzo": "Habichuelas, arroz integral y ensalada",
+            "merienda": "Fruta y nueces",
+            "cena": "Pollo, plátano hervido y verduras"
+          },
+          "rutina": {
+            "tipo": "descanso",
+            "ejercicios": []
+          }
+        }
+      ],
+      "bloques": [
+        {
+          "desdeSemana": 1,
+          "hastaSemana": 2,
+          "revision": "Conocer los movimientos y registrar dudas"
+        },
+        {
+          "desdeSemana": 3,
+          "hastaSemana": 4,
+          "revision": "Revisar tolerancia y técnica con el coach"
+        },
+        {
+          "desdeSemana": 5,
+          "hastaSemana": 6,
+          "revision": "Revisar consistencia y adaptar el borrador"
+        },
+        {
+          "desdeSemana": 7,
+          "hastaSemana": 8,
+          "revision": "Evaluar el bloque y decidir continuidad con el coach"
+        }
+      ]
+    }
+  ]
+}

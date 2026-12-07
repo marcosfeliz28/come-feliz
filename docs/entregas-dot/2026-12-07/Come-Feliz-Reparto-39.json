@@ -1,0 +1,58 @@
+{
+  "estado": "propuesta para decisión de Marcos",
+  "titulo": "Lo más usado al entrenar",
+  "subtitulo": "Selección editorial de fichas para consultar",
+  "ordenPropuesto": [
+    {
+      "id": "whey-protein",
+      "motivo": "Aporte proteico vinculado al trabajo de fuerza"
+    },
+    {
+      "id": "creatine",
+      "motivo": "Monohidrato y esfuerzos intensos repetidos"
+    },
+    {
+      "id": "caffeine",
+      "motivo": "Rendimiento aeróbico y precauciones"
+    },
+    {
+      "id": "electrolytes",
+      "motivo": "Contexto de calor, sudoración y sesiones prolongadas"
+    },
+    {
+      "id": "casein",
+      "motivo": "Otra formulación láctea para distinguir de whey"
+    },
+    {
+      "id": "soy-protein",
+      "motivo": "Alternativa vegetal a proteínas lácteas"
+    },
+    {
+      "id": "beta-alanine",
+      "motivo": "Evidencia para un esfuerzo concreto"
+    },
+    {
+      "id": "beet-root-powder",
+      "motivo": "Explica el papel del nitrato y las diferencias entre productos"
+    },
+    {
+      "id": "sodium-bicarbonate",
+      "motivo": "Visibiliza efectos digestivos y evidencia por uso"
+    },
+    {
+      "id": "vitamin-d",
+      "motivo": "Aclara suficiencia y límites con fuente oficial"
+    },
+    {
+      "id": "omega-3",
+      "motivo": "Distingue nutrición general de desempeño deportivo"
+    },
+    {
+      "id": "magnesium",
+      "motivo": "Distingue aporte nutricional de supuestas ventajas deportivas"
+    }
+  ],
+  "criterio": "Orden editorial sin datos de prevalencia de Come Feliz. No usar como clasificación clínica.",
+  "filtro": "Elegir primero el uso y después el nivel de evidencia correspondiente. En vista sin uso, mostrar los niveles en cada uso y evitar ordenar por un supuesto nivel global.",
+  "fuente": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+}
