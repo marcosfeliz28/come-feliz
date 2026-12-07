@@ -1,9 +1,10 @@
 import { toBase64Url } from './base64';
 import { decodePdfHeader, joinPdf, type PdfHeader } from './chatPdf';
 import { decodeAudio, decodeText, encodeAudio, encodeText, type AudioPayload } from './chatPayload';
+import { maybeCoachId, type CoachId } from './coaches';
 import { verifyCoachKey, type CoachKeyPin } from './coachKeyPin';
 import { open, seal, type BoxKeys, type Random, type SealedBox } from './e2e';
-import { parsePlanContent, type PlanContent } from './planContent';
+import { parsePlanContent, type PlanContent, type PlanPdfRef } from './planContent';
 
 /*
  * The client's side of the chat with the coach (docs/CENTRAL_COACH.md, batch C3). Pure, with its network and storage
@@ -19,7 +20,8 @@ export type ChatWireMessage = { seq: number; id: string; sender: 'client' | 'coa
 export type ChatDeps = {
   random: Random;
   keys: () => Promise<BoxKeys>;
-  info: () => Promise<{ coachBoxKey: string; myKey: string | null }>;
+  /** `coach`: who attends this client (audit point 65); an older server leaves it out. */
+  info: () => Promise<{ coachBoxKey: string; myKey: string | null; coach?: { id?: unknown; name?: unknown } }>;
   registerKey: (publicKey: string) => Promise<unknown>;
   send: (id: string, kind: 'text' | 'audio', box: SealedBox, expectedOwner?: string, isCurrent?: () => boolean) => Promise<{ seq: number; createdAt: number }>;
   /** `after`: forward from a cursor (more = newer exist). `latest` / `before`: the newest page / the page before a message, oldest first (more = older exist). */
@@ -46,7 +48,14 @@ export type ChatMessage = {
   pdf?: PdfHeader;
 };
 
-export type ChatSession = { coachKey: string; me: BoxKeys };
+/** `coach`: who attends this client, when the server said (audit point 65); the screens fall back to BRAND.coachName. */
+export type ChatSession = { coachKey: string; me: BoxKeys; coach?: CoachId };
+
+/** The attending coach from /v1/chat/info, only if it is one of the team (anything else: not said). */
+function coachOfInfo(info: { coach?: { id?: unknown } }): { coach?: CoachId } {
+  const id = maybeCoachId(info.coach?.id);
+  return id ? { coach: id } : {};
+}
 
 /**
  * Gets the coach's key and makes sure the server has this phone's key (registers it once, or again if it changed). The
@@ -58,13 +67,14 @@ export async function startChat(deps: ChatDeps): Promise<ChatSession> {
   const info = await deps.info();
   const coachKey = await verifyCoachKey(info.coachBoxKey, deps.coachKeyPin);
   if (info.myKey !== me.publicKey) await deps.registerKey(me.publicKey);
-  return { coachKey, me };
+  return { coachKey, me, ...coachOfInfo(info) };
 }
 
 /** The keys needed to open the diets Marcos delivered: never registers the phone's key, so it works without chat access. Same key check. */
 export async function planSession(deps: ChatDeps): Promise<ChatSession> {
   const me = await deps.keys();
-  return { coachKey: await verifyCoachKey((await deps.info()).coachBoxKey, deps.coachKeyPin), me };
+  const info = await deps.info();
+  return { coachKey: await verifyCoachKey(info.coachBoxKey, deps.coachKeyPin), me, ...coachOfInfo(info) };
 }
 
 export function openChatMessage(m: ChatWireMessage, s: ChatSession): ChatMessage {
@@ -152,9 +162,21 @@ export function sendChatAudio(deps: ChatDeps, s: ChatSession, audio: AudioPayloa
 
 /** Downloads, opens and checks every part of a PDF; throws if any part is missing, changed or not from the coach. */
 export async function fetchChatPdf(deps: ChatDeps, s: ChatSession, id: string, h: PdfHeader, onPart?: (done: number, total: number) => void): Promise<Uint8Array> {
+  return fetchSealedPdf(deps.file, s, id, h, onPart);
+}
+
+/**
+ * The PDF of a delivered plan (audit point 53), from /v1/chat/plan-file: the same sealed parts and checks as a chat
+ * PDF, against the header that came inside the sealed plan.
+ */
+export function fetchPlanPdf(file: ChatDeps['file'], s: ChatSession, ref: PlanPdfRef, onPart?: (done: number, total: number) => void): Promise<Uint8Array> {
+  return fetchSealedPdf(file, s, ref.id, ref, onPart);
+}
+
+async function fetchSealedPdf(file: ChatDeps['file'], s: ChatSession, id: string, h: PdfHeader, onPart?: (done: number, total: number) => void): Promise<Uint8Array> {
   const parts: Uint8Array[] = [];
   for (let idx = 0; idx < h.parts; idx++) {
-    const res = await deps.file(id, idx);
+    const res = await file(id, idx);
     if (res.total !== h.parts) throw new Error('bad_pdf');
     parts.push(open(res.box, s.me, s.coachKey));
     onPart?.(idx + 1, h.parts);

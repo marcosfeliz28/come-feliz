@@ -288,7 +288,7 @@ export function reportAiResult(payload: AiReportPayload): Promise<{ ok: boolean 
 
 export type { ChatWireMessage };
 
-export function chatInfo(isCurrent?: () => boolean): Promise<{ coachBoxKey: string; myKey: string | null }> {
+export function chatInfo(isCurrent?: () => boolean): Promise<{ coachBoxKey: string; myKey: string | null; coach?: { id?: unknown; name?: unknown } }> {
   return authorized('/v1/chat/info', {}, {}, 15_000, isCurrent);
 }
 
@@ -311,6 +311,11 @@ export function chatRead(upTo: number): Promise<{ ok: boolean }> {
 
 export function chatFile(id: string, idx: number): Promise<{ box: SealedBox; total: number }> {
   return authorized('/v1/chat/file', { id, idx }, {}, 30_000);
+}
+
+/** One sealed part of the PDF of a delivered plan (audit point 53): not gated by the chat's plan rule, like chatPlans. */
+export function chatPlanFile(id: string, idx: number): Promise<{ box: SealedBox; total: number }> {
+  return authorized('/v1/chat/plan-file', { id, idx }, {}, 30_000);
 }
 
 export function chatPlans(): Promise<{ plans: { id: string; kind: 'diet' | 'routine'; box: SealedBox; createdAt: number; updatedAt: number }[] }> {

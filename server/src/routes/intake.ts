@@ -10,16 +10,21 @@
  *     shows «Tu plan llega a más tardar el …» from it (src/lib/planDelivery.ts, 2 business days).
  *   Coach's desktop program (signed, like /v1/coach-app/threads):
  *   POST /v1/coach-app/services                                   → { services }
- *     each { id, client, product, state, weeks, createdAt, startDate, endDate, hasIntake, intakeAt }
+ *     each { id, client, product, state, weeks, createdAt, startDate, endDate, hasIntake, intakeAt, coach, locale }
+ *     coach: "marcos" | "genesis", who attends it (audit point 65); locale: the language of the client's phone as its
+ *     push registration said ("es" | "en"), or null when unknown (the Central's plan PDF follows it, audit point 53)
  *   POST /v1/coach-app/intake { serviceId }                       → { box, updatedAt } or 404
  *   POST /v1/coach-app/service-status { serviceId, to }           → { ok, state, notified }
  *     to: "delivered" | "not_viable", only from «in_review» (src/lib/planService.ts, the server's steps)
+ *   POST /v1/coach-app/service-coach { serviceId, coach }         → { ok, coach }
+ *     who attends a personalized plan: "marcos" | "genesis" (docs/DISENO-DOS-COACHES.md). Any state but «deleted».
  *
  * The notice to the client carries no content. Nothing identifying is logged.
  */
 import type { Env } from "../env";
 import { plansEnabled } from "../env";
 import { parseBox, SERVICE_ID } from "../lib/chat";
+import { coachIdOf, isCoachId } from "../lib/coaches";
 import { hourBucket } from "../lib/dates";
 import { HttpError, isRecord, json, rateLimited, readJsonBody } from "../lib/http";
 import { getService, isAccount } from "../lib/planStore";
@@ -135,11 +140,12 @@ export async function handleCoachServices(request: Request, env: Env, deps: Chat
   await coachGate(request, env, deps, SMALL_BODY_BYTES);
   const { results } = await env.DB.prepare(
     `SELECT s.id, s.app_user_id AS client, s.product, s.state, s.created_at AS createdAt, s.start_date AS startDate,
-            s.end_date AS endDate, i.created_at AS intakeAt
+            s.end_date AS endDate, i.created_at AS intakeAt, s.coach AS coach, t.locale AS locale
        FROM plan_services s LEFT JOIN plan_intakes i ON i.service_id = s.id
+       LEFT JOIN push_tokens t ON t.app_user_id = s.app_user_id
       WHERE s.kind = 'plan' AND s.state <> 'deleted'
       ORDER BY s.created_at DESC, s.id LIMIT 1000`,
-  ).all<{ id: string; client: string; product: string; state: string; createdAt: number; startDate: string | null; endDate: string | null; intakeAt: number | null }>();
+  ).all<{ id: string; client: string; product: string; state: string; createdAt: number; startDate: string | null; endDate: string | null; intakeAt: number | null; coach: string | null; locale: string | null }>();
   return json({
     services: results.map((r) => ({
       id: r.id,
@@ -152,6 +158,8 @@ export async function handleCoachServices(request: Request, env: Env, deps: Chat
       endDate: r.endDate,
       hasIntake: r.intakeAt !== null,
       intakeAt: r.intakeAt,
+      coach: coachIdOf(r.coach),
+      locale: r.locale === "en" || r.locale === "es" ? r.locale : null,
     })),
   });
 }
@@ -190,4 +198,20 @@ export async function handleCoachServiceStatus(request: Request, env: Env, deps:
   // The notice says that a plan arrived or was answered, never what is in it.
   const notified = await notifyClient(env, s.app_user_id, deps.fetchImpl ?? fetch, to === "delivered" ? "plan" : "status");
   return json({ ok: true, state: to, notified });
+}
+
+/**
+ * POST /v1/coach-app/service-coach — who attends a personalized plan (audit point 65). A label: it changes the name the
+ * client sees and the Central's «Mis clientes» filter, not who can read anything (one shared Central key).
+ */
+export async function handleCoachServiceCoach(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
+  const c = await coachGate(request, env, deps, SMALL_BODY_BYTES);
+  const id = serviceIdFromCoach(c.body);
+  const coach = c.body.coach;
+  if (!isCoachId(coach)) throw new HttpError(400, "bad_request", "Coach no válido.");
+  const moved = await env.DB.prepare("UPDATE plan_services SET coach = ?, updated_at = ? WHERE id = ? AND kind = 'plan' AND state <> 'deleted'")
+    .bind(coach, c.now, id)
+    .run();
+  if ((moved.meta.changes ?? 0) === 0) throw new HttpError(404, "not_found", "No encontramos ese plan.");
+  return json({ ok: true, coach });
 }

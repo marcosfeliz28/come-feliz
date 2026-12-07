@@ -3,6 +3,7 @@ import { ed25519 } from '@noble/curves/ed25519';
 import { fromBase64Url } from './base64';
 import { isProductId, type ProductId } from './plans';
 import { isServiceState, type ServiceState } from './planService';
+import { maybeCoachId, type CoachId } from './coaches';
 
 /*
  * «Retos y planes», phase B, on the phone (docs/FASE_B.md): what the server sends, the check of its
@@ -28,6 +29,11 @@ export type ServerService = {
   serverTime: number;
   signature: string;
   marks: ServerMark[];
+  /**
+   * Who attends a plan (audit point 65): a display label sent outside the signed text (server/src/routes/plans.ts), so
+   * it never decides access; an older server leaves it out.
+   */
+  coach?: CoachId;
 };
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -71,6 +77,7 @@ export function parseServerService(raw: unknown): ServerService | null {
     serverTime: s.serverTime as number,
     signature: s.signature,
     marks,
+    ...(maybeCoachId(s.coach) ? { coach: maybeCoachId(s.coach)! } : {}),
   };
 }
 

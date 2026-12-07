@@ -1,0 +1,230 @@
+/*
+ * The PDF of a personalized plan (audit point 53): the HTML the Central prints to an A4 PDF (Electron
+ * webContents.printToPDF, coach-app/src/main.ts) when it delivers a plan. Pure and dependency-free, so it is tested
+ * here (src/lib/__tests__/planPdf.test.ts) and bundled into the Central as is. Every text that comes from the plan is
+ * escaped: the page is static HTML with no script (the window that prints it also runs without JavaScript).
+ *
+ * Content rules (docs/AUDITORIA-PLANES.md): the coaches are «coaches de fitness y de transformación», never doctors or
+ * dietitians; nothing is promised or «guaranteed»; no health claims. The texts of the page are in the client's
+ * language (es/en); the plan itself is printed as the coach wrote it.
+ */
+import { COACHES, teamNames, type CoachId } from './coaches';
+import { cleanPdfName } from './chatPdf';
+import type { PlanContent, PlanDay } from './planContent';
+
+export type PlanPdfLocale = 'es' | 'en';
+
+/** Brand colors of the app's light theme (src/theme/index.ts) and its two typefaces (assets/fonts). */
+export const PLAN_PDF_BRAND = {
+  green: '#183E33',
+  terracotta: '#B74426',
+  paper: '#F7F5F1',
+  sand: '#EFEAE3',
+  line: '#DED6C9',
+  muted: '#4F5F57',
+  serif: 'DM Serif Display',
+  sans: 'IBM Plex Sans',
+} as const;
+
+const TEXTS = {
+  es: {
+    lang: 'es',
+    kicker: 'Plan personalizado',
+    weeks: (n: number) => (n === 1 ? '1 semana' : `${n} semanas`),
+    coach: (name: string) => `Tu coach: ${name}`,
+    client: (name: string) => `Para: ${name}`,
+    version: (date: string) => `Versión del ${date}`,
+    notes: 'Notas de tu coach',
+    meals: 'Alimentación',
+    routine: 'Rutina',
+    exercise: 'Ejercicio',
+    sets: 'Series',
+    reps: 'Repeticiones',
+    rest: 'Descanso',
+    dayNote: 'Nota',
+    role: 'Coaches de fitness y de transformación',
+    disclaimer:
+      'Marcos Feliz y Génesis Vargas son coaches de fitness y de transformación, no médicos ni nutricionistas. Este plan no sustituye la atención de un profesional de la salud: si tienes una condición médica, estás embarazada o tomas medicamentos, consulta a tu médico antes de empezar y ante cualquier molestia.',
+    months: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
+    fileStem: 'Plan Come Feliz',
+  },
+  en: {
+    lang: 'en',
+    kicker: 'Personalized plan',
+    weeks: (n: number) => (n === 1 ? '1 week' : `${n} weeks`),
+    coach: (name: string) => `Your coach: ${name}`,
+    client: (name: string) => `For: ${name}`,
+    version: (date: string) => `Version of ${date}`,
+    notes: 'Notes from your coach',
+    meals: 'Meals',
+    routine: 'Workout',
+    exercise: 'Exercise',
+    sets: 'Sets',
+    reps: 'Reps',
+    rest: 'Rest',
+    dayNote: 'Note',
+    role: 'Fitness and transformation coaches',
+    disclaimer:
+      'Marcos Feliz and Génesis Vargas are fitness and transformation coaches, not doctors or dietitians. This plan does not replace care from a health professional: if you have a medical condition, are pregnant or take medication, talk to your doctor before you start and if anything feels wrong.',
+    months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    fileStem: 'Come Feliz plan',
+  },
+} as const;
+
+/** The footer of every page, as the owner asked for it (Spanish) and its English version. */
+export function planPdfFooterText(locale: PlanPdfLocale): string {
+  return `${teamNames(locale)} · ${TEXTS[locale].role}`;
+}
+
+/** Text as HTML: the five characters that could open markup or an attribute are escaped. */
+export function escapeHtml(s: string): string {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+/** «7 de diciembre de 2026» / «December 7, 2026» from YYYY-MM-DD (no Intl: the same on every PC). */
+export function planPdfDate(dateKey: string, locale: PlanPdfLocale): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateKey);
+  if (!m) return dateKey;
+  const month = TEXTS[locale].months[Number(m[2]) - 1];
+  if (!month) return dateKey;
+  const day = Number(m[3]);
+  return locale === 'en' ? `${month} ${day}, ${m[1]}` : `${day} de ${month} de ${m[1]}`;
+}
+
+/** The file name the client downloads: «Plan Come Feliz - <title>.pdf» (safe characters, at most 80). */
+export function planPdfName(plan: Pick<PlanContent, 'title'>, locale: PlanPdfLocale): string {
+  // A slash in the title is a separator, not a folder: cleanPdfName would keep only what follows it.
+  return cleanPdfName(`${TEXTS[locale].fileStem} - ${plan.title.replace(/[\\/]/g, ' ')}`);
+}
+
+/**
+ * The id of a plan's PDF on the server, fixed per plan (a retried delivery replaces the same file): «planpdf_<service>»
+ * for the plan of a purchase (svcplan_<service>), so it stays within the 16–64 characters of an id.
+ */
+export function planPdfId(planId: string): string {
+  const id = `planpdf_${planId.replace(/^svcplan_/, '')}`;
+  if (!/^[A-Za-z0-9_-]{16,64}$/.test(id)) throw new Error('bad_plan_id');
+  return id;
+}
+
+export type PlanPdfInput = {
+  plan: PlanContent;
+  locale: PlanPdfLocale;
+  /** Who attends this plan (audit point 65). */
+  coach: CoachId;
+  /** The day this version is delivered, YYYY-MM-DD. */
+  versionDate: string;
+  /** The name the coach saved for the client in the Central, if any. */
+  clientName?: string | null;
+  /** The brand typefaces and logo, base64 (TTF, PNG). Without them the page falls back to system fonts and no logo. */
+  assets?: { serif?: string; sans?: string; logo?: string };
+};
+
+const B64 = /^[A-Za-z0-9+/]+={0,2}$/;
+const b64 = (v: string | undefined) => (v && B64.test(v) ? v : null);
+
+function fontFaces(assets: PlanPdfInput['assets']): string {
+  const out: string[] = [];
+  const serif = b64(assets?.serif);
+  const sans = b64(assets?.sans);
+  if (serif) out.push(`@font-face{font-family:'${PLAN_PDF_BRAND.serif}';src:url(data:font/ttf;base64,${serif}) format('truetype');font-weight:400;}`);
+  if (sans) out.push(`@font-face{font-family:'${PLAN_PDF_BRAND.sans}';src:url(data:font/ttf;base64,${sans}) format('truetype');font-weight:100 700;}`);
+  return out.join('\n');
+}
+
+function css(assets: PlanPdfInput['assets']): string {
+  const b = PLAN_PDF_BRAND;
+  return `${fontFaces(assets)}
+@page{size:A4;margin:16mm 15mm 18mm 15mm;}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{font-family:'${b.sans}','Segoe UI',Arial,sans-serif;font-size:10.5pt;line-height:1.45;color:${b.green};-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+h1,h2,.brand{font-family:'${b.serif}',Georgia,'Times New Roman',serif;font-weight:400;margin:0;}
+.top{display:flex;align-items:center;gap:10px;border-bottom:3px solid ${b.terracotta};padding-bottom:8px;margin-bottom:14px;}
+.top img{width:34px;height:34px;border-radius:8px;}
+.brand{font-size:17pt;color:${b.green};}
+.kicker{margin-left:auto;font-size:8.5pt;letter-spacing:.12em;text-transform:uppercase;color:${b.terracotta};font-weight:700;}
+h1{font-size:24pt;line-height:1.15;margin-bottom:6px;}
+.meta{color:${b.muted};font-size:9.5pt;margin:0 0 14px;}
+.meta span+span::before{content:' · ';}
+.notes{background:${b.sand};border-left:4px solid ${b.green};border-radius:6px;padding:10px 12px;margin-bottom:16px;white-space:pre-wrap;}
+.label{font-size:8.5pt;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:${b.terracotta};margin:0 0 4px;}
+.day{border:1px solid ${b.line};border-radius:8px;padding:10px 12px 8px;margin-bottom:12px;break-inside:avoid-page;page-break-inside:avoid;}
+.day h2{font-size:15pt;margin-bottom:6px;}
+.meal{margin:0 0 8px;break-inside:avoid;page-break-inside:avoid;}
+.meal strong{display:block;}
+ul{margin:2px 0 0;padding-left:16px;}
+li{margin:1px 0;}
+.amount{color:${b.muted};}
+.small{color:${b.muted};font-size:9pt;white-space:pre-wrap;}
+table{width:100%;border-collapse:collapse;margin:2px 0 6px;font-size:9.8pt;}
+th{text-align:left;font-weight:700;color:${b.muted};border-bottom:1px solid ${b.line};padding:3px 4px;}
+td{border-bottom:1px solid ${b.line};padding:3px 4px;vertical-align:top;}
+tr{break-inside:avoid;page-break-inside:avoid;}
+.disclaimer{margin-top:16px;padding-top:8px;border-top:1px solid ${b.line};color:${b.muted};font-size:8.5pt;break-inside:avoid;}`;
+}
+
+function dayHtml(d: PlanDay, t: (typeof TEXTS)[PlanPdfLocale]): string {
+  const parts: string[] = [`<h2>${escapeHtml(d.label)}</h2>`];
+  if (d.meals?.length) {
+    parts.push(`<p class="label">${t.meals}</p>`);
+    for (const m of d.meals) {
+      const items = m.items.map((it) => `<li>${escapeHtml(it.food)}${it.amount ? ` <span class="amount">— ${escapeHtml(it.amount)}</span>` : ''}</li>`).join('');
+      parts.push(`<div class="meal"><strong>${escapeHtml(m.name)}</strong>${items ? `<ul>${items}</ul>` : ''}${m.note ? `<div class="small">${escapeHtml(m.note)}</div>` : ''}</div>`);
+    }
+  }
+  if (d.exercises?.length) {
+    parts.push(`<p class="label">${t.routine}</p>`);
+    const rows = d.exercises
+      .map((e) => {
+        const note = e.note ? `<div class="small">${escapeHtml(e.note)}</div>` : '';
+        const sets = e.sets === '-' ? '' : escapeHtml(e.sets);
+        const reps = e.reps === '-' ? '' : escapeHtml(e.reps);
+        return `<tr><td>${escapeHtml(e.name)}${note}</td><td>${sets}</td><td>${reps}</td><td>${e.rest ? escapeHtml(e.rest) : ''}</td></tr>`;
+      })
+      .join('');
+    parts.push(`<table><thead><tr><th>${t.exercise}</th><th>${t.sets}</th><th>${t.reps}</th><th>${t.rest}</th></tr></thead><tbody>${rows}</tbody></table>`);
+  }
+  if (d.note) parts.push(`<div class="small"><strong>${t.dayNote}:</strong> ${escapeHtml(d.note)}</div>`);
+  return `<section class="day">${parts.join('')}</section>`;
+}
+
+/** The whole page: brand header, title and data line, the coach's notes, every day, and the coach-role notice. */
+export function planPdfHtml(input: PlanPdfInput): string {
+  const t = TEXTS[input.locale];
+  const { plan } = input;
+  const weeks = plan.v === 2 && plan.weeks ? plan.weeks : null;
+  const meta = [
+    weeks ? t.weeks(weeks) : null,
+    t.coach(COACHES[input.coach].name),
+    input.clientName?.trim() ? t.client(input.clientName.trim()) : null,
+    t.version(planPdfDate(input.versionDate, input.locale)),
+  ].filter((x): x is string => x !== null);
+  const logo = b64(input.assets?.logo);
+  return `<!doctype html>
+<html lang="${t.lang}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:">
+<title>${escapeHtml(plan.title)}</title>
+<style>${css(input.assets)}</style>
+</head>
+<body>
+<header class="top">${logo ? `<img src="data:image/png;base64,${logo}" alt="">` : ''}<span class="brand">Come Feliz</span><span class="kicker">${t.kicker}</span></header>
+<h1>${escapeHtml(plan.title)}</h1>
+<p class="meta">${meta.map((m) => `<span>${escapeHtml(m)}</span>`).join('')}</p>
+${plan.notes ? `<p class="label">${t.notes}</p><div class="notes">${escapeHtml(plan.notes)}</div>` : ''}
+${plan.days.map((d) => dayHtml(d, t)).join('\n')}
+<p class="disclaimer">${escapeHtml(t.disclaimer)}</p>
+</body>
+</html>`;
+}
+
+/**
+ * The footer Chromium prints on every page (printToPDF footerTemplate): the coaches and their role, and the page
+ * number. Chromium gives the template no styles of its own, so the font size is set here.
+ */
+export function planPdfFooterHtml(locale: PlanPdfLocale): string {
+  const b = PLAN_PDF_BRAND;
+  return `<div style="width:100%;margin:0 15mm;font-family:'${b.sans}',Arial,sans-serif;font-size:7.5pt;color:${b.muted};display:flex;justify-content:space-between;"><span>${escapeHtml(planPdfFooterText(locale))}</span><span><span class="pageNumber"></span>/<span class="totalPages"></span></span></div>`;
+}

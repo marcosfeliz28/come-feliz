@@ -1,7 +1,7 @@
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Pressable, View } from 'react-native';
+import { Alert, Platform, Pressable, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { PlanRunCard } from '../components/PlanRunCard';
@@ -9,7 +9,7 @@ import { Button, Card, ErrorNote, InfoNote, PageHeader, Screen } from '../compon
 import { BRAND, FEATURES } from '../config';
 import { listBoughtServices, type PlanService } from '../db/planRepo';
 import { getLinkedAccount } from '../lib/accountState';
-import { ApiError, chatFile, chatInfo, chatList, chatPlans, chatRead, chatRegisterKey, chatSend, plansActivate, plansPause, plansResume } from '../lib/api';
+import { ApiError, chatFile, chatInfo, chatList, chatPlanFile, chatPlans, chatRead, chatRegisterKey, chatSend, plansActivate, plansPause, plansResume } from '../lib/api';
 import { todayKey } from '../lib/dates';
 import { personalRoutineOwnerSource } from '../lib/personalRoutineUi';
 import { importPlanRoutines, planVersionImported, type PlanImportOutcome } from '../lib/planRoutineImport';
@@ -19,7 +19,10 @@ import { storeServiceAnswer, syncPlans } from '../lib/planSyncRunner';
 import { ROUTINE_LIMITS } from '../lib/routines';
 import { chatKeys, chatRandom, coachKeyPin } from '../lib/chatKeys';
 import { coachKeyNotice } from '../lib/coachKeyPin';
-import { openCoachPlans, planSession, type ChatDeps, type CoachPlan } from '../lib/chatClient';
+import { fetchPlanPdf, openCoachPlans, planSession, type ChatDeps, type ChatSession, type CoachPlan } from '../lib/chatClient';
+import { saveChatPdf } from '../lib/chatFiles';
+import { COACHES, type CoachId } from '../lib/coaches';
+import type { PlanPdfRef } from '../lib/planContent';
 import { font, spacing, useColors } from '../theme';
 
 /*
@@ -53,6 +56,12 @@ export default function MyPlanScreen() {
   /** Plans (by id and version) already added to «Mis rutinas», and the last answer of «Agregar a Mis rutinas». */
   const [imported, setImported] = useState<Record<string, boolean>>({});
   const [importNote, setImportNote] = useState<{ planId: string; outcome: PlanImportOutcome | 'error' } | null>(null);
+  /** The keys that opened the plans (their PDF is opened with the same ones) and who attends this client (point 65). */
+  const session = useRef<ChatSession | null>(null);
+  const [coachId, setCoachId] = useState<CoachId | null>(null);
+  /** «Descargar PDF» (audit point 53): which plan's PDF is on its way, and what the last try said. */
+  const [pdfBusy, setPdfBusy] = useState<string | null>(null);
+  const [pdfNote, setPdfNote] = useState<{ planId: string; text: string } | null>(null);
 
   const loadServices = useCallback(async () => {
     try {
@@ -73,8 +82,10 @@ export default function MyPlanScreen() {
     try {
       if (!(await getLinkedAccount())) return setState('no_account');
       // The diets already delivered don't need the chat: only the keys. A lapsed plan (403 plan_required) still reads them.
-      const session = await planSession(deps);
-      const opened = openCoachPlans((await chatPlans()).plans, session);
+      const planKeys = await planSession(deps);
+      session.current = planKeys;
+      setCoachId(planKeys.coach ?? null);
+      const opened = openCoachPlans((await chatPlans()).plans, planKeys);
       setPlans(opened);
       setState('ready');
       void loadImported(opened);
@@ -135,6 +146,23 @@ export default function MyPlanScreen() {
     }
   };
 
+  /** Fetches the plan's PDF part by part, checks it against the header sealed in the plan, and hands it to the phone. */
+  const downloadPdf = async (planId: string, ref: PlanPdfRef) => {
+    if (!session.current || pdfBusy) return;
+    setPdfBusy(planId);
+    setPdfNote(null);
+    try {
+      const bytes = await fetchPlanPdf(chatPlanFile, session.current, ref);
+      const done = await saveChatPdf(ref.name, bytes, t('myPlan.pdf.title'));
+      if (done === 'unavailable') setPdfNote({ planId, text: t('myPlan.pdf.unavailable') });
+      else if (done === 'ok' && Platform.OS === 'android') setPdfNote({ planId, text: t('myPlan.pdf.saved') });
+    } catch (e) {
+      setPdfNote({ planId, text: e instanceof ApiError && e.status === 404 ? t('myPlan.pdf.gone') : t('myPlan.pdf.error') });
+    } finally {
+      setPdfBusy(null);
+    }
+  };
+
   const importText = (o: PlanImportOutcome | 'error'): string => {
     if (o === 'error') return t('myPlan.routines.error');
     if (o.status === 'already') return t('myPlan.routines.already');
@@ -166,13 +194,14 @@ export default function MyPlanScreen() {
   };
 
   if (!FEATURES.chat) return null;
+  const coachName = coachId ? COACHES[coachId].name : BRAND.coachName;
   const strong = { color: c.text, fontSize: font.body, fontWeight: '600' as const };
   const body = { color: c.text, fontSize: font.body };
   const muted = { color: c.textMuted, fontSize: font.meta };
 
   return (
     <Screen>
-      <PageHeader title={t('myPlan.title')} subtitle={t('myPlan.subtitle', { coach: BRAND.coachName })} />
+      <PageHeader title={t('myPlan.title')} subtitle={t('myPlan.subtitle', { coach: coachName })} />
       {state === 'no_account' && <InfoNote text={t('chat.needAccount')} />}
       {state === 'off' && <InfoNote text={t('chat.off')} />}
       {state === 'error' && <ErrorNote text={t('chat.error')} onRetry={() => void load()} retryLabel={t('common.retry')} />}
@@ -185,7 +214,7 @@ export default function MyPlanScreen() {
       )}
       {/* Point 47: a purchase whose plan is not shown below (not readable yet) still gets its controls, at the top. */}
       {services.filter((svc) => !(state === 'ready' && plans.some((p) => p.id === planIdOf(svc.id)))).map(runCard)}
-      {state === 'ready' && plans.length === 0 && <InfoNote text={t('myPlan.empty', { coach: BRAND.coachName })} />}
+      {state === 'ready' && plans.length === 0 && <InfoNote text={t('myPlan.empty', { coach: coachName })} />}
       {state === 'ready' &&
         plans.map((p) =>
           !p.ok || !p.plan ? (
@@ -197,7 +226,30 @@ export default function MyPlanScreen() {
                 <Text style={{ ...strong, fontSize: font.title }} accessibilityRole="header">
                   {`${p.plan.kind === 'diet' ? t('myPlan.diet') : p.plan.kind === 'routine' ? t('myPlan.routine') : t('myPlan.full')}: ${p.plan.title}`}
                 </Text>
+                {coachId ? <Text style={muted}>{t('myPlan.coachLine', { name: coachName })}</Text> : null}
                 {p.plan.notes ? <Text style={body}>{p.plan.notes}</Text> : null}
+                {/* Point 53: the PDF the Central made when it delivered this plan, sealed like the chat's PDFs. */}
+                {p.plan.v === 2 && p.plan.pdf ? (
+                  <View style={{ gap: spacing.sm }}>
+                    <Button
+                      variant="secondary"
+                      title={t('myPlan.pdf.download')}
+                      icon="document-text-outline"
+                      loading={pdfBusy === p.id}
+                      disabled={pdfBusy !== null}
+                      onPress={() => {
+                        const ref = p.plan?.v === 2 ? p.plan.pdf : undefined;
+                        if (ref) void downloadPdf(p.id, ref);
+                      }}
+                    />
+                    <Text style={muted}>{t('myPlan.pdf.hint')}</Text>
+                    {pdfNote?.planId === p.id && (
+                      <Text style={body} accessibilityRole="alert">
+                        {pdfNote.text}
+                      </Text>
+                    )}
+                  </View>
+                ) : null}
                 {p.plan.days.map((d, i) => (
                   <View key={i} style={{ gap: spacing.md, padding: spacing.md, borderRadius: 12, backgroundColor: c.surfaceAlt }}>
                     <Text style={strong}>{d.label}</Text>

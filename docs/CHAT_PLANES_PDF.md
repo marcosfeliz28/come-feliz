@@ -77,3 +77,16 @@ Pedido del dueño (29 de noviembre de 2026): que los clientes puedan hablar con 
 3. Instalar la nueva versión de «Central de Marcos» (botón «Enviar PDF»).
 4. Responder las dos preguntas de 3a (retos y 30 días) y revisar el texto de privacidad.
 5. Probar en un celular real (iPhone y Android) «Ver» y «Guardar»: las pruebas automáticas no abren el visor del sistema.
+
+## PDF del plan generado por la Central (punto 53)
+
+Al pulsar «Entregar plan», la Central genera el PDF del plan en la PC. Usa una plantilla HTML sin scripts
+(`src/lib/planPdf.ts`: A4, marca Come Feliz, días con comidas y rutina, notas, fecha de versión, el aviso «coaches,
+no médicos ni nutricionistas» y el pie «Marcos Feliz y Génesis Vargas · Coaches de fitness y de transformación»), en
+español o inglés según el teléfono del cliente. Electron lo imprime con `printToPDF` en una ventana oculta sin
+JavaScript. Después sube las partes selladas como archivo **del plan** (`file-part` con `planId`): sin mensaje en el
+chat y sin aviso. Por último envía el plan con la cabecera del PDF dentro (`pdf` en el plan v:2) y lo entrega, con un
+solo aviso. En «Mi plan», el botón «Descargar PDF» baja las partes de `/v1/chat/plan-file` y comprueba el tamaño y el
+SHA-256 contra la cabecera sellada en el plan. El PDF se guarda 90 días, como los del chat, y la pantalla lo avisa. Si
+la PC no puede generar el PDF, no se envía nada y Marcos puede entregar el plan sin PDF. «Ver PDF» lo genera para
+revisarlo antes de entregar.

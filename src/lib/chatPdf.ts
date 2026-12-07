@@ -53,8 +53,13 @@ export function encodePdfHeader(h: PdfHeader): Uint8Array {
 }
 
 export function decodePdfHeader(data: Uint8Array): PdfHeader {
-  const raw = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(data)) as Record<string, unknown>;
-  const { name, size, parts, sha256: hash } = raw;
+  return parsePdfHeader(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(data)));
+}
+
+/** A header already parsed from JSON (also the PDF a plan carries, src/lib/planContent.ts); throws 'bad_pdf'. */
+export function parsePdfHeader(value: unknown): PdfHeader {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('bad_pdf');
+  const { name, size, parts, sha256: hash } = value as Record<string, unknown>;
   if (typeof name !== 'string' || name !== cleanPdfName(name)) throw new Error('bad_pdf');
   if (typeof size !== 'number' || !Number.isInteger(size) || size < 1 || size > PDF_MAX_BYTES) throw new Error('bad_pdf');
   if (typeof parts !== 'number' || parts !== Math.ceil(size / PDF_PART_BYTES) || parts > PDF_MAX_PARTS) throw new Error('bad_pdf');

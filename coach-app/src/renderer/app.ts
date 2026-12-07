@@ -9,6 +9,7 @@ import { assistantPane, assistBar, type Ui } from './assistantUi';
 import { answerText, type Answer } from '../../../src/lib/intakeForm';
 import { challengeExercises } from '../../../src/lib/ownExercises';
 import { type PlanContent } from '../../../src/lib/planContent';
+import { COACH_IDS, COACHES, coachIdOf, filterByCoach, isCoachFilter, type CoachFilter, type CoachId } from '../../../src/lib/coaches';
 import { byUrgency, draftToPlan, emptyDay, emptyDraft, groupServices, MEAL_NAMES as PLAN_MEALS, planProblem, productLabel, SERVICE_STATE_NAMES, todoCountdown, type DayDraft, type LibraryExercise, type PlanDraft } from '../todoPlans';
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
@@ -22,7 +23,7 @@ declare global {
 type Attention = { reason: 'waiting' | 'quiet'; days: number; order: number };
 /** A client whose chat key is not the one this PC first saw (audit B1): sending is blocked until Marcos accepts it. */
 type KeyChange = { knownCode: string; offeredCode: string };
-type Thread = { client: string; clientKey: string; lastAt: number | null; unread: number; name: string | null; note: string; tags: string[]; attention: Attention | null; keyChange: KeyChange | null };
+type Thread = { client: string; clientKey: string; lastAt: number | null; unread: number; name: string | null; note: string; tags: string[]; attention: Attention | null; keyChange: KeyChange | null; coach?: string | null };
 type Msg = { seq: number; sender: 'client' | 'coach'; kind: 'text' | 'audio' | 'pdf'; createdAt: number; ok: boolean; text?: string; pdf?: { name: string; size: number }; audio?: { type: string; seconds: number; base64: string } };
 
 const root = document.getElementById('app')!;
@@ -33,6 +34,8 @@ let section: 'clients' | 'challenge' | 'replies' | 'todo' | 'assistant' = 'clien
 let search = '';
 let replies: string[] = [];
 let error = '';
+/** «Mis clientes» (audit point 65): everyone, or only one coach's clients; remembered on this PC (settings.bin). */
+let coachFilter: CoachFilter = 'all';
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> & { class?: string } = {}, ...children: (Node | string | null)[]) {
   const node = document.createElement(tag);
@@ -72,7 +75,28 @@ async function setup(): Promise<void> {
   }
   if (!status.hasKeys) return renderWelcome(status.keyFile === 'unreadable');
   if (!status.backupDone) return renderBackup();
+  const filter = await call<CoachFilter>('settings:coachFilter');
+  if (isCoachFilter(filter)) coachFilter = filter;
   await renderMain();
+}
+
+/** Who attends a client or a plan, by name (a client without a plan: the default coach). */
+const coachName = (v: unknown) => COACHES[coachIdOf(v)].name;
+const coachMap = (list: readonly { client: string; coach?: string | null }[]) => new Map(list.map((x) => [x.client, coachIdOf(x.coach)] as [string, CoachId]));
+
+/** «Ver clientes de: Todos / Marcos Feliz / Génesis Vargas» (the same filter for the chat list and «Planes por hacer»). */
+function coachFilterPicker(): HTMLElement {
+  const pick = el('select', { 'aria-label': 'Ver clientes de' } as Partial<HTMLSelectElement>);
+  pick.append(el('option', { value: 'all', textContent: 'Todos los clientes' }));
+  for (const id of COACH_IDS) pick.append(el('option', { value: id, textContent: `Clientes de ${COACHES[id].name}` }));
+  pick.value = coachFilter;
+  pick.onchange = async () => {
+    if (!isCoachFilter(pick.value)) return;
+    coachFilter = pick.value;
+    await call('settings:coachFilter', coachFilter);
+    void renderMain();
+  };
+  return el('label', { class: 'muted' }, 'Ver ', pick);
 }
 
 /** Shows a message on the form that is open, without drawing the screen again (which would lose it). */
@@ -171,7 +195,8 @@ async function renderMain(): Promise<void> {
   // The selected client follows the fresh list: its key (and a key change) must never come from an old copy.
   if (current) current = threads.find((t) => t.client === current!.client) ?? current;
   const q = search.trim().toLowerCase();
-  const shown = q ? threads.filter((t) => (t.name ?? shortId(t.client)).toLowerCase().includes(q) || t.tags.some((g) => g.includes(q))) : threads;
+  const mine = filterByCoach(threads, coachMap(threads), coachFilter);
+  const shown = q ? mine.filter((t) => (t.name ?? shortId(t.client)).toLowerCase().includes(q) || t.tags.some((g) => g.includes(q))) : mine;
   const urgent = shown.filter((t) => t.attention).sort((a, b) => a.attention!.order - b.attention!.order);
 
   const find = el('input', { type: 'search', value: search, placeholder: 'Buscar por nombre o etiqueta', 'aria-label': 'Buscar cliente' } as Partial<HTMLInputElement>);
@@ -184,10 +209,10 @@ async function renderMain(): Promise<void> {
     });
   };
   const side = el('aside', { class: 'side' },
-    el('header', {}, el('h1', { textContent: 'Clientes' }), el('span', { class: 'muted', textContent: threads.length ? `${threads.length} con chat` : 'Todavía nadie te ha escrito.' }), find, todoButton(), challengeButton(), repliesButton(), assistantButton()),
+    el('header', {}, el('h1', { textContent: 'Clientes' }), el('span', { class: 'muted', textContent: threads.length ? `${mine.length} con chat${coachFilter === 'all' ? '' : ` de ${threads.length}`}` : 'Todavía nadie te ha escrito.' }), coachFilterPicker(), find, todoButton(), challengeButton(), repliesButton(), assistantButton()),
     urgent.length ? el('h2', { class: 'group', textContent: `Necesitan atención (${urgent.length})` }) : null,
     urgent.length ? clientList(urgent, true) : null,
-    el('h2', { class: 'group', textContent: 'Todos' }),
+    el('h2', { class: 'group', textContent: coachFilter === 'all' ? 'Todos' : `De ${COACHES[coachFilter].first}` }),
     clientList(shown, false),
   );
   const right =
@@ -212,6 +237,8 @@ function clientList(list: Thread[], withReason: boolean): HTMLElement {
     if (t.keyChange) label.append(el('small', { class: 'error', textContent: 'Su llave cambió: revisa antes de escribirle' }));
     else if (withReason && t.attention) label.append(el('small', { class: t.attention.reason, textContent: attentionText(t.attention) }));
     else if (t.tags.length) label.append(el('small', { class: 'muted', textContent: t.tags.join(' · ') }));
+    // With everyone in the list, who attends each one (only clients with a plan have a coach on the server).
+    if (coachFilter === 'all' && t.coach) label.append(el('small', { class: 'muted', textContent: `Atiende ${coachName(t.coach)}` }));
     const item = el('li', { tabIndex: 0 }, label, t.unread ? el('span', { class: 'badge', textContent: String(t.unread) }) : null);
     item.setAttribute('aria-current', String(current?.client === t.client));
     item.onclick = item.onkeydown = (e: Event) => {
@@ -282,7 +309,7 @@ async function chatPane(t: Thread): Promise<HTMLElement> {
 
   setTimeout(() => (log.scrollTop = log.scrollHeight));
   return el('section', { class: 'chat with-notes' },
-    el('header', {}, el('h2', { textContent: t.name ?? shortId(t.client) }), name, plansButton()),
+    el('header', {}, el('h2', { textContent: t.name ?? shortId(t.client) }), t.coach ? el('span', { class: 'muted', textContent: `Atiende: ${coachName(t.coach)}` }) : null, name, plansButton()),
     change ? keyWarning(t, change) : null,
     el('p', { class: 'muted e2e-note', textContent: 'Cifrado de extremo a extremo: solo tú y tu cliente leen estos mensajes y PDF; el servidor guarda texto cifrado.' }),
     el('div', { class: 'split' }, log, notesPanel(t)),
@@ -839,8 +866,10 @@ async function challengePane(): Promise<HTMLElement> {
 
 /* ---------- planes por hacer: personalized plans to prepare (phase C, docs/FASE_C_PLAN_PERSONALIZADO.md) ---------- */
 
-type TodoService = { id: string; client: string; product: string; state: string; weeks: number | null; createdAt: number; startDate: string | null; endDate?: string | null; hasIntake: boolean; intakeAt?: number | null; name: string | null };
-type TodoForm = { form: { items: { pregunta: string; respuesta: Answer | null }[]; confirmedAt: number }; updatedAt: number };
+type TodoService = { id: string; client: string; product: string; state: string; weeks: number | null; createdAt: number; startDate: string | null; endDate?: string | null; hasIntake: boolean; intakeAt?: number | null; name: string | null; coach?: string; locale?: 'es' | 'en' | null };
+/** The language of each plan's PDF as Marcos picked it in this window (else the client's phone language). */
+const pdfLocales = new Map<string, 'es' | 'en'>();
+type TodoForm = { form: { items: { pregunta: string; respuesta: Answer | null }[]; confirmedAt: number }; updatedAt: number; locale?: 'es' | 'en' | null };
 
 const LIBRARY: LibraryExercise[] = challengeExercises().map((e) => ({ id: e.id, name: e.name.es }));
 let todoServices: TodoService[] = [];
@@ -931,8 +960,10 @@ async function todoPane(): Promise<HTMLElement> {
   };
   const body = el('div', { class: 'log' }, el('p', { class: 'muted', role: 'status', textContent: todoNotice }));
   if (!todoServices.length && res) body.append(el('p', { class: 'muted', textContent: 'Todavía no hay planes personalizados comprados.' }));
+  if (coachFilter !== 'all') body.append(el('p', { class: 'muted', textContent: `Solo los planes que atiende ${COACHES[coachFilter].name}.` }));
   if (draftsState === 'failed') body.append(el('p', { class: 'error', textContent: 'No se pudieron leer los borradores guardados en esta PC. Lo que escribas ahora no se guardará hasta que reinicies la Central.' }));
-  for (const g of groupServices(todoServices)) {
+  const mineTodo = coachFilter === 'all' ? todoServices : todoServices.filter((x) => coachIdOf(x.coach) === coachFilter);
+  for (const g of groupServices(mineTodo)) {
     body.append(el('h2', { textContent: `${g.title} (${g.items.length})` }));
     if (!g.items.length) body.append(el('p', { class: 'muted', textContent: 'Nada por aquí.' }));
     // «Por preparar»: the closest deadline first (2 business days from the form).
@@ -940,7 +971,7 @@ async function todoPane(): Promise<HTMLElement> {
     for (const s of items) body.append(todoRow(s));
   }
   return el('section', { class: 'chat plans-pane' },
-    el('header', {}, el('h2', { textContent: 'Planes por hacer' }), el('span', { class: 'muted', textContent: 'Planes que los clientes han comprado.' }), back),
+    el('header', {}, el('h2', { textContent: 'Planes por hacer' }), el('span', { class: 'muted', textContent: 'Planes que los clientes han comprado.' }), coachFilterPicker(), back),
     body,
     el('div', { class: 'compose' }, el('div', { class: 'row' }, todoError())),
   );
@@ -961,7 +992,7 @@ function todoRow(s: TodoService): HTMLElement {
   const draft = s.state === 'in_review' && todoDrafts.has(s.id) ? ' · borrador guardado' : '';
   const row = el('div', { class: 'msg wide todo-row', tabIndex: 0, role: 'button' },
     el('strong', { textContent: s.name ?? shortId(s.client) }),
-    el('small', { class: 'muted', textContent: `${productLabel(s.product, s.weeks)} · ${date}${s.hasIntake ? '' : ' · sin formulario'}${draft}` }),
+    el('small', { class: 'muted', textContent: `${productLabel(s.product, s.weeks)} · ${date}${s.hasIntake ? '' : ' · sin formulario'}${draft} · atiende ${COACHES[coachIdOf(s.coach)].first}` }),
     dueLine(s),
   );
   const open = () => {
@@ -990,30 +1021,51 @@ function servicePane(s: TodoService): HTMLElement {
     void renderMain();
   };
   const header = el('header', {}, el('h2', { textContent: `${productLabel(s.product, s.weeks)} · ${s.name ?? shortId(s.client)}` }), el('span', { class: 'muted', textContent: SERVICE_STATE_NAMES[s.state] ?? s.state }), back);
-  const body = el('div', { class: 'log' }, el('p', { class: 'muted', role: 'status', textContent: todoNotice }), formCard(s));
+  const body = el('div', { class: 'log' }, el('p', { class: 'muted', role: 'status', textContent: todoNotice }), coachPicker(s), formCard(s));
   const buttons: HTMLElement[] = [];
   if (s.state === 'in_review') {
     const due = dueLine(s);
     if (due) body.append(due);
     body.append(planEditor(s), el('p', { class: 'muted', id: 'draft-note', role: 'status', textContent: draftNote }));
-    // One action (audit point 51): upload the plan for this purchase and deliver it; the client gets one notice.
-    const deliver = el('button', { textContent: 'Entregar plan' });
-    deliver.onclick = async () => {
-      let plan: PlanContent;
+    body.append(pdfLanguagePicker(s));
+    const currentPlan = (): PlanContent | null => {
       try {
-        plan = draftToPlan(todoDrafts.get(s.id) ?? emptyDraft(s.weeks), LIBRARY);
+        return draftToPlan(todoDrafts.get(s.id) ?? emptyDraft(s.weeks), LIBRARY);
       } catch (e) {
         todoProblem = planProblem(e);
-        return void renderMain();
+        void renderMain();
+        return null;
       }
-      if (!confirm('¿Entregar el plan? Se envía cifrado al cliente, recibe un solo aviso sin contenido y puede empezar el día 1 desde «Mi plan». Después ya no se edita desde aquí.')) return;
+    };
+    // «Ver PDF» (audit point 53): the same PDF the client will get, to check it before delivering.
+    const preview = el('button', { class: 'ghost', textContent: 'Ver PDF' });
+    preview.onclick = async () => {
+      const plan = currentPlan();
+      if (!plan) return;
+      preview.disabled = true;
+      await todoAction('services:previewPdf', s.id, plan, pdfLocaleKnown(s));
+      preview.disabled = false;
+      if (todoProblem) void renderMain();
+    };
+    // One action (audit point 51): upload the plan for this purchase and deliver it; the client gets one notice.
+    // Its PDF (point 53) is made on this PC and goes with it; «Mi plan» offers «Descargar PDF».
+    const deliver = el('button', { textContent: 'Entregar plan' });
+    deliver.onclick = async () => {
+      const plan = currentPlan();
+      if (!plan) return;
+      if (!confirm('¿Entregar el plan? Se envía cifrado al cliente con su PDF, recibe un solo aviso sin contenido y puede empezar el día 1 desde «Mi plan». Después ya no se edita desde aquí.')) return;
       deliver.disabled = true;
       await saveDraftNow(s.id);
-      const r = await todoAction<{ notified: boolean }>('services:deliver', s.id, plan);
+      let r = await todoAction<{ notified: boolean; pdf: boolean }>('services:deliver', s.id, plan, { locale: pdfLocaleKnown(s) });
+      // The PDF could not be made on this PC (nothing was sent): Marcos may deliver the plan without it.
+      if (!r && todoProblem.startsWith('No se pudo generar el PDF') && confirm(`${todoProblem}\n\n¿Entregar el plan sin PDF?`)) {
+        r = await todoAction<{ notified: boolean; pdf: boolean }>('services:deliver', s.id, plan, { withPdf: false });
+      }
       if (r) {
         todoDrafts.delete(s.id);
         todoOpen = null;
-        todoNotice = r.notified ? 'Plan entregado. El cliente recibió el aviso.' : 'Plan entregado. No se pudo avisar a su teléfono; lo verá al abrir la app.';
+        const pdf = r.pdf ? ' con su PDF' : ' sin PDF';
+        todoNotice = r.notified ? `Plan entregado${pdf}. El cliente recibió el aviso.` : `Plan entregado${pdf}. No se pudo avisar a su teléfono; lo verá al abrir la app.`;
       }
       void renderMain();
     };
@@ -1026,13 +1078,53 @@ function servicePane(s: TodoService): HTMLElement {
       }
       void renderMain();
     };
-    buttons.push(deliver, notViable);
+    buttons.push(deliver, preview, notViable);
   } else if (s.state === 'form_pending') {
     body.append(el('p', { class: 'muted', textContent: 'Todavía no ha enviado el formulario. Cuando lo envíe, aparecerá en «Por preparar».' }));
   } else {
     body.append(el('p', { class: 'muted', textContent: 'Este plan ya no se prepara desde aquí. Para cambios, escríbele por el chat.' }));
   }
   return el('section', { class: 'chat plans-pane' }, header, body, el('div', { class: 'compose' }, el('div', { class: 'row' }, ...buttons, todoError())));
+}
+
+/** «Lo atiende» (audit point 65): Marcos or Génesis. Changes the name the client reads, not who can read the plan. */
+function coachPicker(s: TodoService): HTMLElement {
+  const pick = el('select', { 'aria-label': 'Coach que lo atiende' } as Partial<HTMLSelectElement>);
+  for (const id of COACH_IDS) pick.append(el('option', { value: id, textContent: COACHES[id].name }));
+  pick.value = coachIdOf(s.coach);
+  pick.onchange = async () => {
+    const r = await todoAction<{ coach: CoachId }>('services:setCoach', s.id, pick.value);
+    if (r) {
+      s.coach = r.coach;
+      todoNotice = `Ahora lo atiende ${COACHES[r.coach].name}. El cliente lo verá en la app.`;
+    }
+    void renderMain();
+  };
+  return el('label', { class: 'muted' }, 'Lo atiende ', pick);
+}
+
+/** The language the client filled the form in, once it was opened in this window (null: unknown). */
+function formLocaleOf(s: TodoService): 'es' | 'en' | null {
+  const f = todoForms.get(s.id);
+  return f && typeof f === 'object' ? f.locale ?? null : null;
+}
+
+/** Marcos's pick; else the phone's language (push registration); else the form's language; null: the main process finds out. */
+const pdfLocaleKnown = (s: TodoService): 'es' | 'en' | null => pdfLocales.get(s.id) ?? s.locale ?? formLocaleOf(s);
+const pdfLocaleFor = (s: TodoService): 'es' | 'en' => pdfLocaleKnown(s) ?? 'es';
+
+/** The PDF's language: the client's phone language when the server knows it, which Marcos can change. */
+function pdfLanguagePicker(s: TodoService): HTMLElement {
+  const pick = el('select', { 'aria-label': 'Idioma del PDF' } as Partial<HTMLSelectElement>);
+  pick.append(el('option', { value: 'es', textContent: 'Español' }), el('option', { value: 'en', textContent: 'English' }));
+  pick.value = pdfLocaleFor(s);
+  pick.onchange = () => {
+    if (pick.value === 'es' || pick.value === 'en') pdfLocales.set(s.id, pick.value);
+  };
+  const lang = (l: 'es' | 'en') => (l === 'en' ? 'inglés' : 'español');
+  const form = formLocaleOf(s);
+  const known = s.locale ? `su teléfono está en ${lang(s.locale)}` : form ? `llenó el formulario en ${lang(form)}` : 'no sabemos su idioma';
+  return el('label', { class: 'muted' }, 'Idioma del PDF ', pick, ` (${known})`);
 }
 
 /** The health form and questionnaire as the client answered them. Decrypted here, once; never sent back. */

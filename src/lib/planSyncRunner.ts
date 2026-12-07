@@ -2,6 +2,7 @@ import { FEATURES, PLANS_PUBLIC_KEY } from '../config';
 import { confirmEvents, dropEvents, pendingSyncEvents, saveServerService, saveServerServices } from '../db/planRepo';
 import { ApiError, plansEvents, plansSync, type PlanEventPayload, type PlansEventsResult, type PlansSyncResult } from './api';
 import { getLinkedAccount } from './accountState';
+import { kvSet } from '../db/repo';
 import { chunks, parseServerService, verifyServiceSignature, type ServerService } from './planSync';
 import type { PlanEvent } from '../db/planRepo';
 
@@ -27,7 +28,18 @@ export type PlanSyncDeps = {
   drop: (ids: readonly string[]) => Promise<void>;
   fetchServices: () => Promise<PlansSyncResult>;
   save: (account: string, services: readonly ServerService[], now: number) => Promise<void>;
+  /** Remembers who attends each plan (audit point 65, a display label); a failure here never fails the sync. */
+  saveCoaches?: (services: readonly ServerService[]) => Promise<void>;
 };
+
+/** The kv key that holds who attends one plan (like planDueKey: one small value per purchase). */
+export function planCoachKey(serviceId: string): string {
+  return `planCoach:${serviceId}`;
+}
+
+async function saveCoaches(services: readonly ServerService[]): Promise<void> {
+  for (const s of services) if (s.coach) await kvSet(planCoachKey(s.id), s.coach);
+}
 
 const defaults: PlanSyncDeps = {
   enabled: FEATURES.plansStore,
@@ -40,6 +52,7 @@ const defaults: PlanSyncDeps = {
   drop: dropEvents,
   fetchServices: plansSync,
   save: saveServerServices,
+  saveCoaches,
 };
 
 /** Each service checked: parsed and signed by the server for this account; null if any one is not. */
@@ -72,6 +85,7 @@ export async function runPlanSync(deps: PlanSyncDeps): Promise<PlanSyncOutcome> 
     // The account may have changed while we waited: never store one account's services under another.
     if ((await deps.account()) !== account) return { status: 'no_account', at };
     await deps.save(account, services, deps.now());
+    await deps.saveCoaches?.(services).catch(() => undefined);
     return { status: 'ok', purchasesChecked: answer.purchasesChecked === true, at };
   } catch (error) {
     return { status: error instanceof ApiError && (error.code === 'network' || error.status === 0) ? 'offline' : 'error', at };

@@ -140,9 +140,17 @@ export async function cleanup(db: D1Database, now: number = Date.now()): Promise
     db.prepare("DELETE FROM chat_messages WHERE kind = 'audio' AND created_at < ?").bind(now - RETENTION.chatAudioDays * day),
   ]);
   // Its own batch too (migration 0019): old PDF messages, their parts, and uploads that never became a message.
+  // A plan's PDF (migration 0020, plan_id set) is not a message: it has its own rule below.
   await db.batch([
     db.prepare("DELETE FROM chat_messages WHERE kind = 'pdf' AND created_at < ?").bind(now - RETENTION.chatPdfDays * day),
-    db.prepare("DELETE FROM chat_file_parts WHERE file_id NOT IN (SELECT id FROM chat_messages WHERE kind = 'pdf') AND file_id IN (SELECT id FROM chat_files WHERE created_at < ?)").bind(now - day),
-    db.prepare("DELETE FROM chat_files WHERE id NOT IN (SELECT id FROM chat_messages WHERE kind = 'pdf') AND created_at < ?").bind(now - day),
+    db.prepare("DELETE FROM chat_file_parts WHERE file_id NOT IN (SELECT id FROM chat_messages WHERE kind = 'pdf') AND file_id IN (SELECT id FROM chat_files WHERE created_at < ? AND plan_id IS NULL)").bind(now - day),
+    db.prepare("DELETE FROM chat_files WHERE id NOT IN (SELECT id FROM chat_messages WHERE kind = 'pdf') AND created_at < ? AND plan_id IS NULL").bind(now - day),
+  ]);
+  // Its own batch too (migration 0020): plans' PDFs after 90 days like the chat's, and sooner when their plan is gone
+  // (withdrawn, or an upload whose plan never arrived) for more than a day.
+  const planFileGone = "plan_id IS NOT NULL AND (created_at < ? OR (created_at < ? AND NOT EXISTS (SELECT 1 FROM coach_plans p WHERE p.id = chat_files.plan_id AND p.app_user_id = chat_files.app_user_id AND p.deleted_at IS NULL)))";
+  await db.batch([
+    db.prepare(`DELETE FROM chat_file_parts WHERE file_id IN (SELECT id FROM chat_files WHERE ${planFileGone})`).bind(now - RETENTION.chatPdfDays * day, now - day),
+    db.prepare(`DELETE FROM chat_files WHERE ${planFileGone}`).bind(now - RETENTION.chatPdfDays * day, now - day),
   ]);
 }

@@ -74,6 +74,11 @@ function setup() {
       if (r.status !== 200) throw new Error(String((r as { code?: string }).code));
       return r.data as never;
     },
+    // Trust on first use over memory (the app keeps it in secure storage): the coach key this test world publishes.
+    coachKeyPin: (() => {
+      let seen: string | null = null;
+      return { pinned: "", get: async () => seen, set: async (k: string) => void (seen = k) };
+    })(),
   });
   return { d1, env, pub, program, call, phone, deps };
 }

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, useWindowDimensions, View, type ImageSourcePropType, type LayoutChangeEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { BRAND } from '../config';
+import { COACHES, teamNames } from '../lib/coaches';
 import { ED_RADIUS, edType, isWide, type, useColors } from '../theme';
 import { CoverPhoto, DisplayText, ED, EdBrand, useColumnWidth } from './editorial';
 import { ED_PHOTOS } from './editorialPhotos';
@@ -46,16 +46,25 @@ export function CoachHero({ title, subtitle, right }: { title: string; subtitle:
 
 /** Marcos Feliz: the circle with his initials (his photo comes later), the name and the role (never «médico» or «nutricionista»). */
 export function CoachIdentity() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const c = useColors();
+  // Audit point 65: Marcos and Génesis attend the plans together (their photo is the hero above).
+  const names = teamNames(i18n.language ?? 'es');
   return (
-    <View accessible accessibilityLabel={`${BRAND.coachName}. ${t('coach.role')}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-      <View style={{ width: 60, height: 60, borderRadius: 30, backgroundColor: c.edChart, borderWidth: 1, borderColor: c.edBorder, alignItems: 'center', justifyContent: 'center' }}>
-        <DisplayText style={[{ color: c.text }, edType('cardTitle'), { fontSize: 26, lineHeight: 30, letterSpacing: 0 }]}>{BRAND.coachInitials}</DisplayText>
+    <View accessible accessibilityLabel={`${names}. ${t('coach.roleTeam')}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+      <View style={{ flexDirection: 'row' }}>
+        {[COACHES.marcos, COACHES.genesis].map((who, i) => (
+          <View
+            key={who.initials}
+            style={{ width: 52, height: 52, borderRadius: 26, marginLeft: i === 0 ? 0 : -12, backgroundColor: c.edChart, borderWidth: 1, borderColor: c.edBorder, alignItems: 'center', justifyContent: 'center' }}
+          >
+            <DisplayText style={[{ color: c.text }, type.title, { letterSpacing: 0 }]}>{who.initials}</DisplayText>
+          </View>
+        ))}
       </View>
       <View style={{ flex: 1, gap: 2 }}>
-        <DisplayText style={[{ color: c.text }, type.title]}>{BRAND.coachName}</DisplayText>
-        <Text style={[{ color: c.edMuted }, edType('body')]}>{t('coach.role')}</Text>
+        <DisplayText style={[{ color: c.text }, type.title]}>{names}</DisplayText>
+        <Text style={[{ color: c.edMuted }, edType('body')]}>{t('coach.roleTeam')}</Text>
       </View>
     </View>
   );
