@@ -232,7 +232,7 @@ function MacrosResult({ goals, onAdjust }: { goals: Goals; onAdjust: () => void 
         </View>
       </View>
       {/* Point 76: below 400 dp (or with large text) one macro per row, so «Carbohidratos» never breaks inside the word. */}
-      <View style={{ flexDirection: rows ? 'column' : 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+      <View style={rows ? { gap: spacing.sm } : { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
         <MacroMetric label={t('macros.protein')} value={goals.protein} percent={percentages.protein} color={c.protein} ink={c.protein} row={rows} />
         <MacroMetric label={t('macros.carbs')} value={goals.carbs} percent={percentages.carbs} color={c.carbs} ink={c.carbsText} row={rows} />
         <MacroMetric label={t('macros.fat')} value={goals.fat} percent={percentages.fat} color={c.fat} ink={c.fatText} row={rows} />
