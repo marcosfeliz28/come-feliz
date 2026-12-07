@@ -11,7 +11,7 @@ pilar), `LEVANTAMIENTO_2026-11-24.md`, `LEVANTAMIENTO_NUBE_2026-11-24.md`, `PEND
                  Perfil y metas (kcal, proteína, peso, objetivo)
                  │                     │                       │
             MACROS ◀──── comidas del plan se anotan ──── DIETAS CON PLANES
-         (diario, foto IA,                              (reto 21 días, plan
+         (diario, foto IA,                              (reto 28 días, plan
           semáforo, plato)                               personalizado, chat,
                  │                                       revisión semanal)
                  │                                             │

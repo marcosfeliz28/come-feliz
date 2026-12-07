@@ -105,7 +105,7 @@ describe("the chat is for clients with a plan", () => {
     expect((await recent.call(handleChatList, A, {})).status).toBe(200);
 
     const refused: [string, () => ReturnType<typeof setup>][] = [
-      ["a 21-day challenge", () => { const w = setup(); seedPlan(w.d1, A, "active", { kind: "guide" }); return w; }],
+      ["a 28-day challenge", () => { const w = setup(); seedPlan(w.d1, A, "active", { kind: "guide" }); return w; }],
       ["a refunded plan", () => { const w = setup(); seedPlan(w.d1, A, "active", { refunded: true }); return w; }],
       ["not viable", () => { const w = setup(); seedPlan(w.d1, A, "not_viable"); return w; }],
       ["deleted", () => { const w = setup(); seedPlan(w.d1, A, "deleted"); return w; }],

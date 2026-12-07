@@ -6,7 +6,7 @@ import { Text } from '../components/typography';
 
 import { TANDA3_OBJECTS } from '../components/approvedObjects';
 import { Body, Button, Card, ErrorNote, InfoNote, PageHeader, Screen, StatusPill } from '../components/ui';
-import { BRAND } from '../config';
+import { BRAND, FEATURES } from '../config';
 import { currentLocale } from '../i18n';
 import { refreshCredits } from '../lib/credits';
 import { toDateKey } from '../lib/dates';
@@ -26,6 +26,11 @@ type Step = 'idle' | 'opening' | 'waiting' | 'checking' | 'error';
  * that, opens the store once (a second tap can't open it again), and says when the month arrived.
  */
 export default function RedeemScreen() {
+  // Off in store builds (audit of 7 Dec 2026, E14): not even a link opens it there.
+  return FEATURES.codeRedemption ? <RedeemContent /> : null;
+}
+
+function RedeemContent() {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();

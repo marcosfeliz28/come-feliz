@@ -68,8 +68,8 @@ La app busca estos productos por su **ID exacto**. Un ID mal escrito y la compra
 | 3 | `comefeliz_coach` | Plan Coach (incluye 150 fotos con IA) | No consumible | 19.99 | `src/config.ts:49` |
 | 4 | `comefeliz_fotos_100` | Paquete de 100 fotos con IA | Consumible | 3.99 | `src/config.ts:52` |
 | 5 | `comefeliz_coach_1m` | 1 mes de Coach (para tus clientes, con código) | Suscripción no renovable (Apple) / consumible (Google) | **Tú decides** | `src/config.ts:57` |
-| 6 | `comefeliz_reto_secado` | Reto de 21 días de secado | Ver nota | 30 | `src/config.ts:128` |
-| 7 | `comefeliz_reto_aumento` | Reto de 21 días de aumento | Ver nota | 30 | `src/config.ts:129` |
+| 6 | `comefeliz_reto_secado` | Reto de 28 días de secado | Ver nota | 30 | `src/config.ts:128` |
+| 7 | `comefeliz_reto_aumento` | Reto de 28 días de aumento | Ver nota | 30 | `src/config.ts:129` |
 | 8 | `comefeliz_plan_4` | Plan personalizado a distancia, 4 semanas | Ver nota | 150 | `src/config.ts:130` |
 | 9 | `comefeliz_plan_8` | Plan personalizado, 8 semanas | Ver nota | 285 | `src/config.ts:131` |
 | 10 | `comefeliz_plan_12` | Plan personalizado, 12 semanas | Ver nota | 330 | `src/config.ts:132` |

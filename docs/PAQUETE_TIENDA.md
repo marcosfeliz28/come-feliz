@@ -41,8 +41,8 @@ de RevenueCat, no de un entitlement).
 
 | ID en la tienda | Qué es | Duración | Precio (US$, ya escrito en `src/lib/plans.ts`) | Dónde lo usa el código |
 |---|---|---|---|---|
-| `comefeliz_reto_secado` | Reto de 21 días, secado | 21 días | 30 | `PLAN_STORE_PRODUCTS.guide_cut`; `src/app/plan-eligibility.tsx`; servidor |
-| `comefeliz_reto_aumento` | Reto de 21 días, aumento | 21 días | 30 | `guide_bulk`; igual |
+| `comefeliz_reto_secado` | Reto de 28 días, secado | 28 días | 30 | `PLAN_STORE_PRODUCTS.guide_cut`; `src/app/plan-eligibility.tsx`; servidor |
+| `comefeliz_reto_aumento` | Reto de 28 días, aumento | 28 días | 30 | `guide_bulk`; igual |
 | `comefeliz_plan_4` | Plan personalizado a distancia | 4 semanas | 150 | `plan_4`; igual |
 | `comefeliz_plan_8` | Plan personalizado | 8 semanas | 285 | `plan_8` |
 | `comefeliz_plan_12` | Plan personalizado | 12 semanas | 330 | `plan_12` |
@@ -281,7 +281,7 @@ Visibilidad: *Plain text* para las `EXPO_PUBLIC_*` y *Sensitive* para las demás
 | `EXPO_PUBLIC_API_URL` | dirección del servidor | **Ya está** en `eas.json`; no la crees | no |
 
 **Peligro** (`docs/TIENDAS_PREPARACION.md`): en el entorno `production` **no** deben existir `EXPO_PUBLIC_PLANS_PREVIEW`,
-`COME_FELIZ_CHAT` ni `APP_VARIANT`; si existen, se apagan las protecciones de la versión de tienda.
+`EXPO_PUBLIC_PREVIEW_CONTENT`, `COME_FELIZ_CHAT` ni `APP_VARIANT`; si existen, se apagan las protecciones de la versión de tienda.
 
 ### 6.2 En el servidor (Cloudflare Worker; carpeta `server`, comando `npx wrangler secret put NOMBRE`, o el panel de Cloudflare)
 
@@ -361,8 +361,8 @@ cambiar el servidor). **Todas las decisiones de esta tabla son de Marcos.** Clau
 | `FEATURES.plansStore` | `false` | Enciende la compra de **retos** con cuenta vinculada y la sincronización con el servidor. Sin `chat`, los **planes personalizados** no se pueden comprar (`plan-eligibility.tsx`: `plansStore && (kind !== 'plan' \|\| chat)`) | los 6 productos creados en las dos tiendas y en RevenueCat; servidor con `PLANS_ENABLED = "true"` y `PLANS_SIGNING_KEY` (ya está); `PLANS_PUBLIC_KEY` (ya está); informe del abogado sobre devoluciones | **Marcos** |
 | `FEATURES.chat` | `false` | Chat cifrado con Marcos, formulario y plan personalizado. Junto con `plansStore` abre la compra de planes | `CHAT_ENABLED = "true"` y `COACH_APP_PUBLIC_KEY` / `COACH_BOX_KEY` en el servidor; el programa de la Central; compilar con `COME_FELIZ_CHAT=1` (micrófono); actualizar privacidad en las dos tiendas; revisar «Export compliance» de Apple | **Marcos** |
 | `FEATURES.coachMessages` | `false` | Mensajes del coach desde el panel del servidor, con notificaciones | `COACH_MESSAGES_ENABLED = "true"` y `ADMIN_PASSWORD` en el servidor | **Marcos** |
-| `FEATURES.codeRedemption` | `true` | Botón de canje de códigos oficiales de Coach. Apagarlo oculta el botón (hay que cambiar el texto de las notas de revisión) | nada; ya está encendido | **Marcos** |
-| `FEATURES.plansPreview` | **encendida en todas las versiones, tienda incluida** (dueño, 29 de noviembre de 2026: «mantenla encendida así vamos viendo si hay más errores») | Se ve «Retos y planes» con contenido de ejemplo y **sin compra real** (comprar exige `plansStore`). `EXPO_PUBLIC_PLANS_PREVIEW=0` la apaga | nada | **Marcos** (la apaga con `=0`) |
+| `FEATURES.codeRedemption` | **apagada en la versión de tienda** (auditoría del 7 de diciembre de 2026, E14): solo en desarrollo, en `preview` y en la app QA (`src/config.ts`, `PREVIEW_BUILD`) | Botón de canje de códigos oficiales de Coach y la pantalla «Tengo un código» (hay que cambiar el texto de las notas de revisión si lo mencionan) | nada | **Marcos** |
+| `FEATURES.plansPreview` | **apagada en la versión de tienda** (auditoría del 7 de diciembre de 2026, E6 y T4; antes encendida en todas, dueño, 29 de noviembre): solo en desarrollo, en `preview` (`EXPO_PUBLIC_PLANS_PREVIEW=1`) y en la app QA (`EXPO_PUBLIC_PREVIEW_CONTENT=1`) | En la tienda, «Retos y planes» no enseña contenido de ejemplo, «Aún no se ofrece» ni precios de referencia; `npm run verify:store` lo comprueba en el paquete | nada | **Marcos** |
 | `FEATURES.atlas3d` | solo desarrollo y `preview` | Atlas muscular 3D. En tienda se ve el mapa 2D | modelo sin órganos internos ni reproductivos y tu aprobación | **Marcos** (aprobar el modelo) |
 | `PLANS_PUBLIC_KEY` | puesta | Clave pública que verifica la firma del servidor | si se cambia el par de claves, versión nueva de la app | Claude, con tu permiso |
 

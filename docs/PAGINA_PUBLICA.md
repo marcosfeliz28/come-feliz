@@ -52,7 +52,7 @@ Diseña la capa visual de la página pública de Come Feliz con la misma vara de
 ## 4. No verificado / pendiente
 
 - Los precios no se muestran: en el código son solo «precios de referencia» (US$ 150, 285, 330 y 420 para 4, 8, 12 y 16 semanas) y la tienda fija el real. Si el dueño quiere precios fijos en la página, hay que decidirlo.
-- El plan personalizado y los retos de 21 días aún no se venden (`plansStore` y `chat` están apagados en `src/config.ts`); la página los presenta sin decir que ya se pueden comprar, el chat va como «próximamente».
+- El plan personalizado y los retos de 28 días aún no se venden (`plansStore` y `chat` están apagados en `src/config.ts`); la página los presenta sin decir que ya se pueden comprar, el chat va como «próximamente».
 - «Más de 500 suplementos»: hay 512 entradas en `src/data/supplements/*.json`, todas sin revisión profesional (`reviewed: false`) y no se confirmó cuántas llegan al catálogo de la app.
 - «Ejercicios con video y pasos»: videos hechos para algunos ejercicios; Marcos aún revisa la técnica. La cifra de ejercicios no se publica.
 - Descripción de los retos («ruta de comida y entrenamiento día a día») redactada a partir de `docs/FASE_B.md`; revisar con Marcos.

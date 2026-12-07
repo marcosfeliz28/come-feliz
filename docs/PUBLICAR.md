@@ -120,7 +120,7 @@ llegue, estos serán los productos, con los precios de referencia del dueño (`R
 
 | Producto (ID interno de la app) | Qué es | Precio de referencia |
 |---|---|---|
-| `guide_cut`, `guide_bulk` | Reto de 21 días, de secado o de aumento | US$30 |
+| `guide_cut`, `guide_bulk` | Reto de 28 días, de secado o de aumento | US$30 |
 | `plan_4`, `plan_8`, `plan_12`, `plan_16` | Plan personalizado a distancia | US$150, 285, 330 y 420 |
 | `gluteos_4`, `gluteos_8`, `gluteos_12`, `gluteos_16` | Plan aumento de glúteos (`comefeliz_plan_gluteos_N`; producto desde el 29 de noviembre de 2026) | US$95, 145, 185 y 255 |
 

@@ -25,8 +25,8 @@ consumible (la propuesta, sección 9). Precios de referencia en `REFERENCE_PRICE
 
 | ID en la tienda | ID en la app | Qué es | Duración |
 |---|---|---|---|
-| `comefeliz_reto_secado` | `guide_cut` | Reto de 21 días, secado | 21 días |
-| `comefeliz_reto_aumento` | `guide_bulk` | Reto de 21 días, aumento | 21 días |
+| `comefeliz_reto_secado` | `guide_cut` | Reto de 28 días, secado | 28 días |
+| `comefeliz_reto_aumento` | `guide_bulk` | Reto de 28 días, aumento | 28 días |
 | `comefeliz_plan_4` | `plan_4` | Plan personalizado | 4 semanas |
 | `comefeliz_plan_8` | `plan_8` | Plan personalizado | 8 semanas |
 | `comefeliz_plan_12` | `plan_12` | Plan personalizado | 12 semanas |
@@ -49,7 +49,7 @@ El plan de glúteos tiene sus IDs desde el 29 de noviembre de 2026 (dueño: «Cr
 - **Ronda del reto:** el orden de las compras válidas del mismo reto (1.ª, 2.ª…).
 - **Estados** (`src/lib/planService.ts`, compartidos con la app): al registrar la compra, un reto pasa a
   «asignado» y un plan a «formulario pendiente». El cliente activa el reto eligiendo el día 1 (hoy o
-  mañana). Fin = inicio + 21 días, o + semanas × 7, + los días de pausa.
+  mañana). Fin = inicio + 28 días (21 hasta el 7 dic. 2026), o + semanas × 7, + los días de pausa.
 - **Reembolso:** si RevenueCat marca la compra como reembolsada, el servicio pasa a «reembolsado» al
   sincronizar y el acceso termina. El diario nunca se borra.
 - **Vigencia sin conexión:** cada servicio vigente lleva un «vigente hasta» = ahora + 7 días, sin pasar

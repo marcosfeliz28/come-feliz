@@ -9,6 +9,7 @@ import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import CoachScreen from '../../app/(tabs)/coach';
 import PlansScreen from '../../app/(tabs)/plans';
 import PlanProductScreen from '../../app/plan-product';
+import RedeemScreen from '../../app/redeem';
 import { PriceBlock } from '../../components/coachServicesEditorial';
 import i18n from '../../i18n';
 import type { Profile } from '../../lib/types';
@@ -65,7 +66,7 @@ const allText = (r: ReactTestRenderer): string =>
     .map((n) => [n.props.children, n.props.accessibilityLabel, n.props.title].filter((x) => typeof x === 'string').join(' '))
     .join(' | ');
 
-const FORBIDDEN = /ejemplo|example|Aún no se ofrece|Not offered|aún no está activa|not active yet|\bUSD\b|Vista previa|Preview/i;
+const FORBIDDEN = /ejemplo|example|Aún no se ofrece|Not offered|aún no está activa|not active yet|\bUSD\b|Vista previa|Preview|por definir|to be (set|decided)/i;
 
 beforeEach(() => {
   useApp.setState({ profile: PROFILE, ready: true } as never);
@@ -99,7 +100,13 @@ describe.each(['es', 'en'])('store build (%s): no preview content, no code redem
     const text = allText(r);
     expect(text).not.toContain(i18n.t('coach.haveCode'));
     expect(text).not.toContain(i18n.t('coach.redeemNext'));
+    expect(text).not.toMatch(FORBIDDEN);
     act(() => r.unmount());
+  });
+
+  it('«Tengo un código» does not open even by a link', async () => {
+    const r = await render(<RedeemScreen />);
+    expect(r.toJSON()).toBeNull();
   });
 });
 
