@@ -26,7 +26,9 @@ describe('editorial type scale (premium V1)', () => {
 
   it('gives the metric tabular figures and the brand its tight tracking in px', () => {
     expect(edType('metric').fontVariant).toEqual(['tabular-nums']);
-    expect(edType('brand').letterSpacing).toBeCloseTo(-0.875, 1);
+    // -0.035 em of the drawn size (22 at the Normal text scale of 0.9 since Dec 2026, so -0.77; it was -0.875 at 25).
+    expect(edType('brand').letterSpacing).toBeCloseTo(Number(edType('brand').fontSize) * -0.035, 2);
+    expect(edType('brand').fontSize).toBe(22);
   });
 
   it('keeps the screen title descender inside its clamped box without moving the layout', () => {

@@ -9,7 +9,7 @@
  * and the app's own text size setting scales every font size.
  * Static checks: they don't replace trying the app with TalkBack and VoiceOver (pending on phones).
  */
-import { applyTextSize, font, TEXT_SCALES } from '../../theme';
+import { applyTextSize, BASE_FONT, font, TEXT_SCALES } from '../../theme';
 import { sanitizeMode, sanitizeTextSize } from '../validate';
 
 /* eslint-disable @typescript-eslint/no-require-imports -- Node built-ins; the app's tsconfig has no Node types */
@@ -140,21 +140,34 @@ describe('the app’s text size setting', () => {
   it('scales every font size and goes back to normal', () => {
     applyTextSize('normal');
     const normal = { ...font };
-    // Phase 1 of the redesign (25 Nov 2026): nothing essential under 16, so metadata and secondary text are 16 as well.
     // `display` is the serif of the editorial titles (a font name, not a size): the scale never touches it.
     const { display, ...sizes } = normal;
     expect(typeof display).toBe('string');
-    expect(sizes).toEqual({ meta: 16, small: 16, body: 16, large: 18, title: 22, page: 28, hero: 36 });
+    // Owner's density decision (Dec 2026): Normal is 0.9 of the 25 Nov 2026 base table (16/16/16/18/22/28/36).
+    expect(TEXT_SCALES).toEqual({ small: 0.8, normal: 0.9, large: 1.05, xlarge: 1.2 });
+    expect(BASE_FONT).toEqual({ meta: 16, small: 16, body: 16, large: 18, title: 22, page: 28, hero: 36 });
+    expect(sizes).toEqual({ meta: 14, small: 14, body: 14, large: 16, title: 20, page: 25, hero: 32 });
+    for (const scale of ['small', 'large', 'xlarge'] as const) {
+      applyTextSize(scale);
+      for (const key of Object.keys(sizes) as (keyof typeof sizes)[]) expect(font[key]).toBe(Math.round(BASE_FONT[key] * TEXT_SCALES[scale]));
+    }
     applyTextSize('small');
-    expect(font.body).toBe(Math.round(16 * TEXT_SCALES.small));
-    expect(font.small).toBe(14);
+    expect(font.body).toBe(13);
     applyTextSize('large');
-    expect(font.body).toBe(Math.round(16 * TEXT_SCALES.large));
+    expect(font.body).toBe(17);
     applyTextSize('xlarge');
-    for (const key of Object.keys(sizes) as (keyof typeof sizes)[]) expect(font[key]).toBe(Math.round(sizes[key] * 1.3));
+    expect(font.body).toBe(19);
     expect(font.display).toBe(display);
     applyTextSize('normal');
     expect(font).toEqual(normal);
+  });
+
+  it('the fonts start at Normal before the setting is applied', () => {
+    jest.isolateModules(() => {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const fresh = require('../../theme') as typeof import('../../theme');
+      expect(fresh.font.body).toBe(Math.round(16 * fresh.TEXT_SCALES.normal));
+    });
   });
 
   it('stored values are checked: anything unknown is the default', () => {

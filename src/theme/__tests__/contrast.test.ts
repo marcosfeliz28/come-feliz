@@ -3,7 +3,7 @@
  * Phase 1 of the redesign (25 Nov 2026, docs/PLAN_REDISENO_AUDITORIA.md): every text/background pair of the
  * theme tokens is measured with the WCAG 2.x formula. Text pairs need 4.5:1; bars and borders of controls 3:1.
  */
-import { palettes, TOUCH, font, type Colors } from '../index';
+import { BASE_FONT, palettes, TOUCH, font, type Colors } from '../index';
 import { ACCENTS, galaxy } from '../galaxy';
 
 function channel(v: number): number {
@@ -113,10 +113,15 @@ describe('Retos y planes wears the app tokens (no purple theme)', () => {
 });
 
 describe('type and touch sizes', () => {
-  it('nothing essential under 16', () => {
-    expect(font.small).toBeGreaterThanOrEqual(16);
-    expect(font.meta).toBeGreaterThanOrEqual(16);
-    expect(font.body).toBeGreaterThanOrEqual(16);
+  it('nothing essential under 16 in the base table; Normal draws it at 14 (owner, Dec 2026)', () => {
+    // The 25 Nov 2026 rule still holds for the base table (1x). The owner asked for smaller type («la letra más pequeña»):
+    // Normal is 0.9 of it, so 14 dp, and the phone's own text size still enlarges it up to 1.5x.
+    expect(BASE_FONT.small).toBeGreaterThanOrEqual(16);
+    expect(BASE_FONT.meta).toBeGreaterThanOrEqual(16);
+    expect(BASE_FONT.body).toBeGreaterThanOrEqual(16);
+    expect(font.small).toBeGreaterThanOrEqual(14);
+    expect(font.meta).toBeGreaterThanOrEqual(14);
+    expect(font.body).toBeGreaterThanOrEqual(14);
   });
   it('buttons 52, other targets 48', () => {
     expect(TOUCH.button).toBe(52);

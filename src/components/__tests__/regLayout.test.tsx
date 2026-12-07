@@ -2,6 +2,7 @@ import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 
 import { en } from '../../i18n/en';
 import { es } from '../../i18n/es';
+import { applyTextSize } from '../../theme';
 import { Segmented } from '../ui';
 
 /* eslint-disable @typescript-eslint/no-require-imports -- Node built-ins; the app's tsconfig has no Node types */
@@ -42,8 +43,15 @@ describe('Recientes / Favoritos / Míos at 320', () => {
   it.each(['es', 'en'] as const)('stays one row at normal text with snug (%s)', (lang) => {
     expect(wraps(render(lang, true))).toBe(false);
   });
-  it('the default (non-snug) control still wraps at 320, so other screens do not change', () => {
-    expect(wraps(render('es', false))).toBe(true);
+  it('the default (non-snug) control still wraps at 320 with the old 16 dp text (Grande), so other screens do not change', () => {
+    // Since the Dec 2026 density decision Normal text is 14 dp, and the three options fit in one row at 320 there too.
+    expect(wraps(render('es', false))).toBe(false);
+    applyTextSize('large');
+    try {
+      expect(wraps(render('es', false))).toBe(true);
+    } finally {
+      applyTextSize('normal');
+    }
   });
   it('wraps into chips with very large text (a second row is acceptable there)', () => {
     mockFontScale = 1.3;

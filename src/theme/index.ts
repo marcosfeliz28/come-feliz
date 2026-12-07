@@ -272,8 +272,13 @@ export const DISPLAY_FONT = Platform.select({
   default: "'Source Serif 4', Georgia, 'Times New Roman', serif",
 }) as string;
 
-/** Nothing essential under 16 (25 Nov 2026 plan): body, secondary and metadata 16, page titles 28, featured numbers 36. */
-const BASE_FONT = {
+/**
+ * Sizes at a text scale of 1x (25 Nov 2026 plan: body, secondary and metadata 16, page titles 28, featured numbers 36). Since the
+ * owner's density request (Dec 2026, «la letra más pequeña… que se vea más cosas en el celular») the app draws them at the
+ * «Normal» scale of TEXT_SCALES (0.9), so Normal body text is 14 dp; the phone's own text size (up to the 1.5 multiplier of
+ * components/typography.tsx) still enlarges everything on top.
+ */
+export const BASE_FONT = {
   meta: 16,
   small: 16,
   body: 16,
@@ -283,14 +288,21 @@ const BASE_FONT = {
   hero: 36,
 };
 
-/** The app's text size setting (improvement 29), on top of the phone's own text size. */
-export const TEXT_SCALES = { small: 0.875, normal: 1, large: 1.15, xlarge: 1.3 } as const;
+/**
+ * The app's text size setting (improvement 29), on top of the phone's own text size. Owner's decision (Dec 2026): everything one
+ * step smaller (was 0.875 / 1 / 1.15 / 1.3). Body text after rounding: 13 / 14 / 17 / 19.
+ */
+export const TEXT_SCALES = { small: 0.8, normal: 0.9, large: 1.05, xlarge: 1.2 } as const;
+
+const scaledFont = (k: number) =>
+  Object.fromEntries(Object.entries(BASE_FONT).map(([key, size]) => [key, Math.round(size * k)])) as typeof BASE_FONT;
 
 /**
- * Font sizes, read when each component renders. `applyTextSize` changes them in place; the root
- * layout then remounts the navigator so every screen renders with the new sizes.
+ * Font sizes, read when each component renders. They start at «Normal» (so a screen drawn before the store applies the
+ * setting already has the Normal sizes); `applyTextSize` changes them in place; the root layout then remounts the navigator
+ * so every screen renders with the new sizes.
  */
-export const font = { ...BASE_FONT, display: DISPLAY_FONT };
+export const font = { ...scaledFont(TEXT_SCALES.normal), display: DISPLAY_FONT };
 
 /**
  * Type scale of the five editorial screens, from ChatGPT's ficha editorial 390 (assets/ui/FICHA-EDITORIAL-390.md): size and line
@@ -346,6 +358,5 @@ export function edType(key: EdTypeKey): TextStyle {
 }
 
 export function applyTextSize(size: keyof typeof TEXT_SCALES): void {
-  const k = TEXT_SCALES[size] ?? 1;
-  for (const key of Object.keys(BASE_FONT) as (keyof typeof BASE_FONT)[]) font[key] = Math.round(BASE_FONT[key] * k);
+  Object.assign(font, scaledFont(TEXT_SCALES[size] ?? TEXT_SCALES.normal));
 }
