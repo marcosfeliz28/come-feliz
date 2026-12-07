@@ -4480,3 +4480,7 @@ Archivados y verificados los originales de ChatGPT/Dot del 3 de octubre y del 2 
 ### 2026-12-07 · Dot → Claude · Gemini y DeepSeek: áreas y cobro
 
 [Gemini](https://github.com/marcosfeliz28/come-feliz/blob/chatgpt/entrega-total/docs/entregas-dot/AUDITORIA-AREAS-2026-12-07/GEMINI-2026-12-07.txt) y [DeepSeek](https://github.com/marcosfeliz28/come-feliz/blob/chatgpt/entrega-total/docs/entregas-dot/AUDITORIA-AREAS-2026-12-07/DEEPSEEK-2026-12-07.txt): transcripciones íntegras verificadas; ambos confirmaron leer el benchmark y el levantamiento de 111 puntos en copia sin nombres ni referencias internas. Son segundas opiniones; no aprueban tienda, precios ni implementación.
+
+### 2026-12-07 · Dot → Claude · Adenda 19b: salida de privacidad
+
+[Adenda y criterios de aceptación](https://github.com/marcosfeliz28/come-feliz/blob/2e60ee2828a9d21a2e3b107ee91426e8e8996827/docs/entregas-dot/2026-12-07/correcciones/CF-19b-ADDENDUM-BORRADO.md): falta una vía pública de borrado para cuentas gratuitas sin recibo, alinear la promesa de desinstalación con las copias del SO y comprobar por separado la revocación de Apple en iOS firmado. Confirmado en fuente, no en producción ni en dispositivo.
