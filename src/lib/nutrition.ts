@@ -300,3 +300,14 @@ export function macroEnergyShare(t: MacroTotals): { protein: number; carbs: numb
   if (total <= 0) return { protein: 0, carbs: 0, fat: 0 };
   return { protein: p / total, carbs: c / total, fat: f / total };
 }
+
+/**
+ * True when a food has clearly more calories than its macros explain (alcohol: 7 kcal/g in no macro). Foods with a
+ * missing macro are left out: there the gap is missing data, not alcohol.
+ */
+export function hasOtherEnergy(food: Pick<FoodItem, 'per100g' | 'missing'>): boolean {
+  if (food.missing && food.missing.length > 0) return false;
+  const n = food.per100g;
+  const atwater = n.protein * 4 + n.carbs * 4 + n.fat * 9;
+  return n.kcal >= 30 && n.kcal - atwater > Math.max(30, 0.25 * n.kcal);
+}

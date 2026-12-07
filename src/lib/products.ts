@@ -1,4 +1,5 @@
 import { API_URL } from '../config';
+import { isPlausible, PRODUCT_BRAND_MAX, PRODUCT_NAME_MAX, PRODUCT_SERVING_LABEL_MAX, productText } from './foodPlausibility';
 import { fetchProductByBarcode } from './openfoodfacts';
 import type { FoodItem, Locale, Nutrients, Serving } from './types';
 
@@ -27,14 +28,16 @@ const amount = (v: unknown): number | undefined => (typeof v === 'number' && Num
 
 /** The server's answer as a food, or null if it isn't a usable product. */
 export function serverProductToItem(p: ServerProduct, code: string, servingLabel: string): FoodItem | null {
-  const name = typeof p.name === 'string' ? p.name.trim() : '';
-  const n = p.per100g ?? {};
+  const name = productText(p.name, PRODUCT_NAME_MAX);
+  const n = p.per100g && typeof p.per100g === 'object' ? p.per100g : {};
   const kcal = amount(n.kcal);
   const protein = amount(n.protein);
   const carbs = amount(n.carbs);
   const fat = amount(n.fat);
   if (!name || kcal === undefined || protein === undefined || carbs === undefined || fat === undefined) return null;
   if (p.source !== 'usda' && p.source !== 'off') return null;
+  // The same plausibility rules as the server's own filter (point 69), in case an older or faulty server answers.
+  if (!isPlausible({ kcal, protein, carbs, fat })) return null;
   const per100g: Nutrients = { kcal, protein, carbs, fat };
   if (amount(n.fiber) !== undefined) per100g.fiber = amount(n.fiber);
   if (amount(n.sugar) !== undefined) per100g.sugar = amount(n.sugar);
@@ -42,8 +45,8 @@ export function serverProductToItem(p: ServerProduct, code: string, servingLabel
 
   const servings: Serving[] = [];
   const grams = amount(p.serving?.grams);
-  if (grams && grams < 5000) {
-    const size = typeof p.serving?.label === 'string' ? p.serving.label.trim() : '';
+  if (grams !== undefined && grams >= 1 && grams < 5000) {
+    const size = productText(p.serving?.label, PRODUCT_SERVING_LABEL_MAX);
     servings.push({ label: size ? `${servingLabel} (${size})` : servingLabel, grams });
   }
   servings.push({ label: '100 g', grams: 100 });
@@ -54,7 +57,7 @@ export function serverProductToItem(p: ServerProduct, code: string, servingLabel
     key: `${usda ? 'brand' : 'off'}:${code}`,
     source: usda ? 'brand' : 'off',
     name,
-    brand: typeof p.brand === 'string' && p.brand.trim() ? p.brand.trim() : undefined,
+    brand: productText(p.brand, PRODUCT_BRAND_MAX) || undefined,
     barcode: code,
     per100g,
     servings,

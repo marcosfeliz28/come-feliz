@@ -32,7 +32,7 @@ import { entryToItem, resolveFood } from '../lib/foods';
 import { formatNumber } from '../lib/format';
 import { openPage } from '../lib/links';
 import { isMealType } from '../lib/meals';
-import { microsForGrams, nutrientsForGrams } from '../lib/nutrition';
+import { hasOtherEnergy, microsForGrams, nutrientsForGrams } from '../lib/nutrition';
 import { MEAL_TYPES, type FoodItem, type LogEntry, type MealType } from '../lib/types';
 import { parseDecimal } from '../lib/units';
 import { CUSTOM_PORTION_LIMITS, withinBackupLimit } from '../lib/validate';
@@ -488,10 +488,13 @@ export default function FoodScreen() {
           {formatNumber(totals.kcal, locale)} <Text style={{ fontSize: font.body, color: c.textMuted }}>{t('common.kcal')}</Text>
         </Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', rowGap: spacing.md }}>
-          <Macro first label={t('macros.protein')} value={`${f1(totals.protein)} g`} />
-          <Macro label={t('macros.carbs')} value={`${f1(totals.carbs)} g`} />
-          <Macro label={t('macros.fat')} value={`${f1(totals.fat)} g`} />
+          {/* A macro the product has no data for says «Sin dato», not «0 g» (point 69). */}
+          <Macro first label={t('macros.protein')} value={food.missing?.includes('protein') ? t('micros.noData') : `${f1(totals.protein)} g`} />
+          <Macro label={t('macros.carbs')} value={food.missing?.includes('carbs') ? t('micros.noData') : `${f1(totals.carbs)} g`} />
+          <Macro label={t('macros.fat')} value={food.missing?.includes('fat') ? t('micros.noData') : `${f1(totals.fat)} g`} />
         </View>
+        {/* Calories that no macro explains (alcohol, mostly): they count in the day's calories, not in the macros. */}
+        {hasOtherEnergy(food) && <Small>{t('food.otherEnergy')}</Small>}
         {(food.per100g.fiber !== undefined || food.per100g.sugar !== undefined || food.per100g.sodium !== undefined) && (
           <View style={{ gap: 4 }}>
             {food.per100g.fiber !== undefined && <Small>{`${t('macros.fiber')}: ${f1((food.per100g.fiber * grams) / 100)} g`}</Small>}

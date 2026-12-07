@@ -4,6 +4,7 @@ import type { ReminderSettings, ReminderTime } from '../store/app';
 import type { QuietHours } from './reminderPlan';
 import { isValidDateKey } from './dates';
 import { FASTING_HOURS } from './fasting';
+import { safeProductImageUrl } from './foodPlausibility';
 import { calculateGoals } from './nutrition';
 import { MEASUREMENT_KINDS } from './types';
 import type {
@@ -85,7 +86,12 @@ export function sanitizeFoodItem(v: unknown, key: string): FoodItem | null {
     (s): s is Serving => isObj(s) && typeof s.label === 'string' && num(s.grams, 0.01, 100_000),
   );
   if (servings.length === 0) return null;
-  return { ...(v as FoodItem), per100g, servings };
+  // A cached product photo is only kept if it is https from Open Food Facts (point 69: no requests to other hosts).
+  const item: FoodItem = { ...(v as FoodItem), per100g, servings };
+  const imageUrl = safeProductImageUrl(v.imageUrl);
+  if (imageUrl) item.imageUrl = imageUrl;
+  else delete item.imageUrl;
+  return item;
 }
 
 /**

@@ -1,4 +1,5 @@
 import { OFF_USER_AGENT } from '../config';
+import { plausibleKcal, PRODUCT_BRAND_MAX, PRODUCT_NAME_MAX, PRODUCT_SERVING_LABEL_MAX, productText, safeProductImageUrl } from './foodPlausibility';
 import type { FoodItem, Locale, MacroKey, Nutrients, Serving } from './types';
 
 /**
@@ -22,23 +23,29 @@ const FIELDS = [
 
 type OffNutriments = Record<string, number | string | undefined>;
 
+/** As Open Food Facts sends it: any field can come with another type (numbers for names, objects…). */
 export type OffProduct = {
-  code?: string;
-  product_name?: string;
-  product_name_es?: string;
-  product_name_en?: string;
-  generic_name?: string;
-  brands?: string;
+  code?: string | number;
+  product_name?: unknown;
+  product_name_es?: unknown;
+  product_name_en?: unknown;
+  generic_name?: unknown;
+  brands?: unknown;
   nutriments?: OffNutriments;
-  serving_size?: string;
+  serving_size?: unknown;
   serving_quantity?: number | string;
-  image_front_small_url?: string;
+  image_front_small_url?: unknown;
 };
 
+/** A number from the data; an empty or blank string is missing, not 0 (audit B3: `''` became 0 kcal). */
 const num = (v: unknown): number | undefined => {
-  const n = typeof v === 'string' ? Number(v) : v;
+  const n = typeof v === 'string' ? (v.trim() === '' ? NaN : Number(v)) : v;
   return typeof n === 'number' && Number.isFinite(n) && n >= 0 ? n : undefined;
 };
+
+/** Smallest serving weight taken from the data (0.0001 g was accepted). */
+const MIN_SERVING_G = 1;
+const MAX_SERVING_G = 5000;
 
 /** Macros absent from the product data (as opposed to a real 0). */
 export function missingMacros(n: OffNutriments | undefined): MacroKey[] {
@@ -50,20 +57,31 @@ export function missingMacros(n: OffNutriments | undefined): MacroKey[] {
   return fields.filter(([, field]) => num(n?.[field]) === undefined).map(([key]) => key);
 }
 
+/**
+ * Nutrients per 100 g, or null when there is no energy or the values are not possible (point 69: the same filter
+ * as our products server; kJ written as kcal is converted when the macros confirm it).
+ */
 export function mapOffNutrients(n: OffNutriments | undefined): Nutrients | null {
-  if (!n) return null;
-  let kcal = num(n['energy-kcal_100g']);
-  if (kcal === undefined) {
+  if (!n || typeof n !== 'object') return null;
+  let rawKcal = num(n['energy-kcal_100g']);
+  if (rawKcal === undefined) {
     const kj = num(n['energy-kj_100g']) ?? num(n['energy_100g']);
-    if (kj !== undefined) kcal = kj / 4.184;
+    if (kj !== undefined) rawKcal = kj / 4.184;
   }
-  if (kcal === undefined) return null;
+  if (rawKcal === undefined) return null;
+  const protein = num(n['proteins_100g']);
+  const carbs = num(n['carbohydrates_100g']);
+  const fat = num(n['fat_100g']);
+  const alcohol = num(n['alcohol_100g']);
+  const kcal = plausibleKcal({ kcal: rawKcal, protein, carbs, fat, alcoholVol: alcohol !== undefined && alcohol <= 100 ? alcohol : undefined });
+  if (kcal === null) return null;
   const sodiumG = num(n['sodium_100g']);
   return {
     kcal,
-    protein: num(n['proteins_100g']) ?? 0,
-    carbs: num(n['carbohydrates_100g']) ?? 0,
-    fat: num(n['fat_100g']) ?? 0,
+    // A missing macro counts as 0 g in the diary; the product says which ones are missing (`missing`, «Sin dato»).
+    protein: protein ?? 0,
+    carbs: carbs ?? 0,
+    fat: fat ?? 0,
     fiber: num(n['fiber_100g']),
     sugar: num(n['sugars_100g']),
     sodium: sodiumG !== undefined ? sodiumG * 1000 : undefined,
@@ -71,32 +89,36 @@ export function mapOffNutrients(n: OffNutriments | undefined): Nutrients | null 
 }
 
 export function mapOffProduct(p: OffProduct, locale: Locale, servingLabel: string): FoodItem | null {
-  const code = p.code?.trim();
+  if (!p || typeof p !== 'object') return null;
+  // Codes come as text or as a number; anything else, or longer than a barcode, is not a usable product.
+  const code = productText(p.code, 64);
   const per100g = mapOffNutrients(p.nutriments);
   const name =
-    (locale === 'es' ? p.product_name_es : p.product_name_en)?.trim() ||
-    p.product_name?.trim() ||
-    p.generic_name?.trim();
-  if (!code || !per100g || !name) return null;
+    productText(locale === 'es' ? p.product_name_es : p.product_name_en, PRODUCT_NAME_MAX) ||
+    productText(p.product_name, PRODUCT_NAME_MAX) ||
+    productText(p.generic_name, PRODUCT_NAME_MAX);
+  if (!code || code.length > 32 || !per100g || !name) return null;
 
   const servings: Serving[] = [];
   const servingGrams = num(p.serving_quantity);
-  if (servingGrams && servingGrams > 0 && servingGrams < 5000) {
-    const size = p.serving_size?.trim();
+  if (servingGrams !== undefined && servingGrams >= MIN_SERVING_G && servingGrams < MAX_SERVING_G) {
+    const size = productText(p.serving_size, PRODUCT_SERVING_LABEL_MAX);
     servings.push({ label: size ? `${servingLabel} (${size})` : servingLabel, grams: servingGrams });
   }
   servings.push({ label: '100 g', grams: 100 });
 
   const missing = missingMacros(p.nutriments);
+  const brand = productText(typeof p.brands === 'string' ? p.brands.split(',')[0] : p.brands, PRODUCT_BRAND_MAX);
+  const imageUrl = safeProductImageUrl(p.image_front_small_url);
   return {
     ...(missing.length > 0 ? { missing } : {}),
     key: `off:${code}`,
     source: 'off',
     ...(/^\d+$/.test(code) ? { reference: `off:${code}` } : {}),
     name,
-    brand: p.brands?.split(',')[0]?.trim() || undefined,
+    brand: brand || undefined,
     barcode: code,
-    imageUrl: p.image_front_small_url,
+    ...(imageUrl ? { imageUrl } : {}),
     per100g,
     servings,
   };
@@ -156,8 +178,14 @@ export async function searchProducts(
   const data = (await getJson(`${BASE}/cgi/search.pl?${params.toString()}`, signal)) as { products?: OffProduct[] };
   const seen = new Set<string>();
   const items: FoodItem[] = [];
-  for (const p of data.products ?? []) {
-    const item = mapOffProduct(p, locale, servingLabel);
+  for (const p of Array.isArray(data?.products) ? data.products : []) {
+    // One malformed product never takes the whole search down (audit C5).
+    let item: FoodItem | null = null;
+    try {
+      item = mapOffProduct(p, locale, servingLabel);
+    } catch {
+      item = null;
+    }
     if (item && !seen.has(item.key)) {
       seen.add(item.key);
       items.push(item);
