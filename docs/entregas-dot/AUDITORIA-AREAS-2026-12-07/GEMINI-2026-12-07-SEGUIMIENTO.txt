@@ -1,0 +1,92 @@
+Gemini · Seguimiento posterior a la aprobación · 2026-12-07
+Fuente: https://gemini.google.com/u/1/app/166da5fa16a7f1c3
+Respuesta visible completa; no es evidencia de QA ni de aprobación de tiendas.
+
+1. [Alta] Contradicción de reglas de cobro, duración, plazos y canales frente a la estructura aprobada
+
+Riesgo: el levantamiento y el benchmark contemplan o describen duraciones de 21 días y 4/8/12/16 semanas, modelos distintos o referencias a WhatsApp/canales fuera de la app, lo que puede provocar rechazos en App Store/Google Play o expectativas falsas en el checkout si no se alinea la configuración del producto y los textos de la tienda con las reglas fijas (10 productos: Reto Secado y Reto Aumento de 28 días; Plan completo 1, 2 o 3 meses; Plan Glúteos 1, 2 o 3 meses al 15 % menos que la duración equivalente del Plan completo sin publicar cifras en texto; Solo rutina y Solo dieta de 1 mes; ajuste cada 28 días; entrega en 2 días laborables tras pago y formulario completo, lun–vie contando feriados que caigan en esos días; atención L–V 9–18 y sábado 9–12, hora RD, domingo libre; compra dentro de la app; seguimiento por chat de la app; sin prometer resultados; sin anuncios mientras el plan con coach esté activo)
+.   
+BENCHMARK-COBRO-APPS-FITNESS.md
++ 1
+
+Cambio mínimo compatible: ajustar los catálogos de configuración, duraciones, reglas de visibilidad de anuncios durante plan con coach activo y textos de ficha/checkout para reflejar exactamente los 10 productos, los 28 días, la regla de 2 días laborables (lun–vie contando feriados en esos días), el horario L–V 9–18 y sáb 9–12 (hora RD, domingo libre), el seguimiento por chat de la app y la compra solo dentro de la app sin publicar cifras ni prometer resultados
+.   
+BENCHMARK-COBRO-APPS-FITNESS.md
++ 1
+
+Prueba de aceptación: verificar en una revisión de producto y en las pantallas de catálogo/checkout que cada uno de los 10 productos muestra su duración/regla fija, que el horario de atención y entrega coinciden en ficha, chat y avisos, que no aparecen cifras ni promesas de resultados donde no corresponde, y que la supresión de anuncios opera mientras el plan con coach esté activo.
+
+Qué no se pudo verificar: el código fuente real ni las consolas activas de App Store Connect, Google Play Console o RevenueCat, ya que no están adjuntos ni existen aún según el levantamiento
+.   
+LEVANTAMIENTO-AREAS-Y-COBRO.md
+
+2. [Alta] Distinción ambigua entre retos prediseñados (28 días) y planes con coach en navegación, ficha y Central
+
+Riesgo: mezclar retos y planes en la misma presentación o dejar comportamientos de prueba/ejemplo visibles confunde al usuario sobre si hay formulario, ajuste cada 28 días o chat de seguimiento en la app, y expone flujos incompletos en la vista de tienda
+.   
+LEVANTAMIENTO-AREAS-Y-COBRO.md
+
+Cambio mínimo compatible: separar visual y funcionalmente en la navegación de Planes y retos los dos retos de 28 días (Reto Secado y Reto Aumento) de los planes con coach (Plan completo 1, 2 o 3 meses, Plan Glúteos 1, 2 o 3 meses, Solo rutina 1 mes y Solo dieta 1 mes), mostrando de forma explícita qué incluye cada uno, el requisito de formulario completo para los planes con entrega en 2 días laborables (lun–vie contando feriados en esos días), el ajuste cada 28 días y el chat de la app, y ocultando o desactivando cualquier contenido de ejemplo o estado «Aún no se ofrece» en la compilación de tienda
+.   
+LEVANTAMIENTO-AREAS-Y-COBRO.md
+
+Prueba de aceptación: recorrer el flujo de navegación desde la entrada de Planes y retos hasta la pantalla previa al pago para un reto de 28 días y para un plan con coach, comprobando que la distinción, el requisito de formulario (cuando aplique), el plazo de 2 días laborables y el chat de la app quedan claros y sin elementos de ejemplo o «Aún no se ofrece».
+
+Qué no se pudo verificar: la implementación de UI actual, los estados de los interruptores de compilación de tienda ni los permisos/vistas de la Central en el código real
+.   
+LEVANTAMIENTO-AREAS-Y-COBRO.md
+
+3. [Media] Desfase de capacidades en Macros, Rutina, anuncios y sustancias peligrosas respecto a lo aprobado
+
+Riesgo: el levantamiento muestra áreas con estados parciales o de solo lectura, funciones agrupadas bajo interruptores de pantalla o escaleras antiguas, y sustancias peligrosas con fichas informativas sin detallar el bloqueo de «Lo tomo», lo que puede impedir ofrecer Macros Básica gratis, Macros Avanzada con 10 análisis de fotos IA incluidos (sin asumir frecuencia ni acumulación), Rutina gratis hasta que estén los programas o impedir que sustancias peligrosas sean solo informativas sin «Lo tomo»
+.   
+BENCHMARK-COBRO-APPS-FITNESS.md
++ 1
+
+Cambio mínimo compatible: alinear las reglas de acceso y UI para que Macros Básica sea gratis, Macros Avanzada incluya 10 análisis de fotos IA sin asumir frecuencia ni acumulación, Rutina permanezca gratis hasta que estén los programas, la Versión completa incluya la ausencia de anuncios mientras el plan con coach esté activo, y las fichas de sustancias peligrosas sean estrictamente informativas y no expongan la acción «Lo tomo»
+.   
+BENCHMARK-COBRO-APPS-FITNESS.md
++ 1
+
+Prueba de aceptación: comprobar en los flujos de Macros, Rutina, anuncios y sustancias peligrosas que las funciones gratuitas y de pago respetan las reglas aprobadas, que los 10 análisis de fotos IA de Macros Avanzada no imponen frecuencia ni acumulación no aprobada, y que las fichas de sustancias peligrosas carecen de «Lo tomo».
+
+Qué no se pudo verificar: las pantallas, componentes o lógica de estado de Macros, Rutina, Suplementos/sustancias peligrosas y gestión de anuncios en el código fuente, ausentes en la copia adjunta
+.   
+LEVANTAMIENTO-AREAS-Y-COBRO.md
+
+4. [Media] Claridad de checkout, restauración de compras, conservación de datos y cuotas de tienda
+
+Riesgo: un checkout poco claro en términos de compra dentro de la app, restauración o conservación de compras/datos, o una mala configuración de tipos de producto/cuotas en las tiendas puede generar compras duplicadas, pérdida de acceso percibida o errores al aplicar el descuento del 15 % en Plan Glúteos respecto a la duración equivalente del Plan completo sin publicar cifras en texto
+.   
+BENCHMARK-COBRO-APPS-FITNESS.md
++ 1
+
+Cambio mínimo compatible: estandarizar el checkout dentro de la app para mostrar con claridad qué se compra, el plazo de entrega aplicable (2 días laborables desde pago y formulario completo, lun–vie contando feriados en esos días, para planes), el horario de atención (L–V 9–18 y sábado 9–12, hora RD, domingo libre), el aviso de que no se prometen resultados y la acción de restaurar compras conservando siempre compras y datos del usuario; configurar Plan Glúteos 15 % por debajo de la duración equivalente del Plan completo en la configuración de precios sin publicar cifras en texto, y verificar cuotas/políticas de tienda antes de publicar
+.   
+BENCHMARK-COBRO-APPS-FITNESS.md
++ 1
+
+Prueba de aceptación: verificar en el recorrido de checkout y restauración que se muestran las condiciones fijas sin prometer resultados ni publicar cifras de descuento en texto, que las compras y datos previos se conservan tras restaurar o cambiar de estado, y que la configuración de productos contempla los 10 ítems y el ajuste porcentual del 15 % en Plan Glúteos.
+
+Qué no se pudo verificar: la configuración exacta en App Store Connect, Google Play Console y RevenueCat (incluyendo umbrales de comisión, elegibilidad de programas y tipos de producto en cada consola) ni el comportamiento real de restauración y reembolsos en ejecución
+.   
+BENCHMARK-COBRO-APPS-FITNESS.md
++ 1
+
+5. [Baja] Accesibilidad y consistencia de textos sin precios a través de toda la experiencia
+
+Riesgo: textos dispersos con términos inconsistentes, precios o cifras visibles donde no deben publicarse, o controles poco accesibles (etiquetas, contraste, tamaño táctil o lectura por pantalla) dificultan la comprensión de las condiciones de atención, entrega y compras a todos los usuarios
+.   
+BENCHMARK-COBRO-APPS-FITNESS.md
++ 1
+
+Cambio mínimo compatible: unificar los textos de fichas, modales, chat y pantallas de compra para eliminar cualquier cifra o precio en texto que no corresponda, mantener la regla de no prometer resultados, y revisar etiquetas de accesibilidad, orden de foco y legibilidad en las vistas de navegación, catálogo y checkout
+.   
+BENCHMARK-COBRO-APPS-FITNESS.md
++ 1
+
+Prueba de aceptación: auditar los textos visibles y los atributos de accesibilidad de las pantallas clave (navegación principal, catálogo de 10 productos, ficha de sustancias peligrosas y checkout) para confirmar ausencia de cifras no autorizadas o promesas de resultados y claridad de lectura en controles interactivos.
+
+Qué no se pudo verificar: las propiedades de accesibilidad en el código (etiquetas accessibilityLabel, contraste renderizado, escalado tipográfico) ni la copia textual completa de todas las pantallas y archivos de la aplicación
+.   
+LEVANTAMIENTO-AREAS-Y-COBRO.md
