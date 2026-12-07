@@ -108,6 +108,8 @@ export default function AddScreen() {
   // A food was just saved from this search: clear it, keep the meal it went to, and put the cursor back in the search so the
   // next food is typed straight away (no tap on «Añadir otro» needed).
   useEffect(() => {
+    // Only the diary search owns the visit: a compare or recipe search opened on top must not touch it.
+    if (!diaryMode) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const unsubscribe = useAddSession.subscribe((state, prev) => {
       const last = state.added.at(-1);
@@ -122,9 +124,9 @@ export default function AddScreen() {
       unsubscribe();
       clearTimeout(timer);
     };
-  }, []);
+  }, [diaryMode]);
   // The visit ends with this screen: what was added stays in the diary, only the confirmation goes.
-  useEffect(() => () => useAddSession.getState().reset(), []);
+  useEffect(() => (diaryMode ? () => useAddSession.getState().reset() : undefined), [diaryMode]);
 
   const [recent, setRecent] = useState<FoodItem[]>([]);
   const [favorites, setFavorites] = useState<FoodItem[]>([]);
@@ -415,40 +417,6 @@ export default function AddScreen() {
         {diaryMode && (
           <Segmented<MealType> value={meal} onChange={setMeal} snug options={MEAL_TYPES.map((m) => ({ value: m, label: t(`meals.${m}`) }))} />
         )}
-        {lastAdded && !searching ? (
-          <View
-            style={{ gap: spacing.sm, padding: spacing.md, borderRadius: radius.lg, backgroundColor: c.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border }}
-          >
-            <View accessible accessibilityLiveRegion="polite" style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-              <Ionicons name="checkmark-circle" size={24} color={c.success} accessibilityElementsHidden importantForAccessibility="no" />
-              <View style={{ flex: 1, minWidth: 0 }}>
-                <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('food.addedTo', { name: lastAdded.name, meal: t(`meals.${lastAdded.meal}`) })}</Text>
-                {added.length > 1 && <Small>{t('add.sessionCount', { count: added.length })}</Small>}
-              </View>
-              <Pressable
-                onPress={undoLast}
-                disabled={undoBusy}
-                accessibilityRole="button"
-                accessibilityLabel={t('common.undo')}
-                accessibilityState={{ disabled: undoBusy, busy: undoBusy }}
-                style={{ minHeight: 48, minWidth: 48, justifyContent: 'center', alignItems: 'center', paddingHorizontal: spacing.xs }}
-              >
-                <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '700', textDecorationLine: 'underline' }}>{t('common.undo')}</Text>
-              </Pressable>
-            </View>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-              <Button
-                title={t('add.addAnother', { meal: t(`meals.${meal}`) })}
-                accessibilityLabel={t('add.addAnotherA11y', { meal: t(`meals.${meal}`) })}
-                icon="add"
-                variant="secondary"
-                onPress={addAnother}
-                style={{ flexGrow: 1, flexBasis: 200 }}
-              />
-              <Button title={t('add.sessionDone')} accessibilityLabel={t('add.sessionDoneA11y')} icon="checkmark" onPress={finish} style={{ flexGrow: 1, flexBasis: 120 }} />
-            </View>
-          </View>
-        ) : null}
         <Field
           ref={searchRef}
           autoFocus={params.focus === '1' && !params.q}
@@ -478,6 +446,41 @@ export default function AddScreen() {
             ) : null
           }
         />
+        {/* Under the search, so the focused field stays high on the screen (above the keyboard) for the next food. */}
+        {lastAdded && !searching ? (
+          <View
+            style={{ gap: spacing.sm, padding: spacing.md, borderRadius: radius.lg, backgroundColor: c.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border }}
+          >
+            <View accessible accessibilityLiveRegion="polite" style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+              <Ionicons name="checkmark-circle" size={24} color={c.success} accessibilityElementsHidden importantForAccessibility="no" />
+              <View style={{ flex: 1, minWidth: 0 }}>
+                <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('food.addedTo', { name: lastAdded.name, meal: t(`meals.${lastAdded.meal}`) })}</Text>
+                {added.length > 1 && <Small>{t('add.sessionCount', { count: added.length })}</Small>}
+              </View>
+              <Pressable
+                onPress={undoLast}
+                disabled={undoBusy}
+                accessibilityRole="button"
+                accessibilityLabel={t('common.undo')}
+                accessibilityState={{ disabled: undoBusy, busy: undoBusy }}
+                style={{ minHeight: 48, minWidth: 48, justifyContent: 'center', alignItems: 'center', paddingHorizontal: spacing.xs }}
+              >
+                <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '700', textDecorationLine: 'underline' }}>{t('common.undo')}</Text>
+              </Pressable>
+            </View>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+              <Button
+                title={t('add.addAnother', { meal: t(`meals.${meal}`) })}
+                accessibilityLabel={t('add.addAnotherA11y', { meal: t(`meals.${meal}`) })}
+                icon="add"
+                variant="secondary"
+                onPress={addAnother}
+                style={{ flexGrow: 1, flexBasis: 150 }}
+              />
+              <Button title={t('add.sessionDone')} accessibilityLabel={t('add.sessionDoneA11y')} icon="checkmark" onPress={finish} style={{ flexGrow: 1, flexBasis: 96 }} />
+            </View>
+          </View>
+        ) : null}
         <QuickTiles quick={tiles} />
         {/* While searching, the shortcuts give way to the results (the three tiles stay). */}
         {plateAction && !searching ? chip(plateAction, true) : null}

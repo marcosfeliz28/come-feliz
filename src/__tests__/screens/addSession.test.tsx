@@ -161,6 +161,16 @@ describe('point 70: after «Agregar», the search of the same meal stays open', 
     expect(useAddSession.getState().added).toEqual([]);
   });
 
+  it('a «Comparar» search opened on top does not end the visit', async () => {
+    Object.assign(mockParams, { meal: 'breakfast', date: TODAY });
+    await mount(<AddScreen />);
+    await addFromSearch('local:b-arroz-blanco-hervido');
+    Object.assign(mockParams, { mode: 'compare', a: 'local:b-arroz-blanco-hervido' });
+    const compare = await mount(<AddScreen />);
+    await unmount(compare);
+    expect(useAddSession.getState().added).toHaveLength(1);
+  });
+
   it('leaving the search forgets the confirmation (the entries stay)', async () => {
     Object.assign(mockParams, { meal: 'breakfast', date: TODAY });
     const add = await mount(<AddScreen />);
