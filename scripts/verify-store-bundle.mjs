@@ -30,6 +30,12 @@ if (rightsBlock) {
   process.exit(3);
 }
 
+/** Modules whose videos may ship in every build, allowlisted by the content hash of each .mp4 they require. */
+const OWN_VIDEO_MODULES = [
+  'src/data/ownVideoMedia.ts', // the own library and the Higgsfield selection (owner, QA 41)
+  'src/data/exerciseMediaBundled.ts', // the presenters' clips of «Retos y planes», AI-generated (owner, 7 Dec 2026)
+];
+
 /** Distinctive strings of the RepDB data and of the media modules that store builds replace with stand-ins. */
 function markers() {
   const out = new Set(['RepDB free tier']);
@@ -41,9 +47,12 @@ function markers() {
     if (e?.name?.en && e.name.en.length >= 10) out.add(e.name.en);
     if (e?.about?.en && e.about.en.length >= 30) out.add(e.about.en.slice(0, 60));
   }
-  for (const file of ['exerciseMediaBundled.ts', 'exerciseImages.ts', 'libraryPosters.ts']) {
-    const text = readFileSync(join(root, 'src/data', file), 'utf8');
-    const names = [...text.matchAll(/\/([A-Za-z0-9._-]{12,}?)\.(?:mp4|png|jpg|jpeg|webp|gif)'/g)].map((m) => m[1]);
+  // exerciseMediaBundled.ts is not here: the presenters' AI-generated clips ship in store builds (owner, 7 Dec 2026). A file
+  // that a shipped module also requires (a Library poster that is also a presenter's poster) proves nothing, so it is skipped.
+  const fileNames = (text) => [...text.matchAll(/\/([A-Za-z0-9._-]{12,}?)\.(?:mp4|png|jpg|jpeg|webp|gif)'/g)].map((m) => m[1]);
+  const shipped = new Set(OWN_VIDEO_MODULES.flatMap((module) => fileNames(readFileSync(join(root, module), 'utf8'))));
+  for (const file of ['exerciseImages.ts', 'libraryPosters.ts']) {
+    const names = fileNames(readFileSync(join(root, 'src/data', file), 'utf8')).filter((n) => !shipped.has(n));
     for (const n of names.slice(0, 10)) out.add(n);
   }
   return [...out];
@@ -60,14 +69,18 @@ function brandPhotoHashes() {
   return out;
 }
 
+
 /**
- * Videos by content hash. Own videos (src/data/ownVideoMedia.ts: the own library and the Higgsfield selection) ship in every
- * build (owner, QA 41); every other .mp4 in assets/ (the «Retos y planes» clips) must not reach a store bundle.
+ * Videos by content hash. Own videos (OWN_VIDEO_MODULES) ship in every build; every other .mp4 in assets/ must not reach a
+ * store bundle.
  */
 function videoHashes() {
   const sha = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
-  const ownText = readFileSync(join(root, 'src/data/ownVideoMedia.ts'), 'utf8');
-  const ownFiles = new Set([...ownText.matchAll(/require\('\.\.\/\.\.\/(assets\/[^']+\.mp4)'\)/g)].map((m) => join(root, m[1])));
+  const ownFiles = new Set(
+    OWN_VIDEO_MODULES.flatMap((module) =>
+      [...readFileSync(join(root, module), 'utf8').matchAll(/require\('\.\.\/\.\.\/(assets\/[^']+\.mp4)'\)/g)].map((m) => join(root, m[1])),
+    ),
+  );
   const own = new Set([...ownFiles].map(sha));
   const other = new Map();
   for (const file of walk(join(root, 'assets'))) {
@@ -117,10 +130,10 @@ for (const file of files) {
   for (const m of wanted) {
     if (latin.includes(m) || asText.includes(m) || utf16.includes(m)) found.push(`${relative(dir, file)}: «${m.slice(0, 50)}»`);
   }
-  // Videos: own ones may ship; a «Retos y planes» clip (matched by its bytes) or an unknown .mp4 may not.
+  // Videos: own ones may ship; any other clip in assets/ (matched by its bytes) or an unknown .mp4 may not.
   if (videos.own.has(sha)) ownVideosShipped += 1;
   else if (videos.other.has(sha)) found.push(`${relative(dir, file)}: video ${videos.other.get(sha)}`);
-  else if (/\.mp4$/i.test(file)) found.push(`${relative(dir, file)}: video file not in ownVideoMedia.ts`);
+  else if (/\.mp4$/i.test(file)) found.push(`${relative(dir, file)}: video file not in ${OWN_VIDEO_MODULES.join(' or ')}`);
 }
 
 if (tmp) rmSync(tmp, { recursive: true, force: true });
@@ -128,4 +141,4 @@ if (found.length) {
   console.error(`FAIL: ${found.length} RepDB marker(s) or brand package photo(s) in the store bundle:\n  ${found.slice(0, 40).join('\n  ')}`);
   process.exit(1);
 }
-console.log(`OK: no RepDB marker, no brand package photo and no «Retos y planes» video in ${files.length} files (${wanted.length} markers, ${brandHashes.size} photo hashes, ${videos.other.size} excluded video hashes checked; ${ownVideosShipped} of ${videos.ownCount} own videos shipped). Still check the signed AAB/IPA by hand.`);
+console.log(`OK: no RepDB marker, no brand package photo and no excluded video in ${files.length} files (${wanted.length} markers, ${brandHashes.size} photo hashes, ${videos.other.size} excluded video hashes checked; ${ownVideosShipped} of ${videos.ownCount} own videos shipped). Still check the signed AAB/IPA by hand.`);

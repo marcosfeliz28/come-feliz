@@ -19,7 +19,7 @@ config.resolver.assetExts.push('pdf');
 // The Cloudflare Worker has its own package; keep it out of the app bundle.
 config.resolver.blockList = [/\/server\/.*/];
 
-// A store build does not carry «Retos y planes»' media (metro.store-stubs.js).
+// A store build does not carry the RepDB drawings and data nor the Library posters (metro.store-stubs.js).
 const storeResolver = storeStubResolver(__dirname, process.env, config.resolver.resolveRequest);
 if (storeResolver) config.resolver.resolveRequest = storeResolver;
 
