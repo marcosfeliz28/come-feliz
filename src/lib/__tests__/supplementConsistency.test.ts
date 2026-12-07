@@ -60,14 +60,15 @@ describe('supplement catalog consistency (regression, 29 Nov 2026)', () => {
     for (const s of list) if (s.dose) expect([s.id, units(s.dose.text.es)]).toEqual([s.id, units(s.dose.text.en)]);
   });
 
-  it('tells every entry to ask the doctor (the screen notice is checked in screens/supplementNotice.test.tsx)', () => {
+  it('tells every entry to ask the doctor (the screen notice is checked in screens/supplements.test.tsx)', () => {
     for (const s of list) {
       expect(s.cautions.es.some((c) => /m[eé]dic[oa]|doctor|profesional de (?:la )?salud/i.test(c))).toBe(true);
       expect(s.cautions.en.some((c) => /doctor|physician|health ?care (?:provider|professional)|pharmacist/i.test(c))).toBe(true);
     }
     for (const lng of ['es', 'en']) {
       expect(i18n.t('supplements.notice', { lng }).length).toBeGreaterThan(40);
-      expect(i18n.t('supplements.noticeShort', { lng }).length).toBeGreaterThan(10);
+      expect(i18n.t('supplements.ed.generalInfo', { lng }).length).toBeGreaterThan(10);
+      expect(i18n.t('supplements.coachLine', { lng }).length).toBeGreaterThan(10);
     }
   });
 

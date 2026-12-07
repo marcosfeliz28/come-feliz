@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { isAbsolute, join, relative } from 'node:path';
 
 const REQUIRED_CATEGORIES = [
@@ -7,8 +7,36 @@ const REQUIRED_CATEGORIES = [
   'rendimiento', 'plantas', 'probioticos', 'otros',
 ];
 
-/** Return a blocking reason until written reuse permission covers each shipped category image and its exact bytes. */
+/** Where an app source file references the category package photos (`assets/supplements/category/...`). */
+const CATEGORY_PHOTO_REF = /assets\/supplements\/category\/(?:thumbs|webp|source)\//;
+const SOURCE_FILE = /\.(?:[cm]?[jt]sx?)$/;
+const TEST_FILE = /(?:\.test\.|\.spec\.)[cm]?[jt]sx?$/;
+
+function sourceFiles(dir) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
+    const p = join(dir, d.name);
+    if (d.isDirectory()) return d.name === '__tests__' || d.name === 'node_modules' ? [] : sourceFiles(p);
+    return SOURCE_FILE.test(d.name) && !TEST_FILE.test(d.name) ? [p] : [];
+  });
+}
+
+/**
+ * App source files (under src/, tests excluded) that reference the category package photos, relative to root. When the list is
+ * empty no build can bundle them (Metro only packs what a source file requires), so there is nothing whose rights need clearing.
+ */
+export function categoryPhotoReferences(root) {
+  return sourceFiles(join(root, 'src'))
+    .filter((file) => CATEGORY_PHOTO_REF.test(readFileSync(file, 'utf8')))
+    .map((file) => relative(root, file));
+}
+
+/**
+ * Return a blocking reason until written reuse permission covers each shipped category image and its exact bytes. While no app
+ * source file references those images (the catalog draws the category icons instead), none is shipped and nothing blocks.
+ */
 export function supplementPhotoRightsBlock(root) {
+  if (categoryPhotoReferences(root).length === 0) return null;
   const manifest = JSON.parse(readFileSync(join(root, 'assets/supplements/category/sources.json'), 'utf8'));
   const clearance = manifest.reuse_rights_clearance;
   if (clearance?.status !== 'cleared' || !Array.isArray(clearance.evidence)

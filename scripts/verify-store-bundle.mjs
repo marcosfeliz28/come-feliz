@@ -2,14 +2,17 @@
 /*
  * Store-bundle check (HARD RULES: RepDB never ships, and unlicensed supplement package photos block store builds).
  * Exports the Android bundle the way a store build is made (NODE_ENV=production, no EXPO_PUBLIC_INCLUDE_REPDB) and
- * scans the whole output (JS/Hermes bundle and assets) for RepDB markers taken from the data itself. Exits nonzero
- * if rights are uncleared, a marker is found, or the export fails.
+ * scans the whole output (JS/Hermes bundle and assets) for RepDB markers taken from the data itself, and for the exact bytes
+ * of the brand package photos listed in assets/supplements/category/sources.json (none may ship while their reuse rights are
+ * pending; the app shows the category icons instead). Exits nonzero if the rights gate blocks, a marker or a brand photo is
+ * found, or the export fails.
  *
  *   npm run verify:store          (or: node scripts/verify-store-bundle.mjs [--dir <existing export>])
  *
  * It does NOT replace checking the signed AAB/IPA by hand (docs/PAQUETE_TIENDA.md).
  */
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
@@ -46,6 +49,17 @@ function markers() {
   return [...out];
 }
 
+/** sha256 of every brand package photo (both display sizes and the original) listed in the category source manifest. */
+function brandPhotoHashes() {
+  const manifest = JSON.parse(readFileSync(join(root, 'assets/supplements/category/sources.json'), 'utf8'));
+  const out = new Map();
+  for (const p of manifest.products ?? []) {
+    for (const [file, hash] of Object.entries(p.display_sha256 ?? {})) out.set(hash, `${p.category}/${file}`);
+    if (p.source_sha256) out.set(p.source_sha256, `${p.category}/${p.source_file ?? 'source'}`);
+  }
+  return out;
+}
+
 function walk(dir) {
   return readdirSync(dir).flatMap((n) => {
     const p = join(dir, n);
@@ -70,10 +84,13 @@ if (!dir) {
 }
 
 const wanted = markers();
+const brandHashes = brandPhotoHashes();
 const files = walk(dir);
 const found = [];
 for (const file of files) {
   const buf = readFileSync(file);
+  const sha = createHash('sha256').update(buf).digest('hex');
+  if (brandHashes.has(sha)) found.push(`${relative(dir, file)}: brand package photo ${brandHashes.get(sha)}`);
   const latin = buf.toString('latin1');
   const utf16 = buf.toString('utf16le');
   const asText = buf.toString('utf8');
@@ -86,7 +103,7 @@ for (const file of files) {
 
 if (tmp) rmSync(tmp, { recursive: true, force: true });
 if (found.length) {
-  console.error(`FAIL: ${found.length} RepDB marker(s) in the store bundle:\n  ${found.slice(0, 40).join('\n  ')}`);
+  console.error(`FAIL: ${found.length} RepDB marker(s) or brand package photo(s) in the store bundle:\n  ${found.slice(0, 40).join('\n  ')}`);
   process.exit(1);
 }
-console.log(`OK: no RepDB marker in ${files.length} files (${wanted.length} markers checked). Still check the signed AAB/IPA by hand.`);
+console.log(`OK: no RepDB marker and no brand package photo in ${files.length} files (${wanted.length} markers, ${brandHashes.size} photo hashes checked). Still check the signed AAB/IPA by hand.`);

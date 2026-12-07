@@ -65,7 +65,7 @@ describe('dose field (owner decision, 24 Nov 2026)', () => {
 describe('wide information and manufacturer-label sources (owner decision, 24 Nov 2026)', () => {
   const base = parseSupplements(batch01)[0]!;
   const official = base.sources[0]!.url;
-  const mf = { name: 'Etiqueta del fabricante', url: 'https://example-brand.com/producto', kind: 'fabricante' };
+  const mf = { name: 'Etiqueta del fabricante', url: 'https://api.ods.od.nih.gov/dsld/s3/pdf/12345.pdf', kind: 'fabricante' };
   const wide = {
     howToTake: { es: 'Suele tomarse en cápsulas, con comida.', en: 'Usually taken as capsules, with food.' },
     sideEffects: { es: ['Molestias de estómago'], en: ['Stomach upset'] },
@@ -95,6 +95,26 @@ describe('wide information and manufacturer-label sources (owner decision, 24 No
   });
   it('accepts a mixed entry (official + manufacturer) with its own evidence', () => {
     expect(() => ok({ ...base, sources: [...base.sources.slice(0, 1), mf] })).not.toThrow();
+  });
+  it('refuses a manufacturer label on a shop or brand site (point 28): only the NIH label database is allowed', () => {
+    for (const url of [
+      'https://www.bulksupplements.com/products/creatine',
+      'https://www.iherb.com/pr/x/1',
+      'https://ca.iherb.com/pr/x/1',
+      'https://us.myprotein.com/p/x',
+      'https://www.muscletech.com/x',
+      'https://www.transparentlabs.com/x',
+      'https://www.vitacost.com/x',
+      'https://www.swansonvitamins.com/x',
+      'https://example-brand.com/producto',
+      'https://dsld.od.nih.gov.evil.com/search/x',
+      'http://dsld.od.nih.gov/search/x',
+    ]) {
+      expect(() => ok({ ...only, sources: [{ ...mf, url }], dose: { ...labelDose, source: url } })).toThrow(/NIH label database/);
+    }
+    for (const url of ['https://dsld.od.nih.gov/search/Creatine', 'https://api.ods.od.nih.gov/dsld/s3/pdf/1.pdf']) {
+      expect(() => ok({ ...only, sources: [{ ...mf, url }], dose: { ...labelDose, source: url } })).not.toThrow();
+    }
   });
   it('refuses a brand-like name on a manufacturer source', () => {
     expect(() => ok({ ...only, sources: [{ ...mf, name: 'Marca X' }] })).toThrow(/Etiqueta del fabricante/);

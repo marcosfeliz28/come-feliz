@@ -17,8 +17,9 @@ import { parseSupplements, type Supplement } from './supplements';
  * The supplement catalog the app shows. Each batch is a JSON file of entries (see `supplements.ts`
  * for the rules). To add a batch, import its file and add it to BATCHES; nothing else changes.
  *
- * A batch is all or nothing: if one fails validation it is left out whole and the rest still load,
- * so a half-valid batch never shows up. A batch that repeats an id already loaded is left out too.
+ * Validation runs at build/test time, not at app start (audit point 41): `supplementCatalog.test.ts` validates every batch
+ * strictly with `loadCatalog` (none may be skipped) and checks that the stored JSON is exactly what the validator returns, so
+ * the app can read the files as they are. `loadCatalog` keeps its all-or-nothing rule for tests and tools.
  */
 
 export type SupplementBatch = { name: string; data: unknown };
@@ -71,11 +72,24 @@ export function loadCatalog(batches: readonly SupplementBatch[]): LoadedCatalog 
   return { list, byId, skipped };
 }
 
-const CATALOG = loadCatalog(BATCHES);
-
-if (CATALOG.skipped.length > 0) {
-  console.warn(`Supplement batches left out (invalid): ${CATALOG.skipped.join(', ')}`);
+/**
+ * The catalog as the app reads it: the batches as stored, without re-running the validator on every start (1.9 MB of JSON and
+ * thousands of regular expressions). A repeated id keeps its first entry. The test suite guarantees the data is valid.
+ */
+export function readCatalog(batches: readonly SupplementBatch[]): LoadedCatalog {
+  const list: Supplement[] = [];
+  const byId = new Map<string, Supplement>();
+  for (const batch of batches) {
+    for (const s of batch.data as readonly Supplement[]) {
+      if (byId.has(s.id)) continue;
+      list.push(s);
+      byId.set(s.id, s);
+    }
+  }
+  return { list, byId, skipped: [] };
 }
+
+const CATALOG = readCatalog(BATCHES);
 
 /** Every valid supplement, in batch order. */
 export function allSupplements(): readonly Supplement[] {

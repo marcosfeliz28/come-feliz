@@ -23,6 +23,16 @@ export type SupplementCategory =
 
 export type SupplementEvidence = 'fuerte' | 'moderada' | 'limitada' | 'insuficiente';
 
+/**
+ * Risk flag (audit point 30, owner-approved 7 Dec 2026), from the entry's own cited sources:
+ *   'prohibido-dopaje' = a regulator cited by the entry bans it or warns against it as a supplement, and it is a substance
+ *                        athletes must check against anti-doping lists;
+ *   'alto-riesgo'      = sold legally, but the cited sources describe serious side effects.
+ * A flagged entry shows a warning card at the top, leaves the normal catalog list and its counts, and is listed apart in «Evita».
+ */
+export type SupplementRisk = 'prohibido-dopaje' | 'alto-riesgo';
+export const SUPPLEMENT_RISKS: readonly SupplementRisk[] = ['prohibido-dopaje', 'alto-riesgo'];
+
 export type Supplement = {
   id: string;
   name: { es: string; en: string };
@@ -57,16 +67,74 @@ export type Supplement = {
    * the amount text is not (yet) supported by the cited source. Only a professional's sign-off removes it.
    */
   inReview?: true;
+  /** Risk flag (see SupplementRisk); absent for ordinary entries. */
+  risk?: SupplementRisk;
   reviewed: false;
 };
 
-/** 'oficial' (default when missing) = an allowed official host; 'fabricante' = the manufacturer's label, any https host. */
+/**
+ * 'oficial' (default when missing) = an allowed official host; 'fabricante' = a manufacturer's label, which must live in the
+ * NIH's Dietary Supplement Label Database (DSLD), never on a shop or brand site (audit point 28).
+ */
 export type SupplementSourceKind = 'oficial' | 'fabricante';
-export type SupplementSource = { name: string; url: string; kind?: SupplementSourceKind };
+/**
+ * `name` is the stored (citation) name; `nameEn` is its English title when the stored one is in Spanish (audit point 35). Both are
+ * shown by `sourceDisplayName`, never edited at display time.
+ */
+export type SupplementSource = { name: string; url: string; kind?: SupplementSourceKind; nameEn?: string };
+/** Data sentinel of a manufacturer source (never a brand name); the screens show the localized `supplements.manufacturerSourceName`. */
 export const MANUFACTURER_SOURCE_NAME = 'Etiqueta del fabricante';
-/** Display name of a source: manufacturer sources are localized (stored name stays Spanish); official ones keep their real name. */
-export function sourceDisplayName(src: Pick<SupplementSource, 'name' | 'kind'>, t: (key: string) => string): string {
-  return src.kind === 'fabricante' ? t('supplements.manufacturerSourceName') : src.name;
+
+/** Hosts a manufacturer-label source may live on: the NIH's label database (DSLD) and its ODS API. Shops and brand sites never. */
+export const MANUFACTURER_LABEL_HOSTS: readonly string[] = ['dsld.od.nih.gov', 'ods.od.nih.gov'];
+
+/** The DSLD search page for a name (what replaced shop links: point 28). */
+export function dsldSearchUrl(name: string): string {
+  return `https://dsld.od.nih.gov/search/${encodeURIComponent(name.trim())}`;
+}
+
+/** True for a DSLD search page (a list of labels, not one label). */
+export function isDsldSearchUrl(url: string): boolean {
+  try {
+    const u = new URL(url);
+    return u.hostname === 'dsld.od.nih.gov' && u.pathname.startsWith('/search/');
+  } catch {
+    return false;
+  }
+}
+
+/** Words that mark a stored citation name as Spanish (so the English screen does not show it as is). */
+const SPANISH_TITLE = /(?:[áéíóúñ¿¡]|\b(?:monografia|revision|ensayo|sobre|opinion de|analisis|y|de|del|con|semanas|trastornos|en|la|el|los|las|para)\b)/i;
+
+/** True when a stored citation name reads as Spanish. */
+export function isSpanishTitle(name: string): boolean {
+  return SPANISH_TITLE.test(name);
+}
+
+/** The publisher fallback (i18n key) for a Spanish-titled official source on the English screen. */
+function publisherKey(src: Pick<SupplementSource, 'name'> & { url?: string }): string {
+  let host = '';
+  try {
+    host = new URL(src.url ?? '').hostname;
+  } catch {
+    /* keep '' */
+  }
+  if (/^health canada/i.test(src.name) || /(?:^|\.)(?:hc-sc\.gc\.ca|canada\.ca)$/.test(host)) return 'supplements.sourcePublisher.healthCanada';
+  if (/(?:^|\.)ema\.europa\.eu$/.test(host)) return 'supplements.sourcePublisher.ema';
+  if (/(?:^|\.)efsa\.europa\.eu$/.test(host)) return 'supplements.sourcePublisher.efsa';
+  if (/(?:^|\.)pmc\.ncbi\.nlm\.nih\.gov$/.test(host)) return 'supplements.sourcePublisher.pmc';
+  if (/(?:^|\.)pubmed\.ncbi\.nlm\.nih\.gov$/.test(host)) return 'supplements.sourcePublisher.pubmed';
+  return 'supplements.sourcePublisher.official';
+}
+
+/**
+ * Display name of a source (audit point 35: bilingual). Manufacturer labels are localized (a DSLD search page says so); official
+ * sources keep their real name, except that the English screen never shows a Spanish title: it shows `nameEn`, or the publisher.
+ */
+export function sourceDisplayName(src: Pick<SupplementSource, 'name' | 'kind' | 'nameEn'> & { url?: string }, t: (key: string) => string, locale: 'es' | 'en' = 'es'): string {
+  if (src.kind === 'fabricante') return t(isDsldSearchUrl(src.url ?? '') ? 'supplements.dsldSearchName' : 'supplements.manufacturerSourceName');
+  if (locale === 'en' && isSpanishTitle(src.name)) return src.nameEn ?? t(publisherKey(src));
+  return src.name;
 }
 /** 'label' = what the manufacturer's label says; its source must be a 'fabricante' source. */
 export type SupplementDoseKind = 'reference' | 'studied' | 'none' | 'label';
@@ -170,6 +238,7 @@ const ENTRY_KEYS = [
   'forms',
   'dose',
   'inReview',
+  'risk',
   'reviewed',
 ];
 
@@ -279,14 +348,17 @@ export function isAllowedSourceUrl(url: string): boolean {
   return ALLOWED_SOURCE_HOSTS.some((h) => host === h || host.endsWith(`.${h}`));
 }
 
-/** Any https URL (manufacturer label pages): no credentials, no port, no spaces. */
-function isHttpsUrl(url: string): boolean {
+/** True when the URL is https on the NIH label database (DSLD or its ODS API): a manufacturer label never points to a shop. */
+export function isAllowedManufacturerLabelUrl(url: string): boolean {
+  let u: URL;
   try {
-    const u = new URL(url);
-    return u.protocol === 'https:' && !u.username && !u.password && !u.port && u.hostname.includes('.');
+    u = new URL(url);
   } catch {
     return false;
   }
+  if (u.protocol !== 'https:' || u.username || u.password || u.port) return false;
+  const host = u.hostname.toLowerCase();
+  return MANUFACTURER_LABEL_HOSTS.some((h) => host === h || host.endsWith(`.${h}`));
 }
 
 function parseOne(raw: unknown, index: number): Supplement {
@@ -343,8 +415,8 @@ function parseOne(raw: unknown, index: number): Supplement {
   const sources = (srcRaw as unknown[]).map((s, i) => {
     const sp = `${at}.sources[${i}]`;
     if (!isRecord(s)) return fail(sp, 'must be {name, url}');
-    const keys = Object.keys(s).sort().join(',');
-    if (keys !== 'name,url' && keys !== 'kind,name,url') fail(sp, 'must have exactly name and url (and optionally kind)');
+    const keys = Object.keys(s).filter((k) => k !== 'nameEn').sort().join(',');
+    if (keys !== 'name,url' && keys !== 'kind,name,url') fail(sp, 'must have exactly name and url (and optionally kind and nameEn)');
     if (s.kind !== undefined && s.kind !== 'oficial' && s.kind !== 'fabricante') fail(`${sp}.kind`, "must be 'oficial' or 'fabricante'");
     const kind: SupplementSourceKind = s.kind === 'fabricante' ? 'fabricante' : 'oficial';
     const sname = text(s.name, `${sp}.name`, 2, 120);
@@ -352,12 +424,16 @@ function parseOne(raw: unknown, index: number): Supplement {
       fail(`${sp}.name`, `a manufacturer source must be named exactly "${MANUFACTURER_SOURCE_NAME}" (no brand names)`);
     }
     const url = s.url;
-    const urlOk = typeof url === 'string' && url.length <= 300 && !/\s/.test(url) && (kind === 'fabricante' ? isHttpsUrl(url) : isAllowedSourceUrl(url));
-    if (!urlOk) fail(`${sp}.url`, kind === 'fabricante' ? 'must be an https URL' : 'must be an https URL on an official health domain');
+    const urlOk = typeof url === 'string' && url.length <= 300 && !/\s/.test(url) && (kind === 'fabricante' ? isAllowedManufacturerLabelUrl(url) : isAllowedSourceUrl(url));
+    if (!urlOk) fail(`${sp}.url`, kind === 'fabricante' ? 'must be an https URL on the NIH label database (dsld.od.nih.gov / ods.od.nih.gov), never a shop or brand site' : 'must be an https URL on an official health domain');
     if (seenUrls.has(url as string)) fail(`${sp}.url`, 'duplicate source');
     seenUrls.add(url as string);
     const src: SupplementSource = { name: sname, url: url as string };
     if (s.kind !== undefined) src.kind = kind;
+    if (s.nameEn !== undefined) {
+      if (kind === 'fabricante') fail(`${sp}.nameEn`, 'a manufacturer source has no English title (the screens localize it)');
+      src.nameEn = text(s.nameEn, `${sp}.nameEn`, 2, 120);
+    }
     return src;
   });
   const onlyManufacturer = sources.every((x) => x.kind === 'fabricante');
@@ -400,6 +476,7 @@ function parseOne(raw: unknown, index: number): Supplement {
 
   if (raw.reviewed !== false) fail(`${at}.reviewed`, 'must be false until a professional reviews it');
   if (raw.inReview !== undefined && raw.inReview !== true) fail(`${at}.inReview`, 'must be true or absent');
+  if (raw.risk !== undefined && !SUPPLEMENT_RISKS.includes(raw.risk as SupplementRisk)) fail(`${at}.risk`, `must be one of ${SUPPLEMENT_RISKS.join(', ')} or absent`);
 
   const out: Supplement = {
     id,
@@ -422,6 +499,7 @@ function parseOne(raw: unknown, index: number): Supplement {
   if (forms) out.forms = forms;
   if (dose) out.dose = dose;
   if (raw.inReview === true) out.inReview = true;
+  if (raw.risk !== undefined) out.risk = raw.risk as SupplementRisk;
   return out;
 }
 
@@ -468,8 +546,27 @@ export function supplementName(s: Pick<Supplement, 'id' | 'name'>, locale: 'es' 
 }
 
 /**
+ * Local words people type that the entries do not carry (audit point 40), each mapped to the search words it stands for. A query
+ * word matches when it, or one of its synonyms, matches. Kept here, not in `aka` (content shown on the entry). Never a synonym
+ * for «quemar grasa» or any promise: `FORBIDDEN` rules out those words.
+ */
+export const SEARCH_SYNONYMS: Readonly<Record<string, readonly string[]>> = {
+  batida: ['proteina', 'protein', 'whey'],
+  batidas: ['proteina', 'protein', 'whey'],
+  batido: ['proteina', 'protein', 'whey'],
+  batidos: ['proteina', 'protein', 'whey'],
+  licuado: ['proteina', 'protein', 'whey'],
+  licuados: ['proteina', 'protein', 'whey'],
+  merengada: ['proteina', 'protein', 'whey'],
+  shake: ['proteina', 'protein', 'whey'],
+  shakes: ['proteina', 'protein', 'whey'],
+  preentreno: ['entreno', 'workout'],
+  preworkout: ['entreno', 'workout'],
+};
+
+/**
  * Finds supplements by name, other names, or what they are used for, with no accents or case.
- * Every word of the query must appear. `category` null/undefined = all. Name matches come first.
+ * Every word of the query (or one of its SEARCH_SYNONYMS) must appear. `category` null/undefined = all. Name matches come first.
  */
 export function searchSupplements(
   list: readonly Supplement[],
@@ -491,10 +588,12 @@ export function searchSupplements(
     );
     let score = 0;
     let ok = true;
+    const nameWords = names.split(' ');
     for (const w of words) {
-      if (names.split(' ').some((n) => n.startsWith(w))) score += 10;
-      else if (names.includes(w)) score += 6;
-      else if (other.includes(w)) score += 1;
+      const alts = [w, ...(SEARCH_SYNONYMS[w] ?? [])];
+      if (alts.some((a) => nameWords.some((n) => n.startsWith(a)))) score += 10;
+      else if (alts.some((a) => names.includes(a))) score += 6;
+      else if (alts.some((a) => other.includes(a))) score += 1;
       else {
         ok = false;
         break;
@@ -504,4 +603,32 @@ export function searchSupplements(
   }
   scored.sort((a, b) => b.score - a.score || sortKey(a.s).localeCompare(sortKey(b.s), locale));
   return scored.map((x) => x.s);
+}
+
+/** Splits a list into the ordinary entries and the risk-flagged ones (point 30: «Evita»), keeping the order of each. */
+export function partitionByRisk<T extends Pick<Supplement, 'risk'>>(list: readonly T[]): { normal: T[]; avoid: T[] } {
+  const normal: T[] = [];
+  const avoid: T[] = [];
+  for (const s of list) (s.risk ? avoid : normal).push(s);
+  return { normal, avoid };
+}
+
+/** Entries per category, without the risk-flagged ones (the catalog tiles count only the ordinary list). */
+export function categoryCounts(list: readonly Pick<Supplement, 'category' | 'risk'>[]): Record<SupplementCategory, number> {
+  const out = Object.fromEntries(SUPPLEMENT_CATEGORIES.map((c) => [c, 0])) as Record<SupplementCategory, number>;
+  for (const s of list) if (!s.risk) out[s.category] += 1;
+  return out;
+}
+
+/**
+ * «Relacionados» of an entry (point 43): up to `max` other entries of the same category, never a risk-flagged one, strongest
+ * evidence first, then by name. A risk-flagged entry gets none (nothing should look like an alternative to it).
+ */
+export function relatedSupplements(list: readonly Supplement[], s: Supplement, locale: 'es' | 'en', max = 4): Supplement[] {
+  if (s.risk) return [];
+  const rank = (e: Supplement) => SUPPLEMENT_EVIDENCE.indexOf(e.evidence);
+  return list
+    .filter((e) => e.id !== s.id && e.category === s.category && !e.risk)
+    .sort((a, b) => rank(a) - rank(b) || norm(supplementName(a, locale)).localeCompare(norm(supplementName(b, locale)), locale))
+    .slice(0, max);
 }

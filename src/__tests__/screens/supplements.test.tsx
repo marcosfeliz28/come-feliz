@@ -2,6 +2,7 @@ import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 
 import i18n from '../../i18n';
 import { allSupplements } from '../../lib/supplementCatalog';
+import { categoryCounts, SUPPLEMENT_CATEGORIES } from '../../lib/supplements';
 import SupplementsScreen from '../../app/supplements';
 
 const mockPush = jest.fn();
@@ -28,7 +29,9 @@ const render = () => {
 afterEach(() => act(() => r.unmount()));
 beforeAll(() => i18n.changeLanguage('es'));
 
-const rowCount = () => r.root.findAll((n) => n.props.accessibilityRole === 'button' && typeof n.props.onPress === 'function' && n.props.disabled === false).length;
+const rows = () => r.root.findAll((n) => n.props.testID === 'supplement-row' && typeof n.props.onPress === 'function');
+const rowCount = () => rows().length;
+const label = (n: { props: { accessibilityLabel?: unknown } }) => (typeof n.props.accessibilityLabel === 'string' ? n.props.accessibilityLabel : '');
 const search = () => r.root.findAll((n) => n.props.accessibilityLabel === i18n.t('supplements.ed.searchLabel') && typeof n.props.onChangeText === 'function')[0];
 
 test('virtualized: only the first rows render, not the whole catalog', () => {
@@ -53,19 +56,64 @@ test('search narrows the list and a miss shows the empty state', () => {
   expect(r.root.findAll((n) => n.children.includes(i18n.t('supplements.ed.noMatchTitle'))).length).toBeGreaterThan(0);
 });
 
-test('labels category packshots as references and explains third-party status in Spanish and English', async () => {
+test('category tiles draw the category icon (no brand packshots shipped), with short labels and no package captions, in both languages', async () => {
   const renderedCount = (value: string) => r.root.findAll((n) => n.children.includes(value)).length;
   render();
-  expect(renderedCount('Envase de referencia')).toBe(9);
-  expect(renderedCount('Envases de terceros; sin patrocinio ni recomendación. Afirmaciones del fabricante no verificadas.')).toBe(1);
-  expect(new Set(r.root.findAll((n) => n.props.accessibilityRole === 'button' && typeof n.props.accessibilityLabel === 'string' && n.props.accessibilityLabel.endsWith('. Envase de referencia')).map((n) => n.props.accessibilityLabel))).toHaveProperty('size', 9);
+  expect(r.root.findAll((n) => n.props.testID === 'supplement-category-icon' && typeof n.type === 'string')).toHaveLength(9);
+  expect(renderedCount('Envase de referencia')).toBe(0);
+  expect(renderedCount('Envases de terceros; sin patrocinio ni recomendación. Afirmaciones del fabricante no verificadas.')).toBe(0);
+  const tiles = () => r.root.findAll((n) => n.props.accessibilityRole === 'button' && typeof n.props.onPress === 'function' && n.props.accessibilityState?.selected !== undefined && /, filtro$|, filter$/.test(label(n)));
+  const counts = categoryCounts(allSupplements());
+  expect(new Set(tiles().map(label))).toEqual(new Set(SUPPLEMENT_CATEGORIES.map((k) => `${i18n.t(`supplements.category.${k}`)}, ${counts[k]} fichas, filtro`)));
 
   await act(async () => { await i18n.changeLanguage('en'); });
-  expect(renderedCount('Packaging reference')).toBe(9);
-  expect(renderedCount('Third-party packages; no sponsorship or recommendation. Manufacturer claims have not been verified.')).toBe(1);
-  expect(new Set(r.root.findAll((n) => n.props.accessibilityRole === 'button' && typeof n.props.accessibilityLabel === 'string' && n.props.accessibilityLabel.endsWith('. Packaging reference')).map((n) => n.props.accessibilityLabel))).toHaveProperty('size', 9);
-
+  expect(renderedCount('Packaging reference')).toBe(0);
+  expect(new Set(tiles().map(label))).toContain(`Proteins, ${counts.proteinas} entries, filter`);
   await act(async () => { await i18n.changeLanguage('es'); });
+});
+
+test('risk-flagged entries leave the index and its counts and are listed apart under «Evita», at the end', () => {
+  const risky = allSupplements().filter((s) => s.risk);
+  expect(risky.map((s) => s.id).sort()).toEqual(['dmaa', 'ephedra', 'sarms', 'yohimbe']);
+  const perf = allSupplements().filter((s) => s.category === 'rendimiento');
+  expect(categoryCounts(allSupplements()).rendimiento).toBe(perf.filter((s) => !s.risk).length);
+  render();
+  const avoid = r.root.findAll((n) => n.props.testID === 'supplements-avoid' && typeof n.type === 'string');
+  expect(avoid).toHaveLength(1);
+  const avoidRows = avoid[0].findAll((n) => n.props.testID === 'supplement-row' && typeof n.props.onPress === 'function');
+  expect(avoidRows.map(label).sort()).toEqual(risky.map((s) => i18n.t('supplements.ed.openEntry', { name: s.name.es })).sort());
+  // The count announces only the ordinary list.
+  const count = r.root.findAll((n) => n.props.testID === 'supplements-count' && typeof n.type === 'string')[0];
+  expect(count.props.accessibilityLiveRegion).toBe('polite');
+  expect(count.props.accessible).toBe(true);
+  expect(count.props.accessibilityLabel).toBe(i18n.t('supplements.count', { count: allSupplements().length - risky.length }));
+  // Searching a risky one finds it only in «Evita».
+  act(() => search().props.onChangeText('DMAA'));
+  const data = r.root.findByProps({ testID: 'supplements-list' }).props.data as { id: string }[];
+  expect(data.some((s) => s.id === 'dmaa')).toBe(false);
+  const avoidNow = r.root.findAll((n) => n.props.testID === 'supplements-avoid' && typeof n.type === 'string')[0];
+  expect(avoidNow.findAll((n) => n.props.testID === 'supplement-row' && typeof n.props.onPress === 'function').map(label)).toContain(i18n.t('supplements.ed.openEntry', { name: risky.find((s) => s.id === 'dmaa')!.name.es }));
+});
+
+test('the coach line is always visible and the full notice (with the minors line) unfolds from the catalog', () => {
+  render();
+  const has = (text: string) => r.root.findAll((n) => n.children.some((ch) => typeof ch === 'string' && ch.replace(/\u00A0/g, ' ') === text)).length > 0;
+  expect(has(i18n.t('supplements.coachLine'))).toBe(true);
+  expect(i18n.t('supplements.coachLine')).toBe('Marcos es Coach de fitness y de transformación, no médico ni nutricionista.');
+  expect(has(i18n.t('supplements.notice'))).toBe(false);
+  const toggle = r.root.findAll((n) => n.props.accessibilityState?.expanded === false && typeof n.props.onPress === 'function')[0];
+  act(() => toggle.props.onPress());
+  expect(has(i18n.t('supplements.notice'))).toBe(true);
+  expect(i18n.t('supplements.notice')).toContain('Información para adultos; menores de 18: habla con tu pediatra.');
+  expect(i18n.t('supplements.notice', { lng: 'en' })).toContain('under 18: talk to your pediatrician');
+});
+
+test('local synonyms find the protein powders («batida», «batido», «shake»)', () => {
+  render();
+  for (const q of ['batida', 'batido', 'shake']) {
+    act(() => search().props.onChangeText(q));
+    expect(rows().map(label)).toContain(i18n.t('supplements.ed.openEntry', { name: allSupplements().find((s) => s.id === 'whey-isolate')!.name.es }));
+  }
 });
 
 test('«Atrás» goes back through the stack (which keeps this screen, so the category and the search stay); without history it goes home', () => {

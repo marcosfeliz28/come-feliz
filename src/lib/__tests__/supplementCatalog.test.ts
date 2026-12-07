@@ -1,6 +1,45 @@
 /// <reference types="jest" />
 import batch01 from '../../data/supplements/batch-01.json';
-import { allSupplements, BATCHES, loadCatalog, supplementById } from '../supplementCatalog';
+import { allSupplements, BATCHES, loadCatalog, readCatalog, supplementById } from '../supplementCatalog';
+
+/** Same value with object keys sorted, so key order does not matter. */
+const canon = (v: unknown): unknown =>
+  Array.isArray(v) ? v.map(canon) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v as Record<string, unknown>).sort(([a], [b]) => a.localeCompare(b)).map(([k, x]) => [k, canon(x)])) : v;
+
+describe('build/test-time validation (audit point 41: not at app start)', () => {
+  it('every batch passes the strict validator: none is skipped, 512 entries', () => {
+    const strict = loadCatalog(BATCHES);
+    expect(strict.skipped).toEqual([]);
+    expect(strict.list).toHaveLength(512);
+  });
+
+  it('the stored JSON is exactly what the validator returns, so the app may read it without validating', () => {
+    const strict = loadCatalog(BATCHES);
+    expect(canon(allSupplements())).toEqual(canon(strict.list));
+    expect(allSupplements().map((s) => s.id)).toEqual(strict.list.map((s) => s.id));
+  });
+
+  it('reading the catalog is much cheaper than validating it (startup estimate)', () => {
+    const time = (f: () => void) => {
+      const t0 = Date.now();
+      for (let i = 0; i < 3; i++) f();
+      return (Date.now() - t0) / 3;
+    };
+    const validate = time(() => loadCatalog(BATCHES));
+    const read = time(() => readCatalog(BATCHES));
+    if (process.env.SUPPLEMENT_TODO === '1') console.log(`catalog: validate ${validate.toFixed(1)} ms, read ${read.toFixed(1)} ms (Node; a phone is slower)`);
+    expect(read).toBeLessThan(validate);
+  });
+
+  it('readCatalog keeps the first entry of a repeated id', () => {
+    const cat = readCatalog([
+      { name: 'a', data: batch01 },
+      { name: 'b', data: batch01.slice(0, 3) },
+    ]);
+    expect(cat.list).toHaveLength(50);
+    expect(cat.skipped).toEqual([]);
+  });
+});
 
 describe('supplementCatalog', () => {
   it('loads the 512 supplements of batches 01 to 13 with the app catalog', () => {
