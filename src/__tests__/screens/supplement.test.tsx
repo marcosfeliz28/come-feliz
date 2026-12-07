@@ -262,3 +262,20 @@ test('an entry in professional review shows the review title and no amounts', ()
   expect(has(i18n.t('supplements.ed.inReviewTitle'))).toBe(true);
   expect(has(inReview!.dose!.text[i18n.language === 'en' ? 'en' : 'es'])).toBe(false);
 });
+
+test('point 45: a discreet line at the end of every entry points to the coaches and opens the Coach tab (no product, no sale)', () => {
+  const { router } = jest.requireMock('expo-router') as { router: { push: jest.Mock } };
+  for (const id of ['creatine', 'spirulina']) {
+    router.push.mockClear();
+    render(id);
+    expect(i18n.t('supplements.askCoachLine')).toBe('¿Dudas sobre tu caso? Habla con Marcos o Génesis (coaches)');
+    expect(has(i18n.t('supplements.askCoachLine'))).toBe(true);
+    const link = r.root.findAll((n) => n.props.testID === 'supplement-ask-coach' && typeof n.props.onPress === 'function');
+    expect(link).toHaveLength(1);
+    expect(StyleSheet.flatten(link[0].props.style({ pressed: false })).minHeight).toBeGreaterThanOrEqual(48);
+    act(() => link[0].props.onPress());
+    expect(router.push).toHaveBeenCalledWith('/coach');
+    act(() => r.unmount());
+  }
+  expect(i18n.getFixedT('en')('supplements.askCoachLine')).toContain('Marcos or Génesis');
+});

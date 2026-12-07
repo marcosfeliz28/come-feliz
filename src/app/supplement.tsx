@@ -283,6 +283,17 @@ export default function SupplementScreen() {
       <Related items={related} locale={locale} />
 
       <SuppButton title={t('supplements.ed.exploreMore')} onPress={goBack} />
+
+      {/* Point 45: a discreet pointer to the coaches. No product, no sale. */}
+      <Pressable
+        testID="supplement-ask-coach"
+        onPress={() => router.push('/coach')}
+        accessibilityRole="button"
+        accessibilityLabel={t('supplements.askCoachA11y')}
+        style={({ pressed }) => ({ minHeight: 48, justifyContent: 'center', opacity: pressed ? 0.7 : 1 })}
+      >
+        <Meta style={{ textDecorationLine: 'underline' }}>{t('supplements.askCoachLine')}</Meta>
+      </Pressable>
     </>
   );
 

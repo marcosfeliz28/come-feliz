@@ -2150,6 +2150,8 @@ export const en: Translation = {
     notFound: 'We could not find that supplement.',
     backToList: 'Back to Supplements',
     coachLine: 'Marcos is a fitness and transformation coach, not a doctor or a dietitian.',
+    askCoachLine: 'Questions about your case? Talk to Marcos or Génesis (coaches)',
+    askCoachA11y: 'Questions about your case? Talk to Marcos or Génesis, coaches. Opens the Coach tab.',
     dsldSearchName: 'Product labels in the NIH DSLD database',
     sourcePublisher: {
       healthCanada: 'Health Canada: natural health product monograph',

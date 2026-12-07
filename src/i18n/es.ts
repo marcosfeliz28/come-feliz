@@ -2148,6 +2148,8 @@ export const es = {
     notFound: 'No encontramos ese suplemento.',
     backToList: 'Volver a Suplementos',
     coachLine: 'Marcos es Coach de fitness y de transformación, no médico ni nutricionista.',
+    askCoachLine: '¿Dudas sobre tu caso? Habla con Marcos o Génesis (coaches)',
+    askCoachA11y: '¿Dudas sobre tu caso? Habla con Marcos o Génesis, coaches. Abre la pestaña Coach.',
     dsldSearchName: 'Etiquetas de productos en la base DSLD del NIH',
     sourcePublisher: {
       healthCanada: 'Health Canada: monografía de producto natural',
