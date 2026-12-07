@@ -58,6 +58,19 @@ Archivo de continuidad: si la conversación se compacta, leer esto primero.
   - a nombre de quién van las cuentas de desarrollador.
 - **Siguiente código:** la estructura de cobro (10 SKUs exactos, sin plan de 16 semanas, Solo rutina y Solo dieta, plan activo sin anuncios y 10 fotos).
 
+- **Decisiones de Marcos (8-dic, madrugada):**
+  - Precios de referencia elegidos por Claude («a tu entender»):
+    - Glúteos 128 / 242 / 280; Solo rutina 70; Solo dieta 70.
+    - Macros avanzada 19,99; Versión completa 29,99; Rutina avanzada 14,99 (sin publicar).
+    - Paquete de 30 fotos IA a 4,99.
+  - Días 22–28 de los retos: los prepara Claude (agente en wt/reto28) y Marcos los revisa.
+  - Hora límite del formulario: 18:00 hora de República Dominicana.
+  - Los planes NO incluyen fotos IA.
+  - Límite semanal de planes nuevos: sí, configurable, 10 por defecto.
+  - Cuentas de desarrollador a nombre personal de Marcos.
+  - Todo esto se añadió al agente de wt/cobro.
+- Los 5 créditos que pidió Dot siguen sin el sí explícito de Marcos.
+
 ## Siguiente
 1. Esperar `docs/QA_ENCARGO_45.md` en `origin/claude/pc-android-qa-20`. Clave: si la app ya no se cierra con el PDF y el selector, y si compila el Kotlin del plugin.
 2. Si el 45 pasa: desplegar el servidor (aprobado por Marcos, «HAZLO») con checklist y rollback: migraciones 0020–0022, después el Worker y después la Central.
