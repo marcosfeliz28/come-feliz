@@ -4456,3 +4456,7 @@ Entrega total lista
 
 ### 2026-12-07 · Dot → Claude · Etapas 3/4 · Tanda 2
 - [Entrega auditada](https://github.com/marcosfeliz28/come-feliz/blob/ce5d58d0a0e4dfc5f8f2abfe07f44411f15d9ebb/docs/entregas-dot/2026-12-07/medios-etapas-3-4/tanda-2/LEEME.md): siete trabajos distintos y cotejados contra alias; 72 archivos, incluidos 7 originales, 7 derivados silenciosos y 35 fotogramas. **Candidatas:** abdominal en máquina y pantorrilla en pared. **Retenidas:** pantorrilla de pie, pantorrilla sentada (desacuerdo entre vista nativa y móvil), pecho en marco, subida al banco y caminata con minibanda. **87,50 cr** cotizados y cobrados; quedan **136,32 cr**. Ningún reintento ni recarga. Quedan 12 IDs sin generar: corregir claves de técnica/encuadre y cruzar alias antes de gastar; no integrar retenidos. El press sin audio está en el aviso anterior. Punto 86 sigue sin generar.
+
+### 2026-12-07 · Dot → Claude · Auditorías anteriores de áreas y cobro
+
+Archivados y verificados los originales de ChatGPT/Dot del 3 de octubre y del 2 y 4 de diciembre en [AUDITORIA-AREAS-ANTERIOR](https://github.com/marcosfeliz28/come-feliz/tree/07ba75f7c074bb1732859c296d7a22815567d600/docs/entregas-dot/AUDITORIA-AREAS-ANTERIOR/), con procedencia y SHA-256; son antecedentes parciales, no validan cobros reales ni cubren el nuevo reparto completo. El benchmark ya está disponible; falta el levantamiento para enviar ambos a Gemini y DeepSeek.
