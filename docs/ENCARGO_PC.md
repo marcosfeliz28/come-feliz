@@ -559,3 +559,13 @@ Después del encargo 41, la PC (Claude PC) tendrá:
 - TalkBack de Suplementos (37, 38).
 
 Detalle en `docs/REPARTO-27-66.md`. Los encargos concretos llegarán con cada candidata.
+
+## Encargo 42 (2026-12-07): candidata-9 — después del 41
+
+Cuando termines el 41: trae `assets/ui/qa/candidata-9/` (incremental sobre candidata-8), haz un **`npm ci` real** y compila **solo** QA sin parches. **PASA / FALLA** con captura:
+1. **Suplementos:** el catálogo tiene iconos de categoría (sin fotos de marca), la línea «Marcos es Coach…» está visible y aparece la sección «Evita» al final. DMAA abre con el aviso de riesgo. Buscar «batida» lleva a proteína. Una ficha muestra «Relacionados». Hay accesos desde Coach y desde Hoy.
+2. **TalkBack en Suplementos:** los enlaces dicen «se abre en el navegador» y las categorías tienen nombres cortos.
+3. **Ajustes → Borrar todos mis datos** (solo en la QA): se ofrece guardar copia primero, pide escribir BORRAR, borra y vuelve a la bienvenida. Después restaura la copia guardada.
+4. **Chat:** si se puede abrir, se ve el horario «lunes a viernes, 9:00–18:00».
+5. **Central de Marcos en Windows** (si la tienes compilada desde esta rama): escribe un borrador de plan, cierra y vuelve a abrir, y el borrador sigue. Un plan pendiente muestra la cuenta atrás de color. No envíes nada a clientes reales.
+Sube `docs/QA_ENCARGO_42.md` a `claude/pc-android-qa-20`.

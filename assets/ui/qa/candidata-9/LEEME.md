@@ -1,0 +1,28 @@
+# candidata-9 · candidata-8 + Suplementos (27–46) + Planes (47–57) + seguridad (66) — solo QA
+
+- Bundle **incremental sobre candidata-8** (hace falta haberla traído en el encargo 41): `candidata-9-73403dba.bundle`, 136863 bytes, SHA-256 `548bf0cd76a77305c463855916957fc5dc2fcc6fa27d334595826a74f929ab7e`.
+- Cabeza `73403dba3d606fa7abc6c55599073a662872eb67`, árbol `85460234a8ac453dd50dd4c1fa7e05f43d0321ac`.
+- **`npm ci` real** en el checkout (no enlazar el node_modules de otra carpeta: Metro resolvería archivos de la otra copia).
+- **Suplementos:**
+  - las fotos de marca ya no van en el paquete (iconos de categoría hasta registrar los permisos);
+  - 151 enlaces de tiendas sustituidos por NIH DSLD;
+  - aviso de riesgo y antidopaje y la sección «Evita»;
+  - «Coach, no médico» siempre visible y aviso para menores;
+  - sinónimos («batida»…), «Relacionados» y accesos desde Coach y Hoy;
+  - unos 2 MB menos.
+- **Planes:**
+  - «Empezar día 1», pausar y reanudar;
+  - la rutina del plan pasa a «Mis rutinas»;
+  - entrega en 2 días laborables con cuenta atrás;
+  - permiso de avisos al pagar;
+  - horario del chat L–V 9–18;
+  - en la Central: borrador guardado y un solo «Entregar».
+- **Seguridad:**
+  - «Borrar todos mis datos de este teléfono» (doble confirmación);
+  - la copia de deshacer se borra a los 30 días;
+  - lista cerrada en el respaldo;
+  - límites en el servidor;
+  - fuses de la Central (script).
+- Nube: tsc 0, **Jest 273/273 suites, 2535 pruebas aprobadas**, verify:qa-config OK.
+  - **verify:store OK**: sin RepDB ni fotos de marca; ya no está bloqueado.
+  - Servidor (vitest): 894/896; las 2 que fallan en `chat-pdf` ya fallaban antes.
