@@ -1,4 +1,5 @@
 import { kvDelete, kvGet } from '../db/repo';
+import { deleteAutoBackup } from './files';
 
 /*
  * The copy of the data kept right before a restore («Deshacer la restauración», Documents/respaldos/antes-de-restaurar.json)
@@ -28,8 +29,7 @@ export type UndoRetentionDeps = {
 const realDeps = (): UndoRetentionDeps => ({
   readMarker: () => kvGet<unknown>(UNDO_COPY_KV),
   clearMarker: () => kvDelete(UNDO_COPY_KV),
-  // Loaded when used: this module is also imported where the file system is not needed.
-  deleteCopy: () => (require('./files') as typeof import('./files')).deleteAutoBackup(),
+  deleteCopy: deleteAutoBackup,
 });
 
 /**

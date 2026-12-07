@@ -41,6 +41,7 @@ jest.mock('../chatAudioSweep', () => ({ sweepChatAudioLeftovers: (now: number) =
 const mockNotifications = { cancelAllScheduledNotificationsAsync: jest.fn(async () => undefined), dismissAllNotificationsAsync: jest.fn(async () => undefined) };
 jest.mock('expo-notifications', () => mockNotifications);
 
+/* eslint-disable import/first -- jest.mock must come before the imports it affects */
 import { addEntry, kvGet, kvSet } from '../../db/repo';
 import { getDb } from '../../db';
 import { closeTestDb, openTestDb } from '../../testSupport/sqliteDb';
