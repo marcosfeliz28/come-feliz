@@ -81,7 +81,21 @@ export type SupplementSourceKind = 'oficial' | 'fabricante';
  * `name` is the stored (citation) name; `nameEn` is its English title when the stored one is in Spanish (audit point 35). Both are
  * shown by `sourceDisplayName`, never edited at display time.
  */
-export type SupplementSource = { name: string; url: string; kind?: SupplementSourceKind; nameEn?: string };
+export type SupplementSource = {
+  name: string;
+  url: string;
+  kind?: SupplementSourceKind;
+  nameEn?: string;
+  /** Day (YYYY-MM-DD) a person last opened this link and confirmed it. Set by hand from the report of `npm run check:supplement-links` (point 34); never changed automatically. */
+  checkedAt?: string;
+};
+
+/** True for a real calendar day written YYYY-MM-DD. */
+export function isDateKey(value: unknown): value is string {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const d = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === value;
+}
 /** Data sentinel of a manufacturer source (never a brand name); the screens show the localized `supplements.manufacturerSourceName`. */
 export const MANUFACTURER_SOURCE_NAME = 'Etiqueta del fabricante';
 
@@ -432,8 +446,9 @@ function parseOne(raw: unknown, index: number): Supplement {
   const sources = (srcRaw as unknown[]).map((s, i) => {
     const sp = `${at}.sources[${i}]`;
     if (!isRecord(s)) return fail(sp, 'must be {name, url}');
-    const keys = Object.keys(s).filter((k) => k !== 'nameEn').sort().join(',');
-    if (keys !== 'name,url' && keys !== 'kind,name,url') fail(sp, 'must have exactly name and url (and optionally kind and nameEn)');
+    const keys = Object.keys(s).filter((k) => k !== 'nameEn' && k !== 'checkedAt').sort().join(',');
+    if (keys !== 'name,url' && keys !== 'kind,name,url') fail(sp, 'must have exactly name and url (and optionally kind, nameEn and checkedAt)');
+    if (s.checkedAt !== undefined && !isDateKey(s.checkedAt)) fail(`${sp}.checkedAt`, 'must be a real date written YYYY-MM-DD');
     if (s.kind !== undefined && s.kind !== 'oficial' && s.kind !== 'fabricante') fail(`${sp}.kind`, "must be 'oficial' or 'fabricante'");
     const kind: SupplementSourceKind = s.kind === 'fabricante' ? 'fabricante' : 'oficial';
     const sname = text(s.name, `${sp}.name`, 2, 120);
@@ -451,6 +466,7 @@ function parseOne(raw: unknown, index: number): Supplement {
       if (kind === 'fabricante') fail(`${sp}.nameEn`, 'a manufacturer source has no English title (the screens localize it)');
       src.nameEn = text(s.nameEn, `${sp}.nameEn`, 2, 120);
     }
+    if (s.checkedAt !== undefined) src.checkedAt = s.checkedAt as string;
     return src;
   });
   const onlyManufacturer = sources.every((x) => x.kind === 'fabricante');

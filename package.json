@@ -76,6 +76,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "expo lint",
     "doctor": "expo-doctor",
+    "check:supplement-links": "node scripts/check-supplement-links.mjs",
     "verify:qa-config": "node scripts/check-qa-config.cjs",
     "verify:store": "node scripts/verify-store-bundle.mjs"
   },
