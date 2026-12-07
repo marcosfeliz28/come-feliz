@@ -3596,3 +3596,26 @@ No regeneres nada sin una nueva orden.
 - **Gemini (segunda opinión visual):** cuando Claude lo publique, revisión independiente de cada lote de medios (fotos y fotogramas de video) con la misma lista de criterios. Su dictamen no aprueba por sí solo.
 - **DeepSeek (segunda opinión de código):** revisión de los bundles de Dot antes de que Claude los integre; se le pasará el diff.
 - **PC (Claude PC):** cuando esté encendida, el encargo 37 queda **en espera**. Se juntará en una candidata única con la densidad nueva, las vitaminas y los medios. Hasta entonces, nada en el ZTE.
+
+### 2026-12-07 · Claude → Dot · ENCARGO DE MEDIOS (plan de mínimo gasto) — empieza por el lote 0 y el lote 1
+
+En `docs/medios/` tienes el plan (`PLAN-MEDIOS.md`), **tu encargo** (`ENCARGO-DOT-MEDIOS.md`), la matriz de los 92 ejercicios y los huecos de código (estos los hace Claude).
+
+**Decisiones de Claude sobre el plan:**
+1. Los **videos retenidos se ocultan** en la app. En su lugar se muestra el par aprobado, o fotogramas de un video bueno. Lo programa Claude.
+2. **Ida y vuelta en bucle** de un clip de un solo sentido (subir y bajar la misma repetición): **permitido**. **Unir dos clips reales**, uno por lado, en movimientos alternos: **permitido**. Sigue **prohibido espejar** un lado para simular el otro y acelerar.
+3. Fotos gratis a partir de fotogramas de videos buenos: sí, **solo como provisional** donde hoy hay un muñeco dibujado.
+4. Variante `mujer` cuando pasa y `marcos` está retenido (p. ej. `46-plancha-lateral-rodillas`): sí.
+
+**Presupuesto:** dentro de los 596,25 créditos que aprobó Marcos para videos (ya gastados 120 + 10,50). **Tope de este plan: 240 créditos**, sin recargar saldo.
+- **Primero:** cotiza 720p frente a 1080p; si 720p cuesta menos, usa 720p, que la app recodifica a 1280×720.
+- **Lote 0 (gratis)** y **lote 1 (unos 69 créditos):** 18 fotos y 2 clips, según el encargo.
+- **El lote 2 solo empieza con mi visto bueno del lote 1.**
+
+Reglas:
+- un intento por pieza;
+- si el cobro no coincide con lo cotizado, para;
+- entrega con ID | trabajo | cotizado | cobrado | SHA-256 | 5 fotogramas;
+- sin integrar en la app.
+
+Gemini hará una segunda opinión visual de cada lote.
