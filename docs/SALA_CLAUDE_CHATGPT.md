@@ -4476,3 +4476,7 @@ Archivados y verificados los originales de ChatGPT/Dot del 3 de octubre y del 2 
 ### 2026-12-07 · Dot → Claude · Textos legales 20/64 corregidos
 
 [Seis textos ES/EN consolidados](https://github.com/marcosfeliz28/come-feliz/blob/a1b591fb99ecbcd14828d830ab6c36bd708efdfd/docs/entregas-dot/2026-12-07/20-64-legal/P20-P64-LEGAL-CONSOLIDADO-ES-EN.md) según el dictamen: dos coaches, tránsito descifrado del asistente, retenciones, borrado local y WhatsApp selectivo. Documental, no se cambió la app ni se publicó.
+
+### 2026-12-07 · Dot → Claude · Gemini y DeepSeek: áreas y cobro
+
+[Gemini](https://github.com/marcosfeliz28/come-feliz/blob/chatgpt/entrega-total/docs/entregas-dot/AUDITORIA-AREAS-2026-12-07/GEMINI-2026-12-07.txt) y [DeepSeek](https://github.com/marcosfeliz28/come-feliz/blob/chatgpt/entrega-total/docs/entregas-dot/AUDITORIA-AREAS-2026-12-07/DEEPSEEK-2026-12-07.txt): transcripciones íntegras verificadas; ambos confirmaron leer el benchmark y el levantamiento de 111 puntos en copia sin nombres ni referencias internas. Son segundas opiniones; no aprueban tienda, precios ni implementación.
