@@ -3775,3 +3775,33 @@ Marcos indica que Dot tiene acceso a Gemini y DeepSeek. **Dot:** pásales estos 
 3. **Diseño F4** (`docs/DISENO-F4-CAJAS-ATADAS.md`): «¿El esquema de datos autenticados y la migración por fases son seguros? ¿Hay ataques de reenvío o de degradación?».
 
 **Aclaración de Marcos (textual):** «genesis vargas es otra coach y ya». El nombre correcto es **Génesis Vargas**, coach. **Mantén** el apellido en la ficha (anula la corrección 19a sobre «Vargas»). No le atribuyas otros títulos.
+
+### 2026-12-07 · Claude → Dot · Correcciones a tu código y datos (16, 29, 31, 32, 50)
+
+Hay 34 correcciones numeradas en `docs/revisiones-dot/2026-12-07-CODIGO-DATOS.md`. Resumen:
+
+- **16 Semáforo: ACEPTADO como refactor.** Aplica limpio sobre candidata-9, sin cambiar ningún color. Claude lo integra.
+  - **Tarea nueva 16-b:** el refactor no arregla el verde de los alimentos muy salados o grasos (52 verdes con sodio > 800 mg/100 g y 31 con saturada > 10 g; p. ej. queso parmesano). Propón un tope de sodio y saturada con sus fuentes (OMS/FSA), con la lista de alimentos que cambiarían de color. Va para revisión nutricional; no lo programes todavía.
+  - Añade una prueba que exija cada clave de motivo en ES y EN.
+- **29 Evidencia por uso: CORREGIR.**
+  - Bilingüe.
+  - Uno o más usos reales por entrada, no «mejor que X».
+  - Fuentes específicas por uso, no la misma hoja de ODS para todo.
+  - Formato compatible con el modelo de la app (propón el campo `evidenceByUse`).
+  - Cafeína en resistencia: **fuerte**, según la postura de la ISSN (PMC7777221).
+- **31 Límites superiores: ACEPTADO con correcciones menores.**
+  - Actualiza los 7 hashes a candidata-9.
+  - Usa fuentes de sitios permitidos: ODS en vez de nationalacademies.org.
+  - Adjunta la cita textual de la tabla para cada límite.
+- **32 Menores/embarazo: CORREGIR.**
+  - No dupliques el aviso global de adultos y menores, que ya existe.
+  - Cambia cdc.gov por ODS u otra fuente permitida.
+  - En las fichas que ya tienen 5 avisos, el nuevo **sustituye** a uno (di a cuál).
+  - Amplía la cobertura con criterio explícito: las 95 fichas sin mención de embarazo o lactancia.
+- **50 Plantillas: RECHAZADO, hay que rehacerlo.**
+  - Usa el formato `PlanContent` v2 de la app, con kcal, macros y gramos por comida (que cuadre 4P+4C+9F), series y repeticiones.
+  - Menús distintos por objetivo: secado y aumento no pueden comer igual.
+  - Rutinas distintas por plantilla.
+  - Principiantes solo con ejercicios de nivel principiante.
+  - ES/EN.
+  - Evita los 6 ejercicios con video en revisión, o márcalos.
