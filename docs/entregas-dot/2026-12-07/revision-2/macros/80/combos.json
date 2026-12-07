@@ -1,0 +1,590 @@
+{
+  "punto": 80,
+  "base": "ae96eef090f4eed6d15d327ac57d96a89a9aadfb",
+  "estado": "propuesta_no_integrada",
+  "sources": {
+    "catalogo": "https://github.com/marcosfeliz28/come-feliz/blob/ae96eef090f4eed6d15d327ac57d96a89a9aadfb/src/data/foods-latam.ts",
+    "encargo": "https://github.com/marcosfeliz28/come-feliz/blob/ae96eef090f4eed6d15d327ac57d96a89a9aadfb/docs/PROPUESTA-PUNTOS-67-90-MACROS.md",
+    "auditoria": "https://github.com/marcosfeliz28/come-feliz/blob/ae96eef090f4eed6d15d327ac57d96a89a9aadfb/docs/AUDITORIA-MACROS-DISENO.md",
+    "turismo": "https://es.godominicanrepublic.com/planea-tu-viaje/preguntas-frecuentes/",
+    "gobernacion": "https://gobernaciondesantodomingo.gob.do/cultura/",
+    "familias": "https://www.fao.org/4/am025s/am025s00.htm",
+    "casabe": "https://mirex.gob.do/download/recetario-gastronomico-el-casabe-alimento-ancestral/",
+    "mapa": "https://github.com/marcosfeliz28/come-feliz/blob/ae96eef090f4eed6d15d327ac57d96a89a9aadfb/src/lib/foodPhotoMatch.ts",
+    "registroFotos": "https://github.com/marcosfeliz28/come-feliz/blob/ae96eef090f4eed6d15d327ac57d96a89a9aadfb/src/lib/foodPhotoIds.ts"
+  },
+  "gramsRule": "Pesos editables del selector del catálogo; gramos del alimento como se registra, no una recomendación. No sumar otra fila para aceite ya incluido en una preparación.",
+  "combos": [
+    {
+      "id": "bandera",
+      "title": {
+        "es": "Bandera dominicana con pollo",
+        "en": "Dominican bandera with chicken"
+      },
+      "mealType": "almuerzo",
+      "culinaryContextSource": "turismo",
+      "contextUse": "plato respaldado por fuente cultural; los pesos son del catálogo",
+      "ingredients": [
+        {
+          "foodId": "do-arroz-blanco",
+          "foodKey": "local:do-arroz-blanco",
+          "grams": 158,
+          "portion": {
+            "es": "1 taza",
+            "en": "1 cup"
+          },
+          "name": {
+            "es": "Arroz blanco (con aceite)",
+            "en": "White rice (cooked with oil)"
+          },
+          "source": "catalogo"
+        },
+        {
+          "foodId": "do-habichuelas-rojas",
+          "foodKey": "local:do-habichuelas-rojas",
+          "grams": 130,
+          "portion": {
+            "es": "1 cucharón",
+            "en": "1 ladle"
+          },
+          "name": {
+            "es": "Habichuelas rojas guisadas",
+            "en": "Stewed red beans"
+          },
+          "source": "catalogo"
+        },
+        {
+          "foodId": "do-pollo-guisado",
+          "foodKey": "local:do-pollo-guisado",
+          "grams": 130,
+          "portion": {
+            "es": "1 presa con salsa (sin hueso)",
+            "en": "1 piece with sauce (boneless)"
+          },
+          "name": {
+            "es": "Pollo guisado",
+            "en": "Stewed chicken"
+          },
+          "source": "catalogo"
+        },
+        {
+          "foodId": "do-ensalada-verde",
+          "foodKey": "local:do-ensalada-verde",
+          "grams": 100,
+          "portion": {
+            "es": "1 porción",
+            "en": "1 serving"
+          },
+          "name": {
+            "es": "Ensalada verde (sin aderezo)",
+            "en": "Green salad (no dressing)"
+          },
+          "source": "catalogo"
+        }
+      ]
+    },
+    {
+      "id": "tres-golpes",
+      "title": {
+        "es": "Mangú con los tres golpes",
+        "en": "Mangú with the three classic sides"
+      },
+      "mealType": "desayuno",
+      "culinaryContextSource": "turismo",
+      "contextUse": "plato respaldado por fuente cultural; los pesos son del catálogo",
+      "ingredients": [
+        {
+          "foodId": "do-mangu",
+          "foodKey": "local:do-mangu",
+          "grams": 230,
+          "portion": {
+            "es": "1 taza",
+            "en": "1 cup"
+          },
+          "name": {
+            "es": "Mangú",
+            "en": "Mangú (mashed green plantains)"
+          },
+          "source": "catalogo"
+        },
+        {
+          "foodId": "do-salami-frito",
+          "foodKey": "local:do-salami-frito",
+          "grams": 20,
+          "portion": {
+            "es": "1 rueda",
+            "en": "1 slice"
+          },
+          "name": {
+            "es": "Salami dominicano frito",
+            "en": "Fried Dominican salami"
+          },
+          "source": "catalogo"
+        },
+        {
+          "foodId": "do-queso-frito",
+          "foodKey": "local:do-queso-frito",
+          "grams": 30,
+          "portion": {
+            "es": "1 lonja",
+            "en": "1 slice"
+          },
+          "name": {
+            "es": "Queso de freír frito",
+            "en": "Fried cheese (queso de freír)"
+          },
+          "source": "catalogo"
+        },
+        {
+          "foodId": "do-huevo-frito",
+          "foodKey": "local:do-huevo-frito",
+          "grams": 46,
+          "portion": {
+            "es": "1 huevo",
+            "en": "1 egg"
+          },
+          "name": {
+            "es": "Huevo frito",
+            "en": "Fried egg"
+          },
+          "source": "catalogo"
+        }
+      ]
+    },
+    {
+      "id": "mangu-con-huevo",
+      "title": {
+        "es": "Mangú con huevo y aguacate",
+        "en": "Mangú with egg and avocado"
+      },
+      "mealType": "desayuno",
+      "culinaryContextSource": "gobernacion",
+      "contextUse": "combinación editorial; la fuente de contexto no avala el plato exacto ni los pesos",
+      "ingredients": [
+        {
+          "foodId": "do-mangu",
+          "foodKey": "local:do-mangu",
+          "grams": 230,
+          "portion": {
+            "es": "1 taza",
+            "en": "1 cup"
+          },
+          "name": {
+            "es": "Mangú",
+            "en": "Mangú (mashed green plantains)"
+          },
+          "source": "catalogo"
+        },
+        {
+          "foodId": "b-huevo-hervido",
+          "foodKey": "local:b-huevo-hervido",
+          "grams": 50,
+          "portion": {
+            "es": "1 huevo",
+            "en": "1 egg"
+          },
+          "name": {
+            "es": "Huevo hervido",
+            "en": "Hard-boiled egg"
+          },
+          "source": "catalogo"
+        },
+        {
+          "foodId": "fr-aguacate",
+          "foodKey": "local:fr-aguacate",
+          "grams": 50,
+          "portion": {
+            "es": "1 tajada",
+            "en": "1 slice"
+          },
+          "name": {
+            "es": "Aguacate",
+            "en": "Avocado"
+          },
+          "source": "catalogo"
+        }
+      ]
+    },
+    {
+      "id": "sancocho-completo",
+      "title": {
+        "es": "Sancocho con arroz y aguacate",
+        "en": "Sancocho with rice and avocado"
+      },
+      "mealType": "almuerzo",
+      "culinaryContextSource": "gobernacion",
+      "contextUse": "combinación editorial; la fuente de contexto no avala el plato exacto ni los pesos",
+      "ingredients": [
+        {
+          "foodId": "do-sancocho",
+          "foodKey": "local:do-sancocho",
+          "grams": 450,
+          "portion": {
+            "es": "1 plato hondo",
+            "en": "1 bowl"
+          },
+          "name": {
+            "es": "Sancocho",
+            "en": "Sancocho (meat and root vegetable stew)"
+          },
+          "source": "catalogo"
+        },
+        {
+          "foodId": "do-arroz-blanco",
+          "foodKey": "local:do-arroz-blanco",
+          "grams": 158,
+          "portion": {
+            "es": "1 taza",
+            "en": "1 cup"
+          },
+          "name": {
+            "es": "Arroz blanco (con aceite)",
+            "en": "White rice (cooked with oil)"
+          },
+          "source": "catalogo"
+        },
+        {
+          "foodId": "fr-aguacate",
+          "foodKey": "local:fr-aguacate",
+          "grams": 50,
+          "portion": {
+            "es": "1 tajada",
+            "en": "1 slice"
+          },
+          "name": {
+            "es": "Aguacate",
+            "en": "Avocado"
+          },
+          "source": "catalogo"
+        }
+      ]
+    },
+    {
+      "id": "moro-con-pollo",
+      "title": {
+        "es": "Moro de guandules con pollo al horno",
+        "en": "Rice and pigeon peas with baked chicken"
+      },
+      "mealType": "almuerzo",
+      "culinaryContextSource": "familias",
+      "contextUse": "combinación editorial; la fuente de contexto no avala el plato exacto ni los pesos",
+      "ingredients": [
+        {
+          "foodId": "do-moro-guandules",
+          "foodKey": "local:do-moro-guandules",
+          "grams": 175,
+          "portion": {
+            "es": "1 taza",
+            "en": "1 cup"
+          },
+          "name": {
+            "es": "Moro de guandules",
+            "en": "Rice with pigeon peas (moro)"
+          },
+          "source": "catalogo"
+        },
+        {
+          "foodId": "do-pollo-horno",
+          "foodKey": "local:do-pollo-horno",
+          "grams": 110,
+          "portion": {
+            "es": "1 presa (sin hueso)",
+            "en": "1 piece (boneless)"
+          },
+          "name": {
+            "es": "Pollo al horno",
+            "en": "Roast chicken"
+          },
+          "source": "catalogo"
+        },
+        {
+          "foodId": "do-ensalada-verde",
+          "foodKey": "local:do-ensalada-verde",
+          "grams": 100,
+          "portion": {
+            "es": "1 porción",
+            "en": "1 serving"
+          },
+          "name": {
+            "es": "Ensalada verde (sin aderezo)",
+            "en": "Green salad (no dressing)"
+          },
+          "source": "catalogo"
+        }
+      ]
+    },
+    {
+      "id": "yuca-con-bacalao",
+      "title": {
+        "es": "Yuca hervida con bacalao",
+        "en": "Boiled cassava with codfish"
+      },
+      "mealType": "cena",
+      "culinaryContextSource": "familias",
+      "contextUse": "combinación editorial; la fuente de contexto no avala el plato exacto ni los pesos",
+      "ingredients": [
+        {
+          "foodId": "do-yuca-hervida",
+          "foodKey": "local:do-yuca-hervida",
+          "grams": 150,
+          "portion": {
+            "es": "1 porción",
+            "en": "1 serving"
+          },
+          "name": {
+            "es": "Yuca hervida",
+            "en": "Boiled cassava (yuca)"
+          },
+          "source": "catalogo"
+        },
+        {
+          "foodId": "do-bacalao-guisado",
+          "foodKey": "local:do-bacalao-guisado",
+          "grams": 110,
+          "portion": {
+            "es": "1/2 taza",
+            "en": "1/2 cup"
+          },
+          "name": {
+            "es": "Bacalao guisado",
+            "en": "Stewed salt cod"
+          },
+          "source": "catalogo"
+        }
+      ]
+    },
+    {
+      "id": "guineitos-huevo",
+      "title": {
+        "es": "Guineítos con huevo y aguacate",
+        "en": "Boiled green bananas with egg and avocado"
+      },
+      "mealType": "cena",
+      "culinaryContextSource": "familias",
+      "contextUse": "combinación editorial; la fuente de contexto no avala el plato exacto ni los pesos",
+      "ingredients": [
+        {
+          "foodId": "do-guineitos-hervidos",
+          "foodKey": "local:do-guineitos-hervidos",
+          "grams": 70,
+          "portion": {
+            "es": "1 guineíto",
+            "en": "1 green banana"
+          },
+          "name": {
+            "es": "Guineítos verdes hervidos",
+            "en": "Boiled green bananas"
+          },
+          "source": "catalogo"
+        },
+        {
+          "foodId": "b-huevo-hervido",
+          "foodKey": "local:b-huevo-hervido",
+          "grams": 50,
+          "portion": {
+            "es": "1 huevo",
+            "en": "1 egg"
+          },
+          "name": {
+            "es": "Huevo hervido",
+            "en": "Hard-boiled egg"
+          },
+          "source": "catalogo"
+        },
+        {
+          "foodId": "fr-aguacate",
+          "foodKey": "local:fr-aguacate",
+          "grams": 50,
+          "portion": {
+            "es": "1 tajada",
+            "en": "1 slice"
+          },
+          "name": {
+            "es": "Aguacate",
+            "en": "Avocado"
+          },
+          "source": "catalogo"
+        }
+      ]
+    },
+    {
+      "id": "pan-sobao-huevo",
+      "title": {
+        "es": "Pan sobao con huevo y café",
+        "en": "Dominican soft roll with egg and coffee"
+      },
+      "mealType": "desayuno",
+      "culinaryContextSource": "auditoria",
+      "contextUse": "combinación editorial; la fuente de contexto no avala el plato exacto ni los pesos",
+      "ingredients": [
+        {
+          "foodId": "do-pan-sobao",
+          "foodKey": "local:do-pan-sobao",
+          "grams": 60,
+          "portion": {
+            "es": "1 pan",
+            "en": "1 roll"
+          },
+          "name": {
+            "es": "Pan sobao",
+            "en": "Soft sweet bread roll (pan sobao)"
+          },
+          "source": "catalogo"
+        },
+        {
+          "foodId": "b-huevo-hervido",
+          "foodKey": "local:b-huevo-hervido",
+          "grams": 50,
+          "portion": {
+            "es": "1 huevo",
+            "en": "1 egg"
+          },
+          "name": {
+            "es": "Huevo hervido",
+            "en": "Hard-boiled egg"
+          },
+          "source": "catalogo"
+        },
+        {
+          "foodId": "dr-cafe-negro",
+          "foodKey": "local:dr-cafe-negro",
+          "grams": 60,
+          "portion": {
+            "es": "1 tacita",
+            "en": "1 small cup"
+          },
+          "name": {
+            "es": "Café sin azúcar",
+            "en": "Black coffee (unsweetened)"
+          },
+          "source": "catalogo"
+        }
+      ]
+    },
+    {
+      "id": "avena-pan",
+      "title": {
+        "es": "Avena caliente con pan de agua y huevo",
+        "en": "Warm oatmeal with water roll and egg"
+      },
+      "mealType": "desayuno",
+      "culinaryContextSource": "auditoria",
+      "contextUse": "combinación editorial; la fuente de contexto no avala el plato exacto ni los pesos",
+      "ingredients": [
+        {
+          "foodId": "dr-avena-caliente",
+          "foodKey": "local:dr-avena-caliente",
+          "grams": 240,
+          "portion": {
+            "es": "1 taza",
+            "en": "1 cup"
+          },
+          "name": {
+            "es": "Avena caliente (con leche y azúcar)",
+            "en": "Hot oat drink (with milk and sugar)"
+          },
+          "source": "catalogo"
+        },
+        {
+          "foodId": "do-pan-de-agua",
+          "foodKey": "local:do-pan-de-agua",
+          "grams": 60,
+          "portion": {
+            "es": "1 pan",
+            "en": "1 roll"
+          },
+          "name": {
+            "es": "Pan de agua",
+            "en": "Dominican water bread roll"
+          },
+          "source": "catalogo"
+        },
+        {
+          "foodId": "b-huevo-hervido",
+          "foodKey": "local:b-huevo-hervido",
+          "grams": 50,
+          "portion": {
+            "es": "1 huevo",
+            "en": "1 egg"
+          },
+          "name": {
+            "es": "Huevo hervido",
+            "en": "Hard-boiled egg"
+          },
+          "source": "catalogo"
+        }
+      ]
+    },
+    {
+      "id": "casabe-aguacate",
+      "title": {
+        "es": "Casabe con aguacate y lechosa",
+        "en": "Cassava flatbread with avocado and papaya"
+      },
+      "mealType": "merienda",
+      "culinaryContextSource": "casabe",
+      "contextUse": "combinación editorial; la fuente de contexto no avala el plato exacto ni los pesos",
+      "ingredients": [
+        {
+          "foodId": "do-casabe",
+          "foodKey": "local:do-casabe",
+          "grams": 25,
+          "portion": {
+            "es": "1 pedazo (1/8 de torta)",
+            "en": "1 piece (1/8 round)"
+          },
+          "name": {
+            "es": "Casabe",
+            "en": "Cassava bread (casabe)"
+          },
+          "source": "catalogo"
+        },
+        {
+          "foodId": "fr-aguacate",
+          "foodKey": "local:fr-aguacate",
+          "grams": 50,
+          "portion": {
+            "es": "1 tajada",
+            "en": "1 slice"
+          },
+          "name": {
+            "es": "Aguacate",
+            "en": "Avocado"
+          },
+          "source": "catalogo"
+        },
+        {
+          "foodId": "fr-lechosa",
+          "foodKey": "local:fr-lechosa",
+          "grams": 145,
+          "portion": {
+            "es": "1 taza en trozos",
+            "en": "1 cup, pieces"
+          },
+          "name": {
+            "es": "Lechosa",
+            "en": "Papaya"
+          },
+          "source": "catalogo"
+        }
+      ]
+    }
+  ],
+  "repeatYesterday": {
+    "label": {
+      "es": "Repetir ayer",
+      "en": "Repeat yesterday"
+    },
+    "source": "local diary",
+    "copy": [
+      "foodKey",
+      "grams",
+      "user-visible names"
+    ],
+    "destination": "misma comida de hoy, fecha local, visible y editable antes de guardar",
+    "ifEmpty": "no mostrar acción para esa comida",
+    "duplicates": "prevenir doble toque en una misma operación y nunca sobrescribir entradas existentes",
+    "snapshot": "si un alimento ya no resuelve su clave, conservar dato histórico en vista previa y pedir confirmar o sustituir; no asignar otro ID",
+    "scope": "no leer cuentas ajenas ni enviar a servidor"
+  }
+}

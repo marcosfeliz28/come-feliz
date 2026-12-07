@@ -1,0 +1,174 @@
+{
+  "punto": 81,
+  "base": "ae96eef090f4eed6d15d327ac57d96a89a9aadfb",
+  "estado": "propuesta_no_integrada",
+  "sources": {
+    "catalogo": "https://github.com/marcosfeliz28/come-feliz/blob/ae96eef090f4eed6d15d327ac57d96a89a9aadfb/src/data/foods-latam.ts",
+    "encargo": "https://github.com/marcosfeliz28/come-feliz/blob/ae96eef090f4eed6d15d327ac57d96a89a9aadfb/docs/PROPUESTA-PUNTOS-67-90-MACROS.md",
+    "auditoria": "https://github.com/marcosfeliz28/come-feliz/blob/ae96eef090f4eed6d15d327ac57d96a89a9aadfb/docs/AUDITORIA-MACROS-DISENO.md",
+    "turismo": "https://es.godominicanrepublic.com/planea-tu-viaje/preguntas-frecuentes/",
+    "gobernacion": "https://gobernaciondesantodomingo.gob.do/cultura/",
+    "familias": "https://www.fao.org/4/am025s/am025s00.htm",
+    "casabe": "https://mirex.gob.do/download/recetario-gastronomico-el-casabe-alimento-ancestral/",
+    "mapa": "https://github.com/marcosfeliz28/come-feliz/blob/ae96eef090f4eed6d15d327ac57d96a89a9aadfb/src/lib/foodPhotoMatch.ts",
+    "registroFotos": "https://github.com/marcosfeliz28/come-feliz/blob/ae96eef090f4eed6d15d327ac57d96a89a9aadfb/src/lib/foodPhotoIds.ts"
+  },
+  "timeMode": "Hora local del dispositivo; reducir a minutos desde medianoche y tratar inicio inclusivo, fin exclusivo. Cambiar categoría manualmente nunca limita el buscador ni bloquea registrar comida.",
+  "quietHours": "No sugerir por hora en bandas con mealType nulo, pero permitir elegir una comida. No emitir alertas.",
+  "filters": "Ordenar dentro de allowlist cuando existan metas y nutrientes válidos; sin meta usar orden editorial; no rellenar con denylist; aplicar preferencias/alergias conocidas sin declarar ningún alimento seguro.",
+  "windows": [
+    {
+      "id": "overnight",
+      "startMinute": 0,
+      "endMinute": 300,
+      "mealType": null,
+      "allow": [],
+      "deny": []
+    },
+    {
+      "id": "desayuno",
+      "startMinute": 300,
+      "endMinute": 630,
+      "mealType": "desayuno",
+      "allow": [
+        "do-mangu",
+        "do-huevo-frito",
+        "b-huevo-hervido",
+        "b-huevos-revueltos",
+        "dr-avena-caliente",
+        "do-pan-de-agua",
+        "do-pan-sobao",
+        "b-yogur-natural",
+        "fr-guineo-maduro",
+        "fr-lechosa"
+      ],
+      "deny": [
+        "do-chivo-guisado",
+        "do-camarones-guisados",
+        "la-ceviche",
+        "do-rabo-guisado",
+        "do-mondongo"
+      ]
+    },
+    {
+      "id": "merienda-am",
+      "startMinute": 630,
+      "endMinute": 690,
+      "mealType": "merienda",
+      "allow": [
+        "b-yogur-natural",
+        "b-yogur-griego",
+        "fr-guineo-maduro",
+        "fr-lechosa",
+        "fr-mango",
+        "do-casabe",
+        "fr-aguacate"
+      ],
+      "deny": [
+        "do-chivo-guisado",
+        "do-rabo-guisado",
+        "do-mondongo",
+        "la-ceviche"
+      ]
+    },
+    {
+      "id": "almuerzo",
+      "startMinute": 690,
+      "endMinute": 900,
+      "mealType": "almuerzo",
+      "allow": [
+        "do-arroz-blanco",
+        "do-habichuelas-rojas",
+        "do-pollo-guisado",
+        "do-sancocho",
+        "do-moro-guandules",
+        "do-res-guisada",
+        "do-ensalada-verde",
+        "do-chivo-guisado",
+        "do-camarones-guisados"
+      ],
+      "deny": []
+    },
+    {
+      "id": "merienda-pm",
+      "startMinute": 900,
+      "endMinute": 1080,
+      "mealType": "merienda",
+      "allow": [
+        "b-yogur-natural",
+        "b-yogur-griego",
+        "fr-guineo-maduro",
+        "fr-lechosa",
+        "fr-mango",
+        "do-casabe",
+        "fr-aguacate"
+      ],
+      "deny": [
+        "do-chivo-guisado",
+        "do-rabo-guisado",
+        "do-mondongo",
+        "la-ceviche"
+      ]
+    },
+    {
+      "id": "cena",
+      "startMinute": 1080,
+      "endMinute": 1320,
+      "mealType": "cena",
+      "allow": [
+        "do-ensalada-verde",
+        "do-pollo-horno",
+        "do-bacalao-guisado",
+        "do-yuca-hervida",
+        "do-guineitos-hervidos",
+        "b-huevo-hervido",
+        "do-camarones-guisados",
+        "b-tilapia"
+      ],
+      "deny": []
+    },
+    {
+      "id": "late",
+      "startMinute": 1320,
+      "endMinute": 1440,
+      "mealType": null,
+      "allow": [],
+      "deny": []
+    }
+  ],
+  "fixtures": [
+    {
+      "at": "07:30",
+      "expected": "desayuno",
+      "excluded": [
+        "do-chivo-guisado",
+        "do-camarones-guisados",
+        "la-ceviche"
+      ]
+    },
+    {
+      "at": "10:30",
+      "expected": "merienda"
+    },
+    {
+      "at": "11:30",
+      "expected": "almuerzo"
+    },
+    {
+      "at": "15:00",
+      "expected": "merienda"
+    },
+    {
+      "at": "18:00",
+      "expected": "cena"
+    },
+    {
+      "at": "22:00",
+      "expected": null
+    },
+    {
+      "at": "00:00",
+      "expected": null
+    }
+  ]
+}

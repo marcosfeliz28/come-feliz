@@ -1,0 +1,246 @@
+{
+  "punto": 86,
+  "base": "ae96eef090f4eed6d15d327ac57d96a89a9aadfb",
+  "estado": "propuesta_no_integrada",
+  "sources": {
+    "catalogo": "https://github.com/marcosfeliz28/come-feliz/blob/ae96eef090f4eed6d15d327ac57d96a89a9aadfb/src/data/foods-latam.ts",
+    "encargo": "https://github.com/marcosfeliz28/come-feliz/blob/ae96eef090f4eed6d15d327ac57d96a89a9aadfb/docs/PROPUESTA-PUNTOS-67-90-MACROS.md",
+    "auditoria": "https://github.com/marcosfeliz28/come-feliz/blob/ae96eef090f4eed6d15d327ac57d96a89a9aadfb/docs/AUDITORIA-MACROS-DISENO.md",
+    "turismo": "https://es.godominicanrepublic.com/planea-tu-viaje/preguntas-frecuentes/",
+    "gobernacion": "https://gobernaciondesantodomingo.gob.do/cultura/",
+    "familias": "https://www.fao.org/4/am025s/am025s00.htm",
+    "casabe": "https://mirex.gob.do/download/recetario-gastronomico-el-casabe-alimento-ancestral/",
+    "mapa": "https://github.com/marcosfeliz28/come-feliz/blob/ae96eef090f4eed6d15d327ac57d96a89a9aadfb/src/lib/foodPhotoMatch.ts",
+    "registroFotos": "https://github.com/marcosfeliz28/come-feliz/blob/ae96eef090f4eed6d15d327ac57d96a89a9aadfb/src/lib/foodPhotoIds.ts"
+  },
+  "local": [
+    {
+      "foodId": "do-mangu",
+      "foodKey": "local:do-mangu",
+      "name": {
+        "es": "Mangú",
+        "en": "Mangú (mashed green plantains)"
+      },
+      "defecto": "Foto por tipo víveres: en la miniatura parece pasta.",
+      "propuesta": "Puré mate de plátano verde majado, ligeramente texturado, cercano y sin tiras de pasta; la cebolla morada opcional va arriba y no domina.",
+      "prioridad": "P1",
+      "accion": "foto_propia",
+      "evidencia": [
+        "auditoria",
+        "mapa",
+        "registroFotos"
+      ],
+      "veredicto": "hallazgo documental A1/A2; reabrir capturas de la versión que se vaya a publicar, no implica nueva inspección de las fotos"
+    },
+    {
+      "foodId": "do-queso-frito",
+      "foodKey": "local:do-queso-frito",
+      "name": {
+        "es": "Queso de freír frito",
+        "en": "Fried cheese (queso de freír)"
+      },
+      "defecto": "Fallback lácteos: vaso de leche y queso crudo.",
+      "propuesta": "Una o dos lonjas de queso de freír con costra dorada irregular y centro blanco firme; sin vaso de leche ni queso crudo.",
+      "prioridad": "P1",
+      "accion": "foto_propia",
+      "evidencia": [
+        "auditoria",
+        "mapa",
+        "registroFotos"
+      ],
+      "veredicto": "hallazgo documental A1/A2; reabrir capturas de la versión que se vaya a publicar, no implica nueva inspección de las fotos"
+    },
+    {
+      "foodId": "do-guineitos-hervidos",
+      "foodKey": "local:do-guineitos-hervidos",
+      "name": {
+        "es": "Guineítos verdes hervidos",
+        "en": "Boiled green bananas"
+      },
+      "defecto": "Foto propia: se parecen a pepinillos.",
+      "propuesta": "Guineítos verdes pelados, hervidos, color crema apagado, puntas cortadas; sin cáscara, semillas grandes ni piel brillante.",
+      "prioridad": "P1",
+      "accion": "sustituir_foto_propia",
+      "evidencia": [
+        "auditoria",
+        "mapa",
+        "registroFotos"
+      ],
+      "veredicto": "hallazgo documental A1/A2; reabrir capturas de la versión que se vaya a publicar, no implica nueva inspección de las fotos"
+    },
+    {
+      "foodId": "do-concon",
+      "foodKey": "local:do-concon",
+      "name": {
+        "es": "Concón",
+        "en": "Concón (crispy rice from the pot bottom)"
+      },
+      "defecto": "Foto propia: parecen trozos de otro frito.",
+      "propuesta": "Costra delgada de arroz con granos adheridos y dorado desigual, en láminas; nada de cubos fritos o chips genéricos.",
+      "prioridad": "P1",
+      "accion": "sustituir_foto_propia",
+      "evidencia": [
+        "auditoria",
+        "mapa",
+        "registroFotos"
+      ],
+      "veredicto": "hallazgo documental A1/A2; reabrir capturas de la versión que se vaya a publicar, no implica nueva inspección de las fotos"
+    },
+    {
+      "foodId": "do-platano-verde-hervido",
+      "foodKey": "local:do-platano-verde-hervido",
+      "name": {
+        "es": "Plátano verde hervido",
+        "en": "Boiled green plantain"
+      },
+      "defecto": "Foto propia: aparenta pepinillos; auditoría nota que una fila USDA mostró sopa.",
+      "propuesta": "Trozos gruesos irregulares de plátano verde pelado y hervido, crema pálido y mate, sin cáscara ni caldo.",
+      "prioridad": "P1",
+      "accion": "sustituir_foto_propia",
+      "evidencia": [
+        "auditoria",
+        "mapa",
+        "registroFotos"
+      ],
+      "veredicto": "hallazgo documental A1/A2; reabrir capturas de la versión que se vaya a publicar, no implica nueva inspección de las fotos"
+    },
+    {
+      "foodId": "do-platano-maduro-hervido",
+      "foodKey": "local:do-platano-maduro-hervido",
+      "name": {
+        "es": "Plátano maduro hervido",
+        "en": "Boiled ripe plantain"
+      },
+      "defecto": "Foto propia: parece guineo crudo entero.",
+      "propuesta": "Trozos de plátano maduro hervido, pelado, color dorado suave, húmedos pero sin aceite visible ni costra frita; no usar plátano entero crudo.",
+      "prioridad": "P1",
+      "accion": "sustituir_foto_propia",
+      "evidencia": [
+        "auditoria",
+        "mapa",
+        "registroFotos"
+      ],
+      "veredicto": "hallazgo documental A1/A2; reabrir capturas de la versión que se vaya a publicar, no implica nueva inspección de las fotos"
+    },
+    {
+      "foodId": "do-dulce-leche-cortada",
+      "foodKey": "local:do-dulce-leche-cortada",
+      "name": {
+        "es": "Dulce de leche cortada",
+        "en": "Curdled milk fudge (dulce de leche cortada)"
+      },
+      "defecto": "Foto propia: parece sopa.",
+      "propuesta": "Cuajada granular visible en porción pequeña de postre, tono crema/caramelo suave, almíbar discreto; sin caldo dominante.",
+      "prioridad": "P2",
+      "accion": "sustituir_foto_propia",
+      "evidencia": [
+        "auditoria",
+        "mapa",
+        "registroFotos"
+      ],
+      "veredicto": "hallazgo documental A1/A2; reabrir capturas de la versión que se vaya a publicar, no implica nueva inspección de las fotos"
+    },
+    {
+      "foodId": "do-locrio-pollo",
+      "foodKey": "local:do-locrio-pollo",
+      "name": {
+        "es": "Locrio de pollo",
+        "en": "Dominican chicken and rice (locrio)"
+      },
+      "defecto": "Foto propia indistinguible del locrio de salami según la auditoría.",
+      "propuesta": "Arroz sazonado cocido con presas o trozos inequívocos de pollo; sin ruedas de salami.",
+      "prioridad": "P2",
+      "accion": "comparar_par_y_rehacer_si_confunde",
+      "evidencia": [
+        "auditoria",
+        "mapa",
+        "registroFotos"
+      ],
+      "veredicto": "hallazgo documental A1/A2; reabrir capturas de la versión que se vaya a publicar, no implica nueva inspección de las fotos"
+    },
+    {
+      "foodId": "do-locrio-salami",
+      "foodKey": "local:do-locrio-salami",
+      "name": {
+        "es": "Locrio de salami",
+        "en": "Rice with salami (locrio)"
+      },
+      "defecto": "Foto propia indistinguible del locrio de pollo según la auditoría.",
+      "propuesta": "Arroz sazonado cocido con medias ruedas identificables de salami dominicano, sin piezas de pollo ni salsa que las oculte.",
+      "prioridad": "P2",
+      "accion": "comparar_par_y_rehacer_si_confunde",
+      "evidencia": [
+        "auditoria",
+        "mapa",
+        "registroFotos"
+      ],
+      "veredicto": "hallazgo documental A1/A2; reabrir capturas de la versión que se vaya a publicar, no implica nueva inspección de las fotos"
+    }
+  ],
+  "usda": {
+    "defecto": "Plátano verde hervido · USDA mostró sopa en A1; el informe no registra el FoodData Central ID de esa pantalla.",
+    "evidence": "Auditoría A1; no inventar ID. Al repetir, registrar key, categoría, preparación, asset/método y captura de la build.",
+    "propuesta": "No reutilizar fotos de grupo en filas USDA. Mostrar icono neutro de grupo, sin representar otro plato. Mantener solo fotografías exactas con ID y preparación revisados (p. ej. arroz blanco simple o huevo frito verificados en el mapa). Icono no implica foto ni nombre nutricional.",
+    "matchAudit": "Revisar casos gen: con group y los vacíos en el mapa antes de aprobar; revisar en Hoy, buscador y ficha.",
+    "groupKeysCandidates": [
+      {
+        "foodKey": "gen:US174285",
+        "currentImageKind": "beans",
+        "group": "legumes",
+        "decision": "icono_neutro_propuesto; no es error visual probado individualmente"
+      },
+      {
+        "foodKey": "gen:US175194",
+        "currentImageKind": "beans",
+        "group": "legumes",
+        "decision": "icono_neutro_propuesto; no es error visual probado individualmente"
+      },
+      {
+        "foodKey": "gen:US2706503",
+        "currentImageKind": "meat",
+        "group": "stewedMeat",
+        "decision": "icono_neutro_propuesto; no es error visual probado individualmente"
+      },
+      {
+        "foodKey": "gen:US173905",
+        "currentImageKind": "oats",
+        "group": "oats",
+        "decision": "icono_neutro_propuesto; no es error visual probado individualmente"
+      },
+      {
+        "foodKey": "gen:US746782",
+        "currentImageKind": "dairy",
+        "group": "dairy",
+        "decision": "icono_neutro_propuesto; no es error visual probado individualmente"
+      },
+      {
+        "foodKey": "gen:US2705755",
+        "currentImageKind": "dairy",
+        "group": "dairy",
+        "decision": "icono_neutro_propuesto; no es error visual probado individualmente"
+      },
+      {
+        "foodKey": "gen:US172223",
+        "currentImageKind": "dairy",
+        "group": "dairy",
+        "decision": "icono_neutro_propuesto; no es error visual probado individualmente"
+      }
+    ]
+  },
+  "style": {
+    "look": "Foto realista de comida dominicana, plato neutro claro y fondo mate cálido uniforme, vista 45°, luz suave, sin bebida ni guarnición ajena a la ficha.",
+    "acceptance": [
+      "Preparación correcta y reconocible al reducir a 56 px",
+      "Misma foto y ficha en Hoy, buscador y detalle",
+      "Sin confundir el alimento local con otro USDA",
+      "Encuadre centrado; recorte 1:1 de miniatura y comprobación en modo claro/oscuro",
+      "Atribución y derechos verificados antes de usar imágenes de terceros"
+    ]
+  },
+  "spendGate": {
+    "generadas": 0,
+    "gastoCreditos": 0,
+    "cotizacion": "No solicitada. Solo cotizar la tanda exacta después de que Claude seleccione casos que requieren reemplazo; confirmar importe y autorización antes de generar.",
+    "authorization": "Requiere visto bueno de Claude y autorización de Marcos para cualquier gasto."
+  }
+}
