@@ -116,7 +116,7 @@ function ToolRow({
       {/* A 56 cell for every row, so the texts line up whether the leading mark is an approved object picture or an icon tile. */}
       <View style={{ width: 56, height: 56, alignItems: 'center', justifyContent: 'center' }}>
         {image ? (
-          <Image accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 56, height: 56 }} />
+          <Image resizeMethod="resize" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 56, height: 56 }} />
         ) : (
           <View style={{ width: 44, height: 44, borderRadius: radius.lg, backgroundColor: active ? c.primary : c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}>
             <Ionicons name={icon} size={22} color={active ? c.onPrimary : c.primary} />

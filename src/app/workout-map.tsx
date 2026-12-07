@@ -151,7 +151,7 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
           onPress={back}
           style={{ minHeight: 48, minWidth: 48, flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start' }}
         >
-          <Ionicons name="chevron-back" size={22} color={c.edMint} accessible={false} />
+          <Ionicons name="chevron-back" size={22} color={c.edMint} accessible={false} importantForAccessibility="no" />
           <Text style={{ color: c.edMint, fontSize: font.body, fontWeight: '700' }}>{w.back}</Text>
         </Pressable>
         <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.page, fontWeight: '700', fontFamily: font.display }}>{w.title}</Text>
@@ -254,7 +254,7 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
             })}
           >
             <Text style={{ color: c.text, fontSize: font.body, flex: 1 }}>{exercise.name[locale]}</Text>
-            <Ionicons name="chevron-forward" size={20} color={c.edMint} accessible={false} />
+            <Ionicons name="chevron-forward" size={20} color={c.edMint} accessible={false} importantForAccessibility="no" />
           </Pressable>
         ))}
       </View>

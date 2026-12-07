@@ -79,7 +79,7 @@ export function Sw15BodyMap({ side, selected, onSelect }: Props) {
     <View onLayout={({ nativeEvent }) => setWidth(nativeEvent.layout.width)}
       style={{ alignSelf: 'center', width: '100%', maxWidth: 500, height }}>
       <View style={{ position: 'absolute', alignSelf: 'center', top: topFigure, width: figure, height: figure * 2, borderRadius: 16, overflow: 'hidden', backgroundColor: '#F7F2EC' }}>
-      <Image
+      <Image resizeMethod="resize"
         source={FRAMES[side]}
         resizeMode="contain"
         accessible={false}

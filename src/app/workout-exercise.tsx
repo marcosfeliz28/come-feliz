@@ -151,6 +151,7 @@ function ExerciseDetail({
   const logButton = (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={showLog ? copy.closeLog : copy.log}
       accessibilityState={{ expanded: showLog }}
       onPress={() => setShowLog((open) => !open)}
       style={({ pressed }) => ({
@@ -159,7 +160,7 @@ function ExerciseDetail({
         backgroundColor: c.primary, opacity: pressed ? 0.86 : 1,
       })}
     >
-      <Ionicons name={showLog ? 'chevron-up-outline' : 'create-outline'} color={c.onPrimary} size={22} accessible={false} />
+      <Ionicons name={showLog ? 'chevron-up-outline' : 'create-outline'} color={c.onPrimary} size={22} accessible={false} importantForAccessibility="no" />
       <Text style={{ color: c.onPrimary, fontSize: font.body, fontWeight: '700', flexShrink: 1 }}>{showLog ? copy.closeLog : copy.log}</Text>
     </Pressable>
   );
@@ -255,7 +256,7 @@ function ExerciseDetail({
             borderRadius: 12, backgroundColor: pressed || isFavorite ? c.primarySoft : c.surface,
           })}
         >
-          <Ionicons name={isFavorite ? 'star' : 'star-outline'} color={c.primary} size={21} accessible={false} />
+          <Ionicons name={isFavorite ? 'star' : 'star-outline'} color={c.primary} size={21} accessible={false} importantForAccessibility="no" />
           <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600', flexShrink: 1 }}>{favoriteLabel}</Text>
         </Pressable>
         {favorites.error ? <Small>{copy.favoriteError}</Small> : !favorites.owner && !favorites.pending && <Small>{copy.favoriteUnavailable}</Small>}

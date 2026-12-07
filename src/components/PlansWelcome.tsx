@@ -81,7 +81,7 @@ function WelcomePhoto() {
   const size = width < D1_COMPACT_BELOW ? 'compact' : 'large';
   return (
     <View accessible={false} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={{ width: '100%', maxWidth: 440, alignSelf: 'center', aspectRatio: D1_RATIO[size] }}>
-      <Image
+      <Image resizeMethod="resize"
         testID="welcome-d1-photo"
         source={D1_CAMINATA[light ? 'light' : 'dark'][size]}
         accessible={false}

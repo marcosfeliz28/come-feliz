@@ -43,7 +43,7 @@ export function ZoneCards({ counts, onSelect }: { counts: Record<TrainingZone, n
             })}
           >
             <View style={{ width: '100%', aspectRatio: 4 / 3, backgroundColor: c.surfaceAlt }}>
-              <Image source={PHOTOS[zone]} accessible={false} resizeMode="cover" style={{ width: '100%', height: '100%' }} />
+              <Image resizeMethod="resize" source={PHOTOS[zone]} accessible={false} resizeMode="cover" style={{ width: '100%', height: '100%' }} />
             </View>
             <View style={{ padding: spacing.md, gap: 2 }}>
               <Text

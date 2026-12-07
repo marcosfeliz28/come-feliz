@@ -113,9 +113,14 @@ describe.each(['dark', 'light'] as const)('editorial a11y (%s)', (mode) => {
     expect(labels(r)).toContain('Retos. Próximamente');
   });
 
-  test('system setting row says its state in words', () => {
+  test('system setting row is one switch stop: named by its text, with its state and the words in the hint (D3)', () => {
     const r = render(<SystemSettingRow icon="moon-outline" title="Modo oscuro" hint="Sigue el teléfono" on stateLabel="Activado" />);
-    expect(labels(r)).toContain('Modo oscuro: Activado. Sigue el teléfono');
+    const row = r.root.findAll((n) => typeof n.type === 'string' && n.props.accessibilityRole === 'switch' && n.props.accessible === true);
+    expect(row).toHaveLength(1);
+    expect(row[0].props.accessibilityLabel).toBe('Modo oscuro');
+    expect(row[0].props.accessibilityState).toEqual({ checked: true, disabled: true });
+    expect(row[0].props.accessibilityHint).toBe('Activado. Sigue el teléfono');
+    expect(r.root.findAll((n) => n.props.importantForAccessibility === 'no-hide-descendants' && n.props.accessibilityLabel !== undefined)).toHaveLength(0);
   });
 });
 

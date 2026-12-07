@@ -271,7 +271,7 @@ function BadgeCard({ badge }: { badge: Badge }) {
       }}
     >
       {/* Earned: the photograph in full color. Not yet: the same photograph faded and desaturated (the text below says the state). */}
-      <Image
+      <Image resizeMethod="resize"
         source={BADGE_PHOTOS[badge.id]}
         accessible={false}
         accessibilityElementsHidden

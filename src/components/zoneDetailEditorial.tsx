@@ -202,7 +202,7 @@ function ExerciseTile({ exercise, locale }: { exercise: OwnExercise; locale: 'es
     >
       <View style={{ width: 48, height: 48, borderRadius: 12, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
         {thumb ? (
-          <Image source={thumb} accessible={false} resizeMode="contain" style={{ width: '100%', height: '100%', backgroundColor: c.edTile }} />
+          <Image resizeMethod="resize" source={thumb} accessible={false} resizeMode="contain" style={{ width: '100%', height: '100%', backgroundColor: c.edTile }} />
         ) : (
           <Ionicons name="barbell-outline" size={35} color={c.text} />
         )}
@@ -301,7 +301,7 @@ export function ZoneDetailScreen({ zone, onBack, onBrowseCatalog }: { zone: Deta
           style={{ position: 'absolute', top: spot.top, ...edge, width: size, height: size, borderRadius: size / 2, overflow: 'hidden', borderWidth: 2, borderColor: '#F7F5F1', backgroundColor: '#F7F1E7', alignItems: 'center', justifyContent: 'center' }}
         >
           {art.medallion ? (
-            <Image
+            <Image resizeMethod="resize"
               source={art.medallion}
               accessible={false}
               resizeMode="cover"

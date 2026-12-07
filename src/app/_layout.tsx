@@ -1,10 +1,10 @@
 import '../i18n';
 
-import { DarkTheme, DefaultTheme, router, Stack, ThemeProvider, usePathname } from 'expo-router';
+import { DarkTheme, DefaultTheme, router, Stack, ThemeProvider, usePathname, type Href } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import * as SystemUI from 'expo-system-ui';
 import { StatusBar } from 'expo-status-bar';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Appearance, BackHandler, Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -20,6 +20,7 @@ import { clearStaleExports } from '../lib/files';
 import { migrateIntakeDraft } from '../lib/intakeDraftSecure';
 import { expireUndoCopy } from '../lib/undoRetention';
 import { listenChatPushTaps, openLastChatPushTap } from '../lib/chatPush';
+import { samePath, takeStartupLink } from '../lib/startupLink';
 import { useApp } from '../store/app';
 import { AppHeader } from '../components/AppHeader';
 import { AppNavigationShell } from '../components/AppNavigationShell';
@@ -131,6 +132,22 @@ export default function RootLayout() {
 
   // The only listener of taps on «Marcos te respondió»: a tap while the app runs opens the chat (or the coach tab for a plan).
   useEffect(() => (hasProfile && FEATURES.chat ? listenChatPushTaps() : undefined), [hasProfile]);
+
+  // A link opened while the app was starting (QA 40 D1): held by +native-intent until the root Stack is mounted with its
+  // final key (diary loaded and session identity known; the re-key resets the Stack to Inicio), then opened over Inicio.
+  const pathnameRef = useRef(pathname);
+  useEffect(() => {
+    pathnameRef.current = pathname;
+  }, [pathname]);
+  const navigatorSettled = ready && activeAppUserId !== undefined;
+  useEffect(() => {
+    if (!navigatorSettled) return;
+    const timer = setTimeout(() => {
+      const href = takeStartupLink();
+      if (href && !samePath(href, pathnameRef.current)) router.push(href as Href);
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [navigatorSettled]);
 
   // A tap that started the app from closed: once the app is ready, the same screen opens (src/lib/chatPush.ts).
   useEffect(() => {

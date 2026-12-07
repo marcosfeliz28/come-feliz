@@ -82,7 +82,7 @@ const CategoryTile = memo(function CategoryTile({ category, name, count, a11y, s
       {/* The design's thumbnail: 13 radius, hairline border and the soft drop shadow (0 1 0 line, 0 3 6 shadow). */}
       <View style={{ width: size, height: size, borderRadius: 13, boxShadow: `0 1px 0 ${c.edBorder}, 0 3px 6px ${isLight ? '#183E3320' : '#00000055'}` }}>
         {photo ? (
-          <Image
+          <Image resizeMethod="resize"
             accessible={false}
             source={large ? photo.large : photo.small}
             style={{ width: size, height: size, borderRadius: 13, borderWidth: 1, borderColor: c.edBorder, backgroundColor: c.edChart }}

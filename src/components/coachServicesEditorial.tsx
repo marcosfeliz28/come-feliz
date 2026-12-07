@@ -228,12 +228,12 @@ export function ListRow({ icon, photo, photoTile = false, photoBare = false, tit
         {photo && photoTile ? (
           // Cream tile in light (approved mockup); in dark a cream square read as a white box on the phone (PC, 30 Nov), so it takes the soft dark surface.
           <View style={{ width: 56, height: 56, borderRadius: 16, backgroundColor: dark ? c.surfaceAlt : '#F7F5F1', borderWidth: 1, borderColor: c.edBorder, alignItems: 'center', justifyContent: 'center' }}>
-            <Image source={photo} accessible={false} resizeMode="contain" style={{ width: 43, height: 43 }} />
+            <Image resizeMethod="resize" source={photo} accessible={false} resizeMode="contain" style={{ width: 43, height: 43 }} />
           </View>
         ) : photo && photoBare ? (
-          <Image source={photo} accessible={false} resizeMode="contain" style={{ width: 52, height: 52 }} />
+          <Image resizeMethod="resize" source={photo} accessible={false} resizeMode="contain" style={{ width: 52, height: 52 }} />
         ) : photo ? (
-          <Image source={photo} accessible={false} style={{ width: 56, height: 56, borderRadius: 14 }} />
+          <Image resizeMethod="resize" source={photo} accessible={false} style={{ width: 56, height: 56, borderRadius: 14 }} />
         ) : (
           <Svg width={30} height={30} viewBox="0 0 34 34">
             <Path d={ICONS[icon]} stroke={c.edPeach} strokeWidth={1.8} fill="none" strokeLinecap="round" strokeLinejoin="round" />

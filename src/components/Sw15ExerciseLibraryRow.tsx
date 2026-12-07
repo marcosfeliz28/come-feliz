@@ -51,16 +51,16 @@ export function Sw15ExerciseLibraryRow({
         style={{ width: 52, height: 52, borderRadius: 12, justifyContent: 'center', alignItems: 'center', overflow: 'hidden', backgroundColor: c.primarySoft }}
       >
         {image ? (
-          <Image source={image} accessible={false} resizeMode="cover" style={{ width: 52, height: 52 }} />
+          <Image resizeMethod="resize" source={image} accessible={false} resizeMode="cover" style={{ width: 52, height: 52 }} />
         ) : (
-          <Ionicons name="barbell-outline" size={22} color={c.primary} accessible={false} />
+          <Ionicons name="barbell-outline" size={22} color={c.primary} accessible={false} importantForAccessibility="no" />
         )}
       </View>
       <View style={{ flex: 1, gap: 3 }}>
         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{name}</Text>
         <Text style={{ color: c.textMuted, fontSize: Math.max(16, font.small), lineHeight: Math.max(20, font.small + 4) }}>{details}</Text>
       </View>
-      <Ionicons name="chevron-forward" size={18} color={c.primary} accessible={false} />
+      <Ionicons name="chevron-forward" size={18} color={c.primary} accessible={false} importantForAccessibility="no" />
     </Pressable>
   );
 }

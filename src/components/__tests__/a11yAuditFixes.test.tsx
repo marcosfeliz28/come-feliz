@@ -46,13 +46,21 @@ describe('switches (Hoy, Ajustes)', () => {
     const { w, h } = reach(SWITCH_HIT_SLOP, 40, 20);
     expect(w).toBeGreaterThanOrEqual(44);
     expect(h).toBeGreaterThanOrEqual(44);
-    expect(sw.props.accessibilityLabel).toBe('Terminé de anotar este día');
+    // One TalkBack stop (D3): the row carries the name and the checked state; the native switch is hidden.
+    expect(sw.props.importantForAccessibility).toBe('no-hide-descendants');
+    const row = r.root.findAll((n) => typeof n.type === 'string' && n.props.accessibilityRole === 'switch' && n.props.accessible === true);
+    expect(row).toHaveLength(1);
+    expect(row[0].props.accessibilityLabel).toBe('Terminé de anotar este día');
+    expect(row[0].props.accessibilityState).toEqual({ checked: true });
     expect(sw.props.style).toBeUndefined(); // the drawn size is not touched
   });
 
-  it('the read-only switches of Ajustes are named with their row label', async () => {
+  it('the read-only switches of Ajustes are one stop named with their row label', async () => {
     const r = await render(<SystemSettingRow icon="moon-outline" title="Modo oscuro" hint="Se cambia en los ajustes de tu teléfono" on={false} stateLabel="Desactivado" />);
-    expect(r.root.findByType(Switch).props.accessibilityLabel).toBe('Modo oscuro');
+    const row = r.root.findAll((n) => typeof n.type === 'string' && n.props.accessibilityRole === 'switch' && n.props.accessible === true);
+    expect(row.map((n) => n.props.accessibilityLabel)).toEqual(['Modo oscuro']);
+    expect(row[0].props.accessibilityState).toEqual({ checked: false, disabled: true });
+    expect(r.root.findByType(Switch).props.accessibilityLabel).toBeUndefined();
     expect(r.root.findByType(Switch).props.disabled).toBe(true);
   });
 });

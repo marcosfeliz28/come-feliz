@@ -88,7 +88,7 @@ export default function LogScreen() {
         })}
       >
         <View style={{ width: 64, alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch', borderRightWidth: 1, borderRightColor: c.edBorder, marginVertical: 14 }}>
-          <Image source={MEAL_ART[m]} style={{ width: 52, height: 52 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
+          <Image resizeMethod="resize" source={MEAL_ART[m]} style={{ width: 52, height: 52 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
         </View>
         <View style={{ flex: 1, paddingVertical: 12, paddingLeft: 14, gap: 2 }}>
           <Text style={[{ color: c.text }, edType('label')]}>{name}</Text>
@@ -153,7 +153,7 @@ export default function LogScreen() {
               style={({ pressed }) => ({ borderRadius: ED.cardRadius, ...relief('neutral', pressed, light) })}
             >
               <EdCard style={{ flexDirection: bigText ? 'column' : 'row', alignItems: bigText ? 'flex-start' : 'center', gap: bigText ? 8 : 16, minHeight: 72, paddingVertical: 12 }}>
-                <Image source={r.art} style={{ width: 48, height: 48 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
+                <Image resizeMethod="resize" source={r.art} style={{ width: 48, height: 48 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
                 <CardTitle style={bigText ? { alignSelf: 'stretch' } : { flex: 1 }}>{r.title}</CardTitle>
                 {!bigText && <Ionicons name="chevron-forward" size={24} color={c.text} accessibilityElementsHidden importantForAccessibility="no" />}
               </EdCard>
@@ -169,7 +169,7 @@ export default function LogScreen() {
               accessibilityLabel={`${t('editorial.mealsTodayEmpty')} ${t('editorial.addFood')}`}
               style={({ pressed }) => ({ minHeight: 130, borderRadius: ED.cardRadius, backgroundColor: c.edTile, alignItems: 'center', justifyContent: 'center', gap: 8, padding: ED.pad, opacity: pressed ? 0.8 : 1 })}
             >
-              <Image source={MEAL_ART[meal]} style={{ width: 72, height: 72 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
+              <Image resizeMethod="resize" source={MEAL_ART[meal]} style={{ width: 72, height: 72 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
               <Text style={[{ color: c.text, textAlign: 'center' }, edType('body')]}>{t('editorial.mealsTodayEmpty')}</Text>
             </Pressable>
           ) : (

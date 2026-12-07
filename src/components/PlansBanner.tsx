@@ -25,7 +25,7 @@ export function PlansBanner() {
     [{ text: badge, size: font.meta, tracking: 1.6 }],
     fontScale,
   );
-  const art = <Image source={ART} accessible={false} style={{ width: 96, height: 48, borderRadius: 8 }} resizeMode="contain" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />;
+  const art = <Image resizeMethod="resize" source={ART} accessible={false} style={{ width: 96, height: 48, borderRadius: 8 }} resizeMode="contain" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />;
   const chevron = <Ionicons name="chevron-forward" size={20} color={galaxy.textMuted} />;
   return (
     <Pressable

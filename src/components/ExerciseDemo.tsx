@@ -77,7 +77,7 @@ function DemoBox({ children }: { children: ReactNode }) {
 }
 
 function Poster({ media }: { media: ExerciseMedia }) {
-  return <Image source={media.poster} resizeMode="contain" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }} accessible={false} />;
+  return <Image resizeMethod="resize" source={media.poster} resizeMode="contain" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }} accessible={false} />;
 }
 
 /** Mounted only for the active demo; «Retry» mounts a fresh player. */

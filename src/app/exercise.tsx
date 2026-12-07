@@ -146,7 +146,7 @@ export default function ExerciseScreen() {
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md }}>
             {mapped.map((m) => (
               <View key={m} style={{ width: 96, alignItems: 'center', gap: 4 }}>
-                <Image source={muscleImage(m)} style={{ width: 88, height: 88 }} resizeMode="contain" accessible={false} />
+                <Image resizeMethod="resize" source={muscleImage(m)} style={{ width: 88, height: 88 }} resizeMode="contain" accessible={false} />
                 <Text style={{ color: galaxy.text, fontSize: font.small, fontWeight: '700', textAlign: 'center' }}>{label('muscles', m)}</Text>
               </View>
             ))}

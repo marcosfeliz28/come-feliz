@@ -137,7 +137,7 @@ export function LeadCell({ image, children }: { image?: ImageSourcePropType; chi
   return (
     <View style={{ width: LEAD_CELL, height: image ? LEAD_CELL : undefined, alignItems: 'center', justifyContent: 'center' }}>
       {image ? (
-        <Image
+        <Image resizeMethod="resize"
           accessible={false}
           accessibilityElementsHidden
           importantForAccessibility="no-hide-descendants"
@@ -155,7 +155,7 @@ export function LeadCell({ image, children }: { image?: ImageSourcePropType; chi
 /** A decorative object picture of `size` dp (hidden from screen readers; the text label always sits next to it). */
 export function DecorImage({ source, size = LEAD_CELL }: { source: ImageSourcePropType; size?: number }) {
   return (
-    <Image
+    <Image resizeMethod="resize"
       accessible={false}
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
@@ -269,7 +269,9 @@ export function Button({ title, onPress, variant = 'primary', icon, image, loadi
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel}
+      // The visible title is the spoken name: without it Android joins the icon glyph and the text, and TalkBack reads
+      // «, Registrar» with a leading comma (QA 39/41 D1).
+      accessibilityLabel={accessibilityLabel ?? title}
       accessibilityState={{ disabled: !!inactive, busy: !!loading }}
       onPress={onPress}
       disabled={inactive}
@@ -299,7 +301,7 @@ export function Button({ title, onPress, variant = 'primary', icon, image, loadi
         <ActivityIndicator color={fg} />
       ) : (
         <>
-          {image ? <DecorImage source={image} size={32} /> : icon && <Ionicons name={icon} size={small ? 18 : 20} color={fg} />}
+          {image ? <DecorImage source={image} size={32} /> : icon && <Ionicons name={icon} size={small ? 18 : 20} color={fg} accessible={false} accessibilityElementsHidden importantForAccessibility="no" />}
           <Text style={{ color: fg, fontSize: small ? font.small + 1 : font.body, fontWeight: '700', flexShrink: 1, textAlign: 'center' }}>{title}</Text>
         </>
       )}
@@ -333,7 +335,7 @@ export function IconButton({
       hitSlop={4}
       style={({ pressed }) => ({ minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
     >
-      <Ionicons name={icon} size={size} color={disabled ? c.border : (color ?? c.primary)} />
+      <Ionicons name={icon} size={size} color={disabled ? c.border : (color ?? c.primary)} accessible={false} importantForAccessibility="no" />
     </Pressable>
   );
 }
@@ -402,7 +404,7 @@ export function Field({ label, error, suffix, containerStyle, style, icon, iconN
           gap: spacing.sm,
         }}
       >
-        {iconNode ?? (icon ? <Ionicons name={icon} size={20} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" /> : null)}
+        {iconNode ?? (icon ? <Ionicons name={icon} size={20} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" accessible={false} /> : null)}
         <TextInput
           placeholderTextColor={c.textMuted}
           style={[{ flex: 1, minWidth: 0, color: c.text, fontSize: font.body, paddingVertical: spacing.md, minHeight: 48 }, NO_WEB_OUTLINE, style]}
@@ -543,12 +545,12 @@ export function OptionCard({
         backgroundColor: selected ? c.primarySoft : c.surface,
       }}
     >
-      {image ? <DecorImage source={image} size={56} /> : icon && <Ionicons name={icon} size={24} color={selected ? c.primary : c.textMuted} />}
+      {image ? <DecorImage source={image} size={56} /> : icon && <Ionicons name={icon} size={24} color={selected ? c.primary : c.textMuted} accessible={false} importantForAccessibility="no" />}
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
         {subtitle && <Text style={{ color: c.textMuted, fontSize: font.small }}>{subtitle}</Text>}
       </View>
-      <Ionicons name={selected ? 'radio-button-on' : 'radio-button-off'} size={22} color={selected ? c.primary : c.textMuted} />
+      <Ionicons name={selected ? 'radio-button-on' : 'radio-button-off'} size={22} color={selected ? c.primary : c.textMuted} accessible={false} importantForAccessibility="no" />
     </Pressable>
   );
 }
@@ -578,7 +580,7 @@ export function ListRow({
 }) {
   const c = useColors();
   const cell = useContext(LeadCellContext) || !!image;
-  const lead = iconNode ?? (icon && <Ionicons name={icon} size={22} color={iconColor ?? c.primary} />);
+  const lead = iconNode ?? (icon && <Ionicons name={icon} size={22} color={iconColor ?? c.primary} accessible={false} importantForAccessibility="no" />);
   // Enlarged text: a long name («Estiramiento de pantorrilla en pared») gets four lines instead of being cut at two. A subtitle gets two more (at 320 the goals' numbers need three).
   const lines = useTextScale() > 1.15 ? 4 : 2;
   const dense = useDense();
@@ -609,7 +611,7 @@ export function ListRow({
         ) : null}
       </View>
       {right}
-      {chevron && <Ionicons name="chevron-forward" size={18} color={c.textMuted} />}
+      {chevron && <Ionicons name="chevron-forward" size={18} color={c.textMuted} accessible={false} importantForAccessibility="no" />}
     </Pressable>
   );
 }
@@ -636,16 +638,34 @@ export function SwitchRow({
 }) {
   const c = useColors();
   const cell = useContext(LeadCellContext) || !!image;
-  const mark = icon && <Ionicons name={icon} size={22} color={c.primary} />;
+  const mark = icon && <Ionicons name={icon} size={22} color={c.primary} accessible={false} importantForAccessibility="no" />;
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.md }}>
+    // One stop for TalkBack (QA 39/41 D3): the whole row is the switch (name = its text, state = checked) and toggles on a
+    // double tap; the native Switch stays the visible, touchable control but is hidden from the accessibility tree.
+    <Pressable
+      accessible
+      accessibilityRole="switch"
+      accessibilityLabel={title}
+      accessibilityHint={subtitle}
+      accessibilityState={{ checked: value }}
+      onPress={() => onValueChange(!value)}
+      style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.md }}
+    >
       {cell ? <LeadCell image={image}>{mark}</LeadCell> : mark}
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ color: c.text, fontSize: font.body }}>{title}</Text>
         {subtitle ? <Text style={{ color: c.textMuted, fontSize: font.small }}>{subtitle}</Text> : null}
       </View>
-      <Switch value={value} onValueChange={onValueChange} trackColor={{ true: c.primary, false: c.border }} {...SWITCH_THUMB} hitSlop={SWITCH_HIT_SLOP} accessibilityLabel={title} accessibilityHint={subtitle} />
-    </View>
+      <Switch
+        value={value}
+        onValueChange={onValueChange}
+        trackColor={{ true: c.primary, false: c.border }}
+        {...SWITCH_THUMB}
+        hitSlop={SWITCH_HIT_SLOP}
+        accessible={false}
+        importantForAccessibility="no-hide-descendants"
+      />
+    </Pressable>
   );
 }
 
@@ -703,7 +723,7 @@ export function Chip({
         ...relief(selected && strong ? 'forest' : 'neutral', pressed, light),
       })}
     >
-      {iconNode ?? (icon && <Ionicons name={icon} size={18} color={selected ? fg : c.primary} />)}
+      {iconNode ?? (icon && <Ionicons name={icon} size={18} color={selected ? fg : c.primary} accessible={false} importantForAccessibility="no" />)}
       <Text style={{ flexShrink: 1, color: fg, fontSize: font.small + 1, fontWeight: selected ? '700' : '500' }}>{label}</Text>
     </Pressable>
   );
@@ -743,7 +763,7 @@ export function EmptyState({
   return (
     <View style={{ alignItems: 'center', gap: spacing.md, paddingVertical: spacing.xxl, paddingHorizontal: spacing.md }}>
       {object ? (
-        <Image
+        <Image resizeMethod="resize"
           accessible={false}
           accessibilityElementsHidden
           importantForAccessibility="no-hide-descendants"
@@ -756,7 +776,7 @@ export function EmptyState({
           importantForAccessibility="no-hide-descendants"
           style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}
         >
-          <Ionicons name={icon} size={30} color={c.brand} />
+          <Ionicons name={icon} size={30} color={c.brand} accessible={false} importantForAccessibility="no" />
         </View>
       )}
       {title ? (
@@ -784,7 +804,7 @@ export function ErrorNote({ text, onRetry, retryLabel }: { text: string; onRetry
       style={{ gap: spacing.md, padding: spacing.lg, borderRadius: radius.xl, borderWidth: 1, borderColor: c.danger, backgroundColor: c.surface }}
     >
       <View style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' }}>
-        <Ionicons name="alert-circle-outline" size={22} color={c.danger} accessibilityElementsHidden importantForAccessibility="no" />
+        <Ionicons name="alert-circle-outline" size={22} color={c.danger} accessibilityElementsHidden importantForAccessibility="no" accessible={false} />
         <Text style={{ flex: 1, color: c.text, fontSize: font.body, lineHeight: Math.round(font.body * 1.45) }}>{text}</Text>
       </View>
       {onRetry && retryLabel ? <Button title={retryLabel} icon="refresh" variant="secondary" small onPress={onRetry} /> : null}
@@ -827,13 +847,13 @@ export function InfoNote({
       {image ? (
         <DecorImage source={image} />
       ) : (
-        <Ionicons name={icon} size={24} color={tone === 'peach' ? c.primary : c.brand} accessibilityElementsHidden importantForAccessibility="no" />
+        <Ionicons name={icon} size={24} color={tone === 'peach' ? c.primary : c.brand} accessibilityElementsHidden importantForAccessibility="no" accessible={false} />
       )}
       <View style={{ flex: 1, gap: 2, alignSelf: image ? 'center' : undefined }}>
         {title ? <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text> : null}
         <Text style={{ color: c.textMuted, fontSize: font.small, lineHeight: Math.round(font.small * 1.45) }}>{text}</Text>
       </View>
-      {onPress ? <Ionicons name="chevron-forward" size={18} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" /> : null}
+      {onPress ? <Ionicons name="chevron-forward" size={18} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" accessible={false} /> : null}
     </View>
   );
   if (!onPress) return body;
@@ -885,7 +905,7 @@ export function StatusPill({ label, icon, tone = 'peach' }: { label: string; ico
         paddingVertical: 4,
       }}
     >
-      {icon ? <Ionicons name={icon} size={14} color={fg} accessibilityElementsHidden importantForAccessibility="no" /> : null}
+      {icon ? <Ionicons name={icon} size={14} color={fg} accessibilityElementsHidden importantForAccessibility="no" accessible={false} /> : null}
       <Text style={{ color: fg, fontSize: font.small, fontWeight: '700' }}>{label}</Text>
     </View>
   );

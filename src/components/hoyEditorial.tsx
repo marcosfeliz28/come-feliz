@@ -521,7 +521,7 @@ export function NutritionCard({ entries, onMeal }: { entries: LogEntry[]; onMeal
                   : { flex: 1, minHeight: 104, borderRadius: ED_RADIUS.field, backgroundColor: c.edTile, alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 10, paddingHorizontal: 2, opacity: pressed ? 0.8 : 1 }
               }
             >
-              <Image source={MEAL_ART[meal]} style={{ width: 48, height: 48 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
+              <Image resizeMethod="resize" source={MEAL_ART[meal]} style={{ width: 48, height: 48 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
               <Text numberOfLines={stacked ? 2 : 1} adjustsFontSizeToFit={!stacked} minimumFontScale={0.9} style={[{ color: c.text }, edType('label'), stacked && { flex: 1 }]}>
                 {name}
               </Text>

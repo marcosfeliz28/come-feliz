@@ -51,7 +51,7 @@ export function OwnExerciseMedia({ id, label }: { id: string; label: string }) {
     // Reduce motion: only the still of the video, no player.
     return (
       <Card style={{ gap: spacing.sm }}>
-        <Image source={media.poster} resizeMode="contain" accessible={false} style={{ width: '100%', height: 'auto', aspectRatio: 16 / 9, borderRadius: 12, backgroundColor: c.surfaceAlt }} />
+        <Image resizeMethod="resize" source={media.poster} resizeMode="contain" accessible={false} style={{ width: '100%', height: 'auto', aspectRatio: 16 / 9, borderRadius: 12, backgroundColor: c.surfaceAlt }} />
       </Card>
     );
   }
@@ -61,7 +61,7 @@ export function OwnExerciseMedia({ id, label }: { id: string; label: string }) {
       <View style={{ flexDirection: 'row', gap: spacing.sm }}>
         {[pair.start, pair.end].map((pose, i) => (
           <View key={i} style={{ flex: 1 }}>
-            <Image source={pose.source} resizeMode="contain" accessible={false} style={{ width: '100%', height: 'auto', aspectRatio: pose.aspectRatio, borderRadius: 12, backgroundColor: c.surfaceAlt }} />
+            <Image resizeMethod="resize" source={pose.source} resizeMode="contain" accessible={false} style={{ width: '100%', height: 'auto', aspectRatio: pose.aspectRatio, borderRadius: 12, backgroundColor: c.surfaceAlt }} />
           </View>
         ))}
       </View>

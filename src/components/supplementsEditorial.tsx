@@ -250,7 +250,7 @@ export function SuppPhoto({ source, caption }: { source: ImageSourcePropType; ca
   return (
     <View style={{ marginBottom: 22 }}>
       <View style={{ overflow: 'hidden', borderRadius: 17, backgroundColor: c.edChart, width: side, height: side }}>
-        <Image accessible={false} source={source} resizeMode="contain" style={{ width: side, height: side }} />
+        <Image resizeMethod="resize" accessible={false} source={source} resizeMode="contain" style={{ width: side, height: side }} />
       </View>
       <Meta style={{ marginTop: 7, lineHeight: sz(22) }}>{caption}</Meta>
     </View>

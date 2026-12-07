@@ -67,7 +67,7 @@ export const FoodArt = memo(function FoodArt({
       style={[{ width, height: h, borderRadius: rounded, overflow: 'hidden', backgroundColor: '#F1E7D6' }, style]}
     >
       {source && !failed.has(id) ? (
-        <Image
+        <Image resizeMethod="resize"
           source={source}
           accessible={false}
           style={{ width, height: h }}

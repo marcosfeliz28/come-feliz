@@ -56,7 +56,7 @@ export function BackPhotoRow({ exercise, locale, first, compact }: { exercise: O
         accessible={false}
         style={{ width: photoW, height: photoH, borderRadius: 11, overflow: 'hidden', borderWidth: 1, borderColor: c.edBorder, backgroundColor: V21_PHOTO_BG, alignItems: 'center', justifyContent: 'center' }}
       >
-        <Image source={ESPALDA_V21_THUMBS[exercise.id]!} accessible accessibilityLabel={pose} resizeMode="contain" style={{ width: '100%', height: '100%' }} />
+        <Image resizeMethod="resize" source={ESPALDA_V21_THUMBS[exercise.id]!} accessible accessibilityLabel={pose} resizeMode="contain" style={{ width: '100%', height: '100%' }} />
       </View>
       <View style={{ flex: 1, flexShrink: 1, minWidth: 0 }}>
         <Text {...({ lang: locale } as object)} style={[{ color: c.text }, edType('label'), { fontSize: 17, lineHeight: 20, fontWeight: '700', flexShrink: 1, minWidth: 0 }, ROW_NAME_WRAP]}>{name}</Text>

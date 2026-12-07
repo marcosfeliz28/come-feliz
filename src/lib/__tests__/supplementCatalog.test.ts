@@ -1,6 +1,8 @@
 /// <reference types="jest" />
 import batch01 from '../../data/supplements/batch-01.json';
-import { allSupplements, BATCHES, loadCatalog, readCatalog, supplementById } from '../supplementCatalog';
+import { allSupplements, loadCatalog, readCatalog, supplementById, supplementBatches } from '../supplementCatalog';
+
+const BATCHES = supplementBatches();
 
 /** Same value with object keys sorted, so key order does not matter. */
 const canon = (v: unknown): unknown =>
@@ -99,5 +101,18 @@ describe('supplementCatalog', () => {
     const cat = loadCatalog([{ name: 'objeto', data: { supplements: batch01 } }]);
     expect(cat.list.length).toBe(0);
     expect(cat.skipped).toEqual(['objeto']);
+  });
+});
+
+describe('lazy catalog (memory, QA 39 A1)', () => {
+  it('does not read any batch when the module is only imported', () => {
+    jest.isolateModules(() => {
+      const read = jest.fn(() => []);
+      jest.doMock('../../data/supplements/batch-01.json', () => { read(); return []; });
+      const mod = require('../supplementCatalog') as typeof import('../supplementCatalog');
+      expect(read).not.toHaveBeenCalled();
+      mod.supplementBatches();
+      expect(read).toHaveBeenCalledTimes(1);
+    });
   });
 });

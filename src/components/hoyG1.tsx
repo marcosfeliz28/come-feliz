@@ -159,7 +159,7 @@ export function HoyG1Top({
           setBox((b) => (b && b.w === w && b.h === h ? b : { w, h }));
         }}
         style={{ minHeight, backgroundColor: HERO_GREEN, overflow: 'hidden', justifyContent: 'space-between', paddingTop: insets.top + (compact ? 12 : 16), paddingBottom: G1_SIZES.overlap + 12 }}>
-        <Image source={G2_PHOTO} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" resizeMode="cover" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, width: box?.w ?? '100%', height: box?.h ?? minHeight }} />
+        <Image resizeMethod="resize" source={G2_PHOTO} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" resizeMode="cover" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, width: box?.w ?? '100%', height: box?.h ?? minHeight }} />
         <HeroShade width={box?.w ?? width} height={box?.h ?? minHeight} />
         <View style={{ flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', paddingLeft: compact ? 16 : 20, paddingRight: compact ? 12 : 16, columnGap: 8 }}>
           <Text

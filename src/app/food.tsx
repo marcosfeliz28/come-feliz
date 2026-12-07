@@ -292,7 +292,7 @@ export default function FoodScreen() {
       />
       {/* The product's own photo, the app's photo or a drawing of the kind of food: never its portion. */}
       {food.imageUrl ? (
-        <Image source={{ uri: food.imageUrl }} accessible={false} resizeMode="contain" style={{ width: '100%', height: 168, borderRadius: radius.xl, backgroundColor: c.surface }} />
+        <Image resizeMethod="resize" source={{ uri: food.imageUrl }} accessible={false} resizeMode="contain" style={{ width: '100%', height: 168, borderRadius: radius.xl, backgroundColor: c.surface }} />
       ) : (
         <View style={{ gap: spacing.xs }}>
           <FoodArt kind={foodArtFor({ name: food.name, group: catalogFood?.quality?.group })} photo={photo} width={heroWidth} height={150} rounded={radius.xl} />

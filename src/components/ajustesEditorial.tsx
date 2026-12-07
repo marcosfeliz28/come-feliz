@@ -106,7 +106,7 @@ export function SettingsRow({
       {cell ? (
         <View style={{ width: 56, height: 56, alignItems: 'center', justifyContent: 'center' }}>
           {image ? (
-            <Image accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 56, height: 56 }} />
+            <Image resizeMethod="resize" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 56, height: 56 }} />
           ) : (
             <Ionicons name={icon} size={28} color={c.text} />
           )}
@@ -146,17 +146,21 @@ export function SystemSettingRow({
   const light = useIsLight();
   return (
     <View
+      // One stop for TalkBack (QA 39/41 D3): the row is the switch, named by its text, with its state; the native Switch
+      // below is hidden and carries no name of its own, so the name is not heard twice.
       accessible
-      accessibilityLabel={`${title}: ${stateLabel}. ${hint}`}
-      accessibilityRole="text"
+      accessibilityLabel={title}
+      accessibilityHint={`${stateLabel}. ${hint}`}
+      accessibilityRole="switch"
+      accessibilityState={{ checked: on, disabled: true }}
       style={{ minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 8, borderBottomWidth: last ? 0 : StyleSheet.hairlineWidth, borderBottomColor: c.edBorder }}
     >
       {image ? (
         <View style={{ width: 56, height: 56, alignItems: 'center', justifyContent: 'center' }}>
-          <Image accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 56, height: 56 }} />
+          <Image resizeMethod="resize" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 56, height: 56 }} />
         </View>
       ) : (
-        <Ionicons name={icon} size={28} color={c.text} />
+        <Ionicons name={icon} size={28} color={c.text} accessible={false} importantForAccessibility="no" />
       )}
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={[{ color: c.text }, edType('label')]}>{title}</Text>
@@ -165,7 +169,6 @@ export function SystemSettingRow({
       <Switch
         value={on}
         disabled
-        accessibilityLabel={title}
         accessible={false}
         importantForAccessibility="no-hide-descendants"
         trackColor={{ true: c.edMint, false: light ? c.edBorder : c.edTile }}

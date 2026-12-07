@@ -285,7 +285,7 @@ export function QuickTiles({ quick }: { quick: { label: string; onPress: () => v
         >
           {q.art ? (
             // The approved 3D object (decorative): the label below is the button's name.
-            <Image source={q.art} style={{ width: 56, height: 56 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
+            <Image resizeMethod="resize" source={q.art} style={{ width: 56, height: 56 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
           ) : q.icon ? (
             <Ionicons name={q.icon} size={26} color={c.primary} />
           ) : null}
@@ -407,7 +407,7 @@ export function MealRow({
             importantForAccessibility="no-hide-descendants"
             style={{ width: thumb, height: thumb, borderRadius: radius.lg, backgroundColor: c.primarySoft, alignItems: 'center', justifyContent: 'center' }}
           >
-            <Image source={MEAL_ART[meal]} style={{ width: 52, height: 52 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
+            <Image resizeMethod="resize" source={MEAL_ART[meal]} style={{ width: 52, height: 52 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
           </View>
         ) : (
           <FoodArt kind={mealArtFor(entries)} photo={mealPhotoFor(entries)} width={thumb} rounded={radius.lg} />

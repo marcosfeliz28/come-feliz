@@ -80,7 +80,7 @@ export default function TrainingScreen() {
           paddingHorizontal: 12, paddingVertical: 8, gap: 10, flexDirection: 'row', alignItems: 'center', opacity: pressed ? 0.7 : 1,
         })}
       >
-        <Ionicons name={tile.icon} size={20} color={c.primary} accessible={false} />
+        <Ionicons name={tile.icon} size={20} color={c.primary} accessible={false} importantForAccessibility="no" />
         <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
           <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
           {hint && <Text style={{ color: c.text, fontSize: font.body }}>{hint}</Text>}

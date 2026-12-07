@@ -301,7 +301,7 @@ export function GoalsCard({ onPress }: { onPress: () => void }) {
         <Text style={[{ color: c.edMuted, marginTop: 3 }, edType('body'), { lineHeight: 23 }]}>{t('editorial.goalsText')}</Text>
         <EdButton title={t('editorial.goalsAction')} tone="peach" onPress={onPress} accessibilityHint={t('editorial.goalsHint')} style={{ marginTop: 12, marginBottom: -3 }} />
       </View>
-      <Image
+      <Image resizeMethod="resize"
         source={GOALS_PHOTO}
         accessible={false}
         accessibilityElementsHidden

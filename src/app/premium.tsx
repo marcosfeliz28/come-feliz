@@ -132,7 +132,7 @@ export default function PremiumScreen() {
         return (
           // As on board 5: the icon on the left; name with its status (or price) on the right, and the benefits under them.
           <Card key={plan} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md }}>
-            <Image
+            <Image resizeMethod="resize"
               source={PLAN_PHOTOS[plan]}
               accessible={false}
               accessibilityElementsHidden

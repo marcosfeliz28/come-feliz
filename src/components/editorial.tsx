@@ -119,7 +119,7 @@ export function EdIconButton({ icon, label, onPress, image }: { icon: keyof type
       style={({ pressed }) => ({ width: 48, height: 48, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
     >
       {image ? (
-        <Image accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 40, height: 40 }} />
+        <Image resizeMethod="resize" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 40, height: 40 }} />
       ) : (
         <Ionicons name={icon} size={28} color={c.text} />
       )}
@@ -190,7 +190,7 @@ export function CoverPhoto({ source, ratio, focusX = 0.5, focusY = 0.5, style }:
       onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
       style={[StyleSheet.absoluteFill, { backgroundColor: c.edTile, overflow: 'hidden' }, style]}
     >
-      {img && <Image source={source} accessible={false} resizeMode="stretch" style={{ position: 'absolute', ...img }} />}
+      {img && <Image resizeMethod="resize" source={source} accessible={false} resizeMode="stretch" style={{ position: 'absolute', ...img }} />}
     </View>
   );
 }

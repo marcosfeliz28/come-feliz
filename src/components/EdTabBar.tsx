@@ -190,7 +190,9 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
               minHeight: 48,
               marginHorizontal: 1,
               marginVertical: 2,
-              paddingHorizontal: 8,
+              // The highlighted state draws a 2 dp border inside the fixed width: the padding gives those 2 dp back so
+              // «Más» keeps the same 32 dp of text room as the plain state (QA 41: «M…» on Ajustes at Normal).
+              paddingHorizontal: moreSelected || moreOpen ? 6 : 8,
               borderRadius: 14,
               borderWidth: moreSelected || moreOpen ? 2 : 0,
               borderColor: moreSelected || moreOpen ? c.edPeach : 'transparent',

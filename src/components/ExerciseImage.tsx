@@ -68,7 +68,7 @@ export function ExerciseImage({ id, size, playing = false, frame = 1, radius = 1
     // The whole 16:9 frame, no crop of head, feet or equipment. Android needs height: 'auto' with aspectRatio.
     return (
       <View style={{ width: size, borderRadius: radius, overflow: 'hidden', backgroundColor: DRAWING_BG }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        <Image source={poster} resizeMode="contain" accessible={false} style={{ width: '100%', height: 'auto', aspectRatio: POSTER_RATIO }} />
+        <Image resizeMethod="resize" source={poster} resizeMode="contain" accessible={false} style={{ width: '100%', height: 'auto', aspectRatio: POSTER_RATIO }} />
       </View>
     );
   }
@@ -82,11 +82,11 @@ export function ExerciseImage({ id, size, playing = false, frame = 1, radius = 1
         <Ionicons name="body-outline" size={size * 0.45} color={galaxy.card} />
       ) : moving ? (
         <>
-          <Image source={frames[0]} style={box} accessible={false} />
+          <Image resizeMethod="resize" source={frames[0]} style={box} accessible={false} />
           <Animated.Image source={frames[1]} style={{ ...box, position: 'absolute', opacity: fade }} accessible={false} />
         </>
       ) : (
-        <Image source={frames[Math.min(frame, frames.length - 1)]} style={box} accessible={false} />
+        <Image resizeMethod="resize" source={frames[Math.min(frame, frames.length - 1)]} style={box} accessible={false} />
       )}
     </View>
   );

@@ -6,5 +6,5 @@ import { exerciseThumb } from '../lib/exerciseThumb';
 export function ExerciseThumb({ id, size = 56 }: { id: string; size?: number }) {
   const source = exerciseThumb(id);
   if (!source) return null;
-  return <Image source={source} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: size, height: size, borderRadius: 12 }} />;
+  return <Image resizeMethod="resize" source={source} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: size, height: size, borderRadius: 12 }} />;
 }
