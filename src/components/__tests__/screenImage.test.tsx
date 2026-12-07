@@ -3,15 +3,32 @@
  * the current one in the Stack, and every screen while another app covers this one, let their bitmaps go.
  */
 import { NavigationContext } from 'expo-router/react-navigation';
-import type { ReactNode } from 'react';
-import { AppState, Image, type AppStateStatus } from 'react-native';
+import type { ReactElement, ReactNode } from 'react';
+import { AppState, Image, Platform, type AppStateStatus } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 
-import { BLUR_RELEASE_DELAY_MS, heavyMediaReleased, LEAVE_WAIT_MS, withHeavyMediaReleased } from '../../lib/heavyMedia';
+import { BLUR_RELEASE_DELAY_MS, heavyMediaReleased, LAUNCH_DELAY_MS, LEAVE_WAIT_MS, withHeavyMediaReleased } from '../../lib/heavyMedia';
 import { ScreenImage } from '../ScreenImage';
 import { Sw15BodyMap } from '../Sw15BodyMap';
 
 jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({ __esModule: true, default: () => 'light' }));
+
+// The gating is Android only (on iOS and the web ScreenImage is a plain Image: last test).
+beforeEach(() => {
+  jest.replaceProperty(Platform, 'OS', 'android');
+});
+// Every tree is unmounted after its test, so no later release re-renders it outside act().
+let mounted: ReactTestRenderer[] = [];
+function mount(element: ReactElement): ReactTestRenderer {
+  const renderer = create(element);
+  mounted.push(renderer);
+  return renderer;
+}
+afterEach(() => {
+  act(() => mounted.forEach((renderer) => renderer.unmount()));
+  mounted = [];
+  jest.restoreAllMocks();
+});
 
 type Listener = () => void;
 
@@ -54,7 +71,7 @@ describe('ScreenImage', () => {
   it('outside a navigator (tests, previews) it is a plain Image', () => {
     let renderer!: ReactTestRenderer;
     act(() => {
-      renderer = create(<ScreenImage source={PHOTO} accessible={false} style={{ width: 40, height: 40 }} />);
+      renderer = mount(<ScreenImage source={PHOTO} accessible={false} style={{ width: 40, height: 40 }} />);
     });
     expect(images(renderer)).toHaveLength(1);
     expect(images(renderer)[0].props.source).toBe(PHOTO);
@@ -64,7 +81,7 @@ describe('ScreenImage', () => {
     const screen = fakeScreen();
     let renderer!: ReactTestRenderer;
     act(() => {
-      renderer = create(inScreen(screen, <ScreenImage source={PHOTO} accessible={false} style={{ width: 40, height: 80 }} />));
+      renderer = mount(inScreen(screen, <ScreenImage source={PHOTO} accessible={false} style={{ width: 40, height: 80 }} />));
     });
     expect(images(renderer)).toHaveLength(1);
 
@@ -81,6 +98,7 @@ describe('ScreenImage', () => {
     expect(images(renderer)).toHaveLength(1);
 
     act(() => renderer.unmount());
+    mounted = mounted.filter((item) => item !== renderer);
     expect(screen.listenerCount()).toBe(0);
   });
 
@@ -88,7 +106,7 @@ describe('ScreenImage', () => {
     const screen = fakeScreen();
     let renderer!: ReactTestRenderer;
     act(() => {
-      renderer = create(inScreen(screen, <ScreenImage source={PHOTO} accessible={false} />));
+      renderer = mount(inScreen(screen, <ScreenImage source={PHOTO} accessible={false} />));
     });
     act(() => screen.blur());
     act(() => jest.advanceTimersByTime(100));
@@ -101,7 +119,7 @@ describe('ScreenImage', () => {
     const screen = fakeScreen(false);
     let renderer!: ReactTestRenderer;
     act(() => {
-      renderer = create(inScreen(screen, <ScreenImage source={PHOTO} accessible={false} />));
+      renderer = mount(inScreen(screen, <ScreenImage source={PHOTO} accessible={false} />));
     });
     expect(images(renderer)).toHaveLength(0);
   });
@@ -116,7 +134,7 @@ describe('the body map atlas', () => {
     const onSelect = jest.fn();
     let renderer!: ReactTestRenderer;
     act(() => {
-      renderer = create(inScreen(screen, <Sw15BodyMap side="front" onSelect={onSelect} />));
+      renderer = mount(inScreen(screen, <Sw15BodyMap side="front" onSelect={onSelect} />));
     });
     const atlas = () => images(renderer).filter((node) => node.props.resizeMethod === 'resize');
     expect(atlas()).toHaveLength(1);
@@ -125,8 +143,7 @@ describe('the body map atlas', () => {
     expect(atlas()).toHaveLength(0);
     act(() => screen.focus());
     expect(atlas()).toHaveLength(1);
-    act(() => renderer.unmount());
-  });
+      });
 });
 
 describe('withHeavyMediaReleased (PDF viewer, file picker, share sheet)', () => {
@@ -134,28 +151,33 @@ describe('withHeavyMediaReleased (PDF viewer, file picker, share sheet)', () => 
     const screen = fakeScreen();
     let renderer!: ReactTestRenderer;
     act(() => {
-      renderer = create(inScreen(screen, <ScreenImage source={PHOTO} accessible={false} />));
+      renderer = mount(inScreen(screen, <ScreenImage source={PHOTO} accessible={false} />));
     });
+    jest.useFakeTimers();
     let finish: (value: string) => void = () => undefined;
-    let seenWhileOpen: number | undefined;
+    let started = false;
     let pending!: Promise<string>;
     await act(async () => {
       pending = withHeavyMediaReleased(() => new Promise<string>((resolve) => {
+        started = true;
         finish = resolve;
       }));
     });
-    seenWhileOpen = images(renderer).length;
+    // Released at once, and the other app is only started once that has been drawn.
     expect(heavyMediaReleased()).toBe(true);
-    expect(seenWhileOpen).toBe(0);
+    expect(images(renderer)).toHaveLength(0);
+    expect(started).toBe(false);
+    await act(async () => jest.advanceTimersByTime(LAUNCH_DELAY_MS));
+    expect(started).toBe(true);
 
     await act(async () => {
       finish('picked');
       expect(await pending).toBe('picked');
     });
+    jest.useRealTimers();
     expect(heavyMediaReleased()).toBe(false);
     expect(images(renderer)).toHaveLength(1);
-    act(() => renderer.unmount());
-  });
+      });
 
   it('restores them when the launch fails', async () => {
     await expect(withHeavyMediaReleased(() => Promise.reject(new Error('no viewer')))).rejects.toThrow('no viewer');
@@ -190,7 +212,9 @@ describe('withHeavyMediaReleased (PDF viewer, file picker, share sheet)', () => 
     };
 
     it('keeps the images released while the viewer covers the app, until it is back in the foreground', async () => {
-      await withHeavyMediaReleased(async () => undefined, { untilReturn: true });
+      const launched = withHeavyMediaReleased(async () => undefined, { untilReturn: true });
+      await act(async () => jest.advanceTimersByTime(LAUNCH_DELAY_MS));
+      await launched;
       expect(heavyMediaReleased()).toBe(true);
       await act(async () => emit('background'));
       await act(async () => jest.advanceTimersByTime(LEAVE_WAIT_MS * 5));
@@ -201,10 +225,37 @@ describe('withHeavyMediaReleased (PDF viewer, file picker, share sheet)', () => 
     });
 
     it('restores them if nothing covered the app after all', async () => {
-      await withHeavyMediaReleased(async () => undefined, { untilReturn: true });
+      const launched = withHeavyMediaReleased(async () => undefined, { untilReturn: true });
+      await act(async () => jest.advanceTimersByTime(LAUNCH_DELAY_MS));
+      await launched;
       expect(heavyMediaReleased()).toBe(true);
       await act(async () => jest.advanceTimersByTime(LEAVE_WAIT_MS));
       expect(heavyMediaReleased()).toBe(false);
     });
+  });
+});
+
+describe('iOS and the web', () => {
+  it('draw every image whatever the focus: the screen underneath shows during the swipe back', async () => {
+    jest.replaceProperty(Platform, 'OS', 'ios');
+    jest.useFakeTimers();
+    const screen = fakeScreen();
+    let renderer!: ReactTestRenderer;
+    act(() => {
+      renderer = mount(inScreen(screen, <ScreenImage source={PHOTO} accessible={false} />));
+    });
+    act(() => screen.blur());
+    act(() => jest.advanceTimersByTime(BLUR_RELEASE_DELAY_MS * 2));
+    expect(images(renderer)).toHaveLength(1);
+    // No wait before the share sheet either.
+    let launched = false;
+    await act(async () => {
+      await withHeavyMediaReleased(async () => {
+        launched = true;
+      });
+    });
+    expect(launched).toBe(true);
+    expect(images(renderer)).toHaveLength(1);
+    jest.useRealTimers();
   });
 });

@@ -73,7 +73,8 @@ sus imágenes decodificadas, y Fresco solo puede soltar de su caché los bitmaps
    Es idempotente (comentario `@generated withLowMemoryRelief`) y falla con un error claro si la plantilla de Expo cambia,
    en vez de saltarse el cambio. Prueba: `src/lib/__tests__/lowMemoryRelief.test.ts` (sobre la plantilla del SDK 57);
    `scripts/check-qa-config.cjs` comprueba que está en las cuatro variantes.
-2. **`ScreenImage`** (`src/components/ScreenImage.tsx`, `src/lib/heavyMedia.ts`). Las 46 imágenes del paquete con
+2. **`ScreenImage`** (`src/components/ScreenImage.tsx`, `src/lib/heavyMedia.ts`), **solo en Android** (en iOS la
+   pantalla de debajo se ve al deslizar hacia atrás, y ni iOS ni la web tienen este problema). Las 46 imágenes del paquete con
    `resizeMethod="resize"` (mapa corporal, fotos y miniaturas de ejercicios, listas de zonas, fotos editoriales, de comida
    y de suplementos) se dibujan solo mientras se pueden ver. Si no, queda una caja vacía con el mismo estilo (nada se
    mueve) y el bitmap se suelta:
@@ -83,18 +84,24 @@ sus imágenes decodificadas, y Fresco solo puede soltar de su caché los bitmaps
      selector de archivos de la restauración (`files.ts`, `pickJsonFile`) y las hojas de compartir (`files.ts`,
      `chatFiles.ts`, `share.tsx`, `progress-photos.tsx`). El visor de PDF se abre en su propia tarea y la llamada vuelve en
      seguida, así que ahí las imágenes siguen soltadas hasta que la app vuelve al primer plano (o 2 s si nada la tapó).
+     La otra app se abre 80 ms después de soltarlas: Fabric deja de aplicar cambios a las vistas nativas en cuanto la
+     actividad se pausa (`FabricUIManager.onHostPause`), así que hay que dibujar el cambio antes. Efecto visible: las
+     fotos de la pantalla actual desaparecen un instante antes de abrirse el visor, y con la hoja de compartir (que se
+     abre encima, con la app aún visible) se ven cajas vacías mientras está abierta.
    Así, cuando llega `onTrimMemory(UI_HIDDEN)`, casi ningún bitmap está en uso y la caché se vacía de verdad.
    Pruebas: `src/components/__tests__/screenImage.test.tsx` (la imagen y el atlas del mapa se desmontan al perder el foco
    y vuelven al recuperarlo; se sueltan con el visor abierto). Las pruebas de accesibilidad revisan también `<ScreenImage>`.
 
 **Lo que no se hizo, y por qué:**
 
-- **Caché de bitmaps más pequeña.** React Native sí deja pasar una configuración (`PackageList(this, MainPackageConfig(…))`),
+- **Caché de bitmaps más pequeña (limitación principal).** React Native sí deja pasar una configuración (`PackageList(this, MainPackageConfig(…))`),
   pero la suya (`FrescoModule.getDefaultConfigBuilder`) pide un `ReactContext`, que no existe aún en
   `MainApplication`, y usa un `ReactOkHttpNetworkFetcher` interno. Una configuración hecha a mano perdería
   `DownsampleMode.AUTO` (del que depende `resizeMethod="resize"`), el XML binario y las cookies. Sin compilar aquí, no
-  compensa. Consecuencia: en primer plano la caché puede seguir creciendo hasta su máximo (≈ ¼ del heap de Java); lo que
-  baja es la memoria con la app tapada, que es cuando Android la cierra.
+  compensa. Tampoco hay forma de vaciar la caché desde JS. Consecuencia: **la fila «después, en Hoy» del encargo 44
+  (307 MB en primer plano) puede seguir casi igual**: los bitmaps soltados quedan en la caché de Fresco hasta su máximo
+  (≈ ¼ del heap de Java) mientras la app está delante. Lo que baja es la memoria con la app tapada (visor, selector), que
+  es cuando Android la cierra.
 - **`freezeOnBlur` / `detachInactiveScreens`.** `detachInactiveScreens` es del Stack de JS y de las pestañas; aquí todo es
   Stack nativo y no hay `Tabs`. `freezeOnBlur` solo detiene los renders de las pantallas de debajo, no libera memoria, y
   congelaría la pantalla justo antes del render que suelta sus imágenes (los 600 ms de `ScreenImage`). Se deja apagado.
@@ -123,8 +130,9 @@ adb shell dumpsys meminfo $PKG | grep -E 'TOTAL (PSS|RSS)'
    dibujarse 0,6 s después de salir, pero en primer plano siguen en la caché de Fresco hasta su máximo, así que aquí
    puede bajar poco: lo que importa es el paso 3.
 3. Con la app en Hoy, pulsa Inicio del teléfono y espera 2–3 s (llega `onTrimMemory(UI_HIDDEN)`): `dumpsys meminfo`
-   debe dar bastante menos PSS que en primer plano (la caché de Fresco vacía). Para forzarlo sin salir:
-   `adb shell am send-trim-memory $PKG HIDDEN` (o `RUNNING_LOW`, que no vacía nada: solo cuentan `UI_HIDDEN` y mayores).
+   debe dar bastante menos PSS que en primer plano (la caché de Fresco vacía). También se puede forzar, con la app ya en
+   segundo plano (pulsa Inicio antes; Android no lo acepta para la app en primer plano):
+   `adb shell am send-trim-memory $PKG HIDDEN` (`RUNNING_LOW` no vacía nada: solo cuentan `UI_HIDDEN` y mayores).
 4. Diagnóstico técnico → «Abrir PDF de prueba (QA)» tres veces, y Ajustes → «Restaurar respaldo del dispositivo» dos
    veces sin `am kill-all`: la app debe seguir viva al volver (`adb logcat -b events | grep am_kill` no debe mostrar
    `LOW_MEMORY` para `$PKG`). Mientras el visor está abierto: `dumpsys meminfo $PKG` y anota.

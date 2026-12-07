@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState, useSyncExternalStore } from 'react';
 import { NavigationContext } from 'expo-router/react-navigation';
-import { AppState, type AppStateStatus } from 'react-native';
+import { AppState, Platform, type AppStateStatus } from 'react-native';
 
 /**
  * Bundled images are only drawn while they can be seen (QA encargo 44, P1; docs/MEMORIA_ANDROID.md).
@@ -14,7 +14,11 @@ import { AppState, type AppStateStatus } from 'react-native';
  * - while another app's activity is open on top (PDF viewer, file picker, share sheet): `withHeavyMediaReleased`.
  *
  * The screen's own state (scroll, selection) stays: only the images go, and they come back on focus.
+ *
+ * Android only: on iOS the screen underneath shows during the swipe back and the share sheet sits over the visible app,
+ * and neither iOS nor the web has this problem; there every ScreenImage is a plain Image.
  */
+const gated = () => Platform.OS === 'android';
 
 /** How long a screen keeps its images after it loses focus: the stack transition (≈350 ms on Android) ends first. */
 export const BLUR_RELEASE_DELAY_MS = 600;
@@ -32,6 +36,9 @@ const isReleased = () => released > 0;
 export function heavyMediaReleased(): boolean {
   return isReleased();
 }
+
+/** Time for the release to be drawn (a few frames) before the other app's activity starts. Android only. */
+export const LAUNCH_DELAY_MS = 80;
 
 /** If the app does not leave the foreground this long after the launch settles, nothing covered it: images come back. */
 export const LEAVE_WAIT_MS = 2_000;
@@ -72,8 +79,9 @@ export async function withHeavyMediaReleased<T>(launch: () => Promise<T>, option
   };
   let settledOk = false;
   try {
-    // No wait before launching: the other app takes a few hundred ms to cover this one, and the bitmaps are only freed
-    // after that (onTrimMemory, plugins/withLowMemoryRelief.js), long after this render is committed.
+    // Fabric stops applying JS updates to the native views once the activity pauses (FabricUIManager.onHostPause), so
+    // the release must reach the screen before the other app's activity starts.
+    if (gated()) await new Promise((resolve) => setTimeout(resolve, LAUNCH_DELAY_MS));
     const result = await launch();
     settledOk = true;
     return result;
@@ -120,5 +128,5 @@ function useScreenFocused(): boolean {
 export function useHeavyMediaVisible(): boolean {
   const focused = useScreenFocused();
   const releasedNow = useSyncExternalStore(subscribeReleased, isReleased, isReleased);
-  return focused && !releasedNow;
+  return !gated() || (focused && !releasedNow);
 }
