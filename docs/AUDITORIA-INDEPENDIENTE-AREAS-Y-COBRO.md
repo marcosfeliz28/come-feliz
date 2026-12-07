@@ -5,7 +5,7 @@ Fecha: 7 de diciembre de 2026.
 
 Documentos auditados: `docs/LEVANTAMIENTO-AREAS-Y-COBRO.md` (111 puntos, aquí «el levantamiento») y `docs/BENCHMARK-COBRO-APPS-FITNESS.md` («el benchmark»).
 
-Código contra el que comprobé: rama `wt/cand11`, commit `51bb9692`. No modifiqué código.
+Código contra el que comprobé: rama `wt/cand11`, commit `51bb9692`. No modifiqué código. Mientras auditaba, la rama avanzó a `2212a1c4`; esos commits nuevos solo tocan Suplementos y no cambian el contenido de nada de lo citado. Los números de línea de este documento son los de `51bb9692`; en `2212a1c4`, las líneas de `src/i18n/es.ts` posteriores a la 2250 quedan dos más arriba (la 2990 pasa a ser la 2988).
 
 Cómo leerlo:
 - **Si solo vas a leer una parte, lee la sección 7**: es la estructura final que recomiendo, en 25 puntos.
@@ -36,9 +36,9 @@ Por tanto, las dos primeras viñetas del punto 47 y el final del punto 105 («ha
 
 **E4. Las herramientas del modo Avanzado no están protegidas, solo escondidas (puntos 8, 10, 14 y 111).** Solo tres pantallas rechazan a quien no tiene el modo: `src/app/workout-agenda.tsx:21`, `src/app/records-compare.tsx:27` y `src/app/workout-tools.tsx:11`. La revisión semanal, el ayuno, el reparto de proteína, las medidas y las fotos de progreso no tienen ningún control dentro: el modo solo esconde su botón de entrada (`src/app/(tabs)/today.tsx:423-425`, `src/app/goals.tsx:105`, `src/app/(tabs)/progress.tsx:315-328`). Para cobrarlas hay que poner el control dentro de cada pantalla.
 
-**E5. Las reglas de devolución no las ejecuta nadie (punto 25).** `src/lib/refunds.ts` no se importa en el servidor ni en la Central; solo lo usan pantallas y cálculos de fechas de la app. El propio archivo dice que no hay botón ni pago directo y que en iPhone decide Apple (`src/lib/refunds.ts:11-14`). «Todo, sin que el cliente lo pida» no puede ocurrir solo: en iPhone no hay forma de devolver dinero desde tu lado. La ficha («la tienda decide», `src/i18n/es.ts:3008-3009`) es la versión cierta.
+**E5. Las reglas de devolución no las ejecuta nadie (punto 25).** La función que decide cuánto se devuelve, `refundFor` (`src/lib/refunds.ts:101`), no tiene quien la llame fuera de las pruebas: ni la app, ni el servidor, ni la Central. De ese archivo solo se comparte la cuenta de días de entrega (`src/lib/planDelivery.ts:1`). El propio archivo dice que no hay botón ni pago directo y que en iPhone decide Apple (`src/lib/refunds.ts:11-14`). «Todo, sin que el cliente lo pida» no puede ocurrir solo: en iPhone no hay forma de devolver dinero desde tu lado. La ficha («la tienda decide», `src/i18n/es.ts:3008-3009`) es la versión cierta.
 
-**E6. El precio de referencia sí se ve en la versión de tienda (punto 20).** El levantamiento dice que lo muestra «solo la vista previa». Pero la vista previa está encendida en todas las versiones (`src/config.ts:131`) y la ficha pinta el precio (`src/app/plan-product.tsx:42,97`). Una versión de tienda enseñaría «150 USD» de un producto que no existe. Además, los precios de glúteos (`src/lib/plans.ts:26`) no se usan en ninguna pantalla y `glutesProduct` (`src/lib/plans.ts:49`) no tiene quien lo llame.
+**E6. El precio de referencia sí se ve en la versión de tienda (punto 20).** El levantamiento dice que lo muestra «solo la vista previa». Pero la vista previa está encendida en todas las versiones (`src/config.ts:131`) y la ficha pinta el precio (`src/app/plan-product.tsx:42,97`). Una versión de tienda enseñaría «150 USD» de un producto que no existe (`src/components/coachServicesEditorial.tsx:199`). Además, los precios de glúteos (`src/lib/plans.ts:26`) no se usan en ninguna pantalla y `glutesProduct` (`src/lib/plans.ts:49`) no tiene quien lo llame.
 
 **E7. «Comparar» pide dos cosas a la vez (punto 27).** Exige el modo Avanzado **y** el escalón de pago (`src/app/(tabs)/progress.tsx:330-336`). Sin embargo, el texto del modo Avanzado lo promete como parte del modo gratis: «medidas, fotos de progreso y comparar semanas y meses» (`src/i18n/es.ts:1334`).
 
@@ -174,7 +174,7 @@ Son **10 productos de planes** en vez de 17. Cubre tu lista:
 
 **T4. Contenido de ejemplo en la versión de tienda. Es el riesgo más inmediato.** Apple pide versiones finales: «placeholder text, empty websites, and other temporary content should be scrubbed before submission» (2.1(a)), y «Demos, betas, and trial versions of your app don't belong on the App Store» (2.2). Hoy una versión de tienda llevaría «contenido de ejemplo», «Aún no se ofrece en la app» (`src/app/(tabs)/plans.tsx:47,81-83`), «Precio por definir» (`src/i18n/es.ts:224,226`), «Preguntas de ejemplo» (`src/i18n/es.ts:3024`) y un precio en USD de algo que no se puede comprar (E6). Apple también castiga «promoting a false price» (2.3.1(a)). El punto 88 del levantamiento lo deja como «sin verificar»: el texto de Apple es claro. La versión de tienda debe llevar la vista previa apagada (`EXPO_PUBLIC_PLANS_PREVIEW=0` en el perfil `production` de `eas.json`). Ojo: hoy la ficha del producto no se pinta si la vista previa está apagada (`src/app/plan-product.tsx:28`). Cuando se venda de verdad, la ficha debe depender del interruptor de compra (`plansStore`) y no del de vista previa.
 
-**T5. Las compras deben ser visibles para el revisor.** Apple pide que estén «complete, up-to-date, visible to the reviewer and functional» (2.1(b)). No crees en la tienda productos que la app todavía no enseña.
+**T5. Las compras deben ser visibles para el revisor.** Apple pide que estén «complete, up-to-date, visible to the reviewer and functional» (2.1(b)). No crees en la tienda productos que la app todavía no enseña. Por eso los 14 identificadores se **deciden** ahora y se escriben en el código, pero cada familia se **crea** en la tienda cuando sale a la venta.
 
 **T6. Restaurar.** Apple exige «a restore mechanism for any restorable in-app purchases» (3.1.1).
 - Herramientas: el botón «Restaurar compras» ya existe (`src/app/premium.tsx:190`). Con una pantalla de compra por área, el botón debe estar en todas.
@@ -211,7 +211,9 @@ Son **10 productos de planes** en vez de 17. Cubre tu lista:
 
 ### 5.2 Identificadores de producto (14 en total)
 
-Se crean una sola vez y no se cambian. No deben llevar precio ni nombre comercial.
+Se deciden todos ahora y van en el código desde la primera versión de tienda (E11). En las tiendas se crean por familias, cuando cada una sale a la venta (T5). Una vez creados no se cambian. No deben llevar precio ni nombre comercial.
+
+`comefeliz_rutina_avanzada` y `comefeliz_completa` salen juntos y más tarde, cuando Rutina Avanzada tenga programas (R2). Hasta entonces solo se vende `comefeliz_macros_avanzada`. Quien la compró antes no pierde nada: cuando salga Rutina Avanzada la compra suelta. Para que no pague de más, el precio de Rutina Avanzada sola no debe superar la diferencia entre la Completa y Macros Avanzada.
 
 Herramientas (no consumibles):
 - `comefeliz_macros_avanzada`
@@ -238,10 +240,10 @@ No se crean: `comefeliz_basic`, `comefeliz_plus`, `comefeliz_coach`, `comefeliz_
 1. Construir el adaptador que convierte la respuesta de RevenueCat en el formato del contrato, y guardar la última comprobación. Hoy no existe (E2).
 2. Corregir un caso del contrato: con conexión y sin ninguna comprobación guardada responde «no lo tiene» como si fuera un dato fresco (`src/lib/accessContract.ts:73-75`). Si RevenueCat todavía no contestó, quien pagó vería el candado. Debe responder «no se sabe todavía» y la pantalla debe esperar.
 3. Poner el control dentro de cada pantalla de pago, no solo en el botón de entrada (E4).
-4. Sustituir la escalera `tiers.ts`. El tipo `Tier` está guardado en el teléfono y en las copias de seguridad (`src/lib/validate.ts:41`): hay que seguir aceptando los valores viejos al leer una copia.
+4. Sustituir la escalera `tiers.ts`. El escalón se guarda en el teléfono (`src/store/app.ts:144,177`) pero no viaja en las copias de seguridad (`src/lib/backup.ts:23-28`). Un valor viejo guardado no debe romper el arranque: hoy lo desconocido cae en «gratis» (`src/lib/validate.ts:187`) y así debe seguir.
 5. Cambiar el nombre del modo «Avanzado» de pantalla a «Vista completa» (`src/i18n/es.ts:1332-1334`) y quitar de su texto «comparar semanas y meses».
 6. Una pantalla de compra por área, con «Restaurar compras» en las dos.
-7. Separar la ficha de compra del interruptor de vista previa (`src/app/plan-product.tsx:28`, `src/app/(tabs)/plans.tsx:49-50`), para poder vender con la vista previa apagada.
+7. Separar la ficha de compra y el chat del interruptor de vista previa (`src/app/plan-product.tsx:28`, `src/app/(tabs)/plans.tsx:49-50`, `src/config.ts:144`), para poder vender con la vista previa apagada. Hoy el chat se enciende con la misma variable.
 
 ### 5.4 Trabajo en el servidor
 
@@ -264,7 +266,7 @@ No se crean: `comefeliz_basic`, `comefeliz_plus`, `comefeliz_coach`, `comefeliz_
 
 - **No hay nada publicado ni vendido.** Las cuentas de Apple y de RevenueCat no existen todavía (`docs/PENDIENTES.md:42`). Los «usuarios actuales» son las personas que prueban versiones internas. La migración es pequeña, y **este es el momento barato para cambiar nombres**.
 - Aun así, la regla se cumple igual: ningún cambio borra datos del teléfono. Lo que pase a ser de pago se sigue pudiendo **ver y exportar**; solo deja de poder usarse para crear cosas nuevas.
-- Las copias de seguridad con escalones viejos (`basic`, `plus`, `coach`) deben seguir importándose.
+- El escalón viejo guardado en el teléfono (`basic`, `plus`, `coach`) se ignora sin error; las copias de seguridad no lo llevan (`src/lib/backup.ts:23-28`).
 - Si algún producto viejo llegara a crearse, se le asignan los permisos nuevos en RevenueCat sin tocar código. De acuerdo con el punto 77.
 - Los créditos de fotos siguen contándose por compra (`server/src/lib/credits.ts:1-4`). Nada que migrar.
 
@@ -273,9 +275,9 @@ No se crean: `comefeliz_basic`, `comefeliz_plus`, `comefeliz_coach`, `comefeliz_
 1. Tus decisiones (sección 7).
 2. Apagar la vista previa en el perfil de tienda y corregir los textos de la ficha.
 3. Permisos, adaptador, controles por pantalla y catálogo común.
-4. Crear en las tiendas solo los 14 productos.
+4. Crear en las tiendas la primera familia: Macros Avanzada y el paquete de fotos.
 5. Pruebas con compras de prueba en las dos tiendas, incluida la restauración en un segundo teléfono.
-6. Encender la compra de herramientas. Después, retos. Al final, planes con coach y chat.
+6. Encenderla. Después, y repitiendo los pasos 4 y 5 con cada familia: retos; planes con coach y chat; y Rutina Avanzada con la Versión completa cuando tenga programas.
 
 ---
 
@@ -328,7 +330,7 @@ No se crean: `comefeliz_basic`, `comefeliz_plus`, `comefeliz_coach`, `comefeliz_
 
 **5.** **Rutina Avanzada, un solo pago:** rutinas sin límite, agenda semanal, gráficas por ejercicio, comparar récords, programas hechos por ti y sin anuncios. **No la pongas a la venta hasta que tenga al menos unos programas tuyos dentro.** Mientras tanto, Rutina sigue toda gratis y sin tope.
 
-**6.** **Versión completa, un solo pago:** Macros Avanzada y Rutina Avanzada juntas, más barata que las dos por separado.
+**6.** **Versión completa, un solo pago:** Macros Avanzada y Rutina Avanzada juntas, más barata que las dos por separado. Sale a la venta el mismo día que Rutina Avanzada, no antes. Quien ya tenga Macros Avanzada compra solo Rutina Avanzada, y no debe salirle más caro que a quien compra la Completa de una vez.
 
 **7.** **Fotos con IA:** paquetes de 100 que no vencen, a la venta para cualquiera.
 
@@ -338,7 +340,7 @@ No se crean: `comefeliz_basic`, `comefeliz_plus`, `comefeliz_coach`, `comefeliz_
 
 **Los planes**
 
-**10.** **Retos de 21 días:** Reto Secado y Reto Aumento muscular. Listos al momento, iguales para todos, sin chat individual.
+**10.** **Retos de 21 días:** Reto Secado y Reto Aumento muscular. Listos al momento, iguales para todos, sin chat individual. El grupo de WhatsApp de los retos puede seguir como apoyo, con un aviso de no mandar datos de salud por ahí.
 
 **11.** **Plan completo (dieta + rutina):** 1, 2 o 3 meses. Hecho para la persona, con chat y chequeo semanal.
 
@@ -348,7 +350,7 @@ No se crean: `comefeliz_basic`, `comefeliz_plus`, `comefeliz_coach`, `comefeliz_
 
 **14.** **Renovar:** al terminar cualquier plan, la persona compra otro mes de la misma línea sin repetir el formulario. No hace falta un producto de «continuación».
 
-**15.** Son **14 productos** en total, no 21. El plan de 4 meses se añade después si lo piden: añadir es fácil, quitar no se puede.
+**15.** Son **14 productos** en total, no 21. Sus nombres internos se deciden ahora; en las tiendas se crean por grupos, cuando cada grupo sale a la venta. El plan de 4 meses se añade después si lo piden: añadir es fácil, quitar no se puede.
 
 **Lo que promete la app**
 
@@ -358,7 +360,7 @@ No se crean: `comefeliz_basic`, `comefeliz_plus`, `comefeliz_coach`, `comefeliz_
 
 **18.** **Quién atiende:** Marcos Feliz o Génesis Vargas, «Coach de fitness y de transformación». La app dice quién. Nunca como médicos, nada «garantizado», sin promesas de resultados.
 
-**19.** **El seguimiento es por el chat de la app,** no por WhatsApp. El WhatsApp nunca se usa para dar precios ni para cobrar.
+**19.** **El seguimiento de los planes es por el chat de la app,** no por WhatsApp. El WhatsApp nunca se usa para dar precios ni para cobrar.
 
 **20.** **Devoluciones:** las decide la tienda. La app, la ficha y tus documentos deben decir exactamente eso, y hoy no coinciden.
 
@@ -366,7 +368,7 @@ No se crean: `comefeliz_basic`, `comefeliz_plus`, `comefeliz_coach`, `comefeliz_
 
 **21.** **No crear nunca** Básico, Plus, Coach ni Coach mensual. Se retira el «WhatsApp con Marcos para siempre».
 
-**22.** **Apagar en la versión de tienda** todo lo que diga «ejemplo», «aún no se ofrece», «precio por definir» o enseñe un precio que no se puede pagar. Apple lo rechaza.
+**22.** **Apagar en la versión de tienda** todo lo que diga «ejemplo», «aún no se ofrece», «precio por definir» o enseñe un precio que no se puede pagar. Apple pide quitarlo antes de enviar la app y puede rechazarla.
 
 **23.** **RepDB nunca en la tienda.** Rutina Avanzada se hace solo con tus 88 ejercicios, tus videos y tus programas.
 
@@ -374,11 +376,11 @@ No se crean: `comefeliz_basic`, `comefeliz_plus`, `comefeliz_coach`, `comefeliz_
 
 **24.** Nada de lo que tiene hoy una persona en su teléfono se borra. Lo que pase a ser de pago se puede seguir viendo y exportando.
 
-**25.** Primero decides esto y los precios. Después se programa. Solo al final se crean los 14 productos en las tiendas, porque sus nombres ya no se pueden cambiar. Se enciende por pasos: herramientas, luego retos, luego planes con coach.
+**25.** Primero decides esto y los precios. Después se programa. Los productos se crean en las tiendas al final y por grupos, porque sus nombres ya no se pueden cambiar. Se enciende por pasos: Macros Avanzada y fotos; luego retos; luego planes con coach; y Rutina Avanzada con la Versión completa cuando tenga tus programas.
 
 ### Lo que solo tú puedes decidir
 
-- Los precios de los 14 productos (y revisar la escalera de 2 y 3 meses).
+- Los precios de los 14 productos (y revisar la escalera de 2 y 3 meses, y que Rutina Avanzada sola no cueste más que la diferencia entre la Completa y Macros Avanzada).
 - Si Plan Glúteos cuesta lo mismo que el Plan completo o incluye menos.
 - Cuántas fotos con IA trae Macros Avanzada.
 - Cada cuánto se ajusta un plan: 21 o 28 días. Recomiendo 28, que coincide con «1 mes».
