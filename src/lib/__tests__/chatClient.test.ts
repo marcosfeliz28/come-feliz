@@ -4,8 +4,9 @@
  * phone registers its key once, its messages are readable by the coach and by itself, the coach's by the phone, and a
  * box from another key is shown as unreadable instead of being trusted.
  */
+import { CoachKeyError, type CoachKeyPin } from '../coachKeyPin';
 import { decodeText, encodeText } from '../chatPayload';
-import { loadChat, loadNewChat, loadOlderChat, loadRecentChat, markChatRead, mergeChat, prepareChatText, sendPendingChatText, sendChatAudio, sendChatText, startChat, type ChatDeps, type ChatWireMessage } from '../chatClient';
+import { loadChat, loadNewChat, loadOlderChat, loadRecentChat, markChatRead, mergeChat, prepareChatText, sendPendingChatText, sendChatAudio, sendChatText, startChat, planSession, type ChatDeps, type ChatWireMessage } from '../chatClient';
 import { generateBoxKeys, open, seal, type SealedBox } from '../e2e';
 
 const random = (n: number) => globalThis.crypto.getRandomValues(new Uint8Array(n));
@@ -18,6 +19,12 @@ function fakeServer(coachKey: string) {
     return { seq: m.seq, createdAt: 1 };
   };
   return { state, add, coachKey };
+}
+
+/** Trust on first use over a memory store (the real one is the phone's secure storage). */
+function memoryPin(pinned = ''): CoachKeyPin & { seen: () => string | null } {
+  let seen: string | null = null;
+  return { pinned, get: async () => seen, set: async (k) => { seen = k; }, seen: () => seen };
 }
 
 describe('chat client', () => {
@@ -46,6 +53,7 @@ describe('chat client', () => {
       read: async (upTo) => {
         server.state.read = upTo;
       },
+      coachKeyPin: memoryPin(),
     };
   }
 
@@ -139,5 +147,87 @@ describe('chat client', () => {
     expect(merged).toHaveLength(201);
     expect(merged.map((m) => m.seq)).toEqual([...merged.map((m) => m.seq)].sort((a, b) => a - b));
     expect(mergeChat(merged, merged)).toHaveLength(201); // no repeats
+  });
+});
+
+describe('the coach key the phone trusts (audit B1)', () => {
+  const coach = generateBoxKeys(random);
+  const other = generateBoxKeys(random);
+  const phone = generateBoxKeys(random);
+
+  function deps(serverKey: () => string, pin: CoachKeyPin) {
+    const registerKey = jest.fn(async () => ({ ok: true }));
+    const send = jest.fn(async () => ({ seq: 1, createdAt: 1 }));
+    const d: ChatDeps = {
+      random,
+      keys: async () => phone,
+      info: async () => ({ coachBoxKey: serverKey(), myKey: null }),
+      registerKey,
+      send,
+      list: async () => ({ messages: [], more: false }),
+      read: async () => ({}),
+      file: async () => { throw new Error('no_file'); },
+      coachKeyPin: pin,
+    };
+    return { d, registerKey, send };
+  }
+
+  it('pinned: the same key works; another one is refused before anything is registered', async () => {
+    let key = coach.publicKey;
+    const { d, registerKey } = deps(() => key, memoryPin(coach.publicKey));
+    expect((await startChat(d)).coachKey).toBe(coach.publicKey);
+    key = other.publicKey;
+    registerKey.mockClear();
+    const error = await startChat(d).catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(CoachKeyError);
+    expect((error as CoachKeyError).code).toBe('coach_key_mismatch');
+    expect((error as CoachKeyError).offeredCode).toMatch(/^\d{4}( \d{4}){5}$/);
+    expect(registerKey).not.toHaveBeenCalled();
+    await expect(planSession(d)).rejects.toMatchObject({ code: 'coach_key_mismatch' });
+  });
+
+  it('the pin wins over a key remembered on first use (a new build can follow a new key)', async () => {
+    const pin = memoryPin(other.publicKey);
+    await pin.set(coach.publicKey);
+    const { d } = deps(() => other.publicKey, pin);
+    expect((await startChat(d)).coachKey).toBe(other.publicKey);
+  });
+
+  it('a malformed pin fails closed', async () => {
+    const { d } = deps(() => coach.publicKey, memoryPin('not-a-key'));
+    await expect(startChat(d)).rejects.toMatchObject({ code: 'coach_key_invalid' });
+  });
+
+  it('trust on first use: remembers the first key, refuses a different one later', async () => {
+    let key = coach.publicKey;
+    const pin = memoryPin();
+    const { d, registerKey } = deps(() => key, pin);
+    await startChat(d);
+    expect(pin.seen()).toBe(coach.publicKey);
+    key = other.publicKey;
+    registerKey.mockClear();
+    await expect(startChat(d)).rejects.toMatchObject({ code: 'coach_key_changed' });
+    await expect(planSession(d)).rejects.toMatchObject({ code: 'coach_key_changed' });
+    expect(registerKey).not.toHaveBeenCalled();
+    expect(pin.seen()).toBe(coach.publicKey);
+  });
+
+  it('a storage that cannot be read or written, or a malformed server key, fails closed', async () => {
+    const broken: CoachKeyPin = { pinned: '', get: async () => { throw new Error('locked'); }, set: async () => {} };
+    await expect(startChat(deps(() => coach.publicKey, broken).d)).rejects.toMatchObject({ code: 'coach_key_unavailable' });
+    const unsaved: CoachKeyPin = { pinned: '', get: async () => null, set: async () => { throw new Error('full'); } };
+    await expect(startChat(deps(() => coach.publicKey, unsaved).d)).rejects.toMatchObject({ code: 'coach_key_unavailable' });
+    const garbage: CoachKeyPin = { pinned: '', get: async () => 'garbage', set: async () => {} };
+    await expect(startChat(deps(() => coach.publicKey, garbage).d)).rejects.toMatchObject({ code: 'coach_key_unavailable' });
+    await expect(startChat(deps(() => 'short', memoryPin()).d)).rejects.toMatchObject({ code: 'coach_key_invalid' });
+  });
+
+  it('two first uses at once agree on one key', async () => {
+    const pin = memoryPin();
+    const a = deps(() => coach.publicKey, pin).d;
+    const b = deps(() => other.publicKey, pin).d;
+    const results = await Promise.allSettled([startChat(a), startChat(b)]);
+    expect(results.map((r) => r.status)).toEqual(['fulfilled', 'rejected']);
+    expect(pin.seen()).toBe(coach.publicKey);
   });
 });

@@ -7,14 +7,15 @@ import { ErrorNote } from '../components/ui';
 import { FormActionPair, FormAlert, FormBadge, FormButton, FormChoice, FormField, FormHeading, FormScreen, FormSectionTitle, FormState, FormText, useFormTokens } from '../components/formEditorial';
 import { BRAND, FEATURES } from '../config';
 import { getService } from '../db/planRepo';
-import { kvDelete, kvGet, kvSet } from '../db/repo';
 import { getLinkedAccount } from '../lib/accountState';
 import { ApiError, plansIntake } from '../lib/api';
 import { chatDeps } from '../lib/chatDeps';
 import { clearIntakeDraft, loadIntakeDraft, saveIntakeDraft, type IntakeDraftStore } from '../lib/intakeDraft';
+import { intakeDraftStore } from '../lib/intakeDraftSecure';
 import { answerText, cleanAnswer, type Answer, type Question } from '../lib/intakeForm';
 import { allProvisionalQuestions, intakeConfirmation, provisionalQuestions } from '../lib/intakeQuestions';
 import { sendIntake } from '../lib/intakeSend';
+import { coachKeyNotice } from '../lib/coachKeyPin';
 import { syncPlans } from '../lib/planSyncRunner';
 
 /*
@@ -27,12 +28,12 @@ import { syncPlans } from '../lib/planSyncRunner';
  * load them from there with parseQuestions().
  */
 
-/** The draft stays in the local kv table, device-only (src/lib/backup.ts). */
-const draftStore: IntakeDraftStore = { get: kvGet, set: kvSet, remove: kvDelete };
+/** The draft stays on this phone, in the secure storage (src/lib/intakeDraftSecure.ts), never in a backup. */
+const draftStore: IntakeDraftStore = intakeDraftStore;
 /** The states in which the form can still be sent (server: a plan in form_pending or in_review). */
 const FORM_STATES: readonly string[] = ['form_pending', 'in_review'];
 
-type Problem = 'keyRequired' | 'chatOff' | 'wrongState' | 'notFound' | 'rateLimited' | 'offline' | 'error' | 'missing' | 'invalid';
+type Problem = 'coachKey' | 'keyRequired' | 'chatOff' | 'wrongState' | 'notFound' | 'rateLimited' | 'offline' | 'error' | 'missing' | 'invalid';
 type Loaded = 'loading' | 'failed' | 'missing' | 'closed' | 'ok';
 
 export default function IntakeScreen() {
@@ -51,6 +52,8 @@ export default function IntakeScreen() {
   const [confirmed, setConfirmed] = useState(false);
   const [sending, setSending] = useState(false);
   const [problem, setProblem] = useState<Problem | null>(null);
+  // The coach's key did not match (src/lib/coachKeyPin.ts): which warning, and the safety code that arrived.
+  const [keyNotice, setKeyNotice] = useState<ReturnType<typeof coachKeyNotice>>(null);
   const [sent, setSent] = useState(false);
   const [returnToReview, setReturnToReview] = useState(false);
   const [askClear, setAskClear] = useState(false);
@@ -158,6 +161,7 @@ export default function IntakeScreen() {
       // The service is «in_review» on the server now: the phone's copy follows, so Coach shows it right away.
       void syncPlans();
     } catch (e) {
+      setKeyNotice(coachKeyNotice(e));
       setProblem(problemOf(e));
     } finally {
       setSending(false);
@@ -304,7 +308,14 @@ export default function IntakeScreen() {
           <View style={{ gap: 16 }}>
             <FormSectionTitle>{t('intake.beforeSending')}</FormSectionTitle>
             <FormChoice multi label={intakeConfirmation(locale)} selected={confirmed} onPress={() => setConfirmed(!confirmed)} />
-            {problem && <FormAlert title={t('intake.sendFailed')} text={draftOk ? `${t(`intake.${problem}`)} ${t('intake.draftSaved')}` : t(`intake.${problem}`)} />}
+            {problem === 'coachKey' && keyNotice ? (
+              <FormAlert
+                title={t('coachKey.title')}
+                text={[t(keyNotice.text), keyNotice.code ? t('coachKey.code', { code: keyNotice.code }) : '', draftOk ? t('intake.draftSaved') : ''].filter(Boolean).join(' ')}
+              />
+            ) : problem && problem !== 'coachKey' ? (
+              <FormAlert title={t('intake.sendFailed')} text={draftOk ? `${t(`intake.${problem}`)} ${t('intake.draftSaved')}` : t(`intake.${problem}`)} />
+            ) : null}
             {!allPass && <FormAlert title={t('intake.reviewMissingTitle')} text={t('intake.missing')} />}
             <FormButton
               title={sending ? t('intake.sending') : problem ? t('intake.retry') : t('intake.send', { coach })}
@@ -333,6 +344,7 @@ export default function IntakeScreen() {
 
 /** The reason a send failed, in words the client can act on (no code, no internal detail). */
 function problemOf(e: unknown): Problem {
+  if (coachKeyNotice(e)) return 'coachKey';
   if (e instanceof Error && e.message.startsWith('missing:')) return 'missing';
   if (e instanceof ApiError) {
     if (e.code === 'key_required') return 'keyRequired';

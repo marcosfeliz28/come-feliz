@@ -20,13 +20,15 @@ import { SwitchRow } from './ui';
  * polling, sending, voice notes) stays in src/app/chat.tsx and src/lib/chat*.ts. Colors come from the theme's `ed*` tokens.
  */
 
-export type ChatViewState = 'loading' | 'no_account' | 'plan_required' | 'off' | 'ready' | 'error';
+export type ChatViewState = 'loading' | 'no_account' | 'plan_required' | 'off' | 'ready' | 'error' | 'key_changed';
 /** What the last tap on a PDF ended in: shown under the conversation. */
 export type ChatPdfNote = 'error' | 'unavailable' | 'saved' | null;
 export type ChatAudioNote = 'error' | 'empty' | 'too_long' | 'too_big' | null;
 
 export type ChatViewProps = {
   state: ChatViewState;
+  /** With state 'key_changed': which warning (i18n key) and the safety code of the key the server offered. */
+  keyNotice?: { text: string; code: string | null } | null;
   messages: ChatMessage[];
   locale: string;
   text: string;
@@ -390,6 +392,20 @@ export function ChatView(p: ChatViewProps) {
         title={t('chat.soon')}
         text={t('chat.off')}
         action={<ChatButton title={t('chat.whatsappWrite')} tone="secondary" onPress={p.onWhatsApp} />}
+      />
+    );
+  } else if (p.state === 'key_changed') {
+    body = (
+      <StateBlock
+        icon="shield-outline"
+        title={t('coachKey.title')}
+        text={[t(p.keyNotice?.text ?? 'coachKey.changed'), p.keyNotice?.code ? t('coachKey.code', { code: p.keyNotice.code }) : ''].filter(Boolean).join('\n\n')}
+        action={
+          <>
+            <ChatButton title={t('chat.whatsappWrite')} onPress={p.onWhatsApp} />
+            <ChatButton title={t('common.retry')} tone="secondary" onPress={p.onRetryLoad} />
+          </>
+        }
       />
     );
   } else if (p.state === 'error') {

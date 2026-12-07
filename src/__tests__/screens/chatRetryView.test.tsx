@@ -107,6 +107,7 @@ function fixture() {
     list: async (after) => ({ messages: [...rows.values()].filter((message) => message.seq > after), more: false }),
     file: async () => { throw new Error('not applicable'); },
     read: async () => {},
+    coachKeyPin: { pinned: coach.publicKey, get: async () => { throw new Error('unused'); }, set: async () => { throw new Error('unused'); } },
   };
   return { rows, send };
 }

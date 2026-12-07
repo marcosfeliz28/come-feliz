@@ -36,7 +36,9 @@ export const DEVICE_ONLY_KV = new Set([
   'chatPush',
   'remindersPlanned',
   'deviceBinding',
-  // Health answers of the plan form, in progress (src/lib/intakeDraft.ts): they stay on this phone.
+  // Health answers of the plan form, in progress (src/lib/intakeDraft.ts): they stay on this device. On the phone they
+  // now live in the secure storage (src/lib/intakeDraftSecure.ts); the key stays here for the web and for a copy an
+  // older version left in kv until it is moved.
   'intakeDraft',
   // A challenge/plan paid in the store whose server confirmation is still pending (plan-eligibility.tsx).
   'planPurchasePending',

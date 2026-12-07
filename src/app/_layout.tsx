@@ -14,8 +14,10 @@ import { useStartup } from '../lib/startup';
 import { installWebAlert } from '../lib/webAlert';
 import { isStorageBusyError, webThemeColor } from '../lib/webLayout';
 import { FEATURES } from '../config';
+import { sweepChatAudioLeftovers } from '../lib/chatAudioSweep';
 import { clearChatPdfCache } from '../lib/chatFiles';
 import { clearStaleExports } from '../lib/files';
+import { migrateIntakeDraft } from '../lib/intakeDraftSecure';
 import { listenChatPushTaps, openLastChatPushTap } from '../lib/chatPush';
 import { useApp } from '../store/app';
 import { AppHeader } from '../components/AppHeader';
@@ -109,6 +111,17 @@ export default function RootLayout() {
   useEffect(() => {
     if (Platform.OS !== 'web') clearStaleExports();
   }, []);
+
+  // Decrypted voice notes (and recorder files) left in the cache by an app closed in the middle of a clip: gone at the
+  // next start, whatever the chat flag says (an earlier build may have had it on). Only files older than a few minutes.
+  useEffect(() => {
+    if (Platform.OS !== 'web') sweepChatAudioLeftovers();
+  }, []);
+
+  // A health-form draft an older version kept in the kv table moves to the secure storage once the database is open.
+  useEffect(() => {
+    if (ready && Platform.OS !== 'web') void migrateIntakeDraft();
+  }, [ready]);
 
   // The only listener of taps on «Marcos te respondió»: a tap while the app runs opens the chat (or the coach tab for a plan).
   useEffect(() => (hasProfile && FEATURES.chat ? listenChatPushTaps() : undefined), [hasProfile]);

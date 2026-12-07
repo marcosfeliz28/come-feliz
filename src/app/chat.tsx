@@ -6,6 +6,7 @@ import { Linking, Platform } from 'react-native';
 
 import { ChatUnavailable } from '../components/chatUnavailable';
 import { ChatView, type ChatAudioNote, type ChatPdfNote, type ChatViewState } from '../components/chatView';
+import { coachKeyNotice } from '../lib/coachKeyPin';
 import { BRAND, FEATURES } from '../config';
 import { currentLocale } from '../i18n';
 import { getLinkedAccount, subscribeLinkedAccount } from '../lib/accountState';
@@ -69,6 +70,7 @@ function ChatScreen() {
   const { t } = useTranslation();
   const locale = currentLocale();
   const [state, setState] = useState<ChatViewState>('loading');
+  const [keyNotice, setKeyNotice] = useState<ReturnType<typeof coachKeyNotice>>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   // The chat opens with the most recent window; each poll asks only for what is after the newest seq shown; older history on demand.
   const loaded = useRef<ChatMessage[]>([]);
@@ -166,6 +168,12 @@ function ChatScreen() {
     } catch (e) {
       if (!isCurrent()) return;
       if (e instanceof ApiError && e.code === 'plan_required') return setState('plan_required');
+      // The server offered a coach key this phone does not trust: nothing was registered, sealed or sent.
+      const notice = coachKeyNotice(e);
+      if (notice) {
+        setKeyNotice(notice);
+        return setState('key_changed');
+      }
       setState(e instanceof ApiError && (e.code === 'not_enabled' || e.code === 'not_configured') ? 'off' : 'error');
     }
   }, []);
@@ -446,6 +454,7 @@ function ChatScreen() {
   return (
     <ChatView
       state={state}
+      keyNotice={keyNotice}
       messages={messages}
       locale={locale}
       text={text}

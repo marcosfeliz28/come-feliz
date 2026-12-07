@@ -13,6 +13,7 @@ import { isAccountIdentityEpochCurrent } from '../lib/accountIdentityEpoch';
 import { ApiError } from '../lib/api';
 import { checkInChatDeps } from '../lib/chatDeps';
 import { sendChatText, startChat } from '../lib/chatClient';
+import { coachKeyNotice } from '../lib/coachKeyPin';
 import { CHECKIN_LIMITS, checkInText, weekStart, type CheckIn } from '../lib/checkin';
 import { todayKey } from '../lib/dates';
 import { formatDateLong, formatNumber } from '../lib/format';
@@ -66,7 +67,8 @@ function CheckInForAccount({ version }: { version: number }) {
   const [hardest, setHardest] = useState('');
   const [proud, setProud] = useState('');
   const [question, setQuestion] = useState('');
-  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error' | 'no_account' | 'off' | 'unavailable'>('idle');
+  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error' | 'no_account' | 'off' | 'unavailable' | 'key_changed'>('idle');
+  const [keyNotice, setKeyNotice] = useState<ReturnType<typeof coachKeyNotice>>(null);
   const today = todayKey();
   const week = weekStart(today);
 
@@ -121,7 +123,12 @@ function CheckInForAccount({ version }: { version: number }) {
       await sendChatText(deps, session, text);
       if (current()) setState('sent');
     } catch (e) {
-      if (current()) setState(e instanceof ApiError && (e.code === 'not_enabled' || e.code === 'not_configured') ? 'off' : 'error');
+      const notice = coachKeyNotice(e);
+      if (notice && current()) {
+        // Nothing was sealed or sent: the coach key from the server is not the one this phone trusts.
+        setKeyNotice(notice);
+        setState('key_changed');
+      } else if (current()) setState(e instanceof ApiError && (e.code === 'not_enabled' || e.code === 'not_configured') ? 'off' : 'error');
     } finally {
       sendLock.current = false;
     }
@@ -176,6 +183,9 @@ function CheckInForAccount({ version }: { version: number }) {
       {state === 'off' && <InfoNote text={t('chat.off')} />}
       {state === 'unavailable' && <InfoNote icon="information-circle-outline" text={t('checkin.unavailable', { coach: BRAND.coachName })} />}
       {state === 'error' && <ErrorNote text={t('chat.sendError')} />}
+      {state === 'key_changed' && keyNotice && (
+        <ErrorNote text={[t('coachKey.title'), t(keyNotice.text), keyNotice.code ? t('coachKey.code', { code: keyNotice.code }) : ''].filter(Boolean).join('\n')} />
+      )}
       {confirming ? (
         <Card style={{ gap: spacing.sm }}>
           <InfoNote icon="lock-closed-outline" text={t('checkin.private', { coach: BRAND.coachName })} />

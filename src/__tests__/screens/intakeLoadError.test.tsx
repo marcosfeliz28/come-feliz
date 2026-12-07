@@ -36,6 +36,12 @@ jest.mock('../../db/repo', () => ({
   },
   kvDelete: async (k: string) => void mockStore.delete(k),
 }));
+// The screen's draft store is the phone's secure storage (src/lib/intakeDraftSecure.ts, tested on its own); here it runs over the
+// in-memory kv mock above, so the cases can seed and inspect the draft and make its reads or writes fail.
+jest.mock('../../lib/intakeDraftSecure', () => {
+  const repo = jest.requireMock<typeof import('../../db/repo')>('../../db/repo');
+  return { intakeDraftStore: { get: repo.kvGet, set: repo.kvSet, remove: repo.kvDelete } };
+});
 jest.mock('../../lib/accountState', () => ({ getLinkedAccount: async () => ({ appUserId: 'u1' }) }));
 jest.mock('../../lib/chatDeps', () => ({ chatDeps: {} }));
 jest.mock('../../lib/planSyncRunner', () => ({ syncPlans: async () => undefined }));

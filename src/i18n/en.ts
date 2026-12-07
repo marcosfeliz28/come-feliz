@@ -746,6 +746,13 @@ export const en: Translation = {
     featureValue: 'Unavailable',
     button: 'Back to Services',
   },
+  // The coach's chat key is not the one this phone trusts (src/lib/coachKeyPin.ts): nothing is sent or opened.
+  coachKey: {
+    title: 'Marcos’s key does not match',
+    changed: 'For your safety, the app sends and opens nothing: the encryption key the server handed over is not the Marcos key this phone knows. Write to Marcos on WhatsApp and compare this code with the one in his program.',
+    unavailable: 'The app could not check Marcos’s encryption key on this phone, so it sends and opens nothing. Try again.',
+    code: 'Safety code received: {{code}}',
+  },
   chat: {
     title: 'Chat with {{coach}}',
     subtitle: 'Ask about your plan or your challenge.',

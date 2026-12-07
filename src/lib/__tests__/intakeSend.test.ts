@@ -23,6 +23,7 @@ function fakes(overrides: Partial<IntakeSendDeps> = {}) {
     list: jest.fn(async () => ({ messages: [], more: false })),
     read: jest.fn(async () => ({ ok: true })),
     file: jest.fn(async () => { throw new Error('no_file'); }),
+    coachKeyPin: { pinned: coach.publicKey, get: async () => { throw new Error('unused'); }, set: async () => { throw new Error('unused'); } },
   };
   const plansIntake = jest.fn(async (_serviceId: string, _box: SealedBox) => ({ ok: true, state: 'in_review', serverTime: 1 }));
   return { deps: { chat, plansIntake, ...overrides } as IntakeSendDeps, chat, plansIntake };
@@ -84,5 +85,25 @@ describe('sendIntake', () => {
     const { deps } = fakes({ plansIntake: jest.fn(async () => Promise.reject(failing)) });
 
     await expect(sendIntake(deps, 'svc-plan-1', PROVISIONAL_QUESTIONS, answers, CONFIRMED_AT)).rejects.toBe(failing);
+  });
+
+  it('sends nothing when the server offers a coach key other than the pinned one (audit B1)', async () => {
+    const other = generateBoxKeys(random);
+    const f = fakes();
+    f.chat.info = async () => ({ coachBoxKey: other.publicKey, myKey: null });
+    await expect(sendIntake(f.deps, 'svc-plan-1', PROVISIONAL_QUESTIONS, answers, CONFIRMED_AT)).rejects.toMatchObject({ code: 'coach_key_mismatch' });
+    expect(f.plansIntake).not.toHaveBeenCalled();
+    expect(f.chat.registerKey).not.toHaveBeenCalled();
+  });
+
+  it('trust on first use: a later different key stops the form before it is sealed', async () => {
+    let seen: string | null = null;
+    const f = fakes();
+    f.chat.coachKeyPin = { pinned: '', get: async () => seen, set: async (k) => { seen = k; } };
+    await sendIntake(f.deps, 'svc-plan-1', PROVISIONAL_QUESTIONS, answers, CONFIRMED_AT);
+    expect(f.plansIntake).toHaveBeenCalledTimes(1);
+    f.chat.info = async () => ({ coachBoxKey: generateBoxKeys(random).publicKey, myKey: null });
+    await expect(sendIntake(f.deps, 'svc-plan-1', PROVISIONAL_QUESTIONS, answers, CONFIRMED_AT)).rejects.toMatchObject({ code: 'coach_key_changed' });
+    expect(f.plansIntake).toHaveBeenCalledTimes(1);
   });
 });

@@ -26,10 +26,23 @@ export const BRAND = {
 // as the alternative (BRAND.whatsappNumber / whatsappDisplay, +1 829 610 1655, https://wa.me/18296101655).
 
 /**
- * Cloudflare Worker base URL, without trailing slash. Every EAS build sets it in eas.json (the published server,
- * 5 October 2026), so store builds never ship with broken legal links; local runs set it themselves.
+ * The server address as the app will use it: only an https:// address with a host (no spaces, no credentials). Anything
+ * else (http://, a typo) becomes '' and the app then makes no call to the server at all, as in a build without one
+ * (security audit of 7 December 2026: the address was never checked in code).
  */
-export const API_URL = (process.env.EXPO_PUBLIC_API_URL ?? '').replace(/\/+$/, '');
+export function secureApiUrl(raw: string | undefined): string {
+  const url = (raw ?? '').trim().replace(/\/+$/, '');
+  return /^https:\/\/[A-Za-z0-9.-]+(:\d{1,5})?(\/[A-Za-z0-9._~\/-]*)?$/.test(url) ? url : '';
+}
+
+/**
+ * Cloudflare Worker base URL, without trailing slash. Every EAS build sets it in eas.json (the published server,
+ * 5 October 2026), so store builds never ship with broken legal links; local runs set it themselves. Must be https://.
+ */
+export const API_URL = secureApiUrl(process.env.EXPO_PUBLIC_API_URL);
+if (__DEV__ && !API_URL && (process.env.EXPO_PUBLIC_API_URL ?? '').trim()) {
+  console.warn('EXPO_PUBLIC_API_URL is not an https:// address: the app makes no server calls.');
+}
 
 export const LEGAL_URLS = {
   privacy: (lang: string) => `${API_URL}/privacy${lang === 'en' ? '?lang=en' : ''}`,
@@ -142,6 +155,14 @@ export const FEATURES = {
  * pair needs a new app version. Phase B stays off while `plansStore` is false.
  */
 export const PLANS_PUBLIC_KEY = '3H3LHm-JBfTnijCkmpStdVRy2tyefWEBgYeV7YCpmuY';
+
+/**
+ * The coach's chat key (X25519, base64url, 43 characters): COACH_BOX_KEY as the Central de Marcos shows it, with its
+ * safety code (docs/CENTRAL_COACH.md). Set, the phone refuses any other coach key the server offers and seals nothing
+ * for it (security audit of 7 December 2026, B1; src/lib/coachKeyPin.ts). Empty (the default), each install trusts the
+ * first key it sees and refuses a different one later. A new key needs a new app version once it is pinned.
+ */
+export const COACH_BOX_PUBLIC_KEY = (process.env.EXPO_PUBLIC_COACH_BOX_KEY ?? '').trim();
 
 /** Store product of each challenge and plan (docs/FASE_B.md). Personalized plans are sold in phase C. */
 export const PLAN_STORE_PRODUCTS = {

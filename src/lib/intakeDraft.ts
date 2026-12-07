@@ -3,9 +3,10 @@ import { INTAKE_LIMITS } from './intakeForm';
 
 /*
  * The in-progress answers of the health form, kept on this phone so leaving the screen does not lose them. They
- * are health answers: the draft lives in the local kv table under a DEVICE_ONLY_KV key (src/lib/backup.ts), so it is
- * never exported in a backup, never restored from one, and never sent anywhere (no analytics, no server). It is
- * deleted when the form is sent. An unreadable or foreign draft is ignored, never an error.
+ * are health answers: on the phone the draft lives in the secure storage (src/lib/intakeDraftSecure.ts; older versions
+ * kept it in the kv table and it is moved from there once), on the web in the browser's storage under a DEVICE_ONLY_KV
+ * key (src/lib/backup.ts). It is never exported in a backup, never restored from one, and never sent anywhere (no
+ * analytics, no server). It is deleted when the form is sent. An unreadable or foreign draft is ignored, never an error.
  *
  * The answers are stored by question id; the choices are stored as the option text of the language the form was in.
  * Opening a draft in the other language (or an older one, saved before the questions were translated) maps each stored

@@ -8,7 +8,8 @@ import { Card, ErrorNote, InfoNote, PageHeader, Screen } from '../components/ui'
 import { BRAND, FEATURES } from '../config';
 import { getLinkedAccount } from '../lib/accountState';
 import { ApiError, chatFile, chatInfo, chatList, chatPlans, chatRead, chatRegisterKey, chatSend } from '../lib/api';
-import { chatKeys, chatRandom } from '../lib/chatKeys';
+import { chatKeys, chatRandom, coachKeyPin } from '../lib/chatKeys';
+import { coachKeyNotice } from '../lib/coachKeyPin';
 import { openCoachPlans, planSession, type ChatDeps, type CoachPlan } from '../lib/chatClient';
 import { font, spacing, useColors } from '../theme';
 
@@ -17,12 +18,13 @@ import { font, spacing, useColors } from '../theme';
  * end-to-end encrypted and checked (src/lib/planContent.ts). Plain text only. Off with FEATURES.chat.
  */
 
-const deps: ChatDeps = { random: chatRandom, keys: chatKeys, info: chatInfo, registerKey: chatRegisterKey, send: chatSend, list: chatList, read: chatRead, file: chatFile };
+const deps: ChatDeps = { random: chatRandom, keys: chatKeys, info: chatInfo, registerKey: chatRegisterKey, send: chatSend, list: chatList, read: chatRead, file: chatFile, coachKeyPin };
 
 export default function MyPlanScreen() {
   const { t } = useTranslation();
   const c = useColors();
-  const [state, setState] = useState<'loading' | 'no_account' | 'off' | 'ready' | 'error'>('loading');
+  const [state, setState] = useState<'loading' | 'no_account' | 'off' | 'ready' | 'error' | 'key_changed'>('loading');
+  const [keyNotice, setKeyNotice] = useState<ReturnType<typeof coachKeyNotice>>(null);
   const [plans, setPlans] = useState<CoachPlan[]>([]);
 
   const load = useCallback(async () => {
@@ -33,6 +35,12 @@ export default function MyPlanScreen() {
       setPlans(openCoachPlans((await chatPlans()).plans, session));
       setState('ready');
     } catch (e) {
+      // A coach key this phone does not trust: no plan is opened with it.
+      const notice = coachKeyNotice(e);
+      if (notice) {
+        setKeyNotice(notice);
+        return setState('key_changed');
+      }
       setState(e instanceof ApiError && (e.code === 'not_enabled' || e.code === 'not_configured') ? 'off' : 'error');
     }
   }, []);
@@ -54,6 +62,13 @@ export default function MyPlanScreen() {
       {state === 'no_account' && <InfoNote text={t('chat.needAccount')} />}
       {state === 'off' && <InfoNote text={t('chat.off')} />}
       {state === 'error' && <ErrorNote text={t('chat.error')} onRetry={() => void load()} retryLabel={t('common.retry')} />}
+      {state === 'key_changed' && keyNotice && (
+        <ErrorNote
+          text={[t('coachKey.title'), t(keyNotice.text), keyNotice.code ? t('coachKey.code', { code: keyNotice.code }) : ''].filter(Boolean).join('\n')}
+          onRetry={() => void load()}
+          retryLabel={t('common.retry')}
+        />
+      )}
       {state === 'ready' && plans.length === 0 && <InfoNote text={t('myPlan.empty', { coach: BRAND.coachName })} />}
       {state === 'ready' &&
         plans.map((p) =>

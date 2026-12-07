@@ -1,5 +1,5 @@
 import { chatFile, chatInfo, chatList, chatRead, chatRegisterKey, chatSend } from './api';
-import { chatKeys, chatRandom } from './chatKeys';
+import { chatKeys, chatRandom, coachKeyPin } from './chatKeys';
 import type { ChatDeps } from './chatClient';
 
 /** The phone's real chat dependencies (server calls, SecureStore key, expo-crypto), shared by the chat screens. */
@@ -12,6 +12,7 @@ export const chatDeps: ChatDeps = {
   list: chatList,
   read: chatRead,
   file: chatFile,
+  coachKeyPin,
 };
 
 /** Scoped transport for a mounted check-in; other chat routes keep their contract. */

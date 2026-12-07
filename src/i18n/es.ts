@@ -744,6 +744,13 @@ export const es = {
     featureValue: 'No disponible',
     button: 'Volver a Servicios',
   },
+  // The coach's chat key is not the one this phone trusts (src/lib/coachKeyPin.ts): nothing is sent or opened.
+  coachKey: {
+    title: 'La llave de Marcos no coincide',
+    changed: 'Por tu seguridad, la app no envía ni abre nada: la llave de cifrado que entregó el servidor no es la de Marcos que este teléfono conoce. Escríbele a Marcos por WhatsApp y comparen este código con el de su programa.',
+    unavailable: 'La app no pudo comprobar en este teléfono la llave de cifrado de Marcos, así que no envía ni abre nada. Vuelve a intentarlo.',
+    code: 'Código de seguridad que llegó: {{code}}',
+  },
   chat: {
     title: 'Chat con {{coach}}',
     subtitle: 'Escribe tus dudas sobre tu plan o tu reto.',

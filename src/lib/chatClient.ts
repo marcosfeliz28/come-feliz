@@ -1,6 +1,7 @@
 import { toBase64Url } from './base64';
 import { decodePdfHeader, joinPdf, type PdfHeader } from './chatPdf';
 import { decodeAudio, decodeText, encodeAudio, encodeText, type AudioPayload } from './chatPayload';
+import { verifyCoachKey, type CoachKeyPin } from './coachKeyPin';
 import { open, seal, type BoxKeys, type Random, type SealedBox } from './e2e';
 import { parsePlanContent, type PlanContent } from './planContent';
 
@@ -26,6 +27,8 @@ export type ChatDeps = {
   read: (upTo: number) => Promise<unknown>;
   /** One sealed part of a PDF of this conversation (POST /v1/chat/file). */
   file: (id: string, idx: number) => Promise<{ box: SealedBox; total: number }>;
+  /** The coach key the phone trusts (pinned in the build, or the first one seen): a different one from the server is refused. */
+  coachKeyPin: CoachKeyPin;
 };
 
 export type ChatMessage = {
@@ -45,18 +48,23 @@ export type ChatMessage = {
 
 export type ChatSession = { coachKey: string; me: BoxKeys };
 
-/** Gets the coach's key and makes sure the server has this phone's key (registers it once, or again if it changed). */
+/**
+ * Gets the coach's key and makes sure the server has this phone's key (registers it once, or again if it changed). The
+ * server's coach key is checked first (src/lib/coachKeyPin.ts): a key that is not the pinned or first-seen one throws a
+ * CoachKeyError, and then nothing is registered, sealed or sent.
+ */
 export async function startChat(deps: ChatDeps): Promise<ChatSession> {
   const me = await deps.keys();
   const info = await deps.info();
+  const coachKey = await verifyCoachKey(info.coachBoxKey, deps.coachKeyPin);
   if (info.myKey !== me.publicKey) await deps.registerKey(me.publicKey);
-  return { coachKey: info.coachBoxKey, me };
+  return { coachKey, me };
 }
 
-/** The keys needed to open the diets Marcos delivered: never registers the phone's key, so it works without chat access. */
+/** The keys needed to open the diets Marcos delivered: never registers the phone's key, so it works without chat access. Same key check. */
 export async function planSession(deps: ChatDeps): Promise<ChatSession> {
   const me = await deps.keys();
-  return { coachKey: (await deps.info()).coachBoxKey, me };
+  return { coachKey: await verifyCoachKey((await deps.info()).coachBoxKey, deps.coachKeyPin), me };
 }
 
 export function openChatMessage(m: ChatWireMessage, s: ChatSession): ChatMessage {

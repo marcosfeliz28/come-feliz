@@ -1,6 +1,8 @@
 import { getRandomBytes } from 'expo-crypto';
 import * as SecureStore from 'expo-secure-store';
 
+import { COACH_BOX_PUBLIC_KEY } from '../config';
+import type { CoachKeyPin } from './coachKeyPin';
 import { generateBoxKeys, publicKeyOf, type BoxKeys } from './e2e';
 
 /*
@@ -29,3 +31,16 @@ export async function chatKeys(): Promise<BoxKeys> {
   cached = fresh;
   return fresh;
 }
+
+/*
+ * The coach's key as this install first saw it (src/lib/coachKeyPin.ts), in the secure storage like the phone's own key:
+ * never in a backup, so a restored copy on another phone starts its own first use. Ignored when the build pins the key.
+ */
+const COACH_SEEN = 'come-feliz.coach-box-key-seen.v1';
+const seenOptions = { keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY };
+
+export const coachKeyPin: CoachKeyPin = {
+  pinned: COACH_BOX_PUBLIC_KEY,
+  get: () => SecureStore.getItemAsync(COACH_SEEN, seenOptions),
+  set: (key) => SecureStore.setItemAsync(COACH_SEEN, key, seenOptions),
+};

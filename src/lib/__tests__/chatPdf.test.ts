@@ -86,6 +86,7 @@ describe('phone download', () => {
     list: async () => ({ messages: [message], more: false }),
     read: async () => ({}),
     file: async (_id, idx) => ({ box: stored[idx]!, total: stored.length }),
+    coachKeyPin: { pinned: coach.publicKey, get: async () => { throw new Error('unused'); }, set: async () => { throw new Error('unused'); } },
     ...over,
   });
 
