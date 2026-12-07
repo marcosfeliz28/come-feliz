@@ -26,7 +26,8 @@ const ROOT = process.cwd();
 const sha256 = (file: string) => crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, file))).digest('hex');
 
 type Out = { output: string; output_sha256: string; bytes: number; width: number; height: number };
-type Source = { generation_id: string; source_url: string; source_sha256: string | null; input_sha256: string };
+/** A curated download names its CDN URL; a clip delivered by Dot into the repo (tanda 2, 7 Dec 2026) names its delivery folder and rights. */
+type Source = { generation_id: string; source_url?: string; source?: string; rights?: string; source_sha256: string | null; input_sha256: string };
 type Entry = {
   photos?: { provisional: boolean; provisional_reason?: string; start: Out & Source & { verdict: string }; end: Out & Source & { verdict: string }; thumb: Out };
   video?: Out & Source & { verdict: string; provisional: boolean; provisional_reason?: string; duration: number; poster: Out; list_thumb: Out };
@@ -40,9 +41,9 @@ const videoIds = ids.filter((id) => exercises[id]!.video);
 const EARLIER = ['squat', 'peso-muerto-con-barra', 'peso-muerto-rumano-con-mancuernas', ...Object.keys(SW15_APPROVED_CATALOG_POSES)];
 
 describe('Higgsfield selection: manifest and files', () => {
-  it('migrates 53 photo pairs and 9 videos, the same ones the generated registry names', () => {
+  it('migrates 53 photo pairs and 10 videos, the same ones the generated registry names', () => {
     expect(photoIds).toHaveLength(53);
-    expect(videoIds).toHaveLength(9);
+    expect(videoIds).toHaveLength(10);
     expect(Object.keys(SELECTION_POSES).sort()).toEqual([...photoIds].sort());
     expect([...SELECTION_VIDEO_IDS].sort()).toEqual([...videoIds].sort());
   });
@@ -71,14 +72,19 @@ describe('Higgsfield selection: manifest and files', () => {
     }
   });
 
-  it('records provenance for every asset: Higgsfield generation id, source URL, source and input hashes, an approving verdict', () => {
+  it('records provenance for every asset: Higgsfield generation id, source URL or delivery folder, source and input hashes, an approving verdict', () => {
     const sources: (Source & { verdict: string })[] = ids.flatMap((id) => {
       const { photos, video } = exercises[id]!;
       return [...(photos ? [photos.start, photos.end] : []), ...(video ? [video] : [])];
     });
     for (const s of sources) {
       expect(s.generation_id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
-      expect(s.source_url).toMatch(new RegExp(`^https://[a-z0-9.]+\\.cloudfront\\.net/.+${s.generation_id}\\.(png|webp|mp4)$`));
+      if (s.source_url === undefined) {
+        expect(s.source).toMatch(/^docs\/entregas-dot\/\d{4}-\d{2}-\d{2}\/.+\/ \(rama chatgpt\/entrega-total; registro\.csv\)$/);
+        expect(s.rights).toBe('generado con IA (Higgsfield) por encargo de Marcos');
+      } else {
+        expect(s.source_url).toMatch(new RegExp(`^https://[a-z0-9.]+\\.cloudfront\\.net/.+${s.generation_id}\\.(png|webp|mp4)$`));
+      }
       expect(s.source_sha256).toMatch(/^[0-9a-f]{64}$/);
       expect(s.input_sha256).toMatch(/^[0-9a-f]{64}$/);
       expect(s.verdict).toMatch(/^APROBAR/);

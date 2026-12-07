@@ -151,6 +151,10 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
     small: require('../../assets/food-photos/thumbs/b-pure-papa.webp'),
     large: require('../../assets/food-photos/webp/b-pure-papa.webp'),
   },
+  'b-queso-blanco': {
+    small: require('../../assets/food-photos/thumbs/b-queso-blanco.webp'),
+    large: require('../../assets/food-photos/webp/b-queso-blanco.webp'),
+  },
   'b-queso-cheddar': {
     small: require('../../assets/food-photos/thumbs/b-queso-cheddar.webp'),
     large: require('../../assets/food-photos/webp/b-queso-cheddar.webp'),
@@ -259,6 +263,10 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
     small: require('../../assets/food-photos/thumbs/do-catibia.webp'),
     large: require('../../assets/food-photos/webp/do-catibia.webp'),
   },
+  'do-cerdo-guisado': {
+    small: require('../../assets/food-photos/thumbs/do-cerdo-guisado.webp'),
+    large: require('../../assets/food-photos/webp/do-cerdo-guisado.webp'),
+  },
   'do-chicharron-cerdo': {
     small: require('../../assets/food-photos/thumbs/do-chicharron-cerdo.webp'),
     large: require('../../assets/food-photos/webp/do-chicharron-cerdo.webp'),
@@ -299,6 +307,10 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
     small: require('../../assets/food-photos/thumbs/do-espaguetis.webp'),
     large: require('../../assets/food-photos/webp/do-espaguetis.webp'),
   },
+  'do-guandules-guisados': {
+    small: require('../../assets/food-photos/thumbs/do-guandules-guisados.webp'),
+    large: require('../../assets/food-photos/webp/do-guandules-guisados.webp'),
+  },
   'do-guineitos-hervidos': {
     small: require('../../assets/food-photos/thumbs/do-guineitos-hervidos.webp'),
     large: require('../../assets/food-photos/webp/do-guineitos-hervidos.webp'),
@@ -306,6 +318,10 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
   'do-habichuelas-con-dulce': {
     small: require('../../assets/food-photos/thumbs/do-habichuelas-con-dulce.webp'),
     large: require('../../assets/food-photos/webp/do-habichuelas-con-dulce.webp'),
+  },
+  'do-habichuelas-negras': {
+    small: require('../../assets/food-photos/thumbs/do-habichuelas-negras.webp'),
+    large: require('../../assets/food-photos/webp/do-habichuelas-negras.webp'),
   },
   'do-locrio-pollo': {
     small: require('../../assets/food-photos/thumbs/do-locrio-pollo.webp'),
@@ -327,6 +343,10 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
     small: require('../../assets/food-photos/thumbs/do-majarete.webp'),
     large: require('../../assets/food-photos/webp/do-majarete.webp'),
   },
+  'do-mangu': {
+    small: require('../../assets/food-photos/thumbs/do-mangu.webp'),
+    large: require('../../assets/food-photos/webp/do-mangu.webp'),
+  },
   'do-mofongo': {
     small: require('../../assets/food-photos/thumbs/do-mofongo.webp'),
     large: require('../../assets/food-photos/webp/do-mofongo.webp'),
@@ -346,6 +366,10 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
   'do-moro-habichuelas-rojas': {
     small: require('../../assets/food-photos/thumbs/do-moro-habichuelas-rojas.webp'),
     large: require('../../assets/food-photos/webp/do-moro-habichuelas-rojas.webp'),
+  },
+  'do-pan-sobao': {
+    small: require('../../assets/food-photos/thumbs/do-pan-sobao.webp'),
+    large: require('../../assets/food-photos/webp/do-pan-sobao.webp'),
   },
   'do-pasteles-en-hoja': {
     small: require('../../assets/food-photos/thumbs/do-pasteles-en-hoja.webp'),
@@ -382,6 +406,10 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
   'do-pollo-horno': {
     small: require('../../assets/food-photos/thumbs/do-pollo-horno.webp'),
     large: require('../../assets/food-photos/webp/do-pollo-horno.webp'),
+  },
+  'do-queso-frito': {
+    small: require('../../assets/food-photos/thumbs/do-queso-frito.webp'),
+    large: require('../../assets/food-photos/webp/do-queso-frito.webp'),
   },
   'do-quipe': {
     small: require('../../assets/food-photos/thumbs/do-quipe.webp'),

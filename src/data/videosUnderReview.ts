@@ -10,10 +10,10 @@ import type { ExerciseCharacter } from '../../assets/come-feliz/exercises';
  * exercise has photos (an approved pair or its own stills), those show instead. Taken off the list only when the
  * owner-approved Higgsfield selection (src/data/higgsfieldSelection.ts, SELECTION_VIDEO_IDS) gave the exercise a new
  * video: toques-de-talon, estiramiento-de-pantorrilla-en-pared, extension-de-cadera-en-maquina, caminata-con-mancuernas
- * and jumping_jack (7 December 2026).
+ * and jumping_jack (7 December 2026), and abdominal-en-maquina (Dot's tanda 2, approved by Claude on 7 December 2026).
  */
 export const VIDEOS_UNDER_REVIEW: ReadonlySet<string> = new Set([
-  // On the SW-15 map (11).
+  // On the SW-15 map (10).
   'patada-de-gluteo-en-cuatro',
   'peso-muerto-rumano-en-smith',
   'curl-femoral-sentado',
@@ -22,7 +22,6 @@ export const VIDEOS_UNDER_REVIEW: ReadonlySet<string> = new Set([
   'extension-de-triceps-en-maquina',
   'bicho-muerto',
   'plancha-lateral-corta',
-  'abdominal-en-maquina',
   'rotacion-de-torso-en-maquina',
   'rodar-barra-desde-rodillas',
   // Off the map (5).

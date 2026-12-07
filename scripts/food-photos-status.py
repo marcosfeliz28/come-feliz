@@ -34,6 +34,8 @@ out = [
     '',
     'Nota: `b-whey` se reemplazó el 25-11-2026 por la foto nueva de ChatGPT (scoop marfil, sin parecer harina). `b-queso-cheddar` (detalle 14.5) y `b-yogur-natural` (14.1) se importaron por excepción documentada en `scripts/import-food-photos.py` (mínimo 14.0 solo para esos dos ids; el umbral global sigue en 15.0): aprobadas a ojo por Claude, 25 nov 2026.',
     '',
+    'Punto 86 (7 dic 2026): 12 fotos de Higgsfield (GPT Image 2.6) aprobadas en la revisión de candidatas; reemplazan 5 fotos propias (`do-guineitos-hervidos`, `do-concon`, `do-platano-verde-hervido`, `do-platano-maduro-hervido`, `do-locrio-salami`) y dan foto propia a 7 alimentos que usaban una foto de grupo (`do-mangu`, `do-queso-frito`, `do-habichuelas-negras`, `do-guandules-guisados`, `b-queso-blanco`, `do-cerdo-guisado`, `do-pan-sobao`). `do-dulce-leche-cortada` conserva su foto hasta la retoma. Origen, job id y SHA-256 en `docs/fotos-comida/tandas.json`.',
+    '',
     f'## Faltan ({len(missing)})',
     '',
     '| # | Id | Alimento | Tanda |',

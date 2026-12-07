@@ -1070,6 +1070,41 @@
    }
   },
   {
+   "food": "b-queso-blanco",
+   "file": "b-queso-blanco.png",
+   "origin": "Higgsfield (GPT Image 2.6, 1K)",
+   "batch": "Punto 86 (12 de 13; do-dulce-leche-cortada en retoma)",
+   "received": "2026-12-07",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "PNG",
+    "sha256": "69d6e3e1aa9f7928a6ba037d6e6907445c359cc06b029224feabb07cac145bdc",
+    "detail": 39.1,
+    "fineRatio": 1.137
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-queso-blanco.webp",
+     "bytes": 247788,
+     "sha256": "9829c054ec757319af6a8da09c0b34428f7dba871c800eb552a53bdc06db1bc7",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-queso-blanco.webp",
+     "bytes": 34044,
+     "sha256": "5d6eb13fd96e30bb47aa20d450240180570f33a695026267972ab7616ba94a65",
+     "copiedFromBatch": true
+    }
+   },
+   "job_id": "21a715d8-51a6-4cab-9a49-986e641aa8d6",
+   "model": "gpt_image_2_6",
+   "delivery": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/recomendada/b-queso-blanco/ (rama chatgpt/entrega-total; registro.json)",
+   "review": "APROBADA en docs/medios/REVISION-86-CANDIDATAS.md (rama claude/expo-calorie-counter-app-8ltevm)",
+   "rights": "generado con IA (Higgsfield) por encargo de Marcos",
+   "encoding": "WebP via Chromium canvas toDataURL quality 0.92 (1024 px y 384 px), desde original.png"
+  },
+  {
    "food": "b-queso-cheddar",
    "file": "b-queso-cheddar.png",
    "origin": "ChatGPT",
@@ -1849,6 +1884,41 @@
    }
   },
   {
+   "food": "do-cerdo-guisado",
+   "file": "do-cerdo-guisado.png",
+   "origin": "Higgsfield (GPT Image 2.6, 1K)",
+   "batch": "Punto 86 (12 de 13; do-dulce-leche-cortada en retoma)",
+   "received": "2026-12-07",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "PNG",
+    "sha256": "9a7e3a9f4ffe4f05724b645e094cfb3ea28d3bd86ec5853e6045e5d36cec4f30",
+    "detail": 40.7,
+    "fineRatio": 0.956
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-cerdo-guisado.webp",
+     "bytes": 341310,
+     "sha256": "d7273f7f50c20d70911b0ad39bb39827c02e84c5b43938894cc48d6e7c24fd81",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-cerdo-guisado.webp",
+     "bytes": 50538,
+     "sha256": "b4a24c84e7292f29bdb0f8ed313c221988f0c85f70d9f1586d30402b95a9ad9d",
+     "copiedFromBatch": true
+    }
+   },
+   "job_id": "21f284d8-1c0b-4512-b02d-8ccdc29a4dd1",
+   "model": "gpt_image_2_6",
+   "delivery": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/recomendada/do-cerdo-guisado/ (rama chatgpt/entrega-total; registro.json)",
+   "review": "APROBADA en docs/medios/REVISION-86-CANDIDATAS.md (rama claude/expo-calorie-counter-app-8ltevm)",
+   "rights": "generado con IA (Higgsfield) por encargo de Marcos",
+   "encoding": "WebP via Chromium canvas toDataURL quality 0.92 (1024 px y 384 px), desde original.png"
+  },
+  {
    "food": "do-chicharron-cerdo",
    "file": "do-chicharron-cerdo.webp",
    "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
@@ -1995,32 +2065,38 @@
   },
   {
    "food": "do-concon",
-   "file": "do-concon.webp",
-   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
-   "batch": "Tanda 1",
-   "received": "2026-10-02",
+   "file": "do-concon.png",
+   "origin": "Higgsfield (GPT Image 2.6, 1K)",
+   "batch": "Punto 86 (12 de 13; do-dulce-leche-cortada en retoma)",
+   "received": "2026-12-07",
    "original": {
     "width": 1024,
     "height": 1024,
-    "format": "WEBP",
-    "sha256": "03b2fe18d4e7cfd0f5ff901a490be3454fe7b92b553e1dd99ff4bf89d2b44db7",
-    "detail": 40.7,
-    "fineRatio": 0.977
+    "format": "PNG",
+    "sha256": "977daa38fa4f1b6bb7dac899c07628bfb34930c171e4c077d6b05293ac4fb696",
+    "detail": 48.1,
+    "fineRatio": 1.04
    },
    "variants": {
     "webp": {
      "path": "assets/food-photos/webp/do-concon.webp",
-     "bytes": 290382,
-     "sha256": "03b2fe18d4e7cfd0f5ff901a490be3454fe7b92b553e1dd99ff4bf89d2b44db7",
+     "bytes": 393298,
+     "sha256": "a8b3b8c916bd8ee246147f1bbe360f8b997e879ddac1fa0b1536990db9fc7640",
      "copiedFromBatch": true
     },
     "thumbs": {
      "path": "assets/food-photos/thumbs/do-concon.webp",
-     "bytes": 39498,
-     "sha256": "455d0d32d17bbe5bc13a8e69660389af0cceda7f38c0aa3180fc9fe30cac0f64",
+     "bytes": 54660,
+     "sha256": "efed4e5da36ed0761d5c1339b04f6a9559fbe780c389a3815d7d995aa6ce8e5a",
      "copiedFromBatch": true
     }
-   }
+   },
+   "job_id": "5dd5b402-d5a0-45dc-ad26-5b1559c065b7",
+   "model": "gpt_image_2_6",
+   "delivery": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/obligatoria/do-concon/ (rama chatgpt/entrega-total; registro.json)",
+   "review": "APROBADA en docs/medios/REVISION-86-CANDIDATAS.md (rama claude/expo-calorie-counter-app-8ltevm)",
+   "rights": "generado con IA (Higgsfield) por encargo de Marcos",
+   "encoding": "WebP via Chromium canvas toDataURL quality 0.92 (1024 px y 384 px), desde original.png"
   },
   {
    "food": "do-dulce-leche-cortada",
@@ -2139,33 +2215,74 @@
    }
   },
   {
-   "food": "do-guineitos-hervidos",
-   "file": "do-guineitos-hervidos.webp",
-   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
-   "batch": "Tanda 2",
-   "received": "2026-10-02",
+   "food": "do-guandules-guisados",
+   "file": "do-guandules-guisados.png",
+   "origin": "Higgsfield (GPT Image 2.6, 1K)",
+   "batch": "Punto 86 (12 de 13; do-dulce-leche-cortada en retoma)",
+   "received": "2026-12-07",
    "original": {
     "width": 1024,
     "height": 1024,
-    "format": "WEBP",
-    "sha256": "cad70b1f043407f43652150dd29cc07989352b4f88bb3c8fab84424775d6e53c",
-    "detail": 32.4,
-    "fineRatio": 0.933
+    "format": "PNG",
+    "sha256": "db1edccc8ae117ca5d6acc34ab02b6cad431346bc97a2929c2b6f9dfad5fee77",
+    "detail": 41.8,
+    "fineRatio": 1.042
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-guandules-guisados.webp",
+     "bytes": 271676,
+     "sha256": "82a006c13ef630171902e867fe27d4ba7bb8de4b5ff4e35a98596abb3a690e71",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-guandules-guisados.webp",
+     "bytes": 39518,
+     "sha256": "0aa9d2f88f5446c9aba56b0225d885c637e1be42321e7b6e858b22a99d3eae86",
+     "copiedFromBatch": true
+    }
+   },
+   "job_id": "c1cf75f5-5d57-468b-a85c-c954f102419d",
+   "model": "gpt_image_2_6",
+   "delivery": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/recomendada/do-guandules-guisados/ (rama chatgpt/entrega-total; registro.json)",
+   "review": "APROBADA en docs/medios/REVISION-86-CANDIDATAS.md (rama claude/expo-calorie-counter-app-8ltevm)",
+   "rights": "generado con IA (Higgsfield) por encargo de Marcos",
+   "encoding": "WebP via Chromium canvas toDataURL quality 0.92 (1024 px y 384 px), desde original.png"
+  },
+  {
+   "food": "do-guineitos-hervidos",
+   "file": "do-guineitos-hervidos.png",
+   "origin": "Higgsfield (GPT Image 2.6, 1K)",
+   "batch": "Punto 86 (12 de 13; do-dulce-leche-cortada en retoma)",
+   "received": "2026-12-07",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "PNG",
+    "sha256": "00004bec5882b8f5735cea1ac406cc7727a6618ec21daa0399148275c7430f71",
+    "detail": 32.9,
+    "fineRatio": 1.031
    },
    "variants": {
     "webp": {
      "path": "assets/food-photos/webp/do-guineitos-hervidos.webp",
-     "bytes": 244640,
-     "sha256": "cad70b1f043407f43652150dd29cc07989352b4f88bb3c8fab84424775d6e53c",
+     "bytes": 241418,
+     "sha256": "bd07a3a002a3854d48ff7f8edc0976f8c0472532929ec42791aa0331aace6b15",
      "copiedFromBatch": true
     },
     "thumbs": {
      "path": "assets/food-photos/thumbs/do-guineitos-hervidos.webp",
-     "bytes": 33606,
-     "sha256": "da9c7f6787d2ac33f4036f70d32d864e404a63aba1afb7e5efabdc2cbd93d6d9",
+     "bytes": 34622,
+     "sha256": "555ecdbbbd0a9a6df8dcfa297cd0d1fe455cc0d84a79abedada0f89f05d85177",
      "copiedFromBatch": true
     }
-   }
+   },
+   "job_id": "eef2d3ba-ec78-44fa-b428-00550b67c1c4",
+   "model": "gpt_image_2_6",
+   "delivery": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/obligatoria/do-guineitos-hervidos/ (rama chatgpt/entrega-total; registro.json)",
+   "review": "APROBADA en docs/medios/REVISION-86-CANDIDATAS.md (rama claude/expo-calorie-counter-app-8ltevm)",
+   "rights": "generado con IA (Higgsfield) por encargo de Marcos",
+   "encoding": "WebP via Chromium canvas toDataURL quality 0.92 (1024 px y 384 px), desde original.png"
   },
   {
    "food": "do-habichuelas-con-dulce",
@@ -2195,6 +2312,41 @@
      "copiedFromBatch": true
     }
    }
+  },
+  {
+   "food": "do-habichuelas-negras",
+   "file": "do-habichuelas-negras.png",
+   "origin": "Higgsfield (GPT Image 2.6, 1K)",
+   "batch": "Punto 86 (12 de 13; do-dulce-leche-cortada en retoma)",
+   "received": "2026-12-07",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "PNG",
+    "sha256": "4b84465af6a0b704c2f7d7a3e869ecf02dbf6a1d8499952bd514190810c4ee09",
+    "detail": 41.8,
+    "fineRatio": 0.929
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-habichuelas-negras.webp",
+     "bytes": 264092,
+     "sha256": "ad762f6bf3103acc47035520912618a760c2a0a7c8ddcd6af06728bf27fabdda",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-habichuelas-negras.webp",
+     "bytes": 40376,
+     "sha256": "1f32747f256335b01a5874f1531b2c9088e2c2da7bd6c0d5437d528c90c3008b",
+     "copiedFromBatch": true
+    }
+   },
+   "job_id": "f184c183-6cad-428f-9c73-7c8f249d5bf5",
+   "model": "gpt_image_2_6",
+   "delivery": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/recomendada/do-habichuelas-negras/ (rama chatgpt/entrega-total; registro.json)",
+   "review": "APROBADA en docs/medios/REVISION-86-CANDIDATAS.md (rama claude/expo-calorie-counter-app-8ltevm)",
+   "rights": "generado con IA (Higgsfield) por encargo de Marcos",
+   "encoding": "WebP via Chromium canvas toDataURL quality 0.92 (1024 px y 384 px), desde original.png"
   },
   {
    "food": "do-locrio-pollo",
@@ -2227,32 +2379,38 @@
   },
   {
    "food": "do-locrio-salami",
-   "file": "do-locrio-salami.webp",
-   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
-   "batch": "Tanda 1",
-   "received": "2026-10-02",
+   "file": "do-locrio-salami.png",
+   "origin": "Higgsfield (GPT Image 2.6, 1K)",
+   "batch": "Punto 86 (12 de 13; do-dulce-leche-cortada en retoma)",
+   "received": "2026-12-07",
    "original": {
     "width": 1024,
     "height": 1024,
-    "format": "WEBP",
-    "sha256": "12a79617253703daf51b9106eb68eaebede5ea78b3526e255442fe8515f49b34",
-    "detail": 36.6,
-    "fineRatio": 0.911
+    "format": "PNG",
+    "sha256": "4b455f4dd1646f3257c86b5d06750e0aaa976ad7a85c5b9d9f5930563d4126c7",
+    "detail": 44.3,
+    "fineRatio": 0.992
    },
    "variants": {
     "webp": {
      "path": "assets/food-photos/webp/do-locrio-salami.webp",
-     "bytes": 279840,
-     "sha256": "12a79617253703daf51b9106eb68eaebede5ea78b3526e255442fe8515f49b34",
+     "bytes": 389738,
+     "sha256": "d99e687fd492f9f23daade671edcbaf410a51069027d06c89a28b2d721dc9541",
      "copiedFromBatch": true
     },
     "thumbs": {
      "path": "assets/food-photos/thumbs/do-locrio-salami.webp",
-     "bytes": 39252,
-     "sha256": "f8a84b370b3d3f9d52c23a79520019cd64c0ad5628ba5a652bcd92ae6bd91761",
+     "bytes": 54890,
+     "sha256": "b0291b77d2bf3f45a49fe040b3e65308d5c8c10588bcd4d60cbb8c97b4994084",
      "copiedFromBatch": true
     }
-   }
+   },
+   "job_id": "d72d4422-d676-47e0-87b8-63f146c648ca",
+   "model": "gpt_image_2_6",
+   "delivery": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/recomendada/do-locrio-salami/ (rama chatgpt/entrega-total; registro.json)",
+   "review": "APROBADA en docs/medios/REVISION-86-CANDIDATAS.md (rama claude/expo-calorie-counter-app-8ltevm)",
+   "rights": "generado con IA (Higgsfield) por encargo de Marcos",
+   "encoding": "WebP via Chromium canvas toDataURL quality 0.92 (1024 px y 384 px), desde original.png"
   },
   {
    "food": "do-longaniza-frita",
@@ -2340,6 +2498,41 @@
      "copiedFromBatch": true
     }
    }
+  },
+  {
+   "food": "do-mangu",
+   "file": "do-mangu.png",
+   "origin": "Higgsfield (GPT Image 2.6, 1K)",
+   "batch": "Punto 86 (12 de 13; do-dulce-leche-cortada en retoma)",
+   "received": "2026-12-07",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "PNG",
+    "sha256": "477503f4ad747c260bd3cf2f1a4906e1e73eb0b52301d673e2ef587de7e86108",
+    "detail": 34.3,
+    "fineRatio": 0.99
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-mangu.webp",
+     "bytes": 293340,
+     "sha256": "a0332bff76f9dffe5977dabe20890cebe0de36308a6318595f7b6eecb61d4c41",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-mangu.webp",
+     "bytes": 42240,
+     "sha256": "34ab0ef18a916b8ad9b1c3ec63192d9274e5a7bdfe593d516ba5cd4b9f549078",
+     "copiedFromBatch": true
+    }
+   },
+   "job_id": "81eda2ad-0a0e-4d63-b370-be251b9be699",
+   "model": "gpt_image_2_6",
+   "delivery": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/obligatoria/do-mangu/ (rama chatgpt/entrega-total; registro.json)",
+   "review": "APROBADA en docs/medios/REVISION-86-CANDIDATAS.md (rama claude/expo-calorie-counter-app-8ltevm)",
+   "rights": "generado con IA (Higgsfield) por encargo de Marcos",
+   "encoding": "WebP via Chromium canvas toDataURL quality 0.92 (1024 px y 384 px), desde original.png"
   },
   {
    "food": "do-mofongo",
@@ -2485,6 +2678,41 @@
      "copiedFromBatch": true
     }
    }
+  },
+  {
+   "food": "do-pan-sobao",
+   "file": "do-pan-sobao.png",
+   "origin": "Higgsfield (GPT Image 2.6, 1K)",
+   "batch": "Punto 86 (12 de 13; do-dulce-leche-cortada en retoma)",
+   "received": "2026-12-07",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "PNG",
+    "sha256": "af2d9a505180e34d7519de5eab08b6c27c2b0e5405abee1ed6235cfad47d0f16",
+    "detail": 35.8,
+    "fineRatio": 1.037
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-pan-sobao.webp",
+     "bytes": 281790,
+     "sha256": "025d5e97d82702f4906a68fd03e3760658a62c632d2201ca558ad07ef530e070",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-pan-sobao.webp",
+     "bytes": 37532,
+     "sha256": "ee67ffceb8bf958790b7a02d36f71cff64c5054b73627f89a8926becee3100e4",
+     "copiedFromBatch": true
+    }
+   },
+   "job_id": "28da3043-f092-4f81-994e-6371dfe68039",
+   "model": "gpt_image_2_6",
+   "delivery": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/recomendada/do-pan-sobao/ (rama chatgpt/entrega-total; registro.json)",
+   "review": "APROBADA en docs/medios/REVISION-86-CANDIDATAS.md (rama claude/expo-calorie-counter-app-8ltevm)",
+   "rights": "generado con IA (Higgsfield) por encargo de Marcos",
+   "encoding": "WebP via Chromium canvas toDataURL quality 0.92 (1024 px y 384 px), desde original.png"
   },
   {
    "food": "do-pasteles-en-hoja",
@@ -2633,61 +2861,73 @@
   },
   {
    "food": "do-platano-maduro-hervido",
-   "file": "do-platano-maduro-hervido.webp",
-   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
-   "batch": "Tanda 2",
-   "received": "2026-10-02",
+   "file": "do-platano-maduro-hervido.png",
+   "origin": "Higgsfield (GPT Image 2.6, 1K)",
+   "batch": "Punto 86 (12 de 13; do-dulce-leche-cortada en retoma)",
+   "received": "2026-12-07",
    "original": {
     "width": 1024,
     "height": 1024,
-    "format": "WEBP",
-    "sha256": "778e394d994f4485664c31be1443892c4eb8dd6794603629a0639f913104f93f",
-    "detail": 31.1,
-    "fineRatio": 0.999
+    "format": "PNG",
+    "sha256": "428c4bf11767ae3008349f68e7e20a4fc8f2dae508ff088fa9b7765c19c9a56b",
+    "detail": 34.2,
+    "fineRatio": 0.996
    },
    "variants": {
     "webp": {
      "path": "assets/food-photos/webp/do-platano-maduro-hervido.webp",
-     "bytes": 193662,
-     "sha256": "778e394d994f4485664c31be1443892c4eb8dd6794603629a0639f913104f93f",
+     "bytes": 258294,
+     "sha256": "15a80ef1d21f230d803bf8caad541c190271126bc1bda61f8c452fc986ea0029",
      "copiedFromBatch": true
     },
     "thumbs": {
      "path": "assets/food-photos/thumbs/do-platano-maduro-hervido.webp",
-     "bytes": 24964,
-     "sha256": "7c2d68c4446b56865bdfaba9dfef40e4747120913521fb0dbdd081d6ea7c769c",
+     "bytes": 36862,
+     "sha256": "9cdae171340c81a48c21a80db5c1ca9e08e6fd964deb2193223e978eea2f6b01",
      "copiedFromBatch": true
     }
-   }
+   },
+   "job_id": "ea2a5de6-2ed8-4903-a5a8-57276b9043be",
+   "model": "gpt_image_2_6",
+   "delivery": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/obligatoria/do-platano-maduro-hervido/ (rama chatgpt/entrega-total; registro.json)",
+   "review": "APROBADA en docs/medios/REVISION-86-CANDIDATAS.md (rama claude/expo-calorie-counter-app-8ltevm)",
+   "rights": "generado con IA (Higgsfield) por encargo de Marcos",
+   "encoding": "WebP via Chromium canvas toDataURL quality 0.92 (1024 px y 384 px), desde original.png"
   },
   {
    "food": "do-platano-verde-hervido",
-   "file": "do-platano-verde-hervido.webp",
-   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
-   "batch": "Tanda 2",
-   "received": "2026-10-02",
+   "file": "do-platano-verde-hervido.png",
+   "origin": "Higgsfield (GPT Image 2.6, 1K)",
+   "batch": "Punto 86 (12 de 13; do-dulce-leche-cortada en retoma)",
+   "received": "2026-12-07",
    "original": {
     "width": 1024,
     "height": 1024,
-    "format": "WEBP",
-    "sha256": "2b14e7aebc62bfbf327183afa717b6b00671f17eae7a3d58603b1fb9e31491bf",
-    "detail": 31.5,
-    "fineRatio": 0.965
+    "format": "PNG",
+    "sha256": "4881738d7bf9cce2f0a396d491c94514db80ccff10e4c156b98290885e5758bf",
+    "detail": 38.6,
+    "fineRatio": 1.025
    },
    "variants": {
     "webp": {
      "path": "assets/food-photos/webp/do-platano-verde-hervido.webp",
-     "bytes": 222684,
-     "sha256": "2b14e7aebc62bfbf327183afa717b6b00671f17eae7a3d58603b1fb9e31491bf",
+     "bytes": 290664,
+     "sha256": "48ce6c288a1bb0cf7839c5e2a5c4b191f9807b0735027ca667cb178021a81342",
      "copiedFromBatch": true
     },
     "thumbs": {
      "path": "assets/food-photos/thumbs/do-platano-verde-hervido.webp",
-     "bytes": 30244,
-     "sha256": "59712a15d18e3585d2e6f2d1fabd37f1856948a70d1c1a272af237bc9cf11988",
+     "bytes": 42154,
+     "sha256": "7cb8bd54cbf73226a72ebe4262d78b71b5c21a0456b60088ef8f5b2a6154adf6",
      "copiedFromBatch": true
     }
-   }
+   },
+   "job_id": "04b4302f-e170-4e82-8e0f-0f3ccc061b6b",
+   "model": "gpt_image_2_6",
+   "delivery": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/obligatoria/do-platano-verde-hervido/ (rama chatgpt/entrega-total; registro.json)",
+   "review": "APROBADA en docs/medios/REVISION-86-CANDIDATAS.md (rama claude/expo-calorie-counter-app-8ltevm)",
+   "rights": "generado con IA (Higgsfield) por encargo de Marcos",
+   "encoding": "WebP via Chromium canvas toDataURL quality 0.92 (1024 px y 384 px), desde original.png"
   },
   {
    "food": "do-pollo-frito",
@@ -2746,6 +2986,41 @@
      "copiedFromBatch": true
     }
    }
+  },
+  {
+   "food": "do-queso-frito",
+   "file": "do-queso-frito.png",
+   "origin": "Higgsfield (GPT Image 2.6, 1K)",
+   "batch": "Punto 86 (12 de 13; do-dulce-leche-cortada en retoma)",
+   "received": "2026-12-07",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "PNG",
+    "sha256": "136032254fb169af7008d1540d4a3022b8e4fcde86ed750271de207395520d7e",
+    "detail": 45.1,
+    "fineRatio": 1.071
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-queso-frito.webp",
+     "bytes": 314246,
+     "sha256": "38f561ff8e52511f6f378a0561abc2e05a837279e8276eaf3326208f8edc1070",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-queso-frito.webp",
+     "bytes": 45916,
+     "sha256": "c344b16690b484563bf3e28874567cf358b1988195bf7a454af3788f77d2c497",
+     "copiedFromBatch": true
+    }
+   },
+   "job_id": "ad41b2ed-2d6e-4103-be6c-532443e8f007",
+   "model": "gpt_image_2_6",
+   "delivery": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/obligatoria/do-queso-frito/ (rama chatgpt/entrega-total; registro.json)",
+   "review": "APROBADA en docs/medios/REVISION-86-CANDIDATAS.md (rama claude/expo-calorie-counter-app-8ltevm)",
+   "rights": "generado con IA (Higgsfield) por encargo de Marcos",
+   "encoding": "WebP via Chromium canvas toDataURL quality 0.92 (1024 px y 384 px), desde original.png"
   },
   {
    "food": "do-quipe",

@@ -87,8 +87,26 @@ function brandPhotoHashes() {
 
 
 /**
- * Videos by content hash. Own videos (OWN_VIDEO_MODULES) ship in every build; every other .mp4 in assets/ must not reach a
- * store bundle.
+ * Clips Dot delivered that were NOT approved, blocked by their exact bytes even though they are not in assets/: tanda 2 of the
+ * media stages 3/4 (docs/entregas-dot/2026-12-07/medios-etapas-3-4/tanda-2/registro.csv on chatgpt/entrega-total), the
+ * rejected seated calf raise and the 4 held clips, original and silent derivative (Claude's review, 7 Dec 2026).
+ */
+const REJECTED_DELIVERED_VIDEOS = new Map([
+  ['fea04d483204a20e0451976b473f96b4c3ebef79e0228e3cc42f1216e0ea1093', 'tanda-2/pantorrilla-en-maquina-de-pie/original.mp4 (retenido)'],
+  ['4164bcd8533159cf1c793fd4674a07da6b864e87024446316d0f913c30e2a2e0', 'tanda-2/pantorrilla-en-maquina-de-pie/sin-audio.mp4 (retenido)'],
+  ['bd66132980c00a25d28600d6c12445071cae07b7b5ebb025542e3d5e1ee1bd7a', 'tanda-2/cf-sw15-banded-lateral-walk/original.mp4 (retenido)'],
+  ['76550e22ce7021aa9933e5071f7d9edd890a7331882fe0ea725022c31a13567a', 'tanda-2/cf-sw15-banded-lateral-walk/sin-audio.mp4 (retenido)'],
+  ['d451179f9f7000051e3896b5a38733de27d52bae13408e05f0ece27c676c91f8', 'tanda-2/cf-sw15-step-ups/original.mp4 (retenido)'],
+  ['1815fd2c33900f233dcd0ccc5b8c6ded8aed9cfe7cec6b9f5106ae0a991c024d', 'tanda-2/cf-sw15-step-ups/sin-audio.mp4 (retenido)'],
+  ['765334f5887360584372ca3abda32659fc6d2c8a36b9bc272607c565a71cc0a0', 'tanda-2/estiramiento-de-pecho-en-marco/original.mp4 (retenido)'],
+  ['126a14c8b34d57bcb734ee693675ddc97242d442a7e82e5d1a93bba13efccde1', 'tanda-2/estiramiento-de-pecho-en-marco/sin-audio.mp4 (retenido)'],
+  ['5e95ef21508c90a2d97a2e31487d1d11b5137f0c45b7b72b7c0a9b2de422ab19', 'tanda-2/pantorrilla-en-maquina-sentado/original.mp4 (rechazado)'],
+  ['2bae5da7922e3bc104c7f7c262b5eb783d274b1f523e0dca49ad28dc2edbf799', 'tanda-2/pantorrilla-en-maquina-sentado/sin-audio.mp4 (rechazado)'],
+]);
+
+/**
+ * Videos by content hash. Own videos (OWN_VIDEO_MODULES) ship in every build; every other .mp4 in assets/, and every clip in
+ * REJECTED_DELIVERED_VIDEOS, must not reach a store bundle.
  */
 function videoHashes() {
   const sha = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
@@ -98,7 +116,7 @@ function videoHashes() {
     ),
   );
   const own = new Set([...ownFiles].map(sha));
-  const other = new Map();
+  const other = new Map([...REJECTED_DELIVERED_VIDEOS].map(([hash, name]) => [hash, `rejected delivery ${name}`]));
   for (const file of walk(join(root, 'assets'))) {
     if (!/\.mp4$/i.test(file) || ownFiles.has(file) || file.includes(`${join('assets', 'ui')}`)) continue;
     const hash = sha(file);

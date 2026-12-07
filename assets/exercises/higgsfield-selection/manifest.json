@@ -375,6 +375,40 @@
           "width": 287,
           "height": 384
         }
+      },
+      "video": {
+        "verdict": "APROBAR (Claude, 7 dic 2026): tanda 2 de medios etapas 3/4, veredicto de Dot «CANDIDATA PARA CLAUDE»; 2,52 s: flexión hacia delante, pila claramente separada, pies y cadera apoyados. 4,98 s: retorno de torso y carga. Reserva: leve deriva aparente del eje en detalle, revisar en original.",
+        "provisional": false,
+        "generation_id": "649464b8-1d40-4b11-8a25-0baa7439b723",
+        "source": "docs/entregas-dot/2026-12-07/medios-etapas-3-4/tanda-2/abdominal-en-maquina/ (rama chatgpt/entrega-total; registro.csv)",
+        "model": "Kling 4.0 I2V (Higgsfield), 5 s",
+        "reference_keys": "dbd97308",
+        "date": "2026-12-07",
+        "rights": "generado con IA (Higgsfield) por encargo de Marcos",
+        "source_sha256": "1ba15386b786b8d428e03d8e00dce9842da78d26e4f908a30b2f697737e7cdef",
+        "input_sha256": "75dc13b0daf190181e1bd18e8faef6b58d58351a91f5d49d35d4669875e00fe9",
+        "encoding": "ffmpeg desde sin-audio.mp4: H.264 High yuv420p, CRF 23, preset slow, +faststart, sin audio; 840x1124 nativo (vertical, no se reescala ni recorta); poster = primer fotograma WebP 0.92 (Chromium canvas)",
+        "output": "assets/exercises/higgsfield-selection/videos/abdominal-en-maquina.mp4",
+        "output_sha256": "f8d23d4ace28677443058e896c207494c4039c9d8e66c5800d753910d19e18e4",
+        "bytes": 445281,
+        "width": 840,
+        "height": 1124,
+        "duration": 5.041667,
+        "poster": {
+          "output": "assets/exercises/higgsfield-selection/posters/abdominal-en-maquina.webp",
+          "output_sha256": "22ef04f2e3a71e7a810c706d805deee969a228597ea0e2d3ddba9a52ecf8c074",
+          "bytes": 87132,
+          "width": 840,
+          "height": 1124
+        },
+        "list_thumb": {
+          "output": "assets/exercises/higgsfield-selection/video-thumbs/abdominal-en-maquina.webp",
+          "output_sha256": "34accbd377096aa6ee98efea97c36040e9e4b5e8ad2c6416eb701cd2d086f375",
+          "bytes": 17140,
+          "width": 336,
+          "height": 336,
+          "note": "vertical: square of the full frame height, sides filled with a blurred copy of the poster (no centre cut, so head and feet stay in)"
+        }
       }
     },
     "estiramiento-de-pantorrilla-en-pared": {
@@ -415,32 +449,42 @@
         }
       },
       "video": {
-        "verdict": "APROBAR CON RESERVA (CGI violeta): ciclo visible, cuerpo entero, >=720p",
-        "provisional": true,
-        "provisional_reason": "cgi-violeta",
-        "generation_id": "d082899e-d285-402d-a51d-d2275ad856d8",
-        "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261004_163848_d082899e-d285-402d-a51d-d2275ad856d8.mp4",
-        "source_sha256": "022c415c400222742ef99601666afc901f36aecb446b4a54ecba969e5e0fa0b9",
-        "input_sha256": "022c415c400222742ef99601666afc901f36aecb446b4a54ecba969e5e0fa0b9",
+        "verdict": "APROBAR (Claude, 7 dic 2026): tanda 2 de medios etapas 3/4, veredicto de Dot «CANDIDATA PARA CLAUDE»; En 2,52 s se ve la pierna trasera extendida y el talón trasero plano mientras avanza la rodilla delantera; ambas palmas y calzado completos. Regresa a posición inicial, legible a 320 y 390 px en encaje simulado.",
+        "provisional": false,
+        "generation_id": "fc840c26-5c54-46ac-9725-65763b292d3b",
+        "source": "docs/entregas-dot/2026-12-07/medios-etapas-3-4/tanda-2/estiramiento-de-pantorrilla-en-pared/ (rama chatgpt/entrega-total; registro.csv)",
+        "model": "Kling 4.0 I2V (Higgsfield), 5 s",
+        "reference_keys": "225c53fc",
+        "date": "2026-12-07",
+        "rights": "generado con IA (Higgsfield) por encargo de Marcos",
+        "source_sha256": "0cd2bbed641844f205a507272e573beab3dba55009a153485ba800f246ad376c",
+        "input_sha256": "52989f343033712f5800446c8f2572f40565f254de785bc918feab074f3be938",
+        "encoding": "ffmpeg desde sin-audio.mp4: H.264 High yuv420p, CRF 23, preset slow, +faststart, sin audio; 840x1124 nativo (vertical, no se reescala ni recorta); poster = primer fotograma WebP 0.92 (Chromium canvas)",
         "output": "assets/exercises/higgsfield-selection/videos/estiramiento-de-pantorrilla-en-pared.mp4",
-        "output_sha256": "e191024b2e501c08b38ee1d1f4bbd9a50884d94525f6dcd40076e7b004ae88d5",
-        "bytes": 200432,
-        "width": 1280,
-        "height": 724,
-        "duration": 3.041667,
+        "output_sha256": "6d17dd65c3e4aa61b50922f295d871cb29b0de7d2496604b497fa852f9c8369d",
+        "bytes": 425322,
+        "width": 840,
+        "height": 1124,
+        "duration": 5.041667,
         "poster": {
           "output": "assets/exercises/higgsfield-selection/posters/estiramiento-de-pantorrilla-en-pared.webp",
-          "output_sha256": "ac0bd8f70b4350575ba0232c6a50fd85f368ea7aa0462c0eb08f0e98e8116786",
-          "bytes": 33800,
-          "width": 1280,
-          "height": 724
+          "output_sha256": "c8fbc1d7e42edd2cf0d86e8e67bdd01923be1175d3fcae9649c8c83a0788b9d1",
+          "bytes": 71108,
+          "width": 840,
+          "height": 1124
         },
         "list_thumb": {
           "output": "assets/exercises/higgsfield-selection/video-thumbs/estiramiento-de-pantorrilla-en-pared.webp",
-          "output_sha256": "b0c6ffdd8d73b768e90652bc92476fe76924dfd445ed29f7b0b7cf1a1f2947f3",
-          "bytes": 10062,
+          "output_sha256": "b9408f708a9b3232590678c03861b8319cf7ffd3af8ab79aed7690641b2770bd",
+          "bytes": 12348,
           "width": 336,
-          "height": 336
+          "height": 336,
+          "note": "vertical: square of the full frame height, sides filled with a blurred copy of the poster (no centre cut, so head and feet stay in)"
+        },
+        "replaces": {
+          "generation_id": "d082899e-d285-402d-a51d-d2275ad856d8",
+          "output_sha256": "e191024b2e501c08b38ee1d1f4bbd9a50884d94525f6dcd40076e7b004ae88d5",
+          "provisional_reason": "cgi-violeta"
         }
       }
     },
