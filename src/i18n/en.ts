@@ -862,6 +862,7 @@ export const en: Translation = {
       hint: 'Up to 3. Before leaving the phone they are made smaller and their location data is removed.',
       camera: 'Take photo',
       library: 'Choose from gallery',
+      photoA11y: 'Progress photo {{n}}',
       removeA11y: 'Remove photo {{n}}',
       send: 'Send the photos to {{coach}}',
       sendOn: 'They go encrypted, like chat attachments: only {{coach}} and you can see them. The server keeps them 90 days, then deletes them.',

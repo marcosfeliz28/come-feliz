@@ -388,10 +388,18 @@ describe('applyReminders', () => {
 
 describe('the weekly check-in reminder (audit point 60)', () => {
   const mockPlan = jest.fn(async (..._a: unknown[]): Promise<Date[]> => []);
-  const loadWithCheckin = () => {
-    const n = load();
-    n.setCheckinReminderSource((now, quiet) => mockPlan(now, quiet));
-    return n;
+  /** notifications.ts with the slot startup.ts fills, from the same isolated module registry. */
+  const loadWithCheckin = (): N => {
+    let mod!: N;
+    jest.isolateModules(() => {
+      jest.doMock('react-native', () => ({ Platform: { OS: 'ios' } }));
+      jest.doMock('expo-notifications', () => ({ ...mockN, AndroidImportance: { DEFAULT: 3 }, SchedulableTriggerInputTypes: { DATE: 'date' } }));
+      jest.doMock('../../db/repo', () => mockDb);
+      jest.doMock('../../store/app', () => ({ useApp: { getState: () => ({ goals: mockGoals.value }) } }));
+      (require('../checkinReminderSlot') as typeof import('../checkinReminderSlot')).setCheckinReminderSource((now, quiet) => mockPlan(now, quiet));
+      mod = require('../notifications') as N;
+    });
+    return mod;
   };
   const withCheckin = { ...texts, checkinTitle: 'Chequeo', checkinBody: 'Sin contenido' };
 

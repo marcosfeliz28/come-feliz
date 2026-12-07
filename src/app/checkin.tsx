@@ -286,7 +286,7 @@ function CheckInForAccount({ version }: { version: number }) {
               <View style={{ flexDirection: 'row', gap: spacing.sm, flexWrap: 'wrap' }}>
                 {photos.map((p, i) => (
                   <View key={p.uri} style={{ gap: 2, alignItems: 'center' }}>
-                    <Image source={{ uri: p.uri }} style={{ width: 88, height: 88, borderRadius: 8 }} accessibilityIgnoresInvertColors />
+                    <Image source={{ uri: p.uri }} style={{ width: 88, height: 88, borderRadius: 8 }} accessible accessibilityLabel={t('checkin.photos.photoA11y', { n: i + 1 })} accessibilityIgnoresInvertColors />
                     <Button title="✕" variant="secondary" accessibilityLabel={t('checkin.photos.removeA11y', { n: i + 1 })} onPress={() => setPhotos((list) => list.filter((_, j) => j !== i))} />
                   </View>
                 ))}

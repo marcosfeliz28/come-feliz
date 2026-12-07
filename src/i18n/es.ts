@@ -860,6 +860,7 @@ export const es = {
       hint: 'Hasta 3. Antes de salir del teléfono se reducen y se les quitan los datos de ubicación.',
       camera: 'Tomar foto',
       library: 'Elegir de la galería',
+      photoA11y: 'Foto de progreso {{n}}',
       removeA11y: 'Quitar la foto {{n}}',
       send: 'Enviar las fotos a {{coach}}',
       sendOn: 'Van cifradas, como los adjuntos del chat: solo {{coach}} y tú pueden verlas. El servidor las guarda 90 días y luego las borra.',

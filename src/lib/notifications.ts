@@ -6,7 +6,8 @@ import { getActiveFast, getEntriesInRange, getWaterRange, kvGet, kvSet } from '.
 import { useApp, type ReminderSettings } from '../store/app';
 import { addDays, todayKey } from './dates';
 import { fastStatus } from './fasting';
-import { comebackAt, MEAL_DAYS, planReminders, WATER_DAYS, type QuietHours } from './reminderPlan';
+import { checkinReminderSource } from './checkinReminderSlot';
+import { comebackAt, MEAL_DAYS, planReminders, WATER_DAYS } from './reminderPlan';
 
 export type ReminderTexts = {
   breakfast: string;
@@ -105,18 +106,6 @@ async function ensureChannel(name: string) {
 
 let queue: Promise<void> = Promise.resolve();
 
-/** When the next weekly check-in reminders go off (point 60). */
-export type CheckinReminderSource = (now: Date, quiet: QuietHours | undefined) => Promise<Date[]>;
-let checkinSource: CheckinReminderSource | null = null;
-
-/**
- * Set once at start (startup.ts, checkinReminderSource.ts): it reads the plans' database, which this module otherwise
- * never opens. Until it is set no check-in reminder is planned.
- */
-export function setCheckinReminderSource(source: CheckinReminderSource | null): void {
-  checkinSource = source;
-}
-
 /**
  * Cancels every scheduled reminder and schedules the enabled ones again for the next days, skipping
  * what is already logged (src/lib/reminderPlan.ts), plus the end of a running fast. Calls are queued,
@@ -193,6 +182,7 @@ async function reschedule(settings: ReminderSettings, texts: ReminderTexts): Pro
   // The weekly check-in (point 60): its own switch, not the meals' or the water's, but the same rest time and the same
   // permission. Two weeks ahead at most, so the total stays under iOS's 64. A failing read plans none.
   if (texts.checkinTitle && texts.checkinBody) {
+    const checkinSource = checkinReminderSource();
     const times = checkinSource ? await checkinSource(new Date(), settings.quiet).catch(() => [] as Date[]) : [];
     if (times.length > 0 && (await Notifications.getPermissionsAsync()).granted) {
       for (const at of times) requests.push(request('checkin', { title: texts.checkinTitle, body: texts.checkinBody }, at));
