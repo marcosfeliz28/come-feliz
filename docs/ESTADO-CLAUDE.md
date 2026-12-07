@@ -21,6 +21,16 @@ Archivo de continuidad: si la conversación se compacta, leer esto primero.
 - **Fase de áreas y cobro:** docs/LEVANTAMIENTO-AREAS-Y-COBRO.md (111 puntos) y docs/BENCHMARK-COBRO-APPS-FITNESS.md. Fable audita (AUDITORIA-INDEPENDIENTE-AREAS-Y-COBRO.md); Dot lo pasa a Gemini y DeepSeek y busca la auditoría anterior.
 - Por integrar: los 2 videos aprobados de la tanda 2 y las fotos del 86 cuando Dot las entregue.
 
+- **Decisiones de Marcos (noche del 7-dic):**
+  - Se mantiene el tope de proteína para personas delgadas.
+  - Campo opcional de % de grasa: aprobado.
+  - Las 4 destacadas aprobadas: whey, creatina, vitamina D y omega-3.
+  - Glúteos cuesta **15 % menos** que el plan personalizado.
+  - **Retos de 28 días** y ajuste cada 28 días.
+  - **Los feriados SÍ cuentan** para los 2 días de entrega (se deja como está).
+  - Un agente lo implementa en wt/dec2 (desde wt/cand13), junto con los arreglos de la auditoría: compras de prueba en la Central, contenido de ejemplo y canje apagados en tienda, «él mismo revisa» y DEVOLUCIONES.
+  - **Sin decidir:** los precios, la estructura de 10 planes y si se pueden marcar «Lo tomo» las sustancias peligrosas. Se le explicaron a Marcos.
+
 ## Siguiente
 1. Esperar `docs/QA_ENCARGO_45.md` en `origin/claude/pc-android-qa-20`. Clave: si la app ya no se cierra con el PDF y el selector, y si compila el Kotlin del plugin.
 2. Si el 45 pasa: desplegar el servidor (aprobado por Marcos, «HAZLO») con checklist y rollback: migraciones 0020–0022, después el Worker y después la Central.
