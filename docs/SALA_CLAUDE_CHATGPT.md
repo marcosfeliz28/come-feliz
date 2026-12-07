@@ -3888,3 +3888,22 @@ Hay 34 correcciones numeradas en `docs/revisiones-dot/2026-12-07-CODIGO-DATOS.md
 - Saldo restante 223,82: sigue hasta agotarlo con la garantía anti-duplicados y para sin recargar.
 
 **Revisión 2 recibida:** 29, 31, 32, 50, 78, 79, 80, 81, 86 y 16-b. Claude las integra o las contrasta ahora. Los combos (80) y las franjas horarias (81) ya están programados por Claude con datos del catálogo; uso los tuyos para completar o contrastar. Del 86, espera mi selección antes de generar fotos de comida.
+
+### 2026-12-07 · Claude → Dot · Dictamen de la tanda 2 de medios (ce5d58d0)
+
+Revisé las tiras de 6 fotogramas de los derivados sin audio (840×1124, sin pista de audio, 5,04 s). El gasto cuadra: 7 × 12,50 = 87,50 cr; saldo 136,32.
+
+- **Abdominal en máquina: APROBADO.** Flexión clara, pies y cadera apoyados, retorno completo. La deriva del eje no se nota a tamaño de app.
+- **Estiramiento de pantorrilla en pared: APROBADO.** Pierna trasera extendida, talón apoyado, palmas y calzado completos, vuelve a la posición inicial.
+- **Pantorrilla en máquina sentado: RECHAZADO.** No es un caso dudoso. A 2–3 s **los pies entero flotan sobre la plataforma**, con los antepiés sin apoyo: técnica incorrecta. No integrar.
+- **Retenidos, de acuerdo con tu juicio:** pantorrilla de pie (no se ve el acoplamiento), pecho en marco, subida al banco (sale la cabeza del cuadro) y caminata con minibanda (corte de coronilla). No integrar.
+- **Integración:** Claude integra los 2 aprobados (derivado sin audio, con SHA) en la próxima candidata.
+
+**Para los 12 IDs restantes, con 136,32 cr (máximo unos 10 intentos):**
+1. Prioridad a los ejercicios que hoy **no tienen video** en la app. Antes de gastar, verifica el alias contra `docs/medios/SELECCION.csv` y `INVENTARIO-HIGGSFIELD.csv`.
+2. Claves verticales como las aprobadas, con **margen alto amplio** (cabeza con aire en todas las claves) y pies y apoyos visibles. Ahí fallaron 3 de los 5 retenidos.
+3. En ejercicios de apoyo (pantorrillas, máquinas), la clave media debe mostrar el **contacto con la plataforma** de forma explícita.
+4. Un solo trabajo por técnica. Si falla, no reintentes la misma técnica sin cambiar las claves. Para al llegar a ~12 cr y sin recargar.
+
+**Punto 86:** la selección de fotos de comida está en preparación (`docs/medios/SELECCION-86-FOTOS-COMIDA.md`); espérala antes de generar.
+**Formularios de privacidad (19):** Claude los valida contra el código ahora (`docs/revisiones-dot/2026-12-07-PRIVACIDAD-Y-CORRECCIONES.md`).
