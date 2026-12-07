@@ -1,0 +1,2725 @@
+{
+ "v": 2,
+ "kind": "full",
+ "title": "Gym glutes · eight-week example",
+ "weeks": 8,
+ "notes": "Hip and leg sessions split by movement pattern, using machines and a barbell, with a deload block.\n\nEquipment: Barbell, stable bench, leg press, abduction and hip extension machines, and dumbbells.\n\nExample for adults; not a diagnosis, personalized goal, or automatic prescription. Review your circumstances, portions and training loads with a qualified professional.\n\nRepeat each labeled week once before moving to the next block. The 28 entries represent four two-week blocks, not 56 calendar entries.\n\nWeights are edible portions as served, except oats weighed dry; catalog values are approximate.\n\nWeeks 1–2: Start easy: clean reps and stay away from failure.\n\nWeeks 3–4: If the movement is controlled and pain-free, add the listed reps without shortening rest.\n\nWeeks 5–6: Practice block: use the listed sets and reps; do not add load and volume at the same time.\n\nWeeks 7–8: Consolidation: reduce volume, keep control and review your log before deciding what comes next.",
+ "days": [
+  {
+   "label": "Weeks 1–2 · Monday",
+   "note": "Estimated daily totals: 2095 kcal · Protein 157.9 g · Carbs 254.4 g · Fat 55.5 g.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
+   "meals": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "food": "Rolled oats (dry)",
+       "amount": "75 g"
+      },
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "230 g"
+      },
+      {
+       "food": "Papaya",
+       "amount": "130 g"
+      },
+      {
+       "food": "Roasted peanuts",
+       "amount": "35 g"
+      }
+     ]
+    },
+    {
+     "name": "Lunch",
+     "items": [
+      {
+       "food": "Skinless chicken thigh",
+       "amount": "170 g"
+      },
+      {
+       "food": "Boiled potato",
+       "amount": "185 g"
+      },
+      {
+       "food": "Stewed white beans",
+       "amount": "110 g"
+      },
+      {
+       "food": "Boiled green beans",
+       "amount": "110 g"
+      }
+     ]
+    },
+    {
+     "name": "Snack",
+     "items": [
+      {
+       "food": "Skim milk",
+       "amount": "250 g"
+      },
+      {
+       "food": "Ripe banana",
+       "amount": "120 g"
+      },
+      {
+       "food": "Rolled oats (dry)",
+       "amount": "35 g"
+      }
+     ]
+    },
+    {
+     "name": "Dinner",
+     "items": [
+      {
+       "food": "Grilled tilapia",
+       "amount": "160 g"
+      },
+      {
+       "food": "Boiled potato",
+       "amount": "185 g"
+      },
+      {
+       "food": "Boiled West Indian pumpkin (auyama)",
+       "amount": "130 g"
+      },
+      {
+       "food": "Avocado",
+       "amount": "75 g"
+      }
+     ]
+    }
+   ],
+   "exercises": [
+    {
+     "name": "Barbell hip thrust",
+     "sets": "3",
+     "reps": "8",
+     "rest": "120 s",
+     "exercise": "empuje-de-cadera-con-barra"
+    },
+    {
+     "name": "Leg press",
+     "sets": "3",
+     "reps": "8",
+     "rest": "120 s",
+     "exercise": "prensa-de-piernas"
+    },
+    {
+     "name": "Machine hip abduction",
+     "sets": "2",
+     "reps": "12",
+     "rest": "70 s",
+     "exercise": "abduccion-en-maquina"
+    }
+   ]
+  },
+  {
+   "label": "Weeks 1–2 · Tuesday",
+   "note": "Estimated daily totals: 2024 kcal · Protein 166 g · Carbs 249.4 g · Fat 47.4 g.\nRecovery. Optional easy walk as tolerated; not a strength session.",
+   "meals": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "food": "Rolled oats (dry)",
+       "amount": "65 g"
+      },
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "205 g"
+      },
+      {
+       "food": "Ripe banana",
+       "amount": "110 g"
+      },
+      {
+       "food": "Almonds",
+       "amount": "15 g"
+      }
+     ]
+    },
+    {
+     "name": "Lunch",
+     "items": [
+      {
+       "food": "Grilled chicken breast",
+       "amount": "170 g"
+      },
+      {
+       "food": "Boiled green plantain",
+       "amount": "185 g"
+      },
+      {
+       "food": "Stewed red beans",
+       "amount": "115 g"
+      },
+      {
+       "food": "Boiled West Indian pumpkin (auyama)",
+       "amount": "110 g"
+      }
+     ]
+    },
+    {
+     "name": "Snack",
+     "items": [
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "165 g"
+      },
+      {
+       "food": "Strawberries",
+       "amount": "145 g"
+      },
+      {
+       "food": "Roasted peanuts",
+       "amount": "25 g"
+      }
+     ]
+    },
+    {
+     "name": "Dinner",
+     "items": [
+      {
+       "food": "Grilled tilapia",
+       "amount": "155 g"
+      },
+      {
+       "food": "Boiled ripe plantain",
+       "amount": "180 g"
+      },
+      {
+       "food": "Boiled green beans",
+       "amount": "110 g"
+      },
+      {
+       "food": "Avocado",
+       "amount": "70 g"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Weeks 1–2 · Wednesday",
+   "note": "Estimated daily totals: 2107 kcal · Protein 122 g · Carbs 252.5 g · Fat 71.3 g.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
+   "meals": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "food": "Mangú (mashed green plantains)",
+       "amount": "195 g"
+      },
+      {
+       "food": "Hard-boiled egg",
+       "amount": "115 g"
+      },
+      {
+       "food": "Tomato",
+       "amount": "85 g"
+      },
+      {
+       "food": "Orange",
+       "amount": "135 g"
+      }
+     ]
+    },
+    {
+     "name": "Lunch",
+     "items": [
+      {
+       "food": "Stewed chicken",
+       "amount": "175 g"
+      },
+      {
+       "food": "Rice with red beans (moro)",
+       "amount": "195 g"
+      },
+      {
+       "food": "Cabbage",
+       "amount": "130 g"
+      },
+      {
+       "food": "Tomato",
+       "amount": "70 g"
+      }
+     ]
+    },
+    {
+     "name": "Snack",
+     "items": [
+      {
+       "food": "Whole wheat bread",
+       "amount": "60 g"
+      },
+      {
+       "food": "Peanut butter",
+       "amount": "20 g"
+      },
+      {
+       "food": "Ripe banana",
+       "amount": "105 g"
+      }
+     ]
+    },
+    {
+     "name": "Dinner",
+     "items": [
+      {
+       "food": "Tuna in water (drained)",
+       "amount": "135 g"
+      },
+      {
+       "food": "Pasta, cooked",
+       "amount": "170 g"
+      },
+      {
+       "food": "Avocado",
+       "amount": "65 g"
+      },
+      {
+       "food": "Tomato",
+       "amount": "105 g"
+      }
+     ]
+    }
+   ],
+   "exercises": [
+    {
+     "name": "Machine hip extension",
+     "sets": "3",
+     "reps": "8",
+     "rest": "90 s",
+     "exercise": "extension-de-cadera-en-maquina",
+     "note": "Repeat on each side."
+    },
+    {
+     "name": "Reverse lunge",
+     "sets": "2",
+     "reps": "9",
+     "rest": "95 s",
+     "exercise": "zancada-hacia-atras",
+     "note": "Repeat on each side."
+    },
+    {
+     "name": "Standing dumbbell calf raise",
+     "sets": "2",
+     "reps": "11",
+     "rest": "75 s",
+     "exercise": "cf-sw15-dumbbell-calf-raise"
+    }
+   ]
+  },
+  {
+   "label": "Weeks 1–2 · Thursday",
+   "note": "Estimated daily totals: 2064 kcal · Protein 144.4 g · Carbs 218.2 g · Fat 71.8 g.\nRecovery. Optional easy walk as tolerated; not a strength session.",
+   "meals": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "food": "Whole wheat bread",
+       "amount": "95 g"
+      },
+      {
+       "food": "Scrambled eggs",
+       "amount": "120 g"
+      },
+      {
+       "food": "Avocado",
+       "amount": "80 g"
+      },
+      {
+       "food": "Pineapple",
+       "amount": "120 g"
+      }
+     ]
+    },
+    {
+     "name": "Lunch",
+     "items": [
+      {
+       "food": "Roast pork loin",
+       "amount": "165 g"
+      },
+      {
+       "food": "Plain boiled white rice (no oil)",
+       "amount": "175 g"
+      },
+      {
+       "food": "Stewed pigeon peas",
+       "amount": "120 g"
+      },
+      {
+       "food": "Steamed broccoli",
+       "amount": "100 g"
+      }
+     ]
+    },
+    {
+     "name": "Snack",
+     "items": [
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "170 g"
+      },
+      {
+       "food": "Mango",
+       "amount": "140 g"
+      },
+      {
+       "food": "Almonds",
+       "amount": "25 g"
+      }
+     ]
+    },
+    {
+     "name": "Dinner",
+     "items": [
+      {
+       "food": "Baked salmon",
+       "amount": "135 g"
+      },
+      {
+       "food": "Boiled sweet potato (batata)",
+       "amount": "205 g"
+      },
+      {
+       "food": "Boiled green beans",
+       "amount": "135 g"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Weeks 1–2 · Friday",
+   "note": "Estimated daily totals: 2036 kcal · Protein 154.9 g · Carbs 253.7 g · Fat 49.7 g.\nRecovery. Optional easy walk as tolerated; not a strength session.",
+   "meals": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "food": "Boiled green plantain",
+       "amount": "190 g"
+      },
+      {
+       "food": "Hard-boiled egg",
+       "amount": "115 g"
+      },
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "105 g"
+      },
+      {
+       "food": "Papaya",
+       "amount": "110 g"
+      }
+     ]
+    },
+    {
+     "name": "Lunch",
+     "items": [
+      {
+       "food": "Roast turkey breast",
+       "amount": "165 g"
+      },
+      {
+       "food": "Rice with pigeon peas (moro)",
+       "amount": "205 g"
+      },
+      {
+       "food": "Boiled green beans",
+       "amount": "115 g"
+      },
+      {
+       "food": "Avocado",
+       "amount": "55 g"
+      }
+     ]
+    },
+    {
+     "name": "Snack",
+     "items": [
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "165 g"
+      },
+      {
+       "food": "Papaya",
+       "amount": "160 g"
+      },
+      {
+       "food": "Granola",
+       "amount": "30 g"
+      }
+     ]
+    },
+    {
+     "name": "Dinner",
+     "items": [
+      {
+       "food": "Roast pork loin",
+       "amount": "145 g"
+      },
+      {
+       "food": "Boiled cassava (yuca)",
+       "amount": "175 g"
+      },
+      {
+       "food": "Steamed broccoli",
+       "amount": "120 g"
+      },
+      {
+       "food": "Tomato",
+       "amount": "95 g"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Weeks 1–2 · Saturday",
+   "note": "Estimated daily totals: 2101 kcal · Protein 155.3 g · Carbs 260.2 g · Fat 51.5 g.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
+   "meals": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "food": "Rolled oats (dry)",
+       "amount": "85 g"
+      },
+      {
+       "food": "Skim milk",
+       "amount": "240 g"
+      },
+      {
+       "food": "Mango",
+       "amount": "105 g"
+      },
+      {
+       "food": "Peanut butter",
+       "amount": "15 g"
+      }
+     ]
+    },
+    {
+     "name": "Lunch",
+     "items": [
+      {
+       "food": "Roast turkey breast",
+       "amount": "170 g"
+      },
+      {
+       "food": "Pasta, cooked",
+       "amount": "185 g"
+      },
+      {
+       "food": "Boiled West Indian pumpkin (auyama)",
+       "amount": "120 g"
+      },
+      {
+       "food": "Avocado",
+       "amount": "65 g"
+      }
+     ]
+    },
+    {
+     "name": "Snack",
+     "items": [
+      {
+       "food": "White fresh cheese (queso fresco)",
+       "amount": "50 g"
+      },
+      {
+       "food": "Guava",
+       "amount": "120 g"
+      },
+      {
+       "food": "Whole wheat bread",
+       "amount": "45 g"
+      }
+     ]
+    },
+    {
+     "name": "Dinner",
+     "items": [
+      {
+       "food": "Grilled chicken breast",
+       "amount": "140 g"
+      },
+      {
+       "food": "Boiled green plantain",
+       "amount": "175 g"
+      },
+      {
+       "food": "Steamed broccoli",
+       "amount": "140 g"
+      },
+      {
+       "food": "Avocado",
+       "amount": "55 g"
+      }
+     ]
+    }
+   ],
+   "exercises": [
+    {
+     "name": "Dumbbell glute bridge",
+     "sets": "3",
+     "reps": "9",
+     "rest": "90 s",
+     "exercise": "puente-con-mancuerna"
+    },
+    {
+     "name": "Goblet squat",
+     "sets": "3",
+     "reps": "8",
+     "rest": "100 s",
+     "exercise": "sentadilla-goblet"
+    },
+    {
+     "name": "Machine hip abduction",
+     "sets": "2",
+     "reps": "10",
+     "rest": "75 s",
+     "exercise": "abduccion-en-maquina"
+    },
+    {
+     "name": "Captain's chair knee raise",
+     "sets": "2",
+     "reps": "8",
+     "rest": "70 s",
+     "exercise": "elevacion-de-rodillas-en-estacion"
+    }
+   ]
+  },
+  {
+   "label": "Weeks 1–2 · Sunday",
+   "note": "Estimated daily totals: 2030 kcal · Protein 150.7 g · Carbs 206.1 g · Fat 67.5 g.\nRest. Resume on the next planned strength day.",
+   "meals": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "food": "Boiled sweet potato (batata)",
+       "amount": "210 g"
+      },
+      {
+       "food": "Scrambled eggs",
+       "amount": "130 g"
+      },
+      {
+       "food": "White fresh cheese (queso fresco)",
+       "amount": "35 g"
+      },
+      {
+       "food": "Orange",
+       "amount": "130 g"
+      }
+     ]
+    },
+    {
+     "name": "Lunch",
+     "items": [
+      {
+       "food": "Grilled chicken breast",
+       "amount": "165 g"
+      },
+      {
+       "food": "White rice (cooked with oil)",
+       "amount": "175 g"
+      },
+      {
+       "food": "Stewed red beans",
+       "amount": "115 g"
+      },
+      {
+       "food": "Cabbage",
+       "amount": "105 g"
+      },
+      {
+       "food": "Avocado",
+       "amount": "55 g"
+      }
+     ]
+    },
+    {
+     "name": "Snack",
+     "items": [
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "175 g"
+      },
+      {
+       "food": "Pineapple",
+       "amount": "140 g"
+      },
+      {
+       "food": "Almonds",
+       "amount": "10 g"
+      }
+     ]
+    },
+    {
+     "name": "Dinner",
+     "items": [
+      {
+       "food": "Roast chicken",
+       "amount": "135 g"
+      },
+      {
+       "food": "Brown rice, cooked",
+       "amount": "160 g"
+      },
+      {
+       "food": "Boiled West Indian pumpkin (auyama)",
+       "amount": "135 g"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Weeks 3–4 · Monday",
+   "note": "Estimated daily totals: 2126 kcal · Protein 140.9 g · Carbs 255.7 g · Fat 61.6 g.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
+   "meals": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "food": "Mangú (mashed green plantains)",
+       "amount": "200 g"
+      },
+      {
+       "food": "Hard-boiled egg",
+       "amount": "105 g"
+      },
+      {
+       "food": "Tomato",
+       "amount": "85 g"
+      },
+      {
+       "food": "Orange",
+       "amount": "140 g"
+      }
+     ]
+    },
+    {
+     "name": "Lunch",
+     "items": [
+      {
+       "food": "Roast pork loin",
+       "amount": "155 g"
+      },
+      {
+       "food": "Plain boiled white rice (no oil)",
+       "amount": "180 g"
+      },
+      {
+       "food": "Stewed pigeon peas",
+       "amount": "120 g"
+      },
+      {
+       "food": "Steamed broccoli",
+       "amount": "100 g"
+      }
+     ]
+    },
+    {
+     "name": "Snack",
+     "items": [
+      {
+       "food": "White fresh cheese (queso fresco)",
+       "amount": "50 g"
+      },
+      {
+       "food": "Guava",
+       "amount": "120 g"
+      },
+      {
+       "food": "Whole wheat bread",
+       "amount": "55 g"
+      }
+     ]
+    },
+    {
+     "name": "Dinner",
+     "items": [
+      {
+       "food": "Tuna in water (drained)",
+       "amount": "140 g"
+      },
+      {
+       "food": "Pasta, cooked",
+       "amount": "175 g"
+      },
+      {
+       "food": "Avocado",
+       "amount": "65 g"
+      },
+      {
+       "food": "Tomato",
+       "amount": "95 g"
+      }
+     ]
+    }
+   ],
+   "exercises": [
+    {
+     "name": "Barbell hip thrust",
+     "sets": "3",
+     "reps": "9",
+     "rest": "120 s",
+     "exercise": "empuje-de-cadera-con-barra"
+    },
+    {
+     "name": "Leg press",
+     "sets": "3",
+     "reps": "9",
+     "rest": "120 s",
+     "exercise": "prensa-de-piernas"
+    },
+    {
+     "name": "Machine hip abduction",
+     "sets": "2",
+     "reps": "13",
+     "rest": "70 s",
+     "exercise": "abduccion-en-maquina"
+    }
+   ]
+  },
+  {
+   "label": "Weeks 3–4 · Tuesday",
+   "note": "Estimated daily totals: 2050 kcal · Protein 145 g · Carbs 212.1 g · Fat 73.1 g.\nRecovery. Optional easy walk as tolerated; not a strength session.",
+   "meals": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "food": "Whole wheat bread",
+       "amount": "100 g"
+      },
+      {
+       "food": "Scrambled eggs",
+       "amount": "110 g"
+      },
+      {
+       "food": "Avocado",
+       "amount": "80 g"
+      },
+      {
+       "food": "Pineapple",
+       "amount": "120 g"
+      }
+     ]
+    },
+    {
+     "name": "Lunch",
+     "items": [
+      {
+       "food": "Roast turkey breast",
+       "amount": "155 g"
+      },
+      {
+       "food": "Rice with pigeon peas (moro)",
+       "amount": "210 g"
+      },
+      {
+       "food": "Boiled green beans",
+       "amount": "115 g"
+      },
+      {
+       "food": "Avocado",
+       "amount": "55 g"
+      }
+     ]
+    },
+    {
+     "name": "Snack",
+     "items": [
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "180 g"
+      },
+      {
+       "food": "Pineapple",
+       "amount": "145 g"
+      },
+      {
+       "food": "Almonds",
+       "amount": "25 g"
+      }
+     ]
+    },
+    {
+     "name": "Dinner",
+     "items": [
+      {
+       "food": "Baked salmon",
+       "amount": "140 g"
+      },
+      {
+       "food": "Boiled sweet potato (batata)",
+       "amount": "210 g"
+      },
+      {
+       "food": "Boiled green beans",
+       "amount": "135 g"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Weeks 3–4 · Wednesday",
+   "note": "Estimated daily totals: 2135 kcal · Protein 165.7 g · Carbs 258 g · Fat 54.7 g.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
+   "meals": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "food": "Boiled green plantain",
+       "amount": "195 g"
+      },
+      {
+       "food": "Hard-boiled egg",
+       "amount": "105 g"
+      },
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "110 g"
+      },
+      {
+       "food": "Papaya",
+       "amount": "110 g"
+      }
+     ]
+    },
+    {
+     "name": "Lunch",
+     "items": [
+      {
+       "food": "Roast turkey breast",
+       "amount": "160 g"
+      },
+      {
+       "food": "Pasta, cooked",
+       "amount": "200 g"
+      },
+      {
+       "food": "Boiled West Indian pumpkin (auyama)",
+       "amount": "120 g"
+      },
+      {
+       "food": "Avocado",
+       "amount": "65 g"
+      }
+     ]
+    },
+    {
+     "name": "Snack",
+     "items": [
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "205 g"
+      },
+      {
+       "food": "Apple",
+       "amount": "145 g"
+      },
+      {
+       "food": "Roasted peanuts",
+       "amount": "35 g"
+      }
+     ]
+    },
+    {
+     "name": "Dinner",
+     "items": [
+      {
+       "food": "Roast pork loin",
+       "amount": "150 g"
+      },
+      {
+       "food": "Boiled cassava (yuca)",
+       "amount": "185 g"
+      },
+      {
+       "food": "Steamed broccoli",
+       "amount": "120 g"
+      },
+      {
+       "food": "Tomato",
+       "amount": "90 g"
+      }
+     ]
+    }
+   ],
+   "exercises": [
+    {
+     "name": "Machine hip extension",
+     "sets": "3",
+     "reps": "9",
+     "rest": "90 s",
+     "exercise": "extension-de-cadera-en-maquina",
+     "note": "Repeat on each side."
+    },
+    {
+     "name": "Reverse lunge",
+     "sets": "2",
+     "reps": "10",
+     "rest": "95 s",
+     "exercise": "zancada-hacia-atras",
+     "note": "Repeat on each side."
+    },
+    {
+     "name": "Standing dumbbell calf raise",
+     "sets": "2",
+     "reps": "12",
+     "rest": "75 s",
+     "exercise": "cf-sw15-dumbbell-calf-raise"
+    }
+   ]
+  },
+  {
+   "label": "Weeks 3–4 · Thursday",
+   "note": "Estimated daily totals: 2097 kcal · Protein 149.3 g · Carbs 254.2 g · Fat 56.7 g.\nRecovery. Optional easy walk as tolerated; not a strength session.",
+   "meals": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "food": "Rolled oats (dry)",
+       "amount": "50 g"
+      },
+      {
+       "food": "Skim milk",
+       "amount": "220 g"
+      },
+      {
+       "food": "Mango",
+       "amount": "110 g"
+      },
+      {
+       "food": "Peanut butter",
+       "amount": "20 g"
+      }
+     ]
+    },
+    {
+     "name": "Lunch",
+     "items": [
+      {
+       "food": "Grilled chicken breast",
+       "amount": "155 g"
+      },
+      {
+       "food": "White rice (cooked with oil)",
+       "amount": "180 g"
+      },
+      {
+       "food": "Stewed red beans",
+       "amount": "115 g"
+      },
+      {
+       "food": "Cabbage",
+       "amount": "105 g"
+      },
+      {
+       "food": "Avocado",
+       "amount": "55 g"
+      }
+     ]
+    },
+    {
+     "name": "Snack",
+     "items": [
+      {
+       "food": "Whole wheat bread",
+       "amount": "60 g"
+      },
+      {
+       "food": "White fresh cheese (queso fresco)",
+       "amount": "45 g"
+      },
+      {
+       "food": "Orange",
+       "amount": "140 g"
+      }
+     ]
+    },
+    {
+     "name": "Dinner",
+     "items": [
+      {
+       "food": "Grilled chicken breast",
+       "amount": "145 g"
+      },
+      {
+       "food": "Boiled green plantain",
+       "amount": "180 g"
+      },
+      {
+       "food": "Steamed broccoli",
+       "amount": "145 g"
+      },
+      {
+       "food": "Avocado",
+       "amount": "55 g"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Weeks 3–4 · Friday",
+   "note": "Estimated daily totals: 2068 kcal · Protein 123.7 g · Carbs 246.8 g · Fat 66.5 g.\nRecovery. Optional easy walk as tolerated; not a strength session.",
+   "meals": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "food": "Boiled sweet potato (batata)",
+       "amount": "210 g"
+      },
+      {
+       "food": "Scrambled eggs",
+       "amount": "120 g"
+      },
+      {
+       "food": "White fresh cheese (queso fresco)",
+       "amount": "35 g"
+      },
+      {
+       "food": "Orange",
+       "amount": "130 g"
+      }
+     ]
+    },
+    {
+     "name": "Lunch",
+     "items": [
+      {
+       "food": "Baked salmon",
+       "amount": "150 g"
+      },
+      {
+       "food": "Boiled sweet potato (batata)",
+       "amount": "220 g"
+      },
+      {
+       "food": "Steamed broccoli",
+       "amount": "120 g"
+      },
+      {
+       "food": "Brown rice, cooked",
+       "amount": "105 g"
+      }
+     ]
+    },
+    {
+     "name": "Snack",
+     "items": [
+      {
+       "food": "Skim milk",
+       "amount": "255 g"
+      },
+      {
+       "food": "Ripe banana",
+       "amount": "120 g"
+      },
+      {
+       "food": "Rolled oats (dry)",
+       "amount": "45 g"
+      }
+     ]
+    },
+    {
+     "name": "Dinner",
+     "items": [
+      {
+       "food": "Roast chicken",
+       "amount": "140 g"
+      },
+      {
+       "food": "Brown rice, cooked",
+       "amount": "155 g"
+      },
+      {
+       "food": "Boiled West Indian pumpkin (auyama)",
+       "amount": "135 g"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Weeks 3–4 · Saturday",
+   "note": "Estimated daily totals: 2135 kcal · Protein 166.7 g · Carbs 236.9 g · Fat 64.1 g.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
+   "meals": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "270 g"
+      },
+      {
+       "food": "Granola",
+       "amount": "50 g"
+      },
+      {
+       "food": "Strawberries",
+       "amount": "145 g"
+      },
+      {
+       "food": "Ripe banana",
+       "amount": "95 g"
+      }
+     ]
+    },
+    {
+     "name": "Lunch",
+     "items": [
+      {
+       "food": "Grilled tilapia",
+       "amount": "165 g"
+      },
+      {
+       "food": "Rice with black beans (moro)",
+       "amount": "205 g"
+      },
+      {
+       "food": "Boiled green beans",
+       "amount": "115 g"
+      },
+      {
+       "food": "Avocado",
+       "amount": "60 g"
+      }
+     ]
+    },
+    {
+     "name": "Snack",
+     "items": [
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "165 g"
+      },
+      {
+       "food": "Strawberries",
+       "amount": "150 g"
+      },
+      {
+       "food": "Roasted peanuts",
+       "amount": "35 g"
+      }
+     ]
+    },
+    {
+     "name": "Dinner",
+     "items": [
+      {
+       "food": "Roast turkey breast",
+       "amount": "150 g"
+      },
+      {
+       "food": "Mangú (mashed green plantains)",
+       "amount": "235 g"
+      },
+      {
+       "food": "Cabbage",
+       "amount": "115 g"
+      },
+      {
+       "food": "Tomato",
+       "amount": "95 g"
+      }
+     ]
+    }
+   ],
+   "exercises": [
+    {
+     "name": "Dumbbell glute bridge",
+     "sets": "3",
+     "reps": "10",
+     "rest": "90 s",
+     "exercise": "puente-con-mancuerna"
+    },
+    {
+     "name": "Goblet squat",
+     "sets": "3",
+     "reps": "9",
+     "rest": "100 s",
+     "exercise": "sentadilla-goblet"
+    },
+    {
+     "name": "Machine hip abduction",
+     "sets": "2",
+     "reps": "11",
+     "rest": "75 s",
+     "exercise": "abduccion-en-maquina"
+    },
+    {
+     "name": "Captain's chair knee raise",
+     "sets": "2",
+     "reps": "9",
+     "rest": "70 s",
+     "exercise": "elevacion-de-rodillas-en-estacion"
+    }
+   ]
+  },
+  {
+   "label": "Weeks 3–4 · Sunday",
+   "note": "Estimated daily totals: 2060 kcal · Protein 141.7 g · Carbs 244 g · Fat 62.8 g.\nRest. Resume on the next planned strength day.",
+   "meals": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "food": "Boiled cassava (yuca)",
+       "amount": "170 g"
+      },
+      {
+       "food": "Hard-boiled egg",
+       "amount": "105 g"
+      },
+      {
+       "food": "Avocado",
+       "amount": "90 g"
+      },
+      {
+       "food": "Tomato",
+       "amount": "100 g"
+      }
+     ]
+    },
+    {
+     "name": "Lunch",
+     "items": [
+      {
+       "food": "Lean beef, grilled",
+       "amount": "155 g"
+      },
+      {
+       "food": "Brown rice, cooked",
+       "amount": "185 g"
+      },
+      {
+       "food": "Stewed black beans",
+       "amount": "110 g"
+      },
+      {
+       "food": "Steamed broccoli",
+       "amount": "110 g"
+      }
+     ]
+    },
+    {
+     "name": "Snack",
+     "items": [
+      {
+       "food": "Whole wheat bread",
+       "amount": "60 g"
+      },
+      {
+       "food": "Peanut butter",
+       "amount": "20 g"
+      },
+      {
+       "food": "Ripe banana",
+       "amount": "105 g"
+      }
+     ]
+    },
+    {
+     "name": "Dinner",
+     "items": [
+      {
+       "food": "Grilled chicken breast",
+       "amount": "145 g"
+      },
+      {
+       "food": "Rice with pigeon peas (moro)",
+       "amount": "160 g"
+      },
+      {
+       "food": "Lettuce",
+       "amount": "90 g"
+      },
+      {
+       "food": "Tomato",
+       "amount": "95 g"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Weeks 5–6 · Monday",
+   "note": "Estimated daily totals: 2144 kcal · Protein 162.7 g · Carbs 248.6 g · Fat 61.4 g.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
+   "meals": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "food": "Boiled green plantain",
+       "amount": "180 g"
+      },
+      {
+       "food": "Hard-boiled egg",
+       "amount": "110 g"
+      },
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "110 g"
+      },
+      {
+       "food": "Papaya",
+       "amount": "110 g"
+      }
+     ]
+    },
+    {
+     "name": "Lunch",
+     "items": [
+      {
+       "food": "Grilled chicken breast",
+       "amount": "155 g"
+      },
+      {
+       "food": "White rice (cooked with oil)",
+       "amount": "180 g"
+      },
+      {
+       "food": "Stewed red beans",
+       "amount": "120 g"
+      },
+      {
+       "food": "Cabbage",
+       "amount": "110 g"
+      },
+      {
+       "food": "Avocado",
+       "amount": "50 g"
+      }
+     ]
+    },
+    {
+     "name": "Snack",
+     "items": [
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "170 g"
+      },
+      {
+       "food": "Strawberries",
+       "amount": "150 g"
+      },
+      {
+       "food": "Roasted peanuts",
+       "amount": "35 g"
+      }
+     ]
+    },
+    {
+     "name": "Dinner",
+     "items": [
+      {
+       "food": "Roast pork loin",
+       "amount": "150 g"
+      },
+      {
+       "food": "Boiled cassava (yuca)",
+       "amount": "185 g"
+      },
+      {
+       "food": "Steamed broccoli",
+       "amount": "110 g"
+      },
+      {
+       "food": "Tomato",
+       "amount": "90 g"
+      }
+     ]
+    }
+   ],
+   "exercises": [
+    {
+     "name": "Barbell hip thrust",
+     "sets": "4",
+     "reps": "10",
+     "rest": "120 s",
+     "exercise": "empuje-de-cadera-con-barra"
+    },
+    {
+     "name": "Leg press",
+     "sets": "3",
+     "reps": "10",
+     "rest": "120 s",
+     "exercise": "prensa-de-piernas"
+    },
+    {
+     "name": "Machine hip abduction",
+     "sets": "2",
+     "reps": "14",
+     "rest": "70 s",
+     "exercise": "abduccion-en-maquina"
+    }
+   ]
+  },
+  {
+   "label": "Weeks 5–6 · Tuesday",
+   "note": "Estimated daily totals: 2065 kcal · Protein 127.7 g · Carbs 267.6 g · Fat 58.4 g.\nRecovery. Optional easy walk as tolerated; not a strength session.",
+   "meals": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "food": "Rolled oats (dry)",
+       "amount": "55 g"
+      },
+      {
+       "food": "Skim milk",
+       "amount": "225 g"
+      },
+      {
+       "food": "Mango",
+       "amount": "110 g"
+      },
+      {
+       "food": "Peanut butter",
+       "amount": "20 g"
+      }
+     ]
+    },
+    {
+     "name": "Lunch",
+     "items": [
+      {
+       "food": "Baked salmon",
+       "amount": "150 g"
+      },
+      {
+       "food": "Boiled sweet potato (batata)",
+       "amount": "225 g"
+      },
+      {
+       "food": "Steamed broccoli",
+       "amount": "125 g"
+      },
+      {
+       "food": "Brown rice, cooked",
+       "amount": "110 g"
+      }
+     ]
+    },
+    {
+     "name": "Snack",
+     "items": [
+      {
+       "food": "Whole wheat bread",
+       "amount": "55 g"
+      },
+      {
+       "food": "Peanut butter",
+       "amount": "20 g"
+      },
+      {
+       "food": "Ripe banana",
+       "amount": "110 g"
+      }
+     ]
+    },
+    {
+     "name": "Dinner",
+     "items": [
+      {
+       "food": "Grilled chicken breast",
+       "amount": "150 g"
+      },
+      {
+       "food": "Boiled green plantain",
+       "amount": "185 g"
+      },
+      {
+       "food": "Steamed broccoli",
+       "amount": "130 g"
+      },
+      {
+       "food": "Avocado",
+       "amount": "55 g"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Weeks 5–6 · Wednesday",
+   "note": "Estimated daily totals: 2148 kcal · Protein 154.3 g · Carbs 201.8 g · Fat 84.3 g.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
+   "meals": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "food": "Boiled sweet potato (batata)",
+       "amount": "195 g"
+      },
+      {
+       "food": "Scrambled eggs",
+       "amount": "125 g"
+      },
+      {
+       "food": "White fresh cheese (queso fresco)",
+       "amount": "35 g"
+      },
+      {
+       "food": "Orange",
+       "amount": "135 g"
+      }
+     ]
+    },
+    {
+     "name": "Lunch",
+     "items": [
+      {
+       "food": "Grilled tilapia",
+       "amount": "165 g"
+      },
+      {
+       "food": "Rice with black beans (moro)",
+       "amount": "210 g"
+      },
+      {
+       "food": "Boiled green beans",
+       "amount": "120 g"
+      },
+      {
+       "food": "Avocado",
+       "amount": "65 g"
+      }
+     ]
+    },
+    {
+     "name": "Snack",
+     "items": [
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "175 g"
+      },
+      {
+       "food": "Mango",
+       "amount": "145 g"
+      },
+      {
+       "food": "Almonds",
+       "amount": "35 g"
+      }
+     ]
+    },
+    {
+     "name": "Dinner",
+     "items": [
+      {
+       "food": "Roast chicken",
+       "amount": "160 g"
+      },
+      {
+       "food": "Brown rice, cooked",
+       "amount": "160 g"
+      },
+      {
+       "food": "Boiled West Indian pumpkin (auyama)",
+       "amount": "125 g"
+      }
+     ]
+    }
+   ],
+   "exercises": [
+    {
+     "name": "Machine hip extension",
+     "sets": "4",
+     "reps": "10",
+     "rest": "90 s",
+     "exercise": "extension-de-cadera-en-maquina",
+     "note": "Repeat on each side."
+    },
+    {
+     "name": "Reverse lunge",
+     "sets": "2",
+     "reps": "11",
+     "rest": "95 s",
+     "exercise": "zancada-hacia-atras",
+     "note": "Repeat on each side."
+    },
+    {
+     "name": "Standing dumbbell calf raise",
+     "sets": "2",
+     "reps": "13",
+     "rest": "75 s",
+     "exercise": "cf-sw15-dumbbell-calf-raise"
+    }
+   ]
+  },
+  {
+   "label": "Weeks 5–6 · Thursday",
+   "note": "Estimated daily totals: 2106 kcal · Protein 162.6 g · Carbs 259 g · Fat 50.6 g.\nRecovery. Optional easy walk as tolerated; not a strength session.",
+   "meals": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "250 g"
+      },
+      {
+       "food": "Granola",
+       "amount": "50 g"
+      },
+      {
+       "food": "Strawberries",
+       "amount": "150 g"
+      },
+      {
+       "food": "Ripe banana",
+       "amount": "95 g"
+      }
+     ]
+    },
+    {
+     "name": "Lunch",
+     "items": [
+      {
+       "food": "Lean beef, grilled",
+       "amount": "155 g"
+      },
+      {
+       "food": "Brown rice, cooked",
+       "amount": "185 g"
+      },
+      {
+       "food": "Stewed black beans",
+       "amount": "110 g"
+      },
+      {
+       "food": "Steamed broccoli",
+       "amount": "115 g"
+      }
+     ]
+    },
+    {
+     "name": "Snack",
+     "items": [
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "170 g"
+      },
+      {
+       "food": "Papaya",
+       "amount": "170 g"
+      },
+      {
+       "food": "Granola",
+       "amount": "35 g"
+      }
+     ]
+    },
+    {
+     "name": "Dinner",
+     "items": [
+      {
+       "food": "Roast turkey breast",
+       "amount": "150 g"
+      },
+      {
+       "food": "Mangú (mashed green plantains)",
+       "amount": "210 g"
+      },
+      {
+       "food": "Cabbage",
+       "amount": "105 g"
+      },
+      {
+       "food": "Tomato",
+       "amount": "95 g"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Weeks 5–6 · Friday",
+   "note": "Estimated daily totals: 2077 kcal · Protein 139.9 g · Carbs 229.5 g · Fat 72.6 g.\nRecovery. Optional easy walk as tolerated; not a strength session.",
+   "meals": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "food": "Boiled cassava (yuca)",
+       "amount": "160 g"
+      },
+      {
+       "food": "Hard-boiled egg",
+       "amount": "110 g"
+      },
+      {
+       "food": "Avocado",
+       "amount": "95 g"
+      },
+      {
+       "food": "Tomato",
+       "amount": "100 g"
+      }
+     ]
+    },
+    {
+     "name": "Lunch",
+     "items": [
+      {
+       "food": "Roast chicken",
+       "amount": "165 g"
+      },
+      {
+       "food": "Boiled ripe plantain",
+       "amount": "185 g"
+      },
+      {
+       "food": "Cabbage",
+       "amount": "135 g"
+      },
+      {
+       "food": "Tomato",
+       "amount": "85 g"
+      }
+     ]
+    },
+    {
+     "name": "Snack",
+     "items": [
+      {
+       "food": "White fresh cheese (queso fresco)",
+       "amount": "50 g"
+      },
+      {
+       "food": "Guava",
+       "amount": "125 g"
+      },
+      {
+       "food": "Whole wheat bread",
+       "amount": "55 g"
+      }
+     ]
+    },
+    {
+     "name": "Dinner",
+     "items": [
+      {
+       "food": "Grilled chicken breast",
+       "amount": "145 g"
+      },
+      {
+       "food": "Rice with pigeon peas (moro)",
+       "amount": "165 g"
+      },
+      {
+       "food": "Lettuce",
+       "amount": "85 g"
+      },
+      {
+       "food": "Tomato",
+       "amount": "95 g"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Weeks 5–6 · Saturday",
+   "note": "Estimated daily totals: 2146 kcal · Protein 149.9 g · Carbs 264.3 g · Fat 64.6 g.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
+   "meals": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "food": "Whole wheat bread",
+       "amount": "105 g"
+      },
+      {
+       "food": "Peanut butter",
+       "amount": "20 g"
+      },
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "180 g"
+      },
+      {
+       "food": "Apple",
+       "amount": "125 g"
+      }
+     ]
+    },
+    {
+     "name": "Lunch",
+     "items": [
+      {
+       "food": "Grilled tilapia",
+       "amount": "180 g"
+      },
+      {
+       "food": "Boiled cassava (yuca)",
+       "amount": "260 g"
+      },
+      {
+       "food": "Tomato",
+       "amount": "105 g"
+      },
+      {
+       "food": "Lettuce",
+       "amount": "75 g"
+      },
+      {
+       "food": "Avocado",
+       "amount": "90 g"
+      }
+     ]
+    },
+    {
+     "name": "Snack",
+     "items": [
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "180 g"
+      },
+      {
+       "food": "Pineapple",
+       "amount": "145 g"
+      },
+      {
+       "food": "Almonds",
+       "amount": "35 g"
+      }
+     ]
+    },
+    {
+     "name": "Dinner",
+     "items": [
+      {
+       "food": "Scrambled eggs",
+       "amount": "145 g"
+      },
+      {
+       "food": "Boiled sweet potato (batata)",
+       "amount": "210 g"
+      },
+      {
+       "food": "Boiled green beans",
+       "amount": "110 g"
+      },
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "155 g"
+      }
+     ]
+    }
+   ],
+   "exercises": [
+    {
+     "name": "Dumbbell glute bridge",
+     "sets": "4",
+     "reps": "11",
+     "rest": "90 s",
+     "exercise": "puente-con-mancuerna"
+    },
+    {
+     "name": "Goblet squat",
+     "sets": "3",
+     "reps": "10",
+     "rest": "100 s",
+     "exercise": "sentadilla-goblet"
+    },
+    {
+     "name": "Machine hip abduction",
+     "sets": "2",
+     "reps": "12",
+     "rest": "75 s",
+     "exercise": "abduccion-en-maquina"
+    },
+    {
+     "name": "Captain's chair knee raise",
+     "sets": "2",
+     "reps": "10",
+     "rest": "70 s",
+     "exercise": "elevacion-de-rodillas-en-estacion"
+    }
+   ]
+  },
+  {
+   "label": "Weeks 5–6 · Sunday",
+   "note": "Estimated daily totals: 2072 kcal · Protein 149.9 g · Carbs 242.1 g · Fat 61 g.\nRest. Resume on the next planned strength day.",
+   "meals": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "food": "Rolled oats (dry)",
+       "amount": "65 g"
+      },
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "215 g"
+      },
+      {
+       "food": "Papaya",
+       "amount": "140 g"
+      },
+      {
+       "food": "Roasted peanuts",
+       "amount": "25 g"
+      }
+     ]
+    },
+    {
+     "name": "Lunch",
+     "items": [
+      {
+       "food": "Skinless chicken thigh",
+       "amount": "160 g"
+      },
+      {
+       "food": "Boiled potato",
+       "amount": "195 g"
+      },
+      {
+       "food": "Stewed white beans",
+       "amount": "110 g"
+      },
+      {
+       "food": "Boiled green beans",
+       "amount": "115 g"
+      }
+     ]
+    },
+    {
+     "name": "Snack",
+     "items": [
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "210 g"
+      },
+      {
+       "food": "Apple",
+       "amount": "145 g"
+      },
+      {
+       "food": "Roasted peanuts",
+       "amount": "25 g"
+      }
+     ]
+    },
+    {
+     "name": "Dinner",
+     "items": [
+      {
+       "food": "Cooked lentils",
+       "amount": "175 g"
+      },
+      {
+       "food": "Brown rice, cooked",
+       "amount": "130 g"
+      },
+      {
+       "food": "Hard-boiled egg",
+       "amount": "105 g"
+      },
+      {
+       "food": "Tomato",
+       "amount": "100 g"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Weeks 7–8 · Monday",
+   "note": "Estimated daily totals: 2100 kcal · Protein 154.3 g · Carbs 204.8 g · Fat 75.9 g.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
+   "meals": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "food": "Boiled sweet potato (batata)",
+       "amount": "200 g"
+      },
+      {
+       "food": "Scrambled eggs",
+       "amount": "125 g"
+      },
+      {
+       "food": "White fresh cheese (queso fresco)",
+       "amount": "35 g"
+      },
+      {
+       "food": "Orange",
+       "amount": "135 g"
+      }
+     ]
+    },
+    {
+     "name": "Lunch",
+     "items": [
+      {
+       "food": "Lean beef, grilled",
+       "amount": "160 g"
+      },
+      {
+       "food": "Brown rice, cooked",
+       "amount": "190 g"
+      },
+      {
+       "food": "Stewed black beans",
+       "amount": "115 g"
+      },
+      {
+       "food": "Steamed broccoli",
+       "amount": "105 g"
+      }
+     ]
+    },
+    {
+     "name": "Snack",
+     "items": [
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "185 g"
+      },
+      {
+       "food": "Pineapple",
+       "amount": "150 g"
+      },
+      {
+       "food": "Almonds",
+       "amount": "25 g"
+      }
+     ]
+    },
+    {
+     "name": "Dinner",
+     "items": [
+      {
+       "food": "Roast chicken",
+       "amount": "150 g"
+      },
+      {
+       "food": "Brown rice, cooked",
+       "amount": "155 g"
+      },
+      {
+       "food": "Boiled West Indian pumpkin (auyama)",
+       "amount": "130 g"
+      }
+     ]
+    }
+   ],
+   "exercises": [
+    {
+     "name": "Barbell hip thrust",
+     "sets": "2",
+     "reps": "8",
+     "rest": "120 s",
+     "exercise": "empuje-de-cadera-con-barra"
+    },
+    {
+     "name": "Leg press",
+     "sets": "2",
+     "reps": "8",
+     "rest": "120 s",
+     "exercise": "prensa-de-piernas"
+    },
+    {
+     "name": "Machine hip abduction",
+     "sets": "2",
+     "reps": "12",
+     "rest": "70 s",
+     "exercise": "abduccion-en-maquina"
+    }
+   ]
+  },
+  {
+   "label": "Weeks 7–8 · Tuesday",
+   "note": "Estimated daily totals: 2025 kcal · Protein 159.9 g · Carbs 234.9 g · Fat 55.6 g.\nRecovery. Optional easy walk as tolerated; not a strength session.",
+   "meals": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "255 g"
+      },
+      {
+       "food": "Granola",
+       "amount": "50 g"
+      },
+      {
+       "food": "Strawberries",
+       "amount": "150 g"
+      },
+      {
+       "food": "Ripe banana",
+       "amount": "95 g"
+      }
+     ]
+    },
+    {
+     "name": "Lunch",
+     "items": [
+      {
+       "food": "Roast chicken",
+       "amount": "165 g"
+      },
+      {
+       "food": "Boiled ripe plantain",
+       "amount": "190 g"
+      },
+      {
+       "food": "Cabbage",
+       "amount": "135 g"
+      },
+      {
+       "food": "Tomato",
+       "amount": "80 g"
+      }
+     ]
+    },
+    {
+     "name": "Snack",
+     "items": [
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "215 g"
+      },
+      {
+       "food": "Apple",
+       "amount": "150 g"
+      },
+      {
+       "food": "Roasted peanuts",
+       "amount": "15 g"
+      }
+     ]
+    },
+    {
+     "name": "Dinner",
+     "items": [
+      {
+       "food": "Roast turkey breast",
+       "amount": "155 g"
+      },
+      {
+       "food": "Mangú (mashed green plantains)",
+       "amount": "175 g"
+      },
+      {
+       "food": "Cabbage",
+       "amount": "110 g"
+      },
+      {
+       "food": "Tomato",
+       "amount": "100 g"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Weeks 7–8 · Wednesday",
+   "note": "Estimated daily totals: 2109 kcal · Protein 146.7 g · Carbs 257.5 g · Fat 61.9 g.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
+   "meals": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "food": "Boiled cassava (yuca)",
+       "amount": "160 g"
+      },
+      {
+       "food": "Hard-boiled egg",
+       "amount": "110 g"
+      },
+      {
+       "food": "Avocado",
+       "amount": "95 g"
+      },
+      {
+       "food": "Tomato",
+       "amount": "105 g"
+      }
+     ]
+    },
+    {
+     "name": "Lunch",
+     "items": [
+      {
+       "food": "Grilled tilapia",
+       "amount": "180 g"
+      },
+      {
+       "food": "Boiled cassava (yuca)",
+       "amount": "175 g"
+      },
+      {
+       "food": "Tomato",
+       "amount": "110 g"
+      },
+      {
+       "food": "Lettuce",
+       "amount": "70 g"
+      },
+      {
+       "food": "Avocado",
+       "amount": "65 g"
+      }
+     ]
+    },
+    {
+     "name": "Snack",
+     "items": [
+      {
+       "food": "Whole wheat bread",
+       "amount": "105 g"
+      },
+      {
+       "food": "White fresh cheese (queso fresco)",
+       "amount": "45 g"
+      },
+      {
+       "food": "Orange",
+       "amount": "130 g"
+      }
+     ]
+    },
+    {
+     "name": "Dinner",
+     "items": [
+      {
+       "food": "Grilled chicken breast",
+       "amount": "150 g"
+      },
+      {
+       "food": "Rice with pigeon peas (moro)",
+       "amount": "190 g"
+      },
+      {
+       "food": "Lettuce",
+       "amount": "85 g"
+      },
+      {
+       "food": "Tomato",
+       "amount": "100 g"
+      }
+     ]
+    }
+   ],
+   "exercises": [
+    {
+     "name": "Machine hip extension",
+     "sets": "2",
+     "reps": "8",
+     "rest": "90 s",
+     "exercise": "extension-de-cadera-en-maquina",
+     "note": "Repeat on each side."
+    },
+    {
+     "name": "Reverse lunge",
+     "sets": "1",
+     "reps": "9",
+     "rest": "95 s",
+     "exercise": "zancada-hacia-atras",
+     "note": "Repeat on each side."
+    },
+    {
+     "name": "Standing dumbbell calf raise",
+     "sets": "2",
+     "reps": "11",
+     "rest": "75 s",
+     "exercise": "cf-sw15-dumbbell-calf-raise"
+    }
+   ]
+  },
+  {
+   "label": "Weeks 7–8 · Thursday",
+   "note": "Estimated daily totals: 2072 kcal · Protein 142.5 g · Carbs 265.5 g · Fat 53 g.\nRecovery. Optional easy walk as tolerated; not a strength session.",
+   "meals": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "food": "Whole wheat bread",
+       "amount": "100 g"
+      },
+      {
+       "food": "Peanut butter",
+       "amount": "20 g"
+      },
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "185 g"
+      },
+      {
+       "food": "Apple",
+       "amount": "125 g"
+      }
+     ]
+    },
+    {
+     "name": "Lunch",
+     "items": [
+      {
+       "food": "Skinless chicken thigh",
+       "amount": "165 g"
+      },
+      {
+       "food": "Boiled potato",
+       "amount": "195 g"
+      },
+      {
+       "food": "Stewed white beans",
+       "amount": "115 g"
+      },
+      {
+       "food": "Boiled green beans",
+       "amount": "105 g"
+      }
+     ]
+    },
+    {
+     "name": "Snack",
+     "items": [
+      {
+       "food": "Skim milk",
+       "amount": "265 g"
+      },
+      {
+       "food": "Ripe banana",
+       "amount": "125 g"
+      },
+      {
+       "food": "Rolled oats (dry)",
+       "amount": "55 g"
+      }
+     ]
+    },
+    {
+     "name": "Dinner",
+     "items": [
+      {
+       "food": "Scrambled eggs",
+       "amount": "150 g"
+      },
+      {
+       "food": "Boiled sweet potato (batata)",
+       "amount": "195 g"
+      },
+      {
+       "food": "Boiled green beans",
+       "amount": "115 g"
+      },
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "160 g"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Weeks 7–8 · Friday",
+   "note": "Estimated daily totals: 2043 kcal · Protein 155.9 g · Carbs 245.4 g · Fat 51.8 g.\nRecovery. Optional easy walk as tolerated; not a strength session.",
+   "meals": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "food": "Rolled oats (dry)",
+       "amount": "65 g"
+      },
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "220 g"
+      },
+      {
+       "food": "Papaya",
+       "amount": "140 g"
+      },
+      {
+       "food": "Roasted peanuts",
+       "amount": "25 g"
+      }
+     ]
+    },
+    {
+     "name": "Lunch",
+     "items": [
+      {
+       "food": "Grilled chicken breast",
+       "amount": "165 g"
+      },
+      {
+       "food": "Boiled green plantain",
+       "amount": "195 g"
+      },
+      {
+       "food": "Stewed red beans",
+       "amount": "120 g"
+      },
+      {
+       "food": "Boiled West Indian pumpkin (auyama)",
+       "amount": "105 g"
+      }
+     ]
+    },
+    {
+     "name": "Snack",
+     "items": [
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "175 g"
+      },
+      {
+       "food": "Strawberries",
+       "amount": "155 g"
+      },
+      {
+       "food": "Roasted peanuts",
+       "amount": "20 g"
+      }
+     ]
+    },
+    {
+     "name": "Dinner",
+     "items": [
+      {
+       "food": "Cooked lentils",
+       "amount": "175 g"
+      },
+      {
+       "food": "Brown rice, cooked",
+       "amount": "120 g"
+      },
+      {
+       "food": "Hard-boiled egg",
+       "amount": "110 g"
+      },
+      {
+       "food": "Tomato",
+       "amount": "105 g"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Weeks 7–8 · Saturday",
+   "note": "Estimated daily totals: 2107 kcal · Protein 135.7 g · Carbs 251.2 g · Fat 68.7 g.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
+   "meals": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "food": "Rolled oats (dry)",
+       "amount": "60 g"
+      },
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "200 g"
+      },
+      {
+       "food": "Ripe banana",
+       "amount": "120 g"
+      },
+      {
+       "food": "Almonds",
+       "amount": "15 g"
+      }
+     ]
+    },
+    {
+     "name": "Lunch",
+     "items": [
+      {
+       "food": "Stewed chicken",
+       "amount": "170 g"
+      },
+      {
+       "food": "Rice with red beans (moro)",
+       "amount": "210 g"
+      },
+      {
+       "food": "Cabbage",
+       "amount": "135 g"
+      },
+      {
+       "food": "Tomato",
+       "amount": "70 g"
+      }
+     ]
+    },
+    {
+     "name": "Snack",
+     "items": [
+      {
+       "food": "Whole wheat bread",
+       "amount": "70 g"
+      },
+      {
+       "food": "Peanut butter",
+       "amount": "20 g"
+      },
+      {
+       "food": "Ripe banana",
+       "amount": "100 g"
+      }
+     ]
+    },
+    {
+     "name": "Dinner",
+     "items": [
+      {
+       "food": "Lean beef, grilled",
+       "amount": "135 g"
+      },
+      {
+       "food": "Boiled potato",
+       "amount": "185 g"
+      },
+      {
+       "food": "Cabbage",
+       "amount": "125 g"
+      },
+      {
+       "food": "Avocado",
+       "amount": "50 g"
+      }
+     ]
+    }
+   ],
+   "exercises": [
+    {
+     "name": "Dumbbell glute bridge",
+     "sets": "2",
+     "reps": "9",
+     "rest": "90 s",
+     "exercise": "puente-con-mancuerna"
+    },
+    {
+     "name": "Goblet squat",
+     "sets": "2",
+     "reps": "8",
+     "rest": "100 s",
+     "exercise": "sentadilla-goblet"
+    },
+    {
+     "name": "Machine hip abduction",
+     "sets": "2",
+     "reps": "10",
+     "rest": "75 s",
+     "exercise": "abduccion-en-maquina"
+    },
+    {
+     "name": "Captain's chair knee raise",
+     "sets": "2",
+     "reps": "8",
+     "rest": "70 s",
+     "exercise": "elevacion-de-rodillas-en-estacion"
+    }
+   ]
+  },
+  {
+   "label": "Weeks 7–8 · Sunday",
+   "note": "Estimated daily totals: 2035 kcal · Protein 149.8 g · Carbs 231.9 g · Fat 61.3 g.\nRest. Resume on the next planned strength day.",
+   "meals": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "food": "Mangú (mashed green plantains)",
+       "amount": "190 g"
+      },
+      {
+       "food": "Hard-boiled egg",
+       "amount": "110 g"
+      },
+      {
+       "food": "Tomato",
+       "amount": "90 g"
+      },
+      {
+       "food": "Orange",
+       "amount": "145 g"
+      }
+     ]
+    },
+    {
+     "name": "Lunch",
+     "items": [
+      {
+       "food": "Roast pork loin",
+       "amount": "160 g"
+      },
+      {
+       "food": "Plain boiled white rice (no oil)",
+       "amount": "185 g"
+      },
+      {
+       "food": "Stewed pigeon peas",
+       "amount": "125 g"
+      },
+      {
+       "food": "Steamed broccoli",
+       "amount": "95 g"
+      }
+     ]
+    },
+    {
+     "name": "Snack",
+     "items": [
+      {
+       "food": "Plain Greek yogurt (nonfat)",
+       "amount": "180 g"
+      },
+      {
+       "food": "Mango",
+       "amount": "150 g"
+      },
+      {
+       "food": "Almonds",
+       "amount": "20 g"
+      }
+     ]
+    },
+    {
+     "name": "Dinner",
+     "items": [
+      {
+       "food": "Grilled tilapia",
+       "amount": "170 g"
+      },
+      {
+       "food": "Boiled potato",
+       "amount": "180 g"
+      },
+      {
+       "food": "Boiled West Indian pumpkin (auyama)",
+       "amount": "125 g"
+      },
+      {
+       "food": "Avocado",
+       "amount": "75 g"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

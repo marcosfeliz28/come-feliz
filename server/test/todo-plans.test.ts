@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 
 import { CoachClient, createCoachKeys } from "../../coach-app/src/core";
-import { byUrgency, CHANGES_MAX, cleanDraft, cleanDrafts, DRAFT_LIMITS, draftHasContent, draftToPlan, emptyDraft, groupServices, intakeLocale, planProblem, planToDraft, productLabel, todoCountdown, versionDraftToPlan, type PlanDraft } from "../../coach-app/src/todoPlans";
+import { byUrgency, CHANGES_MAX, cleanDraft, cleanDrafts, DRAFT_LIMITS, draftHasContent, draftToPlan, emptyDraft, groupServices, intakeLocale, planProblem, planToDraft, productLabel, templateToDraft, todoCountdown, versionDraftToPlan, type PlanDraft } from "../../coach-app/src/todoPlans";
+import { canonicalOwnId, exerciseNameIndex } from "../../src/lib/ownExercises";
+import { PLAN_TEMPLATE_IDS, planTemplate } from "../../src/lib/planTemplates";
 import { provisionalQuestions } from "../../src/lib/intakeQuestions";
 import { generateBoxKeys, open, seal } from "../../src/lib/e2e";
 import type { IntakePayload } from "../../src/lib/intakeForm";
@@ -263,5 +265,51 @@ describe("Nueva versión (point 48): the delivered plan back in the editor", () 
     expect(cleanDraft({ ...d, version: 99 })?.version).toBeUndefined();
     expect(draftHasContent({ ...emptyDraft(4), version: 2, changes: "" })).toBe(true);
     expect(draftHasContent(emptyDraft(null))).toBe(false);
+  });
+});
+
+describe("Planes por hacer: templates (point 50)", () => {
+  // The Central's library: every exercise by its Spanish and English names (coach-app/src/renderer/app.ts).
+  const FULL = exerciseNameIndex();
+  const SLOT: Record<string, string> = { Breakfast: "Desayuno", Lunch: "Almuerzo", Snack: "Merienda", Dinner: "Cena" };
+
+  for (const id of PLAN_TEMPLATE_IDS) {
+    for (const locale of ["es", "en"] as const) {
+      it(`${id}.${locale}: template → draft → plan keeps every day, food, amount, exercise id and day note`, () => {
+        const tpl = planTemplate(id, locale);
+        const draft = templateToDraft(tpl);
+        expect(draft.version).toBeUndefined();
+        expect(draft.changes).toBeUndefined();
+        expect(draftHasContent(draft)).toBe(true);
+        const back = draftToPlan(draft, FULL);
+        expect(back.title).toBe(tpl.title);
+        expect(back.notes).toBe(tpl.notes);
+        expect(back.v === 2 && back.weeks).toBe(tpl.v === 2 && tpl.weeks);
+        expect(back.days).toHaveLength(tpl.days.length);
+        tpl.days.forEach((d, i) => {
+          const b = back.days[i]!;
+          expect(b.label).toBe(d.label);
+          expect(b.meals).toEqual(d.meals?.map((m) => ({ ...m, name: SLOT[m.name] ?? m.name })));
+          // The same exercise for the phone: a library id merged into a challenge one comes back as the challenge id (ownExercise resolves both).
+          expect(b.exercises?.map((e) => [e.name, e.sets, e.reps, e.rest, e.exercise])).toEqual(d.exercises?.map((e) => [e.name, e.sets, e.reps, e.rest, canonicalOwnId(e.exercise!)]));
+          expect(b.note?.startsWith(d.note ?? "")).toBe(true);
+          for (const e of d.exercises ?? []) if (e.note) expect(b.note).toContain(`${e.name}: ${e.note}`);
+        });
+        // What Marcos keeps on this PC loads again the same.
+        expect(cleanDraft(JSON.parse(JSON.stringify(draft)))).toEqual(draft);
+      });
+    }
+  }
+
+  it("a draft saved before day notes existed still loads, and an empty note is not kept", () => {
+    const old = { title: "T", notes: "", weeks: "4", days: [{ label: "Día 1", meals: { Desayuno: "Mangú", Almuerzo: "", Merienda: "", Cena: "" }, exercises: "" }] };
+    expect(cleanDraft(old)).toEqual(old);
+    expect(cleanDraft({ ...old, days: [{ ...old.days[0], note: "" }] })).toEqual(old);
+    expect(draftToPlan({ ...old, days: [{ ...old.days[0]!, note: "Totales: 1800 kcal" }] }, []).days[0]!.note).toBe("Totales: 1800 kcal");
+  });
+
+  it("a new version keeps the delivered plan's day notes", () => {
+    const plan = parsePlanContent({ v: 2, kind: "full", title: "P", days: [{ label: "Día 1", note: "Nota del día", meals: [{ name: "Desayuno", items: [{ food: "Mangú", amount: "1 taza" }] }] }] });
+    expect(planToDraft(plan, 2).days[0]!.note).toBe("Nota del día");
   });
 });
