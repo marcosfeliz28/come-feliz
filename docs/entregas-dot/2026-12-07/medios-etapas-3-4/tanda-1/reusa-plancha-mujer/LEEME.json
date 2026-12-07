@@ -1,0 +1,38 @@
+{
+  "source": "73403dba3d606fa7abc6c55599073a662872eb67:assets/come-feliz/exercises/videos/46-plancha-lateral-rodillas-mujer.mp4",
+  "gitBlob": "f806e7123e7172676d9d8bec62b61d69c7476d54",
+  "sha256": "67a4eb9c53825d14eb4842311a8e58ee566ff8dd6b3daf48865d78bd5742d6e9",
+  "bytes": 617462,
+  "video_metadata": [
+    "Stream #0:0[0x1](und): Video: h264 (Constrained Baseline) (avc1 / 0x31637661), yuv420p(progressive), 1280x720 [SAR 1:1 DAR 16:9], 810 kb/s, 24 fps, 24 tbr, 12288 tbn (default)\r"
+  ],
+  "duration_seconds": 6.08,
+  "frames": [
+    {
+      "file": "frame-01-0.00s.png",
+      "seconds": 0,
+      "sha256": "05cebe0b8f31600327f7a650782e9f89e30046ab571c2a8281736dd71e23e864"
+    },
+    {
+      "file": "frame-02-1.52s.png",
+      "seconds": 1.52,
+      "sha256": "02ab5c1350d0a436b4764a430fe605e4ec3db1e22eb8069545d850b2d6defefa"
+    },
+    {
+      "file": "frame-03-3.04s.png",
+      "seconds": 3.04,
+      "sha256": "3444158c7680ed91fd65243a8696466ba2525d288903c92ec481fee1573a9a13"
+    },
+    {
+      "file": "frame-04-4.56s.png",
+      "seconds": 4.56,
+      "sha256": "8b9d0a9dc61b9867599513964321efc58c504493b2bad46657d97ebebe496995"
+    },
+    {
+      "file": "frame-05-6.00s.png",
+      "seconds": 6.0,
+      "sha256": "5c59c213cdde3e81198ab8a755c804d6cf429cc146a2a15e7b38a35531ad0828"
+    }
+  ],
+  "verdict": "REUSE: exact C9 approved woman (PASSING_VARIANTS); supported knees, hip raises and returns."
+}
