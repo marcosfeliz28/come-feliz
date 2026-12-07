@@ -1,0 +1,1482 @@
+{
+  "schemaVersion": 1,
+  "kind": "supplement-evidence-by-use-proposal",
+  "target": "73403dba3d606fa7abc6c55599073a662872eb67",
+  "catalogSnapshot": {
+    "ref": "73403dba3d606fa7abc6c55599073a662872eb67",
+    "supplementTree": "a600c57af921b1fb3856762e651bc301d389d4b0",
+    "blobs": {
+      "src/data/supplements/batch-01.json": "55eced1bdca41d9e1b84d7e13f196557045ccab7",
+      "src/data/supplements/batch-02.json": "197bc613ba138359300663f5e2ef5d0300942f9c",
+      "src/data/supplements/batch-03.json": "9d177003c3df6cfa8de2f6ea4a3210a2f5aea426",
+      "src/data/supplements/batch-04.json": "f8b5032cbd17f78ff78f2419bb6464e0f343878c",
+      "src/data/supplements/batch-05.json": "3acdde36dfc331da130056a1efaa865a9631d60d",
+      "src/data/supplements/batch-06.json": "452db7ff8064b9134c7f28a6dcee87b466f72b25",
+      "src/data/supplements/batch-07.json": "859ac23fc4fd1189b3d8986a6839674a6ceb62b8",
+      "src/data/supplements/batch-08.json": "eeb3195185e600d95be600510d2dc69aa2b5e27e",
+      "src/data/supplements/batch-09.json": "37afec92bede54a6bff83f200db8ef729033f66b",
+      "src/data/supplements/batch-10.json": "af2ce3acc1c9783af4f4513e70c3f79066d20356",
+      "src/data/supplements/batch-11.json": "f9645e7b45829f6fc669705ea9829a9a3c7b5099",
+      "src/data/supplements/batch-12.json": "afd97ee8d4886ec07fc71ae188ae300eeb43ed11",
+      "src/data/supplements/batch-13.json": "f1629d066ffc228c571428325cd4e85f826de5d3"
+    },
+    "parserBlob": "b513cfc092e04d145df76b0c8f19bb8c9b147b1b",
+    "parserRef": "73403dba3d606fa7abc6c55599073a662872eb67"
+  },
+  "notice": {
+    "es": "Borrador para revisión nutricional. No prescribe ni cambia la clasificación general.",
+    "en": "Draft for nutrition review. Does not prescribe or change the overall evidence grade."
+  },
+  "references": {
+    "caf1": {
+      "name": "ISSN · Cafeína",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7777221/",
+      "section": "Abstract · ISSN conclusion 2",
+      "quote": "Aerobic endurance appears to be the form of exercise with the most consistent moderate-to-large benefits"
+    },
+    "caf2": {
+      "name": "ISSN · Cafeína",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7777221/",
+      "section": "Caffeine and muscular endurance, strength and power",
+      "quote": "percent change: 2 to 7%"
+    },
+    "cr1": {
+      "name": "ISSN · Creatina",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28615996/",
+      "section": "Abstract · ISSN position",
+      "quote": "high-intensity exercise capacity"
+    },
+    "cr2": {
+      "name": "ISSN · Creatina",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28615996/",
+      "section": "Abstract · ISSN position",
+      "quote": "lean body mass during training"
+    },
+    "whey": {
+      "name": "Miller et al. · Suero y ejercicio",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24724774/",
+      "section": "Abstract · Conclusion",
+      "quote": "as a supplement combined with resistance exercise"
+    },
+    "case": {
+      "name": "Snijders et al. · Proteína antes de dormir",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25926415/",
+      "section": "Abstract · Conclusion",
+      "quote": "during resistance exercise training in young men"
+    },
+    "case2": {
+      "name": "Trommelen et al. · Proteína antes de dormir",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28536184/",
+      "section": "Abstract · Conclusion",
+      "quote": "does not increase muscle protein synthesis rates during postexercise overnight recovery"
+    },
+    "soy": {
+      "name": "Lynch et al. · Soya y suero",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32486007/",
+      "section": "Title · randomized trial",
+      "quote": "No Significant Differences in Muscle Growth and Strength Development"
+    },
+    "pea": {
+      "name": "Babault et al. · Proteína de guisante",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25628520/",
+      "section": "Abstract · Results",
+      "quote": "Performing a sensitivity study on the weakest participants"
+    },
+    "rice": {
+      "name": "Joy et al. · Proteína de arroz",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3698202/",
+      "section": "Abstract · Conclusion",
+      "quote": "there were no differences between the two groups"
+    },
+    "beta": {
+      "name": "ISSN · Beta-alanina",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26175657/",
+      "section": "Abstract · conclusion 4",
+      "quote": "more pronounced effects in open end-point tasks/time trials"
+    },
+    "bic": {
+      "name": "ISSN · Bicarbonato",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34503527/",
+      "section": "Abstract · side effects",
+      "quote": "incidence and severity of these side-effects"
+    },
+    "beet": {
+      "name": "Cermak et al. · Jugo de betabel",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22805107/",
+      "section": "Article title",
+      "quote": "No improvement in endurance performance after a single dose of beetroot juice"
+    },
+    "bcaa": {
+      "name": "NIH ODS · Ejercicio y rendimiento",
+      "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+      "section": "BCAAs · Efficacy",
+      "quote": "Studies have not consistently shown"
+    },
+    "cit": {
+      "name": "NIH ODS · Ejercicio y rendimiento",
+      "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+      "section": "Citrulline · Efficacy",
+      "quote": "does not provide strong support"
+    },
+    "bet": {
+      "name": "NIH ODS · Ejercicio y rendimiento",
+      "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+      "section": "Betaine · Table 1",
+      "quote": "Limited clinical trials in men with conflicting results"
+    },
+    "pre": {
+      "name": "NIH ODS · Ejercicio y rendimiento",
+      "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+      "section": "Multi-ingredient products",
+      "quote": "unless clinical trials have investigated that particular combination"
+    },
+    "gln": {
+      "name": "Candow et al. · Glutamina",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11822473/",
+      "section": "Abstract · Conclusion",
+      "quote": "no significant effect on muscle performance, body composition or muscle protein degradation"
+    },
+    "arg": {
+      "name": "NIH ODS · Arginina",
+      "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer/",
+      "section": "Arginine · Does it work?",
+      "quote": "There’s little scientific evidence to support taking arginine supplements"
+    },
+    "hmb": {
+      "name": "Teixeira et al. · HMB y fuerza",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30859862/",
+      "section": "Article title",
+      "quote": "Negligible Effects"
+    },
+    "hmbfa": {
+      "name": "Wilson et al. · HMB ácido libre",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24599749/",
+      "section": "Abstract · Results",
+      "quote": "HMB-FA resulted in increased total strength"
+    },
+    "hcl": {
+      "name": "RCT · Creatina HCl frente a monohidrato",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12291177/",
+      "section": "Abstract · Results",
+      "quote": "no statistically significant differences in any measure"
+    },
+    "nit": {
+      "name": "Galvan et al. · Creatina nitrato",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27034623/",
+      "section": "Abstract · Conclusions",
+      "quote": "demonstrated similar performance benefits"
+    },
+    "ethyl": {
+      "name": "Spillane et al. · Éster etílico",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19228401/",
+      "section": "Abstract · Conclusions",
+      "quote": "was not as effective as creatine monohydrate"
+    },
+    "buf": {
+      "name": "Jagim et al. · Creatina tamponada",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22971354/",
+      "section": "Article title",
+      "quote": "does not promote greater changes in muscle creatine content, body composition, or training adaptations"
+    },
+    "mg": {
+      "name": "Zajac et al. · Quelato de magnesio",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7600931/",
+      "section": "Abstract · Conclusions",
+      "quote": "improved RAST results in elite soccer players"
+    },
+    "pyr": {
+      "name": "Jäger et al. · Citrato y piruvato",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18269769/",
+      "section": "Abstract · Methods",
+      "quote": "intermittent handgrip exercise of maximal intensity"
+    },
+    "alt": {
+      "name": "Fazio et al. · Formas alternativas de creatina",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36000773/",
+      "section": "Abstract · Results",
+      "quote": "no consistent findings of performance enhancement among alternative forms of creatine"
+    },
+    "mal": {
+      "name": "Tyka et al. · Malato de creatina",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25804393/",
+      "section": "Abstract · Purpose",
+      "quote": "sprinters and long-distance runners"
+    },
+    "elec": {
+      "name": "NATA · Hidratación en actividad física",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5634236/",
+      "section": "Recommendations · Sodium",
+      "quote": "enough to replace losses but not an excessive amount"
+    },
+    "malto": {
+      "name": "Jeukendrup et al. · Maltodextrina",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15741841/",
+      "section": "Abstract · Conclusions",
+      "quote": "oxidation rates from ingesting maltodextrin alone"
+    },
+    "dex": {
+      "name": "Jeukendrup et al. · Glucosa en ciclismo",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14657044/",
+      "section": "Article title",
+      "quote": "Oxidation of exogenous glucose, sucrose, and maltose"
+    },
+    "carb": {
+      "name": "O’Brien et al. · Mezclas de carbohidratos",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22468766/",
+      "section": "Abstract · Conclusions",
+      "quote": "Ingestion of multiple transportable vs. single transportable carbohydrates enhanced"
+    }
+  },
+  "entries": [
+    {
+      "id": "creatine",
+      "baseEvidence": "moderada",
+      "sources": [
+        {
+          "name": "ISSN · Creatina",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28615996/"
+        },
+        {
+          "name": "MedlinePlus: Creatine",
+          "url": "https://medlineplus.gov/druginfo/natural/873.html"
+        }
+      ],
+      "notInProposedSources": [
+        "https://www.bulksupplements.com/products/creatine-pills"
+      ],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Fuerza y potencia",
+            "en": "Strength and power"
+          },
+          "level": "fuerte",
+          "note": {
+            "es": "La evidencia más sólida corresponde al monohidrato y a esfuerzos intensos repetidos.",
+            "en": "Evidence is strongest for monohydrate and repeated high-intensity work."
+          },
+          "ref": "cr1",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/28615996/"
+        },
+        {
+          "use": {
+            "es": "Masa muscular con entrenamiento de fuerza",
+            "en": "Muscle mass with resistance training"
+          },
+          "level": "fuerte",
+          "note": {
+            "es": "El respaldo es para monohidrato junto con entrenamiento, no para creatina sola.",
+            "en": "Evidence supports monohydrate combined with training, not creatine alone."
+          },
+          "ref": "cr2",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/28615996/"
+        }
+      ]
+    },
+    {
+      "id": "caffeine",
+      "baseEvidence": "limitada",
+      "sources": [
+        {
+          "name": "ISSN · Cafeína",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7777221/"
+        },
+        {
+          "name": "MedlinePlus: Caffeine",
+          "url": "https://medlineplus.gov/caffeine.html"
+        }
+      ],
+      "notInProposedSources": [
+        "https://www.bulksupplements.com/products/caffeine-pills"
+      ],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Resistencia aeróbica",
+            "en": "Aerobic endurance"
+          },
+          "level": "fuerte",
+          "note": {
+            "es": "Es el ámbito deportivo con beneficios más consistentes; la respuesta individual varía.",
+            "en": "This exercise category shows the most consistent benefits; individual responses vary."
+          },
+          "ref": "caf1",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7777221/"
+        },
+        {
+          "use": {
+            "es": "Fuerza, potencia y esfuerzos breves",
+            "en": "Strength, power and short efforts"
+          },
+          "level": "moderada",
+          "note": {
+            "es": "Las síntesis de fuerza aguda observaron cambios medios pequeños, del 2 al 7 %. Potencia y sprints repetidos mostraron resultados más variables.",
+            "en": "Acute strength reviews reported small average changes of 2 to 7%. Power and repeated sprint results were more variable."
+          },
+          "ref": "caf2",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7777221/"
+        }
+      ]
+    },
+    {
+      "id": "whey-protein",
+      "baseEvidence": "moderada",
+      "sources": [
+        {
+          "name": "Miller et al. · Suero y ejercicio",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24724774/"
+        },
+        {
+          "name": "MedlinePlus: Whey Protein",
+          "url": "https://medlineplus.gov/druginfo/natural/833.html"
+        }
+      ],
+      "notInProposedSources": [
+        "https://www.bulksupplements.com/products/whey-protein-powder-isolate-90-percent-clean"
+      ],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Aporte de proteína con entrenamiento de fuerza",
+            "en": "Adding protein during resistance training"
+          },
+          "level": "moderada",
+          "note": {
+            "es": "La respuesta depende del entrenamiento y de la proteína total que ya se consume.",
+            "en": "Effects depend on training and total baseline protein intake."
+          },
+          "ref": "whey",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/24724774/"
+        }
+      ]
+    },
+    {
+      "id": "casein",
+      "baseEvidence": "insuficiente",
+      "sources": [
+        {
+          "name": "Snijders et al. · Proteína antes de dormir",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25926415/"
+        },
+        {
+          "name": "Trommelen et al. · Proteína antes de dormir",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28536184/"
+        },
+        {
+          "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+          "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+        }
+      ],
+      "notInProposedSources": [
+        "https://medlineplus.gov/ency/article/002467.htm",
+        "https://www.bulksupplements.com/products/casein-protein-powder"
+      ],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Aporte de proteína antes de dormir con entrenamiento de fuerza",
+            "en": "Adding protein before sleep with resistance training"
+          },
+          "level": "limitada",
+          "note": {
+            "es": "Un ensayo en varones jóvenes estudió proteína nocturna; no separa horario de proteína adicional.",
+            "en": "One trial in young men studied bedtime protein; it does not isolate timing from added protein."
+          },
+          "ref": "case",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/25926415/"
+        },
+        {
+          "use": {
+            "es": "Ventaja específica de la caseína para recuperación nocturna",
+            "en": "Casein-specific advantage for overnight recovery"
+          },
+          "level": "insuficiente",
+          "note": {
+            "es": "Un ensayo agudo no confirma una ventaja en síntesis muscular; no demuestra superioridad frente a otras fuentes.",
+            "en": "An acute trial does not establish an advantage for muscle synthesis or superiority over other sources."
+          },
+          "ref": "case2",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/28536184/"
+        }
+      ]
+    },
+    {
+      "id": "soy-protein",
+      "baseEvidence": "insuficiente",
+      "sources": [
+        {
+          "name": "Lynch et al. · Soya y suero",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32486007/"
+        },
+        {
+          "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+          "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+        },
+        {
+          "name": "MedlinePlus: Protein in diet",
+          "url": "https://medlineplus.gov/ency/article/002467.htm"
+        }
+      ],
+      "notInProposedSources": [
+        "https://www.bulksupplements.com/products/soy-protein-isolate-powder"
+      ],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Aporte de proteína vegetal con entrenamiento de fuerza",
+            "en": "Adding plant protein during resistance training"
+          },
+          "level": "limitada",
+          "note": {
+            "es": "Un ensayo que igualó leucina no halló diferencias frente al suero; no implica beneficio adicional para todo el mundo.",
+            "en": "One leucine-matched trial found no difference from whey; this does not imply added benefit for everyone."
+          },
+          "ref": "soy",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/32486007/"
+        }
+      ]
+    },
+    {
+      "id": "pea-protein",
+      "baseEvidence": "insuficiente",
+      "sources": [
+        {
+          "name": "Babault et al. · Proteína de guisante",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25628520/"
+        },
+        {
+          "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+          "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+        },
+        {
+          "name": "MedlinePlus: Protein in diet",
+          "url": "https://medlineplus.gov/ency/article/002467.htm"
+        }
+      ],
+      "notInProposedSources": [
+        "https://www.bulksupplements.com/products/pea-protein-powder-clean"
+      ],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Aporte de proteína vegetal con entrenamiento de fuerza",
+            "en": "Adding plant protein during resistance training"
+          },
+          "level": "limitada",
+          "note": {
+            "es": "La señal de grosor muscular se observó en un subgrupo del ensayo; falta confirmación independiente.",
+            "en": "The muscle thickness signal came from a trial subgroup; independent confirmation is needed."
+          },
+          "ref": "pea",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/25628520/"
+        },
+        {
+          "use": {
+            "es": "Ventaja frente al suero para masa muscular",
+            "en": "Advantage over whey for muscle mass"
+          },
+          "level": "insuficiente",
+          "note": {
+            "es": "El análisis de subgrupo no establece una ventaja sobre el suero.",
+            "en": "The subgroup analysis does not establish an advantage over whey."
+          },
+          "ref": "pea",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/25628520/"
+        }
+      ]
+    },
+    {
+      "id": "rice-protein",
+      "baseEvidence": "insuficiente",
+      "sources": [
+        {
+          "name": "Joy et al. · Proteína de arroz",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3698202/"
+        },
+        {
+          "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+          "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+        },
+        {
+          "name": "MedlinePlus: Protein in diet",
+          "url": "https://medlineplus.gov/ency/article/002467.htm"
+        }
+      ],
+      "notInProposedSources": [
+        "https://www.bulksupplements.com/products/rice-protein-powder"
+      ],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Aporte de proteína vegetal con entrenamiento de fuerza",
+            "en": "Adding plant protein during resistance training"
+          },
+          "level": "limitada",
+          "note": {
+            "es": "Un ensayo pequeño comparó arroz y suero en adultos entrenados, sin grupo sin proteína.",
+            "en": "A small trial compared rice and whey in trained adults, with no no-protein group."
+          },
+          "ref": "rice",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3698202/"
+        },
+        {
+          "use": {
+            "es": "Ventaja frente al suero para masa muscular",
+            "en": "Advantage over whey for muscle mass"
+          },
+          "level": "insuficiente",
+          "note": {
+            "es": "No se observó superioridad en ese ensayo; tampoco fue diseñado para demostrar equivalencia.",
+            "en": "The trial did not show superiority and was not designed to establish equivalence."
+          },
+          "ref": "rice",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3698202/"
+        }
+      ]
+    },
+    {
+      "id": "beta-alanine",
+      "baseEvidence": "insuficiente",
+      "sources": [
+        {
+          "name": "ISSN · Beta-alanina",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26175657/"
+        },
+        {
+          "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+          "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+        }
+      ],
+      "notInProposedSources": [
+        "https://www.bulksupplements.com/en-in/collections/all/products/beta-alanine-pills"
+      ],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Rendimiento en esfuerzos intensos de duración intermedia",
+            "en": "Performance during intermediate-duration high-intensity efforts"
+          },
+          "level": "moderada",
+          "note": {
+            "es": "La evidencia es específica del tipo y duración del esfuerzo, no de fuerza máxima; requiere revisión antes de mostrarse en la app.",
+            "en": "Evidence is specific to effort type and duration, not maximal strength; review is needed before showing it in the app."
+          },
+          "ref": "beta",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/26175657/"
+        }
+      ]
+    },
+    {
+      "id": "sodium-bicarbonate",
+      "baseEvidence": "moderada",
+      "sources": [
+        {
+          "name": "ISSN · Bicarbonato",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34503527/"
+        },
+        {
+          "name": "MedlinePlus",
+          "url": "https://medlineplus.gov/druginfo/meds/a682001.html",
+          "kind": "oficial"
+        }
+      ],
+      "notInProposedSources": [],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Rendimiento en esfuerzos intensos breves",
+            "en": "Performance in short high-intensity efforts"
+          },
+          "level": "moderada",
+          "note": {
+            "es": "El efecto depende de la prueba y la tolerancia. Puede provocar molestias gastrointestinales.",
+            "en": "Effects depend on the task and tolerance. Gastrointestinal upset can occur."
+          },
+          "ref": "bic",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/34503527/"
+        }
+      ]
+    },
+    {
+      "id": "beet-root-powder",
+      "baseEvidence": "insuficiente",
+      "sources": [
+        {
+          "name": "Cermak et al. · Jugo de betabel",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22805107/"
+        },
+        {
+          "name": "Etiqueta del fabricante",
+          "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/254812.pdf",
+          "kind": "fabricante"
+        }
+      ],
+      "notInProposedSources": [],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Resistencia aeróbica con betabel en polvo",
+            "en": "Aerobic endurance with beetroot powder"
+          },
+          "level": "insuficiente",
+          "note": {
+            "es": "La fuente ensaya jugo, no evalúa este polvo; no se extrapola sin confirmar su contenido de nitrato.",
+            "en": "This source tested juice, not this powder; do not extrapolate without confirming nitrate content."
+          },
+          "ref": "beet",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/22805107/"
+        }
+      ]
+    },
+    {
+      "id": "bcaa",
+      "baseEvidence": "limitada",
+      "sources": [
+        {
+          "name": "NIH ODS · Ejercicio y rendimiento",
+          "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        },
+        {
+          "name": "Health Canada: Workout Supplements monograph",
+          "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+        },
+        {
+          "name": "Etiqueta del fabricante",
+          "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/43904.pdf",
+          "kind": "fabricante"
+        }
+      ],
+      "notInProposedSources": [],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Apoyo a la recuperación tras el ejercicio",
+            "en": "Support for recovery after exercise"
+          },
+          "level": "insuficiente",
+          "note": {
+            "es": "Los resultados son inconsistentes; un beneficio adicional con proteína suficiente no está establecido.",
+            "en": "Findings are inconsistent; an added benefit with adequate protein intake is not established."
+          },
+          "ref": "bcaa",
+          "source": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "l-glutamine",
+      "baseEvidence": "insuficiente",
+      "sources": [
+        {
+          "name": "Candow et al. · Glutamina",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11822473/"
+        },
+        {
+          "name": "Health Canada: L-Glutamine monograph",
+          "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=l.glutamine2&lang=eng"
+        },
+        {
+          "name": "MedlinePlus: L-glutamine",
+          "url": "https://medlineplus.gov/druginfo/meds/a617035.html"
+        }
+      ],
+      "notInProposedSources": [
+        "https://www.bulksupplements.com/products/l-glutamine"
+      ],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Recuperación muscular con entrenamiento de fuerza",
+            "en": "Muscle recovery with resistance training"
+          },
+          "level": "insuficiente",
+          "note": {
+            "es": "Un ensayo no halló efecto adicional en rendimiento ni degradación proteica; no resuelve otras poblaciones.",
+            "en": "One trial showed no added effect on performance or protein breakdown; other populations remain uncertain."
+          },
+          "ref": "gln",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/11822473/"
+        }
+      ]
+    },
+    {
+      "id": "l-arginine",
+      "baseEvidence": "moderada",
+      "sources": [
+        {
+          "name": "NIH ODS · Arginina",
+          "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer/"
+        },
+        {
+          "name": "MedlinePlus: L-Arginine",
+          "url": "https://medlineplus.gov/druginfo/natural/875.html"
+        }
+      ],
+      "notInProposedSources": [
+        "https://www.bulksupplements.com/products/l-arginine-pills"
+      ],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Rendimiento durante ejercicio",
+            "en": "Exercise performance"
+          },
+          "level": "insuficiente",
+          "note": {
+            "es": "La evidencia deportiva es escasa; no se están calificando los usos clínicos de la ficha.",
+            "en": "Sports evidence is sparse; this entry does not grade clinical uses from the card."
+          },
+          "ref": "arg",
+          "source": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer/"
+        }
+      ]
+    },
+    {
+      "id": "citrulline",
+      "baseEvidence": "insuficiente",
+      "sources": [
+        {
+          "name": "NIH ODS · Ejercicio y rendimiento",
+          "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        },
+        {
+          "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+          "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+        }
+      ],
+      "notInProposedSources": [
+        "https://www.bulksupplements.com/products/l-citrulline-pure-powder"
+      ],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Rendimiento en ejercicio de resistencia",
+            "en": "Endurance exercise performance"
+          },
+          "level": "limitada",
+          "note": {
+            "es": "Los ensayos son pocos e inconsistentes; no hay respaldo sólido para un beneficio general.",
+            "en": "Trials are few and inconsistent; there is no strong support for a general benefit."
+          },
+          "ref": "cit",
+          "source": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "citrulline-malate",
+      "baseEvidence": "limitada",
+      "sources": [
+        {
+          "name": "NIH ODS · Ejercicio y rendimiento",
+          "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        },
+        {
+          "name": "Health Canada: Workout Supplements monograph",
+          "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+        }
+      ],
+      "notInProposedSources": [],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Repeticiones durante entrenamiento de fuerza",
+            "en": "Repetitions during resistance training"
+          },
+          "level": "limitada",
+          "note": {
+            "es": "Algunos ensayos informan más repeticiones, pero los resultados no son consistentes.",
+            "en": "Some trials reported more repetitions, but results are inconsistent."
+          },
+          "ref": "cit",
+          "source": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "hmb",
+      "baseEvidence": "insuficiente",
+      "sources": [
+        {
+          "name": "Teixeira et al. · HMB y fuerza",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30859862/"
+        },
+        {
+          "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+          "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+        }
+      ],
+      "notInProposedSources": [
+        "https://www.bulksupplements.com/products/hmb-powder"
+      ],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Apoyo a masa y fuerza junto con entrenamiento",
+            "en": "Muscle mass and strength support with training"
+          },
+          "level": "limitada",
+          "note": {
+            "es": "Los datos son mixtos; este ensayo no confirmó una mejora adicional en hombres entrenados.",
+            "en": "Evidence is mixed; this trial did not confirm an added improvement in trained men."
+          },
+          "ref": "hmb",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/30859862/"
+        }
+      ]
+    },
+    {
+      "id": "hmb-free-acid",
+      "baseEvidence": "limitada",
+      "sources": [
+        {
+          "name": "Wilson et al. · HMB ácido libre",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24599749/"
+        },
+        {
+          "name": "Teixeira et al. · HMB y fuerza",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30859862/"
+        },
+        {
+          "name": "Biodisponibilidad de HMB de calcio frente a ácido libre (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987370/",
+          "kind": "oficial"
+        }
+      ],
+      "notInProposedSources": [
+        "https://pubmed.ncbi.nlm.nih.gov/26373270/"
+      ],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Fuerza y masa muscular con entrenamiento",
+            "en": "Strength and lean mass with resistance training"
+          },
+          "level": "limitada",
+          "note": {
+            "es": "Un ensayo informó una señal favorable, pero otros no la replicaron. No se extrapola a cualquier perfil.",
+            "en": "One trial reported a favorable signal, but others did not replicate it. Do not generalize to every profile."
+          },
+          "ref": "hmbfa",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/24599749/"
+        },
+        {
+          "use": {
+            "es": "Ventaja frente a la sal de calcio en fuerza y masa",
+            "en": "Advantage over calcium HMB for strength and lean mass"
+          },
+          "level": "insuficiente",
+          "note": {
+            "es": "El ensayo comparativo no respalda una ventaja; diferencias de absorción no establecen rendimiento.",
+            "en": "The comparative trial does not support an advantage; absorption differences do not establish performance effects."
+          },
+          "ref": "hmb",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/30859862/"
+        }
+      ]
+    },
+    {
+      "id": "betaine-anhydrous",
+      "baseEvidence": "limitada",
+      "sources": [
+        {
+          "name": "NIH ODS · Ejercicio y rendimiento",
+          "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        },
+        {
+          "name": "Health Canada: monografía de betaína",
+          "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=betaine2&lang=eng"
+        }
+      ],
+      "notInProposedSources": [],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Fuerza y potencia en entrenamiento",
+            "en": "Strength and power in training"
+          },
+          "level": "limitada",
+          "note": {
+            "es": "Los ensayos son limitados, principalmente en hombres, y tienen resultados contradictorios.",
+            "en": "Trials are limited, mainly in men, and results conflict."
+          },
+          "ref": "bet",
+          "source": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "creatine-hcl",
+      "baseEvidence": "moderada",
+      "sources": [
+        {
+          "name": "RCT · Creatina HCl frente a monohidrato",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12291177/"
+        },
+        {
+          "name": "MedlinePlus: Creatine",
+          "url": "https://medlineplus.gov/druginfo/natural/873.html"
+        },
+        {
+          "name": "Health Canada: Workout Supplements monograph",
+          "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+        }
+      ],
+      "notInProposedSources": [],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Fuerza durante entrenamiento con creatina HCl",
+            "en": "Strength during training with creatine HCl"
+          },
+          "level": "limitada",
+          "note": {
+            "es": "Un ensayo no halló diferencias entre grupos; el respaldo específico es escaso.",
+            "en": "A trial found no between-group differences; formulation-specific evidence is sparse."
+          },
+          "ref": "hcl",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12291177/"
+        },
+        {
+          "use": {
+            "es": "Ventaja frente al monohidrato para fuerza",
+            "en": "Strength advantage over monohydrate"
+          },
+          "level": "insuficiente",
+          "note": {
+            "es": "Los datos disponibles no establecen superioridad del clorhidrato.",
+            "en": "Available data do not establish hydrochloride superiority."
+          },
+          "ref": "hcl",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12291177/"
+        }
+      ]
+    },
+    {
+      "id": "creatine-nitrate",
+      "baseEvidence": "limitada",
+      "sources": [
+        {
+          "name": "Galvan et al. · Creatina nitrato",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27034623/"
+        },
+        {
+          "name": "Análisis de formas alternativas de creatina (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/",
+          "kind": "oficial"
+        },
+        {
+          "name": "MedlinePlus: Creatine",
+          "url": "https://medlineplus.gov/druginfo/natural/873.html"
+        }
+      ],
+      "notInProposedSources": [],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Rendimiento muscular con creatina nitrato",
+            "en": "Muscular performance with creatine nitrate"
+          },
+          "level": "limitada",
+          "note": {
+            "es": "Un ensayo corto observó un rendimiento similar al monohidrato en condiciones concretas.",
+            "en": "A short trial observed similar performance to monohydrate under specific conditions."
+          },
+          "ref": "nit",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/27034623/"
+        },
+        {
+          "use": {
+            "es": "Ventaja frente al monohidrato para rendimiento",
+            "en": "Performance advantage over monohydrate"
+          },
+          "level": "insuficiente",
+          "note": {
+            "es": "El estudio no establece superioridad de la forma nitrato.",
+            "en": "The study does not establish nitrate superiority."
+          },
+          "ref": "nit",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/27034623/"
+        }
+      ]
+    },
+    {
+      "id": "creatine-ethyl-ester",
+      "baseEvidence": "limitada",
+      "sources": [
+        {
+          "name": "Spillane et al. · Éster etílico",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19228401/"
+        },
+        {
+          "name": "Análisis de formas alternativas de creatina (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/",
+          "kind": "oficial"
+        },
+        {
+          "name": "MedlinePlus: Creatine",
+          "url": "https://medlineplus.gov/druginfo/natural/873.html"
+        }
+      ],
+      "notInProposedSources": [],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Aumento de la creatina muscular durante entrenamiento",
+            "en": "Increasing muscle creatine during training"
+          },
+          "level": "insuficiente",
+          "note": {
+            "es": "El ensayo no respalda un aumento fiable con este éster al compararlo con monohidrato.",
+            "en": "The trial does not support a reliable increase with the ester compared with monohydrate."
+          },
+          "ref": "ethyl",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/19228401/"
+        },
+        {
+          "use": {
+            "es": "Ventaja frente al monohidrato en creatina muscular",
+            "en": "Muscle creatine advantage over monohydrate"
+          },
+          "level": "insuficiente",
+          "note": {
+            "es": "El ensayo comparativo no respalda esa ventaja.",
+            "en": "The comparative trial does not support that advantage."
+          },
+          "ref": "ethyl",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/19228401/"
+        }
+      ]
+    },
+    {
+      "id": "buffered-creatine",
+      "baseEvidence": "limitada",
+      "sources": [
+        {
+          "name": "Jagim et al. · Creatina tamponada",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22971354/"
+        },
+        {
+          "name": "Análisis de formas alternativas de creatina (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/",
+          "kind": "oficial"
+        },
+        {
+          "name": "Ensayo de creatina tamponada (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3479057/",
+          "kind": "oficial"
+        }
+      ],
+      "notInProposedSources": [
+        "https://medlineplus.gov/druginfo/natural/873.html"
+      ],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Apoyo de fuerza durante entrenamiento",
+            "en": "Strength support during training"
+          },
+          "level": "limitada",
+          "note": {
+            "es": "Se estudió en personas entrenadas; no se puede aislar el efecto frente a no tomar creatina en ese ensayo.",
+            "en": "Studied in trained participants; the trial cannot isolate the effect versus taking no creatine."
+          },
+          "ref": "buf",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/22971354/"
+        },
+        {
+          "use": {
+            "es": "Ventaja frente al monohidrato para fuerza",
+            "en": "Strength advantage over monohydrate"
+          },
+          "level": "insuficiente",
+          "note": {
+            "es": "El ensayo no encontró mayor adaptación al entrenamiento que con monohidrato.",
+            "en": "The trial found no greater training adaptation than with monohydrate."
+          },
+          "ref": "buf",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/22971354/"
+        }
+      ]
+    },
+    {
+      "id": "creatine-magnesium-chelate",
+      "baseEvidence": "limitada",
+      "sources": [
+        {
+          "name": "Zajac et al. · Quelato de magnesio",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7600931/"
+        },
+        {
+          "name": "Fazio et al. · Formas alternativas de creatina",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36000773/"
+        },
+        {
+          "name": "Análisis de formas alternativas de creatina (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/",
+          "kind": "oficial"
+        }
+      ],
+      "notInProposedSources": [
+        "https://medlineplus.gov/druginfo/natural/873.html"
+      ],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Capacidad de sprints repetidos",
+            "en": "Repeated sprint ability"
+          },
+          "level": "limitada",
+          "note": {
+            "es": "Un ensayo en futbolistas de élite observó una señal; no se puede generalizar a otras pruebas.",
+            "en": "A trial in elite soccer players found a signal; it cannot be generalized to other tasks."
+          },
+          "ref": "mg",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7600931/"
+        },
+        {
+          "use": {
+            "es": "Ventaja frente al monohidrato para rendimiento",
+            "en": "Performance advantage over monohydrate"
+          },
+          "level": "insuficiente",
+          "note": {
+            "es": "La síntesis no establece que el quelato mejore el rendimiento más que el monohidrato.",
+            "en": "The synthesis does not establish that the chelate improves performance more than monohydrate."
+          },
+          "ref": "alt",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/36000773/"
+        }
+      ]
+    },
+    {
+      "id": "creatine-citrate",
+      "baseEvidence": "limitada",
+      "sources": [
+        {
+          "name": "Jäger et al. · Citrato y piruvato",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18269769/"
+        },
+        {
+          "name": "Fazio et al. · Formas alternativas de creatina",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36000773/"
+        },
+        {
+          "name": "Análisis de formas alternativas de creatina (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/",
+          "kind": "oficial"
+        }
+      ],
+      "notInProposedSources": [
+        "https://medlineplus.gov/druginfo/natural/873.html"
+      ],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Ejercicio intermitente intenso con creatina citrato",
+            "en": "High-intensity intermittent exercise with creatine citrate"
+          },
+          "level": "limitada",
+          "note": {
+            "es": "Se evaluó un protocolo de prensión manual; no basta para generalizar al entrenamiento completo.",
+            "en": "A handgrip protocol was tested; evidence is insufficient to generalize to full training."
+          },
+          "ref": "pyr",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/18269769/"
+        },
+        {
+          "use": {
+            "es": "Ventaja frente al monohidrato para rendimiento",
+            "en": "Performance advantage over monohydrate"
+          },
+          "level": "insuficiente",
+          "note": {
+            "es": "No se establece superioridad con la evidencia comparativa disponible.",
+            "en": "Available comparative evidence does not establish superiority."
+          },
+          "ref": "alt",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/36000773/"
+        }
+      ]
+    },
+    {
+      "id": "creatine-malate",
+      "baseEvidence": "insuficiente",
+      "sources": [
+        {
+          "name": "Tyka et al. · Malato de creatina",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25804393/"
+        },
+        {
+          "name": "Fazio et al. · Formas alternativas de creatina",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36000773/"
+        },
+        {
+          "name": "Análisis de formas alternativas de creatina (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/",
+          "kind": "oficial"
+        }
+      ],
+      "notInProposedSources": [
+        "https://medlineplus.gov/druginfo/natural/873.html"
+      ],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Rendimiento en carrera o esfuerzos intensos",
+            "en": "Running or high-intensity performance"
+          },
+          "level": "insuficiente",
+          "note": {
+            "es": "Hay un estudio con corredores, pero no confirma un beneficio generalizable de esta forma.",
+            "en": "A runner study exists but does not establish a broadly applicable benefit for this form."
+          },
+          "ref": "mal",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/25804393/"
+        },
+        {
+          "use": {
+            "es": "Ventaja frente al monohidrato para rendimiento",
+            "en": "Performance advantage over monohydrate"
+          },
+          "level": "insuficiente",
+          "note": {
+            "es": "La comparación disponible no establece superioridad de la forma malato.",
+            "en": "Available comparisons do not establish malate superiority."
+          },
+          "ref": "alt",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/36000773/"
+        }
+      ]
+    },
+    {
+      "id": "creatine-pyruvate",
+      "baseEvidence": "limitada",
+      "sources": [
+        {
+          "name": "Jäger et al. · Citrato y piruvato",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18269769/"
+        },
+        {
+          "name": "Fazio et al. · Formas alternativas de creatina",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36000773/"
+        },
+        {
+          "name": "Análisis de formas alternativas de creatina (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/",
+          "kind": "oficial"
+        }
+      ],
+      "notInProposedSources": [
+        "https://medlineplus.gov/druginfo/natural/873.html"
+      ],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Ejercicio intermitente intenso con creatina piruvato",
+            "en": "High-intensity intermittent exercise with creatine pyruvate"
+          },
+          "level": "limitada",
+          "note": {
+            "es": "El protocolo de prensión manual da evidencia acotada al ejercicio evaluado.",
+            "en": "The handgrip protocol provides evidence limited to the task studied."
+          },
+          "ref": "pyr",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/18269769/"
+        },
+        {
+          "use": {
+            "es": "Ventaja frente al monohidrato para rendimiento",
+            "en": "Performance advantage over monohydrate"
+          },
+          "level": "insuficiente",
+          "note": {
+            "es": "La evidencia comparativa no permite establecer superioridad de esta forma.",
+            "en": "Comparative evidence does not establish superiority for this form."
+          },
+          "ref": "alt",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/36000773/"
+        }
+      ]
+    },
+    {
+      "id": "pre-workout-blend",
+      "baseEvidence": "insuficiente",
+      "sources": [
+        {
+          "name": "NIH ODS · Ejercicio y rendimiento",
+          "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        },
+        {
+          "name": "FDA: Caution, bodybuilding products can be risky",
+          "url": "https://www.fda.gov/consumers/consumer-updates/caution-bodybuilding-products-can-be-risky"
+        },
+        {
+          "name": "Etiqueta del fabricante",
+          "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/327071.pdf",
+          "kind": "fabricante"
+        }
+      ],
+      "notInProposedSources": [
+        "https://us.myprotein.com/sports-nutrition/the-pre-workout/11351665.html"
+      ],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Rendimiento antes de entrenar con una mezcla no especificada",
+            "en": "Pre-exercise performance with an unspecified blend"
+          },
+          "level": "insuficiente",
+          "note": {
+            "es": "La fuente no evalúa una fórmula genérica; los resultados de una mezcla no se trasladan a otra.",
+            "en": "The source cannot assess an unspecified formula; results for one blend do not transfer to another."
+          },
+          "ref": "pre",
+          "source": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+        }
+      ]
+    },
+    {
+      "id": "electrolytes",
+      "baseEvidence": "limitada",
+      "sources": [
+        {
+          "name": "NATA · Hidratación en actividad física",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5634236/"
+        },
+        {
+          "name": "MedlinePlus: Electrolytes",
+          "url": "https://medlineplus.gov/ency/article/002350.htm"
+        },
+        {
+          "name": "Etiqueta del fabricante",
+          "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/273177.pdf",
+          "kind": "fabricante"
+        }
+      ],
+      "notInProposedSources": [],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Reposición de líquidos y sodio en ejercicio largo o con calor",
+            "en": "Fluid and sodium replacement during prolonged exercise or heat"
+          },
+          "level": "moderada",
+          "note": {
+            "es": "Se ajusta a pérdidas por sudor y contexto; el objetivo no es reponer en exceso.",
+            "en": "Replacement depends on sweat losses and context; the goal is not to overreplace."
+          },
+          "ref": "elec",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5634236/"
+        },
+        {
+          "use": {
+            "es": "Ventaja de electrolitos sobre agua en una sesión corta",
+            "en": "Electrolyte advantage over water during a short session"
+          },
+          "level": "insuficiente",
+          "note": {
+            "es": "La guía no establece una ventaja rutinaria en sesiones cortas; las pérdidas pueden cambiar el contexto.",
+            "en": "Guidance does not establish a routine advantage in short sessions; losses can change the context."
+          },
+          "ref": "elec",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5634236/"
+        }
+      ]
+    },
+    {
+      "id": "maltodextrin",
+      "baseEvidence": "limitada",
+      "sources": [
+        {
+          "name": "Jeukendrup et al. · Maltodextrina",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15741841/"
+        },
+        {
+          "name": "O’Brien et al. · Mezclas de carbohidratos",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22468766/"
+        },
+        {
+          "name": "Health Canada: Workout Supplements monograph",
+          "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+        }
+      ],
+      "notInProposedSources": [],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Aporte de carbohidratos durante ejercicio prolongado",
+            "en": "Carbohydrate supply during prolonged exercise"
+          },
+          "level": "moderada",
+          "note": {
+            "es": "Se observó uso como combustible durante ciclismo; no equivale a un efecto en cualquier sesión.",
+            "en": "It was used as fuel during cycling; this does not imply an effect in every workout."
+          },
+          "ref": "malto",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/15741841/"
+        },
+        {
+          "use": {
+            "es": "Ventaja general frente a otros carbohidratos",
+            "en": "General advantage over other carbohydrates"
+          },
+          "level": "insuficiente",
+          "note": {
+            "es": "Comparar mezclas no demuestra que este ingrediente aislado sea superior.",
+            "en": "Comparing blends does not show that the isolated ingredient is superior."
+          },
+          "ref": "carb",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/22468766/"
+        }
+      ]
+    },
+    {
+      "id": "dextrose",
+      "baseEvidence": "limitada",
+      "sources": [
+        {
+          "name": "Jeukendrup et al. · Glucosa en ciclismo",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14657044/"
+        },
+        {
+          "name": "O’Brien et al. · Mezclas de carbohidratos",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22468766/"
+        },
+        {
+          "name": "Health Canada: Workout Supplements monograph",
+          "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+        }
+      ],
+      "notInProposedSources": [],
+      "evidenceByUse": [
+        {
+          "use": {
+            "es": "Aporte de carbohidratos durante ejercicio prolongado",
+            "en": "Carbohydrate supply during prolonged exercise"
+          },
+          "level": "moderada",
+          "note": {
+            "es": "La dextrosa es glucosa; se estudió su oxidación durante ciclismo, no una ventaja universal.",
+            "en": "Dextrose is glucose; oxidation was studied in cycling, not a universal advantage."
+          },
+          "ref": "dex",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/14657044/"
+        },
+        {
+          "use": {
+            "es": "Ventaja general frente a otros carbohidratos",
+            "en": "General advantage over other carbohydrates"
+          },
+          "level": "insuficiente",
+          "note": {
+            "es": "La evidencia sobre mezclas no establece superioridad de la dextrosa aislada.",
+            "en": "Evidence on blends does not establish the superiority of dextrose alone."
+          },
+          "ref": "carb",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/22468766/"
+        }
+      ]
+    }
+  ]
+}
