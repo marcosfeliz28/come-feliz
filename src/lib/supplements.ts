@@ -665,3 +665,30 @@ export function relatedSupplements(list: readonly Supplement[], s: Supplement, l
     .sort((a, b) => rank(a) - rank(b) || norm(supplementName(a, locale)).localeCompare(norm(supplementName(b, locale)), locale))
     .slice(0, max);
 }
+
+/** Evidence levels the featured block may show: the app's own «fuerte» and «moderada», nothing weaker. */
+export const FEATURED_MIN_EVIDENCE: readonly SupplementEvidence[] = ['fuerte', 'moderada'];
+
+/**
+ * «Lo más usado al entrenar» (point 39): the configured ids in their order, as entries. An id that is missing from the catalog,
+ * risk-flagged, or whose evidence is below «moderada» is left out, so a data change can never promote a weak entry.
+ */
+export function resolveFeatured(ids: readonly string[], byId: (id: string) => Supplement | undefined): Supplement[] {
+  const out: Supplement[] = [];
+  for (const id of ids) {
+    const s = byId(id);
+    if (s && !s.risk && FEATURED_MIN_EVIDENCE.includes(s.evidence) && !out.includes(s)) out.push(s);
+  }
+  return out;
+}
+
+/** Keeps only the entries of one evidence level; `null` keeps all (point 39). */
+export function filterByEvidence<T extends Pick<Supplement, 'evidence'>>(list: readonly T[], level: SupplementEvidence | null | undefined): T[] {
+  return level ? list.filter((s) => s.evidence === level) : list.slice();
+}
+
+/** Strongest evidence first; entries of the same level keep the order they came in (stable), which is already by name or by relevance. */
+export function sortByEvidence<T extends Pick<Supplement, 'evidence'>>(list: readonly T[]): T[] {
+  const rank = (e: SupplementEvidence) => SUPPLEMENT_EVIDENCE.indexOf(e);
+  return list.map((s, i) => ({ s, i })).sort((a, b) => rank(a.s.evidence) - rank(b.s.evidence) || a.i - b.i).map((x) => x.s);
+}
