@@ -40,8 +40,8 @@
   // `npx wrangler secret put NOMBRE`: ANTHROPIC_API_KEY, REVENUECAT_SECRET_KEY y TOKEN_SECRET
   // (firma las sesiones de la app; sin él no funcionan las fotos con IA ni /v1/credits), y
   // REVENUECAT_WEBHOOK_SECRET (webhook de RevenueCat; sin él /v1/webhooks/revenuecat responde 503).
-  // ADMIN_PASSWORD (contraseña del panel) solo hace falta si COACH_MESSAGES_ENABLED o
-  // COACH_CODES_ENABLED = "true". EXPO_ACCESS_TOKEN es opcional: solo si en Expo activas
+  // ADMIN_PASSWORD (contraseña del panel /panel) solo hace falta si COACH_MESSAGES_ENABLED = "true"
+  // (el panel de códigos /admin se retiró, L3-49). EXPO_ACCESS_TOKEN es opcional: solo si en Expo activas
   // «Enhanced push security» para las notificaciones.
   "vars": {
     "CLAUDE_MODEL": "claude-opus-5-5",

@@ -413,6 +413,20 @@ export async function getBoughtGuide(account: string): Promise<PlanService | nul
   return row ? toService(row) : null;
 }
 
+/**
+ * L3-23: the latest bought challenge the server already finished (its 28 days are over), for its summary and next step when
+ * no other challenge is running. Its marks stay on the phone.
+ */
+export async function getFinishedGuide(account: string): Promise<PlanService | null> {
+  const db = await getDb();
+  const row = await db.getFirstAsync<ServiceRow>(
+    `SELECT * FROM plan_services WHERE example = 0 AND account IS ? AND product IN ('guide_cut', 'guide_bulk') AND state = 'finished'
+     ORDER BY COALESCE(start_date, '') DESC, round DESC LIMIT 1`,
+    account,
+  );
+  return row ? toService(row) : null;
+}
+
 export async function listBoughtServices(account: string): Promise<PlanService[]> {
   const db = await getDb();
   const rows = await db.getAllAsync<ServiceRow>('SELECT * FROM plan_services WHERE example = 0 AND account IS ? ORDER BY created_at', account);

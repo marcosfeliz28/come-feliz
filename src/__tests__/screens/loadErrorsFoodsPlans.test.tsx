@@ -54,7 +54,7 @@ jest.mock('../../db/repo', () => {
     },
   );
 });
-jest.mock('../../db/planRepo', () => ({ getExampleService: jest.fn(), listBoughtServices: jest.fn(), getBoughtGuide: jest.fn(), listMarks: jest.fn(), lastServerTime: jest.fn() }));
+jest.mock('../../db/planRepo', () => ({ getExampleService: jest.fn(), listBoughtServices: jest.fn(), getBoughtGuide: jest.fn(), getFinishedGuide: jest.fn(async () => null), listMarks: jest.fn(), lastServerTime: jest.fn() }));
 jest.mock('../../lib/accountState', () => ({ getLinkedAccount: jest.fn() }));
 jest.mock('../../lib/guideTemplateRuntime', () => ({ refreshTemplate: jest.fn() }));
 jest.mock('../../lib/planSyncRunner', () => ({ syncPlans: jest.fn(async () => undefined) }));
@@ -322,5 +322,38 @@ describe('Guía', () => {
     } finally {
       delete mockParams.day;
     }
+  });
+
+  it('L3-23: a challenge the server finished still opens with its summary, both weights and the next step, without pressure', async () => {
+    const refresh = jest.requireMock<{ refreshTemplate: jest.Mock }>('../../lib/guideTemplateRuntime').refreshTemplate;
+    refresh.mockResolvedValue(undefined);
+    account().mockResolvedValue({ appUserId: 'u1' });
+    answering({ kvGet: null });
+    const key = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const start = new Date();
+    start.setDate(start.getDate() - 40);
+    const day = (n: number) => {
+      const d = new Date(start);
+      d.setDate(d.getDate() + n - 1);
+      return key(d);
+    };
+    repo('listWeights').mockResolvedValue([{ date: day(2), kg: 80 }, { date: day(15), kg: 79 }, { date: day(27), kg: 78.4 }]);
+    planRepo().lastServerTime.mockResolvedValue(null);
+    planRepo().listMarks.mockResolvedValue({});
+    planRepo().getBoughtGuide.mockResolvedValue(null);
+    planRepo().getFinishedGuide.mockResolvedValue({ id: 'r1', product: 'guide_bulk', state: 'finished', startDate: key(start), example: false, epoch: 0, validUntil: 0 });
+    const push = jest.requireMock<{ router: { push: jest.Mock } }>('expo-router').router.push;
+    push.mockClear();
+    await mount(<GuideScreen />);
+    expect(has(i18n.t('plans.guide.summaryTitle'))).toBe(true);
+    expect(screenText().filter((x) => x.includes('peso'))).toEqual(['Tu peso: 80 kg al empezar y 78.4 kg al terminar.']);
+    expect(has(i18n.t('plans.guide.offlineTooLong'))).toBe(false);
+    expect(has(i18n.t('plans.guide.plansHint'))).toBe(true);
+    // «Repetir el reto» buys a new one through its requirements; the finished one is never reset.
+    const repeat = r!.root.findAll((n) => typeof n.props.onPress === 'function' && n.findAll((m) => (m.type as unknown) === 'Text' && textOf(m) === i18n.t('plans.guide.repeat')).length > 0)[0]!;
+    await act(async () => repeat.props.onPress());
+    expect(push).toHaveBeenCalledWith({ pathname: '/plan-eligibility', params: { product: 'guide_bulk' } });
+    account().mockResolvedValue(null);
+    planRepo().getFinishedGuide.mockResolvedValue(null);
   });
 });

@@ -513,3 +513,74 @@ describe('the end of a rest between sets (L2-05)', () => {
     mod.setRestClockShowing(false);
   });
 });
+
+describe('the plan-end notice (L3-21)', () => {
+  const mockPlanEnd = jest.fn(async (..._a: unknown[]): Promise<{ serviceId: string; endDate: string; at: Date }[]> => []);
+  const mockCapacity = jest.fn(async (..._a: unknown[]): Promise<Date | null> => null);
+  const loadWithPlans = (): N => {
+    let mod!: N;
+    jest.isolateModules(() => {
+      jest.doMock('react-native', () => ({ Platform: { OS: 'ios' } }));
+      jest.doMock('expo-notifications', () => ({ ...mockN, AndroidImportance: { DEFAULT: 3 }, SchedulableTriggerInputTypes: { DATE: 'date' } }));
+      jest.doMock('../../db/repo', () => mockDb);
+      jest.doMock('../../store/app', () => ({ useApp: { getState: () => ({ goals: mockGoals.value }) } }));
+      (require('../planNotices') as typeof import('../planNotices')).setPlanNoticeSource({ planEnd: (now, quiet) => mockPlanEnd(now, quiet), capacity: (now, quiet) => mockCapacity(now, quiet) });
+      mod = require('../notifications') as N;
+    });
+    return mod;
+  };
+  const withPlanEnd = { ...texts, planEndTitle: 'Fin', planEndBody: (d: string) => `termina ${d}` };
+
+  it('is scheduled once with the plan\'s last day, marked so a tap opens «Mi plan»', async () => {
+    const at = new Date(2026, 11, 26, 10);
+    mockPlanEnd.mockResolvedValue([{ serviceId: 's1', endDate: '2026-12-31', at }]);
+    await loadWithPlans().applyReminders(settings({ planEnd: true }), withPlanEnd);
+    const ends = scheduled().filter((s) => s.content.title === 'Fin');
+    expect(ends).toHaveLength(1);
+    expect(ends[0]!.trigger.date).toEqual(at);
+    expect(ends[0]!.content.body).toBe('termina 2026-12-31');
+    expect(ends[0]!.content.data.type).toBe('plan_end');
+  });
+
+  it('nothing with its switch off, without permission, without its texts, or when the read fails', async () => {
+    mockPlanEnd.mockResolvedValue([{ serviceId: 's1', endDate: '2026-12-31', at: new Date(2026, 11, 26, 10) }]);
+    await loadWithPlans().applyReminders(settings({ planEnd: false }), withPlanEnd);
+    expect(scheduled()).toHaveLength(0);
+    await loadWithPlans().applyReminders(settings({ planEnd: true }), texts);
+    expect(scheduled()).toHaveLength(0);
+    mockN.getPermissionsAsync.mockResolvedValue({ granted: false, canAskAgain: true });
+    await loadWithPlans().applyReminders(settings({ planEnd: true }), withPlanEnd);
+    expect(scheduled()).toHaveLength(0);
+    mockN.getPermissionsAsync.mockResolvedValue({ granted: true, canAskAgain: true });
+    mockPlanEnd.mockRejectedValue(new Error('db'));
+    await loadWithPlans().applyReminders(settings({ planEnd: true }), withPlanEnd);
+    expect(scheduled()).toHaveLength(0);
+  });
+
+  it('reminderTexts gives the title and the line with the date in the reminders\' language', () => {
+    const t = jest.fn((key: string, opts?: Record<string, unknown>) => (key === 'reminders.notif.locale' ? 'es' : opts ? `${key}:${JSON.stringify(opts)}` : key));
+    const r = load().reminderTexts(t as never);
+    expect(r.planEndTitle).toBe('reminders.notif.planEndTitle');
+    expect(r.planEndBody!('2026-12-31')).toBe('reminders.notif.planEndBody:{"date":"jueves, 31 de diciembre"}');
+  });
+
+  it('L3-22: «Avísame el lunes» is planned at the time the source gives (the server\'s resetsAt), with words that promise no slot', async () => {
+    const at = new Date(2026, 11, 14, 7, 0);
+    mockPlanEnd.mockResolvedValue([]);
+    mockCapacity.mockResolvedValue(at);
+    const quiet = { enabled: true, start: 1320, end: 420 };
+    const withCapacity = { ...texts, capacityTitle: 'Semana nueva', capacityBody: 'No te guardamos cupo' };
+    await loadWithPlans().applyReminders(settings({ quiet }), withCapacity);
+    expect(mockCapacity).toHaveBeenCalledWith(expect.any(Date), quiet);
+    const notices = scheduled().filter((s) => s.content.title === 'Semana nueva');
+    expect(notices.map((s) => s.trigger.date)).toEqual([at]);
+    expect(notices[0]!.content.data.type).toBe('plan_capacity');
+    // Without permission or without its texts: none.
+    mockN.scheduleNotificationAsync.mockClear();
+    mockN.getPermissionsAsync.mockResolvedValue({ granted: false, canAskAgain: true });
+    await loadWithPlans().applyReminders(settings(), withCapacity);
+    mockN.getPermissionsAsync.mockResolvedValue({ granted: true, canAskAgain: true });
+    await loadWithPlans().applyReminders(settings(), texts);
+    expect(scheduled()).toHaveLength(0);
+  });
+});

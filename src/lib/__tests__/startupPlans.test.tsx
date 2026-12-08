@@ -29,7 +29,6 @@ jest.mock('../ads', () => ({ initAds: jest.fn(), refreshAdSignals: jest.fn() }))
 jest.mock('../credits', () => ({ refreshCredits: jest.fn() }));
 jest.mock('../notifications', () => ({ applyReminders: jest.fn(async () => undefined), reminderTexts: () => ({}) }));
 jest.mock('../purchases', () => ({ initPurchases: jest.fn(async () => false), refreshPurchases: jest.fn(async () => null) }));
-jest.mock('../tiers', () => ({ hasFeature: () => true }));
 jest.mock('../../store/access', () => ({ useAccess: () => ({ noAds: true, nextChange: null }) }));
 jest.mock('../accessServices', () => ({ refreshAccessServices: jest.fn(async () => undefined) }));
 jest.mock('../accountState', () => ({ subscribeLinkedAccount: () => () => undefined }));

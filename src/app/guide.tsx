@@ -16,8 +16,10 @@ import { BRAND, FEATURES, PREVIEW_CONTENT } from '../config';
 import {
   activateService,
   deleteExampleService,
+  createExampleService,
   getBoughtGuide,
   getExampleService,
+  getFinishedGuide,
   lastServerTime,
   listMarks,
   logMeal,
@@ -27,7 +29,7 @@ import {
   type Mark,
   type PlanService,
 } from '../db/planRepo';
-import { kvGet, kvSet } from '../db/repo';
+import { kvGet, kvSet, listWeights } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { getLinkedAccount } from '../lib/accountState';
 import { libraryAvailable } from '../lib/exerciseLibrary';
@@ -40,6 +42,7 @@ import {
   dateForDay,
   dayForDate,
   dayTarget,
+  EXAMPLE_TEMPLATE,
   exercise,
   GUIDE_DAYS,
   guideDay,
@@ -53,7 +56,8 @@ import {
   type RoutineItem,
 } from '../lib/guideExample';
 import { CHARACTERS, DEFAULT_CHARACTER, EASIER_VIDEOS, guideVideo, isOnScreen, type ExerciseCharacter } from '../lib/exerciseVideos';
-import { formatRest, guideSummary, REST_SECONDS, restExtended, restLeft, showSummary } from '../lib/guideProgress';
+import { formatRest, guideSummary, REST_SECONDS, restExtended, restLeft, retoWeights, showSummary } from '../lib/guideProgress';
+import { displayWeight, weightUnit } from '../lib/units';
 import type { GuideGoal } from '../lib/plans';
 import { productKind } from '../lib/plans';
 import type { Locale, MacroTotals } from '../lib/types';
@@ -127,7 +131,9 @@ export default function GuideScreen() {
       // Inside the try: if the stored template cannot be read, the screen says so (with «Reintentar») instead of spinning.
       await refreshTemplate();
       const account = FEATURES.plansStore ? ((await getLinkedAccount())?.appUserId ?? null) : null;
-      const [real, macros, clock] = await Promise.all([account ? getBoughtGuide(account) : Promise.resolve(null), kvGet<unknown>(MACROS_KV), lastServerTime()]);
+      const [running, macros, clock] = await Promise.all([account ? getBoughtGuide(account) : Promise.resolve(null), kvGet<unknown>(MACROS_KV), lastServerTime()]);
+      // L3-23: once the server finished it, the last challenge still opens, read only, for its summary and next step.
+      const real = running ?? (account ? await getFinishedGuide(account) : null);
       // The example challenge is preview content: a store build only ever shows the bought one.
       const s = real ?? (FEATURES.plansPreview ? await getExampleService() : null);
       setBought(real !== null);
@@ -283,6 +289,31 @@ export default function GuideScreen() {
       },
     ]);
 
+  /**
+   * «Repetir el reto» (L3-23) makes a new one, never resets this one: a bought challenge is bought again through its
+   * requirements (a new purchase, a new service); the example is replaced by a fresh example after a confirmation (its
+   * marks go with it, the diary stays).
+   */
+  const repeat = () => {
+    if (bought) {
+      router.push({ pathname: '/plan-eligibility', params: { product: service.product } });
+      return;
+    }
+    Alert.alert(t('plans.guide.repeatConfirm'), t('plans.guide.repeatText'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      {
+        text: t('plans.guide.repeat'),
+        onPress: () =>
+          run(async () => {
+            await deleteExampleService(service.id);
+            await createExampleService(randomUUID(), service.product, EXAMPLE_TEMPLATE, Date.now());
+            setDay(null);
+            void replanTips();
+          }),
+      },
+    ]);
+  };
+
   const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     if (!demo.active) return;
     const box = cardBoxes.current.get(demo.active.split('|')[0]);
@@ -308,7 +339,7 @@ export default function GuideScreen() {
         <GBody muted>{formatDateLong(date, locale)}</GBody>
       </View>
       {!bought && <GPill accent="gold" icon="flask-outline" label={t('plans.guide.exampleBadge')} />}
-      {bought && !access && <ErrorLine text={t('plans.guide.offlineTooLong')} />}
+      {bought && !access && service.state !== 'finished' && <ErrorLine text={t('plans.guide.offlineTooLong')} />}
       {current < 1 && <GBody muted>{t('plans.guide.notStarted', { date: formatDateLong(startDate, locale) })}</GBody>}
       {/* The day's tip (also the 8:00 notification, src/lib/retoTips.ts), at the top of every day. */}
       {plan.tip && tipText(plan.tip, locale) !== '' && (
@@ -322,7 +353,9 @@ export default function GuideScreen() {
           <Text style={{ color: galaxy.text, ...type.body, paddingLeft: spacing.xs }}>{tipText(plan.tip, locale)}</Text>
         </GCard>
       )}
-      {showSummary(current, marks) && <SummaryCard goal={goal} marks={marks} finished={current > GUIDE_DAYS} />}
+      {showSummary(current, marks) && (
+        <SummaryCard goal={goal} marks={marks} startDate={startDate} finished={current > GUIDE_DAYS || service.state === 'finished'} onRepeat={repeat} busy={busy} />
+      )}
       {/* Marcos's message for this day (written once in his program); not shown before the day arrives. */}
       {plan.message && shown <= current && (
         <GCard accent="gold">
@@ -784,9 +817,27 @@ export function RestTimer({ endsAt, onExtend, onEnd }: { endsAt: number; onExten
   );
 }
 
-/** What the person did in the challenge: shown once its days are over, or as soon as the last day is done. */
-function SummaryCard({ goal, marks, finished }: { goal: GuideGoal; marks: Record<string, Mark>; finished: boolean }) {
+/**
+ * What the person did in the challenge: shown once its days are over, or as soon as the last day is done. Once it is over
+ * (L3-23): the weight at the start and at the end if both were logged, and the next step: «Repetir el reto» (a new one) and,
+ * without pressure, the plans with a coach.
+ */
+function SummaryCard({ goal, marks, startDate, finished, onRepeat, busy }: { goal: GuideGoal; marks: Record<string, Mark>; startDate: string; finished: boolean; onRepeat: () => void; busy: boolean }) {
   const { t } = useTranslation();
+  const locale = currentLocale();
+  const units = useApp((s) => s.profile?.units ?? 'metric');
+  const [weights, setWeights] = useState<ReturnType<typeof retoWeights>>(null);
+  useEffect(() => {
+    if (!finished) return;
+    let alive = true;
+    listWeights(startDate, dateForDay(startDate, GUIDE_DAYS))
+      .then((rows) => alive && setWeights(retoWeights(rows, startDate)))
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [finished, startDate]);
+  const kg = (value: number) => `${formatNumber(displayWeight(value, units), locale, 1)} ${weightUnit(units)}`;
   const s = guideSummary(goal, marks);
   const lines = [
     t('plans.guide.summaryDays', { done: s.daysDone, total: GUIDE_DAYS }),
@@ -814,9 +865,26 @@ function SummaryCard({ goal, marks, finished }: { goal: GuideGoal; marks: Record
           </Text>
         ))}
       </View>
+      {weights && (
+        <Text style={{ color: galaxy.text, ...type.body, paddingLeft: spacing.xs }}>
+          {t('plans.guide.summaryWeight', { first: kg(weights.first.kg), last: kg(weights.last.kg) })}
+        </Text>
+      )}
       <GBody muted size={font.small}>
         {t('plans.guide.summaryNote')}
       </GBody>
+      {finished && (
+        <View style={{ gap: spacing.sm }}>
+          <Text accessibilityRole="header" style={{ color: galaxy.text, ...type.subtitle, paddingLeft: spacing.xs }}>
+            {t('plans.guide.nextTitle')}
+          </Text>
+          <GButton title={t('plans.guide.repeat')} icon="refresh-outline" loading={busy} onPress={onRepeat} />
+          <GBody muted size={font.small}>
+            {t('plans.guide.plansHint')}
+          </GBody>
+          <GButton variant="secondary" title={t('plans.guide.seePlans')} icon="people-outline" onPress={() => router.push('/plans')} />
+        </View>
+      )}
     </GCard>
   );
 }

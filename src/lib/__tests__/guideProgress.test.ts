@@ -4,7 +4,7 @@
  * summary at the end (days, meals and sets done, best streak; shown after day 28 or once it is done).
  */
 import { dayTarget, GUIDE_DAYS, guideDay, mealTarget, setTarget } from '../guideExample';
-import { formatRest, guideSummary, REST_MAX, REST_SECONDS, REST_STEP, restExtended, restLeft, showSummary } from '../guideProgress';
+import { formatRest, guideSummary, REST_MAX, REST_SECONDS, REST_STEP, restExtended, restLeft, retoWeights, showSummary } from '../guideProgress';
 
 describe('rest timer', () => {
   it('counts whole seconds left from the clock, never below zero', () => {
@@ -85,5 +85,21 @@ describe('summary at the end of the 28 days', () => {
     expect(showSummary(28, { [dayTarget(28)]: { done: true } })).toBe(true);
     expect(showSummary(21, { [dayTarget(21)]: { done: true } })).toBe(false);
     expect(showSummary(5, { [dayTarget(27)]: { done: true } })).toBe(false);
+  });
+});
+
+describe('retoWeights (L3-23)', () => {
+  it('the first and last weight logged from day 1 to day 28, only when both exist on different days', () => {
+    const rows = [
+      { date: '2026-11-30', kg: 81 },
+      { date: '2026-12-02', kg: 80 },
+      { date: '2026-12-20', kg: 79 },
+      { date: '2026-12-28', kg: 78.5 },
+      { date: '2027-01-05', kg: 77 },
+    ];
+    // Day 1 = 1 Dec, day 28 = 28 Dec.
+    expect(retoWeights(rows, '2026-12-01')).toEqual({ first: { date: '2026-12-02', kg: 80 }, last: { date: '2026-12-28', kg: 78.5 } });
+    expect(retoWeights([{ date: '2026-12-02', kg: 80 }], '2026-12-01')).toBeNull();
+    expect(retoWeights([], '2026-12-01')).toBeNull();
   });
 });

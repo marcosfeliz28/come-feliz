@@ -81,7 +81,7 @@ Restablecer permisos entre casos desde Ajustes de iOS o reinstalando.
 - [ ] Ver oferta, cancelar compra, completar una compra de prueba y restaurarla tras reinstalar en otro dispositivo de prueba.
 - [ ] Verificar B�sico, Plus, Coach y paquete de fotos según la ficha vigente; no probar productos de retos/planes que aún no estén habilitados para compra.
 - [ ] Solicitar un reembolso sandbox y comprobar que RevenueCat/servidor actualizan el derecho sin borrar el diario local.
-- [ ] Canjear un código de oferta sandbox para `comefeliz_coach_1m`; confirmar 30 días y créditos según la configuración de prueba.
+- [ ] El canje de códigos se retiró (decisión del 8 de diciembre de 2026, L3-49): comprobar que no aparece «Tengo un código» en Coach ni en Versión completa, y que una cuenta de prueba que ya tenía meses de Coach o créditos canjeados los conserva.
 - [ ] Vincular y desvincular una cuenta Apple de prueba; eliminarla y comprobar la ruta de recuperación/error. El diario no debe migrarse como parte de la cuenta.
 - [ ] Capturar recibos y errores con identificadores sensibles ocultos.
 

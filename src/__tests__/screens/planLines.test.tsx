@@ -43,7 +43,14 @@ jest.mock('../../config', () => {
   };
 });
 jest.mock('../../lib/plans', () => ({ ...jest.requireActual('../../lib/plans'), questionsFor: () => [], evaluateEligibility: () => 'eligible' }));
-jest.mock('../../db/planRepo', () => ({ createExampleService: jest.fn(), listBoughtServices: async () => [], getExampleService: async () => null }));
+let mockFinishedReto: unknown = null;
+jest.mock('../../db/planRepo', () => ({
+  createExampleService: jest.fn(),
+  listBoughtServices: async () => [],
+  getExampleService: async () => null,
+  getBoughtGuide: async () => null,
+  getFinishedGuide: async () => mockFinishedReto,
+}));
 jest.mock('../../db/repo', () => ({ kvGet: async () => null, kvSet: async () => undefined, kvDelete: async () => undefined }));
 jest.mock('../../lib/accountState', () => ({ getLinkedAccount: async () => ({ appUserId: 'u1' }) }));
 jest.mock('../../lib/planSyncRunner', () => ({ syncPlans: async () => undefined }));
@@ -52,7 +59,34 @@ const mockRelease = jest.fn(async () => ({ serverTime: 0, released: true }));
 jest.mock('../../lib/api', () => ({ ...jest.requireActual('../../lib/api'), plansCapacity: (...a: unknown[]) => mockCapacity(...a), plansReleaseHold: () => mockRelease() }));
 const mockLoadPlanProduct = jest.fn();
 const mockPurchase = jest.fn();
-jest.mock('../../lib/purchases', () => ({ loadPlanProduct: (...a: unknown[]) => mockLoadPlanProduct(...a), purchase: (...a: unknown[]) => mockPurchase(...a) }));
+const mockRestore = jest.fn(async () => ({ entitlements: [] }));
+jest.mock('../../lib/purchases', () => ({
+  loadPlanProduct: (...a: unknown[]) => mockLoadPlanProduct(...a),
+  purchase: (...a: unknown[]) => mockPurchase(...a),
+  restore: () => mockRestore(),
+  purchasesAvailable: () => true,
+  ownsSomething: () => false,
+}));
+const mockRefreshCredits = jest.fn();
+jest.mock('../../lib/credits', () => ({ refreshCredits: (...a: unknown[]) => mockRefreshCredits(...a) }));
+const mockEnsurePermission = jest.fn(async () => true);
+const mockApplyReminders = jest.fn(async (..._a: unknown[]) => undefined);
+jest.mock('../../lib/notifications', () => ({
+  ensurePermission: () => mockEnsurePermission(),
+  applyReminders: (...a: unknown[]) => mockApplyReminders(...a),
+  reminderTexts: () => ({}),
+}));
+let mockAsked: number | null = null;
+const mockAsk = jest.fn(async (at: number) => {
+  mockAsked = at;
+});
+jest.mock('../../lib/planNoticeSource', () => ({
+  askCapacityNotice: (at: number) => mockAsk(at),
+  askedCapacityNotice: async () => mockAsked,
+  dropCapacityNotice: async () => {
+    mockAsked = null;
+  },
+}));
 
 const PROFILE: Profile = { sex: 'female', birthYear: 1990, heightCm: 165, weightKg: 62, activity: 'moderate', goal: 'maintain', weeklyRateKg: 0, units: 'metric' };
 const flush = () => act(async () => { await new Promise((r) => setTimeout(r, 0)); });
@@ -104,6 +138,36 @@ describe('«Planes» lists every published plan line, each one opens', () => {
     expect(mockPush).toHaveBeenLastCalledWith({ pathname: '/plan-product', params: { line: 'solo-rutina' } });
     await pressByText('Solo dieta');
     expect(mockPush).toHaveBeenLastCalledWith({ pathname: '/plan-product', params: { line: 'solo-dieta' } });
+  });
+});
+
+describe('a finished reto stays reachable from Planes (L3-23)', () => {
+  it('«Tu reto» opens the challenge screen, where its summary and next step are', async () => {
+    mockPlansStore = true;
+    mockFinishedReto = { id: 'r1', product: 'guide_cut', state: 'finished', startDate: '2026-10-01', example: false, epoch: 0, validUntil: 0 };
+    try {
+      await render(<PlansScreen />);
+      expect(allText()).toContain(i18n.t('plans.guide.coachDone'));
+      await pressByText(i18n.t('plans.guide.myRetoRow'));
+      expect(mockPush).toHaveBeenLastCalledWith('/guide');
+    } finally {
+      mockFinishedReto = null;
+    }
+  });
+});
+
+describe('«Restaurar compras» also in Planes and on the product sheet (L3-25)', () => {
+  it.each([
+    ['Planes', () => <PlansScreen />],
+    ['the sheet', () => <PlanProductScreen />],
+  ])('%s: the same restore, with the line about Apple or Google', async (_name, el) => {
+    mockRestore.mockClear();
+    mockParams = { line: 'plan' };
+    await render(el());
+    expect(allText()).toContain(i18n.t('premium.restorePlansNote'));
+    await pressByText(i18n.t('premium.restore'));
+    expect(mockRestore).toHaveBeenCalledTimes(1);
+    expect(mockRefreshCredits).toHaveBeenCalledWith(true);
   });
 });
 
@@ -195,6 +259,49 @@ describe('the requirements hold a weekly slot for every new plan line before pay
     expect(mockLoadPlanProduct).not.toHaveBeenCalled();
     expect(mockPurchase).not.toHaveBeenCalled();
     expect(allText()).toContain(i18n.t('plans.eligibility.buyProblem.weekFull'));
+  });
+});
+
+describe('«Avísame el lunes» when the week is full (L3-22)', () => {
+  // The server's resetsAt: the next week of slots opens on Monday 14 December at 09:30 here (any time the server says).
+  const resetsAt = new Date(2026, 11, 14, 9, 30).getTime();
+  async function fullWeek() {
+    jest.useFakeTimers({ now: new Date(2026, 11, 10, 12), doNotFake: ['setTimeout', 'clearTimeout', 'setImmediate', 'nextTick', 'queueMicrotask'] });
+    mockParams = { product: 'plan_4' };
+    mockPlansStore = true;
+    mockCapacity.mockResolvedValue({ full: true, held: false, limit: 10, used: 10, resetsAt });
+    await render(<PlanEligibilityScreen />);
+    await pressByText('Comprobar requisitos');
+    await pressByText(i18n.t('plans.eligibility.buy'));
+  }
+  beforeEach(() => {
+    mockAsked = null;
+    mockAsk.mockClear();
+    mockApplyReminders.mockClear();
+    mockEnsurePermission.mockReset();
+    mockEnsurePermission.mockResolvedValue(true);
+  });
+  afterEach(() => jest.useRealTimers());
+
+  it('takes the day and time from the server\'s resetsAt, asks permission, plans it and says it holds no slot', async () => {
+    await fullWeek();
+    expect(allText()).toContain(i18n.t('plans.eligibility.notifyOpenHint'));
+    await pressByText('Avísame el lunes');
+    expect(mockEnsurePermission).toHaveBeenCalled();
+    expect(mockAsk).toHaveBeenCalledWith(resetsAt);
+    expect(mockApplyReminders).toHaveBeenCalled();
+    expect(allText()).toContain('Te avisamos el lunes, 14 de diciembre a las 09:30. No te guarda cupo.');
+    await pressByText(i18n.t('plans.eligibility.notifyCancel'));
+    expect(mockAsked).toBeNull();
+    expect(allText()).toContain('Avísame el lunes');
+  });
+
+  it('without permission nothing is saved and it says how to allow it', async () => {
+    mockEnsurePermission.mockResolvedValue(false);
+    await fullWeek();
+    await pressByText('Avísame el lunes');
+    expect(mockAsk).not.toHaveBeenCalled();
+    expect(allText()).toContain(i18n.t('plans.eligibility.notifyDenied'));
   });
 });
 

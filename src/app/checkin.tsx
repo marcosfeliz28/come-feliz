@@ -399,7 +399,11 @@ function CheckInForAccount({ version }: { version: number }) {
       {localPhotos === 'saved' && <InfoNote icon="images-outline" text={t('checkin.photos.savedLocal')} />}
       {localPhotos === 'failed' && <ErrorNote text={t('checkin.photos.localError')} />}
       {state === 'key_changed' && keyNotice && (
-        <ErrorNote text={[t('coachKey.title'), t(keyNotice.text), keyNotice.code ? t('coachKey.code', { code: keyNotice.code }) : ''].filter(Boolean).join('\n')} />
+        <>
+          <ErrorNote text={[t('coachKey.title'), t(keyNotice.text), keyNotice.code ? t('coachKey.code', { code: keyNotice.code }) : ''].filter(Boolean).join('\n')} />
+          {/* L3-32: compare the codes with the coach, guided. */}
+          <Button variant="secondary" title={t('keyCheck.open')} icon="shield-checkmark-outline" onPress={() => router.push({ pathname: '/key-check', params: keyNotice.code ? { coach: keyNotice.code } : {} })} />
+        </>
       )}
       {confirming ? (
         <Card style={{ gap: spacing.sm }}>

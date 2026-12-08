@@ -390,6 +390,10 @@ export default function MyPlanScreen() {
           retryLabel={t('common.retry')}
         />
       )}
+      {/* L3-32: compare the codes with the coach, guided. */}
+      {state === 'key_changed' && keyNotice && (
+        <Button variant="secondary" title={t('keyCheck.open')} icon="shield-checkmark-outline" onPress={() => router.push({ pathname: '/key-check', params: keyNotice.code ? { coach: keyNotice.code } : {} })} />
+      )}
       {/* Point 47: a purchase whose plan is not shown below (not readable yet) still gets its controls, at the top. */}
       {services.filter((svc) => !(state === 'ready' && plans.some((p) => p.id === planIdOf(svc.id)))).map(runCard)}
       {/* L2-27: the store-review demo plan already shows a plan, so no «empty» note under it. */}

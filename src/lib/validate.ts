@@ -170,6 +170,8 @@ export function sanitizeReminders(v: unknown, defaults: ReminderSettings): Remin
     days: sanitizeDays(o.days, defaults.days),
     // Saved before the switch existed: on, as for everyone (only an explicit «off» turns it off).
     retoTips: o.retoTips !== false,
+    // The same for the plan-end notice (L3-21).
+    planEnd: o.planEnd !== false,
   };
 }
 

@@ -804,45 +804,25 @@ envía las notificaciones después (`ctx.waitUntil`, `server/src/lib/push.ts`):
 - Los mensajes del coach se borran de la base 30 días después de dejar de mostrarse (vencidos o
   borrados).
 
-## Códigos antiguos `MF-XXXX-XXXX` y panel `/admin` (desactivados)
+## Códigos antiguos `MF-XXXX-XXXX`: canje y panel `/admin` retirados
 
-Sustituidos por los códigos oficiales de Apple y Google para `comefeliz_coach_1m`. Con
-`COACH_CODES_ENABLED = "false"` (por defecto), con cualquier método:
+Decisión del 8 de diciembre de 2026 (L3-49): el canje de códigos se retiró. Con cualquier método y diga lo que diga
+`COACH_CODES_ENABLED`:
 
-- `/v1/redeem-code` y `/v1/code-status` responden exactamente
-  `503 {"error":"El canje de códigos se encuentra temporalmente en mantenimiento","code":"maintenance"}`
-  (aquí `error` es el mensaje literal y `code` el código para la app; no se lee el cuerpo, no se llama a
-  RevenueCat ni se toca ningún saldo);
-- `GET /admin` y todo `/admin/api/*` responden `404 { "error": "not_found" }`;
-- la ruta se compara decodificada y en minúsculas, sin segmentos vacíos: `//v1//redeem-code`,
-  `/V1/REDEEM-CODE`, `/v1/redeem%2Dcode`, una `/` final o cualquier método (también `HEAD` y `OPTIONS`)
-  reciben la misma respuesta;
-- `X-Coach-Token` se ignora.
+- `/v1/redeem-code` responde exactamente
+  `503 {"error":"El canje de códigos se encuentra temporalmente en mantenimiento","code":"maintenance"}` (no se lee el
+  cuerpo, no se toca la base, no se llama a RevenueCat);
+- `GET /admin` y todo `/admin/*` (donde se creaban los códigos) responden `404 { "error": "not_found" }`;
+- la ruta se compara decodificada y en minúsculas, sin segmentos vacíos: `//v1//redeem-code`, `/V1/REDEEM-CODE`,
+  `/v1/redeem%2Dcode`, una `/` final o cualquier método (también `HEAD` y `OPTIONS`) reciben la misma respuesta.
 
-La app ya no los usa. Se documentan por si se reactivan (`"true"`):
-
-### `POST /v1/redeem-code`
-
-Canjea un código de coach en un dispositivo.
-
-Cuerpo: `{ "code": "MF-AB7K-9QXZ", "deviceId": "<uuid generado por la app>" }`
-
-- El código no distingue mayúsculas/minúsculas y se ignoran espacios y guiones (si falta el prefijo `MF`, se añade).
-- Máximo 20 intentos por IP y hora (`429 too_many_attempts`).
-- Cada código admite como máximo `max_devices` dispositivos (2 por defecto).
-
-Respuesta `200`:
-
-```json
-{ "token": "<token firmado>", "tier": "coach", "expiresAt": "2026-12-31T23:59:59.000Z", "clientName": "Ana" }
-```
-
-Errores: `400 bad_request`, `404 invalid_code`, `410 expired`, `403 revoked`, `409 device_limit`, `429 too_many_attempts`.
+Las filas de `codes` y `code_devices` se conservan sin tocar. Lo de quien ya canjeó un código sigue igual que antes y
+solo con `COACH_CODES_ENABLED = "true"` (apagado en producción): `/v1/code-status` y la cabecera `X-Coach-Token`.
+Con `"false"` (por defecto) `/v1/code-status` responde el mismo `503` y `X-Coach-Token` se ignora.
 
 ### `POST /v1/code-status`
 
-La app lo llama al abrirse (si hay internet) para refrescar el vencimiento. Así el coach puede
-extender o revocar un código.
+Renueva el token de un código ya canjeado mientras no venza (la app actual ya no lo llama).
 
 Cuerpo: `{ "token": "<token>" }`
 
@@ -851,8 +831,7 @@ Respuesta `200`:
 - `{ "valid": true, "token": "<token renovado>", "tier": "coach", "expiresAt": "..." }`
 - `{ "valid": false, "reason": "expired" | "revoked" | "invalid" }`
 
-Si el coach libera los dispositivos de un código, sus tokens dejan de valer (`invalid`) y el cliente
-tiene que volver a canjear el código.
+Un código vencido, revocado o sin el dispositivo vinculado responde `valid: false`; ya no se puede volver a canjear.
 
 ### Token de coach
 
@@ -861,29 +840,6 @@ tiene que volver a canjear el código.
 Payload: `{ "cid": "<id del código>", "did": "<deviceId>", "tier": "coach", "exp": <epoch ms> }`.
 La app no puede verificar la firma: solo guarda el token y lee `expiresAt` de las respuestas. No es
 intercambiable con el token de sesión (ver «Token de sesión»).
-
-### Panel de administración (para Marcos)
-
-- `GET /admin`: página HTML en español (funciona en el móvil). Pide la contraseña de administrador
-  (`ADMIN_PASSWORD`) y la guarda en `sessionStorage`.
-- API del panel, con cabecera `Authorization: Bearer <ADMIN_PASSWORD>`:
-  - `GET /admin/api/codes`: lista de códigos con estado y dispositivos.
-  - `POST /admin/api/codes` `{ "clientName": "Ana", "months": 3, "note": "opcional", "maxDevices": 2 }`: crea un código.
-  - `POST /admin/api/codes/:id/extend` `{ "months": 1 }`: extiende desde el vencimiento actual (o desde hoy si ya venció).
-  - `POST /admin/api/codes/:id/revoke`: revoca el código.
-  - `POST /admin/api/codes/:id/reset-devices`: libera los dispositivos vinculados.
-  - `POST /admin/api/codes/:id/delete`: borra un código con sus dispositivos, contadores y registros de IA (el panel
-    solo lo ofrece en códigos vencidos o revocados; por ejemplo, si un cliente pide borrar sus datos).
-- Respuestas: la lista es `{ "codes": [...] }` y crear devuelve `201 { "code": {...} }`. Cada código trae
-  `id, code, clientName, note, createdAt, expiresAt, expiresOn (dd/mm/aaaa), status, devices, maxDevices`.
-- Límite de fuerza bruta: 20 contraseñas incorrectas por IP y hora; después, `429 too_many_attempts` hasta la
-  hora siguiente (incluso con la contraseña correcta). Las peticiones con la contraseña correcta no cuentan.
-  Desde el 3 de octubre de 2026 una dirección IPv6 cuenta por su red /64 (quien tiene una conexión suele
-  tener millones de direcciones de la misma /64) y hay además un tope de 100 contraseñas incorrectas por
-  hora entre todas las direcciones: si se alcanza, el panel espera a la hora siguiente también para su
-  dueño (queda en los registros como `{ event: "rate_limited", limiter: "admin_all" }`).
-- `ADMIN_PASSWORD` debe tener **al menos 16 caracteres**; si es más corta, el panel no abre
-  (`503 weak_password`).
 
 ## Retos y planes, fase B (`PLANS_ENABLED`)
 
@@ -935,6 +891,10 @@ evento una vez, con el orden del servidor), `plan_marks` (estado actual de cada 
   con un entero 0–500, lo cambia (`coach_settings`).
 - `POST /v1/coach-app/services` añade `line`, `label`, `renewalOf`, `concurrent` a cada plan y `clientPurchases` (retos y
   compras de herramientas/fotos por cliente, solo lectura; las de prueba solo con `includeTest`).
+- `POST /v1/coach-app/services` añade también `adjustmentDays` y `nextAdjustment` a cada plan (decisión del 8 de diciembre
+  de 2026, L3-05): los días del ajuste del coach, cada 28 días desde el día 1 y nunca el último (`[]` en 4 semanas, `[28]`
+  en 8, `[28, 56]` en 12), y el próximo de un plan en curso o en pausa, `{ day, date }` (`date` en hora dominicana, `null`
+  mientras está en pausa), o `null`. Sale de `src/lib/planAdjustments.ts`, la misma regla que «Mi plan».
 - `POST /v1/coach-app/service-status` con `to: "delivered"` responde `409 plan_concurrent` si el cliente ya tiene otro plan
   entregado o en curso que no es el que renueva. `POST /v1/plans/activate` responde `409 plan_running` si otro plan del
   cliente está en curso o pausado (una renovación empieza al terminar el anterior).
@@ -1084,7 +1044,7 @@ versiones; «Borrar mi cuenta» borra todos los formularios, planes y versiones.
 | `PACK_PHOTOS` | `100` | Créditos por compra de `comefeliz_fotos_100` |
 | `COACH_MONTH_PHOTOS` | `60` | Créditos por compra de `comefeliz_coach_1m` |
 | `COACH_MONTH_DAYS` | `30` | Días de `coach` por compra de `comefeliz_coach_1m` |
-| `COACH_CODES_ENABLED` | `false` | Reactiva los códigos antiguos y `/admin` |
+| `COACH_CODES_ENABLED` | `false` | Reactiva `/v1/code-status` y `X-Coach-Token` para los códigos antiguos ya canjeados (el canje y `/admin` están retirados) |
 | `COACH_MESSAGES_ENABLED` | `false` | Activa los mensajes del coach: `/panel`, `/v1/coach/messages` y `/v1/push/register` (ver «Mensajes del coach») |
 | `PLANS_ENABLED` | `false` | Activa las rutas de retos y planes (`/v1/plans/*`, fase B) |
 | `CONTACT_EMAIL` | vacío | Correo para devoluciones y para pedir el borrado sin la app (términos y `/delete-account`) |

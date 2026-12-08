@@ -4,7 +4,7 @@ import { View } from 'react-native';
 import { BRAND } from '../config';
 import { currentLocale } from '../i18n';
 import { formatDateLongInline } from '../lib/format';
-import type { PlanRunView } from '../lib/planRun';
+import type { PlanAdjustment, PlanRunView } from '../lib/planRun';
 import { useAccess } from '../store/access';
 import { font, spacing, type, useColors } from '../theme';
 import { Text } from './typography';
@@ -56,6 +56,7 @@ export function PlanRunCard({ view, tomorrow, busy, error, onPickTomorrow, onSta
       <Card style={{ gap: spacing.sm }}>
         <Text style={strong} accessibilityRole="header">{t('myPlan.run.upcoming', { date: date(view.startDate) })}</Text>
         {view.endDate ? <Text style={muted}>{t('myPlan.run.endsOn', { date: date(view.endDate) })}</Text> : null}
+        <AdjustmentLine adjustment={view.adjustment} />
       </Card>
     );
   }
@@ -70,6 +71,7 @@ export function PlanRunCard({ view, tomorrow, busy, error, onPickTomorrow, onSta
         ) : (
           <Text style={muted}>{t('myPlan.run.endsOn', { date: date(view.endDate) })}</Text>
         )}
+        <AdjustmentLine adjustment={view.adjustment} today={view.day} />
         {problem}
         {view.canPause ? (
           <>
@@ -88,6 +90,7 @@ export function PlanRunCard({ view, tomorrow, busy, error, onPickTomorrow, onSta
         <Text style={strong} accessibilityRole="header">{t('myPlan.run.paused', { date: date(view.pausedOn) })}</Text>
         <Text style={body}>{t('myPlan.run.pausedWeek', { week: view.week, weeks: view.weeks })}</Text>
         <Text style={muted}>{t('myPlan.run.resumesBy', { date: date(view.resumesBy) })}</Text>
+        <AdjustmentLine adjustment={view.adjustment} />
         {problem}
         <Button title={t('myPlan.run.resume')} icon="play-outline" loading={busy} disabled={busy} onPress={onResume} />
       </Card>
@@ -100,6 +103,22 @@ export function PlanRunCard({ view, tomorrow, busy, error, onPickTomorrow, onSta
       <AfterEnd />
     </Card>
   );
+}
+
+/**
+ * L3-05: the coach's next adjustment of the plan, every 28 days from day 1 (never on the last day): its day and, unless the
+ * plan is paused, its date. Nothing for a plan without one left (a 4-week plan has none).
+ */
+function AdjustmentLine({ adjustment, today }: { adjustment: PlanAdjustment | null; today?: number }) {
+  const { t } = useTranslation();
+  const c = useColors();
+  if (!adjustment) return null;
+  const style = { color: c.textMuted, ...type.bodySmall };
+  if (today === adjustment.day) return <Text style={{ ...style, color: c.text }}>{t('myPlan.run.adjustToday', { day: adjustment.day })}</Text>;
+  const text = adjustment.date
+    ? t('myPlan.run.adjustNext', { day: adjustment.day, date: formatDateLongInline(adjustment.date, currentLocale()) })
+    : t('myPlan.run.adjustNextNoDate', { day: adjustment.day });
+  return <Text style={style}>{text}</Text>;
 }
 
 /**

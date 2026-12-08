@@ -1,22 +1,19 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Platform, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { PhotoPackCard } from '../components/PhotoPackCard';
-import { TANDA3_OBJECTS } from '../components/approvedObjects';
-import { Button, Card, ErrorNote, InfoNote, ListRow, PageHeader, Screen, Small, StatusPill } from '../components/ui';
+import { Button, Card, ErrorNote, InfoNote, PageHeader, Screen, Small, StatusPill } from '../components/ui';
 import { PLAN_PHOTOS } from '../components/higgsfieldFotos';
-import { FEATURES, LEGAL_URLS, REVENUECAT } from '../config';
+import { LEGAL_URLS, REVENUECAT } from '../config';
 import { currentLocale } from '../i18n';
 import { accessLabelKey } from '../lib/accessLabel';
-import { refreshAccessServices } from '../lib/accessServices';
 import { refreshCredits } from '../lib/credits';
 import { openPage } from '../lib/links';
-import { syncPlans } from '../lib/planSyncRunner';
-import { loadProducts, offeredTools, ownsSomething, purchase, purchasesAvailable, restore, type ProductMap, type ToolKey } from '../lib/purchases';
+import { loadProducts, offeredTools, purchase, purchasesAvailable, type ProductMap, type ToolKey } from '../lib/purchases';
+import { useRestorePurchases } from '../lib/useRestorePurchases';
 import { useApp, useTier } from '../store/app';
 import { useAccess } from '../store/access';
 import { radius, spacing, type, useColors } from '../theme';
@@ -45,7 +42,7 @@ export default function PremiumScreen() {
   const [showAll, setShowAll] = useState(false);
   const [products, setProducts] = useState<ProductMap>({});
   const [buying, setBuying] = useState<ToolKey | null>(null);
-  const [restoring, setRestoring] = useState(false);
+  const { restoring, doRestore } = useRestorePurchases();
 
   const [productsState, setProductsState] = useState<'loading' | 'ready' | 'error' | 'unavailable'>('loading');
 
@@ -92,26 +89,6 @@ export default function PremiumScreen() {
       }
     } finally {
       setBuying(null);
-    }
-  };
-
-  const doRestore = async () => {
-    if (!purchasesAvailable()) {
-      Alert.alert(t('premium.unavailable'));
-      return;
-    }
-    setRestoring(true);
-    try {
-      const restored = await restore();
-      // The same button brings back the photo count and, with the linked account, the plans and retos (audit T6). Restoring
-      // twice never adds credits nor services: the server keeps both per store transaction.
-      refreshCredits(true);
-      if (FEATURES.plansStore) void syncPlans().then(() => refreshAccessServices());
-      Alert.alert(ownsSomething(restored) ? t('premium.restored') : t('premium.nothingToRestore'));
-    } catch {
-      Alert.alert(t('premium.purchaseError'));
-    } finally {
-      setRestoring(false);
     }
   };
 
@@ -213,18 +190,6 @@ export default function PremiumScreen() {
       {!web && <Button title={t('premium.restore')} variant="ghost" icon="refresh" loading={restoring} onPress={doRestore} />}
       {!web && <Small style={{ textAlign: 'center' }}>{t('premium.restorePlansNote')}</Small>}
 
-      {FEATURES.codeRedemption && (
-        <Card style={{ paddingVertical: spacing.xs }}>
-          <ListRow
-            icon="pricetag-outline"
-            image={TANDA3_OBJECTS.inv54.row}
-            title={t('coach.haveCode')}
-            subtitle={t('premium.codeRow')}
-            chevron
-            onPress={() => router.push('/redeem')}
-          />
-        </Card>
-      )}
 
       <Small style={{ textAlign: 'center' }}>{t('premium.legal')}</Small>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: spacing.lg }}>

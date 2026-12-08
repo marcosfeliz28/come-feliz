@@ -223,7 +223,7 @@ export function revenueCatTimeoutMs(env: Pick<Env, "RC_TIMEOUT_MS">): number {
   return clampedIntVar(env.RC_TIMEOUT_MS, DEFAULT_RC_TIMEOUT_MS, 100, 30_000);
 }
 
-/** Legacy MF-XXXX coach codes, /v1/redeem-code, /v1/code-status and /admin. Off unless "true". */
+/** Legacy MF-XXXX codes already redeemed: /v1/code-status and X-Coach-Token. Off unless "true". Redeeming and /admin are retired (L3-49). */
 export function coachCodesEnabled(env: Env): boolean {
   return ["true", "1", "yes"].includes((env.COACH_CODES_ENABLED ?? "").trim().toLowerCase());
 }

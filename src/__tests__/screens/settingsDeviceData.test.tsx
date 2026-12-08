@@ -166,3 +166,12 @@ it('refuses the restore, before asking, when the current data cannot be kept as 
   expect(alerts[0].buttons).toBeUndefined();
   expect(mockFiles.staged).toBeNull();
 });
+
+describe('one «Diagnóstico» row (L3-50)', () => {
+  it('the light design shows it once, under «Ayuda»', async () => {
+    await mount();
+    const titles = [i18n.t('editorial.settingsDiagnostics'), i18n.t('diagnostics.title')];
+    const rows = new Set(r!.root.findAll((n) => titles.includes(n.props.title) && typeof n.props.onPress === 'function').map((n) => n.props.onPress));
+    expect(rows.size).toBe(1);
+  });
+});

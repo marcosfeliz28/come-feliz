@@ -11,6 +11,8 @@ import { checkinReminderSource } from './checkinReminderSlot';
 import { comebackAt, inQuietHours, MEAL_DAYS, planReminders, WATER_DAYS } from './reminderPlan';
 import { REST_NOTICE_TYPE, restClockShowing, restEndAt } from './restTimer';
 import { RETO_TIP_TYPE, retoTipSource } from './retoTips';
+import { CAPACITY_NOTICE_TYPE, PLAN_END_NOTICE_TYPE, planNoticeSource } from './planNotices';
+import { formatDateLongInline } from './format';
 import type { Locale } from './types';
 
 export type ReminderTexts = {
@@ -35,6 +37,12 @@ export type ReminderTexts = {
   restBody?: string;
   /** «Día N de tu reto»: the title of the challenge's daily tip (retoTips.ts). Without it, none is planned. */
   retoTitle?: (day: number) => string;
+  /** «Tu plan termina pronto» and its line with the plan's last day (L3-21, planNotices.ts). Without them, none is planned. */
+  planEndTitle?: string;
+  planEndBody?: (endDate: string) => string;
+  /** «Empezó una semana nueva de cupos» (L3-22): no slot is promised. Without them, none is planned. */
+  capacityTitle?: string;
+  capacityBody?: string;
   /** The language of these texts: the tip (written in both) is sent in the same one. */
   locale?: Locale;
 };
@@ -56,6 +64,10 @@ export const reminderTexts = (t: TFunction): ReminderTexts => ({
   restTitle: t('reminders.notif.restTitle'),
   restBody: t('reminders.notif.restBody'),
   retoTitle: (day) => t('reminders.notif.retoTitle', { day }),
+  planEndTitle: t('reminders.notif.planEndTitle'),
+  planEndBody: (endDate) => t('reminders.notif.planEndBody', { date: formatDateLongInline(endDate, t('reminders.notif.locale') === 'en' ? 'en' : 'es') }),
+  capacityTitle: t('reminders.notif.capacityTitle'),
+  capacityBody: t('reminders.notif.capacityBody'),
   locale: t('reminders.notif.locale') === 'en' ? 'en' : 'es',
 });
 
@@ -231,6 +243,24 @@ async function reschedule(settings: ReminderSettings, texts: ReminderTexts): Pro
     const notices = retoSource ? await retoSource(new Date(), settings.quiet, texts.locale ?? 'es').catch(() => []) : [];
     if (notices.length > 0 && (await Notifications.getPermissionsAsync()).granted) {
       for (const n of notices) requests.push(request('reto', { title: texts.retoTitle(n.day), body: n.body }, n.at, { type: RETO_TIP_TYPE, day: n.day }));
+    }
+  }
+
+  // The plan-end notice (L3-21): its own switch, the same permission and rest time; once per plan (planNotices.ts). A failing
+  // read plans none.
+  if (settings.planEnd && texts.planEndTitle && texts.planEndBody) {
+    const notices = (await planNoticeSource()?.planEnd(new Date(), settings.quiet).catch(() => [])) ?? [];
+    if (notices.length > 0 && (await Notifications.getPermissionsAsync()).granted) {
+      for (const n of notices) requests.push(request('planEnd', { title: texts.planEndTitle, body: texts.planEndBody(n.endDate) }, n.at, { type: PLAN_END_NOTICE_TYPE }));
+    }
+  }
+
+  // «Avísame el lunes» (L3-22): asked for with a tap, so no switch; the same permission, at the server's `resetsAt` (or when
+  // the rest time ends). A failing read plans none.
+  if (texts.capacityTitle && texts.capacityBody) {
+    const at = (await planNoticeSource()?.capacity(new Date(), settings.quiet).catch(() => null)) ?? null;
+    if (at && (await Notifications.getPermissionsAsync()).granted) {
+      requests.push(request('capacity', { title: texts.capacityTitle, body: texts.capacityBody }, at, { type: CAPACITY_NOTICE_TYPE }));
     }
   }
 

@@ -55,6 +55,10 @@ export const DEVICE_ONLY_KV = new Set([
   'lastBackupShared',
   // A challenge/plan paid in the store whose server confirmation is still pending (plan-eligibility.tsx).
   'planPurchasePending',
+  // The plans whose «5 days left» notice already went off (planNoticeSource.ts, L3-21): about this phone's notices.
+  'planEndNoticeDone',
+  // «Avísame el lunes» asked for when the week's plan slots were full (planNoticeSource.ts, L3-22).
+  'planCapacityNotice',
 ]);
 
 /**

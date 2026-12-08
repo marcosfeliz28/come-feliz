@@ -329,6 +329,9 @@ describe("plan intake: the coach's program", () => {
       coach: "marcos",
       locale: null,
       test: false,
+      // L3-05: the 28-day adjustments of an 8-week plan; none is next while it has not started.
+      adjustmentDays: [28],
+      nextAdjustment: null,
     });
     expect(byId[without]).toMatchObject({ client: OTHER, product: "plan_12", weeks: 12, hasIntake: false });
     expect(byId[gone]).toBeUndefined();

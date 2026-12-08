@@ -7,12 +7,36 @@
  * Content rules (docs/AUDITORIA-PLANES.md): the coaches are «coaches de fitness y de transformación», never doctors or
  * dietitians; nothing is promised or «guaranteed»; no health claims. The texts of the page are in the client's
  * language (es/en); the plan itself is printed as the coach wrote it.
+ *
+ * Screen readers (decision of 8 Dec 2026, L3-40; CL-054): the page is built to be read as a tagged PDF. One h1 (the plan),
+ * h2 for the coach's notes and each day, h3 for «Alimentación»/«Rutina», h4 for each meal; the routine table has column
+ * headers (scope="col") and a caption; the document has its language, title, author and subject; the logo is decorative.
+ * Chromium only writes those tags into the PDF when the Central prints with `generateTaggedPDF` and
+ * `generateDocumentOutline` (Electron 45, experimental): planPdfPrintOptions gives the Central the options to pass. A real
+ * screen reader check of a printed PDF is still to be done.
  */
 import { COACHES, teamNames, type CoachId } from './coaches';
 import { cleanPdfName } from './chatPdf';
 import type { PlanContent, PlanDay } from './planContent';
 
 export type PlanPdfLocale = 'es' | 'en';
+
+/**
+ * The sheet the plan is printed on (decision of 8 Dec 2026, L3-47; CL-090): A4, as until now, or Carta (US Letter, the usual
+ * sheet in the Dominican Republic). The Central offers the choice; without one it stays A4, so nothing changes until the coach
+ * picks Carta. A PDF already delivered keeps the sheet it was printed on (its bytes are stored as they were).
+ */
+export type PlanPdfPaper = 'a4' | 'letter';
+export const PLAN_PDF_PAPERS: readonly PlanPdfPaper[] = ['a4', 'letter'];
+export const DEFAULT_PLAN_PDF_PAPER: PlanPdfPaper = 'a4';
+
+/** A saved choice of sheet, or the default for anything else. */
+export function planPdfPaperOf(value: unknown): PlanPdfPaper {
+  return value === 'letter' || value === 'a4' ? value : DEFAULT_PLAN_PDF_PAPER;
+}
+
+/** The CSS @page size and Electron's pageSize of each sheet. */
+const PAPER = { a4: { css: 'A4', electron: 'A4' }, letter: { css: 'letter', electron: 'Letter' } } as const;
 
 /** Brand colors of the app's light theme (src/theme/index.ts) and its two typefaces (assets/fonts). */
 export const PLAN_PDF_BRAND = {
@@ -42,6 +66,8 @@ const TEXTS = {
     reps: 'Repeticiones',
     rest: 'Descanso',
     dayNote: 'Nota',
+    routineCaption: (day: string) => `Rutina del ${day}`,
+    subject: 'Plan personalizado de alimentación y entrenamiento',
     role: 'Coaches de fitness y de transformación',
     disclaimer:
       'Marcos Feliz y Génesis Vargas son coaches de fitness y de transformación, no médicos ni nutricionistas. Este plan no sustituye la atención de un profesional de la salud: si tienes una condición médica, estás embarazada o tomas medicamentos, consulta a tu médico antes de empezar y ante cualquier molestia.',
@@ -63,6 +89,8 @@ const TEXTS = {
     reps: 'Reps',
     rest: 'Rest',
     dayNote: 'Note',
+    routineCaption: (day: string) => `Workout for ${day}`,
+    subject: 'Personalized meal and training plan',
     role: 'Fitness and transformation coaches',
     disclaimer:
       'Marcos Feliz and Génesis Vargas are fitness and transformation coaches, not doctors or dietitians. This plan does not replace care from a health professional: if you have a medical condition, are pregnant or take medication, talk to your doctor before you start and if anything feels wrong.',
@@ -118,6 +146,8 @@ export type PlanPdfInput = {
   clientName?: string | null;
   /** The brand typefaces and logo, base64 (TTF, PNG). Without them the page falls back to system fonts and no logo. */
   assets?: { serif?: string; sans?: string; logo?: string };
+  /** The sheet (L3-47): A4 unless the coach chose Carta. */
+  paper?: PlanPdfPaper;
 };
 
 const B64 = /^[A-Za-z0-9+/]+={0,2}$/;
@@ -132,10 +162,10 @@ function fontFaces(assets: PlanPdfInput['assets']): string {
   return out.join('\n');
 }
 
-function css(assets: PlanPdfInput['assets']): string {
+function css(assets: PlanPdfInput['assets'], paper: PlanPdfPaper): string {
   const b = PLAN_PDF_BRAND;
   return `${fontFaces(assets)}
-@page{size:A4;margin:16mm 15mm 18mm 15mm;}
+@page{size:${PAPER[paper].css};margin:16mm 15mm 18mm 15mm;}
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;}
 body{font-family:'${b.sans}','Segoe UI',Arial,sans-serif;font-size:10.5pt;line-height:1.45;color:${b.green};-webkit-print-color-adjust:exact;print-color-adjust:exact;}
@@ -148,15 +178,16 @@ h1{font-size:24pt;line-height:1.15;margin-bottom:6px;}
 .meta{color:${b.muted};font-size:9.5pt;margin:0 0 14px;}
 .meta span+span::before{content:' · ';}
 .notes{background:${b.sand};border-left:4px solid ${b.green};border-radius:6px;padding:10px 12px;margin-bottom:16px;white-space:pre-wrap;}
-.label{font-size:8.5pt;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:${b.terracotta};margin:0 0 4px;}
+.label{font-family:'${b.sans}','Segoe UI',Arial,sans-serif;font-size:8.5pt;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:${b.terracotta};margin:0 0 4px;}
+.meal h4{font-size:10.5pt;font-weight:700;margin:0;}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
 .day{border:1px solid ${b.line};border-radius:8px;padding:10px 12px 8px;margin-bottom:12px;break-inside:avoid-page;page-break-inside:avoid;}
 .day h2{font-size:15pt;margin-bottom:6px;}
 .meal{margin:0 0 8px;break-inside:avoid;page-break-inside:avoid;}
-.meal strong{display:block;}
 ul{margin:2px 0 0;padding-left:16px;}
 li{margin:1px 0;}
 .amount{color:${b.muted};}
-.small{color:${b.muted};font-size:9pt;white-space:pre-wrap;}
+.small{color:${b.muted};font-size:9pt;white-space:pre-wrap;margin:0;}
 table{width:100%;border-collapse:collapse;margin:2px 0 6px;font-size:9.8pt;}
 th{text-align:left;font-weight:700;color:${b.muted};border-bottom:1px solid ${b.line};padding:3px 4px;}
 td{border-bottom:1px solid ${b.line};padding:3px 4px;vertical-align:top;}
@@ -167,14 +198,14 @@ tr{break-inside:avoid;page-break-inside:avoid;}
 function dayHtml(d: PlanDay, t: (typeof TEXTS)[PlanPdfLocale]): string {
   const parts: string[] = [`<h2>${escapeHtml(d.label)}</h2>`];
   if (d.meals?.length) {
-    parts.push(`<p class="label">${t.meals}</p>`);
+    parts.push(`<h3 class="label">${t.meals}</h3>`);
     for (const m of d.meals) {
       const items = m.items.map((it) => `<li>${escapeHtml(it.food)}${it.amount ? ` <span class="amount">— ${escapeHtml(it.amount)}</span>` : ''}</li>`).join('');
-      parts.push(`<div class="meal"><strong>${escapeHtml(m.name)}</strong>${items ? `<ul>${items}</ul>` : ''}${m.note ? `<div class="small">${escapeHtml(m.note)}</div>` : ''}</div>`);
+      parts.push(`<div class="meal"><h4>${escapeHtml(m.name)}</h4>${items ? `<ul>${items}</ul>` : ''}${m.note ? `<p class="small">${escapeHtml(m.note)}</p>` : ''}</div>`);
     }
   }
   if (d.exercises?.length) {
-    parts.push(`<p class="label">${t.routine}</p>`);
+    parts.push(`<h3 class="label">${t.routine}</h3>`);
     const rows = d.exercises
       .map((e) => {
         const note = e.note ? `<div class="small">${escapeHtml(e.note)}</div>` : '';
@@ -183,9 +214,11 @@ function dayHtml(d: PlanDay, t: (typeof TEXTS)[PlanPdfLocale]): string {
         return `<tr><td>${escapeHtml(e.name)}${note}</td><td>${sets}</td><td>${reps}</td><td>${e.rest ? escapeHtml(e.rest) : ''}</td></tr>`;
       })
       .join('');
-    parts.push(`<table><thead><tr><th>${t.exercise}</th><th>${t.sets}</th><th>${t.reps}</th><th>${t.rest}</th></tr></thead><tbody>${rows}</tbody></table>`);
+    parts.push(
+      `<table><caption class="sr">${escapeHtml(t.routineCaption(d.label))}</caption><thead><tr><th scope="col">${t.exercise}</th><th scope="col">${t.sets}</th><th scope="col">${t.reps}</th><th scope="col">${t.rest}</th></tr></thead><tbody>${rows}</tbody></table>`,
+    );
   }
-  if (d.note) parts.push(`<div class="small"><strong>${t.dayNote}:</strong> ${escapeHtml(d.note)}</div>`);
+  if (d.note) parts.push(`<p class="small"><strong>${t.dayNote}:</strong> ${escapeHtml(d.note)}</p>`);
   return `<section class="day">${parts.join('')}</section>`;
 }
 
@@ -207,17 +240,53 @@ export function planPdfHtml(input: PlanPdfInput): string {
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:">
 <title>${escapeHtml(plan.title)}</title>
-<style>${css(input.assets)}</style>
+<meta name="author" content="${escapeHtml(COACHES[input.coach].name)}">
+<meta name="subject" content="${escapeHtml(t.subject)}">
+<meta name="description" content="${escapeHtml(t.subject)}">
+<style>${css(input.assets, planPdfPaperOf(input.paper))}</style>
 </head>
 <body>
 <header class="top">${logo ? `<img src="data:image/png;base64,${logo}" alt="">` : ''}<span class="brand">Come Feliz</span><span class="kicker">${t.kicker}</span></header>
+<main>
 <h1>${escapeHtml(plan.title)}</h1>
 <p class="meta">${meta.map((m) => `<span>${escapeHtml(m)}</span>`).join('')}</p>
-${plan.notes ? `<p class="label">${t.notes}</p><div class="notes">${escapeHtml(plan.notes)}</div>` : ''}
+${plan.notes ? `<h2 class="label">${t.notes}</h2><div class="notes">${escapeHtml(plan.notes)}</div>` : ''}
 ${plan.days.map((d) => dayHtml(d, t)).join('\n')}
-<p class="disclaimer">${escapeHtml(t.disclaimer)}</p>
+</main>
+<footer><p class="disclaimer">${escapeHtml(t.disclaimer)}</p></footer>
 </body>
 </html>`;
+}
+
+/**
+ * The options the Central passes to Electron's `webContents.printToPDF` for the plan (coach-app/src/main.ts): the page size
+ * from the page's own CSS, the footer, and a tagged PDF with its outline from the headings (L3-40), so screen readers can
+ * read it. Both tag options are experimental in Electron 45 and are checked with a real screen reader. `paper` (L3-47) must be
+ * the same sheet the page was made with.
+ */
+export function planPdfPrintOptions(
+  locale: PlanPdfLocale,
+  paper: PlanPdfPaper = DEFAULT_PLAN_PDF_PAPER,
+): {
+  pageSize: 'A4' | 'Letter';
+  preferCSSPageSize: true;
+  printBackground: true;
+  displayHeaderFooter: true;
+  headerTemplate: string;
+  footerTemplate: string;
+  generateTaggedPDF: true;
+  generateDocumentOutline: true;
+} {
+  return {
+    pageSize: PAPER[planPdfPaperOf(paper)].electron,
+    preferCSSPageSize: true,
+    printBackground: true,
+    displayHeaderFooter: true,
+    headerTemplate: '<span></span>',
+    footerTemplate: planPdfFooterHtml(locale),
+    generateTaggedPDF: true,
+    generateDocumentOutline: true,
+  };
 }
 
 /**

@@ -6,7 +6,7 @@ import { MacrosAdvanced } from '../components/macros/MacrosAdvanced';
 import { MacrosSimple } from '../components/macros/MacrosSimple';
 import { PageHeader, Screen, Segmented } from '../components/ui';
 import { FEATURES } from '../config';
-import type { AccessDecision } from '../lib/accessContract';
+import type { AccessDecision } from '../lib/access';
 import { goalNotes, type GoalNote } from '../lib/goalNotes';
 import { calculateGoals, isCurrentCalculation } from '../lib/nutrition';
 import type { Goals } from '../lib/types';

@@ -10,7 +10,11 @@
  *     shows «Tu plan llega a más tardar el …» from it (src/lib/planDelivery.ts, 2 business days).
  *   Coach's desktop program (signed, like /v1/coach-app/threads):
  *   POST /v1/coach-app/services                                   → { services }
- *     each { id, client, product, state, weeks, createdAt, startDate, endDate, hasIntake, intakeAt, dueFrom, reusesForm, formTooOld, coach, locale }
+ *     each { id, client, product, state, weeks, createdAt, startDate, endDate, hasIntake, intakeAt, dueFrom, reusesForm, formTooOld, coach, locale,
+ *            adjustmentDays, nextAdjustment }
+ *     adjustmentDays: the plan days of the coach's adjustment, every 28 days from day 1 and never the last day ([] for 4
+ *     weeks, [28] for 8, [28, 56] for 12; L3-05, src/lib/planAdjustments.ts); nextAdjustment: { day, date } of the next one
+ *     for a running or paused plan (date YYYY-MM-DD in Dominican time, null while paused), or null
  *     dueFrom: when the 2-business-day delivery countdown started: the form's arrival, or the payment of a renewal that
  *     reuses the earlier form (reusesForm: true); null while a form is still needed
  *     formTooOld: a renewal whose earlier form was more than 6 months old when it was paid, so a new form was asked (DM-03)
@@ -34,9 +38,10 @@ import { coachIdOf, isCoachId } from "../lib/coaches";
 import { hourBucket } from "../lib/dates";
 import { HttpError, isRecord, json, rateLimited, readJsonBody } from "../lib/http";
 import { getService, intakeOwner, isAccount, reaskMissingRenewalForms, renewalFormTooOld } from "../lib/planStore";
-import { productInfo } from "../lib/plans";
+import { drDate, productInfo } from "../lib/plans";
 import { isPlanLimit, setWeeklyPlanLimit, weekBounds, weeklyPlanLimit } from "../lib/planCapacity";
 import { lineOf, serviceLabel, toolLabel } from "../../../src/lib/serviceCatalog";
+import { adjustmentDays, nextAdjustment } from "../../../src/lib/planAdjustments";
 import { requireSession } from "../lib/session";
 import { reserveAttempt } from "../lib/usage";
 import { type ChatDeps, coachBoxKey, coachRequest, notifyClient } from "./chat";
@@ -184,6 +189,7 @@ export async function handleCoachServices(request: Request, env: Env, deps: Chat
     renewalForm.set(r.id, (await intakeOwner(env.DB, r.id)) !== null);
     if (await renewalFormTooOld(env.DB, r.id)) formTooOld.add(r.id);
   }
+  const today = drDate(c.now);
   return json({
     services: results.map((r) => ({
       id: r.id,
@@ -212,6 +218,9 @@ export async function handleCoachServices(request: Request, env: Env, deps: Chat
       coach: coachIdOf(r.coach),
       locale: r.locale === "en" || r.locale === "es" ? r.locale : null,
       test: r.sandbox === 1,
+      // L3-05: the coach's adjustment every 28 days, and the next one of a running or paused plan (the Central shows it).
+      adjustmentDays: adjustmentDays(productInfo(r.product)?.days ?? 0),
+      nextAdjustment: nextAdjustment({ state: r.state, startDate: r.startDate, endDate: r.endDate, totalDays: productInfo(r.product)?.days ?? 0, today }),
     })),
     clientPurchases: await clientPurchases(env.DB, includeTest),
   });

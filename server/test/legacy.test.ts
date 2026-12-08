@@ -1,4 +1,8 @@
-/** COACH_CODES_ENABLED: legacy MF-XXXX codes, /v1/redeem-code, /v1/code-status and /admin. */
+/**
+ * Legacy MF-XXXX codes. Redeeming (/v1/redeem-code) and the code admin (/admin) were retired (decision of 8 Dec 2026, L3-49):
+ * they never answer again, whatever COACH_CODES_ENABLED says. /v1/code-status and the X-Coach-Token of a code already
+ * redeemed still follow COACH_CODES_ENABLED (off in production).
+ */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import worker, { legacyCoachRoute } from "../src/index";
 import type { Env } from "../src/env";
@@ -91,14 +95,27 @@ describe("COACH_CODES_ENABLED = false (default)", () => {
 });
 
 describe("COACH_CODES_ENABLED = true", () => {
-  it("legacy routes answer again", async () => {
-    const { env } = makeEnv({ COACH_CODES_ENABLED: "true" });
-    const admin = await call(env, "GET", "/admin");
-    expect(admin.status).toBe(200);
-    expect(admin.text).toContain("Panel del coach");
-    expect((await call(env, "GET", "/admin/api/codes")).status).toBe(401);
-    expect((await call(env, "POST", "/v1/redeem-code", { code: 1 })).status).toBe(400);
+  it("L3-49: redeeming and the code admin stay retired; only /v1/code-status answers again for codes already redeemed", async () => {
+    const { d1, env } = makeEnv({ COACH_CODES_ENABLED: "true" });
+    const before = d1.statements;
+    const redeem = await call(env, "POST", "/v1/redeem-code", { code: "MF-2222-2222", deviceId: "11111111-2222-3333-4444-555555555555" });
+    expect(redeem.status).toBe(503);
+    expect(redeem.json).toMatchObject({ code: "maintenance" });
+    for (const [method, path, body] of ADMIN_ROUTES) {
+      expect((await call(env, method, path, body, { Authorization: "Bearer admin-pass-for-tests" })).status).toBe(404);
+    }
+    // Nothing was read or written for them (no code bound, no device, no counter).
+    expect(d1.statements).toBe(before);
     expect((await call(env, "POST", "/v1/code-status", { token: "x.y" })).json).toEqual({ valid: false, reason: "invalid" });
+  });
+
+  it("L3-49: a code already redeemed still renews its token and its devices stay", async () => {
+    const { d1, env } = makeEnv({ COACH_CODES_ENABLED: "true" });
+    // /v1/code-status reads the real clock: a code that ends 30 days from now.
+    const token = await addCoach(d1, { expiresAt: Date.now() + 30 * 86_400_000 });
+    const res = await call(env, "POST", "/v1/code-status", { token });
+    expect(res.json).toMatchObject({ valid: true, tier: "coach" });
+    expect((d1.query("SELECT COUNT(*) AS n FROM code_devices")[0] as { n: number }).n).toBeGreaterThan(0);
   });
 
   it("a valid coach token is an identity again (no credits used)", async () => {
@@ -113,7 +130,8 @@ describe("COACH_CODES_ENABLED = true", () => {
 describe("legacyCoachRoute", () => {
   it("matches exactly the legacy routes", () => {
     for (const p of ["/admin", "/admin/", "/admin/api/codes", "//admin"]) expect(legacyCoachRoute(p)).toBe("admin");
-    for (const p of ["/v1/redeem-code", "/v1/code-status/", "//v1//code-status"]) expect(legacyCoachRoute(p)).toBe("codes");
+    for (const p of ["/v1/redeem-code", "/V1/Redeem-Code/", "//v1//redeem-code"]) expect(legacyCoachRoute(p)).toBe("redeem");
+    for (const p of ["/v1/code-status", "/v1/code-status/", "//v1//code-status"]) expect(legacyCoachRoute(p)).toBe("codes");
     for (const p of ["/", "/administrator", "/v1/credits", "/v1/analyze-photo", "/v1/session", "/v1/redeem-code/x", "/support"]) {
       expect(legacyCoachRoute(p)).toBeNull();
     }
