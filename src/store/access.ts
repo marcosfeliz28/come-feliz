@@ -13,7 +13,7 @@ export function useAccess(): Access {
   const coachUntil = useApp((s) => s.coachUntil) ?? null;
   const entitlements = useApp((s) => s.toolEntitlements);
   const services = useApp((s) => s.accessServices);
-  const clock = useApp((s) => s.clock) ?? Date.now();
+  const clock = useApp((s) => s.clock) ?? 0;
   return useMemo(
     () =>
       computeAccess({
