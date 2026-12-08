@@ -2302,6 +2302,7 @@ export const es = {
       seeCatalog: 'Ver suplementos',
       remove: 'Quitar',
       removeA11y: 'Quitar {{name}} de Mis suplementos',
+      retired: 'Ya no está en el catálogo. Lo dejamos en tu lista para que decidas tú: puedes quitarlo.',
       cautionsOf: 'Precauciones de esta ficha',
       interactionsOf: 'Interacciones que cita esta ficha',
       interactionsTitle: 'Precauciones e interacciones de tus fichas',

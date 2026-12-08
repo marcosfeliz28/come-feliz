@@ -2304,6 +2304,7 @@ export const en: Translation = {
       seeCatalog: 'See supplements',
       remove: 'Remove',
       removeA11y: 'Remove {{name}} from My supplements',
+      retired: 'No longer in the catalog. We kept it on your list so you decide: you can remove it.',
       cautionsOf: 'Cautions in this entry',
       interactionsOf: 'Interactions this entry cites',
       interactionsTitle: 'Cautions and interactions in your entries',
