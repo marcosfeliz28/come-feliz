@@ -72,6 +72,28 @@ export function withinCoachHours(now: number): boolean {
   return day >= COACH_HOURS.firstDay && day <= COACH_HOURS.lastDay && hour >= COACH_HOURS.open && hour < COACH_HOURS.close;
 }
 
+/** The next time the coach's hours open, outside them: the moment (ms), its Dominican weekday (0 = Sunday) and whether it is today. */
+export type CoachOpening = { at: number; drDay: number; today: boolean };
+
+/**
+ * When the coach's hours open next after `now` (decision of 8 Dec 2026, L2-06), or null within hours. Counted in
+ * Dominican time whatever the device's time zone: Friday 18:00 opens again on Saturday at 9:00, Saturday 12:00 and Sunday
+ * on Monday at 9:00, a weekday before 9:00 the same day. It says when the coach is back, never when an answer arrives.
+ */
+export function nextCoachOpening(now: number): CoachOpening | null {
+  if (withinCoachHours(now)) return null;
+  const todayStart = Date.parse(`${drDateKey(now)}T00:00:00Z`);
+  for (let i = 0; i < 8; i++) {
+    const dayStart = todayStart + i * 24 * HOUR_MS;
+    const drDay = new Date(dayStart).getUTCDay();
+    const open = drDay === 6 ? COACH_HOURS.saturday.open : drDay >= COACH_HOURS.firstDay && drDay <= COACH_HOURS.lastDay ? COACH_HOURS.open : null;
+    if (open === null) continue;
+    const at = dayStart + open * HOUR_MS - DR_OFFSET_MS;
+    if (at > now) return { at, drDay, today: i === 0 };
+  }
+  return null;
+}
+
 /** kv key of the date a plan arrives at the latest (set when the form is sent), shown in Coach while it is prepared. */
 export function planDueKey(serviceId: string): string {
   return `planDueBy:${serviceId}`;

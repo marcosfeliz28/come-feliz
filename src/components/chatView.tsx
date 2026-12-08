@@ -8,6 +8,7 @@ import type { ChatMessage } from '../lib/chatClient';
 import { TEXT_MAX_CHARS } from '../lib/chatPayload';
 import { formatSize } from '../lib/chatPdf';
 import { checkInDisplayText } from '../lib/checkin';
+import { COACH_HOURS, type CoachOpening } from '../lib/planDelivery';
 import { BRAND } from '../config';
 import { CONTENT_MAX_WIDTH, font, readingWidth, screenPadding, type, typeSize, useColors, useIsLight } from '../theme';
 import { DisplayText } from './editorial';
@@ -69,6 +70,8 @@ export type ChatViewProps = {
   onLoadOlder?: () => void;
   onGoPlans: () => void;
   onOpenPhoneSettings: () => void;
+  /** Outside coach hours (L2-06): when they open again (src/lib/planDelivery.ts, nextCoachOpening); null within hours. */
+  nextOpening?: CoachOpening | null;
 };
 
 type Tone = 'primary' | 'secondary' | 'quiet';
@@ -153,7 +156,7 @@ function Notice({ children, error }: { children: ReactNode; error?: boolean }) {
 }
 
 /** The page title and the coach line under it. */
-function Head({ coachName }: { coachName: string }) {
+function Head({ coachName, nextOpening }: { coachName: string; nextOpening?: CoachOpening | null }) {
   const { t } = useTranslation();
   const c = useColors();
   const { width } = useWindowDimensions();
@@ -167,6 +170,15 @@ function Head({ coachName }: { coachName: string }) {
       <Text style={{ color: c.edMuted, ...type.body }}>{`${coachName} · ${t('coach.role')}`}</Text>
       {/* Coach hours (owner, 7 December 2026): the client knows when an answer can be expected. */}
       <Text style={{ color: c.edMuted, ...type.caption }}>{t('chat.hours')}</Text>
+      {/* Outside hours (L2-06): when the coach is back, in Dominican time. It never promises when the answer arrives. */}
+      {nextOpening ? (
+        <Text testID="chat-off-hours" style={{ color: c.text, ...type.caption }}>
+          {t('chat.offHours', {
+            when: nextOpening.today ? t('chat.offHoursToday') : t(`chat.offHoursDay${nextOpening.drDay}`),
+            time: `${nextOpening.drDay === 6 ? COACH_HOURS.saturday.open : COACH_HOURS.open}:00`,
+          })}
+        </Text>
+      ) : null}
     </View>
   );
 }
@@ -535,7 +547,7 @@ export function ChatView(p: ChatViewProps) {
       contentContainerStyle={{ padding: pad, paddingTop: 20, paddingBottom: 48, width: '100%', maxWidth: CONTENT_MAX_WIDTH + pad * 2, alignSelf: 'center' }}
       keyboardShouldPersistTaps="handled"
     >
-      <Head coachName={coach} />
+      <Head coachName={coach} nextOpening={p.state === 'ready' ? p.nextOpening : null} />
       {body}
     </ScrollView>
   );

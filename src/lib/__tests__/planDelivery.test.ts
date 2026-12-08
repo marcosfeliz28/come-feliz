@@ -1,7 +1,7 @@
 /// <reference types="jest" />
 import { en } from '../../i18n/en';
 import { es } from '../../i18n/es';
-import { COACH_HOURS, deliveryCountdown, FORM_CUTOFF_HOUR, formCountingDay, drDateKey, planDeliveryDate, planDeliveryDeadlineMs, planDueKey, withinCoachHours } from '../planDelivery';
+import { COACH_HOURS, deliveryCountdown, FORM_CUTOFF_HOUR, formCountingDay, drDateKey, planDeliveryDate, planDeliveryDeadlineMs, nextCoachOpening, planDueKey, withinCoachHours } from '../planDelivery';
 
 // Moments written in Dominican time (UTC−4).
 const dr = (local: string) => Date.parse(`${local}-04:00`);
@@ -99,5 +99,38 @@ describe('chat hours text (owner, 7 December 2026)', () => {
 
   it('the due date is kept per purchase', () => {
     expect(planDueKey('svc1')).toBe('planDueBy:svc1');
+  });
+});
+
+describe('out-of-hours notice in the chat (L2-06)', () => {
+  it('within hours there is no notice', () => {
+    expect(nextCoachOpening(dr('2026-12-07T10:00:00'))).toBeNull();
+    expect(nextCoachOpening(dr('2026-12-12T11:59:00'))).toBeNull(); // Saturday 11:59
+  });
+
+  it('Saturday 12:00 and Sunday open again on Monday at 9:00', () => {
+    expect(nextCoachOpening(dr('2026-12-12T12:00:00'))).toEqual({ at: dr('2026-12-14T09:00:00'), drDay: 1, today: false });
+    expect(nextCoachOpening(dr('2026-12-13T10:00:00'))).toEqual({ at: dr('2026-12-14T09:00:00'), drDay: 1, today: false });
+    expect(nextCoachOpening(dr('2026-12-13T23:59:00'))).toEqual({ at: dr('2026-12-14T09:00:00'), drDay: 1, today: false });
+  });
+
+  it('Friday 18:00 opens again on Saturday at 9:00 (Saturday has hours)', () => {
+    expect(nextCoachOpening(dr('2026-12-11T18:00:00'))).toEqual({ at: dr('2026-12-12T09:00:00'), drDay: 6, today: false });
+  });
+
+  it('a weekday before 9:00 opens the same day; after 18:00, the next day', () => {
+    expect(nextCoachOpening(dr('2026-12-07T08:59:00'))).toEqual({ at: dr('2026-12-07T09:00:00'), drDay: 1, today: true });
+    expect(nextCoachOpening(dr('2026-12-08T19:30:00'))).toEqual({ at: dr('2026-12-09T09:00:00'), drDay: 3, today: false });
+  });
+
+  it('counts in Dominican time, not UTC: Monday 22:00 in Santo Domingo is Tuesday in UTC', () => {
+    expect(nextCoachOpening(dr('2026-12-07T22:00:00'))).toEqual({ at: dr('2026-12-08T09:00:00'), drDay: 2, today: false });
+  });
+
+  it('the line says when the coach is back, never when an answer arrives', () => {
+    expect(es.chat.offHours).toBe('Fuera de horario: la atención vuelve {{when}} a las {{time}} (hora de RD).');
+    for (const text of [es.chat.offHours, en.chat.offHours]) expect(text).not.toMatch(/respond|respuesta|answer|reply|garantiz|guarantee/i);
+    expect([1, 2, 3, 4, 5, 6].map((d) => es.chat[`offHoursDay${d}` as keyof typeof es.chat])).toEqual(['el lunes', 'el martes', 'el miércoles', 'el jueves', 'el viernes', 'el sábado']);
+    expect(en.chat.offHoursDay1).toBe('on Monday');
   });
 });

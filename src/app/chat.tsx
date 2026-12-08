@@ -35,6 +35,7 @@ import { confirmChatOutbox, readChatOutbox, reserveChatOutbox } from '../lib/cha
 import { AUDIO_MAX_SECONDS } from '../lib/chatPayload';
 import { registerChatPush } from '../lib/chatPush';
 import { kvGet, kvSet } from '../db/repo';
+import { nextCoachOpening } from '../lib/planDelivery';
 import { turnOffPushPref } from '../lib/pushPrefs';
 
 /*
@@ -46,6 +47,8 @@ import { turnOffPushPref } from '../lib/pushPrefs';
  */
 
 const POLL_MS = 15_000;
+/** How often the out-of-hours line checks the time again. */
+const CLOCK_MS = 60_000;
 
 type AudioNote = ChatAudioNote;
 type VoiceScope = { owner: string; identityEpoch: AccountIdentityEpoch; viewEpoch: number; focusEpoch: number; session: ChatSession };
@@ -71,6 +74,8 @@ function ChatScreen() {
   const { t } = useTranslation();
   const locale = currentLocale();
   const [state, setState] = useState<ChatViewState>('loading');
+  /** The clock for the out-of-hours line (L2-06), read on focus and once a minute while the chat is open. */
+  const [now, setNow] = useState(() => Date.now());
   const [keyNotice, setKeyNotice] = useState<ReturnType<typeof coachKeyNotice>>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   // The chat opens with the most recent window; each poll asks only for what is after the newest seq shown; older history on demand.
@@ -201,10 +206,13 @@ function ChatScreen() {
       focused.current = true;
       void refresh();
       const timer = setInterval(() => void refresh(), POLL_MS);
+      setNow(Date.now());
+      const clock = setInterval(() => setNow(Date.now()), CLOCK_MS);
       return () => {
         focused.current = false;
         focusEpoch.current++;
         clearInterval(timer);
+        clearInterval(clock);
         // Leaving the chat: a clip stops and a recording still running is thrown away, never left going.
         stopChatAudio();
         clearChatPdfCache();
@@ -498,6 +506,7 @@ function ChatScreen() {
       onLoadOlder={() => void loadOlder()}
       onGoPlans={() => router.push(servicesDestination(FEATURES))}
       onOpenPhoneSettings={() => void Linking.openSettings()}
+      nextOpening={nextCoachOpening(now)}
     />
   );
 }
