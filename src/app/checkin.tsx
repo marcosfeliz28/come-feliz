@@ -6,7 +6,7 @@ import { Alert, Image, Platform, Switch, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { CheckInReminderCard } from '../components/CheckInReminderCard';
-import { Button, Card, ErrorNote, Field, InfoNote, PageHeader, Screen, Segmented, Small } from '../components/ui';
+import { Button, Card, Chip, ErrorNote, Field, InfoNote, PageHeader, Screen, Segmented, Small } from '../components/ui';
 import { BRAND, FEATURES } from '../config';
 import { countCheckInLoggedDays, latestWeight } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -20,7 +20,7 @@ import { CHECKIN_LIMITS, checkInText, weekStart, type CheckIn } from '../lib/che
 import { checkInDraftStore, clearCheckInDraft, loadCheckInDraft, saveCheckInDraft } from '../lib/checkinDraft';
 import { clearDraftPhotos, existingDraftPhotos, keepDraftPhoto } from '../lib/checkinDraftPhotos';
 import { prepareCheckInPhoto } from '../lib/checkinPhotoPrep';
-import { CHECKIN_PHOTO_LIMITS, checkInPhotoRef, newCheckInPhotoId, uploadCheckInPhoto, type CheckInPhotoRef } from '../lib/checkinPhotos';
+import { CHECKIN_PHOTO_ANGLES, CHECKIN_PHOTO_LIMITS, checkInPhotoRef, newCheckInPhotoId, uploadCheckInPhoto, type CheckInPhotoAngle, type CheckInPhotoRef } from '../lib/checkinPhotos';
 import { TEXT_MAX_CHARS } from '../lib/chatPayload';
 import { chatRandom } from '../lib/chatKeys';
 import { addProgressPhoto } from '../lib/progressPhotos';
@@ -34,7 +34,13 @@ import { useApp } from '../store/app';
 import { font, spacing, type, useColors } from '../theme';
 
 type Feeling = CheckIn['feeling'];
-type PickedPhoto = { uri: string; width: number; height: number };
+/** `angle`: optional tag (L3-11), never required. */
+type PickedPhoto = { uri: string; width: number; height: number; angle?: CheckInPhotoAngle };
+
+const withAngle = (p: PickedPhoto, angle: CheckInPhotoAngle | undefined): PickedPhoto => {
+  const { angle: _old, ...rest } = p;
+  return angle ? { ...rest, angle } : rest;
+};
 
 /**
  * «Enviar chequeo» (coaching improvement 1; approved redesign, QA encargo 32 step 3): a few questions once a week,
@@ -223,7 +229,7 @@ function CheckInForAccount({ version }: { version: number }) {
         try {
           for (const p of photos) {
             const bytes = await prepareCheckInPhoto(p);
-            ready = [...ready, { ref: checkInPhotoRef(newCheckInPhotoId(chatRandom), bytes), bytes }];
+            ready = [...ready, { ref: checkInPhotoRef(newCheckInPhotoId(chatRandom), bytes, p.angle), bytes }];
           }
         } catch {
           if (current()) setState('photo_error');
@@ -255,6 +261,7 @@ function CheckInForAccount({ version }: { version: number }) {
         waist: (cm) => t('checkin.msgWaist', { value: shownLength(cm) }),
         hip: (cm) => t('checkin.msgHip', { value: shownLength(cm) }),
         photos: (n) => t('checkin.msgPhotos', { count: n }),
+        angle: (a) => t(`checkin.photos.angle.${a}`),
       });
       // Long answers (the data line repeats them): say so before uploading anything, instead of failing after.
       if ([...text.trim()].length > TEXT_MAX_CHARS) return setState('too_long');
@@ -364,8 +371,28 @@ function CheckInForAccount({ version }: { version: number }) {
               <View style={{ flexDirection: 'row', gap: spacing.sm, flexWrap: 'wrap' }}>
                 {photos.map((p, i) => (
                   <View key={p.uri} style={{ gap: 2, alignItems: 'center' }}>
-                    <Image source={{ uri: p.uri }} style={{ width: 88, height: 88, borderRadius: 8 }} accessible accessibilityLabel={t('checkin.photos.photoA11y', { n: i + 1 })} accessibilityIgnoresInvertColors />
+                    <Image source={{ uri: p.uri }} style={{ width: 88, height: 88, borderRadius: 8 }} accessible accessibilityLabel={[t('checkin.photos.photoA11y', { n: i + 1 }), p.angle ? t(`checkin.photos.angle.${p.angle}`) : null].filter(Boolean).join(', ')} accessibilityIgnoresInvertColors />
                     <Button title="✕" variant="secondary" accessibilityLabel={t('checkin.photos.removeA11y', { n: i + 1 })} onPress={() => setPhotos((list) => list.filter((_, j) => j !== i))} />
+                  </View>
+                ))}
+              </View>
+            )}
+            {/* L3-11: an optional angle for each photo (tap again to clear it); never required to send or keep. */}
+            {photos.length > 0 && (
+              <View style={{ gap: spacing.xs }}>
+                <Small>{t('checkin.photos.angleHint')}</Small>
+                {photos.map((p, i) => (
+                  <View key={`angle-${p.uri}`} style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.xs }}>
+                    <Text style={{ color: c.text, ...type.bodySmall, minWidth: 56 }}>{t('checkin.photos.photoN', { n: i + 1 })}</Text>
+                    {CHECKIN_PHOTO_ANGLES.map((a) => (
+                      <Chip
+                        key={a}
+                        label={t(`checkin.photos.angle.${a}`)}
+                        accessibilityLabel={t('checkin.photos.angleA11y', { n: i + 1, angle: t(`checkin.photos.angle.${a}`) })}
+                        selected={p.angle === a}
+                        onPress={() => setPhotos((list) => list.map((x, j) => (j === i ? withAngle(x, x.angle === a ? undefined : a) : x)))}
+                      />
+                    ))}
                   </View>
                 ))}
               </View>
