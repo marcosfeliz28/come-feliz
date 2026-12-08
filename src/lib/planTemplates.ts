@@ -8,6 +8,7 @@
  * import this module.
  */
 import { parsePlanContent, type PlanContent } from './planContent';
+import type { ServiceLine } from './serviceCatalog';
 
 export const PLAN_TEMPLATE_IDS = ['base-4', 'secado', 'gluteos-casa', 'continuidad-8', 'aumento', 'gluteos-gimnasio'] as const;
 export type PlanTemplateId = (typeof PLAN_TEMPLATE_IDS)[number];
@@ -23,11 +24,87 @@ export const PLAN_TEMPLATE_WEEKS: Readonly<Record<PlanTemplateId, 4 | 8>> = {
   'gluteos-gimnasio': 8,
 };
 
-/** The templates for a purchase of `weeks` weeks: those of the same length, or all when the length is not 4 or 8. */
+/**
+ * The templates for a purchase of `weeks` weeks: those of the same length, or all when the length is not 4 or 8. Ignores the
+ * line: the Central uses templatesFor, which also filters by line.
+ */
 export function templatesForWeeks(weeks: number | null | undefined): PlanTemplateId[] {
   const same = PLAN_TEMPLATE_IDS.filter((id) => PLAN_TEMPLATE_WEEKS[id] === weeks);
   return same.length ? same : [...PLAN_TEMPLATE_IDS];
 }
+
+/**
+ * The catalogue line each template belongs to (src/lib/serviceCatalog.ts): the Glúteos templates are for Plan Glúteos only,
+ * the others for Plan completo. Every template has both a diet and a routine, so Solo dieta and Solo rutina get the matching
+ * part of a Plan completo template (templatePart), never a whole one.
+ */
+export const PLAN_TEMPLATE_LINES: Readonly<Record<PlanTemplateId, 'plan' | 'gluteos'>> = {
+  'base-4': 'plan',
+  secado: 'plan',
+  'gluteos-casa': 'gluteos',
+  'continuidad-8': 'plan',
+  aumento: 'plan',
+  'gluteos-gimnasio': 'gluteos',
+};
+
+/** Which part of a template a purchase uses: all of it, or only its meals (Solo dieta) or only its routine (Solo rutina). */
+export type PlanTemplatePart = 'full' | 'diet' | 'routine';
+export type PlanTemplateChoice = { id: PlanTemplateId; part: PlanTemplatePart };
+
+/**
+ * The templates the Central offers for a purchase of line `line` and `weeks` weeks (GPT-053): Plan completo gets the Plan
+ * completo templates, Plan Glúteos the Glúteos ones, Solo dieta the diet part and Solo rutina the routine part of the Plan
+ * completo ones; of the same length, or every one of the line when none has that length. A reto, an unknown line or no line
+ * gets none: better no template than a wrong one.
+ */
+export function templatesFor(line: ServiceLine | string | null | undefined, weeks: number | null | undefined): PlanTemplateChoice[] {
+  const source: 'plan' | 'gluteos' | null = line === 'plan' || line === 'solo-dieta' || line === 'solo-rutina' ? 'plan' : line === 'gluteos' ? 'gluteos' : null;
+  if (!source) return [];
+  const part: PlanTemplatePart = line === 'solo-dieta' ? 'diet' : line === 'solo-rutina' ? 'routine' : 'full';
+  const ofLine = PLAN_TEMPLATE_IDS.filter((id) => PLAN_TEMPLATE_LINES[id] === source);
+  const same = ofLine.filter((id) => PLAN_TEMPLATE_WEEKS[id] === weeks);
+  return (same.length ? same : ofLine).map((id) => ({ id, part }));
+}
+
+/** The daily totals sentence of a template's day note (ES «Totales diarios aproximados: …», EN «Estimated daily totals: …»). */
+const TOTALS = /(?:Totales diarios aproximados|Estimated daily totals):[^\n]*?(?:Grasa|Fat) [\d.,]+ g\./;
+
+/**
+ * Only one part of a template: «diet» keeps the meals and the daily totals; «routine» keeps the exercises and the day's
+ * training note, without the meals or their totals (a rest day keeps its note). «full» is the template as it is.
+ */
+export function templatePart(plan: PlanContent, part: PlanTemplatePart): PlanContent {
+  if (part === 'full') return plan;
+  const days = plan.days.map((d) => {
+    const totals = d.note?.match(TOTALS)?.[0] ?? '';
+    if (part === 'diet') return { label: d.label, ...(d.meals?.length ? { meals: d.meals } : {}), ...(totals ? { note: totals } : {}) };
+    const rest = (d.note ?? '').replace(TOTALS, '').replace(/\s+\n|\n\s+/g, '\n').trim();
+    return { label: d.label, ...(d.exercises?.length ? { exercises: d.exercises } : {}), ...(rest ? { note: rest } : {}) };
+  });
+  return parsePlanContent({ ...plan, notes: undefined, ...partNotes(plan.notes, part), days });
+}
+
+/** Paragraphs of a template's notes that only concern the meals (portion weights). */
+const DIET_NOTE = /^(Pesos de porción|Weights are edible portions)/;
+/** Paragraphs that only concern the training: the equipment and the week-by-week progression. */
+const ROUTINE_NOTE = /^(Equipo:|Equipment:|Semanas? \d|Weeks? \d)/;
+
+/**
+ * The plan notes for one part: «diet» drops the training aim (the first paragraph), the equipment and the weekly training
+ * steps; «routine» drops the portion weights. The adult-example notice and the order of the weeks stay in both.
+ */
+function partNotes(notes: string | undefined, part: 'diet' | 'routine'): { notes?: string } {
+  if (!notes) return {};
+  const kept = notes
+    .split(/\n\s*\n/)
+    .filter((para, i) => (part === 'diet' ? i > 0 && !ROUTINE_NOTE.test(para.trim()) : !DIET_NOTE.test(para.trim())))
+    .join('\n\n')
+    .trim();
+  return kept ? { notes: kept } : {};
+}
+
+/** What the Central's list shows for each part. */
+export const PLAN_TEMPLATE_PART_LABELS: Readonly<Record<PlanTemplatePart, string>> = { full: '', diet: ' · solo la dieta', routine: ' · solo la rutina' };
 
 /** What the Central's list shows for each one (Spanish, as the Central is). */
 export const PLAN_TEMPLATE_LABELS: Readonly<Record<PlanTemplateId, string>> = {

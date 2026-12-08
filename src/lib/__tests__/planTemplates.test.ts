@@ -8,7 +8,8 @@ import { LOCAL_FOODS } from '../../data/foods-latam';
 import { VIDEOS_UNDER_REVIEW } from '../../data/videosUnderReview';
 import { parseOwnExercises } from '../ownExercises';
 import { PLAN_LIMITS, type PlanContent, type PlanDay } from '../planContent';
-import { PLAN_TEMPLATE_IDS, PLAN_TEMPLATE_LABELS, PLAN_TEMPLATE_WEEKS, planTemplate, templatesForWeeks, type PlanTemplateId } from '../planTemplates';
+import { PLAN_TEMPLATE_IDS, PLAN_TEMPLATE_LABELS, PLAN_TEMPLATE_LINES, PLAN_TEMPLATE_WEEKS, planTemplate, templatePart, templatesFor, templatesForWeeks, type PlanTemplateId } from '../planTemplates';
+import { CATALOG } from '../serviceCatalog';
 
 const FOOD = new Map<string, (typeof LOCAL_FOODS)[number]>();
 for (const f of LOCAL_FOODS) {
@@ -63,6 +64,59 @@ describe('point 50: plan templates', () => {
     expect(templatesForWeeks(8)).toEqual(['continuidad-8', 'aumento', 'gluteos-gimnasio']);
     expect(templatesForWeeks(12)).toEqual([...PLAN_TEMPLATE_IDS]);
     expect(templatesForWeeks(null)).toEqual([...PLAN_TEMPLATE_IDS]);
+  });
+
+  it('the Central filters by plan line too (GPT-053): Glúteos only for Glúteos, the diet or routine part for Solo dieta / Solo rutina', () => {
+    const ids = (line: string | null, weeks: number | null) => templatesFor(line, weeks).map((c) => `${c.id}:${c.part}`);
+    expect(ids('plan', 4)).toEqual(['base-4:full', 'secado:full']);
+    expect(ids('plan', 8)).toEqual(['continuidad-8:full', 'aumento:full']);
+    expect(ids('plan', 12)).toEqual(['base-4:full', 'secado:full', 'continuidad-8:full', 'aumento:full']);
+    expect(ids('gluteos', 4)).toEqual(['gluteos-casa:full']);
+    expect(ids('gluteos', 8)).toEqual(['gluteos-gimnasio:full']);
+    expect(ids('gluteos', 12)).toEqual(['gluteos-casa:full', 'gluteos-gimnasio:full']);
+    expect(ids('solo-dieta', 4)).toEqual(['base-4:diet', 'secado:diet']);
+    expect(ids('solo-rutina', 4)).toEqual(['base-4:routine', 'secado:routine']);
+    // No template for that line: none, never a wrong one.
+    expect(ids('reto', 4)).toEqual([]);
+    expect(ids(null, 4)).toEqual([]);
+    expect(ids('otra', 4)).toEqual([]);
+    // Every plan line of the catalogue gets templates of its own line only.
+    for (const e of CATALOG.filter((x) => x.line && x.line !== 'reto' && !x.retired)) {
+      const got = templatesFor(e.line, e.weeks);
+      expect(got.length).toBeGreaterThan(0);
+      for (const c of got) expect(PLAN_TEMPLATE_LINES[c.id]).toBe(e.line === 'gluteos' ? 'gluteos' : 'plan');
+    }
+  });
+
+  it('a Solo dieta template has only meals and the daily totals; a Solo rutina one only the routine, without meals or totals', () => {
+    for (const locale of ['es', 'en'] as const) {
+      const full = planTemplate('base-4', locale);
+      const diet = templatePart(full, 'diet');
+      const routine = templatePart(full, 'routine');
+      expect(diet.days).toHaveLength(full.days.length);
+      expect(routine.days).toHaveLength(full.days.length);
+      diet.days.forEach((d, i) => {
+        expect(d.exercises).toBeUndefined();
+        expect(d.meals).toEqual(full.days[i]!.meals);
+        expect(d.note).toMatch(/^(Totales diarios aproximados|Estimated daily totals):/);
+        expect(d.note).not.toMatch(/Fuerza|Strength|Descanso|Rest\./);
+      });
+      routine.days.forEach((d, i) => {
+        expect(d.meals).toBeUndefined();
+        expect(d.exercises).toEqual(full.days[i]!.exercises);
+        expect(d.note ?? '').not.toMatch(/kcal/);
+        // A rest day keeps its note, so the day is never empty.
+        if (!d.exercises) expect(d.note).toBeTruthy();
+      });
+      expect(templatePart(full, 'full')).toBe(full);
+      // The plan notes follow the part: no equipment or weekly training steps in a diet, no portion weights in a routine.
+      expect(diet.notes).not.toMatch(/Equipo|Equipment|Semana \d|Week \d|cuerpo completo|full-body/);
+      expect(diet.notes).toMatch(/Pesos de porción|Weights are edible portions/);
+      expect(routine.notes).toMatch(/Equipo|Equipment/);
+      expect(routine.notes).not.toMatch(/Pesos de porción|Weights are edible portions/);
+      // The adult-example notice stays in both.
+      for (const p of [diet, routine]) expect(p.notes).toMatch(/personas adultas|for adults/);
+    }
   });
 
   it('ES and EN are the same plan: same days, meals, amounts and exercises', () => {

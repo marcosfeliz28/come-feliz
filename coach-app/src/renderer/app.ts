@@ -8,7 +8,8 @@ import { brandWarnings, fillReply } from '../clientCare';
 import { assistantPane, assistBar, type Ui } from './assistantUi';
 import { answerText, type Answer } from '../../../src/lib/intakeForm';
 import { exerciseNameIndex } from '../../../src/lib/ownExercises';
-import { isPlanTemplateId, PLAN_TEMPLATE_LABELS, planTemplate, templatesForWeeks } from '../../../src/lib/planTemplates';
+import { lineOf } from '../../../src/lib/serviceCatalog';
+import { isPlanTemplateId, PLAN_TEMPLATE_LABELS, PLAN_TEMPLATE_PART_LABELS, planTemplate, templatePart, templatesFor, type PlanTemplatePart } from '../../../src/lib/planTemplates';
 import { type PlanContent } from '../../../src/lib/planContent';
 import { LEGACY_TEMPLATE_DAYS, TEMPLATE_DAYS } from '../../../src/lib/guideTemplate';
 import { TIP_MAX_CHARS } from '../../../src/lib/guideTips';
@@ -945,7 +946,7 @@ async function challengePane(): Promise<HTMLElement> {
 
 /* ---------- planes por hacer: personalized plans to prepare (phase C, docs/FASE_C_PLAN_PERSONALIZADO.md) ---------- */
 
-type TodoService = { id: string; client: string; product: string; state: string; weeks: number | null; createdAt: number; startDate: string | null; endDate?: string | null; hasIntake: boolean; intakeAt?: number | null; name: string | null; coach?: string; locale?: 'es' | 'en' | null; test?: boolean; renewalOf?: string | null; concurrent?: boolean; dueFrom?: number | null; reusesForm?: boolean };
+type TodoService = { id: string; client: string; product: string; line?: string | null; state: string; weeks: number | null; createdAt: number; startDate: string | null; endDate?: string | null; hasIntake: boolean; intakeAt?: number | null; name: string | null; coach?: string; locale?: 'es' | 'en' | null; test?: boolean; renewalOf?: string | null; concurrent?: boolean; dueFrom?: number | null; reusesForm?: boolean };
 /** A client's reto or tool/photo purchase, read-only (retos and tools per client, migration 0023). */
 type ClientPurchaseRow = { client: string; name: string | null; kind: 'reto' | 'tool'; label: string; state: string | null; purchasedAt: number; refunded: boolean; test: boolean };
 let todoPurchases: ClientPurchaseRow[] = [];
@@ -1435,20 +1436,27 @@ function planEditor(s: TodoService): HTMLElement {
     draft.notes = notes.value;
     changed();
   };
-  // Point 50: start from one of the example plans (ES or EN) of the purchase's length. It replaces what the editor has, after asking.
-  const picker = el('select', {}) as HTMLSelectElement;
+  // Point 50: start from one of the example plans (ES or EN) of the purchase's line and length (GPT-053: Solo dieta gets only the
+  // diet, Solo rutina only the routine, Glúteos only the Glúteos ones; none when the line has none). It replaces what the
+  // editor has, after asking.
+  // An older server leaves `line` out: the catalogue gives it from the product.
+  const choices = templatesFor(s.line ?? lineOf(s.product), s.weeks);
+  const picker = el('select', { disabled: !choices.length }) as HTMLSelectElement;
   picker.setAttribute('aria-label', 'Plantilla');
-  picker.append(el('option', { value: '', textContent: 'Elige una plantilla…' }));
-  for (const id of templatesForWeeks(s.weeks)) {
-    picker.append(el('option', { value: `${id}|es`, textContent: `${PLAN_TEMPLATE_LABELS[id]} · español` }));
-    picker.append(el('option', { value: `${id}|en`, textContent: `${PLAN_TEMPLATE_LABELS[id]} · inglés` }));
+  picker.append(el('option', { value: '', textContent: choices.length ? 'Elige una plantilla…' : 'No hay plantillas para este tipo de plan' }));
+  for (const { id, part } of choices) {
+    const label = `${PLAN_TEMPLATE_LABELS[id]}${PLAN_TEMPLATE_PART_LABELS[part]}`;
+    picker.append(el('option', { value: `${id}|es|${part}`, textContent: `${label} · español` }));
+    picker.append(el('option', { value: `${id}|en|${part}`, textContent: `${label} · inglés` }));
   }
-  const useTemplate = el('button', { class: 'ghost', textContent: 'Usar plantilla' });
+  const useTemplate = el('button', { class: 'ghost', textContent: 'Usar plantilla', disabled: !choices.length });
   useTemplate.onclick = () => {
-    const [id, locale] = picker.value.split('|');
+    const [id, locale, part] = picker.value.split('|');
     if (!isPlanTemplateId(id) || (locale !== 'es' && locale !== 'en')) return;
+    const chosen = choices.find((c) => c.id === id && c.part === part);
+    if (!chosen) return;
     if (draftHasContent(draft) && !confirm('¿Reemplazar lo que tiene este plan por la plantilla? Lo escrito se pierde.')) return;
-    const next = templateToDraft(planTemplate(id, locale));
+    const next = templateToDraft(templatePart(planTemplate(id, locale), chosen.part as PlanTemplatePart));
     Object.assign(draft, next);
     changed();
     void renderMain();

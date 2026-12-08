@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { CoachClient, createCoachKeys } from "../../coach-app/src/core";
 import { auditLine, byUrgency, CHANGES_MAX, cleanDraft, cleanDrafts, DRAFT_LIMITS, draftHasContent, draftToPlan, emptyDraft, groupServices, intakeLocale, planProblem, planToDraft, productLabel, refundedNote, renewalChain, SERVICE_STATE_NAMES, templateToDraft, todoCountdown, versionDraftToPlan, type PlanDraft } from "../../coach-app/src/todoPlans";
 import { canonicalOwnId, exerciseNameIndex } from "../../src/lib/ownExercises";
-import { PLAN_TEMPLATE_IDS, planTemplate } from "../../src/lib/planTemplates";
+import { PLAN_TEMPLATE_IDS, planTemplate, templatePart } from "../../src/lib/planTemplates";
 import { provisionalQuestions } from "../../src/lib/intakeQuestions";
 import { generateBoxKeys, open, seal } from "../../src/lib/e2e";
 import type { IntakePayload } from "../../src/lib/intakeForm";
@@ -384,6 +384,16 @@ describe("Planes por hacer: templates (point 50)", () => {
       });
     }
   }
+
+  it("Solo dieta / Solo rutina: the part of a template goes through the editor and comes back with only meals or only exercises (GPT-053)", () => {
+    for (const locale of ["es", "en"] as const) {
+      const diet = draftToPlan(templateToDraft(templatePart(planTemplate("base-4", locale), "diet")), FULL);
+      expect(diet.days.every((d) => !d.exercises && (d.meals?.length ?? 0) > 0)).toBe(true);
+      const routine = draftToPlan(templateToDraft(templatePart(planTemplate("secado", locale), "routine")), FULL);
+      expect(routine.days.every((d) => !d.meals)).toBe(true);
+      expect(routine.days.some((d) => (d.exercises?.length ?? 0) > 0)).toBe(true);
+    }
+  });
 
   it("a draft saved before day notes existed still loads, and an empty note is not kept", () => {
     const old = { title: "T", notes: "", weeks: "4", days: [{ label: "Día 1", meals: { Desayuno: "Mangú", Almuerzo: "", Merienda: "", Cena: "" }, exercises: "" }] };
