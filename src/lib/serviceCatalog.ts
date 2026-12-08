@@ -10,7 +10,7 @@
  * |--------------------------------|------------|--------------|-------------|-------|------------------------------------------|-----------|
  * | comefeliz_macros_avanzada      | –          | tool         | –           | –     | macros_avanzada + 10 AI photos           | yes       |
  * | comefeliz_rutina_avanzada      | –          | tool         | –           | –     | rutina_avanzada                          | no        |
- * | comefeliz_completa             | –          | tool         | –           | –     | macros_avanzada + rutina_avanzada + 10   | yes       |
+ * | comefeliz_completa             | –          | tool         | –           | –     | macros_avanzada + rutina_avanzada + 10   | no (with Rutina Avanzada) |
  * | comefeliz_fotos_30             | –          | photos       | –           | –     | 30 AI photos, never expire               | yes       |
  * | comefeliz_reto_secado          | guide_cut  | reto         | reto        | 4     | no ads while the reto lasts              | yes       |
  * | comefeliz_reto_aumento         | guide_bulk | reto         | reto        | 4     | no ads while the reto lasts              | yes       |
@@ -94,7 +94,7 @@ export const CATALOG: readonly CatalogEntry[] = [
   { storeId: 'comefeliz_macros_avanzada', kind: 'tool', entitlements: [ENTITLEMENTS.macrosAvanzada], photos: MACROS_INCLUDED_PHOTOS, published: true },
   // Unpublished until Marcos's programmes exist (owner): Rutina stays free and uncapped meanwhile.
   { storeId: 'comefeliz_rutina_avanzada', kind: 'tool', entitlements: [ENTITLEMENTS.rutinaAvanzada], published: false },
-  { storeId: 'comefeliz_completa', kind: 'tool', entitlements: [ENTITLEMENTS.macrosAvanzada, ENTITLEMENTS.rutinaAvanzada], photos: MACROS_INCLUDED_PHOTOS, published: true },
+  { storeId: 'comefeliz_completa', kind: 'tool', entitlements: [ENTITLEMENTS.macrosAvanzada, ENTITLEMENTS.rutinaAvanzada], photos: MACROS_INCLUDED_PHOTOS, published: false },
   // AI photos (consumable).
   { storeId: 'comefeliz_fotos_30', kind: 'photos', photos: PHOTO_PACK_SIZE, published: true },
   // Retos, 28 days.

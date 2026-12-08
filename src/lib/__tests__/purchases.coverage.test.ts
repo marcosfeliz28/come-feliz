@@ -207,7 +207,7 @@ describe('the store catalog', () => {
       product('comefeliz_rutina_avanzada'),
     ]);
     const map = await p.loadProducts();
-    expect(mockRc.getProducts).toHaveBeenCalledWith(['comefeliz_macros_avanzada', 'comefeliz_completa', 'comefeliz_fotos_100'], 'NON_SUBSCRIPTION');
+    expect(mockRc.getProducts).toHaveBeenCalledWith(['comefeliz_macros_avanzada', 'comefeliz_fotos_100'], 'NON_SUBSCRIPTION');
     expect(Object.keys(map).sort()).toEqual(['macrosAvanzada', 'photoPack']);
     expect(map.macrosAvanzada).toEqual(product('comefeliz_macros_avanzada'));
     expect(map.completa).toBeUndefined();
@@ -263,7 +263,7 @@ describe('redeemStoreCode', () => {
 describe('purchaseStateFrom and offeredTools', () => {
   it('offers the published tools only, and reads Coach days from the retired month product only', async () => {
     const p = load();
-    expect(p.offeredTools()).toEqual(['macrosAvanzada', 'completa']);
+    expect(p.offeredTools()).toEqual(['macrosAvanzada']); // Versión completa waits for Rutina Avanzada (owner-approved structure §7.6)
     expect(p.purchaseStateFrom(info([], [{ productIdentifier: 'comefeliz_fotos_100', purchaseDate: '2026-11-01T00:00:00Z' }]) as never)).toEqual({ tier: 'free', coachUntil: null, entitlements: [] });
   });
 });
