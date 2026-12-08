@@ -3151,7 +3151,6 @@ export const es = {
         '28 días de comidas, con porciones y macros',
         'La rutina de cada día, con instrucciones',
         '«Lo comí» para anotar una comida de un toque',
-        'Otra versión en cada ronda, entre las que estén validadas',
       ],
       guideExcludes: [
         'No es un plan hecho para ti: para eso está el plan personalizado',

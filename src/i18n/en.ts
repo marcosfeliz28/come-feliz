@@ -3153,7 +3153,6 @@ export const en: Translation = {
         '28 days of meals, with portions and macros',
         'Each day’s workout, with instructions',
         '«I ate it» to log a meal in one tap',
-        'A different version each round, among the approved ones',
       ],
       guideExcludes: [
         'It isn’t made for you: that’s what the personal plan is for',
