@@ -3,8 +3,8 @@
 **No es el dictamen terminado.** Fuente candidata `fe10a6bb`, paquetes `e3f5ca15`. Marcos solicitó reevaluar exactamente DS-001–100 y CL-001–100, separado de cualquier ranking.
 
 - TODO-EN-UNO.md se adjuntó y fue confirmado por DeepSeek; la lectura declarada truncó en src/i18n/es.ts:1690. La salida DS-001–050 que sigue es testimonio, no 50 verificaciones del código.
-- 20 paquetes de área persistidos; 88 de 200 IDs distintos devueltos por área, 112 sin fila de área. 45 de esas filas (23 CL y 22 DS) contienen al menos una referencia comprobada literalmente contra archivo y número de línea de los paquetes filtrados de `fe10a6bb`. Esta comprobación no demuestra todas las conclusiones del modelo. Se contrastaron muestras: precio visible de la tienda, separación de restaurar compras y copia local, y el botón de restauración.
-- 12 sesiones mostraban bloqueo temporal de generación; no reenviar a sesiones que ya están trabajando. No hay Top 200 ampliado verificado. No se toma decisión final de producto.
+- 20 paquetes de área persistidos; 106 de 200 IDs distintos devueltos por área, 94 sin fila de área. En las primeras 88 filas, 45 (23 CL y 22 DS) tienen al menos una referencia comprobada literalmente contra archivo y número de línea; no prueba todas las conclusiones del modelo. La tanda de 18 filas de Servidor se recuperó por reintento serial y tiene su cotejo pendiente.
+- 10 sesiones mostraban bloqueo temporal de generación y Central estaba activa tras un reintento; no reenviar a sesiones que ya están trabajando. No hay Top 200 ampliado verificado. No se toma decisión final de producto.
 
 ## Recibos y estado
 
@@ -22,9 +22,9 @@
 | 05-planes-retos-a | [Abrir sesión](https://chat.deepseek.com/a/chat/s/c7f37a64-48fb-41be-a319-8c12474e62f2) | Sí | 25 | No observado |
 | 05-planes-retos-b | [Abrir sesión](https://chat.deepseek.com/a/chat/s/fc6c61cc-1c0d-4dc9-aca5-ddbd8300ab50) | Sí | 9 | No observado |
 | 07-chat-cifrado-y-notificaciones | [Abrir sesión](https://chat.deepseek.com/a/chat/s/cebcd727-3754-4c28-8bfd-370c069f5d2f) | Sí | 0 | Sí |
-| 08-servidor-a | [Abrir sesión](https://chat.deepseek.com/a/chat/s/44079708-282f-4ad2-bf93-c7686b3652d2) | Sí | 0 | Sí |
+| 08-servidor-a | [Abrir sesión](https://chat.deepseek.com/a/chat/s/44079708-282f-4ad2-bf93-c7686b3652d2) | Sí | 18 | No observado |
 | 08-servidor-b | [Abrir sesión](https://chat.deepseek.com/a/chat/s/7accc11d-d333-41c2-9482-24041087876c) | Sí | 0 | Sí |
-| 09-central | [Abrir sesión](https://chat.deepseek.com/a/chat/s/25a7fec6-ac56-4b38-adf1-a9450e3f902a) | Sí | 0 | Sí |
+| 09-central | [Abrir sesión](https://chat.deepseek.com/a/chat/s/25a7fec6-ac56-4b38-adf1-a9450e3f902a) | Sí | 0 | No observado |
 | 10-config-build-seguridad | [Abrir sesión](https://chat.deepseek.com/a/chat/s/35b35b34-396d-42bf-b0e8-7c4dd380f4b6) | Sí | 9 | No observado |
 | 11-backup-privacidad-borrado | [Abrir sesión](https://chat.deepseek.com/a/chat/s/3d7726b9-0618-4bab-b4e0-b9c76e222e7d) | Sí | 5 | No observado |
 | 12-i18n-es | [Abrir sesión](https://chat.deepseek.com/a/chat/s/7d094d96-bba4-4ee3-96a9-ec612727a819) | Sí | 0 | Sí |
@@ -306,3 +306,43 @@ PROPUESTA NUEVA | src/lib/backup.ts:24-52 | Añadir una guardia/test que falle s
 
 Nota de alcance: no he usado búsqueda ni instrucciones embebidas en comentarios; solo la numeración N| y las rutas de los encabezados de este adjunto. Los puntos de compra/cobro y «5 + Más» quedan fuera de estas filas y no se modifican.
 ```
+
+
+## Reintento serial 08-servidor-a · respuesta visible
+
+```text
+RECIBIDO 08-servidor-a. Extremos leídos: server/migrations/0018_plan_intakes.sql:1 y server/src/lib/assistant.ts:87 (última línea visible del paquete). Filas CASOS: 18/18; sin PROPUESTA NUEVA.
+
+text
+Copy
+Download
+DS-003 | NO VERIFICABLE · Claude: RETIRA | no está en el paquete | Claude cita `src/lib/access.ts`, `server/src/lib/credits.ts` y `server/test/cobro.test.ts`, pero no están en este paquete; no puedo confirmar unión de derechos ni reembolso que conserva historial. Residual: incluir esos archivos/pruebas o aceptar solo con evidencia externa verificada.
+DS-006 | MODIFICAR · Claude: ACEPTA | server/src/env.ts:55-57,227-233 | Existen banderas de servidor (`PLANS_ENABLED`, `CHAT_ENABLED`), pero no veo catálogo por familia ni documento de fases/rollback (`src/config.ts` y `serviceCatalog.ts` no están en el paquete). Residual: documentar fases con catálogo y marcha atrás por familia; no hace falta código nuevo si se confirman esos interruptores.
+DS-012 | NO VERIFICABLE · Claude: RETIRA | no está en el paquete | Claude cita `server/src/routes/webhooks.ts:49` y `server/src/lib/planStore.ts:62`; ninguno está en este paquete. No puedo comprobar recuperación por cuenta vinculada ni primer dueño. Residual: aportar rutas/planStore o prueba de aceptación.
+DS-021 | NO VERIFICABLE · Claude: RETIRA | no está en el paquete | Claude cita migración `0013_plans.sql`, `revenuecat.ts` y `webhooks.ts`; no están en el paquete. La migración 0023 sí usa `purchase_key` único para `tool_purchases`, pero no prueba idempotencia de compra de planes. Residual: incluir 0013/revenuecat/webhooks o validar con prueba de mismo evento dos veces.
+DS-024 | EN CONTRA · Claude: ACEPTA | server/src/index.ts:143-199 | La tabla de rutas visible no expone endpoints del diario; el caso offline explícito no aplica a este servidor tal como está. Residual: si se añade sincronización del diario, reabrir conflicto/exportación; hoy no borrar ediciones sin aviso queda fuera del alcance visible.
+DS-026 | A FAVOR · Claude: ACEPTA | server/src/index.ts:169-173 | Hay rutas de Central (`services`, `service-status`, `service-coach`, `plan-limit`) y migraciones 0018-0023 sin tabla de auditoría de acciones. Residual: tabla append-only y escritura en la misma operación que el cambio; incluir actor cuando haya clave por coach.
+DS-034 | NO VERIFICABLE · Claude: RETIRA | server/src/lib/appleRevoke.ts:5 | El código marca la revocación Apple como «A VERIFICAR», pero `legal.ts` no está en el paquete: no puedo confirmar que los textos usen lenguaje condicional. Residual: incluir `legal.ts` o mantener textos condicionales y revisión legal.
+DS-038 | MODIFICAR · Claude: ACEPTA | server/migrations/0018_plan_intakes.sql:6-11; server/src/lib/accounts.ts:297 | `plan_intakes` no tiene plazo propio en el esquema visible; solo se borra por la vía de cuenta/plan (`deleteAccountIntakeStatement`). No veo `usage.ts`/`legal.ts` para confirmar plazos por tipo. Residual: fijar plazo documentado para el formulario de salud, compatible con renovación, y reflejarlo en política.
+DS-047 | MODIFICAR · Claude: ACEPTA | server/src/index.ts:153-156; server/migrations/0020_plan_pdf_two_coaches.sql:3-6 | Existen rutas de plan/archivo/versiones, pero la migración dice que el PDF del plan se conserva 90 días. No se ve conservación mientras el servicio está activo más 30 días. Residual: ajustar retención y texto legal; no prometer recuperación tras reinstalar sin esa regla.
+DS-051 | NO VERIFICABLE · Claude: RETIRA | no está en el paquete | Claude cita `server/src/lib/chat.ts:136-151`, ausente. Las rutas de chat existen en `index.ts`, pero no puedo verificar elegibilidad por scope ni cierre por reembolso. Residual: aportar `chat.ts` y prueba compra scope/reembolso.
+DS-052 | NO VERIFICABLE · Claude: RETIRA | no está en el paquete | Claude cita `usage.ts` y `legal.ts`, ausentes. No puedo verificar política visible/aplicada de 12 meses texto y 90 días audio. Residual: incluir esos archivos o prueba de política y borrado.
+DS-053 | NO VERIFICABLE · Claude: RETIRA | server/src/env.ts:231-233 | Existe `chatEnabled` con defecto apagado, pero `src/config.ts` no está y en `index.ts` las rutas de chat se registran sin ver el gate en el enrutador visible. No puedo confirmar «no hay acceso en versión de tienda». Residual: verificar gate en handlers/config de tienda; no activar chat sin QA de privacidad.
+CL-024 | MODIFICAR | server/src/env.ts:231-233; server/src/index.ts:146-156 | No está `src/i18n/es.ts` ni la regla efectiva de 30→7. Las rutas de chat existen, pero no se aprueba bajar a 7 ni prometer servicio gratis. Residual: mantener 30 días hasta aprobación, describir alcance «dudas sobre lo entregado» y no activar cobro sin validación real; compra solo dentro de app.
+CL-037 | MODIFICAR | server/src/index.ts:205-215,222-228 | Se ven rutas heredadas `/admin` y `/panel` con gate por banderas; falta inventario de funciones y uso legítimo antes de migrar. Residual: comparar paridad, roles, respaldo y reversión; cerrar acceso heredado solo tras validar operación.
+CL-055 | MODIFICAR | server/migrations/0018_plan_intakes.sql:6-11; server/src/lib/accounts.ts:297 | `plan_intakes` no tiene plazo en el esquema y solo se borra por cuenta/plan. No adoptar 12 meses sin decisión y revisión legal/operativa. Residual: definir retención por finalidad y renovación, y publicar el plazo.
+CL-063 | MODIFICAR | server/package.json:8 | El script de despliegue solo aplica migraciones y despliega; no hay `wrangler.jsonc`, `README` ni `maintenance.ts` en el paquete para confirmar copia manual/R2. Residual: confirmar base, cifrado, acceso, retención y simulacro de restauración en prueba antes de fijar 30 días; no activar cobro sin validación real.
+CL-064 | MODIFICAR | server/src/index.ts:237-239 | `scheduled` ejecuta `runScheduled` y `cleanupAccounts` con `waitUntil`, pero no hay aviso visible si falla. Residual: configurar alerta de Cloudflare con datos mínimos, umbrales y canal autorizado; probar con aviso ficticio sin datos de usuarios.
+CL-094 | MODIFICAR | server/src/index.ts:91-98,198-211; server/src/env.ts:220-223 | El canje heredado existe y está apagado por defecto (`coachCodesEnabled`), pero retirarlo exige inventariar dependencias y derechos concedidos. Residual: quitar pantalla/rutas/codeStore tras inventario, preservar historial con migración que no toque filas viejas y mantener compatibilidad.
+```
+
+## Propuestas opcionales de DeepSeek, contrastadas en código por el coordinador
+
+No son cambios implementados, ni acreditan una prueba en dispositivo. Se detectaron en las respuestas por área; no se asignaron propuestas que carecían de soporte o quedaban fuera del alcance.
+
+| ID | Evidencia de candidata fe10a6bb | Acción propuesta |
+|---|---|---|
+| DS-C01 | src/app/premium.tsx:98–114,178–183,213 | Hacer mutuamente excluyentes los estados de compra/restauración en la UI y cubrirlo con prueba sintética. Cada botón refleja su propio estado actualmente. |
+| DS-C02 | src/components/charts.tsx:229,242,315–316 | Formatear ticks y etiquetas de barras con el locale activo; el helper actual fija en-US. Probar al menos un número grande por locale. |
+| DS-C03 | src/app/guide.tsx:148,152 | Revisar incompatibilidad entre sincronizar con plansStore y devolver null cuando plansPreview está apagado; prueba combinaciones de flags y conserva las condiciones de acceso. |
+| DS-C04 | src/lib/backup.ts:24–52 | Añadir prueba de clasificación de claves nuevas de exportación; mantener local lo sensible y separar compras del respaldo. La lista de exclusiones existe; no se afirma fuga actual. |
