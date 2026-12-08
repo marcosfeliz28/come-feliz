@@ -4,7 +4,8 @@ name: "5 Inicio a Ajustes"
 - launchApp:
     stopApp: true
 - tapOn: "Ajustes"
-- assertVisible: "Tu experiencia, a tu medida."
+# El subtítulo cambió (QA 52: «bajo tu control», el mismo en claro y oscuro); se aceptan los dos textos.
+- assertVisible: "Tu experiencia, (a tu medida|bajo tu control)\\."
 - assertVisible: "Modo oscuro"
 - scroll
 - takeScreenshot: 5-ajustes
