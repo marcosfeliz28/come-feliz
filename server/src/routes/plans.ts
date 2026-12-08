@@ -27,6 +27,7 @@ import {
   applyTime,
   deleteServiceData,
   deleteServiceIntake,
+  deliveryStart,
   ensureServices,
   getService,
   isAccount,
@@ -36,6 +37,7 @@ import {
   otherRunningPlan,
   pause,
   recordPurchases,
+  reaskMissingRenewalForms,
   recordToolPurchases,
   resume,
   type ServiceRow,
@@ -83,7 +85,7 @@ async function keyOrFail(env: Env): Promise<CryptoKey> {
 }
 
 /** A service as the app receives it, with its marks and its signed validity. */
-async function view(s: ServiceRow, marks: readonly MarkRow[], key: CryptoKey, now: number) {
+async function view(db: D1Database, s: ServiceRow, marks: readonly MarkRow[], key: CryptoKey, now: number) {
   const until = validUntil(s.state, s.end_date, now);
   const fields = {
     appUserId: s.app_user_id,
@@ -114,6 +116,10 @@ async function view(s: ServiceRow, marks: readonly MarkRow[], key: CryptoKey, no
     // Who attends it (audit point 65): shown to the client, outside the signed text on purpose (a display label; adding
     // it to the signature would make every installed app reject the services as «bad_signature»).
     coach: coachIdOf(s.coach),
+    // Outside the signature too (display only): when the 2-business-day delivery countdown started (its own form, or the
+    // payment of a renewal that reuses the earlier form; null while a form is still needed), and whether it renews a plan.
+    dueFrom: await deliveryStart(db, s),
+    renewal: !!s.renewal_of,
     marks: s.state === "deleted" ? [] : marks.map((m) => ({ target: m.target, done: m.done === 1 })),
   };
 }
@@ -122,7 +128,7 @@ async function oneService(env: Env, caller: Caller, id: string, key: CryptoKey) 
   const s = await getService(env.DB, caller.appUserId, id);
   if (!s) throw new HttpError(404, "not_found", "No encontramos ese reto o plan.");
   const marks = (await marksOf(env.DB, [s.id])).get(s.id) ?? [];
-  return { serverTime: caller.now, service: await view(s, marks, key, caller.now) };
+  return { serverTime: caller.now, service: await view(env.DB, s, marks, key, caller.now) };
 }
 
 export function serviceIdOf(body: unknown): string {
@@ -178,6 +184,8 @@ export async function handlePlansSync(request: Request, env: Env, deps: PlansDep
     purchasesChecked = false;
   }
   await applyTime(env.DB, caller.appUserId, caller.now);
+  // A renewal whose reused form was deleted asks for the form again (it never waits «in review» with no form).
+  await reaskMissingRenewalForms(env.DB, caller.now, caller.appUserId);
 
   const services = await listServices(env.DB, caller.appUserId);
   const marks = await marksOf(env.DB, services.map((s) => s.id));
@@ -185,7 +193,7 @@ export async function handlePlansSync(request: Request, env: Env, deps: PlansDep
     serverTime: caller.now,
     accountEpoch: await accountEpoch(env.DB, caller.appUserId),
     purchasesChecked,
-    services: await Promise.all(services.map((s) => view(s, marks.get(s.id) ?? [], key, caller.now))),
+    services: await Promise.all(services.map((s) => view(env.DB, s, marks.get(s.id) ?? [], key, caller.now))),
   });
 }
 
@@ -270,5 +278,7 @@ export async function handlePlansDelete(request: Request, env: Env, deps: PlansD
     console.error({ event: "plan_intake_delete_failed" });
     throw new HttpError(503, "delete_failed", "No pudimos borrar todo. Inténtalo de nuevo.");
   }
+  // A renewal that was reusing this form now needs a new one: the app asks for it (the next sync repeats this if it fails).
+  await reaskMissingRenewalForms(env.DB, caller.now, caller.appUserId).catch(() => undefined);
   return json({ ok: true, epoch });
 }

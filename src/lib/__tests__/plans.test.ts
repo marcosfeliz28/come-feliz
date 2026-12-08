@@ -108,3 +108,20 @@ describe('where the app opens', () => {
     expect(sanitizeStartTab(null)).toBe('today');
   });
 });
+
+describe('the plan lines of the one catalogue (owner, 7 Dec 2026)', () => {
+  const { lineProducts, referencePriceUsd, isServiceLine } = jest.requireActual<typeof import('../plans')>('../plans');
+  it('each line lists its published products, shortest first; the retired 16-week plans never appear', () => {
+    expect(lineProducts('plan').map((p) => p.id)).toEqual(['plan_4', 'plan_8', 'plan_12']);
+    expect(lineProducts('gluteos').map((p) => p.id)).toEqual(['gluteos_4', 'gluteos_8', 'gluteos_12']);
+    expect(lineProducts('solo-rutina')).toEqual([{ id: 'rutina_4', weeks: 4 }]);
+    expect(lineProducts('solo-dieta')).toEqual([{ id: 'dieta_4', weeks: 4 }]);
+    expect(lineProducts('reto').map((p) => p.id).sort()).toEqual(['guide_bulk', 'guide_cut']);
+  });
+  it('the QA reference prices follow the table: Glúteos 128/242/280, Solo 70; none for a retired id', () => {
+    expect(['gluteos_4', 'gluteos_8', 'gluteos_12', 'rutina_4', 'dieta_4', 'plan_8', 'guide_cut'].map((id) => referencePriceUsd(id as never))).toEqual([128, 242, 280, 70, 70, 285, 30]);
+    expect(referencePriceUsd('plan_16')).toBeNull();
+    expect(isServiceLine('gluteos')).toBe(true);
+    expect(isServiceLine('coach')).toBe(false);
+  });
+});

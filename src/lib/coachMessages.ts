@@ -10,7 +10,7 @@ import type { Locale } from './types';
 
 /**
  * Messages from the coach (the owner's decision, 2 October 2026):
- *   - Marcos writes a message in the server's panel, for everyone or only his Coach clients; the app
+ *   - Marcos writes a message in the server's panel, for everyone or only whoever keeps the retired Coach tier; the app
  *     shows it on Today and, if the person turned it on, it also arrives as a notification;
  *   - when there is none, Today shows one of the 200 reserve messages (src/data/coachTips.ts), one
  *     per day, the same for everybody, going through the topics in turn.

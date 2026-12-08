@@ -1,4 +1,4 @@
-import { entryByAppId, lineOf, storedKind, type ServiceLine, type StoredServiceKind } from './serviceCatalog';
+import { entryByAppId, lineOf, SERVICE_ENTRIES, storedKind, type ServiceLine, type StoredServiceKind } from './serviceCatalog';
 import type { Profile } from './types';
 
 /*
@@ -92,6 +92,44 @@ export function planProduct(weeks: PlanWeeks): ProductId {
 
 export function glutesProduct(weeks: PlanWeeks): ProductId {
   return `gluteos_${weeks}` as ProductId;
+}
+
+/** The lines «Retos y planes» sells (owner, 7 Dec 2026; audit §7.10-13), in the order the hub lists them. */
+export const SERVICE_LINES: readonly ServiceLine[] = ['reto', 'plan', 'gluteos', 'solo-rutina', 'solo-dieta'];
+
+export function isServiceLine(value: unknown): value is ServiceLine {
+  return typeof value === 'string' && (SERVICE_LINES as readonly string[]).includes(value);
+}
+
+/**
+ * The products of a line that are published and may be bought, from the one catalogue (shortest first): a reto has two
+ * (Secado, Aumento), Plan completo and Glúteos 1, 2 and 3 months, Solo rutina and Solo dieta one month each.
+ */
+export function lineProducts(line: ServiceLine): { id: ProductId; weeks: number }[] {
+  return SERVICE_ENTRIES.filter((e) => e.line === line && e.published && !e.retired && isProductId(e.appId))
+    .map((e) => ({ id: e.appId as ProductId, weeks: e.weeks ?? 0 }))
+    .sort((a, b) => a.weeks - b.weeks);
+}
+
+/** The reference price (USD) of a product for the QA preview only (REFERENCE_PRICES_USD); never shown in a store build. */
+export function referencePriceUsd(id: ProductId): number | null {
+  const entry = entryByAppId(id);
+  if (!entry || entry.retired) return null;
+  const weeks = entry.weeks as PlanWeeks;
+  switch (entry.line) {
+    case 'reto':
+      return REFERENCE_PRICES_USD.guide;
+    case 'plan':
+      return REFERENCE_PRICES_USD.plan[weeks] ?? null;
+    case 'gluteos':
+      return REFERENCE_PRICES_USD.glutes[weeks] ?? null;
+    case 'solo-rutina':
+      return REFERENCE_PRICES_USD.soloRutina;
+    case 'solo-dieta':
+      return REFERENCE_PRICES_USD.soloDieta;
+    default:
+      return null;
+  }
 }
 
 /** Plan states in which a plan is still open: paid and not finished, refunded, not viable or deleted. */

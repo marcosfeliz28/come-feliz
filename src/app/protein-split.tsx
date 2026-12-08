@@ -4,13 +4,14 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '../components/typography';
 
+import { MacrosLockedScreen, useMacrosAdvanced } from '../components/MacrosLock';
 import { Button, Card, Chip, IconButton, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { currentLocale } from '../i18n';
 import { formatNumber } from '../lib/format';
 import { PROTEIN_MEAL_MAX, PROTEIN_STEP, SPLIT_SUGGESTIONS, splitTotal, stepMeal, suggestSplit, type ProteinSplit, type SplitSuggestion } from '../lib/proteinSplit';
 import { MEAL_TYPES } from '../lib/types';
 import { useApp } from '../store/app';
-import { font, spacing, useColors } from '../theme';
+import { font, spacing, type, useColors } from '../theme';
 
 /**
  * «Proteína por comida» (Avanzado, improvement 19): the person decides how much of the day's protein
@@ -18,6 +19,45 @@ import { font, spacing, useColors } from '../theme';
  * guide only: the day's protein goal doesn't change.
  */
 export default function ProteinSplitScreen() {
+  // Macros Avanzada (audit E4): checked here, not only by the rows on Hoy, Metas and the meal screen.
+  return useMacrosAdvanced() ? <ProteinSplitEditor /> : <ProteinSplitLocked />;
+}
+
+/**
+ * Without Macros Avanzada: the locked state and, if the person had set a split before, that split read-only (what they
+ * already have stays viewable, §7.24) with the option to turn it off.
+ */
+function ProteinSplitLocked() {
+  const { t } = useTranslation();
+  const c = useColors();
+  const locale = currentLocale();
+  const saved = useApp((s) => s.proteinSplit);
+  const setProteinSplit = useApp((s) => s.setProteinSplit);
+  const hideNumbers = useApp((s) => s.hideNumbers);
+  return (
+    <MacrosLockedScreen feature="proteinSplit">
+      {saved && (
+        <Card style={{ gap: spacing.sm }}>
+          <Text accessibilityRole="header" style={{ color: c.text, ...type.subtitle }}>
+            {t('proteinSplit.savedTitle')}
+          </Text>
+          {!hideNumbers &&
+            MEAL_TYPES.map((meal) => {
+              const name = t(`meals.${meal}`);
+              return (
+                <Text key={meal} accessibilityLabel={t('proteinSplit.mealA11y', { meal: name, grams: formatNumber(saved[meal], locale) })} style={{ color: c.text, ...type.body }}>
+                  {`${name}: ${formatNumber(saved[meal], locale)} g`}
+                </Text>
+              );
+            })}
+          <Button title={t('proteinSplit.turnOff')} variant="ghost" icon="close" onPress={() => void setProteinSplit(null).then(() => router.back())} />
+        </Card>
+      )}
+    </MacrosLockedScreen>
+  );
+}
+
+function ProteinSplitEditor() {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();

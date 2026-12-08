@@ -243,11 +243,21 @@ export type TodoCountdown = { text: string; level: DeliveryLevel; deadlineMs: nu
 
 const DAY_NAMES = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 
-/** «Entregar a más tardar el mar 15/12 · faltan 30 h» for a plan in «Por preparar»; null without a form. */
-export function todoCountdown(s: { state: string; intakeAt?: number | null; test?: boolean }, now: number): TodoCountdown | null {
+/**
+ * When a plan's 2 business days started: `dueFrom` from the server (the form's arrival, or the payment of a renewal that
+ * reuses the earlier form), else the form's arrival (an older server); null while there is no form to work from.
+ */
+export function dueStart(s: { intakeAt?: number | null; dueFrom?: number | null }): number | null {
+  if (typeof s.dueFrom === 'number') return s.dueFrom;
+  return typeof s.intakeAt === 'number' ? s.intakeAt : null;
+}
+
+/** «Entregar a más tardar el mar 15/12 · faltan 30 h» for a plan in «Por preparar» (a renewal too); null without a form. */
+export function todoCountdown(s: { state: string; intakeAt?: number | null; dueFrom?: number | null; test?: boolean }, now: number): TodoCountdown | null {
+  const from = dueStart(s);
   // A test purchase is never due nor late: it is not a real job.
-  if (s.test || s.state !== 'in_review' || typeof s.intakeAt !== 'number') return null;
-  const c = deliveryCountdown(s.intakeAt, now);
+  if (s.test || s.state !== 'in_review' || from === null) return null;
+  const c = deliveryCountdown(from, now);
   const [, m, d] = c.date.split('-');
   const day = DAY_NAMES[new Date(`${c.date}T12:00:00Z`).getUTCDay()];
   const left = c.level === 'late' ? `atrasado ${-c.hoursLeft} h` : c.hoursLeft < 1 ? 'vence en menos de 1 h' : `faltan ${c.hoursLeft} h`;
@@ -255,8 +265,8 @@ export function todoCountdown(s: { state: string; intakeAt?: number | null; test
 }
 
 /** «Por preparar» with the most urgent first (oldest deadline); the other groups keep the server's order. */
-export function byUrgency<T extends { state: string; intakeAt?: number | null; createdAt: number }>(list: readonly T[]): T[] {
-  const due = (s: T) => (typeof s.intakeAt === 'number' ? s.intakeAt : s.createdAt);
+export function byUrgency<T extends { state: string; intakeAt?: number | null; dueFrom?: number | null; createdAt: number }>(list: readonly T[]): T[] {
+  const due = (s: T) => dueStart(s) ?? s.createdAt;
   return [...list].sort((a, b) => due(a) - due(b));
 }
 

@@ -122,7 +122,8 @@ beforeEach(async () => {
   routineSession().mockReset();
   routineReader().mockReset();
   jest.requireMock<{ listProgressPhotos: jest.Mock }>('../../lib/progressPhotos').listProgressPhotos.mockReset();
-  useApp.setState({ ...initialState, profile: PROFILE, goals: GOALS }, true);
+  // With Macros Avanzada: the weekly review checks access inside its screen (audit E4; src/components/MacrosLock.tsx).
+  useApp.setState({ ...initialState, profile: PROFILE, goals: GOALS, toolEntitlements: ['macros_avanzada'] }, true);
 });
 afterEach(() => {
   if (r) act(() => r!.unmount());

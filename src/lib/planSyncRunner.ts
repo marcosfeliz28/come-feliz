@@ -2,7 +2,8 @@ import { FEATURES, PLANS_PUBLIC_KEY } from '../config';
 import { confirmEvents, dropEvents, pendingSyncEvents, saveServerService, saveServerServices } from '../db/planRepo';
 import { ApiError, plansEvents, plansSync, type PlanEventPayload, type PlansEventsResult, type PlansSyncResult } from './api';
 import { getLinkedAccount } from './accountState';
-import { kvSet } from '../db/repo';
+import { kvDelete, kvSet } from '../db/repo';
+import { planDeliveryDate, planDueKey } from './planDelivery';
 import { chunks, parseServerService, verifyServiceSignature, type ServerService } from './planSync';
 import type { PlanEvent } from '../db/planRepo';
 
@@ -28,7 +29,7 @@ export type PlanSyncDeps = {
   drop: (ids: readonly string[]) => Promise<void>;
   fetchServices: () => Promise<PlansSyncResult>;
   save: (account: string, services: readonly ServerService[], now: number) => Promise<void>;
-  /** Remembers who attends each plan (audit point 65, a display label); a failure here never fails the sync. */
+  /** Remembers each plan's display labels (who attends it, audit point 65; renewal; due date); a failure never fails the sync. */
   saveCoaches?: (services: readonly ServerService[]) => Promise<void>;
 };
 
@@ -37,8 +38,23 @@ export function planCoachKey(serviceId: string): string {
   return `planCoach:${serviceId}`;
 }
 
-async function saveCoaches(services: readonly ServerService[]): Promise<void> {
-  for (const s of services) if (s.coach) await kvSet(planCoachKey(s.id), s.coach);
+/** The kv key that says a plan renews an earlier one (display only: a form asked again says why). */
+export function planRenewalKey(serviceId: string): string {
+  return `planRenewal:${serviceId}`;
+}
+
+/**
+ * The display labels of each plan, from the last sync: who attends it, whether it renews an earlier plan, and the date it
+ * arrives at the latest (2 business days from `dueFrom`: its form, or the payment of a renewal that reuses the earlier form).
+ */
+export async function saveServiceLabels(services: readonly ServerService[]): Promise<void> {
+  for (const s of services) {
+    if (s.coach) await kvSet(planCoachKey(s.id), s.coach);
+    if (s.renewal === true) await kvSet(planRenewalKey(s.id), true);
+    if (s.state === 'in_review' && typeof s.dueFrom === 'number') await kvSet(planDueKey(s.id), planDeliveryDate(s.dueFrom));
+    // A renewal asked for its form again has no date until the new form arrives (a date from the old form would be wrong).
+    if (s.state === 'form_pending' && s.dueFrom === null) await kvDelete(planDueKey(s.id));
+  }
 }
 
 const defaults: PlanSyncDeps = {
@@ -52,7 +68,7 @@ const defaults: PlanSyncDeps = {
   drop: dropEvents,
   fetchServices: plansSync,
   save: saveServerServices,
-  saveCoaches,
+  saveCoaches: saveServiceLabels,
 };
 
 /** Each service checked: parsed and signed by the server for this account; null if any one is not. */

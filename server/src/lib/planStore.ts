@@ -112,6 +112,47 @@ export async function intakeOwner(db: D1Database, serviceId: string): Promise<st
   return null;
 }
 
+/**
+ * When a plan's 2-business-day delivery countdown starts (owner, 7 Dec 2026; src/lib/planDelivery.ts): the moment the server
+ * first received its own form, or, for a renewal that reuses the form of the plan it renews, the moment the renewal was paid
+ * (its purchase; the service's creation if the purchase row is missing). Null while there is no form to work from (a plan
+ * waiting for its form, or a renewal whose earlier form was deleted) and for retos.
+ */
+export async function deliveryStart(db: D1Database, s: Pick<ServiceRow, "id" | "kind" | "purchase_key" | "created_at" | "renewal_of">): Promise<number | null> {
+  if (s.kind !== "plan") return null;
+  const own = await db.prepare("SELECT created_at FROM plan_intakes WHERE service_id = ?").bind(s.id).first<{ created_at: number }>();
+  if (own) return own.created_at;
+  if (!s.renewal_of || (await intakeOwner(db, s.id)) === null) return null;
+  const paid = await db.prepare("SELECT purchased_at FROM plan_purchases WHERE purchase_key = ?").bind(s.purchase_key).first<{ purchased_at: number }>();
+  return paid?.purchased_at ?? s.created_at;
+}
+
+/**
+ * A renewal waiting in «in_review» whose reused form is gone (the client deleted the earlier plan's data after paying the
+ * renewal) goes back to «form_pending», so the app asks for the form again instead of the Central showing «sin formulario».
+ * One rule, applied after «Borrar mis datos del plan», on every sync and when the Central lists the plans. Returns the ids
+ * moved.
+ */
+export async function reaskMissingRenewalForms(db: D1Database, now: number, appUserId?: string): Promise<string[]> {
+  const rows = (
+    await db
+      .prepare(
+        `SELECT s.id FROM plan_services s LEFT JOIN plan_intakes i ON i.service_id = s.id
+          WHERE s.kind = 'plan' AND s.state = 'in_review' AND s.renewal_of IS NOT NULL AND i.service_id IS NULL
+            AND (?1 IS NULL OR s.app_user_id = ?1)`,
+      )
+      .bind(appUserId ?? null)
+      .all<{ id: string }>()
+  ).results;
+  const moved: string[] = [];
+  for (const r of rows) {
+    if ((await intakeOwner(db, r.id)) !== null) continue;
+    const res = await db.prepare("UPDATE plan_services SET state = 'form_pending', updated_at = ? WHERE id = ? AND state = 'in_review'").bind(now, r.id).run();
+    if ((res.meta.changes ?? 0) > 0) moved.push(r.id);
+  }
+  return moved;
+}
+
 /** Plan states from which a re-buy of the same line is a renewal: the earlier plan was delivered (running or over). */
 const RENEWABLE_STATES = ["delivered", "active", "paused", "finished"];
 

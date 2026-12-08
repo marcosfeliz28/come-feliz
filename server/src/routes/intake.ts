@@ -10,7 +10,9 @@
  *     shows «Tu plan llega a más tardar el …» from it (src/lib/planDelivery.ts, 2 business days).
  *   Coach's desktop program (signed, like /v1/coach-app/threads):
  *   POST /v1/coach-app/services                                   → { services }
- *     each { id, client, product, state, weeks, createdAt, startDate, endDate, hasIntake, intakeAt, coach, locale }
+ *     each { id, client, product, state, weeks, createdAt, startDate, endDate, hasIntake, intakeAt, dueFrom, reusesForm, coach, locale }
+ *     dueFrom: when the 2-business-day delivery countdown started: the form's arrival, or the payment of a renewal that
+ *     reuses the earlier form (reusesForm: true); null while a form is still needed
  *     coach: "marcos" | "genesis", who attends it (audit point 65); locale: the language of the client's phone as its
  *     push registration said ("es" | "en"), or null when unknown (the Central's plan PDF follows it, audit point 53)
  *   POST /v1/coach-app/intake { serviceId }                       → { box, updatedAt } or 404
@@ -27,7 +29,7 @@ import { parseBox, SERVICE_ID } from "../lib/chat";
 import { coachIdOf, isCoachId } from "../lib/coaches";
 import { hourBucket } from "../lib/dates";
 import { HttpError, isRecord, json, rateLimited, readJsonBody } from "../lib/http";
-import { getService, intakeOwner, isAccount } from "../lib/planStore";
+import { getService, intakeOwner, isAccount, reaskMissingRenewalForms } from "../lib/planStore";
 import { productInfo } from "../lib/plans";
 import { isPlanLimit, setWeeklyPlanLimit, weekBounds, weeklyPlanLimit } from "../lib/planCapacity";
 import { lineOf, serviceLabel, toolLabel } from "../../../src/lib/serviceCatalog";
@@ -145,10 +147,13 @@ function productWeeks(product: string): number | null {
 export async function handleCoachServices(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
   const c = await coachGate(request, env, deps, SMALL_BODY_BYTES);
   const includeTest = c.body.includeTest === true;
+  // A renewal whose reused form was deleted goes back to «form_pending» first: the client is asked for the form again, so
+  // the list never shows a renewal «in review» with no form to work from.
+  await reaskMissingRenewalForms(env.DB, c.now);
   const { results } = await env.DB.prepare(
     `SELECT s.id, s.app_user_id AS client, s.product, s.state, s.created_at AS createdAt, s.start_date AS startDate,
             s.end_date AS endDate, i.created_at AS intakeAt, s.coach AS coach, t.locale AS locale,
-            COALESCE(p.sandbox, 0) AS sandbox, s.renewal_of AS renewalOf
+            COALESCE(p.sandbox, 0) AS sandbox, s.renewal_of AS renewalOf, p.purchased_at AS purchasedAt
        FROM plan_services s LEFT JOIN plan_intakes i ON i.service_id = s.id
        LEFT JOIN push_tokens t ON t.app_user_id = s.app_user_id
        LEFT JOIN plan_purchases p ON p.purchase_key = s.purchase_key
@@ -156,7 +161,7 @@ export async function handleCoachServices(request: Request, env: Env, deps: Chat
       ORDER BY s.created_at DESC, s.id LIMIT 1000`,
   )
     .bind(includeTest ? 1 : 0)
-    .all<{ id: string; client: string; product: string; state: string; createdAt: number; startDate: string | null; endDate: string | null; intakeAt: number | null; coach: string | null; locale: string | null; sandbox: number; renewalOf: string | null }>();
+    .all<{ id: string; client: string; product: string; state: string; createdAt: number; startDate: string | null; endDate: string | null; intakeAt: number | null; coach: string | null; locale: string | null; sandbox: number; renewalOf: string | null; purchasedAt: number | null }>();
   // Plans that are still open, per client: a second one at the same time is flagged (audit E9) unless it renews the first.
   const open = new Map<string, { id: string; renewalOf: string | null }[]>();
   for (const r of results) {
@@ -165,7 +170,8 @@ export async function handleCoachServices(request: Request, env: Env, deps: Chat
   }
   const concurrent = (r: { id: string; client: string; renewalOf: string | null; state: string }) =>
     OPEN_PLAN_STATES.includes(r.state) && (open.get(r.client) ?? []).some((o) => o.id !== r.id && o.id !== r.renewalOf && o.renewalOf !== r.id);
-  // A renewal uses the form of the plan it renews; if that plan's data was deleted, it has none («sin formulario»).
+  // A renewal uses the form of the plan it renews (followed back through renewal_of). If that form was deleted after the
+  // renewal was paid, reaskMissingRenewalForms above already moved it back to «form_pending» (the client fills it again).
   const renewalForm = new Map<string, boolean>();
   for (const r of results) if (r.renewalOf !== null && r.intakeAt === null) renewalForm.set(r.id, (await intakeOwner(env.DB, r.id)) !== null);
   return json({
@@ -183,9 +189,14 @@ export async function handleCoachServices(request: Request, env: Env, deps: Chat
       createdAt: r.createdAt,
       startDate: r.startDate,
       endDate: r.endDate,
-      // A renewal reuses the form of the plan it renews (no new form, no new 2-day countdown from a form).
+      // A renewal reuses the form of the plan it renews: it has a form to work from without one of its own.
       hasIntake: r.intakeAt !== null || renewalForm.get(r.id) === true,
       intakeAt: r.intakeAt,
+      // When the 2-business-day countdown started (owner, 7 Dec 2026): its own form's arrival, or, for a renewal that reuses
+      // the earlier form, the moment the renewal was paid. Null while a form is still needed.
+      dueFrom: r.intakeAt ?? (renewalForm.get(r.id) === true ? (r.purchasedAt ?? r.createdAt) : null),
+      // The renewal uses the earlier form only while it has none of its own (a form sent again replaces it).
+      reusesForm: r.intakeAt === null && renewalForm.get(r.id) === true,
       coach: coachIdOf(r.coach),
       locale: r.locale === "en" || r.locale === "es" ? r.locale : null,
       test: r.sandbox === 1,

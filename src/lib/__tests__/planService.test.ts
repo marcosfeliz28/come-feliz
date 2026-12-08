@@ -19,6 +19,8 @@ const ALLOWED: [ServiceState, ServiceState, 'phone' | 'server', ProductKind?][] 
   ['form_pending', 'in_review', 'server'],
   ['in_review', 'delivered', 'server'],
   ['in_review', 'not_viable', 'server'],
+  // A renewal whose reused form was deleted is asked for the form again (owner, 7 Dec 2026).
+  ['in_review', 'form_pending', 'server', 'plan'],
   ['not_viable', 'refunded', 'server'],
   ['assigned', 'active', 'server'],
   ['delivered', 'active', 'server'],

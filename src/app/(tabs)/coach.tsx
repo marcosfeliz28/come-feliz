@@ -24,7 +24,7 @@ import { loadKeepingData } from '../../lib/loadGuard';
 import { messagesRowDestination, plansDestination, servicesDestination } from '../../lib/coachRoutes';
 import { PlanProgress, type PlanProgressView } from '../../components/seguimientoEditorial';
 import { planDueKey } from '../../lib/planDelivery';
-import { planCoachKey } from '../../lib/planSyncRunner';
+import { planCoachKey, planRenewalKey } from '../../lib/planSyncRunner';
 import { COACHES, maybeCoachId, teamNames, type CoachId } from '../../lib/coaches';
 import { productKind } from '../../lib/plans';
 import { coachTimeActive, hasFeature } from '../../lib/tiers';
@@ -264,12 +264,27 @@ function PersonalPlanCard({ service }: { service: PlanService }) {
       alive = false;
     };
   }, [service.id]);
+  // A renewal reuses the earlier form; if that form was deleted the server asks for it again (form_pending): say why.
+  const [renewal, setRenewal] = useState(false);
+  useEffect(() => {
+    if (view !== 'formPending') return;
+    let alive = true;
+    kvGet<unknown>(planRenewalKey(service.id))
+      .then((v) => {
+        if (alive) setRenewal(v === true);
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [service.id, view]);
   if (!view) return null;
   const form = { pathname: '/intake' as const, params: { serviceId: service.id } };
   const coachText = coach ? t('planStatus.coachLine', { name: COACHES[coach].name }) : undefined;
   const dueText = dueBy ? t('planStatus.inReview.dueBy', { date: formatDateLongInline(dueBy, currentLocale()) }) : undefined;
   // «Seguimiento» as approved on 27 Nov 2026 (aprobados/sesion-2-62-pantallas-27, 33, 34 and 60).
-  return <PlanProgress view={view} dueText={dueText} coachText={coachText} onFillForm={() => router.push(form)} onOpenPlan={() => router.push('/my-plan')} />;
+  const formAgainText = view === 'formPending' && renewal ? t('planStatus.formPending.renewalAgain') : undefined;
+  return <PlanProgress view={view} dueText={dueText} coachText={coachText} noteText={formAgainText} onFillForm={() => router.push(form)} onOpenPlan={() => router.push('/my-plan')} />;
 }
 
 function SoftRow({ image, title, text, href }: { image: ImageSourcePropType; title: string; text: string; href: Href }) {

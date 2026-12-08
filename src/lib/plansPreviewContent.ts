@@ -1,4 +1,4 @@
-import { REFERENCE_PRICES_USD, type PlanWeeks } from './plans';
+import { referencePriceUsd, type ProductId } from './plans';
 
 /*
  * Texts that only the preview builds may show (development, the internal «preview» profile and the QA app): «Aún no se
@@ -16,9 +16,10 @@ export function notOfferedText(en: boolean): string {
   return en ? PREVIEW_MARKERS[1] : PREVIEW_MARKERS[0];
 }
 
-/** The expected price as the preview shows it (never a real store price): «150 USD». */
-export function referencePrice(kind: 'guide' | 'plan', weeks: PlanWeeks): { amount: number; text: string; a11y: string; source: string } {
-  const amount = kind === 'guide' ? REFERENCE_PRICES_USD.guide : REFERENCE_PRICES_USD.plan[weeks];
+/** The expected price of a product as the preview shows it (never a real store price): «150 USD»; null for an unknown one. */
+export function referencePrice(product: ProductId): { amount: number; text: string; a11y: string; source: string } | null {
+  const amount = referencePriceUsd(product);
+  if (amount === null) return null;
   const text = `${amount} USD`;
   // `source` (PREVIEW_MARKERS[2]) is never shown: it only lets verify:store see whether this function reached a bundle.
   return { amount, text, a11y: text, source: PREVIEW_MARKERS[2] };

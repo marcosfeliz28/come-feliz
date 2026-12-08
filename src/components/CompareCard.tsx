@@ -16,6 +16,7 @@ import { displayWeight, weightUnit } from '../lib/units';
 import { useApp } from '../store/app';
 import { font, spacing, typeSize, useColors } from '../theme';
 import { TANDA3_OBJECTS } from './approvedObjects';
+import { MacrosLocked, useMacrosAdvanced } from './MacrosLock';
 import { Card, DecorImage, Segmented, SectionTitle, Small } from './ui';
 
 type Span = 7 | 30;
@@ -25,6 +26,11 @@ type Span = 7 | 30;
  * logged day, so a period with fewer logged days still compares fairly.
  */
 export function CompareCard({ goals, units }: { goals: Goals; units: UnitSystem }) {
+  // Macros Avanzada (audit E4): the card checks access itself, wherever it is placed.
+  return useMacrosAdvanced() ? <CompareWeeks goals={goals} units={units} /> : <MacrosLocked feature="compareWeeks" />;
+}
+
+function CompareWeeks({ goals, units }: { goals: Goals; units: UnitSystem }) {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();

@@ -9,7 +9,7 @@ import { BlockTitle, ListRow, PreviewLine, ServiceHeading } from '../../componen
 import { ED, EdBrand, EdScreen } from '../../components/editorial';
 import { Text } from '../../components/typography';
 import { ErrorNote } from '../../components/ui';
-import { BRAND, FEATURES, PREVIEW_CONTENT } from '../../config';
+import { BRAND, FEATURES } from '../../config';
 import { getExampleService, type PlanService } from '../../db/planRepo';
 import { todayKey } from '../../lib/dates';
 import { loadKeepingData } from '../../lib/loadGuard';
@@ -18,8 +18,8 @@ import { edType, useColors } from '../../theme';
 
 /**
  * The «Planes» area (owner, 30 Nov 2026; style of «Retos y planes», approved 4 October 2026): the products, what the
- * coach delivered and the example guide. The glute plan, the diet alone and the monthly routine have no content or
- * product yet: they are shown as unavailable and do not open (no price is made up). No plan asks to count macros.
+ * coach delivered and the example guide. Every published plan line of the one catalogue opens its product sheet: Plan
+ * completo and Glúteos (1, 2 or 3 months), Solo rutina and Solo dieta (1 month). No plan asks to count macros.
  */
 export default function PlansScreen() {
   const { t, i18n } = useTranslation();
@@ -48,11 +48,10 @@ export default function PlansScreen() {
   const preview = FEATURES.plansPreview;
   const planOpen = (FEATURES.plansStore && FEATURES.chat) || FEATURES.plansPreview;
   // Store builds (preview off, audit of 7 Dec 2026): no example content, no «Aún no se ofrece», no row that only says it is
-  // not active; only what can be used. The preview-only texts are not even in their bundle (PREVIEW_CONTENT is null).
-  const notOffered = PREVIEW_CONTENT ? ' ' + PREVIEW_CONTENT.notOfferedText(en) : null;
+  // not active; only what can be used. Every published plan line opens its own product sheet (src/app/plan-product.tsx).
   const showGuide = preview;
   const showMine = preview || FEATURES.chat;
-  const anyRow = showGuide || planOpen || notOffered !== null || showMine;
+  const anyRow = showGuide || planOpen || showMine;
   return (
     <EdScreen contentStyle={{ gap: 0 }}>
       <EdBrand look="split" />
@@ -76,7 +75,7 @@ export default function PlansScreen() {
           onPress={preview ? () => router.push({ pathname: '/plan-product', params: { kind: 'guide' } }) : null}
         />
         )}
-        {/* Personalized plans (Fase C): 4 to 16 weeks, chosen on the plan's own screen. */}
+        {/* Personalized plans (Fase C): 1, 2 or 3 months, chosen on the plan's own screen. */}
         {planOpen && (
         <ListRow
           first={!showGuide}
@@ -89,16 +88,17 @@ export default function PlansScreen() {
           onPress={planOpen ? () => router.push({ pathname: '/plan-product', params: { kind: 'plan', weeks: '8' } }) : null}
         />
         )}
-        {notOffered !== null && (
+        {/* The other plan lines (owner, 7 Dec 2026; audit §7.12-13): Glúteos 1, 2 or 3 months; Solo rutina and Solo dieta, 1 month. */}
+        {planOpen && (
           <>
-            <ListRow first={false} icon="planes" photo={SERVICIOS_V3.gluteos} photoBare title={t('plans.hub.glutesTitle')} text={t('coachS2.glutesRow') + notOffered} end={t('plans.hub.unavailable')} />
-            <ListRow first={false} icon="planes" title={t('areas.plans.dietTitle')} text={t('areas.plans.dietText') + notOffered} end={t('plans.hub.unavailable')} />
-            <ListRow first={false} icon="planes" title={t('areas.plans.routineTitle')} text={t('areas.plans.routineText') + notOffered} end={t('plans.hub.unavailable')} />
+            <ListRow first={false} icon="planes" photo={SERVICIOS_V3.gluteos} photoBare title={t('plans.product.lines.gluteos.title')} text={t('coachS2.glutesPlanRow', { coach })} end="arrow" onPress={() => router.push({ pathname: '/plan-product', params: { line: 'gluteos', weeks: '8' } })} />
+            <ListRow first={false} icon="planes" title={t('plans.product.lines.soloRutina.title')} text={t('coachS2.soloRutinaRow')} end="arrow" onPress={() => router.push({ pathname: '/plan-product', params: { line: 'solo-rutina' } })} />
+            <ListRow first={false} icon="planes" title={t('plans.product.lines.soloDieta.title')} text={t('coachS2.soloDietaRow')} end="arrow" onPress={() => router.push({ pathname: '/plan-product', params: { line: 'solo-dieta' } })} />
           </>
         )}
         {showMine && (
         <ListRow
-          first={!showGuide && !planOpen && notOffered === null}
+          first={!showGuide && !planOpen}
           icon="mensajes"
           title={t('myPlan.title')}
           text={FEATURES.chat ? t('areas.plans.mineText', { coach }) : planFeatureOff}

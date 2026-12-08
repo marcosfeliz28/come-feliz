@@ -6,7 +6,7 @@ import { Text } from '../components/typography';
 
 import { TANDA3_OBJECTS } from '../components/approvedObjects';
 import { Body, Button, Card, ErrorNote, InfoNote, PageHeader, Screen, StatusPill } from '../components/ui';
-import { BRAND, FEATURES } from '../config';
+import { FEATURES } from '../config';
 import { currentLocale } from '../i18n';
 import { refreshCredits } from '../lib/credits';
 import { toDateKey } from '../lib/dates';
@@ -19,11 +19,24 @@ import { font, spacing, useColors } from '../theme';
 
 type Step = 'idle' | 'opening' | 'waiting' | 'checking' | 'error';
 
+/** What the store has given this account, as the phone knows it: tools, AI photos and the retired Coach months. */
+type Owned = { entitlements: readonly string[]; photos: number | null; coachUntil: string | null };
+
 /**
- * «Tengo un código» (redesign of 2 October 2026, COA01). Coach months come as official App Store
- * offer codes or Google Play promo codes: the store checks and redeems them, and the app never sees
- * the code. So there is no code field here pretending to validate anything: the screen explains
- * that, opens the store once (a second tap can't open it again), and says when the month arrived.
+ * Whether something arrived since the store's sheet was opened: a new tool (Macros Avanzada, the Versión completa), more AI
+ * photos, or (only for whoever still has them) Coach months moved forward. Not tied to one product (structure of 7 Dec 2026).
+ */
+function gainedSince(before: Owned, now: Owned): boolean {
+  if (now.entitlements.some((e) => !before.entitlements.includes(e))) return true;
+  if (now.photos !== null && now.photos > (before.photos ?? now.photos)) return true;
+  return now.coachUntil !== before.coachUntil && coachTimeActive(now.coachUntil);
+}
+
+/**
+ * «Tengo un código» (preview builds only; redesign of 2 October 2026, COA01, updated to the structure of 7 Dec 2026). An
+ * official App Store offer code or Google Play promo code is checked and redeemed by the store, and the app never sees the
+ * code. So there is no code field here pretending to validate anything: the screen explains that, opens the store once (a
+ * second tap can't open it again), and says when what the code included arrived.
  */
 export default function RedeemScreen() {
   // Off in store builds (audit of 7 Dec 2026, E14): not even a link opens it there.
@@ -35,11 +48,13 @@ function RedeemContent() {
   const c = useColors();
   const locale = currentLocale();
   const coachUntil = useApp((s) => s.coachUntil);
+  const entitlements = useApp((s) => s.toolEntitlements);
+  const photos = useApp((s) => s.credits?.granted ?? null);
   const [available, setAvailable] = useState<boolean | null>(Platform.OS === 'web' ? false : null);
   const [step, setStep] = useState<Step>('idle');
   const [arrived, setArrived] = useState(false);
-  /** coachUntil when the store was opened; undefined while not redeeming. */
-  const from = useRef<string | null | undefined>(undefined);
+  /** What the account had when the store was opened; undefined while not redeeming. */
+  const from = useRef<Owned | undefined>(undefined);
   const busy = useRef(false);
 
   useEffect(() => {
@@ -49,20 +64,21 @@ function RedeemContent() {
       .catch(() => setAvailable(false));
   }, []);
 
-  // The month arrives through RevenueCat's listener (iOS sheet) or when the app comes back from
-  // Google Play; either way coachUntil moves forward.
+  // What the code included arrives through RevenueCat's listener (iOS sheet) or when the app comes back from Google Play.
   useEffect(() => {
-    if (from.current === undefined || coachUntil === from.current || !coachTimeActive(coachUntil)) return;
+    if (from.current === undefined || !gainedSince(from.current, { entitlements: entitlements ?? [], photos, coachUntil })) return;
     from.current = undefined;
     setArrived(true);
     setStep('idle');
     refreshCredits(true);
-  }, [coachUntil]);
+  }, [coachUntil, entitlements, photos]);
 
   const check = async () => {
     setStep('checking');
     try {
       await refreshPurchases();
+      // A code for AI photos shows up in the server's credits, not in the store's entitlements.
+      refreshCredits(true);
     } catch {
       // The listener or the next check will catch up; the screen keeps waiting.
     }
@@ -78,7 +94,7 @@ function RedeemContent() {
     busy.current = true;
     setStep('opening');
     setArrived(false);
-    from.current = coachUntil;
+    from.current = { entitlements: entitlements ?? [], photos, coachUntil };
     try {
       const opened = await redeemStoreCode();
       if (!opened) {
@@ -101,10 +117,10 @@ function RedeemContent() {
   return (
     // On the web there is no store to open, so the page has no control and, at 320, it scrolls: the scroller itself takes focus so the keyboard can scroll it.
     <Screen {...(Platform.OS === 'web' ? ({ tabIndex: 0 } as object) : null)}>
-      <PageHeader title={t('redeem.title')} subtitle={t('redeem.intro', { coach: BRAND.coachName })} />
+      <PageHeader title={t('redeem.title')} subtitle={t('redeem.intro')} />
 
-      {arrived && active ? (
-        <InfoNote icon="checkmark-circle-outline" title={t('redeem.successTitle')} text={t('redeem.successText', { date: formatDateLong(toDateKey(new Date(coachUntil!)), locale) })} />
+      {arrived ? (
+        <InfoNote icon="checkmark-circle-outline" title={t('redeem.successTitle')} text={t('redeem.successText')} />
       ) : active ? (
         <StatusPill tone="sage" icon="checkmark-circle-outline" label={t('coach.codeActive', { date: formatDateLong(toDateKey(new Date(coachUntil!)), locale) })} />
       ) : null}

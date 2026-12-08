@@ -320,6 +320,9 @@ describe("plan intake: the coach's program", () => {
       endDate: null,
       hasIntake: true,
       intakeAt: NOW,
+      // The 2 business days count from the form (a renewal reusing a form would count from its payment).
+      dueFrom: NOW,
+      reusesForm: false,
       // Audit points 65 and 53: who attends it (the default coach) and the phone's language (no push registration here).
       coach: "marcos",
       locale: null,

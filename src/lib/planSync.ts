@@ -34,6 +34,14 @@ export type ServerService = {
    * it never decides access; an older server leaves it out.
    */
   coach?: CoachId;
+  /**
+   * Display only, outside the signed text too: when the plan's 2-business-day delivery countdown started (its own form's
+   * arrival, or the payment of a renewal that reuses the earlier form), null while a form is still needed; older servers
+   * leave it out.
+   */
+  dueFrom?: number | null;
+  /** Display only: this plan renews an earlier one of the same line (so a form asked again says why). */
+  renewal?: boolean;
 };
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -78,6 +86,8 @@ export function parseServerService(raw: unknown): ServerService | null {
     signature: s.signature,
     marks,
     ...(maybeCoachId(s.coach) ? { coach: maybeCoachId(s.coach)! } : {}),
+    ...(s.dueFrom === null || int(s.dueFrom, 1) ? { dueFrom: s.dueFrom as number | null } : {}),
+    ...(typeof s.renewal === 'boolean' ? { renewal: s.renewal } : {}),
   };
 }
 
