@@ -80,7 +80,8 @@ export function isFinalRefusal(error: unknown): boolean {
   if (!(error instanceof ApiError)) return false;
   if (error.code === 'account_linked') return true;
   const status = error.status ?? 0;
-  return status >= 400 && status < 500 && status !== 408 && status !== 429 && error.code !== 'session_expired' && error.code !== 'session_invalid';
+  // 401 (no session on this phone right now, or an expired one) and 408/429 can change: tried again later.
+  return status >= 400 && status < 500 && status !== 401 && status !== 408 && status !== 429;
 }
 
 export type RetryResult = 'none' | 'waiting' | 'deleted' | 'failed' | 'given_up';

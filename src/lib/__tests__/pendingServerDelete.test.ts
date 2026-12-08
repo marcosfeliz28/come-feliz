@@ -116,6 +116,13 @@ describe('the retry at launch or when the app comes back', () => {
     expect(mockVault.has(PENDING_SERVER_DELETE_KEY)).toBe(false);
   });
 
+  it('no session on this phone right now (401 session_required) is not final: kept for later', async () => {
+    owe();
+    mockDelete.mockRejectedValue(new ApiError('session_required', 401));
+    expect(await retryPendingServerDelete({ now: () => NOW })).toBe('failed');
+    expect(mockVault.has(PENDING_SERVER_DELETE_KEY)).toBe(true);
+  });
+
   it('a server error (5xx) or an unreadable flag is tried again, never dropped silently', async () => {
     mockVault.set(PENDING_SERVER_DELETE_KEY, 'not json');
     mockDelete.mockRejectedValue(new ApiError('server', 503));
