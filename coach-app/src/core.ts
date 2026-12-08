@@ -110,6 +110,9 @@ export function signedText(path: string, timestamp: number, body: Uint8Array): s
   return `${SIGNED_PREFIX}\n${path}\n${timestamp}\n${hex(sha256(body))}`;
 }
 
+/** A coach message for everyone, as the server lists it (server/src/lib/coachMessages.ts, toPanelMessage). */
+export type Broadcast = { id: string; textEs: string; textEn: string | null; audience: 'all' | 'coach'; createdAt: string; expiresAt: string; push: boolean; pushSent: number; pushFailed: number; status: 'active' | 'expired' | 'deleted' };
+
 export type Thread = { client: string; clientKey: string; lastSeq: number | null; lastAt: number | null; unread: number };
 export type WireMessage = { seq: number; id: string; sender: 'client' | 'coach'; kind: 'text' | 'audio' | 'pdf'; box: SealedBox; createdAt: number; readAt: number | null };
 export type OpenedMessage = Omit<WireMessage, 'box'> & {
@@ -218,6 +221,19 @@ export class CoachClient {
     const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
     if (!res.ok) throw new ServerError(res.status, String(data.error ?? 'server'), String(data.message ?? 'Error del servidor'));
     return data as T;
+  }
+
+  /* L3-30: the coach messages for everyone (what /panel did), signed like every Central request. */
+  broadcasts(): Promise<{ messages: Broadcast[] }> {
+    return this.request('/v1/coach-app/broadcast-list', {});
+  }
+
+  createBroadcast(input: { textEs: string; textEn: string | null; audience: 'all' | 'coach'; days: number; push: boolean }): Promise<{ message: Broadcast }> {
+    return this.request('/v1/coach-app/broadcast-create', input);
+  }
+
+  deleteBroadcast(id: string): Promise<{ message: Broadcast }> {
+    return this.request('/v1/coach-app/broadcast-delete', { id });
   }
 
   threads(): Promise<{ threads: Thread[] }> {

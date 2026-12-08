@@ -37,7 +37,7 @@ const root = document.getElementById('app')!;
 let threads: Thread[] = [];
 let current: Thread | null = null;
 let view: 'chat' | 'plans' = 'chat';
-let section: 'clients' | 'challenge' | 'replies' | 'todo' | 'assistant' | 'backup' | 'lock' = 'clients';
+let section: 'clients' | 'challenge' | 'replies' | 'todo' | 'assistant' | 'backup' | 'lock' | 'broadcasts' = 'clients';
 let search = '';
 let replies: string[] = [];
 let error = '';
@@ -226,7 +226,7 @@ async function renderMain(): Promise<void> {
     void renderMain();
   };
   const side = el('aside', { class: 'side' },
-    el('header', {}, el('h1', { textContent: 'Clientes' }), el('span', { class: 'muted', textContent: threads.length ? `${mine.length} con chat${coachFilter === 'all' ? '' : ` de ${threads.length}`}` : 'Todavía nadie te ha escrito.' }), coachFilterPicker(), find, todoButton(), challengeButton(), repliesButton(), assistantButton(), backupButton(), lockButton()),
+    el('header', {}, el('h1', { textContent: 'Clientes' }), el('span', { class: 'muted', textContent: threads.length ? `${mine.length} con chat${coachFilter === 'all' ? '' : ` de ${threads.length}`}` : 'Todavía nadie te ha escrito.' }), coachFilterPicker(), find, todoButton(), challengeButton(), broadcastsButton(), repliesButton(), assistantButton(), backupButton(), lockButton()),
     urgent.length ? el('h2', { class: 'group', textContent: `Necesitan atención (${urgent.length})` }) : null,
     urgent.length ? clientList(urgent, true) : null,
     el('h2', { class: 'group', textContent: coachFilter === 'all' ? 'Todos' : `De ${COACHES[coachFilter].first}` }),
@@ -239,6 +239,7 @@ async function renderMain(): Promise<void> {
     : section === 'assistant' ? await assistantPane(assistantUi)
     : section === 'backup' ? backupPane()
     : section === 'lock' ? await lockPane()
+    : section === 'broadcasts' ? await broadcastsPane()
     : current ? await (view === 'plans' ? plansPane(current) : chatPane(current))
     : el('section', { class: 'empty' }, el('p', { textContent: error || 'Elige un cliente para ver su chat.' }));
   redraw(root, el('div', { class: 'layout' }, side, right));
@@ -607,6 +608,109 @@ async function lockPane(): Promise<HTMLElement> {
       a, b,
       el('div', { class: 'row' }, save, now),
       line,
+    ),
+    el('div'),
+  );
+}
+
+/* ---------- coach messages for everyone (L3-30: what the web panel /panel did) ---------- */
+
+type Broadcast = { id: string; textEs: string; textEn: string | null; audience: 'all' | 'coach'; createdAt: string; expiresAt: string; push: boolean; pushSent: number; pushFailed: number; status: 'active' | 'expired' | 'deleted' };
+const BROADCAST_MAX = 280;
+const BROADCAST_STATUS: Record<Broadcast['status'], string> = { active: 'Se muestra', expired: 'Terminó', deleted: 'Borrado' };
+const BROADCAST_AUDIENCE: Record<Broadcast['audience'], string> = { all: 'Para todos', coach: 'Solo quien conserva el Coach antiguo' };
+
+function broadcastsButton(): HTMLElement {
+  const b = el('button', { class: 'ghost', textContent: '📣 Mensajes para todos' });
+  b.onclick = () => {
+    section = 'broadcasts';
+    current = null;
+    void renderMain();
+  };
+  return b;
+}
+
+/**
+ * L3-30: the short message the app shows at the top for 1, 3 or 7 days (and, if chosen, as a notification), the same
+ * as the web panel /panel, through signed requests. The server keeps it off until COACH_MESSAGES_ENABLED is switched
+ * on; /panel stays, behind that same switch, until this screen is checked on the PC.
+ */
+async function broadcastsPane(): Promise<HTMLElement> {
+  const res = await call<{ messages: Broadcast[] }>('broadcasts:list');
+  const offNote = res ? null : el('p', { class: 'error', role: 'alert', textContent: error });
+  const es = el('textarea', { rows: 3, maxLength: BROADCAST_MAX, placeholder: 'Mensaje en español (obligatorio)' });
+  es.setAttribute('aria-label', `Mensaje en español, hasta ${BROADCAST_MAX} caracteres`);
+  const en = el('textarea', { rows: 2, maxLength: BROADCAST_MAX, placeholder: 'Message in English (optional)' });
+  en.setAttribute('aria-label', `Mensaje en inglés (opcional), hasta ${BROADCAST_MAX} caracteres`);
+  const count = el('small', { class: 'muted' });
+  const warn = el('p', { class: 'error' });
+  const refresh = () => {
+    count.textContent = `${[...es.value.trim()].length}/${BROADCAST_MAX}`;
+    warn.textContent = brandWarnings(`${es.value} ${en.value}`).join(' ');
+  };
+  es.oninput = en.oninput = refresh;
+  refresh();
+  const audience = el('select', {}) as HTMLSelectElement;
+  audience.setAttribute('aria-label', 'Para quién es el mensaje');
+  audience.append(el('option', { value: 'all', textContent: 'Todos los que usan la app' }), el('option', { value: 'coach', textContent: 'Solo quien conserva el Coach antiguo (ya no se vende)' }));
+  const days = el('select', {}) as HTMLSelectElement;
+  days.setAttribute('aria-label', 'Cuántos días se muestra');
+  for (const d of [1, 3, 7]) days.append(el('option', { value: String(d), textContent: d === 1 ? '1 día' : `${d} días` }));
+  const push = el('input', { type: 'checkbox' });
+  const line = el('p', { class: 'muted' });
+  const publish = el('button', { textContent: 'Publicar mensaje' });
+  publish.onclick = async () => {
+    if (!es.value.trim()) return say(line, 'Escribe el mensaje en español.', 'error');
+    if (warn.textContent && !confirm(`${warn.textContent}\n\n¿Publicar igualmente?`)) return;
+    const who = audience.value === 'coach' ? 'quien conserva el Coach antiguo' : 'todos los que usan la app';
+    if (!confirm(`¿Publicar el mensaje para ${who} durante ${days.value === '1' ? '1 día' : `${days.value} días`}${push.checked ? ', con notificación' : ''}?`)) return;
+    publish.disabled = true;
+    const r = await call<{ message: Broadcast }>('broadcasts:create', { textEs: es.value, textEn: en.value, audience: audience.value, days: Number(days.value), push: push.checked });
+    publish.disabled = false;
+    if (!r) return say(line, error, 'error');
+    announce('Mensaje publicado.');
+    void renderMain();
+  };
+  const list = el('div', {});
+  for (const m of res?.messages ?? []) {
+    const del = m.status === 'active' ? el('button', { class: 'ghost', textContent: 'Borrar' }) : null;
+    if (del) {
+      del.setAttribute('aria-label', `Borrar el mensaje «${m.textEs.slice(0, 40)}»`);
+      del.onclick = async () => {
+        if (!confirm('¿Borrar este mensaje? La app deja de mostrarlo enseguida.')) return;
+        del.disabled = true;
+        if (!(await call('broadcasts:delete', m.id))) return say(line, error, 'error');
+        announce('Mensaje borrado.');
+        void renderMain();
+      };
+    }
+    const pushLine = m.push ? ` · notificación: ${m.pushSent} enviadas${m.pushFailed ? `, ${m.pushFailed} fallidas` : ''}` : '';
+    list.append(el('div', { class: 'msg wide' },
+      el('strong', { textContent: `${BROADCAST_STATUS[m.status]} · ${BROADCAST_AUDIENCE[m.audience]}` }),
+      el('p', { textContent: m.textEs }),
+      m.textEn ? el('p', { class: 'muted', textContent: m.textEn }) : null,
+      el('small', { class: 'muted', textContent: `Publicado ${when(Date.parse(m.createdAt))} · hasta ${when(Date.parse(m.expiresAt))}${pushLine}` }),
+      del,
+    ));
+  }
+  if (res && !res.messages.length) list.append(el('p', { class: 'muted', textContent: 'Todavía no hay mensajes.' }));
+  const back = el('button', { class: 'ghost', textContent: '← Clientes' });
+  back.onclick = () => {
+    section = 'clients';
+    void renderMain();
+  };
+  return el('section', { class: 'chat' },
+    el('header', {}, el('h2', { textContent: 'Mensajes para todos' }), el('span', { class: 'muted', textContent: 'Lo que hacía el panel web: un mensaje corto arriba en la app.' }), back),
+    el('div', { class: 'log' },
+      offNote,
+      el('label', {}, 'Español ', count), es,
+      el('label', {}, 'Inglés (opcional)'), en,
+      warn,
+      el('div', { class: 'row' }, el('label', {}, 'Para ', audience), el('label', {}, 'Se muestra ', days), el('label', {}, push, ' Enviar también una notificación')),
+      el('div', { class: 'row' }, publish),
+      line,
+      el('h2', { textContent: 'Últimos mensajes' }),
+      list,
     ),
     el('div'),
   );

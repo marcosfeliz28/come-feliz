@@ -60,6 +60,19 @@ con una frase las notas privadas, etiquetas, nombres, respuestas guardadas, revi
 - **La ventana** no carga nada de internet, no abre otras páginas (solo enlaces `https://wa.me/…` en el navegador) y solo
   pide el micrófono.
 
+## Mensajes para todos (L3-30)
+
+«📣 Mensajes para todos» hace lo que hacía el panel web `/panel`: el mensaje corto que la app muestra arriba 1, 3 o 7 días
+(y, si se elige, una notificación). Va con peticiones firmadas por la llave de la Central (`/v1/coach-app/broadcast-list`,
+`broadcast-create`, `broadcast-delete`), no con la contraseña del panel.
+
+- **Interruptor:** el mismo que `/panel`, `COACH_MESSAGES_ENABLED`. Apagado (lo normal hoy), las tres rutas responden
+  503 y la Central lo dice. **No se enciende en producción por esta pantalla**: primero se comprueba.
+- **`/panel` se queda** como está, detrás de su interruptor, hasta comprobar en la PC esta pantalla. Pasos para darla
+  por buena, con el servidor de pruebas y el interruptor encendido allí: publicar un mensaje sin notificación, verlo en
+  la app, verlo en la lista de la Central y en `/panel`, borrarlo y comprobar que la app deja de mostrarlo. Solo entonces,
+  en otro cambio, se apaga `/panel`.
+
 ## Mantener Electron al día (L3-42)
 
 **Una revisión al mes**, la primera semana: `npm run check:electron` avisa si hay una versión con arreglos o si la

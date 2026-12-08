@@ -65,6 +65,7 @@ import { handleCredits } from "./routes/credits";
 import { handleCoachIntake, handleCoachPlanLimit, handleCoachServiceCoach, handleCoachServiceHistory, handleCoachServices, handleCoachServiceStatus, handlePlansIntake } from "./routes/intake";
 import { handlePlansActivate, handlePlansDelete, handlePlansEvents, handlePlansPause, handlePlansCapacity, handlePlansReleaseHold, handlePlansResume, handlePlansSync } from "./routes/plans";
 import { handleCreateMessage, handleDeleteMessage, handleListMessages } from "./routes/panel";
+import { handleCoachBroadcastCreate, handleCoachBroadcastDelete, handleCoachBroadcastList } from "./routes/coachBroadcasts";
 import { handleProduct } from "./routes/products";
 import { handleSession } from "./routes/session";
 import { handleRevenueCatWebhook } from "./routes/webhooks";
@@ -172,6 +173,10 @@ const router = new Router<Env>()
   .post("/v1/coach-app/service-coach", (req, env) => handleCoachServiceCoach(req, env))
   .post("/v1/coach-app/service-history", (req, env) => handleCoachServiceHistory(req, env))
   .post("/v1/coach-app/plan-limit", (req, env) => handleCoachPlanLimit(req, env))
+  // L3-30: the coach messages of /panel, from the Central (signed; off with COACH_MESSAGES_ENABLED, like /panel).
+  .post("/v1/coach-app/broadcast-list", (req, env) => handleCoachBroadcastList(req, env))
+  .post("/v1/coach-app/broadcast-create", (req, env, ctx) => handleCoachBroadcastCreate(req, env, ctx))
+  .post("/v1/coach-app/broadcast-delete", (req, env) => handleCoachBroadcastDelete(req, env))
   .post("/v1/coach-app/assistant/draft", (req, env) => handleAssistantDraft(req, env))
   .post("/v1/coach-app/assistant/summary", (req, env) => handleAssistantSummary(req, env))
   .post("/v1/coach-app/assistant/classify", (req, env) => handleAssistantClassify(req, env))

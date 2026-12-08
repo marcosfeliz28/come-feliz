@@ -54,7 +54,14 @@ export async function handleCreateMessage(
   ctx: ExecutionContext,
   deps: PanelDeps = {},
 ): Promise<Response> {
-  const body = await readJsonBody(request, MAX_BODY_BYTES);
+  return createMessageFromBody(await readJsonBody(request, MAX_BODY_BYTES), env, ctx, deps);
+}
+
+/**
+ * Checks and saves one coach message from its JSON body (and sends its push after the answer). Shared by /panel and by
+ * the Central's signed route (routes/coachBroadcasts.ts, L3-30), so both accept exactly the same messages.
+ */
+export async function createMessageFromBody(body: unknown, env: Env, ctx: ExecutionContext, deps: PanelDeps = {}): Promise<Response> {
   if (!isRecord(body)) return errorResponse(400, "bad_request", "Datos no válidos.");
 
   const textEs = cleanMessageText(body.textEs);

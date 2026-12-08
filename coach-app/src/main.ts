@@ -661,6 +661,34 @@ function registerIpc(): void {
     return { reviewedSeq };
   });
 
+  // L3-30: the coach messages for everyone, from the Central instead of /panel (off on the server until it is switched on).
+  const broadcastsOnly = async <T>(fn: () => Promise<T>, listing = false): Promise<T> => {
+    try {
+      return await fn();
+    } catch (e) {
+      if (e instanceof ServerError && e.code === 'not_enabled') throw new Error('Los mensajes para todos están apagados en el servidor (COACH_MESSAGES_ENABLED).');
+      // Only the list says «no route»: a 404 on delete is «Mensaje no encontrado», said as the server says it.
+      if (listing && e instanceof ServerError && e.status === 404) throw new Error('El servidor todavía no tiene esta función. Usa el panel web mientras tanto.');
+      throw e;
+    }
+  };
+  handle('broadcasts:list', () => broadcastsOnly(() => needClient().broadcasts(), true));
+  handle('broadcasts:create', (raw: unknown) =>
+    broadcastsOnly(async () => {
+      const b = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
+      if (!isText(b.textEs, 1000) || (b.textEn !== null && b.textEn !== undefined && typeof b.textEn !== 'string')) throw new Error('Escribe el mensaje en español.');
+      if (b.audience !== 'all' && b.audience !== 'coach') throw new Error('Elige para quién es el mensaje.');
+      if (b.days !== 1 && b.days !== 3 && b.days !== 7) throw new Error('Elige cuántos días se muestra: 1, 3 o 7.');
+      return needClient().createBroadcast({ textEs: b.textEs, textEn: typeof b.textEn === 'string' && b.textEn.trim() ? b.textEn : null, audience: b.audience, days: b.days, push: b.push === true });
+    }),
+  );
+  handle('broadcasts:delete', (id: unknown) =>
+    broadcastsOnly(async () => {
+      if (!isText(id, 64)) throw new Error('Mensaje no válido.');
+      return needClient().deleteBroadcast(id);
+    }),
+  );
+
   handle('replies:list', async () => settings.replies);
 
   handle('replies:save', async (list: unknown) => {
