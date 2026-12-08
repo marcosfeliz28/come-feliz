@@ -2862,6 +2862,43 @@ export const en: Translation = {
       locale: 'en',
     },
   },
+  // L2-22: «Before you change phones» (src/app/new-phone.tsx).
+  newPhone: {
+    title: 'Before you change phones',
+    subtitle: 'Four steps to take what is yours. Each one says where it stands on this phone.',
+    open: 'Before you change phones',
+    openHint: 'Backup, progress photos, plan PDF and account',
+    step: '{{n}}. {{title}}',
+    backup: {
+      title: 'Save a backup',
+      why: 'It carries your diary, profile, goals and routines. Keep it somewhere you can open on the new phone.',
+      done: 'You prepared a backup on {{date}}. If you logged anything since, save another one.',
+      todo: 'You haven’t prepared a backup on this phone yet.',
+      action: 'Go to Settings › Save device backup',
+    },
+    photos: {
+      title: 'Save your progress photos',
+      why: 'They are not in the backup: they stay on this phone only.',
+      none: 'You have no progress photos: nothing to save.',
+      todo_one: 'You have 1 progress photo. Save it to your gallery or files.',
+      todo_other: 'You have {{count}} progress photos. Save them to your gallery or files.',
+      action: 'Open my progress photos',
+    },
+    plan: {
+      title: 'Download your plan’s PDF',
+      why: 'So you have your plan at hand while you set up the new phone.',
+      none: 'You have no plan with a coach on this account: nothing to download.',
+      todo: 'Download it from My plan. The app can’t tell whether you already saved it.',
+      action: 'Open My plan',
+    },
+    account: {
+      title: 'Link your account',
+      why: 'With the same account you get back your purchases, AI photos, challenges and plans. The diary comes back with the backup.',
+      done: 'Your account is linked with {{provider}}. On the new phone, sign in with the same one.',
+      todo: 'You haven’t linked an account on this phone yet.',
+      action: 'Link in Settings',
+    },
+  },
   // L2-23: the challenge card on Today (the day's tip is the 8:00 notification's: not repeated).
   retoToday: {
     title: 'Day {{day}} of your challenge',

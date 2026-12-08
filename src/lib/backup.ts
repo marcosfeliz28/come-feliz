@@ -51,6 +51,8 @@ export const DEVICE_ONLY_KV = new Set([
   'checkinDraft',
   // The routine being done and its rest between sets (src/lib/restTimer.ts, L2-05): this phone's moment, never a backup's.
   'routineRun',
+  // The day this phone last prepared a device backup (src/lib/newPhone.ts, L2-22): about this phone, never restored.
+  'lastBackupShared',
   // A challenge/plan paid in the store whose server confirmation is still pending (plan-eligibility.tsx).
   'planPurchasePending',
 ]);

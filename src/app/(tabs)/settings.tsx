@@ -6,6 +6,7 @@ import { Alert, Pressable, View, type ScrollView } from 'react-native';
 import { Text } from '../../components/typography';
 
 import { AccountCard } from '../../components/AccountCard';
+import { LAST_BACKUP_KV } from '../../lib/newPhone';
 import { SettingsBack } from '../../components/areaHeader';
 import { SettingsHeroLight, SettingsPhotoBand, SettingsRow, SettingsSection, SystemSettingRow } from '../../components/ajustesEditorial';
 import { EdBrand, EdScreen, EdTitle, ED } from '../../components/editorial';
@@ -149,6 +150,8 @@ export default function SettingsScreen() {
         if (!deviceDataToolsPolicy().available) return false;
         try {
           await shareTextFile(`comefeliz-respaldo-${todayKey()}.json`, JSON.stringify(backup), 'application/json', t('settings.exportBackup'));
+          // L2-22: «Antes de cambiar de teléfono» says the day a backup was last prepared here.
+          void kvSet(LAST_BACKUP_KV, todayKey()).catch(() => undefined);
           return true;
         } catch (e) {
           console.warn(e);
@@ -675,6 +678,8 @@ export default function SettingsScreen() {
             />
           </>
         )}
+        <Divider />
+        <ListRow icon="phone-portrait-outline" title={t('newPhone.open')} subtitle={t('newPhone.openHint')} onPress={() => router.push('/new-phone')} />
         <Divider />
         <ListRow
           icon="document-text-outline"

@@ -2860,6 +2860,43 @@ export const es = {
       locale: 'es',
     },
   },
+  // L2-22: «Antes de cambiar de teléfono» (src/app/new-phone.tsx).
+  newPhone: {
+    title: 'Antes de cambiar de teléfono',
+    subtitle: 'Cuatro pasos para llevarte lo tuyo. Cada uno dice cómo está en este teléfono.',
+    open: 'Antes de cambiar de teléfono',
+    openHint: 'Respaldo, fotos de progreso, PDF del plan y cuenta',
+    step: '{{n}}. {{title}}',
+    backup: {
+      title: 'Guarda un respaldo',
+      why: 'Lleva tu diario, tu perfil, tus metas y tus rutinas. Guárdalo donde lo puedas abrir en el teléfono nuevo.',
+      done: 'Preparaste un respaldo el {{date}}. Si anotaste algo después, guarda otro.',
+      todo: 'Aún no has preparado un respaldo en este teléfono.',
+      action: 'Ir a Ajustes › Guardar respaldo del dispositivo',
+    },
+    photos: {
+      title: 'Guarda tus fotos de progreso',
+      why: 'No van en el respaldo: se quedan solo en este teléfono.',
+      none: 'No tienes fotos de progreso: no hay nada que guardar.',
+      todo_one: 'Tienes 1 foto de progreso. Guárdala en tu galería o en tus archivos.',
+      todo_other: 'Tienes {{count}} fotos de progreso. Guárdalas en tu galería o en tus archivos.',
+      action: 'Abrir mis fotos de progreso',
+    },
+    plan: {
+      title: 'Descarga el PDF de tu plan',
+      why: 'Así tienes tu plan a mano mientras configuras el teléfono nuevo.',
+      none: 'No tienes un plan con coach en esta cuenta: no hay nada que descargar.',
+      todo: 'Descárgalo desde Mi plan. La app no puede saber si ya lo guardaste.',
+      action: 'Abrir Mi plan',
+    },
+    account: {
+      title: 'Vincula tu cuenta',
+      why: 'Con la misma cuenta recuperas tus compras, tus fotos con IA, tus retos y tus planes. El diario vuelve con el respaldo.',
+      done: 'Tu cuenta está vinculada con {{provider}}. En el teléfono nuevo, entra con la misma.',
+      todo: 'Aún no vinculaste una cuenta en este teléfono.',
+      action: 'Vincular en Ajustes',
+    },
+  },
   // L2-23: la tarjeta del reto en Hoy (el consejo del día es el de la notificación de las 8:00: no se repite).
   retoToday: {
     title: 'Día {{day}} de tu reto',
