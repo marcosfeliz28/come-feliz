@@ -1512,6 +1512,10 @@ export const en: Translation = {
     aiConsentWithdrawBody: 'Your next photos won’t be sent to {{provider}} until you agree again. What’s already in your diary doesn’t change.',
     aiConsentWithdraw: 'Withdraw',
     adPrivacy: 'Ad privacy',
+    /** Apple 2.5.18: under the banner on iPhone; opens an email to us (or the support page if mail can't open). */
+    reportAd: 'Report this ad',
+    reportAdSubject: 'Report an ad',
+    reportAdBody: 'Tell us what the ad showed and when you saw it. No need to send screenshots with your own data.',
     version: 'Version {{version}}',
     shareError: 'The file couldn’t be shared.',
     fontCredit: 'Typefaces: Source Serif 4 (titles) and IBM Plex Sans (text), under the SIL Open Font License 1.1.',

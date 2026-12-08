@@ -1510,6 +1510,10 @@ export const es = {
     aiConsentWithdrawBody: 'Tus próximas fotos no se enviarán a {{provider}} hasta que vuelvas a aceptar. Lo que ya está en tu diario no cambia.',
     aiConsentWithdraw: 'Retirar',
     adPrivacy: 'Privacidad de anuncios',
+    /** Apple 2.5.18: under the banner on iPhone; opens an email to us (or the support page if mail can't open). */
+    reportAd: 'Reportar este anuncio',
+    reportAdSubject: 'Reportar un anuncio',
+    reportAdBody: 'Cuéntanos qué mostraba el anuncio y cuándo lo viste. No hace falta enviar capturas con datos tuyos.',
     version: 'Versión {{version}}',
     shareError: 'No se pudo compartir el archivo.',
     fontCredit: 'Tipografías: Source Serif 4 (títulos) e IBM Plex Sans (texto), con licencia SIL Open Font License 1.1.',
