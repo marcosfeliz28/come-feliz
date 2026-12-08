@@ -31,6 +31,7 @@ export const LOCAL_NUTRIENTS: Record<string, QualityNutrients> = {
   'b-clara-huevo': { fiber: 0, sugar: 0.71, sodium: 281, satFat: 0, vitA: 0, vitC: 0, calcium: 7, iron: 0.08, magnesium: 11, potassium: 163 },
   'b-huevos-revueltos': { fiber: 0, sugar: 1.39, sodium: 145, satFat: 3.33, vitA: 161, vitC: 0, calcium: 66, iron: 1.31, magnesium: 11, potassium: 132 },
   'b-pechuga-plancha': { fiber: 0, sugar: 0, sodium: 74, satFat: 1.01, vitA: 6, vitC: 0, calcium: 15, iron: 1.04, magnesium: 29, potassium: 256 },
+  'b-pechuga-parrilla': { fiber: 0, sugar: 0, sodium: 52, satFat: 0.99, vitA: 10, vitC: 0, calcium: 5, iron: 0.45, magnesium: 34, potassium: 391 },
   'b-muslo-sin-piel': { fiber: 0, sugar: 0, sodium: 106, satFat: 2.31, vitA: 8, vitC: 0, calcium: 9, iron: 1.13, magnesium: 24, potassium: 269 },
   'b-res-magra': { fiber: 0, sugar: 0, sodium: 59, satFat: 3.53, vitA: 2, vitC: 0, calcium: 6, iron: 2.34, magnesium: 26, potassium: 318 },
   'b-carne-molida-80-20': { fiber: 0, sugar: 0, sodium: 91, satFat: 6.55, vitA: 3, vitC: 0, calcium: 28, iron: 2.78, magnesium: 23, potassium: 380 },

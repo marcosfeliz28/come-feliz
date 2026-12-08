@@ -19,7 +19,7 @@ Topes nuevos por 100 g, después del corte de proteínas y de los topes de grupo
 
 ## Resumen
 
-- Alimentos revisados: **13739** (187 de la app + lista genérica completa).
+- Alimentos revisados: **13740** (188 de la app + lista genérica completa).
 - Cambian: **361** (por sodio: 97; por grasa saturada: 264; otros motivos: 0).
 - En la lista de la app: 1. Genéricas preferidas (las que salen primero al buscar): 351.
 

@@ -960,6 +960,18 @@ export const LOCAL_FOODS: LocalFood[] = [
     servings: [sv('1 filete', '1 fillet', 120), sv('1 pechuga entera', '1 whole breast', 170)],
   },
   {
+    // L3-09 (owner, 8 Dec 2026): the chicken alternative to roast turkey in the 28-day templates. Values of USDA FDC 171534
+    // (SR Legacy, NDB 05747: breast, skinless, boneless, meat only, cooked, grilled), as in base-nutricional/. The older
+    // record above keeps its data (USDA 171477, roasted) so nothing logged before changes.
+    id: 'b-pechuga-parrilla',
+    name: { es: 'Pechuga de pollo a la plancha, sin piel', en: 'Grilled skinless chicken breast' },
+    aliases: ['pechuga a la parrilla', 'pollo a la parrilla'],
+    category: 'protein',
+    per100g: { kcal: 151, protein: 30.54, carbs: 0, fat: 3.17, fiber: 0, sugar: 0, sodium: 52 },
+    source: 'usda:171534',
+    servings: [sv('1 filete', '1 fillet', 120)],
+  },
+  {
     id: 'b-muslo-sin-piel',
     name: { es: 'Muslo de pollo sin piel', en: 'Skinless chicken thigh' },
     aliases: ['muslo', 'contramuslo', 'cadera de pollo', 'chicken thigh'],

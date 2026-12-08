@@ -7,6 +7,7 @@
  * Read on demand (require inside the function), so no phone screen carries the 0.6 MB of JSON: only the Central and the tests
  * import this module.
  */
+import { RETO_ALTERNATIVE_TEXT } from '../data/retoAlternatives';
 import { parsePlanContent, type PlanContent } from './planContent';
 import type { ServiceLine } from './serviceCatalog';
 
@@ -69,16 +70,30 @@ export function templatesFor(line: ServiceLine | string | null | undefined, week
 /** The daily totals sentence of a template's day note (ES «Totales diarios aproximados: …», EN «Estimated daily totals: …»). */
 const TOTALS = /(?:Totales diarios aproximados|Estimated daily totals):[^\n]*?(?:Grasa|Fat) [\d.,]+ g\./;
 
+/** The first words of each L3-09 alternative line of a day note (src/data/retoAlternatives.ts), in both languages. */
+const ALT_STARTS = (['es', 'en'] as const).flatMap((l) => [RETO_ALTERNATIVE_TEXT.line[l], RETO_ALTERNATIVE_TEXT.lineVoluntary[l]].map((t) => t.split('{from}')[0]!));
+
+/** Whether a line of a day note is an L3-09 alternative or its notice: it belongs to the meals, not to the routine. */
+export function isAlternativeNoteLine(line: string): boolean {
+  const l = line.trim();
+  return l === RETO_ALTERNATIVE_TEXT.notice.es || l === RETO_ALTERNATIVE_TEXT.notice.en || ALT_STARTS.some((s) => l.startsWith(s));
+}
+
 /**
- * Only one part of a template: «diet» keeps the meals and the daily totals; «routine» keeps the exercises and the day's
- * training note, without the meals or their totals (a rest day keeps its note). «full» is the template as it is.
+ * Only one part of a template: «diet» keeps the meals, the daily totals and the food alternatives (L3-09); «routine» keeps
+ * the exercises and the day's training note, without the meals, their totals or alternatives (a rest day keeps its note).
+ * «full» is the template as it is.
  */
 export function templatePart(plan: PlanContent, part: PlanTemplatePart): PlanContent {
   if (part === 'full') return plan;
   const days = plan.days.map((d) => {
     const totals = d.note?.match(TOTALS)?.[0] ?? '';
-    if (part === 'diet') return { label: d.label, ...(d.meals?.length ? { meals: d.meals } : {}), ...(totals ? { note: totals } : {}) };
-    const rest = (d.note ?? '').replace(TOTALS, '').replace(/\s+\n|\n\s+/g, '\n').trim();
+    const lines = (d.note ?? '').replace(TOTALS, '').split('\n');
+    if (part === 'diet') {
+      const note = [totals, ...lines.filter(isAlternativeNoteLine).map((l) => l.trim())].filter(Boolean).join('\n');
+      return { label: d.label, ...(d.meals?.length ? { meals: d.meals } : {}), ...(note ? { note } : {}) };
+    }
+    const rest = lines.filter((l) => !isAlternativeNoteLine(l)).join('\n').replace(/\s+\n|\n\s+/g, '\n').trim();
     return { label: d.label, ...(d.exercises?.length ? { exercises: d.exercises } : {}), ...(rest ? { note: rest } : {}) };
   });
   return parsePlanContent({ ...plan, notes: undefined, ...partNotes(plan.notes, part), days });

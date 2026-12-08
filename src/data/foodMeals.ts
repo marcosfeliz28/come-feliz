@@ -124,6 +124,7 @@ const BY_ID: Record<string, readonly Tag[]> = {
   'b-clara-huevo': ['B', 'D'],
   'b-huevos-revueltos': ['B', 'D'],
   'b-pechuga-plancha': ['L', 'D'],
+  'b-pechuga-parrilla': ['L', 'D'],
   'b-muslo-sin-piel': ['L', 'D'],
   'b-res-magra': ['L', 'D'],
   'b-carne-molida-80-20': ['L', 'D'],

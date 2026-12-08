@@ -7,7 +7,7 @@
  "days": [
   {
    "label": "Week 1 · Monday",
-   "note": "Estimated daily totals: 1774 kcal · Protein 136.6 g · Carbs 205.5 g · Fat 47.9 g.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
+   "note": "Estimated daily totals: 1774 kcal · Protein 136.6 g · Carbs 205.5 g · Fat 47.9 g.\nAlternative to Almonds 10 g: Unsalted roasted peanuts 10 g. Don’t use peanuts if you have a peanut allergy.\nOptional alternative to Baked salmon 130 g: Grilled tilapia 114 g and Avocado 98 g.\nIf you can’t find it, check the alternative. The serving and nutrition values may differ.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
    "meals": [
     {
      "name": "Breakfast",
@@ -124,7 +124,7 @@
   },
   {
    "label": "Week 1 · Tuesday",
-   "note": "Estimated daily totals: 1700 kcal · Protein 115.6 g · Carbs 210.7 g · Fat 49.8 g.\nRecovery. Optional easy walk as tolerated; not a strength session.",
+   "note": "Estimated daily totals: 1700 kcal · Protein 115.6 g · Carbs 210.7 g · Fat 49.8 g.\nOptional alternative to Baked salmon 120 g: Grilled tilapia 105 g and Avocado 90 g.\nIf you can’t find it, check the alternative. The serving and nutrition values may differ.\nRecovery. Optional easy walk as tolerated; not a strength session.",
    "meals": [
     {
      "name": "Breakfast",
@@ -409,7 +409,7 @@
   },
   {
    "label": "Week 1 · Friday",
-   "note": "Estimated daily totals: 1770 kcal · Protein 130.1 g · Carbs 204.7 g · Fat 53.3 g.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
+   "note": "Estimated daily totals: 1770 kcal · Protein 130.1 g · Carbs 204.7 g · Fat 53.3 g.\nAlternative to Strawberries 140 g: Papaya 98 g.\nAlternative to Roast turkey breast 140 g: Grilled skinless chicken breast 138 g.\nIf you can’t find it, check the alternative. The serving and nutrition values may differ.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
    "meals": [
     {
      "name": "Breakfast",
@@ -616,7 +616,7 @@
   },
   {
    "label": "Week 1 · Sunday",
-   "note": "Estimated daily totals: 1700 kcal · Protein 127.6 g · Carbs 200.9 g · Fat 46.6 g.\nRest. Resume on the next planned strength day.",
+   "note": "Estimated daily totals: 1700 kcal · Protein 127.6 g · Carbs 200.9 g · Fat 46.6 g.\nAlternative to Strawberries 135 g: Papaya 95 g.\nAlternative to Almonds 10 g: Unsalted roasted peanuts 10 g. Don’t use peanuts if you have a peanut allergy.\nIf you can’t find it, check the alternative. The serving and nutrition values may differ.\nRest. Resume on the next planned strength day.",
    "meals": [
     {
      "name": "Breakfast",
@@ -819,7 +819,7 @@
   },
   {
    "label": "Week 2 · Tuesday",
-   "note": "Estimated daily totals: 1728 kcal · Protein 121.1 g · Carbs 198.5 g · Fat 53.2 g.\nRecovery. Optional easy walk as tolerated; not a strength session.",
+   "note": "Estimated daily totals: 1728 kcal · Protein 121.1 g · Carbs 198.5 g · Fat 53.2 g.\nAlternative to Almonds 10 g: Unsalted roasted peanuts 10 g. Don’t use peanuts if you have a peanut allergy.\nIf you can’t find it, check the alternative. The serving and nutrition values may differ.\nRecovery. Optional easy walk as tolerated; not a strength session.",
    "meals": [
     {
      "name": "Breakfast",
@@ -901,7 +901,7 @@
   },
   {
    "label": "Week 2 · Wednesday",
-   "note": "Estimated daily totals: 1816 kcal · Protein 133.7 g · Carbs 240.3 g · Fat 42 g.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
+   "note": "Estimated daily totals: 1816 kcal · Protein 133.7 g · Carbs 240.3 g · Fat 42 g.\nAlternative to Roast turkey breast 140 g: Grilled skinless chicken breast 138 g.\nIf you can’t find it, check the alternative. The serving and nutrition values may differ.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
    "meals": [
     {
      "name": "Breakfast",
@@ -1108,7 +1108,7 @@
   },
   {
    "label": "Week 2 · Friday",
-   "note": "Estimated daily totals: 1800 kcal · Protein 140 g · Carbs 215.6 g · Fat 44.9 g.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
+   "note": "Estimated daily totals: 1800 kcal · Protein 140 g · Carbs 215.6 g · Fat 44.9 g.\nAlternative to Strawberries 140 g: Papaya 98 g.\nAlternative to Almonds 20 g: Unsalted roasted peanuts 20 g. Don’t use peanuts if you have a peanut allergy.\nIf you can’t find it, check the alternative. The serving and nutrition values may differ.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
    "meals": [
     {
      "name": "Breakfast",
@@ -1397,7 +1397,7 @@
   },
   {
    "label": "Week 3 · Monday",
-   "note": "Estimated daily totals: 1812 kcal · Protein 137.1 g · Carbs 212.5 g · Fat 50 g.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
+   "note": "Estimated daily totals: 1812 kcal · Protein 137.1 g · Carbs 212.5 g · Fat 50 g.\nAlternative to Roast turkey breast 130 g: Grilled skinless chicken breast 128 g.\nIf you can’t find it, check the alternative. The serving and nutrition values may differ.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
    "meals": [
     {
      "name": "Breakfast",
@@ -1600,7 +1600,7 @@
   },
   {
    "label": "Week 3 · Wednesday",
-   "note": "Estimated daily totals: 1824 kcal · Protein 116.7 g · Carbs 230.9 g · Fat 52.4 g.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
+   "note": "Estimated daily totals: 1824 kcal · Protein 116.7 g · Carbs 230.9 g · Fat 52.4 g.\nAlternative to Strawberries 140 g: Papaya 98 g.\nIf you can’t find it, check the alternative. The serving and nutrition values may differ.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
    "meals": [
     {
      "name": "Breakfast",
@@ -1717,7 +1717,7 @@
   },
   {
    "label": "Week 3 · Thursday",
-   "note": "Estimated daily totals: 1783 kcal · Protein 119.7 g · Carbs 216 g · Fat 53.2 g.\nRecovery. Optional easy walk as tolerated; not a strength session.",
+   "note": "Estimated daily totals: 1783 kcal · Protein 119.7 g · Carbs 216 g · Fat 53.2 g.\nAlternative to Strawberries 130 g: Papaya 91 g.\nIf you can’t find it, check the alternative. The serving and nutrition values may differ.\nRecovery. Optional easy walk as tolerated; not a strength session.",
    "meals": [
     {
      "name": "Breakfast",
@@ -1803,7 +1803,7 @@
   },
   {
    "label": "Week 3 · Friday",
-   "note": "Estimated daily totals: 1816 kcal · Protein 135.7 g · Carbs 208 g · Fat 53.9 g.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
+   "note": "Estimated daily totals: 1816 kcal · Protein 135.7 g · Carbs 208 g · Fat 53.9 g.\nAlternative to Roast turkey breast 150 g: Grilled skinless chicken breast 148 g.\nIf you can’t find it, check the alternative. The serving and nutrition values may differ.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
    "meals": [
     {
      "name": "Breakfast",
@@ -1920,7 +1920,7 @@
   },
   {
    "label": "Week 3 · Saturday",
-   "note": "Estimated daily totals: 1772 kcal · Protein 155.5 g · Carbs 199.3 g · Fat 43.1 g.\nRecovery. Optional easy walk as tolerated; not a strength session.",
+   "note": "Estimated daily totals: 1772 kcal · Protein 155.5 g · Carbs 199.3 g · Fat 43.1 g.\nAlternative to Roast turkey breast 155 g: Grilled skinless chicken breast 153 g.\nAlternative to Almonds 20 g: Unsalted roasted peanuts 20 g. Don’t use peanuts if you have a peanut allergy.\nIf you can’t find it, check the alternative. The serving and nutrition values may differ.\nRecovery. Optional easy walk as tolerated; not a strength session.",
    "meals": [
     {
      "name": "Breakfast",
@@ -2006,7 +2006,7 @@
   },
   {
    "label": "Week 3 · Sunday",
-   "note": "Estimated daily totals: 1750 kcal · Protein 145.5 g · Carbs 213.6 g · Fat 40.8 g.\nRest. Resume on the next planned strength day.",
+   "note": "Estimated daily totals: 1750 kcal · Protein 145.5 g · Carbs 213.6 g · Fat 40.8 g.\nAlternative to Almonds 10 g: Unsalted roasted peanuts 10 g. Don’t use peanuts if you have a peanut allergy.\nIf you can’t find it, check the alternative. The serving and nutrition values may differ.\nRest. Resume on the next planned strength day.",
    "meals": [
     {
      "name": "Breakfast",
@@ -2096,7 +2096,7 @@
   },
   {
    "label": "Week 4 · Monday",
-   "note": "Estimated daily totals: 1778 kcal · Protein 136.8 g · Carbs 207.9 g · Fat 48 g.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
+   "note": "Estimated daily totals: 1778 kcal · Protein 136.8 g · Carbs 207.9 g · Fat 48 g.\nAlternative to Strawberries 130 g: Papaya 91 g.\nAlternative to Almonds 15 g: Unsalted roasted peanuts 15 g. Don’t use peanuts if you have a peanut allergy.\nIf you can’t find it, check the alternative. The serving and nutrition values may differ.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
    "meals": [
     {
      "name": "Breakfast",
@@ -2213,7 +2213,7 @@
   },
   {
    "label": "Week 4 · Tuesday",
-   "note": "Estimated daily totals: 1705 kcal · Protein 117.7 g · Carbs 202.8 g · Fat 51.3 g.\nRecovery. Optional easy walk as tolerated; not a strength session.",
+   "note": "Estimated daily totals: 1705 kcal · Protein 117.7 g · Carbs 202.8 g · Fat 51.3 g.\nAlternative to Roast turkey breast 150 g: Grilled skinless chicken breast 148 g.\nIf you can’t find it, check the alternative. The serving and nutrition values may differ.\nRecovery. Optional easy walk as tolerated; not a strength session.",
    "meals": [
     {
      "name": "Breakfast",
@@ -2299,7 +2299,7 @@
   },
   {
    "label": "Week 4 · Wednesday",
-   "note": "Estimated daily totals: 1787 kcal · Protein 143.6 g · Carbs 193.9 g · Fat 51.8 g.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
+   "note": "Estimated daily totals: 1787 kcal · Protein 143.6 g · Carbs 193.9 g · Fat 51.8 g.\nAlternative to Roast turkey breast 155 g: Grilled skinless chicken breast 153 g.\nIf you can’t find it, check the alternative. The serving and nutrition values may differ.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
    "meals": [
     {
      "name": "Breakfast",
@@ -2416,7 +2416,7 @@
   },
   {
    "label": "Week 4 · Thursday",
-   "note": "Estimated daily totals: 1746 kcal · Protein 151.9 g · Carbs 195.3 g · Fat 43.3 g.\nRecovery. Optional easy walk as tolerated; not a strength session.",
+   "note": "Estimated daily totals: 1746 kcal · Protein 151.9 g · Carbs 195.3 g · Fat 43.3 g.\nAlternative to Almonds 10 g: Unsalted roasted peanuts 10 g. Don’t use peanuts if you have a peanut allergy.\nIf you can’t find it, check the alternative. The serving and nutrition values may differ.\nRecovery. Optional easy walk as tolerated; not a strength session.",
    "meals": [
     {
      "name": "Breakfast",
@@ -2506,7 +2506,7 @@
   },
   {
    "label": "Week 4 · Friday",
-   "note": "Estimated daily totals: 1765 kcal · Protein 131.8 g · Carbs 223.1 g · Fat 45.3 g.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
+   "note": "Estimated daily totals: 1765 kcal · Protein 131.8 g · Carbs 223.1 g · Fat 45.3 g.\nAlternative to Almonds 10 g: Unsalted roasted peanuts 10 g. Don’t use peanuts if you have a peanut allergy.\nOptional alternative to Baked salmon 145 g: Grilled tilapia 127 g and Avocado 109 g.\nIf you can’t find it, check the alternative. The serving and nutrition values may differ.\nStrength: rest between sets as listed. Keep effort controlled; end a set if you lose form.",
    "meals": [
     {
      "name": "Breakfast",
@@ -2709,7 +2709,7 @@
   },
   {
    "label": "Week 4 · Sunday",
-   "note": "Estimated daily totals: 1713 kcal · Protein 116.9 g · Carbs 195.8 g · Fat 54.8 g.\nRest. Resume on the next planned strength day.",
+   "note": "Estimated daily totals: 1713 kcal · Protein 116.9 g · Carbs 195.8 g · Fat 54.8 g.\nOptional alternative to Baked salmon 120 g: Grilled tilapia 105 g and Avocado 90 g.\nIf you can’t find it, check the alternative. The serving and nutrition values may differ.\nRest. Resume on the next planned strength day.",
    "meals": [
     {
      "name": "Breakfast",

@@ -7,7 +7,7 @@
  "days": [
   {
    "label": "Semana 1 · Lunes",
-   "note": "Totales diarios aproximados: 1774 kcal · Proteína 136,6 g · Carbohidratos 205,5 g · Grasa 47,9 g.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
+   "note": "Totales diarios aproximados: 1774 kcal · Proteína 136,6 g · Carbohidratos 205,5 g · Grasa 47,9 g.\nAlternativa a Almendras 10 g: Maní tostado sin sal 10 g. No uses maní si tienes alergia al maní.\nAlternativa voluntaria a Salmón al horno 130 g: Tilapia a la plancha 114 g y Aguacate 98 g.\nSi no lo consigues, revisa la alternativa. La porción y los valores pueden cambiar.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
    "meals": [
     {
      "name": "Desayuno",
@@ -124,7 +124,7 @@
   },
   {
    "label": "Semana 1 · Martes",
-   "note": "Totales diarios aproximados: 1700 kcal · Proteína 115,6 g · Carbohidratos 210,7 g · Grasa 49,8 g.\nRecuperación. Opcional: caminata suave según tolerancia; no es una sesión de fuerza.",
+   "note": "Totales diarios aproximados: 1700 kcal · Proteína 115,6 g · Carbohidratos 210,7 g · Grasa 49,8 g.\nAlternativa voluntaria a Salmón al horno 120 g: Tilapia a la plancha 105 g y Aguacate 90 g.\nSi no lo consigues, revisa la alternativa. La porción y los valores pueden cambiar.\nRecuperación. Opcional: caminata suave según tolerancia; no es una sesión de fuerza.",
    "meals": [
     {
      "name": "Desayuno",
@@ -409,7 +409,7 @@
   },
   {
    "label": "Semana 1 · Viernes",
-   "note": "Totales diarios aproximados: 1770 kcal · Proteína 130,1 g · Carbohidratos 204,7 g · Grasa 53,3 g.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
+   "note": "Totales diarios aproximados: 1770 kcal · Proteína 130,1 g · Carbohidratos 204,7 g · Grasa 53,3 g.\nAlternativa a Fresas 140 g: Lechosa 98 g.\nAlternativa a Pechuga de pavo asada 140 g: Pechuga de pollo a la plancha, sin piel 138 g.\nSi no lo consigues, revisa la alternativa. La porción y los valores pueden cambiar.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
    "meals": [
     {
      "name": "Desayuno",
@@ -616,7 +616,7 @@
   },
   {
    "label": "Semana 1 · Domingo",
-   "note": "Totales diarios aproximados: 1700 kcal · Proteína 127,6 g · Carbohidratos 200,9 g · Grasa 46,6 g.\nDescanso. Retoma el entrenamiento en el próximo día de fuerza.",
+   "note": "Totales diarios aproximados: 1700 kcal · Proteína 127,6 g · Carbohidratos 200,9 g · Grasa 46,6 g.\nAlternativa a Fresas 135 g: Lechosa 95 g.\nAlternativa a Almendras 10 g: Maní tostado sin sal 10 g. No uses maní si tienes alergia al maní.\nSi no lo consigues, revisa la alternativa. La porción y los valores pueden cambiar.\nDescanso. Retoma el entrenamiento en el próximo día de fuerza.",
    "meals": [
     {
      "name": "Desayuno",
@@ -819,7 +819,7 @@
   },
   {
    "label": "Semana 2 · Martes",
-   "note": "Totales diarios aproximados: 1728 kcal · Proteína 121,1 g · Carbohidratos 198,5 g · Grasa 53,2 g.\nRecuperación. Opcional: caminata suave según tolerancia; no es una sesión de fuerza.",
+   "note": "Totales diarios aproximados: 1728 kcal · Proteína 121,1 g · Carbohidratos 198,5 g · Grasa 53,2 g.\nAlternativa a Almendras 10 g: Maní tostado sin sal 10 g. No uses maní si tienes alergia al maní.\nSi no lo consigues, revisa la alternativa. La porción y los valores pueden cambiar.\nRecuperación. Opcional: caminata suave según tolerancia; no es una sesión de fuerza.",
    "meals": [
     {
      "name": "Desayuno",
@@ -901,7 +901,7 @@
   },
   {
    "label": "Semana 2 · Miércoles",
-   "note": "Totales diarios aproximados: 1816 kcal · Proteína 133,7 g · Carbohidratos 240,3 g · Grasa 42 g.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
+   "note": "Totales diarios aproximados: 1816 kcal · Proteína 133,7 g · Carbohidratos 240,3 g · Grasa 42 g.\nAlternativa a Pechuga de pavo asada 140 g: Pechuga de pollo a la plancha, sin piel 138 g.\nSi no lo consigues, revisa la alternativa. La porción y los valores pueden cambiar.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
    "meals": [
     {
      "name": "Desayuno",
@@ -1108,7 +1108,7 @@
   },
   {
    "label": "Semana 2 · Viernes",
-   "note": "Totales diarios aproximados: 1800 kcal · Proteína 140 g · Carbohidratos 215,6 g · Grasa 44,9 g.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
+   "note": "Totales diarios aproximados: 1800 kcal · Proteína 140 g · Carbohidratos 215,6 g · Grasa 44,9 g.\nAlternativa a Fresas 140 g: Lechosa 98 g.\nAlternativa a Almendras 20 g: Maní tostado sin sal 20 g. No uses maní si tienes alergia al maní.\nSi no lo consigues, revisa la alternativa. La porción y los valores pueden cambiar.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
    "meals": [
     {
      "name": "Desayuno",
@@ -1397,7 +1397,7 @@
   },
   {
    "label": "Semana 3 · Lunes",
-   "note": "Totales diarios aproximados: 1812 kcal · Proteína 137,1 g · Carbohidratos 212,5 g · Grasa 50 g.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
+   "note": "Totales diarios aproximados: 1812 kcal · Proteína 137,1 g · Carbohidratos 212,5 g · Grasa 50 g.\nAlternativa a Pechuga de pavo asada 130 g: Pechuga de pollo a la plancha, sin piel 128 g.\nSi no lo consigues, revisa la alternativa. La porción y los valores pueden cambiar.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
    "meals": [
     {
      "name": "Desayuno",
@@ -1600,7 +1600,7 @@
   },
   {
    "label": "Semana 3 · Miércoles",
-   "note": "Totales diarios aproximados: 1824 kcal · Proteína 116,7 g · Carbohidratos 230,9 g · Grasa 52,4 g.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
+   "note": "Totales diarios aproximados: 1824 kcal · Proteína 116,7 g · Carbohidratos 230,9 g · Grasa 52,4 g.\nAlternativa a Fresas 140 g: Lechosa 98 g.\nSi no lo consigues, revisa la alternativa. La porción y los valores pueden cambiar.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
    "meals": [
     {
      "name": "Desayuno",
@@ -1717,7 +1717,7 @@
   },
   {
    "label": "Semana 3 · Jueves",
-   "note": "Totales diarios aproximados: 1783 kcal · Proteína 119,7 g · Carbohidratos 216 g · Grasa 53,2 g.\nRecuperación. Opcional: caminata suave según tolerancia; no es una sesión de fuerza.",
+   "note": "Totales diarios aproximados: 1783 kcal · Proteína 119,7 g · Carbohidratos 216 g · Grasa 53,2 g.\nAlternativa a Fresas 130 g: Lechosa 91 g.\nSi no lo consigues, revisa la alternativa. La porción y los valores pueden cambiar.\nRecuperación. Opcional: caminata suave según tolerancia; no es una sesión de fuerza.",
    "meals": [
     {
      "name": "Desayuno",
@@ -1803,7 +1803,7 @@
   },
   {
    "label": "Semana 3 · Viernes",
-   "note": "Totales diarios aproximados: 1816 kcal · Proteína 135,7 g · Carbohidratos 208 g · Grasa 53,9 g.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
+   "note": "Totales diarios aproximados: 1816 kcal · Proteína 135,7 g · Carbohidratos 208 g · Grasa 53,9 g.\nAlternativa a Pechuga de pavo asada 150 g: Pechuga de pollo a la plancha, sin piel 148 g.\nSi no lo consigues, revisa la alternativa. La porción y los valores pueden cambiar.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
    "meals": [
     {
      "name": "Desayuno",
@@ -1920,7 +1920,7 @@
   },
   {
    "label": "Semana 3 · Sábado",
-   "note": "Totales diarios aproximados: 1772 kcal · Proteína 155,5 g · Carbohidratos 199,3 g · Grasa 43,1 g.\nRecuperación. Opcional: caminata suave según tolerancia; no es una sesión de fuerza.",
+   "note": "Totales diarios aproximados: 1772 kcal · Proteína 155,5 g · Carbohidratos 199,3 g · Grasa 43,1 g.\nAlternativa a Pechuga de pavo asada 155 g: Pechuga de pollo a la plancha, sin piel 153 g.\nAlternativa a Almendras 20 g: Maní tostado sin sal 20 g. No uses maní si tienes alergia al maní.\nSi no lo consigues, revisa la alternativa. La porción y los valores pueden cambiar.\nRecuperación. Opcional: caminata suave según tolerancia; no es una sesión de fuerza.",
    "meals": [
     {
      "name": "Desayuno",
@@ -2006,7 +2006,7 @@
   },
   {
    "label": "Semana 3 · Domingo",
-   "note": "Totales diarios aproximados: 1750 kcal · Proteína 145,5 g · Carbohidratos 213,6 g · Grasa 40,8 g.\nDescanso. Retoma el entrenamiento en el próximo día de fuerza.",
+   "note": "Totales diarios aproximados: 1750 kcal · Proteína 145,5 g · Carbohidratos 213,6 g · Grasa 40,8 g.\nAlternativa a Almendras 10 g: Maní tostado sin sal 10 g. No uses maní si tienes alergia al maní.\nSi no lo consigues, revisa la alternativa. La porción y los valores pueden cambiar.\nDescanso. Retoma el entrenamiento en el próximo día de fuerza.",
    "meals": [
     {
      "name": "Desayuno",
@@ -2096,7 +2096,7 @@
   },
   {
    "label": "Semana 4 · Lunes",
-   "note": "Totales diarios aproximados: 1778 kcal · Proteína 136,8 g · Carbohidratos 207,9 g · Grasa 48 g.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
+   "note": "Totales diarios aproximados: 1778 kcal · Proteína 136,8 g · Carbohidratos 207,9 g · Grasa 48 g.\nAlternativa a Fresas 130 g: Lechosa 91 g.\nAlternativa a Almendras 15 g: Maní tostado sin sal 15 g. No uses maní si tienes alergia al maní.\nSi no lo consigues, revisa la alternativa. La porción y los valores pueden cambiar.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
    "meals": [
     {
      "name": "Desayuno",
@@ -2213,7 +2213,7 @@
   },
   {
    "label": "Semana 4 · Martes",
-   "note": "Totales diarios aproximados: 1705 kcal · Proteína 117,7 g · Carbohidratos 202,8 g · Grasa 51,3 g.\nRecuperación. Opcional: caminata suave según tolerancia; no es una sesión de fuerza.",
+   "note": "Totales diarios aproximados: 1705 kcal · Proteína 117,7 g · Carbohidratos 202,8 g · Grasa 51,3 g.\nAlternativa a Pechuga de pavo asada 150 g: Pechuga de pollo a la plancha, sin piel 148 g.\nSi no lo consigues, revisa la alternativa. La porción y los valores pueden cambiar.\nRecuperación. Opcional: caminata suave según tolerancia; no es una sesión de fuerza.",
    "meals": [
     {
      "name": "Desayuno",
@@ -2299,7 +2299,7 @@
   },
   {
    "label": "Semana 4 · Miércoles",
-   "note": "Totales diarios aproximados: 1787 kcal · Proteína 143,6 g · Carbohidratos 193,9 g · Grasa 51,8 g.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
+   "note": "Totales diarios aproximados: 1787 kcal · Proteína 143,6 g · Carbohidratos 193,9 g · Grasa 51,8 g.\nAlternativa a Pechuga de pavo asada 155 g: Pechuga de pollo a la plancha, sin piel 153 g.\nSi no lo consigues, revisa la alternativa. La porción y los valores pueden cambiar.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
    "meals": [
     {
      "name": "Desayuno",
@@ -2416,7 +2416,7 @@
   },
   {
    "label": "Semana 4 · Jueves",
-   "note": "Totales diarios aproximados: 1746 kcal · Proteína 151,9 g · Carbohidratos 195,3 g · Grasa 43,3 g.\nRecuperación. Opcional: caminata suave según tolerancia; no es una sesión de fuerza.",
+   "note": "Totales diarios aproximados: 1746 kcal · Proteína 151,9 g · Carbohidratos 195,3 g · Grasa 43,3 g.\nAlternativa a Almendras 10 g: Maní tostado sin sal 10 g. No uses maní si tienes alergia al maní.\nSi no lo consigues, revisa la alternativa. La porción y los valores pueden cambiar.\nRecuperación. Opcional: caminata suave según tolerancia; no es una sesión de fuerza.",
    "meals": [
     {
      "name": "Desayuno",
@@ -2506,7 +2506,7 @@
   },
   {
    "label": "Semana 4 · Viernes",
-   "note": "Totales diarios aproximados: 1765 kcal · Proteína 131,8 g · Carbohidratos 223,1 g · Grasa 45,3 g.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
+   "note": "Totales diarios aproximados: 1765 kcal · Proteína 131,8 g · Carbohidratos 223,1 g · Grasa 45,3 g.\nAlternativa a Almendras 10 g: Maní tostado sin sal 10 g. No uses maní si tienes alergia al maní.\nAlternativa voluntaria a Salmón al horno 145 g: Tilapia a la plancha 127 g y Aguacate 109 g.\nSi no lo consigues, revisa la alternativa. La porción y los valores pueden cambiar.\nFuerza: descanso entre series según se indica. Esfuerzo controlado; si pierdes la técnica, termina la serie.",
    "meals": [
     {
      "name": "Desayuno",
@@ -2709,7 +2709,7 @@
   },
   {
    "label": "Semana 4 · Domingo",
-   "note": "Totales diarios aproximados: 1713 kcal · Proteína 116,9 g · Carbohidratos 195,8 g · Grasa 54,8 g.\nDescanso. Retoma el entrenamiento en el próximo día de fuerza.",
+   "note": "Totales diarios aproximados: 1713 kcal · Proteína 116,9 g · Carbohidratos 195,8 g · Grasa 54,8 g.\nAlternativa voluntaria a Salmón al horno 120 g: Tilapia a la plancha 105 g y Aguacate 90 g.\nSi no lo consigues, revisa la alternativa. La porción y los valores pueden cambiar.\nDescanso. Retoma el entrenamiento en el próximo día de fuerza.",
    "meals": [
     {
      "name": "Desayuno",

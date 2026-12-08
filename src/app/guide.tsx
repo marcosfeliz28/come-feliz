@@ -69,6 +69,7 @@ import { refreshTemplate } from '../lib/guideTemplateRuntime';
 import { tipText } from '../lib/guideTips';
 import { applyReminders, reminderTexts } from '../lib/notifications';
 import { retoDayParam } from '../lib/retoTips';
+import { alternativeFor, alternativeNotice, alternativeShortText } from '../lib/retoAlternatives';
 import { timedUnit } from '../lib/workoutDisplay';
 import { NotAvailable } from '../components/NotAvailable';
 
@@ -593,11 +594,17 @@ function MealCard({ meal, locale, showMacros, done, children }: { meal: GuideMea
         </Text>
       </View>
       <View style={{ gap: 4, paddingLeft: spacing.xs }}>
-        {foods.map((f) => (
-          <Text key={f.food} style={{ color: galaxy.text, fontSize: font.body }}>
-            {t('plans.guide.foodLine', { name: f.name, grams: f.grams })}
-          </Text>
-        ))}
+        {foods.map((f) => {
+          // L3-09: the optional Dominican alternative, next to the food it replaces (never swapped in automatically).
+          const alt = alternativeFor(f.food, f.grams, locale);
+          return (
+            <View key={f.food}>
+              <Text style={{ color: galaxy.text, fontSize: font.body }}>{t('plans.guide.foodLine', { name: f.name, grams: f.grams })}</Text>
+              {alt && <Text style={{ color: galaxy.textMuted, fontSize: font.small }}>{alternativeShortText(alt, locale)}</Text>}
+            </View>
+          );
+        })}
+        {foods.some((f) => alternativeFor(f.food, f.grams, locale)) && <Text style={{ color: galaxy.textMuted, fontSize: font.small }}>{alternativeNotice(locale)}</Text>}
       </View>
       {showMacros && <TotalsLine totals={mealTotals(meal, locale)} />}
       {children}
