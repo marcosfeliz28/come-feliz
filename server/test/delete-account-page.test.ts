@@ -33,3 +33,33 @@ describe("/delete-account", () => {
     expect(support).toContain('href="/delete-account"');
   });
 });
+
+describe("deleting data: privacy page and /delete-account match what the server does (DS-033)", () => {
+  it("the privacy page points free users to «Borrar todos mis datos de este teléfono», not to WhatsApp", async () => {
+    const { env } = makeEnv();
+    for (const [url, row, auto] of [
+      ["https://worker.test/privacy", "Ajustes → «Borrar todos mis datos de este teléfono»", "los contadores diarios de fotos, a los 45 días"],
+      ["https://worker.test/privacy?lang=en", 'Settings → "Delete all my data from this phone"', "the daily photo counters after 45 days"],
+    ] as const) {
+      const text = await (await worker.fetch(new Request(url) as never, env, ctx)).text();
+      const section = text.slice(text.indexOf(url.endsWith("en") ? 'id="delete"' : 'id="borrar"'));
+      const eleven = section.slice(0, section.indexOf("<h2", 10));
+      expect(eleven).toContain(row);
+      expect(eleven).toContain(auto);
+      expect(eleven).not.toContain("wa.me");
+      expect(eleven).toContain("/delete-account");
+    }
+  });
+
+  it("/delete-account says what is kept: purchase records, removed phones and counters that expire", async () => {
+    const { env } = makeEnv();
+    const es = await (await worker.fetch(new Request("https://worker.test/delete-account") as never, env, ctx)).text();
+    expect(es).toContain("marca vacía de cada reto o plan borrado");
+    expect(es).toContain("teléfono que quitaste de la cuenta");
+    expect(es).toContain("contadores diarios de fotos (45 días)");
+    expect(es).toContain("registro de lo que se hizo con ellos en el programa del coach");
+    const en = await (await worker.fetch(new Request("https://worker.test/delete-account?lang=en") as never, env, ctx)).text();
+    expect(en).toContain("empty mark of each deleted challenge or plan");
+    expect(en).toContain("daily photo counters (45 days)");
+  });
+});
