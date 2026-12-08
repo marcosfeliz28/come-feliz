@@ -808,3 +808,23 @@ Trae `assets/ui/qa/candidata-19/` (incremental sobre la 18; rama `wt/cand19`). `
 4. **Registrar comida:** busca «arroz», «habichuelas», «yuca» y «pollo»: etiqueta Crudo/Cocido y porción inicial razonable (nunca más de 400 g).
 5. **Meta:** cambia la meta de calorías y comprueba que el resumen de la semana pasada no cambió.
 Sube `docs/QA_ENCARGO_53.md` a `claude/pc-android-qa-20`.
+
+## Encargo 54 (2026-12-08): candidata-20, diseño y clics de las capturas de Marcos
+
+Trae `assets/ui/qa/candidata-20/` (incremental sobre la 19; rama `wt/cand20`). Desde ahora, el 51, el 52 y el 53 se hacen sobre la 20. El agente del ZTE y el agente E (galería) comparan con las 13 capturas de `docs/capturas-marcos-2026-12-08/`:
+1. **Títulos:** negrita y verde, y se distinguen de las opciones (chips, selección) en claro y oscuro, con letra Normal y Muy grande.
+2. **Inicio, Hoy y Ajustes:** la misma estructura en claro y en oscuro. Saca capturas de los dos temas.
+3. **Entrenar:**
+   - cuadrícula pareja, sin la lista repetida;
+   - en la QA, «Rutinas de Marcos» no aparece.
+4. **Lista de ejercicios:** Sentadilla, Sentadilla con barra, Superman y las demás muestran imagen, no la pesa.
+5. **Macros:**
+   - «Altura (pies)» y «Altura (pulgadas)»;
+   - **con el teclado abierto, ¿la barra de abajo tapa el campo?**
+6. **Diagnóstico:**
+   - se entiende;
+   - «Enviar reporte a Marcos» abre el correo y el correo no lleva datos personales.
+7. **Enlaces legales en Ajustes:** abren la página en el navegador.
+8. **Coach › Mensajes:** abre WhatsApp. No envíes el mensaje.
+9. **Enlace roto:** `adb shell am start -d "comefeliz://no-existe"` muestra «No disponible» con Atrás.
+Sube `docs/QA_ENCARGO_54.md` con capturas antes y después en `assets/ui/qa/encargo-54/`.
