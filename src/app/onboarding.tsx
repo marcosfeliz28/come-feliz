@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LogoCEntrance } from '../components/LogoCEntrance';
 import { PAQUETE_OBJECTS } from '../components/paqueteUnico';
 import { TopInsetCover } from '../components/TopInsetCover';
+import { useUnsavedChangesGuard } from '../components/useUnsavedChangesGuard';
 import { ActivityFields, AboutYouFields, GoalFields, GoalsProblemNote, MacroStyleFields, useProfileForm } from '../components/ProfileForm';
 import { Body, Button, Card, IconButton, OptionCard, SectionTitle, Small, Title } from '../components/ui';
 import { BRAND } from '../config';
@@ -20,6 +21,7 @@ import { goalNotes } from '../lib/goalNotes';
 import { calculateGoals, macroPercents } from '../lib/nutrition';
 import { backOrHome, sanitizeReturnTo } from '../lib/navigation';
 import { applyReminders, ensurePermission, reminderTexts } from '../lib/notifications';
+import { formSnapshot, isFormDirty, onboardingDraft } from '../lib/unsavedChanges';
 import type { AppMode } from '../lib/types';
 import { useApp, type ReminderSettings } from '../store/app';
 import { font, isWide, spacing, titleType, type, typeSize, useColors } from '../theme';
@@ -58,6 +60,9 @@ export default function OnboardingScreen() {
   const form = useProfileForm();
   const [step, setStep] = useState(0);
   const [saving, setSaving] = useState(false);
+  // QA encargo 51, punto 3: Atrás (or the header, or «Volver») with something typed or chosen asks before the welcome closes.
+  const [baseline] = useState(() => formSnapshot(onboardingDraft(form.values, form.adultConfirmed)));
+  const { allowLeave, blockLeave } = useUnsavedChangesGuard(isFormDirty(baseline, onboardingDraft(form.values, form.adultConfirmed)));
 
   const profile = form.toProfile();
   const goals = profile && !form.goalsProblem ? calculateGoals(profile) : null;
@@ -98,8 +103,13 @@ export default function OnboardingScreen() {
       await setMode(mode);
       // Keep the legacy preference for backup compatibility; Inicio no longer auto-redirects.
       await setStartTab(returnTo === '/plans' ? 'plans' : 'today');
+      // Saving the profile already leaves (this screen then redirects): no question from here on.
+      allowLeave();
       await saveProfile(profile);
       router.replace(returnTo);
+    } catch (error) {
+      blockLeave();
+      throw error;
     } finally {
       setSaving(false);
     }

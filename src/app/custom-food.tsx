@@ -4,10 +4,12 @@ import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 
 import { Button, Card, ErrorNote, Field, Screen, Small } from '../components/ui';
+import { useUnsavedChangesGuard } from '../components/useUnsavedChangesGuard';
 import { deleteCustomFood, getCustomFood, saveCustomFood } from '../db/repo';
 import { loadKeepingData } from '../lib/loadGuard';
 import { CUSTOM_FOOD_LIMITS as L, customFoodProblems, macroEnergyMismatch, type CustomFoodField } from '../lib/validate';
 import { parseDecimal } from '../lib/units';
+import { formSnapshot, isFormDirty } from '../lib/unsavedChanges';
 import { spacing, useColors } from '../theme';
 
 type Form = {
@@ -22,6 +24,18 @@ type Form = {
   fat: string;
 };
 
+const emptyForm = (barcode?: string): Form => ({
+  name: '',
+  brand: '',
+  barcode: barcode ?? '',
+  servingLabel: '',
+  servingGrams: '100',
+  kcal: '',
+  protein: '',
+  carbs: '',
+  fat: '',
+});
+
 const NUMERIC: (keyof Form)[] = ['servingGrams', 'kcal', 'protein', 'carbs', 'fat'];
 
 export default function CustomFoodScreen() {
@@ -29,17 +43,10 @@ export default function CustomFoodScreen() {
   const c = useColors();
   const params = useLocalSearchParams<{ id?: string; barcode?: string; meal?: string; date?: string; mode?: string }>();
   const editingId = params.id ? Number(params.id) : undefined;
-  const [form, setForm] = useState<Form>({
-    name: '',
-    brand: '',
-    barcode: params.barcode ?? '',
-    servingLabel: '',
-    servingGrams: '100',
-    kcal: '',
-    protein: '',
-    carbs: '',
-    fat: '',
-  });
+  const [form, setForm] = useState<Form>(() => emptyForm(params.barcode));
+  // What «nothing typed» is: the empty form, or the saved food once it has been read (null until then: never dirty).
+  const [baseline, setBaseline] = useState<string | null>(() => (editingId ? null : formSnapshot(emptyForm(params.barcode))));
+  const { allowLeave } = useUnsavedChangesGuard(isFormDirty(baseline, form));
   const [submitted, setSubmitted] = useState(false);
   const [saving, setSaving] = useState(false);
 
@@ -51,7 +58,7 @@ export default function CustomFoodScreen() {
       () => getCustomFood(editingId),
       (f) => {
         if (!f) return;
-        setForm({
+        const saved: Form = {
           name: f.name,
           brand: f.brand ?? '',
           barcode: f.barcode ?? '',
@@ -61,7 +68,9 @@ export default function CustomFoodScreen() {
           protein: String(f.protein),
           carbs: String(f.carbs),
           fat: String(f.fat),
-        });
+        };
+        setForm(saved);
+        setBaseline(formSnapshot(saved));
       },
       setLoadError,
     );
@@ -121,6 +130,7 @@ export default function CustomFoodScreen() {
         carbs: num('carbs'),
         fat: num('fat'),
       });
+      allowLeave();
       if (!editingId && (params.meal || params.mode === 'recipe')) {
         router.replace({ pathname: '/food', params: { key: `custom:${id}`, meal: params.meal, date: params.date, mode: params.mode } });
       } else {
@@ -140,6 +150,7 @@ export default function CustomFoodScreen() {
         style: 'destructive',
         onPress: async () => {
           await deleteCustomFood(editingId);
+          allowLeave();
           router.back();
         },
       },

@@ -7,6 +7,7 @@ import { Alert, View } from 'react-native';
 import { ExerciseThumb } from '../components/ExerciseThumb';
 import { Text } from '../components/typography';
 import { Button, Card, EmptyState, ErrorNote, Field, IconButton, ListRow, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
+import { useUnsavedChangesGuard } from '../components/useUnsavedChangesGuard';
 import { currentLocale } from '../i18n';
 import { exerciseThumb } from '../lib/exerciseThumb';
 import { loadKeepingData } from '../lib/loadGuard';
@@ -14,6 +15,7 @@ import { canonicalOwnId, ownExercise, searchOwn } from '../lib/ownExercises';
 import { openPersonalRoutineUiSession, savePersonalRoutineUiSession, type PersonalRoutineUiSession } from '../lib/personalRoutineUi';
 import { draftProblem, addRoutine, moveItem, ROUTINE_LIMITS, type Routine, type RoutineDraft, type RoutineItem, updateRoutine } from '../lib/routines';
 import { newRoutineId } from '../lib/routineStore';
+import { formSnapshot, isFormDirty, routineDraftSnapshot } from '../lib/unsavedChanges';
 import { timedUnit } from '../lib/workoutDisplay';
 import { useApp } from '../store/app';
 import { font, spacing, useColors } from '../theme';
@@ -85,6 +87,12 @@ export default function RoutineEditScreen() {
   const [saving, setSaving] = useState(false);
   /** The profile changed while editing: the draft stays visible and is saved only once the same profile is back. */
   const [ownerChanged, setOwnerChanged] = useState(false);
+  /**
+   * The routine as it opened (an exercise brought with `add` included: it is what the person asked for when opening), null
+   * until it is read. Leaving with another name or other exercises asks first (QA encargo 51, punto 3).
+   */
+  const [baseline, setBaseline] = useState<string | null>(null);
+  const { allowLeave } = useUnsavedChangesGuard(isFormDirty(baseline, routineDraftSnapshot(name, drafts)));
 
   /** Reading the routines failed (not «it does not exist»): only the note is shown, never a blank form to save over it. */
   const [loadError, setLoadError] = useState(false);
@@ -108,7 +116,9 @@ export default function RoutineEditScreen() {
         const alreadyThere = canonical !== null && existing.some((item) => ownExercise(item.exercise) && canonicalOwnId(item.exercise) === canonical);
         const fullForAdd = canonical !== null && existing.length >= ROUTINE_LIMITS.items;
         setAddNotice(alreadyThere ? 'duplicate' : fullForAdd ? 'full' : null);
-        setDrafts(canonical && !alreadyThere && !fullForAdd ? [...existing, newDraft(canonical)] : existing);
+        const opening = canonical && !alreadyThere && !fullForAdd ? [...existing, newDraft(canonical)] : existing;
+        setDrafts(opening);
+        setBaseline(formSnapshot(routineDraftSnapshot(current?.name ?? '', opening)));
       },
       setLoadError,
       () => alive.current,
@@ -235,6 +245,7 @@ export default function RoutineEditScreen() {
         }
       }
       touchData();
+      allowLeave();
       router.back();
     } finally {
       if (alive.current) setSaving(false);

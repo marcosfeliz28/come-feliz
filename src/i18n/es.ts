@@ -1246,6 +1246,12 @@ export const es = {
     valuesPer: 'Valores por porción (mira la etiqueta)',
     deleteConfirm: '¿Eliminar este alimento?',
   },
+  unsaved: {
+    title: '¿Salir sin guardar?',
+    body: 'Perderás lo que escribiste.',
+    keepEditing: 'Seguir editando',
+    leave: 'Salir',
+  },
   recipe: {
     titleNew: 'Crear receta',
     titleEdit: 'Editar receta',

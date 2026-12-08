@@ -1248,6 +1248,12 @@ export const en: Translation = {
     valuesPer: 'Values per serving (check the label)',
     deleteConfirm: 'Delete this food?',
   },
+  unsaved: {
+    title: 'Leave without saving?',
+    body: 'You will lose what you typed.',
+    keepEditing: 'Keep editing',
+    leave: 'Leave',
+  },
   recipe: {
     titleNew: 'Create recipe',
     titleEdit: 'Edit recipe',

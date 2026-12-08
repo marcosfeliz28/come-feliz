@@ -12,6 +12,8 @@ import { useApp } from '../../store/app';
 
 jest.mock('react-native-reanimated', () => ({ getUseOfValueInStyleWarning: () => null }));
 const mockCanGoBack = { value: true };
+// The unsaved-changes question (QA encargo 51) needs a navigator; it has its own tests (unsavedChangesGuard.test.tsx).
+jest.mock('../../components/useUnsavedChangesGuard', () => ({ useUnsavedChangesGuard: () => ({ allowLeave: () => undefined, blockLeave: () => undefined }) }));
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => mockCanGoBack.value },
   Redirect: () => null,

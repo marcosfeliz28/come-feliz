@@ -9,6 +9,8 @@ const mockWrite = jest.fn(async (_routines: Routine[], _owner?: string) => undef
 let mockOwner = 'synthetic-owner';
 let mockWriteFailures = 0;
 const mockBack = jest.fn();
+// The unsaved-changes question (QA encargo 51) needs a navigator; it has its own tests (unsavedChangesGuard.test.tsx).
+jest.mock('../../components/useUnsavedChangesGuard', () => ({ useUnsavedChangesGuard: () => ({ allowLeave: () => undefined, blockLeave: () => undefined }) }));
 jest.mock('expo-router', () => ({
   router: { back: () => mockBack() }, Stack: { Screen: () => null },
   useLocalSearchParams: () => mockParams,
