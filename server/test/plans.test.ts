@@ -433,7 +433,7 @@ describe("plans: a personalized plan from delivery to its end (audit point 47)",
     expect([paused.json.service.state, paused.json.service.pausesUsed]).toEqual(["paused", 1]);
     const resumed = await call(handlePlansResume, w.env, { serviceId: p.id }, { now: NOW + 14 * DAY_MS });
     expect([resumed.json.service.state, resumed.json.service.endDate]).toEqual(["active", "2026-11-30"]);
-    // On its last day it still runs; the day after, the server says «finished» (the chat's 30 days of grace start then).
+    // On its last day it still runs; the day after, the server says «finished» (the chat's 7 days of grace, CHAT_GRACE_DAYS, start then).
     await applyTime(w.env.DB, ACCOUNT, Date.parse("2026-11-30T16:00:00Z"));
     expect(w.d1.query("SELECT state FROM plan_services WHERE id = ?", p.id)[0]?.state).toBe("active");
     await applyTime(w.env.DB, ACCOUNT, Date.parse("2026-12-01T16:00:00Z"));

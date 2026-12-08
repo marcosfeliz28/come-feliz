@@ -1001,8 +1001,8 @@ export const en: Translation = {
       resumesBy: 'It resumes by itself on {{date}}.',
       resume: 'Resume my plan',
       finishedTitle: 'Plan finished',
-      finished: 'Your plan ended on {{date}}. You can keep writing to {{coach}} in the chat for 30 more days.',
-      finishedNoDate: 'Your plan has ended. You can keep writing to {{coach}} in the chat for 30 more days.',
+      finished: 'Your plan ended on {{date}}. You can keep writing to {{coach}} in the chat for 7 more days.',
+      finishedNoDate: 'Your plan has ended. You can keep writing to {{coach}} in the chat for 7 more days.',
       error: 'Your plan could not be changed. Check your connection and try again.',
     },
     routines: {

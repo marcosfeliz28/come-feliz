@@ -999,8 +999,8 @@ export const es = {
       resumesBy: 'Se reanuda solo el {{date}}.',
       resume: 'Reanudar mi plan',
       finishedTitle: 'Plan terminado',
-      finished: 'Tu plan terminó el {{date}}. Puedes seguir escribiéndole a {{coach}} por el chat 30 días más.',
-      finishedNoDate: 'Tu plan terminó. Puedes seguir escribiéndole a {{coach}} por el chat 30 días más.',
+      finished: 'Tu plan terminó el {{date}}. Puedes seguir escribiéndole a {{coach}} por el chat 7 días más.',
+      finishedNoDate: 'Tu plan terminó. Puedes seguir escribiéndole a {{coach}} por el chat 7 días más.',
       error: 'No se pudo cambiar tu plan. Revisa tu conexión e inténtalo otra vez.',
     },
     routines: {

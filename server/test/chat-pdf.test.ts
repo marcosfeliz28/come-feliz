@@ -110,6 +110,8 @@ describe("the chat is for clients with a plan", () => {
       ["not viable", () => { const w = setup(); seedPlan(w.d1, A, "not_viable"); return w; }],
       ["deleted", () => { const w = setup(); seedPlan(w.d1, A, "deleted"); return w; }],
       ["finished long ago", () => { const w = setup(); seedPlan(w.d1, A, "finished", { updatedAt: NOW - 40 * DAY_MS }); return w; }],
+      // DM-02: the chat stays open for writing 7 days after the plan finished, not 30.
+      ["finished 8 days ago", () => { const w = setup(); seedPlan(w.d1, A, "finished", { updatedAt: NOW - 8 * DAY_MS }); return w; }],
       ["someone else's plan", () => { const w = setup(); seedPlan(w.d1, B, "active"); return w; }],
     ];
     for (const [name, make] of refused) {

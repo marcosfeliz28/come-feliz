@@ -4,7 +4,9 @@
  * them, says the health form's current retention, and the app never says «solo tú y Marcos».
  */
 import { describe, expect, it } from "vitest";
+import { CHAT_GRACE_DAYS } from "../src/lib/chat";
 import { renderLegalPage } from "../src/pages/legal";
+import { CHAT_GRACE_DAYS as SHARED_GRACE } from "../../src/lib/planPolicy";
 import { en } from "../../src/i18n/en";
 import { es } from "../../src/i18n/es";
 import { makeEnv } from "./helpers/setup";
@@ -48,5 +50,25 @@ describe("the app's texts never say only Marcos reads", () => {
     expect(text).not.toMatch(/only (?:you and (?:Marcos|\{\{coach\}\})|(?:Marcos|\{\{coach\}\}) and you)/i);
     expect(es.privacyInfo.leave11).toContain("tú y tu coach (Marcos Feliz o Génesis Vargas)");
     expect(en.privacyInfo.leave11).toContain("you and your coach (Marcos Feliz or Génesis Vargas)");
+  });
+});
+
+describe("DM-02: the chat stays open 7 days after a plan ends (one constant)", () => {
+  const { env } = makeEnv();
+  it("the server, the policy and the app's «Plan terminado» say CHAT_GRACE_DAYS", () => {
+    expect(CHAT_GRACE_DAYS).toBe(7);
+    expect(SHARED_GRACE).toBe(CHAT_GRACE_DAYS);
+    const esPage = renderLegalPage("privacy", "es", env);
+    const enPage = renderLegalPage("privacy", "en", env);
+    expect(esPage).toContain(`y ${CHAT_GRACE_DAYS} días más después de su último día`);
+    expect(esPage).toContain(`y ${CHAT_GRACE_DAYS} días después de su último día`);
+    expect(enPage).toContain(`and for ${CHAT_GRACE_DAYS} more days after its last day`);
+    expect(enPage).toContain(`and for ${CHAT_GRACE_DAYS} days after its last day`);
+    expect(esPage).not.toMatch(/30 días (?:más )?después de su último día/);
+    expect(enPage).not.toMatch(/30 (?:more )?days after its last day/);
+    for (const k of ["finished", "finishedNoDate"] as const) {
+      expect(es.myPlan.run[k]).toContain(`por el chat ${CHAT_GRACE_DAYS} días más`);
+      expect(en.myPlan.run[k]).toContain(`in the chat for ${CHAT_GRACE_DAYS} more days`);
+    }
   });
 });
