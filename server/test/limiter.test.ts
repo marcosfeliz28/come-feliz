@@ -1,9 +1,8 @@
-/** Atomic brute-force limits: admin login and /v1/redeem-code (real SQL on SQLite). */
+/** Atomic brute-force limits of the panel's admin login (real SQL on SQLite). /v1/redeem-code was retired (L3-49). */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { hourBucket } from "../src/lib/dates";
 import { HttpError } from "../src/lib/http";
 import { limiterAddress, MAX_FAILED_LOGINS_ALL_PER_HOUR, MAX_FAILED_LOGINS_PER_HOUR, MIN_ADMIN_PASSWORD_LENGTH, requireAdmin } from "../src/routes/admin";
-import { handleRedeemCode, MAX_REDEEM_ATTEMPTS_PER_HOUR } from "../src/routes/coach";
 import { ADMIN_PASSWORD, makeEnv, NOW } from "./helpers/setup";
 
 beforeEach(() => {
@@ -99,24 +98,5 @@ describe("admin login limiter", () => {
     expect("short-pass-15ch").toHaveLength(15);
     await expect(requireAdmin(adminReq("short-pass-15ch"), env, NOW)).rejects.toMatchObject({ status: 503, code: "weak_password" });
     expect(ADMIN_PASSWORD.length).toBeGreaterThanOrEqual(MIN_ADMIN_PASSWORD_LENGTH);
-  });
-});
-
-describe("redeem-code limiter", () => {
-  it("reserves before checking: 25 concurrent attempts from one IP → exactly 20 get through", async () => {
-    const { env } = makeEnv();
-    const send = () =>
-      handleRedeemCode(
-        new Request("https://worker.test/v1/redeem-code", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "CF-Connecting-IP": IP },
-          body: JSON.stringify({ code: "MF-2222-2222", deviceId: "11111111-2222-3333-4444-555555555555" }),
-        }),
-        env,
-      );
-    const responses = await Promise.all(Array.from({ length: 25 }, send));
-    const statuses = responses.map((r) => r.status);
-    expect(statuses.filter((s) => s === 404)).toHaveLength(MAX_REDEEM_ATTEMPTS_PER_HOUR);
-    expect(statuses.filter((s) => s === 429)).toHaveLength(5);
   });
 });

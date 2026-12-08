@@ -1,4 +1,3 @@
-import { Linking, Platform } from 'react-native';
 import type { CustomerInfo, PurchasesStoreProduct } from 'react-native-purchases';
 
 import { REVENUECAT } from '../config';
@@ -125,7 +124,7 @@ async function ensureIdentity(): Promise<boolean> {
   return identityMatches();
 }
 
-/** Re-reads purchases from RevenueCat (after redeeming a code in the store, or on returning to the app). */
+/** Re-reads purchases from RevenueCat (on returning to the app). */
 export async function refreshPurchases(): Promise<PurchaseState | null> {
   if (!(await whenPurchasesReady()) || !mod) return null;
   try {
@@ -240,21 +239,4 @@ export async function restore(): Promise<PurchaseState | null> {
   const state = purchaseStateFrom(await mod.default.restorePurchases());
   onUpdate?.(state);
   return state;
-}
-
-/**
- * Opens the official code redemption: Apple's sheet inside the app on iOS, the Google Play
- * redeem page on Android. Call `refreshPurchases` when the user comes back.
- */
-export async function redeemStoreCode(): Promise<boolean> {
-  if (Platform.OS === 'ios') {
-    if (!(await whenPurchasesReady()) || !mod) return false;
-    await mod.default.presentCodeRedemptionSheet();
-    return true;
-  }
-  if (Platform.OS === 'android') {
-    await Linking.openURL('https://play.google.com/redeem');
-    return true;
-  }
-  return false;
 }

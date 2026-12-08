@@ -417,3 +417,17 @@ export function renderPanelPage(env: Env, nonce: string): string {
 </body>
 </html>`;
 }
+
+/** The CSP of the password-protected panel page (/panel): only its own nonce'd script and style, no frames. */
+export function adminCsp(nonce: string): string {
+  return [
+    "default-src 'none'",
+    `script-src 'nonce-${nonce}'`,
+    `style-src 'nonce-${nonce}'`,
+    "connect-src 'self'",
+    "img-src data:",
+    "base-uri 'none'",
+    "form-action 'none'",
+    "frame-ancestors 'none'",
+  ].join("; ");
+}

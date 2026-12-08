@@ -232,30 +232,10 @@ describe('the store catalog', () => {
   });
 });
 
-describe('redeemStoreCode', () => {
-  it('iPhone: opens the redemption sheet inside the app', async () => {
+describe('code redemption retired (L3-49)', () => {
+  it('the module no longer opens any redemption sheet or page', async () => {
     const p = await start({ os: 'ios' });
-    expect(await p.redeemStoreCode()).toBe(true);
-    expect(mockRc.presentCodeRedemptionSheet).toHaveBeenCalled();
-  });
-
-  it('iPhone without purchases configured: false, no sheet', async () => {
-    mockCfg.apiKey = '';
-    const p = await start({ os: 'ios' });
-    expect(await p.redeemStoreCode()).toBe(false);
-    expect(mockRc.presentCodeRedemptionSheet).not.toHaveBeenCalled();
-  });
-
-  it('Android: opens the Google Play redeem page', async () => {
-    const p = await start({ os: 'android' });
-    expect(await p.redeemStoreCode()).toBe(true);
-    expect(openURL).toHaveBeenCalledWith('https://play.google.com/redeem');
-  });
-
-  it('web: nothing to open', async () => {
-    const p = await start({ os: 'web' });
-    expect(await p.redeemStoreCode()).toBe(false);
-    expect(openURL).not.toHaveBeenCalled();
+    expect((p as Record<string, unknown>).redeemStoreCode).toBeUndefined();
     expect(mockRc.presentCodeRedemptionSheet).not.toHaveBeenCalled();
   });
 });

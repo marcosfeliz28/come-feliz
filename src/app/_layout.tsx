@@ -291,7 +291,6 @@ export default function RootLayout() {
             <Stack.Screen name="key-check" options={{ title: '' }} />
             <Stack.Screen name="progress-photos" options={{ title: t('progressPhotos.title') }} />
             <Stack.Screen name="premium" options={{ title: '' }} />
-            <Stack.Screen name="redeem" options={{ title: '' }} />
             <Stack.Screen name="coach-send" options={{ title: '' }} />
             <Stack.Screen name="plan-product" options={{ headerShown: false }} />
             <Stack.Screen name="plan-eligibility" options={{ headerShown: false }} />

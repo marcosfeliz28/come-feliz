@@ -9,20 +9,11 @@ import { bytesToBase64Url } from "./lib/base64url";
 import { randomBytes } from "./lib/crypto";
 import { errorResponse, html, HttpError, json } from "./lib/http";
 import { runScheduled } from "./lib/maintenance";
-import { adminCsp, renderAdminPage } from "./pages/admin";
 import { PUBLIC_PAGE_CSP } from "./pages/layout";
 import { type PageKind, renderLegalPage } from "./pages/legal";
-import { renderPanelPage } from "./pages/panel";
+import { adminCsp, renderPanelPage } from "./pages/panel";
 import { Router } from "./router";
-import {
-  handleCreateCode,
-  handleDeleteCode,
-  handleExtendCode,
-  handleListCodes,
-  handleResetDevices,
-  handleRevokeCode,
-  requireAdmin,
-} from "./routes/admin";
+import { requireAdmin } from "./routes/admin";
 import {
   handleAccountDelete,
   handleDeviceDataDelete,
@@ -59,7 +50,7 @@ import {
 } from "./routes/chat";
 import { handleAssistantClassify, handleAssistantDraft, handleAssistantSummary } from "./routes/assistant";
 import { handleAnalyzePhoto } from "./routes/analyze";
-import { handleCodeStatus, handleRedeemCode } from "./routes/coach";
+import { handleCodeStatus } from "./routes/coach";
 import { handleCoachMessage, handlePushRegister, handlePushUnregister } from "./routes/coachMessages";
 import { handleCredits } from "./routes/credits";
 import { handleCoachIntake, handleCoachPlanLimit, handleCoachServiceCoach, handleCoachServiceHistory, handleCoachServices, handleCoachServiceStatus, handlePlansIntake } from "./routes/intake";
@@ -84,16 +75,17 @@ function flagPathParts(pathname: string): string[] {
 }
 
 /**
- * Legacy MF-XXXX coach codes, off unless COACH_CODES_ENABLED is "true" (any method):
- * /v1/redeem-code and /v1/code-status ("codes") answer 503 maintenance; /admin and /admin/* ("admin")
- * answer 404. Paths are compared as `flagPathParts` gives them.
+ * Legacy MF-XXXX coach codes (any method; paths compared as `flagPathParts` gives them). Redeeming was retired (decision of
+ * 8 Dec 2026, L3-49): /v1/redeem-code ("redeem") answers 503 maintenance and /admin, /admin/* ("admin", where codes were made)
+ * answer 404, whatever COACH_CODES_ENABLED says, so they can never be turned on again. /v1/code-status ("codes"), with which
+ * a code already redeemed renews its token, still answers 503 unless COACH_CODES_ENABLED is "true". The rows of the codes and
+ * their devices are kept as they are.
  */
-export function legacyCoachRoute(pathname: string): "codes" | "admin" | null {
+export function legacyCoachRoute(pathname: string): "redeem" | "codes" | "admin" | null {
   const parts = flagPathParts(pathname);
   if (parts[0] === "admin") return "admin";
-  if (parts.length === 2 && parts[0] === "v1" && (parts[1] === "redeem-code" || parts[1] === "code-status")) {
-    return "codes";
-  }
+  if (parts.length === 2 && parts[0] === "v1" && parts[1] === "redeem-code") return "redeem";
+  if (parts.length === 2 && parts[0] === "v1" && parts[1] === "code-status") return "codes";
   return null;
 }
 
@@ -119,7 +111,7 @@ function legalPage(kind: PageKind) {
   };
 }
 
-/** Wraps an admin API handler (/admin/api/*, /panel/api/*) with the password check. */
+/** Wraps an admin API handler (/panel/api/*) with the password check. */
 function admin(handler: (request: Request, env: Env, id: string, ctx: ExecutionContext) => Promise<Response>) {
   return async (request: Request, env: Env, ctx: ExecutionContext, params: Record<string, string>) => {
     await requireAdmin(request, env);
@@ -197,20 +189,12 @@ const router = new Router<Env>()
   .post("/v1/plans/events", (req, env) => handlePlansEvents(req, env))
   .post("/v1/plans/delete", (req, env) => handlePlansDelete(req, env))
   .post("/v1/plans/intake", (req, env) => handlePlansIntake(req, env))
-  .post("/v1/redeem-code", (req, env) => handleRedeemCode(req, env))
   .post("/v1/code-status", (req, env) => handleCodeStatus(req, env))
   .get("/privacy", legalPage("privacy"))
   .get("/terms", legalPage("terms"))
   .get("/support", legalPage("support"))
   .get("/data", legalPage("data"))
   .get("/delete-account", legalPage("delete-account"))
-  .get("/admin", panelPage(renderAdminPage))
-  .get("/admin/api/codes", admin((req, env) => handleListCodes(req, env)))
-  .post("/admin/api/codes", admin((req, env) => handleCreateCode(req, env)))
-  .post("/admin/api/codes/:id/extend", admin(handleExtendCode))
-  .post("/admin/api/codes/:id/revoke", admin(handleRevokeCode))
-  .post("/admin/api/codes/:id/reset-devices", admin(handleResetDevices))
-  .post("/admin/api/codes/:id/delete", admin(handleDeleteCode))
   .get("/panel", panelPage(renderPanelPage))
   .get("/panel/api/messages", admin((req, env) => handleListMessages(req, env)))
   .post("/panel/api/messages", admin((req, env, _id, ctx) => handleCreateMessage(req, env, ctx)))
@@ -221,9 +205,9 @@ export default {
     try {
       const url = new URL(request.url);
       if (url.pathname === "/") return Response.redirect(new URL("/support", url).toString(), 302);
-      const legacy = coachCodesEnabled(env) ? null : legacyCoachRoute(url.pathname);
-      // The owner's literal message in `error`, plus a machine-readable `code`.
-      if (legacy === "codes") return json({ error: CODES_MAINTENANCE_MESSAGE, code: "maintenance" }, 503);
+      const legacy = legacyCoachRoute(url.pathname);
+      // The owner's literal message in `error`, plus a machine-readable `code`. Redeeming and /admin are retired (L3-49).
+      if (legacy === "redeem" || (legacy === "codes" && !coachCodesEnabled(env))) return json({ error: CODES_MAINTENANCE_MESSAGE, code: "maintenance" }, 503);
       if (legacy === "admin") return errorResponse(404, "not_found", "Ruta no encontrada.");
       if (!coachMessagesEnabled(env) && coachPanelRoute(url.pathname)) {
         return errorResponse(404, "not_found", "Ruta no encontrada.");

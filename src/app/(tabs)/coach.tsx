@@ -121,15 +121,9 @@ export default function CoachScreen() {
       {FEATURES.chat && <Button title={t('myPlan.title')} icon="clipboard-outline" image={PAQUETE_OBJECTS.planPdf.row} variant="secondary" onPress={() => router.push('/my-plan')} />}
 
       {unlocked ? (
-        <>
-          <Button title={t('coach.chat', { coach: coachFirst })} icon="logo-whatsapp" onPress={() => router.push({ pathname: '/coach-send', params: { kind: 'hello' } })} />
-          {FEATURES.codeRedemption && <Button title={t('coach.redeemNext')} icon="pricetag-outline" variant="secondary" onPress={() => router.push('/redeem')} />}
-        </>
+        <Button title={t('coach.chat', { coach: coachFirst })} icon="logo-whatsapp" onPress={() => router.push({ pathname: '/coach-send', params: { kind: 'hello' } })} />
       ) : (
-        <>
-          <Button title={t('common.seePlans')} icon="star" image={HIGGSFIELD_ICONS.verPlanes} onPress={() => router.push(servicesDestination(FEATURES))} />
-          {FEATURES.codeRedemption && <Button title={t('coach.haveCode')} icon="pricetag-outline" image={HIGGSFIELD_ICONS.codigo} variant="secondary" onPress={() => router.push('/redeem')} />}
-        </>
+        <Button title={t('common.seePlans')} icon="star" image={HIGGSFIELD_ICONS.verPlanes} onPress={() => router.push(servicesDestination(FEATURES))} />
       )}
 
       <View style={{ borderRadius: radius.lg, backgroundColor: c.surfaceAlt }}>

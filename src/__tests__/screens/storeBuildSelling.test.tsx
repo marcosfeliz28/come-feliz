@@ -42,7 +42,7 @@ jest.mock('../../config', () => {
     ...real,
     PREVIEW_CONTENT: null,
     FEATURES: new Proxy(real.FEATURES, {
-      get: (t, k) => (k === 'plansStore' ? mockFlags.plansStore : k === 'chat' ? mockFlags.chat : k === 'plansPreview' || k === 'codeRedemption' ? false : t[k]),
+      get: (t, k) => (k === 'plansStore' ? mockFlags.plansStore : k === 'chat' ? mockFlags.chat : k === 'plansPreview' ? false : t[k]),
     }),
   };
 });

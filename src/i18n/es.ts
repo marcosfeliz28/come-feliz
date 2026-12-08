@@ -1264,8 +1264,6 @@ export const es = {
     ],
     chat: 'Escribir a {{coach}} por WhatsApp',
     codeActive: 'Tus meses de Coach de antes siguen hasta el {{date}}',
-    haveCode: 'Tengo un código',
-    redeemNext: 'Canjear otro código',
     greeting: '¡Hola {{coach}}! ',
     greetingNamed: '¡Hola {{coach}}! Soy {{name}}. ',
     summary: {
@@ -1311,27 +1309,6 @@ export const es = {
     lockedTitle: 'El seguimiento con tu coach es parte de un plan',
     lockedText: 'Puedes ver aquí cómo quedaría tu mensaje. Con un plan con coach, el seguimiento es por el chat de la app.',
   },
-  redeem: {
-    title: 'Tengo un código',
-    intro: 'Si tienes un código oficial de la App Store o de Google Play, canjéalo aquí. La tienda lo revisa y activa lo que incluya, como Macros Avanzada o fotos con IA.',
-    steps: [
-      'En la app de tu teléfono, toca el botón para canjear: se abre la tienda.',
-      'Escribe allí tu código. La tienda lo revisa y te dice si es válido.',
-      'Vuelve a Come Feliz: lo que incluye tu código aparece en cuanto la tienda lo confirma.',
-    ],
-    privacyTitle: 'Tu código lo ve solo la tienda',
-    privacyText: 'Come Feliz no lee ni guarda el código: solo recibe de la tienda lo que activó.',
-    open: { appStore: 'Canjear en la App Store', googlePlay: 'Canjear en Google Play' },
-    waiting: 'Cuando termines en la tienda, vuelve aquí. Lo comprobamos solos; también puedes tocar «Comprobar ahora».',
-    check: 'Comprobar ahora',
-    openError: 'No se pudo abrir el canje de la tienda. Inténtalo de nuevo.',
-    successTitle: '¡Código activado!',
-    successText: 'La tienda confirmó tu código. Ya tienes lo que incluía.',
-    webTitle: 'En la web no se canjean códigos',
-    webText: 'Canjea tu código desde la app de Come Feliz en tu iPhone o tu Android.',
-    unavailableTitle: 'Canje no disponible en esta versión',
-    unavailableText: 'Esta versión de la app no está conectada a la tienda. Canjéalo en la versión publicada en la App Store o Google Play.',
-  },
   credits: {
     remaining: 'Fotos con IA disponibles: {{count}}',
     from: {
@@ -1349,7 +1326,6 @@ export const es = {
     subtitle: 'Pago único. Sin mensualidades.',
     current: 'Tienes: {{tier}}',
     lead: 'Herramientas que compras una vez y son tuyas. Los planes con coach están en Planes.',
-    codeRow: 'Canjea el código que te dio tu coach',
     allBenefits: 'Ver beneficios',
     lessBenefits: 'Ver menos',
     webNote: 'No se puede comprar en la web. En la app de tu teléfono verás los precios de la tienda.',
@@ -1389,7 +1365,6 @@ export const es = {
     unavailable: 'Las compras no están disponibles en esta versión de prueba.',
     thanks: '¡Gracias por tu compra! 🎉',
     separateNote: 'Cada compra es única e independiente.',
-    redeemAndroidHint: 'Se abrirá Google Play para que escribas el código. Cuando termines, vuelve a la app.',
     legal: 'Al comprar aceptas los Términos y la Política de privacidad.',
   },
   settings: {

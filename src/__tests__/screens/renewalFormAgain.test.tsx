@@ -31,7 +31,7 @@ jest.mock('@expo/vector-icons', () => {
 });
 jest.mock('../../config', () => {
   const real = jest.requireActual('../../config');
-  return { ...real, FEATURES: { ...real.FEATURES, plansPreview: true, plansStore: true, codeRedemption: false } };
+  return { ...real, FEATURES: { ...real.FEATURES, plansPreview: true, plansStore: true } };
 });
 let mockState = 'form_pending';
 const mockKv = new Map<string, unknown>();

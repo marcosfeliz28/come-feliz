@@ -31,7 +31,9 @@ describe('plansPreview: preview builds only (it was on by default until 7 Dec 20
 
   it('is OFF in a store build (not __DEV__, no variable; audit of 7 Dec 2026) and on with =1 or in development', () => {
     expect(load(undefined, false).plansPreview).toBe(false);
-    expect(load(undefined, false).codeRedemption).toBe(false);
+    // L3-49: code redemption was retired; there is no switch left that could turn it on.
+    expect('codeRedemption' in load(undefined, false)).toBe(false);
+    expect('codeRedemption' in load('1', false)).toBe(false);
     expect(load('1', false).plansPreview).toBe(true);
     expect(load(undefined, true).plansPreview).toBe(true);
   });

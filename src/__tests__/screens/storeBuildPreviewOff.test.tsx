@@ -9,7 +9,6 @@ import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import CoachScreen from '../../app/(tabs)/coach';
 import PlansScreen from '../../app/(tabs)/plans';
 import PlanProductScreen from '../../app/plan-product';
-import RedeemScreen from '../../app/redeem';
 import { PriceBlock } from '../../components/coachServicesEditorial';
 import i18n from '../../i18n';
 import type { Profile } from '../../lib/types';
@@ -37,7 +36,7 @@ jest.mock('@expo/vector-icons', () => {
 // What a store build gets from src/config.ts (checked against the real module in the last describe).
 jest.mock('../../config', () => {
   const real = jest.requireActual('../../config');
-  return { ...real, PREVIEW_CONTENT: null, FEATURES: { ...real.FEATURES, plansPreview: false, codeRedemption: false, plansStore: false, chat: false } };
+  return { ...real, PREVIEW_CONTENT: null, FEATURES: { ...real.FEATURES, plansPreview: false, plansStore: false, chat: false } };
 });
 jest.mock('../../db/planRepo', () => ({
   getExampleService: jest.fn(async () => null),
@@ -98,15 +97,10 @@ describe.each(['es', 'en'])('store build (%s): no preview content, no code redem
   it('the Coach tab has no code redemption button', async () => {
     const r = await render(<CoachScreen />);
     const text = allText(r);
-    expect(text).not.toContain(i18n.t('coach.haveCode'));
-    expect(text).not.toContain(i18n.t('coach.redeemNext'));
+    // L3-49: the redemption texts are gone with it.
+    expect(text).not.toMatch(/Tengo un código|Canjear otro código/);
     expect(text).not.toMatch(FORBIDDEN);
     act(() => r.unmount());
-  });
-
-  it('«Tengo un código» does not open even by a link', async () => {
-    const r = await render(<RedeemScreen />);
-    expect(r.toJSON()).toBeNull();
   });
 });
 
@@ -122,14 +116,15 @@ describe('src/config.ts decides it from the build', () => {
       jest.isolateModules(() => {
         mod = jest.requireActual('../../config');
       });
-      return { plansPreview: mod.FEATURES.plansPreview, codeRedemption: mod.FEATURES.codeRedemption, content: mod.PREVIEW_CONTENT !== null };
+      return { plansPreview: mod.FEATURES.plansPreview, codeRedemption: 'codeRedemption' in mod.FEATURES, content: mod.PREVIEW_CONTENT !== null };
     } finally {
       process.env = saved;
       (globalThis as { __DEV__?: boolean }).__DEV__ = savedDev;
     }
   };
   const off = { plansPreview: false, codeRedemption: false, content: false };
-  const on = { plansPreview: true, codeRedemption: true, content: true };
+  // L3-49: code redemption was retired, so no build has it (not even preview ones).
+  const on = { plansPreview: true, codeRedemption: false, content: true };
 
   it('store profile (production: neither flag) → off; preview profile and the QA app → on; development → on', () => {
     expect(load({ EXPO_PUBLIC_PLANS_PREVIEW: undefined, EXPO_PUBLIC_PREVIEW_CONTENT: undefined }, false)).toEqual(off);

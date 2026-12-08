@@ -132,13 +132,9 @@ export const FEATURES = {
     && process.env.EXPO_PUBLIC_PLANS_PREVIEW === '0'
     && process.env.EXPO_PUBLIC_CHAT_ENABLED !== '1'
     && process.env.EXPO_PUBLIC_INCLUDE_REPDB === '0',
-  /**
-   * In-app redemption of official Apple offer codes / Google Play promo codes for Coach months
-   * (Plans screen and Coach tab). The app's own MF-XXXX codes stay off on the server.
-   * Off in store builds (audit of 7 Dec 2026, E14 and T3: the product it was for is being retired, and redeeming codes
-   * of clients who paid outside would be selling outside the store); on only where the preview content is (PREVIEW_BUILD).
-   */
-  codeRedemption: PREVIEW_BUILD,
+  // Code redemption («Tengo un código», official offer and promo codes) was retired (decision of 8 Dec 2026, L3-49): it was
+  // never on in a store build, and there is no switch to turn it on. Coach months already redeemed still count
+  // (the legacy tier, src/lib/access.ts); the server answers /v1/redeem-code with 503 and /admin with 404.
   /**
    * Messages from the coach sent from the server's panel, and their notifications (src/lib/coachMessages.ts).
    * Off until the server is deployed with COACH_MESSAGES_ENABLED = "true" (docs/API.md). The 200 reserve

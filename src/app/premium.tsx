@@ -1,15 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Platform, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { PhotoPackCard } from '../components/PhotoPackCard';
-import { TANDA3_OBJECTS } from '../components/approvedObjects';
-import { Button, Card, ErrorNote, InfoNote, ListRow, PageHeader, Screen, Small, StatusPill } from '../components/ui';
+import { Button, Card, ErrorNote, InfoNote, PageHeader, Screen, Small, StatusPill } from '../components/ui';
 import { PLAN_PHOTOS } from '../components/higgsfieldFotos';
-import { FEATURES, LEGAL_URLS, REVENUECAT } from '../config';
+import { LEGAL_URLS, REVENUECAT } from '../config';
 import { currentLocale } from '../i18n';
 import { accessLabelKey } from '../lib/accessLabel';
 import { refreshCredits } from '../lib/credits';
@@ -192,18 +190,6 @@ export default function PremiumScreen() {
       {!web && <Button title={t('premium.restore')} variant="ghost" icon="refresh" loading={restoring} onPress={doRestore} />}
       {!web && <Small style={{ textAlign: 'center' }}>{t('premium.restorePlansNote')}</Small>}
 
-      {FEATURES.codeRedemption && (
-        <Card style={{ paddingVertical: spacing.xs }}>
-          <ListRow
-            icon="pricetag-outline"
-            image={TANDA3_OBJECTS.inv54.row}
-            title={t('coach.haveCode')}
-            subtitle={t('premium.codeRow')}
-            chevron
-            onPress={() => router.push('/redeem')}
-          />
-        </Card>
-      )}
 
       <Small style={{ textAlign: 'center' }}>{t('premium.legal')}</Small>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: spacing.lg }}>

@@ -1266,8 +1266,6 @@ export const en: Translation = {
     ],
     chat: 'Message {{coach}} on WhatsApp',
     codeActive: 'Your earlier Coach months last until {{date}}',
-    haveCode: 'I have a code',
-    redeemNext: 'Redeem another code',
     greeting: 'Hi {{coach}}! ',
     greetingNamed: 'Hi {{coach}}! It’s {{name}}. ',
     summary: {
@@ -1313,27 +1311,6 @@ export const en: Translation = {
     lockedTitle: 'Follow-up with your coach is part of a plan',
     lockedText: 'You can see here how your message would look. With a coach plan, follow-up is through the in-app chat.',
   },
-  redeem: {
-    title: 'I have a code',
-    intro: 'If you have an official App Store or Google Play code, redeem it here. The store checks it and turns on what it includes, such as Advanced Macros or AI photos.',
-    steps: [
-      'In the app on your phone, tap the button to redeem: the store opens.',
-      'Type your code there. The store checks it and tells you if it’s valid.',
-      'Come back to Come Feliz: what your code includes shows up as soon as the store confirms it.',
-    ],
-    privacyTitle: 'Only the store sees your code',
-    privacyText: 'Come Feliz doesn’t read or keep the code: it only gets from the store what it turned on.',
-    open: { appStore: 'Redeem in the App Store', googlePlay: 'Redeem in Google Play' },
-    waiting: 'When you’re done in the store, come back here. We check on our own; you can also tap «Check now».',
-    check: 'Check now',
-    openError: 'The store’s redeem page couldn’t be opened. Try again.',
-    successTitle: 'Code activated!',
-    successText: 'The store confirmed your code. You now have what it included.',
-    webTitle: 'Codes can’t be redeemed on the web',
-    webText: 'Redeem your code from the Come Feliz app on your iPhone or Android.',
-    unavailableTitle: 'Redeeming isn’t available in this version',
-    unavailableText: 'This version of the app isn’t connected to the store. Redeem it in the version published on the App Store or Google Play.',
-  },
   credits: {
     remaining: 'AI photos left: {{count}}',
     from: {
@@ -1351,7 +1328,6 @@ export const en: Translation = {
     subtitle: 'One-time payment. No subscriptions.',
     current: 'You have: {{tier}}',
     lead: 'Tools you buy once and keep. Plans with a coach are in Plans.',
-    codeRow: 'Redeem the code your coach gave you',
     allBenefits: 'See benefits',
     lessBenefits: 'See less',
     webNote: 'Purchases aren’t available on the web. In the app on your phone you’ll see the store’s prices.',
@@ -1391,7 +1367,6 @@ export const en: Translation = {
     unavailable: 'Purchases aren’t available in this test build.',
     thanks: 'Thanks for your purchase! 🎉',
     separateNote: 'Each purchase is a separate one-time purchase.',
-    redeemAndroidHint: 'Google Play will open so you can enter the code. When you’re done, come back to the app.',
     legal: 'By purchasing you accept the Terms and the Privacy Policy.',
   },
   settings: {
