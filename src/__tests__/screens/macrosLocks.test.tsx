@@ -9,6 +9,7 @@ import type { ReactElement } from 'react';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 
 import ProgressScreen from '../../app/(tabs)/progress';
+import { CalorieChart, LineChart } from '../../components/charts';
 import FastingScreen from '../../app/fasting';
 import MeasurementsScreen from '../../app/measurements';
 import ProgressPhotosScreen from '../../app/progress-photos';
@@ -46,7 +47,9 @@ jest.mock('@expo/vector-icons', () => {
   const icon = () => mockReact.createElement('Icon');
   return { Ionicons: icon, MaterialCommunityIcons: icon };
 });
-// Every read of the repo answers «nothing yet» (empty lists, null values): only the locks are looked at here.
+// Every read of the repo answers «nothing yet» (empty lists, null values): only the locks are looked at here. A test can
+// give one read its own answer (mockRepoAnswers).
+const mockRepoAnswers: Record<string, unknown> = {};
 jest.mock('../../db/repo', () => {
   const answer = (name: string) => (name.startsWith('list') || name.startsWith('get') && /Range|Totals|Days/.test(name) ? [] : null);
   return new Proxy(
@@ -54,7 +57,7 @@ jest.mock('../../db/repo', () => {
     {
       get: (_t, name) => {
         if (typeof name !== 'string' || name === '__esModule' || name === 'then') return undefined;
-        return jest.fn(async () => answer(name));
+        return jest.fn(async () => (name in mockRepoAnswers ? mockRepoAnswers[name] : answer(name)));
       },
     },
   );
@@ -155,6 +158,35 @@ describe('30 and 90-day charts (Progreso)', () => {
     expect(lockIds()).toContain('macros-locked-longCharts');
     await pick(90);
     expect(lockIds()).toContain('macros-locked-longCharts');
+  });
+
+  it.each(LOCKED)('the weight chart of 30 and 90 days stays free with $name (L3-51); only the food charts lock', async (g) => {
+    mockRepoAnswers.listWeights = [
+      { date: '2026-11-20', kg: 63, createdAt: NOW },
+      { date: '2026-12-01', kg: 62.5, createdAt: NOW },
+      { date: '2026-12-07', kg: 62, createdAt: NOW },
+    ];
+    try {
+      grant(g);
+      await mount(<ProgressScreen />);
+      for (const days of [30, 90] as const) {
+        await pick(days);
+        await act(async () => {
+          await new Promise((res) => setTimeout(res, 0));
+        });
+        expect(lockIds()).toContain('macros-locked-longCharts');
+        const text = allText();
+        // The weight line chart of the range, with its three weigh-ins; no calorie chart.
+        const lines = r!.root.findAllByType(LineChart);
+        expect(lines).toHaveLength(1);
+        expect(lines[0]!.props.points).toHaveLength(3);
+        expect(r!.root.findAllByType(CalorieChart)).toHaveLength(0);
+        expect(text).not.toContain(i18n.t('progress.caloriesChart'));
+        expect(text).not.toContain(i18n.t('progress.macrosChart'));
+      }
+    } finally {
+      delete mockRepoAnswers.listWeights;
+    }
   });
 
   it.each(OPEN)('30 and 90 open with $name', async (g) => {

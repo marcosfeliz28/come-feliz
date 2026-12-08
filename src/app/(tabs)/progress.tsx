@@ -54,7 +54,9 @@ export default function ProgressScreen() {
   const days7 = lastNDays(todayKey(), 7);
   const { margin } = useProgressLayout();
 
-  // 30 and 90 days and comparing are Macros Avanzada (or a running plan, or a retired tier): src/lib/access.ts.
+  // The FOOD charts of 30 and 90 days and comparing are Macros Avanzada (or a running plan, or a retired tier):
+  // src/lib/access.ts. Weight and its full chart are always free (owner's fixed decision, L3-51): the weight chart of the
+  // chosen range shows even when the food charts are locked.
   const locked = range > 7 && !macrosAdvanced;
 
   /** Which reads failed (last week, last 7 days, the chosen range): say so and keep what is on screen. */
@@ -95,10 +97,17 @@ export default function ProgressScreen() {
   }, []);
 
   const loadRange = useCallback(() => {
-    if (locked) return Promise.resolve();
     const keys = lastNDays(todayKey(), range);
     const from = keys[0];
     const to = keys[keys.length - 1];
+    // Locked: only the weigh-ins of the range are read (always free); no food totals.
+    if (locked) {
+      return loadKeepingData(
+        () => listWeights(from, to),
+        (weights) => setData({ from, to, days: keys.map((date) => ({ date, kcal: 0, protein: 0, carbs: 0, fat: 0 })), weights, avgWaterMl: null, complete: [] }),
+        flag('range'),
+      );
+    }
     return loadKeepingData(
       () => Promise.all([getDailyTotals(from, to), listWeights(from, to), getWaterRange(from, to), listCompleteDays(from, to)]),
       ([totals, weights, water, complete]) => {
@@ -166,6 +175,26 @@ export default function ProgressScreen() {
   const units = profile?.units ?? 'metric';
   const unit = weightUnit(units);
 
+  /** The weight chart of the chosen range: free in every plan and range (L3-51). */
+  const weightCard = (weights: Data['weights']) =>
+    weights.length > 0 ? (
+      <Card style={{ gap: spacing.md }}>
+        <SectionTitle>{t('progress.weightChart')}</SectionTitle>
+        <Small>{trendShown(weights) ? t('trend.count', { count: weights.length }) : `${t('trend.count', { count: weights.length })} · ${t('trend.none')}`}</Small>
+        <LineChart
+          points={weights.map((w) => ({
+            x: fromDateKey(w.date).getTime(),
+            value: displayWeight(w.kg, units),
+            label: formatDateShort(w.date, locale),
+          }))}
+          trend={trendShown(weights) ? trendFor(weights) : undefined}
+          formatValue={(v) => `${formatNumber(v, locale, 1)} ${unit}`}
+          accessibilityLabel={trendShown(weights) ? t('trend.chartLabel') : t('trend.chartLabelPoints')}
+          legend={{ points: t('trend.legendPoints'), trend: t('trend.legendTrend') }}
+        />
+      </Card>
+    ) : null;
+
   return (
     <EdScreen contentStyle={{ paddingTop: 0 }}>
       <ProgressHero title={t('progress.title')} subtitle={t('editorial.progressSubtitleLight')} />
@@ -199,7 +228,10 @@ export default function ProgressScreen() {
       />
 
       {locked ? (
-        <MacrosLocked feature="longCharts" />
+        <>
+          <MacrosLocked feature="longCharts" />
+          {data && weightCard(data.weights)}
+        </>
       ) : !data ? null : hasNoProgressData(data.days, data.weights.length) ? (
         <EmptyState icon="stats-chart-outline" object={HIGGSFIELD_EMPTY.stats} text={t('progress.noData')} />
       ) : (
@@ -280,23 +312,7 @@ export default function ProgressScreen() {
             </Card>
           )}
 
-          {data.weights.length > 0 && (
-            <Card style={{ gap: spacing.md }}>
-              <SectionTitle>{t('progress.weightChart')}</SectionTitle>
-              <Small>{trendShown(data.weights) ? t('trend.count', { count: data.weights.length }) : `${t('trend.count', { count: data.weights.length })} · ${t('trend.none')}`}</Small>
-              <LineChart
-                points={data.weights.map((w) => ({
-                  x: fromDateKey(w.date).getTime(),
-                  value: displayWeight(w.kg, units),
-                  label: formatDateShort(w.date, locale),
-                }))}
-                trend={trendShown(data.weights) ? trendFor(data.weights) : undefined}
-                formatValue={(v) => `${formatNumber(v, locale, 1)} ${unit}`}
-                accessibilityLabel={trendShown(data.weights) ? t('trend.chartLabel') : t('trend.chartLabelPoints')}
-                legend={{ points: t('trend.legendPoints'), trend: t('trend.legendTrend') }}
-              />
-            </Card>
-          )}
+          {weightCard(data.weights)}
         </>
       )}
 
