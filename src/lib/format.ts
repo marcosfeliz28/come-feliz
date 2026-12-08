@@ -44,6 +44,12 @@ export function formatWeekdayShort(key: string, locale: Locale): string {
   return new Intl.DateTimeFormat(intlLocale(locale), { weekday: 'short' }).format(fromDateKey(key)).replace('.', '');
 }
 
+/** e.g. "lunes" / "Monday" (lowercase in Spanish, to go inside a sentence). */
+export function formatWeekdayLong(key: string, locale: Locale): string {
+  const s = new Intl.DateTimeFormat(intlLocale(locale), { weekday: 'long' }).format(fromDateKey(key));
+  return locale === 'es' ? s.toLowerCase() : s;
+}
+
 /** Always with the same decimals («1.0 L», not «1 L»), for amounts shown next to each other. */
 export function formatFixed(n: number, locale: Locale, decimals: number): string {
   if (!Number.isFinite(n)) return '–';

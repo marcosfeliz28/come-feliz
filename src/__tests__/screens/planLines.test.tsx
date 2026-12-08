@@ -53,6 +53,24 @@ jest.mock('../../lib/api', () => ({ ...jest.requireActual('../../lib/api'), plan
 const mockLoadPlanProduct = jest.fn();
 const mockPurchase = jest.fn();
 jest.mock('../../lib/purchases', () => ({ loadPlanProduct: (...a: unknown[]) => mockLoadPlanProduct(...a), purchase: (...a: unknown[]) => mockPurchase(...a) }));
+const mockEnsurePermission = jest.fn(async () => true);
+const mockApplyReminders = jest.fn(async (..._a: unknown[]) => undefined);
+jest.mock('../../lib/notifications', () => ({
+  ensurePermission: () => mockEnsurePermission(),
+  applyReminders: (...a: unknown[]) => mockApplyReminders(...a),
+  reminderTexts: () => ({}),
+}));
+let mockAsked: number | null = null;
+const mockAsk = jest.fn(async (at: number) => {
+  mockAsked = at;
+});
+jest.mock('../../lib/planNoticeSource', () => ({
+  askCapacityNotice: (at: number) => mockAsk(at),
+  askedCapacityNotice: async () => mockAsked,
+  dropCapacityNotice: async () => {
+    mockAsked = null;
+  },
+}));
 
 const PROFILE: Profile = { sex: 'female', birthYear: 1990, heightCm: 165, weightKg: 62, activity: 'moderate', goal: 'maintain', weeklyRateKg: 0, units: 'metric' };
 const flush = () => act(async () => { await new Promise((r) => setTimeout(r, 0)); });
@@ -195,6 +213,49 @@ describe('the requirements hold a weekly slot for every new plan line before pay
     expect(mockLoadPlanProduct).not.toHaveBeenCalled();
     expect(mockPurchase).not.toHaveBeenCalled();
     expect(allText()).toContain(i18n.t('plans.eligibility.buyProblem.weekFull'));
+  });
+});
+
+describe('«Avísame el lunes» when the week is full (L3-22)', () => {
+  // The server's resetsAt: the next week of slots opens on Monday 14 December at 09:30 here (any time the server says).
+  const resetsAt = new Date(2026, 11, 14, 9, 30).getTime();
+  async function fullWeek() {
+    jest.useFakeTimers({ now: new Date(2026, 11, 10, 12), doNotFake: ['setTimeout', 'clearTimeout', 'setImmediate', 'nextTick', 'queueMicrotask'] });
+    mockParams = { product: 'plan_4' };
+    mockPlansStore = true;
+    mockCapacity.mockResolvedValue({ full: true, held: false, limit: 10, used: 10, resetsAt });
+    await render(<PlanEligibilityScreen />);
+    await pressByText('Comprobar requisitos');
+    await pressByText(i18n.t('plans.eligibility.buy'));
+  }
+  beforeEach(() => {
+    mockAsked = null;
+    mockAsk.mockClear();
+    mockApplyReminders.mockClear();
+    mockEnsurePermission.mockReset();
+    mockEnsurePermission.mockResolvedValue(true);
+  });
+  afterEach(() => jest.useRealTimers());
+
+  it('takes the day and time from the server\'s resetsAt, asks permission, plans it and says it holds no slot', async () => {
+    await fullWeek();
+    expect(allText()).toContain(i18n.t('plans.eligibility.notifyOpenHint'));
+    await pressByText('Avísame el lunes');
+    expect(mockEnsurePermission).toHaveBeenCalled();
+    expect(mockAsk).toHaveBeenCalledWith(resetsAt);
+    expect(mockApplyReminders).toHaveBeenCalled();
+    expect(allText()).toContain('Te avisamos el lunes, 14 de diciembre a las 09:30. No te guarda cupo.');
+    await pressByText(i18n.t('plans.eligibility.notifyCancel'));
+    expect(mockAsked).toBeNull();
+    expect(allText()).toContain('Avísame el lunes');
+  });
+
+  it('without permission nothing is saved and it says how to allow it', async () => {
+    mockEnsurePermission.mockResolvedValue(false);
+    await fullWeek();
+    await pressByText('Avísame el lunes');
+    expect(mockAsk).not.toHaveBeenCalled();
+    expect(allText()).toContain(i18n.t('plans.eligibility.notifyDenied'));
   });
 });
 

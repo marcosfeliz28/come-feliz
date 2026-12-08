@@ -13,6 +13,11 @@ import { EXAMPLE_TEMPLATE } from '../lib/guideExample';
 import { confirmPurchasedService, knownServiceIds } from '../lib/planPurchaseConfirm';
 import { syncPlans } from '../lib/planSyncRunner';
 import { offerPlanPush, planPushTexts } from '../lib/planPush';
+import { toDateKey } from '../lib/dates';
+import { formatDateLongInline, formatWeekdayLong } from '../lib/format';
+import { applyReminders, ensurePermission, reminderTexts } from '../lib/notifications';
+import { capacityNoticeAt } from '../lib/planNotices';
+import { askCapacityNotice, askedCapacityNotice, dropCapacityNotice } from '../lib/planNoticeSource';
 import { currentLocale } from '../i18n';
 import { plansCapacity, plansReleaseHold } from '../lib/api';
 import { canSellProduct } from '../lib/plansSelling';
@@ -43,6 +48,22 @@ export default function PlanEligibilityScreen() {
   const [confirming, setConfirming] = useState<string[] | null>(null);
   // «Confirmando» but no linked account: the purchase can only be checked after linking (explain it, offer Settings).
   const [needsAccount, setNeedsAccount] = useState(false);
+  /** L3-22: when the server's next week of plan slots opens (`resetsAt` of the full week), and the notice asked for. */
+  const [weekOpens, setWeekOpens] = useState<number | null>(null);
+  const [askedOpens, setAskedOpens] = useState<number | null>(null);
+  const [notifyNote, setNotifyNote] = useState<'denied' | 'error' | null>(null);
+  const [notifyBusy, setNotifyBusy] = useState(false);
+  const reminders = useApp((s) => s.reminders);
+
+  useEffect(() => {
+    let alive = true;
+    askedCapacityNotice()
+      .then((at) => alive && setAskedOpens(at))
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   // A payment that was waiting for confirmation survives closing the app (device-only kv).
   useEffect(() => {
@@ -159,6 +180,8 @@ export default function PlanEligibilityScreen() {
         if (!cap || cap.full) {
           // No answer from the server: nothing was charged and no sheet opens; the button becomes «Reintentar» (L2-13).
           setBuyProblem(cap ? 'weekFull' : 'noAnswer');
+          // L3-22: the moment the new week opens comes from the server, never from a «Monday» written here.
+          setWeekOpens(cap && Number.isFinite(cap.resetsAt) && cap.resetsAt > Date.now() ? cap.resetsAt : null);
           return;
         }
         held = cap.held;
@@ -199,6 +222,36 @@ export default function PlanEligibilityScreen() {
       setBuying(false);
     }
   };
+
+  /**
+   * «Avísame el lunes» (L3-22): one local notice at the server's `resetsAt` (or when the rest time ends), planned with the
+   * other reminders. It holds no slot. Asking needs the notifications permission; without it nothing is saved.
+   */
+  const notifyWhenOpen = async (on: boolean) => {
+    if (notifyBusy || (on && weekOpens === null)) return;
+    setNotifyBusy(true);
+    setNotifyNote(null);
+    try {
+      if (on) {
+        if (!(await ensurePermission())) {
+          setNotifyNote('denied');
+          return;
+        }
+        await askCapacityNotice(weekOpens!);
+      } else {
+        await dropCapacityNotice();
+      }
+      await applyReminders(useApp.getState().reminders, reminderTexts(t));
+      setAskedOpens(await askedCapacityNotice());
+    } catch {
+      setNotifyNote('error');
+    } finally {
+      setNotifyBusy(false);
+    }
+  };
+  const opensAt = weekOpens !== null ? capacityNoticeAt(weekOpens, reminders.quiet) : null;
+  const locale = currentLocale();
+  const hhmm = (d: Date) => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 
   const missing = result === 'incomplete';
   return (
@@ -242,6 +295,22 @@ export default function PlanEligibilityScreen() {
             <FormButton title={t('plans.eligibility.buySoon')} disabled />
           ) : null}
           {buyProblem && <FormAlert text={t(`plans.eligibility.buyProblem.${buyProblem}`)} />}
+          {buyProblem === 'weekFull' && opensAt && (
+            <>
+              {askedOpens === weekOpens ? (
+                <>
+                  <FormText muted>{t('plans.eligibility.notifyAsked', { date: formatDateLongInline(toDateKey(opensAt), locale), time: hhmm(opensAt) })}</FormText>
+                  <FormButton variant="secondary" title={t('plans.eligibility.notifyCancel')} busy={notifyBusy} onPress={() => void notifyWhenOpen(false)} />
+                </>
+              ) : (
+                <>
+                  <FormButton variant="secondary" title={t('plans.eligibility.notifyOpen', { day: formatWeekdayLong(toDateKey(opensAt), locale) })} busy={notifyBusy} onPress={() => void notifyWhenOpen(true)} />
+                  <FormText muted>{t('plans.eligibility.notifyOpenHint')}</FormText>
+                </>
+              )}
+              {notifyNote && <FormAlert text={t(notifyNote === 'denied' ? 'plans.eligibility.notifyDenied' : 'plans.eligibility.notifyError')} />}
+            </>
+          )}
           {buyProblem === 'account' && <FormButton variant="secondary" title={t('plans.eligibility.goToSettings')} onPress={() => router.push('/settings')} />}
           {/* The example guide is preview content: never in a store build. */}
           {kind === 'guide' && preview && (

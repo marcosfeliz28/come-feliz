@@ -2884,6 +2884,8 @@ export const en: Translation = {
       retoTitle: 'Day {{day}} of your challenge',
       planEndTitle: 'Your plan ends soon',
       planEndBody: 'Your plan ends on {{date}}. It does not renew by itself: My plan shows how to go on, if you want to.',
+      capacityTitle: 'A new week of spots has started',
+      capacityBody: 'If you still want your plan, check whether there is a spot. None is held for you: the first to buy gets it.',
       restTitle: 'Rest over',
       restBody: 'Back to Come Feliz for your next set.',
       // The language of these texts, so the challenge's tip goes in the same one (src/lib/notifications.ts).
@@ -3214,6 +3216,12 @@ export const en: Translation = {
       buy: 'Buy the challenge',
       checkAgain: 'Check again',
       goToSettings: 'Go to Settings',
+      notifyOpen: 'Let me know on {{day}}',
+      notifyOpenHint: 'A notice on this phone when the new week’s spots open. It does not hold a spot for you.',
+      notifyAsked: 'We’ll let you know on {{date}} at {{time}}. It does not hold a spot for you.',
+      notifyCancel: 'Don’t let me know',
+      notifyDenied: 'To let you know, allow Come Feliz notifications in the phone’s settings.',
+      notifyError: 'The notice could not be set up. Please try again.',
       buyProblem: {
         account: 'To buy, sign in with Apple or Google in Settings: your challenge then follows you to a new phone.',
         store: 'The purchase could not be completed. Please try again.',

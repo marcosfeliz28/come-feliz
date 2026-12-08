@@ -1,8 +1,8 @@
 import { FEATURES } from '../config';
 import { listBoughtServices } from '../db/planRepo';
-import { kvGet, kvSet } from '../db/repo';
+import { kvDelete, kvGet, kvSet } from '../db/repo';
 import { getLinkedAccount } from './accountState';
-import { planEndNotices, type PlanEndNotice, type PlanNoticeSource } from './planNotices';
+import { capacityNoticeAt, planEndNotices, type PlanEndNotice, type PlanNoticeSource } from './planNotices';
 import { productKind } from './plans';
 import type { QuietHours } from './reminderPlan';
 
@@ -34,4 +34,37 @@ export async function planEndNoticePlan(now: Date, quiet: QuietHours | undefined
   return notices;
 }
 
-export const planNoticePlan: PlanNoticeSource = { planEnd: planEndNoticePlan };
+/** «Avísame el lunes» (L3-22): the server's `resetsAt` of the week asked about. One at a time; dropped once it went off. */
+export const CAPACITY_NOTICE_KV = 'planCapacityNotice';
+
+/** Asks for the notice at the opening of the server's next week of slots (`resetsAt`, ms). */
+export async function askCapacityNotice(resetsAt: number): Promise<void> {
+  await kvSet(CAPACITY_NOTICE_KV, { resetsAt });
+}
+
+/** Takes the notice back. */
+export async function dropCapacityNotice(): Promise<void> {
+  await kvDelete(CAPACITY_NOTICE_KV);
+}
+
+/** The `resetsAt` of the notice asked for and still ahead, or null. */
+export async function askedCapacityNotice(now = Date.now()): Promise<number | null> {
+  const raw = await kvGet<{ resetsAt?: unknown }>(CAPACITY_NOTICE_KV).catch(() => null);
+  const resetsAt = raw && typeof raw.resetsAt === 'number' && Number.isFinite(raw.resetsAt) ? raw.resetsAt : null;
+  return resetsAt !== null && resetsAt > now ? resetsAt : null;
+}
+
+/** When the notice goes off, or null when none was asked for (or it already went off: then it is dropped). */
+export async function capacityNoticePlan(now: Date, quiet: QuietHours | undefined): Promise<Date | null> {
+  if (!FEATURES.plansStore) return null;
+  const raw = await kvGet<{ resetsAt?: unknown }>(CAPACITY_NOTICE_KV).catch(() => null);
+  if (!raw) return null;
+  const at = typeof raw.resetsAt === 'number' ? capacityNoticeAt(raw.resetsAt, quiet) : null;
+  if (!at || at.getTime() <= now.getTime()) {
+    await kvDelete(CAPACITY_NOTICE_KV).catch(() => undefined);
+    return null;
+  }
+  return at;
+}
+
+export const planNoticePlan: PlanNoticeSource = { planEnd: planEndNoticePlan, capacity: capacityNoticePlan };

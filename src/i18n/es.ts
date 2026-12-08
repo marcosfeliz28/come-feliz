@@ -2882,6 +2882,8 @@ export const es = {
       retoTitle: 'Día {{day}} de tu reto',
       planEndTitle: 'Tu plan termina pronto',
       planEndBody: 'Tu plan termina el {{date}}. No se renueva solo: en Mi plan ves cómo seguir, si quieres.',
+      capacityTitle: 'Empezó una semana nueva de cupos',
+      capacityBody: 'Si todavía quieres tu plan, mira si hay cupo. No te guardamos uno: entra el primero que lo compra.',
       restTitle: 'Descanso terminado',
       restBody: 'Vuelve a Come Feliz para la siguiente serie.',
       // The language of these texts, so the challenge's tip goes in the same one (src/lib/notifications.ts).
@@ -3212,6 +3214,12 @@ export const es = {
       buy: 'Comprar el reto',
       checkAgain: 'Revisar de nuevo',
       goToSettings: 'Ir a Ajustes',
+      notifyOpen: 'Avísame el {{day}}',
+      notifyOpenHint: 'Un aviso en este teléfono cuando empiecen los cupos de la semana nueva. No te guarda cupo.',
+      notifyAsked: 'Te avisamos el {{date}} a las {{time}}. No te guarda cupo.',
+      notifyCancel: 'No avisarme',
+      notifyDenied: 'Para avisarte, permite las notificaciones de Come Feliz en los ajustes del teléfono.',
+      notifyError: 'No se pudo preparar el aviso. Inténtalo otra vez.',
       buyProblem: {
         account: 'Para comprar, inicia sesión con Apple o Google en Ajustes: así tu reto te sigue si cambias de teléfono.',
         store: 'No se pudo completar la compra. Inténtalo de nuevo.',

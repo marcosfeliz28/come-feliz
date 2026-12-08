@@ -1,5 +1,5 @@
 /// <reference types="jest" />
-import { PLAN_END_NOTICE_TYPE, planEndNoticeAt, planEndNotices, planNoticeRoute } from '../planNotices';
+import { CAPACITY_NOTICE_TYPE, capacityNoticeAt, PLAN_END_NOTICE_TYPE, planEndNoticeAt, planEndNotices, planNoticeRoute } from '../planNotices';
 
 const quiet = { enabled: true, start: 22 * 60, end: 11 * 60 };
 
@@ -41,5 +41,16 @@ describe('planNotices: one notice 5 days before a plan ends (L3-21)', () => {
     expect(planNoticeRoute({ type: PLAN_END_NOTICE_TYPE })).toBe('/my-plan');
     expect(planNoticeRoute({ type: 'reto_tip', day: 3 })).toBeNull();
     expect(planNoticeRoute(null)).toBeNull();
+  });
+
+  it('L3-22: the capacity notice goes off at the server\'s resetsAt, or when the rest time ends, never before', () => {
+    // Midnight opening Monday (as the server's weekBounds gives it, here in the phone's own time).
+    const resetsAt = new Date(2026, 11, 14, 0, 0).getTime();
+    expect(capacityNoticeAt(resetsAt)).toEqual(new Date(resetsAt));
+    // Inside a 22:00–07:00 rest time: at 07:00 the same morning, never earlier than resetsAt.
+    expect(capacityNoticeAt(resetsAt, { enabled: true, start: 22 * 60, end: 7 * 60 })).toEqual(new Date(2026, 11, 14, 7, 0));
+    expect(capacityNoticeAt(Number.NaN)).toBeNull();
+    expect(capacityNoticeAt(0)).toBeNull();
+    expect(planNoticeRoute({ type: CAPACITY_NOTICE_TYPE })).toBe('/plans');
   });
 });

@@ -9,6 +9,10 @@ import type { QuietHours } from './reminderPlan';
  *    moment has passed it is remembered and never planned again, even if a pause moves the last day later. Its own switch in
  *    the reminders (Ajustes → Recordatorios). No automatic renewal and no countdown: it only says when the plan ends and that
  *    «Mi plan» shows how to go on.
+ *  - L3-22 (CL-020): «Avísame el lunes» when this week's plan slots are full. One notice at the moment the server's new week
+ *    of slots opens: that moment is the server's `resetsAt` (server/src/lib/planCapacity.ts, weekBounds), never a «Monday
+ *    9:00» written here; inside the rest time it goes off when the rest time ends, never before `resetsAt`. It promises no
+ *    slot (none is held) and it is asked for with a tap, so it has no switch: the same screen can take it back.
  */
 
 /** Days before the plan's last day. */
@@ -49,14 +53,28 @@ export function planEndNotices(input: { services: readonly PlanEndCandidate[]; n
   return { notices, passed };
 }
 
+/** `data.type` of the «new week of slots» notice: a tap opens «Planes». */
+export const CAPACITY_NOTICE_TYPE = 'plan_capacity';
+
+/** The moment the server's new week of slots opens (`resetsAt`, ms), or the end of the rest time if it falls inside it. */
+export function capacityNoticeAt(resetsAt: number, quiet?: QuietHours): Date | null {
+  if (!Number.isFinite(resetsAt) || resetsAt <= 0) return null;
+  return outsideQuiet(new Date(resetsAt), quiet);
+}
+
 /** Where a tap on a plan notice goes, or null for any other notification. */
-export function planNoticeRoute(data: unknown): '/my-plan' | null {
+export function planNoticeRoute(data: unknown): '/my-plan' | '/plans' | null {
   if (!data || typeof data !== 'object') return null;
-  return (data as Record<string, unknown>).type === PLAN_END_NOTICE_TYPE ? '/my-plan' : null;
+  const type = (data as Record<string, unknown>).type;
+  return type === PLAN_END_NOTICE_TYPE ? '/my-plan' : type === CAPACITY_NOTICE_TYPE ? '/plans' : null;
 }
 
 /** The phone side, set once at start (startup.ts) so notifications.ts never opens the plans' database itself. */
-export type PlanNoticeSource = { planEnd: (now: Date, quiet: QuietHours | undefined) => Promise<PlanEndNotice[]> };
+export type PlanNoticeSource = {
+  planEnd: (now: Date, quiet: QuietHours | undefined) => Promise<PlanEndNotice[]>;
+  /** The «new week of slots» notice asked for, if it is still ahead (L3-22). */
+  capacity: (now: Date, quiet: QuietHours | undefined) => Promise<Date | null>;
+};
 
 let source: PlanNoticeSource | null = null;
 
