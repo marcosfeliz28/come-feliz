@@ -12,6 +12,7 @@ import { forgetChatOutbox } from './chatTextOutbox';
 import { getIdentity } from './identity';
 import { INTAKE_DRAFT_KV } from './intakeDraft';
 import { intakeDraftStore } from './intakeDraftSecure';
+import { clearServerDeletePending, isFinalRefusal, markServerDeletePending } from './pendingServerDelete';
 import { SUPPLEMENTS_TAKING_KEY_PREFIX } from './supplementsTaking';
 
 /*
@@ -54,11 +55,22 @@ export type WipeDeps = {
   deleteServerData?: () => Promise<void>;
 };
 
-/** The server side of the wipe for a phone without a linked account; a linked account is deleted apart (Ajustes › Cuenta). */
+/**
+ * The server side of the wipe for a phone without a linked account; a linked account is deleted apart (Ajustes › Cuenta).
+ * The step is remembered before the request and forgotten once the server confirms (or refuses for good), so a failure (no
+ * network, no answer) is tried again on the next launch even though the local wipe goes on (src/lib/pendingServerDelete.ts).
+ */
 export async function deleteServerDeviceData(): Promise<void> {
   if (!API_URL) return;
   if (await getLinkedAccount()) return;
-  await deviceDeleteData();
+  await markServerDeletePending();
+  try {
+    await deviceDeleteData();
+  } catch (error) {
+    if (isFinalRefusal(error)) await clearServerDeletePending();
+    throw error;
+  }
+  await clearServerDeletePending();
 }
 
 /** Cache folders (decrypted or exported copies) and document folders (private photos, the undo copy) the app writes. */

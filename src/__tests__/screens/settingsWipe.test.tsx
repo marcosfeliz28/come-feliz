@@ -10,6 +10,7 @@ import { Button, Field, ListRow } from '../../components/ui';
 import { DeleteAllDataModal } from '../../components/DeleteAllDataModal';
 import { addEntry, kvGet, kvSet } from '../../db/repo';
 import * as wipeModule from '../../lib/deleteAllData';
+import * as pendingModule from '../../lib/pendingServerDelete';
 import { router } from 'expo-router';
 import i18n from '../../i18n';
 import { closeTestDb, openTestDb } from '../../testSupport/sqliteDb';
@@ -164,6 +165,21 @@ it('says which steps failed and still returns to the start', async () => {
   const last = alerts[alerts.length - 1];
   expect(filesStep.some((step) => last.message?.includes(step))).toBe(true);
   expect(router.replace).toHaveBeenCalledWith('/onboarding');
+});
+
+it('a server step that could not run is said plainly: the app retries by itself (GPT-C03)', async () => {
+  wipe.mockResolvedValue({ ok: false, failed: ['server'] });
+  const pending = jest.spyOn(pendingModule, 'readPendingServerDelete').mockResolvedValue({ since: 1, attempts: 0, nextAt: 1 });
+  const texts = ['es', 'en'].map((lng) => i18n.t('settings.wipeServerPending', { lng }));
+  await mount();
+  await pressRow(i18n.t('settings.wipeRow'));
+  await pressButton(0, i18n.t('settings.wipeContinue'));
+  await typeWord('BORRAR');
+  await act(async () => { confirmButton()!.props.onPress(); await new Promise((res) => setTimeout(res, 0)); });
+  const last = alerts[alerts.length - 1];
+  expect(texts.some((text) => last.message?.includes(text))).toBe(true);
+  expect(router.replace).toHaveBeenCalledWith('/onboarding');
+  pending.mockRestore();
 });
 
 it('in English the word to type is DELETE', async () => {

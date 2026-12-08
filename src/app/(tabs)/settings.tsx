@@ -23,6 +23,7 @@ import { canKeepSafetyCopy, createBackup, entriesToCsv, inspectBackup, previewLe
 import { LEGACY_ROUTINES_MAX } from '../../lib/legacyRoutines';
 import { setCoachPush } from '../../lib/coachMessages';
 import { deleteAllLocalData, type WipeStep } from '../../lib/deleteAllData';
+import { readPendingServerDelete } from '../../lib/pendingServerDelete';
 import { deviceDataToolsPolicy } from '../../lib/deviceDataPolicy';
 import { todayKey } from '../../lib/dates';
 import { commitAutoBackup, discardAutoBackup, pickJsonFile, readAutoBackup, saveAutoBackup, shareTextFile } from '../../lib/files';
@@ -205,8 +206,15 @@ export default function SettingsScreen() {
     setHasUndo(false);
     setWiping(false);
     setWipeOpen(false);
+    // The server step is retried by itself (src/lib/pendingServerDelete.ts): said plainly, apart from the local steps.
+    const serverPending = result.failed.includes('server') && (await readPendingServerDelete().catch(() => null)) !== null;
+    const localFailed = result.failed.filter((step) => !(serverPending && step === 'server'));
+    const notes = [
+      ...(localFailed.length > 0 ? [t('settings.wipePartial', { steps: localFailed.map((step: WipeStep) => t(`settings.wipeStep_${step}`)).join(', ') })] : []),
+      ...(serverPending ? [t('settings.wipeServerPending')] : []),
+    ];
     if (result.ok) Alert.alert(t('settings.wipeDone'), t('settings.wipeDoneBody'));
-    else Alert.alert(t('settings.wipeTitle'), t('settings.wipePartial', { steps: result.failed.map((step: WipeStep) => t(`settings.wipeStep_${step}`)).join(', ') }));
+    else Alert.alert(localFailed.length > 0 ? t('settings.wipeTitle') : t('settings.wipeDone'), notes.join('\n\n'));
     router.replace('/onboarding');
   };
 

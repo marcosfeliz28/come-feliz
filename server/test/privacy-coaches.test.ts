@@ -27,6 +27,20 @@ describe("privacy policy: both coaches can read chat, form and photos", () => {
   });
 });
 
+describe("«Borrar todos mis datos»: the honest network caveat (GPT-C03)", () => {
+  const { env } = makeEnv();
+  it("the policy no longer says the server part is deleted «al momento» and explains the retry", () => {
+    const esPage = renderLegalPage("privacy", "es", env);
+    const enPage = renderLegalPage("privacy", "en", env);
+    expect(esPage).not.toContain("esa misma opción borra al momento");
+    expect(enPage).not.toContain("that same option deletes at once");
+    expect(esPage).toContain("vuelve a intentar sola la parte del servidor cuando la abres con conexión");
+    expect(enPage).toContain("tries the server part again by itself when you open it with a connection");
+    expect(es.settings.wipeServer).toContain("la app lo vuelve a intentar sola después");
+    expect(en.settings.wipeServer).toContain("the app tries again by itself later");
+  });
+});
+
 describe("the app's texts never say only Marcos reads", () => {
   it("no «solo tú y Marcos» / «only you and Marcos», nor «solo tú y {{coach}}»", () => {
     const text = JSON.stringify([es, en]);

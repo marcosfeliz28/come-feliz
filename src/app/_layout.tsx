@@ -6,7 +6,7 @@ import * as SystemUI from 'expo-system-ui';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Appearance, BackHandler, Platform, View } from 'react-native';
+import { ActivityIndicator, AppState, Appearance, BackHandler, Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { Body, Button } from '../components/ui';
@@ -18,6 +18,7 @@ import { sweepChatAudioLeftovers } from '../lib/chatAudioSweep';
 import { clearChatPdfCache } from '../lib/chatFiles';
 import { clearStaleExports } from '../lib/files';
 import { migrateIntakeDraft } from '../lib/intakeDraftSecure';
+import { retryPendingServerDeleteOnce } from '../lib/pendingServerDelete';
 import { expireUndoCopy } from '../lib/undoRetention';
 import { listenChatPushTaps, openLastChatPushTap } from '../lib/chatPush';
 import { listenRetoTipTaps, openLastRetoTipTap } from '../lib/retoTipTaps';
@@ -121,6 +122,17 @@ export default function RootLayout() {
   // next start, whatever the chat flag says (an earlier build may have had it on). Only files older than a few minutes.
   useEffect(() => {
     if (Platform.OS !== 'web') sweepChatAudioLeftovers();
+  }, []);
+
+  // «Borrar todos mis datos» whose server step failed (GPT-C03): tried again first thing at launch, before anything new reaches
+  // the server, and each time the app comes back to the foreground (src/lib/pendingServerDelete.ts).
+  useEffect(() => {
+    if (Platform.OS === 'web') return undefined;
+    void retryPendingServerDeleteOnce();
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') void retryPendingServerDeleteOnce();
+    });
+    return () => sub.remove();
   }, []);
 
   // A health-form draft an older version kept in the kv table moves to the secure storage once the database is open.
