@@ -18,10 +18,11 @@ import type { Locale } from './types';
 
 /** The challenge that is running: started (active, with its day 1) and, when bought, still within its signed «valid until». */
 async function runningChallenge(): Promise<PlanService | null> {
-  if (!FEATURES.plansPreview) return null;
+  if (!FEATURES.plansPreview && !FEATURES.plansStore) return null;
   const account = FEATURES.plansStore ? ((await getLinkedAccount())?.appUserId ?? null) : null;
   const bought = account ? await getBoughtGuide(account) : null;
-  const s = bought ?? (await getExampleService());
+  // The example challenge only in the preview; a store build that sells retos plans the bought one's tips.
+  const s = bought ?? (FEATURES.plansPreview ? await getExampleService() : null);
   if (!s || productKind(s.product) !== 'guide' || s.state !== 'active' || !s.startDate) return null;
   if (bought && !hasAccess(bought, effectiveNow(Date.now(), await lastServerTime()))) return null;
   return s;

@@ -218,7 +218,7 @@ export default function RemindersScreen() {
         </ReminderRow>
       </Card>
 
-      {FEATURES.plansPreview && (
+      {(FEATURES.plansPreview || FEATURES.plansStore) && (
         <>
           <SectionTitle>{t('reminders.reto')}</SectionTitle>
           <Card style={{ paddingVertical: spacing.xs }}>

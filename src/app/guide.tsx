@@ -128,7 +128,8 @@ export default function GuideScreen() {
       await refreshTemplate();
       const account = FEATURES.plansStore ? ((await getLinkedAccount())?.appUserId ?? null) : null;
       const [real, macros, clock] = await Promise.all([account ? getBoughtGuide(account) : Promise.resolve(null), kvGet<unknown>(MACROS_KV), lastServerTime()]);
-      const s = real ?? (await getExampleService());
+      // The example challenge is preview content: a store build only ever shows the bought one.
+      const s = real ?? (FEATURES.plansPreview ? await getExampleService() : null);
       setBought(real !== null);
       // The phone's clock never goes back past the server's (planSync.effectiveNow).
       setAccess(!real || hasAccess(real, effectiveNow(Date.now(), clock)));
@@ -149,7 +150,8 @@ export default function GuideScreen() {
     }, [load]),
   );
 
-  if (!FEATURES.plansPreview) return null;
+  // The preview (the example challenge) or a build that sells retos (the bought one; decision of 8 Dec 2026, L1-04).
+  if (!FEATURES.plansPreview && !FEATURES.plansStore) return null;
   if (service === undefined) {
     return (
       <GalaxyScreen>

@@ -15,6 +15,7 @@ import { syncPlans } from '../lib/planSyncRunner';
 import { offerPlanPush, planPushTexts } from '../lib/planPush';
 import { currentLocale } from '../i18n';
 import { plansCapacity } from '../lib/api';
+import { canSellProduct } from '../lib/plansSelling';
 import { evaluateEligibility, isProductId, planConflict, productKind, questionsFor, type Answers } from '../lib/plans';
 import { loadPlanProduct, purchase } from '../lib/purchases';
 import { useApp } from '../store/app';
@@ -96,10 +97,13 @@ export default function PlanEligibilityScreen() {
       setBuying(false);
     }
   };
-  if (!FEATURES.plansPreview) return null;
   /** Phase B: a challenge can be bought. Phase C: a personalized plan too, and then its form opens (docs/FASE_C_PLAN_PERSONALIZADO.md). */
-  // A plan's form travels through the encrypted chat (the client's key is registered there): no chat, no plan to buy.
-  const canBuy = FEATURES.plansStore && (kind !== 'plan' || FEATURES.chat);
+  // plansStore and the product's store product; a plan's form travels through the encrypted chat (the client's key is
+  // registered there): no chat, no plan to buy (src/lib/plansSelling.ts; decision of 8 Dec 2026, L1-04 and L1-05).
+  const canBuy = canSellProduct(product);
+  const preview = FEATURES.plansPreview;
+  // The preview (example questions, nothing to buy) or a product that can really be bought; otherwise nothing.
+  if (!preview && !canBuy) return null;
 
   const questions = questionsFor(profile);
   const result = evaluateEligibility(questions, answers, consent);
@@ -183,7 +187,7 @@ export default function PlanEligibilityScreen() {
     <FormScreen>
       <FormHeading title={t('plans.eligibility.title')} subtitle={t('plans.eligibility.subtitle')} />
       <View style={{ gap: 8 }}>
-        <FormBadge label={t('plans.eligibility.exampleNote')} />
+        {preview && <FormBadge label={t('plans.eligibility.exampleNote')} />}
         <FormText muted>{t('plans.eligibility.intro')}</FormText>
       </View>
 
@@ -216,12 +220,13 @@ export default function PlanEligibilityScreen() {
             </>
           ) : canBuy ? (
             <FormButton title={t('plans.eligibility.buy')} busy={buying} onPress={buy} />
-          ) : (
+          ) : preview ? (
             <FormButton title={t('plans.eligibility.buySoon')} disabled />
-          )}
+          ) : null}
           {buyProblem && <FormAlert text={t(`plans.eligibility.buyProblem.${buyProblem}`)} />}
           {buyProblem === 'account' && <FormButton variant="secondary" title={t('plans.eligibility.goToSettings')} onPress={() => router.push('/settings')} />}
-          {kind === 'guide' && (
+          {/* The example guide is preview content: never in a store build. */}
+          {kind === 'guide' && preview && (
             <>
               <FormText muted>{t('plans.eligibility.tryExampleHint')}</FormText>
               <FormButton title={t('plans.eligibility.tryExample')} variant="secondary" busy={opening} onPress={openExample} />

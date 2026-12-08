@@ -130,6 +130,7 @@ export const FEATURES = {
     && (process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY ?? '') === ''
     && (process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY ?? '') === ''
     && process.env.EXPO_PUBLIC_PLANS_PREVIEW === '0'
+    && process.env.EXPO_PUBLIC_CHAT_ENABLED !== '1'
     && process.env.EXPO_PUBLIC_INCLUDE_REPDB === '0',
   /**
    * In-app redemption of official Apple offer codes / Google Play promo codes for Coach months
@@ -161,11 +162,14 @@ export const FEATURES = {
   plansStore: false,
   /**
    * Encrypted chat with the coach (docs/CENTRAL_COACH.md, batch C3): needs a linked account, CHAT_ENABLED on the
-   * server and the coach's keys there. Off in store builds until Marcos's desktop program and a new app version are
-   * ready; on only when EXPO_PUBLIC_PLANS_PREVIEW === '1' (the preview profile; the production profile does not set it). The server only lets in
-   * clients with a personalized plan (docs/CHAT_PLANES_PDF.md): the others see «Disponible con un plan».
+   * server and the coach's keys there. Its own switch, EXPO_PUBLIC_CHAT_ENABLED === '1' (decision of 8 Dec 2026, L1-05):
+   * it no longer follows the plans preview, so a store build can turn the chat on (and with plansStore sell the plans,
+   * whose form travels through the chat) without showing any preview content. The eas.json «preview» profile sets it;
+   * the «production» profile does not yet. The server only lets in clients with a personalized plan
+   * (docs/CHAT_PLANES_PDF.md): the others see «Disponible con un plan». The microphone is a separate build switch
+   * (COME_FELIZ_CHAT in app.config.ts).
    */
-  chat: process.env.EXPO_PUBLIC_PLANS_PREVIEW === '1',
+  chat: process.env.EXPO_PUBLIC_CHAT_ENABLED === '1',
   /**
    * The rotating 3D muscle atlas (owner's decision, 24 November 2026; built by ChatGPT, docs/INSTRUCTIVO_CHATGPT_PAQUETE_G.md).
    * Only in development and preview builds until the model ships without internal or reproductive organs and Marcos

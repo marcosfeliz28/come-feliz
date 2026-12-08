@@ -160,6 +160,11 @@ assert.equal(eas.build.qa.env.EXPO_PUBLIC_PLANS_PREVIEW, '0');
 assert.equal(eas.build.qa.env.EXPO_PUBLIC_PREVIEW_CONTENT, '1');
 assert.equal(eas.build.production.env?.EXPO_PUBLIC_PREVIEW_CONTENT, undefined);
 assert.notEqual(eas.build.production.env?.EXPO_PUBLIC_PLANS_PREVIEW, '1');
+// The coach chat has its own switch (src/config.ts FEATURES.chat, decision of 8 Dec 2026, L1-05): on in the internal
+// «preview» profile, never in the offline QA app; the store profile turns it on only with a new version that sells plans.
+assert.equal(eas.build.preview.env?.EXPO_PUBLIC_CHAT_ENABLED, '1');
+assert.notEqual(eas.build.qa.env.EXPO_PUBLIC_CHAT_ENABLED, '1');
+assert.notEqual(eas.build.production.env?.EXPO_PUBLIC_CHAT_ENABLED, '1');
 for (const [profile, build] of Object.entries(eas.build)) {
   if (profile !== 'qa') assert.equal(build.env?.EXPO_PUBLIC_PREVIEW_CONTENT, undefined);
 }

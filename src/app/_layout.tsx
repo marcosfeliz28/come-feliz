@@ -136,7 +136,7 @@ export default function RootLayout() {
   // The only listener of taps on «Marcos te respondió»: a tap while the app runs opens the chat (or the coach tab for a plan).
   useEffect(() => (hasProfile && FEATURES.chat ? listenChatPushTaps() : undefined), [hasProfile]);
   // Taps on the challenge's daily tip (local, no push): open the challenge on that day, whatever the chat flag says.
-  useEffect(() => (hasProfile && FEATURES.plansPreview ? listenRetoTipTaps() : undefined), [hasProfile]);
+  useEffect(() => (hasProfile && (FEATURES.plansPreview || FEATURES.plansStore) ? listenRetoTipTaps() : undefined), [hasProfile]);
 
   // A link opened while the app was starting (QA 40 D1): held by +native-intent until the root Stack is mounted with its
   // final key (diary loaded and session identity known; the re-key resets the Stack to Inicio), then opened over Inicio.
@@ -159,7 +159,7 @@ export default function RootLayout() {
     if (ready && hasProfile && FEATURES.chat) void openLastChatPushTap();
   }, [hasProfile, ready]);
   useEffect(() => {
-    if (ready && hasProfile && FEATURES.plansPreview) void openLastRetoTipTap();
+    if (ready && hasProfile && (FEATURES.plansPreview || FEATURES.plansStore)) void openLastRetoTipTap();
   }, [hasProfile, ready]);
 
   if (error) {

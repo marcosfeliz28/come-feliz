@@ -10,6 +10,7 @@ const keys = [
   'EXPO_PUBLIC_REVENUECAT_IOS_KEY',
   'EXPO_PUBLIC_REVENUECAT_ANDROID_KEY',
   'EXPO_PUBLIC_PLANS_PREVIEW',
+  'EXPO_PUBLIC_CHAT_ENABLED',
   'EXPO_PUBLIC_INCLUDE_REPDB',
 ] as const;
 
@@ -52,6 +53,7 @@ describe('offline QA-only Macros Advanced capability', () => {
     ['iOS store key', { ...(eas.build.qa.env ?? {}), EXPO_PUBLIC_REVENUECAT_IOS_KEY: 'store-key' }],
     ['Android store key', { ...(eas.build.qa.env ?? {}), EXPO_PUBLIC_REVENUECAT_ANDROID_KEY: 'store-key' }],
     ['plans preview', { ...(eas.build.qa.env ?? {}), EXPO_PUBLIC_PLANS_PREVIEW: '1' }],
+    ['coach chat', { ...(eas.build.qa.env ?? {}), EXPO_PUBLIC_CHAT_ENABLED: '1' }],
     ['RepDB preview', { ...(eas.build.qa.env ?? {}), EXPO_PUBLIC_INCLUDE_REPDB: '1' }],
   ])('stays off with %s', (_label, env) => {
     expect(enabledWith(env)).toBe(false);

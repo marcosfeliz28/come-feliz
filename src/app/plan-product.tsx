@@ -9,6 +9,7 @@ import { Text } from '../components/typography';
 import { BRAND, FEATURES, PLAN_STORE_PRODUCTS, PREVIEW_CONTENT } from '../config';
 import { COACHES } from '../lib/coaches';
 import { guideProduct, isServiceLine, lineProducts, type GuideGoal, type ProductId } from '../lib/plans';
+import { canSellLine } from '../lib/plansSelling';
 import { loadPlanProduct } from '../lib/purchases';
 import type { ServiceLine } from '../lib/serviceCatalog';
 import { type, useColors } from '../theme';
@@ -66,7 +67,10 @@ export default function PlanProductScreen() {
       alive = false;
     };
   }, [product]);
-  if (!FEATURES.plansPreview) return null;
+  // Shown in the preview (example content, nothing to buy) or where this line can really be bought (plansStore and its store
+  // products; decision of 8 Dec 2026, L1-04). A store build with buying off draws nothing.
+  const preview = FEATURES.plansPreview;
+  if (!preview && !canSellLine(line)) return null;
 
   const list = (key: string) => t(key, { returnObjects: true, coach }) as string[];
   const lineKey = LINE_KEYS[line];
@@ -90,7 +94,7 @@ export default function PlanProductScreen() {
   return (
     <ServicePage>
       <ServiceHeading eyebrow={t('plans.sectionTitle')} title={title} subtitle={subtitle} />
-      <PreviewLine />
+      {preview && <PreviewLine />}
 
       {!isPlan ? (
         <Block title={t('plans.product.goal')}>
@@ -143,7 +147,7 @@ export default function PlanProductScreen() {
       <PriceBlock label={priceLabel} price={price} note={t('plans.product.price')} />
       <EdButton tone="peach" title={t('plans.product.check')} onPress={() => router.push({ pathname: '/plan-eligibility', params: { product } })} />
       <Text style={[{ color: c.edMuted }, type.body]}>{t('coachS2.roleNote')}</Text>
-      <Text style={[{ color: c.edMuted }, type.body]}>{t('plans.product.exampleNote')}</Text>
+      {preview && <Text style={[{ color: c.edMuted }, type.body]}>{t('plans.product.exampleNote')}</Text>}
     </ServicePage>
   );
 }
