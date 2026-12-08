@@ -2,7 +2,8 @@
  * Coach messages (table coach_messages, migration 0010; docs/API.md, «Mensajes del coach»): short texts
  * the coach writes in /panel. The app shows the newest one that applies to the user
  * (POST /v1/coach/messages); they can also go out as push notifications (lib/push.ts).
- *   - audience 'all': everyone who uses the app; 'coach': only users whose effective tier is coach.
+ *   - audience 'all': everyone who uses the app; 'coach': only users whose effective tier is still the retired Coach
+ *     tier (never sold again, structure of 7 Dec 2026). Clients of a reto or a coach plan are followed in the Central's chat.
  *   - Shown until expires_at (1, 3 or 7 days). A soft delete hides it at once and moves expires_at to the
  *     moment of the deletion, so the daily cron removes every message 30 days after it stopped being shown.
  */
@@ -101,8 +102,8 @@ export function toPanelMessage(row: CoachMessageRow, now: number): PanelMessage 
 }
 
 /**
- * The newest message the app should show now: not deleted, not expired, for everyone — or for Coach
- * clients when `isCoach`.
+ * The newest message the app should show now: not deleted, not expired, for everyone — or for whoever keeps the
+ * retired Coach tier when `isCoach`.
  */
 export async function currentMessage(db: D1Database, now: number, isCoach: boolean): Promise<CoachMessageRow | null> {
   return db

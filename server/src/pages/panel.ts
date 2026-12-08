@@ -185,7 +185,7 @@ const PANEL_JS = `
     expired: { label: "Terminado", cls: "warn" },
     deleted: { label: "Borrado", cls: "bad" }
   };
-  var AUDIENCE = { all: "Para todos", coach: "Solo clientes del plan Coach" };
+  var AUDIENCE = { all: "Para todos", coach: "Solo quien conserva el Coach antiguo" };
 
   function renderItem(m) {
     var item = el("article", "item");
@@ -301,7 +301,7 @@ const PANEL_JS = `
     var audience = audienceValue();
     var push = $("push").checked;
     if (push && !confirm(audience === "coach"
-        ? "¿Enviar también una notificación a tus clientes del plan Coach? Una notificación enviada no se puede quitar."
+        ? "¿Enviar también una notificación a quien conserva el Coach antiguo? Una notificación enviada no se puede quitar."
         : "¿Enviar también una notificación a todos los que usan la app? Una notificación enviada no se puede quitar.")) return;
     var button = $("create-btn");
     button.disabled = true;
@@ -384,7 +384,8 @@ export function renderPanelPage(env: Env, nonce: string): string {
         <fieldset>
           <legend>¿Para quién?</legend>
           <label class="choice"><input id="audience-all" type="radio" name="audience" value="all" checked> Todos los que usan la app</label>
-          <label class="choice"><input id="audience-coach" type="radio" name="audience" value="coach"> Solo mis clientes del plan Coach</label>
+          <label class="choice"><input id="audience-coach" type="radio" name="audience" value="coach"> Solo quien conserva el Coach antiguo (ya no se vende)</label>
+          <p class="hint">Los clientes de un reto o de un plan con coach se atienden por el chat de la Central, no por aquí.</p>
         </fieldset>
 
         <label for="days">Mostrar durante</label>
