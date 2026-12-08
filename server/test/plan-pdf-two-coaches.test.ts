@@ -190,9 +190,79 @@ describe("plan PDF (point 53): upload linked to a plan", () => {
     expect(files()).toEqual([`planpdf_${live}`, `planpdf_${orphan}`].sort());
     await cleanup(env.DB, NOW + DAY_MS + 1);
     expect(files()).toEqual([`planpdf_${live}`]);
+    // Still in review at 90 days: the service runs, the PDF stays. Once refunded, the 90-day rule applies.
+    await cleanup(env.DB, NOW + RETENTION.chatPdfDays * DAY_MS + 1);
+    expect(files()).toEqual([`planpdf_${live}`]);
+    d1.execSql("UPDATE plan_services SET state = 'refunded' WHERE id = ?", live);
     await cleanup(env.DB, NOW + RETENTION.chatPdfDays * DAY_MS + 1);
     expect(files()).toEqual([]);
     expect(d1.query("SELECT COUNT(*) AS n FROM chat_file_parts")[0]!.n).toBe(0);
+  });
+});
+
+describe("plan PDF retention (DS-047): kept while the service runs, plus the chat's 30 days", () => {
+  /** A delivered plan with its PDF, in `state` with the given last day. */
+  async function planWithPdf(env: Env, d1: FakeD1, state: string, endDate: string | null): Promise<string> {
+    const svc = addService(d1, OWNER, "in_review");
+    await part(env, { id: `planpdf_${svc}`, idx: 0, total: 1, planId: `svcplan_${svc}` });
+    await planPut(env, `svcplan_${svc}`, svc);
+    d1.execSql("UPDATE plan_services SET state = ?, start_date = '2026-01-01', end_date = ? WHERE id = ?", state, endDate, svc);
+    return `planpdf_${svc}`;
+  }
+  const files = (d1: FakeD1) => d1.query("SELECT id FROM chat_files ORDER BY id").map((r) => r.id as string);
+  const parts = (d1: FakeD1) => d1.query("SELECT file_id FROM chat_file_parts ORDER BY file_id").map((r) => r.file_id as string);
+  const LATER = NOW + 120 * DAY_MS; // past the 90 days after upload
+  const dayOf = (ms: number) => new Date(ms - 4 * 3600 * 1000).toISOString().slice(0, 10);
+
+  it("keeps an active or paused plan's PDF past 90 days", async () => {
+    const { d1, env } = world();
+    const active = await planWithPdf(env, d1, "active", dayOf(LATER + 10 * DAY_MS));
+    const paused = await planWithPdf(env, d1, "paused", dayOf(NOW + 40 * DAY_MS));
+    const delivered = await planWithPdf(env, d1, "delivered", null);
+    await cleanup(env.DB, LATER);
+    expect(files(d1)).toEqual([active, paused, delivered].sort());
+    expect(parts(d1)).toEqual([active, paused, delivered].sort());
+  });
+
+  it("keeps a finished plan's PDF for 30 days after its last day, then sweeps it", async () => {
+    const { d1, env } = world();
+    const end = dayOf(LATER - 20 * DAY_MS);
+    const pdf = await planWithPdf(env, d1, "finished", end);
+    await cleanup(env.DB, LATER);
+    expect(files(d1)).toEqual([pdf]);
+    // 31 days after the last day: gone, with its parts.
+    await cleanup(env.DB, LATER + 11 * DAY_MS + 1);
+    expect(files(d1)).toEqual([]);
+    expect(parts(d1)).toEqual([]);
+  });
+
+  it("treats an active service whose last day is long past as finished, even if no phone synced it", async () => {
+    const { d1, env } = world();
+    const stale = await planWithPdf(env, d1, "active", dayOf(LATER - 31 * DAY_MS));
+    const recent = await planWithPdf(env, d1, "active", dayOf(LATER - 29 * DAY_MS));
+    await cleanup(env.DB, LATER);
+    expect(files(d1)).toEqual([recent]);
+    expect(files(d1)).not.toContain(stale);
+  });
+
+  it("sweeps refunded, not viable or deleted services' PDFs at 90 days as before, never sooner", async () => {
+    const { d1, env } = world();
+    const pdfs = [await planWithPdf(env, d1, "refunded", null), await planWithPdf(env, d1, "not_viable", null), await planWithPdf(env, d1, "deleted", null)];
+    await cleanup(env.DB, NOW + (RETENTION.chatPdfDays - 1) * DAY_MS);
+    expect(files(d1)).toEqual([...pdfs].sort());
+    await cleanup(env.DB, NOW + RETENTION.chatPdfDays * DAY_MS + 1);
+    expect(files(d1)).toEqual([]);
+  });
+
+  it("does not let another client's running service keep a PDF", async () => {
+    const { d1, env } = world();
+    const pdf = await planWithPdf(env, d1, "refunded", null);
+    const svc = pdf.replace("planpdf_", "");
+    // Another client's active service with the same id cannot exist (primary key), but a plan pointing at another
+    // client's service must not count: move the service to the other client.
+    d1.execSql("UPDATE plan_services SET app_user_id = ?, state = 'active', end_date = ? WHERE id = ?", OTHER, dayOf(LATER + 30 * DAY_MS), svc);
+    await cleanup(env.DB, LATER);
+    expect(files(d1)).toEqual([]);
   });
 });
 

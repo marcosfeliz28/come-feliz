@@ -4,6 +4,9 @@
  * a slot only if one is free, so concurrent requests can never overshoot a limit.
  */
 
+import { CHAT_GRACE_DAYS } from "./chat";
+import { drDayString } from "./dates";
+
 const RESERVE_USAGE_SQL = `INSERT INTO usage (usage_key, day, count) VALUES (?1, ?2, 1)
   ON CONFLICT(usage_key, day) DO UPDATE SET count = count + 1 WHERE count < ?3
   RETURNING count`;
@@ -102,11 +105,25 @@ export const RETENTION = {
   /** Chat with the coach (encrypted; docs/CENTRAL_COACH.md): texts and voice notes. A VERIFICAR with the lawyer. */
   chatTextDays: 365,
   chatAudioDays: 90,
-  /** PDF files (diets): the message and its parts. Parts of a file that never got its message go after a day. */
+  /**
+   * PDF files (diets): the message and its parts. Parts of a file that never got its message go after a day. A plan's PDF
+   * is kept longer while its service runs, plus CHAT_GRACE_DAYS after its last day (see cleanup).
+   */
   chatPdfDays: 90,
   /** Check-in photos sent by the client (point 60). */
   checkinPhotoDays: 90,
 } as const;
+
+/**
+ * A plan's PDF whose service still runs: the plan is current and linked to a service of the same client that is waiting
+ * for the form, in review, delivered, paused, or active/finished with its last day (`end_date`, YYYY-MM-DD in DR time)
+ * at most CHAT_GRACE_DAYS ago (?3). An active service whose last day passed long ago counts as finished even when no
+ * phone synced it since. Refunded, not viable and deleted services do not count.
+ */
+const PLAN_FILE_SERVICE_RUNNING = `SELECT 1 FROM coach_plans p JOIN plan_services s ON s.id = p.service_id AND s.app_user_id = p.app_user_id
+  WHERE p.id = chat_files.plan_id AND p.app_user_id = chat_files.app_user_id AND p.deleted_at IS NULL
+    AND (s.state IN ('form_pending', 'in_review', 'delivered', 'paused')
+      OR (s.state IN ('active', 'finished') AND (s.end_date IS NULL OR s.end_date >= ?3)))`;
 
 /** Deletes stale rows. Called once a day by the cron trigger. */
 export async function cleanup(db: D1Database, now: number = Date.now()): Promise<void> {
@@ -148,12 +165,17 @@ export async function cleanup(db: D1Database, now: number = Date.now()): Promise
     db.prepare("DELETE FROM chat_file_parts WHERE file_id NOT IN (SELECT id FROM chat_messages WHERE kind = 'pdf') AND file_id IN (SELECT id FROM chat_files WHERE sender = 'coach' AND created_at < ? AND plan_id IS NULL)").bind(now - day),
     db.prepare("DELETE FROM chat_files WHERE sender = 'coach' AND id NOT IN (SELECT id FROM chat_messages WHERE kind = 'pdf') AND created_at < ? AND plan_id IS NULL").bind(now - day),
   ]);
-  // Its own batch too (migration 0020): plans' PDFs after 90 days like the chat's, and sooner when their plan is gone
-  // (withdrawn, or an upload whose plan never arrived) for more than a day.
-  const planFileGone = "plan_id IS NOT NULL AND (created_at < ? OR (created_at < ? AND NOT EXISTS (SELECT 1 FROM coach_plans p WHERE p.id = chat_files.plan_id AND p.app_user_id = chat_files.app_user_id AND p.deleted_at IS NULL)))";
+  // Its own batch too (migration 0020): a plan's PDF stays while its service runs (form, review, delivered, active or
+  // paused) and through the chat's CHAT_GRACE_DAYS after the plan's last day (end_date, pauses included); after that it
+  // goes 90 days after upload like the chat's. It goes a day after upload when its plan is gone (withdrawn, or an upload
+  // whose plan never arrived). A plan without a service (sent before phase C), refunded, not viable or deleted: 90 days.
+  const planFileGone = `plan_id IS NOT NULL AND (
+      (created_at < ?1 AND NOT EXISTS (${PLAN_FILE_SERVICE_RUNNING}))
+      OR (created_at < ?2 AND NOT EXISTS (SELECT 1 FROM coach_plans p WHERE p.id = chat_files.plan_id AND p.app_user_id = chat_files.app_user_id AND p.deleted_at IS NULL)))`;
+  const graceCutoff = drDayString(now - CHAT_GRACE_DAYS * day);
   await db.batch([
-    db.prepare(`DELETE FROM chat_file_parts WHERE file_id IN (SELECT id FROM chat_files WHERE ${planFileGone})`).bind(now - RETENTION.chatPdfDays * day, now - day),
-    db.prepare(`DELETE FROM chat_files WHERE ${planFileGone}`).bind(now - RETENTION.chatPdfDays * day, now - day),
+    db.prepare(`DELETE FROM chat_file_parts WHERE file_id IN (SELECT id FROM chat_files WHERE ${planFileGone})`).bind(now - RETENTION.chatPdfDays * day, now - day, graceCutoff),
+    db.prepare(`DELETE FROM chat_files WHERE ${planFileGone}`).bind(now - RETENTION.chatPdfDays * day, now - day, graceCutoff),
   ]);
   // Its own batch too (migration 0022): the client's check-in photos are not carried by a message; they go by age.
   await db.batch([
