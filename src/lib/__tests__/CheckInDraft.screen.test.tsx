@@ -25,6 +25,8 @@ jest.mock('../../lib/accountState', () => ({
   getLinkedAccount: async () => ({ appUserId: mockOwner }),
   getActiveAppUserId: async () => mockOwner,
 }));
+// L3-41: the recent-apps protection follows focus (tested in secureScreen.test.ts); not part of this screen's logic.
+jest.mock('../secureScreen', () => ({ useSecureScreen: () => undefined }));
 jest.mock('expo-router', () => ({ router: { canGoBack: () => false, back: jest.fn(), replace: jest.fn() }, useLocalSearchParams: () => ({}) }));
 jest.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 jest.mock('../../i18n', () => ({ currentLocale: () => 'es' }));

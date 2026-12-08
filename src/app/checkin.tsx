@@ -24,6 +24,7 @@ import { CHECKIN_PHOTO_ANGLES, CHECKIN_PHOTO_LIMITS, checkInPhotoRef, newCheckIn
 import { TEXT_MAX_CHARS } from '../lib/chatPayload';
 import { chatRandom } from '../lib/chatKeys';
 import { addProgressPhoto } from '../lib/progressPhotos';
+import { useSecureScreen } from '../lib/secureScreen';
 import { markCheckinSent } from '../lib/checkinReminderSource';
 import { applyReminders, reminderTexts } from '../lib/notifications';
 import { todayKey } from '../lib/dates';
@@ -50,6 +51,8 @@ const withAngle = (p: PickedPhoto, angle: CheckInPhotoAngle | undefined): Picked
  * this version can't send it yet, and nothing leaves the phone.
  */
 export default function CheckInScreen() {
+  // L3-41: the check-in can hold progress photos: hidden from Android's recent-apps view while it is in front.
+  useSecureScreen();
   const version = useAccountEpochVersion();
   // While the phone's profile is switching, no owner's data is shown: an explanatory state, never a blank screen.
   return version === null ? <CheckInSwitching /> : <CheckInForAccount key={version} version={version} />;

@@ -14,6 +14,7 @@ import { formatDateLong, formatDateShort } from '../lib/format';
 import { withHeavyMediaReleased } from '../lib/heavyMedia';
 import { loadKeepingData } from '../lib/loadGuard';
 import { addProgressPhoto, deleteProgressPhoto, listProgressPhotos, type ProgressPhoto } from '../lib/progressPhotos';
+import { useSecureScreen } from '../lib/secureScreen';
 import { font, radius, spacing, useColors } from '../theme';
 
 /** The photos live in the phone's files (src/lib/photoStore.ts), which the web version doesn't have. */
@@ -24,6 +25,8 @@ export default function ProgressPhotosScreen() {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
+  // L3-41: hidden from Android's recent-apps view while this screen is in front.
+  useSecureScreen();
   const [photos, setPhotos] = useState<ProgressPhoto[] | null>(null);
   const [busy, setBusy] = useState(false);
 

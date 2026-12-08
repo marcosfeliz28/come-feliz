@@ -19,6 +19,7 @@ import { formatDateShort } from '../lib/format';
 import { withHeavyMediaReleased } from '../lib/heavyMedia';
 import { isPerSide, ownExercise } from '../lib/ownExercises';
 import { listProgressPhotos, type ProgressPhoto } from '../lib/progressPhotos';
+import { useSecureScreen } from '../lib/secureScreen';
 import { radius, spacing, type, useColors } from '../theme';
 
 type CsvKind = 'diary' | 'weight' | 'measurements' | 'sets';
@@ -34,6 +35,8 @@ export default function ExportDataScreen() {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
+  // L3-41: the photo preview is hidden from Android's recent-apps view while this screen is in front.
+  useSecureScreen();
   const [photos, setPhotos] = useState<ProgressPhoto[] | null>(null);
   const [photosError, setPhotosError] = useState(false);
   const [saving, setSaving] = useState(false);
