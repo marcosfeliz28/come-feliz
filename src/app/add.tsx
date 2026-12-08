@@ -437,7 +437,7 @@ export default function AddScreen() {
             <View accessible accessibilityLiveRegion="polite" style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
               <Ionicons name="checkmark-circle" size={24} color={c.success} accessibilityElementsHidden importantForAccessibility="no" />
               <View style={{ flex: 1, minWidth: 0 }}>
-                <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('food.addedTo', { name: lastAdded.name, meal: t(`meals.${lastAdded.meal}`) })}</Text>
+                <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('food.addedTo', { portion: lastAdded.portion, name: lastAdded.name, meal: t(`meals.${lastAdded.meal}`) })}</Text>
                 {added.length > 1 && <Small>{t('add.sessionCount', { count: added.length })}</Small>}
               </View>
               <Pressable

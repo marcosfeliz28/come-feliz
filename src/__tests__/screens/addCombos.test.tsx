@@ -140,7 +140,7 @@ describe('Combos de un toque', () => {
     answering({ getEntriesForDate: [], addEntries: [11, 12, 13, 14] });
     await mount(<AddScreen />);
     await act(async () => {
-      useAddSession.getState().record({ id: 5, name: 'Mangú', meal: 'lunch', date: '2026-12-07' });
+      useAddSession.getState().record({ id: 5, name: 'Mangú', meal: 'lunch', date: '2026-12-07', portion: '1 taza' });
     });
     await flush();
     await press(button(banderaLabel(i18n.t('meals.lunch')))!);

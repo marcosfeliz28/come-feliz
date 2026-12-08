@@ -122,7 +122,7 @@ describe('point 70: after «Agregar», the search of the same meal stays open', 
     expect(mockRouter.dismissTo).not.toHaveBeenCalled();
     expect(useApp.getState().undo).toBeNull();
     await flush();
-    expect(screenText(add)).toContain('Arroz blanco hervido (sin aceite) quedó en Desayuno');
+    expect(screenText(add)).toContain('1 taza de Arroz blanco hervido (sin aceite) quedó en Desayuno');
     expect(pressables(add, i18n.t('add.addAnotherA11y', { meal: 'Desayuno' })).length).toBeGreaterThan(0);
 
     await addFromSearch('local:b-arroz-blanco-hervido');
@@ -146,6 +146,8 @@ describe('point 70: after «Agregar», the search of the same meal stays open', 
     await addFromSearch('local:b-arroz-blanco-hervido');
     await flush();
     const [first] = await getEntriesForDate(TODAY);
+    // The confirmation names the portion of the entry that «Deshacer» removes (L2-02).
+    expect(screenText(add)).toContain('1 taza de Arroz blanco hervido (sin aceite) quedó en Desayuno');
     await press(add, i18n.t('common.undo'));
     expect((await getEntriesForDate(TODAY)).map((e) => e.id)).toEqual([first.id]);
     expect(useAddSession.getState().added.map((f) => f.id)).toEqual([first.id]);
@@ -158,6 +160,7 @@ describe('point 70: after «Agregar», the search of the same meal stays open', 
     expect(mockRouter.dismissTo).toHaveBeenCalledWith({ pathname: '/today', params: { date: TODAY } });
     expect(mockRouter.back).not.toHaveBeenCalled();
     expect(useApp.getState().undo?.ids).toHaveLength(1);
+    expect(useApp.getState().undo?.message).toBe('1 taza de Arroz blanco hervido (sin aceite) quedó en Almuerzo');
     expect(useAddSession.getState().added).toEqual([]);
   });
 

@@ -75,6 +75,11 @@ export function formatDateFull(key: string | Date, locale: Locale): string {
   return new Intl.DateTimeFormat(intlLocale(locale), { day: '2-digit', month: '2-digit', year: 'numeric' }).format(date);
 }
 
+/** The portion of a logged food as the diary shows it: «1 taza», or «1.5 × 1 taza» for any other amount (src/app/meal.tsx). */
+export function formatPortion(quantity: number, servingLabel: string, locale: Locale): string {
+  return quantity === 1 ? servingLabel : `${formatNumber(quantity, locale, 2)} × ${servingLabel}`;
+}
+
 export function formatTime(hour: number, minute: number): string {
   return `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
 }

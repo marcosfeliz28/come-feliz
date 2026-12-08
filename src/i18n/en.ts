@@ -701,7 +701,7 @@ export const en: Translation = {
     },
     date: 'Date',
     addToMeal: 'Add to {{meal}}',
-    addedTo: '{{name}} added to {{meal}}',
+    addedTo: '{{portion}} of {{name}} added to {{meal}}',
     sourceButton: 'See source',
     sourceButtonA11y: 'See where these values come from',
     sourceBase: 'Source',

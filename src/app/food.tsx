@@ -29,7 +29,7 @@ import { parseReference } from '../lib/dataSources';
 import { foodArtFor } from '../lib/foodArt';
 import { foodPhotoFor, type FoodPhotoMatch } from '../lib/foodPhotoMatch';
 import { entryToItem, resolveFood } from '../lib/foods';
-import { formatNumber } from '../lib/format';
+import { formatNumber, formatPortion } from '../lib/format';
 import { openPage } from '../lib/links';
 import { isMealType, suggestedMeal } from '../lib/meals';
 import { hasOtherEnergy, microsForGrams, nutrientsForGrams } from '../lib/nutrition';
@@ -243,13 +243,13 @@ export default function FoodScreen() {
         touchData();
         if (params.from === 'add') {
           // Back to the search of the same meal, which confirms it and offers «Añadir otro» or «Listo» (→ Hoy with Deshacer).
-          useAddSession.getState().record({ id, name: food.name, meal: saved.meal, date: saved.date });
+          useAddSession.getState().record({ id, name: food.name, meal: saved.meal, date: saved.date, portion: formatPortion(saved.quantity, saved.servingLabel, locale) });
           if (router.canGoBack()) router.back();
           else router.replace({ pathname: '/add', params: { meal: saved.meal, date: saved.date } });
           return;
         }
         // Back to Today (on the same day), with a confirmation that can undo exactly this entry.
-        setUndo({ message: t('food.addedTo', { name: food.name, meal: t(`meals.${meal}`) }), ids: [id] });
+        setUndo({ message: t('food.addedTo', { portion: formatPortion(saved.quantity, saved.servingLabel, locale), name: food.name, meal: t(`meals.${meal}`) }), ids: [id] });
         router.dismissTo(todayRoute(params.date));
       }
     } finally {

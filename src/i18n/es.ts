@@ -699,7 +699,7 @@ export const es = {
     },
     date: 'Fecha',
     addToMeal: 'Agregar a {{meal}}',
-    addedTo: '{{name}} quedó en {{meal}}',
+    addedTo: '{{portion}} de {{name}} quedó en {{meal}}',
     sourceButton: 'Ver fuente',
     sourceButtonA11y: 'Ver de dónde salen estos valores',
     sourceBase: 'Base',

@@ -2,8 +2,11 @@ import { create } from 'zustand';
 
 import type { MealType } from '../lib/types';
 
-/** The food just saved from the search, for the confirmation shown back on `/add`. */
-export type AddedFood = { id: number; name: string; meal: MealType; date: string };
+/**
+ * The food just saved from the search, for the confirmation shown back on `/add`. `portion` is what was logged («1 taza»,
+ * «2 × 1 unidad»), so the confirmation and its «Deshacer» say exactly which entry they are about (L2-02).
+ */
+export type AddedFood = { id: number; name: string; meal: MealType; date: string; portion: string };
 
 type AddSessionState = {
   /** Every entry saved from this search visit, oldest first (what «Listo» offers to undo on Hoy). */
