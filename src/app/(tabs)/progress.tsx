@@ -30,7 +30,8 @@ import { font, radius, spacing, useColors } from '../../theme';
 
 type Range = 7 | 30 | 90;
 
-type Data = { from: string; to: string; days: DayTotals[]; weights: WeightRow[]; avgWaterMl: number | null; complete: string[] };
+/** `weightsOnly`: only the weigh-ins were read (the food charts are locked); never drawn as the food charts. */
+type Data = { from: string; to: string; days: DayTotals[]; weights: WeightRow[]; avgWaterMl: number | null; complete: string[]; weightsOnly?: boolean };
 
 export default function ProgressScreen() {
   const pu = usePaqueteThemed();
@@ -104,7 +105,7 @@ export default function ProgressScreen() {
     if (locked) {
       return loadKeepingData(
         () => listWeights(from, to),
-        (weights) => setData({ from, to, days: keys.map((date) => ({ date, kcal: 0, protein: 0, carbs: 0, fat: 0 })), weights, avgWaterMl: null, complete: [] }),
+        (weights) => setData({ from, to, days: [], weights, avgWaterMl: null, complete: [], weightsOnly: true }),
         flag('range'),
       );
     }
@@ -232,7 +233,7 @@ export default function ProgressScreen() {
           <MacrosLocked feature="longCharts" />
           {data && weightCard(data.weights)}
         </>
-      ) : !data ? null : hasNoProgressData(data.days, data.weights.length) ? (
+      ) : !data || data.weightsOnly ? null : hasNoProgressData(data.days, data.weights.length) ? (
         <EmptyState icon="stats-chart-outline" object={HIGGSFIELD_EMPTY.stats} text={t('progress.noData')} />
       ) : (
         <>
