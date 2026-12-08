@@ -7,6 +7,8 @@ const CHANNELS = [
   'setup:publicKeys',
   'setup:backup',
   'setup:restore',
+  'care:export',
+  'care:import',
   'settings:server',
   'clients:name',
   'clients:care',

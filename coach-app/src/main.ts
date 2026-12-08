@@ -27,6 +27,7 @@ import { provisionalQuestions } from '../../src/lib/intakeQuestions';
 import { cleanAssistant, DEFAULT_ASSISTANT, type AssistantSettings } from './assistant';
 import { assistantApi, autoRound, type AssistantHost } from './assistantMain';
 import { CENTRAL_NAME } from './brand';
+import { CARE_BACKUP_MAX_BYTES, openCare, sealCare, type CareData } from './careBackup';
 
 const random = (n: number) => new Uint8Array(randomBytes(n));
 const file = (name: string) => path.join(app.getPath('userData'), name);
@@ -426,6 +427,50 @@ function registerIpc(): void {
     await writeProtected('settings.bin', settings);
     connect();
     return { restored: true };
+  });
+
+  // L3-29: the encrypted copy of the notes, tags, names, replies, check-in reviews and drafts (never the keys).
+  handle('care:export', async (passphrase: unknown) => {
+    if (!isText(passphrase, 500)) throw new Error('Escribe la frase.');
+    await draftsWrite;
+    const data: CareData = { names: settings.names, notes: settings.notes, tags: settings.tags, replies: settings.replies, checkins: settings.checkins ?? {}, drafts };
+    let sealed;
+    try {
+      sealed = sealCare(data, passphrase, random, Date.now());
+    } catch (e) {
+      if (e instanceof Error && e.message === 'weak_passphrase') throw new Error('La frase debe tener al menos 12 caracteres.');
+      throw e;
+    }
+    const target = await dialog.showSaveDialog(win!, { title: 'Guardar la copia de notas y borradores', defaultPath: `central-come-feliz-notas-${toDateKey(new Date())}.json`, filters: [{ name: 'Copia', extensions: ['json'] }] });
+    if (target.canceled || !target.filePath) return { saved: false, counts: sealed.counts };
+    await fs.writeFile(target.filePath, JSON.stringify(sealed, null, 2), { mode: 0o600 });
+    return { saved: true, counts: sealed.counts };
+  });
+
+  // Restoring replaces this PC's notes, tags, names, replies, reviews and drafts with the copy's. The files as they were
+  // are set aside first (settings.bin and drafts.bin, «.antes-de-restaurar-<fecha>»), never deleted; a wrong phrase
+  // changes nothing. The key, the server address and the assistant's settings are not touched.
+  handle('care:import', async (passphrase: unknown) => {
+    if (!isText(passphrase, 500)) throw new Error('Escribe la frase.');
+    const picked = await dialog.showOpenDialog(win!, { title: 'Abrir la copia de notas y borradores', properties: ['openFile'], filters: [{ name: 'Copia', extensions: ['json'] }] });
+    const chosen = picked.filePaths[0];
+    if (picked.canceled || !chosen) return { restored: false };
+    if ((await fs.stat(chosen)).size > CARE_BACKUP_MAX_BYTES) throw new Error('Ese archivo es demasiado grande para ser una copia de notas.');
+    let data: CareData;
+    try {
+      data = openCare(await fs.readFile(chosen, 'utf8'), passphrase);
+    } catch (e) {
+      if (e instanceof Error && e.message === 'not_care_backup') throw new Error('Ese archivo no es una copia de notas y borradores de la Central (¿es la copia de la llave?).');
+      throw new Error('La frase no es correcta o la copia está dañada. No se cambió nada.');
+    }
+    await draftsWrite;
+    const stamp = Date.now();
+    for (const name of ['settings.bin', 'drafts.bin']) if (await fileExists(name)) await fs.copyFile(file(name), file(`${name}.antes-de-restaurar-${stamp}`));
+    settings = { ...settings, names: data.names, notes: data.notes, tags: data.tags, replies: data.replies, checkins: data.checkins };
+    drafts = data.drafts;
+    await writeProtected('settings.bin', settings);
+    await saveDrafts();
+    return { restored: true, counts: { names: Object.keys(data.names).length, notes: Object.keys(data.notes).length, tags: Object.keys(data.tags).length, replies: data.replies.length, drafts: Object.keys(data.drafts).length } };
   });
 
   handle('settings:server', async (url: unknown) => {

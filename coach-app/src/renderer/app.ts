@@ -37,7 +37,7 @@ const root = document.getElementById('app')!;
 let threads: Thread[] = [];
 let current: Thread | null = null;
 let view: 'chat' | 'plans' = 'chat';
-let section: 'clients' | 'challenge' | 'replies' | 'todo' | 'assistant' = 'clients';
+let section: 'clients' | 'challenge' | 'replies' | 'todo' | 'assistant' | 'backup' = 'clients';
 let search = '';
 let replies: string[] = [];
 let error = '';
@@ -221,7 +221,7 @@ async function renderMain(): Promise<void> {
     void renderMain();
   };
   const side = el('aside', { class: 'side' },
-    el('header', {}, el('h1', { textContent: 'Clientes' }), el('span', { class: 'muted', textContent: threads.length ? `${mine.length} con chat${coachFilter === 'all' ? '' : ` de ${threads.length}`}` : 'Todavía nadie te ha escrito.' }), coachFilterPicker(), find, todoButton(), challengeButton(), repliesButton(), assistantButton()),
+    el('header', {}, el('h1', { textContent: 'Clientes' }), el('span', { class: 'muted', textContent: threads.length ? `${mine.length} con chat${coachFilter === 'all' ? '' : ` de ${threads.length}`}` : 'Todavía nadie te ha escrito.' }), coachFilterPicker(), find, todoButton(), challengeButton(), repliesButton(), assistantButton(), backupButton()),
     urgent.length ? el('h2', { class: 'group', textContent: `Necesitan atención (${urgent.length})` }) : null,
     urgent.length ? clientList(urgent, true) : null,
     el('h2', { class: 'group', textContent: coachFilter === 'all' ? 'Todos' : `De ${COACHES[coachFilter].first}` }),
@@ -232,6 +232,7 @@ async function renderMain(): Promise<void> {
     : section === 'challenge' ? await challengePane()
     : section === 'replies' ? repliesPane()
     : section === 'assistant' ? await assistantPane(assistantUi)
+    : section === 'backup' ? backupPane()
     : current ? await (view === 'plans' ? plansPane(current) : chatPane(current))
     : el('section', { class: 'empty' }, el('p', { textContent: error || 'Elige un cliente para ver su chat.' }));
   redraw(root, el('div', { class: 'layout' }, side, right));
@@ -453,6 +454,82 @@ function assistantButton(): HTMLElement {
     void renderMain();
   };
   return b;
+}
+
+function backupButton(): HTMLElement {
+  const b = el('button', { class: 'ghost', textContent: '💾 Copia de notas y borradores' });
+  b.onclick = () => {
+    section = 'backup';
+    current = null;
+    void renderMain();
+  };
+  return b;
+}
+
+type CareCounts = { names: number; notes: number; tags: number; replies: number; drafts: number };
+const countsText = (c: CareCounts) => `${c.notes} notas, ${c.tags} clientes con etiquetas, ${c.names} nombres, ${c.replies} respuestas guardadas y ${c.drafts} borradores`;
+
+/**
+ * L3-29: «Copia de notas y borradores»: an encrypted file with what only this PC has (notes, tags, names, saved replies,
+ * check-in reviews, plan drafts), sealed with a phrase. Not the key copy: it never carries a key. Restoring replaces
+ * this PC's notes and drafts after asking; the earlier files are set aside, not deleted (docs/CENTRAL-COPIA-NOTAS.md).
+ */
+function backupPane(): HTMLElement {
+  const a = el('input', { type: 'password', placeholder: 'Frase de al menos 12 caracteres', autocomplete: 'new-password' });
+  a.setAttribute('aria-label', 'Frase para cifrar la copia de notas (al menos 12 caracteres)');
+  const b = el('input', { type: 'password', placeholder: 'Repite la frase', autocomplete: 'new-password' });
+  b.setAttribute('aria-label', 'Repite la frase de la copia de notas');
+  const exportLine = el('p', { class: 'muted' });
+  const save = el('button', { textContent: 'Guardar copia cifrada' });
+  save.onclick = async () => {
+    if (a.value !== b.value) return say(exportLine, 'Las dos frases no son iguales.', 'error');
+    if ([...a.value].length < 12) return say(exportLine, 'La frase debe tener al menos 12 caracteres.', 'error');
+    save.disabled = true;
+    // What is still waiting to be saved goes into drafts.bin first, so the copy has the last keystrokes.
+    for (const id of [...draftTimers.keys()]) await saveDraftNow(id);
+    const r = await call<{ saved: boolean; counts: CareCounts }>('care:export', a.value);
+    save.disabled = false;
+    if (!r) return say(exportLine, error || 'No se pudo guardar la copia.', 'error');
+    if (!r.saved) return say(exportLine, 'No se guardó: no elegiste dónde.', 'muted');
+    a.value = b.value = '';
+    say(exportLine, `Copia guardada: ${countsText(r.counts)}. Guárdala lejos de esta PC y la frase en otro lugar.`, 'muted');
+  };
+  const phrase = el('input', { type: 'password', placeholder: 'Frase de la copia', autocomplete: 'off' });
+  phrase.setAttribute('aria-label', 'Frase de la copia de notas que quieres recuperar');
+  const importLine = el('p', { class: 'muted' });
+  const restore = el('button', { class: 'ghost', textContent: 'Recuperar desde una copia' });
+  restore.onclick = async () => {
+    if (!phrase.value) return say(importLine, 'Escribe la frase de la copia.', 'error');
+    if (!confirm('¿Recuperar la copia? Las notas, etiquetas, nombres, respuestas guardadas y borradores de esta PC se cambian por los de la copia. Los actuales se guardan aparte (no se borran). La llave no cambia.')) return;
+    restore.disabled = true;
+    const r = await call<{ restored: boolean; counts?: CareCounts }>('care:import', phrase.value);
+    restore.disabled = false;
+    if (!r) return say(importLine, error || 'No se pudo recuperar la copia.', 'error');
+    if (!r.restored) return say(importLine, 'No elegiste ningún archivo. No se cambió nada.', 'muted');
+    phrase.value = '';
+    // The drafts in this window came from the old drafts.bin: read again from the restored one.
+    todoDrafts.clear();
+    draftsState = 'unread';
+    replies = (await call<string[]>('replies:list')) ?? replies;
+    say(importLine, `Copia recuperada: ${r.counts ? countsText(r.counts) : ''}.`, 'muted');
+  };
+  const back = el('button', { class: 'ghost', textContent: '← Clientes' });
+  back.onclick = () => {
+    section = 'clients';
+    void renderMain();
+  };
+  return el('section', { class: 'chat' },
+    el('header', {}, el('h2', { textContent: 'Copia de notas y borradores' }), back),
+    el('div', { class: 'log' },
+      el('p', { textContent: 'Guarda en un archivo cifrado lo que solo está en esta PC: notas privadas, etiquetas, nombres, respuestas guardadas, revisiones marcadas y borradores de planes. Sirve para no perderlo si se daña la PC o para pasarlo a otra.' }),
+      el('p', { class: 'muted', textContent: 'No es la copia de la llave y no la sustituye: sin la copia de la llave, los mensajes de los clientes no se pueden leer. Las dos coaches comparten una llave y ven a todos los clientes, así que la copia los lleva todos.' }),
+      el('h2', { textContent: 'Guardar una copia' }), a, b, save, exportLine,
+      el('h2', { textContent: 'Recuperar una copia' }),
+      el('p', { class: 'muted', textContent: 'Cambia las notas y borradores de esta PC por los de la copia. Si la frase no es correcta, no cambia nada.' }),
+      phrase, restore, importLine,
+    ),
+    el('div'),
+  );
 }
 
 function repliesButton(): HTMLElement {

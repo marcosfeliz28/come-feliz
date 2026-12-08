@@ -33,6 +33,10 @@ del `.exe` se puede cambiar más adelante, cuando la PC compruebe que la carpeta
 
 Para usarlo en otra PC: «Ya tengo una copia de la llave», con el archivo de la copia y su frase.
 
+**Copia de notas y borradores (L3-29).** Aparte de la llave, «💾 Copia de notas y borradores» guarda en un archivo cifrado
+con una frase las notas privadas, etiquetas, nombres, respuestas guardadas, revisiones marcadas y borradores de planes
+(nunca la llave). Cómo guardarla y recuperarla: [`docs/CENTRAL-COPIA-NOTAS.md`](../docs/CENTRAL-COPIA-NOTAS.md).
+
 ## Seguridad
 
 - **La llave nunca llega a la ventana.** La usa solo el proceso principal (`src/main.ts`) y está cifrada en disco
