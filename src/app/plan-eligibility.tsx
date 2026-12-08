@@ -182,8 +182,10 @@ export default function PlanEligibilityScreen() {
           setConfirming(before);
           return;
         }
-        // «pending» (a parent must approve, a slow bank) may still be paid: the slot stays until it expires.
-        if (outcome.reason !== 'pending') giveBackSlot();
+        // «pending» (a parent must approve, a slow bank) or the store's catch-all «other» (whose own message says the
+        // person may have been charged) may still be paid: the slot stays until it expires, so the weekly cap never
+        // goes over by one. Only definite failures give it back.
+        if (outcome.reason !== 'pending' && outcome.reason !== 'other') giveBackSlot();
         setBuyProblem(outcome.reason === 'pending' ? 'pending' : outcome.reason === 'identity' ? 'identity' : 'store');
         return;
       }

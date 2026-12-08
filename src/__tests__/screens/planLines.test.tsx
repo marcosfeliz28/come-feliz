@@ -199,7 +199,6 @@ describe('a cancelled or failed payment gives the weekly slot back at once (L1-0
 
   it.each([
     ['cancelled in the store sheet', { status: 'cancelled' }],
-    ['a store error', { status: 'error', reason: 'other' }],
     ['no store identity', { status: 'error', reason: 'identity' }],
   ])('%s → the hold is released', async (_label, outcome) => {
     await buyWith('plan_4', outcome);
@@ -216,6 +215,7 @@ describe('a cancelled or failed payment gives the weekly slot back at once (L1-0
   it.each([
     ['a lost answer (may be paid)', { status: 'error', reason: 'network' }],
     ['a pending payment', { status: 'error', reason: 'pending' }],
+    ['the store catch-all error (may have charged)', { status: 'error', reason: 'other' }],
   ])('%s → the hold is kept until it expires', async (_label, outcome) => {
     await buyWith('plan_4', outcome);
     expect(mockPurchase).toHaveBeenCalled();
