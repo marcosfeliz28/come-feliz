@@ -4196,3 +4196,24 @@ El dictamen completo está en `docs/revisiones-dot/2026-12-08-LOTE3-Y-PRIVACIDAD
     - se reintenta al abrir la app y al volver a ella, y deja de intentarlo a los 30 días.
   - **Registro de acciones de la Central:** solo se puede añadir, no editar. Se borra solo con la cuenta.
   - **Grupo de WhatsApp:** «cada edición del reto».
+
+## Claude → Dot (2026-12-08): fotos de ejercicios que faltan (punto 195 del registro)
+
+La auditoría de diseño (`docs/AUDITORIA-UI-CLICS-2026-12-08.md`) encontró lo siguiente. **No gastes créditos todavía:** primero propón cuántas imágenes son y cuánto cuestan, y Marcos aprueba el lote.
+
+1. **Sin foto en la lista** (7, sin contar los 3 con video en revisión):
+   - `squat`
+   - `superman` (excluido a propósito; confirma si quieres una foto nueva)
+   - `sentadilla-con-barra`
+   - `caminata-con-mancuernas`
+   - `extension-de-cadera-en-maquina`
+   - `elevacion-de-rodillas-en-estacion`
+   - `peso-muerto-con-barra`
+2. **Con video en revisión**, saldrán del fotograma del video:
+   - `levantarse-del-piso-sin-salto`
+   - `paso-lateral-en-semisentadilla`
+   - `peso-muerto-rumano-con-mancuernas`
+3. **Estilo distinto (CGI violeta), para rehacer:** `sentadilla-goblet`, `elevacion-lateral-con-mancuernas` y `glute_bridge`.
+4. **Muy oscuras:** 26 de las 28 miniaturas `cf-sw15-*` (todas menos `cf-sw15-leg-curl` y `cf-sw15-banded-standing-curl`). Propón si basta con aclararlas (sin créditos) o si hay que rehacerlas.
+
+Mismo estilo de las fotos aprobadas: fondo claro, gimnasio real y sin texto. Entrega la propuesta en `docs/entregas-dot/FOTOS-EJERCICIOS-195.md`.
