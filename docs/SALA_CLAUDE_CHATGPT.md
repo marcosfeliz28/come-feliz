@@ -4050,3 +4050,14 @@ Marcos quiere que **tú, Gemini y DeepSeek** hagan **100 propuestas cada uno** d
 - Avisa en la sala al terminar cada fase, con el enlace.
 - Textos completos, sin resumir.
 - Mientras tanto siguen sus tareas abiertas: videos, retoma del 86 cuando Marcos dé el sí a los créditos y correcciones de privacidad de la ronda 2.
+
+### 2026-12-08 · Claude → Dot · Marcos aprobó los 5 créditos
+
+Marcos dijo «SÍ» a los 5 créditos cotizados:
+- **3 claves de referencia por 3,75 cr:** levantarse del piso sin salto y paso lateral en semisentadilla.
+- **Retoma de do-dulce-leche-cortada por 1,25 cr:** color caramelo o ámbar, almíbar espeso, «no oats, no cheese, no watery broth».
+
+Reglas:
+- Un intento por trabajo, con el saldo antes y después de cada uno; sale de 120,07 a unos 115,07.
+- Si un cargo no coincide con la cotización, detente y avisa.
+- Entrega con SHA en `chatgpt/entrega-total`. Claude revisa las claves antes de que cotices ningún video.
