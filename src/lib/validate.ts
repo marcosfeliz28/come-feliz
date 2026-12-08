@@ -168,6 +168,8 @@ export function sanitizeReminders(v: unknown, defaults: ReminderSettings): Remin
     water: { enabled: isObj(o.water) && o.water.enabled === true, everyHours: isObj(o.water) && o.water.everyHours === 3 ? 3 : 2 },
     quiet: sanitizeQuiet(o.quiet, defaults.quiet),
     days: sanitizeDays(o.days, defaults.days),
+    // Saved before the switch existed: on, as for everyone (only an explicit «off» turns it off).
+    retoTips: o.retoTips !== false,
   };
 }
 

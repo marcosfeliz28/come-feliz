@@ -25,6 +25,11 @@ export type ReminderSettings = {
   quiet: QuietHours;
   /** Days of the week with reminders, 0 Sunday … 6 Saturday. */
   days: number[];
+  /**
+   * «Mensajes diarios del reto»: the running challenge's tip each day at 8:00 (src/lib/retoTips.ts). On unless turned off;
+   * it only goes off once the phone allows notifications.
+   */
+  retoTips: boolean;
 };
 
 export const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6];
@@ -36,6 +41,7 @@ export const DEFAULT_REMINDERS: ReminderSettings = {
   water: { enabled: false, everyHours: 2 },
   quiet: { enabled: false, start: 22 * 60, end: 7 * 60 },
   days: ALL_DAYS,
+  retoTips: true,
 };
 
 type AppState = {

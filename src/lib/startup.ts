@@ -10,12 +10,16 @@ import { useForeground } from './foreground';
 import { setCheckinReminderSource } from './checkinReminderSlot';
 import { checkinReminderPlan } from './checkinReminderSource';
 import { applyReminders, reminderTexts } from './notifications';
+import { setRetoTipSource } from './retoTips';
+import { retoTipPlan } from './retoTipSource';
 import { syncPlans } from './planSyncRunner';
 import { initPurchases, refreshPurchases } from './purchases';
 import { hasFeature } from './tiers';
 
 // The weekly check-in reminder (point 60) is planned with the others.
 setCheckinReminderSource(checkinReminderPlan);
+// The running challenge's daily tip at 8:00 (retoTips.ts), planned with the others.
+setRetoTipSource(retoTipPlan);
 
 /** Plan sync with the server: a no-op while the plans store is off; syncPlans never throws (offline is a status). */
 export function syncPlansInBackground() {

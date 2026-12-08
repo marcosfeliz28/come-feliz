@@ -14,6 +14,7 @@ import GuideScreen from '../../app/guide';
 import PlansScreen from '../../app/(tabs)/plans';
 import WhatToEatScreen from '../../app/what-to-eat';
 import i18n from '../../i18n';
+import { EXAMPLE_TIPS } from '../../lib/guideTips';
 import type { Goals, Profile } from '../../lib/types';
 import { useApp } from '../../store/app';
 
@@ -299,5 +300,27 @@ describe('Guía', () => {
     refresh.mockResolvedValue(undefined);
     await pressRetry();
     expect(has(i18n.t('plans.guide.error'))).toBe(false);
+  });
+
+  it('shows the day\'s tip at the top, and «?day=N» (a tap on its notification) opens that day', async () => {
+    const refresh = jest.requireMock<{ refreshTemplate: jest.Mock }>('../../lib/guideTemplateRuntime').refreshTemplate;
+    refresh.mockResolvedValue(undefined);
+    account().mockResolvedValue(null);
+    answering({ kvGet: null });
+    planRepo().lastServerTime.mockResolvedValue(null);
+    planRepo().listMarks.mockResolvedValue({});
+    const start = new Date();
+    start.setDate(start.getDate() - 1);
+    const startDate = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, '0')}-${String(start.getDate()).padStart(2, '0')}`;
+    planRepo().getExampleService.mockResolvedValue({ id: 'ex', product: 'guide_cut', state: 'active', startDate, example: true, epoch: 0, validUntil: null });
+    mockParams.day = '5';
+    try {
+      await mount(<GuideScreen />);
+      expect(has(i18n.t('plans.guide.dayOf', { day: 5, total: 28 }))).toBe(true);
+      expect(has(i18n.t('plans.guide.tipTitle'))).toBe(true);
+      expect(has(EXAMPLE_TIPS.cut[4]!.es)).toBe(true);
+    } finally {
+      delete mockParams.day;
+    }
   });
 });

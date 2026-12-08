@@ -6,6 +6,7 @@ import { Linking, Pressable, Switch, View, type ImageSourcePropType } from 'reac
 import { Text } from '../components/typography';
 
 import { TANDA3_OBJECTS } from '../components/approvedObjects';
+import { FEATURES } from '../config';
 import { Button, Card, Chip, DecorImage, Divider, ErrorNote, IconButton, InfoNote, PageHeader, Screen, SectionTitle, Small, SWITCH_THUMB, type IconName } from '../components/ui';
 import { currentLocale } from '../i18n';
 import { formatTime } from '../lib/format';
@@ -21,6 +22,7 @@ import {
   type PlannedInfo,
 } from '../lib/notifications';
 import { inQuietHours, WATER_EVERY, WATER_FROM, WATER_TO } from '../lib/reminderPlan';
+import { retoTipMinutes } from '../lib/retoTips';
 import { useApp, type ReminderSettings } from '../store/app';
 import { font, radius, spacing, typeSize, useColors } from '../theme';
 
@@ -216,6 +218,24 @@ export default function RemindersScreen() {
         </ReminderRow>
       </Card>
 
+      {FEATURES.plansPreview && (
+        <>
+          <SectionTitle>{t('reminders.reto')}</SectionTitle>
+          <Card style={{ paddingVertical: spacing.xs }}>
+            {/* The running challenge's tip each day at 8:00 (src/lib/retoTips.ts); on by default, asks like the others. */}
+            <ReminderRow
+              icon="trophy-outline"
+              title={t('reminders.retoTips')}
+              value={t('reminders.retoTipsValue', { time: hm(retoTipMinutes(reminders.quiet)) })}
+              on={reminders.retoTips}
+              warning={reminders.retoTips ? blockedReason(null) : null}
+              switchLabel={t('reminders.retoTipsA11y')}
+              onToggle={(on) => apply({ ...reminders, retoTips: on }, on)}
+            />
+          </Card>
+        </>
+      )}
+
       <Card style={{ paddingVertical: spacing.xs }}>
         <ReminderRow
           icon="moon-outline"
@@ -359,10 +379,11 @@ function ReminderRow({
   warning: string | null;
   switchLabel: string;
   onToggle: (on: boolean) => void;
-  editLabel: string;
-  expanded: boolean;
-  onExpand: () => void;
-  children: ReactNode;
+  /** Without them, the row has only its switch (nothing to edit). */
+  editLabel?: string;
+  expanded?: boolean;
+  onExpand?: () => void;
+  children?: ReactNode;
 }) {
   const c = useColors();
   return (
@@ -390,15 +411,11 @@ function ReminderRow({
           {...SWITCH_THUMB}
           accessibilityLabel={[switchLabel, value, warning].filter(Boolean).join(', ')}
         />
-        <IconButton
-          icon={expanded ? 'chevron-up' : 'chevron-forward'}
-          label={editLabel}
-          color={c.textMuted}
-          size={20}
-          onPress={onExpand}
-        />
+        {editLabel && onExpand && (
+          <IconButton icon={expanded ? 'chevron-up' : 'chevron-forward'} label={editLabel} color={c.textMuted} size={20} onPress={onExpand} />
+        )}
       </View>
-      {expanded && <View style={{ paddingLeft: spacing.xl + spacing.xs, paddingBottom: spacing.sm }}>{children}</View>}
+      {expanded && children && <View style={{ paddingLeft: spacing.xl + spacing.xs, paddingBottom: spacing.sm }}>{children}</View>}
     </View>
   );
 }

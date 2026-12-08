@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { randomUUID } from 'expo-crypto';
 import * as Haptics from 'expo-haptics';
 import type { TFunction } from 'i18next';
-import { router, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, ActivityIndicator, Alert, AppState, Pressable, View, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
@@ -58,10 +58,13 @@ import type { GuideGoal } from '../lib/plans';
 import { productKind } from '../lib/plans';
 import type { Locale, MacroTotals } from '../lib/types';
 import { useApp } from '../store/app';
-import { font, spacing } from '../theme';
+import { font, spacing, type } from '../theme';
 import { galaxy } from '../theme/galaxy';
 import type { IconName } from '../components/ui';
 import { refreshTemplate } from '../lib/guideTemplateRuntime';
+import { tipText } from '../lib/guideTips';
+import { applyReminders, reminderTexts } from '../lib/notifications';
+import { retoDayParam } from '../lib/retoTips';
 import { timedUnit } from '../lib/workoutDisplay';
 
 const MACROS_KV = 'guideShowMacros';
@@ -92,7 +95,16 @@ export default function GuideScreen() {
   const [access, setAccess] = useState(true);
   const [marks, setMarks] = useState<Record<string, Mark>>({});
   const [showMacros, setShowMacros] = useState(true);
-  const [day, setDay] = useState<number | null>(null);
+  // «?day=N»: a tap on the day's tip notification (src/lib/retoTipTaps.ts) opens the challenge on that day.
+  const params = useLocalSearchParams<{ day?: string }>();
+  const dayParam = retoDayParam(params.day);
+  const [day, setDay] = useState<number | null>(dayParam);
+  // A newer tap while the screen is open: the day follows it (set during render, not in an effect).
+  const [seenDayParam, setSeenDayParam] = useState(dayParam);
+  if (dayParam !== seenDayParam) {
+    setSeenDayParam(dayParam);
+    if (dayParam !== null) setDay(dayParam);
+  }
   const [startTomorrow, setStartTomorrow] = useState(false);
   const [picking, setPicking] = useState<{ target: string; factor: number } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -101,6 +113,8 @@ export default function GuideScreen() {
   // (src/lib/exerciseVideos.ts, DEFAULT_CHARACTER). A saved preference would be read here.
   const [character, setCharacter] = useState<ExerciseCharacter>(DEFAULT_CHARACTER);
   const demo = useDemoSlot();
+  /** The daily tips follow the challenge: planned again once it starts, and cancelled once it is removed (src/lib/retoTips.ts). */
+  const replanTips = useCallback(() => applyReminders(useApp.getState().reminders, reminderTexts(t)).catch(() => undefined), [t]);
   /** Where each exercise card sits in the scroll, to pause a video that scrolls out of view. */
   const cardBoxes = useRef(new Map<string, { y: number; height: number }>());
   /** The rest between sets: the card that started it and when it ends. One at a time. */
@@ -201,10 +215,13 @@ export default function GuideScreen() {
           onPress={() =>
             run(async () => {
               const day1 = startTomorrow ? addDays(today, 1) : today;
-              if (!bought) return activateService(service.id, day1, Date.now());
-              // A bought challenge starts on the server; its signed answer is what is stored.
-              const answer = await plansActivate(service.id, day1);
-              if (!(await storeServiceAnswer(answer.service))) throw new Error('bad_signature');
+              if (!bought) await activateService(service.id, day1, Date.now());
+              else {
+                // A bought challenge starts on the server; its signed answer is what is stored.
+                const answer = await plansActivate(service.id, day1);
+                if (!(await storeServiceAnswer(answer.service))) throw new Error('bad_signature');
+              }
+              void replanTips();
             })
           }
         />
@@ -243,6 +260,7 @@ export default function GuideScreen() {
           run(async () => {
             await plansDelete(service.id);
             await syncPlans();
+            void replanTips();
             router.back();
           }),
       },
@@ -257,6 +275,7 @@ export default function GuideScreen() {
         onPress: () =>
           run(async () => {
             await deleteExampleService(service.id);
+            void replanTips();
             router.back();
           }),
       },
@@ -289,6 +308,18 @@ export default function GuideScreen() {
       {!bought && <GPill accent="gold" icon="flask-outline" label={t('plans.guide.exampleBadge')} />}
       {bought && !access && <ErrorLine text={t('plans.guide.offlineTooLong')} />}
       {current < 1 && <GBody muted>{t('plans.guide.notStarted', { date: formatDateLong(startDate, locale) })}</GBody>}
+      {/* The day's tip (also the 8:00 notification, src/lib/retoTips.ts), at the top of every day. */}
+      {plan.tip && tipText(plan.tip, locale) !== '' && (
+        <GCard accent="health">
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingLeft: spacing.xs }}>
+            <Ionicons name="bulb-outline" size={18} color={galaxy.healthText} accessibilityElementsHidden importantForAccessibility="no" />
+            <Text style={{ color: galaxy.healthText, ...type.overline }} accessibilityRole="header">
+              {t('plans.guide.tipTitle')}
+            </Text>
+          </View>
+          <Text style={{ color: galaxy.text, ...type.body, paddingLeft: spacing.xs }}>{tipText(plan.tip, locale)}</Text>
+        </GCard>
+      )}
       {showSummary(current, marks) && <SummaryCard goal={goal} marks={marks} finished={current > GUIDE_DAYS} />}
       {/* Marcos's message for this day (written once in his program); not shown before the day arrives. */}
       {plan.message && shown <= current && (
