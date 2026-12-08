@@ -2069,6 +2069,7 @@ export const en: Translation = {
       },
       unknownExercise: 'This exercise is no longer in the list, but its sets are still saved.',
       oneRmNote: 'Calculated with Epley’s formula from your sets. It is not an actual strength test.',
+      perSide: 'per side',
       weightReps: '{{weight}} {{unit}} × {{reps}}',
       weightOnly: '{{weight}} {{unit}}',
       repsWith: '{{reps}} with {{weight}} {{unit}}',

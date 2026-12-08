@@ -2067,6 +2067,7 @@ export const es = {
       },
       unknownExercise: 'Este ejercicio ya no está en la lista, pero sus series siguen guardadas.',
       oneRmNote: 'Cálculo con la fórmula de Epley a partir de tus series. No es una prueba real de fuerza.',
+      perSide: 'por lado',
       weightReps: '{{weight}} {{unit}} × {{reps}}',
       weightOnly: '{{weight}} {{unit}}',
       repsWith: '{{reps}} con {{weight}} {{unit}}',

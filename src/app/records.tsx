@@ -21,7 +21,7 @@ import { MUSCLE_INFO } from '../lib/muscles';
 import { canAdoptUnownedWorkoutSets } from '../lib/legacyWorkoutSets';
 import { historyMuscles, historyYears, workoutDays } from '../lib/sw15RoutineHistory';
 import { formatDateLong, formatNumber } from '../lib/format';
-import { ownExercise, type OwnExercise } from '../lib/ownExercises';
+import { isPerSide, ownExercise, type OwnExercise } from '../lib/ownExercises';
 import { weightUnit } from '../lib/units';
 import { displayKg, timedInputToSeconds, timedUnit, timedValue } from '../lib/workoutDisplay';
 import { personalRecords, validateSetInput, type PersonalRecords } from '../lib/workoutLog';
@@ -497,8 +497,10 @@ export default function RecordsScreen() {
                 : null;
               const oneRmValue = oneRm ? `${n(displayKg(oneRm.value, units))} ${unit}` : null;
               const timeValue = time ? timeText(time.seconds, exerciseId) : null;
+              // L3-03: one side at a time: the marks are per side (nothing is converted).
+              const perSide = isPerSide(exerciseId);
               const label = [
-                name,
+                perSide ? `${name}, ${t('workout.records.perSide')}` : name,
                 weightValue && `${t('workout.records.bestWeight')}: ${weightValue}`,
                 repsValue && `${t('workout.records.bestReps')}: ${repsValue}`,
                 oneRmValue && `${t('workout.records.oneRm')}: ${oneRmValue}`,
@@ -519,7 +521,7 @@ export default function RecordsScreen() {
                   <Card style={{ borderLeftWidth: 4, borderLeftColor: c.brand, gap: spacing.sm }}>
                     <View style={{ gap: 2 }}>
                       <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>{name}</Text>
-                      <Small>{exercise ? t(`workout.zone.${exercise.zone}`) : t('workout.records.unknownExercise')}</Small>
+                      <Small>{[exercise ? t(`workout.zone.${exercise.zone}`) : t('workout.records.unknownExercise'), perSide ? t('workout.records.perSide') : null].filter(Boolean).join(' · ')}</Small>
                     </View>
                     {kg && (
                       <View style={{ gap: 2 }}>
