@@ -1,0 +1,14 @@
+
+Waiting for flows to complete...
+[Passed] 1 Inicio a Tu dia a Hoy (34s)
+[Passed] 2 Registrar a buscar arroz a ficha del alimento (37s)
+[Passed] 3 Ficha de ejercicio (Sentadilla al aire) (30s)
+[Passed] 4 Ficha a Registrar a Anotar serie (sin guardar) (44s)
+[Failed] 5 Inicio a Ajustes (38s) (Assertion is false: "Tu experiencia, a tu medida." is visible)
+[Passed] 6 Diagnostico a Abrir PDF de prueba (hasta el visor) (30s)
+[Failed] 7 Registrar con letra Muy grande (1m 44s) (No visible element found: "Tamaño de la letra")
+[Failed] 8 Restaurar respaldo sintetico y deshacer (38s) (No visible element found: "Restaurar respaldo del dispositivo")
+[Passed] 9 Reto de ejemplo Lo comi y deshacer (53s)
+
+3/9 Flows Failed
+

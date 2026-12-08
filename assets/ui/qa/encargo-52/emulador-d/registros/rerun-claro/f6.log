@@ -1,0 +1,14 @@
+Running on qa52_D
+ > Flow 6 Diagnostico a Abrir PDF de prueba (hasta el visor)
+Launch app "com.marcosfeliz.comefeliz.qa"... COMPLETED
+Assert that "¿Qué quieres hacer?" is visible... COMPLETED
+Open comefeliz-qa:///diagnostics... COMPLETED
+Scrolling DOWN until ".*Abrir PDF de prueba.*" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+Wait for animation to end... COMPLETED
+Tap on ".*Abrir PDF de prueba.*"... COMPLETED
+Run flow when "Lector de PDF de Drive" is visible...
+Run flow when "Lector de PDF de Drive" is visible... SKIPPED
+Assert that ".*Abrir PDF de prueba.*" is not visible... COMPLETED
+Take screenshot 6-visor... COMPLETED
+Press back... COMPLETED
+Assert that ".*Abrir PDF de prueba.*" is visible... COMPLETED

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="qa52_D" tests="4" failures="0" time="127.903" timestamp="2026-12-08T11:26:42">
+    <testcase id="a-5 Inicio a Ajustes" name="a-5 Inicio a Ajustes" classname="a-5 Inicio a Ajustes" file="rep56\a5.yaml" time="34.72" timestamp="2026-12-08T11:26:43" status="SUCCESS"/>
+    <testcase id="a-6 Diagnostico a Abrir PDF de prueba (hasta el visor)" name="a-6 Diagnostico a Abrir PDF de prueba (hasta el visor)" classname="a-6 Diagnostico a Abrir PDF de prueba (hasta el visor)" file="rep56\a6.yaml" time="36.655" timestamp="2026-12-08T11:27:17" status="SUCCESS"/>
+    <testcase id="b-5 Inicio a Ajustes" name="b-5 Inicio a Ajustes" classname="b-5 Inicio a Ajustes" file="rep56\b5.yaml" time="22.893" timestamp="2026-12-08T11:27:54" status="SUCCESS"/>
+    <testcase id="b-6 Diagnostico a Abrir PDF de prueba (hasta el visor)" name="b-6 Diagnostico a Abrir PDF de prueba (hasta el visor)" classname="b-6 Diagnostico a Abrir PDF de prueba (hasta el visor)" file="rep56\b6.yaml" time="33.539" timestamp="2026-12-08T11:28:17" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

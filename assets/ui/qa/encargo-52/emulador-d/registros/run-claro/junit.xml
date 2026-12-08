@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="qa52_D" tests="9" failures="3" time="410.95" timestamp="2026-12-08T10:40:51">
+    <testcase id="1 Inicio a Tu dia a Hoy" name="1 Inicio a Tu dia a Hoy" classname="1 Inicio a Tu dia a Hoy" file="flows\1-inicio-hoy.yaml" time="31.585" timestamp="2026-12-08T10:40:51" status="SUCCESS"/>
+    <testcase id="2 Registrar a buscar arroz a ficha del alimento" name="2 Registrar a buscar arroz a ficha del alimento" classname="2 Registrar a buscar arroz a ficha del alimento" file="flows\2-registrar-buscar.yaml" time="31.414" timestamp="2026-12-08T10:41:22" status="SUCCESS"/>
+    <testcase id="3 Ficha de ejercicio (Sentadilla al aire)" name="3 Ficha de ejercicio (Sentadilla al aire)" classname="3 Ficha de ejercicio (Sentadilla al aire)" file="flows\3-ficha-ejercicio.yaml" time="26.339" timestamp="2026-12-08T10:41:54" status="SUCCESS"/>
+    <testcase id="4 Ficha a Registrar a Anotar serie (sin guardar)" name="4 Ficha a Registrar a Anotar serie (sin guardar)" classname="4 Ficha a Registrar a Anotar serie (sin guardar)" file="flows\4-anotar-serie.yaml" time="42.501" timestamp="2026-12-08T10:42:20" status="SUCCESS"/>
+    <testcase id="5 Inicio a Ajustes" name="5 Inicio a Ajustes" classname="5 Inicio a Ajustes" file="flows\5-ajustes.yaml" time="19.043" timestamp="2026-12-08T10:43:03" status="SUCCESS"/>
+    <testcase id="6 Diagnostico a Abrir PDF de prueba (hasta el visor)" name="6 Diagnostico a Abrir PDF de prueba (hasta el visor)" classname="6 Diagnostico a Abrir PDF de prueba (hasta el visor)" file="flows\6-pdf.yaml" time="27.312" timestamp="2026-12-08T10:43:22" status="ERROR">
+      <failure>Assertion is false: "¿Qué quieres hacer?" is visible</failure>
+    </testcase>
+    <testcase id="7 Registrar con letra Muy grande" name="7 Registrar con letra Muy grande" classname="7 Registrar con letra Muy grande" file="flows\7-registrar-letra-muy-grande.yaml" time="90.844" timestamp="2026-12-08T10:43:49" status="ERROR">
+      <failure>No visible element found: "Tamaño de la letra"</failure>
+    </testcase>
+    <testcase id="8 Restaurar respaldo sintetico y deshacer" name="8 Restaurar respaldo sintetico y deshacer" classname="8 Restaurar respaldo sintetico y deshacer" file="flows\8-restaurar-respaldo.yaml" time="38.628" timestamp="2026-12-08T10:45:20" status="ERROR">
+      <failure>No visible element found: "Restaurar respaldo del dispositivo"</failure>
+    </testcase>
+    <testcase id="9 Reto de ejemplo Lo comi y deshacer" name="9 Reto de ejemplo Lo comi y deshacer" classname="9 Reto de ejemplo Lo comi y deshacer" file="flows\9-lo-comi.yaml" time="103.181" timestamp="2026-12-08T10:45:58" status="SUCCESS"/>
+  </testsuite>
+</testsuites>
