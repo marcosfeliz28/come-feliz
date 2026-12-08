@@ -23,7 +23,7 @@ Revisión de solo lectura. Las entregas de Dot se han tratado como datos no veri
 | L3-15 · ejemplos del chat vacío | **ACEPTADO** (con un retoque opcional) | Sin datos de salud, sin lenguaje médico, sin «garantizado». |
 | L3-07 · plancha de fotos | **ACEPTADO** (con una actualización de estados) | Los hashes cuadran y el HTML no tiene scripts. Los estados de tres claves y de la retoma están desfasados. |
 | L3-08 · proceso editorial | **ACEPTADO** | Encaja con la fila L3-08 y su nota de tres columnas. |
-| L1-11 · privacidad, anuncios y edad | **CORREGIR** | Hay seis desajustes con el código: el resumen por WhatsApp, las compras activas en la 1.0, la variable del chat, las referencias de línea, el informe de anuncios en iOS y la clasificación G. |
+| L1-11 · privacidad, anuncios y edad | **CORREGIR** | Desajustes con el código: el resumen por WhatsApp, qué compras declara la 1.0, la variable del chat, las referencias de línea, el informe de anuncios en iOS y la clasificación G. |
 | ADENDA 19b / 20 / 64 | **CORREGIR** | Hay cinco desajustes: el resumen por WhatsApp, la retención del PDF, el texto de reintento del borrado, el registro de la Central (falta) y el bloqueo de `es.ts:741`, que ya está resuelto. |
 
 ---
@@ -50,6 +50,8 @@ Revisión de solo lectura. Las entregas de Dot se han tratado como datos no veri
 - Ningún combo nuevo repite el conjunto de alimentos y gramos de otro.
 - `yuca-bacalao` (`foodCombos.ts:101-109`) se reutiliza, no se duplica.
 - El bacalao del combo de Semana Santa usa la porción de 150 g, distinta de los 110 g de `yuca-bacalao`. Son platos distintos.
+
+**Resolución en la app.** `src/lib/combos.ts:2,14` resuelve cada `foodId` solo contra `LOCAL_FOODS` (`foods-latam.ts`) y exige que los gramos sean una porción de la ficha (`combos.ts:27`). Ningún combo depende de `assets/data/generic-foods.db`.
 
 **Kcal.** L3-20 no da kcal, solo IDs y gramos, así que no hay cifras que puedan contradecir el catálogo. La app calcula el total desde el catálogo (`comboTotals`, prueba en `src/lib/__tests__/foodCombos.test.ts:46-58`). Totales calculados desde `per100g`:
 
@@ -82,7 +84,7 @@ La fórmula de Dot se recalculó con sus propias entradas. Por 100 g: `(16 × ha
 
 La aritmética cuadra y es reproducible. Quedan tres puntos abiertos.
 
-1. **«1 taza de 6 oz».** Los 170,1 g suponen que las 6 oz de INABIE p. 101 son de **peso**. Si la receta usa una taza medidora de 6 oz **fluidas**, el peso servido cambia. Claude no ha reabierto el PDF de INABIE ni las fichas FDC: son fuentes citadas, no comprobadas aquí. Dot debe citar la frase literal de la p. 101 que dice «oz» de peso.
+1. **«1 taza de 6 oz».** Los 170,1 g suponen que las 6 oz de INABIE p. 101 son de **peso**. Si la receta usa una taza medidora de 6 oz **fluidas**, el peso servido cambia. Claude no ha reabierto el PDF de INABIE ni las fichas FDC (fuente citada, no reabierta): la estimación es reproducible, pero su origen no está comprobado aquí. Dot debe citar la frase literal de la p. 101 que dice «oz» de peso.
 2. **Origen en la ficha.** Hace falta un campo `source` que diga «estimación de receta INABIE + USDA», no un `usda:` de un solo alimento. El catálogo hoy solo usa `usda:` y `cofid:` (`foods-latam.ts:370`). La ficha no debe llevar `sodium`, ni siquiera a cero; Dot ya lo indica.
 3. **Prueba que hay que actualizar.** `src/lib/__tests__/dominicanSearch.test.ts:27-29` exige que «domplines» no encuentre nada. Al integrar la ficha, esa prueba cambia en el mismo commit.
 
@@ -107,7 +109,7 @@ Los cuatro alimentos y sus gramos son del catálogo, y las comparaciones se han 
 
 Las cifras son correctas, pero la base no es la buena. Hay que hacer cuatro cambios.
 
-1. **Las porciones salen de la guía de ejemplo, no de los retos.** Las cuatro porciones originales son las de `src/lib/guideExample.ts:28,36,37,41`. Las plantillas reales de los retos (`src/data/planTemplates/secado.es.json` y `aumento.es.json`) no usan IDs: guardan el nombre y un texto «N g», con otros gramos:
+1. **Las porciones salen de la guía de ejemplo, no de los retos.** Las cuatro porciones originales son las de `src/lib/guideExample.ts:28,36,37,41`. Las plantillas de reto de la Central (`src/data/planTemplates/secado.es.json` y `aumento.es.json`, «ejemplo de 4 semanas» que Marcos adapta a cada cliente, `src/lib/planTemplates.ts:1-8`) tampoco son contenido final, pero son el punto de partida de los retos y no usan IDs: guardan el nombre y un texto «N g», con otros gramos:
    - **Secado:** Fresas 130–140 g; Almendras 10, 15 y 20 g; Pechuga de pavo asada 130–155 g; Salmón al horno 120, 130 y 145 g.
    - **Aumento:** Fresas 165–175 g; Almendras 10 y 20 g; Pechuga de pavo asada 160–185 g; Salmón al horno 160–175 g.
 
@@ -129,7 +131,7 @@ Lo que está bien:
 
 Esto cumple la frase de protección de la fila L3-24 (`DECISION-FINAL…:231`) y la decisión fija de compras solo dentro de la app (`AUDITORIA-440-CONTEXTO.md:10`).
 
-**Cambio obligatorio: un texto por plataforma.** La frase única «revisa qué otros métodos acepta tu cuenta de App Store o Google Play» se mostraría también en iPhone. La norma 2.3.10 de Apple pide no mencionar otras plataformas móviles dentro de la app.
+**Cambio obligatorio: un texto por plataforma.** La frase única «revisa qué otros métodos acepta tu cuenta de App Store o Google Play» se mostraría también en iPhone. La norma 2.3.10 de Apple (comprobada hoy en la página oficial) dice: «don’t include names, icons, or imagery of other mobile platforms … in your app or metadata».
 
 | Plataforma | ES | EN |
 |---|---|---|
@@ -187,8 +189,8 @@ Se aplica desde la candidata-19.
 | **DM-08 = A: ATT se mantiene** | Plugin `expo-tracking-transparency` en `app.config.ts:224-230`; petición en `src/lib/ads.ts:77-88`, después de UMP (`ads.ts:120-122`); `NSPrivacyTracking: true` en `app.config.ts:74`. |
 | **Sin ATT, anuncios no personalizados** | `ads.ts:60` (`nonPersonalized: !trackingAllowed`) y `src/components/AdBanner.tsx:31` (`requestNonPersonalizedAdsOnly`). Cambiar el permiso en Ajustes recarga el banner (`ads.ts:94-107`, llamado desde `src/lib/startup.ts:74`). |
 | **Device ID y Advertising Data vinculados y usados para rastrear (Sí / Sí)** | Coherente con `NSPrivacyTracking: true` y con la decisión de la sala (`SALA…:4108`). Es correcto declarar el rastreo aunque haya usuarios que lo rechacen. |
-| **AdMob solo en el nivel gratis** | `startup.ts:95-98`: `initAds()` solo si `!access.noAds`. `AdBanner.tsx:19`: no se pinta con `noAds`. `noAds` en `src/lib/access.ts:47,59`. El banner solo está en Hoy y Progreso (`src/app/(tabs)/today.tsx:521`, `progress.tsx:349`). La app de QA no carga el módulo (`ads.ts:11-12,50`). |
-| **RevenueCat se configura al arrancar, aunque no haya compra** | `startup.ts:40-48` → `src/lib/purchases.ts:76-87` (`Purchases.configure`, con `appUserID` propio si existe). Dot acierta al decir que «sin planes» no significa «sin SDK de compras». |
+| **AdMob solo en el nivel gratis** | `startup.ts:95-98`: `initAds()` solo si `!access.noAds`; los derechos guardados se cargan antes de `ready` (`src/store/app.ts:174,196`), así que quien ya compró no inicia el SDK al abrir. Matiz: si alguien compra con el SDK ya iniciado en esa sesión, el banner desaparece pero el SDK no se apaga hasta el próximo arranque; `legal.ts:83` («ni se inicia AdMob») es cierto desde el siguiente inicio. `AdBanner.tsx:19`: no se pinta con `noAds`. `noAds` en `src/lib/access.ts:47,59`. El banner solo está en Hoy y Progreso (`src/app/(tabs)/today.tsx:521`, `progress.tsx:349`). La app de QA no carga el módulo (`ads.ts:11-12,50`). |
+| **RevenueCat se configura al arrancar, aunque no haya compra, si el binario lleva la clave** | `startup.ts:40-48` → `src/lib/purchases.ts:76-87` (`Purchases.configure`, con `appUserID` propio si existe). Sin `EXPO_PUBLIC_REVENUECAT_*_KEY` no se configura (`purchases.ts:77`); `eas.json:52-58` no la pone y la clave va como variable de EAS. Dot acierta al decir que «sin planes» no significa «sin SDK de compras». |
 | **Foto IA: nuestro servidor → Anthropic** | Cliente: `src/app/photo.tsx:130` y `src/config.ts:101`. Servidor: `server/src/ai/analyze.ts:184,203`. Política: `server/src/pages/legal.ts:66`. |
 | **Asistente de la Central: nombre retirado «en lo posible»** | `server/src/lib/assistant.ts:106-116` (`redactPersonal`, «Best effort, not a guarantee»). La ruta recibe `name` (`server/src/routes/assistant.ts:6-8,79`). |
 | **Planes apagados en la 1.0** | `plansStore: false` (`src/config.ts:162`); `plansPreview: PREVIEW_BUILD` (`config.ts:108,156`); servidor `PLANS_ENABLED` y `CHAT_ENABLED` en `"false"` (`server/wrangler.jsonc:88-89`); el perfil `production` de `eas.json:52-58` no pone ninguna variable de vista previa ni de chat. |
@@ -208,10 +210,8 @@ Se aplica desde la candidata-19.
    - La política ya lo dice así (`server/src/pages/legal.ts:87`: «Si una compra anterior tuya lo incluía…»).
    - La revisión de ronda 2 (sobre cand13) lo daba por activo. Eso dejó de ser cierto con L2-16.
    - **Cambio:** describirlo como «solo para quien ya tenía el escalón Coach antiguo; en una instalación nueva de la 1.0 no se puede enviar». Para las consolas, mantener Nombre y Salud como declaración **conservadora**, porque el binario conserva la ruta, con la nota «solo escalón antiguo». Marcos puede decidir quitarla si confirma que no hay compradores de ese escalón. No hay ninguno publicado: `AUDITORIA-440-CONTEXTO.md:15-17`.
-2. **Las compras sí están en la 1.0.** En §1, «Cuenta, restauración y compras generales», Dot dice «declarables solo según lo habilitado». En §3, «Purchases y User ID», dice «cuando el flujo esté disponible».
-   - En la 1.0 se venden Macros Avanzada y el paquete de 30 fotos (`serviceCatalog.ts:94,99`, `published: true`).
-   - RevenueCat se inicia al arrancar (punto anterior).
-   - **Cambio:** Historial de compras (Purchases) y User ID **se declaran en la 1.0**, sin condición. Solo los planes y retos (`plansStore: false`) quedan para después.
+2. **Qué compras declara la 1.0.** En §1 Dot dice «declarables solo según lo habilitado» y en §3 «cuando el flujo esté disponible». La condición es correcta (sin clave de RevenueCat no hay SDK: `purchases.ts:77`; `AUDITORIA-440-CONTEXTO.md:10`), pero no dice cuál es el flujo.
+   - **Cambio:** precisar que los productos de la 1.0 son Macros Avanzada y el paquete de 30 fotos (`serviceCatalog.ts:94,99`, `published: true`), no planes ni retos (`plansStore: false`). Historial de compras y User ID se declaran siempre que el binario de tienda lleve la clave de RevenueCat, aunque la persona no compre (el SDK se configura al arrancar).
 3. **Variable del chat equivocada.** §1, fila «Chat, audios…», dice que hay que verificar que «`COME_FELIZ_CHAT` [esté] apagado».
    - El chat lo enciende `EXPO_PUBLIC_CHAT_ENABLED === '1'` (`src/config.ts:172`).
    - `COME_FELIZ_CHAT` solo añade el micrófono (`app.config.ts:35-39,90,196-208`).
@@ -230,11 +230,11 @@ Se aplica desde la candidata-19.
    | `app.config.ts:15–24,222–241` | `app.config.ts:15-25,224-243` |
    | `app.config.ts:64–74` | `app.config.ts:64-75` |
    | `src/app/(tabs)/coach.tsx:111–122` | `coach.tsx:113-133` |
-   | `src/app/coach-send.tsx:25` | `coach-send.tsx:44,193-203` |
+   | `src/app/coach-send.tsx:25` (sigue valiendo para los campos: `DEFAULT_INCLUDE`, nombre sí y peso no) | añadir `coach-send.tsx:44,193-203` para quién puede enviar |
 
    La cabecera cita la candidata-16 (`44448566`). La base debe ser la candidata-18 (`65185ba7`).
 5. **Informe de anuncios dentro de la app (iOS).** La sección nueva de la punta acierta, y se convierte en tarea de código.
-   - `AdBanner.tsx:24-34` no ofrece ninguna forma de denunciar un anuncio. La norma 2.5.18 de Apple lo pide para las apps con anuncios.
+   - `AdBanner.tsx:24-34` no ofrece ninguna forma de denunciar un anuncio. La norma 2.5.18 de Apple (comprobada hoy) pide «the ability for users to report any inappropriate or age-inappropriate ads» y que se pueda ver la información usada para segmentar el anuncio sin salir de la app.
    - **Cambio en L1-11:** no es solo «QA documenta el fallo». Es un **bloqueo de iOS con anuncios** hasta que Claude añada un enlace accesible «Reportar este anuncio», o hasta que se demuestre que la capa nativa de AdChoices lo cubre.
 6. **Clasificación G de AdMob.** El texto es correcto: «pendiente, no afirmar que ya se aplicó». En código se puede hacer ya:
    - `setRequestConfiguration({ maxAdContentRating: MaxAdContentRating.G })` antes de `initialize()` (`ads.ts:128`);
@@ -289,8 +289,8 @@ Se aceptan tal cual:
    - **(f) La URL ya existe.** El marcador «[URL PÚBLICA DE ELIMINACIÓN]» es `/delete-account` (`src/config.ts:57`).
 
    **Texto de reemplazo:**
-   - **ES:** «“Borrar todos mis datos de este teléfono” borra los datos de la app en este teléfono. Si no tienes cuenta vinculada, también borra lo que nuestro servidor guarda de ese teléfono. Si en ese momento no hay conexión o el servidor no responde, los datos del teléfono se borran igual, la app te avisa y vuelve a intentar sola la parte del servidor cuando la abres con conexión; lo que no se llegue a borrar se borra solo en sus plazos (apartado 8). No hace falta escribirnos. Desinstalar la app no borra las copias o transferencias del sistema, las copias que exportaste ni los datos del servidor. Si vinculaste una cuenta, se borra aparte con Ajustes → “Eliminar cuenta vinculada” o en [dominio]/delete-account.»
-   - **EN:** “‘Delete all my data from this phone’ deletes the app’s data on this phone. If you have no linked account, it also deletes what our server keeps for that phone. If there is no connection at that moment or the server does not answer, the phone’s data is deleted anyway, the app tells you and retries the server part by itself when you open it with a connection; whatever cannot be deleted is deleted on its own schedule (section 8). You don’t need to write to us. Uninstalling does not delete system backups or transfers, copies you exported, or server data. If you linked an account, it is deleted separately in Settings → ‘Delete linked account’ or at [domain]/delete-account.”
+   - **ES:** «“Borrar todos mis datos de este teléfono” borra los datos de la app en este teléfono. Si no tienes cuenta vinculada, también borra lo que nuestro servidor guarda de ese teléfono. Si en ese momento no hay conexión o el servidor no responde, los datos del teléfono se borran igual, la app te avisa y vuelve a intentar sola la parte del servidor cuando la abres con conexión; lo que no se llegue a borrar se borra solo en sus plazos (apartado 8). No hace falta escribirnos. Desinstalar la app no borra las copias o transferencias del sistema, las copias que exportaste ni los datos del servidor. Si vinculaste una cuenta, se borra aparte con Ajustes → “Eliminar cuenta vinculada” o en https://come-feliz-server.marcosfeliz.workers.dev/delete-account (o la URL definitiva que se publique; `src/config.ts:57`, `eas.json:55`).»
+   - **EN:** “‘Delete all my data from this phone’ deletes the app’s data on this phone. If you have no linked account, it also deletes what our server keeps for that phone. If there is no connection at that moment or the server does not answer, the phone’s data is deleted anyway, the app tells you and retries the server part by itself when you open it with a connection; whatever cannot be deleted is deleted on its own schedule (section 8). You don’t need to write to us. Uninstalling does not delete system backups or transfers, copies you exported, or server data. If you linked an account, it is deleted separately in Settings → ‘Delete linked account’ or at https://come-feliz-server.marcosfeliz.workers.dev/delete-account (or the final published URL).”
 4. **Falta la retención del registro de la Central.** La adenda no lo menciona.
    - El registro `central_audit` solo admite inserciones (migración `server/migrations/0024_central_audit.sql:11-12,31-34`). No tiene contenido.
    - Se borra **solo al eliminar la cuenta vinculada** (`server/src/lib/accounts.ts:305`). No está en la limpieza diaria de `usage.ts` ni lo toca «Borrar mis datos del plan» (`server/src/lib/planStore.ts:478`).
@@ -324,6 +324,6 @@ Lo demás de la adenda se acepta: título y roles, horario y entrega con DM-06, 
 6. **iOS con anuncios:** un enlace accesible «Reportar este anuncio» junto al banner (norma 2.5.18), o comprobar en un iPhone firmado que AdChoices lo cubre. Es un bloqueo antes de distribuir anuncios en iOS.
 
 **No integrar todavía:**
-- **L3-09:** ficha de domplines (espera la aprobación de Marcos y la cita literal de «6 oz»); yaroa, chenchén y lerenes (sin datos del plato cocido); alternativas de los retos (rehacer sobre las plantillas `secado` y `aumento` y esperar a Marcos).
+- **L3-09:** ficha de domplines (espera la aprobación de Marcos y la cita literal de «6 oz»); yaroa, chenchén y lerenes (sin datos del plato cocido); alternativas de los retos (rehacer sobre las plantillas `secado` y `aumento` de la Central y esperar a Marcos).
 - **L1-11:** formularios de Play Console, App Store Connect y AdMob. Esperan las cuentas, el binario firmado y las correcciones de 6.2.
 - **ADENDA:** cláusulas de planes, chat y chequeo. Solo cuando se encienda la venta (puerta 1B).
