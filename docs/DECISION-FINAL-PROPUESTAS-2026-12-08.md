@@ -65,7 +65,7 @@ Son ocho preguntas. Al lado de cada una van las opciones y mi recomendación. El
 - **Formulario de salud.** Hoy no tiene plazo y la política no publica ninguno. ¿Cuánto se guarda después del último plan: 3, 6 o 12 meses, o como ahora? Te recomiendo 6 meses, salvo que la persona renueve. (DM-03)
 - **Grupo de WhatsApp de los retos.** ¿Existe? Si existe, te recomiendo añadir un aviso de no compartir datos de salud ni fotos. Si no existe, quitar la frase que lo menciona. (DM-04)
 - **1 mes = 4 semanas.** ¿«1 mes» son 28 días, o un mes de calendario? Con 28 días, 3 meses son 84 días, no 90. Te recomiendo 28 días: la app ya lo cuenta así y lo muestra como «1 mes (4 semanas)». (DM-05)
-- **Formularios del fin de semana.** Lo que llega el viernes a las 18:00 o después, o en fin de semana, ¿vence el martes (el lunes es el día 1) o el miércoles (el lunes es el día de llegada)? Hay una tabla con las fechas. Te recomiendo el miércoles, por ser la misma regla que entre semana. (DM-06)
+- **Formularios del fin de semana.** Lo que llega el viernes a las 18:00 o después, o en fin de semana, ¿vence el martes (el lunes es el día 1) o el miércoles (el lunes es el día de llegada)? Hay una tabla con las fechas. Te recomiendo el miércoles: trata el fin de semana como si llegara el lunes, igual que entre semana lo que llega tarde cuenta como del día siguiente. (DM-06)
 - **Fichas de suplementos sin etiqueta (425 de 512).** ¿Primero las de evidencia fuerte y moderada y luego «Otras fichas», esconderlas de la lista y dejarlas en la búsqueda, o dejarlo como está? Te recomiendo la primera. (DM-07)
 - **Ventana de rastreo en iPhone.** ¿Se queda (más ingresos por anuncios) o se quita (la ficha de Apple deja de declarar rastreo, más confianza)? No te doy una recomendación firme: las dos cumplen las normas y es una elección de negocio. (DM-08)
 
@@ -78,7 +78,7 @@ Son ocho preguntas. Al lado de cada una van las opciones y mi recomendación. El
 ## Cómo se decidió
 
 **1. El código manda.**
-- Cada estado se comprobó en `wt/cand15`. Tras la revisión de Fable, todas las citas `archivo:línea` son de `wt/cand16` (`44448566`): las 57 que cambiaron se volvieron a buscar con `git show` y `git grep` (51 solo cambiaron de línea; las otras 6 eran los huecos de EC-01, EC-03, EC-04, EC-06 y EC-08, que fix15 ya arregló, y se citan como «hueco en cand15»).
+- Cada estado se comprobó en `wt/cand15`. Tras la revisión de Fable, todas las citas `archivo:línea` son de `wt/cand16` (`44448566`): las 57 que cambiaron se volvieron a buscar con `git show` y `git grep` (51 solo cambiaron de línea; las otras 6 eran los huecos de EC-01, EC-03, EC-04, EC-06 y EC-08, que fix15 ya arregló). La columna «Hueco en cand15» de las EC conserva a propósito los números de cand15, porque describe el código de antes del arreglo.
 - Un script comprobó que cada cita existe en `44448566` y que la línea no pasa del final del archivo.
 - Las auditorías de Claude citaban `d1d63109` y la lista CL citaba `wt/cobro`. Entre esas versiones y cand15 cambiaron 67 archivos, así que esas citas se volvieron a buscar.
 
@@ -302,7 +302,7 @@ Cada pregunta trae la evidencia, las opciones y una recomendación. Las de DM-01
 - **Consecuencia:** con 28 días, 2 meses son 56 días y 3 meses son 84 días, no 90.
 - **Opciones:**
   - **A. 4 semanas (28 días).** Es como lo cuenta hoy el código. Encaja con el ajuste cada 28 días (L3-05). Se muestra siempre «1 mes (4 semanas)» antes de pagar.
-  - **B. Mes de calendario.** Cambian el cálculo de la fecha final, el ritmo de ajuste y los textos.
+  - **B. Mes de calendario.** Cambian el cálculo de la fecha final y los textos, y la duración deja de coincidir con el ajuste cada 28 días, que ya está decidido.
 - **Recomendación:** A, porque el código, las fichas y el ritmo de ajuste ya van así. La fecha final se muestra al activar el plan.
 
 ### DM-06 · Formularios que llegan el viernes por la noche o en fin de semana
@@ -325,7 +325,7 @@ Cada pregunta trae la evidencia, las opciones y una recomendación. Las de DM-01
 
   El viernes a las 17:00 no entra en la pregunta: llega antes del corte en un día laborable, así que vence el martes con cualquier opción.
 - **Protección:** ninguna opción cambia los 2 días laborables, el corte de las 18:00 ni que los feriados cuentan.
-- **Recomendación:** B. Es la misma regla que ya se usa entre semana (lo que llega a las 18:00 o después cuenta desde el día laborable siguiente) y deja a la coach 3 días laborables completos (lunes, martes y miércoles); con A tiene 2 (lunes y martes). A cambia menos (solo el domingo por la noche) y es más rápida para el cliente: si prefieres no retrasar ninguna fecha de las que hoy se prometen, elige A. Cuando decidas, se cambian una función y su prueba (S).
+- **Recomendación:** B. Sigue la misma idea que entre semana: allí, lo que llega a las 18:00 o después se trata como si hubiera llegado al día siguiente; B hace lo mismo con el fin de semana y lo trata como si hubiera llegado el lunes. Además, deja a la coach 3 días laborables completos (lunes, martes y miércoles); con A tiene 2 (lunes y martes). A cambia menos (solo el domingo por la noche) y es más rápida para el cliente: si prefieres no retrasar ninguna fecha de las que hoy se prometen, elige A. Cuando decidas, se cambian una función y su prueba (S).
 
 ### DM-07 · Las 425 fichas de suplementos sin etiqueta
 
