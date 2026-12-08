@@ -9,7 +9,7 @@ import { TEXT_MAX_CHARS } from '../lib/chatPayload';
 import { formatSize } from '../lib/chatPdf';
 import { checkInDisplayText } from '../lib/checkin';
 import { COACH_HOURS, type CoachOpening } from '../lib/planDelivery';
-import { BRAND } from '../config';
+import { BRAND, FEATURES } from '../config';
 import { CONTENT_MAX_WIDTH, font, readingWidth, screenPadding, type, typeSize, useColors, useIsLight } from '../theme';
 import { DisplayText } from './editorial';
 import { Text, TextInput } from './typography';
@@ -446,7 +446,16 @@ export function ChatView(p: ChatViewProps) {
       <>
         <PrivacyRow coachName={coach} canNotify={p.canNotify} chatPush={p.chatPush} pushNote={p.pushNote} onTogglePush={p.onTogglePush} onOpenPhoneSettings={p.onOpenPhoneSettings} />
         {p.messages.length === 0 ? (
-          <Text style={{ color: c.edMuted, ...type.body, marginTop: 38 }}>{t('chat.noMessages')}</Text>
+          <View style={{ gap: 8, marginTop: 38 }}>
+            <Text style={{ color: c.edMuted, ...type.body }}>{t('chat.noMessages')}</Text>
+            {/* L3-15: examples of what to ask, as plain text (not bubbles, not buttons, never sent), only with the chat on. */}
+            {FEATURES.chat ? (
+              <>
+                <Text style={{ color: c.edMuted, ...type.bodySmall }}>{t('chat.emptyExamplePlan')}</Text>
+                <Text style={{ color: c.edMuted, ...type.bodySmall }}>{t('chat.emptyExampleSchedule')}</Text>
+              </>
+            ) : null}
+          </View>
         ) : (
           <View accessibilityRole="list" accessibilityLabel={t('chat.messagesLabel')} style={{ gap: 12, marginTop: 20 }}>
             {p.hasOlder && p.onLoadOlder ? <ChatButton title={t('chat.olderMessages')} tone="secondary" onPress={p.onLoadOlder} /> : null}

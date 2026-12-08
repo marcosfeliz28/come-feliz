@@ -863,6 +863,9 @@ export const es = {
     errorText: 'Revisa tu conexión y vuelve a intentarlo.',
     loading: 'Cargando mensajes…',
     noMessages: 'Todavía no hay mensajes.',
+    /** L3-15: two example questions under the empty conversation (only with the chat on); never sent or filled in. */
+    emptyExamplePlan: '¿Dónde puedo ver el plan que me enviaste?',
+    emptyExampleSchedule: '¿En qué horario puedo escribirte?',
     placeholder: 'Escribe tu mensaje',
     sendErrorDraft: 'No se pudo enviar. Revisa la conexión e inténtalo otra vez.',
     pendingRetry: 'Hay un mensaje pendiente de confirmación. Reintentar no cambia lo que estás escribiendo.',

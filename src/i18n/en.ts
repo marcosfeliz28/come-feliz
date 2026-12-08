@@ -865,6 +865,9 @@ export const en: Translation = {
     errorText: 'Check your connection and try again.',
     loading: 'Loading messages…',
     noMessages: 'No messages yet.',
+    /** L3-15: two example questions under the empty conversation (only with the chat on); never sent or filled in. */
+    emptyExamplePlan: 'Where can I find the plan you sent me?',
+    emptyExampleSchedule: 'What hours can I message you?',
     placeholder: 'Write your message',
     sendErrorDraft: 'Could not send. Check your connection and try again.',
     pendingRetry: 'A message is awaiting confirmation. Retrying does not change what you are writing.',
