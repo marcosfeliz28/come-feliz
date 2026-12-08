@@ -123,6 +123,18 @@ Archivo de continuidad: si la conversación se compacta, leer esto primero.
 - **candidata-17** (wt/cand17): Lote 1 de código hecho. El encargo 49 la prueba en el teléfono (TalkBack con gestos, memoria en uso largo, toque perdido, borrar datos sin internet).
 - El ensayo de migraciones 0001–0024 en local salió OK (docs/ENSAYO-MIGRACIONES-2026-12-08.md). El despliegue sigue bloqueado por el token de Cloudflare.
 
+- **Respuestas de Marcos a las DM (8-dic):**
+  - DM-01: clave compartida; las dos coaches ven a todos los clientes para darse soporte.
+  - DM-02: el chat sigue abierto 7 días después del plan.
+  - DM-03: el formulario se guarda sin límite y se pide de nuevo si tiene más de 6 meses.
+  - DM-04: hay un grupo de WhatsApp en cada reto nuevo, con aviso de no compartir datos de salud.
+  - DM-05: 28 días.
+  - DM-06: opción A (el lunes es el día 1).
+  - DM-07: opción A (separador «Otras fichas»).
+  - DM-08: sin decidir; se le explicaron los anuncios.
+  - Un agente lo implementa en wt/dm.
+- **Lote 2** en curso: wt/lote2a (app) y wt/lote2b (chat, Central, CI, demo para el revisor).
+
 ## Siguiente
 1. Esperar `docs/QA_ENCARGO_45.md` en `origin/claude/pc-android-qa-20`. Clave: si la app ya no se cierra con el PDF y el selector, y si compila el Kotlin del plugin.
 2. Si el 45 pasa: desplegar el servidor (aprobado por Marcos, «HAZLO») con checklist y rollback: migraciones 0020–0022, después el Worker y después la Central.
