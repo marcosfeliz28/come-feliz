@@ -9,6 +9,7 @@ import { DisplayText, ED, EdBrand, EdScreen } from '../../components/editorial';
 import { Text } from '../../components/typography';
 import { BRAND, FEATURES } from '../../config';
 import { libraryAvailable, libraryExercises } from '../../lib/exerciseLibrary';
+import { canSellAnyLine } from '../../lib/plansSelling';
 import { useAdvanced } from '../../store/app';
 import { DENSITY, font, isWide, useColors } from '../../theme';
 
@@ -46,6 +47,10 @@ export default function TrainingScreen() {
   // Laptop, tablet, web (768 dp and wider): the advanced grid takes three columns, the simple one puts its cards in pairs.
   const wide = isWide(width);
   const coach = BRAND.coachName.split(' ')[0];
+  // Audit of 8 Dec 2026 (A5): «Rutinas de Marcos» only where it leads somewhere: the coach chat (my plan) or a Planes that
+  // really sells. With neither (store builds, and the QA preview, which shows examples but sells nothing) it was a dead end.
+  const showCoach = FEATURES.chat || canSellAnyLine();
+  const showLibrary = advanced && FEATURES.plansPreview && libraryAvailable();
   const steps = [
     { key: 'routines', href: '/routines' } as const,
     { key: 'agenda', href: '/workout-agenda' } as const,
@@ -129,17 +134,17 @@ export default function TrainingScreen() {
               end="arrow" onPress={() => router.push(tile.href)} />
           ))}
         </View>}
-        <View>
-          <ListRow
+        {(showCoach || showLibrary) && <View>
+          {showCoach && <ListRow
             icon="mensajes" photo={HIGGSFIELD_OBJECTS.workout} title={t('areas.training.coachTitle', { coach })}
             text={t(FEATURES.chat ? 'areas.training.coachText' : 'areas.training.coachSoon', { coach })}
             end="arrow" onPress={() => (FEATURES.chat ? router.push('/my-plan') : router.navigate('/plans'))}
-          />
-          {advanced && FEATURES.plansPreview && libraryAvailable() && (
-            <ListRow first={false} icon="planes" photo={TANDA3_OBJECTS.inv28.row} title={t('plans.library.title')}
+          />}
+          {showLibrary && (
+            <ListRow first={!showCoach} icon="planes" photo={TANDA3_OBJECTS.inv28.row} title={t('plans.library.title')}
               text={t('plans.library.card', { count: libraryExercises().length })} end="arrow" onPress={() => router.push('/exercises')} />
           )}
-        </View>
+        </View>}
       </View>
     </EdScreen>
   );

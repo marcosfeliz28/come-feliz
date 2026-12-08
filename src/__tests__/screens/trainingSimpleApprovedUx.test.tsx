@@ -33,6 +33,8 @@ jest.mock('../../theme', () => ({
   useColors: () => ({ border: '#aaa', primary: '#124', edCard: '#fff', text: '#111' }),
 }));
 jest.mock('../../lib/exerciseLibrary', () => ({ libraryAvailable: () => false }));
+let mockSells = false;
+jest.mock('../../lib/plansSelling', () => ({ canSellAnyLine: () => mockSells }));
 
 let renderer: ReactTestRenderer | undefined;
 const label = (key: string) => i18n.t('areas.training.explore.tiles.' + key);
@@ -60,7 +62,7 @@ function press(key: string) {
   act(() => target!.props.onPress());
 }
 
-beforeEach(() => mockPush.mockClear());
+beforeEach(() => { mockPush.mockClear(); mockSells = false; });
 afterEach(async () => {
   await act(async () => renderer?.unmount());
   renderer = undefined;
@@ -110,5 +112,25 @@ describe('approved Sencillo training entry', () => {
       ['/progress'],
       ['/workout-tools'],
     ]);
+  });
+});
+
+describe('«Rutinas de Marcos» (audit A5)', () => {
+  const coachRows = () => renderer!.root.findAll((node) =>
+    typeof node.type === 'function' && node.props.title === i18n.t('areas.training.coachTitle', { coach: 'Marcos' }),
+  );
+
+  test.each([false, true])('is hidden without the chat and with nothing to sell (advanced %s): no dead end to an empty Planes', async (advanced) => {
+    await mount(advanced);
+    expect(coachRows()).toHaveLength(0);
+  });
+
+  test('shows when Planes really sells something, with a text that does not say buying is unavailable', async () => {
+    mockSells = true;
+    await mount(false);
+    const rows = coachRows();
+    expect(rows).toHaveLength(1);
+    expect(rows[0]!.props.text).toBe(i18n.t('areas.training.coachSoon', { coach: 'Marcos' }));
+    expect(rows[0]!.props.text).not.toMatch(/no disponible/i);
   });
 });

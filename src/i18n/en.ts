@@ -290,7 +290,7 @@ export const en: Translation = {
       eyebrow: 'Training',
       coachTitle: 'Routines from {{coach}}',
       coachText: 'The routines {{coach}} sent you.',
-      coachSoon: 'They come with a plan. Purchase not available yet: see Plans.',
+      coachSoon: 'They come with a plan: see them in Plans.',
     },
     plans: {
       dietTitle: 'Personalized diet',

@@ -288,7 +288,7 @@ export const es = {
       eyebrow: 'Entrenamiento',
       coachTitle: 'Rutinas de {{coach}}',
       coachText: 'Las rutinas que {{coach}} te envió.',
-      coachSoon: 'Vienen con un plan. Compra no disponible todavía: mira Planes.',
+      coachSoon: 'Vienen con un plan: míralos en Planes.',
     },
     plans: {
       dietTitle: 'Dieta personalizada',
