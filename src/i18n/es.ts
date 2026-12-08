@@ -3471,7 +3471,6 @@ export const es = {
       note: 'Dibujos y pasos de RepDB, todavía sin revisar por Marcos: antes de usarlo en un reto de verdad, Marcos revisa la técnica.',
       missing: 'Este ejercicio no está en la lista.',
       plansOff: 'Esta ficha es parte de «Retos y planes», que no está activo en esta versión de la app.',
-      openOwn: 'Ver la ficha de {{exercise}}',
     },
     demo: {
       play: 'Ver la demostración',

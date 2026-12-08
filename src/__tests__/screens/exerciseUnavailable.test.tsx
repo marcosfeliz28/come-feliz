@@ -1,8 +1,8 @@
 /*
  * QA 35: in the QA build (EXPO_PUBLIC_PLANS_PREVIEW=0, EXPO_PUBLIC_INCLUDE_REPDB=0) `exercise?id=…` rendered a blank page.
- * It must always say why, and offer the app's own exercise page when the same movement exists there.
+ * It must always say why. QA 52 (c20): when the same movement exists in the app's own catalog, its page opens directly
+ * (no «not on the list» page with a second button).
  */
-import { router } from 'expo-router';
 import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
 
 import ExerciseScreen from '../../app/exercise';
@@ -21,6 +21,7 @@ jest.mock('expo-router', () => {
   const mockReact = jest.requireActual<typeof import('react')>('react');
   return {
     router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), navigate: jest.fn(), canGoBack: () => true },
+    Redirect: ({ href }: { href: unknown }) => mockReact.createElement('Redirect', { href }),
     Stack: { Screen: () => null },
     useFocusEffect: (cb: () => void) => mockReact.useEffect(cb, [cb]),
     useLocalSearchParams: () => mockParams,
@@ -43,27 +44,28 @@ beforeEach(async () => {
   await i18n.changeLanguage('es');
   for (const key of Object.keys(mockParams)) delete mockParams[key];
   mockFeatures.plansPreview = false;
-  jest.mocked(router.replace).mockClear();
 });
 
 it.each([
-  [{ id: 'bodyweight-squat' }, null],
-  [{ id: 'squat' }, 'Sentadilla'],
-  [{ guide: 'glute_bridge' }, 'Puente de glúteos'],
-  [{ id: 'flexion-en-el-piso' }, 'Flexiones'],
-])('with plans off, %j explains instead of rendering nothing', async (params, own) => {
+  [{ id: 'squat' }, 'squat'],
+  [{ guide: 'glute_bridge' }, 'glute_bridge'],
+  [{ guide: 'squat', easier: '1' }, 'squat'],
+  [{ id: 'flexion-en-el-piso' }, 'pushup'],
+])('with plans off, %j opens the app\'s own page directly', async (params, ownId) => {
   Object.assign(mockParams, params);
+  await mount();
+  const redirect = r.root.findAll((n) => (n.type as unknown) === 'Redirect');
+  expect(redirect).toHaveLength(1);
+  expect(redirect[0]!.props.href).toEqual({ pathname: '/workout-exercise', params: { id: ownId } });
+  expect(screenText()).not.toContain(i18n.t('plans.exercise.plansOff'));
+});
+
+it('with plans off and a movement the app does not have, explains instead of rendering nothing', async () => {
+  Object.assign(mockParams, { id: 'bodyweight-squat' });
   await mount();
   expect(r.toJSON()).not.toBeNull();
   expect(screenText()).toContain(i18n.t('plans.exercise.plansOff'));
-  if (!own) {
-    expect(screenText()).not.toContain('Ver la ficha de');
-    return;
-  }
-  expect(screenText()).toContain(`Ver la ficha de ${own}`);
-  const button = r.root.findAll((n) => n.props.accessibilityRole === 'button' && typeof n.props.onPress === 'function' && textOf(n).includes('Ver la ficha de'));
-  await act(async () => { button.at(-1)!.props.onPress(); });
-  expect(router.replace).toHaveBeenCalledWith({ pathname: '/workout-exercise', params: { id: expect.any(String) } });
+  expect(r.root.findAll((n) => (n.type as unknown) === 'Redirect')).toHaveLength(0);
 });
 
 it('with plans on but RepDB left out, says the exercise is missing (never blank)', async () => {

@@ -3473,7 +3473,6 @@ export const en: Translation = {
       note: 'Drawings and steps by RepDB, not yet reviewed by Marcos: before it is used in a real challenge, Marcos reviews the technique.',
       missing: 'This exercise is not on the list.',
       plansOff: 'This page is part of “Challenges and plans”, which is not active in this version of the app.',
-      openOwn: 'Open the {{exercise}} page',
     },
     demo: {
       play: 'Watch the demo',

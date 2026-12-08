@@ -33,6 +33,7 @@ import { kvGet, kvSet, listWeights } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { getLinkedAccount } from '../lib/accountState';
 import { libraryAvailable } from '../lib/exerciseLibrary';
+import { guideExerciseHref } from '../lib/guideExerciseRoute';
 import { plansActivate, plansDelete } from '../lib/api';
 import { effectiveNow, hasAccess } from '../lib/planSync';
 import { storeServiceAnswer, syncPlans } from '../lib/planSyncRunner';
@@ -650,7 +651,8 @@ function ExerciseCard({
   const canEasier = EASIER_VIDEOS[item.exercise] !== undefined;
   const video = guideVideo(item.exercise, character, easier && canEasier);
   const key = `${demoKey}|${character}|${easier ? 'easier' : 'standard'}`;
-  const details = () => router.push({ pathname: '/exercise', params: { guide: item.exercise, rx, character, easier: easier ? '1' : '0' } });
+  // Straight to the exercise's page: RepDB's when this build has it, else the app's own (QA 52: no «not on the list» stop).
+  const details = () => router.push(guideExerciseHref({ guide: item.exercise, rx, character, easier: easier && canEasier }));
   const toggleEasier = () => {
     if (demoActive?.startsWith(`${demoKey}|`)) onDemoStop();
     setEasier(!easier);

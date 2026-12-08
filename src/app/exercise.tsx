@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { Redirect, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, useWindowDimensions, View } from 'react-native';
@@ -49,21 +49,15 @@ export default function ExerciseScreen() {
     }, []),
   );
 
-  // Never a blank screen (QA 35: the QA build has plans off and no RepDB): say why, and offer the app's own exercise
-  // page when the same movement exists there.
+  // Never a blank screen (QA 35: the QA build has plans off and no RepDB): the app's own exercise page when the same
+  // movement exists there, else say why.
   if (!FEATURES.plansPreview || !item) {
     const own = ownExercise(fromGuide?.id ?? (typeof params.id === 'string' ? params.id : ''));
+    // QA 52 (c20): the same movement in the app's own catalog opens its page directly, without a «not on the list» stop.
+    if (own) return <Redirect href={{ pathname: '/workout-exercise', params: { id: own.id } }} />;
     return (
       <GalaxyScreen>
         <GBody muted>{t(FEATURES.plansPreview ? 'plans.exercise.missing' : 'plans.exercise.plansOff')}</GBody>
-        {own && (
-          <GButton
-            variant="secondary"
-            icon="barbell-outline"
-            title={t('plans.exercise.openOwn', { exercise: own.name[locale] })}
-            onPress={() => router.replace({ pathname: '/workout-exercise', params: { id: own.id } })}
-          />
-        )}
       </GalaxyScreen>
     );
   }
