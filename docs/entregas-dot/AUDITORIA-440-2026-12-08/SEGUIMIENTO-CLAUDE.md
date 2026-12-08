@@ -3,7 +3,7 @@
 **Corte: 8 de diciembre de 2026. Base: candidata-18, `65185ba7d17f4641a6cbfe237a0ce36afe624083`.** Entrega parcial; no cambia la app.
 
 ## Gemini
-**Estado de entrega: segunda revisión independiente en curso, solicitada por Marcos.** Los originales quedan como insumos de consulta; no se consideran una entrega definitiva ni autorización de integración.
+**Segunda revisión independiente completada.** [Dictamen y matriz](GEMINI-SEGUNDA-REVISION.md): 220 filas verificadas en estructura, 61 P0/P1 cotejados individualmente y muestra de P2/P3. Los dos P0 son controles pendientes, no fallos confirmados. Corrige interpretaciones sobre peso gratis, edad y bloqueo de «Lo tomo»; conserva DM-08 A. La entrega final conjunta sigue pendiente de DeepSeek y no autoriza integración.
 
 220 de 220 IDs distintos archivados (001–200 y CF-01–20); 84 quedaron como NO VERIFICABLE en el dictamen de Gemini. [Notas de Dot sobre el informe final](GEMINI-FINAL-NOTAS-DOT.md), cotejadas contra las filas y separadas de la transcripción. El informe final literal está en [el chat de Gemini](https://gemini.google.com/u/1/app/3fee374819db5a9d); no se pudo trasladar íntegro a GitHub. Los dictámenes no equivalen a verificación independiente de cada referencia.
 
