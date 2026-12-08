@@ -95,8 +95,23 @@ const LEAD_INS: string[][] = [
   ['ate'], ['had'], ['drank'], ['today'], ['tonight'],
 ];
 
+/**
+ * L3-19: Dominican amount words, in grams. The owner can change these numbers here (only here: the parser and its tests read
+ * them from this constant).
+ *   - chin: «un chin», «un chin de sal» = a little, about one teaspoon.
+ *   - chinMore: «un chin más» after a food adds this much to it («arroz y un chin más»).
+ *   - handful: «un puñado», «un puñito», when the food has no handful serving of its own (almonds: their 28 g handful).
+ *   - pote: «un pote» = one individual container: the food's own container serving («1 envase», «1 pote», «1 unidad») when it
+ *     has one, otherwise this; «medio pote» = half.
+ * The confirmation shows the grams next to these words, and the person can correct them before saving.
+ */
+export const DOMINICAN_AMOUNTS = { chin: 5, chinMore: 5, handful: 30, pote: 150 } as const;
+
+/** Words of a food's own container serving, best first (a container before a unit). */
+const CONTAINER_WORDS = ['envase', 'pote', 'container', 'tub', 'unidad', 'unit'];
+
 /** Units (singular). The first word names the group; labels of servings are searched for any of them. */
-const UNITS: { words: string[]; grams: number | 'serving' }[] = [
+const UNITS: { words: string[]; grams: number | 'serving'; dominican?: 'pote' | true }[] = [
   { words: ['vaso', 'glass'], grams: 240 },
   { words: ['taza', 'cup'], grams: 200 },
   { words: ['tacita'], grams: 90 },
@@ -111,7 +126,9 @@ const UNITS: { words: string[]; grams: number | 'serving' }[] = [
   { words: ['lata', 'can'], grams: 355 },
   { words: ['botella', 'bottle'], grams: 355 },
   { words: ['funda', 'paquete', 'paquetico', 'bag', 'packet'], grams: 30 },
-  { words: ['punado', 'handful'], grams: 30 },
+  { words: ['punado', 'punito', 'handful'], grams: DOMINICAN_AMOUNTS.handful, dominican: true },
+  { words: ['chin'], grams: DOMINICAN_AMOUNTS.chin, dominican: true },
+  { words: ['pote'], grams: DOMINICAN_AMOUNTS.pote, dominican: 'pote' },
   { words: ['bola', 'scoop'], grams: 70 },
   { words: ['filete', 'fillet'], grams: 150 },
   { words: ['unidad', 'unit'], grams: 'serving' },
@@ -290,7 +307,8 @@ function rank(catalog: VoiceCatalog, phrase: string): Scored[] {
 
 /* ---------- parsing ---------- */
 
-type Token = { raw: string; norm: string; kind: 'word' | 'number' | 'sep' | 'half' };
+/** 'more': «un chin más», a little more of the food said just before (DOMINICAN_AMOUNTS.chinMore). */
+type Token = { raw: string; norm: string; kind: 'word' | 'number' | 'sep' | 'half' | 'more' };
 
 const TOKEN_RE = /(\d+\s*\/\s*\d+)|(\d+(?:[.,]\d+)?)|([½¼¾])|([A-Za-zÀ-ÖØ-öø-ÿ']+)|([,;.!?\n]+)/g;
 
@@ -344,6 +362,12 @@ function clean(tokens: Token[]): { tokens: Token[]; meal: MealType | null } {
     const lead = LEAD_INS.find((words) => startsWithAt(tokens, i, words));
     if (lead) {
       i += lead.length;
+      continue;
+    }
+    // «un chin más»: kept as one token, so «más» does not split it like «arroz más habichuelas».
+    if (startsWithAt(tokens, i, ['un', 'chin', 'mas'])) {
+      out.push({ raw: tokens.slice(i, i + 3).map((x) => x.raw).join(' '), norm: 'chin mas', kind: 'more' });
+      i += 3;
       continue;
     }
     const t = tokens[i];
@@ -482,7 +506,11 @@ function portion(food: FoodItem, amount: Amount): Pick<VoiceItem, 'grams' | 'por
   let serving = fallback;
   let assumed = true;
   if (amount.unit) {
-    const found = servings.find((s) => normalizeText(s.label).split(' ').some((w) => amount.unit!.words.includes(singular(w))));
+    const labelWords = (s: { label: string }) => normalizeText(s.label).split(' ').map(singular);
+    const found =
+      amount.unit.dominican === 'pote'
+        ? CONTAINER_WORDS.map((w) => servings.find((s) => labelWords(s).includes(w))).find(Boolean)
+        : servings.find((s) => labelWords(s).some((w) => amount.unit!.words.includes(w)));
     if (found) {
       serving = found;
       assumed = false;
@@ -504,8 +532,11 @@ function portion(food: FoodItem, amount: Amount): Pick<VoiceItem, 'grams' | 'por
   }
   if (amount.size !== 1) assumed = true;
   const grams = Math.min(5000, Math.max(1, round(serving.grams * q * amount.size)));
-  const label = q === 1 ? serving.label : `${formatQty(q)} × ${serving.label}`;
-  return { grams, quantity: q, portionLabel: amount.sizeWord ? `${label} (${amount.sizeWord.toLowerCase()})` : label, assumedPortion: assumed };
+  let label = q === 1 ? serving.label : `${formatQty(q)} × ${serving.label}`;
+  if (amount.sizeWord) label = `${label} (${amount.sizeWord.toLowerCase()})`;
+  // L3-19: a Dominican amount word shows its grams, so the person sees what «un chin» or «un pote» became.
+  if (amount.unit?.dominican) label = `${label} · ${grams} g`;
+  return { grams, quantity: q, portionLabel: label, assumedPortion: assumed };
 }
 
 /** Grams of one piece when a serving counts pieces of this food ("1 huevo", "5 tostones"). */
@@ -636,6 +667,24 @@ function interpretPart(catalog: VoiceCatalog, amount: Amount): VoiceItem[] {
 export function interpretMeal(said: string, catalog: VoiceCatalog): VoiceResult {
   const words = tokenize(said).map((t) => (t.kind === 'word' ? { ...t, norm: undiminish(t.norm, catalog.words) ?? t.norm } : t));
   const { tokens, meal } = clean(protect(words, catalog.protectedPhrases));
-  const items = splitItems(tokens).flatMap((part) => interpretPart(catalog, readAmount(part)));
+  const items: VoiceItem[] = [];
+  for (const part of splitItems(tokens)) {
+    if (part[0]?.kind === 'more') {
+      // «un chin más» (optionally «de <food>»): a little more of the item just before when it is the same food (or none is
+      // named); otherwise «un chin de <food>».
+      const named = readAmount(part.slice(1));
+      const prev = items.at(-1);
+      const nameds = named.food.length ? interpretPart(catalog, named) : [];
+      if (prev?.food && (!nameds.length || nameds[0]!.food?.key === prev.food.key)) {
+        prev.grams = Math.min(5000, prev.grams + DOMINICAN_AMOUNTS.chinMore);
+        prev.portionLabel = `${prev.portionLabel} + ${part[0].raw.toLowerCase()} · ${prev.grams} g`;
+        continue;
+      }
+      const food = named.food;
+      if (food.length) items.push(...interpretPart(catalog, { ...defaultAmount(), said: true, unit: unitOf('chin'), unitWord: 'chin', food }));
+      continue;
+    }
+    items.push(...interpretPart(catalog, readAmount(part)));
+  }
   return { items, meal };
 }

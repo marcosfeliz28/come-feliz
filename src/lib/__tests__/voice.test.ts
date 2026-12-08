@@ -1,7 +1,7 @@
 /// <reference types="jest" />
 import { LOCAL_FOODS } from '../../data/foods-latam';
 import type { FoodItem } from '../types';
-import { buildVoiceCatalog, interpretMeal, singular, undiminish } from '../voice';
+import { buildVoiceCatalog, DOMINICAN_AMOUNTS, interpretMeal, singular, undiminish } from '../voice';
 
 const es = buildVoiceCatalog(LOCAL_FOODS, [], 'es');
 const en = buildVoiceCatalog(LOCAL_FOODS, [], 'en');
@@ -178,6 +178,70 @@ describe('voice logging (Sabor Latino): what was said → foods and portions', (
     expect(undiminish('arrocito', es.words)).toBe('arroz');
     expect(undiminish('limoncito', es.words)).toBe('limon');
     expect(undiminish('habichuelitas', es.words)).toBe('habichuelas');
+  });
+
+  describe('L3-19: Dominican amount words (un chin, un puñito, un pote)', () => {
+    const one = (text: string) => interpretMeal(text, es).items;
+
+    it('the numbers live in one constant the owner can change', () => {
+      expect(DOMINICAN_AMOUNTS).toEqual({ chin: 5, chinMore: 5, handful: 30, pote: 150 });
+    });
+
+    it('«un chin de» is 5 g (about a teaspoon), with the grams in the confirmation', () => {
+      const [sugar] = one('un chin de azúcar');
+      expect(sugar).toMatchObject({ food: expect.objectContaining({ key: 'local:b-azucar' }), grams: 5 });
+      expect(sugar!.portionLabel).toContain('5 g');
+      expect(one('dos chin de azúcar')[0]).toMatchObject({ grams: 10 });
+    });
+
+    it('«un chin más» adds 5 g to the food said just before', () => {
+      const items = one('una cucharada de azúcar y un chin más');
+      expect(items).toHaveLength(1);
+      expect(items[0]).toMatchObject({ food: expect.objectContaining({ key: 'local:b-azucar' }), grams: 12 + 5 });
+      expect(items[0]!.portionLabel).toMatch(/un chin más · 17 g$/);
+      // Naming the same food again, or another one.
+      expect(one('una taza de arroz blanco y un chin más de arroz blanco').map((i) => i.grams)).toEqual([158 + 5]);
+      const two = one('una taza de arroz blanco y un chin más de azúcar');
+      expect(two.map((i) => [i.food?.key, i.grams])).toEqual([
+        ['local:do-arroz-blanco', 158],
+        ['local:b-azucar', 5],
+      ]);
+      // Nothing before and no food: nothing to add to.
+      expect(one('un chin más')).toEqual([]);
+    });
+
+    it('«un puñito» / «un puñado» is 30 g, or the food’s own handful', () => {
+      expect(one('un puñito de arroz blanco')[0]).toMatchObject({ grams: 30 });
+      expect(one('un puñado de arroz blanco')[0]).toMatchObject({ grams: 30 });
+      expect(one('un puñado de arroz blanco')[0]!.portionLabel).toContain('30 g');
+      // Almonds have a handful serving of their own (23 almonds, 28 g): it wins, as before.
+      expect(one('un puñito de almendras')[0]).toMatchObject({ food: expect.objectContaining({ key: 'local:b-almendras' }), grams: 28 });
+    });
+
+    it('«un pote» is the food’s own container, otherwise 150 g; «medio pote» is half', () => {
+      const [yogurt] = one('un pote de yogur griego');
+      expect(yogurt).toMatchObject({ food: expect.objectContaining({ key: 'local:b-yogur-griego' }), grams: 170, assumedPortion: false });
+      expect(yogurt!.portionLabel).toBe('1 envase · 170 g');
+      expect(one('medio pote de yogur griego')[0]).toMatchObject({ grams: 85 });
+      const [rice] = one('un pote de arroz blanco');
+      expect(rice).toMatchObject({ grams: 150, assumedPortion: true });
+      expect(rice!.portionLabel).toBe('1 pote · 150 g');
+      expect(one('medio pote de arroz blanco')[0]).toMatchObject({ grams: 75 });
+      expect(one('dos potes de arroz blanco')[0]).toMatchObject({ grams: 300 });
+    });
+
+    it('a user’s own food with a container serving uses it', () => {
+      const mine: FoodItem = {
+        key: 'mine:1',
+        name: 'Habichuelas con dulce de mi abuela',
+        brand: null,
+        per100g: { kcal: 150, protein: 3, carbs: 30, fat: 2 },
+        servings: [{ label: '1 pote', grams: 240 }],
+        source: 'custom',
+      } as unknown as FoodItem;
+      const own = buildVoiceCatalog(LOCAL_FOODS, [mine], 'es');
+      expect(interpretMeal('medio pote de habichuelas con dulce de mi abuela', own).items[0]).toMatchObject({ food: expect.objectContaining({ key: 'mine:1' }), grams: 120 });
+    });
   });
 
   it('singular forms match plurals', () => {
