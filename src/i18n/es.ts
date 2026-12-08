@@ -1215,7 +1215,7 @@ export const es = {
     chat: 'Escribir a {{coach}} por WhatsApp',
     codeActive: 'Tus meses de Coach de antes siguen hasta el {{date}}',
     haveCode: 'Tengo un código',
-    redeemNext: 'Canjear el código de otro mes',
+    redeemNext: 'Canjear otro código',
     greeting: '¡Hola {{coach}}! ',
     greetingNamed: '¡Hola {{coach}}! Soy {{name}}. ',
     summary: {
@@ -2951,7 +2951,7 @@ export const es = {
     weeklyReview: { title: 'Revisión semanal', what: 'Cada semana mira lo que comiste y cómo se movió tu peso, y te propone ajustar tu meta de calorías. Tú decides si la aceptas.' },
     proteinSplit: { title: 'Proteína por comida', what: 'Reparte la proteína del día entre tus comidas, para que cada una lleve su parte.' },
     micros: { title: 'Fibra, azúcares y sodio', what: 'Suma la fibra, los azúcares y el sodio de lo que anotas, comida por comida y en el día.' },
-    longCharts: { title: 'Gráficas de 30 y 90 días', what: 'Mira tus calorías, macros, agua y peso de los últimos 30 y 90 días. Los últimos 7 días y cualquier día de tu diario siguen gratis.' },
+    longCharts: { title: 'Gráficas de 30 y 90 días', what: 'Mira tus calorías y macros de los últimos 30 y 90 días. Los últimos 7 días, cualquier día de tu diario y tu gráfica de peso completa (en Peso) siguen gratis.' },
     compareWeeks: { title: 'Comparar semanas', what: 'Pon tus promedios de los últimos 7 o 30 días al lado de los de antes.' },
   },
   coachS2: {

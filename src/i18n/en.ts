@@ -1217,7 +1217,7 @@ export const en: Translation = {
     chat: 'Message {{coach}} on WhatsApp',
     codeActive: 'Your earlier Coach months last until {{date}}',
     haveCode: 'I have a code',
-    redeemNext: 'Redeem another month’s code',
+    redeemNext: 'Redeem another code',
     greeting: 'Hi {{coach}}! ',
     greetingNamed: 'Hi {{coach}}! It’s {{name}}. ',
     summary: {
@@ -2953,7 +2953,7 @@ export const en: Translation = {
     weeklyReview: { title: 'Weekly review', what: 'Each week it looks at what you ate and how your weight moved, and suggests adjusting your calorie goal. You decide whether to accept it.' },
     proteinSplit: { title: 'Protein per meal', what: 'Split the day’s protein across your meals, so each one carries its share.' },
     micros: { title: 'Fiber, sugars and sodium', what: 'Adds up the fiber, sugars and sodium of what you log, meal by meal and for the day.' },
-    longCharts: { title: '30- and 90-day charts', what: 'See your calories, macros, water and weight over the last 30 and 90 days. The last 7 days and any day of your diary stay free.' },
+    longCharts: { title: '30- and 90-day charts', what: 'See your calories and macros over the last 30 and 90 days. The last 7 days, any day of your diary and your full weight chart (in Weight) stay free.' },
     compareWeeks: { title: 'Compare weeks', what: 'Put your averages for the last 7 or 30 days next to the ones before.' },
   },
   coachS2: {
