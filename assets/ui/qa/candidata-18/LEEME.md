@@ -1,0 +1,29 @@
+# candidata-18 · candidata-17 + Lote 2 completo y decisiones DM-01…08 de Marcos (solo QA)
+
+- Bundle **incremental sobre candidata-17**: `candidata-18-65185ba7.bundle`, 250459 bytes, SHA-256 `c89205b442c3e355ca9559851ad86c08d820314fc6606eb266b1ccc91bf26d8d`.
+- Cabeza `65185ba7d17f4641a6cbfe237a0ce36afe624083`, árbol `0fe536ce820d9690d3a13e98e610659b7c67afed`. Rama `refs/heads/wt/cand18`. **`npm ci` real**, solo QA, con `prebuild --clean`.
+- **Registrar comida:**
+  - total del día («Llevas X kcal · te quedan Y») en la parte que se desplaza;
+  - «Para el domingo 6 de diciembre» cuando no es hoy;
+  - la porción aparece en la confirmación.
+- **Hoy:** tarjeta «Día N de tu reto».
+- **Rutina en curso:** el descanso sobrevive al cierre de la app y avisa al terminar.
+- **Chequeo semanal:** guarda borrador.
+- **Chat:** aviso de fuera de horario; sigue abierto 7 días después del plan.
+- **Mi plan:**
+  - botón «Renovar 1 mes»;
+  - qué se queda al terminar;
+  - si el formulario tiene más de 6 meses, se pide uno nuevo.
+- **Suplementos:**
+  - primero «fuerte/moderada» y después el separador «Otras fichas»;
+  - un suplemento retirado sigue en «Mis suplementos» con un aviso.
+- **Plazos:** el fin de semana cuenta con el lunes como día 1.
+- **Otros:**
+  - guía «Antes de cambiar de teléfono»;
+  - fotos IA por origen;
+  - glosario.
+- **Central:** aviso de ejercicios sin video; planes nuevos de hasta 12 semanas.
+- **Revisor de la tienda:** plan de demostración, apagado por defecto.
+- **Flujos de Maestro nuevos:** 7, 8 y 9. **Pruebas automáticas en GitHub** (`.github/workflows/pruebas.yml`).
+- **Prueba de memoria:** `EXPO_PUBLIC_FREEZE_ON_BLUR=1` activa `freezeOnBlur`, para medir antes y después (`docs/MEMORIA_ANDROID.md`).
+- Nube: tsc 0, Jest 3305 aprobadas, servidor vitest 1014, Central OK, verify:qa-config y verify:store OK.

@@ -707,3 +707,25 @@ Trae `assets/ui/qa/candidata-17/` (incremental sobre la 16; rama `wt/cand17`). H
 5. **Peso:** Progreso → la gráfica de peso de 30 y 90 días se ve sin candado.
 6. **Borrar todos mis datos, sin internet:** activa el modo avión, borra los datos (con datos de prueba), vuelve a conectar y abre la app. Ajustes debe decir que el paso del servidor quedó pendiente o que ya terminó.
 Sube `docs/QA_ENCARGO_49.md` a `claude/pc-android-qa-20`.
+
+## Encargo 50 (2026-12-08): candidata-18 (Lote 2), después del 48 y el 49
+
+Trae `assets/ui/qa/candidata-18/` (incremental sobre la 17; rama `wt/cand18`). Si los encargos 48 y 49 no están hechos, hazlos sobre esta candidata, que los incluye. Haz `npm ci` real y compila solo la QA con `prebuild --clean`. No reinicies el teléfono.
+
+1. **Maestro:** los 9 flujos. El 8 necesita antes el `adb push` del respaldo sintético que indica su cabecera. Anota cuáles pasan.
+2. **Registrar comida:**
+   - aparece el total del día y se actualiza al añadir y al deshacer;
+   - para otro día dice «Para el …»;
+   - la confirmación nombra la porción.
+3. **Descanso entre series:** empieza una rutina, guarda una serie y cierra la app durante el descanso. Al acabar el descanso llega el aviso; al abrir, la rutina sigue donde iba («1 / 3»).
+4. **Hoy:** con el reto de ejemplo empezado, aparece la tarjeta «Día N de tu reto» y «Abrir el día N» abre ese día.
+5. **Chequeo semanal:** escribe algo, cierra la app y vuelve: el borrador sigue ahí.
+6. **Suplementos:**
+   - sin buscar, primero salen las fuertes y moderadas y luego «Otras fichas»;
+   - al buscar «magnesio» se encuentran todas.
+7. **Chat (vista previa):** en domingo o fuera de horario sale el aviso con la próxima apertura (prueba cambiando la hora del teléfono y vuelve a la hora automática al terminar).
+8. **Mi plan (vista previa):** «Renovar 1 mes» aparece cerca del final del plan.
+9. **Antes de cambiar de teléfono:** Ajustes › Tus datos › la guía con sus 4 pasos.
+10. **Memoria con `freezeOnBlur`:** compila una segunda QA con `EXPO_PUBLIC_FREEZE_ON_BLUR=1` (limpia la caché de Metro), haz el recorrido de 30 minutos del 49 con las dos y compara la PSS. Sigue `docs/MEMORIA_ANDROID.md`.
+11. **Tamaño:** ejecuta `node scripts/measure-size.mjs` sobre el APK (y sobre el AAB, si lo generas) según `docs/MEDIR_TAMANO.md`.
+Sube `docs/QA_ENCARGO_50.md` a `claude/pc-android-qa-20`.

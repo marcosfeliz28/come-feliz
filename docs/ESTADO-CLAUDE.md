@@ -135,6 +135,10 @@ Archivo de continuidad: si la conversación se compacta, leer esto primero.
   - Un agente lo implementa en wt/dm.
 - **Lote 2** en curso: wt/lote2a (app) y wt/lote2b (chat, Central, CI, demo para el revisor).
 
+- **candidata-18** (wt/cand18, 65185ba7): Lote 2 completo (2A y 2B) y DM-01…07 en el código. Encargo 50 para la PC.
+  - Hay CI en GitHub (.github/workflows/pruebas.yml); todavía no ha corrido.
+  - **Siguiente:** Lote 3 (51 ítems) y los resultados de los encargos 48, 49 y 50.
+
 ## Siguiente
 1. Esperar `docs/QA_ENCARGO_45.md` en `origin/claude/pc-android-qa-20`. Clave: si la app ya no se cierra con el PDF y el selector, y si compila el Kotlin del plugin.
 2. Si el 45 pasa: desplegar el servidor (aprobado por Marcos, «HAZLO») con checklist y rollback: migraciones 0020–0022, después el Worker y después la Central.
