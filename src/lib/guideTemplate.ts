@@ -1,4 +1,5 @@
 import type { GuideMeal, RoutineItem } from './guideExample';
+import { parseDayTip, type DayTip } from './guideTips';
 import type { MealType } from './types';
 
 /*
@@ -18,7 +19,12 @@ export const LEGACY_TEMPLATE_DAYS = 21;
 export const TEMPLATE_SIGNED_PREFIX = 'come-feliz/guide-template/v1';
 const MEALS: readonly MealType[] = ['breakfast', 'lunch', 'snack', 'dinner'];
 
-export type TemplateDay = { rest: boolean; meals: GuideMeal[]; routine: RoutineItem[] };
+/**
+ * `tip`: the day's short tip (ES and EN, at most TIP_MAX_CHARS each; guideTips.ts), shown at the top of the day and sent as the
+ * 8:00 notification (retoTips.ts). `tipBulk`: Aumento's tip for this day when the template has no `bulk` of its own (Aumento is
+ * then derived from these days). Both optional: a challenge published before tips existed stays valid, without tips.
+ */
+export type TemplateDay = { rest: boolean; meals: GuideMeal[]; routine: RoutineItem[]; tip?: DayTip; tipBulk?: DayTip };
 /**
  * `messages`: Marcos's message for each day (coaching improvement 3, «mensajes automáticos»), TEMPLATE_DAYS entries, '' for a day
  * without one. The phone shows it on that day of the challenge, without Marcos having to be online.
@@ -70,7 +76,17 @@ function parseDay(raw: unknown, i: number, cat: TemplateCatalog): TemplateDay {
     if (it.perSide === true) out.perSide = true;
     return out;
   });
-  return { rest: d.rest, meals: meals.sort((a, b) => MEALS.indexOf(a.meal) - MEALS.indexOf(b.meal)), routine };
+  const tip = parseDayTip(d.tip);
+  if (tip === null) fail(`day${i}.tip`);
+  const tipBulk = parseDayTip(d.tipBulk);
+  if (tipBulk === null) fail(`day${i}.tipBulk`);
+  return {
+    rest: d.rest,
+    meals: meals.sort((a, b) => MEALS.indexOf(a.meal) - MEALS.indexOf(b.meal)),
+    routine,
+    ...(tip ? { tip } : {}),
+    ...(tipBulk ? { tipBulk } : {}),
+  };
 }
 
 function parseDays(raw: unknown, cat: TemplateCatalog, field: string): TemplateDay[] {
@@ -120,4 +136,28 @@ export function extendLegacyTemplate(raw: unknown, example: GuideTemplate): unkn
     ...(Array.isArray(t.bulk) ? { bulk: pad(t.bulk, example.bulk ?? example.cut) } : {}),
     ...(Array.isArray(t.messages) ? { messages: [...t.messages, ...Array.from({ length: TEMPLATE_DAYS - t.messages.length }, () => '')] } : {}),
   };
+}
+
+/**
+ * The Central's starting point for a challenge published before the daily tips existed: every day without a tip gets the
+ * example's for that day (Secado's `tip`, Aumento's `tipBulk`, or the own Aumento day's `tip`), for Marcos to review before he
+ * publishes again. `filled`: how many tips came from the example. The phone never does this: it shows only published tips.
+ */
+export function fillTipsFromExample(t: GuideTemplate, example: GuideTemplate): { template: GuideTemplate; filled: number } {
+  let filled = 0;
+  const take = (tip: DayTip | undefined) => {
+    if (tip) filled++;
+    return tip;
+  };
+  const cut = t.cut.map((d, i): TemplateDay => {
+    const ex = example.cut[i];
+    const tip = d.tip ?? take(ex?.tip);
+    const tipBulk = t.bulk ? d.tipBulk : (d.tipBulk ?? take(ex?.tipBulk ?? example.bulk?.[i]?.tip));
+    return { ...d, ...(tip ? { tip } : {}), ...(tipBulk ? { tipBulk } : {}) };
+  });
+  const bulk = t.bulk?.map((d, i): TemplateDay => {
+    const tip = d.tip ?? take(example.bulk?.[i]?.tip);
+    return { ...d, ...(tip ? { tip } : {}) };
+  });
+  return { template: { ...t, cut, ...(bulk ? { bulk } : {}) }, filled };
 }

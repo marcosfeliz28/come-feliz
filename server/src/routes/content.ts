@@ -18,6 +18,16 @@ import { type ChatDeps, coachRequest } from "./chat";
 
 const MAX_TEMPLATE_CHARS = 300_000;
 const PREFIX = "come-feliz/guide-template/v1";
+/** Longest daily tip per language (app: TIP_MAX_CHARS in src/lib/guideTips.ts). */
+export const TIP_MAX_CHARS = 160;
+
+/**
+ * A day's optional tip (`tip`, and `tipBulk` for Aumento when it is derived): absent, or { es, en } strings of at most
+ * TIP_MAX_CHARS. Challenges published before tips existed have none and stay valid.
+ */
+const validTip = (v: unknown) =>
+  v === undefined || (isRecord(v) && typeof v.es === "string" && typeof v.en === "string" && v.es.trim().length <= TIP_MAX_CHARS && v.en.trim().length <= TIP_MAX_CHARS);
+const validTips = (days: unknown[]) => days.every((d) => !isRecord(d) || (validTip(d.tip) && validTip(d.tipBulk)));
 
 export async function handleTemplatePut(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
   const c = await coachRequest(request, env, deps, MAX_TEMPLATE_CHARS + 4096);
@@ -31,6 +41,9 @@ export async function handleTemplatePut(request: Request, env: Env, deps: ChatDe
   }
   if (t.messages !== undefined && (!Array.isArray(t.messages) || t.messages.length !== GUIDE_DAYS || t.messages.some((m) => typeof m !== "string" || m.length > 600))) {
     throw new HttpError(400, "bad_request", "Los mensajes del reto no son válidos.");
+  }
+  if (!validTips(t.cut) || (Array.isArray(t.bulk) && !validTips(t.bulk))) {
+    throw new HttpError(400, "bad_request", `Los consejos del reto no son válidos (máximo ${TIP_MAX_CHARS} caracteres en cada idioma).`);
   }
   const body = JSON.stringify(t);
   if (body.length > MAX_TEMPLATE_CHARS) throw new HttpError(413, "payload_too_large", "El reto es demasiado grande.");

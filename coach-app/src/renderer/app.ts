@@ -11,6 +11,7 @@ import { exerciseNameIndex } from '../../../src/lib/ownExercises';
 import { isPlanTemplateId, PLAN_TEMPLATE_LABELS, planTemplate, templatesForWeeks } from '../../../src/lib/planTemplates';
 import { type PlanContent } from '../../../src/lib/planContent';
 import { LEGACY_TEMPLATE_DAYS, TEMPLATE_DAYS } from '../../../src/lib/guideTemplate';
+import { TIP_MAX_CHARS } from '../../../src/lib/guideTips';
 import { COACH_IDS, COACHES, coachIdOf, filterByCoach, isCoachFilter, type CoachFilter, type CoachId } from '../../../src/lib/coaches';
 import { byUrgency, CHANGES_MAX, draftHasContent, draftToPlan, emptyDay, emptyDraft, groupServices, MEAL_NAMES as PLAN_MEALS, planProblem, planToDraft, productLabel, SERVICE_STATE_NAMES, todoCountdown, versionDraftToPlan, templateToDraft, type DayDraft, type LibraryExercise, type PlanDraft } from '../todoPlans';
 
@@ -737,14 +738,16 @@ function editor(t: Thread, e: { id: string | null; plan: Plan }): HTMLElement {
 type TItem = { food: string; grams: number };
 type TMeal = { meal: 'breakfast' | 'lunch' | 'snack' | 'dinner'; items: TItem[] };
 type TRoutine = { exercise: string; sets: number; reps?: number; seconds?: number; minutes?: number; perSide?: boolean };
-type TDay = { rest: boolean; meals: TMeal[]; routine: TRoutine[] };
+type TTip = { es: string; en: string };
+/** `tip`: Secado's tip of the day; `tipBulk`: Aumento's (Aumento is derived from these days). ES and EN, at most TIP_MAX_CHARS. */
+type TDay = { rest: boolean; meals: TMeal[]; routine: TRoutine[]; tip?: TTip; tipBulk?: TTip };
 type Template = { v: 1; id: string; title: string; cut: TDay[]; bulk?: TDay[]; messages?: string[] };
 const CHALLENGE_SOURCE_LABELS: Record<Catalog['source'], string> = {
   published: 'Versión publicada',
   example: 'Ejemplo (todavía no has publicado)',
   extended: `Tu reto publicado era de ${LEGACY_TEMPLATE_DAYS} días: los días ${LEGACY_TEMPLATE_DAYS + 1} a ${TEMPLATE_DAYS} vienen del ejemplo. Revísalos y vuelve a publicar.`,
 };
-type Catalog = { template: Template; source: 'published' | 'example' | 'extended'; foods: { id: string; name: string }[]; exercises: { id: string; name: string }[] };
+type Catalog = { template: Template; source: 'published' | 'example' | 'extended'; foods: { id: string; name: string }[]; exercises: { id: string; name: string }[]; tipsFromExample?: boolean };
 
 const MEAL_NAMES: Record<TMeal['meal'], string> = { breakfast: 'Desayuno', lunch: 'Almuerzo', snack: 'Merienda', dinner: 'Cena' };
 let challenge: Catalog | null = null;
@@ -765,7 +768,11 @@ async function challengePane(): Promise<HTMLElement> {
   if (!challenge) return el('section', { class: 'empty' }, el('p', { textContent: error || 'No se pudo cargar el reto.' }));
   const c = challenge;
   const t = c.template;
-  // One editable set of days (Secado); Aumento eats more of the same, as in the app.
+  // One editable set of days (Secado); Aumento eats more of the same, as in the app. Its own tips stay, on the same day (tipBulk).
+  t.bulk?.forEach((b, i) => {
+    const d = t.cut[i];
+    if (d && !d.tipBulk && b.tip) d.tipBulk = b.tip;
+  });
   delete t.bulk;
   const day = t.cut[challengeDay - 1]!;
   const foodName = new Map(c.foods.map((f) => [f.id, f.name]));
@@ -795,6 +802,29 @@ async function challengePane(): Promise<HTMLElement> {
     check();
   };
   check();
+  // The day's tip (8:00 notification and top of the day on the phone), Secado's and Aumento's, in Spanish and English.
+  const tips = el('div', { class: 'msg wide' }, el('strong', { textContent: `💡 Consejo del día (máximo ${TIP_MAX_CHARS} caracteres; llega como notificación a las 8:00)` }));
+  if (c.tipsFromExample) tips.append(el('p', { class: 'muted', textContent: 'Tu reto publicado no tenía consejos: vienen del ejemplo. Revísalos antes de publicar.' }));
+  for (const [field, goalName] of [['tip', 'Secado'], ['tipBulk', 'Aumento']] as const) {
+    for (const [lang, langName] of [['es', 'Español'], ['en', 'English']] as const) {
+      const input = el('textarea', { rows: 2, value: day[field]?.[lang] ?? '', maxLength: TIP_MAX_CHARS, placeholder: `${goalName} · ${langName} (opcional)` });
+      input.setAttribute('aria-label', `Consejo de ${goalName} en ${langName}, día ${challengeDay}`);
+      const count = el('span', { class: 'muted' });
+      const tipWarn = el('p', { class: 'error', role: 'status' });
+      const refresh = () => {
+        count.textContent = `${input.value.trim().length}/${TIP_MAX_CHARS}`;
+        tipWarn.textContent = brandWarnings(input.value).join(' ');
+      };
+      input.oninput = () => {
+        const tip = (day[field] ??= { es: '', en: '' });
+        tip[lang] = input.value;
+        if (!tip.es.trim() && !tip.en.trim()) delete day[field];
+        refresh();
+      };
+      refresh();
+      tips.append(el('label', {}, `${goalName} · ${langName} `, count), input, tipWarn);
+    }
+  }
   const rest = el('input', { type: 'checkbox', checked: day.rest });
   rest.onchange = () => (day.rest = rest.checked);
 
@@ -888,8 +918,11 @@ async function challengePane(): Promise<HTMLElement> {
 
   const publish = el('button', { textContent: 'Publicar el reto' });
   publish.onclick = async () => {
-    const issues = (t.messages ?? []).map((m, i) => (brandWarnings(m).length ? i + 1 : 0)).filter(Boolean);
-    if (issues.length && !confirm(`Los mensajes de los días ${issues.join(', ')} chocan con las reglas de la marca. ¿Publicar igualmente?`)) return;
+    const tipText = (d: TDay) => [d.tip?.es, d.tip?.en, d.tipBulk?.es, d.tipBulk?.en].filter(Boolean).join(' ');
+    const issues = t.cut.map((d, i) => (brandWarnings(`${t.messages?.[i] ?? ''} ${tipText(d)}`).length ? i + 1 : 0)).filter(Boolean);
+    const half = t.cut.findIndex((d) => [d.tip, d.tipBulk].some((x) => x && (!x.es.trim() || !x.en.trim())));
+    if (half >= 0 && !confirm(`El consejo del día ${half + 1} tiene un idioma vacío: el teléfono mostrará el otro. ¿Publicar igualmente?`)) return;
+    if (issues.length && !confirm(`Los mensajes de los días ${issues.join(', ')} (o sus consejos) chocan con las reglas de la marca. ¿Publicar igualmente?`)) return;
     if (!confirm('¿Publicar el reto? Todos los teléfonos lo usarán la próxima vez que abran el reto.')) return;
     const stamp = new Date().toISOString().slice(0, 10);
     const r = await call<{ id: string }>('template:publish', { ...t, id: `marcos-${stamp}-${Date.now() % 100000}` });
@@ -904,7 +937,7 @@ async function challengePane(): Promise<HTMLElement> {
   };
   return el('section', { class: 'chat' },
     el('header', {}, el('h2', { textContent: `Reto de ${TEMPLATE_DAYS} días` }), el('span', { class: 'muted', textContent: CHALLENGE_SOURCE_LABELS[c.source] }), back),
-    el('div', { class: 'log' }, list, el('label', {}, 'Título ', title), picker, el('h2', { textContent: `Día ${challengeDay}` }), el('label', {}, rest, ' Día de descanso activo'), el('div', { class: 'msg wide' }, el('strong', { textContent: '💬 Mensaje de Marcos para este día' }), message, warn), meals, routine, el('p', { class: 'muted', textContent: 'Las cantidades son para Secado; Aumento come un 30 % más de lo mismo, como hasta ahora.' })),
+    el('div', { class: 'log' }, list, el('label', {}, 'Título ', title), picker, el('h2', { textContent: `Día ${challengeDay}` }), el('label', {}, rest, ' Día de descanso activo'), el('div', { class: 'msg wide' }, el('strong', { textContent: '💬 Mensaje de Marcos para este día' }), message, warn), tips, meals, routine, el('p', { class: 'muted', textContent: 'Las cantidades son para Secado; Aumento come un 30 % más de lo mismo, como hasta ahora.' })),
     el('div', { class: 'compose' }, el('div', { class: 'row' }, publish, errorLine())),
   );
 }
