@@ -15,7 +15,12 @@ jest.mock('../../lib/diagnostics', () => ({
   ...jest.requireActual('../../lib/diagnostics'),
   runDatabaseDiagnostics: () => mockRunDiagnostics(),
 }));
-jest.mock('../../lib/ads', () => ({ adsDiagnostics: async () => ['ads: local'], adsEvents: () => [] }));
+jest.mock('../../lib/ads', () => ({
+  adsDiagnostics: async () => ['module=missing ready=false nonPersonalized=true epoch=0'],
+  adsEvents: () => [],
+  adsState: () => ({ ready: false, nonPersonalized: true, epoch: 0 }),
+  loadAdsModule: () => null,
+}));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('@expo/vector-icons', () => {
   const React = jest.requireActual<typeof import('react')>('react');
@@ -50,8 +55,8 @@ const runChecks = async () => {
 it('runs the read-only checks of this phone\'s data again and shows them as passed, with technical states only', async () => {
   await i18n.changeLanguage('es');
   const json = await runChecks();
-  expect(json).toContain(i18n.t('diagnostics.checkOk', { id: 'your_data_integrity' }));
-  expect(json).toContain(i18n.t('diagnostics.checkOk', { id: 'your_backup_is_valid' }));
+  expect(json).toContain(i18n.t('diagnostics.checkOk', { name: i18n.t('diagnostics.checks.your_data_integrity.name') }));
+  expect(json).toContain(i18n.t('diagnostics.checkOk', { name: i18n.t('diagnostics.checks.your_backup_is_valid.name') }));
   expect(json).not.toContain(i18n.t('diagnostics.skippedWeb'));
   expect(json).not.toContain('rows=');
 });
@@ -63,9 +68,9 @@ it('on the web shows those checks as not run, never as passed', async () => {
     { id: 'your_backup_is_valid', ok: false, skipped: true, detail: 'web_unsupported' },
   ];
   const json = await runChecks();
-  expect(json).toContain(i18n.t('diagnostics.checkSkipped', { id: 'your_data_integrity' }));
+  expect(json).toContain(i18n.t('diagnostics.checkSkipped', { name: i18n.t('diagnostics.checks.your_data_integrity.name') }));
   expect(json).toContain(i18n.t('diagnostics.skippedWeb'));
-  expect(json).not.toContain(i18n.t('diagnostics.checkOk', { id: 'your_data_integrity' }));
+  expect(json).not.toContain(i18n.t('diagnostics.checkOk', { name: i18n.t('diagnostics.checks.your_data_integrity.name') }));
 });
 
 it.each([
@@ -85,4 +90,28 @@ it.each([
     Platform.OS = previous;
     mockApplicationId = 'com.marcosfeliz.comefeliz';
   }
+});
+
+it('says in plain words what passed; raw ids, «database is locked» and «module=missing» only under the technical details', async () => {
+  await i18n.changeLanguage('es');
+  mockRunDiagnostics.mockImplementationOnce(async () => [
+    { id: 'write_while_exclusive', ok: true, detail: 'failed: database is locked' },
+    { id: 'something_new', ok: false, detail: 'error: x' },
+    ...mockOwnChecks,
+  ]);
+  let json = await runChecks();
+  expect(json).toContain(i18n.t('diagnostics.checks.write_while_exclusive.name'));
+  expect(json).toContain(i18n.t('diagnostics.checks.write_while_exclusive.ok'));
+  expect(json).toContain(i18n.t('diagnostics.adsNotIncluded'));
+  // An unknown check keeps its id as its name and says it failed in plain words.
+  expect(json).toContain(i18n.t('diagnostics.checkFail', { name: 'something_new' }));
+  expect(json).toContain(i18n.t('diagnostics.checkFailText'));
+  expect(json).not.toContain('database is locked ✓');
+  expect(json).not.toContain('module=missing');
+  expect(json).not.toContain('failed: database is locked');
+  const toggle = renderer!.root.findAllByType(Button).find((b) => b.props.title === i18n.t('diagnostics.showDetails'))!;
+  await act(async () => toggle.props.onPress());
+  json = JSON.stringify(renderer!.toJSON());
+  expect(json).toContain('module=missing');
+  expect(json).toContain('failed: database is locked');
 });

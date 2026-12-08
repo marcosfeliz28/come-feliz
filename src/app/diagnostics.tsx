@@ -4,10 +4,11 @@ import { useTranslation } from 'react-i18next';
 import { Platform, Share, View } from 'react-native';
 import { LibraryPdfQaButton } from '../components/LibraryPdfQaButton';
 import { Text } from '../components/typography';
+import i18n from '../i18n';
 
 import { Body, Button, Card, Screen, Small, Title } from '../components/ui';
 import { SCHEMA_VERSION } from '../db/schema';
-import { adsDiagnostics, adsEvents } from '../lib/ads';
+import { adsDiagnostics, adsEvents, adsState, loadAdsModule } from '../lib/ads';
 import { type DiagnosticCheck, diagnosticsText, runDatabaseDiagnostics } from '../lib/diagnostics';
 import { font, spacing, useColors } from '../theme';
 
@@ -21,7 +22,15 @@ export default function DiagnosticsScreen() {
   const c = useColors();
   const [checks, setChecks] = useState<DiagnosticCheck[] | null>(null);
   const [ads, setAds] = useState<string[]>([]);
+  const [adsSummary, setAdsSummary] = useState<'adsIncludedReady' | 'adsIncludedNotReady' | 'adsNotIncluded' | null>(null);
   const [running, setRunning] = useState(false);
+  const [details, setDetails] = useState(false);
+  // UI audit of 8 Dec 2026 (D5, D6): each check in plain words; the raw ids and states only under «Ver detalles técnicos».
+  const checkName = (id: string) => (i18n.exists(`diagnostics.checks.${id}.name`) ? t(`diagnostics.checks.${id}.name`) : id);
+  const checkText = (check: DiagnosticCheck) =>
+    check.skipped ? t('diagnostics.skippedWeb')
+      : !check.ok ? t('diagnostics.checkFailText')
+        : i18n.exists(`diagnostics.checks.${check.id}.ok`) ? t(`diagnostics.checks.${check.id}.ok`) : check.detail;
 
   const header = `Come Feliz ${Constants.expoConfig?.version ?? '?'} · ${Platform.OS} ${String(Platform.Version)} · schema ${SCHEMA_VERSION} · ${new Date().toISOString()}`;
 
@@ -31,6 +40,7 @@ export default function DiagnosticsScreen() {
       setChecks(await runDatabaseDiagnostics());
       const events = adsEvents().map((e) => `${new Date(e.at).toISOString().slice(11, 19)} ${e.step}${e.detail ? ` (${e.detail})` : ''}`);
       setAds([...(await adsDiagnostics()), ...(events.length ? events : [t('diagnostics.noAdsEvents')])]);
+      setAdsSummary(!loadAdsModule() ? 'adsNotIncluded' : adsState().ready ? 'adsIncludedReady' : 'adsIncludedNotReady');
     } finally {
       setRunning(false);
     }
@@ -60,21 +70,29 @@ export default function DiagnosticsScreen() {
             {checks.map((check) => (
               <View key={check.id} style={{ gap: 2 }}>
                 <Text
-                  accessibilityLabel={t(check.skipped ? 'diagnostics.checkSkipped' : check.ok ? 'diagnostics.checkOk' : 'diagnostics.checkFail', { id: check.id })}
+                  accessibilityLabel={t(check.skipped ? 'diagnostics.checkSkipped' : check.ok ? 'diagnostics.checkOk' : 'diagnostics.checkFail', { name: checkName(check.id) })}
                   style={{ color: check.skipped ? c.textMuted : check.ok ? c.success : c.danger, fontSize: font.body, fontWeight: '600' }}
                 >
-                  {`${check.skipped ? '—' : check.ok ? '✓' : '✗'} ${check.id}`}
+                  {`${check.skipped ? '—' : check.ok ? '✓' : '✗'} ${checkName(check.id)}`}
                 </Text>
-                <Small>{check.skipped ? t('diagnostics.skippedWeb') : check.detail}</Small>
+                <Small>{checkText(check)}</Small>
+                {details && <Small style={{ color: c.textMuted }}>{t('diagnostics.technical', { detail: `${check.id} · ${check.detail}` })}</Small>}
               </View>
             ))}
           </Card>
           <Title>{t('diagnostics.ads')}</Title>
           <Card style={{ gap: spacing.xs }}>
-            {ads.map((line, i) => (
-              <Small key={i}>{line}</Small>
+            {adsSummary && <Body>{t(`diagnostics.${adsSummary}`)}</Body>}
+            {details && ads.map((line, i) => (
+              <Small key={i} style={{ color: c.textMuted }}>{line}</Small>
             ))}
           </Card>
+          <Button
+            title={t(details ? 'diagnostics.hideDetails' : 'diagnostics.showDetails')}
+            icon={details ? 'chevron-up' : 'chevron-down'}
+            variant="ghost"
+            onPress={() => setDetails((d) => !d)}
+          />
           <Small>{t('diagnostics.adsNote')}</Small>
           <Button title={t('diagnostics.share')} icon="share-outline" variant="secondary" onPress={share} />
         </>
