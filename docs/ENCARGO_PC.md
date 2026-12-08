@@ -678,3 +678,21 @@ Primero los 6 flujos de Maestro. Después, PASA / FALLA con captura:
 7. **Borrar todos mis datos** (usuario sin cuenta), en la QA con datos de prueba: termina sin error y la app queda vacía.
 8. **Central (arnés simulado):** se ve el tipo de plan (reto, plan, glúteos, solo rutina, solo dieta) y el control «Cupo semanal». Si una entrega deja a un cliente con dos planes a la vez, la Central la rechaza con un mensaje claro.
 Sube `docs/QA_ENCARGO_47.md` a `claude/pc-android-qa-20`.
+
+## Encargo 48 (2026-12-08): candidata-16. Reemplaza al 47 si todavía no lo empezaste.
+
+Trae `assets/ui/qa/candidata-15/` (si no la tienes) y `assets/ui/qa/candidata-16/` (rama `wt/cand16`). Haz `npm ci` real y compila solo la QA con `prebuild --clean`. No reinicies el teléfono. **Incluye todos los pasos del encargo 47** y además:
+1. **Teclado al anotar series (lo más importante):**
+   - En la ficha de sentadilla al aire: Registrar → toca «Repeticiones». **El campo y el botón «Anotar serie»** (el botón, no el título de la tarjeta) se ven por encima del teclado.
+   - Hazlo con letra Normal y con Muy grande.
+   - Pasa de Peso a Repeticiones con el teclado abierto; luego ciérralo con Atrás y vuelve a tocar el campo: debe subir otra vez.
+   - Repítelo en un ejercicio de tiempo (plancha) y en una rutina en curso.
+   - Guarda una serie: sale la confirmación y nada salta al cerrar el teclado.
+2. **«Registrar comida»:** el buscador sigue fijo arriba y el teclado se comporta igual que en el 46.
+3. **Maestro:** los 6 flujos deben pasar.
+4. **Hoy:** al abrir, las comidas salen enseguida. La fila de la revisión semanal dice «Cargando…» un momento y después se llena, sin que la pantalla salte.
+5. **Central (arnés simulado):**
+   - un plan reembolsado aparece en el grupo «Reembolsados»;
+   - un plan muestra su historial («Entregado», «No viable»…);
+   - a un plan «Solo dieta» solo se le ofrecen plantillas sin rutina.
+Sube `docs/QA_ENCARGO_48.md` a `claude/pc-android-qa-20`.
