@@ -8,7 +8,7 @@ import { currentLocale } from '../i18n';
 import { formatNumber } from '../lib/format';
 import { DEFAULT_MACRO_STYLE, isOwnBodyFatPct, isUnderweight, OWN_BODY_FAT_RANGE } from '../lib/nutrition';
 import type { ActivityLevel, GoalType, MacroStyle, Profile, Sex, UnitSystem } from '../lib/types';
-import { cmToFtIn, displayWeight, ftInToCm, inputWeightToKg, kgToLb, parseDecimal, weightUnit } from '../lib/units';
+import { displayWeight, ftInToCm, heightForDisplay, inputWeightToKg, kgToLb, parseDecimal, weightUnit } from '../lib/units';
 import { calculatedGoalsProblem, MIN_AGE } from '../lib/validate';
 import { font, spacing, type, useColors } from '../theme';
 import { PAQUETE_OBJECTS } from './paqueteUnico';
@@ -46,17 +46,17 @@ type Values = {
 
 function initialValues(p?: Profile | null): Values {
   const units = p?.units ?? 'imperial';
-  const heightCm = p?.heightCm ?? 165;
-  const { ft, inches } = cmToFtIn(heightCm);
+  // The same rounding as the Macros form (one decimal), so opening and saving the profile does not move the height.
+  const height = heightForDisplay(p?.heightCm ?? 165);
   const rateIndex = p && p.goal !== 'maintain' ? Math.max(0, RATES[p.goal].indexOf(p.weeklyRateKg)) : 1;
   return {
     name: p?.name ?? '',
     sex: p?.sex ?? 'female',
     birthYear: p ? String(p.birthYear) : '',
     units,
-    heightCm: p ? String(Math.round(heightCm)) : '',
-    heightFt: p ? String(ft) : '',
-    heightIn: p ? String(inches) : '',
+    heightCm: p ? String(height.cm) : '',
+    heightFt: p ? String(height.ft) : '',
+    heightIn: p ? String(height.inches) : '',
     weight: p ? String(displayWeight(p.weightKg, units)) : '',
     activity: p?.activity ?? 'light',
     goal: p?.goal ?? 'lose',
@@ -187,10 +187,10 @@ export function AboutYouFields({ form }: { form: ProfileFormState }) {
     form.set('units', units);
     if (Number.isFinite(kg)) form.set('weight', String(displayWeight(kg, units)));
     if (Number.isFinite(cm)) {
-      const { ft, inches } = cmToFtIn(cm);
-      form.set('heightCm', String(Math.round(cm)));
-      form.set('heightFt', String(ft));
-      form.set('heightIn', String(inches));
+      const height = heightForDisplay(cm);
+      form.set('heightCm', String(height.cm));
+      form.set('heightFt', String(height.ft));
+      form.set('heightIn', String(height.inches));
     }
   };
 
@@ -264,8 +264,8 @@ export function AboutYouFields({ form }: { form: ProfileFormState }) {
               label=" "
               accessibilityLabel={t('profile.heightInchesA11y')}
               value={values.heightIn}
-              onChangeText={(v) => set('heightIn', v.replace(/\D/g, '').slice(0, 2))}
-              keyboardType="number-pad"
+              onChangeText={(v) => set('heightIn', v.replace(/[^\d.,]/g, '').slice(0, 4))}
+              keyboardType="decimal-pad"
               suffix={t('profile.in')}
               placeholder="6"
               containerStyle={{ flex: 1 }}

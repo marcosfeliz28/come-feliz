@@ -13,6 +13,16 @@ export function cmToFtIn(cm: number): { ft: number; inches: number } {
 
 export const ftInToCm = (ft: number, inches: number) => (ft * 12 + inches) * CM_PER_IN;
 
+/**
+ * A height as the forms show it (Perfil and Macros, QA encargo 52: they rounded it differently): centimetres with one
+ * decimal, or feet and inches with one decimal (inches that round up to 12 carry into the next foot).
+ */
+export function heightForDisplay(cm: number): { cm: number; ft: number; inches: number } {
+  const totalIn = Math.round((cm / CM_PER_IN) * 10) / 10;
+  const ft = Math.floor(totalIn / 12);
+  return { cm: Math.round(cm * 10) / 10, ft, inches: Math.round((totalIn - ft * 12) * 10) / 10 };
+}
+
 export const round1 = (n: number) => Math.round(n * 10) / 10;
 
 /** Weight in the user's unit, rounded to 0.1. */
