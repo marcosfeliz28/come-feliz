@@ -55,6 +55,12 @@ export interface Env {
   PLANS_ENABLED?: string;
   /** "true" turns on the chat with the coach (docs/CENTRAL_COACH.md): /v1/chat/* and /v1/coach-app/*. Default "false". */
   CHAT_ENABLED?: string;
+  /**
+   * "true" gives a plan bought in the STORE SANDBOX (RevenueCat `is_sandbox`: App Review, TestFlight, Google test accounts)
+   * a demo plan at once instead of the 2-business-day wait (decision of 8 Dec 2026, L2-27; docs/REVISION_TIENDAS_DEMO.md).
+   * Production purchases never get it, whatever this says. Default "false"; on only while a version is in store review.
+   */
+  REVIEW_DEMO_ENABLED?: string;
   /** Ed25519 public key (raw, base64url) of the coach's desktop program: it signs every /v1/coach-app request. */
   COACH_APP_PUBLIC_KEY?: string;
   /** X25519 public key (base64url) the clients encrypt their messages to (cf-box-v1). Only Marcos has its pair. */
@@ -233,6 +239,11 @@ export function chatEnabled(env: Env): boolean {
 }
 
 /** Marcos's assistant (/v1/coach-app/assistant/*). Off unless "true". */
+/** L2-27: the store-review demo plan for sandbox purchases. Off unless REVIEW_DEMO_ENABLED is "true". */
+export function reviewDemoEnabled(env: Pick<Env, "REVIEW_DEMO_ENABLED">): boolean {
+  return ["true", "1", "yes"].includes((env.REVIEW_DEMO_ENABLED ?? "").trim().toLowerCase());
+}
+
 export function assistantEnabled(env: Pick<Env, "ASSISTANT_ENABLED">): boolean {
   return ["true", "1", "yes"].includes((env.ASSISTANT_ENABLED ?? "").trim().toLowerCase());
 }

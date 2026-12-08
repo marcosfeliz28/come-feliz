@@ -87,6 +87,9 @@
     // signing key is set (secret PLANS_SIGNING_KEY) and the app with its public key is out.
     "PLANS_ENABLED": "false",
     "CHAT_ENABLED": "false",
+    // Plan de demostración para la revisión de Apple y Google (L2-27, docs/REVISION_TIENDAS_DEMO.md): "true" solo
+    // mientras una versión está en revisión. Solo actúa sobre compras sandbox; las de producción nunca lo reciben.
+    "REVIEW_DEMO_ENABLED": "false",
     "COACH_APP_PUBLIC_KEY": "",
     "COACH_BOX_KEY": "",
     "APP_NAME": "Come Feliz",

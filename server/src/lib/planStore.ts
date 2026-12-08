@@ -12,6 +12,7 @@ import {
   endDate,
   GUIDE_TEMPLATE,
   PAUSE_MAX_DAYS,
+  REVIEW_DEMO_TEMPLATE,
   pauseDaysUsed,
   type PlanEventInput,
   type PlanPurchase,
@@ -205,13 +206,17 @@ function newServiceId(): string {
  * One service per purchase this account owns and that is not refunded: a challenge starts «assigned» with
  * its template, a plan «form pending». The challenge's round is the order of its valid purchases. A
  * concurrent sync cannot create a second one (purchase_key is unique).
+ *
+ * `reviewDemo` (REVIEW_DEMO_ENABLED, L2-27): a plan bought in the store's SANDBOX (RevenueCat `is_sandbox`, recorded by the
+ * server, never sent by the phone) starts «delivered» with template REVIEW_DEMO_TEMPLATE, so the store reviewer sees a plan
+ * at once without waiting 2 business days or filling in the health form. A production purchase never gets it.
  */
-export async function ensureServices(db: D1Database, appUserId: string, now: number): Promise<number> {
+export async function ensureServices(db: D1Database, appUserId: string, now: number, opts: { reviewDemo?: boolean } = {}): Promise<number> {
   const purchases = (
     await db
-      .prepare("SELECT purchase_key, product, purchased_at, refunded_at FROM plan_purchases WHERE app_user_id = ? ORDER BY purchased_at, purchase_key")
+      .prepare("SELECT purchase_key, product, purchased_at, refunded_at, sandbox FROM plan_purchases WHERE app_user_id = ? ORDER BY purchased_at, purchase_key")
       .bind(appUserId)
-      .all<{ purchase_key: string; product: string; purchased_at: number; refunded_at: number | null }>()
+      .all<{ purchase_key: string; product: string; purchased_at: number; refunded_at: number | null; sandbox: number | null }>()
   ).results;
   const existing = new Set(
     (await db.prepare("SELECT purchase_key FROM plan_services WHERE app_user_id = ?").bind(appUserId).all<{ purchase_key: string }>()).results.map(
@@ -226,8 +231,11 @@ export async function ensureServices(db: D1Database, appUserId: string, now: num
     if (info.kind === "guide") guideRound++;
     if (existing.has(p.purchase_key)) continue;
     const guide = info.kind === "guide";
+    const demo = !guide && opts.reviewDemo === true && p.sandbox === 1;
     // Re-buying the same plan line is a renewal: the earlier form is reused (not copied) and it goes straight to review.
-    const renews = guide ? null : await renewalSource(db, appUserId, p.product);
+    const renews = guide || demo ? null : await renewalSource(db, appUserId, p.product);
+    const state = guide ? "assigned" : demo ? "delivered" : renews ? "in_review" : "form_pending";
+    const template = guide ? GUIDE_TEMPLATE : demo ? REVIEW_DEMO_TEMPLATE : null;
     inserts.push(
       db
         .prepare(
@@ -235,7 +243,7 @@ export async function ensureServices(db: D1Database, appUserId: string, now: num
            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
            ON CONFLICT(purchase_key) DO NOTHING`,
         )
-        .bind(newServiceId(), appUserId, p.purchase_key, p.product, info.kind, guide ? "assigned" : renews ? "in_review" : "form_pending", guide ? guideRound : 1, guide ? GUIDE_TEMPLATE : null, now, now, renews),
+        .bind(newServiceId(), appUserId, p.purchase_key, p.product, info.kind, state, guide ? guideRound : 1, template, now, now, renews),
     );
   }
   if (inserts.length > 0) await db.batch(inserts);

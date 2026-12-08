@@ -975,6 +975,11 @@ export const en: Translation = {
     },
     version: 'Version {{n}}',
     changesTitle: 'What changed',
+    demo: {
+      badge: 'Demo',
+      title: 'Demo plan',
+      note: 'This is a test purchase (store sandbox), so you see a demo template right away. No coach prepared it, it does not use your health answers and it is not a personalized plan. With a real purchase, your coach prepares your plan and you get it within 2 business days.',
+    },
     renew: {
       button: 'Renew 1 month',
       hint: 'Opens the 1-month purchase of this same plan. It never renews by itself: each renewal is a new purchase.',

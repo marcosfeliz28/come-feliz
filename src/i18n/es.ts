@@ -973,6 +973,11 @@ export const es = {
     },
     version: 'Versión {{n}}',
     changesTitle: 'Qué cambió',
+    demo: {
+      badge: 'Demostración',
+      title: 'Plan de demostración',
+      note: 'Esta compra es de prueba (sandbox de la tienda), así que ves al momento una plantilla de demostración. No la preparó una coach, no usa tus respuestas de salud y no es un plan personalizado. En una compra real, tu coach prepara tu plan y lo recibes en 2 días laborables.',
+    },
     renew: {
       button: 'Renovar 1 mes',
       hint: 'Abre la compra de 1 mes de este mismo plan. No se renueva solo: cada renovación es una compra nueva.',

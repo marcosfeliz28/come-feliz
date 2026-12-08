@@ -144,3 +144,23 @@ describe('«Mi plan»: «Renovar 1 mes» (L2-21)', () => {
     expect(textOf()).not.toContain('Renovar 1 mes');
   });
 });
+
+describe('«Mi plan»: the store-review demo plan (L2-27)', () => {
+  it('a sandbox plan the server delivered as «review_demo» shows the labelled sample, and can be started as usual', async () => {
+    mockServices = [service({ product: 'plan_4', template: 'review_demo' })];
+    await mount();
+    const texts = textOf();
+    expect(texts).toEqual(expect.arrayContaining(['DEMOSTRACIÓN', 'Plan de demostración', 'Empezar mi plan', 'Día 1']));
+    expect(texts.join(' ')).toContain('No la preparó una coach, no usa tus respuestas de salud y no es un plan personalizado.');
+    // Read only: nothing to log from the sample, and no «empty» note under it.
+    expect(texts).not.toContain('Anotar peso y repeticiones');
+    expect(texts.join(' ')).not.toContain(i18n.t('myPlan.empty', { coach: 'Marcos Feliz' }).slice(0, 25));
+  });
+
+  it('any other plan never shows it (and keeps the «empty» note while its plan is not readable)', async () => {
+    mockServices = [service({ product: 'plan_4', template: null })];
+    await mount();
+    expect(textOf()).not.toContain('Plan de demostración');
+    expect(textOf().join(' ')).toContain(i18n.t('myPlan.empty', { coach: 'Marcos Feliz' }).slice(0, 25));
+  });
+});

@@ -17,7 +17,7 @@
  * Nothing identifying is logged.
  */
 import type { Env } from "../env";
-import { plansEnabled, revenueCatTimeoutMs, secret } from "../env";
+import { plansEnabled, revenueCatTimeoutMs, reviewDemoEnabled, secret } from "../env";
 import { hourBucket } from "../lib/dates";
 import { HttpError, isRecord, json, rateLimited, readJsonBody } from "../lib/http";
 import {
@@ -148,7 +148,7 @@ export async function refreshPlanPurchases(env: Env, appUserId: string, rcKey: s
   await recordPurchases(env.DB, appUserId, info.planPurchases, now);
   await recordToolPurchases(env.DB, appUserId, info.toolPurchases ?? [], now);
   // A plan bought with a held slot (planCapacity.ts) now counts as a service: its hold is released.
-  if ((await ensureServices(env.DB, appUserId, now)) > 0) await releaseHold(env.DB, appUserId);
+  if ((await ensureServices(env.DB, appUserId, now, { reviewDemo: reviewDemoEnabled(env) })) > 0) await releaseHold(env.DB, appUserId);
   await applyRefunds(env.DB, appUserId, now);
 }
 

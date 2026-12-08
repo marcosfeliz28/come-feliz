@@ -30,6 +30,11 @@ export function productInfo(product: string): { kind: PlanKind; days: number; li
 
 /** The challenge's meals and routine. Only the example exists until the coaches publish others (there is no nutritionist review). */
 export const GUIDE_TEMPLATE = "ejemplo-1";
+/**
+ * The `template` of a plan delivered at once as the store-review demo (L2-27): only for a sandbox purchase with
+ * REVIEW_DEMO_ENABLED on. The phone shows its own labelled demo plan for it (src/data/reviewDemoPlan.ts); no coach works on it.
+ */
+export const REVIEW_DEMO_TEMPLATE = "review_demo";
 
 /** How long the phone may use a service without reaching the server (the proposal's 7 days). */
 export const OFFLINE_MARGIN_MS = 7 * 24 * 3600 * 1000;

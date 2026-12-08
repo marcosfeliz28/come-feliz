@@ -8,6 +8,8 @@ import { PlanRunCard } from '../components/PlanRunCard';
 import { Button, Card, ErrorNote, InfoNote, PageHeader, Screen } from '../components/ui';
 import { BRAND, FEATURES } from '../config';
 import { listBoughtServices, type PlanService } from '../db/planRepo';
+import { isReviewDemo, reviewDemoPlan } from '../data/reviewDemoPlan';
+import { currentLocale } from '../i18n';
 import { getLinkedAccount } from '../lib/accountState';
 import { ApiError, chatFile, chatInfo, chatList, chatPlanFile, chatPlans, chatPlanVersion, chatPlanVersions, chatRead, chatRegisterKey, chatSend, plansActivate, plansPause, plansResume } from '../lib/api';
 import { todayKey } from '../lib/dates';
@@ -234,6 +236,26 @@ export default function MyPlanScreen() {
     );
   };
 
+  /**
+   * L2-27: a sandbox purchase the server delivered at once as the store-review demo (template «review_demo», only with
+   * REVIEW_DEMO_ENABLED). The sample plan, always labelled «Demostración»; read only, nothing to log from it.
+   */
+  const demoCard = (svc: PlanService) => {
+    if (!isReviewDemo(svc.template) || (svc.state !== 'delivered' && svc.state !== 'active' && svc.state !== 'paused')) return null;
+    const plan = reviewDemoPlan(currentLocale());
+    return (
+      <Card key={`demo-${svc.id}`} style={{ borderTopWidth: 4, borderTopColor: c.brand, gap: spacing.md }}>
+        <Text style={{ color: c.brand, ...type.label }}>{t('myPlan.demo.badge').toUpperCase()}</Text>
+        <Text style={{ color: c.text, ...type.subtitle }} accessibilityRole="header">
+          {t('myPlan.demo.title')}
+        </Text>
+        <Text style={{ color: c.text, ...type.body }}>{t('myPlan.demo.note')}</Text>
+        {plan.notes ? <Text style={{ color: c.textMuted, ...type.body }}>{plan.notes}</Text> : null}
+        {planDays(plan, false)}
+      </Card>
+    );
+  };
+
   const runCard = (svc: PlanService) => {
     const view = planRunView(svc, todayKey());
     if (!view) return null;
@@ -250,6 +272,7 @@ export default function MyPlanScreen() {
         onResume={() => void change(svc.id, () => plansResume(svc.id))}
       />,
       renewButton(svc),
+      demoCard(svc),
     ];
   };
 
@@ -369,7 +392,8 @@ export default function MyPlanScreen() {
       )}
       {/* Point 47: a purchase whose plan is not shown below (not readable yet) still gets its controls, at the top. */}
       {services.filter((svc) => !(state === 'ready' && plans.some((p) => p.id === planIdOf(svc.id)))).map(runCard)}
-      {state === 'ready' && plans.length === 0 && <InfoNote text={t('myPlan.empty', { coach: coachName })} />}
+      {/* L2-27: the store-review demo plan already shows a plan, so no «empty» note under it. */}
+      {state === 'ready' && plans.length === 0 && !services.some((svc) => isReviewDemo(svc.template)) && <InfoNote text={t('myPlan.empty', { coach: coachName })} />}
       {state === 'ready' &&
         plans.map((p) =>
           !p.ok || !p.plan ? (
