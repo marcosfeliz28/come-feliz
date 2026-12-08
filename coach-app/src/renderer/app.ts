@@ -31,7 +31,7 @@ type Attention = { reason: 'waiting' | 'checkin_unreviewed' | 'checkin_missing' 
 /** A client whose chat key is not the one this PC first saw (audit B1): sending is blocked until Marcos accepts it. */
 type KeyChange = { knownCode: string; offeredCode: string };
 type Thread = { client: string; clientKey: string; lastAt: number | null; unread: number; name: string | null; note: string; tags: string[]; attention: Attention | null; keyChange: KeyChange | null; coach?: string | null; checkin?: { seq: number; reviewedSeq: number | null } | null };
-type Msg = { seq: number; sender: 'client' | 'coach'; kind: 'text' | 'audio' | 'pdf'; createdAt: number; ok: boolean; text?: string; pdf?: { name: string; size: number }; audio?: { type: string; seconds: number; base64: string } };
+type Msg = { seq: number; sender: 'client' | 'coach'; kind: 'text' | 'audio' | 'pdf'; createdAt: number; ok: boolean; text?: string; pdf?: { name: string; size: number }; audio?: { type: string; seconds: number; base64: string; summary?: string } };
 
 const root = document.getElementById('app')!;
 let threads: Thread[] = [];
@@ -390,6 +390,7 @@ function bubble(m: Msg): HTMLElement {
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     const player = el('audio', { controls: true, src: URL.createObjectURL(new Blob([bytes], { type: m.audio.type })) });
     box.append(player, ` ${Math.round(m.audio.seconds)} s`);
+    if (m.audio.summary) box.append(el('p', { class: 'audio-summary', textContent: `Resumen escrito: ${m.audio.summary}` }));
   }
   else if (m.pdf) box.append(el('span', { textContent: `📄 ${m.pdf.name} · ${fileSize(m.pdf.size)}` }));
   box.append(el('small', { textContent: `${m.sender === 'coach' ? 'Tú' : 'Cliente'} · ${when(m.createdAt)}` }));
@@ -811,9 +812,14 @@ function checkInPhotoRow(c: CheckIn, client: string): HTMLElement {
   return row;
 }
 
-/** Voice note: up to 2 minutes, in MP4/AAC when the system allows it (iPhone plays it), else WebM. */
+/**
+ * Voice note: up to 2 minutes, in MP4/AAC when the system allows it (iPhone plays it), else WebM. L3-39: an optional
+ * written summary goes with it, sealed in the same message (the client reads it under the audio; same retention).
+ */
 function recorder(t: Thread): HTMLElement {
   const button = el('button', { class: 'ghost', textContent: '🎙 Grabar audio' });
+  const summary = el('input', { placeholder: 'Resumen escrito del audio (opcional)', maxLength: 500 });
+  summary.setAttribute('aria-label', 'Resumen escrito del audio (opcional, el cliente lo lee debajo del audio)');
   let rec: MediaRecorder | null = null;
   let started = 0;
   let stopTimer = 0;
@@ -837,7 +843,7 @@ function recorder(t: Thread): HTMLElement {
       const seconds = Math.min(120, (Date.now() - started) / 1000);
       const bytes = new Uint8Array(await new Blob(chunks).arrayBuffer());
       rec = null;
-      if (seconds >= 1) await call('chat:sendAudio', t.client, t.clientKey, type, seconds, bytes);
+      if (seconds >= 1 && (await call('chat:sendAudio', t.client, t.clientKey, type, seconds, bytes, summary.value.trim() || null)) !== null) summary.value = '';
       void renderMain();
     };
     started = Date.now();
@@ -845,7 +851,7 @@ function recorder(t: Thread): HTMLElement {
     stopTimer = window.setTimeout(() => rec?.stop(), 120_000);
     button.textContent = '⏹ Parar y enviar';
   };
-  return button;
+  return el('span', { class: 'row recorder' }, button, summary);
 }
 
 /** «Enviar PDF»: Marcos picks the diet in the system dialog; the program checks, seals and sends it in the conversation. */

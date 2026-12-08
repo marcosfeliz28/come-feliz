@@ -9,7 +9,7 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 
 import { backupSecret, restoreSecret, type KeyBackup } from '../../src/lib/e2e';
-import { whatsappReply } from '../../src/lib/chatPayload';
+import { cleanAudioSummary, whatsappReply } from '../../src/lib/chatPayload';
 import { PDF_MAX_BYTES } from '../../src/lib/chatPdf';
 import { sanitizeCheckInPhotoRef } from '../../src/lib/checkinPhotos';
 import { parsePlanContent, type PlanContent } from '../../src/lib/planContent';
@@ -706,10 +706,13 @@ function registerIpc(): void {
     return needClient().sendText(id, clientKey, text);
   });
 
-  handle('chat:sendAudio', async (id: unknown, clientKey: unknown, type: unknown, seconds: unknown, bytes: unknown) => {
+  // L3-39: `summary`, optional: a short written summary sealed with the voice note (same retention as the audio).
+  handle('chat:sendAudio', async (id: unknown, clientKey: unknown, type: unknown, seconds: unknown, bytes: unknown, summary?: unknown) => {
     if (!isText(id, 128) || !isText(clientKey, 64) || (type !== 'audio/mp4' && type !== 'audio/webm' && type !== 'audio/ogg')) throw new Error('Audio no válido.');
     if (!(bytes instanceof Uint8Array) || typeof seconds !== 'number') throw new Error('Audio no válido.');
-    return needClient().sendAudio(id, clientKey, { type, seconds, bytes });
+    if (summary !== undefined && summary !== null && (typeof summary !== 'string' || summary.length > 2000)) throw new Error('El resumen escrito es demasiado largo.');
+    const written = cleanAudioSummary(summary);
+    return needClient().sendAudio(id, clientKey, { type, seconds, bytes, ...(written ? { summary: written } : {}) });
   });
 
   // Marcos picks a PDF in the system dialog (the window never sees a path); it is checked, cut up, sealed and sent.

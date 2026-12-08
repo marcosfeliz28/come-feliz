@@ -849,6 +849,7 @@ export const es = {
     audioTooBig: 'El audio pesa demasiado. Grábalo más corto.',
     audioError: 'No se pudo grabar o enviar el audio. Inténtalo otra vez.',
     audioOnPhone: 'Audio de {{seconds}} s: escúchalo en la app del teléfono',
+    audioSummary: 'Resumen escrito: {{text}}',
     pushLabel: 'Avisarme cuando {{coach}} responda',
     pushHint: 'El aviso no muestra el mensaje.',
     pushDenied: 'Para recibir el aviso, permite las notificaciones de Come Feliz en los ajustes del teléfono. Luego vuelve a encender este interruptor.',

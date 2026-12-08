@@ -112,3 +112,6 @@ select:focus-visible, [role="button"]:focus-visible { outline: 3px solid #2b6cb0
 .picker { margin-top: 4px; }
 .picker > input[list] { flex: 1 1 220px; }
 .day-totals { font-size: 13px; margin: 6px 0 0; }
+/* L3-39 */
+.audio-summary { margin: 6px 0 0; }
+.recorder > input { min-width: 220px; }

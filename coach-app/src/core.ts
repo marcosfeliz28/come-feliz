@@ -114,7 +114,7 @@ export type Thread = { client: string; clientKey: string; lastSeq: number | null
 export type WireMessage = { seq: number; id: string; sender: 'client' | 'coach'; kind: 'text' | 'audio' | 'pdf'; box: SealedBox; createdAt: number; readAt: number | null };
 export type OpenedMessage = Omit<WireMessage, 'box'> & {
   text?: string;
-  audio?: { type: AudioType; seconds: number; base64: string };
+  audio?: { type: AudioType; seconds: number; base64: string; summary?: string };
   /** A PDF sent by Marcos: name, size and hash only; the file stays in the server's parts. */
   pdf?: PdfHeader;
   /** False when the box did not open (another key, or changed on the way): shown as «no se pudo leer». */
@@ -264,7 +264,7 @@ export class CoachClient {
       if (m.kind === 'text') return { ...rest, ok: true, text: decodeText(plain) };
       if (m.kind === 'pdf') return { ...rest, ok: true, pdf: decodePdfHeader(plain) };
       const a = decodeAudio(plain);
-      return { ...rest, ok: true, audio: { type: a.type, seconds: a.seconds, base64: toBase64(a.bytes) } };
+      return { ...rest, ok: true, audio: { type: a.type, seconds: a.seconds, base64: toBase64(a.bytes), ...(a.summary ? { summary: a.summary } : {}) } };
     } catch {
       return { ...rest, ok: false };
     }

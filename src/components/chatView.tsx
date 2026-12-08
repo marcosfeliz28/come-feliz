@@ -300,7 +300,8 @@ function Bubble({ m, coachName, locale, playing, canRecord, pdfBusy, onListen, o
   const audioSeconds = Math.round(m.audio?.seconds ?? 0);
   const who = mine ? t('chat.you') : coachName;
   const pdfLine = pdf ? t('chat.pdfLine', { name: pdf.name, size: formatSize(pdf.size, locale) }) : '';
-  const label = `${who}: ${m.ok ? (pdf ? pdfLine : (shown ?? t('chat.audio', { seconds: audioSeconds }))) : t('chat.unreadable')}`;
+  const summary = m.ok && m.audio?.summary ? ` ${t('chat.audioSummary', { text: m.audio.summary })}` : '';
+  const label = `${who}: ${m.ok ? (pdf ? pdfLine : (shown ?? `${t('chat.audio', { seconds: audioSeconds })}${summary}`)) : t('chat.unreadable')}`;
   const when = new Date(m.createdAt).toLocaleString(locale === 'en' ? 'en-US' : 'es-DO', { dateStyle: 'short', timeStyle: 'short' });
   const listenLabel = playing ? t('chat.stopListen') : t('chat.listen', { seconds: audioSeconds });
   return (
@@ -333,6 +334,10 @@ function Bubble({ m, coachName, locale, playing, canRecord, pdfBusy, onListen, o
               ? shown
               : t('chat.audio', { seconds: audioSeconds })}
       </Text>
+      {/* L3-39: the coach's optional written summary of a voice note, sealed with the audio. */}
+      {hasAudio && m.audio?.summary ? (
+        <Text style={{ color: c.text, ...type.body, maxWidth: readingWidth(typeSize('body')) }}>{t('chat.audioSummary', { text: m.audio.summary })}</Text>
+      ) : null}
       {hasAudio && m.audio && canRecord && (
         <ChatButton title={listenLabel} icon={playing ? 'stop-outline' : 'play-outline'} tone="secondary" onPress={() => onListen(m)} />
       )}

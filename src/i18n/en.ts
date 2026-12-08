@@ -851,6 +851,7 @@ export const en: Translation = {
     audioTooBig: 'The recording is too big. Record a shorter one.',
     audioError: 'The voice note could not be recorded or sent. Try again.',
     audioOnPhone: 'Voice note of {{seconds}} s: listen to it in the phone app',
+    audioSummary: 'Written summary: {{text}}',
     pushLabel: 'Notify me when {{coach}} replies',
     pushHint: 'The notification does not show the message.',
     pushDenied: 'To get the notification, allow Come Feliz notifications in your phone’s settings. Then turn this switch on again.',
