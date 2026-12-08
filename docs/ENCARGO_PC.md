@@ -798,3 +798,13 @@ En cada uno instala la QA, corre los 9 flujos de `.maestro/` y anota cuáles pas
 **Agente K — memoria y rendimiento en emulador de 2 GB.** Repite el recorrido de 30 minutos del encargo 49 en el emulador B, mide la PSS cada vuelta y compara con lo que dé el ZTE. Informe: `docs/QA_52_MEMORIA_EMULADOR.md`.
 
 **Al terminar todos:** un resumen único `docs/QA_ENCARGO_52.md` con lo más grave primero (cierres, datos perdidos, clics muertos) y el enlace a cada informe.
+
+## Encargo 53 (2026-12-08): candidata-19 (Lote 3). Úsala en el 51 y el 52.
+
+Trae `assets/ui/qa/candidata-19/` (incremental sobre la 18; rama `wt/cand19`). `npm ci` real y `prebuild --clean`: **hay un módulo nativo nuevo**. Desde ahora, el 51 y el 52 se hacen sobre esta candidata. Además, el agente del ZTE prueba:
+1. **FLAG_SECURE** según `docs/FOTOS_PRIVADAS_RECIENTES.md`: en Fotos de progreso, Chequeo y Exportar mis datos, la tarjeta de recientes sale en blanco, la captura sale negra y `dumpsys window` dice SECURE. En las demás pantallas la captura funciona.
+2. **Exportar mis datos:** los 4 CSV se abren bien; «Guardar todas» copia las fotos a la carpeta elegida.
+3. **Bienvenida nueva:** «Ahora no» no pide permiso; «Activar recordatorios» lo pide una vez y los avisos llegan a sus horas.
+4. **Registrar comida:** busca «arroz», «habichuelas», «yuca» y «pollo»: etiqueta Crudo/Cocido y porción inicial razonable (nunca más de 400 g).
+5. **Meta:** cambia la meta de calorías y comprueba que el resumen de la semana pasada no cambió.
+Sube `docs/QA_ENCARGO_53.md` a `claude/pc-android-qa-20`.
