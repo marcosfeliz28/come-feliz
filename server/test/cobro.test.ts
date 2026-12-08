@@ -257,6 +257,18 @@ describe("never two plans at once, and renewals", () => {
     return id;
   }
 
+  it("the Central gets the 28-day adjustments of each plan and the next one (L3-05)", async () => {
+    const w = world();
+    const four = runningPlan(w);
+    const twelve = runningPlan(w, "plan_12");
+    // 84 days from 20 September: the last day is 12 December. Today (1 October) is day 12.
+    w.d1.execSql("UPDATE plan_services SET end_date = '2026-12-12' WHERE id = ?", twelve);
+    const list = await asCoach(handleCoachServices, "/v1/coach-app/services", w.env, {});
+    const row = (id: string) => list.json.services.find((s: any) => s.id === id);
+    expect(row(four)).toMatchObject({ adjustmentDays: [], nextAdjustment: null });
+    expect(row(twelve)).toMatchObject({ adjustmentDays: [28, 56], nextAdjustment: { day: 28, date: "2026-10-17" } });
+  });
+
   it("re-buying the same line is a renewal: no new form (the Central opens the earlier one), straight to review", async () => {
     const w = world();
     const first = runningPlan(w);

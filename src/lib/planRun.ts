@@ -1,4 +1,5 @@
 import { addDays, daysBetween } from './dates';
+import { adjustmentDays, nextAdjustmentDay } from './planAdjustments';
 import { drDateKey } from './planDelivery';
 import type { ProductId } from './plans';
 import type { ServiceState } from './planService';
@@ -21,11 +22,14 @@ export type PlanRunService = {
   pausesUsed: number;
 };
 
+/** The coach's next adjustment of the plan (L3-05, src/lib/planAdjustments.ts): its plan day and, unless paused, its date. */
+export type PlanAdjustment = { day: number; date: string | null };
+
 export type PlanRunView =
   | { kind: 'start' }
-  | { kind: 'upcoming'; startDate: string; weeks: number; endDate: string | null }
-  | { kind: 'running'; week: number; weeks: number; day: number; days: number; endDate: string; daysLeft: number; nearEnd: boolean; canPause: boolean }
-  | { kind: 'paused'; week: number; weeks: number; pausedOn: string; resumesBy: string }
+  | { kind: 'upcoming'; startDate: string; weeks: number; endDate: string | null; adjustment: PlanAdjustment | null }
+  | { kind: 'running'; week: number; weeks: number; day: number; days: number; endDate: string; daysLeft: number; nearEnd: boolean; canPause: boolean; adjustment: PlanAdjustment | null }
+  | { kind: 'paused'; week: number; weeks: number; pausedOn: string; resumesBy: string; adjustment: PlanAdjustment | null }
   | { kind: 'finished'; endDate: string | null };
 
 /** Days before the end at which the card says «tu plan termina el …». */
@@ -62,12 +66,24 @@ export function planRunView(s: PlanRunService, today: string): PlanRunView | nul
   if (s.state === 'finished') return { kind: 'finished', endDate: s.endDate };
   if (s.state === 'paused' && s.startDate && s.pausedAt !== null) {
     const pausedOn = drDateKey(s.pausedAt);
+    const pausedDay = dayOn(s, pausedOn, days);
     // The server ends a pause once it has lasted PAUSE_MAX_DAYS started days (pauseDaysUsed rounds up): that is just past
     // 13 full days after it began (server/src/lib/planStore.ts, applyTime).
-    return { kind: 'paused', week: weekOf(dayOn(s, pausedOn, days), weeks), weeks, pausedOn, resumesBy: drDateKey(s.pausedAt + (PAUSE_MAX_DAYS - 1) * DAY_MS + 1) };
+    return {
+      kind: 'paused',
+      week: weekOf(pausedDay, weeks),
+      weeks,
+      pausedOn,
+      resumesBy: drDateKey(s.pausedAt + (PAUSE_MAX_DAYS - 1) * DAY_MS + 1),
+      // The date moves with the pause: only the day is known.
+      adjustment: dayAdjustment(days, Math.max(1, pausedDay), null),
+    };
   }
   if (s.state === 'active' && s.startDate) {
-    if (today < s.startDate) return { kind: 'upcoming', startDate: s.startDate, weeks, endDate: s.endDate };
+    if (today < s.startDate) {
+      const first = adjustmentDays(days)[0];
+      return { kind: 'upcoming', startDate: s.startDate, weeks, endDate: s.endDate, adjustment: first ? { day: first, date: addDays(s.startDate, first - 1) } : null };
+    }
     const endDate = s.endDate ?? addDays(s.startDate, days - 1);
     // Past the last day but not synced yet: the server will say «finished» on the next sync.
     if (today > endDate) return { kind: 'finished', endDate };
@@ -83,9 +99,18 @@ export function planRunView(s: PlanRunService, today: string): PlanRunView | nul
       daysLeft,
       nearEnd: daysLeft <= NEAR_END_DAYS,
       canPause: s.pausesUsed < PAUSES_PER_PLAN,
+      // Counted from today's plan day, so the days already paused are left out.
+      adjustment: dayAdjustment(days, day, today),
     };
   }
   return null;
+}
+
+/** The next adjustment on or after plan day `day`; dated from `today` (which is that day) unless null. */
+function dayAdjustment(days: number, day: number, today: string | null): PlanAdjustment | null {
+  const next = nextAdjustmentDay(days, day);
+  if (next === null) return null;
+  return { day: next, date: today === null ? null : addDays(today, next - day) };
 }
 
 /** Day 1 offered to the client: today or tomorrow (the server accepts only those, in Dominican time). */

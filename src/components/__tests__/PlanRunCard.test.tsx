@@ -57,29 +57,40 @@ describe('PlanRunCard (point 47)', () => {
 
   it('while it runs: the week, the end, and the one pause', () => {
     const onPause = jest.fn();
-    const r = render({ kind: 'running', week: 2, weeks: 8, day: 9, days: 56, endDate: '2027-01-31', daysLeft: 47, nearEnd: false, canPause: true }, { onPause });
+    const r = render({ kind: 'running', week: 2, weeks: 8, day: 9, days: 56, endDate: '2027-01-31', daysLeft: 47, nearEnd: false, canPause: true, adjustment: null }, { onPause });
     const out = texts(r).join(' | ');
     expect(out).toContain('Semana 2 de 8');
     expect(out).toContain('Termina el');
     press(r, 'Pausar mi plan');
     expect(onPause).toHaveBeenCalled();
-    const used = render({ kind: 'running', week: 3, weeks: 8, day: 20, days: 56, endDate: '2027-01-31', daysLeft: 40, nearEnd: false, canPause: false });
+    const used = render({ kind: 'running', week: 3, weeks: 8, day: 20, days: 56, endDate: '2027-01-31', daysLeft: 40, nearEnd: false, canPause: false, adjustment: null });
     expect(texts(used)).toContain('Ya usaste tu pausa.');
     expect(texts(used).join(' ')).not.toContain('Pausar mi plan');
   });
 
   it('near the end it says so, with the coach', () => {
-    const r = render({ kind: 'running', week: 8, weeks: 8, day: 52, days: 56, endDate: '2027-01-31', daysLeft: 4, nearEnd: true, canPause: false });
+    const r = render({ kind: 'running', week: 8, weeks: 8, day: 52, days: 56, endDate: '2027-01-31', daysLeft: 4, nearEnd: true, canPause: false, adjustment: null });
     expect(texts(r).join(' ')).toMatch(/Tu plan termina en 4 días, el domingo, 31 de enero\. Escríbele a Marcos Feliz por el chat/);
   });
 
   it('paused: when it resumes by itself, and «Reanudar»', () => {
     const onResume = jest.fn();
-    const r = render({ kind: 'paused', week: 2, weeks: 4, pausedOn: '2026-12-15', resumesBy: '2026-12-28' }, { onResume });
+    const r = render({ kind: 'paused', week: 2, weeks: 4, pausedOn: '2026-12-15', resumesBy: '2026-12-28', adjustment: null }, { onResume });
     expect(texts(r).join(' ')).toContain('Ibas por la semana 2 de 4.');
     expect(texts(r).join(' ')).toMatch(/Se reanuda solo el .*28/);
     press(r, 'Reanudar mi plan');
     expect(onResume).toHaveBeenCalled();
+  });
+
+  it('L3-05: the next adjustment, today\'s, or only its day while paused', () => {
+    const next = render({ kind: 'running', week: 2, weeks: 8, day: 9, days: 56, endDate: '2027-01-31', daysLeft: 47, nearEnd: false, canPause: true, adjustment: { day: 28, date: '2027-01-03' } });
+    expect(texts(next).join(' ')).toMatch(/Próximo ajuste de tu plan con tu coach: día 28, el domingo, 3 de enero\./);
+    const today = render({ kind: 'running', week: 4, weeks: 8, day: 28, days: 56, endDate: '2027-01-31', daysLeft: 28, nearEnd: false, canPause: true, adjustment: { day: 28, date: '2027-01-03' } });
+    expect(texts(today)).toContain('Hoy, día 28, toca el ajuste de tu plan.');
+    const paused = render({ kind: 'paused', week: 2, weeks: 8, pausedOn: '2026-12-15', resumesBy: '2026-12-28', adjustment: { day: 28, date: null } });
+    expect(texts(paused)).toContain('Próximo ajuste de tu plan: día 28. La fecha se corre con la pausa.');
+    const none = render({ kind: 'running', week: 2, weeks: 4, day: 9, days: 28, endDate: '2027-01-03', daysLeft: 19, nearEnd: false, canPause: true, adjustment: null });
+    expect(texts(none).join(' ')).not.toContain('ajuste');
   });
 
   it('finished, in English too', () => {

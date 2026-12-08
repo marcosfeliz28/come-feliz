@@ -935,6 +935,10 @@ evento una vez, con el orden del servidor), `plan_marks` (estado actual de cada 
   con un entero 0–500, lo cambia (`coach_settings`).
 - `POST /v1/coach-app/services` añade `line`, `label`, `renewalOf`, `concurrent` a cada plan y `clientPurchases` (retos y
   compras de herramientas/fotos por cliente, solo lectura; las de prueba solo con `includeTest`).
+- `POST /v1/coach-app/services` añade también `adjustmentDays` y `nextAdjustment` a cada plan (decisión del 8 de diciembre
+  de 2026, L3-05): los días del ajuste del coach, cada 28 días desde el día 1 y nunca el último (`[]` en 4 semanas, `[28]`
+  en 8, `[28, 56]` en 12), y el próximo de un plan en curso o en pausa, `{ day, date }` (`date` en hora dominicana, `null`
+  mientras está en pausa), o `null`. Sale de `src/lib/planAdjustments.ts`, la misma regla que «Mi plan».
 - `POST /v1/coach-app/service-status` con `to: "delivered"` responde `409 plan_concurrent` si el cliente ya tiene otro plan
   entregado o en curso que no es el que renueva. `POST /v1/plans/activate` responde `409 plan_running` si otro plan del
   cliente está en curso o pausado (una renovación empieza al terminar el anterior).
