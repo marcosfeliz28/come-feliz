@@ -413,7 +413,7 @@ export async function restoreBackupKeepingCopy(
 /** Text a spreadsheet would run as a formula: it starts with =, +, -, @, a tab or a carriage return. */
 const FORMULA_START = /^[=+\-@\t\r]/;
 
-const csvCell = (v: string | number | null | undefined) => {
+export const csvCell = (v: string | number | null | undefined) => {
   let s = v === null || v === undefined ? '' : String(v);
   // Food names can come from Open Food Facts, the AI or a backup: a leading ' keeps Excel and Google
   // Sheets from running one as a formula when the coach opens the file (security review, 3 October 2026).

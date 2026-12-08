@@ -15,12 +15,12 @@ import { HIGGSFIELD_ICONS, HIGGSFIELD_OBJECTS, TANDA3_OBJECTS } from '../../comp
 import { DeleteAllDataModal } from '../../components/DeleteAllDataModal';
 import { Card, DecorImage, Divider, ListRow, SectionTitle, Segmented, Small, SwitchRow } from '../../components/ui';
 import { AI_PROVIDER, BRAND, FEATURES, LEGAL_URLS } from '../../config';
-import { getEntriesInRange, kvDelete, kvGet, kvSet } from '../../db/repo';
+import { kvDelete, kvGet, kvSet } from '../../db/repo';
 import { currentLocale, type LanguageSetting } from '../../i18n';
 import type { AppearanceSetting, MotionSetting } from '../../lib/appearance';
 import { adPrivacyOptionsRequired, showAdPrivacyOptions } from '../../lib/ads';
 import { aiConsentIsCurrent } from '../../lib/aiConsent';
-import { canKeepSafetyCopy, createBackup, entriesToCsv, inspectBackup, previewLegacyRoutineRestore, RESTORE_NO_SAFETY_COPY } from '../../lib/backup';
+import { canKeepSafetyCopy, createBackup, inspectBackup, previewLegacyRoutineRestore, RESTORE_NO_SAFETY_COPY } from '../../lib/backup';
 import { LEGACY_ROUTINES_MAX } from '../../lib/legacyRoutines';
 import { setCoachPush } from '../../lib/coachMessages';
 import { deleteAllLocalData, type WipeStep } from '../../lib/deleteAllData';
@@ -345,28 +345,10 @@ export default function SettingsScreen() {
     }
   };
 
-  /** The diary as CSV holds personal data: said first, and the file is only made after «Exportar». */
+  /** L3-12: «Exportar mis datos»: the diary, weight, measurements and sets as CSV, and all the progress photos (each confirmed there). */
   const exportCsv = () => {
     if (!deviceDataToolsPolicy().available) return;
-    Alert.alert(t('settings.exportCsv'), t('settings.exportCsvConfirmBody'), [
-      { text: t('common.cancel'), style: 'cancel' },
-      { text: t('settings.exportCsvConfirm'), onPress: () => void writeCsv() },
-    ]);
-  };
-
-  const writeCsv = async () => {
-    if (!deviceDataToolsPolicy().available) return;
-    try {
-      const entries = await getEntriesInRange('0000-01-01', '9999-12-31');
-      if (!deviceDataToolsPolicy().available) return;
-      const csv = entriesToCsv(entries, t('settings.csvHeaders', { returnObjects: true }) as string[], (m) =>
-        t(`meals.${m}`),
-      );
-      await shareTextFile(`comefeliz-diario-${todayKey()}.csv`, csv, 'text/csv', t('settings.exportCsv'));
-    } catch (e) {
-      console.warn(e);
-      Alert.alert(t('settings.shareError'));
-    }
+    router.push('/export-data');
   };
 
   return (

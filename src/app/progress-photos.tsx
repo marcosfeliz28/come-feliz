@@ -1,4 +1,4 @@
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
 import * as Sharing from 'expo-sharing';
 import { useCallback, useState } from 'react';
@@ -130,6 +130,10 @@ export default function ProgressPhotosScreen() {
       )}
 
       {newestFirst.length > 0 && <SectionTitle>{t('progressPhotos.all')}</SectionTitle>}
+      {/* L3-12: all of them at once, after seeing them (Exportar mis datos). */}
+      {newestFirst.length > 1 && (
+        <Button title={t('exportData.photos.saveAll', { count: newestFirst.length })} icon="download-outline" variant="secondary" onPress={() => router.push('/export-data')} />
+      )}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md }}>
         {newestFirst.map((p) => (
           <View key={p.id} style={{ width: '47%', gap: spacing.xs }}>
