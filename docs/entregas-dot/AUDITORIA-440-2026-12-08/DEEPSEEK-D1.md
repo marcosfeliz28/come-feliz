@@ -1,10 +1,10 @@
-# Auditoría 440 · DeepSeek D1 · 40 de 40 IDs de D1
+# Auditoría 440 · DeepSeek D1 · 40 de 40 criterios asignados
 
-[Conversación de origen](https://chat.deepseek.com/a/chat/s/636435ce-2d1c-4281-8709-5f340c3bbd51). Candidata-18 `65185ba7`, paquetes de extractos cribados `e0ee3c10`. Consolidación UTC 2026-12-08T12:22:55.401Z.
+[Conversación de origen](https://chat.deepseek.com/a/chat/s/636435ce-2d1c-4281-8709-5f340c3bbd51). Candidata-18 `65185ba7`, paquetes de extractos cribados `e0ee3c10`. Consolidación corregida UTC 2026-12-08T12:24:27.127Z.
 
-Tras el fallo de los siete grupos completos, otro chat existente donde DeepSeek ya contestó permitió enviar extractos revisados en ocho tramos de cinco. No se envió nuevamente ningún grupo completo. **40 IDs distintos recibidos, 23 NO VERIFICABLE y 17 PARCIAL.** Son resultados sobre los extractos dados, no auditoría integral del código, ejecución de pruebas ni defectos confirmados. 180 criterios de DeepSeek fuera de D1 no están cubiertos por este archivo.
+Cruce con el protocolo D1, bloques 1, 3, 17 y 19: **001–010, 021–030, 161–170 y 181–190**, 40 criterios únicos. **25 NO VERIFICABLE y 15 PARCIAL**. No hay defectos confirmados ni se ha ejecutado código. El modelo revisó extractos, no el repositorio completo. Los 031–040, recogidos temprano con etiqueta histórica D1, corresponden por protocolo al grupo D2 y no se cuentan en este consolidado. No repetir esas solicitudes.
 
-Las respuestas se vuelcan íntegramente tal como quedaron visibles. Los separadores internos y valores de la primera tanda no coinciden siempre con el formato pedido. Las propuestas que el modelo no marcó como repetidas siguen sujetas a contraste, en particular los temas L1-09 a L1-12. No tratar el texto como un CSV importable sin revisión.
+Respuestas visibles íntegras. Separadores internos e inconsistencias del formato no normalizados; no importar como CSV. Prioridades provisionales del modelo, sin verificar contra decisiones y pruebas previas. No declarar ausencia de controles desde extractos incompletos.
 
 ## PILOTO-001-005
 
@@ -34,32 +34,32 @@ id;bloque;estado;prioridad;evidencia;hallazgo;solución;esfuerzo;confianza;id_pr
 FIN D1-006-010.
 ```
 
-## 031-035
+## 021-025
 
-[Archivo del tramo](https://github.com/marcosfeliz28/come-feliz/blob/38155c587059f064e9b2a5f9ef6f91904f9ebe7d/docs/entregas-dot/AUDITORIA-440-2026-12-08/DEEPSEEK-D1-031-035.md).
+[Archivo del tramo](https://github.com/marcosfeliz28/come-feliz/blob/d2fb24f7c4a8942bc36bd1a5315bf628a7686000/docs/entregas-dot/AUDITORIA-440-2026-12-08/DEEPSEEK-D1-021-025.md).
 
 ```text
 id;bloque;estado;prioridad;evidencia;hallazgo;solución;esfuerzo;confianza;id_previo
-031;Modelo de datos;PARCIAL;P2;src/db/schema.ts:11-24 y src/db/schema.ts:51-62;El esquema muestra tablas entries y recipe_items con columnas tipadas y claves primarias y foráneas declaradas; no se ve el resto del esquema ni relaciones completas;Revisar el esquema completo y documentar entidades y relaciones; M; Media; Ninguno
-032;Datos duplicados;NO VERIFICABLE;P2;src/db/schema.ts:14-15 y src/db/schema.ts:54-55;No hay evidencia de unicidad ni de normalización de food_key y name entre entries y recipe_items; la posible duplicación no es demostrable con el extracto;Definir si food_key y name deben normalizarse en una tabla de alimentos; M; Baja; Ninguno
-033;Índices;PARCIAL;P2;src/db/schema.ts:26-27 y src/db/schema.ts:42 y src/db/schema.ts:62;Se declaran índices en entries date y food_key created_at y custom_foods barcode y recipe_items recipe_id; no hay consultas ni mediciones que confirmen su adecuación;Revisar planes de consulta con EXPLAIN QUERY PLAN en entorno controlado; S; Media; Ninguno
-034;Optimización de consultas;NO VERIFICABLE;P2;src/db/schema.ts:26-27;No se incluyen patrones reales de consulta ni mediciones de rendimiento; no se puede evaluar optimización;Falta código de consultas y resultados de EXPLAIN QUERY PLAN; M; Baja; Ninguno
-035;Integridad referencial;PARCIAL;P2;src/db/schema.ts:53;Solo recipe_items referencia recipes con ON DELETE CASCADE; no se observa PRAGMA foreign_keys ni otras foráneas ni el esquema de recipes;Verificar PRAGMA foreign_keys en el código de apertura de la base y completar foráneas; S; Media; Ninguno
-FIN D1-031-035.
+021;Cobertura defensiva de autenticación;NO VERIFICABLE;P1;sin evidencia;No se incluyen módulos de autenticación ni flujos de sesión en los extractos;Falta código de autenticación y flujos de inicio y cierre de sesión; M; Baja; Ninguno
+022;Controles de permisos y roles;NO VERIFICABLE;P1;sin evidencia;No hay extractos de verificación de roles ni endpoints de escritura;Falta código de autorización y matriz de roles; M; Baja; Ninguno
+023;Validación defensiva y consultas parametrizadas;NO VERIFICABLE;P1;sin evidencia;No se adjuntan endpoints ni repositorios de consultas ni validadores;Falta código de consultas y validación de entrada; M; Baja; Ninguno
+024;Gestión defensiva de secretos;PARCIAL;P1;eas.json:52-57;Se define ambiente production pero no se muestra inventario ni política de secretos ni control de acceso;Documentar gestión de secretos y verificar permisos del perfil production; M; Baja; Ninguno
+025;Protección y cifrado de datos;PARCIAL;P2;plugins/withQaIsolation.cjs:25-26 y src/lib/deleteAllData.ts:19-24;Se fija allowBackup false y usesCleartextTraffic false solo en QA y se menciona almacén seguro sin probar algoritmo ni configuración efectivos; no se infiere protección en producción;Verificar configuración de respaldo y tráfico en producción y cifrado efectivo; M; Baja; Ninguno
+FIN D1-021-025.
 ```
 
-## 036-040
+## 026-030
 
-[Archivo del tramo](https://github.com/marcosfeliz28/come-feliz/blob/9ee51d6c397a57313a8dfa96d831ecb9371bfe48/docs/entregas-dot/AUDITORIA-440-2026-12-08/DEEPSEEK-D1-036-040.md).
+[Archivo del tramo](https://github.com/marcosfeliz28/come-feliz/blob/5905d5634d0cbd68c65826c765da5e42d81cafe0/docs/entregas-dot/AUDITORIA-440-2026-12-08/DEEPSEEK-D1-026-030.md).
 
 ```text
 id;bloque;estado;prioridad;evidencia;hallazgo;solución;esfuerzo;confianza;id_previo
-036;Riesgos de pérdida o corrupción;PARCIAL;P1;src/db/migrate.ts:2-6 y src/lib/backup.ts:146-153;Se observa transacción por migración con reversión de la migración fallida y snapshot consistente en backup; no se cubre corrupción por fallo tras migración aplicada ni restauración;Añadir verificación de integridad periódica y pruebas de restauración; M; Media; Ninguno
-037;Migraciones seguras y reversibles;PARCIAL;P1;src/db/migrate.ts:2-6;El comentario indica transacción y user_version con reintento al siguiente inicio; no hay evidencia de migraciones down ni de reversión tras aplicación exitosa;Documentar estrategia de rollback y probar migraciones fallidas; M; Media; Ninguno
-038;Política de copias;NO VERIFICABLE;P2;src/lib/backup.ts:146-153;Solo se ve creación de backup como snapshot; no hay evidencia de frecuencia retención destino ni restauración;Falta código de programación retención y restore; M; Baja; Ninguno
-039;Comportamiento ante crecimiento;NO VERIFICABLE;P2;src/db/schema.ts:26-27 y src/db/schema.ts:42;Hay índices declarados pero sin mediciones ni volúmenes no se puede evaluar degradación por crecimiento;Falta pruebas de carga y EXPLAIN QUERY PLAN con volúmenes representativos; L; Baja; Ninguno
-040;Costo de almacenamiento y consultas;NO VERIFICABLE;P3;package.json:75-78;No hay métricas de tamaño ni costos ni resultados de consultas; no se puede estimar costo ni equiparar SQLite con D1;Falta mediciones de tamaño y planes de consulta en el entorno real; L; Baja; Ninguno
-FIN D1-036-040.
+026;Controles de sesiones y tokens;NO VERIFICABLE;P1;sin evidencia;No se incluyen módulos de sesión ni de tokens ni su expiración o revocación;Falta código de gestión de sesión y política de expiración y revocación; M; Baja; Ninguno
+027;Controles de solicitudes abusivas;NO VERIFICABLE;P1;sin evidencia;No hay evidencia de límites de tasa ni de validación de carga en las superficies;Falta configuración de rate limiting y validación en Worker y app; M; Baja; Ninguno
+028;Dependencias y avisos conocidos;PARCIAL;P1;package.json:38 y package.json:47 y package.json:75-81;Se listan rangos de paquetes y scripts de test y lint sin lockfile resuelto ni SBOM ni resultados de escaneo;Añadir auditoría de dependencias con lockfile y SBOM al pipeline; S; Media; Ninguno
+029;Aislamiento de datos por propietario;NO VERIFICABLE;P1;sin evidencia;No se muestran consultas ni middleware de autorización por propietario en las superficies;Falta código de consultas con filtro por propietario y verificación de autorización; M; Baja; Ninguno
+030;Controles OWASP Web MASVS y API;NO VERIFICABLE;P2;plugins/withQaIsolation.cjs:25-26;Solo se observa desactivación de respaldo y cleartext en QA; sin mapa de controles ni evidencia de las tres superficies;Falta matriz de controles por superficie y evidencia asociada; L; Baja; Ninguno
+FIN D1-026-030.
 ```
 
 ## 161-165
