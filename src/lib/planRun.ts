@@ -3,6 +3,7 @@ import { drDateKey } from './planDelivery';
 import type { ProductId } from './plans';
 import type { ServiceState } from './planService';
 import { PAUSE_MAX_DAYS, PAUSES_PER_PLAN } from './refunds';
+import { entryByAppId, storedKind } from './serviceCatalog';
 
 /*
  * «Mi plan» once the plan is delivered (audit point 47): what the card says and which button it offers. The
@@ -32,8 +33,13 @@ export const NEAR_END_DAYS = 7;
 
 const DAY_MS = 24 * 3600 * 1000;
 
-/** Length of a plan product in weeks (plan_8 → 8); 0 for anything else. */
+/**
+ * Length of a plan product in weeks (plan_8 → 8, rutina_4 → 4), from the one catalogue; 0 for anything else (a reto). Solo
+ * rutina and Solo dieta have a card too (L2-21: they renew with their one SKU).
+ */
 export function planWeeks(product: string): number {
+  const entry = entryByAppId(product);
+  if (entry) return storedKind(entry) === 'plan' && entry.weeks ? entry.weeks : 0;
   const m = /^(?:plan|gluteos)_(\d+)$/.exec(product);
   return m ? Number(m[1]) : 0;
 }

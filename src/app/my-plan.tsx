@@ -14,7 +14,9 @@ import { todayKey } from '../lib/dates';
 import { personalRoutineOwnerSource } from '../lib/personalRoutineUi';
 import { importPlanRoutines, planVersionImported, type PlanImportOutcome } from '../lib/planRoutineImport';
 import { planRunView, startDateFor } from '../lib/planRun';
-import { productKind } from '../lib/plans';
+import { productKind, productLine, type ProductId } from '../lib/plans';
+import { canSellProduct } from '../lib/plansSelling';
+import { renewalOffers } from '../lib/planRenewal';
 import { storeServiceAnswer, syncPlans } from '../lib/planSyncRunner';
 import { ROUTINE_LIMITS } from '../lib/routines';
 import { chatKeys, chatRandom, coachKeyPin } from '../lib/chatKeys';
@@ -35,12 +37,16 @@ const deps: ChatDeps = { random: chatRandom, keys: chatKeys, info: chatInfo, reg
 /** The plan delivered for a purchase has the id `svcplan_<serviceId>` (coach-app/src/main.ts, services:deliver). */
 const planIdOf = (serviceId: string) => `svcplan_${serviceId}`;
 
-/** The plans bought in the store that have something to start, run or show as finished (audit point 47). */
-async function runnableServices(): Promise<PlanService[]> {
-  if (!FEATURES.plansStore) return [];
+/**
+ * The plans bought in the store that have something to start, run or show as finished (audit point 47), and every bought
+ * service (the renewal button checks them for a second open plan, L2-21).
+ */
+async function boughtServices(): Promise<{ runnable: PlanService[]; all: PlanService[] }> {
+  if (!FEATURES.plansStore) return { runnable: [], all: [] };
   const account = await getLinkedAccount();
-  if (!account) return [];
-  return (await listBoughtServices(account.appUserId)).filter((s) => productKind(s.product) === 'plan' && planRunView(s, todayKey()) !== null);
+  if (!account) return { runnable: [], all: [] };
+  const all = await listBoughtServices(account.appUserId);
+  return { runnable: all.filter((s) => productKind(s.product) === 'plan' && planRunView(s, todayKey()) !== null), all };
 }
 
 export default function MyPlanScreen() {
@@ -50,6 +56,8 @@ export default function MyPlanScreen() {
   const [keyNotice, setKeyNotice] = useState<ReturnType<typeof coachKeyNotice>>(null);
   const [plans, setPlans] = useState<CoachPlan[]>([]);
   const [services, setServices] = useState<PlanService[]>([]);
+  /** L2-21: the cards that offer «Renovar 1 mes» (service id → the 1-month product of its line). */
+  const [renewals, setRenewals] = useState<Map<string, ProductId>>(new Map());
   const [tomorrow, setTomorrow] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const [runError, setRunError] = useState<string | null>(null);
@@ -68,7 +76,9 @@ export default function MyPlanScreen() {
 
   const loadServices = useCallback(async () => {
     try {
-      setServices(await runnableServices());
+      const { runnable, all } = await boughtServices();
+      setServices(runnable);
+      setRenewals(renewalOffers(all, todayKey(), canSellProduct));
     } catch {
       // The plan itself still shows; its controls come back on the next visit.
     }
@@ -208,10 +218,26 @@ export default function MyPlanScreen() {
     return parts.filter(Boolean).join(' ');
   };
 
+  /** «Renovar 1 mes» (L2-21): opens the 1-month product of the same line; the purchase goes through the requirements. */
+  const renewButton = (svc: PlanService) => {
+    const product = renewals.get(svc.id);
+    if (!product) return null;
+    return (
+      <Card key={`renew-${svc.id}`} style={{ gap: spacing.sm }}>
+        <Button
+          title={t('myPlan.renew.button')}
+          icon="refresh-outline"
+          onPress={() => router.push({ pathname: '/plan-product', params: { line: productLine(product), weeks: '4' } })}
+        />
+        <Text style={{ color: c.textMuted, ...type.caption }}>{t('myPlan.renew.hint')}</Text>
+      </Card>
+    );
+  };
+
   const runCard = (svc: PlanService) => {
     const view = planRunView(svc, todayKey());
     if (!view) return null;
-    return (
+    return [
       <PlanRunCard
         key={`run-${svc.id}`}
         view={view}
@@ -222,8 +248,9 @@ export default function MyPlanScreen() {
         onStart={() => void change(svc.id, () => plansActivate(svc.id, startDateFor(todayKey(), tomorrow)))}
         onPause={() => confirmPause(svc.id)}
         onResume={() => void change(svc.id, () => plansResume(svc.id))}
-      />
-    );
+      />,
+      renewButton(svc),
+    ];
   };
 
   // QA encargo 45 (P3): with the chat off (the coach service is not active in this build) the screen was blank. It says so

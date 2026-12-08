@@ -116,3 +116,31 @@ describe('«Mi plan»: day 1, pause and resume (point 47)', () => {
     expect(textOf()).toContain('No se pudo cambiar tu plan. Revisa tu conexión e inténtalo otra vez.');
   });
 });
+
+describe('«Mi plan»: «Renovar 1 mes» (L2-21)', () => {
+  const push = () => (jest.requireMock('expo-router') as { router: { push: jest.Mock } }).router.push;
+
+  it('a plan in its last week offers the 1-month purchase of the same line, through the product sheet', async () => {
+    const today = todayKey();
+    mockServices = [service({ product: 'gluteos_12', state: 'active', startDate: addDays(today, -80), endDate: addDays(today, 3) })];
+    await mount();
+    expect(textOf()).toContain('Abre la compra de 1 mes de este mismo plan. No se renueva solo: cada renovación es una compra nueva.');
+    await press('Renovar 1 mes');
+    expect(push()).toHaveBeenCalledWith({ pathname: '/plan-product', params: { line: 'gluteos', weeks: '4' } });
+  });
+
+  it('a finished Solo dieta renews with its one SKU', async () => {
+    const today = todayKey();
+    mockServices = [service({ product: 'dieta_4', state: 'finished', startDate: addDays(today, -40), endDate: addDays(today, -12) })];
+    await mount();
+    await press('Renovar 1 mes');
+    expect(push()).toHaveBeenCalledWith({ pathname: '/plan-product', params: { line: 'solo-dieta', weeks: '4' } });
+  });
+
+  it('no button far from the end, and none for a reto', async () => {
+    const today = todayKey();
+    mockServices = [service({ state: 'active', startDate: addDays(today, -8), endDate: addDays(today, 47) }), service({ id: 'svc-2', product: 'guide_cut', state: 'finished', endDate: addDays(today, -1) })];
+    await mount();
+    expect(textOf()).not.toContain('Renovar 1 mes');
+  });
+});

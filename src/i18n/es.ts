@@ -973,6 +973,10 @@ export const es = {
     },
     version: 'Versión {{n}}',
     changesTitle: 'Qué cambió',
+    renew: {
+      button: 'Renovar 1 mes',
+      hint: 'Abre la compra de 1 mes de este mismo plan. No se renueva solo: cada renovación es una compra nueva.',
+    },
     history: {
       open: 'Ver versiones anteriores',
       hide: 'Ocultar versiones anteriores',

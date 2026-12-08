@@ -975,6 +975,10 @@ export const en: Translation = {
     },
     version: 'Version {{n}}',
     changesTitle: 'What changed',
+    renew: {
+      button: 'Renew 1 month',
+      hint: 'Opens the 1-month purchase of this same plan. It never renews by itself: each renewal is a new purchase.',
+    },
     history: {
       open: 'See earlier versions',
       hide: 'Hide earlier versions',
