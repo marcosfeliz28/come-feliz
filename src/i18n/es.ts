@@ -2854,6 +2854,8 @@ export const es = {
       checkinTitle: 'Tu chequeo semanal',
       checkinBody: 'Cuando puedas, cuéntale a tu coach cómo te fue esta semana.',
       retoTitle: 'Día {{day}} de tu reto',
+      restTitle: 'Descanso terminado',
+      restBody: 'Vuelve a Come Feliz para la siguiente serie.',
       // The language of these texts, so the challenge's tip goes in the same one (src/lib/notifications.ts).
       locale: 'es',
     },

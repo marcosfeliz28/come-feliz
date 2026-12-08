@@ -1,6 +1,6 @@
 import * as Notifications from 'expo-notifications';
 import type { TFunction } from 'i18next';
-import { Platform } from 'react-native';
+import { AppState, Platform } from 'react-native';
 
 import { getActiveFast, getEntriesInRange, getWaterRange, kvGet, kvSet } from '../db/repo';
 import { useApp, type ReminderSettings } from '../store/app';
@@ -8,7 +8,8 @@ import { addDays, todayKey } from './dates';
 import { fastStatus } from './fasting';
 import { supplementReminderTime } from './supplementsTaking';
 import { checkinReminderSource } from './checkinReminderSlot';
-import { comebackAt, MEAL_DAYS, planReminders, WATER_DAYS } from './reminderPlan';
+import { comebackAt, inQuietHours, MEAL_DAYS, planReminders, WATER_DAYS } from './reminderPlan';
+import { REST_NOTICE_TYPE, restClockShowing, restEndAt } from './restTimer';
 import { RETO_TIP_TYPE, retoTipSource } from './retoTips';
 import type { Locale } from './types';
 
@@ -29,6 +30,9 @@ export type ReminderTexts = {
   /** The weekly check-in (point 60): no content, only that it is the day. Without them, none is planned. */
   checkinTitle?: string;
   checkinBody?: string;
+  /** The end of a rest between sets (L2-05, restTimer.ts). Without them, none is planned. */
+  restTitle?: string;
+  restBody?: string;
   /** «Día N de tu reto»: the title of the challenge's daily tip (retoTips.ts). Without it, none is planned. */
   retoTitle?: (day: number) => string;
   /** The language of these texts: the tip (written in both) is sent in the same one. */
@@ -49,6 +53,8 @@ export const reminderTexts = (t: TFunction): ReminderTexts => ({
   comebackBody: t('reminders.notif.comebackBody'),
   checkinTitle: t('reminders.notif.checkinTitle'),
   checkinBody: t('reminders.notif.checkinBody'),
+  restTitle: t('reminders.notif.restTitle'),
+  restBody: t('reminders.notif.restBody'),
   retoTitle: (day) => t('reminders.notif.retoTitle', { day }),
   locale: t('reminders.notif.locale') === 'en' ? 'en' : 'es',
 });
@@ -56,12 +62,12 @@ export const reminderTexts = (t: TFunction): ReminderTexts => ({
 // The web version has no scheduled notifications (the browser can't wake the page up): nothing is set up there.
 if (Platform.OS !== 'web') {
   Notifications.setNotificationHandler({
-    handleNotification: async () => ({
-      shouldPlaySound: false,
-      shouldSetBadge: false,
-      shouldShowBanner: true,
-      shouldShowList: true,
-    }),
+    handleNotification: async (notification) => {
+      // The end of a rest while its clock is on screen: the clock already vibrates and speaks, no banner on top (L2-05).
+      const data = (notification as { request?: { content?: { data?: Record<string, unknown> | null } } } | undefined)?.request?.content?.data;
+      const quiet = data?.type === REST_NOTICE_TYPE && AppState.currentState === 'active' && restClockShowing();
+      return { shouldPlaySound: false, shouldSetBadge: false, shouldShowBanner: !quiet, shouldShowList: !quiet };
+    },
   });
 }
 
@@ -168,6 +174,15 @@ async function reschedule(settings: ReminderSettings, texts: ReminderTexts): Pro
   const fastEnd = fast ? fastStatus(fast, Date.now()) : null;
   if (fast && fastEnd && !fastEnd.reached && (await Notifications.getPermissionsAsync()).granted) {
     requests.push(request('fast', { title: texts.fastDone(fast.targetHours), body: texts.body }, new Date(fastEnd.endsAt)));
+  }
+
+  // The end of a rest between sets (L2-05): the same permission and quiet hours as the other reminders; a failed read plans none.
+  const restEnd = texts.restTitle && texts.restBody ? await restEndAt(Date.now()).catch(() => null) : null;
+  if (restEnd !== null && texts.restTitle && texts.restBody) {
+    const at = new Date(restEnd);
+    if (!inQuietHours(at.getHours() * 60 + at.getMinutes(), settings.quiet) && (await Notifications.getPermissionsAsync()).granted) {
+      requests.push(request('rest', { title: texts.restTitle, body: texts.restBody }, at, { type: REST_NOTICE_TYPE }));
+    }
   }
 
   // The daily supplements reminder (point 44): its time is read from the phone's own list; a failed read plans none.

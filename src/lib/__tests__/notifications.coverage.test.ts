@@ -456,3 +456,60 @@ describe('the weekly check-in reminder (audit point 60)', () => {
     expect(scheduled()).toHaveLength(0);
   });
 });
+
+describe('the end of a rest between sets (L2-05)', () => {
+  const withRest = { ...texts, restTitle: 'Descanso terminado', restBody: 'Sigue' };
+  const restRun = (until: number) => ({ v: 1, owner: 'u1', routineId: 'r1', index: 1, restUntil: until, at: NOW.getTime() });
+  const rests = () => scheduled().filter((s) => s.content.title === 'Descanso terminado');
+
+  it('a rest ahead gets one notice at its end, marked as a rest; none once it is over or removed', async () => {
+    const until = NOW.getTime() + 45_000;
+    mockDb.kvGet.mockImplementation(async (k: string) => (k === 'routineRun' ? restRun(until) : null));
+    await load().applyReminders(settings(), withRest);
+    expect(rests()).toHaveLength(1);
+    expect(rests()[0]!.trigger.date).toEqual(new Date(until));
+    expect(rests()[0]!.content.data.type).toBe('restEnd');
+    mockN.scheduleNotificationAsync.mockClear();
+    mockDb.kvGet.mockImplementation(async (k: string) => (k === 'routineRun' ? restRun(NOW.getTime() - 1000) : null));
+    await load().applyReminders(settings(), withRest);
+    expect(rests()).toHaveLength(0);
+    mockDb.kvGet.mockImplementation(async () => null);
+    await load().applyReminders(settings(), withRest);
+    expect(rests()).toHaveLength(0);
+  });
+
+  it('respects the settings: no permission (never asked from here), quiet hours, or no texts: no notice', async () => {
+    const until = NOW.getTime() + 45_000;
+    mockDb.kvGet.mockImplementation(async (k: string) => (k === 'routineRun' ? restRun(until) : null));
+    mockN.getPermissionsAsync.mockResolvedValue({ granted: false, canAskAgain: true });
+    await load().applyReminders(settings(), withRest);
+    expect(rests()).toHaveLength(0);
+    expect(mockN.requestPermissionsAsync).not.toHaveBeenCalled();
+    mockN.getPermissionsAsync.mockResolvedValue({ granted: true, canAskAgain: true });
+    // 07:00 is inside a rest time of 22:00–07:30.
+    await load().applyReminders(settings({ quiet: { enabled: true, start: 1320, end: 450 } }), withRest);
+    expect(rests()).toHaveLength(0);
+    await load().applyReminders(settings(), texts);
+    expect(rests()).toHaveLength(0);
+  });
+
+  it('while the rest clock is on screen the notice shows no banner (the clock vibrates instead)', async () => {
+    let mod!: typeof import('../restTimer');
+    jest.isolateModules(() => {
+      jest.doMock('react-native', () => ({ Platform: { OS: 'android' }, AppState: { currentState: 'active' } }));
+      jest.doMock('expo-notifications', () => ({ ...mockN, AndroidImportance: { DEFAULT: 3 }, SchedulableTriggerInputTypes: { DATE: 'date' } }));
+      jest.doMock('../../db/repo', () => mockDb);
+      jest.doMock('../supplementsTaking', () => ({ supplementReminderTime: async () => null }));
+      jest.doMock('../../store/app', () => ({ useApp: { getState: () => ({ goals: null }) } }));
+      require('../notifications');
+      mod = require('../restTimer') as typeof import('../restTimer');
+    });
+    const handler = mockN.setNotificationHandler.mock.calls.at(-1)![0] as { handleNotification: (n: unknown) => Promise<Record<string, boolean>> };
+    const rest = { request: { content: { data: { type: 'restEnd' } } } };
+    expect((await handler.handleNotification(rest)).shouldShowBanner).toBe(true);
+    mod.setRestClockShowing(true);
+    expect(await handler.handleNotification(rest)).toMatchObject({ shouldShowBanner: false, shouldShowList: false });
+    expect((await handler.handleNotification({ request: { content: { data: { type: 'reto' } } } })).shouldShowBanner).toBe(true);
+    mod.setRestClockShowing(false);
+  });
+});

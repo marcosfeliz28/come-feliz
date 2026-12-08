@@ -1,3 +1,4 @@
+import * as Haptics from 'expo-haptics';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -11,12 +12,16 @@ import { Text } from '../components/typography';
 import { Button, Card, EmptyState, ErrorNote, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { listWorkoutSetsForDate, type WorkoutSet } from '../db/repo';
 import { isAccountIdentityEpochCurrent } from '../lib/accountIdentityEpoch';
+import { getActiveAppUserId } from '../lib/accountState';
 import { currentLocale } from '../i18n';
 import { loadKeepingData } from '../lib/loadGuard';
+import { applyReminders, reminderTexts } from '../lib/notifications';
+import { clearRoutineRun, loadRoutineRun, saveRoutineRun, setRestClockShowing } from '../lib/restTimer';
 import { canonicalOwnId, ownExercise } from '../lib/ownExercises';
 import { readPersonalRoutinesForUi } from '../lib/personalRoutineUi';
 import { availableItems, type Routine, type RoutineItem, unavailableItems } from '../lib/routines';
 import { useAccountEpochVersion } from '../lib/useAccountEpochVersion';
+import { useApp } from '../store/app';
 import { font, spacing, useColors } from '../theme';
 
 /** What the person records in one routine: the records beaten, with the exercise they belong to. */
@@ -81,6 +86,53 @@ function RoutineRunForAccount({ version }: { version: number }) {
       alive.current = false;
     };
   }, [load]);
+
+  // L2-05: where the run is (the exercise and the end of the rest) is kept on this phone, so closing the app and opening it
+  // again comes back to the same set and the same end of the rest (src/lib/restTimer.ts). While a rest is ahead the reminder
+  // planning adds its notice; changing the rest plans again, so «Saltar» cancels it.
+  const runOwner = useRef<string | null | undefined>(undefined);
+  const [runReady, setRunReady] = useState(false);
+  const routineId = routine?.id ?? null;
+  const stepCount = routine ? availableItems(routine.items).length : 0;
+  useEffect(() => {
+    if (!routineId || runReady) return;
+    let active = true;
+    (async () => {
+      const owner = await Promise.resolve()
+        .then(() => getActiveAppUserId())
+        .catch(() => null);
+      const run = await loadRoutineRun(owner, routineId, Date.now());
+      if (!active || !alive.current || !isAccountIdentityEpochCurrent({ version })) return;
+      runOwner.current = owner;
+      if (run) {
+        setIndex(Math.min(run.index, Math.max(0, stepCount - 1)));
+        // The sets saved before closing count again here and in the summary.
+        for (const set of run.sets) runSets.current.set(set.id, { step: set.step, date: set.date });
+        setSummaryStepById(new Map(run.sets.map((set) => [set.id, set.step])));
+        // A rest already over is not brought back (sanitizeRoutineRun): reopening late never vibrates.
+        if (run.restUntil !== null) setRestUntil(run.restUntil);
+      }
+      setRunReady(true);
+    })();
+    return () => {
+      active = false;
+    };
+  }, [routineId, stepCount, runReady, version]);
+  const replanned = useRef<number | null | undefined>(undefined);
+  useEffect(() => {
+    if (!runReady || !routineId || runOwner.current === undefined) return;
+    const replan = () => {
+      if (replanned.current === (finished ? null : restUntil)) return;
+      replanned.current = finished ? null : restUntil;
+      void applyReminders(useApp.getState().reminders, reminderTexts(t)).catch(() => undefined);
+    };
+    if (finished) {
+      void clearRoutineRun().then(replan);
+      return;
+    }
+    const sets = [...runSets.current].map(([id, set]) => ({ id, step: set.step, date: set.date }));
+    void saveRoutineRun({ owner: runOwner.current, routineId, index, restUntil, at: Date.now(), sets }).then(replan);
+  }, [runReady, routineId, index, restUntil, finished, summaryStepById, t]);
 
   // The day's sets for the summary, read when the run ends. A failed read is not «0 sets done».
   const [setsError, setSetsError] = useState(false);
@@ -249,6 +301,11 @@ function RoutineRunForAccount({ version }: { version: number }) {
   );
 }
 
+/** A zero reached later than this (the app was in the background) is not vibrated: the notice already told the person. */
+const REST_VIBRATE_WINDOW_MS = 2000;
+/** How long past 0 the clock still counts as showing, for the notice delivered at that moment (src/lib/notifications.ts). */
+const REST_NOTICE_GRACE_MS = 5000;
+
 /** Only this subtree redraws on the second boundary, never the series editor. */
 function RoutineRestClock({ restUntil, labels, onExtend, onSkip }: {
   restUntil: number;
@@ -265,15 +322,21 @@ function RoutineRestClock({ restUntil, labels, onExtend, onSkip }: {
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const stop = () => { if (timer !== undefined) clearTimeout(timer); };
+    let grace: ReturnType<typeof setTimeout> | undefined;
     const tick = () => {
       const current = Date.now();
       setNow(current);
       const left = restUntil - current;
+      // The flag stays up a little past 0, when the notice is delivered, so it shows no banner over the clock's own signal.
+      setRestClockShowing(left > -REST_NOTICE_GRACE_MS);
+      if (left <= 0 && left > -REST_NOTICE_GRACE_MS && grace === undefined) grace = setTimeout(() => setRestClockShowing(false), REST_NOTICE_GRACE_MS + left);
       if (left > 0) {
         timer = setTimeout(tick, left % 1000 || 1000);
       } else if (announcedDeadline.current !== restUntil) {
         announcedDeadline.current = restUntil;
         AccessibilityInfo.announceForAccessibility(restDoneLabel.current);
+        // L2-05: one vibration at 0, only when 0 is reached now (not when coming back long after: the notice already went).
+        if (current - restUntil < REST_VIBRATE_WINDOW_MS) Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
       }
     };
     const subscription = AppState.addEventListener('change', (state) => {
@@ -281,7 +344,7 @@ function RoutineRestClock({ restUntil, labels, onExtend, onSkip }: {
       if (state === 'active') tick();
     });
     if (AppState.currentState === 'active' || AppState.currentState == null) tick();
-    return () => { stop(); subscription.remove(); };
+    return () => { stop(); if (grace !== undefined) clearTimeout(grace); subscription.remove(); setRestClockShowing(false); };
   }, [restUntil]);
 
 

@@ -2856,6 +2856,8 @@ export const en: Translation = {
       checkinTitle: 'Your weekly check-in',
       checkinBody: 'When you can, tell your coach how this week went.',
       retoTitle: 'Day {{day}} of your challenge',
+      restTitle: 'Rest over',
+      restBody: 'Back to Come Feliz for your next set.',
       // The language of these texts, so the challenge's tip goes in the same one (src/lib/notifications.ts).
       locale: 'en',
     },
