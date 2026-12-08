@@ -3,7 +3,7 @@
 **No es el dictamen terminado.** Fuente candidata `fe10a6bb`, paquetes `e3f5ca15`. Marcos solicitó reevaluar exactamente DS-001–100 y CL-001–100, separado de cualquier ranking.
 
 - TODO-EN-UNO.md se adjuntó y fue confirmado por DeepSeek; la lectura declarada truncó en src/i18n/es.ts:1690. La salida DS-001–050 que sigue es testimonio, no 50 verificaciones del código.
-- 20 paquetes de área persistidos; 106 de 200 IDs distintos devueltos por área, 94 sin fila de área. En las primeras 88 filas, 45 (23 CL y 22 DS) tienen al menos una referencia comprobada literalmente contra archivo y número de línea; no prueba todas las conclusiones del modelo. La tanda de 18 filas de Servidor se recuperó por reintento serial y tiene su cotejo pendiente.
+- 20 paquetes de área persistidos; 106 de 200 IDs distintos devueltos por área, 94 sin fila de área. 56 filas (29 CL y 27 DS) contienen al menos una referencia comprobada literalmente contra archivo y número de línea de `fe10a6bb`; no se hicieron pruebas que demuestren todas las conclusiones del modelo. Las 18 filas adicionales de Servidor se recuperaron por reintento serial; 11 de ellas añadieron citas con coincidencia literal.
 - 10 sesiones mostraban bloqueo temporal de generación y Central estaba activa tras un reintento; no reenviar a sesiones que ya están trabajando. No hay Top 200 ampliado verificado. No se toma decisión final de producto.
 
 ## Recibos y estado
