@@ -205,8 +205,5 @@ export const PLAN_STORE_PRODUCTS: Readonly<Partial<Record<ProductId, string>>> =
   SERVICE_ENTRIES.filter((e) => !e.retired && e.appId).map((e) => [e.appId, e.storeId]),
 );
 
-/** Days of history available on the free tier (today included). */
-export const FREE_HISTORY_DAYS = 7;
-
 /** Open Food Facts asks apps to identify themselves. */
 export const OFF_USER_AGENT = `ComeFeliz/1.0 (https://wa.me/${BRAND.whatsappNumber})`;

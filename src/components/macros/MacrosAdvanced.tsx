@@ -4,7 +4,7 @@ import { View } from 'react-native';
 
 import { currentLocale } from '../../i18n';
 import { formatPercent } from '../../lib/format';
-import type { AccessDecision } from '../../lib/accessContract';
+import type { AccessDecision } from '../../lib/access';
 import type { GoalNote } from '../../lib/goalNotes';
 import { macroPercents } from '../../lib/nutrition';
 import type { Goals, UnitSystem } from '../../lib/types';

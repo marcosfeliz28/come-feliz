@@ -772,9 +772,12 @@ export default function SettingsScreen() {
 
       <Small>{t('settings.fontCredit')}</Small>
 
-      <Card style={{ paddingVertical: spacing.xs }}>
-        <ListRow icon="pulse-outline" image={pu.diagnostico} title={t('diagnostics.title')} subtitle={t('diagnostics.rowHint')} chevron onPress={() => router.push('/diagnostics')} />
-      </Card>
+      {/* One «Diagnóstico» row per look (L3-50; CL-096): the light design has it under «Ayuda»; the dark one only here. */}
+      {dark && (
+        <Card style={{ paddingVertical: spacing.xs }}>
+          <ListRow icon="pulse-outline" image={pu.diagnostico} title={t('diagnostics.title')} subtitle={t('diagnostics.rowHint')} chevron onPress={() => router.push('/diagnostics')} />
+        </Card>
+      )}
 
       <Small style={{ textAlign: 'center' }}>
         {`${BRAND.appName} · ${t('settings.version', { version: Constants.expoConfig?.version ?? '1.0.0' })}`}

@@ -3,7 +3,7 @@ import type { CustomerInfo, PurchasesStoreProduct } from 'react-native-purchases
 import { REVENUECAT } from '../config';
 import { getActiveAppUserId, subscribeLinkedAccount } from './accountState';
 import { entryByStoreId, ENTITLEMENT_IDS } from './serviceCatalog';
-import { coachTimeActive, coachUntilFrom, tierFromEntitlements } from './tiers';
+import { coachTimeActive, coachUntilFrom, tierFromEntitlements } from './access';
 import type { Tier } from './types';
 
 /**

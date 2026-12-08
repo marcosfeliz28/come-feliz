@@ -18,7 +18,7 @@ import {
 import { mapOffNutrients, mapOffProduct } from '../openfoodfacts';
 import { matchScore, normalizeText, searchLocalFoods } from '../search';
 import { buildSummary, whatsappUrl, type SummaryLabels } from '../summary';
-import { canUseAiPhotos, coachTimeActive, coachUntilFrom, hasFeature, maxTier, resolveTier, tierFromEntitlements } from '../tiers';
+import { canUseAiPhotos, coachTimeActive, coachUntilFrom, hasFeature, maxTier, resolveTier, tierFromEntitlements } from '../access';
 import type { Profile } from '../types';
 import { calculatedGoalsProblem, GOAL_LIMITS, goalOutOfRange, sanitizeGoals } from '../validate';
 import { cmToFtIn, displayWeight, ftInToCm, inputWeightToKg, kgToLb, parseDecimal } from '../units';

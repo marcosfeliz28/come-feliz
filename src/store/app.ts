@@ -8,7 +8,7 @@ import { calculateGoals } from '../lib/nutrition';
 import { sanitizeStartTab, type StartTab } from '../lib/plans';
 import { sanitizeProteinSplit, type ProteinSplit } from '../lib/proteinSplit';
 import type { QuietHours, WaterEvery } from '../lib/reminderPlan';
-import { resolveTier } from '../lib/tiers';
+import { resolveTier } from '../lib/access';
 import type { AccessService } from '../lib/access';
 import type { CreditSources } from '../lib/creditSources';
 import { ENTITLEMENT_IDS } from '../lib/serviceCatalog';

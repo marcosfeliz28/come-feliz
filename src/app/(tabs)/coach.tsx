@@ -27,7 +27,7 @@ import { planDueKey } from '../../lib/planDelivery';
 import { planCoachKey, planFormTooOldKey, planRenewalKey } from '../../lib/planSyncRunner';
 import { COACHES, maybeCoachId, teamNames, type CoachId } from '../../lib/coaches';
 import { productKind } from '../../lib/plans';
-import { coachTimeActive } from '../../lib/tiers';
+import { coachTimeActive } from '../../lib/access';
 import { useAccess } from '../../store/access';
 import { useApp } from '../../store/app';
 import { relief } from '../../lib/relief';

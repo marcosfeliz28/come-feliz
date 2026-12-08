@@ -26,7 +26,7 @@ import { getAppUserId, refreshPurchases } from '../lib/purchases';
 import { type AiRow, initialRows } from '../lib/aiRows';
 import { refreshCredits } from '../lib/credits';
 import { creditSourceParts } from '../lib/creditSources';
-import { canUseAiPhotos } from '../lib/tiers';
+import { canUseAiPhotos } from '../lib/access';
 import { MEAL_TYPES, type MealType } from '../lib/types';
 import { aiConsentIsCurrent, aiConsentNow, newAiConsent } from '../lib/aiConsent';
 import { compressForAnalysis, resizeTarget, SERVER_MAX_BASE64_CHARS } from '../lib/photoCompress';

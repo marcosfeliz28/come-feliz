@@ -155,7 +155,7 @@ Come Feliz does not replace the advice of a doctor or dietitian. Nutrition value
 | «Anota tus series y arma tus rutinas» | **[VERIFICAR]**: depende de que apruebes la lista propia de ejercicios para la tienda. Si no, **borra esa línea**. No decir «biblioteca», «videos» ni un número de ejercicios | `src/app/(tabs)/training.tsx`, `docs/HANDOFF.md` |
 | «Modo Avanzado… fotos de progreso que se quedan solo en tu teléfono» | Las fotos no salen del teléfono salvo que la persona las comparta | `docs/PRIVACIDAD.md` §1; `es.ts` `privacyInfo.stay3` |
 | «sin cuenta» | Es cierto: la cuenta vinculada es opcional y solo sirve para recuperar compras | `es.ts` `account.body` |
-| «Resumen de tus últimos 7 días» | El historial gratis es de 7 días (`FREE_HISTORY_DAYS`) | `src/config.ts` |
+| «Resumen de tus últimos 7 días» | Progreso enseña las tarjetas de los últimos 7 días; el diario es gratis y sin límite de días (la constante `FREE_HISTORY_DAYS` se borró por no usarse, L3-50) | `src/app/(tabs)/progress.tsx` |
 | «Libras y pies, o kilos y centímetros» | Confirmado: el perfil ofrece `imperial` y `metric`, cambia los campos de estatura y muestra el peso en lb o kg | `src/components/ProfileForm.tsx`; `es.ts` `profile.imperial`, `profile.metric` |
 | Cierre de salud | Es el texto de la app (`onboarding.disclaimer`) más una frase de prudencia. Una sola vez, sin repetir | `es.ts` `onboarding.disclaimer` |
 
