@@ -105,3 +105,14 @@ En la Biblioteca, el texto guía «Nombre del ejercicio o músculo» se corta a 
 - **9. Enlace roto:**
   - `adb shell am start -a android.intent.action.VIEW -d "comefeliz-qa://no-existe"` muestra «No disponible» con «Atrás» e «Ir a Inicio». Atrás volvió a la pantalla anterior (Coach). Ver `despues/no-disponible.jpg`.
   - Sin `-a`, Android no entrega el enlace y solo trae la app al frente. Para probarlo hay que usar `-a VIEW`.
+
+## Complemento: galería del agente E (emulador, candidata-20)
+
+La galería completa de 68 pantallas está en `docs/QA_54_GALERIA.md` y en `assets/ui/qa/encargo-54/galeria/`. Además de lo anterior, encontró esto:
+
+- **Registrar comida sigue distinto en claro y en oscuro.** El ZTE no lo revisó, porque no estaba entre las tres pantallas del punto 2.
+- **Los títulos de sección de la pantalla Alimento siguen en gris**, no en verde.
+- **En Registrar entrenamiento, el chip «Buscar» hace lo mismo que la caja de búsqueda.**
+- **Perfil y Macros redondean distinto:** Perfil dice «Estatura 5 pies 9 pulg.» y Macros dice «Altura 5 ft 8.9 in». No coinciden ni la palabra ni el redondeo.
+- **El texto de fuentes al pie de Ajustes sigue siendo largo.**
+- **En el emulador, el campo «Peso» de la bienvenida duplicó el último dígito** (79 pasó a 799). Hay que comprobarlo en el ZTE: lo hará el encargo 51.
