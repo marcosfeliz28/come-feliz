@@ -7,7 +7,7 @@
 | Modelo | Recuperado | Qué sigue |
 |---|---:|---|
 | [Gemini, conversación única](https://gemini.google.com/u/1/app/3fee374819db5a9d) | **180/220**, B01–B18 verificados en GitHub | B19 (181–190) solicitado. Luego B20 (191–200), B21 (CF-01–CF-20) y cierre. No mandar «sigue» si está generando. |
-| [DeepSeek, estado de las siete conversaciones](https://github.com/marcosfeliz28/come-feliz/blob/5b1186a64e25f890e9d9bf23891ed1ffcd5a7c50/docs/entregas-dot/AUDITORIA-440-2026-12-08/DEEPSEEK-ESTADO.md) | **0/220** | La interfaz mostró «Send failed. Try again later.» en las siete; antes pidió CAPTCHA. No es una contestación del modelo ni prueba de un problema de los adjuntos. La causa exacta no está confirmada. |
+| [DeepSeek, estado de las siete conversaciones](https://github.com/marcosfeliz28/come-feliz/blob/5b1186a64e25f890e9d9bf23891ed1ffcd5a7c50/docs/entregas-dot/AUDITORIA-440-2026-12-08/DEEPSEEK-ESTADO.md) | **0/220** | La interfaz mostró «Send failed. Try again later.» en las siete; antes pidió CAPTCHA. No es una contestación del modelo ni prueba de un problema de los adjuntos. La causa exacta no está confirmada. **Seguimiento posterior:** con sesión iniciada, el enlace D1 redirigió a inicio; la solicitud anterior no apareció y no había botón de reintento. No reenviamos nada; no se comprobó esa misma redirección en D2–D7. |
 
 [Respuestas íntegras de Gemini al corte (B01–B18)](https://github.com/marcosfeliz28/come-feliz/tree/c9e4a68ebee6512320a36dde809eea213e191e6b/docs/entregas-dot/AUDITORIA-440-2026-12-08/) · [Anexo de fuentes oficiales B16](https://github.com/marcosfeliz28/come-feliz/blob/6ce0e0c1a7914403d7255530b0fe230b47b3c23f/docs/entregas-dot/AUDITORIA-440-2026-12-08/DOT-ANEXO-FUENTES-B16.md).
 
@@ -21,7 +21,7 @@ Mantener la conversación única. Si Gemini menciona competencia sin consultar f
 
 ## DeepSeek: recupera primero **un solo grupo**
 
-1. Abre [D1](https://chat.deepseek.com/a/chat/s/e8ceab29-da0c-4e4f-94d4-e47712b78df8) en la cuenta donde se abrió. Si aparece «Reintentar» en el mensaje fallido confirmado y el servicio no pide esperar, usa ese control **una vez** y no vuelvas a pegar el mismo encargo. Si no existe control o vuelve a fallar, detente y conserva la hora y el error; no abras siete chats nuevos ni atribuyas el error al código.
+1. Abre [D1](https://chat.deepseek.com/a/chat/s/e8ceab29-da0c-4e4f-94d4-e47712b78df8) en la cuenta donde se abrió. Si aparece «Reintentar» en el mensaje fallido confirmado y el servicio no pide esperar, usa ese control **una vez** y no vuelvas a pegar el mismo encargo. Si no existe control, el enlace vuelve a inicio o vuelve a fallar, detente y conserva la hora y el error; no abras siete chats nuevos ni atribuyas el error al código.
 2. Si la conversación acepta texto pero no queda claro qué adjuntos leyó, usa el diagnóstico de abajo **en ese mismo grupo**. Solo cuando D1 responda, continúa un grupo a la vez. Si un grupo pierde contexto y hace falta adjuntar de nuevo, usa el prompt D# y únicamente sus archivos filtrados.
 3. Extrae el ZIP antes de subir archivos. Añade `CONTEXTO-Y-DECISION-440.md` a cada grupo y pega el texto del `DEEPSEEK-D#.txt` que corresponda. No subas todo el repositorio, credenciales, información de clientes ni los siete grupos de golpe. `TODO-EN-UNO.md` es para Gemini; no para DeepSeek.
 
