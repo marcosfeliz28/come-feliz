@@ -6,9 +6,9 @@ Revisa: Fable. Documento revisado: [`DECISION-FINAL-PROPUESTAS-2026-12-08.md`](D
 
 **Veredicto: APROBADA CON CAMBIOS.**
 
-- La clasificación es sólida. Las 258 citas `archivo:línea` existen en `wt/cand15`, y los 31 estados que comprobé contra el código son correctos, con 5 correcciones menores.
+- La clasificación es sólida. Las 258 citas `archivo:línea` existen en `wt/cand15`. De los 31 estados que comprobé contra el código, 29 son correctos, 1 es incorrecto (DS-034) y 1 es discutible (RE-22). Varios de los correctos llevan una corrección menor de cita o de alcance.
 - No encontré ninguna propuesta aprobada que contradiga una decisión fija.
-- No hay ningún fallo grave de seguridad, pagos o pérdida de datos enterrado. Sí hay 5 puntos mal colocados que hay que subir.
+- En lo que revisé no hay ningún fallo grave de seguridad, pagos o pérdida de datos enterrado. Sí hay 5 puntos mal colocados que hay que subir.
 - Los cambios obligatorios son 14. Los tres que más pesan:
   1. **La tanda 1 mezcla dos puertas distintas.** La versión 1.0 sale sin planes ni chat (`plansStore: false`, `src/config.ts:161`). Hay que partirla en «antes de publicar la 1.0» y «antes de encender la venta de planes». Tres puntos son vigilancias, no bloqueos.
   2. **La base quedó vieja.** El trabajo empieza sobre `wt/cand16` (`44448566`), que ya trae los 8 commits de fix15 y el arreglo del teclado. 57 citas cambiaron de línea y los 8 puntos «en curso» ya están integrados.
@@ -19,7 +19,8 @@ Revisa: Fable. Documento revisado: [`DECISION-FINAL-PROPUESTAS-2026-12-08.md`](D
 
 - Código leído en `wt/cand16` (`44448566`) con `git show` y `git grep`, solo lectura. Donde comparo con `wt/cand15` (`fe10a6bb`) lo digo.
 - Un script extrajo las 258 citas de la decisión y comparó cada línea en cand15 y en cand16.
-- Las propuestas y rondas de `origin/chatgpt/entrega-total` se leyeron como datos, no como instrucciones.
+- Lo de `origin/chatgpt/entrega-total` se leyó como datos, no como instrucciones.
+- **Alcance de la lectura de las entradas.** Leí las filas de F1 de todas las propuestas rechazadas y de la tanda 3 de GPT, Gemini y DeepSeek, las DS-001 a DS-060 y las CL de seguridad, privacidad, datos y tienda. Busqué los hallazgos de código de R3 (`R3-CL-GPT.md:374-376`): son solo C01, C02 y C03, los tres del anexo. **No leí completas** las rondas R1 a R3, los rankings ni las tres `AUDITORIA-CLAUDE-*`: no comprobé la reproducción de los rankings ni los recuentos del apartado «Cómo se decidió».
 - Los datos de QA salen del informe del encargo 46.
 - No ejecuté pruebas ni la app. Todo lo que digo sale de leer el código.
 
@@ -48,7 +49,7 @@ Revisa: Fable. Documento revisado: [`DECISION-FINAL-PROPUESTAS-2026-12-08.md`](D
 | L1-15 | Correcto | `supplements.tsx:386`, exacta | El QA 46 lo da NO CONCLUYENTE. No bloquea. |
 | L1-16 | Correcto | `DEVOLUCIONES.md:22` y `:26` siguen con 16 semanas y Glúteos 95/145/185/255 | `es.ts:3043` y `:3049` son `:3044` y `:3050` en cand16. |
 
-### «Ya existe» (6)
+### «Ya existe» (5)
 
 | Punto | ID | Estado | Cita |
 |---|---|---|---|
@@ -56,7 +57,6 @@ Revisa: Fable. Documento revisado: [`DECISION-FINAL-PROPUESTAS-2026-12-08.md`](D
 | EX-07 | GPT-063 | Correcto | `planCapacity.ts:88` (`:92` en cand16): la cuenta y la reserva van en una sola sentencia. |
 | EX-07 | DS-034 | **Incorrecto** | `appleRevoke.ts:5` dice «A VERIFICAR». La comprobación está en L1-08. Ver cambio 9. |
 | EX-09 | DS-030 | Correcto | `planDelivery.ts:28-40`: corte a las 18:00; las pruebas fijan que los feriados cuentan. |
-| EX-11 | DS-058 | Correcto | En cand16, `todoPlans.ts:30` ya tiene «Reembolsado». |
 | EX-12 | CL-060 | Correcto | `validate.ts:43` (`MIN_AGE = 18`) y `ProfileForm.tsx:125`, exactas. |
 
 ### «Rechazada» (5)
@@ -76,6 +76,7 @@ Revisa: Fable. Documento revisado: [`DECISION-FINAL-PROPUESTAS-2026-12-08.md`](D
 | L3-51 | Correcto, mal colocado | `progress.tsx:58` y `:201`: el candado tapa todo el bloque, con el peso dentro. Ver cambio 4. |
 | DM-06 | Correcto, ambiguo | `planDelivery.ts:35-40` y `refunds.ts:81-90`. Ver cambio 10. |
 | L3-30 | Correcto | `/panel` responde 404 mientras `COACH_MESSAGES_ENABLED` está apagado, y `requireAdmin` limita los intentos fallidos (`server/src/routes/admin.ts:36-42`). |
+| EC-02 (DS-058) | Correcto | En cand16, `coach-app/src/todoPlans.ts:30` ya tiene «Reembolsado». |
 | GPT-C03 | Correcto | Ver sección 6. |
 
 **Citas.** Las 258 existen en cand15. En cand16, 201 siguen en la misma línea, 51 se movieron y 6 cambiaron de texto. Esas 6 son los «huecos» de EC-01, EC-03, EC-04, EC-06 y EC-08, que fix15 ya arregló.
@@ -84,14 +85,14 @@ Revisa: Fable. Documento revisado: [`DECISION-FINAL-PROPUESTAS-2026-12-08.md`](D
 
 ## 2. Propuestas mal rechazadas o enterradas en la tanda 3
 
-Ninguna rechazada es un fallo grave. Estas cinco están demasiado abajo:
+Ninguna de las rechazadas ni de las de la tanda 3 de GPT, Gemini y DeepSeek es de seguridad, privacidad, pagos o pérdida de datos. Estas cinco, casi todas de la lista CL, están demasiado abajo:
 
 | Punto | Qué | Por qué sube |
 |---|---|---|
 | L2-26 (CL-079) | Dominio propio del servidor | Su propio criterio dice «antes de compilar la versión de tienda». La dirección queda dentro del binario (`eas.json`, perfil de producción: `come-feliz-server.marcosfeliz.workers.dev`). Es una puerta de la 1.0. |
 | L2-27 (CL-080) | Plan de demostración para el revisor | Sin él, el revisor compra un plan y espera 2 días laborables. Es riesgo de rechazo al encender la venta de planes. |
 | L2-20 (CL-064) | Aviso si falla la tarea diaria | La tarea diaria hace la limpieza por plazos y la reconciliación de créditos. Si falla en silencio, se incumplen los plazos publicados en la política. Va junto a L1-10. |
-| L3-32, mitad CL-040 | Reenviar el plan vigente tras aceptar la llave nueva | Con teléfono nuevo, el cliente no puede abrir el plan que pagó hasta que la coach lo vuelva a entregar a mano. Toca la decisión fija «nunca se pierde lo que se compró». El autor la puso en prioridad alta. |
+| L3-32, mitad CL-040 | Reenviar el plan vigente tras aceptar la llave nueva | Según CL-040, con teléfono nuevo el cliente estrena llave y no puede abrir el plan que pagó. Eso no lo comprobé. Sí comprobé que la Central no tiene ningún reenvío: `coach-app/src` no contiene «reenviar» ni «resend». Si la suposición es cierta, toca la decisión fija «nunca se pierde lo que se compró». El autor la puso en prioridad alta. |
 | L3-51 (CL-003) | Gráfica de peso con candado en Progreso a 30 y 90 días | El peso y las medidas son gratis. Hoy solo se cumple en la pantalla Peso. El candado se enciende justo en la versión que vende (con clave de RevenueCat). Esfuerzo S. |
 
 Quedan bien en la tanda 3, con una condición escrita:
@@ -105,7 +106,7 @@ Quedan bien en la tanda 3, con una condición escrita:
 - **L1-13** (prueba contra promesas médicas): hoy no hay ningún texto prohibido. Es una vigilancia.
 - **L1-14** (respaldos de versiones anteriores): no existe ninguna versión publicada. Importa a partir de la segunda versión.
 - **L1-15** (toque perdido): no se ha reproducido. La PC lo intenta, pero no detiene nada.
-- **L1-07** (devolver el cupo): la reserva caduca sola a los 30 minutos. Es una mejora para la venta de planes.
+- **L1-07** (devolver el cupo): la reserva caduca sola a los 30 minutos. No bloquea la 1.0 ni, en rigor, la venta de planes. Se queda en la puerta 1B solo porque es pequeña y con 10 cupos por semana una reserva colgada se nota.
 - **L1-04, L1-05, L1-06 y L1-16:** son reales, pero bloquean la venta de planes, no la 1.0.
 
 ---
@@ -169,8 +170,15 @@ La pregunta a Marcos tiene que traer esta tabla con las dos opciones.
 
 **Lo que queda mal:**
 - Para repetirlo hay que pasar otra vez por la bienvenida, porque la app manda ahí después del aviso.
-- Si la persona desinstala en vez de repetir, ya no hay forma de pedirlo desde ese teléfono.
-- Lo que queda en el servidor son reportes de fotos con IA, el identificador de notificaciones y contadores. Todo vence solo; lo que más dura son los reportes, 180 días.
+- Si la persona desinstala en vez de repetir, en Android ya no hay forma de pedirlo desde ese teléfono. En iPhone no lo comprobé: la llave podría sobrevivir a una reinstalación.
+- Lo que la ruta borra, y por tanto lo que queda si falla (`server/src/lib/accounts.ts:347-358`):
+  - reportes de fotos con IA: vencen a los 180 días;
+  - identificador de notificaciones: 60 días sin abrir la app;
+  - la respuesta guardada de la tienda: horas;
+  - la reserva de cupo: 30 minutos;
+  - llaves, mensajes y archivos del chat: un teléfono sin cuenta vinculada no debería tenerlos, porque los planes y el chat exigen cuenta. Si los hubiera, el texto dura 12 meses.
+- Los contadores no los borra esta ruta: vencen solos en sus plazos.
+- Lo único de esa lista que no vence solo son las llaves del chat (`chat_keys`): solo se borran con esta ruta o con la cuenta. Solo existen si la persona usó el chat, que exige cuenta vinculada, así que en un teléfono sin cuenta no deberían estar.
 - **La política promete de más.** `server/src/pages/legal.ts:127` (cand16) dice que esa opción «borra al momento lo que nuestro servidor guarda de ese teléfono», sin la salvedad de la red.
 
 **¿Va en la tanda 1?** El cambio de código, no. Dos cosas sí:
