@@ -104,6 +104,19 @@ Archivo de continuidad: si la conversación se compacta, leer esto primero.
   - las plantillas de la Central no filtran por línea;
   - Hoy espera las estadísticas antes de mostrar el diario.
 
+- **wt/fix15 unido a wt/cand11** (cbc0e0c6), pendiente de publicar en la candidata-16:
+  - PDF del plan guardado mientras dura el servicio;
+  - «Reembolsados» en la Central;
+  - registro de acciones (migración 0024, aplicarla ANTES del Worker);
+  - privacidad y /delete-account;
+  - documentos de tienda con los 14 SKUs y el tipo de producto;
+  - plantillas por línea;
+  - Hoy abre primero el diario;
+  - vocabulario y formato de % unificados.
+- **Encargo 46: PASA** (memoria sin reiniciar, Registrar comida). El fallo del teclado en «anotar serie» se arregla en wt/teclado. **46-A:** 0 enlaces rotos.
+- **Decisión final de las 400 propuestas:** la hace un agente (docs/DECISION-FINAL-PROPUESTAS-2026-12-08.md) y después la revisa Fable.
+- **Pendiente fuera de alcance:** TIENDAS.md y PUBLICAR.md con el catálogo viejo; los planes terminados no están en TODO_GROUPS.
+
 ## Siguiente
 1. Esperar `docs/QA_ENCARGO_45.md` en `origin/claude/pc-android-qa-20`. Clave: si la app ya no se cierra con el PDF y el selector, y si compila el Kotlin del plugin.
 2. Si el 45 pasa: desplegar el servidor (aprobado por Marcos, «HAZLO») con checklist y rollback: migraciones 0020–0022, después el Worker y después la Central.
