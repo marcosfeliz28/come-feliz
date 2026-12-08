@@ -47,15 +47,38 @@ if (__DEV__ && !API_URL && (process.env.EXPO_PUBLIC_API_URL ?? '').trim()) {
   console.warn('EXPO_PUBLIC_API_URL is not an https:// address: the app makes no server calls.');
 }
 
-export const LEGAL_URLS = {
-  privacy: (lang: string) => `${API_URL}/privacy${lang === 'en' ? '?lang=en' : ''}`,
-  terms: (lang: string) => `${API_URL}/terms${lang === 'en' ? '?lang=en' : ''}`,
-  support: (lang: string) => `${API_URL}/support${lang === 'en' ? '?lang=en' : ''}`,
-  /** Sources and licences of the food data (Open Food Facts asks for it). */
-  data: (lang: string) => `${API_URL}/data${lang === 'en' ? '?lang=en' : ''}`,
-  /** How to delete the account on the server, with or without the app (server/src/pages/legal.ts). */
-  deleteAccount: (lang: string) => `${API_URL}/delete-account${lang === 'en' ? '?lang=en' : ''}`,
-};
+/**
+ * The published server, where the public legal pages live (privacy, terms, support, data sources, account deletion): the same
+ * address eas.json gives the store, preview and development builds (src/lib/__tests__/easConfig.test.ts checks it).
+ */
+export const PUBLISHED_SERVER_URL = 'https://come-feliz-server.marcosfeliz.workers.dev';
+
+/**
+ * Base address of the legal pages. They are public web pages opened in the browser, not calls of the app, so a build without a
+ * server address (the isolated QA app keeps EXPO_PUBLIC_API_URL empty on purpose) still opens them from the published server
+ * instead of showing «No se pudo abrir la página» (audit of 8 Dec 2026, A15: 9 dead taps in QA). With a server address the
+ * pages come from it, exactly as before.
+ */
+export function legalBaseUrl(apiUrl: string): string {
+  return apiUrl || PUBLISHED_SERVER_URL;
+}
+export const LEGAL_BASE_URL = legalBaseUrl(API_URL);
+
+/** The legal pages for a base address and language (`?lang=en` in English). Pure, for tests; the app uses LEGAL_URLS. */
+export function legalUrls(base: string) {
+  const page = (path: string) => (lang: string) => `${base}/${path}${lang === 'en' ? '?lang=en' : ''}`;
+  return {
+    privacy: page('privacy'),
+    terms: page('terms'),
+    support: page('support'),
+    /** Sources and licences of the food data (Open Food Facts asks for it). */
+    data: page('data'),
+    /** How to delete the account on the server, with or without the app (server/src/pages/legal.ts). */
+    deleteAccount: page('delete-account'),
+  };
+}
+
+export const LEGAL_URLS = legalUrls(LEGAL_BASE_URL);
 
 export const REVENUECAT = {
   apiKey:
