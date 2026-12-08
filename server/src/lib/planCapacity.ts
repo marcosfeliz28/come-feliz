@@ -7,6 +7,7 @@
  * this week (test purchases left out) + slots other clients hold right now. A hold is released when the purchase becomes a
  * service (refreshPlanPurchases) or when it expires.
  */
+import { auditPlanLimit } from "./centralAudit";
 import { productInfo } from "./plans";
 
 export const DEFAULT_WEEKLY_PLAN_LIMIT = 10;
@@ -35,11 +36,14 @@ export async function weeklyPlanLimit(db: D1Database): Promise<number> {
   return isPlanLimit(n) ? n : DEFAULT_WEEKLY_PLAN_LIMIT;
 }
 
+/** Changes the weekly limit, with its record in the Central's audit (migration 0024) in the same transaction. */
 export async function setWeeklyPlanLimit(db: D1Database, limit: number, now: number): Promise<void> {
-  await db
-    .prepare("INSERT INTO coach_settings (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
-    .bind(LIMIT_KEY, String(limit), now)
-    .run();
+  await db.batch([
+    auditPlanLimit(db, LIMIT_KEY, limit, now),
+    db
+      .prepare("INSERT INTO coach_settings (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
+      .bind(LIMIT_KEY, String(limit), now),
+  ]);
 }
 
 export interface Capacity {

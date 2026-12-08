@@ -5,6 +5,7 @@
  * data back. docs/FASE_B.md.
  */
 import { bytesToBase64Url } from "./base64url";
+import { auditReaskForm, auditRefunds } from "./centralAudit";
 import { randomBytes } from "./crypto";
 import {
   drDate,
@@ -147,8 +148,11 @@ export async function reaskMissingRenewalForms(db: D1Database, now: number, appU
   const moved: string[] = [];
   for (const r of rows) {
     if ((await intakeOwner(db, r.id)) !== null) continue;
-    const res = await db.prepare("UPDATE plan_services SET state = 'form_pending', updated_at = ? WHERE id = ? AND state = 'in_review'").bind(now, r.id).run();
-    if ((res.meta.changes ?? 0) > 0) moved.push(r.id);
+    const [, res] = await db.batch([
+      auditReaskForm(db, r.id, now),
+      db.prepare("UPDATE plan_services SET state = 'form_pending', updated_at = ? WHERE id = ? AND state = 'in_review'").bind(now, r.id),
+    ]);
+    if ((res!.meta.changes ?? 0) > 0) moved.push(r.id);
   }
   return moved;
 }
@@ -240,14 +244,17 @@ export async function ensureServices(db: D1Database, appUserId: string, now: num
 
 /** A refunded purchase ends its service (the diary on the phone is never touched). */
 export async function applyRefunds(db: D1Database, appUserId: string, now: number): Promise<void> {
-  await db
-    .prepare(
-      `UPDATE plan_services SET state = 'refunded', updated_at = ?
-       WHERE app_user_id = ? AND state NOT IN ('refunded', 'deleted')
-         AND purchase_key IN (SELECT purchase_key FROM plan_purchases WHERE refunded_at IS NOT NULL)`,
-    )
-    .bind(now, appUserId)
-    .run();
+  // The plans it ends are recorded in the Central's audit (migration 0024) in the same transaction.
+  await db.batch([
+    auditRefunds(db, appUserId, now),
+    db
+      .prepare(
+        `UPDATE plan_services SET state = 'refunded', updated_at = ?
+         WHERE app_user_id = ? AND state NOT IN ('refunded', 'deleted')
+           AND purchase_key IN (SELECT purchase_key FROM plan_purchases WHERE refunded_at IS NOT NULL)`,
+      )
+      .bind(now, appUserId),
+  ]);
 }
 
 /**

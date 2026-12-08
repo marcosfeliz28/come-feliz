@@ -35,6 +35,7 @@ const CHANNELS = [
   'services:status',
   'services:previewPdf',
   'services:setCoach',
+  'services:history',
   'services:planLimit',
   'settings:coachFilter',
   'assistant:settings',

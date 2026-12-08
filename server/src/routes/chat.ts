@@ -54,6 +54,7 @@ import {
   SERVICE_ID,
   verifyCoachRequest,
 } from "../lib/chat";
+import { auditPlanVersion } from "../lib/centralAudit";
 import { attendingCoach, coachFullName } from "../lib/coaches";
 import { hourBucket } from "../lib/dates";
 import { HttpError, isRecord, json, rateLimited, readBodyLimited } from "../lib/http";
@@ -526,6 +527,8 @@ async function putNextVersion(db: D1Database, id: string, from: number, kind: st
       .prepare("UPDATE coach_plans SET kind = ?, box = ?, bytes = ?, updated_at = ?, version = ?, service_id = COALESCE(?, service_id) WHERE id = ? AND version = ? AND deleted_at IS NULL")
       .bind(kind, text, text.length, now, from + 1, serviceId, id, from),
     db.prepare(copy).bind(id, from + 1),
+    // The Central's audit (migration 0024): only if this batch made the new version.
+    auditPlanVersion(db, id, from, from + 1, now),
   ]);
   return (res[1]?.meta.changes ?? 0) === 1;
 }

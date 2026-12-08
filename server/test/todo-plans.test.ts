@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { CoachClient, createCoachKeys } from "../../coach-app/src/core";
-import { byUrgency, CHANGES_MAX, cleanDraft, cleanDrafts, DRAFT_LIMITS, draftHasContent, draftToPlan, emptyDraft, groupServices, intakeLocale, planProblem, planToDraft, productLabel, refundedNote, renewalChain, SERVICE_STATE_NAMES, templateToDraft, todoCountdown, versionDraftToPlan, type PlanDraft } from "../../coach-app/src/todoPlans";
+import { auditLine, byUrgency, CHANGES_MAX, cleanDraft, cleanDrafts, DRAFT_LIMITS, draftHasContent, draftToPlan, emptyDraft, groupServices, intakeLocale, planProblem, planToDraft, productLabel, refundedNote, renewalChain, SERVICE_STATE_NAMES, templateToDraft, todoCountdown, versionDraftToPlan, type PlanDraft } from "../../coach-app/src/todoPlans";
 import { canonicalOwnId, exerciseNameIndex } from "../../src/lib/ownExercises";
 import { PLAN_TEMPLATE_IDS, planTemplate } from "../../src/lib/planTemplates";
 import { provisionalQuestions } from "../../src/lib/intakeQuestions";
@@ -52,6 +52,17 @@ describe("Planes por hacer: the list", () => {
     expect(refundedNote("refunded", true)).toMatch(/borrador/);
     expect(refundedNote("refunded", false)).toMatch(/Reembolsado/);
     expect(refundedNote("in_review", true)).toBeNull();
+  });
+
+  it("writes each line of a plan's history (Central audit) in Spanish", () => {
+    expect(auditLine({ action: "state", from: "in_review", to: "delivered", coach: "marcos", at: 1 })).toBe("Entregado (antes: Por preparar)");
+    expect(auditLine({ action: "state", from: "in_review", to: "not_viable", coach: "marcos", at: 1 })).toBe("No viable (antes: Por preparar)");
+    expect(auditLine({ action: "coach", from: "marcos", to: "genesis", coach: "genesis", at: 1 })).toBe("Atiende Génesis (antes: Marcos)");
+    expect(auditLine({ action: "plan_version", from: "1", to: "2", coach: "marcos", at: 1 })).toBe("Versión 2 entregada (antes: 1)");
+    expect(auditLine({ action: "plan_limit", from: null, to: "12", coach: null, at: 1 })).toBe("Cupo semanal: 12 (antes: 10 por defecto)");
+    expect(auditLine({ action: "plan_limit", from: "12", to: "8", coach: null, at: 1 })).toBe("Cupo semanal: 8 (antes: 12)");
+    expect(auditLine({ action: "state", from: "active", to: "refunded", coach: "marcos", source: "store", at: 1 })).toBe("Reembolsado (antes: Activo) · lo hizo la tienda (reembolso)");
+    expect(auditLine({ action: "state", from: "in_review", to: "form_pending", coach: "marcos", source: "server", at: 1 })).toMatch(/^Esperando el formulario \(antes: Por preparar\) · automático/);
   });
 
   it("names the plan type and its length from the catalogue (weeks for an unknown product)", () => {

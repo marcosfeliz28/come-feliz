@@ -62,7 +62,7 @@ import { handleAnalyzePhoto } from "./routes/analyze";
 import { handleCodeStatus, handleRedeemCode } from "./routes/coach";
 import { handleCoachMessage, handlePushRegister, handlePushUnregister } from "./routes/coachMessages";
 import { handleCredits } from "./routes/credits";
-import { handleCoachIntake, handleCoachPlanLimit, handleCoachServiceCoach, handleCoachServices, handleCoachServiceStatus, handlePlansIntake } from "./routes/intake";
+import { handleCoachIntake, handleCoachPlanLimit, handleCoachServiceCoach, handleCoachServiceHistory, handleCoachServices, handleCoachServiceStatus, handlePlansIntake } from "./routes/intake";
 import { handlePlansActivate, handlePlansDelete, handlePlansEvents, handlePlansPause, handlePlansCapacity, handlePlansResume, handlePlansSync } from "./routes/plans";
 import { handleCreateMessage, handleDeleteMessage, handleListMessages } from "./routes/panel";
 import { handleProduct } from "./routes/products";
@@ -170,6 +170,7 @@ const router = new Router<Env>()
   .post("/v1/coach-app/intake", (req, env) => handleCoachIntake(req, env))
   .post("/v1/coach-app/service-status", (req, env) => handleCoachServiceStatus(req, env))
   .post("/v1/coach-app/service-coach", (req, env) => handleCoachServiceCoach(req, env))
+  .post("/v1/coach-app/service-history", (req, env) => handleCoachServiceHistory(req, env))
   .post("/v1/coach-app/plan-limit", (req, env) => handleCoachPlanLimit(req, env))
   .post("/v1/coach-app/assistant/draft", (req, env) => handleAssistantDraft(req, env))
   .post("/v1/coach-app/assistant/summary", (req, env) => handleAssistantSummary(req, env))

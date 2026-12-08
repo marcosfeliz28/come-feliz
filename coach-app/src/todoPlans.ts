@@ -42,6 +42,34 @@ export const TODO_GROUPS = [
   { title: 'Reembolsados', states: ['refunded'] },
 ] as const;
 
+/** One row of the Central's audit (server migration 0024), as the server sends it. */
+export type AuditEntryView = { action: string; from: string | null; to: string | null; coach: string | null; source?: string; at: number };
+
+const COACH_FIRST: Readonly<Record<string, string>> = { marcos: 'Marcos', genesis: 'Génesis' };
+const stateName = (s: string | null) => (s ? (SERVICE_STATE_NAMES[s] ?? s) : '—');
+const coachName = (c: string | null) => (c ? (COACH_FIRST[c] ?? c) : '—');
+
+/**
+ * One line of a plan's history in the Central: «Entregado (antes: Por preparar)», «Reembolsado (antes: Activo) · lo hizo la
+ * tienda (reembolso)», «Atiende Génesis (antes: Marcos)»,
+ * «Versión 3 entregada (antes: 2)», «Cupo semanal: 12 (antes: 10 por defecto)». The coach is a label (one shared key).
+ */
+export function auditLine(e: AuditEntryView, defaultLimit = 10): string {
+  switch (e.action) {
+    case 'state':
+      // Not every state change is the Central's: a store refund, or the server asking a renewal for its form again.
+      return `${stateName(e.to)} (antes: ${stateName(e.from)})${e.source === 'store' ? ' · lo hizo la tienda (reembolso)' : e.source === 'server' ? ' · automático: falta el formulario' : ''}`;
+    case 'coach':
+      return `Atiende ${coachName(e.to)} (antes: ${coachName(e.from)})`;
+    case 'plan_version':
+      return `Versión ${e.to ?? '?'} entregada (antes: ${e.from ?? '?'})`;
+    case 'plan_limit':
+      return `Cupo semanal: ${e.to ?? '?'} (antes: ${e.from ?? `${defaultLimit} por defecto`})`;
+    default:
+      return e.action;
+  }
+}
+
 /** The note on a refunded plan's row: whether Marcos still had a draft for it (nothing to finish any more). */
 export function refundedNote(state: string, hasDraft: boolean): string | null {
   if (state !== 'refunded') return null;

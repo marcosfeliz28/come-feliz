@@ -122,6 +122,9 @@ export type OpenedMessage = Omit<WireMessage, 'box'> & {
 };
 
 /** A personalized plan purchase («Retos y planes», phase C): its state and whether the client sent the form. */
+/** One row of the Central's insert-only audit (server migration 0024): states, numbers and coach ids, never content. */
+export type AuditEntry = { seq: number; action: 'state' | 'plan_limit' | 'coach' | 'plan_version'; from: string | null; to: string | null; coach: string | null; source?: 'central' | 'store' | 'server'; at: number };
+
 export type CoachService = {
   id: string;
   client: string;
@@ -366,7 +369,7 @@ export class CoachClient {
   }
 
   /** The weekly limit on new coach plans (default 10): read it, or change it with `limit` (0–500). */
-  planLimit(limit?: number): Promise<{ limit: number; usedThisWeek: number; resetsAt: number }> {
+  planLimit(limit?: number): Promise<{ limit: number; usedThisWeek: number; resetsAt: number; history?: AuditEntry[] }> {
     return this.request('/v1/coach-app/plan-limit', limit === undefined ? {} : { limit });
   }
 
@@ -390,6 +393,11 @@ export class CoachClient {
   /** Who attends a plan (audit point 65): a label for the client and the Central's filter, not access. */
   setServiceCoach(serviceId: string, coach: CoachId) {
     return this.request<{ ok: boolean; coach: CoachId }>('/v1/coach-app/service-coach', { serviceId, coach });
+  }
+
+  /** What the Central did on one plan (insert-only record on the server, migration 0024), newest first. */
+  serviceHistory(serviceId: string): Promise<{ history: AuditEntry[] }> {
+    return this.request('/v1/coach-app/service-history', { serviceId });
   }
 
   setServiceStatus(serviceId: string, to: 'delivered' | 'not_viable') {

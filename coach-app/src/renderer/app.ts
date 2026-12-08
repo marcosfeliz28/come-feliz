@@ -13,7 +13,7 @@ import { type PlanContent } from '../../../src/lib/planContent';
 import { LEGACY_TEMPLATE_DAYS, TEMPLATE_DAYS } from '../../../src/lib/guideTemplate';
 import { TIP_MAX_CHARS } from '../../../src/lib/guideTips';
 import { COACH_IDS, COACHES, coachIdOf, filterByCoach, isCoachFilter, type CoachFilter, type CoachId } from '../../../src/lib/coaches';
-import { byUrgency, CHANGES_MAX, draftHasContent, draftToPlan, emptyDay, emptyDraft, groupServices, MEAL_NAMES as PLAN_MEALS, planProblem, refundedNote, planToDraft, productLabel, SERVICE_STATE_NAMES, todoCountdown, versionDraftToPlan, templateToDraft, type DayDraft, type LibraryExercise, type PlanDraft } from '../todoPlans';
+import { auditLine, byUrgency, CHANGES_MAX, draftHasContent, draftToPlan, emptyDay, emptyDraft, groupServices, MEAL_NAMES as PLAN_MEALS, planProblem, refundedNote, planToDraft, productLabel, SERVICE_STATE_NAMES, todoCountdown, versionDraftToPlan, templateToDraft, type AuditEntryView, type DayDraft, type LibraryExercise, type PlanDraft } from '../todoPlans';
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 type Central = { invoke<T>(channel: string, ...args: unknown[]): Promise<Result<T>>; onChanged(fn: () => void): void };
@@ -949,7 +949,7 @@ type TodoService = { id: string; client: string; product: string; state: string;
 /** A client's reto or tool/photo purchase, read-only (retos and tools per client, migration 0023). */
 type ClientPurchaseRow = { client: string; name: string | null; kind: 'reto' | 'tool'; label: string; state: string | null; purchasedAt: number; refunded: boolean; test: boolean };
 let todoPurchases: ClientPurchaseRow[] = [];
-let planLimit: { limit: number; usedThisWeek: number } | null = null;
+let planLimit: { limit: number; usedThisWeek: number; history?: AuditEntryView[] } | null = null;
 /** The language of each plan's PDF as Marcos picked it in this window (else the client's phone language). */
 const pdfLocales = new Map<string, 'es' | 'en'>();
 type TodoForm = { form: { items: { pregunta: string; respuesta: Answer | null }[]; confirmedAt: number }; updatedAt: number; locale?: 'es' | 'en' | null };
@@ -967,6 +967,8 @@ let todoNotice = '';
 /** Kept across redraws (the chat poll redraws every 30 s): the decrypted form, and the drafts Marcos is typing. */
 const todoForms = new Map<string, TodoForm | 'pending' | 'failed'>();
 const todoDrafts = new Map<string, PlanDraft>();
+/** Each plan's history (the server's insert-only record), read when the plan opens and again after any action. */
+const todoHistory = new Map<string, AuditEntryView[] | 'pending' | 'failed'>();
 /**
  * The drafts are kept on this PC, encrypted (drafts.bin, audit point 49): read once before the first editor opens, then
  * saved shortly after each change. If they could not be read, nothing is saved (an empty editor must never replace a
@@ -1028,6 +1030,8 @@ function todoButton(): HTMLElement {
 async function todoAction<T>(channel: string, ...args: unknown[]): Promise<T | null> {
   const r = await call<T>(channel, ...args);
   todoProblem = r === null ? error : '';
+  // What the action changed shows in the plan's history: read it again.
+  todoHistory.clear();
   return r;
 }
 
@@ -1092,7 +1096,7 @@ function planLimitControl(): HTMLElement[] {
   const save = el('button', { textContent: 'Guardar cupo' });
   save.onclick = async () => {
     const n = Number(input.value);
-    const r = await todoAction<{ limit: number; usedThisWeek: number }>('services:planLimit', n);
+    const r = await todoAction<{ limit: number; usedThisWeek: number; history?: AuditEntryView[] }>('services:planLimit', n);
     if (r) {
       planLimit = r;
       todoNotice = `Cupo semanal: ${r.limit} planes nuevos.`;
@@ -1103,6 +1107,9 @@ function planLimitControl(): HTMLElement[] {
     el('h2', { textContent: 'Cupo semanal de planes nuevos' }),
     el('p', { class: 'muted', textContent: `Esta semana: ${planLimit.usedThisWeek} de ${planLimit.limit}. Al llegar al cupo, la app muestra «Cupos de esta semana completos» y nadie puede pagar un plan hasta el lunes. Los retos no tienen cupo.` }),
     el('div', { class: 'row' }, input, save),
+    ...(planLimit.history?.length
+      ? [el('small', { class: 'muted', textContent: `Cambios: ${planLimit.history.slice(0, 3).map((e) => `${when(e.at)} · ${auditLine(e)}`).join(' · ')}` })]
+      : []),
   ];
 }
 
@@ -1164,7 +1171,7 @@ function servicePane(s: TodoService): HTMLElement {
     void renderMain();
   };
   const header = el('header', {}, el('h2', { textContent: `${productLabel(s.product, s.weeks)} · ${s.name ?? shortId(s.client)}` }), el('span', { class: 'muted', textContent: `${s.test ? 'Prueba (compra de prueba, no es un cliente real) · ' : ''}${SERVICE_STATE_NAMES[s.state] ?? s.state}` }), back);
-  const body = el('div', { class: 'log' }, el('p', { class: 'muted', role: 'status', textContent: todoNotice }), coachPicker(s), formCard(s));
+  const body = el('div', { class: 'log' }, el('p', { class: 'muted', role: 'status', textContent: todoNotice }), coachPicker(s), formCard(s), historyCard(s));
   const buttons: HTMLElement[] = [];
   if (s.state === 'in_review') {
     const due = dueLine(s);
@@ -1376,6 +1383,31 @@ function formCard(s: TodoService): HTMLElement {
     el('small', { class: 'muted', textContent: `Aceptó el aviso de salud el ${when(cached.form.confirmedAt)} · enviado ${when(cached.updatedAt)}` }),
     table,
   );
+}
+
+/** How many history lines a plan shows: a short history, the newest first. */
+const HISTORY_SHOWN = 8;
+
+/** What the Central did on this plan (Entregar, No viable, coach, versions), newest first: read-only, short. */
+function historyCard(s: TodoService): HTMLElement {
+  const cached = todoHistory.get(s.id);
+  if (cached === undefined) {
+    todoHistory.set(s.id, 'pending');
+    void call<{ history: AuditEntryView[] }>('services:history', s.id).then((r) => {
+      todoHistory.set(s.id, r ? r.history : 'failed');
+      void renderMain();
+    });
+  }
+  const box = el('div', { class: 'msg wide' }, el('strong', { textContent: '🕘 Historial' }));
+  if (cached === undefined || cached === 'pending') box.append(el('p', { class: 'muted', textContent: 'Cargando el historial…' }));
+  else if (cached === 'failed') box.append(el('p', { class: 'error', textContent: 'No se pudo cargar el historial de este plan.' }));
+  else if (!cached.length) box.append(el('p', { class: 'muted', textContent: 'Todavía no hay cambios registrados.' }));
+  else {
+    const list = el('ul', {});
+    for (const e of cached.slice(0, HISTORY_SHOWN)) list.append(el('li', { textContent: `${when(e.at)} · ${auditLine(e)}${e.coach && e.action !== 'coach' ? ` · atiende ${COACHES[coachIdOf(e.coach)].first}` : ''}` }));
+    box.append(list);
+  }
+  return box;
 }
 
 /** The plan as plain text: title, weeks, notes, and each day with its meals and its routine. */

@@ -20,12 +20,15 @@
  *     to: "delivered" | "not_viable", only from «in_review» (src/lib/planService.ts, the server's steps)
  *   POST /v1/coach-app/service-coach { serviceId, coach }         → { ok, coach }
  *     who attends a personalized plan: "marcos" | "genesis" (docs/DISENO-DOS-COACHES.md). Any state but «deleted».
+ *   POST /v1/coach-app/service-history { serviceId }              → { history }
+ *     what the Central did on that plan (state changes, coach, new versions), newest first; insert-only (migration 0024)
  *
  * The notice to the client carries no content. Nothing identifying is logged.
  */
 import type { Env } from "../env";
 import { plansEnabled } from "../env";
 import { parseBox, SERVICE_ID } from "../lib/chat";
+import { auditCoachChange, auditStateChange, planLimitHistory, serviceHistory } from "../lib/centralAudit";
 import { coachIdOf, isCoachId } from "../lib/coaches";
 import { hourBucket } from "../lib/dates";
 import { HttpError, isRecord, json, rateLimited, readJsonBody } from "../lib/http";
@@ -287,10 +290,12 @@ export async function handleCoachServiceStatus(request: Request, env: Env, deps:
     const plan = await env.DB.prepare("SELECT 1 AS one FROM coach_plans WHERE service_id = ? AND deleted_at IS NULL LIMIT 1").bind(id).first<{ one: number }>();
     if (!plan) throw new HttpError(409, "plan_missing", "Primero envía el plan de este cliente.");
   }
-  const moved = await env.DB.prepare("UPDATE plan_services SET state = ?, updated_at = ? WHERE id = ? AND state = 'in_review'")
-    .bind(to, c.now, id)
-    .run();
-  if ((moved.meta.changes ?? 0) === 0) throw new HttpError(409, "wrong_state", "Este plan no se puede cambiar a ese estado.", { state: s.state });
+  // The record of the Central's action (migration 0024) goes in the same transaction, on the same condition.
+  const [, moved] = await env.DB.batch([
+    auditStateChange(env.DB, id, "in_review", to, c.now),
+    env.DB.prepare("UPDATE plan_services SET state = ?, updated_at = ? WHERE id = ? AND state = 'in_review'").bind(to, c.now, id),
+  ]);
+  if ((moved!.meta.changes ?? 0) === 0) throw new HttpError(409, "wrong_state", "Este plan no se puede cambiar a ese estado.", { state: s.state });
   // The notice says that a plan arrived or was answered, never what is in it.
   const notified = await notifyClient(env, s.app_user_id, deps.fetchImpl ?? fetch, to === "delivered" ? "plan" : "status");
   return json({ ok: true, state: to, notified });
@@ -305,10 +310,11 @@ export async function handleCoachServiceCoach(request: Request, env: Env, deps: 
   const id = serviceIdFromCoach(c.body);
   const coach = c.body.coach;
   if (!isCoachId(coach)) throw new HttpError(400, "bad_request", "Coach no válido.");
-  const moved = await env.DB.prepare("UPDATE plan_services SET coach = ?, updated_at = ? WHERE id = ? AND kind = 'plan' AND state <> 'deleted'")
-    .bind(coach, c.now, id)
-    .run();
-  if ((moved.meta.changes ?? 0) === 0) throw new HttpError(404, "not_found", "No encontramos ese plan.");
+  const [, moved] = await env.DB.batch([
+    auditCoachChange(env.DB, id, coach, c.now),
+    env.DB.prepare("UPDATE plan_services SET coach = ?, updated_at = ? WHERE id = ? AND kind = 'plan' AND state <> 'deleted'").bind(coach, c.now, id),
+  ]);
+  if ((moved!.meta.changes ?? 0) === 0) throw new HttpError(404, "not_found", "No encontramos ese plan.");
   return json({ ok: true, coach });
 }
 
@@ -329,5 +335,15 @@ export async function handleCoachPlanLimit(request: Request, env: Env, deps: Cha
   )
     .bind(start, end)
     .first<{ n: number }>();
-  return json({ limit: await weeklyPlanLimit(env.DB), usedThisWeek: created?.n ?? 0, resetsAt: end });
+  return json({ limit: await weeklyPlanLimit(env.DB), usedThisWeek: created?.n ?? 0, resetsAt: end, history: await planLimitHistory(env.DB) });
+}
+
+/**
+ * POST /v1/coach-app/service-history { serviceId } → { history: [{ seq, action, from, to, coach, source, at }] }, newest first: what
+ * the Central did on one plan (migration 0024, read-only). There is no route that changes or deletes these rows.
+ */
+export async function handleCoachServiceHistory(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
+  const c = await coachGate(request, env, deps, SMALL_BODY_BYTES);
+  const id = serviceIdFromCoach(c.body);
+  return json({ history: await serviceHistory(env.DB, id) });
 }

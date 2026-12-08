@@ -683,6 +683,14 @@ function registerIpc(): void {
     }),
   );
 
+  // What the Central did on one plan (server's insert-only record): read-only, there is nothing to change or delete.
+  handle('services:history', (serviceId: unknown) =>
+    plansOnly(async () => {
+      if (!isServiceId(serviceId)) throw new Error('Plan no válido.');
+      return needClient().serviceHistory(serviceId);
+    }),
+  );
+
   handle('settings:coachFilter', async (filter: unknown) => {
     if (filter !== undefined) {
       if (!isCoachFilter(filter)) throw new Error('Filtro no válido.');
