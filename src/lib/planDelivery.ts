@@ -5,7 +5,7 @@ import { deliveryDeadline } from './refunds';
  * health form, in Dominican time. The working-day count is refunds.ts `deliveryDeadline` (one number for the
  * promise, the «late» refund and the Central's countdown); this file only anchors it to the moment the server
  * received the form (`plan_intakes.created_at`, which a corrected form does not move), to the 18:00 cut-off (a form
- * received at 18:00 or later counts from the next day: owner, 7 Dec 2026) and to the end of the coach's working day. Holidays DO count as working days (owner's decision, 7 Dec 2026): a weekday holiday is not
+ * received on a weekday at 18:00 or later counts from the next day: owner, 7 Dec 2026; on the weekend Monday is day 1: DM-06) and to the end of the coach's working day. Holidays DO count as working days (owner's decision, 7 Dec 2026): a weekday holiday is not
  * skipped, so the 2 days run through it (pinned in planDelivery.test.ts). Pure: used by the phone and by the Central (coach-app).
  */
 
@@ -30,12 +30,16 @@ export const FORM_CUTOFF_HOUR = COACH_HOURS.close;
 
 /**
  * The Dominican day a form counts from: the day it arrived, or the next calendar day when it arrived at 18:00 or later
- * (Monday 18:30 counts from Tuesday). Holidays still count as days.
+ * on a weekday (Monday 18:30 counts from Tuesday). «El lunes es el día 1» (owner, DM-06 option A, 8 Dec 2026): a form
+ * that arrives on Friday at 18:00 or later, or at any time on Saturday or Sunday, has Monday as its first working day,
+ * so it is due Tuesday; the cut-off never rolls a weekend day forward (Sunday 18:01 stays Sunday, not Monday).
+ * Holidays still count as days.
  */
 export function formCountingDay(intakeAt: number): string {
   const dr = new Date(intakeAt + DR_OFFSET_MS);
   const day = dr.toISOString().slice(0, 10);
-  if (dr.getUTCHours() < FORM_CUTOFF_HOUR) return day;
+  const weekday = dr.getUTCDay();
+  if (dr.getUTCHours() < FORM_CUTOFF_HOUR || weekday === 0 || weekday === 6) return day;
   return new Date(Date.parse(`${day}T00:00:00Z`) + 24 * HOUR_MS).toISOString().slice(0, 10);
 }
 

@@ -58,7 +58,8 @@ prueba. La versión de tienda muestra el precio de la tienda.
 El plan se manda en **2 días laborables** desde que la persona envía el formulario, no desde el pago
 (`DELIVERY_WORKING_DAYS`, `src/lib/planDelivery.ts`):
 - los días laborables son de lunes a viernes, y los feriados cuentan;
-- un formulario enviado a las 18:00 o después (hora dominicana) cuenta desde el día siguiente;
+- un formulario enviado de lunes a viernes a las 18:00 o después (hora dominicana) cuenta desde el día siguiente;
+- «el lunes es el día 1» (DM-06, 8 de diciembre de 2026): lo que llega el viernes a las 18:00 o después, o el sábado o el domingo a cualquier hora, vence el martes;
 - horario de atención: lunes a viernes de 9:00 a 18:00 y sábados de 9:00 a 12:00 (hora dominicana).
 
 Ejemplo: formulario el viernes 2, plazo hasta el martes 6. Si se manda el miércoles 7, llega tarde.

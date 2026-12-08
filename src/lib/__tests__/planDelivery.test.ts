@@ -24,8 +24,36 @@ describe('planDelivery: 2 business days in Dominican time', () => {
   it('a form sent on the weekend counts from Monday', () => {
     expect(planDeliveryDate(dr('2026-12-12T12:00:00'))).toBe('2026-12-15');
     expect(planDeliveryDate(dr('2026-12-13T17:59:00'))).toBe('2026-12-15');
-    // Sunday after 18:00 counts from Monday, so it is due Wednesday (the 18:00 cut-off, owner 7 Dec 2026).
-    expect(planDeliveryDate(dr('2026-12-13T23:59:00'))).toBe('2026-12-16');
+    // «El lunes es el día 1» (DM-06 A): Sunday after 18:00 is still the weekend, so it is due Tuesday too.
+    expect(planDeliveryDate(dr('2026-12-13T23:59:00'))).toBe('2026-12-15');
+  });
+
+  it('DM-06 option A, «el lunes es el día 1»: the owner\'s table (week of 11 Dec 2026)', () => {
+    const rows: [string, string][] = [
+      ['2026-12-11T17:00:00', '2026-12-15'], // Friday 17:00 → Tuesday
+      ['2026-12-11T18:00:00', '2026-12-15'], // Friday 18:00 sharp → Tuesday
+      ['2026-12-11T19:00:00', '2026-12-15'], // Friday 19:00 → Tuesday
+      ['2026-12-12T00:00:00', '2026-12-15'], // Saturday → Tuesday
+      ['2026-12-12T12:00:00', '2026-12-15'],
+      ['2026-12-12T18:30:00', '2026-12-15'], // Saturday after the cut-off: still Tuesday
+      ['2026-12-12T23:59:00', '2026-12-15'], // Saturday 23:59 DR is already Sunday in UTC
+      ['2026-12-13T17:59:00', '2026-12-15'], // Sunday 17:59 → Tuesday
+      ['2026-12-13T18:01:00', '2026-12-15'], // Sunday 18:01 → Tuesday (was Wednesday before DM-06)
+      ['2026-12-13T23:59:00', '2026-12-15'],
+    ];
+    for (const [at, due] of rows) expect([at, planDeliveryDate(dr(at))]).toEqual([at, due]);
+    // The weekend keeps its own day; Monday is the first working day counted.
+    expect(formCountingDay(dr('2026-12-13T18:01:00'))).toBe('2026-12-13');
+    expect(formCountingDay(dr('2026-12-12T20:00:00'))).toBe('2026-12-12');
+  });
+
+  it('DM-06 changes nothing on weekdays: the 18:00 cut-off still moves Monday to Friday forms to the next day', () => {
+    // Monday 18:30 counts from Tuesday, so it is due two working days later: Thursday 17 (as before DM-06).
+    expect(formCountingDay(dr('2026-12-14T18:30:00'))).toBe('2026-12-15');
+    expect(planDeliveryDate(dr('2026-12-14T18:30:00'))).toBe('2026-12-17');
+    expect(planDeliveryDate(dr('2026-12-14T17:59:00'))).toBe('2026-12-16');
+    // Friday 18:00 or later rolls to Saturday, which is still the weekend: Monday is day 1.
+    expect(formCountingDay(dr('2026-12-11T19:00:00'))).toBe('2026-12-12');
   });
 
   it('the 18:00 cut-off: a form received at 18:00 or later counts from the next day', () => {
@@ -95,6 +123,12 @@ describe('chat hours text (owner, 7 December 2026)', () => {
     expect(enList).not.toMatch(/himself|WhatsApp/);
     expect(enList).toContain('Follow-up in the app chat: your coach answers Monday to Friday 9:00–18:00 and Saturdays 9:00–12:00 (Dominican Republic time)');
     expect(enList).toContain('every 28 days');
+  });
+
+  it('the plan sheet says the 18:00 cut-off and that on the weekend Monday is the first day (DM-06)', () => {
+    expect(es.plans.product.planIncludes.join(' | ')).toContain('si los envías de lunes a viernes a las 18:00 o después (hora de República Dominicana), cuentan desde el día siguiente; si llegan el viernes desde las 18:00 o el fin de semana, el lunes es el primer día');
+    expect(en.plans.product.planIncludes.join(' | ')).toContain('if you send them Monday to Friday at 18:00 or later (Dominican Republic time), they count from the next day; if they arrive Friday from 18:00 or on the weekend, Monday is the first day');
+    expect(JSON.stringify([es, en])).not.toMatch(/después de las 18:00 \(hora|after 18:00 \(Dominican/);
   });
 
   it('the due date is kept per purchase', () => {
