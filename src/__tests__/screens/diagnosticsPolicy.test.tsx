@@ -1,4 +1,4 @@
-import { Platform } from 'react-native';
+import { Linking, Platform } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 
 import DiagnosticsScreen from '../../app/diagnostics';
@@ -25,6 +25,15 @@ jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({
 jest.mock('@expo/vector-icons', () => {
   const React = jest.requireActual<typeof import('react')>('react');
   return { Ionicons: () => React.createElement('Icon'), MaterialCommunityIcons: () => React.createElement('Icon') };
+});
+
+const mockOpenBrowser = jest.fn(async (_url: string) => ({ type: 'opened' }));
+jest.mock('expo-web-browser', () => ({ openBrowserAsync: (url: string) => mockOpenBrowser(url) }));
+
+// The test build has no server address: give the support page one, as a release build has.
+jest.mock('../../config', () => {
+  const actual = jest.requireActual<typeof import('../../config')>('../../config');
+  return { ...actual, LEGAL_URLS: { ...actual.LEGAL_URLS, support: (lang: string) => `https://api.example.test/support${lang === 'en' ? '?lang=en' : ''}` } };
 });
 
 let mockApplicationId = 'com.marcosfeliz.comefeliz';
@@ -114,4 +123,62 @@ it('says in plain words what passed; raw ids, «database is locked» and «modul
   json = JSON.stringify(renderer!.toJSON());
   expect(json).toContain('module=missing');
   expect(json).toContain('failed: database is locked');
+});
+
+describe('«Enviar reporte a Marcos» (owner, 8 Dec 2026)', () => {
+  beforeEach(() => {
+    mockOwnChecks = [
+      { id: 'your_data_integrity', ok: true, detail: 'integrity=ok user_version=11 orphans=none' },
+      { id: 'your_backup_is_valid', ok: true, detail: 'valid' },
+    ];
+  });
+  const sendButton = () => renderer!.root.findAllByType(Button).find((b) => b.props.title === i18n.t('diagnostics.sendReport', { coach: 'Marcos' }));
+
+  it('is not offered before the checks run', async () => {
+    await i18n.changeLanguage('es');
+    await act(async () => { renderer = create(<DiagnosticsScreen />); });
+    await act(async () => undefined);
+    expect(sendButton()).toBeUndefined();
+  });
+
+  it('opens an email to Marcos with only the plain technical results, never a detail or any data', async () => {
+    await i18n.changeLanguage('es');
+    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+    try {
+      await runChecks();
+      await act(async () => sendButton()!.props.onPress());
+      expect(open).toHaveBeenCalledTimes(1);
+      const url = open.mock.calls[0]![0];
+      expect(url.startsWith('mailto:marcos.feliz@gmail.com?subject=')).toBe(true);
+      const body = decodeURIComponent(url.split('&body=')[1]!);
+      expect(body).toContain('Come Feliz');
+      expect(body).toContain(i18n.t('diagnostics.checkOk', { name: i18n.t('diagnostics.checks.your_data_integrity.name') }));
+      expect(body).toContain(i18n.t('diagnostics.checkOk', { name: i18n.t('diagnostics.checks.migrations.name') }));
+      expect(body).toContain(i18n.t('diagnostics.adsNotIncluded'));
+      // No check details (they are technical, but the report is the plain list only).
+      expect(body).not.toContain('integrity=');
+      expect(body).not.toContain('user_version=');
+      expect(body).not.toContain('module=');
+      expect(mockOpenBrowser).not.toHaveBeenCalled();
+    } finally {
+      open.mockRestore();
+    }
+  });
+
+  it('with no mail app, opens the support page instead', async () => {
+    await i18n.changeLanguage('en');
+    const open = jest.spyOn(Linking, 'openURL').mockRejectedValue(new Error('no mail app'));
+    try {
+      await runChecks();
+      const send = renderer!.root.findAllByType(Button).find((b) => b.props.title === i18n.t('diagnostics.sendReport', { coach: 'Marcos' }))!;
+      await act(async () => { send.props.onPress(); });
+      await act(async () => undefined);
+      expect(open).toHaveBeenCalledTimes(1);
+      expect(mockOpenBrowser).toHaveBeenCalledTimes(1);
+      expect(mockOpenBrowser.mock.calls[0]![0]).toMatch(/\/support\?lang=en$/);
+    } finally {
+      open.mockRestore();
+      await act(async () => { await i18n.changeLanguage('es'); });
+    }
+  });
 });

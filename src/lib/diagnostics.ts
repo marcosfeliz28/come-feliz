@@ -223,3 +223,12 @@ export function diagnosticsText(lines: { title: string; checks: DiagnosticCheck[
     ]),
   ].join('\n');
 }
+
+/**
+ * The report the person may email to Marcos (Diagnóstico técnico → «Enviar reporte»): the header (app version, platform,
+ * schema), one line per check (its plain name and whether it passed) and the plain ads summary. Never a check's detail and
+ * never any data of the person: no foods, weights, health data, names or email address.
+ */
+export function diagnosticsReportText(header: string, checks: readonly DiagnosticCheck[], line: (check: DiagnosticCheck) => string, extra: readonly string[]): string {
+  return [header, '', ...checks.map(line), ...(extra.length ? ['', ...extra] : [])].join('\n');
+}

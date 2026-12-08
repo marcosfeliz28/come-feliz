@@ -4,12 +4,14 @@ import { useTranslation } from 'react-i18next';
 import { Platform, Share, View } from 'react-native';
 import { LibraryPdfQaButton } from '../components/LibraryPdfQaButton';
 import { Text } from '../components/typography';
-import i18n from '../i18n';
+import i18n, { currentLocale } from '../i18n';
 
 import { Body, Button, Card, Screen, Small, Title } from '../components/ui';
+import { BRAND } from '../config';
 import { SCHEMA_VERSION } from '../db/schema';
 import { adsDiagnostics, adsEvents, adsState, loadAdsModule } from '../lib/ads';
-import { type DiagnosticCheck, diagnosticsText, runDatabaseDiagnostics } from '../lib/diagnostics';
+import { type DiagnosticCheck, diagnosticsReportText, diagnosticsText, runDatabaseDiagnostics } from '../lib/diagnostics';
+import { mailMarcosOrSupport } from '../lib/links';
 import { font, spacing, useColors } from '../theme';
 
 /**
@@ -58,6 +60,19 @@ export default function DiagnosticsScreen() {
     Share.share({ message: text }).catch(() => undefined);
   };
 
+  // Owner, 8 Dec 2026: the person may email the plain result to Marcos. Only on their tap; their mail app opens and they
+  // decide whether to send. Only technical results (diagnosticsReportText), never their data.
+  const sendReport = () => {
+    if (!checks) return;
+    const body = diagnosticsReportText(
+      header,
+      checks,
+      (check) => t(check.skipped ? 'diagnostics.checkSkipped' : check.ok ? 'diagnostics.checkOk' : 'diagnostics.checkFail', { name: checkName(check.id) }),
+      adsSummary ? [t(`diagnostics.${adsSummary}`)] : [],
+    );
+    void mailMarcosOrSupport(currentLocale(), t('diagnostics.reportSubject'), body);
+  };
+
   return (
     <Screen>
       <Body>{t('diagnostics.intro')}</Body>
@@ -94,6 +109,8 @@ export default function DiagnosticsScreen() {
             onPress={() => setDetails((d) => !d)}
           />
           <Small>{t('diagnostics.adsNote')}</Small>
+          <Button title={t('diagnostics.sendReport', { coach: BRAND.coachName.split(' ')[0] })} icon="mail-outline" onPress={sendReport} />
+          <Small>{t('diagnostics.sendReportNote')}</Small>
           <Button title={t('diagnostics.share')} icon="share-outline" variant="secondary" onPress={share} />
         </>
       )}
