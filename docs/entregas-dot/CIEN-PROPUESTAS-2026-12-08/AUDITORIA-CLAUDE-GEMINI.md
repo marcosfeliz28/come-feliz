@@ -15,7 +15,7 @@
   - **YA EXISTE:** el código ya hace lo que pide la propuesta. Si lo que queda es solo una prueba física, se dice en el motivo.
   - **MODIFICAR:** el código hace una parte. Se cita lo que existe y se dice qué falta.
   - **DUPLICADO:** apunta a otra propuesta de Gemini cuando la hay. Si no, se acepta el destino GPT que propuso ChatGPT.
-- **Sobre DeepSeek.** Dio «A FAVOR» a las 100 repitiendo el «Cómo» de cada propuesta, sin mirar el código. Por eso la respuesta a DeepSeek suele ser la misma: el código ya lo tiene, o la suposición de Gemini no se cumple.
+- **Sobre DeepSeek.** Dio «A FAVOR» a las 100 repitiendo el «Cómo» de cada propuesta. Trabajó con extractos y sin acceso al código. Por eso la respuesta a DeepSeek suele ser la misma: el código ya lo tiene, o la suposición de Gemini no se cumple.
 
 ## Hallazgos de código que cambian la lectura
 
@@ -23,6 +23,7 @@
    - `src/i18n/es.ts:2952` (`coachS2.planRow`), usado en `src/app/(tabs)/plans.tsx:87`;
    - `src/i18n/en.ts:2954`;
    - en cambio, `PLAN_WEEKS` es `[4, 8, 12]` (`src/lib/plans.ts:12`) y el plan de 16 semanas está retirado (`src/lib/serviceCatalog.ts:114`).
+   - Hoy solo se ve en las builds de vista previa: la fila aparece con `planOpen`, que exige `plansPreview` o `plansStore` con chat (`plans.tsx:49`). Saldría en la tienda en cuanto se encienda la venta de planes.
    - **Afecta a:** GEM-036, GEM-094 y GEM-095.
 2. **`docs/PAQUETE_TIENDA.md` está desfasado.**
    - Lista para crear `comefeliz_basic`, `comefeliz_plus`, `comefeliz_coach`, `comefeliz_fotos_100` y los planes de 16 semanas.
@@ -56,12 +57,12 @@
 | GEM-012 | YA EXISTE (`src/i18n/es.ts:480-481`) | Explica que la proteína se calcula sobre la masa magra, con el % de grasa propio o estimado y su tope (`es.ts:423`, `:498`; `src/lib/nutrition.ts:165-199`). | GPT: de acuerdo con no tocar la fórmula; el término «masa magra» coincide con el código. DS: ya existe. |
 | GEM-013 | YA EXISTE (`src/components/ProfileForm.tsx:20`) | Tres ritmos (suave, recomendado, rápido), con aviso si el ritmo es rápido o pasa del 1 % del peso (`es.ts:478-479`). | GPT: de acuerdo con no cambiar los valores por defecto. DS: ya existe. |
 | GEM-014 | YA EXISTE (`src/app/food.tsx:493-499`) | La ficha muestra kcal y macros de la cantidad elegida y se actualiza al cambiar la porción, antes de guardar. | GPT dio A FAVOR: ya está hecho. DS: ya existe. |
-| GEM-015 | YA EXISTE (`src/data/own-exercises.json`) | Hay 88 ejercicios propios y Rutina es gratis. Rutina Avanzada no está publicada (`src/lib/serviceCatalog.ts:96`). | GPT: de acuerdo con verificarlo en el binario firmado. DS: ya existe. |
+| GEM-015 | YA EXISTE (`src/data/own-exercises.json`) | Hay 88 ejercicios propios. Ninguna pantalla de Rutina comprueba `trainingAdvanced`, que solo se lee en `premium.tsx:122`, así que Rutina es gratis. Rutina Avanzada no está publicada (`src/lib/serviceCatalog.ts:96`). | GPT: de acuerdo con verificarlo en el binario firmado. DS: ya existe. |
 | GEM-016 | YA EXISTE (`src/lib/serviceCatalog.ts:96`) | `comefeliz_rutina_avanzada` y `comefeliz_completa` están con `published: false` (`:97`) hasta que existan los programas. | GPT dio A FAVOR: ya está hecho. DS: ya existe. |
 | GEM-017 | YA EXISTE (`src/app/workout-map.tsx:68`) | Mapa por músculo, serie guardada al momento (`src/components/SetLog.tsx`) y récords (`src/app/records.tsx:57`). | GPT: de acuerdo en probar por separado; no hay que construir nada. DS: ya existe. |
 | GEM-018 | YA EXISTE (`scripts/verify-store-bundle.mjs:3`) | `verify:store` busca marcas de RepDB en todo el bundle de tienda y falla si las encuentra (`:181`). | GPT: duplicado de GPT-072 y además falta revisar el AAB/IPA a mano, como dice el propio script. DS: ya existe. |
 | GEM-019 | YA EXISTE (`src/components/SetLog.tsx:208-229`) | Avisa de un récord solo cuando lo hay (kg, reps, 1RM o tiempo) y lo muestra discretamente (`:350`). | GPT: de acuerdo con comparar solo la misma métrica. DS: ya existe. |
-| GEM-020 | YA EXISTE (`src/lib/access.ts:7-17`) | El acceso es una unión de permisos: que termine un plan no borra rutinas, series ni récords, que están en SQLite. Hay prueba: `workoutAccountBoundary.sqlite.test.ts`. | GPT dio A FAVOR: queda la regresión que pide, sin construir nada. DS: ya existe. |
+| GEM-020 | YA EXISTE (`src/lib/access.ts:7-17`) | El acceso es una unión de permisos: que termine un plan no borra rutinas, series ni récords, que están en SQLite. Falta una prueba concreta de «perder un plan». | GPT dio A FAVOR: queda la regresión que pide, sin construir nada. DS: ya existe. |
 | GEM-021 | EN CONTRA | Sería una tarjeta vacía sin acción. Rutina sigue gratis hasta que haya programas. | GPT: de acuerdo. DS: en desacuerdo. Gemini lo retiró. |
 | GEM-022 | YA EXISTE (`src/lib/supplements.ts:242`) | `shownEvidence` muestra solo los niveles permitidos. Las frases negativas se quitaron en la candidata 13 y los avisos de seguridad siguen. | GPT: duplicado de GPT-026; ya está hecho. DS: ya existe. |
 | GEM-023 | YA EXISTE (`src/app/supplement.tsx:111-131`) | En las sustancias de riesgo, «Lo tomo» se sustituye por una nota. La función de guardado rechaza añadirlas (`src/lib/supplementsTaking.ts:79`) y solo deja quitar una marca antigua. | GPT: duplicado de GPT-023; ya está hecho. DS: ya existe. |
@@ -73,7 +74,7 @@
 | GEM-029 | YA EXISTE (`src/app/weight.tsx:35`) | Peso, medidas (`src/app/measurements.tsx:25`), fotos (`src/app/progress-photos.tsx:23`) y comparador (`src/app/compare.tsx:26`). | GPT: de acuerdo con la privacidad de las fotos, que ya solo están en el teléfono. DS: ya existe. |
 | GEM-030 | YA EXISTE (`src/app/(tabs)/progress.tsx:59`) | Al vencer el plan solo se cierran los rangos de 30 y 90 días y el comparador, que son de Macros Avanzada. Peso, medidas y fotos siguen abiertos y no se borra nada. | GPT dio A FAVOR: queda la regresión. DS: ya existe. |
 | GEM-031 | MODIFICAR | El chequeo ya acepta hasta 3 fotos opcionales con borrador (`src/app/checkin.tsx:81-124`). Falta solo una etiqueta opcional de ángulo (frente, lado, espalda), sin volverla obligatoria. | GPT: de acuerdo. DS: le falta mirar lo que ya hay. |
-| GEM-032 | DUPLICADO DE GEM-098 | No hay «garantizado» en `es.ts` ni en `en.ts`, y los retos dicen «Los resultados son individuales: no son una promesa» (`es.ts:2997`). | GPT: de acuerdo en que es duplicado. DS: en desacuerdo. Gemini lo retiró. |
+| GEM-032 | DUPLICADO DE GEM-098 | No hay «garantizado» en `es.ts` ni en `en.ts`, y los retos dicen «Los resultados son individuales: no son una promesa» (`es.ts:2999`). | GPT: de acuerdo en que es duplicado. DS: en desacuerdo. Gemini lo retiró. |
 | GEM-033 | YA EXISTE (`src/lib/access.ts:52`) | Los servicios de ejemplo nunca dan permisos. El contenido de ejemplo no va en tienda (`src/config.ts:115-119`). La Central oculta las compras de prueba por defecto (`coach-app/src/renderer/app.ts:928`). | GPT dio A FAVOR: ya está hecho. DS: ya existe. |
 | GEM-034 | MODIFICAR | Ya se exporta el diario en CSV, con confirmación (`es.ts:1404`, `:1459`). Ampliarlo a peso y medidas, con vista previa y sin fotos. | GPT: de acuerdo. DS: le falta mirar lo que ya hay. |
 | GEM-035 | YA EXISTE (`src/app/(tabs)/plans.tsx:69-96`) | Filas separadas para «Reto de 28 días», «Plan personalizado», Glúteos, Solo dieta y Solo rutina, cada una con su texto. | GPT: de acuerdo en no poner 30 USD a mano; solo lo muestra la vista previa. DS: ya existe. |
@@ -88,27 +89,27 @@
 | GEM-044 | MODIFICAR | El chat ya dice qué coach atiende (`chatView.tsx:167`). Falta usar `withinCoachHours` (`planDelivery.ts:67`, sin uso) para decir «fuera de horario: la atención vuelve el lunes a las 9:00», sin prometer la hora de respuesta. | GPT: de acuerdo con «vuelve la atención», no «te responde». DS: incompleto. |
 | GEM-045 | MODIFICAR | Las fotos ya se adjuntan en el chequeo, cifradas y con estados (`checkin.tsx:80-124`; `server/src/routes/chat.ts:407`). Mejorar solo lo que muestra ese flujo. No abrir un adjunto de fotos general en el chat. | GPT: de acuerdo en separar el chequeo del chat. DS: le falta mirar lo que ya hay. |
 | GEM-046 | MODIFICAR | El chat se cierra 30 días después del fin del plan (`server/src/lib/chat.ts:134-146`) y el teléfono no guarda los mensajes. Propuesta: lectura sin poder escribir, o una copia local del historial. Cuánto tiempo se conserva lo decide Marcos. | GPT: de acuerdo, y el código confirma que hoy se pierde la lectura. DS: da por buena una suposición que el código desmiente. |
-| GEM-047 | DUPLICADO DE GEM-098 | El asistente de la Central ya desvía a Marcos los temas de salud y crisis (`server/src/lib/redLines.ts`, usado en `coach-app/src/assistantMain.ts:9`). | GPT: duplicado de GPT-098; de acuerdo. DS: en desacuerdo. |
+| GEM-047 | DUPLICADO DE GEM-098 | El asistente de la Central ya desvía a Marcos los temas de salud y crisis (`server/src/lib/redLines.ts`, usado en `coach-app/src/assistantMain.ts:9`). Además, la Central avisa a la coach antes de enviar una respuesta con «garantiz» o «suplement» (`coach-app/src/clientCare.ts:96-101`). | GPT: duplicado de GPT-098; de acuerdo. DS: en desacuerdo. |
 | GEM-048 | YA EXISTE (`coach-app/src/todoPlans.ts:247-261`) | La cola se ordena por urgencia y cada caso dice «Entregar a más tardar el … (18:00) · faltan N h». | GPT: duplicado de GPT-052; ya está hecho. DS: ya existe. |
 | GEM-049 | YA EXISTE (`coach-app/src/todoPlans.ts:48`) | `productLabel` muestra la línea y la duración del catálogo (completo, Glúteos, solo, reto). | GPT dio A FAVOR: ya está hecho. DS: ya existe. |
 | GEM-050 | MODIFICAR | La Central solo dice en texto «cada 28 días» (`app.ts:1262`). Hay que calcular el próximo ajuste a partir de la fecha de inicio más 28·n y no mostrarlo después del vencimiento. Va junto a la cuenta atrás de renovación, que está en curso. | GPT: de acuerdo. DS: incompleto. |
 | GEM-051 | YA EXISTE (`coach-app/src/renderer/app.ts:928`) | «Mostrar compras de prueba» viene apagado. El servidor las filtra (`server/src/routes/intake.ts:155`) y no tienen cuenta atrás (`todoPlans.ts:248`). | GPT: duplicado de GPT-058; ya está hecho. DS: ya existe. |
 | GEM-052 | MODIFICAR | Las dos coaches comparten llave (`server/src/lib/coaches.ts:1-5`). Dar acceso por coach obliga a separar llaves de cifrado y firmas. Es decisión de Marcos. Mientras tanto, documentar el riesgo. | GPT: de acuerdo en que el filtro visible no basta; el código confirma que no hay control por coach. DS: incompleto. |
-| GEM-053 | EN CONTRA | «Sin anuncios» se calcula solo (`src/lib/access.ts:55-58`) y las coaches no hacen nada con ese dato. La Central ya muestra el estado y las fechas del servicio. | GPT pide una prueba de derechos superpuestos; esa prueba es de `access.ts`, no de la Central. DS: en desacuerdo. |
+| GEM-053 | EN CONTRA | «Sin anuncios» se calcula solo (`src/lib/access.ts:47`, `:59`) y las coaches no hacen nada con ese dato. La Central ya muestra el estado y las fechas del servicio. | GPT pide una prueba de derechos superpuestos; esa prueba es de `access.ts`, no de la Central. DS: en desacuerdo. |
 | GEM-054 | YA EXISTE (`coach-app/src/main.ts:650`) | «Ver PDF» antes de entregar (`app.ts:1150`), con versiones y nota «Qué cambió» (`app.ts:1262`). | GPT: duplicado de GPT-054; ya está hecho. DS: ya existe. |
-| GEM-055 | YA EXISTE (`src/lib/planDelivery.ts:33-45`) | El plazo sale de `plan_intakes.created_at` del servidor, no de la hora del teléfono (`src/app/intake.tsx:168`). La misma función sirve a la app y a la Central. | GPT: de acuerdo con probar los bordes; ya están en `planDelivery.test.ts`. DS: ya existe. |
+| GEM-055 | MODIFICAR | El plazo sale de la hora del servidor (`intakeAt`; `src/lib/planDelivery.ts:33-45`), pero si falta usa `Date.now()` del teléfono (`src/app/intake.tsx:168`). El Worker no calcula el plazo: lo hacen la app y la Central con la misma función pura. Quitar esa alternativa, o que el servidor devuelva la fecha. | GPT: de acuerdo con usar una función del servicio; los bordes ya se prueban en `planDelivery.test.ts`. DS: en parte. |
 | GEM-056 | YA EXISTE (`server/src/lib/credits.ts:123`) | Cada compra tiene su propia clave (`<tienda>:<transacción>`). Las fotos se analizan con `Idempotency-Key` (`server/src/routes/analyze.ts:162`). Las compras usan `ON CONFLICT` (`server/src/lib/planStore.ts:191`) y el chat `INSERT OR IGNORE`. | GPT: de acuerdo con claves por evento, que es lo que ya hay. DS: la suposición de una clave única es falsa. |
 | GEM-057 | MODIFICAR | No hay registro de cambios operativos: `plan_events` es el progreso del cliente, no una auditoría. Añadir un registro mínimo de estados (quién, qué, cuándo), sin chat ni recibos. | GPT: duplicado de GPT-060; de acuerdo con el alcance. DS: incompleto. |
 | GEM-058 | YA EXISTE (`server/src/routes/chat.ts:416-417`) | No hay R2: los archivos van en D1, cifrados de extremo a extremo, y cada lectura filtra por `app_user_id` (`:301`). | GPT dio A FAVOR: la suposición de R2 no se cumple. DS: lo mismo, la suposición es falsa. |
 | GEM-059 | YA EXISTE (`server/src/lib/credits.ts:238-239`) | Hay un saldo por compra (10 de Macros y 30 por paquete), que se reserva por intentos y responde 402 si no queda (`server/src/routes/analyze.ts:317`). Los planes no dan fotos. | GPT: de acuerdo, ya está así. DS: ya existe. |
 | GEM-060 | YA EXISTE (`src/lib/__tests__/purchases.test.ts`) | Hay pruebas de restaurar compras y de borrar la cuenta (`server/test/account-delete-atomic.test.ts`, `server/test/delete-account-page.test.ts`). | GPT: de acuerdo en que es revisar la cobertura. La prueba real en tienda espera a las cuentas. DS: ya existe. |
 | GEM-061 | YA EXISTE (`src/app/(tabs)/today.tsx:515`) | La app trabaja primero en local (SQLite). Las pantallas remotas muestran un error con «Reintentar» (`premium.tsx:205`) y el chat guarda lo pendiente de enviar. | GPT: duplicado de GPT-067; de acuerdo. DS: ya existe. |
-| GEM-062 | YA EXISTE (`src/config.ts:136-143`) | Solo se cobra con RevenueCat. El canje de códigos está apagado en tienda para no vender fuera, y no hay enlaces de pago externos. | GPT: de acuerdo, no hay canal nuevo. DS: ya existe. |
+| GEM-062 | YA EXISTE (`src/config.ts:134-140`) | Solo se cobra con RevenueCat. El canje de códigos está apagado en tienda para no vender fuera, y no hay enlaces de pago externos. | GPT: de acuerdo, no hay canal nuevo. DS: ya existe. |
 | GEM-063 | MODIFICAR | El código está alineado (14 SKU en `serviceCatalog.ts:135`), pero `docs/PAQUETE_TIENDA.md` sigue con los niveles retirados, los planes de 16 semanas y Glúteos a 95/145/185/255. Hay que rehacerlo a partir del catálogo antes de crear nada en las consolas. | GPT: de acuerdo, y el documento confirma el desfase. DS: no lo vio. |
-| GEM-064 | MODIFICAR | «Restaurar compras» solo está en Versión completa (`premium.tsx:213`). Ajustes remite a «Planes» (`es.ts:1493`). Añadir el botón también en Ajustes, o un enlace directo. | GPT: duplicado de GPT-070; de acuerdo con probar el acceso desde Ajustes. DS: incompleto. |
+| GEM-064 | MODIFICAR | «Restaurar compras» está en Versión completa (`premium.tsx:213`), y se llega desde Ajustes (`settings.tsx:470`). Pero el texto `es.ts:1493` manda a tocarlo «en Planes», donde no está. Hay que corregir ese texto o poner el botón donde dice. | GPT: duplicado de GPT-070; de acuerdo con probar el acceso desde Ajustes. DS: incompleto. |
 | GEM-065 | YA EXISTE (`src/i18n/es.ts:1394`) | El respaldo dice que no incluye las compras, que se recuperan con «Restaurar compras». El botón se llama «Restaurar respaldo del dispositivo» (`:1397`). | GPT: duplicado de GPT-077; ya está hecho. DS: ya existe. |
 | GEM-066 | MODIFICAR | Hay que revisar `docs/FICHA_TIENDA_BORRADOR.md` (1 de diciembre) con el catálogo nuevo y el binario de tienda: chat apagado y Rutina Avanzada sin publicar. | GPT: duplicado de GPT-068; de acuerdo. DS: incompleto. |
-| GEM-067 | YA EXISTE (`src/config.ts:158`) | `plansStore: false`. Sin esa opción y sin claves no se inicia ninguna compra real. | GPT dio A FAVOR: ya está hecho. DS: ya existe. |
+| GEM-067 | YA EXISTE (`src/config.ts:161`) | `plansStore: false`. Sin esa opción y sin claves no se inicia ninguna compra real. | GPT dio A FAVOR: ya está hecho. DS: ya existe. |
 | GEM-068 | YA EXISTE (`docs/TIENDAS_PREPARACION.md`) | Hay preparación de tienda, `docs/QA_IPHONE_TIENDA.md` y `docs/PAQUETE_TIENDA.md`. Se actualizan con GEM-063. | GPT: duplicado de GPT-073; de acuerdo. DS: ya existe. |
 | GEM-069 | MODIFICAR | Los textos de privacidad describen el chat «encendido» (`es.ts:2698`), aunque el chat no va en la build de tienda (`src/config.ts:168`). Cada build debe decir solo lo que tiene encendido. | GPT: duplicado de GPT-075; de acuerdo con el fondo. DS: incompleto. |
 | GEM-070 | YA EXISTE (`src/i18n/es.ts:1393`) | Explica el respaldo de iCloud y Google (`:1393`, `:2737`), los respaldos propios (`:2701`) y que WhatsApp lo abre el usuario sin envío automático (`:1212-1213`, `:1258`). | GPT: de acuerdo con separar los temas, como ya están. DS: ya existe. |
@@ -139,7 +140,7 @@
 | GEM-095 | MODIFICAR | Un glosario corto sacado de `serviceCatalog.ts`, con los 10 productos, 3 herramientas, el paquete y el título de las coaches. Debe cubrir la fila de 16 semanas y los textos antiguos de «Plan Coach» (`es.ts:1216`), que solo se ven en preview. | GPT: duplicado de GPT-097; de acuerdo en meter allí los nombres comerciales exactos. DS: incompleto. |
 | GEM-096 | YA EXISTE (`src/components/UndoBar.tsx:19`) | Hay «Deshacer» después de registrar (`today.tsx:583`, `add.tsx:125`) y confirmaciones al restaurar (`es.ts:1424-1427`). | GPT: de acuerdo con no ofrecer un Deshacer que no existe. DS: ya existe. |
 | GEM-097 | YA EXISTE (`src/i18n/es.ts:830`) | Los errores dicen qué hacer, sin códigos (por ejemplo «Revisa tu conexión…», `:1329`, `:1424`). | GPT: duplicado de GPT-099; de acuerdo. DS: ya existe. |
-| GEM-098 | YA EXISTE (`src/i18n/es.ts:2997`) | No aparecen «garantiz», «24/7» ni «24 horas» en `es.ts` ni en `en.ts`. Los resultados se presentan como individuales y el horario de RD está escrito. | GPT: duplicado de GPT-098; propongo añadir un test con esos patrones. DS: ya existe. |
+| GEM-098 | YA EXISTE (`src/i18n/es.ts:2999`) | No aparecen «garantiz», «24/7» ni «24 horas» en `es.ts`, `en.ts`, `src/data`, `locales` ni en la Central. La única mención (`server/src/pages/legal.ts:239`) dice «no los garantizamos». La Central avisa a la coach si escribe «garantiz» (`coach-app/src/clientCare.ts:100`). | GPT: duplicado de GPT-098; de acuerdo en añadir «24/7» y «siempre disponible» a esa regla. DS: ya existe. |
 | GEM-099 | MODIFICAR | El skill editorial (`.agents/skills/come-feliz-editorial/SKILL.md`) trata de diseño. Basta con una página de términos y tono dentro del glosario de GEM-095. | GPT dio A FAVOR: lo junto con GEM-095. DS: incompleto. |
 | GEM-100 | DUPLICADO DE GEM-066 | Es la misma revisión cruzada entre ficha, app y privacidad (con GEM-069). | GPT: duplicado de GPT-075; de acuerdo. DS: duplicado. |
 
@@ -147,8 +148,8 @@
 
 | Veredicto | Propuestas |
 |---|---|
-| YA EXISTE | 60 |
-| MODIFICAR | 24 |
+| YA EXISTE | 59 |
+| MODIFICAR | 25 |
 | DUPLICADO | 7 |
 | A FAVOR | 5 |
 | EN CONTRA | 4 |
@@ -162,7 +163,7 @@ Cuatro referencias de YA EXISTE apuntan a un archivo entero, no a una línea: `o
 
 Solo entran propuestas con trabajo pendiente: código, documento o prueba física. Se ordenan por el riesgo que quitan antes de la tienda o para la confianza del usuario, y después por el esfuerzo.
 
-1. **GEM-094.** Quitar «16 semanas» de la fila del plan (`es.ts:2952`, `:2963`; `en.ts:2954`, `:2965`). Es S y hoy contradice el catálogo.
+1. **GEM-094.** Quitar «16 semanas» de la fila del plan (`es.ts:2952`, `:2963`; `en.ts:2954`, `:2965`). Es S y contradice el catálogo. Hoy solo se ve en vista previa y saldría en la tienda al encender la venta.
 2. **GEM-063.** Rehacer `docs/PAQUETE_TIENDA.md` con los 14 SKU de `serviceCatalog.ts` antes de crear productos en las consolas.
 3. **GEM-077.** Prueba física de Registrar comida en el ZTE, con letra normal y muy grande (encargo 46).
 4. **GEM-076.** TalkBack manual en toda la app, incluido el rol «tab» de `MacrosAreaNav` y `EdTabBar`.
@@ -174,7 +175,7 @@ Solo entran propuestas con trabajo pendiente: código, documento o prueba físic
 10. **GEM-044.** Mostrar «fuera de horario» con `withinCoachHours`, que ya existe y no se usa.
 11. **GEM-082.** Memoria con uso prolongado en el ZTE (incluye GEM-084).
 12. **GEM-036.** Repasar los 10 productos cuando lleguen las pantallas de compra que están en curso.
-13. **GEM-064.** «Restaurar compras» también en Ajustes.
+13. **GEM-064.** Corregir el texto que manda a «Restaurar compras» en Planes (`es.ts:1493`), donde no está el botón.
 14. **GEM-050.** Próximo ajuste a los 28 días en la Central, junto a la cuenta atrás de renovación.
 15. **GEM-042.** Confirmar con Marcos la frase del reto «en grupo, por WhatsApp» (`es.ts:826`).
 16. **GEM-028.** Mostrar los suplementos retirados en «Mis suplementos» en lugar de ocultarlos.
