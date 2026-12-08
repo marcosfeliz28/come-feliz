@@ -186,6 +186,11 @@ export const en: Translation = {
     viewResults: 'See targeted exercises',
     resultCount_one: '{{count}} targeted exercise',
     resultCount_other: '{{count}} targeted exercises',
+    zoneCount_one: '{{count}} exercise',
+    zoneCount_other: '{{count}} exercises',
+    seeBack: '{{zone}} · see rear view',
+    selectHelp: 'Tap an area on the figure or in «Muscle areas»: each area shows how many exercises it has.',
+    noHitsHelp: 'Try «All» in the type filter, or a nearby area.',
   },
   // L3-38: moved from src/app/workout-exercise.tsx (same words).
   sw15Exercise: {

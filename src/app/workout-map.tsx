@@ -19,6 +19,7 @@ import {
 } from '../data/sw15Atlas';
 import { currentLocale } from '../i18n';
 import type { Translation } from '../i18n/es';
+import type { Locale } from '../lib/types';
 import { canonicalOwnId } from '../lib/ownExercises';
 import { DENSITY, font, isWide, useColors, WIDE_CONTENT_MAX_WIDTH } from '../theme';
 
@@ -41,6 +42,16 @@ function Option({ title, selected, onPress }: { title: string; selected: boolean
       </Text>
     </Pressable>
   );
+}
+
+/** A zone's direct exercises, one per own exercise: the result list and the count on each zone row (the same number). */
+function directExercises(regionId: string, discipline: Sw15Discipline, locale: Locale) {
+  const unique = new Map<string, ReturnType<typeof sw15RegionExercises>[number]>();
+  for (const exercise of sw15RegionExercises(regionId, discipline, locale)) {
+    const key = canonicalOwnId(exercise.id);
+    if (!unique.has(key)) unique.set(key, exercise);
+  }
+  return [...unique.values()];
 }
 
 export default function WorkoutMapScreen() {
@@ -69,15 +80,11 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
   const insets = useSafeAreaInsets();
 
   const region = sw15Region(side, id);
-  const exercises = useMemo(() => {
-    if (!region) return [];
-    const unique = new Map<string, ReturnType<typeof sw15RegionExercises>[number]>();
-    for (const exercise of sw15RegionExercises(region.id, discipline, locale)) {
-      const key = canonicalOwnId(exercise.id);
-      if (!unique.has(key)) unique.set(key, exercise);
-    }
-    return [...unique.values()];
-  }, [discipline, locale, region]);
+  const exercises = useMemo(() => (region ? directExercises(region.id, discipline, locale) : []), [discipline, locale, region]);
+  const zoneCounts = useMemo(
+    () => new Map(sw15ActiveRegions(side).map((area) => [area.id, directExercises(area.id, discipline, locale).length])),
+    [discipline, locale, side],
+  );
   const exerciseIds = exercises.map((item) => canonicalOwnId(item.id)).join(',');
   const chooseSide = (value: Sw15Side, zone?: string) => {
     if (value === side && !zone) return;
@@ -166,33 +173,45 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
       </View>
       <View style={[section, wide ? { flex: 1, minWidth: 0 } : null]}>
         <Text accessibilityRole="header" style={heading}>{w.areas}</Text>
-        {sw15ActiveRegions(side).map((area) => (
-          <Pressable
-            key={area.id}
-            accessibilityRole="button"
-            accessibilityLabel={area[locale]}
-            accessibilityState={{ selected: area.id === id }}
-            accessibilityHint={area.redirect === 'back' ? w.followsBack : undefined}
-            onPress={() => {
-              if (area.redirect === 'back') {
-                chooseSide('back', area.id);
+        {sw15ActiveRegions(side).map((area) => {
+          const selected = area.id === id;
+          const count = t('sw15Map.zoneCount', { count: zoneCounts.get(area.id) ?? 0 });
+          // UI audit of 8 Dec 2026 (A20, D2): «Sóleo · ver espalda» instead of a bare ↪ (screen readers hear the zone and the
+          // «shown in the rear view» hint), and each zone says how many exercises it has (its accessibility value).
+          const name = area.redirect === 'back' ? t('sw15Map.seeBack', { zone: area[locale] }) : area[locale];
+          return (
+            <Pressable
+              key={area.id}
+              accessibilityRole="button"
+              accessibilityLabel={area[locale]}
+              accessibilityValue={{ text: count }}
+              accessibilityState={{ selected }}
+              accessibilityHint={area.redirect === 'back' ? w.followsBack : undefined}
+              onPress={() => {
+                if (area.redirect === 'back') {
+                  chooseSide('back', area.id);
+                  setFocusRequest({ zone: area.id });
+                  return;
+                }
+                setId(area.id);
                 setFocusRequest({ zone: area.id });
-                return;
-              }
-              setId(area.id);
-              setFocusRequest({ zone: area.id });
-            }}
-            style={({ pressed }) => ({
-              minHeight: 48, justifyContent: 'center', paddingVertical: 6, paddingHorizontal: 10,
-              borderBottomColor: c.edBorder, borderBottomWidth: 1,
-              backgroundColor: area.id === id ? c.edCream : pressed ? c.edTile : 'transparent',
-            })}
-          >
-            <Text style={{ color: area.id === id ? c.edOnCream : c.text, fontSize: font.body, fontWeight: area.id === id ? '600' : '500' }}>
-              {area[locale]}{area.redirect === 'back' ? '  ↪' : ''}{area.id === id ? '  ✓' : ''}
-            </Text>
-          </Pressable>
-        ))}
+              }}
+              style={({ pressed }) => ({
+                minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 6, paddingHorizontal: 10,
+                borderBottomColor: c.edBorder, borderBottomWidth: 1,
+                backgroundColor: selected ? c.edCream : pressed ? c.edTile : 'transparent',
+              })}
+            >
+              {area.redirect === 'back' && (
+                <Ionicons name="swap-horizontal" size={18} color={selected ? c.edOnCream : c.edMuted} accessible={false} importantForAccessibility="no" />
+              )}
+              <Text style={{ flex: 1, color: selected ? c.edOnCream : c.text, fontSize: font.body, fontWeight: selected ? '600' : '500' }}>
+                {name}{selected ? '  ✓' : ''}
+              </Text>
+              <Text style={{ color: selected ? c.edOnCream : c.edMuted, fontSize: font.body }}>{count}</Text>
+            </Pressable>
+          );
+        })}
       </View>
       </View>
       <View onLayout={(event) => { listY.current = event.nativeEvent.layout.y; }} style={section}>
@@ -216,6 +235,9 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
         )}
         {exercises.length === 0 && (
           <Text accessibilityLiveRegion={region ? undefined : 'polite'} style={{ color: c.edMuted, fontSize: font.body }}>{region ? w.noHits : w.select}</Text>
+        )}
+        {exercises.length === 0 && (
+          <Text testID="sw15-empty-help" style={{ color: c.edMuted, fontSize: font.body }}>{region ? w.noHitsHelp : w.selectHelp}</Text>
         )}
         {exercises.map((exercise) => (
           <Pressable

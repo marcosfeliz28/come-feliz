@@ -184,6 +184,11 @@ export const es = {
     viewResults: 'Ver ejercicios directos',
     resultCount_one: '{{count}} ejercicio directo',
     resultCount_other: '{{count}} ejercicios directos',
+    zoneCount_one: '{{count}} ejercicio',
+    zoneCount_other: '{{count}} ejercicios',
+    seeBack: '{{zone}} · ver espalda',
+    selectHelp: 'Toca una zona en la figura o en «Zonas musculares»: cada zona dice cuántos ejercicios tiene.',
+    noHitsHelp: 'Prueba con «Todas» en el filtro de disciplina o con una zona cercana.',
   },
   // L3-38: moved from src/app/workout-exercise.tsx (same words).
   sw15Exercise: {

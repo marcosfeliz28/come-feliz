@@ -486,6 +486,21 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
       : '0 targeted exercises');
   });
 
+  it('cada zona dice cuántos ejercicios tiene (el mismo número que la lista), el vacío explica qué hacer y el Sóleo dice «ver espalda»', async () => {
+    await mount(<WorkoutMapScreen />);
+    expect(view().findByProps({ testID: 'sw15-empty-help' }).props.children).toBe(i18n.t('sw15Map.selectHelp'));
+    const text = screenText();
+    expect(text).toContain(i18n.t('sw15Map.seeBack', { zone: 'Sóleo' }));
+    expect(text).not.toContain('↪');
+    const row = control('Pectoral');
+    const count = row.props.accessibilityValue.text as string;
+    expect(count).toMatch(/^\d+ ejercicios?$/);
+    await act(async () => { await row.props.onPress(); });
+    const shown = Number(count.split(' ')[0]);
+    expect(view().findByProps({ testID: 'sw15-results-count' }).props.children).toBe(i18n.t('sw15Map.resultCount', { count: shown }));
+    if (shown > 0) expect(view().findAllByProps({ testID: 'sw15-empty-help' })).toHaveLength(0);
+  });
+
   it('el Sóleo elegido de frente redirige a Espalda y conserva la zona exacta', async () => {
     await mount(<WorkoutMapScreen />);
     await press('Sóleo');
