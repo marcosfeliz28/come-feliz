@@ -86,51 +86,46 @@ npx eas-cli@latest init       # crea el proyecto en expo.dev
 
 ## 4. Compras dentro de la app (tiendas + RevenueCat)
 
-La app usa 5 productos. Usa exactamente estos IDs:
+Catálogo único: `src/lib/serviceCatalog.ts` (decisión del dueño, 7 de diciembre de 2026). Usa exactamente estos IDs.
+Los precios son de referencia en USD (`REFERENCE_PRICES_USD` en `src/lib/plans.ts`); la tienda pone el final en cada
+moneda.
 
-| ID del producto | Qué es | Tipo en Apple | Tipo en Google | Precio |
+**Herramientas y fotos (se crean ya):**
+
+| ID del producto | Qué es | Tipo en Apple | Tipo en Google | Precio de referencia |
 |---|---|---|---|---|
-| `comefeliz_basic` | Plan Básico | No consumible | Producto único | US$4.99 |
-| `comefeliz_plus` | Plan Plus (incluye 150 fotos con IA) | No consumible | Producto único | US$9.99 |
-| `comefeliz_coach` | Plan Coach (incluye 150 fotos con IA) | No consumible | Producto único | US$19.99 |
-| `comefeliz_fotos_100` | Paquete de 100 fotos con IA | Consumible | Producto único (consumible en RevenueCat) | US$3.99 |
-| `comefeliz_coach_1m` | 1 mes de Coach + 60 fotos con IA (para tus clientes, con código) | Suscripción no renovable | Producto único (consumible en RevenueCat) | Tú decides (ver abajo) |
+| `comefeliz_macros_avanzada` | Macros Avanzada: sin anuncios, gráficas de 30 y 90 días, comparar semanas y 10 fotos con IA | No consumible | Producto único | US$19.99 |
+| `comefeliz_fotos_30` | Paquete de 30 fotos con IA | Consumible | Producto único (consumible en RevenueCat) | US$4.99 |
 
-- Las fotos incluidas y las de los paquetes **no vencen** y se suman. Las fotos de paquetes y de meses de
-  Coach siguen sirviendo cuando terminan los 30 días de Coach, aunque no tenga Plus (punto V12 de
-  `docs/RESOLUCION_AUDITORIA.md`): lo que vence es el plan Coach (WhatsApp, envío al coach), no las
-  fotos. Las 150 incluidas con Plus o Coach de compra única no vencen porque esas compras no vencen.
-  Los paquetes se siguen ofreciendo solo a quien tiene Plus o Coach.
-- Compras de prueba (sandbox: TestFlight, el revisor de Apple, cuentas de prueba de Google): sus fotos
-  usan un tope aparte (`SANDBOX_DAILY_PHOTO_LIMIT`, 30 al día) y nunca gastan el de tus clientes.
-- `comefeliz_coach_1m` **no aparece a la venta** en la app: tus clientes lo reciben gratis con un
-  **código oficial** de Apple o de Google (paso 12). Aun así, las tiendas exigen ponerle un precio;
-  pon el que cobrarías por un mes (por ejemplo, US$9.99).
-- Cada código de `comefeliz_coach_1m` da 30 días de Coach. Si el cliente canjea otro antes de que
-  termine, los días se suman.
-- Los números (150, 100, 60 fotos y 30 días) están en el servidor (`server/wrangler.jsonc`) y en los
-  textos de la app. Si los cambias, cámbialos en los dos lados.
+- Las fotos incluidas y las de los paquetes **no vencen** y se suman.
+- **Sin publicar todavía** (no crearlos hasta que el dueño lo diga): `comefeliz_rutina_avanzada` (US$14.99; Rutina
+  sigue gratis mientras tanto) y `comefeliz_completa` (Versión completa, US$29.99).
+- Compras de prueba (sandbox: TestFlight, el revisor de Apple, cuentas de prueba de Google): sus fotos usan un tope
+  aparte (`SANDBOX_DAILY_PHOTO_LIMIT`) y nunca gastan el de tus clientes.
+- Los números de fotos (10 incluidas, 30 por paquete) están en `src/lib/serviceCatalog.ts` y en los textos de la app
+  y del servidor. Si los cambias, cámbialos en los dos lados.
+
+**Retos y planes: los 10 productos (se crean cuando la versión los venda, `plansStore`):**
+
+| ID del producto | Qué es | Precio de referencia |
+|---|---|---|
+| `comefeliz_reto_secado`, `comefeliz_reto_aumento` | Reto de 28 días, Secado o Aumento | US$30 cada uno |
+| `comefeliz_plan_4`, `comefeliz_plan_8`, `comefeliz_plan_12` | Plan completo, 1, 2 o 3 meses | US$150, 285 y 330 |
+| `comefeliz_plan_gluteos_4`, `_8`, `_12` | Plan Glúteos, 1, 2 o 3 meses | US$128, 242 y 280 |
+| `comefeliz_rutina_4` | Solo rutina, 1 mes | US$70 |
+| `comefeliz_dieta_4` | Solo dieta, 1 mes | US$70 |
+
+- **Retirados, no se crean nunca:** `comefeliz_basic`, `comefeliz_plus`, `comefeliz_coach`, `comefeliz_coach_1m`,
+  `comefeliz_fotos_100`, `comefeliz_plan_16` y `comefeliz_plan_gluteos_16`.
+- Los atienden Marcos Feliz y Génesis Vargas, coaches de fitness y de transformación (no médicos). Entrega en
+  2 días laborables desde el formulario (lunes a viernes, los feriados cuentan, corte a las 18:00 hora dominicana).
+- Devoluciones: [DEVOLUCIONES.md](DEVOLUCIONES.md). La devolución la decide la tienda (Apple o Google); el coach
+  puede apoyar la solicitud (por correo, o por WhatsApp como alternativa).
+- Todo se cobra con la compra de la tienda (regla 3.1.3: un plan escrito con chat sin cita no es un servicio «en
+  tiempo real» de persona a persona). **A VERIFICAR en la fase B:** el tipo de producto en cada tienda (un reto se
+  puede comprar más de una vez; RevenueCat los cuenta por el historial de compras).
 
 Los nombres y descripciones para las tiendas están en [TIENDAS.md](TIENDAS.md).
-
-**Retos y planes: todavía no.** No crees sus productos hasta que esté hecha la fase B (el servidor que
-reconoce esas compras, las entrega y aplica las devoluciones). Sin ella, una compra no daría nada. Cuando
-llegue, estos serán los productos, con los precios de referencia del dueño (`REFERENCE_PRICES_USD` en
-`src/lib/plans.ts`); los IDs definitivos se fijan en la fase B:
-
-| Producto (ID interno de la app) | Qué es | Precio de referencia |
-|---|---|---|
-| `guide_cut`, `guide_bulk` | Reto de 28 días, de secado o de aumento | US$30 |
-| `plan_4`, `plan_8`, `plan_12`, `plan_16` | Plan personalizado a distancia | US$150, 285, 330 y 420 |
-| `gluteos_4`, `gluteos_8`, `gluteos_12`, `gluteos_16` | Plan aumento de glúteos (`comefeliz_plan_gluteos_N`; producto desde el 29 de noviembre de 2026) | US$95, 145, 185 y 255 |
-
-- Las devoluciones de estos productos siguen [DEVOLUCIONES.md](DEVOLUCIONES.md): se piden por correo
-  (principal) o por WhatsApp (alternativa, +1 829 610 1655), y se hablan caso por caso.
-- **A VERIFICAR en la fase B:**
-  - El tipo de producto en cada tienda: un reto se puede comprar más de una vez.
-  - Si el plan con seguimiento personal debe cobrarse con la compra de la tienda. Apple hace una
-    excepción con los servicios entre dos personas en tiempo real (regla 3.1.3(d)). El seguimiento por
-    WhatsApp no es en tiempo real, así que lo más probable es que sí haya que cobrarlo en la tienda.
 
 ### 4.1 App Store Connect (iPhone)
 
@@ -143,8 +138,8 @@ llegue, estos serán los productos, con los precios de referencia del dueño (`R
 3. Dentro de la app → *Monetization* → *In-App Purchases* → **+**. Crea los productos de la tabla
    con su tipo (*Non-Consumable*, *Consumable* o *Non-Renewing Subscription*), precio, nombre y
    descripción en español e inglés. Apple pide una **captura de revisión** de cada uno: la pantalla
-   *Planes* sirve para los planes y el paquete de fotos, y la tarjeta «¿Eres cliente de coaching
-   online?» para `comefeliz_coach_1m`.
+   *Versión completa* (Ajustes → Ver planes) para Macros Avanzada y el paquete de fotos, y la ficha de
+   cada reto o plan (pestaña *Planes*) para esos productos, cuando se vendan.
 4. Crea la clave para RevenueCat: *Users and Access* → *Integrations* → *In-App Purchase* → genera una
    clave y descarga el archivo `.p8` (guárdalo bien: solo se descarga una vez).
 
@@ -162,15 +157,15 @@ llegue, estos serán los productos, con los precios de referencia del dueño (`R
 2. *Apps* → añade una app **App Store** (Bundle ID + la clave `.p8` del paso 4.1) y una app
    **Play Store** (package `com.marcosfeliz.comefeliz` + las credenciales de cuenta de servicio de
    Google; RevenueCat te guía para crearlas).
-3. *Product catalog* → *Entitlements*: crea tres, con estos identificadores exactos: `basic`, `plus`
-   y `coach`.
-4. *Products*: añade los 5 productos de cada tienda y asígnalos así:
-   - `comefeliz_basic` → `basic`
-   - `comefeliz_plus` → `basic` y `plus`
-   - `comefeliz_coach` → `basic`, `plus` y `coach`
-   - `comefeliz_fotos_100` y `comefeliz_coach_1m` → **ningún** entitlement. En Google, márcalos como
-     **consumibles** en RevenueCat (así se pueden comprar o canjear más de una vez). El servidor y la
-     app los cuentan leyendo el historial de compras.
+3. *Product catalog* → *Entitlements*: crea dos, con estos identificadores exactos: `macros_avanzada` y
+   `rutina_avanzada` (`ENTITLEMENTS` en `src/lib/serviceCatalog.ts`).
+4. *Products*: añade los productos de cada tienda y asígnalos así:
+   - `comefeliz_macros_avanzada` → `macros_avanzada`
+   - (cuando se publiquen) `comefeliz_rutina_avanzada` → `rutina_avanzada`; `comefeliz_completa` →
+     `macros_avanzada` y `rutina_avanzada`
+   - `comefeliz_fotos_30` y los 10 de retos y planes → **ningún** entitlement. En Google, márcalos como
+     **consumibles** en RevenueCat (así se pueden comprar más de una vez). El servidor y la app los
+     cuentan leyendo el historial de compras; el servidor da el reto o el plan y su validez firmada.
 5. *API keys*:
    - Copia las **claves públicas** de cada app (`appl_…` para iOS y `goog_…` para Android). Se usan en
      el paso 6.
@@ -185,7 +180,7 @@ No hace falta configurar *Offerings*: la app lee los productos directamente.
 ### 4.4 Vincular compras con Apple o Google (opcional para el usuario)
 
 En *Ajustes* la app ofrece «Protege tus compras (opcional)»: con «Continuar con Apple» (solo iPhone) o
-«Continuar con Google», las compras, los créditos de fotos con IA y los meses de Coach se pueden usar en
+«Continuar con Google», las compras, los créditos de fotos con IA y los retos y planes se pueden usar en
 otro teléfono (también de otra plataforma si la cuenta tiene las dos identidades). El diario sigue solo en
 el teléfono y nadie está obligado a vincular. Cada botón aparece solo cuando está configurado; sin
 configurar nada, la tarjeta no se muestra.
@@ -243,8 +238,8 @@ compras (solo se fusionan al hacer `logIn` desde un id anónimo). Al desvincular
 conoce). Lo comprado en ese teléfono **antes** de vincular sigue en su id propio: para pasarlo a la cuenta,
 «Restaurar compras» después de vincular (depende del ajuste *Transfer behavior* del proyecto en RevenueCat,
 por defecto *Transfer to new App User ID*). Los créditos van por compra, así que nada se duplica.
-**A VERIFICAR en sandbox**: vincular en un segundo teléfono y ver que el nivel, los créditos y los meses de
-Coach aparecen; desvincular y ver que vuelve a los suyos.
+**A VERIFICAR en sandbox**: vincular en un segundo teléfono y ver que las compras, los créditos y los retos y
+planes aparecen; desvincular y ver que vuelve a los suyos.
 
 ## 5. Anuncios (AdMob)
 
@@ -388,11 +383,12 @@ teléfono; anota lo que falle y compártelo antes de enviar.
    aplica) y, en iPhone, el permiso de rastreo. Di «No» al rastreo y confirma que salen anuncios.
 2. **Ajustes → Privacidad de anuncios** (si aparece): cambia la elección y confirma que el anuncio se
    recarga. En iPhone, cambia el permiso de rastreo en Ajustes del sistema y vuelve a la app.
-3. **Compras:** compra Básico, Plus y Coach (una en cada teléfono basta), el paquete de 100 fotos y
-   «Restaurar compras» en un segundo teléfono. Pide un reembolso de prueba y confirma que los créditos
-   de esa compra dejan de contar (con el webhook de RevenueCat configurado, en segundos).
-4. **Códigos oficiales:** canjea un offer code (iPhone) y un promo code (Android) de
-   `comefeliz_coach_1m`, desde la app y desde la tienda. En Android abre la app después del canje.
+3. **Compras:** compra Macros Avanzada y el paquete de 30 fotos, y «Restaurar compras» en un segundo
+   teléfono. Pide un reembolso de prueba y confirma que los créditos de esa compra dejan de contar (con
+   el webhook de RevenueCat configurado, en segundos).
+4. **Retos y planes (solo si esa versión los vende):** la lista de casos de L1-08 de la decisión final
+   (comprar cada familia, restaurar, reembolso que cierra el servicio y el chat, cupo semanal lleno,
+   cancelar el pago y ver que el cupo vuelve al momento, renovación, borrar la cuenta).
 5. **Foto con IA:** rechaza el aviso de IA la primera vez (no debe enviarse nada) y acéptalo después.
    Prueba con poca luz, un plato con muchos alimentos y sin conexión. Agota los créditos y compra un
    paquete desde el aviso.
@@ -423,35 +419,17 @@ teléfono; anota lo que falle y compártelo antes de enviar.
      (**A VERIFICAR** en App Store Connect).
    - **Precio**: *Gratis*.
    - Textos y capturas de TIENDAS.md.
-   - En **Compras dentro de la app**, marca los 5 productos para que se revisen con esta versión.
-   - **Notas para la revisión**: copia las de TIENDAS.md. Si quieres, incluye un código de oferta de
-     `comefeliz_coach_1m` para que prueben el canje (paso 12).
+   - En **Compras dentro de la app**, marca los productos que vende esta versión (Macros Avanzada, el
+     paquete de 30 fotos y, si `plansStore` está encendido, los 10 de retos y planes).
+   - **Notas para la revisión**: copia las de TIENDAS.md (el párrafo de retos y planes, solo si los vende).
 3. *Añadir para revisión* → *Enviar*.
 
 ## 12. Después de publicar
 
-- **Clientes de coaching**: por cada mes que trabaje contigo, envíale por WhatsApp **un código oficial**
-  de `comefeliz_coach_1m`. El cliente lo canjea en la app: *Coach* (o *Planes*) → «Tengo un código»
-  → *Canjear en la App Store* / *Canjear en Google Play*. Cada código da 30 días de Coach y 60 fotos; si deja el programa,
-  simplemente no le mandas el siguiente.
-  - **iPhone (código de oferta de Apple):** App Store Connect → tu app → *In-App Purchases* →
-    `comefeliz_coach_1m` → sección *Offer Codes* → crea una oferta gratuita con **códigos de un solo
-    uso** y descarga el archivo con los códigos cuando esté listo. Apple dejó de usar los antiguos
-    *promo codes* de compras dentro de la app en 2026: usa los *offer codes*.
-  - **Android (código promocional de Google):** Play Console → *Monetizar* → *Promociones* → crea una
-    promoción de `comefeliz_coach_1m` con códigos de un solo uso y descárgalos. Google tiene un cupo de
-    códigos por trimestre: revisa el número en la consola.
-  - Los códigos de Apple solo sirven en iPhone y los de Google solo en Android: pregunta al cliente qué
-    teléfono tiene.
-  - En Android, el cliente escribe el código en Google Play y luego **debe abrir la app**. Si no la abre
-    en unos 3 días, Google anula el canje automáticamente (la compra no se confirmó).
-  - El cliente también puede canjearlo directamente en la App Store (*Canjear código o tarjeta
-    regalo*) o en Google Play (*Canjear código*) y después abrir la app; el mes de Coach debería
-    reconocerse igual (**A VERIFICAR** en TestFlight y en la prueba interna de Google). El botón de
-    canje de la app se puede ocultar con `FEATURES.codeRedemption = false` en `src/config.ts`.
-  - Los códigos ya no se crean en `/admin`. El sistema anterior (códigos `MF-…`) está apagado en el
-    servidor (`COACH_CODES_ENABLED`, ver server/README.md).
-- **Gasto de la IA y margen de los paquetes**: cada paquete de US$3.99 deja unos US$3.39 después de la
+- **Clientes de coaching:** compran su reto o su plan en la app, como cualquier persona. Ya no hay códigos de
+  Coach: `comefeliz_coach_1m` está retirado y el canje de códigos está apagado en la versión de tienda
+  (`FEATURES.codeRedemption`). Los códigos `MF-…` del servidor siguen apagados (`COACH_CODES_ENABLED`).
+- **Gasto de la IA y margen de los paquetes**: cada paquete de 30 fotos a US$4.99 deja unos US$4.24 después de la
   comisión de la tienda (15 % si te inscribes en los programas para pequeños desarrolladores de Apple y
   Google; si no, 30 %). Compara con el costo real por foto en Anthropic Console → *Usage* las primeras
   semanas.
@@ -482,7 +460,9 @@ teléfono; anota lo que falle y compártelo antes de enviar.
 
 1. Marcos crea la llave en la Central y pasa las dos claves públicas: `COACH_APP_PUBLIC_KEY` y `COACH_BOX_KEY` en
    `server/wrangler.jsonc`; `CHAT_ENABLED = "true"` (y `PLANS_ENABLED = "true"` para vender planes). Desplegar.
-2. En la app: `FEATURES.chat = true` (y `plansStore` para vender) en `src/config.ts`.
+2. En la app: compilar con `EXPO_PUBLIC_CHAT_ENABLED=1` (el chat tiene su propia variable desde el 8 de diciembre
+   de 2026, L1-05) y, para vender, `plansStore = true` en `src/config.ts`. La vista previa sigue apagada en la
+   tienda: Planes muestra los productos reales con el precio de la tienda.
 3. **Compilar con `COME_FELIZ_CHAT=1`** en el perfil de EAS: solo así la app lleva el permiso de micrófono para los
    audios del chat. Sin esa variable, la app no lo pide ni lo declara.
 4. Actualizar las declaraciones de privacidad de las tiendas (audio, mensajes y formulario de salud, cifrados;
