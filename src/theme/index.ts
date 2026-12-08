@@ -46,6 +46,12 @@ export type Colors = {
   /** The plan's accent (25 Nov 2026): bars and highlights; mint in dark mode. */
   accent: string;
   /**
+   * Section headings (owner, 8 Dec 2026: «títulos en negrita y de otro color», so a heading never looks like a choice). A
+   * medium green in light, mint in dark: apart from the body ink by lightness and weight (700), and from the selected
+   * chips and options, which stay terracotta / peach (c.primary) or a filled deep green with white text (c.inverse).
+   */
+  heading: string;
+  /**
    * Editorial screens (ChatGPT's approved dark designs of 26 Nov 2026, measured by Claude from the PNGs in
    * docs/DISENO_PANTALLAS_MEDIDAS.md, pending ChatGPT's confirmation). In light mode they map to the current palette
    * (the light designs are still pending).
@@ -115,6 +121,7 @@ const light: Colors = {
   plateVeg: '#5E8C31',
   plateOther: '#8A8F86',
   accent: '#2E6F5B',
+  heading: '#2E6F5B',
   // Light editorial palette (ChatGPT's approved light screens of 26 Nov 2026, measured by Claude from
   // assets/ui/revision-editorial-2026-11-26/aprobados/0X-*-claro.png): warm page, card almost the page's tone with a fine
   // border, deep green controls (buttons, switches, bars), terracotta action, pale terracotta pills.
@@ -176,6 +183,7 @@ const dark: Colors = {
   plateVeg: '#B5D98A',
   plateOther: '#7D8479',
   accent: '#A9D6C1',
+  heading: '#A9D6C1',
   // ChatGPT's ficha editorial 390 (assets/ui/FICHA-EDITORIAL-390.md) fixes page, card, mint and action colors; tile, tab bar,
   // border and cream panel are not in the ficha, so they keep the values measured earlier (docs/DISENO_PANTALLAS_MEDIDAS.md).
   edBackground: '#10201B',
@@ -470,6 +478,8 @@ export type TypeRole =
   | 'h2'
   | 'title'
   | 'subtitle'
+  | 'heading'
+  | 'subheading'
   | 'body'
   | 'bodyStrong'
   | 'bodySmall'
@@ -495,12 +505,21 @@ type RoleSpec = {
 };
 
 export const TYPE_ROLES: Record<TypeRole, RoleSpec> = {
-  // Weights (§3.1.4): 700 only for h1, display and large numbers; 600 for emphasis; 400 for running text.
+  // Weights (§3.1.4): 700 only for h1, display, section headings (`heading`, owner 8 Dec 2026) and large numbers; 600 for
+  // emphasis; 400 for running text.
   display: { size: 42, line: 44, weight: '700', track: -0.02, tnum: true },
   h1: { size: 35, line: 38, weight: '700', track: -0.02, serif: true },
   h2: { size: 24, line: 28, weight: '600', track: -0.01, serif: true },
   title: { size: 20, line: 25, weight: '600', track: -0.01, serif: true },
   subtitle: { size: 16, line: 22, weight: '600', floor: 14 },
+  /** A section heading (SectionTitle): the subtitle's size in bold, with c.heading, so it never reads as an option title. */
+  heading: { size: 16, line: 22, weight: '700', track: 0.01, floor: 14 },
+  /**
+   * The question or sub-topic over a group of choices (owner, 8 Dec 2026): bold 700 in c.heading, one step under `heading`.
+   * 15, so it stays above the body size at every text size and keeps its 700 in dark mode (darkSmallText only lightens the body
+   * size or less).
+   */
+  subheading: { size: 15, line: 20, weight: '700', track: 0.01, floor: 14 },
   body: { size: 14, line: 20, weight: '400', floor: 13 },
   bodyStrong: { size: 14, line: 20, weight: '600', floor: 13 },
   bodySmall: { size: 13, line: 18, weight: '400', track: 0.005, floor: 12 },
@@ -526,6 +545,8 @@ export const TYPE_ALIASES: Record<TypeRole, string> = {
   h2: "edType('sectionTitle'), font.page",
   title: "edType('cardTitle'), font.title",
   subtitle: 'font.large',
+  heading: 'SectionTitle (font.large + 600)',
+  subheading: 'labels of choice groups (font.body / font.small + 600)',
   body: "font.body, edType('body' | 'note')",
   bodyStrong: 'font.body + 600',
   bodySmall: 'font.small',
@@ -545,6 +566,8 @@ export const TYPE_MAX_MULTIPLIER: Record<TypeRole, number> = {
   h2: 1.5,
   title: 1.5,
   subtitle: 1.5,
+  heading: 1.5,
+  subheading: 1.5,
   body: 1.5,
   bodyStrong: 1.5,
   bodySmall: 1.5,

@@ -20,6 +20,7 @@ import {
   SuppSection,
   useSuppMetrics,
 } from '../components/supplementsEditorial';
+import { SubHeading } from '../components/ui';
 import { Text } from '../components/typography';
 import { currentLocale } from '../i18n';
 import { formatDayMonthYear } from '../lib/format';
@@ -284,9 +285,7 @@ export default function SupplementScreen() {
       {level ? <Meta>{t('supplements.ed.levelNote')}</Meta> : null}
       {uses.length > 0 ? (
         <View testID="supplement-evidence-by-use" style={{ gap: 16, marginTop: 8 }}>
-          <Text accessibilityRole="header" style={{ color: c.text, ...type.bodyStrong }}>
-            {t('supplements.ed.byUseTitle')}
-          </Text>
+          <SubHeading>{t('supplements.ed.byUseTitle')}</SubHeading>
           {uses.map((u, i) => (
             <View key={i} style={{ gap: 4 }}>
               <Text style={{ color: c.text, ...type.bodyStrong }}>{u.use[locale]}</Text>

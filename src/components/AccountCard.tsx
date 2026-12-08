@@ -22,7 +22,7 @@ import {
 } from '../lib/account';
 import { formatDateFull } from '../lib/format';
 import { font, radius, spacing, useColors, useScheme } from '../theme';
-import { Button, Card, Small } from './ui';
+import { Button, Card, Small, SubHeading } from './ui';
 
 type Busy = AccountProvider | 'unlink' | 'delete' | 'devices' | `remove:${string}` | null;
 
@@ -150,9 +150,7 @@ export function AccountCard() {
           />
         ) : (
           <View style={{ gap: spacing.sm }}>
-            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }} accessibilityRole="header">
-              {t('account.devices')}
-            </Text>
+            <SubHeading>{t('account.devices')}</SubHeading>
             <Small>{t('account.devicesHint')}</Small>
             {devices.map((d) => (
               <View key={d.deviceId} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>

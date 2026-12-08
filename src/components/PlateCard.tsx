@@ -7,7 +7,7 @@ import { currentLocale } from '../i18n';
 import { PLATE_PARTS, plateMessage, type Plate, type PlatePart } from '../lib/foodQuality';
 import { formatNumber, formatPercent, percentsTo100 } from '../lib/format';
 import { font, radius, spacing, typeSize, useColors, type Colors } from '../theme';
-import { useTextScale } from './ui';
+import { SectionTitle, useTextScale } from './ui';
 
 /**
  * «Plato Come Feliz» (improvement 21): one meal drawn as a plate, each part by the grams logged (not
@@ -76,9 +76,7 @@ export function PlateCard({ plate }: { plate: Plate }) {
       }}
     >
       <View style={{ gap: 2 }}>
-        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>
-          {t('plate.title')}
-        </Text>
+        <SectionTitle>{t('plate.title')}</SectionTitle>
         <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('plate.subtitle')}</Text>
       </View>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.lg }}>
