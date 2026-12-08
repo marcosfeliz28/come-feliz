@@ -1,0 +1,97 @@
+# Pruebas automáticas en cada envío (L2-14, docs/DECISION-FINAL-PROPUESTAS-2026-12-08.md).
+# Tres trabajos en paralelo, uno por paquete: la app (raíz), el servidor (server/) y la Central (coach-app/).
+# No usa secretos: nada se compila para las tiendas, nada se despliega y ninguna prueba llama a servicios reales.
+# Las dependencias se instalan con `npm ci --ignore-scripts`, como en el resto del repositorio (sin scripts de
+# instalación de terceros), y npm guarda su caché por paquete con el package-lock.json de cada uno.
+name: Pruebas
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '22'
+  CI: 'true'
+
+jobs:
+  app:
+    name: App (tsc, jest, eslint, configuración QA, paquete de tienda)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci --ignore-scripts
+      - name: TypeScript
+        run: npx tsc --noEmit
+      - name: ESLint
+        run: npx eslint .
+      - name: Configuración de la QA
+        run: npm run verify:qa-config
+      - name: Jest
+        run: npx jest --ci --silent
+      # Exporta el paquete de Android como una compilación de tienda y busca RepDB, textos de la vista previa y
+      # fotos de marca sin permiso. Puede tardar varios minutos.
+      - name: Paquete de tienda
+        run: npm run verify:store
+
+  server:
+    name: Servidor (tsc, vitest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            server/package-lock.json
+      # Las pruebas del servidor importan código de la app (src/lib) y de la Central (coach-app/src), que a su vez
+      # importa paquetes de la raíz: se instala la raíz también.
+      - run: npm ci --ignore-scripts
+      - run: npm ci --ignore-scripts
+        working-directory: server
+      - name: TypeScript
+        run: npx tsc --noEmit
+        working-directory: server
+      - name: Vitest
+        run: npx vitest run
+        working-directory: server
+
+  central:
+    name: Central (typecheck, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            coach-app/package-lock.json
+      # La Central compila código de la app (../src/lib), que importa paquetes de la raíz.
+      - run: npm ci --ignore-scripts
+      - run: npm ci --ignore-scripts
+        working-directory: coach-app
+      - name: Typecheck
+        run: npm run typecheck
+        working-directory: coach-app
+      - name: Build
+        run: npm run build
+        working-directory: coach-app
