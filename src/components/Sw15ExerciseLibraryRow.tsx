@@ -1,9 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, View } from 'react-native';
 
-import { SELECTION_POSES } from '../data/higgsfieldSelection';
-import { SW15_APPROVED_CATALOG_POSES } from '../data/sw15ApprovedCatalogPoses';
-import { ESPALDA_V21_THUMBS } from '../data/espaldaV21Thumbs';
+import { libraryRowThumb } from '../lib/exerciseThumb';
 import type { OwnExercise } from '../lib/ownExercises';
 import { font, spacing, type, typeSize, useColors } from '../theme';
 import { Text } from './typography';
@@ -23,12 +21,8 @@ export function Sw15ExerciseLibraryRow({
   onPress: () => void;
 }) {
   const c = useColors();
-  // Use individually approved photos only, with an exact own-catalog binding and a dedicated small thumbnail.
-  // «superman» in that map was bound to a preview ID; do not borrow it from a different namespace.
-  // Last, the owner-approved Higgsfield selection's start photo (src/data/higgsfieldSelection.ts).
-  const image = exercise.id === 'superman'
-    ? undefined
-    : ESPALDA_V21_THUMBS[exercise.id] ?? SW15_APPROVED_CATALOG_POSES[exercise.id]?.thumb ?? SELECTION_POSES[exercise.id]?.thumb;
+  // Approved photos first, then the thumbnail every other list uses; superman never borrows the Espalda V2.1 photo.
+  const image = libraryRowThumb(exercise.id);
   return (
     <Pressable
       accessibilityRole="button"
