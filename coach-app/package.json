@@ -9,6 +9,7 @@
     "build": "node build.mjs",
     "start": "npm run build && electron .",
     "typecheck": "tsc --noEmit",
+    "check:electron": "node scripts/check-electron.mjs",
     "package:win": "npm run build && electron-packager . \"Central de Marcos\" --platform=win32 --arch=x64 --out=out --overwrite --asar --ignore=^/src --ignore=^/out --ignore=^/scripts --ignore=build.mjs --ignore=tsconfig.json --ignore=^/node_modules",
     "fuses:win": "node scripts/flip-fuses.mjs \"out/Central de Marcos-win32-x64\"",
     "package:win:secure": "npm run package:win && npm run fuses:win"

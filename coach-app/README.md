@@ -51,6 +51,12 @@ Para usarlo en otra PC: «Ya tengo una copia de la llave», con el archivo de la
 - **La ventana** no carga nada de internet, no abre otras páginas (solo enlaces `https://wa.me/…` en el navegador) y solo
   pide el micrófono.
 
+## Mantener Electron al día (L3-42)
+
+**Una revisión al mes**, la primera semana: `npm run check:electron` avisa si hay una versión con arreglos o si la
+versión mayor ya no tiene soporte. La versión actual, la política y los pasos para actualizar (también en la PC) están en
+[`docs/CENTRAL-ELECTRON-ACTUALIZAR.md`](../docs/CENTRAL-ELECTRON-ACTUALIZAR.md).
+
 ## Para el desarrollador
 
 ```bash
