@@ -1,6 +1,6 @@
 # Paquete de la tienda: productos, claves y orden de pasos
 
-**Para:** Marcos Feliz (dueño de Come Feliz). **Preparado:** 29 de noviembre de 2026, leyendo el código de la rama
+**Para:** Marcos Feliz (dueño de Come Feliz). **Preparado:** 29 de noviembre de 2026; productos rehechos el 8 de diciembre de 2026 desde `src/lib/serviceCatalog.ts`, leyendo el código de la rama
 `claude/expo-calorie-counter-app-8ltevm`. **No se creó ni se tocó nada** en App Store Connect, Google Play,
 RevenueCat, AdMob ni EAS, y **no hay ninguna clave** en este documento: solo sus nombres.
 
@@ -17,56 +17,77 @@ pude confirmar sin entrar a la cuenta. Los menús de Apple, Google y RevenueCat 
 
 ---
 
-## 1. Productos que el código espera (11 IDs)
+## 1. Productos que el código espera (14 IDs)
+
+**Actualizado el 8 de diciembre de 2026** a partir del catálogo único del código, `src/lib/serviceCatalog.ts`
+(`CATALOG`, `PLAN_SKUS`, `STORE_SKUS`; decisiones del dueño del 7 de diciembre de 2026). Si este documento y el catálogo
+no coinciden, **manda el catálogo**; una prueba (`src/lib/__tests__/storeDocsCatalog.test.ts`) avisa si la tabla de abajo
+se separa de él.
 
 Los IDs deben escribirse **exactamente así** (minúsculas, guion bajo). Un ID mal escrito y la compra no aparece.
-Fuente de los IDs: `src/config.ts` (`REVENUECAT` y `PLAN_STORE_PRODUCTS`) y `server/src/lib/plans.ts`.
 
-### 1.1 Productos de hoy (los 5 que la app vende o canjea ya)
+> **Un ID creado no se puede reutilizar.** Apple no deja volver a usar un *Product ID* aunque borres el producto, y Google
+> Play tampoco deja reutilizar el ID de un producto borrado. Por eso **solo se crean los IDs de la tabla de abajo**, y
+> los dos sin publicar (Rutina Avanzada y Versión completa) **no se crean** hasta que Marcos los publique.
 
-| ID en la tienda | Qué es | Tipo en Apple | Tipo en Google | Entitlement en RevenueCat | Dónde lo usa el código | Precio sugerido (US$) |
-|---|---|---|---|---|---|---|
-| `comefeliz_basic` | Plan Básico (sin anuncios, historial completo) | **No consumible** (*Non-Consumable*, compra única) | Producto único | `basic` | `src/config.ts` `REVENUECAT.products.basic`; `src/lib/purchases.ts` (lee los productos); pantalla de planes | 4.99 |
-| `comefeliz_plus` | Plan Plus (Básico + foto con IA; incluye 150 fotos) | **No consumible** | Producto único | `basic` y `plus` | igual | 9.99 |
-| `comefeliz_coach` | Plan Coach (Plus + mensaje con Marcos; incluye 150 fotos) | **No consumible** | Producto único | `basic`, `plus` y `coach` | igual | 19.99 |
-| `comefeliz_fotos_100` | Paquete de 100 fotos con IA | **Consumible** | Producto único, marcado **consumible** en RevenueCat | ninguno | `REVENUECAT.photoPack`; `src/components/PhotoPackCard.tsx` | 3.99 |
-| `comefeliz_coach_1m` | 1 mes de Coach + 60 fotos. **No se vende en la app**: lo recibe tu cliente con un código oficial | **Suscripción no renovable** (*Non-Renewing Subscription*) | Producto único, marcado **consumible** en RevenueCat | ninguno | `REVENUECAT.coachMonth`; `src/lib/purchases.ts` (`coachUntilFrom`); botones de canje en Coach y Planes | **Marcos decide** (la tienda exige poner un precio aunque no se venda; `docs/PUBLICAR.md` da US$9.99 solo como ejemplo) |
+### 1.1 Los 14 productos
 
-### 1.2 Productos de «Retos y planes» (fase B; la app ya los tiene escritos, pero **están apagados**)
+Precios de referencia en US$ (`REFERENCE_PRICES_USD` de `src/lib/plans.ts`; solo para la vista previa de QA, la app de
+tienda muestra el precio de la tienda). Los planes con coach **no** incluyen fotos con IA; solo Macros Avanzada y la
+Versión completa traen 10. 1 mes = 4 semanas = 28 días.
 
-Los IDs ya están fijados en el código y el servidor (`PLAN_STORE_PRODUCTS`, `PLAN_PRODUCTS`). **No los crees todavía**
-(ver sección 8: hasta que decidas encender `plansStore`). Según `docs/FASE_B.md`: en Apple son *suscripción no
-renovable*; en Google, producto único consumible; **sin entitlement** (el servidor los lee del historial de compras
-de RevenueCat, no de un entitlement).
+<!-- catalogo:inicio (generado de src/lib/serviceCatalog.ts; no editar a mano sin cambiar el catálogo) -->
+| ID en la tienda | Qué es | Tipo de producto | Tipo en Apple | Tipo en Google | Entitlement en RevenueCat | Publicado | Precio de referencia (US$) |
+|---|---|---|---|---|---|---|---|
+| `comefeliz_macros_avanzada` | Macros Avanzada: sin anuncios, gráficas de 30 y 90 días, comparar semanas y 10 fotos con IA que no vencen | herramienta | **No consumible** (*Non-Consumable*) | Producto único (no consumible) | `macros_avanzada` | sí | 19.99 |
+| `comefeliz_rutina_avanzada` | Rutina Avanzada (espera los programas de Marcos) | herramienta | **No consumible** | Producto único (no consumible) | `rutina_avanzada` | **no**: no crear todavía | 14.99 |
+| `comefeliz_completa` | Versión completa: Macros Avanzada + Rutina Avanzada + 10 fotos con IA | herramienta | **No consumible** | Producto único (no consumible) | `macros_avanzada` y `rutina_avanzada` | **no**: se publica con Rutina Avanzada | 29.99 |
+| `comefeliz_fotos_30` | Paquete de 30 fotos con IA, no vencen | fotos | **Consumible** | Producto único, marcado **consumible** en RevenueCat | ninguno (créditos en el servidor) | sí | 4.99 |
+| `comefeliz_reto_secado` | Reto Secado, 28 días; sin anuncios mientras dura | reto | **Suscripción no renovable** (*Non-Renewing Subscription*) | Producto único, marcado **consumible** en RevenueCat | ninguno (el servidor lo lee del historial) | sí | 30 |
+| `comefeliz_reto_aumento` | Reto Aumento, 28 días; sin anuncios mientras dura | reto | **Suscripción no renovable** | Producto único, **consumible** en RevenueCat | ninguno | sí | 30 |
+| `comefeliz_plan_4` | Plan completo con coach, 1 mes (4 semanas); Versión completa y sin anuncios mientras dura | plan | **Suscripción no renovable** | Producto único, **consumible** en RevenueCat | ninguno | sí | 150 |
+| `comefeliz_plan_8` | Plan completo con coach, 2 meses (8 semanas) | plan | **Suscripción no renovable** | Producto único, **consumible** en RevenueCat | ninguno | sí | 285 |
+| `comefeliz_plan_12` | Plan completo con coach, 3 meses (12 semanas) | plan | **Suscripción no renovable** | Producto único, **consumible** en RevenueCat | ninguno | sí | 330 |
+| `comefeliz_plan_gluteos_4` | Plan Glúteos con coach, 1 mes (4 semanas) | plan | **Suscripción no renovable** | Producto único, **consumible** en RevenueCat | ninguno | sí | 128 |
+| `comefeliz_plan_gluteos_8` | Plan Glúteos con coach, 2 meses (8 semanas) | plan | **Suscripción no renovable** | Producto único, **consumible** en RevenueCat | ninguno | sí | 242 |
+| `comefeliz_plan_gluteos_12` | Plan Glúteos con coach, 3 meses (12 semanas) | plan | **Suscripción no renovable** | Producto único, **consumible** en RevenueCat | ninguno | sí | 280 |
+| `comefeliz_rutina_4` | Solo rutina con coach, 1 mes (4 semanas) | plan | **Suscripción no renovable** | Producto único, **consumible** en RevenueCat | ninguno | sí | 70 |
+| `comefeliz_dieta_4` | Solo dieta con coach, 1 mes (4 semanas) | plan | **Suscripción no renovable** | Producto único, **consumible** en RevenueCat | ninguno | sí | 70 |
+<!-- catalogo:fin -->
 
-| ID en la tienda | Qué es | Duración | Precio (US$, ya escrito en `src/lib/plans.ts`) | Dónde lo usa el código |
-|---|---|---|---|---|
-| `comefeliz_reto_secado` | Reto de 28 días, secado | 28 días | 30 | `PLAN_STORE_PRODUCTS.guide_cut`; `src/app/plan-eligibility.tsx`; servidor |
-| `comefeliz_reto_aumento` | Reto de 28 días, aumento | 28 días | 30 | `guide_bulk`; igual |
-| `comefeliz_plan_4` | Plan personalizado a distancia | 4 semanas | 150 | `plan_4`; igual |
-| `comefeliz_plan_8` | Plan personalizado | 8 semanas | 285 | `plan_8` |
-| `comefeliz_plan_12` | Plan personalizado | 12 semanas | 330 | `plan_12` |
-| `comefeliz_plan_16` | Plan personalizado | 16 semanas | 420 | `plan_16` |
-| `comefeliz_plan_gluteos_4` | Plan aumento de glúteos | 4 semanas | 95 | `gluteos_4`; `PLAN_STORE_PRODUCTS`, servidor `PLAN_PRODUCTS` |
-| `comefeliz_plan_gluteos_8` | Plan aumento de glúteos | 8 semanas | 145 | `gluteos_8` |
-| `comefeliz_plan_gluteos_12` | Plan aumento de glúteos | 12 semanas | 185 | `gluteos_12` |
-| `comefeliz_plan_gluteos_16` | Plan aumento de glúteos | 16 semanas | 255 | `gluteos_16` |
-- **Plan de glúteos** (4, 8, 12 y 16 semanas; US$95, 145, 185 y 255 en `REFERENCE_PRICES_USD`): **ya tiene sus 4 IDs**
-  (`comefeliz_plan_gluteos_4`, `_8`, `_12` y `_16`, mismo patrón que `comefeliz_plan_N`; decisión del dueño, 29 de
-  noviembre de 2026: «Crear su producto»). Mismo tipo que los otros planes, **sin entitlement**, y detrás de
-  `plansStore` (apagado): no se crean en las tiendas hasta encenderlo. Pendiente: la rutina del plan.
-- Sobre los precios 285, 330 y 420: **verificar** que Apple y Google tengan ese valor exacto en su lista de precios;
-  si no, la tienda ofrece el más cercano y hay que avisar a Claude para cambiar el precio de referencia.
-- Las devoluciones de estos productos se piden **por correo** (principal) o, como alternativa, **por WhatsApp**
-  (+1 829 610 1655, `https://wa.me/18296101655`; decisión del dueño, 29 de noviembre de 2026: «Ambos»; `docs/DEVOLUCIONES.md`); el informe del abogado sigue
-  pendiente (`docs/PASOS_DEL_DUENO.md`, sección 6.1).
+Los 10 de retos y planes son `PLAN_SKUS` (2 retos, 3 planes completos, 3 Glúteos, Solo rutina y Solo dieta). Todos los
+planes dan, mientras duran, la Versión completa y sin anuncios; los retos, sin anuncios. «Sin anuncios» no es un
+entitlement: la app lo calcula (`src/lib/access.ts`).
+
+**Retirados: no se crean nunca.** `comefeliz_basic`, `comefeliz_plus`, `comefeliz_coach`, `comefeliz_coach_1m` (la
+escalera de niveles antigua), los planes de 16 semanas `comefeliz_plan_16` y `comefeliz_plan_gluteos_16`, y el paquete
+de 100 fotos `comefeliz_fotos_100` (sustituido por el de 30). Siguen en el catálogo marcados `retired` solo para que los
+datos de QA y de prueba se lean bien; nunca se piden a la tienda ni se ofrecen. Como un ID creado no se puede reutilizar,
+crearlos por error los dejaría ocupados para siempre.
+
+### 1.2 Por qué cada tipo de producto
+
+- **Herramientas (Macros Avanzada, Rutina Avanzada, Versión completa): no consumibles.** Se pagan una vez, no vencen y se
+  recuperan con «Restaurar compras» en cualquier teléfono de la misma cuenta de Apple o Google. RevenueCat las convierte
+  en los entitlements `macros_avanzada` y `rutina_avanzada`.
+- **Paquete de fotos: consumible.** Se puede comprar las veces que haga falta; los créditos los cuenta el servidor (no el
+  teléfono) y no vencen. En Google se marca consumible en RevenueCat (sección 4).
+- **Retos y planes: suscripción no renovable en Apple; producto único consumible en Google.** Son servicios con un
+  tiempo limitado (28 días o 4, 8 y 12 semanas) que se pueden volver a comprar (otra ronda de un reto, la renovación de un
+  plan). Un no consumible de Apple solo se puede comprar **una vez** por cuenta y no vence, así que no sirve para algo que
+  dura unas semanas y se repite; para un servicio de tiempo limitado, Apple pide la suscripción no renovable, que no se
+  renueva sola, se compra otra vez cuando hace falta y no necesita grupo de suscripciones. Las fechas las lleva el
+  servidor (el día 1 lo elige el cliente; `docs/FASE_B.md`), no la tienda. Si Apple aceptara un no consumible para algún
+  reto en revisión, solo se podría vender una ronda por cuenta: por eso se recomienda el no renovable para todos.
+  **Verificar** el tipo en el sandbox antes de crear los de producción, porque después no se puede cambiar.
+- **Sin entitlement para retos y planes:** el servidor lee las compras del historial de RevenueCat y firma el servicio
+  (`server/src/lib/plans.ts`); la app nunca se fía de un entitlement para eso.
 
 ### 1.3 Suscripciones con renovación automática
 
-**El código no usa ninguna.** No hay suscripciones mensuales ni anuales. Todo es compra única, consumible, o la
-«suscripción no renovable» (que en Apple no necesita grupo). Por eso **no hace falta crear un grupo de
-suscripciones** ni sus textos de renovación. Si algún día quisieras una mensualidad que se renueva sola, sería un
-cambio de modelo: Claude tendría que cambiar el código y habría que crear el grupo. **Marcos decide**, y hoy no está
+**El código no usa ninguna.** No hay mensualidades ni anualidades. Todo es compra única (no consumible), consumible o
+suscripción no renovable (que en Apple no necesita grupo). Por eso **no hace falta crear un grupo de suscripciones** ni
+sus textos de renovación. Una mensualidad que se renueve sola sería un cambio de modelo: **Marcos decide**, y hoy no está
 en el plan.
 
 ---
@@ -84,52 +105,47 @@ completos en App Store Connect (**verificar**: Apple no deja vender sin el contr
 3. Categoría: *Salud y forma física* (`docs/PUBLICAR.md`, paso 11).
 
 ### 2.2 Crear cada producto
-Para cada fila de la sección 1.1 (y después 1.2):
-1. Dentro de la app → **Monetization** → **In-App Purchases** → **+**.
+Para cada fila **publicada** de la sección 1.1 (las de retos y planes, solo cuando se encienda `plansStore`, sección 8):
+1. Dentro de la app → **Monetization** → **In-App Purchases** (herramientas y fotos) o **Subscriptions → Non-Renewing
+   Subscriptions** (retos y planes; **verificar** el menú, Apple lo cambia) → **+**.
 2. **Type** (tipo): el de la columna «Tipo en Apple».
-3. **Reference Name:** el nombre interno (por ejemplo «Plan Basico»). Solo lo ves tú.
-4. **Product ID:** pega el ID exacto de la tabla. **No se puede cambiar después.**
-5. **Price:** el precio de la tabla. Para `comefeliz_coach_1m`, el que tú decidas.
+3. **Reference Name:** el nombre interno (por ejemplo «Macros Avanzada»). Solo lo ves tú.
+4. **Product ID:** pega el ID exacto de la tabla. **No se puede cambiar ni reutilizar después.**
+5. **Price:** el más cercano al precio de referencia de la tabla. **Marcos decide** el precio final.
 6. **Availability:** todos los países **menos Argentina** (decisión tuya del 5 de octubre de 2026,
    `docs/PUBLICAR.md`).
-7. **Localization (Spanish y English):** nombre y descripción de `docs/TIENDAS.md`, sección «Productos dentro de la
-   app» (Apple limita el nombre a 30 caracteres y la descripción a 45):
+7. **Localization (Spanish y English):** borrador de nombre y descripción (Apple limita el nombre a 30 caracteres y la
+   descripción a 45; **Marcos aprueba** los textos antes de pegarlos). Sin «garantizado», sin promesas de resultados; el
+   coach es coach, no médico ni nutricionista:
 
    | ID | Nombre (ES) | Descripción (ES) | Name (EN) | Description (EN) |
    |---|---|---|---|---|
-   | `comefeliz_basic` | Plan Básico | Sin anuncios y todo tu historial | Basic Plan | No ads and your full history |
-   | `comefeliz_plus` | Plan Plus | Básico + calorías desde una foto | Plus Plan | Basic + calories from a photo |
-   | `comefeliz_coach` | Plan Coach | Plus + mensaje directo con Marcos Feliz | Coach Plan | Plus + direct message with Marcos Feliz |
-   | `comefeliz_fotos_100` | 100 fotos con IA | 100 fotos más para la foto con IA | 100 AI Photos | 100 more photos for AI photo |
-   | `comefeliz_coach_1m` | Coach: 1 mes | 30 días de Coach y 60 fotos con IA | Coach: 1 Month | 30 days of Coach and 60 AI photos |
+   | `comefeliz_macros_avanzada` | Macros Avanzada | Sin anuncios, gráficas y 10 fotos con IA | Advanced Macros | No ads, charts and 10 AI photos |
+   | `comefeliz_fotos_30` | 30 fotos con IA | 30 fotos más para la foto con IA | 30 AI Photos | 30 more photos for AI photo |
+   | `comefeliz_reto_secado` | Reto Secado: 28 días | Reto de 28 días para secado | Cut Challenge: 28 Days | 28-day cutting challenge |
+   | `comefeliz_reto_aumento` | Reto Aumento: 28 días | Reto de 28 días para aumento | Bulk Challenge: 28 Days | 28-day bulking challenge |
+   | `comefeliz_plan_4` | Plan con coach: 1 mes | Plan a distancia con tu coach, 4 semanas | Coach Plan: 1 Month | Remote plan with your coach, 4 weeks |
+   | `comefeliz_plan_8` | Plan con coach: 2 meses | Plan a distancia con tu coach, 8 semanas | Coach Plan: 2 Months | Remote plan with your coach, 8 weeks |
+   | `comefeliz_plan_12` | Plan con coach: 3 meses | Plan a distancia con tu coach, 12 semanas | Coach Plan: 3 Months | Remote plan with your coach, 12 weeks |
+   | `comefeliz_plan_gluteos_4` | Plan Glúteos: 1 mes | Plan a distancia para glúteos, 4 semanas | Glutes Plan: 1 Month | Remote glutes plan, 4 weeks |
+   | `comefeliz_plan_gluteos_8` | Plan Glúteos: 2 meses | Plan a distancia para glúteos, 8 semanas | Glutes Plan: 2 Months | Remote glutes plan, 8 weeks |
+   | `comefeliz_plan_gluteos_12` | Plan Glúteos: 3 meses | Plan a distancia para glúteos, 12 semanas | Glutes Plan: 3 Months | Remote glutes plan, 12 weeks |
+   | `comefeliz_rutina_4` | Solo rutina: 1 mes | Rutina a distancia con tu coach, 4 semanas | Training Only: 1 Month | Remote training with your coach, 4 weeks |
+   | `comefeliz_dieta_4` | Solo dieta: 1 mes | Dieta a distancia con tu coach, 4 semanas | Diet Only: 1 Month | Remote diet with your coach, 4 weeks |
 
-   Textos del plan de glúteos (dueño, 29 de noviembre de 2026; mismos límites de 30 y 45 caracteres):
-
-   | ID | Nombre (ES) | Descripción (ES) | Name (EN) | Description (EN) |
-   |---|---|---|---|---|
-   | `comefeliz_plan_gluteos_4` | Plan de glúteos: 4 semanas | Plan a distancia para glúteos, 4 semanas | Glute Plan: 4 Weeks | Remote glute plan, 4 weeks |
-   | `comefeliz_plan_gluteos_8` | Plan de glúteos: 8 semanas | Plan a distancia para glúteos, 8 semanas | Glute Plan: 8 Weeks | Remote glute plan, 8 weeks |
-   | `comefeliz_plan_gluteos_12` | Plan de glúteos: 12 semanas | Plan a distancia para glúteos, 12 semanas | Glute Plan: 12 Weeks | Remote glute plan, 12 weeks |
-   | `comefeliz_plan_gluteos_16` | Plan de glúteos: 16 semanas | Plan a distancia para glúteos, 16 semanas | Glute Plan: 16 Weeks | Remote glute plan, 16 weeks |
-
-   Los textos de los otros 6 productos de retos y planes **todavía no existen** en el proyecto: Claude los redacta
-   cuando decidas encender `plansStore`.
-8. **Review Screenshot (captura para el revisor):** Apple la pide por producto. La pantalla *Planes* sirve para los
-   planes y el paquete de fotos; la tarjeta «¿Eres cliente de coaching online?» sirve para `comefeliz_coach_1m`
-   (`docs/PUBLICAR.md`, paso 4.1).
+   Rutina Avanzada y Versión completa no llevan textos todavía: no se crean hasta que se publiquen.
+8. **Review Screenshot (captura para el revisor):** Apple la pide por producto. La pantalla *Planes* sirve para las
+   herramientas y el paquete de fotos; la de «Retos y planes», para los retos y los planes.
 9. **Review Notes (notas para el revisor) del producto:** una frase, por ejemplo «Se compra en la pantalla Planes
-   (Ajustes → Ver planes)». Para `comefeliz_coach_1m`: «No se vende dentro de la app; se canjea con un código de
-   oferta oficial» (**verificar** el texto con Claude antes de pegarlo).
+   (Ajustes → Ver planes)» (**verificar** el texto con Claude antes de pegarlo).
 10. Guarda. El estado debe quedar en **Ready to Submit**.
 
 ### 2.3 Grupo de suscripciones
-**No hace falta** (sección 1.3). Si más adelante hubiera una suscripción que se renueva sola, el grupo se crea en
-*Monetization* → *Subscriptions* → **+** (Subscription Group).
+**No hace falta** (sección 1.3): las suscripciones no renovables no van en un grupo.
 
-### 2.4 Códigos de oferta para `comefeliz_coach_1m` (para tus clientes de coaching)
-Dentro de la app → *In-App Purchases* → `comefeliz_coach_1m` → sección **Offer Codes** → crea una oferta **gratuita**
-con **códigos de un solo uso** y descarga el archivo cuando esté listo. Apple dejó de usar los antiguos *promo codes*
-de compras dentro de la app: usa *Offer Codes* (`docs/PUBLICAR.md`, paso 12). Un código de Apple solo sirve en iPhone.
+### 2.4 Códigos de oferta
+**No hay ninguno que crear.** El mes de Coach con código (`comefeliz_coach_1m`) está retirado, y el canje de códigos está
+apagado en la versión de tienda (`FEATURES.codeRedemption`, sección 8).
 
 ### 2.5 Clave para RevenueCat
 *Users and Access* → **Integrations** → **In-App Purchase** → genera una clave y descarga el archivo `.p8`.
@@ -137,16 +153,16 @@ de compras dentro de la app: usa *Offer Codes* (`docs/PUBLICAR.md`, paso 12). Un
 *Key ID* y el *Issuer ID*, que aparecen en esa misma página (**verificar**).
 
 ### 2.6 Notas para la revisión de la app (App Review)
-Al enviar la versión 1.0: en *Compras dentro de la app* marca los 5 productos para que se revisen con esa versión,
-y en **App Review Information → Notes** pega el bloque en inglés de `docs/TIENDAS.md`, sección «Notas para la
-revisión (App Store)». Ese bloque ya explica: sin cuenta obligatoria, los planes de pago único, el paquete de fotos,
-el mes de Coach con códigos, «Restaurar compras» y la IA con permiso explícito. Reglas que hay que respetar:
+Al enviar la versión 1.0: en *Compras dentro de la app* marca los productos **publicados y creados** (Macros Avanzada y el
+paquete de 30 fotos; los retos y planes solo cuando se encienda `plansStore`) para que se revisen con esa versión. En
+**App Review Information → Notes** explica, en inglés y sin claves: que no hace falta cuenta para usar la app; que
+Macros Avanzada se paga una vez y trae 10 fotos con IA; que el paquete de 30 fotos es consumible; dónde está «Restaurar
+compras»; y que la foto con IA pide permiso explícito antes de enviar nada (`docs/TIENDAS.md` tiene un bloque base que
+**hay que actualizar** a este catálogo antes de pegarlo). Cuando se enciendan retos y planes, añadir el recorrido: compra
+(con cuenta vinculada), «Restaurar compras» y «Eliminar cuenta vinculada». Reglas que hay que respetar:
 - No poner en la app enlaces ni precios para pagar fuera de la tienda.
-- Si quieres que el revisor pruebe el canje, pon un código de oferta donde dice `CODE-HERE`; si no, borra esa línea.
-- Cuando se encienda `plansStore`, estas notas deben ampliarse (retos, planes, cuenta vinculada obligatoria para
-  comprar). Pendiente de Claude.
 - **Verificar con el revisor:** Apple 3.1.3(d) (servicios persona a persona). `docs/PUBLICAR.md` dice que el plan con
-  seguimiento por WhatsApp probablemente **sí** debe cobrarse en la tienda.
+  seguimiento del coach probablemente **sí** debe cobrarse en la tienda.
 
 ---
 
@@ -166,20 +182,19 @@ trae). Por eso el orden es: compilar → subir el `.aab` a **Prueba → Prueba i
 crear los productos (`docs/PUBLICAR.md`, paso 10).
 
 ### 3.3 Crear cada producto
-Para cada fila de la sección 1.1 (y después 1.2):
+Para cada fila **publicada** de la sección 1.1 (retos y planes, solo cuando se encienda `plansStore`):
 1. **Monetizar** → **Productos** → **Productos integrados en la aplicación** (en la consola nueva puede llamarse
    *Productos de compra única*, **verificar**) → **Crear producto**.
-2. **ID del producto:** el ID exacto de la tabla. No se puede cambiar.
+2. **ID del producto:** el ID exacto de la tabla. No se puede cambiar ni reutilizar después.
 3. **Nombre y descripción:** los mismos textos de la sección 2.2 (en Google no hay el mismo límite de 45).
-4. **Precio:** el de la tabla. Países: todos **menos Argentina**.
+4. **Precio:** el más cercano al de referencia de la tabla (**Marcos decide**). Países: todos **menos Argentina**.
 5. **Activar** el producto (si queda en borrador, la app no lo ve).
-6. Para `comefeliz_fotos_100`, `comefeliz_coach_1m` y los 6 de retos y planes: en Google son producto único que se
-   puede comprar varias veces; el «consumible» se marca **en RevenueCat** (sección 4), no en Google.
+6. Para `comefeliz_fotos_30` y los 10 de retos y planes: en Google son producto único que se puede comprar varias veces;
+   el «consumible» se marca **en RevenueCat** (sección 4), no en Google. Las herramientas son producto único **no**
+   consumible.
 
-### 3.4 Códigos promocionales para `comefeliz_coach_1m`
-*Monetizar* → **Promociones** → crea una promoción de `comefeliz_coach_1m` con códigos de un solo uso y descárgalos.
-Hay un cupo de códigos por trimestre: revisa el número en la consola. En Android el cliente escribe el código en Google
-Play y **debe abrir la app**; si no lo hace en unos 3 días, Google anula el canje (`docs/PUBLICAR.md`, paso 12).
+### 3.4 Códigos promocionales
+**No hay ninguno que crear** (sección 2.4).
 
 ### 3.5 Llave de servicio para RevenueCat
 RevenueCat te guía para crear una **cuenta de servicio de Google** (archivo `.json`) y darle permiso en Play Console
@@ -211,22 +226,22 @@ puedes dejar la que crea por defecto: el código no la usa. (**Verificar.**)
 | **Proyecto** | Come Feliz | uno solo |
 | **App 1 (iPhone)** | tipo *App Store*, Bundle ID `com.marcosfeliz.comefeliz` | Aquí pegas el archivo `.p8` de la sección 2.5 |
 | **App 2 (Android)** | tipo *Play Store*, package `com.marcosfeliz.comefeliz` | Aquí pegas el archivo `.json` de la sección 3.5 |
-| **Entitlement 1** | `basic` | minúsculas, tal cual |
-| **Entitlement 2** | `plus` | |
-| **Entitlement 3** | `coach` | |
-| **Productos** | los 5 de la sección 1.1, en las dos apps | Luego, los 6 de la sección 1.2 cuando se encienda `plansStore` |
+| **Entitlement 1** | `macros_avanzada` | minúsculas, tal cual (`ENTITLEMENTS` de `src/lib/serviceCatalog.ts`) |
+| **Entitlement 2** | `rutina_avanzada` | |
+| **Productos** | Macros Avanzada y el paquete de 30 fotos, en las dos apps | Los 10 de retos y planes cuando se encienda `plansStore`; Rutina Avanzada y Versión completa cuando se publiquen |
 | **Offerings** | ninguna necesaria | la app no usa ofertas |
 
 **Qué producto da qué entitlement** (`docs/PUBLICAR.md`, 4.3 paso 4; lo lee `src/lib/purchases.ts` y el servidor):
 
 | Producto | Entitlements |
 |---|---|
-| `comefeliz_basic` | `basic` |
-| `comefeliz_plus` | `basic` y `plus` |
-| `comefeliz_coach` | `basic`, `plus` y `coach` |
-| `comefeliz_fotos_100` | ninguno; en Google, marcarlo **consumible** |
-| `comefeliz_coach_1m` | ninguno; en Google, marcarlo **consumible** |
-| los 6 de retos y planes | ninguno (el servidor los lee del historial) |
+| `comefeliz_macros_avanzada` | `macros_avanzada` |
+| `comefeliz_rutina_avanzada` | `rutina_avanzada` (cuando se publique) |
+| `comefeliz_completa` | `macros_avanzada` y `rutina_avanzada` (cuando se publique) |
+| `comefeliz_fotos_30` | ninguno; en Google, marcarlo **consumible** |
+| los 10 de retos y planes | ninguno (el servidor los lee del historial); en Google, marcarlos **consumibles** |
+
+No hay entitlements `basic`, `plus` ni `coach`: son de la escalera retirada y **no se crean**.
 
 **Aviso de reembolsos (webhook).** Para que un reembolso deje de contar en segundos (`server/README.md`, «Aviso de
 RevenueCat»): RevenueCat → *Project settings* → *Integrations* → *Webhooks* → agregar:
@@ -238,8 +253,9 @@ RevenueCat»): RevenueCat → *Project settings* → *Integrations* → *Webhook
 
 ## 5. AdMob (anuncios del plan gratis)
 
-**Sí, el código usa AdMob**, con **un solo tipo de bloque: banner**, uno por sistema. Quien compra cualquier plan no ve
-anuncios (`src/lib/tiers.ts`, `noAds: basic`).
+**Sí, el código usa AdMob**, con **un solo tipo de bloque: banner**, uno por sistema. Quien compra una herramienta, un reto o un plan no
+ve anuncios mientras dure su compra (Macros Avanzada y las herramientas, para siempre; un plan o un reto, mientras dura;
+`src/lib/access.ts`).
 
 | Qué crear | Dónde lo lee el código | Variable |
 |---|---|---|
@@ -307,15 +323,15 @@ Visibilidad: *Plain text* para las `EXPO_PUBLIC_*` y *Sensitive* para las demás
 
 ### 7.1 Orden recomendado
 1. Cuentas: Apple Developer, Google Play (terminar las 3 verificaciones), RevenueCat, AdMob, Anthropic.
-2. Crear la app en App Store Connect (2.1). Crear los 5 productos (2.2). Sacar la clave `.p8` (2.5).
+2. Crear la app en App Store Connect (2.1). Crear Macros Avanzada y el paquete de 30 fotos (2.2). Sacar la clave `.p8` (2.5).
 3. Crear la app en Google Play (3.1). **Compilar y subir primero** la versión de prueba interna (3.2). Luego crear los
-   5 productos (3.3).
+   mismos 2 productos (3.3).
 4. RevenueCat: apps, entitlements, productos, claves (sección 4). Copiar las claves públicas a EAS (6.1).
 5. Servidor: `REVENUECAT_SECRET_KEY`, `REVENUECAT_WEBHOOK_SECRET` y `ANTHROPIC_API_KEY` (6.2). Configurar el webhook.
 6. AdMob: apps, bancos, mensajes de consentimiento; pegar los 4 IDs en EAS (6.1).
 7. Compilar (perfil `preview` o TestFlight) y hacer la prueba con cuentas de prueba (7.3).
 8. Textos, capturas, privacidad y notas de revisión; enviar a revisión.
-9. **Más adelante**, solo si decides encender retos y planes (sección 8): productos de la sección 1.2, interruptores, servidor y versión nueva.
+9. **Más adelante**, solo si decides encender retos y planes (sección 8): los 10 productos de retos y planes de la sección 1.1, interruptores, servidor y versión nueva.
 
 ### 7.2 Lo que Claude puede conectar cuando las claves ya existan
 Claude **no necesita ver ningún valor**; basta con que tú le digas «ya están los nombres en EAS».
@@ -324,7 +340,7 @@ Claude **no necesita ver ningún valor**; basta con que tú le digas «ya están
 - Leer `bannerUnitId()` y `purchases.ts` contra los IDs reales, y corregir cualquier ID mal escrito en el código.
 - Copiar la lista de `SKAdNetwork` de AdMob a `app.config.ts`.
 - Cambiar los interruptores de la sección 8 **solo cuando tú lo ordenes**, y compilar una versión nueva.
-- Redactar los textos de los 6 productos de retos y planes y ampliar las notas de revisión.
+- Ajustar los textos de los productos (sección 2.2) y ampliar las notas de revisión.
 - Después de cada prueba, leer lo que anotes y arreglar lo que falle.
 
 ### 7.3 Cómo probar sin pagar (sandbox)
@@ -338,11 +354,10 @@ Lista de control (de `docs/PUBLICAR.md`, «Prueba en teléfonos»); marca con un
 
 | ☐ | Prueba | Resultado esperado |
 |---|---|---|
-| ☐ | Comprar Básico, Plus y Coach (uno por teléfono basta) | aparece el nivel comprado y desaparecen los anuncios |
-| ☐ | Comprar `comefeliz_fotos_100` | suben las fotos disponibles |
+| ☐ | Comprar Macros Avanzada | se desbloquean las gráficas, desaparecen los anuncios y suben 10 fotos con IA |
+| ☐ | Comprar `comefeliz_fotos_30` | suben 30 fotos disponibles |
 | ☐ | «Restaurar compras» en un segundo teléfono | aparecen las compras |
-| ☐ | Pedir un reembolso de prueba | con el webhook, el nivel o las fotos dejan de contar en segundos |
-| ☐ | Canjear un código de oferta de Apple (iPhone) y uno de Google (Android) de `comefeliz_coach_1m` | la app muestra 30 días de Coach y 60 fotos; en Android, abrir la app después |
+| ☐ | Pedir un reembolso de prueba | con el webhook, la herramienta o las fotos dejan de contar en segundos |
 | ☐ | Primer arranque: casilla de 18 años, aviso de anuncios y permiso de rastreo en iPhone (decir «No») | salen anuncios igual |
 | ☐ | Foto con IA: rechazar el aviso (no se envía nada), luego aceptarlo | funciona solo después de aceptar |
 | ☐ | Agotar los créditos y comprar un paquete desde el aviso | las fotos suben |
@@ -358,7 +373,7 @@ cambiar el servidor). **Todas las decisiones de esta tabla son de Marcos.** Clau
 
 | Interruptor | Hoy | Qué haría al cambiarlo | Qué necesita antes | Decide |
 |---|---|---|---|---|
-| `FEATURES.plansStore` | `false` | Enciende la compra de **retos** con cuenta vinculada y la sincronización con el servidor. Sin `chat`, los **planes personalizados** no se pueden comprar (`plan-eligibility.tsx`: `plansStore && (kind !== 'plan' \|\| chat)`) | los 6 productos creados en las dos tiendas y en RevenueCat; servidor con `PLANS_ENABLED = "true"` y `PLANS_SIGNING_KEY` (ya está); `PLANS_PUBLIC_KEY` (ya está); informe del abogado sobre devoluciones | **Marcos** |
+| `FEATURES.plansStore` | `false` | Enciende la compra de **retos** con cuenta vinculada y la sincronización con el servidor. Sin `chat`, los **planes personalizados** no se pueden comprar (`plan-eligibility.tsx`: `plansStore && (kind !== 'plan' \|\| chat)`) | los 10 productos de retos y planes creados en las dos tiendas y en RevenueCat; servidor con `PLANS_ENABLED = "true"` y `PLANS_SIGNING_KEY` (ya está); `PLANS_PUBLIC_KEY` (ya está); informe del abogado sobre devoluciones | **Marcos** |
 | `FEATURES.chat` | `false` | Chat cifrado con Marcos, formulario y plan personalizado. Junto con `plansStore` abre la compra de planes | `CHAT_ENABLED = "true"` y `COACH_APP_PUBLIC_KEY` / `COACH_BOX_KEY` en el servidor; el programa de la Central; compilar con `COME_FELIZ_CHAT=1` (micrófono); actualizar privacidad en las dos tiendas; revisar «Export compliance» de Apple | **Marcos** |
 | `FEATURES.coachMessages` | `false` | Mensajes del coach desde el panel del servidor, con notificaciones | `COACH_MESSAGES_ENABLED = "true"` y `ADMIN_PASSWORD` en el servidor | **Marcos** |
 | `FEATURES.codeRedemption` | **apagada en la versión de tienda** (auditoría del 7 de diciembre de 2026, E14): solo en desarrollo, en `preview` y en la app QA (`src/config.ts`, `PREVIEW_BUILD`) | Botón de canje de códigos oficiales de Coach y la pantalla «Tengo un código» (hay que cambiar el texto de las notas de revisión si lo mencionan) | nada | **Marcos** |
@@ -374,7 +389,7 @@ Interruptores del **servidor** (`server/wrangler.jsonc`) que van de la mano: `PL
 ## 9. Lo que falta o se contradice entre documentos
 
 1. **Retos y planes: ¿se crean ya o no?** `docs/PUBLICAR.md` dice «todavía no, los IDs definitivos se fijan en la
-   fase B»; `docs/FASE_B.md` y el código ya fijan los 6 IDs; `docs/PASOS_DEL_DUENO.md` dice «tipo: ver nota». **Mi
+   fase B»; `docs/FASE_B.md` y el código ya fijan los IDs (hoy 10, sección 1.1); `docs/PASOS_DEL_DUENO.md` dice «tipo: ver nota». **Mi
    lectura:** crearlos solo cuando decidas encender `plansStore`. El tipo (no renovable en Apple, consumible en Google)
    viene de `FASE_B.md` y no está confirmado por una prueba real: **verificar** en el sandbox.
 2. ~~**Devoluciones: WhatsApp o correo.**~~ **Resuelto** (dueño, 29 de noviembre de 2026: «Ambos»): primero **correo**
@@ -383,8 +398,8 @@ Interruptores del **servidor** (`server/wrangler.jsonc`) que van de la mano: `PL
    términos del servidor.
 3. **Anuncios sin IDs.** El comentario de `src/config.ts` dice que sin IDs se usan los anuncios de prueba de Google; el
    código de `src/lib/ads.ts` y `docs/PUBLICAR.md` dicen que en la versión de tienda **no sale banner**. El código manda.
-4. **Precio de `comefeliz_coach_1m`:** sin decidir (solo hay un ejemplo de US$9.99). **Marcos decide.**
-5. ~~**Plan de glúteos:** tiene precios pero no ID.~~ **Resuelto** (29 de noviembre de 2026): 4 IDs `comefeliz_plan_gluteos_N`, con los precios ya escritos.
+4. ~~**Precio de `comefeliz_coach_1m`.**~~ **Ya no aplica** (7 de diciembre de 2026): el mes de Coach está retirado y no se crea.
+5. ~~**Plan de glúteos:** tiene precios pero no ID.~~ **Resuelto**: 3 IDs `comefeliz_plan_gluteos_4/8/12` (el de 16 semanas está retirado), con precios de referencia de 128, 242 y 280.
 6. **Faltan en EAS y en el servidor** (no hay ninguna en el repositorio, como debe ser): las 6 variables de AdMob y
    RevenueCat de la sección 6.1 y `REVENUECAT_SECRET_KEY`, `REVENUECAT_WEBHOOK_SECRET`, `ANTHROPIC_API_KEY`.
 7. **Apple «Export compliance»:** la app declara que no usa cifrado no exento, pero el chat apagado ya incluye cifrado
