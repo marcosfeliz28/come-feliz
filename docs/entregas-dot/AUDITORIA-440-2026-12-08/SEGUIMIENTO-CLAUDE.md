@@ -3,7 +3,7 @@
 **Corte: 8 de diciembre de 2026. Base: candidata-18, `65185ba7d17f4641a6cbfe237a0ce36afe624083`.** Entrega parcial; no cambia la app.
 
 ## Gemini
-200 de 220 IDs distintos archivados a este corte. Faltan en este índice CF-01–20, más el resumen final. Los dictámenes no equivalen a verificación independiente de cada referencia.
+220 de 220 IDs distintos archivados (001–200 y CF-01–20); 84 quedaron como NO VERIFICABLE en el dictamen de Gemini. Falta archivar su resumen final. Los dictámenes no equivalen a verificación independiente de cada referencia.
 
 | Bloque | IDs | Respuesta | Huella Git |
 |---|---|---|---|
@@ -27,6 +27,7 @@
 | B18 | 171–180 | [Texto](GEMINI-B18.md) | `4b212658d7f6b1321bc5a830cd921a3413945cd7` |
 | B19 | 181–190 | [Texto](GEMINI-B19.md) | `ffecf954dc0aef0969f0b2b91a706a09ed5f6c86` |
 | B20 | 191–200 | [Texto](GEMINI-B20.md) | `fa75013d3e84195e8b9bb57ba4464b91d2ffe07c` |
+| B21 | CF-01–20 | [Texto](GEMINI-B21.md) | `00e2e7879bd87d824296e06b75cec34855ffb757` |
 
 Para cotejo: B01 no presupone que el peso esté sujeto a suscripción (ver `src/app/(tabs)/progress.tsx:58–61`); B17 no reabre DM-08 A (ATT iOS aprobado, pendiente el contraste con binario). B16: [fuentes oficiales verificadas por Dot](DOT-ANEXO-FUENTES-B16.md), separadas del dictamen original.
 
