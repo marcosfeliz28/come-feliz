@@ -3202,6 +3202,7 @@ export const en: Translation = {
     plansText: 'Training based on your access.',
     challengesText: 'Food and training.',
     messagesText: 'Conversation with your coach.',
+    messagesWhatsApp: 'Message {{coach}} on WhatsApp.',
     resources: 'Resources',
     priceGuide: 'Expected price',
     pricePlan: 'Expected price · {{count}} weeks',

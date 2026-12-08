@@ -1,5 +1,6 @@
 /// <reference types="jest" />
-import { messagesRowDestination, plansDestination, servicesDestination } from '../coachRoutes';
+import { BRAND } from '../../config';
+import { messagesRowAction, plansDestination, servicesDestination } from '../coachRoutes';
 
 describe('Coach «Planes» destination', () => {
   it('sends users with access to their plans (Mi plan) when the chat is on', () => {
@@ -19,9 +20,15 @@ describe('Coach «Planes» destination', () => {
 });
 
 describe('Coach «Mensajes» row', () => {
-  it('opens the «Chat no disponible» screen (/chat) while the chat is off, and stays without action when it is on', () => {
-    expect(messagesRowDestination({ chat: false })).toBe('/chat');
-    expect(messagesRowDestination({ chat: true })).toBeNull();
+  it('opens the in-app chat when it is on; with it off, WhatsApp to Marcos; with no number, the «Chat no disponible» screen', () => {
+    expect(messagesRowAction({ chat: true }, '18296101655')).toEqual({ kind: 'route', href: '/chat' });
+    expect(messagesRowAction({ chat: false }, '18296101655')).toEqual({ kind: 'whatsapp', url: 'https://wa.me/18296101655' });
+    expect(messagesRowAction({ chat: false }, '+1 (829) 610-1655')).toEqual({ kind: 'whatsapp', url: 'https://wa.me/18296101655' });
+    expect(messagesRowAction({ chat: false }, '')).toEqual({ kind: 'route', href: '/chat' });
+  });
+  it('uses Marcos\'s coaching WhatsApp from the config, never the challenges line', () => {
+    expect(messagesRowAction({ chat: false }, BRAND.whatsappNumber)).toEqual({ kind: 'whatsapp', url: `https://wa.me/${BRAND.whatsappNumber}` });
+    expect(BRAND.whatsappNumber).not.toBe(BRAND.whatsappChallenges);
   });
   it('«Volver a Servicios» goes where Coach «Ver servicios» goes, in every flag state, and never to /chat', () => {
     for (const chat of [true, false]) {

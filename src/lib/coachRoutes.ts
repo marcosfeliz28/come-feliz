@@ -21,10 +21,16 @@ export function servicesDestination(features: { plansPreview: boolean }): Href {
   return features.plansPreview ? '/plans' : '/premium';
 }
 
+/** What the «Mensajes» row of the Coach tab does. */
+export type MessagesRowAction = { kind: 'route'; href: Href } | { kind: 'whatsapp'; url: string };
+
 /**
- * Where the «Mensajes» row of the Coach tab goes. With the chat off it opens the «Chat no disponible» status screen
- * (/chat renders it), never a conversation. With the chat on the row stays as it was (no action): the chat has its own button.
+ * The «Mensajes» row of the Coach tab (owner, 8 Dec 2026, «both options»): the in-app chat when it is on; with the chat off,
+ * WhatsApp to Marcos (BRAND.whatsappNumber, his coaching line, never the challenges line); with no number configured, the
+ * «Chat no disponible» status screen (/chat renders it), never a conversation.
  */
-export function messagesRowDestination(features: { chat: boolean }): Href | null {
-  return features.chat ? null : '/chat';
+export function messagesRowAction(features: { chat: boolean }, whatsappNumber: string): MessagesRowAction {
+  if (features.chat) return { kind: 'route', href: '/chat' };
+  const digits = whatsappNumber.replace(/\D/g, '');
+  return digits ? { kind: 'whatsapp', url: `https://wa.me/${digits}` } : { kind: 'route', href: '/chat' };
 }

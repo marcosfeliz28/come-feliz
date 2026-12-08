@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect, type Href } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
+import { Alert, Linking, Pressable, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
 import { Text } from '../../components/typography';
 
 import { HIGGSFIELD_ICONS, HIGGSFIELD_OBJECTS, TANDA3_OBJECTS } from '../../components/approvedObjects';
@@ -21,7 +21,7 @@ import { cardTextColumn, coachScrollBottomInset, shouldStackCard } from '../../l
 import { toDateKey } from '../../lib/dates';
 import { formatDateLong, formatDateLongInline } from '../../lib/format';
 import { loadKeepingData } from '../../lib/loadGuard';
-import { messagesRowDestination, plansDestination, servicesDestination } from '../../lib/coachRoutes';
+import { messagesRowAction, plansDestination, servicesDestination } from '../../lib/coachRoutes';
 import { PlanProgress, type PlanProgressView } from '../../components/seguimientoEditorial';
 import { planDueKey } from '../../lib/planDelivery';
 import { planCoachKey, planFormTooOldKey, planRenewalKey } from '../../lib/planSyncRunner';
@@ -43,14 +43,19 @@ export default function CoachScreen() {
   const c = useColors();
   const locale = currentLocale();
   // The retired «Coach» tier is never sold again (L2-16): the old WhatsApp path is decided by the access union, and stays
-  // only for whoever already bought that tier (legacyCoachWhatsApp). A plan's follow-up is the app chat, never WhatsApp.
+  // only for whoever already bought that tier (legacyCoachWhatsApp). A plan's follow-up is the app chat; with the chat off,
+  // the «Mensajes» row offers WhatsApp to Marcos instead (owner, 8 Dec 2026; messagesRowAction).
   const access = useAccess();
   const coachUntil = useApp((s) => s.coachUntil);
   const [howOpen, setHowOpen] = useState(false);
   // Measured height of the fixed «Ver servicios» block (grows with large text): the scroll content ends that far plus a gap above it.
   const [servicesHeight, setServicesHeight] = useState<number | null>(null);
   const unlocked = access.legacyCoachWhatsApp;
-  const messagesHref = messagesRowDestination(FEATURES);
+  const messages = messagesRowAction(FEATURES, BRAND.whatsappNumber);
+  const openMessages = () => {
+    if (messages.kind === 'route') router.push(messages.href);
+    else Linking.openURL(messages.url).catch(() => Alert.alert(t('common.linkFailed')));
+  };
   const codeActive = !!coachUntil && coachTimeActive(coachUntil);
   const coachFirst = BRAND.coachName.split(' ')[0];
   // The role is in capitals: at narrow widths the avatar goes above the text so no word breaks in the middle («TRANSFORMACI/ÓN»).
@@ -73,7 +78,7 @@ export default function CoachScreen() {
         <CoachRows
           rows={[
             { icon: 'planes', photo: TANDA3_OBJECTS.inv25.row, title: t('tabs.plans'), text: t('coach.plansRowText'), onPress: () => router.push(plansDestination(unlocked, FEATURES)) },
-            { icon: 'mensajes', photo: HIGGSFIELD_ICONS.mensajes, title: t('editorial.coachMessages'), text: t('coachS2.messagesText'), onPress: messagesHref ? () => router.push(messagesHref) : null },
+            { icon: 'mensajes', photo: HIGGSFIELD_ICONS.mensajes, title: t('editorial.coachMessages'), text: messages.kind === 'whatsapp' ? t('coachS2.messagesWhatsApp', { coach: coachFirst }) : t('coachS2.messagesText'), onPress: openMessages },
             // «Enviar chequeo» (approved redesign; QA encargo 32 step 3): only where it can be sent (chat on) or in the
             // internal QA app, so a store build never offers an action that cannot work.
             ...(FEATURES.chat || applicationId === 'com.marcosfeliz.comefeliz.qa'

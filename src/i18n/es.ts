@@ -3200,6 +3200,7 @@ export const es = {
     plansText: 'Entrenamiento según tu acceso.',
     challengesText: 'Comida y entrenamiento.',
     messagesText: 'Conversación con tu coach.',
+    messagesWhatsApp: 'Escríbele a {{coach}} por WhatsApp.',
     resources: 'Recursos',
     priceGuide: 'Precio previsto',
     pricePlan: 'Precio previsto · {{count}} semanas',
