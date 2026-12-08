@@ -116,3 +116,51 @@ La galería completa de 68 pantallas está en `docs/QA_54_GALERIA.md` y en `asse
 - **Perfil y Macros redondean distinto:** Perfil dice «Estatura 5 pies 9 pulg.» y Macros dice «Altura 5 ft 8.9 in». No coinciden ni la palabra ni el redondeo.
 - **El texto de fuentes al pie de Ajustes sigue siendo largo.**
 - **En el emulador, el campo «Peso» de la bienvenida duplicó el último dígito** (79 pasó a 799). Hay que comprobarlo en el ZTE: lo hará el encargo 51.
+
+## Paso 10: arranque en frío ×5 (auditoría 440, 081)
+
+- **Actividad:** `com.marcosfeliz.comefeliz.qa/.MainActivity`, sacada con `cmd package resolve-activity --brief`.
+- **Método:** antes de cada arranque, `am force-stop`; luego `am start -W -n …`.
+
+| Arranque | LaunchState | TotalTime (ms) | WaitTime (ms) |
+|---|---|---|---|
+| 1 | COLD | 3 575 | 3 614 |
+| 2 | COLD | 3 133 | 3 160 |
+| 3 | COLD | 2 964 | 2 999 |
+| 4 | COLD | 2 996 | 3 022 |
+| 5 | COLD | 2 960 | 2 994 |
+| **Media** | | **3 126** | **3 158** |
+
+- Los 5 arranques terminaron en Inicio («¿Qué quieres hacer?»), sin «Algo salió mal». Ver `despues/arranque-frio-5.jpg`.
+- El primero es más lento, como es normal (cachés del sistema en frío).
+
+## Paso 11: recordatorios con cambio de zona horaria (auditoría 440, 113)
+
+**Cómo lo probé**
+- Los avisos se programan como alarmas a una hora absoluta (`expo-notifications`, tipo fecha). La app los vuelve a planear cada vez que pasa al frente (`src/lib/startup.ts`).
+- Revisé las alarmas de la QA con `dumpsys alarm`.
+- Para no esperar, cambié la zona con `cmd alarm set-timezone` y adelanté el reloj a mano.
+- Al terminar volví a la zona y la hora automáticas: `auto_time 1` y `auto_time_zone 1`, en America/Santo_Domingo.
+
+| Paso | Qué pasó | ¿Correcto? |
+|---|---|---|
+| Línea base en Santo Domingo (UTC−4) | 20 alarmas. El aviso de la mañana, a las 07:55. | Sí |
+| Cambio a Nueva York (UTC−5) con la app en segundo plano | Las alarmas no se movieron. El aviso de las 07:55 quedó a las **06:55 hora de Nueva York**. | **No** |
+| Reloj adelantado a las 06:54 (NY) del 9-dic | A las 06:55 locales llegó «Día 2 de tu reto», **una hora antes** de lo que debía. | **No** |
+| Abrir la app (vuelve al frente) en NY | Vuelve a planear, pero **con la zona vieja**: las horas siguen corridas una hora. | **No** |
+| Cerrar la app a la fuerza y abrirla en NY | Ahora sí quedan a la hora local (07:5x en NY). No hay duplicados. | Sí |
+| Volver a Santo Domingo y pasar la app al frente | Otra vez corridas una hora (08:57). | **No** |
+| Cerrar y abrir de nuevo | Bien: 07:57, 12:57 y 19:12 en Santo Domingo. No hay duplicados. | Sí |
+
+**Conclusión: los avisos no se duplican, pero llegan una hora corridos después de un cambio de zona hasta que la app se reinicia.**
+- Causa probable: el JavaScript de la app (Hermes) guarda la zona horaria del momento en que arrancó el proceso. Por eso volver a planear al pasar al frente usa la zona vieja.
+- Quien viaje o cambie de horario y no cierre la app recibirá los avisos a la hora equivocada.
+- **Arreglo sugerido:** al recibir `ACTION_TIMEZONE_CHANGED`, o cuando `deviceTimeZone()` no coincida con la zona guardada en `remindersPlanned`, calcular las horas con la zona nueva sin usar el `Date` local de Hermes. Otra opción es usar disparadores diarios o de calendario (`DAILY` o `CALENDAR`), que Android recalcula solo.
+
+**Otras notas**
+- **Avisos dobles a las 07:55:** ya estaban antes de la prueba, en varios días. Son dos avisos distintos a la misma hora; uno es el del reto («Día N de tu reto»). No son duplicados por el cambio de zona.
+- **Desfase de minutos:** después de adelantar el reloj, las alarmas quedaron a las 07:57:27 en vez de las 07:55. Antes de tocar el reloj estaban a las 07:55:39. Puede deberse al cambio manual de hora; habría que revisarlo con la hora automática.
+- **El teléfono quedó como al empezar:**
+  - el recordatorio de Cena, apagado y a las 19:00 («14 recordatorios preparados»);
+  - la zona, America/Santo_Domingo;
+  - la hora y la zona, automáticas.
