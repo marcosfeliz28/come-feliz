@@ -62,9 +62,9 @@ Cambios: …
 
 **Día 5** · _Flexiones, Superman, Plancha, Saltos de tijera_
 
-🇩🇴 Duerme de 7 a 9 horas si puedes: el descanso te ayuda a recuperarte y a manejar el hambre. En el superman, sube despacio, sin tirones.
+🇩🇴 Duerme de 7 a 9 horas si puedes: el descanso te ayuda a recuperarte y a tener energía. En el superman, sube despacio, sin tirones.
 
-🇺🇸 Aim for 7 to 9 hours of sleep: rest helps you recover and keeps hunger in check. On supermans, lift slowly, no jerking.
+🇺🇸 Aim for 7 to 9 hours of sleep: rest helps you recover and gives you energy. On supermans, lift slowly, no jerking.
 
 - [ ] ¿Apruebas el consejo del día 5?
 
@@ -186,9 +186,9 @@ Cambios: …
 
 **Día 17** · _Flexiones, Superman, Plancha, Saltos de tijera_
 
-🇩🇴 ¿Hambre entre comidas? Toma agua primero y espera unos minutos. En el superman, mira al suelo para cuidar el cuello.
+🇩🇴 Si te da hambre antes de la merienda, adelántala un poco: no hace falta pasar hambre. En el superman, mira al suelo para cuidar el cuello.
 
-🇺🇸 Hungry between meals? Have some water first and wait a few minutes. On supermans, look at the floor to protect your neck.
+🇺🇸 Hungry before your snack? Have it a little earlier: no need to go hungry. On supermans, look at the floor to protect your neck.
 
 - [ ] ¿Apruebas el consejo del día 17?
 

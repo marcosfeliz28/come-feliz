@@ -38,8 +38,8 @@ const CUT: DayTip[] = [
     en: 'Cook chicken and rice for two or three days at once: with food ready, sticking to it is easier. On lunges, knee over ankle.',
   },
   {
-    es: 'Duerme de 7 a 9 horas si puedes: el descanso te ayuda a recuperarte y a manejar el hambre. En el superman, sube despacio, sin tirones.',
-    en: 'Aim for 7 to 9 hours of sleep: rest helps you recover and keeps hunger in check. On supermans, lift slowly, no jerking.',
+    es: 'Duerme de 7 a 9 horas si puedes: el descanso te ayuda a recuperarte y a tener energía. En el superman, sube despacio, sin tirones.',
+    en: 'Aim for 7 to 9 hours of sleep: rest helps you recover and gives you energy. On supermans, lift slowly, no jerking.',
   },
   {
     es: 'La merienda de leche con guineo te da energía para entrenar. En los saltos de tijera, aterriza suave; sin salto también vale.',
@@ -88,8 +88,8 @@ const CUT: DayTip[] = [
     en: 'Before bed, get breakfast ready: oats and boiled eggs. On lunges, keep your torso upright and take a long step.',
   },
   {
-    es: '¿Hambre entre comidas? Toma agua primero y espera unos minutos. En el superman, mira al suelo para cuidar el cuello.',
-    en: 'Hungry between meals? Have some water first and wait a few minutes. On supermans, look at the floor to protect your neck.',
+    es: 'Si te da hambre antes de la merienda, adelántala un poco: no hace falta pasar hambre. En el superman, mira al suelo para cuidar el cuello.',
+    en: 'Hungry before your snack? Have it a little earlier: no need to go hungry. On supermans, look at the floor to protect your neck.',
   },
   {
     es: 'Las lentejas aportan proteína y fibra, buena pareja del atún. En las flexiones, 8 bien hechas valen más que muchas a la carrera.',

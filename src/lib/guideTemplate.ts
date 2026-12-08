@@ -139,11 +139,13 @@ export function extendLegacyTemplate(raw: unknown, example: GuideTemplate): unkn
 }
 
 /**
- * The Central's starting point for a challenge published before the daily tips existed: every day without a tip gets the
+ * The Central's starting point for a challenge published before the daily tips existed (no tip on any day): every day gets the
  * example's for that day (Secado's `tip`, Aumento's `tipBulk`, or the own Aumento day's `tip`), for Marcos to review before he
  * publishes again. `filled`: how many tips came from the example. The phone never does this: it shows only published tips.
  */
 export function fillTipsFromExample(t: GuideTemplate, example: GuideTemplate): { template: GuideTemplate; filled: number } {
+  // Published with tips: left as Marcos wrote it (a tip he cleared on purpose does not come back).
+  if (t.cut.some((d) => d.tip || d.tipBulk) || t.bulk?.some((d) => d.tip)) return { template: t, filled: 0 };
   let filled = 0;
   const take = (tip: DayTip | undefined) => {
     if (tip) filled++;

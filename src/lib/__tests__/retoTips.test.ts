@@ -111,17 +111,21 @@ describe('tips in published content', () => {
     expect(tipText(undefined, 'es')).toBe('');
   });
 
-  it('the Central fills the empty tips of older content from the example, and keeps the ones it has', () => {
+  it('the Central fills the tips of content published before tips existed, and leaves content with tips as it is', () => {
     const example = exampleTemplate();
     const strip = ({ rest, meals, routine }: GuideTemplate['cut'][number]) => ({ rest, meals, routine });
-    const own: GuideTemplate = { v: 1, id: 'marcos-old', title: 'Reto', cut: example.cut.map(strip) };
-    own.cut[2] = { ...own.cut[2]!, tip: { es: 'Mío', en: 'Mine' } };
-    const { template, filled } = fillTipsFromExample(own, example);
-    expect(filled).toBe(GUIDE_DAYS * 2 - 1);
-    expect(template.cut[2]!.tip).toEqual({ es: 'Mío', en: 'Mine' });
+    const old: GuideTemplate = { v: 1, id: 'marcos-old', title: 'Reto', cut: example.cut.map(strip) };
+    const { template, filled } = fillTipsFromExample(old, example);
+    expect(filled).toBe(GUIDE_DAYS * 2);
     expect(template.cut[0]!.tip).toEqual(EXAMPLE_TIPS.cut[0]);
     expect(template.cut[0]!.tipBulk).toEqual(EXAMPLE_TIPS.bulk[0]);
     expect(fillTipsFromExample(template, example).filled).toBe(0);
+    // Published with tips, one of them cleared on purpose: it does not come back.
+    const withTips: GuideTemplate = { ...old, cut: old.cut.map((d, i) => (i === 2 ? { ...d, tip: { es: 'Mío', en: 'Mine' } } : d)) };
+    const kept = fillTipsFromExample(withTips, example);
+    expect(kept.filled).toBe(0);
+    expect(kept.template).toBe(withTips);
+    expect(kept.template.cut[0]!.tip).toBeUndefined();
   });
 });
 
