@@ -43,8 +43,9 @@ export type LibraryPdfOpenResult =
   | { status: 'unavailable' };
 
 /**
- * The native launcher still holds the result slot of an earlier launch. With FLAG_ACTIVITY_NEW_TASK this should not
- * happen; kept so a stuck slot is reported as such and never as a missing viewer.
+ * expo-intent-launcher still holds the result slot of an earlier launch. It happened on every second tap on Android 10
+ * (QA 52 item 10); builds with the app's own module (modules/external-viewer, src/lib/libraryPdfIntent.ts) do not use
+ * that slot. Kept for older builds, so a stuck slot is reported as such and never as a missing viewer.
  */
 export class LibraryPdfViewerBusyError extends Error {
   constructor() {
