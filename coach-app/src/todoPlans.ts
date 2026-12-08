@@ -472,3 +472,56 @@ export function renewalNote(s: { renewalOf?: string | null; reusesForm?: boolean
   if (s.formTooOld) return ` · renovación · ${FORM_TOO_OLD_NOTE}`;
   return (s.reusesForm ?? (s.hasIntake && s.intakeAt == null)) ? ' · renovación (usa el formulario anterior)' : ' · renovación';
 }
+
+/* ---------- «Duplicar día» and «Copiar semana» (decision of 8 Dec 2026, L3-27) ---------- */
+
+/** Days in a week of the editor: «Copiar semana» copies blocks of 7 days (days 1–7, 8–14…). */
+export const WEEK_DAYS = 7;
+
+const copyDay = (d: DayDraft): DayDraft => ({ label: d.label, meals: { ...d.meals }, exercises: d.exercises, ...(d.note !== undefined ? { note: d.note } : {}) });
+
+/**
+ * The label of a copied day: «Día 3» takes its new number, «Semana 1 · Lunes» moves `weekShift` weeks on
+ * («Semana 2 · Lunes»); any other label gets « (copia)», so the client never sees two days with the same name by mistake.
+ */
+export function copiedLabel(label: string, newIndex: number, weekShift: number): string {
+  const day = /^Día \d+$/i.exec(label.trim());
+  if (day) return `Día ${newIndex + 1}`;
+  if (weekShift > 0 && /\bSemana \d+\b/i.test(label)) return label.replace(/\b(Semana) (\d+)\b/i, (_m, w: string, n: string) => `${w} ${Number(n) + weekShift}`).slice(0, DRAFT_LIMITS.label);
+  return `${label.trim()} (copia)`.slice(0, DRAFT_LIMITS.label);
+}
+
+export type CopyResult = { ok: true; draft: PlanDraft; added: number } | { ok: false; why: string };
+
+/** «Duplicar día»: a copy of day `index` right after it (meals, routine and note). The draft passed in is not changed. */
+export function duplicateDay(draft: PlanDraft, index: number): CopyResult {
+  const day = draft.days[index];
+  if (!day) return { ok: false, why: 'Ese día no existe.' };
+  if (draft.days.length >= DRAFT_LIMITS.days) return { ok: false, why: `Un plan tiene como máximo ${DRAFT_LIMITS.days} días: no cabe otro.` };
+  const copy = copyDay(day);
+  copy.label = copiedLabel(day.label, index + 1, 0);
+  const days = [...draft.days.slice(0, index + 1), copy, ...draft.days.slice(index + 1)];
+  // Days named «Día N» after the copy move one place: renumbered so they still match their position.
+  const renumbered = days.map((d, i) => (i > index + 1 && /^Día \d+$/i.test(d.label.trim()) ? { ...d, label: `Día ${i + 1}` } : d));
+  return { ok: true, draft: { ...draft, days: renumbered }, added: 1 };
+}
+
+/** How many weeks of 7 days the draft has (the last one may be shorter). */
+export function draftWeeks(draft: PlanDraft): number {
+  return Math.ceil(draft.days.length / WEEK_DAYS);
+}
+
+/**
+ * «Copiar semana»: the days of week `week` (0 = days 1–7) copied at the end of the plan. Refused, with the reason,
+ * when the copy does not fit in DRAFT_LIMITS.days (never half a week). The draft passed in is not changed.
+ */
+export function copyWeek(draft: PlanDraft, week: number): CopyResult {
+  const from = draft.days.slice(week * WEEK_DAYS, week * WEEK_DAYS + WEEK_DAYS);
+  if (!Number.isInteger(week) || week < 0 || from.length === 0) return { ok: false, why: 'Esa semana no existe.' };
+  if (draft.days.length + from.length > DRAFT_LIMITS.days) {
+    return { ok: false, why: `No cabe: el plan tiene ${draft.days.length} días y la semana ${week + 1} tiene ${from.length}; el máximo es ${DRAFT_LIMITS.days}.` };
+  }
+  const shift = draftWeeks(draft) - week;
+  const copies = from.map((d, i) => ({ ...copyDay(d), label: copiedLabel(d.label, draft.days.length + i, shift) }));
+  return { ok: true, draft: { ...draft, days: [...draft.days, ...copies] }, added: copies.length };
+}

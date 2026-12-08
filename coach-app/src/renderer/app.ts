@@ -16,6 +16,7 @@ import { type PlanContent } from '../../../src/lib/planContent';
 import { LEGACY_TEMPLATE_DAYS, TEMPLATE_DAYS } from '../../../src/lib/guideTemplate';
 import { TIP_MAX_CHARS } from '../../../src/lib/guideTips';
 import { COACH_IDS, COACHES, coachIdOf, filterByCoach, isCoachFilter, type CoachFilter, type CoachId } from '../../../src/lib/coaches';
+import { copyWeek, draftWeeks, duplicateDay, WEEK_DAYS, type CopyResult } from '../todoPlans';
 import { auditLine, byUrgency, CHANGES_MAX, draftHasContent, draftToPlan, emptyDay, emptyDraft, exerciseVideoWarnings, groupServices, maxPlanWeeks, MEAL_NAMES as PLAN_MEALS, planProblem, videoWarningText, refundedNote, planToDraft, productLabel, renewalNote, SERVICE_STATE_NAMES, todoCountdown, versionDraftToPlan, templateToDraft, type AuditEntryView, type DayDraft, type LibraryExercise, type PlanDraft } from '../todoPlans';
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
@@ -1522,7 +1523,7 @@ function planEditor(s: TodoService): HTMLElement {
   };
   refreshVideoWarnings();
   const days = el('div', { class: 'plan-days' });
-  draft.days.forEach((day, i) => days.append(dayEditor(draft, day, i, () => {
+  draft.days.forEach((day, i) => days.append(dayEditor(s.id, draft, day, i, () => {
     changed();
     refreshVideoWarnings();
   })));
@@ -1531,6 +1532,20 @@ function planEditor(s: TodoService): HTMLElement {
     draft.days.push(emptyDay(draft.days.length + 1));
     changed();
     void renderMain();
+  };
+  // L3-27: «Copiar semana» copies a block of 7 days (days 1–7, 8–14…) at the end of this draft, after asking.
+  const weekPick = el('select', {}) as HTMLSelectElement;
+  weekPick.setAttribute('aria-label', 'Semana que se copia');
+  for (let w = 0; w < draftWeeks(draft); w++) {
+    const last = Math.min(draft.days.length, (w + 1) * WEEK_DAYS);
+    weekPick.append(el('option', { value: String(w), textContent: `Semana ${w + 1} (días ${w * WEEK_DAYS + 1}–${last})` }));
+  }
+  const copyWeekButton = el('button', { class: 'ghost', textContent: 'Copiar semana' });
+  copyWeekButton.onclick = () => {
+    const w = Number(weekPick.value);
+    const first = w * WEEK_DAYS + 1;
+    const last = Math.min(draft.days.length, (w + 1) * WEEK_DAYS);
+    applyCopy(s.id, draft, copyWeek(draft, w), `¿Copiar la semana ${w + 1} (días ${first} a ${last}) al final del plan? Se añaden ${last - first + 1} días al borrador; puedes cambiarlos o quitarlos después.`);
   };
   return el('div', { class: 'plan-editor' },
     el('h2', { textContent: 'Plan' }),
@@ -1541,11 +1556,26 @@ function planEditor(s: TodoService): HTMLElement {
     el('label', {}, 'Notas ', notes),
     days,
     videoBox,
-    el('div', { class: 'row' }, addDay),
+    el('div', { class: 'row' }, addDay, weekPick, copyWeekButton),
+    el('p', { class: 'muted', textContent: `«Copiar semana» copia un bloque de ${WEEK_DAYS} días (días 1 a ${WEEK_DAYS}, ${WEEK_DAYS + 1} a ${2 * WEEK_DAYS}…) al final. Un plan tiene como máximo 31 días.` }),
   );
 }
 
-function dayEditor(draft: PlanDraft, day: DayDraft, i: number, changed: () => void): HTMLElement {
+/** L3-27: applies a «Duplicar día» or «Copiar semana» to the draft, after Marcos confirms; says why when it cannot. */
+function applyCopy(serviceId: string, draft: PlanDraft, result: CopyResult, question: string): void {
+  if (!result.ok) {
+    todoProblem = result.why;
+    return void renderMain();
+  }
+  if (!confirm(question)) return;
+  Object.assign(draft, result.draft);
+  todoProblem = '';
+  todoNotice = result.added === 1 ? 'Día duplicado en el borrador.' : `${result.added} días copiados al final del borrador.`;
+  draftChanged(serviceId);
+  void renderMain();
+}
+
+function dayEditor(serviceId: string, draft: PlanDraft, day: DayDraft, i: number, changed: () => void): HTMLElement {
   const label = el('input', { value: day.label, maxLength: 120 });
   label.setAttribute('aria-label', `Nombre del día ${i + 1}`);
   label.oninput = () => {
@@ -1558,7 +1588,11 @@ function dayEditor(draft: PlanDraft, day: DayDraft, i: number, changed: () => vo
     changed();
     void renderMain();
   };
-  const box = el('div', { class: 'msg wide' }, el('div', { class: 'row' }, label, remove));
+  // L3-27: «Duplicar día» puts a copy of this day (meals, routine, note) right after it, after asking.
+  const duplicate = el('button', { class: 'ghost', textContent: 'Duplicar día' });
+  duplicate.setAttribute('aria-label', `Duplicar el día ${i + 1}`);
+  duplicate.onclick = () => applyCopy(serviceId, draft, duplicateDay(draft, i), `¿Duplicar el día ${i + 1} («${day.label.trim() || 'sin nombre'}»)? La copia va justo después, en el borrador.`);
+  const box = el('div', { class: 'msg wide' }, el('div', { class: 'row' }, label, duplicate, remove));
   for (const meal of PLAN_MEALS) {
     const area = el('textarea', { rows: 2, value: day.meals[meal], placeholder: 'Una línea por alimento: Mangú — 1 taza', maxLength: 3000 });
     area.setAttribute('aria-label', `${meal} del día ${i + 1}`);
