@@ -826,5 +826,5 @@ Trae `assets/ui/qa/candidata-20/` (incremental sobre la 19; rama `wt/cand20`). D
    - «Enviar reporte a Marcos» abre el correo y el correo no lleva datos personales.
 7. **Enlaces legales en Ajustes:** abren la página en el navegador.
 8. **Coach › Mensajes:** abre WhatsApp. No envíes el mensaje.
-9. **Enlace roto:** `adb shell am start -d "comefeliz://no-existe"` muestra «No disponible» con Atrás.
+9. **Enlace roto:** `adb shell am start -d "comefeliz-qa://no-existe"` (la QA usa el esquema `comefeliz-qa`) muestra «No disponible» con Atrás.
 Sube `docs/QA_ENCARGO_54.md` con capturas antes y después en `assets/ui/qa/encargo-54/`.
