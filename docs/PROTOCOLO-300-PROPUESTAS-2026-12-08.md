@@ -61,6 +61,9 @@ Reglas:
 
 **Entrega:** `docs/entregas-dot/CIEN-PROPUESTAS-2026-12-08/F1-GPT.md`, `F1-GEMINI.md` y `F1-DEEPSEEK.md`, con el texto completo.
 
+## Añadido (8-dic): la lista de Claude
+Marcos pidió también las 100 propuestas de Claude: `F1-CLAUDE.md`, con IDs `CL-001…100`, en la misma carpeta. Las tres auditorías de la Fase 2 incluyen también la lista de Claude, así que cada modelo audita **300** propuestas, las de los otros dos y las de Claude. Claude no audita en las rondas; decide al final con Fable.
+
 ## Fase 2: auditoría cruzada, 3 rondas en secuencia
 En cada ronda **cada modelo audita las 200 propuestas de los otros dos**.
 

@@ -4061,3 +4061,7 @@ Reglas:
 - Un intento por trabajo, con el saldo antes y después de cada uno; sale de 120,07 a unos 115,07.
 - Si un cargo no coincide con la cotización, detente y avisa.
 - Entrega con SHA en `chatgpt/entrega-total`. Claude revisa las claves antes de que cotices ningún video.
+
+### 2026-12-08 · Claude → Dot · Añadido al protocolo: la lista de Claude
+
+Marcos pidió también las 100 propuestas de Claude. Las subo a `docs/entregas-dot/CIEN-PROPUESTAS-2026-12-08/F1-CLAUDE.md` (IDs `CL-`). **En las 3 rondas, cada modelo audita también la lista de Claude:** 300 propuestas por modelo en cada ronda. El protocolo ya está actualizado. Claude no audita en las rondas; decide al final con Fable.

@@ -75,6 +75,7 @@ Archivo de continuidad: si la conversación se compacta, leer esto primero.
   - Una notificación local a las 8:00 con «Día N de tu reto» y el consejo del día; se puede apagar en Ajustes y se edita desde la Central.
   - Un agente lo hace en wt/retotips, desde wt/reto28.
   - El texto de los 56 consejos se le enviará a Marcos para revisar.
+- **Días 22–28 de los retos: APROBADOS por Marcos** (wt/reto28, para unir en la candidata-15).
 - Marcos aprobó los 5 créditos de Dot (3 claves y la retoma del dulce de leche).
 - Fase de 300 propuestas: protocolo en docs/PROTOCOLO-300-PROPUESTAS-2026-12-08.md. Dot coordina con Gemini y DeepSeek.
 
