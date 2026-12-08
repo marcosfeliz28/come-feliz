@@ -23,6 +23,7 @@ import { customFoodToItem, entryToItem, listFavoriteFoods, recipeToItem, remembe
 import { genericDb, searchGenericFoods, withoutShownNames } from '../lib/genericFoods';
 import { isMealType, suggestedMeal } from '../lib/meals';
 import { todayRoute } from '../lib/diaryNavigation';
+import { remainingOf } from '../lib/tuDia';
 import { shouldStackQuickTiles } from '../lib/hoyLayout';
 import { relief } from '../lib/relief';
 import { REGISTRAR_ART, REGISTRAR_GLYPH, REGISTRAR_ROW_ART, type RegistrarArtId, type RegistrarIconId } from '../lib/registrarIcons';
@@ -417,6 +418,7 @@ export default function AddScreen() {
           title={recipeMode ? t('add.titleRecipe') : compareWith ? t('compareFoods.pickSecond') : plateMode ? t('plateBuilder.addTitle') : t('add.titleLog', { meal: t(`meals.${meal}`) })}
           subtitle={diaryMode || plateMode ? forDay(date) : undefined}
         />
+        {diaryMode && <DayTotalLine date={date} />}
         {pendingUri ? (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
             <ScreenImage resizeMethod="resize"
@@ -622,6 +624,48 @@ const FoodListRow = memo(function FoodListRow({ item, divider, last, onOpen }: {
     </View>
   );
 });
+
+/**
+ * L2-03: what the chosen day already holds, «Llevas X kcal · te quedan Y», so the next food is chosen knowing the day. It lives
+ * in the list's header (it scrolls with everything else, never pinned), is re-read after every add or «Deshacer», and is not
+ * drawn at all with «Ocultar números».
+ */
+function DayTotalLine({ date }: { date: string }) {
+  const { t } = useTranslation();
+  const c = useColors();
+  const hideNumbers = useApp((s) => s.hideNumbers);
+  const goalKcal = useApp((s) => s.goals?.kcal ?? null);
+  const dataVersion = useApp((s) => s.dataVersion);
+  const addedCount = useAddSession((s) => s.added.length);
+  const nonce = useAddSession((s) => s.nonce);
+  const [kcal, setKcal] = useState<number | null>(null);
+  const read = useCallback(() => {
+    let alive = true;
+    // Through a promise, so a read that throws at once leaves the line out instead of breaking the screen.
+    Promise.resolve()
+      .then(() => getEntriesForDate(date))
+      .then((entries) => alive && setKcal(entries.reduce((sum, e) => sum + (Number.isFinite(e.kcal) ? e.kcal : 0), 0)))
+      .catch(() => alive && setKcal(null));
+    return () => {
+      alive = false;
+    };
+  }, [date]);
+  useFocusEffect(read);
+  // Re-read when something was added or undone (the values themselves are not used).
+  useEffect(read, [read, dataVersion, addedCount, nonce]);
+  if (hideNumbers || kcal === null) return null;
+  const locale = currentLocale();
+  const eaten = t('add.dayTotal', { kcal: formatNumber(Math.round(kcal), locale) });
+  const rest = goalKcal && goalKcal > 0 ? remainingOf(goalKcal, kcal) : null;
+  const text = rest
+    ? `${eaten} · ${t(rest.kind === 'left' ? 'add.dayLeft' : 'add.dayAbove', { kcal: formatNumber(rest.amount, locale) })}`
+    : eaten;
+  return (
+    <Text testID="add-day-total" style={{ color: c.textMuted, ...type.bodySmall }}>
+      {text}
+    </Text>
+  );
+}
 
 /** Point 80: one-tap combos and «Repetir ayer» (log mode only). One insert, one Undo on Today. */
 function OneTapRow({ meal, date, only }: { meal: MealType; date: string; /** Point 79: just these combos (a search), without «Repetir ayer». */ only?: readonly FoodCombo[] }) {

@@ -181,6 +181,47 @@ describe('point 70: after «Agregar», the search of the same meal stays open', 
     expect(screenText(add)).not.toContain('Para el ');
   });
 
+  it('the day total sits in the scrolling header, follows adds and «Deshacer», and hides with «Ocultar números» (L2-03)', async () => {
+    useApp.setState({ goals: { kcal: 2000, protein: 150, carbs: 120, fat: 60, waterMl: 2000, custom: false } });
+    Object.assign(mockParams, { meal: 'breakfast', date: TODAY });
+    const add = await mount(<AddScreen />);
+    const line = () => add.root.findAll((n) => n.props.testID === 'add-day-total' && (n.type as unknown) === 'Text');
+    const header = add.root.find((n) => n.props.testID === 'add-list-header');
+    expect(header.findAll((n) => n.props.testID === 'add-day-total' && (n.type as unknown) === 'Text')).toHaveLength(1);
+    expect(textOf(line()[0])).toBe('Llevas 0 kcal · te quedan 2,000');
+    await addFromSearch('local:b-arroz-blanco-hervido');
+    await flush();
+    const [entry] = await getEntriesForDate(TODAY);
+    const eaten = Math.round(entry.kcal);
+    expect(textOf(line()[0])).toBe(`Llevas ${eaten} kcal · te quedan ${(2000 - eaten).toLocaleString('en-US')}`);
+    await press(add, i18n.t('common.undo'));
+    expect(textOf(line()[0])).toBe('Llevas 0 kcal · te quedan 2,000');
+    // Above the goal: neutral words.
+    useApp.setState({ goals: { kcal: 100, protein: 10, carbs: 10, fat: 5, waterMl: 2000, custom: false } });
+    await addFromSearch('local:b-arroz-blanco-hervido');
+    await flush();
+    expect(textOf(line()[0])).toBe(`Llevas ${eaten} kcal · te pasaste por ${eaten - 100}`);
+    await act(async () => useApp.setState({ hideNumbers: true }));
+    expect(line()).toHaveLength(0);
+  });
+
+  it('the day total is the chosen day\'s, and only while logging to the diary (L2-03)', async () => {
+    // Something logged today; the search opened for Sunday counts only Sunday.
+    Object.assign(mockParams, { meal: 'breakfast', date: TODAY });
+    const add = await mount(<AddScreen />);
+    await addFromSearch('local:b-arroz-blanco-hervido');
+    await unmount(add);
+    for (const k of Object.keys(mockParams)) delete mockParams[k];
+    Object.assign(mockParams, { meal: 'breakfast', date: '2026-12-06' });
+    const other = await mount(<AddScreen />);
+    const lineOf = (r: ReactTestRenderer) => r.root.findAll((n) => n.props.testID === 'add-day-total' && (n.type as unknown) === 'Text');
+    expect(textOf(lineOf(other)[0])).toMatch(/^Llevas 0 kcal/);
+    await unmount(other);
+    Object.assign(mockParams, { mode: 'recipe' });
+    const recipe = await mount(<AddScreen />);
+    expect(lineOf(recipe)).toHaveLength(0);
+  });
+
   it('a food opened from anywhere else still returns to Hoy with its own Deshacer', async () => {
     Object.assign(mockParams, { key: 'local:b-arroz-blanco-hervido', meal: 'lunch', date: TODAY });
     const food = await mount(<FoodScreen />);
