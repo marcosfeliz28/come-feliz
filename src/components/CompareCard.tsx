@@ -13,7 +13,7 @@ import { buildDays, compareStats, type PeriodStats, periodStats, rollingPeriods 
 import { weightTrend } from '../lib/trend';
 import type { Goals, UnitSystem } from '../lib/types';
 import { displayWeight, weightUnit } from '../lib/units';
-import { useApp } from '../store/app';
+import { useApp, useGoalsOn } from '../store/app';
 import { font, spacing, typeSize, useColors } from '../theme';
 import { TANDA3_OBJECTS } from './approvedObjects';
 import { MacrosLocked, useMacrosAdvanced } from './MacrosLock';
@@ -35,6 +35,8 @@ function CompareWeeks({ goals, units }: { goals: Goals; units: UnitSystem }) {
   const c = useColors();
   const locale = currentLocale();
   const hideNumbers = useApp((s) => s.hideNumbers);
+  // L3-02: each day against the goal it had that day.
+  const goalsOn = useGoalsOn();
   const [span, setSpan] = useState<Span>(7);
   const [data, setData] = useState<{ current: PeriodStats; previous: PeriodStats } | null>(null);
 
@@ -49,11 +51,11 @@ function CompareWeeks({ goals, units }: { goals: Goals; units: UnitSystem }) {
       ]).then(([totals, water, complete, weights]) => {
         const trend = weightTrend(weights);
         setData({
-          current: periodStats(buildDays(current.from, current.to, totals, water, complete), goals, trend),
-          previous: periodStats(buildDays(previous.from, previous.to, totals, water, complete), goals, trend),
+          current: periodStats(buildDays(current.from, current.to, totals, water, complete), goalsOn ?? goals, trend),
+          previous: periodStats(buildDays(previous.from, previous.to, totals, water, complete), goalsOn ?? goals, trend),
         });
       });
-    }, [span, goals]),
+    }, [span, goals, goalsOn]),
   );
 
   const unit = weightUnit(units);

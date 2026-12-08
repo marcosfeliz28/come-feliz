@@ -39,8 +39,8 @@ export type MonthInput = {
   dailyKcal: readonly { date: string; kcal: number }[];
   /** Water drunk per day that has any. */
   water: readonly { date: string; ml: number }[];
-  /** The water goal in ml (0 or less counts no day). */
-  waterGoalMl: number;
+  /** The water goal in ml (0 or less counts no day), or the one in force on each day (L3-02). */
+  waterGoalMl: number | ((date: string) => number);
   wins: readonly Win[];
   habits: HabitsState;
   /** False when the person chose «Sin números»: the average of calories is then null. */

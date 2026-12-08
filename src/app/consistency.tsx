@@ -17,7 +17,7 @@ import { formatDayMonth, formatFixed, formatWeekdayShort } from '../lib/format';
 import { currentLocale } from '../i18n';
 import { buildDays, periodStats, rollingPeriods, type DayData, type PeriodStats } from '../lib/periods';
 import { computeProtectedStreak, type Streak } from '../lib/streak';
-import { useApp } from '../store/app';
+import { useApp, useGoalsOn } from '../store/app';
 import { font, isWide, radius, spacing, titleType, typeSize, useColors, useScheme } from '../theme';
 import { ScreenImage } from '../components/ScreenImage';
 
@@ -44,6 +44,8 @@ export default function ConsistencyScreen() {
   const { width } = useWindowDimensions();
   const locale = currentLocale();
   const goals = useApp((s) => s.goals);
+  // L3-02: each day against the goal it had that day.
+  const goalsOn = useGoalsOn();
   const [showDefinitions, setShowDefinitions] = useState(false);
   const showBadges = useApp((s) => s.showBadges);
   const setShowBadges = useApp((s) => s.setShowBadges);
@@ -53,21 +55,21 @@ export default function ConsistencyScreen() {
   const [loadError, setLoadError] = useState(false);
   const focused = useRef(false);
   const load = useCallback(() => {
-    if (!goals) return;
+    if (!goals || !goalsOn) return;
     const today = todayKey();
     const { from, to } = rollingPeriods(today, 7).current;
     void loadKeepingData(
       () => Promise.all([listLoggedDays(today), listCompleteDays(FIRST_DAY, today), getWaterRange(FIRST_DAY, today), getDailyTotals(from, to)]),
       ([logged, complete, water, totals]) => {
         const days = buildDays(from, to, totals, water, complete);
-        const week = periodStats(days, goals, []);
-        const badges = computeBadges({ loggedDays: logged, completeDays: complete, waterDays: waterGoalDays(water, goals.waterMl), today });
+        const week = periodStats(days, goalsOn, []);
+        const badges = computeBadges({ loggedDays: logged, completeDays: complete, waterDays: waterGoalDays(water, (date) => goalsOn(date).waterMl), today });
         setData({ streak: computeProtectedStreak(logged, today), best: longestRun(logged), week, days, badges });
       },
       setLoadError,
       () => focused.current,
     );
-  }, [goals]);
+  }, [goals, goalsOn]);
 
   useFocusEffect(
     useCallback(() => {

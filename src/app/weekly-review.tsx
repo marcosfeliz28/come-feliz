@@ -34,7 +34,7 @@ import {
   type Expenditure,
   type ReviewState,
 } from '../lib/weeklyReview';
-import { useApp } from '../store/app';
+import { goalsWrite, useApp } from '../store/app';
 import { font, spacing, useColors } from '../theme';
 
 /**
@@ -134,8 +134,10 @@ function WeeklyReview() {
     if (busy.current) return;
     busy.current = true;
     try {
-      await (nextGoals ? kvSetMany({ goals: nextGoals, weeklyReview: state }) : kvSet('weeklyReview', state));
-      if (nextGoals) useApp.setState({ goals: nextGoals });
+      // L3-02: the new goal goes with its date, in the same transaction.
+      const write = nextGoals ? goalsWrite(nextGoals) : null;
+      await (write ? kvSetMany({ ...write, weeklyReview: state }) : kvSet('weeklyReview', state));
+      if (write) useApp.setState({ goals: write.goals, goalHistory: write.goalHistory });
       setData((d) => d && { ...d, state });
     } catch {
       Alert.alert(t('review.saveError'));

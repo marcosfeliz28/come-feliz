@@ -13,7 +13,7 @@ import { formatMonthYear, formatNumber } from '../lib/format';
 import { HABITS_KV, sanitizeHabits } from '../lib/habits';
 import { monthWindow, summarizeMonth, type MonthSummary } from '../lib/monthSummary';
 import { sanitizeWins, WINS_KV } from '../lib/wins';
-import { useApp } from '../store/app';
+import { useApp, useGoalsOn } from '../store/app';
 import { font, spacing, useColors } from '../theme';
 
 /**
@@ -25,7 +25,8 @@ export default function MonthScreen() {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
-  const waterGoalMl = useApp((s) => s.goals?.waterMl ?? 0);
+  // L3-02: each day's water against the goal it had that day.
+  const goalsOn = useGoalsOn();
   const hideNumbers = useApp((s) => s.hideNumbers);
   const [summary, setSummary] = useState<MonthSummary | null>(null);
   const today = todayKey();
@@ -46,7 +47,7 @@ export default function MonthScreen() {
             loggedDays: totals.map((d) => d.date),
             dailyKcal: totals.map((d) => ({ date: d.date, kcal: d.kcal })),
             water,
-            waterGoalMl,
+            waterGoalMl: goalsOn ? (date: string) => goalsOn(date).waterMl : 0,
             wins: sanitizeWins(rawWins),
             habits: sanitizeHabits(rawHabits),
             showNumbers: !hideNumbers,
@@ -55,7 +56,7 @@ export default function MonthScreen() {
       setLoadError,
       () => focused.current,
     );
-  }, [waterGoalMl, hideNumbers]);
+  }, [goalsOn, hideNumbers]);
 
   useFocusEffect(
     useCallback(() => {
