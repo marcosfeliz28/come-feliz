@@ -8,8 +8,8 @@ import { Text } from '../../components/typography';
 import { AccountCard } from '../../components/AccountCard';
 import { BACKUP_REMINDER_OFF_KV, backupReminder, LAST_BACKUP_KV, type BackupReminder } from '../../lib/newPhone';
 import { SettingsBack } from '../../components/areaHeader';
-import { SettingsHeroLight, SettingsPhotoBand, SettingsRow, SettingsSection, SystemSettingRow } from '../../components/ajustesEditorial';
-import { EdBrand, EdScreen, EdTitle, ED } from '../../components/editorial';
+import { SettingsHero, SettingsRow, SettingsSection, SystemSettingRow } from '../../components/ajustesEditorial';
+import { EdScreen, ED } from '../../components/editorial';
 import { useReducedMotion } from '../../lib/motion';
 import { HIGGSFIELD_ICONS, HIGGSFIELD_OBJECTS, TANDA3_OBJECTS } from '../../components/approvedObjects';
 import { DeleteAllDataModal } from '../../components/DeleteAllDataModal';
@@ -360,88 +360,45 @@ export default function SettingsScreen() {
   };
 
   return (
-    <EdScreen scrollRef={scrollRef} contentStyle={dark ? undefined : { paddingTop: 0 }}>
-      {dark ? (
-        <>
-          {showBack && <SettingsBack />}
-          <EdBrand leafFirst spaced />
-          <EdTitle title={t('settings.title')} subtitle={t('editorial.settingsSubtitle')} />
-        </>
-      ) : (
-        <View>
-          <SettingsHeroLight title={t('settings.title')} subtitle={t('editorial.settingsSubtitleLight')} />
-          {showBack && <SettingsBack overPhoto />}
-        </View>
-      )}
+    <EdScreen scrollRef={scrollRef} contentStyle={{ paddingTop: 0 }}>
+      {/* One design in light and dark (audit of 8 Dec 2026, §4.1): the same photo, sections and rows; only the colors change. */}
+      <View>
+        <SettingsHero title={t('settings.title')} subtitle={t('editorial.settingsSubtitle')} />
+        {showBack && <SettingsBack overPhoto />}
+      </View>
 
-      {/* The approved designs (26 Nov 2026). Dark mode and reduce motion follow the phone, so they are shown, not changed, here. */}
-      <View style={{ paddingHorizontal: ED.margin, gap: dark ? ED.group : 24 }}>
-        {dark && <SettingsPhotoBand />}
-        {dark ? (
-          <>
-            <SettingsSection leadCell title={t('editorial.settingsProfile')}>
-              <SettingsRow icon="person-outline" image={TANDA3_OBJECTS.inv29.row} title={t('editorial.settingsPersonal')} onPress={() => router.push('/profile')} />
-              <SettingsRow icon="options-outline" image={HIGGSFIELD_OBJECTS.advancedOptions} title={t('editorial.settingsPreferences')} last onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.more, animated: !reducedMotion })} />
-            </SettingsSection>
-            <SettingsSection leadCell title={t('editorial.settingsPrivacy')}>
-              <SettingsRow icon="shield-checkmark-outline" image={TANDA3_OBJECTS.inv30.row} title={t('editorial.settingsPermissions')} onPress={() => router.push('/privacy-info')} />
-              <SettingsRow icon="server-outline" image={TANDA3_OBJECTS.inv31.row} title={t('editorial.settingsManageData')} last onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.data, animated: !reducedMotion })} />
-            </SettingsSection>
-            <SettingsSection leadCell title={t('editorial.settingsAccessibility')}>
-              <SystemSettingRow
-                icon="play-circle-outline"
-                image={TANDA3_OBJECTS.inv32.row}
-                title={t('editorial.settingsReduceMotion')}
-                hint={`${t('editorial.settingsReduceMotionHint')} ${t(reduceMotionSetting !== 'system' ? 'editorial.settingsSetInApp' : reducedMotion ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}`}
-                on={reducedMotion}
-                stateLabel={t(reducedMotion ? 'editorial.stateOn' : 'editorial.stateOff')}
-                last
-              />
-            </SettingsSection>
-            <SettingsSection leadCell title={t('editorial.settingsAppearance')}>
-              <SystemSettingRow
-                icon="moon-outline"
-                image={TANDA3_OBJECTS.inv33.row}
-                title={t('editorial.settingsDark')}
-                hint={t(appearance !== 'system' ? 'editorial.settingsSetInApp' : dark ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}
-                on={dark}
-                stateLabel={t(dark ? 'editorial.stateOn' : 'editorial.stateOff')}
-                last
-              />
-            </SettingsSection>
-          </>
-        ) : (
-          <>
-            <SettingsSection leadCell title={t('editorial.settingsAccount')}>
-              <SettingsRow icon="person-outline" image={TANDA3_OBJECTS.inv35.row} title={t('editorial.settingsProfile')} onPress={() => router.push('/profile')} />
-              <SettingsRow icon="lock-closed-outline" image={HIGGSFIELD_OBJECTS.privacy} title={t('editorial.settingsPrivacyRow')} last onPress={() => router.push('/privacy-info')} />
-            </SettingsSection>
-            <SettingsSection leadCell title={t('editorial.settingsPreferences')}>
-              <SystemSettingRow
-                icon="moon-outline"
-                image={TANDA3_OBJECTS.inv33.row}
-                title={t('editorial.settingsDark')}
-                hint={t(appearance !== 'system' ? 'editorial.settingsSetInApp' : dark ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}
-                on={dark}
-                stateLabel={t(dark ? 'editorial.stateOn' : 'editorial.stateOff')}
-              />
-              <SystemSettingRow
-                icon="pulse-outline"
-                image={TANDA3_OBJECTS.inv32.row}
-                title={t('editorial.settingsReduceMotion')}
-                hint={`${t('editorial.settingsReduceMotionHint')} ${t(reduceMotionSetting !== 'system' ? 'editorial.settingsSetInApp' : reducedMotion ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}`}
-                on={reducedMotion}
-                stateLabel={t(reducedMotion ? 'editorial.stateOn' : 'editorial.stateOff')}
-                last
-              />
-            </SettingsSection>
-            <SettingsSection leadCell title={t('editorial.settingsHelp')}>
-              <SettingsRow icon="shield-outline" image={TANDA3_OBJECTS.inv30.row} title={t('editorial.settingsPermissions')} onPress={() => router.push('/privacy-info')} />
-              <SettingsRow icon="medkit-outline" image={pu.diagnostico} title={t('editorial.settingsDiagnostics')} onPress={() => router.push('/diagnostics')} />
-              <SettingsRow icon="server-outline" image={TANDA3_OBJECTS.inv31.row} title={t('editorial.settingsStorage')} last onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.data, animated: !reducedMotion })} />
-            </SettingsSection>
-          </>
-        )}
+      {/* Dark mode and reduce motion follow the phone, so they are shown, not changed, here. */}
+      <View style={{ paddingHorizontal: ED.margin, gap: ED.group }}>
+        <SettingsSection leadCell title={t('editorial.settingsProfile')}>
+          <SettingsRow icon="person-outline" image={TANDA3_OBJECTS.inv29.row} title={t('editorial.settingsPersonal')} onPress={() => router.push('/profile')} />
+          <SettingsRow icon="options-outline" image={HIGGSFIELD_OBJECTS.advancedOptions} title={t('editorial.settingsPreferences')} last onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.more, animated: !reducedMotion })} />
+        </SettingsSection>
+        <SettingsSection leadCell title={t('editorial.settingsPrivacy')}>
+          <SettingsRow icon="shield-checkmark-outline" image={TANDA3_OBJECTS.inv30.row} title={t('editorial.settingsPermissions')} onPress={() => router.push('/privacy-info')} />
+          <SettingsRow icon="server-outline" image={TANDA3_OBJECTS.inv31.row} title={t('editorial.settingsManageData')} last onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.data, animated: !reducedMotion })} />
+        </SettingsSection>
+        <SettingsSection leadCell title={t('editorial.settingsAccessibility')}>
+          <SystemSettingRow
+            icon="play-circle-outline"
+            image={TANDA3_OBJECTS.inv32.row}
+            title={t('editorial.settingsReduceMotion')}
+            hint={`${t('editorial.settingsReduceMotionHint')} ${t(reduceMotionSetting !== 'system' ? 'editorial.settingsSetInApp' : reducedMotion ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}`}
+            on={reducedMotion}
+            stateLabel={t(reducedMotion ? 'editorial.stateOn' : 'editorial.stateOff')}
+            last
+          />
+        </SettingsSection>
+        <SettingsSection leadCell title={t('editorial.settingsAppearance')}>
+          <SystemSettingRow
+            icon="moon-outline"
+            image={TANDA3_OBJECTS.inv33.row}
+            title={t('editorial.settingsDark')}
+            hint={t(appearance !== 'system' ? 'editorial.settingsSetInApp' : dark ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}
+            on={dark}
+            stateLabel={t(dark ? 'editorial.stateOn' : 'editorial.stateOff')}
+            last
+          />
+        </SettingsSection>
       </View>
 
       {/* What the app already had on this screen, kept below the design. */}
@@ -785,12 +742,10 @@ export default function SettingsScreen() {
 
       <Small>{t('settings.fontCredit')}</Small>
 
-      {/* One «Diagnóstico» row per look (L3-50; CL-096): the light design has it under «Ayuda»; the dark one only here. */}
-      {dark && (
-        <Card style={{ paddingVertical: spacing.xs }}>
-          <ListRow icon="pulse-outline" image={pu.diagnostico} title={t('diagnostics.title')} subtitle={t('diagnostics.rowHint')} chevron onPress={() => router.push('/diagnostics')} />
-        </Card>
-      )}
+      {/* One «Diagnóstico» row (L3-50; CL-096), the same in light and dark. */}
+      <Card style={{ paddingVertical: spacing.xs }}>
+        <ListRow icon="pulse-outline" image={pu.diagnostico} title={t('diagnostics.title')} subtitle={t('diagnostics.rowHint')} chevron onPress={() => router.push('/diagnostics')} />
+      </Card>
 
       <Small style={{ textAlign: 'center' }}>
         {`${BRAND.appName} · ${t('settings.version', { version: Constants.expoConfig?.version ?? '1.0.0' })}`}

@@ -109,3 +109,33 @@ it('shows the day\'s entries while the weekly review is still being computed, th
   await act(async () => hoy.unmount());
   expect(fetchSpy).not.toHaveBeenCalled();
 });
+
+it('light and dark show the same Hoy: the same texts and the same buttons, in the same order (audit of 8 Dec 2026, §4.1)', async () => {
+  await useApp.getState().saveProfile(PROFILE);
+  await addEntry({ date: '2026-11-29', meal: 'lunch', foodKey: 'x', name: 'Mangú de prueba', brand: null, grams: 100, servingLabel: '1', quantity: 1, kcal: 210, protein: 4, carbs: 40, fat: 5 });
+  const outline = async (scheme: 'light' | 'dark') => {
+    applyAppearance(scheme);
+    let hoy!: ReactTestRenderer;
+    await act(async () => {
+      hoy = create(<TodayScreen />);
+    });
+    await flush();
+    await act(async () => {
+      mockReleaseTotals?.();
+    });
+    await flush();
+    await flush();
+    const text = screenText(hoy);
+    const buttons = hoy.root
+      .findAll((n) => n.props.accessibilityRole === 'button' && typeof n.props.accessibilityLabel === 'string' && typeof n.props.onPress === 'function')
+      .map((n) => n.props.accessibilityLabel as string);
+    await act(async () => hoy.unmount());
+    return { text, buttons: [...new Set(buttons)] };
+  };
+  const light = await outline('light');
+  const dark = await outline('dark');
+  expect(light.buttons).toContain(i18n.t('editorial.openReminders'));
+  expect(light.text).toContain(i18n.t('editorial.moveCardTitle'));
+  expect(dark).toEqual(light);
+  applyAppearance('system');
+});

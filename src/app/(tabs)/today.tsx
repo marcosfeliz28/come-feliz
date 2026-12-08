@@ -71,8 +71,9 @@ import { DENSITY, font, radius, spacing, typeSize, useColors, useIsLight } from 
 
 export default function TodayScreen() {
   const { t } = useTranslation();
-  const c = useColors();
+  // Only the reversible HOY_G1 = false header reads the theme; the live screen is the same in light and dark.
   const light = useIsLight();
+  const c = useColors();
   const { width, fontScale } = useWindowDimensions();
   // The Agua card carries the glass photo of the premium V1 treatment, 115 wide: it needs its own row on every phone, so the two cards
   // also stack below 600 (the 320 / large-text rule of shouldStackHoyCards stays); side by side only on tablets.
@@ -529,9 +530,7 @@ export default function TodayScreen() {
           <>
             <HoyG1Top
               dayLabel={dayLabel}
-              right={
-                !light ? <HeroButton icon="notifications-outline" label={t('editorial.openReminders')} onPress={() => router.push('/reminders')} /> : undefined
-              }
+              right={<HeroButton icon="notifications-outline" label={t('editorial.openReminders')} onPress={() => router.push('/reminders')} />}
               onPrev={() => goTo(addDays(date, -1))}
               onNext={() => goTo(addDays(date, 1))}
               nextDisabled={date >= today}
@@ -543,6 +542,7 @@ export default function TodayScreen() {
             </View>
           </>
         ) : light ? (
+          // Only with HOY_G1 = false (the earlier Hoy, kept reversible as it was): the light photo header.
           <HoyHeroLight title={dayLabel} subtitle={age === 0 ? t('editorial.daySubtitle') : formatDateLong(date, locale)} />
         ) : (
           <>
@@ -567,21 +567,14 @@ export default function TodayScreen() {
           <>
             {/* The approved design (26 Nov 2026): movement + water, the meal of the day, nutrition and the plan. */}
             <View style={{ paddingHorizontal: ED.margin, gap: DENSITY.item + 2 }}>
-              {light ? (
-                // The approved light design: water and movement side by side under the hero photo.
-                <View style={{ flexDirection: stackCards ? 'column' : 'row', gap: ED.gap, alignItems: 'stretch' }}>
-                  <WaterCard ml={water} goalMl={goals?.waterMl ?? 2000} onChange={changeWater} stacked={stackCards} />
-                  <MovementCard sets={workoutSets} onOpen={() => router.push('/workout')} stacked={stackCards} isToday={age === 0} />
+              {/* One layout in light and dark (audit of 8 Dec 2026, §4.1): the routine photo card, then water and movement. */}
+              <View style={{ flexDirection: stackCards ? 'column' : 'row', gap: ED.gap, alignItems: 'stretch' }}>
+                <MoveRoutineCard onPress={() => router.push('/workout')} />
+                <View style={{ flex: stackCards ? undefined : 1, gap: ED.gap }}>
+                  <WaterCard ml={water} goalMl={goals?.waterMl ?? 2000} onChange={changeWater} />
+                  <MovementCard sets={workoutSets} onOpen={() => router.push('/workout')} isToday={age === 0} />
                 </View>
-              ) : (
-                <View style={{ flexDirection: stackCards ? 'column' : 'row', gap: ED.gap, alignItems: 'stretch' }}>
-                  <MoveRoutineCard onPress={() => router.push('/workout')} />
-                  <View style={{ flex: stackCards ? undefined : 1, gap: ED.gap }}>
-                    <WaterCard ml={water} goalMl={goals?.waterMl ?? 2000} onChange={changeWater} stacked={stackCards} />
-                    <MovementCard sets={workoutSets} onOpen={() => router.push('/workout')} stacked={stackCards} />
-                  </View>
-                </View>
-              )}
+              </View>
               {/* Point 85: the meals are no longer listed three times. «Nutrición» is the overview of the four meals (Meriendas
                   included) and «Tus comidas» below is the one list of foods; the «Comida» photo card, a third copy of the latest
                   meal, is gone. */}
