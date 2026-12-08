@@ -2981,9 +2981,9 @@ export const en: Translation = {
     planRow: '1, 2 or 3 months (4, 8 or 12 weeks), made for you by {{coach}}.',
     guideRow: 'Your meal guide and workout, day by day.',
     glutesRow: 'A diet and a workout focused on the glutes.',
-    glutesPlanRow: 'A complete plan focused on the glutes: 1, 2 or 3 months, made for you by {{coach}}.',
-    soloRutinaRow: 'The workout only, with chat and a weekly check-in. 1 month.',
-    soloDietaRow: 'The diet only, with chat and a weekly check-in. 1 month.',
+    glutesPlanRow: 'A complete plan focused on the glutes: 1, 2 or 3 months (4, 8 or 12 weeks), made for you by {{coach}}.',
+    soloRutinaRow: 'The workout only, with chat and a weekly check-in. 1 month (4 weeks).',
+    soloDietaRow: 'The diet only, with chat and a weekly check-in. 1 month (4 weeks).',
   },
   plans: {
     sectionTitle: 'Challenges and plans',

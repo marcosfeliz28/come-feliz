@@ -1,5 +1,7 @@
 import { PLAN_STORE_PRODUCTS, REVENUECAT } from '../../config';
 import { filterByCoach } from '../coaches';
+import { en } from '../../i18n/en';
+import { es } from '../../i18n/es';
 import { PRODUCT_IDS, PURCHASABLE_PRODUCT_IDS, productLine, storeProductOf } from '../plans';
 import {
   CATALOG,
@@ -99,3 +101,28 @@ describe('each coach sees only their own clients (the Central filter; the server
     expect(filterByCoach(rows, byClient, 'all')).toHaveLength(3);
   });
 });
+
+describe('DM-05: 1 month = 4 weeks = 28 days (owner, 8 Dec 2026)', () => {
+  const k = (sku: string) => entryByStoreId(sku)!;
+  it('plans last 28, 56 or 84 days, and their label says «N mes(es) (4N semanas)»', () => {
+    expect([serviceDays(k('comefeliz_plan_4')), serviceDays(k('comefeliz_plan_8')), serviceDays(k('comefeliz_plan_12'))]).toEqual([28, 56, 84]);
+    expect([serviceDays(k('comefeliz_plan_gluteos_4')), serviceDays(k('comefeliz_plan_gluteos_8')), serviceDays(k('comefeliz_plan_gluteos_12'))]).toEqual([28, 56, 84]);
+    expect([serviceDays(k('comefeliz_rutina_4')), serviceDays(k('comefeliz_dieta_4'))]).toEqual([28, 28]);
+    expect(serviceLabel('plan_12')).toBe('Plan completo · 3 meses (12 semanas)');
+    expect(serviceLabel('dieta_4')).toBe('Solo dieta · 1 mes (4 semanas)');
+  });
+
+  it('the plan copy never says a number of months without its weeks', () => {
+    for (const dict of [es.plans, en.plans, es.coachS2, en.coachS2]) {
+      const text = JSON.stringify(dict);
+      // Every plan length («1, 2 o 3 meses», «1 mes», «1 month») carries its weeks in brackets («más de 6 meses» is not one).
+      const bare = text.match(/\b[1-3](?:, [1-3])?(?: o | or )?[1-3]? (?:mes(?:es)?|months?)\b(?! \()/g) ?? [];
+      expect(bare).toEqual([]);
+    }
+    expect(es.coachS2.soloRutinaRow).toContain('1 mes (4 semanas)');
+    expect(en.coachS2.soloDietaRow).toContain('1 month (4 weeks)');
+    expect(es.coachS2.glutesPlanRow).toContain('1, 2 o 3 meses (4, 8 o 12 semanas)');
+    expect(en.coachS2.glutesPlanRow).toContain('1, 2 or 3 months (4, 8 or 12 weeks)');
+  });
+});
+

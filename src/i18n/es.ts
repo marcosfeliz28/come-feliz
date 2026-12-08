@@ -2979,9 +2979,9 @@ export const es = {
     planRow: '1, 2 o 3 meses (4, 8 o 12 semanas), hecho por {{coach}} para ti.',
     guideRow: 'Tu guía alimenticia y rutina, día por día.',
     glutesRow: 'Dieta y rutina enfocada en glúteos.',
-    glutesPlanRow: 'Plan completo centrado en glúteos: 1, 2 o 3 meses, hecho por {{coach}} para ti.',
-    soloRutinaRow: 'Solo la rutina, con chat y chequeo semanal. 1 mes.',
-    soloDietaRow: 'Solo la dieta, con chat y chequeo semanal. 1 mes.',
+    glutesPlanRow: 'Plan completo centrado en glúteos: 1, 2 o 3 meses (4, 8 o 12 semanas), hecho por {{coach}} para ti.',
+    soloRutinaRow: 'Solo la rutina, con chat y chequeo semanal. 1 mes (4 semanas).',
+    soloDietaRow: 'Solo la dieta, con chat y chequeo semanal. 1 mes (4 semanas).',
   },
   plans: {
     sectionTitle: 'Retos y planes',
