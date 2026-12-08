@@ -610,6 +610,7 @@ export const en: Translation = {
     repeatYesterdayA11y_other: 'Repeat yesterday’s {{meal}}: {{count}} foods',
     copyFromDay: 'Copy from another day',
     titleLog: 'Add to {{meal}}',
+    forDay: 'For {{day}}',
     addAnother: 'Add another to {{meal}}',
     addAnotherA11y: 'Add another food to {{meal}}. Goes back to the search',
     sessionDone: 'Done',

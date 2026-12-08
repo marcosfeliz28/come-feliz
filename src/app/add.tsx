@@ -17,8 +17,8 @@ import { FOOD_COMBOS, type FoodCombo } from '../data/foodCombos';
 import { addEntries, copyMeal, getEntriesForDate, getRecentEntries, listCustomFoods, listRecipes, undoEntries } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { comboEntries, combosForMeal, combosMatching, comboTotals } from '../lib/combos';
-import { addDays, dateParam } from '../lib/dates';
-import { formatNumber } from '../lib/format';
+import { addDays, dateParam, todayKey } from '../lib/dates';
+import { formatNumber, formatTargetDay } from '../lib/format';
 import { customFoodToItem, entryToItem, listFavoriteFoods, recipeToItem, rememberFood } from '../lib/foods';
 import { genericDb, searchGenericFoods, withoutShownNames } from '../lib/genericFoods';
 import { isMealType, suggestedMeal } from '../lib/meals';
@@ -91,6 +91,8 @@ export default function AddScreen() {
   // The meal can be changed here (point 77): by default the one asked for, or the one of this time of day.
   const [meal, setMeal] = useState<MealType>(() => (isMealType(params.meal) ? params.meal : suggestedMeal()));
   const date = dateParam(params.date);
+  /** Logging for another day than today (L2-01): the header and the confirmation say which one. */
+  const forDay = (key: string) => (key === todayKey() ? undefined : t('add.forDay', { day: formatTargetDay(key, currentLocale()) }));
   const recipeMode = params.mode === 'recipe';
   /** «Arma tu plato»: foods go to the plate being put together (src/app/plate.tsx), not to the diary. */
   const plateMode = params.mode === 'plate';
@@ -413,6 +415,7 @@ export default function AddScreen() {
         <PageHeader
           eyebrow={recipeMode ? undefined : compareWith ? t('compareFoods.eyebrow') : plateMode ? t('plateBuilder.eyebrow') : t('diary.logFood')}
           title={recipeMode ? t('add.titleRecipe') : compareWith ? t('compareFoods.pickSecond') : plateMode ? t('plateBuilder.addTitle') : t('add.titleLog', { meal: t(`meals.${meal}`) })}
+          subtitle={diaryMode || plateMode ? forDay(date) : undefined}
         />
         {pendingUri ? (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
@@ -438,6 +441,7 @@ export default function AddScreen() {
               <Ionicons name="checkmark-circle" size={24} color={c.success} accessibilityElementsHidden importantForAccessibility="no" />
               <View style={{ flex: 1, minWidth: 0 }}>
                 <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('food.addedTo', { portion: lastAdded.portion, name: lastAdded.name, meal: t(`meals.${lastAdded.meal}`) })}</Text>
+                {forDay(lastAdded.date) ? <Small>{forDay(lastAdded.date)}</Small> : null}
                 {added.length > 1 && <Small>{t('add.sessionCount', { count: added.length })}</Small>}
               </View>
               <Pressable

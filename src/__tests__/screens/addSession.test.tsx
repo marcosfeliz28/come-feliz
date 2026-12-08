@@ -153,6 +153,34 @@ describe('point 70: after «Agregar», the search of the same meal stays open', 
     expect(useAddSession.getState().added.map((f) => f.id)).toEqual([first.id]);
   });
 
+  it('logging for another day: the header and the confirmation say which day, and «Deshacer» acts on that day (L2-01)', async () => {
+    const SUNDAY = '2026-12-06';
+    Object.assign(mockParams, { meal: 'breakfast', date: SUNDAY });
+    const add = await mount(<AddScreen />);
+    expect(screenText(add)).toContain('Para el domingo 6 de diciembre');
+    for (const k of Object.keys(mockParams)) delete mockParams[k];
+    Object.assign(mockParams, { key: 'local:b-arroz-blanco-hervido', meal: 'breakfast', date: SUNDAY, mode: 'log', from: 'add' });
+    const food = await mount(<FoodScreen />);
+    await press(food, 'Agregar a Desayuno');
+    await unmount(food);
+    await flush();
+    const confirmation = screenText(add);
+    expect(confirmation).toContain('1 taza de Arroz blanco hervido (sin aceite) quedó en Desayuno');
+    expect(confirmation.match(/Para el domingo 6 de diciembre/g)).toHaveLength(2);
+    expect(await getEntriesForDate(SUNDAY)).toHaveLength(1);
+    expect(await getEntriesForDate(TODAY)).toHaveLength(0);
+    await press(add, i18n.t('common.undo'));
+    expect(await getEntriesForDate(SUNDAY)).toHaveLength(0);
+  });
+
+  it('logging for today says no day (L2-01)', async () => {
+    Object.assign(mockParams, { meal: 'breakfast', date: TODAY });
+    const add = await mount(<AddScreen />);
+    await addFromSearch('local:b-arroz-blanco-hervido');
+    await flush();
+    expect(screenText(add)).not.toContain('Para el ');
+  });
+
   it('a food opened from anywhere else still returns to Hoy with its own Deshacer', async () => {
     Object.assign(mockParams, { key: 'local:b-arroz-blanco-hervido', meal: 'lunch', date: TODAY });
     const food = await mount(<FoodScreen />);

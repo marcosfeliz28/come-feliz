@@ -64,6 +64,12 @@ export function formatDateLongInline(key: string, locale: Locale): string {
   return locale === 'es' ? s.charAt(0).toLowerCase() + s.slice(1) : s;
 }
 
+/** The day something is logged for, inside a sentence: «lunes 7 de diciembre» / «Monday, December 7» (L2-01). */
+export function formatTargetDay(key: string, locale: Locale): string {
+  const s = new Intl.DateTimeFormat(intlLocale(locale), { weekday: 'long', day: 'numeric', month: 'long' }).format(fromDateKey(key));
+  return locale === 'es' ? s.replace(',', '').toLowerCase() : s;
+}
+
 /** e.g. "30/09" or "9/30". */
 export function formatDateShort(key: string, locale: Locale): string {
   return new Intl.DateTimeFormat(intlLocale(locale), { day: 'numeric', month: 'numeric' }).format(fromDateKey(key));

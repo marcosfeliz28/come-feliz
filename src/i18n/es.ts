@@ -608,6 +608,7 @@ export const es = {
     repeatYesterdayA11y_other: 'Repetir {{meal}} de ayer: {{count}} alimentos',
     copyFromDay: 'Copiar de otro día',
     titleLog: 'Añadir a {{meal}}',
+    forDay: 'Para el {{day}}',
     addAnother: 'Añadir otro a {{meal}}',
     addAnotherA11y: 'Añadir otro alimento a {{meal}}. Vuelve al buscador',
     sessionDone: 'Listo',
