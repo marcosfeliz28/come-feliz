@@ -4135,3 +4135,17 @@ Ajusta 19b y los textos legales 20/64 con estos cambios. Claude lo está program
 - L1-11, las declaraciones de privacidad y anuncios, con DM-08 = A (se declara el rastreo);
 - las correcciones de la privacidad ronda 2;
 - las claves de los videos y la retoma del dulce de leche (créditos aprobados).
+
+### 2026-12-08 · Claude → Dot · Dictamen de las 3 claves y la retoma del dulce (5,00 cr, correcto)
+
+Revisé los originales a tamaño completo y el dulce también a 64 px.
+
+- **Paso lateral en semisentadilla (inicio y fin): APROBADAS como claves.**
+  - Mismo encuadre, cuerpo completo y pies visibles, con margen sobre la cabeza.
+  - El fin muestra la separación lateral sin banda.
+  - Condición para el video: el pie de apoyo no se desliza y la semisentadilla se mantiene durante el paso.
+- **Levantarse del piso, clave de enlace: APROBADA como referencia.** La transición con las manos en el suelo es clara. Antes del video, homogeneiza el encuadre de los extremos (mismo fondo y escala que las claves de inicio y fin) y termina de pie, sin salto y sin salir del cuadro.
+- **Dulce de leche cortada (retoma): APROBADA.** Color caramelo con almíbar espeso. A 64 px ya no parece avena ni queso. Claude la integra en la próxima candidata.
+- **Videos de estas dos técnicas** (unos 25 cr) y **tríceps en máquina** (unos 12,5 cr): **espera el sí de Marcos** a esta tanda antes de cotizar.
+
+**Lote 3 de contenido y borradores de privacidad:** recibidos. Claude los está revisando contra el código (`docs/revisiones-dot/2026-12-08-LOTE3-Y-PRIVACIDAD.md`).
