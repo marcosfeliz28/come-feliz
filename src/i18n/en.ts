@@ -887,6 +887,9 @@ export const en: Translation = {
     errorText: 'Check your connection and try again.',
     loading: 'Loading messages…',
     noMessages: 'No messages yet.',
+    /** L3-15: two example questions under the empty conversation (only with the chat on); never sent or filled in. */
+    emptyExamplePlan: 'Where can I find the plan you sent me?',
+    emptyExampleSchedule: 'What hours can I message you?',
     placeholder: 'Write your message',
     sendErrorDraft: 'Could not send. Check your connection and try again.',
     pendingRetry: 'A message is awaiting confirmation. Retrying does not change what you are writing.',
@@ -1368,6 +1371,9 @@ export const en: Translation = {
     unavailable: 'Purchases aren’t available in this test build.',
     thanks: 'Thanks for your purchase! 🎉',
     separateNote: 'Each purchase is a separate one-time purchase.',
+    /** L3-24: next to a published product's buy button; each platform names only its own store (Apple 2.3.10). */
+    noCardIos: 'No credit card? At checkout, check which other payment methods your Apple Account accepts.',
+    noCardAndroid: 'No credit card? At checkout, check which other payment methods your Google Play account accepts.',
     legal: 'By purchasing you accept the Terms and the Privacy Policy.',
   },
   settings: {
@@ -1506,6 +1512,10 @@ export const en: Translation = {
     aiConsentWithdrawBody: 'Your next photos won’t be sent to {{provider}} until you agree again. What’s already in your diary doesn’t change.',
     aiConsentWithdraw: 'Withdraw',
     adPrivacy: 'Ad privacy',
+    /** Apple 2.5.18: under the banner on iPhone; opens an email to us (or the support page if mail can't open). */
+    reportAd: 'Report this ad',
+    reportAdSubject: 'Report an ad',
+    reportAdBody: 'Tell us what the ad showed and when you saw it. No need to send screenshots with your own data.',
     version: 'Version {{version}}',
     shareError: 'The file couldn’t be shared.',
     fontCredit: 'Typefaces: Source Serif 4 (titles) and IBM Plex Sans (text), under the SIL Open Font License 1.1.',

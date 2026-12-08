@@ -885,6 +885,9 @@ export const es = {
     errorText: 'Revisa tu conexión y vuelve a intentarlo.',
     loading: 'Cargando mensajes…',
     noMessages: 'Todavía no hay mensajes.',
+    /** L3-15: two example questions under the empty conversation (only with the chat on); never sent or filled in. */
+    emptyExamplePlan: '¿Dónde puedo ver el plan que me enviaste?',
+    emptyExampleSchedule: '¿En qué horario puedo escribirte?',
     placeholder: 'Escribe tu mensaje',
     sendErrorDraft: 'No se pudo enviar. Revisa la conexión e inténtalo otra vez.',
     pendingRetry: 'Hay un mensaje pendiente de confirmación. Reintentar no cambia lo que estás escribiendo.',
@@ -1366,6 +1369,9 @@ export const es = {
     unavailable: 'Las compras no están disponibles en esta versión de prueba.',
     thanks: '¡Gracias por tu compra! 🎉',
     separateNote: 'Cada compra es única e independiente.',
+    /** L3-24: next to a published product's buy button; each platform names only its own store (Apple 2.3.10). */
+    noCardIos: '¿No tienes tarjeta de crédito? Al comprar, revisa qué otros métodos de pago acepta tu cuenta de Apple.',
+    noCardAndroid: '¿No tienes tarjeta de crédito? Al comprar, revisa qué otros métodos de pago acepta tu cuenta de Google Play.',
     legal: 'Al comprar aceptas los Términos y la Política de privacidad.',
   },
   settings: {
@@ -1504,6 +1510,10 @@ export const es = {
     aiConsentWithdrawBody: 'Tus próximas fotos no se enviarán a {{provider}} hasta que vuelvas a aceptar. Lo que ya está en tu diario no cambia.',
     aiConsentWithdraw: 'Retirar',
     adPrivacy: 'Privacidad de anuncios',
+    /** Apple 2.5.18: under the banner on iPhone; opens an email to us (or the support page if mail can't open). */
+    reportAd: 'Reportar este anuncio',
+    reportAdSubject: 'Reportar un anuncio',
+    reportAdBody: 'Cuéntanos qué mostraba el anuncio y cuándo lo viste. No hace falta enviar capturas con datos tuyos.',
     version: 'Versión {{version}}',
     shareError: 'No se pudo compartir el archivo.',
     fontCredit: 'Tipografías: Source Serif 4 (títulos) e IBM Plex Sans (texto), con licencia SIL Open Font License 1.1.',

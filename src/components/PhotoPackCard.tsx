@@ -8,6 +8,7 @@ import type { PurchasesStoreProduct } from 'react-native-purchases';
 import { refreshCredits } from '../lib/credits';
 import { loadProducts, purchase, purchasesAvailable, restore } from '../lib/purchases';
 import { font, spacing, useColors } from '../theme';
+import { NoCardNote } from './NoCardNote';
 import { Body, Button, Card, Small } from './ui';
 
 /** Offers the 30 AI photo pack (consumable, for anyone). Shown when credits run out and on the Versión completa screen. */
@@ -89,13 +90,17 @@ export function PhotoPackCard({ emphasis }: { emphasis?: boolean }) {
           />
         </View>
       ) : (
-        <Button
-          title={product ? t('credits.packBuy', { price: product.priceString }) : t('premium.priceLoading')}
-          icon="cart-outline"
-          loading={buying || state === 'loading'}
-          disabled={!product}
-          onPress={buy}
-        />
+        <View style={{ gap: spacing.sm }}>
+          <Button
+            title={product ? t('credits.packBuy', { price: product.priceString }) : t('premium.priceLoading')}
+            icon="cart-outline"
+            loading={buying || state === 'loading'}
+            disabled={!product}
+            onPress={buy}
+          />
+          {/* L3-24: the 30-photo pack is published; the line shows only once the store gave a price to buy at. */}
+          {product && state === 'ready' ? <NoCardNote /> : null}
+        </View>
       )}
     </Card>
   );

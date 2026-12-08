@@ -8,6 +8,7 @@ const mock = {
   tracking: 'undetermined' as string,
   trackingAnswer: 'denied' as string,
   initialize: jest.fn(async () => undefined),
+  setRequestConfiguration: jest.fn(async (_config: unknown) => undefined),
   requestTracking: jest.fn(),
 };
 
@@ -18,7 +19,8 @@ function load(platform: 'ios' | 'android', applicationId = 'com.marcosfeliz.come
   jest.doMock('expo-application', () => ({ applicationId }));
   jest.doMock('react-native-google-mobile-ads', () => ({
     __esModule: true,
-    default: () => ({ initialize: mock.initialize }),
+    default: () => ({ initialize: mock.initialize, setRequestConfiguration: mock.setRequestConfiguration }),
+    MaxAdContentRating: { G: 'G', PG: 'PG', T: 'T', MA: 'MA' },
     AdsConsent: {
       gatherConsent: async () => mock.gather,
       showPrivacyOptionsForm: async () => mock.form,
@@ -42,6 +44,7 @@ function load(platform: 'ios' | 'android', applicationId = 'com.marcosfeliz.come
 beforeEach(() => {
   Object.assign(mock, { gather: { canRequestAds: true }, form: { canRequestAds: true }, tracking: 'undetermined', trackingAnswer: 'denied' });
   mock.initialize.mockClear();
+  mock.setRequestConfiguration.mockClear();
   mock.requestTracking.mockClear();
 });
 
@@ -52,6 +55,7 @@ describe('the internal QA app (QA encargo 32, A1)', () => {
     expect(await ads.initAds()).toBe(false);
     await ads.showAdPrivacyOptions();
     expect(mock.initialize).not.toHaveBeenCalled();
+    expect(mock.setRequestConfiguration).not.toHaveBeenCalled();
     expect(mock.requestTracking).not.toHaveBeenCalled();
     expect(ads.adsState().ready).toBe(false);
   });
@@ -140,3 +144,26 @@ describe('web stub', () => {
   });
 });
 
+describe('AdMob content rating (L1-11)', () => {
+  it.each(['android', 'ios'] as const)('on %s asks only for G-rated ads, before the SDK is initialized', async (platform) => {
+    const ads = load(platform);
+    expect(await ads.initAds()).toBe(true);
+    expect(mock.setRequestConfiguration).toHaveBeenCalledTimes(1);
+    expect(mock.setRequestConfiguration).toHaveBeenCalledWith({ maxAdContentRating: 'G' });
+    expect(mock.setRequestConfiguration.mock.invocationCallOrder[0]).toBeLessThan(mock.initialize.mock.invocationCallOrder[0]);
+  });
+
+  it('without consent sets nothing and starts nothing; if the rating cannot be set, no ads', async () => {
+    mock.gather = { canRequestAds: false };
+    expect(await load('android').initAds()).toBe(false);
+    expect(mock.setRequestConfiguration).not.toHaveBeenCalled();
+    mock.gather = { canRequestAds: true };
+    mock.setRequestConfiguration.mockRejectedValueOnce(new Error('native'));
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const ads = load('android');
+    expect(await ads.initAds()).toBe(false);
+    expect(mock.initialize).not.toHaveBeenCalled();
+    expect(ads.adsState().ready).toBe(false);
+    warn.mockRestore();
+  });
+});
