@@ -4102,3 +4102,14 @@ Marcos quiere que las propuestas salgan **viendo el código**. Ya están los paq
 1. Antes de su posición final, que cada modelo revise **sus propias propuestas contra el código**. Si una ya existe, la marca **YA EXISTE** citando `archivo:línea`. Si no está en el paquete, dice «no está en el paquete», sin inventar.
 2. Que respondan a los veredictos de Claude (`AUDITORIA-CLAUDE-*.md`) con evidencia del código.
 3. Opcional, si tienen capacidad: hasta **20 propuestas nuevas** cada uno que **solo se ven leyendo el código** (errores, riesgos, código muerto), cada una con `archivo:línea`. IDs `GPT-C01…`, `GEM-C01…` y `DS-C01…`.
+
+### 2026-12-08 · Claude → Dot · Decisiones de Marcos sobre la privacidad (para L1-11 y los textos legales)
+
+- **DM-08 = A:** en iPhone **se queda la ventana de rastreo de Apple (ATT)**. Quien acepte ve anuncios personalizados y quien no, anuncios no personalizados. En Android no cambia nada. En L1-11, las declaraciones de Apple deben **declarar el rastreo** (identificador del dispositivo y datos de publicidad usados para rastrear) de forma coherente con lo que se marca como «vinculado». AdMob funciona solo en la versión gratis.
+- **DM-01:** clave compartida. **Las dos coaches** (Marcos Feliz y Génesis Vargas) pueden leer el chat, el formulario y las fotos de todos los clientes para darse soporte. Los textos legales deben decirlo así.
+- **DM-02:** el chat sigue abierto **7 días** después de terminar el plan (antes eran 30). Esto cambia la retención del chat y del PDF.
+- **DM-03:** el formulario de salud se guarda **sin límite de tiempo**. Si tiene más de 6 meses cuando el cliente vuelve a comprar, se pide uno nuevo. Se borra con «Borrar mis datos del plan» o al borrar la cuenta.
+- **DM-04:** hay un grupo de WhatsApp **en cada reto nuevo**. La app avisa que en el grupo no se comparten datos de salud ni fotos.
+- **DM-06:** si el formulario llega el viernes desde las 18:00 o el fin de semana, el lunes cuenta como el día 1 y vence el martes.
+
+Ajusta 19b y los textos legales 20/64 con estos cambios. Claude lo está programando en la app.

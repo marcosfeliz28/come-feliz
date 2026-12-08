@@ -131,7 +131,7 @@ Archivo de continuidad: si la conversación se compacta, leer esto primero.
   - DM-05: 28 días.
   - DM-06: opción A (el lunes es el día 1).
   - DM-07: opción A (separador «Otras fichas»).
-  - DM-08: sin decidir; se le explicaron los anuncios.
+  - DM-08: opción A (se queda la ventana de rastreo de Apple; anuncios personalizados para quien acepte). La etiqueta de privacidad de Apple debe declarar el rastreo (L1-11, Dot).
   - Un agente lo implementa en wt/dm.
 - **Lote 2** en curso: wt/lote2a (app) y wt/lote2b (chat, Central, CI, demo para el revisor).
 
