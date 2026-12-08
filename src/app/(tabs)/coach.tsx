@@ -239,6 +239,7 @@ const PLAN_VIEW: Record<string, PlanProgressView> = {
 
 function PersonalPlanCard({ service }: { service: PlanService }) {
   const { t } = useTranslation();
+  const { noAds } = useAccess();
   const view = PLAN_VIEW[service.state];
   // The date shown when the form was sent (src/app/intake.tsx): «Llega a más tardar el …».
   const [dueBy, setDueBy] = useState<string | null>(null);
@@ -287,7 +288,9 @@ function PersonalPlanCard({ service }: { service: PlanService }) {
   const dueText = dueBy ? t('planStatus.inReview.dueBy', { date: formatDateLongInline(dueBy, currentLocale()) }) : undefined;
   // «Seguimiento» as approved on 27 Nov 2026 (aprobados/sesion-2-62-pantallas-27, 33, 34 and 60).
   const formAgainText = view === 'formPending' && renewal ? t('planStatus.formPending.renewalAgain') : undefined;
-  return <PlanProgress view={view} dueText={dueText} coachText={coachText} noteText={formAgainText} onFillForm={() => router.push(form)} onOpenPlan={() => router.push('/my-plan')} />;
+  // L2-19: «Plan terminado» says what stays and what ends; the ads line only if nothing else keeps them off.
+  const afterEndText = view === 'finished' ? [t('myPlan.run.afterEnd'), noAds ? '' : t('myPlan.run.afterEndAds')].filter(Boolean).join(' ') : undefined;
+  return <PlanProgress view={view} dueText={dueText} coachText={coachText} noteText={formAgainText ?? afterEndText} onFillForm={() => router.push(form)} onOpenPlan={() => router.push('/my-plan')} />;
 }
 
 function SoftRow({ image, title, text, href }: { image: ImageSourcePropType; title: string; text: string; href: Href }) {

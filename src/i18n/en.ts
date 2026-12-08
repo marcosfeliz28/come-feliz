@@ -1007,6 +1007,8 @@ export const en: Translation = {
       finishedTitle: 'Plan finished',
       finished: 'Your plan ended on {{date}}. You can keep writing to {{coach}} in the chat for 30 more days.',
       finishedNoDate: 'Your plan has ended. You can keep writing to {{coach}} in the chat for 30 more days.',
+      afterEnd: 'Your history and your routines stay. The Full version the plan gave has ended, except what you have through a purchase of your own.',
+      afterEndAds: 'Ads come back, because none of your other purchases removes them.',
       error: 'Your plan could not be changed. Check your connection and try again.',
     },
     routines: {
@@ -3020,6 +3022,9 @@ export const en: Translation = {
       weeks: '{{count}} weeks',
       includes: 'What’s included',
       excludes: 'What’s not included',
+      afterEndTitle: 'When it ends',
+      afterEndPlan: 'Your history and your routines stay in the app. The Full version and the «no ads» the plan gives end; if none of your own purchases includes them, ads come back.',
+      afterEndGuide: 'Your history and what you logged stay in the app. The «no ads» the challenge gives ends; if none of your own purchases includes it, ads come back.',
       needs: 'What you need',
       guideIncludes: [
         '28 days of meals, with portions and macros',

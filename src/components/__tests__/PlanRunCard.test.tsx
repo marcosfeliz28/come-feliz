@@ -4,6 +4,7 @@ import i18n from '../../i18n';
 import type { PlanRunView } from '../../lib/planRun';
 import { PlanRunCard } from '../PlanRunCard';
 import { PlanProgress } from '../seguimientoEditorial';
+import { useApp } from '../../store/app';
 
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('@expo/vector-icons', () => {
@@ -86,6 +87,25 @@ describe('PlanRunCard (point 47)', () => {
     const r = render({ kind: 'finished', endDate: '2026-11-28' });
     expect(texts(r)).toContain('Plan finished');
     i18n.changeLanguage('es');
+  });
+
+  it('finished: history and routines stay; ads come back only if nothing else removes them (L2-19)', () => {
+    useApp.setState({ purchasedTier: 'free', coachUntil: null, toolEntitlements: [], accessServices: [], clock: Date.parse('2026-12-08T12:00:00Z') } as never);
+    const r = render({ kind: 'finished', endDate: '2026-11-28' });
+    expect(texts(r)).toEqual(expect.arrayContaining([i18n.t('myPlan.run.afterEnd'), i18n.t('myPlan.run.afterEndAds')]));
+    expect(i18n.t('myPlan.run.afterEnd')).toContain('Tu historial y tus rutinas se quedan');
+    // No chat days in the new lines (DM-02 is still open).
+    expect(`${i18n.t('myPlan.run.afterEnd')} ${i18n.t('myPlan.run.afterEndAds')}`).not.toMatch(/\d|chat/);
+    // Macros Avanzada bought apart keeps the ads off: no «vuelven los anuncios».
+    useApp.setState({ toolEntitlements: ['macros_avanzada'] } as never);
+    const own = render({ kind: 'finished', endDate: '2026-11-28' });
+    expect(texts(own)).toContain(i18n.t('myPlan.run.afterEnd'));
+    expect(texts(own)).not.toContain(i18n.t('myPlan.run.afterEndAds'));
+    act(() => {
+      r.unmount();
+      own.unmount();
+    });
+    useApp.setState({ toolEntitlements: [] } as never);
   });
 });
 

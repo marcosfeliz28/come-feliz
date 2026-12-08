@@ -1005,6 +1005,8 @@ export const es = {
       finishedTitle: 'Plan terminado',
       finished: 'Tu plan terminó el {{date}}. Puedes seguir escribiéndole a {{coach}} por el chat 30 días más.',
       finishedNoDate: 'Tu plan terminó. Puedes seguir escribiéndole a {{coach}} por el chat 30 días más.',
+      afterEnd: 'Tu historial y tus rutinas se quedan. La Versión completa que daba el plan terminó, salvo la que tengas por una compra tuya.',
+      afterEndAds: 'Vuelven los anuncios, porque ninguna otra compra tuya los quita.',
       error: 'No se pudo cambiar tu plan. Revisa tu conexión e inténtalo otra vez.',
     },
     routines: {
@@ -3018,6 +3020,9 @@ export const es = {
       weeks: '{{count}} semanas',
       includes: 'Qué incluye',
       excludes: 'Qué no incluye',
+      afterEndTitle: 'Al terminar',
+      afterEndPlan: 'Tu historial y tus rutinas se quedan en la app. La Versión completa y el «sin anuncios» que da el plan terminan; si ninguna compra tuya los incluye, vuelven los anuncios.',
+      afterEndGuide: 'Tu historial y lo que anotaste se quedan en la app. El «sin anuncios» que da el reto termina; si ninguna compra tuya lo incluye, vuelven los anuncios.',
       needs: 'Qué necesitas',
       guideIncludes: [
         '28 días de comidas, con porciones y macros',

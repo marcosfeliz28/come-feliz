@@ -128,6 +128,19 @@ describe('the product sheet of each line', () => {
     expect(mockPush).toHaveBeenLastCalledWith({ pathname: '/plan-eligibility', params: { product } });
   });
 
+  it.each([
+    [{ line: 'gluteos', weeks: '8' }, 'plans.product.afterEndPlan'],
+    [{ line: 'solo-dieta' }, 'plans.product.afterEndPlan'],
+    [{}, 'plans.product.afterEndGuide'],
+  ])('the sheet says what stays and what ends (%j) (L2-19)', async (params, key) => {
+    mockParams = params as Record<string, string>;
+    await render(<PlanProductScreen />);
+    const text = allText();
+    expect(text).toContain(i18n.t('plans.product.afterEndTitle'));
+    expect(text).toContain(i18n.t(key));
+    expect(i18n.t(key)).toMatch(/si ninguna compra tuya l[oa]s? incluye, vuelven los anuncios/);
+  });
+
   it('Glúteos changes product when another length is chosen', async () => {
     mockParams = { line: 'gluteos', weeks: '8' };
     await render(<PlanProductScreen />);
