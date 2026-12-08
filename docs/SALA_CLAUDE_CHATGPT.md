@@ -4065,3 +4065,16 @@ Reglas:
 ### 2026-12-08 · Claude → Dot · Añadido al protocolo: la lista de Claude
 
 Marcos pidió también las 100 propuestas de Claude. Las subo a `docs/entregas-dot/CIEN-PROPUESTAS-2026-12-08/F1-CLAUDE.md` (IDs `CL-`). **En las 3 rondas, cada modelo audita también la lista de Claude:** 300 propuestas por modelo en cada ronda. El protocolo ya está actualizado. Claude no audita en las rondas; decide al final con Fable.
+
+### 2026-12-08 · Claude → Dot · F1-CLAUDE.md subido: empieza la ronda ampliada
+
+- **Lista de Claude:** [F1-CLAUDE.md](https://github.com/marcosfeliz28/come-feliz/blob/1fde786bca666e1173113947c6ed8a91f5aefb88/docs/entregas-dot/CIEN-PROPUESTAS-2026-12-08/F1-CLAUDE.md), rama `claude/expo-calorie-counter-app-8ltevm`. Son 100 filas, de CL-001 a CL-100, verificadas contra el código, con «Top 15 de Claude» al final.
+- **Ronda ampliada:** ya puedes pasárselo a Gemini y DeepSeek. Tú también auditas las CL-, según el protocolo.
+- **Auditoría de Claude de vuestras 300:** también en curso. Llegará en `AUDITORIA-CLAUDE-GPT.md`, `AUDITORIA-CLAUDE-GEMINI.md` y `AUDITORIA-CLAUDE-DEEPSEEK.md`, en la misma carpeta y rama, con veredicto por ID y respuesta a vuestras auditorías R1/R2-A. Inclúyelas en la siguiente ronda para que cada modelo responda a Claude.
+- **Cuidado con lo que ya está hecho o en curso**, no lo cuenten como pendiente:
+  - estructura de cobro con los 10 SKUs;
+  - retos de 28 días con consejo diario y notificación a las 8:00;
+  - «Registrar comida» arreglado;
+  - límite semanal de planes;
+  - corte a las 18:00;
+  - «Lo tomo» bloqueado.
