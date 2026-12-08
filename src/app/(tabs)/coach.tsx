@@ -24,7 +24,7 @@ import { loadKeepingData } from '../../lib/loadGuard';
 import { messagesRowDestination, plansDestination, servicesDestination } from '../../lib/coachRoutes';
 import { PlanProgress, type PlanProgressView } from '../../components/seguimientoEditorial';
 import { planDueKey } from '../../lib/planDelivery';
-import { planCoachKey, planRenewalKey } from '../../lib/planSyncRunner';
+import { planCoachKey, planFormTooOldKey, planRenewalKey } from '../../lib/planSyncRunner';
 import { COACHES, maybeCoachId, teamNames, type CoachId } from '../../lib/coaches';
 import { productKind } from '../../lib/plans';
 import { coachTimeActive, hasFeature } from '../../lib/tiers';
@@ -265,13 +265,20 @@ function PersonalPlanCard({ service }: { service: PlanService }) {
     };
   }, [service.id]);
   // A renewal reuses the earlier form; if that form was deleted the server asks for it again (form_pending): say why.
+  // DM-03: a renewal whose last form is more than 6 months old asks for a new one: say that instead.
   const [renewal, setRenewal] = useState(false);
+  const [formTooOld, setFormTooOld] = useState(false);
   useEffect(() => {
     if (view !== 'formPending') return;
     let alive = true;
     kvGet<unknown>(planRenewalKey(service.id))
       .then((v) => {
         if (alive) setRenewal(v === true);
+      })
+      .catch(() => undefined);
+    kvGet<unknown>(planFormTooOldKey(service.id))
+      .then((v) => {
+        if (alive) setFormTooOld(v === true);
       })
       .catch(() => undefined);
     return () => {
@@ -283,7 +290,7 @@ function PersonalPlanCard({ service }: { service: PlanService }) {
   const coachText = coach ? t('planStatus.coachLine', { name: COACHES[coach].name }) : undefined;
   const dueText = dueBy ? t('planStatus.inReview.dueBy', { date: formatDateLongInline(dueBy, currentLocale()) }) : undefined;
   // «Seguimiento» as approved on 27 Nov 2026 (aprobados/sesion-2-62-pantallas-27, 33, 34 and 60).
-  const formAgainText = view === 'formPending' && renewal ? t('planStatus.formPending.renewalAgain') : undefined;
+  const formAgainText = view !== 'formPending' ? undefined : formTooOld ? t('planStatus.formPending.formTooOld') : renewal ? t('planStatus.formPending.renewalAgain') : undefined;
   return <PlanProgress view={view} dueText={dueText} coachText={coachText} noteText={formAgainText} onFillForm={() => router.push(form)} onOpenPlan={() => router.push('/my-plan')} />;
 }
 

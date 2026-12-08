@@ -7,6 +7,7 @@
 import { base64UrlToBytes } from "./base64url";
 import { HttpError, isRecord } from "./http";
 import { verifyEd25519 } from "./session";
+import { CHAT_GRACE_DAYS } from "../../../src/lib/planPolicy";
 
 export const CHAT_KINDS = ["text", "audio", "pdf"] as const;
 export type ChatKind = (typeof CHAT_KINDS)[number];
@@ -130,8 +131,8 @@ export async function acceptCoachTimestamp(db: D1Database, ts: number): Promise<
   return (res.meta.changes ?? 0) === 1;
 }
 
-/** Days a finished plan keeps the chat (its last answers and the PDF can still be fetched). */
-export const CHAT_GRACE_DAYS = 30;
+/** Days a finished plan keeps the chat (its last answers and the PDF can still be fetched): src/lib/planPolicy.ts (DM-02). */
+export { CHAT_GRACE_DAYS };
 
 /**
  * Whether this client may use the chat: a personalized plan («plan», not a 28-day challenge) that is bought and not

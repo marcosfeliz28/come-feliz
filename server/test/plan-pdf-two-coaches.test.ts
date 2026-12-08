@@ -7,7 +7,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import type { Env } from "../src/env";
 import { bytesToBase64Url } from "../src/lib/base64url";
-import { coachSignedText } from "../src/lib/chat";
+import { CHAT_GRACE_DAYS, coachSignedText } from "../src/lib/chat";
 import { attendingCoach, coachFullName, coachIdOf } from "../src/lib/coaches";
 import { HttpError } from "../src/lib/http";
 import { cleanup, RETENTION } from "../src/lib/usage";
@@ -200,7 +200,7 @@ describe("plan PDF (point 53): upload linked to a plan", () => {
   });
 });
 
-describe("plan PDF retention (DS-047): kept while the service runs, plus the chat's 30 days", () => {
+describe("plan PDF retention (DS-047): kept while the service runs, plus the chat's CHAT_GRACE_DAYS (7, DM-02)", () => {
   /** A delivered plan with its PDF, in `state` with the given last day. */
   async function planWithPdf(env: Env, d1: FakeD1, state: string, endDate: string | null): Promise<string> {
     const svc = addService(d1, OWNER, "in_review");
@@ -224,22 +224,25 @@ describe("plan PDF retention (DS-047): kept while the service runs, plus the cha
     expect(parts(d1)).toEqual([active, paused, delivered].sort());
   });
 
-  it("keeps a finished plan's PDF for 30 days after its last day, then sweeps it", async () => {
+  it("keeps a finished plan's PDF for 7 days after its last day (DM-02), then sweeps it", async () => {
+    expect(CHAT_GRACE_DAYS).toBe(7);
     const { d1, env } = world();
-    const end = dayOf(LATER - 20 * DAY_MS);
+    const end = dayOf(LATER - 3 * DAY_MS);
     const pdf = await planWithPdf(env, d1, "finished", end);
     await cleanup(env.DB, LATER);
     expect(files(d1)).toEqual([pdf]);
-    // 31 days after the last day: gone, with its parts.
-    await cleanup(env.DB, LATER + 11 * DAY_MS + 1);
+    // 7 days after the last day it is still kept; the day after, gone with its parts.
+    await cleanup(env.DB, LATER + (CHAT_GRACE_DAYS - 3) * DAY_MS);
+    expect(files(d1)).toEqual([pdf]);
+    await cleanup(env.DB, LATER + (CHAT_GRACE_DAYS - 3 + 1) * DAY_MS + 1);
     expect(files(d1)).toEqual([]);
     expect(parts(d1)).toEqual([]);
   });
 
   it("treats an active service whose last day is long past as finished, even if no phone synced it", async () => {
     const { d1, env } = world();
-    const stale = await planWithPdf(env, d1, "active", dayOf(LATER - 31 * DAY_MS));
-    const recent = await planWithPdf(env, d1, "active", dayOf(LATER - 29 * DAY_MS));
+    const stale = await planWithPdf(env, d1, "active", dayOf(LATER - (CHAT_GRACE_DAYS + 1) * DAY_MS));
+    const recent = await planWithPdf(env, d1, "active", dayOf(LATER - (CHAT_GRACE_DAYS - 1) * DAY_MS));
     await cleanup(env.DB, LATER);
     expect(files(d1)).toEqual([recent]);
     expect(files(d1)).not.toContain(stale);

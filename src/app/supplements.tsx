@@ -25,7 +25,7 @@ import { currentLocale } from '../i18n';
 import { FEATURED_SUPPLEMENT_IDS } from '../data/supplementsFeatured';
 import { allSupplements, supplementById } from '../lib/supplementCatalog';
 import { webPressed } from '../lib/webA11y';
-import { categoryCounts, filterByEvidence, partitionByRisk, resolveFeatured, searchSupplements, SHOWN_EVIDENCE, shownEvidence, sortByEvidence, SUPPLEMENT_CATEGORIES, supplementName, type Supplement, type SupplementCategory, type SupplementEvidence } from '../lib/supplements';
+import { categoryCounts, filterByEvidence, partitionByRisk, resolveFeatured, searchSupplements, SHOWN_EVIDENCE, shownEvidence, sortByEvidence, splitByShownEvidence, SUPPLEMENT_CATEGORIES, supplementName, type Supplement, type SupplementCategory, type SupplementEvidence } from '../lib/supplements';
 import { CONTENT_MAX_WIDTH, type, useColors, useIsLight } from '../theme';
 import { ScreenImage } from '../components/ScreenImage';
 
@@ -86,6 +86,17 @@ const FeaturedRow = memo(function FeaturedRow({ id, title, evidence, a11y, first
     </Pressable>
   );
 });
+
+/** «Otras fichas» (DM-07 A): a neutral heading between the named-evidence entries and the rest, with no judgement. */
+function OtherEntriesSeparator() {
+  const { t } = useTranslation();
+  const c = useColors();
+  return (
+    <View testID="supplements-other-separator" style={{ marginTop: 24, paddingTop: 16, paddingBottom: 4, borderTopWidth: 2, borderTopColor: c.edBorder }}>
+      <Text accessibilityRole="header" style={{ color: c.text, ...type.subtitle }}>{t('supplements.ed.otherEntries')}</Text>
+    </View>
+  );
+}
 
 /** A selectable chip (evidence filter, sort): 48 dp tall at least. */
 function Chip({ label, selected, onPress, testID }: { label: string; selected: boolean; onPress: () => void; testID?: string }) {
@@ -172,9 +183,14 @@ export default function SupplementsScreen() {
   const [byEvidence, setByEvidence] = useState(false);
   // Risk-flagged entries (point 30) leave the ordinary index and its counts; they are listed apart at the end, under «Evita».
   // The evidence filter and sort (point 39) apply before that split, so the count and the «Evita» list follow them.
-  const { normal: list, avoid } = useMemo(() => {
+  // DM-07 A (owner, 8 Dec 2026): while browsing (no search text), «fuerte» and «moderada» entries come first and the rest
+  // follow under «Otras fichas». A search keeps its own order (best match first) and still finds every entry.
+  const { list, avoid, otherStart } = useMemo(() => {
     const found = filterByEvidence(searchSupplements(all, query, category, locale), evidence);
-    return partitionByRisk(byEvidence ? sortByEvidence(found) : found);
+    const { normal, avoid: risky } = partitionByRisk(byEvidence ? sortByEvidence(found) : found);
+    if (query.trim() !== '') return { list: normal, avoid: risky, otherStart: -1 };
+    const { shown, other } = splitByShownEvidence(normal);
+    return { list: [...shown, ...other], avoid: risky, otherStart: shown.length > 0 && other.length > 0 ? shown.length : -1 };
   }, [all, query, category, locale, evidence, byEvidence]);
   const featured = useMemo(() => resolveFeatured(FEATURED_SUPPLEMENT_IDS, supplementById), []);
   const browsing = query.trim() === '' && category === null && evidence === null;
@@ -201,16 +217,25 @@ export default function SupplementsScreen() {
     return shown ? t(`supplements.evidence.${shown}`) : null;
   }, [t]);
   const renderItem = useCallback(
-    ({ item: s, index }: { item: Supplement; index: number }) => (
-      <IndexRow
-        id={s.id}
-        title={supplementName(s, locale)}
-        meta={evidenceLabel(s.evidence) ? `${t(`supplements.category.${s.category}`)} · ${evidenceLabel(s.evidence)}` : t(`supplements.category.${s.category}`)}
-        a11y={t('supplements.ed.openEntry', { name: supplementName(s, locale) })}
-        first={index === 0}
-      />
-    ),
-    [locale, t, evidenceLabel],
+    ({ item: s, index }: { item: Supplement; index: number }) => {
+      const row = (
+        <IndexRow
+          id={s.id}
+          title={supplementName(s, locale)}
+          meta={evidenceLabel(s.evidence) ? `${t(`supplements.category.${s.category}`)} · ${evidenceLabel(s.evidence)}` : t(`supplements.category.${s.category}`)}
+          a11y={t('supplements.ed.openEntry', { name: supplementName(s, locale) })}
+          first={index === 0 || index === otherStart}
+        />
+      );
+      if (index !== otherStart) return row;
+      return (
+        <View>
+          <OtherEntriesSeparator />
+          {row}
+        </View>
+      );
+    },
+    [locale, t, evidenceLabel, otherStart],
   );
 
   const header = (

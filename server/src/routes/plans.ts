@@ -40,6 +40,7 @@ import {
   recordPurchases,
   reaskMissingRenewalForms,
   recordToolPurchases,
+  renewalFormTooOld,
   resume,
   type ServiceRow,
 } from "../lib/planStore";
@@ -121,6 +122,8 @@ async function view(db: D1Database, s: ServiceRow, marks: readonly MarkRow[], ke
     // payment of a renewal that reuses the earlier form; null while a form is still needed), and whether it renews a plan.
     dueFrom: await deliveryStart(db, s),
     renewal: !!s.renewal_of,
+    // DM-03, display only: a renewal whose earlier form was more than 6 months old asks for a new one (the app says why).
+    formTooOld: !!s.renewal_of && s.state === "form_pending" ? await renewalFormTooOld(db, s.id) : false,
     marks: s.state === "deleted" ? [] : marks.map((m) => ({ target: m.target, done: m.done === 1 })),
   };
 }

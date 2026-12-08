@@ -10,9 +10,10 @@
  *     shows «Tu plan llega a más tardar el …» from it (src/lib/planDelivery.ts, 2 business days).
  *   Coach's desktop program (signed, like /v1/coach-app/threads):
  *   POST /v1/coach-app/services                                   → { services }
- *     each { id, client, product, state, weeks, createdAt, startDate, endDate, hasIntake, intakeAt, dueFrom, reusesForm, coach, locale }
+ *     each { id, client, product, state, weeks, createdAt, startDate, endDate, hasIntake, intakeAt, dueFrom, reusesForm, formTooOld, coach, locale }
  *     dueFrom: when the 2-business-day delivery countdown started: the form's arrival, or the payment of a renewal that
  *     reuses the earlier form (reusesForm: true); null while a form is still needed
+ *     formTooOld: a renewal whose earlier form was more than 6 months old when it was paid, so a new form was asked (DM-03)
  *     coach: "marcos" | "genesis", who attends it (audit point 65); locale: the language of the client's phone as its
  *     push registration said ("es" | "en"), or null when unknown (the Central's plan PDF follows it, audit point 53)
  *   POST /v1/coach-app/intake { serviceId }                       → { box, updatedAt } or 404
@@ -32,7 +33,7 @@ import { auditCoachChange, auditStateChange, planLimitHistory, serviceHistory } 
 import { coachIdOf, isCoachId } from "../lib/coaches";
 import { hourBucket } from "../lib/dates";
 import { HttpError, isRecord, json, rateLimited, readJsonBody } from "../lib/http";
-import { getService, intakeOwner, isAccount, reaskMissingRenewalForms } from "../lib/planStore";
+import { getService, intakeOwner, isAccount, reaskMissingRenewalForms, renewalFormTooOld } from "../lib/planStore";
 import { productInfo } from "../lib/plans";
 import { isPlanLimit, setWeeklyPlanLimit, weekBounds, weeklyPlanLimit } from "../lib/planCapacity";
 import { lineOf, serviceLabel, toolLabel } from "../../../src/lib/serviceCatalog";
@@ -176,7 +177,13 @@ export async function handleCoachServices(request: Request, env: Env, deps: Chat
   // A renewal uses the form of the plan it renews (followed back through renewal_of). If that form was deleted after the
   // renewal was paid, reaskMissingRenewalForms above already moved it back to «form_pending» (the client fills it again).
   const renewalForm = new Map<string, boolean>();
-  for (const r of results) if (r.renewalOf !== null && r.intakeAt === null) renewalForm.set(r.id, (await intakeOwner(env.DB, r.id)) !== null);
+  // DM-03: a renewal whose earlier form was more than 6 months old when it was paid asked for a new one (Central note).
+  const formTooOld = new Set<string>();
+  for (const r of results) {
+    if (r.renewalOf === null || r.intakeAt !== null) continue;
+    renewalForm.set(r.id, (await intakeOwner(env.DB, r.id)) !== null);
+    if (await renewalFormTooOld(env.DB, r.id)) formTooOld.add(r.id);
+  }
   return json({
     services: results.map((r) => ({
       id: r.id,
@@ -200,6 +207,8 @@ export async function handleCoachServices(request: Request, env: Env, deps: Chat
       dueFrom: r.intakeAt ?? (renewalForm.get(r.id) === true ? (r.purchasedAt ?? r.createdAt) : null),
       // The renewal uses the earlier form only while it has none of its own (a form sent again replaces it).
       reusesForm: r.intakeAt === null && renewalForm.get(r.id) === true,
+      // DM-03: its earlier form was more than 6 months old, so the client was asked for a new one (still without it).
+      formTooOld: formTooOld.has(r.id),
       coach: coachIdOf(r.coach),
       locale: r.locale === "en" || r.locale === "es" ? r.locale : null,
       test: r.sandbox === 1,

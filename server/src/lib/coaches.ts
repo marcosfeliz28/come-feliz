@@ -1,7 +1,8 @@
 /**
  * The coaching team (audit point 65, docs/DISENO-DOS-COACHES.md): Marcos and Génesis sell and attend personalized
  * plans together. Each plan service says who attends it (plan_services.coach, NULL = the default coach). This is a
- * label for the team and the client, not an access control: both coaches share the same Central key for now.
+ * label for the team and the client, not an access control: both coaches share the same Central key on purpose (owner,
+ * DM-01, 8 Dec 2026), so either can open and answer the other's clients to give support. The audit keeps the label.
  * The same roster lives in the app and the Central (src/lib/coaches.ts); keep both in step.
  */
 import type { Env } from "../env";
