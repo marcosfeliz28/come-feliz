@@ -12,7 +12,7 @@ import { cmToFtIn, displayWeight, ftInToCm, inputWeightToKg, kgToLb, parseDecima
 import { calculatedGoalsProblem, MIN_AGE } from '../lib/validate';
 import { font, spacing, type, useColors } from '../theme';
 import { PAQUETE_OBJECTS } from './paqueteUnico';
-import { Field, OptionCard, Segmented, Small, type IconName } from './ui';
+import { Field, OptionCard, Segmented, Small, SubHeading, type IconName } from './ui';
 
 export const ACTIVITIES: ActivityLevel[] = ['sedentary', 'light', 'moderate', 'active', 'very_active'];
 export const GOALS: GoalType[] = ['lose', 'maintain', 'gain'];
@@ -205,7 +205,7 @@ export function AboutYouFields({ form }: { form: ProfileFormState }) {
         maxLength={40}
       />
       <View style={{ gap: spacing.xs }}>
-        <Small>{t('profile.sex')}</Small>
+        <SubHeading>{t('profile.sex')}</SubHeading>
         <Segmented<Sex>
           value={values.sex}
           onChange={(v) => set('sex', v)}
@@ -225,7 +225,7 @@ export function AboutYouFields({ form }: { form: ProfileFormState }) {
       />
       <AdultConfirmation form={form} />
       <View style={{ gap: spacing.xs }}>
-        <Small>{t('profile.units')}</Small>
+        <SubHeading>{t('profile.units')}</SubHeading>
         <Segmented<UnitSystem>
           value={values.units}
           onChange={switchUnits}
@@ -425,7 +425,7 @@ export function GoalFields({ form }: { form: ProfileFormState }) {
       )}
       {values.goal !== 'maintain' && !form.lossBlocked && (
         <View style={{ gap: spacing.sm, marginTop: spacing.sm }}>
-          <Small>{t('profile.rateTitle')}</Small>
+          <SubHeading>{t('profile.rateTitle')}</SubHeading>
           {(['slow', 'recommended', 'fast'] as const).map((key, i) => (
             <OptionCard
               key={key}

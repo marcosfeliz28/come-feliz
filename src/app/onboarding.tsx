@@ -9,7 +9,7 @@ import { LogoCEntrance } from '../components/LogoCEntrance';
 import { PAQUETE_OBJECTS } from '../components/paqueteUnico';
 import { TopInsetCover } from '../components/TopInsetCover';
 import { ActivityFields, AboutYouFields, GoalFields, GoalsProblemNote, MacroStyleFields, useProfileForm } from '../components/ProfileForm';
-import { Body, Button, Card, IconButton, OptionCard, Small, Title } from '../components/ui';
+import { Body, Button, Card, IconButton, OptionCard, SectionTitle, Small, Title } from '../components/ui';
 import { BRAND } from '../config';
 import { setWeight } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -34,6 +34,8 @@ const DAY_MINUTES = 24 * 60;
 export default function OnboardingScreen() {
   const { t } = useTranslation();
   const c = useColors();
+  // The question of a step with choices (owner, 8 Dec 2026): bold and in the heading color, apart from the options under it.
+  const questionTitle = { color: c.heading, fontWeight: '700' } as const;
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const locale = currentLocale();
@@ -130,21 +132,21 @@ export default function OnboardingScreen() {
 
         {step === 1 && (
           <>
-            <Title>{t('onboarding.aboutYou')}</Title>
+            <Title style={questionTitle}>{t('onboarding.aboutYou')}</Title>
             <AboutYouFields form={form} />
           </>
         )}
 
         {step === 2 && (
           <>
-            <Title>{t('profile.activityTitle')}</Title>
+            <Title style={questionTitle}>{t('profile.activityTitle')}</Title>
             <ActivityFields form={form} />
           </>
         )}
 
         {step === 3 && (
           <>
-            <Title>{t('profile.goalTitle')}</Title>
+            <Title style={questionTitle}>{t('profile.goalTitle')}</Title>
             <GoalFields form={form} />
             <GoalsProblemNote form={form} />
           </>
@@ -166,9 +168,9 @@ export default function OnboardingScreen() {
             {/* Minimum, real pace, protein ceiling and pregnancy notes (points 67, 68, 72): the same as Simple and the profile. */}
             {profile && <GoalNotes notes={goalNotes(profile)} units={profile.units} />}
             <Body muted>{t('onboarding.resultBody')}</Body>
-            <Title style={{ fontSize: font.large }}>{t('profile.macroTitle')}</Title>
+            <SectionTitle>{t('profile.macroTitle')}</SectionTitle>
             <MacroStyleFields form={form} />
-            <Title style={{ fontSize: font.large }}>{t('onboarding.modeTitle')}</Title>
+            <SectionTitle>{t('onboarding.modeTitle')}</SectionTitle>
             <OptionCard
               icon="leaf-outline"
               image={PAQUETE_OBJECTS.modoSencillo.row}

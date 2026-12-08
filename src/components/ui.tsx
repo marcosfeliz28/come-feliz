@@ -248,15 +248,33 @@ export function PageHeader({ eyebrow, title, subtitle, right }: { eyebrow?: stri
   );
 }
 
-export function SectionTitle({ children, right }: { children: ReactNode; right?: ReactNode }) {
+/**
+ * The heading of a section or of a group of choices (owner, 8 Dec 2026): the `heading` role, bold 700 and in its own color
+ * (c.heading), so it never looks like one of the options under it (OptionCard, Chip, Segmented keep c.text / c.primary).
+ * `color` only for a heading drawn on a filled panel (inverse, cream) where c.heading would not be readable.
+ */
+export function SectionTitle({ children, right, color }: { children: ReactNode; right?: ReactNode; color?: string }) {
   const c = useColors();
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: spacing.md, rowGap: 2 }}>
-      <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '600', flexShrink: 1 }}>
+      <Text accessibilityRole="header" style={{ color: color ?? c.heading, fontSize: typeSize('heading'), fontWeight: '700', letterSpacing: Math.round(typeSize('heading') * 0.01 * 100) / 100, flexShrink: 1 }}>
         {children}
       </Text>
       {right}
     </View>
+  );
+}
+
+/**
+ * The question or sub-topic over a group of choices (chips, options, a segmented control), inside a section: the `subheading`
+ * role, bold 700 in c.heading, so it stands apart from the options under it (owner, 8 Dec 2026).
+ */
+export function SubHeading({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
+  const c = useColors();
+  return (
+    <Text accessibilityRole="header" style={[{ color: c.heading, fontSize: typeSize('subheading'), fontWeight: '700', letterSpacing: Math.round(typeSize('subheading') * 0.01 * 100) / 100 }, style]}>
+      {children}
+    </Text>
   );
 }
 

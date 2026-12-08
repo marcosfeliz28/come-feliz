@@ -15,7 +15,7 @@ import { BALANCE_LABEL_MIN_SIZE, fitLabelSize, HOY_HERO_STACKED_PHOTO_HEIGHT, HO
 import { relief } from '../lib/relief';
 import { parseDecimal } from '../lib/units';
 import { MEAL_TYPES, type LogEntry, type MealType } from '../lib/types';
-import { ED_RADIUS, edType, isWide, useColors, useIsLight } from '../theme';
+import { ED_RADIUS, edType, isWide, palettes, useColors, useIsLight } from '../theme';
 import { CardTitle, CoverPhoto, DisplayText, ED, EdBrand, EdButton, EdCard, Fade } from './editorial';
 import { ED_PHOTOS } from './editorialPhotos';
 import { FoodArt } from './FoodArt';
@@ -60,8 +60,8 @@ function TextScrim() {
 }
 
 /**
- * «Movimiento en tu rutina»: the big card on the left of the dark design, with ChatGPT's approved walking photo (06). It opens
- * «Entrenar». The light design has no such card: its hero photo is the same one.
+ * «Movimiento en tu rutina»: the big card with ChatGPT's approved walking photo (06). It opens «Entrenar». Shown in light and dark
+ * (audit of 8 Dec 2026, §4.1): the veil under its white words is the dark page color in both themes, so they stay readable.
  */
 export function MoveRoutineCard({ onPress }: { onPress: () => void }) {
   const { t } = useTranslation();
@@ -75,7 +75,7 @@ export function MoveRoutineCard({ onPress }: { onPress: () => void }) {
       style={({ pressed }) => ({ flex: 1, minHeight: 320, borderRadius: ED.photoRadius, overflow: 'hidden', borderWidth: 1, borderColor: c.edBorder, justifyContent: 'flex-end', opacity: pressed ? 0.9 : 1 })}
     >
       <CoverPhoto source={ED_PHOTOS.walk.large} ratio={ED_PHOTOS.walk.ratio} focusX={0.62} focusY={0.4} />
-      <Fade color={c.edBackground} from={0} to={0.92} style={{ top: '38%' }} />
+      <Fade color={palettes.dark.edBackground} from={0} to={0.92} style={{ top: '38%' }} />
       <View style={{ padding: ED.padCompact, gap: 8 }}>
         <TextScrim />
         <Text accessibilityRole="header" style={[{ color: '#FFFFFF' }, edType('cardTitle')]}>
@@ -148,7 +148,7 @@ const GLASS = { width: 115, height: 151, focusX: 0.69, focusY: 0.66, ratio: 896 
  * on the right, the amount as a 17/21 metric, a plain bar and the relief button. With enlarged text the glass moves under the
  * button as a strip so the words keep the whole width. The photo is decoration; the amount and the scale stay live text.
  */
-export function WaterCard({ ml: rawMl, goalMl: rawGoal, onChange, stacked = false }: { ml: number; goalMl: number; onChange: (ml: number) => Promise<void> | void; stacked?: boolean }) {
+export function WaterCard({ ml: rawMl, goalMl: rawGoal, onChange }: { ml: number; goalMl: number; onChange: (ml: number) => Promise<void> | void }) {
   const { t } = useTranslation();
   const c = useColors();
   const light = useIsLight();
@@ -196,7 +196,7 @@ export function WaterCard({ ml: rawMl, goalMl: rawGoal, onChange, stacked = fals
   const glassBeside = showGlass && !bigText;
 
   const card = (
-    <EdCard style={[{ padding: ED.padCompact, gap: 8, minHeight: GLASS.height + 2 }, light && !stacked ? { flex: 1 } : null]}>
+    <EdCard style={{ padding: ED.padCompact, gap: 8, minHeight: GLASS.height + 2 }}>
       {glassBeside && <View style={{ position: 'absolute', right: 0, bottom: 0, width: GLASS.width, height: GLASS.height }}>{glass({ width: GLASS.width, height: GLASS.height })}</View>}
       <View style={glassBeside ? { paddingRight: GLASS.width + 6, gap: 8 } : { gap: 8 }}>
         <CardTitle>{t('editorial.waterTitle')}</CardTitle>
@@ -261,8 +261,7 @@ export function WaterCard({ ml: rawMl, goalMl: rawGoal, onChange, stacked = fals
       {showGlass && bigText && <View style={{ height: 120, borderRadius: 14, overflow: 'hidden' }}>{glass({ width: '100%', height: 120 })}</View>}
     </EdCard>
   );
-  // Light: an equal half of the row on tablets (a wrapper without padding, so the two halves are the same width).
-  return light ? <View style={stacked ? { width: '100%' } : { flex: 1, flexBasis: 0, minWidth: 0 }}>{card}</View> : card;
+  return card;
 }
 
 /**
@@ -309,29 +308,11 @@ function MovementPhoto() {
   );
 }
 
-/** «Movimiento»: the exercise sets logged today (honest «Sin movimiento» when there are none). */
-export function MovementCard({ sets, onOpen, stacked = false, isToday = true }: { sets: number; onOpen: () => void; stacked?: boolean; isToday?: boolean }) {
+/** «Movimiento»: the exercise sets logged today (honest «Sin movimiento» when there are none). The same card in light and dark. */
+export function MovementCard({ sets, onOpen, isToday = true }: { sets: number; onOpen: () => void; isToday?: boolean }) {
   const { t } = useTranslation();
   const c = useColors();
-  const light = useIsLight();
   const state = sets > 0 ? t('editorial.movementSets', { count: sets }) : t('editorial.movementNone');
-  if (light) {
-    const text = sets > 0 ? t('editorial.movementSets', { count: sets }) : t('editorial.movementNoneLong');
-    return (
-      <Pressable
-        onPress={onOpen}
-        accessibilityRole="button"
-        accessibilityLabel={t(isToday ? 'editorial.movementOpenA11y' : 'editorial.movementOpenA11yDay', { state: text })}
-        style={({ pressed }) => ({ ...(stacked ? { width: '100%' } : { flex: 1, flexBasis: 0, minWidth: 0 }), opacity: pressed ? 0.85 : 1 })}
-      >
-        <EdCard style={{ ...(stacked ? null : { flex: 1 }), padding: ED.padCompact, gap: 8 }}>
-          <CardTitle>{t('editorial.movementTitle')}</CardTitle>
-          <Text style={[{ color: c.text }, edType('body')]}>{text}</Text>
-          <MovementPhoto />
-        </EdCard>
-      </Pressable>
-    );
-  }
   return (
     <EdCard style={{ padding: ED.padCompact, gap: 8 }}>
       <View style={{ flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' }}>
@@ -384,7 +365,7 @@ export function MealPhotoCard({ entries, onOpen, onAdd, isToday = true }: { entr
   // a soft shadow and a cream caption pill on the bottom left. The card grows only when the caption (large text, long names) needs it.
   const H = Math.max(232, captionH + 24);
   const text = last ? last.items.map((e) => e.name).join(', ') : t(isToday ? 'editorial.mealCardEmpty' : 'editorial.mealCardEmptyDay');
-  const title = t(light ? 'editorial.mealCardTitleLight' : isToday ? 'editorial.mealCardTitle' : 'editorial.mealCardTitleDay');
+  const title = t(isToday ? 'editorial.mealCardTitle' : 'editorial.mealCardTitleDay');
   const RADIUS = 22;
   return (
     <Pressable

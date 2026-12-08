@@ -14,6 +14,7 @@ import { addEntry, getEntriesInRange, kvGet, kvSet, setMeasurements, setWeight }
 import * as backupModule from '../../lib/backup';
 import i18n from '../../i18n';
 import { closeTestDb, openTestDb } from '../../testSupport/sqliteDb';
+import { applyAppearance } from '../../theme';
 
 jest.setTimeout(30000);
 jest.mock('react-native-reanimated', () => ({ getUseOfValueInStyleWarning: () => null }));
@@ -193,12 +194,32 @@ it('refuses the restore, before asking, when the current data cannot be kept as 
 });
 
 describe('one «Diagnóstico» row (L3-50)', () => {
-  it('the light design shows it once, under «Ayuda»', async () => {
+  it('the screen shows it once (the same in light and dark)', async () => {
     await mount();
-    const titles = [i18n.t('editorial.settingsDiagnostics'), i18n.t('diagnostics.title')];
+    const titles = [i18n.t('diagnostics.title')];
     const rows = new Set(r!.root.findAll((n) => titles.includes(n.props.title) && typeof n.props.onPress === 'function').map((n) => n.props.onPress));
     expect(rows.size).toBe(1);
   });
+});
+
+it('light and dark show the same sections and rows, in the same order (audit of 8 Dec 2026, §4.1)', async () => {
+  const outline = async (scheme: 'light' | 'dark') => {
+    applyAppearance(scheme);
+    await mount();
+    const headers = r!.root.findAll((n) => n.props.accessibilityRole === 'header' && typeof n.props.children === 'string').map((n) => n.props.children as string);
+    const rows = r!.root.findAll((n) => typeof n.props.title === 'string' && typeof n.props.onPress === 'function').map((n) => n.props.title as string);
+    await act(async () => r?.unmount());
+    r = null;
+    return { headers: [...new Set(headers)], rows: [...new Set(rows)] };
+  };
+  try {
+    const light = await outline('light');
+    const dark = await outline('dark');
+    expect(light.headers).toContain(i18n.t('editorial.settingsProfile'));
+    expect(dark).toEqual(light);
+  } finally {
+    applyAppearance('system');
+  }
 });
 
 it('L3-43: a backup prepared 30 days ago or more shows a gentle note with its date, which can be turned off', async () => {

@@ -8,7 +8,7 @@ import { sumMicros } from '../lib/nutrition';
 import type { LogEntry } from '../lib/types';
 import { font, radius, spacing, useColors } from '../theme';
 import { MacrosLocked, useMacrosAdvanced } from './MacrosLock';
-import { useTextScale } from './ui';
+import { SectionTitle, useTextScale } from './ui';
 
 /**
  * Improvement 31 (Macros Avanzada): fiber, sugars and sodium of some entries. Only foods that have each
@@ -35,9 +35,7 @@ export function MicrosCard({ entries, title }: { entries: readonly LogEntry[]; t
   if (none) {
     return (
       <View style={{ backgroundColor: c.surface, borderRadius: radius.xl, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border, padding: spacing.lg + 4, gap: spacing.sm }}>
-        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>
-          {title}
-        </Text>
+        <SectionTitle>{title}</SectionTitle>
         <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('micros.none', { count: m.total })}</Text>
       </View>
     );
@@ -53,9 +51,7 @@ export function MicrosCard({ entries, title }: { entries: readonly LogEntry[]; t
         gap: spacing.md,
       }}
     >
-      <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>
-        {title}
-      </Text>
+      <SectionTitle>{title}</SectionTitle>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md }}>
         {items.map((i) => {
           const amount = i.value.withData > 0 ? `${formatNumber(i.value.amount, locale, i.decimals)} ${i.unit}` : t('micros.noData');

@@ -6,7 +6,7 @@ import { Alert, Image, Platform, Switch, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { CheckInReminderCard } from '../components/CheckInReminderCard';
-import { Button, Card, Chip, ErrorNote, Field, InfoNote, PageHeader, Screen, Segmented, Small } from '../components/ui';
+import { Button, Card, Chip, ErrorNote, Field, InfoNote, PageHeader, Screen, Segmented, Small, SubHeading } from '../components/ui';
 import { BRAND, FEATURES } from '../config';
 import { countCheckInLoggedDays, latestWeight } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -326,7 +326,7 @@ function CheckInForAccount({ version }: { version: number }) {
       <InfoNote icon="lock-closed-outline" text={t('checkin.private', { coach: BRAND.coachName })} />
 
       <Card style={{ gap: spacing.md }}>
-        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('checkin.feelingQ')}</Text>
+        <SubHeading>{t('checkin.feelingQ')}</SubHeading>
         <Segmented<Feeling>
           value={feeling}
           onChange={setFeeling}
@@ -355,7 +355,7 @@ function CheckInForAccount({ version }: { version: number }) {
       <Field label={t('checkin.question')} value={question} onChangeText={setQuestion} multiline maxLength={CHECKIN_LIMITS.textChars} />
 
       <Card style={{ gap: spacing.sm }}>
-        <Text style={{ color: c.text, ...type.bodyStrong }}>{t('checkin.measure.title')}</Text>
+        <SubHeading>{t('checkin.measure.title')}</SubHeading>
         <Small>{t('checkin.measure.hint')}</Small>
         <Field label={t('checkin.measure.waist', { unit: lengthUnit })} value={waist} onChangeText={setWaist} keyboardType="decimal-pad" maxLength={6} />
         {waistCm === 'bad' && <Small>{rangeText}</Small>}
@@ -364,7 +364,7 @@ function CheckInForAccount({ version }: { version: number }) {
       </Card>
 
       <Card style={{ gap: spacing.sm }}>
-        <Text style={{ color: c.text, ...type.bodyStrong }}>{t('checkin.photos.title')}</Text>
+        <SubHeading>{t('checkin.photos.title')}</SubHeading>
         {Platform.OS === 'web' ? (
           <Small>{t('checkin.photos.web')}</Small>
         ) : (

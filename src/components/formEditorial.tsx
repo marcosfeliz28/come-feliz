@@ -94,11 +94,11 @@ export function FormBadge({ label }: { label: string }) {
   return <Text style={[{ color: k.action }, edType('label'), { fontWeight: '600' }]}>{label}</Text>;
 }
 
-/** A heading inside the page (serif 25 / question 26). */
+/** A heading inside the page (serif 25 / question 26), bold in the heading color so it stands apart from the choices under it. */
 export function FormSectionTitle({ children, size = 25 }: { children: ReactNode; size?: 25 | 26 }) {
   const k = useFormTokens();
   return (
-    <DisplayText accessibilityRole="header" style={[{ color: k.ink }, size === 26 ? serif(26, 33) : serif(25, 30)]}>
+    <DisplayText accessibilityRole="header" style={[{ color: k.c.heading }, size === 26 ? serif(26, 33) : serif(25, 30)]}>
       {children}
     </DisplayText>
   );

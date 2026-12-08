@@ -8,7 +8,7 @@ import { Text } from '../components/typography';
 import { captureRef, releaseCapture } from 'react-native-view-shot';
 
 import { SHARE_PHOTO } from '../components/higgsfieldFotos';
-import { Body, Button, Card, Chip, Divider, ErrorNote, InfoNote, PageHeader, Screen, SectionTitle, Small, SwitchRow } from '../components/ui';
+import { Body, Button, Card, Chip, Divider, ErrorNote, InfoNote, PageHeader, Screen, SectionTitle, Small, SubHeading, SwitchRow } from '../components/ui';
 import { BRAND } from '../config';
 import { getEntriesForDate, listLoggedDays } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -21,7 +21,7 @@ import { useApp } from '../store/app';
 import { DEFAULT_SHARE_OPTIONS, SHARE_PHRASES, shareCardContent, STORY_SIZE, type ShareCardOptions } from '../lib/shareCard';
 import { computeStreak } from '../lib/streak';
 import type { MacroTotals } from '../lib/types';
-import { font, FONT_SERIF, spacing, useColors } from '../theme';
+import { FONT_SERIF, spacing, useColors } from '../theme';
 
 // The card is a photograph (Higgsfield, 29 Nov 2026): a fruit bowl at the bottom and an empty cream wall above it, where the text goes,
 // in the brand's deep green (about 10:1 on the wall). The same in light and dark mode: the image is the same wherever it is shared.
@@ -168,7 +168,7 @@ export default function ShareScreen() {
       </View>
 
       <View style={{ gap: spacing.sm }}>
-        <Text style={{ color: c.text, fontSize: font.small, fontWeight: '700' }}>{t('share.phraseTitle')}</Text>
+        <SubHeading>{t('share.phraseTitle')}</SubHeading>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
           {SHARE_PHRASES.map((p) => (
             <Chip key={p} tone="strong" label={t(`share.phrase.${p}`)} selected={options.phrase === p} onPress={() => setOptions((o) => ({ ...o, phrase: p }))} />

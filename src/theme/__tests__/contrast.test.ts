@@ -124,6 +124,7 @@ const ROLE = {
   edPeach: 'ink',
   brand: 'ink',
   accent: 'ink',
+  heading: 'ink',
   protein: 'ink',
   inverse: 'fill',
   onPrimary: 'onFill',
@@ -166,7 +167,7 @@ const ON_FILL: Record<string, (keyof Colors)[]> = {
   edOnPill: ['edPill'],
 };
 /** Inks also written on the tiles (meal tiles, chips, soft notes): the neutral ones. */
-const TILE_INKS: (keyof Colors)[] = ['text', 'textMuted', 'edMuted', 'carbsText', 'fatText'];
+const TILE_INKS: (keyof Colors)[] = ['text', 'textMuted', 'edMuted', 'carbsText', 'fatText', 'heading'];
 
 const keysOf = (role: Role) => (Object.keys(ROLE) as (keyof Colors)[]).filter((k) => ROLE[k] === role);
 const generatedTextPairs = (): Pair[] => [
@@ -215,6 +216,29 @@ describe('the plan palette', () => {
   it('the plan values are in place', () => {
     expect(palettes.light).toMatchObject({ background: '#F7F5F1', surface: '#FFFFFF', surfaceAlt: '#EFEAE3', border: '#DED6C9', text: '#183E33', textMuted: '#4F5F57', primary: '#B74426', accent: '#2E6F5B' });
     expect(palettes.dark).toMatchObject({ background: '#10201B', surface: '#192C25', surfaceAlt: '#20362D', border: '#2A4036', text: '#F7F5F1', textMuted: '#BACCC1', accent: '#A9D6C1' });
+  });
+});
+
+/*
+ * Headings (owner, 8 Dec 2026): bold and in their own color, so a section title is never taken for a choice. The color is
+ * readable on every page, card and tile (above, through the roles) and is not the color of a selected chip or option.
+ */
+describe('the heading color', () => {
+  it.each([
+    ['light', palettes.light],
+    ['dark', palettes.dark],
+  ] as const)('%s: differs from the body ink and from the selection colors', (_name, p) => {
+    expect(p.heading).not.toBe(p.text);
+    expect(p.heading).not.toBe(p.primary);
+    expect(p.heading).not.toBe(p.inverse);
+    expect(p.heading).not.toBe(p.edPeach);
+    expect(contrast(p.heading, p.text)).toBeGreaterThan(1.4);
+  });
+  it('keeps the measured values (light 5.45:1 on the page, dark 10.5:1)', () => {
+    expect(palettes.light.heading).toBe('#2E6F5B');
+    expect(palettes.dark.heading).toBe('#A9D6C1');
+    expect(contrast(palettes.light.heading, palettes.light.background)).toBeGreaterThanOrEqual(5.4);
+    expect(contrast(palettes.dark.heading, palettes.dark.background)).toBeGreaterThanOrEqual(10.4);
   });
 });
 

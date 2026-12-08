@@ -5,7 +5,7 @@ import { Alert, Platform, Pressable, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { PlanRunCard } from '../components/PlanRunCard';
-import { Button, Card, ErrorNote, InfoNote, PageHeader, Screen } from '../components/ui';
+import { Button, Card, ErrorNote, InfoNote, PageHeader, Screen, SectionTitle } from '../components/ui';
 import { BRAND, FEATURES } from '../config';
 import { listBoughtServices, type PlanService } from '../db/planRepo';
 import { isReviewDemo, reviewDemoPlan } from '../data/reviewDemoPlan';
@@ -246,9 +246,7 @@ export default function MyPlanScreen() {
     return (
       <Card key={`demo-${svc.id}`} style={{ borderTopWidth: 4, borderTopColor: c.brand, gap: spacing.md }}>
         <Text style={{ color: c.brand, ...type.label }}>{t('myPlan.demo.badge').toUpperCase()}</Text>
-        <Text style={{ color: c.text, ...type.subtitle }} accessibilityRole="header">
-          {t('myPlan.demo.title')}
-        </Text>
+        <SectionTitle>{t('myPlan.demo.title')}</SectionTitle>
         <Text style={{ color: c.text, ...type.body }}>{t('myPlan.demo.note')}</Text>
         {plan.notes ? <Text style={{ color: c.textMuted, ...type.body }}>{plan.notes}</Text> : null}
         {planDays(plan, false)}
@@ -283,9 +281,7 @@ export default function MyPlanScreen() {
       <Screen>
         <PageHeader title={t('myPlan.title')} />
         <Card style={{ gap: spacing.sm }}>
-          <Text style={{ color: c.text, ...type.subtitle }} accessibilityRole="header">
-            {t('myPlan.offTitle')}
-          </Text>
+          <SectionTitle>{t('myPlan.offTitle')}</SectionTitle>
           <Text style={{ color: c.textMuted, ...type.body }}>{t('myPlan.offText')}</Text>
         </Card>
       </Screen>

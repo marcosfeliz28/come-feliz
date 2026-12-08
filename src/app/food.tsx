@@ -7,7 +7,7 @@ import { Text } from '../components/typography';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FoodArt, hasFoodPhoto } from '../components/FoodArt';
-import { Body, Button, Card, EmptyState, ErrorNote, Field, IconButton, InfoNote, Loading, Screen, SectionTitle, Segmented, Small, useTextScale, WordFitText } from '../components/ui';
+import { Body, Button, Card, EmptyState, ErrorNote, Field, IconButton, InfoNote, Loading, Screen, SectionTitle, Segmented, Small, SubHeading, useTextScale, WordFitText } from '../components/ui';
 import {
   addEntry,
   cacheFood,
@@ -474,7 +474,7 @@ export default function FoodScreen() {
 
         {!recipeMode && !plateMode && (
           <>
-            <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '600' }}>{t('food.meal')}</Text>
+            <SubHeading>{t('food.meal')}</SubHeading>
             <Segmented<MealType> value={meal} onChange={setMeal} options={MEAL_TYPES.map((m) => ({ value: m, label: t(`meals.${m}`) }))} />
           </>
         )}

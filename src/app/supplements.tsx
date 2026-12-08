@@ -20,6 +20,7 @@ import {
   useSuppMetrics,
 } from '../components/supplementsEditorial';
 import { DisplayText } from '../components/editorial';
+import { SubHeading } from '../components/ui';
 import { Text } from '../components/typography';
 import { currentLocale } from '../i18n';
 import { FEATURED_SUPPLEMENT_IDS } from '../data/supplementsFeatured';
@@ -343,14 +344,14 @@ export default function SupplementsScreen() {
         </View>
         <Meta>{t('supplements.ed.indexNote')}</Meta>
         <View testID="supplements-evidence-filter" accessibilityLabel={t('supplements.ed.evidenceFilterLabel')} style={{ gap: 8 }}>
-          <Text style={{ color: c.text, ...type.bodyStrong }}>{t('supplements.ed.evidenceFilterLabel')}</Text>
+          <SubHeading>{t('supplements.ed.evidenceFilterLabel')}</SubHeading>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
             <Chip testID="evidence-chip-all" label={t('supplements.ed.evidenceAll')} selected={evidence === null} onPress={() => setEvidence(null)} />
             {SHOWN_EVIDENCE.map((level) => (
               <Chip key={level} testID={`evidence-chip-${level}`} label={t(`supplements.evidence.${level}`)} selected={evidence === level} onPress={() => setEvidence((cur) => (cur === level ? null : level))} />
             ))}
           </View>
-          <Text style={{ color: c.text, ...type.bodyStrong, marginTop: 4 }}>{t('supplements.ed.sortLabel')}</Text>
+          <SubHeading style={{ marginTop: 4 }}>{t('supplements.ed.sortLabel')}</SubHeading>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
             <Chip testID="sort-name" label={t('supplements.ed.sortByName')} selected={!byEvidence} onPress={() => setByEvidence(false)} />
             <Chip testID="sort-evidence" label={t('supplements.ed.sortByEvidence')} selected={byEvidence} onPress={() => setByEvidence(true)} />

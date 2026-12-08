@@ -12,7 +12,7 @@ import { LockedCard } from '../components/LockedCard';
 import { PhotoPackCard } from '../components/PhotoPackCard';
 import { PortionControl } from '../components/PortionControl';
 import { ScanOverlay } from '../components/ScanOverlay';
-import { Badge, Body, Button, Card, Chip, ErrorNote, Field, InfoNote, Screen, Segmented, Small, Title } from '../components/ui';
+import { Badge, Body, Button, Card, Chip, ErrorNote, Field, InfoNote, Screen, Segmented, Small, SubHeading, Title } from '../components/ui';
 import { AI_PROVIDER } from '../config';
 import { addEntries, kvDelete, kvGet, kvSet } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -532,7 +532,6 @@ function AnalyzingStatus({ step }: { step: 'preparing' | 'sending' }) {
  */
 function ReportResult({ rows, requestKey }: { rows: readonly Row[]; requestKey: string }) {
   const { t } = useTranslation();
-  const c = useColors();
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState<AiReportReason | null>(null);
   const [note, setNote] = useState('');
@@ -554,9 +553,7 @@ function ReportResult({ rows, requestKey }: { rows: readonly Row[]; requestKey: 
 
   return (
     <Card style={{ gap: spacing.md }}>
-      <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }} accessibilityRole="header">
-        {t('photo.report.title')}
-      </Text>
+      <SubHeading>{t('photo.report.title')}</SubHeading>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
         {AI_REPORT_REASONS.map((r) => (
           <Chip key={r} label={t(`photo.report.reasons.${r}`)} selected={reason === r} tone="strong" onPress={() => setReason(r)} />

@@ -95,11 +95,11 @@ export function PreviewLine() {
   );
 }
 
-/** The heading of a block (Objetivo, Qué incluye): serif 26. */
+/** The heading of a block (Objetivo, Qué incluye): serif 26, bold in the heading color, apart from the choices under it. */
 export function BlockTitle({ children }: { children: string }) {
   const c = useColors();
   return (
-    <DisplayText accessibilityRole="header" style={[{ color: c.text }, type.h2]}>
+    <DisplayText accessibilityRole="header" style={[{ color: c.heading }, type.h2, { fontWeight: '700' }]}>
       {children}
     </DisplayText>
   );

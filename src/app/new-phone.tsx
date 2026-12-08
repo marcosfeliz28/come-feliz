@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { Text } from '../components/typography';
-import { Button, Card, ErrorNote, PageHeader, Screen } from '../components/ui';
+import { Button, Card, ErrorNote, PageHeader, Screen, SubHeading } from '../components/ui';
 import { currentLocale } from '../i18n';
 import { formatDateLongInline } from '../lib/format';
 import { newPhoneStatus, type NewPhoneStatus, type StepState } from '../lib/newPhone';
@@ -42,7 +42,7 @@ export default function NewPhoneScreen() {
       <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm }}>
         <Ionicons name={ICON[state]} size={24} color={state === 'done' ? c.success : c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
         <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-          <Text accessibilityRole="header" style={{ color: c.text, ...type.bodyStrong }}>{t('newPhone.step', { n, title: t(`newPhone.${key}.title`) })}</Text>
+          <SubHeading>{t('newPhone.step', { n, title: t(`newPhone.${key}.title`) })}</SubHeading>
           <Text style={{ color: c.textMuted, ...type.bodySmall }}>{t(`newPhone.${key}.why`)}</Text>
           <Text testID={`new-phone-${key}`} style={{ color: c.text, ...type.body }}>{statusText}</Text>
         </View>

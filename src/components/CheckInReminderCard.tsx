@@ -11,7 +11,7 @@ import { inQuietHours } from '../lib/reminderPlan';
 import { useApp } from '../store/app';
 import { spacing, type, useColors } from '../theme';
 import { Text } from './typography';
-import { Card, Chip, IconButton, Small } from './ui';
+import { Card, Chip, IconButton, Small, SubHeading } from './ui';
 
 const DAY = 24 * 60;
 const WEEK = [1, 2, 3, 4, 5, 6, 0];
@@ -88,16 +88,14 @@ export function CheckInReminderCard() {
     <Card style={{ gap: spacing.sm }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={{ color: c.text, ...type.bodyStrong }} accessibilityRole="header">
-            {t('checkin.reminder.title')}
-          </Text>
+          <SubHeading>{t('checkin.reminder.title')}</SubHeading>
           <Small>{t('checkin.reminder.hint')}</Small>
         </View>
         <Switch value={settings.enabled} onValueChange={(on) => void apply({ ...settings, enabled: on }, on)} accessibilityLabel={t('checkin.reminder.on')} />
       </View>
       {settings.enabled && (
         <>
-          <Text style={{ color: c.text, ...type.label }}>{t('checkin.reminder.day')}</Text>
+          <SubHeading>{t('checkin.reminder.day')}</SubHeading>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs }}>
             <Chip label={t('checkin.reminder.planDay')} selected={settings.weekday === null} onPress={() => void apply({ ...settings, weekday: null }, false)} accessibilityLabel={t('checkin.reminder.planDayA11y')} />
             {WEEK.map((d, i) => (

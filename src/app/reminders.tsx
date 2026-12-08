@@ -7,7 +7,7 @@ import { Text } from '../components/typography';
 
 import { TANDA3_OBJECTS } from '../components/approvedObjects';
 import { FEATURES } from '../config';
-import { Button, Card, Chip, DecorImage, Divider, ErrorNote, IconButton, InfoNote, PageHeader, Screen, SectionTitle, Small, SWITCH_THUMB, type IconName } from '../components/ui';
+import { Button, Card, Chip, DecorImage, Divider, ErrorNote, IconButton, type IconName, InfoNote, PageHeader, Screen, SectionTitle, Small, SubHeading, SWITCH_THUMB } from '../components/ui';
 import { currentLocale } from '../i18n';
 import { formatTime } from '../lib/format';
 import { useForeground } from '../lib/foreground';
@@ -202,7 +202,7 @@ export default function RemindersScreen() {
           onExpand={() => setOpen(open === 'water' ? null : 'water')}
         >
           <View style={{ gap: spacing.sm }}>
-            <Text style={{ color: c.text, fontSize: font.small, fontWeight: '600' }}>{t('reminders.frequency')}</Text>
+            <SubHeading>{t('reminders.frequency')}</SubHeading>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
               {WATER_EVERY.map((h) => (
                 <Chip

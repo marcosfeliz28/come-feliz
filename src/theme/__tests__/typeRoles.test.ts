@@ -5,7 +5,7 @@ describe('type roles', () => {
   afterEach(() => applyTextSize('normal'));
 
   it('has every role of the spec, each with an alias to the token it replaces', () => {
-    const roles: TypeRole[] = ['display', 'h1', 'h2', 'title', 'subtitle', 'body', 'bodyStrong', 'bodySmall', 'label', 'caption', 'overline', 'button', 'numLg', 'numMd', 'numSm'];
+    const roles: TypeRole[] = ['display', 'h1', 'h2', 'title', 'subtitle', 'heading', 'subheading', 'body', 'bodyStrong', 'bodySmall', 'label', 'caption', 'overline', 'button', 'numLg', 'numMd', 'numSm'];
     expect(Object.keys(TYPE_ROLES).sort()).toEqual([...roles].sort());
     for (const role of roles) {
       expect(type[role].fontSize).toBeGreaterThan(0);
@@ -21,6 +21,8 @@ describe('type roles', () => {
       h2: [[22, 26], [24, 28], [29, 34], [32, 37]],
       title: [[19, 24], [20, 25], [24, 30], [27, 34]],
       subtitle: [[15, 21], [16, 22], [19, 26], [22, 30]],
+      heading: [[15, 21], [16, 22], [19, 26], [22, 30]],
+      subheading: [[14, 19], [15, 20], [18, 24], [20, 27]],
       body: [[13, 19], [14, 20], [17, 24], [19, 27]],
       bodyStrong: [[13, 19], [14, 20], [17, 24], [19, 27]],
       button: [[13, 19], [14, 20], [17, 24], [19, 27]],
@@ -53,12 +55,20 @@ describe('type roles', () => {
     for (const role of ['body', 'bodySmall', 'label', 'caption', 'button'] as const) expect(TYPE_MAX_MULTIPLIER[role]).toBe(1.5);
   });
 
-  it('weights: 700 only for h1, display, overline and large numbers; 600 for emphasis; 400 for running text', () => {
+  it('weights: 700 only for h1, display, overline, section headings and large numbers; 600 for emphasis; 400 for running text', () => {
     const bold = (Object.keys(TYPE_ROLES) as TypeRole[]).filter((r) => TYPE_ROLES[r].weight === '700').sort();
-    expect(bold).toEqual(['display', 'h1', 'numLg', 'overline']);
+    expect(bold).toEqual(['display', 'h1', 'heading', 'numLg', 'overline', 'subheading']);
     for (const role of ['body', 'bodySmall', 'caption'] as const) expect(TYPE_ROLES[role].weight).toBe('400');
     expect(type.overline.letterSpacing).toBeCloseTo(12 * 0.08, 2);
     expect(type.caption.letterSpacing).toBeCloseTo(12 * 0.01, 2);
+  });
+
+  it('headings stay above the body size at every text size, so dark mode keeps their 700', () => {
+    for (const size of Object.keys(TEXT_SCALES) as (keyof typeof TEXT_SCALES)[]) {
+      applyTextSize(size);
+      expect(typeSize('subheading')).toBeGreaterThan(typeSize('body'));
+      expect(typeSize('heading')).toBeGreaterThan(typeSize('subheading'));
+    }
   });
 
   it('laptop: h1 and display one step up (42/44 and 50/52), the body as on the phone', () => {

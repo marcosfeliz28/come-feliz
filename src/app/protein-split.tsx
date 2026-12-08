@@ -38,9 +38,7 @@ function ProteinSplitLocked() {
     <MacrosLockedScreen feature="proteinSplit">
       {saved && (
         <Card style={{ gap: spacing.sm }}>
-          <Text accessibilityRole="header" style={{ color: c.text, ...type.subtitle }}>
-            {t('proteinSplit.savedTitle')}
-          </Text>
+          <SectionTitle>{t('proteinSplit.savedTitle')}</SectionTitle>
           {!hideNumbers &&
             MEAL_TYPES.map((meal) => {
               const name = t(`meals.${meal}`);

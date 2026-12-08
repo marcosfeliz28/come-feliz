@@ -5,23 +5,13 @@ import { Pressable, StyleSheet, Switch, useWindowDimensions, View } from 'react-
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { edType, FONT_FAMILY, isWide, useColors, useIsLight } from '../theme';
-import { CoverPhoto, DisplayText, ED, EdCard, EdSectionTitle } from './editorial';
+import { CoverPhoto, DisplayText, ED, EdCard } from './editorial';
 import { ED_PHOTOS } from './editorialPhotos';
 import { Text } from './typography';
 import { ScreenImage } from './ScreenImage';
 
-/** The band that holds ChatGPT's approved photo of «Ajustes» (10: phone, glass and notebook), in the dark design. */
-export function SettingsPhotoBand() {
-  const c = useColors();
-  return (
-    <View style={{ height: 190, borderRadius: ED.photoRadius, overflow: 'hidden', borderWidth: 1, borderColor: c.edBorder }}>
-      <CoverPhoto source={ED_PHOTOS.settings.large} ratio={ED_PHOTOS.settings.ratio} focusX={0.5} focusY={0.5} />
-    </View>
-  );
-}
-
-/** The top of the light «Ajustes»: the same photo across the full width (under the status bar), then the title and subtitle. */
-export function SettingsHeroLight({ title, subtitle }: { title: string; subtitle: string }) {
+/** The top of «Ajustes», in light and dark: the approved photo across the full width (under the status bar), then the title and subtitle. */
+export function SettingsHero({ title, subtitle }: { title: string; subtitle: string }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
@@ -40,13 +30,13 @@ export function SettingsHeroLight({ title, subtitle }: { title: string; subtitle
   );
 }
 
-/**
- * A section. Dark: its serif title in mint and a card with its rows. Light: a bold sans title and the rows on the page,
- * separated by fine lines, as in the approved light design.
- */
 /** With `leadCell` every row of the section keeps its mark in a 56 dp wide cell, so a row with an object picture lines up with the others. */
 const SectionLeadCell = createContext(false);
 
+/**
+ * A section: its heading (bold, in the heading color, owner 8 Dec 2026) and a card with its rows. The same in light and dark
+ * (audit of 8 Dec 2026, §4.1); only the colors change.
+ */
 export function SettingsSection({ title, children, leadCell }: { title: string; children: ReactNode; leadCell?: boolean }) {
   const inner = <SettingsSectionBody title={title}>{children}</SettingsSectionBody>;
   return leadCell ? <SectionLeadCell.Provider value>{inner}</SectionLeadCell.Provider> : inner;
@@ -54,20 +44,11 @@ export function SettingsSection({ title, children, leadCell }: { title: string; 
 
 function SettingsSectionBody({ title, children }: { title: string; children: ReactNode }) {
   const c = useColors();
-  const light = useIsLight();
-  if (light) {
-    return (
-      <View style={{ gap: 4 }}>
-        <Text accessibilityRole="header" style={[{ color: c.text }, edType('cardTitle'), { fontFamily: FONT_FAMILY, fontWeight: '600' }]}>
-          {title}
-        </Text>
-        <View style={{ borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: c.edBorder }}>{children}</View>
-      </View>
-    );
-  }
   return (
     <View style={{ gap: ED.gap }}>
-      <EdSectionTitle style={{ color: c.edMint }}>{title}</EdSectionTitle>
+      <Text accessibilityRole="header" style={[{ color: c.heading }, edType('cardTitle'), { fontFamily: FONT_FAMILY, fontWeight: '700' }]}>
+        {title}
+      </Text>
       <EdCard style={{ paddingVertical: 4, paddingHorizontal: ED.padCompact }}>{children}</EdCard>
     </View>
   );

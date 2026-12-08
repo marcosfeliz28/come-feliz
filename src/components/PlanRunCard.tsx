@@ -8,7 +8,7 @@ import type { PlanAdjustment, PlanRunView } from '../lib/planRun';
 import { useAccess } from '../store/access';
 import { font, spacing, type, useColors } from '../theme';
 import { Text } from './typography';
-import { Button, Card, Chip, ErrorNote } from './ui';
+import { Button, Card, Chip, ErrorNote, SubHeading } from './ui';
 
 /*
  * «Mi plan» once Marcos delivered the plan (audit point 47): day 1 today or tomorrow, the week it is in, the one pause
@@ -40,7 +40,7 @@ export function PlanRunCard({ view, tomorrow, busy, error, onPickTomorrow, onSta
   if (view.kind === 'start') {
     return (
       <Card style={{ gap: spacing.md, borderTopWidth: 4, borderTopColor: c.primary }}>
-        <Text style={strong} accessibilityRole="header">{t('myPlan.run.startTitle')}</Text>
+        <SubHeading>{t('myPlan.run.startTitle')}</SubHeading>
         <Text style={body}>{t('myPlan.run.startText')}</Text>
         <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
           <Chip label={t('myPlan.run.startToday')} selected={!tomorrow} onPress={() => onPickTomorrow(false)} />

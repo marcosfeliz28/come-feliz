@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Linking, Platform, Share, View } from 'react-native';
 
 import { Text } from '../components/typography';
-import { Button, Card, ErrorNote, InfoNote, PageHeader, Screen } from '../components/ui';
+import { Button, Card, ErrorNote, InfoNote, PageHeader, Screen, SectionTitle } from '../components/ui';
 import { BRAND, FEATURES } from '../config';
 import { chatKeys } from '../lib/chatKeys';
 import { keyCheckMessage, ownSafetyCode, safetyCodeParam } from '../lib/keyCheck';
@@ -51,9 +51,7 @@ export default function KeyCheckScreen() {
     }
   };
   const step = (n: number, title: string) => (
-    <Text style={{ color: c.text, ...type.subtitle }} accessibilityRole="header">
-      {t('keyCheck.step', { n, total: 3, title })}
-    </Text>
+    <SectionTitle>{t('keyCheck.step', { n, total: 3, title })}</SectionTitle>
   );
 
   return (
