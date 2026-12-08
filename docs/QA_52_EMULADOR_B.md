@@ -47,3 +47,6 @@ Arreglos que propongo para `.maestro/` (los decide el coordinador):
 
 ## Archivos
 `e52/out/assets/ui/qa/encargo-52/emulador-b/`: `maestro/{claro,oscuro,parche-claro,parche-oscuro}/` (registro de cada flujo y `resumen.txt`), `fallos/` (captura de Maestro en el paso que falló), `flujos-parche/`, `run9.sh`/`run9b.sh` (lanzadores), `claro-6-visor.png`, `oscuro-1-hoy.png`, `inicio-barra-sin-coach.png`.
+
+## Fallo de la app visto después, en la prueba K (P2)
+El flujo 6 pasa porque abre el PDF una sola vez tras `stopApp`. En este Android 10, después de volver del visor con Atrás, un segundo toque en «Abrir PDF de prueba (QA)» siempre da «El visor del PDF anterior sigue abierto…» hasta matar la app. Detalle y causa probable en `QA_52_MEMORIA_EMULADOR.md`.
