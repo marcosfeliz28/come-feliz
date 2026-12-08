@@ -175,7 +175,7 @@ function RoutineRunForAccount({ version }: { version: number }) {
   const savedHere = [...summaryStepById.values()].filter((step) => step === index).length;
 
   return (
-    <Screen dense contentStyle={width < 360 ? { gap: spacing.md } : undefined}>
+    <Screen dense keyboardReveal contentStyle={width < 360 ? { gap: spacing.md } : undefined}>
       <Stack.Screen options={{ title: '' }} />
       <PageHeader
         eyebrow={t('routines.run.step', { n: index + 1, total: steps.length })}

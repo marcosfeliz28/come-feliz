@@ -114,7 +114,7 @@ export default function WorkoutExerciseScreen() {
   };
 
   return (
-    <Screen dense>
+    <Screen dense keyboardReveal>
       <Stack.Screen options={{ title: '', headerBackTitle: copy.back }} />
       {exercise ? (
         <ExerciseDetail key={exercise.id + (logging ? ':log' : '')} exercise={exercise} initiallyShowLog={logging} source={source} neighbors={neighbors} openNeighbor={openNeighbor} openMap={openMap} />

@@ -16,6 +16,7 @@ import { getWorkoutJournalOwner } from '../lib/workoutJournalOwner';
 import { isNewRecord, lastSession, validateSetInput } from '../lib/workoutLog';
 import { useApp } from '../store/app';
 import { font, spacing, useColors } from '../theme';
+import { useKeyboardReveal } from './keyboardReveal';
 import { Text } from './typography';
 import { Button, Card, ErrorNote, Field, IconButton, Loading, SectionTitle } from './ui';
 
@@ -67,6 +68,13 @@ export function SetLog({ exercise, source, onSaved, onDeleted }: {
   // profile), and the form says so once it is back instead of coming back silently empty.
   const [switchNotice, setSwitchNotice] = useState(false);
   const hasDraft = useRef(false);
+  // QA encargo 46: on a `Screen keyboardReveal`, the fields and «Anotar serie» are scrolled above the keyboard when one of
+  // the fields is focused (the focused row first when they do not all fit). Outside one, null: nothing changes.
+  const keyboardReveal = useKeyboardReveal();
+  const formRef = useRef<View>(null);
+  const fieldsRef = useRef<View>(null);
+  const revealForm = () => keyboardReveal?.reveal(formRef, fieldsRef);
+  const releaseForm = () => keyboardReveal?.release(formRef);
   useEffect(() => {
     hasDraft.current = Boolean(weightText || repsText || timeText) || saving;
   }, [weightText, repsText, timeText, saving]);
@@ -297,7 +305,10 @@ export function SetLog({ exercise, source, onSaved, onDeleted }: {
 
       <Card style={{ gap: spacing.md }}>
         <SectionTitle>{t('workout.addSet')}</SectionTitle>
+        {/* From the fields to the button: what is kept above the keyboard (same gap as the card's, so nothing moves). */}
+        <View ref={formRef} testID="set-log-form" collapsable={false} style={{ gap: spacing.md }}>
         {timed ? (
+          <View ref={fieldsRef} testID="set-log-fields" collapsable={false}>
           <Field
             label={timed === 'minutes' ? t('workout.minutesLabel') : t('workout.secondsLabel')}
             value={timeText}
@@ -306,9 +317,12 @@ export function SetLog({ exercise, source, onSaved, onDeleted }: {
             keyboardType="number-pad"
             inputMode="numeric"
             accessibilityLabel={timed === 'minutes' ? t('workout.minutesLabel') : t('workout.secondsLabel')}
+            onFocus={revealForm}
+            onBlur={releaseForm}
           />
+          </View>
         ) : (
-          <View style={{ flexDirection: 'row', gap: spacing.md }}>
+          <View ref={fieldsRef} testID="set-log-fields" collapsable={false} style={{ flexDirection: 'row', gap: spacing.md }}>
             <Field
               containerStyle={{ flex: 1 }}
               label={t('workout.weightLabel', { unit })}
@@ -318,6 +332,8 @@ export function SetLog({ exercise, source, onSaved, onDeleted }: {
               keyboardType="decimal-pad"
               inputMode="decimal"
               accessibilityLabel={t('workout.weightLabel', { unit })}
+              onFocus={revealForm}
+              onBlur={releaseForm}
             />
             <Field
               containerStyle={{ flex: 1 }}
@@ -328,6 +344,8 @@ export function SetLog({ exercise, source, onSaved, onDeleted }: {
               keyboardType="number-pad"
               inputMode="numeric"
               accessibilityLabel={t('workout.repsLabel')}
+              onFocus={revealForm}
+              onBlur={releaseForm}
             />
           </View>
         )}
@@ -342,6 +360,7 @@ export function SetLog({ exercise, source, onSaved, onDeleted }: {
           </Text>
         )}
         <Button title={t('workout.addSet')} icon="add" loading={saving} onPress={() => void add()} />
+        </View>
         {savedNo !== null && (
           <Text accessibilityLiveRegion="polite" style={{ color: c.success, fontSize: font.small, fontWeight: '600' }}>
             {t('workout.saved', { n: savedNo })}
