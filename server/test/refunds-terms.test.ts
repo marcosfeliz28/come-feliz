@@ -34,3 +34,16 @@ describe("terms: how a refund is asked for", () => {
     }
   });
 });
+
+describe("terms: the challenge's WhatsApp group (DM-04)", () => {
+  const { env } = makeEnv();
+  it("one group per edition of the challenge, with the warning to keep health data and photos in the app", () => {
+    const es = renderLegalPage("terms", "es", env);
+    const en = renderLegalPage("terms", "en", env);
+    expect(es).toContain("cada edición del reto tiene su propio grupo de WhatsApp");
+    expect(es).toContain("No compartas en el grupo datos de salud ni fotos tuyas: eso va por la app.");
+    expect(en).toContain("each edition of the challenge has its own WhatsApp group");
+    expect(en).toContain("Don’t share health details or photos of yourself in the group: those go through the app.");
+  });
+});
+

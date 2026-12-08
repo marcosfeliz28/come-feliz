@@ -96,3 +96,17 @@ describe("DM-01: both coaches can read and support every client (one shared Cent
   });
 });
 
+describe("the Central assistant: names and contact details are removed on a best-effort basis (L1-11 / ADENDA)", () => {
+  const { env } = makeEnv();
+  it("says the program tries to remove them, never that the text goes without them", () => {
+    const esPage = renderLegalPage("privacy", "es", env);
+    const enPage = renderLegalPage("privacy", "en", env);
+    expect(esPage).toContain("el programa intenta quitar tu nombre y tus datos de contacto (correo, teléfono, enlaces y usuarios), aunque no siempre lo consigue");
+    expect(enPage).toContain("the program tries to remove your name and contact details (email, phone, links and usernames), although it may not always succeed");
+    expect(esPage).not.toContain("sin tu nombre ni tus datos de contacto");
+    expect(enPage).not.toContain("without your name or contact details");
+    const sentence = (page: string, start: string) => page.slice(page.indexOf(start), page.indexOf("</p>", page.indexOf(start)));
+    for (const s of [sentence(esPage, "el programa intenta quitar"), sentence(enPage, "the program tries to remove")]) expect(s).not.toMatch(/garantiz|guarantee/i);
+  });
+});
+
