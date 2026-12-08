@@ -346,3 +346,16 @@ export function renewalChain(services: readonly { id: string; client: string; re
   return out;
 }
 
+/** «formulario de hace más de 6 meses: se pidió uno nuevo» (owner, DM-03): the Central's note on such a renewal. */
+export const FORM_TOO_OLD_NOTE = 'formulario de hace más de 6 meses: se pidió uno nuevo';
+
+/**
+ * The words after a plan's name in «Mis clientes» about its renewal and its form: « · renovación (usa el formulario
+ * anterior)» while it reuses the earlier form, « · renovación · formulario de hace más de 6 meses: se pidió uno nuevo»
+ * when that form was too old (DM-03), « · renovación» otherwise; nothing for a plan that renews none.
+ */
+export function renewalNote(s: { renewalOf?: string | null; reusesForm?: boolean; hasIntake: boolean; intakeAt?: number | null; formTooOld?: boolean }): string {
+  if (!s.renewalOf) return '';
+  if (s.formTooOld) return ` · renovación · ${FORM_TOO_OLD_NOTE}`;
+  return (s.reusesForm ?? (s.hasIntake && s.intakeAt == null)) ? ' · renovación (usa el formulario anterior)' : ' · renovación';
+}

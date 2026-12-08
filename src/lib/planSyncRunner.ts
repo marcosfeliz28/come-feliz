@@ -43,6 +43,11 @@ export function planRenewalKey(serviceId: string): string {
   return `planRenewal:${serviceId}`;
 }
 
+/** The kv key that says a renewal asked for a new form because the last one is more than 6 months old (DM-03). */
+export function planFormTooOldKey(serviceId: string): string {
+  return `planFormTooOld:${serviceId}`;
+}
+
 /**
  * The display labels of each plan, from the last sync: who attends it, whether it renews an earlier plan, and the date it
  * arrives at the latest (2 business days from `dueFrom`: its form, or the payment of a renewal that reuses the earlier form).
@@ -51,6 +56,8 @@ export async function saveServiceLabels(services: readonly ServerService[]): Pro
   for (const s of services) {
     if (s.coach) await kvSet(planCoachKey(s.id), s.coach);
     if (s.renewal === true) await kvSet(planRenewalKey(s.id), true);
+    if (s.formTooOld === true) await kvSet(planFormTooOldKey(s.id), true);
+    else if (s.formTooOld === false) await kvDelete(planFormTooOldKey(s.id));
     if (s.state === 'in_review' && typeof s.dueFrom === 'number') await kvSet(planDueKey(s.id), planDeliveryDate(s.dueFrom));
     // A renewal asked for its form again has no date until the new form arrives (a date from the old form would be wrong).
     if (s.state === 'form_pending' && s.dueFrom === null) await kvDelete(planDueKey(s.id));

@@ -42,6 +42,8 @@ export type ServerService = {
   dueFrom?: number | null;
   /** Display only: this plan renews an earlier one of the same line (so a form asked again says why). */
   renewal?: boolean;
+  /** Display only (DM-03): a renewal whose last form was more than 6 months old, so a new form is asked. */
+  formTooOld?: boolean;
 };
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -88,6 +90,7 @@ export function parseServerService(raw: unknown): ServerService | null {
     ...(maybeCoachId(s.coach) ? { coach: maybeCoachId(s.coach)! } : {}),
     ...(s.dueFrom === null || int(s.dueFrom, 1) ? { dueFrom: s.dueFrom as number | null } : {}),
     ...(typeof s.renewal === 'boolean' ? { renewal: s.renewal } : {}),
+    ...(typeof s.formTooOld === 'boolean' ? { formTooOld: s.formTooOld } : {}),
   };
 }
 

@@ -19,6 +19,7 @@ import {
   type ToolPurchase,
   targetDay,
 } from "./plans";
+import { intakeTooOld } from "../../../src/lib/planPolicy";
 
 export interface ServiceRow {
   id: string;
@@ -102,15 +103,48 @@ export async function recordToolPurchases(db: D1Database, appUserId: string, pur
 /** Most hops followed through renewal_of (a chain of renewals) before giving up. */
 const MAX_RENEWAL_HOPS = 24;
 
-/** The service whose health form a service uses: its own, or the one of the plan it renews (followed back). Null if none. */
-export async function intakeOwner(db: D1Database, serviceId: string): Promise<string | null> {
+/** The nearest form along a service's renewal chain (its own first), with when the client last sent it. Null if none. */
+async function chainIntake(db: D1Database, serviceId: string): Promise<{ owner: string; sentAt: number } | null> {
   let id: string | null = serviceId;
   for (let hop = 0; id && hop < MAX_RENEWAL_HOPS; hop++) {
-    if (await db.prepare("SELECT 1 AS one FROM plan_intakes WHERE service_id = ?").bind(id).first()) return id;
+    const form: { updated_at: number } | null = await db.prepare("SELECT updated_at FROM plan_intakes WHERE service_id = ?").bind(id).first<{ updated_at: number }>();
+    if (form) return { owner: id, sentAt: form.updated_at };
     const row: { renewal_of: string | null } | null = await db.prepare("SELECT renewal_of FROM plan_services WHERE id = ?").bind(id).first<{ renewal_of: string | null }>();
     id = row?.renewal_of ?? null;
   }
   return null;
+}
+
+/** When a service was paid: its purchase, or its creation if the purchase row is missing. */
+async function paidAt(db: D1Database, serviceId: string): Promise<number | null> {
+  const row = await db
+    .prepare("SELECT COALESCE(p.purchased_at, s.created_at) AS at FROM plan_services s LEFT JOIN plan_purchases p ON p.purchase_key = s.purchase_key WHERE s.id = ?")
+    .bind(serviceId)
+    .first<{ at: number }>();
+  return row?.at ?? null;
+}
+
+/**
+ * A renewal whose earlier form was more than INTAKE_REFRESH_MONTHS old when it was paid (owner, DM-03): it does not
+ * reuse that form; the client fills a new one. False for a service with its own form or with no earlier form at all.
+ */
+export async function renewalFormTooOld(db: D1Database, serviceId: string): Promise<boolean> {
+  const form = await chainIntake(db, serviceId);
+  if (!form || form.owner === serviceId) return false;
+  const at = await paidAt(db, serviceId);
+  return at !== null && intakeTooOld(form.sentAt, at);
+}
+
+/**
+ * The service whose health form a service uses: its own, or the one of the plan it renews (followed back). Null if none,
+ * or if that earlier form was more than INTAKE_REFRESH_MONTHS old when this renewal was paid (DM-03: a new one is asked).
+ */
+export async function intakeOwner(db: D1Database, serviceId: string): Promise<string | null> {
+  const form = await chainIntake(db, serviceId);
+  if (!form) return null;
+  if (form.owner === serviceId) return form.owner;
+  const at = await paidAt(db, serviceId);
+  return at !== null && intakeTooOld(form.sentAt, at) ? null : form.owner;
 }
 
 /**
@@ -163,8 +197,10 @@ const RENEWABLE_STATES = ["delivered", "active", "paused", "finished"];
 /**
  * The service a new plan purchase renews (owner, 7 Dec 2026; audit §7.14): the account's latest plan of the SAME line that
  * was delivered (running, paused or finished) and whose form can still be found. Null: not a renewal, the form is asked.
+ * `formTooOld` (owner, DM-03): that form was last sent more than INTAKE_REFRESH_MONTHS before `paidAt`, so the renewal
+ * keeps its link (it still continues that plan) but asks for a new form instead of reusing it.
  */
-async function renewalSource(db: D1Database, appUserId: string, product: string): Promise<string | null> {
+async function renewalSource(db: D1Database, appUserId: string, product: string, paidAt: number): Promise<{ id: string; formTooOld: boolean } | null> {
   const line = productInfo(product)?.line;
   if (!line) return null;
   const rows = (
@@ -179,7 +215,9 @@ async function renewalSource(db: D1Database, appUserId: string, product: string)
   ).results;
   for (const r of rows) {
     if (productInfo(r.product)?.line !== line) continue;
-    if (await intakeOwner(db, r.id)) return r.id;
+    if (!(await intakeOwner(db, r.id))) continue;
+    const form = await chainIntake(db, r.id);
+    return { id: r.id, formTooOld: form !== null && intakeTooOld(form.sentAt, paidAt) };
   }
   return null;
 }
@@ -226,8 +264,10 @@ export async function ensureServices(db: D1Database, appUserId: string, now: num
     if (info.kind === "guide") guideRound++;
     if (existing.has(p.purchase_key)) continue;
     const guide = info.kind === "guide";
-    // Re-buying the same plan line is a renewal: the earlier form is reused (not copied) and it goes straight to review.
-    const renews = guide ? null : await renewalSource(db, appUserId, p.product);
+    // Re-buying the same plan line is a renewal: the earlier form is reused (not copied) and it goes straight to review,
+    // unless that form is more than INTAKE_REFRESH_MONTHS old at the purchase (DM-03): then a new form is asked.
+    const renews = guide ? null : await renewalSource(db, appUserId, p.product, p.purchased_at);
+    const state = guide ? "assigned" : renews && !renews.formTooOld ? "in_review" : "form_pending";
     inserts.push(
       db
         .prepare(
@@ -235,7 +275,7 @@ export async function ensureServices(db: D1Database, appUserId: string, now: num
            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
            ON CONFLICT(purchase_key) DO NOTHING`,
         )
-        .bind(newServiceId(), appUserId, p.purchase_key, p.product, info.kind, guide ? "assigned" : renews ? "in_review" : "form_pending", guide ? guideRound : 1, guide ? GUIDE_TEMPLATE : null, now, now, renews),
+        .bind(newServiceId(), appUserId, p.purchase_key, p.product, info.kind, state, guide ? guideRound : 1, guide ? GUIDE_TEMPLATE : null, now, now, renews?.id ?? null),
     );
   }
   if (inserts.length > 0) await db.batch(inserts);

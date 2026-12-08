@@ -14,7 +14,7 @@ import { type PlanContent } from '../../../src/lib/planContent';
 import { LEGACY_TEMPLATE_DAYS, TEMPLATE_DAYS } from '../../../src/lib/guideTemplate';
 import { TIP_MAX_CHARS } from '../../../src/lib/guideTips';
 import { COACH_IDS, COACHES, coachIdOf, filterByCoach, isCoachFilter, type CoachFilter, type CoachId } from '../../../src/lib/coaches';
-import { auditLine, byUrgency, CHANGES_MAX, draftHasContent, draftToPlan, emptyDay, emptyDraft, groupServices, MEAL_NAMES as PLAN_MEALS, planProblem, refundedNote, planToDraft, productLabel, SERVICE_STATE_NAMES, todoCountdown, versionDraftToPlan, templateToDraft, type AuditEntryView, type DayDraft, type LibraryExercise, type PlanDraft } from '../todoPlans';
+import { auditLine, byUrgency, CHANGES_MAX, draftHasContent, draftToPlan, emptyDay, emptyDraft, groupServices, MEAL_NAMES as PLAN_MEALS, planProblem, refundedNote, planToDraft, productLabel, renewalNote, SERVICE_STATE_NAMES, todoCountdown, versionDraftToPlan, templateToDraft, type AuditEntryView, type DayDraft, type LibraryExercise, type PlanDraft } from '../todoPlans';
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 type Central = { invoke<T>(channel: string, ...args: unknown[]): Promise<Result<T>>; onChanged(fn: () => void): void };
@@ -946,7 +946,7 @@ async function challengePane(): Promise<HTMLElement> {
 
 /* ---------- planes por hacer: personalized plans to prepare (phase C, docs/FASE_C_PLAN_PERSONALIZADO.md) ---------- */
 
-type TodoService = { id: string; client: string; product: string; line?: string | null; state: string; weeks: number | null; createdAt: number; startDate: string | null; endDate?: string | null; hasIntake: boolean; intakeAt?: number | null; name: string | null; coach?: string; locale?: 'es' | 'en' | null; test?: boolean; renewalOf?: string | null; concurrent?: boolean; dueFrom?: number | null; reusesForm?: boolean };
+type TodoService = { id: string; client: string; product: string; line?: string | null; state: string; weeks: number | null; createdAt: number; startDate: string | null; endDate?: string | null; hasIntake: boolean; intakeAt?: number | null; name: string | null; coach?: string; locale?: 'es' | 'en' | null; test?: boolean; renewalOf?: string | null; concurrent?: boolean; dueFrom?: number | null; reusesForm?: boolean; formTooOld?: boolean };
 /** A client's reto or tool/photo purchase, read-only (retos and tools per client, migration 0023). */
 type ClientPurchaseRow = { client: string; name: string | null; kind: 'reto' | 'tool'; label: string; state: string | null; purchasedAt: number; refunded: boolean; test: boolean };
 let todoPurchases: ClientPurchaseRow[] = [];
@@ -1140,7 +1140,7 @@ function todoRow(s: TodoService): HTMLElement {
   const draft = !kept || s.state === 'refunded' ? '' : s.state === 'in_review' ? ' · borrador guardado' : kept.version !== undefined ? ` · borrador de la versión ${kept.version}` : '';
   const row = el('div', { class: 'msg wide todo-row', tabIndex: 0, role: 'button' },
     el('strong', { textContent: `${s.test ? '[Prueba] ' : ''}${s.name ?? shortId(s.client)}` }),
-    el('small', { class: 'muted', textContent: `${productLabel(s.product, s.weeks)}${s.renewalOf ? ((s.reusesForm ?? (s.hasIntake && s.intakeAt == null)) ? ' · renovación (usa el formulario anterior)' : ' · renovación') : ''} · ${date}${s.hasIntake ? '' : ' · sin formulario'}${draft} · atiende ${COACHES[coachIdOf(s.coach)].first}` }),
+    el('small', { class: 'muted', textContent: `${productLabel(s.product, s.weeks)}${renewalNote(s)} · ${date}${s.hasIntake || s.formTooOld ? '' : ' · sin formulario'}${draft} · atiende ${COACHES[coachIdOf(s.coach)].first}` }),
     dueLine(s),
     s.state === 'refunded' ? el('small', { class: 'muted', textContent: refundedNote(s.state, kept !== undefined) ?? '' }) : null,
     // Never two plans at once (audit E9): the server refuses to deliver this one while the other is open.

@@ -12,7 +12,7 @@ import i18n from '../../i18n';
 import { toBase64Url } from '../identity';
 import { planDeliveryDate, planDueKey } from '../planDelivery';
 import { parseServerService, serviceSignedText, verifyServiceSignature, type ServerService } from '../planSync';
-import { planRenewalKey, saveServiceLabels } from '../planSyncRunner';
+import { planFormTooOldKey, planRenewalKey, saveServiceLabels } from '../planSyncRunner';
 
 const mockKv = new Map<string, unknown>();
 jest.mock('../../db/repo', () => ({
@@ -97,6 +97,23 @@ describe('renewal countdown', () => {
     await saveServiceLabels([service({ state: 'in_review', dueFrom: form, renewal: true })]);
     // Friday after 18:00 → counts from Saturday → Tuesday 15.
     expect(mockKv.get(planDueKey('svc_renewal_123456'))).toBe('2026-12-15');
+  });
+});
+
+describe('DM-03: a renewal whose last form is more than 6 months old', () => {
+  it('the label is outside the signature, saved by the sync and cleared once it no longer applies', async () => {
+    const parsed = parseServerService({ ...service({ state: 'form_pending' }), dueFrom: null, renewal: true, formTooOld: true })!;
+    expect(parsed.formTooOld).toBe(true);
+    expect(verifyServiceSignature(ACCOUNT, parsed, publicKey)).toBe(true);
+    expect(parseServerService({ ...service(), formTooOld: 'sí' })!).not.toHaveProperty('formTooOld');
+    await saveServiceLabels([parsed]);
+    expect(mockKv.get(planFormTooOldKey('svc_renewal_123456'))).toBe(true);
+    expect(mockKv.has(planDueKey('svc_renewal_123456'))).toBe(false);
+    // The new form arrived: the server says false and the countdown starts from that form.
+    const form = Date.parse('2026-12-09T10:00:00-04:00');
+    await saveServiceLabels([service({ state: 'in_review', dueFrom: form, renewal: true, formTooOld: false })]);
+    expect(mockKv.has(planFormTooOldKey('svc_renewal_123456'))).toBe(false);
+    expect(mockKv.get(planDueKey('svc_renewal_123456'))).toBe('2026-12-11');
   });
 });
 

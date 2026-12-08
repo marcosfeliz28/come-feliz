@@ -313,6 +313,82 @@ describe("never two plans at once, and renewals", () => {
     expect(servicesOf(w.d1, A).find((s) => s.id === first)!.state).toBe("active");
   });
 
+  describe("DM-03: a form more than 6 months old is asked again (no time limit on keeping it)", () => {
+    const PAID = "2026-10-01T12:00:00Z";
+    /** A delivered plan of A (finished or running) with its own form last sent at `formAt`, or a renewal of `renewalOf` with none. */
+    function plan(w: ReturnType<typeof world>, o: { formAt?: number; renewalOf?: string; paidAt: number; state?: string }) {
+      const id = `svc-dm03-${rand(6)}`;
+      w.d1.execSql(
+        `INSERT INTO plan_purchases (purchase_key, app_user_id, product, store, sandbox, purchased_at, refunded_at, created_at) VALUES (?, ?, 'plan_4', 'app_store', 0, ?, NULL, ?)`,
+        `test:${id}`, A, o.paidAt, o.paidAt,
+      );
+      w.d1.execSql(
+        `INSERT INTO plan_services (id, app_user_id, purchase_key, product, kind, state, round, start_date, end_date, created_at, updated_at, renewal_of) VALUES (?, ?, ?, 'plan_4', 'plan', ?, 1, '2026-01-05', '2026-02-01', ?, ?, ?)`,
+        id, A, `test:${id}`, o.state ?? "finished", o.paidAt, o.paidAt, o.renewalOf ?? null,
+      );
+      if (o.formAt !== undefined) w.d1.execSql("INSERT INTO plan_intakes (service_id, box, created_at, updated_at) VALUES (?, ?, ?, ?)", id, JSON.stringify({ v: 1, ct: "VIEJO" }), o.formAt, o.formAt);
+      return id;
+    }
+
+    it("exactly 6 months old at the purchase is still reused; one moment older asks for a new form", async () => {
+      const ok = world();
+      const fresh = plan(ok, { formAt: Date.parse("2026-04-01T12:00:00Z"), paidAt: Date.parse("2026-03-30T12:00:00Z") });
+      ok.rc.state.purchases[A] = [{ product: "comefeliz_plan_4", date: PAID, txn: "dm03-ok" }];
+      const okSync = await sync(ok);
+      const okRenewal = servicesOf(ok.d1, A).find((s) => s.id !== fresh)!;
+      expect([okRenewal.state, okRenewal.renewal_of]).toEqual(["in_review", fresh]);
+      expect(okSync.json.services.find((s: any) => s.id === okRenewal.id)).toMatchObject({ renewal: true, formTooOld: false, dueFrom: Date.parse(PAID) });
+
+      const w = world();
+      const old = plan(w, { formAt: Date.parse("2026-04-01T11:59:59Z"), paidAt: Date.parse("2026-03-30T12:00:00Z") });
+      w.rc.state.purchases[A] = [{ product: "comefeliz_plan_4", date: PAID, txn: "dm03-old" }];
+      const synced = await sync(w);
+      const renewal = servicesOf(w.d1, A).find((s) => s.id !== old)!;
+      // Still a renewal of the same plan (it starts once that one ends), but it waits for a new form.
+      expect([renewal.state, renewal.renewal_of]).toEqual(["form_pending", old]);
+      expect(synced.json.services.find((s: any) => s.id === renewal.id)).toMatchObject({ state: "form_pending", renewal: true, formTooOld: true, dueFrom: null });
+      const list = await asCoach(handleCoachServices, "/v1/coach-app/services", w.env, {});
+      expect(list.json.services.find((s: any) => s.id === renewal.id)).toMatchObject({ state: "form_pending", hasIntake: false, reusesForm: false, dueFrom: null, formTooOld: true });
+      // The Central does not open the old form for it, and the old form is kept (no time limit): it is not deleted.
+      expect((await asCoach(handleCoachIntake, "/v1/coach-app/intake", w.env, { serviceId: renewal.id })).status).toBe(404);
+      expect(w.d1.query("SELECT service_id FROM plan_intakes")).toEqual([{ service_id: old }]);
+      // The new form arrives: the 2-business-day countdown starts from it and the note goes.
+      const arrived = NOW + 3_600_000;
+      w.d1.execSql("INSERT INTO plan_intakes (service_id, box, created_at, updated_at) VALUES (?, ?, ?, ?)", renewal.id, JSON.stringify({ v: 1, ct: "NUEVO" }), arrived, arrived);
+      w.d1.execSql("UPDATE plan_services SET state = 'in_review' WHERE id = ?", renewal.id);
+      const again = await asCoach(handleCoachServices, "/v1/coach-app/services", w.env, {});
+      expect(again.json.services.find((s: any) => s.id === renewal.id)).toMatchObject({ state: "in_review", hasIntake: true, intakeAt: arrived, dueFrom: arrived, formTooOld: false });
+      const resynced = await sync(w);
+      expect(resynced.json.services.find((s: any) => s.id === renewal.id)).toMatchObject({ formTooOld: false, dueFrom: arrived });
+    });
+
+    it("a chain A ← B ← C: the form lives on A; B reused it in time, C (7 months after it) asks for a new one", async () => {
+      const w = world();
+      const a = plan(w, { formAt: Date.parse("2026-03-01T12:00:00Z"), paidAt: Date.parse("2026-03-01T10:00:00Z") });
+      const b = plan(w, { renewalOf: a, paidAt: Date.parse("2026-06-01T12:00:00Z") });
+      w.rc.state.purchases[A] = [{ product: "comefeliz_plan_4", date: PAID, txn: "dm03-chain" }];
+      const synced = await sync(w);
+      const c = servicesOf(w.d1, A).find((s) => s.id !== a && s.id !== b)!;
+      expect([c.state, c.renewal_of]).toEqual(["form_pending", b]);
+      expect(synced.json.services.find((s: any) => s.id === c.id)).toMatchObject({ formTooOld: true, dueFrom: null });
+      // B keeps reusing A's form (it was 3 months old when B was paid).
+      const form = await asCoach(handleCoachIntake, "/v1/coach-app/intake", w.env, { serviceId: b });
+      expect([form.status, form.json.box]).toEqual([200, { v: 1, ct: "VIEJO" }]);
+    });
+
+    it("a renewal already «in review» is measured at its purchase, never by the clock: it is not sent back", async () => {
+      const w = world();
+      const first = plan(w, { formAt: Date.parse("2026-09-01T12:00:00Z"), paidAt: Date.parse("2026-09-01T10:00:00Z") });
+      w.rc.state.purchases[A] = [{ product: "comefeliz_plan_4", date: PAID, txn: "dm03-keep" }];
+      await sync(w);
+      const renewal = servicesOf(w.d1, A).find((s) => s.id !== first)!;
+      expect(renewal.state).toBe("in_review");
+      // The rule reads the purchase date, never the clock: a Central listing (which re-asks missing forms) leaves it alone.
+      const list = await asCoach(handleCoachServices, "/v1/coach-app/services", w.env, {});
+      expect(list.json.services.find((s: any) => s.id === renewal.id)).toMatchObject({ state: "in_review", reusesForm: true, formTooOld: false });
+    });
+  });
+
   it("another line bought while a plan runs: the Central refuses to deliver it with a clear message and flags it", async () => {
     const w = world();
     runningPlan(w);

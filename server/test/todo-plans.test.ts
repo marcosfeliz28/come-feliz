@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { CoachClient, createCoachKeys } from "../../coach-app/src/core";
-import { auditLine, byUrgency, CHANGES_MAX, cleanDraft, cleanDrafts, DRAFT_LIMITS, draftHasContent, draftToPlan, emptyDraft, groupServices, intakeLocale, planProblem, planToDraft, productLabel, refundedNote, renewalChain, SERVICE_STATE_NAMES, templateToDraft, todoCountdown, versionDraftToPlan, type PlanDraft } from "../../coach-app/src/todoPlans";
+import { auditLine, byUrgency, CHANGES_MAX, cleanDraft, cleanDrafts, DRAFT_LIMITS, draftHasContent, draftToPlan, emptyDraft, groupServices, intakeLocale, planProblem, planToDraft, productLabel, FORM_TOO_OLD_NOTE, refundedNote, renewalChain, renewalNote, SERVICE_STATE_NAMES, templateToDraft, todoCountdown, versionDraftToPlan, type PlanDraft } from "../../coach-app/src/todoPlans";
 import { canonicalOwnId, exerciseNameIndex } from "../../src/lib/ownExercises";
 import { PLAN_TEMPLATE_IDS, planTemplate, templatePart } from "../../src/lib/planTemplates";
 import { provisionalQuestions } from "../../src/lib/intakeQuestions";
@@ -407,3 +407,14 @@ describe("Planes por hacer: templates (point 50)", () => {
     expect(planToDraft(plan, 2).days[0]!.note).toBe("Nota del día");
   });
 });
+
+describe("DM-03: the Central's note on a renewal whose form was too old", () => {
+  it("says «formulario de hace más de 6 meses: se pidió uno nuevo» instead of «usa el formulario anterior»", () => {
+    expect(FORM_TOO_OLD_NOTE).toBe("formulario de hace más de 6 meses: se pidió uno nuevo");
+    expect(renewalNote({ renewalOf: "a", hasIntake: false, intakeAt: null, reusesForm: false, formTooOld: true })).toBe(" · renovación · formulario de hace más de 6 meses: se pidió uno nuevo");
+    expect(renewalNote({ renewalOf: "a", hasIntake: true, intakeAt: null, reusesForm: true })).toBe(" · renovación (usa el formulario anterior)");
+    expect(renewalNote({ renewalOf: "a", hasIntake: true, intakeAt: 5, reusesForm: false, formTooOld: false })).toBe(" · renovación");
+    expect(renewalNote({ renewalOf: null, hasIntake: false, formTooOld: true })).toBe("");
+  });
+});
+

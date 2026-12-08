@@ -156,6 +156,8 @@ export type CoachService = {
   dueFrom?: number | null;
   /** A renewal working from the earlier plan's form (it has none of its own). */
   reusesForm?: boolean;
+  /** DM-03: a renewal whose earlier form was more than 6 months old: a new form was asked (the client has not sent it yet). */
+  formTooOld?: boolean;
   /** The client has another plan open at the same time (not a renewal): the server refuses to deliver this one. */
   concurrent?: boolean;
 };

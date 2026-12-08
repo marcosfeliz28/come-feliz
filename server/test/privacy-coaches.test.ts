@@ -20,11 +20,16 @@ describe("privacy policy: both coaches can read chat, form and photos", () => {
     if (lang === "es") {
       expect(page).toContain("cualquiera de los dos puede leer tu chat, tus notas de voz y archivos, tu formulario de salud y las medidas y fotos de tu revisión semanal");
       expect(page).toContain("Formulario de salud:");
-      expect(page).toContain("Hoy no tiene un plazo de borrado automático");
+      // DM-03: no time limit, and a form more than 6 months old is asked again for a new plan or renewal.
+      expect(page).toContain("Se guarda sin límite de tiempo");
+      expect(page).toContain("tu último formulario tiene más de 6 meses, te pedimos uno nuevo");
+      expect(page).not.toContain("Hoy no tiene un plazo de borrado automático");
     } else {
       expect(page).toContain("either of them can read your chat, your voice notes and files, your health form and the measurements and photos of your weekly check-in");
       expect(page).toContain("Health form:");
-      expect(page).toContain("Today it has no automatic deletion period");
+      expect(page).toContain("It is kept with no time limit");
+      expect(page).toContain("your last form is more than 6 months old, we ask you for a new one");
+      expect(page).not.toContain("Today it has no automatic deletion period");
     }
   });
 });

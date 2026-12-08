@@ -142,7 +142,8 @@ const NOT_STARTED_PLAN_STATES: readonly string[] = ['paid', 'form_pending', 'in_
  * (the server cannot refuse a purchase that is already paid; the Central refuses to deliver a second one):
  *   - «other_line»: another plan line is still open (a Plan completo running and a Glúteos bought);
  *   - «not_started»: a plan of the same line is paid but not started yet;
- *   - null: nothing open, or the same line running (that is a renewal: same line, the form is not asked again).
+ *   - null: nothing open, or the same line running (that is a renewal: same line, the form is not asked again unless it is
+ *     more than 6 months old, DM-03).
  * Retos never conflict.
  */
 export function planConflict(product: ProductId, services: readonly { product: ProductId; state: string }[]): 'other_line' | 'not_started' | null {

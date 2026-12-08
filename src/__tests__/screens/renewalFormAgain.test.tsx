@@ -89,3 +89,15 @@ it('a renewal reusing the earlier form shows the delivery date the sync saved', 
   await mount();
   expect(texts()).toMatch(/Llega a más tardar el .*10/);
 });
+
+it('DM-03: a renewal whose last form is more than 6 months old asks for a new one and says why (not «se borraron»)', async () => {
+  mockState = 'form_pending';
+  mockKv.set('planRenewal:svc_renewal_1234', true);
+  mockKv.set('planFormTooOld:svc_renewal_1234', true);
+  await mount();
+  const text = texts();
+  expect(text).toContain(i18n.t('planStatus.formPending.formTooOld'));
+  expect(i18n.t('planStatus.formPending.formTooOld')).toContain('más de 6 meses');
+  expect(text).not.toContain(i18n.t('planStatus.formPending.renewalAgain'));
+  expect(text).toContain(i18n.t('planStatus.formPending.action'));
+});
