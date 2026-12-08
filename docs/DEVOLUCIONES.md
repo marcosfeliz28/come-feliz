@@ -50,7 +50,7 @@ confirmarla con el abogado.
 | Caso | Planes personalizados |
 |---|---|
 | Marcos ve que el plan no es adecuado | Todo, **sin que lo pida** |
-| El coach no manda el plan en 2 días laborables (lunes a viernes; los feriados cuentan) desde el formulario | Todo, **sin que lo pida** (lo decide la tienda) |
+| El coach no manda el plan en 2 días laborables (lunes a viernes; los feriados cuentan; después de las 18:00 cuenta desde el día siguiente) desde el formulario | Todo, **sin que lo pida** (lo decide la tienda) |
 
 La ficha promete la entrega en 2 días laborables; pasado ese plazo, el plan cuenta como entregado tarde
 (`src/lib/planDelivery.ts`, `deliveryDeadline` en `src/lib/refunds.ts`). Mientras tanto, como no se ha mandado nada, la persona también puede pedir
@@ -75,7 +75,9 @@ redondeado hacia abajo al centavo. Ejemplos:
 **Plazo de entrega:** cuenta desde que la persona envía el formulario, no desde el pago. Si nunca lo
 envía, el coach no llega tarde. Ejemplo: formulario el viernes 2, plazo hasta el martes 6 (2 días
 laborables), y tarde desde el miércoles 7. Los feriados sí cuentan como días laborables (dueño, 7 de
-diciembre de 2026).
+diciembre de 2026). Un formulario que llega a las 18:00 o después (hora dominicana) cuenta desde el día
+siguiente: el lunes a las 18:30 cuenta desde el martes y vence el jueves (dueño, 7 de diciembre de 2026;
+`src/lib/planDelivery.ts`, `formCountingDay`).
 
 **Cómo se pide:** primero **por correo** a Marcos (`BRAND.contactEmail` en la app y `CONTACT_EMAIL` en el
 servidor): **marcos.feliz@gmail.com** (dueño, 5 de octubre de 2026); y, como alternativa, **por WhatsApp**

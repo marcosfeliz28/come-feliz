@@ -31,7 +31,14 @@ lo decide, una cuenta vinculada con Apple o Google: ver «Cuenta vinculada (opci
 
 ## Productos, niveles y créditos
 
-Niveles (tiers): `free` < `basic` < `plus` < `coach`.
+**Catálogo vigente (7 dic 2026):** la fuente única es `src/lib/serviceCatalog.ts` y la tabla completa con los 10 SKU de
+planes, las herramientas (`comefeliz_macros_avanzada`, `comefeliz_rutina_avanzada`, `comefeliz_completa`; permisos
+`macros_avanzada` y `rutina_avanzada`) y el paquete `comefeliz_fotos_30` está en `docs/FASE_B.md`. Macros Avanzada y la
+Versión completa dan 10 créditos (un solo pool por cuenta); cada `comefeliz_fotos_30`, 30; los planes no dan fotos. Lo que
+sigue describe además los productos RETIRADOS (`comefeliz_basic`, `_plus`, `_coach`, `_coach_1m`, `comefeliz_fotos_100`):
+no se crean, pero el servidor los sigue leyendo para quien ya los tenga (datos de prueba).
+
+Niveles retirados (tiers): `free` < `basic` < `plus` < `coach`.
 
 Productos en RevenueCat (ids fijos):
 
@@ -908,6 +915,27 @@ Tablas (migración `0013_plans.sql`): `plan_purchases` (una por transacción, se
 `plan_services` (una por compra; al borrar queda como «borrado» con la época subida), `plan_events` (cada
 evento una vez, con el orden del servidor), `plan_marks` (estado actual de cada marca) y `plan_accounts`
 (época de la cuenta). Al eliminar la cuenta vinculada se borran sus marcas y eventos y sube su época.
+
+### Catálogo de diciembre de 2026: cupo, renovaciones y borrado sin cuenta
+
+- `POST /v1/plans/capacity { product, hold? }` → `{ serverTime, limit, used, full, resetsAt, held, limited }`. Cupo semanal
+  de planes nuevos (10 por defecto; lunes a domingo, hora dominicana; las compras de prueba no cuentan). Con `hold: true` y
+  cupo libre, reserva uno 30 minutos para ese cliente (`plan_slot_holds`, en una sola sentencia); la app no abre el pago si
+  `full`. Los retos no tienen cupo (`limited: false`). Al convertirse la compra en servicio, se libera la reserva.
+- `POST /v1/coach-app/plan-limit { limit? }` (Central, firmado) → `{ limit, usedThisWeek, resetsAt }`. Sin `limit`, lo lee;
+  con un entero 0–500, lo cambia (`coach_settings`).
+- `POST /v1/coach-app/services` añade `line`, `label`, `renewalOf`, `concurrent` a cada plan y `clientPurchases` (retos y
+  compras de herramientas/fotos por cliente, solo lectura; las de prueba solo con `includeTest`).
+- `POST /v1/coach-app/service-status` con `to: "delivered"` responde `409 plan_concurrent` si el cliente ya tiene otro plan
+  entregado o en curso que no es el que renueva. `POST /v1/plans/activate` responde `409 plan_running` si otro plan del
+  cliente está en curso o pausado (una renovación empieza al terminar el anterior).
+- Renovación: una compra de la misma línea con un plan anterior entregado (en curso, pausado o terminado) y con formulario
+  nace en `in_review` con `renewal_of`; `POST /v1/coach-app/intake` devuelve el formulario del plan que renueva.
+- `POST /v1/device/delete-data` (sesión de un teléfono SIN cuenta vinculada; no hace falta compra ni recibo) →
+  `{ deleted: true }`. Borra `ai_reports`, `push_tokens`, `entitlement_cache`, `plan_slot_holds` y, si los hubiera,
+  `chat_*` de ese id. Con cuenta vinculada: `409 account_linked` (se borra con `/v1/account/delete`). 5 por hora (`429`).
+  Se quedan, sin contenido, hasta caducar: contadores diarios de fotos (45 días; borrarlos reiniciaría el límite diario),
+  registro de peticiones de IA (2 días), marcas de sesión (1 día) y contadores por hora (48 h).
 
 ## Reportes de la foto con IA: `POST /v1/ai/report`
 

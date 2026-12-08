@@ -303,9 +303,15 @@ export async function handleAccountRevoke(request: Request, env: Env, deps: Acco
  * (lib/accounts.ts deviceDataStatements) in one batch. A linked account is refused with `account_linked`: its data goes with
  * POST /v1/account/delete (re-authentication), never through this route. Idempotent: nothing left → { deleted: true }.
  */
+/** Device data deletions allowed per app user id per clock hour. */
+export const DEVICE_DELETES_PER_HOUR = 5;
+
 export async function handleDeviceDataDelete(request: Request, env: Env, deps: AccountDeps = {}): Promise<Response> {
   const now = (deps.now ?? Date.now)();
   const session = await requireSessionIdentity(request, env, now);
+  if ((await reserveAttempt(env.DB, `device-delete:${session.appUserId}`, hourBucket(now), DEVICE_DELETES_PER_HOUR)) === null) {
+    throw rateLimited("device_delete");
+  }
   if (await env.DB.prepare("SELECT 1 AS one FROM accounts WHERE app_user_id = ?").bind(session.appUserId).first()) {
     throw new HttpError(409, "account_linked", "Este teléfono tiene una cuenta vinculada: bórrala en Ajustes › Cuenta.");
   }

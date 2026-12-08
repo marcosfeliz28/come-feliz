@@ -89,6 +89,7 @@ export function deliveryDeadline(formSentOn: string, workingDays = DELIVERY_WORK
   return day;
 }
 
+/** `formSentOn` is the day the form COUNTS from (planDelivery.ts formCountingDay: after 18:00, the next day). */
 export function isDeliveryLate(formSentOn: string | null | undefined, today: string): boolean {
   return !!formSentOn && today > deliveryDeadline(formSentOn);
 }

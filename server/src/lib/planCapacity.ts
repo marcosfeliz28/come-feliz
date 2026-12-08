@@ -84,15 +84,23 @@ export async function checkCapacity(db: D1Database, appUserId: string, product: 
   }
   await db.prepare("DELETE FROM plan_slot_holds WHERE expires_at <= ?").bind(now).run();
   const cap = await capacityFor(db, appUserId, now);
-  if (cap.full || !hold) return { ...cap, full: cap.full && !cap.held, limited: true };
-  await db
+  if (cap.held || cap.full || !hold) return { ...cap, full: cap.full && !cap.held, limited: true };
+  // One statement: the count and the insert cannot interleave with another buyer's (two buyers at limit − 1 never both
+  // get the last slot). Inserted only while plans this week + other live holds < limit.
+  const { start, end } = weekBounds(now);
+  const res = await db
     .prepare(
-      `INSERT INTO plan_slot_holds (app_user_id, product, created_at, expires_at) VALUES (?, ?, ?, ?)
+      `INSERT INTO plan_slot_holds (app_user_id, product, created_at, expires_at)
+       SELECT ?1, ?2, ?3, ?4
+        WHERE (SELECT COUNT(*) FROM plan_services s LEFT JOIN plan_purchases p ON p.purchase_key = s.purchase_key
+                WHERE s.kind = 'plan' AND s.created_at >= ?5 AND s.created_at < ?6 AND COALESCE(p.sandbox, 0) = 0)
+            + (SELECT COUNT(*) FROM plan_slot_holds WHERE expires_at > ?3 AND app_user_id <> ?1) < ?7
        ON CONFLICT(app_user_id) DO UPDATE SET product = excluded.product, expires_at = excluded.expires_at`,
     )
-    .bind(appUserId, product, now, now + HOLD_MS)
+    .bind(appUserId, product, now, now + HOLD_MS, start, end, cap.limit)
     .run();
-  return { ...cap, held: true, limited: true };
+  const held = (res.meta.changes ?? 0) > 0;
+  return { ...cap, used: held ? cap.used : Math.max(cap.used, cap.limit), full: !held, held, limited: true };
 }
 
 /** A purchase that became a service no longer needs its hold. */

@@ -14,6 +14,7 @@ import { applyReminders, reminderTexts } from './notifications';
 import { syncPlans } from './planSyncRunner';
 import { initPurchases, refreshPurchases } from './purchases';
 import { refreshAccessServices } from './accessServices';
+import { subscribeLinkedAccount } from './accountState';
 
 // The weekly check-in reminder (point 60) is planned with the others.
 setCheckinReminderSource(checkinReminderPlan);
@@ -47,6 +48,8 @@ export function useStartup(ready: boolean) {
     if (!ready) return;
     void refreshAccessServices();
     syncPlansInBackground();
+    // Linked, unlinked or switched account: the previous account's plans must stop granting at once.
+    return subscribeLinkedAccount(() => void refreshAccessServices());
   }, [ready]);
 
   // «Arma tu plato»: the plate that was being put together when the app was closed.

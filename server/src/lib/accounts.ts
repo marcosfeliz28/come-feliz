@@ -336,17 +336,17 @@ export async function cleanupAccounts(db: D1Database, now: number = Date.now()):
 
 /**
  * What the server holds for an app user id that is NOT a linked account (a free user, no purchase receipt needed): the AI
- * photo reports (reason, note, what the app showed), the notifications token, the cached RevenueCat answer, the daily photo
- * counters, a held plan slot and, if any, chat keys/messages. Plans, chat and purchases need a linked account, so none of
- * those exist for such an id; the AI request ledger (2 days), session timestamps (1 day) and hourly attempt counters
- * (48 h) carry no content and expire on their own (lib/usage.ts RETENTION).
+ * photo reports (reason, note, what the app showed), the notifications token, the cached RevenueCat answer, a held plan
+ * slot and, if any, chat keys/messages. Plans, chat and purchases need a linked account, so none of those exist for such an
+ * id. Kept on purpose, with no content, until they expire (lib/usage.ts RETENTION): the daily photo counters (45 days;
+ * deleting them would reset the daily photo limit), the AI request ledger (2 days), session timestamps (1 day) and hourly
+ * attempt counters (48 h).
  */
 export function deviceDataStatements(db: D1Database, appUserId: string): D1PreparedStatement[] {
   return [
     db.prepare("DELETE FROM ai_reports WHERE app_user_id = ?").bind(appUserId),
     db.prepare("DELETE FROM push_tokens WHERE app_user_id = ?").bind(appUserId),
     db.prepare("DELETE FROM entitlement_cache WHERE app_user_id = ? OR canonical_id = ?").bind(appUserId, appUserId),
-    db.prepare("DELETE FROM usage WHERE usage_key = ?").bind(`rc:${appUserId}`),
     db.prepare("DELETE FROM plan_slot_holds WHERE app_user_id = ?").bind(appUserId),
     db.prepare("DELETE FROM chat_file_parts WHERE file_id IN (SELECT id FROM chat_files WHERE app_user_id = ?)").bind(appUserId),
     db.prepare("DELETE FROM chat_files WHERE app_user_id = ?").bind(appUserId),

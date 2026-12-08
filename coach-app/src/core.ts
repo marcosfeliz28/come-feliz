@@ -365,13 +365,15 @@ export class CoachClient {
 
   /**
    * The health form of a purchase, opened with the client's key (the sender). `ok: false` when it does not open, or
-   * when it belongs to another purchase: the server cannot read it, and neither should the window.
+   * when it belongs to another purchase: the server cannot read it, and neither should the window. A renewal has no form
+   * of its own: it reuses the form of the plan it renews, so `formOf` lists the purchases whose form is accepted (this one
+   * first, then the plans it renews, as the services list says: never chosen by the server).
    */
-  async intake(serviceId: string, clientKey: string): Promise<{ ok: true; form: IntakePayload; updatedAt: number } | { ok: false }> {
+  async intake(serviceId: string, clientKey: string, formOf: readonly string[] = [serviceId]): Promise<{ ok: true; form: IntakePayload; updatedAt: number } | { ok: false }> {
     const res = await this.request<{ box: SealedBox; updatedAt: number }>('/v1/coach-app/intake', { serviceId });
     try {
       const form = parseIntake(JSON.parse(new TextDecoder().decode(open(res.box, this.keys.box, clientKey))));
-      return form.serviceId === serviceId ? { ok: true, form, updatedAt: res.updatedAt } : { ok: false };
+      return formOf.includes(form.serviceId) ? { ok: true, form, updatedAt: res.updatedAt } : { ok: false };
     } catch {
       return { ok: false };
     }

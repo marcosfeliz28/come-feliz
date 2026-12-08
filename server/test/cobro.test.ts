@@ -376,10 +376,16 @@ describe("deleting a free phone's data (no account, no purchase)", () => {
     const res = await asApp(handleDeviceDataDelete, w.env, {}, { as: FREE });
     expect(res).toEqual({ status: 200, json: { deleted: true } });
     expect(w.d1.query("SELECT app_user_id FROM ai_reports")).toEqual([{ app_user_id: "cf_someone_else" }]);
-    for (const t of ["push_tokens", "usage", "entitlement_cache"]) expect(w.d1.query(`SELECT * FROM ${t}`)).toEqual([]);
+    for (const t of ["push_tokens", "entitlement_cache"]) expect(w.d1.query(`SELECT * FROM ${t}`)).toEqual([]);
+    // The daily photo counters stay (no content; 45 days): deleting them would reset the daily photo limit.
+    expect(w.d1.query("SELECT count FROM usage WHERE usage_key = ?", `rc:${FREE}`)).toEqual([{ count: 3 }]);
     // Again: nothing left, still fine.
     expect((await asApp(handleDeviceDataDelete, w.env, {}, { as: FREE })).status).toBe(200);
     const linked = await asApp(handleDeviceDataDelete, w.env, {}, { as: A });
     expect([linked.status, linked.json.error]).toEqual([409, "account_linked"]);
+    // Rate limited: 5 per hour per id.
+    const answers = [];
+    for (let i = 0; i < 4; i++) answers.push((await asApp(handleDeviceDataDelete, w.env, {}, { as: FREE })).status);
+    expect(answers).toEqual([200, 200, 200, 429]);
   });
 });

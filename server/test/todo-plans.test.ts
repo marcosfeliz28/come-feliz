@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { CoachClient, createCoachKeys } from "../../coach-app/src/core";
-import { byUrgency, CHANGES_MAX, cleanDraft, cleanDrafts, DRAFT_LIMITS, draftHasContent, draftToPlan, emptyDraft, groupServices, intakeLocale, planProblem, planToDraft, productLabel, templateToDraft, todoCountdown, versionDraftToPlan, type PlanDraft } from "../../coach-app/src/todoPlans";
+import { byUrgency, CHANGES_MAX, cleanDraft, cleanDrafts, DRAFT_LIMITS, draftHasContent, draftToPlan, emptyDraft, groupServices, intakeLocale, planProblem, planToDraft, productLabel, renewalChain, templateToDraft, todoCountdown, versionDraftToPlan, type PlanDraft } from "../../coach-app/src/todoPlans";
 import { canonicalOwnId, exerciseNameIndex } from "../../src/lib/ownExercises";
 import { PLAN_TEMPLATE_IDS, planTemplate } from "../../src/lib/planTemplates";
 import { provisionalQuestions } from "../../src/lib/intakeQuestions";
@@ -131,6 +131,21 @@ describe("Planes por hacer: the coach client", () => {
     const stranger = generateBoxKeys(random);
     expect(await clientWith({ box, updatedAt: 5 }).intake(serviceId, stranger.publicKey)).toEqual({ ok: false });
     expect(await clientWith({ box, updatedAt: 5 }).intake("otro-servicio-9", clientBox.publicKey)).toEqual({ ok: false });
+  });
+
+  it("a renewal opens the form of the plan it renews (the chain comes from the services list, never from the server)", async () => {
+    const box = seal(new TextEncoder().encode(JSON.stringify(payload)), clientBox, [coach.box.publicKey, clientBox.publicKey], random);
+    const list = [
+      { id: serviceId, client: "c1", renewalOf: null },
+      { id: "svc-renew-2", client: "c1", renewalOf: serviceId },
+      { id: "svc-renew-3", client: "c1", renewalOf: "svc-renew-2" },
+      { id: "svc-other-c2", client: "c2", renewalOf: serviceId },
+    ];
+    expect(renewalChain(list, "svc-renew-3")).toEqual(["svc-renew-3", "svc-renew-2", serviceId]);
+    // Another client's service never borrows this form.
+    expect(renewalChain(list, "svc-other-c2")).toEqual(["svc-other-c2"]);
+    expect(await clientWith({ box, updatedAt: 5 }).intake("svc-renew-3", clientBox.publicKey, renewalChain(list, "svc-renew-3"))).toEqual({ ok: true, form: payload, updatedAt: 5 });
+    expect(await clientWith({ box, updatedAt: 5 }).intake("svc-other-c2", clientBox.publicKey, renewalChain(list, "svc-other-c2"))).toEqual({ ok: false });
   });
 
   it("sends the plan with the purchase id and kind full, sealed for the client", async () => {

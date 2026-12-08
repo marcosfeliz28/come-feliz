@@ -21,7 +21,7 @@ import { EXERCISES, exampleTemplate, templateCatalog } from '../../src/lib/guide
 import { extendLegacyTemplate, parseGuideTemplate } from '../../src/lib/guideTemplate';
 import { cleanByClient, cleanNote, cleanReplies, cleanTags, DEFAULT_REPLIES, isClientId, needsAttention } from './clientCare';
 import { checkClientKey, ClientKeyChanged, CoachClient, createCoachKeys, DEFAULT_SERVER, parseCoachKeys, publicKeys, samePlanApartFromPdf, ServerError, type ClientKeyBook, type ClientKeyChange, type CoachKeys, type CoachService } from './core';
-import { cleanDraft, cleanDrafts, draftHasContent, DRAFT_LIMITS, intakeLocale, planProblem, type PlanDraft } from './todoPlans';
+import { cleanDraft, cleanDrafts, draftHasContent, DRAFT_LIMITS, intakeLocale, planProblem, renewalChain, type PlanDraft } from './todoPlans';
 import { provisionalQuestions } from '../../src/lib/intakeQuestions';
 import { cleanAssistant, DEFAULT_ASSISTANT, type AssistantSettings } from './assistant';
 import { assistantApi, autoRound, type AssistantHost } from './assistantMain';
@@ -170,7 +170,7 @@ async function plansOnly<T>(fn: () => Promise<T>): Promise<T> {
 }
 
 /** A purchase, and the chat key of its client (the key its plan and form are sealed for). */
-async function serviceWithKey(serviceId: string): Promise<{ service: CoachService; clientKey: string }> {
+async function serviceWithKey(serviceId: string): Promise<{ service: CoachService; clientKey: string; formOf: string[] }> {
   // Test purchases included: Marcos may open one he chose to show («Mostrar compras de prueba»).
   const { services } = await needClient().services({ includeTest: true });
   const service = services.find((s) => s.id === serviceId);
@@ -179,7 +179,7 @@ async function serviceWithKey(serviceId: string): Promise<{ service: CoachServic
   const thread = threads.find((t) => t.client === service.client);
   if (!thread) throw new Error('No encontramos la llave de chat de este cliente. Pídele que abra el chat de la app una vez.');
   // The form is opened and the plan sealed only with the key this PC trusts for the client (audit B1).
-  return { service, clientKey: await needClient().trustClientKey(service.client, thread.clientKey) };
+  return { service, clientKey: await needClient().trustClientKey(service.client, thread.clientKey), formOf: renewalChain(services, serviceId) };
 }
 
 const assistantHost: AssistantHost = {
@@ -597,8 +597,8 @@ function registerIpc(): void {
   handle('services:intake', (serviceId: unknown) =>
     plansOnly(async () => {
       if (!isServiceId(serviceId)) throw new Error('Plan no válido.');
-      const { clientKey } = await serviceWithKey(serviceId);
-      const res = await needClient().intake(serviceId, clientKey);
+      const { clientKey, formOf } = await serviceWithKey(serviceId);
+      const res = await needClient().intake(serviceId, clientKey, formOf);
       if (!res.ok) throw new Error('No se pudo abrir el formulario de este cliente.');
       // The language the client filled it in: the plan PDF's default when the server does not know the phone's (point 53).
       return { form: res.form, updatedAt: res.updatedAt, locale: intakeLocale(res.form.items, { es: provisionalQuestions('es'), en: provisionalQuestions('en') }) };

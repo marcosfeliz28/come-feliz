@@ -317,7 +317,7 @@ function supportEs(c: Ctx): string {
 <p>En la app: Ajustes → «Eliminar cuenta vinculada». Sin la app: mira <a href="/delete-account">Borrar tu cuenta</a>.</p>
 
 <h3>¿Cómo restauro mis compras?</h3>
-<p>Abre la app → Ajustes → «Ver planes» → «Versión completa» → «Restaurar compras». Usa la misma cuenta de Apple o Google con la que compraste. Tus retos y planes se recuperan al iniciar sesión con tu cuenta de Apple o Google en Ajustes.</p>
+<p>Abre la app → Ajustes → «Ver planes» (pantalla «Versión completa») → «Restaurar compras». Usa la misma cuenta de Apple o Google con la que compraste. Tus retos y planes se recuperan al iniciar sesión con tu cuenta de Apple o Google en Ajustes.</p>
 
 <h3>¿Puedo canjear un código?</h3>
 <p>La versión de la tienda no canjea códigos: todo se compra dentro de la app. Si tienes un código oficial de Apple o de Google de una versión de prueba, puedes canjearlo directamente en la tienda:</p>
@@ -354,7 +354,7 @@ function supportEn(c: Ctx): string {
 <p>In the app: Settings → "Delete linked account". Without the app: see <a href="/delete-account?lang=en">Delete your account</a>.</p>
 
 <h3>How do I restore my purchases?</h3>
-<p>Open the app → Settings → "See plans" → "Full version" → "Restore purchases". Use the same Apple or Google account you bought with. Your challenges and plans come back when you sign in with your Apple or Google account in Settings.</p>
+<p>Open the app → Settings → "See plans" (the "Full version" screen) → "Restore purchases". Use the same Apple or Google account you bought with. Your challenges and plans come back when you sign in with your Apple or Google account in Settings.</p>
 
 <h3>Can I redeem a code?</h3>
 <p>The store version does not redeem codes: everything is bought inside the app. If you have an official Apple or Google code from a test version, you can redeem it directly in the store:</p>

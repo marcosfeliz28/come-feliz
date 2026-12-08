@@ -536,8 +536,6 @@ export const es = {
     nextDay: 'Día siguiente',
     emptyMeal: 'Toca + para añadir',
     addTo: 'Añadir a {{meal}}',
-    historyLockedTitle: 'Historial completo',
-    historyLocked: 'Con el plan gratis ves los últimos 7 días. El plan Básico te da todo tu historial.',
     water: 'Agua',
     glasses: '{{count}} vasos',
     waterOf: '{{current}} de {{goal}} L',
@@ -1081,7 +1079,7 @@ export const es = {
     errors: {
       daily_limit: 'Llegaste al límite de {{limit}} fotos por día. Vuelve mañana.',
       no_credits: 'Ya usaste todas tus fotos con IA. Compra un paquete de 30 fotos para seguir.',
-      not_entitled: 'Tu plan no incluye la foto con IA.',
+      not_entitled: 'No te quedan fotos con IA. Macros Avanzada incluye 10, y puedes comprar un paquete de fotos.',
       network: 'Sin conexión. Intenta de nuevo.',
       not_configured: 'El servidor todavía no está configurado.',
       image_too_large: 'La foto es demasiado grande.',

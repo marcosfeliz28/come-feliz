@@ -538,8 +538,6 @@ export const en: Translation = {
     nextDay: 'Next day',
     emptyMeal: 'Tap + to add',
     addTo: 'Add to {{meal}}',
-    historyLockedTitle: 'Full history',
-    historyLocked: 'The free plan shows the last 7 days. The Basic plan unlocks your full history.',
     water: 'Water',
     glasses: '{{count}} glasses',
     waterOf: '{{current}} of {{goal}} L',
@@ -1083,7 +1081,7 @@ export const en: Translation = {
     errors: {
       daily_limit: 'You reached the limit of {{limit}} photos per day. Come back tomorrow.',
       no_credits: 'You’ve used all your AI photos. Buy a pack of 30 photos to keep going.',
-      not_entitled: 'Your plan doesn’t include AI photos.',
+      not_entitled: 'You have no AI photos left. Advanced Macros includes 10, and you can buy a photo pack.',
       network: 'No connection. Try again.',
       not_configured: 'The server isn’t configured yet.',
       image_too_large: 'The photo is too large.',

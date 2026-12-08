@@ -165,6 +165,9 @@ export async function handleCoachServices(request: Request, env: Env, deps: Chat
   }
   const concurrent = (r: { id: string; client: string; renewalOf: string | null; state: string }) =>
     OPEN_PLAN_STATES.includes(r.state) && (open.get(r.client) ?? []).some((o) => o.id !== r.id && o.id !== r.renewalOf && o.renewalOf !== r.id);
+  // A renewal uses the form of the plan it renews; if that plan's data was deleted, it has none («sin formulario»).
+  const renewalForm = new Map<string, boolean>();
+  for (const r of results) if (r.renewalOf !== null && r.intakeAt === null) renewalForm.set(r.id, (await intakeOwner(env.DB, r.id)) !== null);
   return json({
     services: results.map((r) => ({
       id: r.id,
@@ -181,7 +184,7 @@ export async function handleCoachServices(request: Request, env: Env, deps: Chat
       startDate: r.startDate,
       endDate: r.endDate,
       // A renewal reuses the form of the plan it renews (no new form, no new 2-day countdown from a form).
-      hasIntake: r.intakeAt !== null || r.renewalOf !== null,
+      hasIntake: r.intakeAt !== null || renewalForm.get(r.id) === true,
       intakeAt: r.intakeAt,
       coach: coachIdOf(r.coach),
       locale: r.locale === "en" || r.locale === "es" ? r.locale : null,

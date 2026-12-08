@@ -276,3 +276,22 @@ export function intakeLocale(items: readonly { pregunta: string }[], catalogs: R
   const en = hits('en');
   return es === en ? null : es > en ? 'es' : 'en';
 }
+
+/**
+ * The purchases whose health form a service may use: itself, then the plans it renews (same client), from the services
+ * list. A renewal reuses the earlier form (migration 0023); the chain is cut at a loop or another client's service.
+ */
+export function renewalChain(services: readonly { id: string; client: string; renewalOf?: string | null }[], serviceId: string): string[] {
+  const byId = new Map(services.map((s) => [s.id, s]));
+  const start = byId.get(serviceId);
+  const out = [serviceId];
+  let next = start?.renewalOf ?? null;
+  while (next && !out.includes(next) && out.length < 24) {
+    const prev = byId.get(next);
+    if (!prev || prev.client !== start?.client) break;
+    out.push(next);
+    next = prev.renewalOf ?? null;
+  }
+  return out;
+}
+
