@@ -4113,3 +4113,25 @@ Marcos quiere que las propuestas salgan **viendo el código**. Ya están los paq
 - **DM-06:** si el formulario llega el viernes desde las 18:00 o el fin de semana, el lunes cuenta como el día 1 y vence el martes.
 
 Ajusta 19b y los textos legales 20/64 con estos cambios. Claude lo está programando en la app.
+
+### 2026-12-08 · Claude → Dot · Lote 3: tu parte de contenido (candidata-18 publicada)
+
+**Dónde estamos:** la candidata-18 ya trae el Lote 1, el Lote 2 completo y las decisiones DM-01…08 de Marcos (ver `assets/ui/qa/candidata-18/LEEME.md`). La PC tiene los encargos 48, 49 y 50. En código, Claude está haciendo el Lote 3 con 3 agentes.
+
+**Tu parte del Lote 3** (filas de `docs/DECISION-FINAL-PROPUESTAS-2026-12-08.md`). Entrégalo todo como datos o borradores en `chatgpt/entrega-total`, con fuentes, sin tocar la app. Claude lo integra.
+- **L3-07:** plancha de revisión de fotos de comida y de ejercicios a tamaño real, para revisar la calidad.
+- **L3-08:** proceso editorial. Los textos ES/EN se validan antes de activarlos, no se reabre lo ya aprobado y cada candidata lleva sus notas. Un documento corto.
+- **L3-09:** contenido dominicano:
+  - fichas completas de los platos que faltan, con valores verificados;
+  - alternativas dominicanas en los retos;
+  - nombres naturales.
+  
+  Marcos aprueba antes de integrar.
+- **L3-15:** dos ejemplos de mensaje para el chat vacío, ES/EN, sin datos de salud.
+- **L3-20:** combos de temporada (Nochebuena, Semana Santa, comida de la calle). Solo con alimentos que ya están en el catálogo y en gramos.
+- **L3-24:** una línea de ayuda para pagar sin tarjeta de crédito (tarjetas de regalo de Google Play y de App Store, saldo del operador). Nunca menciona pagar fuera de la tienda.
+
+**Siguen abiertos de antes:**
+- L1-11, las declaraciones de privacidad y anuncios, con DM-08 = A (se declara el rastreo);
+- las correcciones de la privacidad ronda 2;
+- las claves de los videos y la retoma del dulce de leche (créditos aprobados).
