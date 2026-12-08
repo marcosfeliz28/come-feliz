@@ -8,9 +8,9 @@ Sigue tus puntos aprobados 1–90. Aquí van los **95 trabajos aprobados** de la
   - 91–100 Puerta 1A
   - 101–107 Puerta 1B
   - 108–111 Tanda 2, los que no bloquean
-  - 112–135 resto del Lote 2 (son 24 puntos)
-  - 136–185 Lote 3
-  - 186–193 tus decisiones
+  - 112–134 resto del Lote 2 (son 24 puntos)
+  - 135–184 Lote 3
+  - 185–192 tus decisiones
 - Cada número lleva al lado su código de la decisión, por ejemplo «95 (L1-09)».
 - **Estado al 8 de diciembre de 2026.**
   - Ramas: wt/cand11 `f27286ed`, wt/lote3a `567cbda3`, wt/lote3b `81c6604a`, wt/cont3 `161cef9d`.
@@ -54,7 +54,7 @@ Identificado → Programado (en rama) → Unido (en wt/cand11) → Publicado en 
 - **144:** tu visto bueno a las fichas dominicanas (domplines y demás) y a las alternativas de los retos.
 - **153:** el mínimo y el máximo de la porción del reto.
 - **154:** los gramos de «un chin», «un puñito» y «un pote».
-- Tus 8 decisiones (186–193) ya están respondidas: no queda ninguna pendiente.
+- Tus 8 decisiones (185–192) ya están respondidas: no queda ninguna pendiente.
 
 ## Puerta 1A · antes de publicar la 1.0 (91–100)
 
@@ -93,7 +93,7 @@ Identificado → Programado (en rama) → Unido (en wt/cand11) → Publicado en 
 | **110** | L1-15 | A veces se pierde el primer toque después de desplazar en Suplementos | CL-011 | Pendiente: pedido a la PC en el encargo 49 | PC prueba, luego Claude código | — | Identificado |
 | **111** | L3-51 | La gráfica de peso de 30 y 90 días quedaba con candado (el peso es gratis) | CL-003 | Hecho. Falta verlo en el ZTE (encargo 49) | Claude código | 5d2e9157, 98e56198 (wt/lote1) | Publicado en candidata-17 |
 
-## Tanda 2 · resto del Lote 2 (112–135)
+## Tanda 2 · resto del Lote 2 (112–134)
 
 | # | ID | Qué se identificó | Propuestas de origen | Qué se hizo | Quién | Commit(s) o rama | Etapa |
 |---|---|---|---|---|---|---|---|
@@ -120,75 +120,75 @@ Identificado → Programado (en rama) → Unido (en wt/cand11) → Publicado en 
 | **132** | L2-22 | No había guía para cambiar de teléfono sin perder nada | CL-010 | Hecho: 4 pasos con su estado | Claude código | 451d5db1 (wt/lote2a) | Publicado en candidata-18 |
 | **133** | L2-23 | Hoy no mostraba el día del reto | CL-001 | Hecho: tarjeta «Día N de tu reto» | Claude código | 92511914 (wt/lote2a) | Publicado en candidata-18 |
 | **134** | L2-24 | El editor de la Central no avisaba de ejercicios sin video y admitía 16 semanas | CL-030 · CL-032 | Hecho: aviso y máximo de 12 semanas en planes nuevos | Claude código | d3f73ae7 (wt/lote2b) | Publicado en candidata-18 |
-| **135** | L2-25 | No había un documento de fases de lanzamiento con marcha atrás | DS-006 · DS-022 | Hecho | Claude código | 6360361b (wt/lote2b) | Publicado en candidata-18 |
+| **193** | L2-25 | No había un documento de fases de lanzamiento con marcha atrás | DS-006 · DS-022 | Hecho | Claude código | 6360361b (wt/lote2b) | Publicado en candidata-18 |
 
-## Tanda 3 · Lote 3 (136–185)
-
-| # | ID | Qué se identificó | Propuestas de origen | Qué se hizo | Quién | Commit(s) o rama | Etapa |
-|---|---|---|---|---|---|---|---|
-| **136** | L3-01 | No se ve si el arroz, las habichuelas o los víveres son crudos o cocidos | GPT-011 | Hecho | Claude código | wt/lote3a | Programado (en rama) |
-| **137** | L3-02 | Cambiar la meta recalculaba semanas ya cerradas | GPT-014 | Hecho | Claude código | wt/lote3a | Programado (en rama) |
-| **138** | L3-03 | Récords no decía «por lado» en ejercicios de un lado | GPT-017 | Hecho | Claude código | wt/lote3a | Programado (en rama) |
-| **139** | L3-04 | Las fuentes de suplementos no muestran la fecha de revisión | GPT-027 · DS-081 · CL-092 | Hecho | Claude código | wt/lote3a | Programado (en rama) |
-| **140** | L3-05 | No se ve cuándo toca el próximo ajuste de 28 días | GPT-045 · GEM-050 · DS-044 | Hecho (28 días, por DM-05) | Claude código | wt/lote3b | Programado (en rama) |
-| **141** | L3-06 | Falta una lista de medios nuevos con su huella y quién los aprobó | GPT-093 · DS-099 | Pendiente | Claude código | — | Identificado |
-| **142** | L3-07 | Las fotos se aprobaban sin verlas a tamaño real (64 px) | GPT-096 | Plancha y proceso de Dot aceptados. Falta actualizar 4 estados | Dot contenido | 2667dd7d (chatgpt/entrega-total) | Programado (en rama) |
-| **143** | L3-08 | Faltaba un proceso editorial para textos ES/EN y notas por candidata | GPT-100 · GEM-092 · DS-098 | Proceso de Dot aceptado | Dot contenido + Claude código | af2823d5 (chatgpt/entrega-total) | Listo |
-| **144** | L3-09 | Faltan platos dominicanos (yaroa, domplines, chenchén, lerenes) y alternativas en los retos | GPT-092 · GPT-094 · GEM-088 · CL-089 | Dot lo entregó. La revisión pidió correcciones. Las fichas esperan tu visto bueno | Dot contenido + Marcos | 2ba07546 (chatgpt/entrega-total) | Espera a Marcos |
-| **145** | L3-10 | No había prueba de los campos ES/EN de cada ficha de suplemento | GEM-027 | Hecho | Claude código | wt/lote3a | Programado (en rama) |
-| **146** | L3-11 | Las fotos del chequeo no dicen el ángulo | GEM-031 | Hecho: frente, lado o espalda, opcional | Claude código | wt/lote3a | Programado (en rama) |
-| **147** | L3-12 | Solo se exportaba el diario | GEM-034 · DS-085 · CL-066 · CL-067 | Hecho: peso, medidas, series y fotos | Claude código | wt/lote3a | Programado (en rama) |
-| **148** | L3-13 | No había prueba automática de contraste de colores | GEM-080 | Hecho | Claude código | wt/lote3a | Programado (en rama) |
-| **149** | L3-14 | Faltaba un «¿Qué es esto?» corto en Macros | GEM-090 | Hecho | Claude código | wt/lote3a | Programado (en rama) |
-| **150** | L3-15 | El chat vacío no daba ejemplos de pregunta | GEM-093 | Texto de Dot aceptado e integrado | Dot contenido + Claude código | 2e402538 (Dot); wt/cont3 | Programado (en rama) |
-| **151** | L3-16 | El semáforo sin datos era una tarjeta de color vacía | DS-073 | Hecho: una línea con el motivo | Claude código | wt/lote3a | Programado (en rama) |
-| **152** | L3-17 | La bienvenida no ofrecía recordatorios | CL-005 | Hecho: paso opcional | Claude código | wt/lote3a | Programado (en rama) |
-| **153** | L3-18 | La porción del reto no se adapta a la meta de la persona | CL-006 | Pendiente: faltan el mínimo y el máximo | Claude código + Marcos | — | Espera a Marcos |
-| **154** | L3-19 | La voz no entiende «un chin», «un puñito», «un pote» | CL-007 | Pendiente: faltan los gramos | Claude código + Marcos | — | Espera a Marcos |
-| **155** | L3-20 | Faltan combos de temporada (Nochebuena, Semana Santa, comida de la calle) | CL-008 | Combos de Dot aceptados e integrados. El destacado por fecha queda aparte | Dot contenido + Claude código | cc282d40 (Dot); wt/cont3 | Programado (en rama) |
-| **156** | L3-21 | No hay aviso antes del final del plan | CL-019 | Hecho: 5 días antes, una vez | Claude código | wt/lote3b | Programado (en rama) |
-| **157** | L3-22 | Sin cupo, no hay forma de que te avisen | CL-020 | Hecho: «Avísame el lunes», sin prometer cupo | Claude código | wt/lote3b | Programado (en rama) |
-| **158** | L3-23 | Al terminar el reto no hay resumen ni paso siguiente | CL-021 | Hecho | Claude código | wt/lote3b | Programado (en rama) |
-| **159** | L3-24 | Falta una línea de ayuda para pagar sin tarjeta de crédito | CL-025 | Borrador de Dot. La revisión pidió una línea por tienda | Dot contenido + Marcos | 36c3fb12 (chatgpt/entrega-total) | Identificado |
-| **160** | L3-25 | «Restaurar compras» solo estaba en Versión completa | CL-028 | Hecho: también en Planes y en la ficha | Claude código | wt/lote3b | Programado (en rama) |
-| **161** | L3-26 | El editor de la Central usa texto libre para alimentos y ejercicios | CL-029 · CL-031 | Hecho: listas y totales del día | Claude código | d4cf49fb (wt/lote3c) | Unido (en wt/cand11) |
-| **162** | L3-27 | La Central no puede duplicar un día ni copiar una semana | CL-033 | Hecho | Claude código | a75cc47a (wt/lote3c) | Unido (en wt/cand11) |
-| **163** | L3-28 | La Central no avisa de chequeos sin revisar o que faltan | CL-035 | Hecho | Claude código | 771a87c8 (wt/lote3c) | Unido (en wt/cand11) |
-| **164** | L3-29 | Las notas y borradores de la Central no tienen copia | CL-036 | Hecho: copia cifrada (revisado con DM-01) | Claude código | bda6ec1e (wt/lote3c) | Unido (en wt/cand11) |
-| **165** | L3-30 | El panel web `/panel` debe pasar a la Central | CL-037 | «Mensajes para todos» ya está en la Central. `/panel` sigue hasta comprobarla | Claude código | ad86695f (wt/lote3c) | Unido (en wt/cand11) |
-| **166** | L3-31 | La Central no se bloquea si se deja abierta | CL-038 | Hecho: bloqueo con tiempo configurable | Claude código | 46ad81f9 (wt/lote3c) | Unido (en wt/cand11) |
-| **167** | L3-32 | El cambio de llave de un cliente no tiene comprobación guiada | CL-039 | Hecho: 3 pasos | Claude código | wt/lote3b | Programado (en rama) |
-| **168** | L3-33 | La Central se llamaba «Central de Marcos» | CL-042 | Hecho: «Central Come Feliz» | Claude código | 2017f395 (wt/lote3c) | Unido (en wt/cand11) |
-| **169** | L3-34 | Índice ligero de suplementos, si la memoria lo pide | CL-044 | Pendiente: espera la medición de memoria (93) | Claude código | — | Identificado |
-| **170** | L3-35 | Modo ligero para teléfonos con poca memoria, si hace falta | CL-045 | Pendiente: espera la medición de memoria (93) | Claude código | — | Identificado |
-| **171** | L3-36 | Probar imágenes con caché, si la memoria lo pide | CL-047 | Pendiente: espera la medición de memoria (93) | Claude código | — | Identificado |
-| **172** | L3-37 | La Central tiene fallos de accesibilidad (avisos, foco, etiquetas) | CL-049 · CL-050 · CL-051 | Hecho | Claude código | 5db03f9c (wt/lote3c) | Unido (en wt/cand11) |
-| **173** | L3-38 | Hay textos escritos dentro del código y traducciones sin uso | CL-052 · CL-098 | Pendiente | Claude código | — | Identificado |
-| **174** | L3-39 | Las notas de voz del coach no tienen resumen escrito | CL-053 | Hecho: campo opcional | Claude código | aa20bc8b (wt/lote3c) | Unido (en wt/cand11) |
-| **175** | L3-40 | El PDF del plan no está preparado para lectores de pantalla | CL-054 | Hecho. Falta comprobarlo con un lector real | Claude código | wt/lote3b | Programado (en rama) |
-| **176** | L3-41 | Las fotos de progreso se ven en «Apps recientes» de Android | CL-061 | Hecho: ocultas mientras su pantalla está delante | Claude código | wt/lote3a | Programado (en rama) |
-| **177** | L3-42 | El Electron de la Central no tiene revisión periódica | CL-062 | Hecho: documento | Claude código | 2b52dd2a (wt/lote3c) | Unido (en wt/cand11) |
-| **178** | L3-43 | No hay recordatorio de respaldo | CL-065 | Hecho: nota suave a los 30 días | Claude código | wt/lote3a | Programado (en rama) |
-| **179** | L3-44 | No hay prueba automática de la ventana de la Central | CL-074 | Hecho | Claude código + PC prueba | f27286ed (wt/lote3c) | Unido (en wt/cand11) |
-| **180** | L3-45 | Los títulos de resultados usan nombres técnicos | CL-087 | Hecho | Claude código | wt/lote3a | Programado (en rama) |
-| **181** | L3-46 | Las porciones por defecto tienen medidas raras de USDA | CL-088 | Hecho | Claude código | wt/lote3a | Programado (en rama) |
-| **182** | L3-47 | El PDF del plan solo sale en A4 | CL-090 | Hecho: Carta como opción | Claude código | wt/lote3b | Programado (en rama) |
-| **183** | L3-48 | La ficha del reto usa la palabra interna «ronda» | CL-091 | Hecho | Claude código | wt/lote3a | Programado (en rama) |
-| **184** | L3-49 | El canje de códigos sigue en el código | CL-094 | Hecho: retirado, sin tocar lo ya canjeado | Claude código | wt/lote3b | Programado (en rama) |
-| **185** | L3-50 | Hay código muerto | CL-095 · CL-096 · CL-097 · CL-099 | Hecho: limpieza | Claude código | wt/lote3b | Programado (en rama) |
-
-## Tus decisiones DM-01…DM-08 (186–193)
+## Tanda 3 · Lote 3 (135–184)
 
 | # | ID | Qué se identificó | Propuestas de origen | Qué se hizo | Quién | Commit(s) o rama | Etapa |
 |---|---|---|---|---|---|---|---|
-| **186** | DM-01 | ¿Cada coach con su propia llave en la Central? | GEM-052 · DS-039 | Respondiste: no. Las dos coaches ven a todos los clientes para darse soporte. Textos ajustados | Marcos, luego Claude código | 7aac9567 (wt/dm) | Publicado en candidata-18 |
-| **187** | DM-02 | ¿Cuántos días sigue abierto el chat después del plan? | GEM-046 · CL-024 | Respondiste: 7 días. Aplicado | Marcos, luego Claude código | ce50f7a8 (wt/dm) | Publicado en candidata-18 |
-| **188** | DM-03 | ¿Cuánto se guarda el formulario de salud? | DS-038 · CL-055 | Respondiste: sin límite, y se pide de nuevo si tiene más de 6 meses. Aplicado | Marcos, luego Claude código | 08d9ead4 (wt/dm) | Publicado en candidata-18 |
-| **189** | DM-04 | ¿Los retos tienen grupo de WhatsApp? | GEM-042 · CL-059 | Respondiste: sí, uno por reto. Aviso de no compartir salud ni fotos | Marcos, luego Claude código | c2d9d6d6 (wt/dm) | Publicado en candidata-18 |
-| **190** | DM-05 | ¿«1 mes» son 28 días o un mes de calendario? | DS-043 · DS-045 · CL-085 | Respondiste: 28 días. Textos iguales en todas partes | Marcos, luego Claude código | 5032ff83 (wt/dm) | Publicado en candidata-18 |
-| **191** | DM-06 | ¿Desde cuándo cuenta un formulario del viernes noche o del fin de semana? | DS-042 | Respondiste: A, el lunes es el día 1 (vence el martes) | Marcos, luego Claude código | 14d7e6ae (wt/dm) | Publicado en candidata-18 |
-| **192** | DM-07 | ¿Qué hacer con las 425 fichas de suplementos sin etiqueta? | CL-082 | Respondiste: A, primero fuerte y moderada y luego «Otras fichas» | Marcos, luego Claude código | 8e73aaae (wt/dm) | Publicado en candidata-18 |
-| **193** | DM-08 | ¿Se queda la ventana de rastreo en iPhone? | CL-058 | Respondiste: A, se queda. No cambia el código; la ficha de Apple declara el rastreo (97) | Marcos | 4e28e563 (docs/ESTADO-CLAUDE.md) | Listo |
+| **135** | L3-01 | No se ve si el arroz, las habichuelas o los víveres son crudos o cocidos | GPT-011 | Hecho | Claude código | wt/lote3a | Programado (en rama) |
+| **136** | L3-02 | Cambiar la meta recalculaba semanas ya cerradas | GPT-014 | Hecho | Claude código | wt/lote3a | Programado (en rama) |
+| **137** | L3-03 | Récords no decía «por lado» en ejercicios de un lado | GPT-017 | Hecho | Claude código | wt/lote3a | Programado (en rama) |
+| **138** | L3-04 | Las fuentes de suplementos no muestran la fecha de revisión | GPT-027 · DS-081 · CL-092 | Hecho | Claude código | wt/lote3a | Programado (en rama) |
+| **139** | L3-05 | No se ve cuándo toca el próximo ajuste de 28 días | GPT-045 · GEM-050 · DS-044 | Hecho (28 días, por DM-05) | Claude código | wt/lote3b | Programado (en rama) |
+| **140** | L3-06 | Falta una lista de medios nuevos con su huella y quién los aprobó | GPT-093 · DS-099 | Pendiente | Claude código | — | Identificado |
+| **141** | L3-07 | Las fotos se aprobaban sin verlas a tamaño real (64 px) | GPT-096 | Plancha y proceso de Dot aceptados. Falta actualizar 4 estados | Dot contenido | 2667dd7d (chatgpt/entrega-total) | Programado (en rama) |
+| **142** | L3-08 | Faltaba un proceso editorial para textos ES/EN y notas por candidata | GPT-100 · GEM-092 · DS-098 | Proceso de Dot aceptado | Dot contenido + Claude código | af2823d5 (chatgpt/entrega-total) | Listo |
+| **143** | L3-09 | Faltan platos dominicanos (yaroa, domplines, chenchén, lerenes) y alternativas en los retos | GPT-092 · GPT-094 · GEM-088 · CL-089 | Dot lo entregó. La revisión pidió correcciones. Las fichas esperan tu visto bueno | Dot contenido + Marcos | 2ba07546 (chatgpt/entrega-total) | Espera a Marcos |
+| **144** | L3-10 | No había prueba de los campos ES/EN de cada ficha de suplemento | GEM-027 | Hecho | Claude código | wt/lote3a | Programado (en rama) |
+| **145** | L3-11 | Las fotos del chequeo no dicen el ángulo | GEM-031 | Hecho: frente, lado o espalda, opcional | Claude código | wt/lote3a | Programado (en rama) |
+| **146** | L3-12 | Solo se exportaba el diario | GEM-034 · DS-085 · CL-066 · CL-067 | Hecho: peso, medidas, series y fotos | Claude código | wt/lote3a | Programado (en rama) |
+| **147** | L3-13 | No había prueba automática de contraste de colores | GEM-080 | Hecho | Claude código | wt/lote3a | Programado (en rama) |
+| **148** | L3-14 | Faltaba un «¿Qué es esto?» corto en Macros | GEM-090 | Hecho | Claude código | wt/lote3a | Programado (en rama) |
+| **149** | L3-15 | El chat vacío no daba ejemplos de pregunta | GEM-093 | Texto de Dot aceptado e integrado | Dot contenido + Claude código | 2e402538 (Dot); wt/cont3 | Programado (en rama) |
+| **150** | L3-16 | El semáforo sin datos era una tarjeta de color vacía | DS-073 | Hecho: una línea con el motivo | Claude código | wt/lote3a | Programado (en rama) |
+| **151** | L3-17 | La bienvenida no ofrecía recordatorios | CL-005 | Hecho: paso opcional | Claude código | wt/lote3a | Programado (en rama) |
+| **152** | L3-18 | La porción del reto no se adapta a la meta de la persona | CL-006 | Pendiente: faltan el mínimo y el máximo | Claude código + Marcos | — | Espera a Marcos |
+| **153** | L3-19 | La voz no entiende «un chin», «un puñito», «un pote» | CL-007 | Pendiente: faltan los gramos | Claude código + Marcos | — | Espera a Marcos |
+| **154** | L3-20 | Faltan combos de temporada (Nochebuena, Semana Santa, comida de la calle) | CL-008 | Combos de Dot aceptados e integrados. El destacado por fecha queda aparte | Dot contenido + Claude código | cc282d40 (Dot); wt/cont3 | Programado (en rama) |
+| **155** | L3-21 | No hay aviso antes del final del plan | CL-019 | Hecho: 5 días antes, una vez | Claude código | wt/lote3b | Programado (en rama) |
+| **156** | L3-22 | Sin cupo, no hay forma de que te avisen | CL-020 | Hecho: «Avísame el lunes», sin prometer cupo | Claude código | wt/lote3b | Programado (en rama) |
+| **157** | L3-23 | Al terminar el reto no hay resumen ni paso siguiente | CL-021 | Hecho | Claude código | wt/lote3b | Programado (en rama) |
+| **158** | L3-24 | Falta una línea de ayuda para pagar sin tarjeta de crédito | CL-025 | Borrador de Dot. La revisión pidió una línea por tienda | Dot contenido + Marcos | 36c3fb12 (chatgpt/entrega-total) | Identificado |
+| **159** | L3-25 | «Restaurar compras» solo estaba en Versión completa | CL-028 | Hecho: también en Planes y en la ficha | Claude código | wt/lote3b | Programado (en rama) |
+| **160** | L3-26 | El editor de la Central usa texto libre para alimentos y ejercicios | CL-029 · CL-031 | Hecho: listas y totales del día | Claude código | d4cf49fb (wt/lote3c) | Unido (en wt/cand11) |
+| **161** | L3-27 | La Central no puede duplicar un día ni copiar una semana | CL-033 | Hecho | Claude código | a75cc47a (wt/lote3c) | Unido (en wt/cand11) |
+| **162** | L3-28 | La Central no avisa de chequeos sin revisar o que faltan | CL-035 | Hecho | Claude código | 771a87c8 (wt/lote3c) | Unido (en wt/cand11) |
+| **163** | L3-29 | Las notas y borradores de la Central no tienen copia | CL-036 | Hecho: copia cifrada (revisado con DM-01) | Claude código | bda6ec1e (wt/lote3c) | Unido (en wt/cand11) |
+| **164** | L3-30 | El panel web `/panel` debe pasar a la Central | CL-037 | «Mensajes para todos» ya está en la Central. `/panel` sigue hasta comprobarla | Claude código | ad86695f (wt/lote3c) | Unido (en wt/cand11) |
+| **165** | L3-31 | La Central no se bloquea si se deja abierta | CL-038 | Hecho: bloqueo con tiempo configurable | Claude código | 46ad81f9 (wt/lote3c) | Unido (en wt/cand11) |
+| **166** | L3-32 | El cambio de llave de un cliente no tiene comprobación guiada | CL-039 | Hecho: 3 pasos | Claude código | wt/lote3b | Programado (en rama) |
+| **167** | L3-33 | La Central se llamaba «Central de Marcos» | CL-042 | Hecho: «Central Come Feliz» | Claude código | 2017f395 (wt/lote3c) | Unido (en wt/cand11) |
+| **168** | L3-34 | Índice ligero de suplementos, si la memoria lo pide | CL-044 | Pendiente: espera la medición de memoria (93) | Claude código | — | Identificado |
+| **169** | L3-35 | Modo ligero para teléfonos con poca memoria, si hace falta | CL-045 | Pendiente: espera la medición de memoria (93) | Claude código | — | Identificado |
+| **170** | L3-36 | Probar imágenes con caché, si la memoria lo pide | CL-047 | Pendiente: espera la medición de memoria (93) | Claude código | — | Identificado |
+| **171** | L3-37 | La Central tiene fallos de accesibilidad (avisos, foco, etiquetas) | CL-049 · CL-050 · CL-051 | Hecho | Claude código | 5db03f9c (wt/lote3c) | Unido (en wt/cand11) |
+| **172** | L3-38 | Hay textos escritos dentro del código y traducciones sin uso | CL-052 · CL-098 | Pendiente | Claude código | — | Identificado |
+| **173** | L3-39 | Las notas de voz del coach no tienen resumen escrito | CL-053 | Hecho: campo opcional | Claude código | aa20bc8b (wt/lote3c) | Unido (en wt/cand11) |
+| **174** | L3-40 | El PDF del plan no está preparado para lectores de pantalla | CL-054 | Hecho. Falta comprobarlo con un lector real | Claude código | wt/lote3b | Programado (en rama) |
+| **175** | L3-41 | Las fotos de progreso se ven en «Apps recientes» de Android | CL-061 | Hecho: ocultas mientras su pantalla está delante | Claude código | wt/lote3a | Programado (en rama) |
+| **176** | L3-42 | El Electron de la Central no tiene revisión periódica | CL-062 | Hecho: documento | Claude código | 2b52dd2a (wt/lote3c) | Unido (en wt/cand11) |
+| **177** | L3-43 | No hay recordatorio de respaldo | CL-065 | Hecho: nota suave a los 30 días | Claude código | wt/lote3a | Programado (en rama) |
+| **178** | L3-44 | No hay prueba automática de la ventana de la Central | CL-074 | Hecho | Claude código + PC prueba | f27286ed (wt/lote3c) | Unido (en wt/cand11) |
+| **179** | L3-45 | Los títulos de resultados usan nombres técnicos | CL-087 | Hecho | Claude código | wt/lote3a | Programado (en rama) |
+| **180** | L3-46 | Las porciones por defecto tienen medidas raras de USDA | CL-088 | Hecho | Claude código | wt/lote3a | Programado (en rama) |
+| **181** | L3-47 | El PDF del plan solo sale en A4 | CL-090 | Hecho: Carta como opción | Claude código | wt/lote3b | Programado (en rama) |
+| **182** | L3-48 | La ficha del reto usa la palabra interna «ronda» | CL-091 | Hecho | Claude código | wt/lote3a | Programado (en rama) |
+| **183** | L3-49 | El canje de códigos sigue en el código | CL-094 | Hecho: retirado, sin tocar lo ya canjeado | Claude código | wt/lote3b | Programado (en rama) |
+| **184** | L3-50 | Hay código muerto | CL-095 · CL-096 · CL-097 · CL-099 | Hecho: limpieza | Claude código | wt/lote3b | Programado (en rama) |
+
+## Tus decisiones DM-01…DM-08 (185–192)
+
+| # | ID | Qué se identificó | Propuestas de origen | Qué se hizo | Quién | Commit(s) o rama | Etapa |
+|---|---|---|---|---|---|---|---|
+| **185** | DM-01 | ¿Cada coach con su propia llave en la Central? | GEM-052 · DS-039 | Respondiste: no. Las dos coaches ven a todos los clientes para darse soporte. Textos ajustados | Marcos, luego Claude código | 7aac9567 (wt/dm) | Publicado en candidata-18 |
+| **186** | DM-02 | ¿Cuántos días sigue abierto el chat después del plan? | GEM-046 · CL-024 | Respondiste: 7 días. Aplicado | Marcos, luego Claude código | ce50f7a8 (wt/dm) | Publicado en candidata-18 |
+| **187** | DM-03 | ¿Cuánto se guarda el formulario de salud? | DS-038 · CL-055 | Respondiste: sin límite, y se pide de nuevo si tiene más de 6 meses. Aplicado | Marcos, luego Claude código | 08d9ead4 (wt/dm) | Publicado en candidata-18 |
+| **188** | DM-04 | ¿Los retos tienen grupo de WhatsApp? | GEM-042 · CL-059 | Respondiste: sí, uno por reto. Aviso de no compartir salud ni fotos | Marcos, luego Claude código | c2d9d6d6 (wt/dm) | Publicado en candidata-18 |
+| **189** | DM-05 | ¿«1 mes» son 28 días o un mes de calendario? | DS-043 · DS-045 · CL-085 | Respondiste: 28 días. Textos iguales en todas partes | Marcos, luego Claude código | 5032ff83 (wt/dm) | Publicado en candidata-18 |
+| **190** | DM-06 | ¿Desde cuándo cuenta un formulario del viernes noche o del fin de semana? | DS-042 | Respondiste: A, el lunes es el día 1 (vence el martes) | Marcos, luego Claude código | 14d7e6ae (wt/dm) | Publicado en candidata-18 |
+| **191** | DM-07 | ¿Qué hacer con las 425 fichas de suplementos sin etiqueta? | CL-082 | Respondiste: A, primero fuerte y moderada y luego «Otras fichas» | Marcos, luego Claude código | 8e73aaae (wt/dm) | Publicado en candidata-18 |
+| **192** | DM-08 | ¿Se queda la ventana de rastreo en iPhone? | CL-058 | Respondiste: A, se queda. No cambia el código; la ficha de Apple declara el rastreo (97) | Marcos | 4e28e563 (docs/ESTADO-CLAUDE.md) | Listo |
 
 ## Anexo A · Ya hecho antes (sin número)
 
