@@ -827,4 +827,6 @@ Trae `assets/ui/qa/candidata-20/` (incremental sobre la 19; rama `wt/cand20`). D
 7. **Enlaces legales en Ajustes:** abren la página en el navegador.
 8. **Coach › Mensajes:** abre WhatsApp. No envíes el mensaje.
 9. **Enlace roto:** `adb shell am start -d "comefeliz-qa://no-existe"` (la QA usa el esquema `comefeliz-qa`) muestra «No disponible» con Atrás.
+10. **Arranque en frío (auditoría 440, 081):** fuerza el cierre y mide `adb shell am start -W -n com.marcosfeliz.comefeliz.qa/.MainActivity` 5 veces. Anota TotalTime de cada una y la media.
+11. **Recordatorios con cambio de zona horaria (auditoría 440, 113):** con un recordatorio a una hora fija, cambia la zona del teléfono (por ejemplo a Nueva York y luego de vuelta a Santo Domingo). Anota si el aviso llega a la hora local correcta y si no se duplica. Al terminar, vuelve a la zona y la hora automáticas.
 Sube `docs/QA_ENCARGO_54.md` con capturas antes y después en `assets/ui/qa/encargo-54/`.
