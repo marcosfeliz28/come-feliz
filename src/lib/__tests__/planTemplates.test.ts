@@ -51,6 +51,8 @@ describe('point 50: plan templates', () => {
       for (const p of [plans[id].es, plans[id].en]) {
         expect(p).toMatchObject({ v: 2, kind: 'full' });
         expect(p.days.length).toBeLessThanOrEqual(PLAN_LIMITS.days);
+        // 28 labelled days (seven per week, four weeks of the cycle), so every check below covers days 22 to 28 too.
+        expect(p.days).toHaveLength(28);
         expect(p.v === 2 ? p.weeks : 0).toBe(PLAN_TEMPLATE_WEEKS[id]);
       }
     }
