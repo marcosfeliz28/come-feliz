@@ -1,0 +1,12 @@
+Running on qa52_C
+ > Flow 2 Registrar a buscar arroz a ficha del alimento
+Launch app "com.marcosfeliz.comefeliz.qa"... COMPLETED
+Tap on "Registrar comida"... COMPLETED
+Tap on "Busca.*"... COMPLETED
+Input text arroz... COMPLETED
+Press Enter key... COMPLETED
+Assert that "Arroz blanco hervido.*" is visible... COMPLETED
+Tap on "Arroz blanco hervido.*"... COMPLETED
+Assert that "Porción" is visible... COMPLETED
+Assert that ".*Agregar a.*" is visible... COMPLETED
+Take screenshot 2-alimento... COMPLETED

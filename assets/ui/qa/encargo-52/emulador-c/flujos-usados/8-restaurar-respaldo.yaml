@@ -1,0 +1,73 @@
+# Flujo 8 (L2-15): restaurar un respaldo del dispositivo con datos INVENTADOS y deshacerlo.
+# Antes de correrlo, copia el archivo sintético al teléfono (Maestro no puede subir archivos que no sean fotos o videos):
+#   adb push .maestro/datos/respaldo-sintetico-maestro.json /sdcard/Download/respaldo-sintetico-maestro.json
+# El respaldo trae un perfil de ejemplo, una comida del 1 de diciembre de 2026 y el alimento propio
+# «Batida sintética Maestro»; no contiene datos de ninguna persona. La app guarda antes una copia de seguridad de los
+# datos del teléfono, y el flujo termina con «Deshacer la restauración», que los devuelve tal como estaban.
+# El selector de archivos es el de Android (DocumentsUI): si el archivo no sale en «Recientes», se abre «Descargas».
+appId: com.marcosfeliz.comefeliz.qa
+name: "diag 8 Restaurar respaldo sintetico y deshacer"
+---
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible: "¿Qué quieres hacer?"
+    timeout: 20000
+- openLink: "comefeliz-qa:///settings"
+- scrollUntilVisible:
+    element: "Restaurar respaldo del dispositivo"
+    timeout: 120000
+    centerElement: true
+- waitForAnimationToEnd
+- tapOn:
+    text: "Restaurar respaldo del dispositivo"
+    retryTapIfNoChange: true
+# Selector de archivos de Android.
+- runFlow:
+    when:
+      notVisible: "respaldo-sintetico-maestro.*"
+    commands:
+      - tapOn: "Mostrar raíces|Show roots"
+      - tapOn: "Descargas|Downloads"
+- extendedWaitUntil:
+    visible: "respaldo-sintetico-maestro.*"
+    timeout: 15000
+- tapOn: "respaldo-sintetico-maestro.*"
+# Resumen y confirmación de la app (Alert): «Restaurar respaldo del dispositivo», el resumen y «Confirmar».
+- extendedWaitUntil:
+    visible: "Confirmar"
+    timeout: 15000
+- takeScreenshot: 8-resumen
+- tapOn: "Confirmar"
+- extendedWaitUntil:
+    visible: "Datos restaurados."
+    timeout: 20000
+- tapOn: "OK"
+# El alimento propio del respaldo está ahora en «Mis alimentos y recetas».
+- openLink: "comefeliz-qa:///my-foods"
+- extendedWaitUntil:
+    visible: "Batida sintética Maestro"
+    timeout: 15000
+- takeScreenshot: 8-restaurado
+# Deshacer: vuelven los datos de antes.
+- openLink: "comefeliz-qa:///settings"
+- scrollUntilVisible:
+    element: "Deshacer la restauración"
+    timeout: 120000
+    centerElement: true
+- waitForAnimationToEnd
+- tapOn:
+    text: "Deshacer la restauración"
+    retryTapIfNoChange: true
+- extendedWaitUntil:
+    visible: "Confirmar"
+    timeout: 15000
+- tapOn: "Confirmar"
+- extendedWaitUntil:
+    visible: "Volviste a tus datos de antes."
+    timeout: 20000
+- tapOn: "OK"
+- openLink: "comefeliz-qa:///my-foods"
+- waitForAnimationToEnd
+- assertNotVisible: "Batida sintética Maestro"
+- takeScreenshot: 8-deshecho

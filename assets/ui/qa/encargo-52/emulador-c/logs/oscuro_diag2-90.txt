@@ -1,0 +1,11 @@
+Running on qa52_C
+ > Flow diag 90 contraste Deshacer
+Launch app "com.marcosfeliz.comefeliz.qa"... COMPLETED
+Assert that "¿Qué quieres hacer?" is visible... COMPLETED
+Open comefeliz-qa:///guide... COMPLETED
+Assert that "Día .* de 28" is visible... COMPLETED
+Scrolling DOWN until "Lo comí: Desayuno" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+Tap on "Lo comí: Desayuno"... COMPLETED
+Tap on "Anotar en mi diario"... COMPLETED
+Assert that "Anotado en tu diario" is visible... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED

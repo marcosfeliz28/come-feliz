@@ -1,0 +1,23 @@
+Running on qa52_C
+ > Flow 9 Reto de ejemplo Lo comi y deshacer
+Launch app "com.marcosfeliz.comefeliz.qa"... COMPLETED
+Assert that "¿Qué quieres hacer?" is visible... COMPLETED
+Open comefeliz-qa:///guide... COMPLETED
+Wait for animation to end... COMPLETED
+Run flow when "Todavía no tienes un reto.*" is visible...
+Run flow when "Todavía no tienes un reto.*" is visible... SKIPPED
+Run flow when "Empezar el reto" is visible...
+Run flow when "Empezar el reto" is visible... SKIPPED
+Assert that "Día .* de 28" is visible... COMPLETED
+Scrolling DOWN until "Lo comí: Desayuno|Deshacer: Desayuno" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+Run flow when "Deshacer: Desayuno" is visible...
+Run flow when "Deshacer: Desayuno" is visible... SKIPPED
+Scrolling DOWN until "Lo comí: Desayuno" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+Tap on "Lo comí: Desayuno"... COMPLETED
+Assert that "¿Cuánto comiste?" is visible... COMPLETED
+Tap on "Anotar en mi diario"... COMPLETED
+Assert that "Anotado en tu diario" is visible... COMPLETED
+Take screenshot 9-lo-comi... COMPLETED
+Tap on "Deshacer: Desayuno"... COMPLETED
+Assert that "Lo comí: Desayuno" is visible... COMPLETED
+Take screenshot 9-deshecho... COMPLETED

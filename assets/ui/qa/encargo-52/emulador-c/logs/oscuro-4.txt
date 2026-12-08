@@ -1,0 +1,12 @@
+Running on qa52_C
+ > Flow 4 Ficha a Registrar a Anotar serie (sin guardar)
+Launch app "com.marcosfeliz.comefeliz.qa"... COMPLETED
+Assert that "¿Qué quieres hacer?" is visible... COMPLETED
+Open comefeliz-qa:///workout-exercise?id=sentadilla-al-aire... COMPLETED
+Scrolling DOWN until ".*Añadir a una rutina" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on ".*Registrar"... COMPLETED
+Scrolling DOWN until "Repeticiones" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on "Repeticiones", Index: 1... COMPLETED
+Input text 10... COMPLETED
+Assert that ".*Anotar serie" is visible... COMPLETED
+Take screenshot 4-anotar-serie... COMPLETED

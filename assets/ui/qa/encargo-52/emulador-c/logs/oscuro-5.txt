@@ -1,0 +1,18 @@
+Running on qa52_C
+ > Flow 5 Inicio a Ajustes
+Launch app "com.marcosfeliz.comefeliz.qa"... COMPLETED
+Tap on "Ajustes"... COMPLETED
+Assert that "Tu experiencia, a tu medida." is visible... FAILED
+
+Assertion is false: "Tu experiencia, a tu medida." is visible
+
+Assertion '"Tu experiencia, a tu medida." is visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.
+
+Possible causes:
+- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.
+- Element may be temporarily unavailable due to loading state
+- This could be a real regression that needs to be addressed
+
+==== Debug output (logs & screenshots) ====
+
+C:\Users\marco\cf-noche\e52\C\res\oscuro\5\debug

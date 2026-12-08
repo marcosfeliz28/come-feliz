@@ -1,0 +1,28 @@
+Running on qa52_C
+ > Flow diag 7 Registrar con letra Muy grande
+  > On Flow Complete
+Launch app "com.marcosfeliz.comefeliz.qa"... COMPLETED
+Assert that "¿Qué quieres hacer?" is visible... COMPLETED
+Open comefeliz-qa:///settings... COMPLETED
+Scrolling DOWN until "Tamaño de la letra" is visible with speed 40, visibility percentage 100%, timeout 120000 ms, with centering enabled... COMPLETED
+Wait for animation to end... COMPLETED
+Tap on "Muy grande"... COMPLETED
+Launch app "com.marcosfeliz.comefeliz.qa"... COMPLETED
+Assert that "¿Qué quieres hacer?" is visible... COMPLETED
+Wait for animation to end... COMPLETED
+Tap on "Registrar comida"... COMPLETED
+Tap on "Busca.*"... COMPLETED
+Input text arroz... COMPLETED
+Press Enter key... COMPLETED
+Assert that "Arroz blanco hervido.*" is visible... COMPLETED
+Take screenshot 7-registrar-muy-grande-resultados... COMPLETED
+Tap on "Arroz blanco hervido.*"... COMPLETED
+Assert that "Porción" is visible... COMPLETED
+Scrolling DOWN until ".*Agregar a.*" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+Assert that ".*Agregar a.*" is visible... COMPLETED
+Take screenshot 7-registrar-muy-grande-ficha... COMPLETED
+Launch app "com.marcosfeliz.comefeliz.qa"... COMPLETED
+Assert that "¿Qué quieres hacer?" is visible... COMPLETED
+Open comefeliz-qa:///settings... COMPLETED
+Scrolling DOWN until "Tamaño de la letra" is visible with speed 40, visibility percentage 100%, timeout 120000 ms, with centering enabled... COMPLETED
+Tap on "Normal"... COMPLETED

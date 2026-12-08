@@ -1,0 +1,9 @@
+Running on qa52_C
+ > Flow 3 Ficha de ejercicio (Sentadilla al aire)
+Launch app "com.marcosfeliz.comefeliz.qa"... COMPLETED
+Assert that "¿Qué quieres hacer?" is visible... COMPLETED
+Open comefeliz-qa:///workout-exercise?id=sentadilla-al-aire... COMPLETED
+Assert that "Sentadilla.*" is visible... COMPLETED
+Assert that "Sentadilla al aire, inicio.*" is visible... COMPLETED
+Scrolling DOWN until "Respiración" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Take screenshot 3-ficha... COMPLETED
