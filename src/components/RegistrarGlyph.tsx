@@ -12,7 +12,7 @@ const HIDDEN = { accessibilityElementsHidden: true, importantForAccessibility: '
 function ArmaTuPlato({ size }: GlyphProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" {...HIDDEN}>
-      <Defs><RadialGradient id="armatuplato-c" cx="35%" cy="28%"><Stop offset="0" stopColor="#fffdf7" /><Stop offset="1" stopColor="#d9cdbd" /></RadialGradient><LinearGradient id="armatuplato-m" x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor="#f3ebde" /><Stop offset=".5" stopColor="#9f9589" /><Stop offset="1" stopColor="#ddd2c5" /></LinearGradient></Defs><Circle cx="12" cy="12" r="7.3" fill="url(#armatuplato-c)" stroke="#a89c8d" strokeWidth="1.4" /><Circle cx="12" cy="12" r="4.5" fill="none" stroke="#c3b6a6" /><Path d="M3.2 5v14M1.8 5v5M4.6 5v5M20.8 5v14M19.2 5v6.2c0 1 .7 1.8 1.6 1.8" fill="none" stroke="url(#armatuplato-m)" strokeWidth="1.3" strokeLinecap="round" /><Path d="M8.5 12h7" stroke="#bd4425" strokeWidth="1.2" strokeLinecap="round" />
+      <Defs><RadialGradient id="armatuplato-c" cx="35%" cy="28%"><Stop offset="0" stopColor="#fffdf7" /><Stop offset="1" stopColor="#d9cdbd" /></RadialGradient><LinearGradient id="armatuplato-m" x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor="#f3ebde" /><Stop offset="0.5" stopColor="#9f9589" /><Stop offset="1" stopColor="#ddd2c5" /></LinearGradient></Defs><Circle cx="12" cy="12" r="7.3" fill="url(#armatuplato-c)" stroke="#a89c8d" strokeWidth="1.4" /><Circle cx="12" cy="12" r="4.5" fill="none" stroke="#c3b6a6" /><Path d="M3.2 5v14M1.8 5v5M4.6 5v5M20.8 5v14M19.2 5v6.2c0 1 .7 1.8 1.6 1.8" fill="none" stroke="url(#armatuplato-m)" strokeWidth="1.3" strokeLinecap="round" /><Path d="M8.5 12h7" stroke="#bd4425" strokeWidth="1.2" strokeLinecap="round" />
     </Svg>
   );
 }
@@ -30,7 +30,7 @@ function FotoParaDespues({ size }: GlyphProps) {
 function Favoritos({ size }: GlyphProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" {...HIDDEN}>
-      <Defs><LinearGradient id="favoritos-m" x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor="#f5eee2" /><Stop offset=".5" stopColor="#a89b8d" /><Stop offset="1" stopColor="#ddd3c5" /></LinearGradient><LinearGradient id="favoritos-t" x1="0" y1="0" x2="0" y2="1"><Stop offset="0" stopColor="#d35b3a" /><Stop offset="1" stopColor="#a9341d" /></LinearGradient></Defs><Path d="M12 20.1 4.1 12.7C.2 9.1 2.7 3.2 7.5 3.2c2 0 3.4 1 4.5 2.3 1.1-1.3 2.5-2.3 4.5-2.3 4.8 0 7.3 5.9 3.4 9.5Z" fill="url(#favoritos-m)" /><Path d="M12 18.1 5.5 12C2.7 9.4 4.4 5.2 7.7 5.2c1.8 0 3.1 1 4.3 2.7 1.2-1.7 2.5-2.7 4.3-2.7 3.3 0 5 4.2 2.2 6.8Z" fill="url(#favoritos-t)" />
+      <Defs><LinearGradient id="favoritos-m" x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor="#f5eee2" /><Stop offset="0.5" stopColor="#a89b8d" /><Stop offset="1" stopColor="#ddd3c5" /></LinearGradient><LinearGradient id="favoritos-t" x1="0" y1="0" x2="0" y2="1"><Stop offset="0" stopColor="#d35b3a" /><Stop offset="1" stopColor="#a9341d" /></LinearGradient></Defs><Path d="M12 20.1 4.1 12.7C.2 9.1 2.7 3.2 7.5 3.2c2 0 3.4 1 4.5 2.3 1.1-1.3 2.5-2.3 4.5-2.3 4.8 0 7.3 5.9 3.4 9.5Z" fill="url(#favoritos-m)" /><Path d="M12 18.1 5.5 12C2.7 9.4 4.4 5.2 7.7 5.2c1.8 0 3.1 1 4.3 2.7 1.2-1.7 2.5-2.7 4.3-2.7 3.3 0 5 4.2 2.2 6.8Z" fill="url(#favoritos-t)" />
     </Svg>
   );
 }
@@ -57,7 +57,7 @@ function CopiarDia({ size }: GlyphProps) {
 function CrearAlimento({ size }: GlyphProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" {...HIDDEN}>
-      <Defs><LinearGradient id="crearaliment-g" x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor="#6f9f86" /><Stop offset="1" stopColor="#2b624e" /></LinearGradient><LinearGradient id="crearaliment-m" x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor="#f2eadc" /><Stop offset=".5" stopColor="#9b9185" /><Stop offset="1" stopColor="#ddd2c5" /></LinearGradient></Defs><Rect x="3" y="3" width="14" height="18" rx="2.4" fill="url(#crearaliment-g)" stroke="#d8d5ca" strokeWidth=".8" /><Path d="M6 3v18" stroke="#b9cbbf" /><Path d="m10 15 8.8-8.8 2 2-8.8 8.8-3 .9Z" fill="url(#crearaliment-m)" /><Path d="m18.8 6.2 2 2" stroke="#bd4425" strokeWidth="1.4" />
+      <Defs><LinearGradient id="crearaliment-g" x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor="#6f9f86" /><Stop offset="1" stopColor="#2b624e" /></LinearGradient><LinearGradient id="crearaliment-m" x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor="#f2eadc" /><Stop offset="0.5" stopColor="#9b9185" /><Stop offset="1" stopColor="#ddd2c5" /></LinearGradient></Defs><Rect x="3" y="3" width="14" height="18" rx="2.4" fill="url(#crearaliment-g)" stroke="#d8d5ca" strokeWidth=".8" /><Path d="M6 3v18" stroke="#b9cbbf" /><Path d="m10 15 8.8-8.8 2 2-8.8 8.8-3 .9Z" fill="url(#crearaliment-m)" /><Path d="m18.8 6.2 2 2" stroke="#bd4425" strokeWidth="1.4" />
     </Svg>
   );
 }
@@ -75,7 +75,7 @@ function CrearReceta({ size }: GlyphProps) {
 function Buscar({ size }: GlyphProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" {...HIDDEN}>
-      <Defs><LinearGradient id="buscar-m" x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor="#f1e9dc" /><Stop offset=".48" stopColor="#9d9387" /><Stop offset="1" stopColor="#d9cec0" /></LinearGradient><LinearGradient id="buscar-g" x1="0" y1="0" x2="0" y2="1"><Stop offset="0" stopColor="#285b49" /><Stop offset="1" stopColor="#123a2f" /></LinearGradient></Defs><Circle cx="10" cy="10" r="6.8" fill="none" stroke="url(#buscar-m)" strokeWidth="2.7" /><Circle cx="10" cy="10" r="4.9" fill="#dce8e3" fillOpacity=".35" /><Path d="m14.9 14.9 5.7 5.7" stroke="url(#buscar-m)" strokeWidth="3.1" strokeLinecap="round" /><Path d="m16.3 16.3 4.3 4.3" stroke="url(#buscar-g)" strokeWidth="2" strokeLinecap="round" /><Path d="M16 16.1h1.9" stroke="#bd4425" strokeWidth="1.2" />
+      <Defs><LinearGradient id="buscar-m" x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor="#f1e9dc" /><Stop offset="0.48" stopColor="#9d9387" /><Stop offset="1" stopColor="#d9cec0" /></LinearGradient><LinearGradient id="buscar-g" x1="0" y1="0" x2="0" y2="1"><Stop offset="0" stopColor="#285b49" /><Stop offset="1" stopColor="#123a2f" /></LinearGradient></Defs><Circle cx="10" cy="10" r="6.8" fill="none" stroke="url(#buscar-m)" strokeWidth="2.7" /><Circle cx="10" cy="10" r="4.9" fill="#dce8e3" fillOpacity=".35" /><Path d="m14.9 14.9 5.7 5.7" stroke="url(#buscar-m)" strokeWidth="3.1" strokeLinecap="round" /><Path d="m16.3 16.3 4.3 4.3" stroke="url(#buscar-g)" strokeWidth="2" strokeLinecap="round" /><Path d="M16 16.1h1.9" stroke="#bd4425" strokeWidth="1.2" />
     </Svg>
   );
 }
