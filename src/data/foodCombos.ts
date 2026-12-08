@@ -107,6 +107,8 @@ export const FOOD_COMBOS: readonly FoodCombo[] = [
     id: 'yuca-bacalao',
     name: { es: 'Yuca hervida con bacalao guisado', en: 'Boiled cassava with stewed salt cod' },
     meals: ['dinner', 'lunch'],
+    // L3-20: also one of the Holy Week combos (reused, not duplicated).
+    aliases: ['semana santa', 'holy week'],
     items: [
       { foodId: 'do-yuca-hervida', grams: 150 },
       { foodId: 'do-bacalao-guisado', grams: 110 },
@@ -141,6 +143,50 @@ export const FOOD_COMBOS: readonly FoodCombo[] = [
       { foodId: 'do-casabe', grams: 25 },
       { foodId: 'fr-aguacate', grams: 50 },
       { foodId: 'fr-lechosa', grams: 145 },
+    ],
+  },
+  // L3-20 (Dot, lote 3, checked 8 Dec 2026): seasonal and street-food combos. Every food and serving is the catalog's own.
+  {
+    id: 'nochebuena-moro-pastel-rusa',
+    name: { es: 'Moro de guandules, pastel en hoja y ensalada rusa', en: 'Rice with pigeon peas, a pastel en hoja and potato salad' },
+    meals: ['dinner'],
+    aliases: ['nochebuena', 'cena de navidad', 'cena de nochebuena', 'christmas eve', 'christmas eve dinner'],
+    items: [
+      { foodId: 'do-moro-guandules', grams: 175 },
+      { foodId: 'do-pasteles-en-hoja', grams: 180 },
+      { foodId: 'do-ensalada-rusa', grams: 120 },
+    ],
+  },
+  {
+    id: 'semana-santa-bacalao-guineitos-habichuelas',
+    name: { es: 'Bacalao con guineítos y habichuelas con dulce', en: 'Stewed salt cod with green bananas and sweet beans' },
+    meals: ['lunch', 'dinner'],
+    aliases: ['semana santa', 'holy week'],
+    items: [
+      { foodId: 'do-bacalao-guisado', grams: 150 },
+      { foodId: 'do-guineitos-hervidos', grams: 210 },
+      { foodId: 'do-habichuelas-con-dulce', grams: 125 },
+    ],
+  },
+  {
+    id: 'calle-pica-pollo-tostones',
+    name: { es: 'Pica pollo con tostones', en: 'Dominican fried chicken with tostones' },
+    meals: ['lunch', 'dinner'],
+    aliases: ['pica pollo con tostones', 'fried chicken with tostones'],
+    items: [
+      { foodId: 'do-pica-pollo', grams: 110 },
+      { foodId: 'do-tostones', grams: 110 },
+    ],
+  },
+  {
+    id: 'calle-pescado-frito-tostones-yaniqueque',
+    name: { es: 'Pescado frito, tostones y yaniqueque', en: 'Fried fish, tostones and yaniqueque' },
+    meals: ['lunch'],
+    aliases: ['pescado con tostones', 'pescado frito con tostones', 'fried fish with tostones'],
+    items: [
+      { foodId: 'do-pescado-frito', grams: 150 },
+      { foodId: 'do-tostones', grams: 110 },
+      { foodId: 'do-yaniqueque', grams: 80 },
     ],
   },
 ];

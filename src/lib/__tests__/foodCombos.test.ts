@@ -2,7 +2,7 @@
 import { FOOD_COMBOS } from '../../data/foodCombos';
 import { LOCAL_FOODS } from '../../data/foods-latam';
 import { microsForGrams, nutrientsForGrams } from '../nutrition';
-import { comboEntries, combosForMeal, comboTotals } from '../combos';
+import { comboEntries, combosForMeal, combosMatching, comboTotals } from '../combos';
 import { MEAL_TYPES } from '../types';
 
 const byId = new Map(LOCAL_FOODS.map((f) => [f.id, f]));
@@ -66,5 +66,46 @@ describe('one-tap combos (point 80)', () => {
       if (firstOther >= 0) expect(list.slice(firstOther).every((c) => !c.meals.includes(meal))).toBe(true);
     }
     expect(combosForMeal('breakfast')[0].meals).toContain('breakfast');
+  });
+
+  describe('L3-20: seasonal and street-food combos', () => {
+    const SEASONAL: Record<string, [string, number][]> = {
+      'nochebuena-moro-pastel-rusa': [['do-moro-guandules', 175], ['do-pasteles-en-hoja', 180], ['do-ensalada-rusa', 120]],
+      'semana-santa-bacalao-guineitos-habichuelas': [['do-bacalao-guisado', 150], ['do-guineitos-hervidos', 210], ['do-habichuelas-con-dulce', 125]],
+      'calle-pica-pollo-tostones': [['do-pica-pollo', 110], ['do-tostones', 110]],
+      'calle-pescado-frito-tostones-yaniqueque': [['do-pescado-frito', 150], ['do-tostones', 110], ['do-yaniqueque', 80]],
+    };
+
+    it('log exactly the catalog foods and servings of the proposal, every id real', () => {
+      for (const [id, items] of Object.entries(SEASONAL)) {
+        const combo = FOOD_COMBOS.find((c) => c.id === id);
+        expect(combo).toBeDefined();
+        expect(combo!.items.map((i) => [i.foodId, i.grams])).toEqual(items);
+        for (const [foodId, grams] of items) expect(byId.get(foodId)!.servings.map((s) => s.grams)).toContain(grams);
+      }
+    });
+
+    it('total what the catalog says (no value of their own)', () => {
+      const kcal = (id: string) => Math.round(comboTotals(FOOD_COMBOS.find((c) => c.id === id)!).kcal);
+      expect(kcal('nochebuena-moro-pastel-rusa')).toBe(805);
+      expect(kcal('semana-santa-bacalao-guineitos-habichuelas')).toBe(631);
+      expect(kcal('calle-pica-pollo-tostones')).toBe(659);
+      expect(kcal('calle-pescado-frito-tostones-yaniqueque')).toBe(944);
+    });
+
+    it('no two combos log the same foods with the same grams, and yuca-bacalao is reused, not duplicated', () => {
+      const key = (c: (typeof FOOD_COMBOS)[number]) => c.items.map((i) => `${i.foodId}:${i.grams}`).sort().join('|');
+      expect(new Set(FOOD_COMBOS.map(key)).size).toBe(FOOD_COMBOS.length);
+      expect(FOOD_COMBOS.filter((c) => c.items.some((i) => i.foodId === 'do-yuca-hervida') && c.items.some((i) => i.foodId === 'do-bacalao-guisado'))).toHaveLength(1);
+    });
+
+    it('are found by their season or dish, and a single ingredient still finds none', () => {
+      const ids = (q: string) => combosMatching(q).map((c) => c.id);
+      for (const q of ['nochebuena', 'Cena de Navidad', 'christmas eve']) expect(ids(q)).toEqual(['nochebuena-moro-pastel-rusa']);
+      expect(ids('semana santa').sort()).toEqual(['semana-santa-bacalao-guineitos-habichuelas', 'yuca-bacalao']);
+      expect(ids('pica pollo con tostones')).toEqual(['calle-pica-pollo-tostones']);
+      expect(ids('pescado con tostones')).toEqual(['calle-pescado-frito-tostones-yaniqueque']);
+      for (const q of ['bacalao', 'tostones', 'pescado', 'moro', 'yaniqueque', 'guineitos']) expect(ids(q)).toEqual([]);
+    });
   });
 });
