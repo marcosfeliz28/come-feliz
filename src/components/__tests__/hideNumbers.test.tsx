@@ -61,6 +61,8 @@ describe('«Ocultar calorías y números» outside the editorial tabs', () => {
 
   test('the Comparar card drops calories and macros but keeps water, logged days and weight', async () => {
     const goals = { kcal: 2000, protein: 100, carbs: 250, fat: 70 } as never;
+    // Comparing weeks is Macros Avanzada and checks it inside the card (audit E4).
+    act(() => useApp.setState({ toolEntitlements: ['macros_avanzada'] }));
     const shown = await render(<CompareCard goals={goals} units="metric" />);
     expect(allText(shown)).toContain(i18n.t('compare.kcal'));
     expect(allText(shown)).toContain(i18n.t('compare.protein'));
