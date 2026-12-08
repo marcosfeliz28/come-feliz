@@ -1,8 +1,10 @@
+> **Base de datos viva:** https://claude.ai/artifact/NKjMnWZEvpNL51rDR7u1cW (Claude la actualiza al avanzar; copia en `docs/registro/puntos.json`). Numeración: 91–111 puertas, 112–134 Lote 2, 135–184 Lote 3, 185–192 decisiones DM, 193 = L2-25.
+
 # Registro de puntos · del 91 en adelante
 
 Sigue tus puntos aprobados 1–90. Aquí van los **95 trabajos aprobados** de la decisión final sobre las 400 propuestas ([decisión](DECISION-FINAL-PROPUESTAS-2026-12-08.md), [revisión de Fable](REVISION-FABLE-DECISION-FINAL-2026-12-08.md)) y tus **8 decisiones (DM-01…DM-08)**.
 
-- **Números usados:** 91 a 193.
+- **Números usados (iguales a la base de datos del registro):** 91 a 193.
   - 91–100 Puerta 1A
   - 101–107 Puerta 1B
   - 108–111 Tanda 2, los que no bloquean

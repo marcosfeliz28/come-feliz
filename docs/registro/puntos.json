@@ -1,0 +1,1932 @@
+[
+ {
+  "n": 1,
+  "codigo": "",
+  "titulo": "Inicio, Hoy y Deshacer",
+  "detalle": "Área original revisada y arreglada en varias rondas del ZTE.",
+  "quien": "Claude + PC",
+  "estado": "listo",
+  "etapa": "Probado en el ZTE",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 2,
+  "codigo": "",
+  "titulo": "Entrenar sencillo",
+  "detalle": "Área original revisada y arreglada en varias rondas del ZTE.",
+  "quien": "Claude + PC",
+  "estado": "listo",
+  "etapa": "Probado en el ZTE",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 3,
+  "codigo": "",
+  "titulo": "Rutina, reloj y chequeo",
+  "detalle": "Área original revisada y arreglada en varias rondas del ZTE.",
+  "quien": "Claude + PC",
+  "estado": "listo",
+  "etapa": "Probado en el ZTE",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 4,
+  "codigo": "",
+  "titulo": "Macros",
+  "detalle": "Área original revisada y arreglada en varias rondas del ZTE.",
+  "quien": "Claude + PC",
+  "estado": "listo",
+  "etapa": "Probado en el ZTE",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 5,
+  "codigo": "",
+  "titulo": "Perfiles y copias de seguridad",
+  "detalle": "Área original revisada y arreglada en varias rondas del ZTE.",
+  "quien": "Claude + PC",
+  "estado": "listo",
+  "etapa": "Probado en el ZTE",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 6,
+  "codigo": "",
+  "titulo": "Planes, retos y chat",
+  "detalle": "Área original revisada y arreglada en varias rondas del ZTE.",
+  "quien": "Claude + PC",
+  "estado": "listo",
+  "etapa": "Probado en el ZTE",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 7,
+  "codigo": "",
+  "titulo": "Biblioteca y PDF",
+  "detalle": "Área original revisada y arreglada en varias rondas del ZTE.",
+  "quien": "Claude + PC",
+  "estado": "listo",
+  "etapa": "Probado en el ZTE",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 8,
+  "codigo": "",
+  "titulo": "Mapa muscular",
+  "detalle": "Área original revisada y arreglada en varias rondas del ZTE.",
+  "quien": "Claude + PC",
+  "estado": "listo",
+  "etapa": "Probado en el ZTE",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 9,
+  "codigo": "",
+  "titulo": "Fotos",
+  "detalle": "Etapas de medios con ChatGPT (fotos y videos de alta calidad).",
+  "quien": "ChatGPT + Claude",
+  "estado": "curso",
+  "etapa": "Por etapas; 3 videos aprobados en producción",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 10,
+  "codigo": "",
+  "titulo": "Videos",
+  "detalle": "Etapas de medios con ChatGPT (fotos y videos de alta calidad).",
+  "quien": "ChatGPT + Claude",
+  "estado": "curso",
+  "etapa": "Por etapas; 3 videos aprobados en producción",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 11,
+  "codigo": "",
+  "titulo": "Auditorías",
+  "detalle": "Área original revisada y arreglada en varias rondas del ZTE.",
+  "quien": "Claude + PC",
+  "estado": "listo",
+  "etapa": "Probado en el ZTE",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 12,
+  "codigo": "",
+  "titulo": "App de prueba y ZTE",
+  "detalle": "Área original revisada y arreglada en varias rondas del ZTE.",
+  "quien": "Claude + PC",
+  "estado": "listo",
+  "etapa": "Probado en el ZTE",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 13,
+  "codigo": "",
+  "titulo": "Velocidad y peso",
+  "detalle": "Memoria arreglada (encargos 45 y 46). Falta medir 30 min de uso y el tamaño final.",
+  "quien": "PC + Claude",
+  "estado": "hecho",
+  "etapa": "Encargos 49 y 50",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 14,
+  "codigo": "",
+  "titulo": "Accesibilidad TalkBack",
+  "detalle": "Pasa leyendo la pantalla; falta con gestos reales.",
+  "quien": "PC + Claude",
+  "estado": "hecho",
+  "etapa": "Encargo 49",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 15,
+  "codigo": "",
+  "titulo": "Arranque, modo oscuro y primer uso",
+  "detalle": "Destello oscuro arreglado.",
+  "quien": "Claude + PC",
+  "estado": "listo",
+  "etapa": "Probado en el ZTE",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 16,
+  "codigo": "",
+  "titulo": "Semáforo con motivo",
+  "detalle": "Semáforo con motivo; sin datos pasa a una línea breve (lote 3).",
+  "quien": "ChatGPT + Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 17,
+  "codigo": "",
+  "titulo": "Recordatorios y avisos",
+  "detalle": "Incluye el consejo del reto a las 8:00 y el aviso al terminar el descanso.",
+  "quien": "Claude",
+  "estado": "hecho",
+  "etapa": "Encargo 50",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 18,
+  "codigo": "",
+  "titulo": "Cambio de teléfono sin perder nada",
+  "detalle": "Guía «Antes de cambiar de teléfono» hecha.",
+  "quien": "Claude + PC",
+  "estado": "hecho",
+  "etapa": "Falta prueba en el ZTE",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 19,
+  "codigo": "",
+  "titulo": "Listo para la tienda",
+  "detalle": "Ficha y documentos rehechos con los productos nuevos. Faltan capturas finales.",
+  "quien": "ChatGPT + Marcos",
+  "estado": "marcos",
+  "etapa": "Espera cuentas de Apple y Google",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 20,
+  "codigo": "",
+  "titulo": "Textos legales de producción",
+  "detalle": "ChatGPT corrige la tercera ronda de detalles.",
+  "quien": "ChatGPT",
+  "estado": "otro",
+  "etapa": "Ronda 3 de correcciones",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 21,
+  "codigo": "",
+  "titulo": "Pruebas automáticas (Maestro)",
+  "detalle": "9 recorridos de Maestro y pruebas en GitHub.",
+  "quien": "PC + Claude",
+  "estado": "hecho",
+  "etapa": "Encargo 50",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 22,
+  "codigo": "",
+  "titulo": "Seguridad y privacidad",
+  "detalle": "Auditada y corregida; registro de acciones en la Central.",
+  "quien": "Claude + Fable",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 23,
+  "codigo": "",
+  "titulo": "Pantalla más compacta",
+  "detalle": "Ajustes de densidad y tipografía aplicados.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Probado en el ZTE",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 24,
+  "codigo": "",
+  "titulo": "Vitaminas y minerales",
+  "detalle": "Fase A aprobada y programada (micronutrientes).",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 25,
+  "codigo": "",
+  "titulo": "Todos los ejercicios en alta calidad",
+  "detalle": "Fotos y videos de alta calidad por etapas; sin repetidos.",
+  "quien": "ChatGPT + Claude",
+  "estado": "curso",
+  "etapa": "Medios en producción",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 26,
+  "codigo": "",
+  "titulo": "Central de Marcos",
+  "detalle": "Central con planes, PDF, versiones, dos coaches y lote 3.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 27,
+  "codigo": "",
+  "titulo": "Permisos de las fotos de marca",
+  "detalle": "Suplementos.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 28,
+  "codigo": "",
+  "titulo": "Enlaces de fabricante a fuentes oficiales",
+  "detalle": "Suplementos.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 29,
+  "codigo": "",
+  "titulo": "Evidencia por uso (nivel = mejor uso)",
+  "detalle": "Suplementos.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 30,
+  "codigo": "",
+  "titulo": "Sustancias de riesgo (no se marcan «Lo tomo»)",
+  "detalle": "Suplementos.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 31,
+  "codigo": "",
+  "titulo": "Dosis con límite superior",
+  "detalle": "Suplementos.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 32,
+  "codigo": "",
+  "titulo": "Avisos de menores y embarazo",
+  "detalle": "Suplementos.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 33,
+  "codigo": "",
+  "titulo": "«Coach, no médico» siempre visible",
+  "detalle": "Suplementos.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 34,
+  "codigo": "",
+  "titulo": "Revisión de enlaces rotos",
+  "detalle": "Suplementos.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 35,
+  "codigo": "",
+  "titulo": "Nombres de fuentes en ES/EN",
+  "detalle": "Suplementos.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 36,
+  "codigo": "",
+  "titulo": "Textos sin traducir",
+  "detalle": "Suplementos.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 37,
+  "codigo": "",
+  "titulo": "TalkBack «nueva pestaña»",
+  "detalle": "Suplementos.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 38,
+  "codigo": "",
+  "titulo": "Accesibilidad del catálogo",
+  "detalle": "Suplementos.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 39,
+  "codigo": "",
+  "titulo": "«Lo más usado al entrenar» (4 destacadas)",
+  "detalle": "Suplementos.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 40,
+  "codigo": "",
+  "titulo": "Buscador con sinónimos",
+  "detalle": "Suplementos.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 41,
+  "codigo": "",
+  "titulo": "Fotos sin usar fuera del paquete",
+  "detalle": "Suplementos.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 42,
+  "codigo": "",
+  "titulo": "Navegación coherente",
+  "detalle": "Suplementos.",
+  "quien": "ChatGPT (maqueta) + Marcos",
+  "estado": "otro",
+  "etapa": "Falta la maqueta de ChatGPT",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 43,
+  "codigo": "",
+  "titulo": "Accesos desde Coach y Hoy",
+  "detalle": "Suplementos.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 44,
+  "codigo": "",
+  "titulo": "«Mis suplementos» con recordatorio",
+  "detalle": "Suplementos.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 45,
+  "codigo": "",
+  "titulo": "«Habla con Marcos» discreto",
+  "detalle": "Suplementos.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 46,
+  "codigo": "",
+  "titulo": "Código muerto y pruebas",
+  "detalle": "Suplementos.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 47,
+  "codigo": "",
+  "titulo": "Empezar, pausar y reanudar",
+  "detalle": "El reembolso lo decide la tienda.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 48,
+  "codigo": "",
+  "titulo": "Nuevas versiones del plan",
+  "detalle": "",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 49,
+  "codigo": "",
+  "titulo": "Borrador del plan en la Central",
+  "detalle": "",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 50,
+  "codigo": "",
+  "titulo": "Plantillas de plan",
+  "detalle": "28 días, según el tipo de plan.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 51,
+  "codigo": "",
+  "titulo": "Un solo botón «Entregar»",
+  "detalle": "",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 52,
+  "codigo": "",
+  "titulo": "La rutina del plan entra en «Mis rutinas»",
+  "detalle": "",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 53,
+  "codigo": "",
+  "titulo": "PDF del plan",
+  "detalle": "Tamaño carta y accesible en el lote 3.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Lote 3 en curso",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 54,
+  "codigo": "",
+  "titulo": "Ficha honesta (2 días laborables, horario)",
+  "detalle": "",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 55,
+  "codigo": "",
+  "titulo": "Plazos y horario",
+  "detalle": "Corte 18:00; fin de semana cuenta desde el lunes.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 56,
+  "codigo": "",
+  "titulo": "Cuenta atrás y panel en la Central",
+  "detalle": "Colores probados en el ZTE.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 57,
+  "codigo": "",
+  "titulo": "Permiso de avisos tras pagar",
+  "detalle": "",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 58,
+  "codigo": "",
+  "titulo": "Correo de avisos",
+  "detalle": "Espera el dominio.",
+  "quien": "Marcos",
+  "estado": "marcos",
+  "etapa": "Depende de Marcos",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 59,
+  "codigo": "",
+  "titulo": "Preguntas del formulario",
+  "detalle": "Se pide de nuevo si tiene más de 6 meses.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 60,
+  "codigo": "",
+  "titulo": "Recordatorio y fotos en el chequeo",
+  "detalle": "Con borrador; la Central avisa si falta.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 61,
+  "codigo": "",
+  "titulo": "Encender Glúteos",
+  "detalle": "Pantalla de compra hecha; espera las cuentas.",
+  "quien": "Marcos",
+  "estado": "marcos",
+  "etapa": "Depende de Marcos",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 62,
+  "codigo": "",
+  "titulo": "Ordenar productos (estructura de 10 planes)",
+  "detalle": "",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 63,
+  "codigo": "",
+  "titulo": "Vender fuera de la app",
+  "detalle": "Fase 2.",
+  "quien": "Marcos + abogado",
+  "estado": "espera",
+  "etapa": "Fase 2",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 64,
+  "codigo": "",
+  "titulo": "Privacidad del plan",
+  "detalle": "ChatGPT corrige.",
+  "quien": "ChatGPT",
+  "estado": "otro",
+  "etapa": "Correcciones",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 65,
+  "codigo": "",
+  "titulo": "Génesis como segunda coach",
+  "detalle": "Ve a todos los clientes para dar soporte.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 66,
+  "codigo": "",
+  "titulo": "Seguridad pendiente",
+  "detalle": "",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 67,
+  "codigo": "",
+  "titulo": "El mínimo de calorías no hace que «Bajar» dé más que «Mantener»",
+  "detalle": "Macros y letras.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 68,
+  "codigo": "",
+  "titulo": "Freno por bajo peso, avisos de embarazo y ritmo máximo seguro",
+  "detalle": "Macros y letras.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 69,
+  "codigo": "",
+  "titulo": "Filtro de plausibilidad para Open Food Facts",
+  "detalle": "Macros y letras.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 70,
+  "codigo": "",
+  "titulo": "Seguir en la misma comida después de «Agregar»",
+  "detalle": "Macros y letras.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Probado en el ZTE",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 71,
+  "codigo": "",
+  "titulo": "Quitar textos técnicos visibles en Macros",
+  "detalle": "Macros y letras.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 72,
+  "codigo": "",
+  "titulo": "Proteína según masa magra y grasa ≤ 35–40 %",
+  "detalle": "Macros y letras.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 73,
+  "codigo": "",
+  "titulo": "Simple: notas de proteína alta, tope y embarazo",
+  "detalle": "Macros y letras.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 74,
+  "codigo": "",
+  "titulo": "«Usar como mi meta diaria»",
+  "detalle": "Macros y letras.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 75,
+  "codigo": "",
+  "titulo": "Macros Avanzado: no mostrarlo bloqueado si no se puede comprar",
+  "detalle": "Macros y letras.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 76,
+  "codigo": "",
+  "titulo": "Redondeo de unidades",
+  "detalle": "Macros y letras.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 77,
+  "codigo": "",
+  "titulo": "Elegir o cambiar la comida en el buscador",
+  "detalle": "Macros y letras.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 78,
+  "codigo": "",
+  "titulo": "Porciones por defecto sensatas",
+  "detalle": "Macros y letras.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 79,
+  "codigo": "",
+  "titulo": "Buscador dominicano",
+  "detalle": "Macros y letras.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 80,
+  "codigo": "",
+  "titulo": "Combos de un toque y «repetir ayer»",
+  "detalle": "Macros y letras.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 81,
+  "codigo": "",
+  "titulo": "«¿Qué como ahora?» según la hora",
+  "detalle": "Macros y letras.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 82,
+  "codigo": "",
+  "titulo": "Semáforo: sodio y grasa saturada",
+  "detalle": "Macros y letras.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 83,
+  "codigo": "",
+  "titulo": "Alimentos propios: validar macros contra kcal",
+  "detalle": "Macros y letras.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 84,
+  "codigo": "",
+  "titulo": "Protección contra doble toque",
+  "detalle": "Macros y letras.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 85,
+  "codigo": "",
+  "titulo": "Hoy: no repetir comidas; consumido + restante = meta",
+  "detalle": "Macros y letras.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 86,
+  "codigo": "",
+  "titulo": "Fotos de comida corregidas",
+  "detalle": "Macros y letras.",
+  "quien": "ChatGPT + Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 87,
+  "codigo": "",
+  "titulo": "Accesibilidad de Macros",
+  "detalle": "Macros y letras.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Programado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 88,
+  "codigo": "",
+  "titulo": "Registrar claro y oscuro con la misma estructura",
+  "detalle": "Macros y letras.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Probado en el ZTE",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 89,
+  "codigo": "",
+  "titulo": "Tipografía fases 0–2",
+  "detalle": "Macros y letras.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Probado en el ZTE",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 90,
+  "codigo": "",
+  "titulo": "Tipografía fases 3–4 (escala nueva)",
+  "detalle": "Macros y letras.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Probado en el ZTE",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 91,
+  "codigo": "L1-01",
+  "titulo": "Teclado y letra muy grande (anotar series)",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude + PC",
+  "estado": "hecho",
+  "etapa": "Versión 16; encargo 48",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 92,
+  "codigo": "L1-02",
+  "titulo": "TalkBack con gestos reales",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "PC",
+  "estado": "hecho",
+  "etapa": "Encargo 49",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 93,
+  "codigo": "L1-03",
+  "titulo": "Memoria con 30 minutos de uso",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "PC",
+  "estado": "hecho",
+  "etapa": "Encargos 49 y 50",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 94,
+  "codigo": "L1-08",
+  "titulo": "Compras de prueba en Apple y Google",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Marcos + PC",
+  "estado": "marcos",
+  "etapa": "Espera cuentas de tienda",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 95,
+  "codigo": "L1-09",
+  "titulo": "Ensayar la actualización del servidor",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Ensayo local OK",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 96,
+  "codigo": "L1-10",
+  "titulo": "Copia diaria del servidor",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Marcos + Claude",
+  "estado": "marcos",
+  "etapa": "Espera token de Cloudflare",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 97,
+  "codigo": "L1-11",
+  "titulo": "Privacidad y anuncios en las tiendas",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "ChatGPT + Marcos",
+  "estado": "otro",
+  "etapa": "Correcciones; consolas esperan cuentas",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 98,
+  "codigo": "L1-12",
+  "titulo": "Nombrar a Génesis y decir quién lee el formulario",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Versión 17",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 99,
+  "codigo": "L2-26",
+  "titulo": "Dominio propio para el servidor",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Marcos",
+  "estado": "marcos",
+  "etapa": "Espera el dominio",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 100,
+  "codigo": "L2-20",
+  "titulo": "Aviso por correo si el servidor falla",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Marcos + Claude",
+  "estado": "marcos",
+  "etapa": "Espera Cloudflare",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 101,
+  "codigo": "L1-04",
+  "titulo": "Los planes funcionan en la versión de tienda",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Versión 17",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 102,
+  "codigo": "L1-05",
+  "titulo": "Interruptor del chat separado",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Versión 17",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 103,
+  "codigo": "L1-06",
+  "titulo": "Sin textos de ejemplo ni «nutricionista»",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Versión 17",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 104,
+  "codigo": "L1-07",
+  "titulo": "Devolver el cupo si se cancela el pago",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Versión 17",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 105,
+  "codigo": "L1-16",
+  "titulo": "Documento de devoluciones al día",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Versión 17",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 106,
+  "codigo": "L2-27",
+  "titulo": "Plan de demostración para el revisor",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude + Marcos",
+  "estado": "hecho",
+  "etapa": "Versión 18; se prueba con las cuentas",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 107,
+  "codigo": "L1-17",
+  "titulo": "Reenviar el plan si el cliente cambia de teléfono",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Pendiente de asignar (no está en el lote 3B)",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 108,
+  "codigo": "L1-13",
+  "titulo": "Prueba contra promesas médicas",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Versión 17",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 109,
+  "codigo": "L1-14",
+  "titulo": "Restaurar respaldos viejos sin perder nada",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Versión 17",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 110,
+  "codigo": "L1-15",
+  "titulo": "Toque que se pierde en Suplementos",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "PC",
+  "estado": "hecho",
+  "etapa": "Encargo 49",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 111,
+  "codigo": "L3-51",
+  "titulo": "Gráfica de peso siempre gratis",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Versión 17",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 112,
+  "codigo": "L2-01",
+  "titulo": "Fecha visible al anotar otro día",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude + PC",
+  "estado": "hecho",
+  "etapa": "Versión 18; encargo 50",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 113,
+  "codigo": "L2-02",
+  "titulo": "Porción en la confirmación de «Deshacer»",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude + PC",
+  "estado": "hecho",
+  "etapa": "Versión 18; encargo 50",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 114,
+  "codigo": "L2-03",
+  "titulo": "Total del día en Registrar",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude + PC",
+  "estado": "hecho",
+  "etapa": "Versión 18; encargo 50",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 115,
+  "codigo": "L2-04",
+  "titulo": "Borrador del chequeo semanal",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude + PC",
+  "estado": "hecho",
+  "etapa": "Versión 18; encargo 50",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 116,
+  "codigo": "L2-05",
+  "titulo": "El descanso sigue con la app cerrada",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude + PC",
+  "estado": "hecho",
+  "etapa": "Versión 18; encargo 50",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 117,
+  "codigo": "L2-06",
+  "titulo": "Aviso de fuera de horario en el chat",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude + PC",
+  "estado": "hecho",
+  "etapa": "Versión 18; encargo 50",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 118,
+  "codigo": "L2-07",
+  "titulo": "Fecha de entrega con la hora del servidor",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Versión 18",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 119,
+  "codigo": "L2-08",
+  "titulo": "Texto «a las 18:00 o después»",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Versión 18",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 120,
+  "codigo": "L2-09",
+  "titulo": "Nombres claros («Plan Glúteos»)",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Versión 18",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 121,
+  "codigo": "L2-10",
+  "titulo": "De dónde sale cada foto IA",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Versión 18",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 122,
+  "codigo": "L2-11",
+  "titulo": "Terminar las 6 fichas «en revisión» (whey)",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "ChatGPT + Marcos",
+  "estado": "otro",
+  "etapa": "ChatGPT prepara; Marcos aprueba",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 123,
+  "codigo": "L2-12",
+  "titulo": "Suplemento retirado no desaparece",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Versión 18",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 124,
+  "codigo": "L2-13",
+  "titulo": "Prueba sin respuesta del servidor",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Versión 18",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 125,
+  "codigo": "L2-14",
+  "titulo": "Pruebas automáticas en GitHub",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Versión 18",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 126,
+  "codigo": "L2-15",
+  "titulo": "3 recorridos nuevos de Maestro",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude + PC",
+  "estado": "hecho",
+  "etapa": "Versión 18; encargo 50",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 127,
+  "codigo": "L2-16",
+  "titulo": "Quitar el nivel «Coach» viejo",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Versión 18",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 128,
+  "codigo": "L2-17",
+  "titulo": "Congelar pantallas para ahorrar memoria",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude + PC",
+  "estado": "hecho",
+  "etapa": "Versión 18; encargo 50",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 129,
+  "codigo": "L2-18",
+  "titulo": "Medir el tamaño de la app",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude + PC",
+  "estado": "hecho",
+  "etapa": "Versión 18; encargo 50",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 130,
+  "codigo": "L2-19",
+  "titulo": "Qué se queda al terminar el plan",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Versión 18",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 131,
+  "codigo": "L2-21",
+  "titulo": "Botón «Renovar 1 mes»",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude + PC",
+  "estado": "hecho",
+  "etapa": "Versión 18; encargo 50",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 132,
+  "codigo": "L2-22",
+  "titulo": "Guía «Antes de cambiar de teléfono»",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude + PC",
+  "estado": "hecho",
+  "etapa": "Versión 18; encargo 50",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 133,
+  "codigo": "L2-23",
+  "titulo": "Tarjeta «Día N de tu reto» en Hoy",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude + PC",
+  "estado": "hecho",
+  "etapa": "Versión 18; encargo 50",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 134,
+  "codigo": "L2-24",
+  "titulo": "Central: aviso de ejercicios sin video",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Versión 18",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 135,
+  "codigo": "L3-01",
+  "titulo": "Etiqueta «crudo» o «cocido»",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Lote 3 en curso",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 136,
+  "codigo": "L3-02",
+  "titulo": "Meta vigente por fecha",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Lote 3 en curso",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 137,
+  "codigo": "L3-03",
+  "titulo": "«Por lado» en récords unilaterales",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Lote 3 en curso",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 138,
+  "codigo": "L3-04",
+  "titulo": "Fecha de revisión de cada fuente",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Lote 3 en curso",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 139,
+  "codigo": "L3-05",
+  "titulo": "Próximo ajuste cada 28 días",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Programado (lote 3B); falta unir y publicar",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 140,
+  "codigo": "L3-06",
+  "titulo": "Registro de medios con su huella",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Asignado al próximo agente",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 141,
+  "codigo": "L3-07",
+  "titulo": "Plancha de revisión de fotos",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "ChatGPT",
+  "estado": "listo",
+  "etapa": "Entregado y aceptado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 142,
+  "codigo": "L3-08",
+  "titulo": "Proceso editorial ES/EN",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "ChatGPT",
+  "estado": "listo",
+  "etapa": "Entregado y aceptado",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 143,
+  "codigo": "L3-09",
+  "titulo": "Contenido dominicano (platos y alternativas)",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "ChatGPT + Marcos",
+  "estado": "otro",
+  "etapa": "ChatGPT corrige; Marcos aprueba",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 144,
+  "codigo": "L3-10",
+  "titulo": "Prueba de campos ES/EN de suplementos",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Lote 3 en curso",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 145,
+  "codigo": "L3-11",
+  "titulo": "Ángulo en las fotos del chequeo",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Lote 3 en curso",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 146,
+  "codigo": "L3-12",
+  "titulo": "Exportar peso, medidas, series y fotos",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Lote 3 en curso",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 147,
+  "codigo": "L3-13",
+  "titulo": "Prueba de contraste de colores",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Lote 3 en curso",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 148,
+  "codigo": "L3-14",
+  "titulo": "«¿Qué es esto?» en Macros",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Lote 3 en curso",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 149,
+  "codigo": "L3-15",
+  "titulo": "Ejemplos en el chat vacío",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "ChatGPT + Claude",
+  "estado": "curso",
+  "etapa": "Aceptado; integrándolo",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 150,
+  "codigo": "L3-16",
+  "titulo": "Semáforo sin datos en una línea",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Lote 3 en curso",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 151,
+  "codigo": "L3-17",
+  "titulo": "Recordatorios al final de la bienvenida",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Lote 3 en curso",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 152,
+  "codigo": "L3-18",
+  "titulo": "Porción del reto según la meta",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Marcos",
+  "estado": "marcos",
+  "etapa": "Necesita la regla de Marcos",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 153,
+  "codigo": "L3-19",
+  "titulo": "La voz entiende «un chin», «un puñito», «un pote»",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Marcos",
+  "estado": "marcos",
+  "etapa": "Necesita la regla de Marcos",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 154,
+  "codigo": "L3-20",
+  "titulo": "Combos de temporada",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "ChatGPT + Claude",
+  "estado": "curso",
+  "etapa": "Aceptado; integrándolo",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 155,
+  "codigo": "L3-21",
+  "titulo": "Aviso 5 días antes del final del plan",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Programado (lote 3B); falta unir y publicar",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 156,
+  "codigo": "L3-22",
+  "titulo": "«Avísame el lunes» sin cupo",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Programado (lote 3B); falta unir y publicar",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 157,
+  "codigo": "L3-23",
+  "titulo": "Resumen al terminar el reto",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Programado (lote 3B); falta unir y publicar",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 158,
+  "codigo": "L3-24",
+  "titulo": "Ayuda para pagar sin tarjeta",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "ChatGPT + Claude",
+  "estado": "curso",
+  "etapa": "Aceptado; integrándolo",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 159,
+  "codigo": "L3-25",
+  "titulo": "«Restaurar compras» en Planes",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Programado (lote 3B); falta unir y publicar",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 160,
+  "codigo": "L3-26",
+  "titulo": "Central: alimentos y ejercicios de una lista",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Unido; sale en la versión 19",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 161,
+  "codigo": "L3-27",
+  "titulo": "Central: duplicar día y copiar semana",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Unido; sale en la versión 19",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 162,
+  "codigo": "L3-28",
+  "titulo": "Central: avisar de chequeos",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Unido; sale en la versión 19",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 163,
+  "codigo": "L3-29",
+  "titulo": "Central: copia cifrada de notas",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Unido; sale en la versión 19",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 164,
+  "codigo": "L3-30",
+  "titulo": "Central: mensajes para todos",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude + Marcos",
+  "estado": "espera",
+  "etapa": "Hecho pero apagado hasta probarlo",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 165,
+  "codigo": "L3-31",
+  "titulo": "Central: bloqueo con PIN",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Unido; sale en la versión 19",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 166,
+  "codigo": "L3-32",
+  "titulo": "Cambio de llave del cliente",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Programado (lote 3B); falta unir y publicar",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 167,
+  "codigo": "L3-33",
+  "titulo": "«Central Come Feliz»",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Unido; sale en la versión 19",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 168,
+  "codigo": "L3-34",
+  "titulo": "Índice ligero de suplementos",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "espera",
+  "etapa": "Solo si la prueba de memoria lo pide",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 169,
+  "codigo": "L3-35",
+  "titulo": "Modo ligero para poca memoria",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "espera",
+  "etapa": "Solo si la prueba de memoria lo pide",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 170,
+  "codigo": "L3-36",
+  "titulo": "Probar expo-image con caché",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "espera",
+  "etapa": "Solo si la prueba de memoria lo pide",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 171,
+  "codigo": "L3-37",
+  "titulo": "Accesibilidad de la Central",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Unido; sale en la versión 19",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 172,
+  "codigo": "L3-38",
+  "titulo": "Textos a traducciones",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Lote 3 en curso",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 173,
+  "codigo": "L3-39",
+  "titulo": "Resumen escrito de notas de voz",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Unido; sale en la versión 19",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 174,
+  "codigo": "L3-40",
+  "titulo": "PDF accesible",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Programado (lote 3B); falta unir y publicar",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 175,
+  "codigo": "L3-41",
+  "titulo": "Ocultar fotos de progreso en apps recientes",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Lote 3 en curso",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 176,
+  "codigo": "L3-42",
+  "titulo": "Electron al día",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Unido; sale en la versión 19",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 177,
+  "codigo": "L3-43",
+  "titulo": "Recordatorio de respaldo a los 30 días",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Lote 3 en curso",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 178,
+  "codigo": "L3-44",
+  "titulo": "Prueba de humo de la Central",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Unido; sale en la versión 19",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 179,
+  "codigo": "L3-45",
+  "titulo": "Títulos sin nombres técnicos",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Lote 3 en curso",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 180,
+  "codigo": "L3-46",
+  "titulo": "Quitar medidas raras de USDA",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Lote 3 en curso",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 181,
+  "codigo": "L3-47",
+  "titulo": "PDF tamaño carta",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Programado (lote 3B); falta unir y publicar",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 182,
+  "codigo": "L3-48",
+  "titulo": "Quitar «ronda» de la ficha del reto",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Lote 3 en curso",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 183,
+  "codigo": "L3-49",
+  "titulo": "Retirar el canje de códigos",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Programado (lote 3B); falta unir y publicar",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 184,
+  "codigo": "L3-50",
+  "titulo": "Limpieza de código muerto",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "curso",
+  "etapa": "Programado (lote 3B); falta unir y publicar",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 185,
+  "codigo": "DM-01",
+  "titulo": "Las dos coaches ven a todos los clientes (misma clave)",
+  "detalle": "Decisión de Marcos.",
+  "quien": "Marcos + Claude",
+  "estado": "listo",
+  "etapa": "Versión 18",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 186,
+  "codigo": "DM-02",
+  "titulo": "Chat abierto 7 días después del plan",
+  "detalle": "Decisión de Marcos.",
+  "quien": "Marcos + Claude",
+  "estado": "listo",
+  "etapa": "Versión 18",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 187,
+  "codigo": "DM-03",
+  "titulo": "Formulario sin límite; se pide de nuevo a los 6 meses",
+  "detalle": "Decisión de Marcos.",
+  "quien": "Marcos + Claude",
+  "estado": "listo",
+  "etapa": "Versión 18",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 188,
+  "codigo": "DM-04",
+  "titulo": "Grupo de WhatsApp por reto, con aviso",
+  "detalle": "Decisión de Marcos.",
+  "quien": "Marcos + Claude",
+  "estado": "listo",
+  "etapa": "Versión 18",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 189,
+  "codigo": "DM-05",
+  "titulo": "1 mes = 28 días",
+  "detalle": "Decisión de Marcos.",
+  "quien": "Marcos + Claude",
+  "estado": "listo",
+  "etapa": "Versión 18",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 190,
+  "codigo": "DM-06",
+  "titulo": "Fin de semana: el lunes es el día 1",
+  "detalle": "Decisión de Marcos.",
+  "quien": "Marcos + Claude",
+  "estado": "listo",
+  "etapa": "Versión 18",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 191,
+  "codigo": "DM-07",
+  "titulo": "Suplementos: «Otras fichas» debajo",
+  "detalle": "Decisión de Marcos.",
+  "quien": "Marcos + Claude",
+  "estado": "listo",
+  "etapa": "Versión 18",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 192,
+  "codigo": "DM-08",
+  "titulo": "Se queda la pregunta de rastreo en iPhone",
+  "detalle": "Decisión de Marcos.",
+  "quien": "Marcos + Claude",
+  "estado": "listo",
+  "etapa": "Versión 18",
+  "actualizado": "2026-12-08"
+ },
+ {
+  "n": 193,
+  "codigo": "L2-25",
+  "titulo": "Documento de fases de lanzamiento",
+  "detalle": "De las 400 propuestas analizadas.",
+  "quien": "Claude",
+  "estado": "listo",
+  "etapa": "Versión 18",
+  "actualizado": "2026-12-08"
+ }
+]

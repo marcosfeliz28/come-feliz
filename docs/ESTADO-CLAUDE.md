@@ -142,6 +142,10 @@ Archivo de continuidad: si la conversación se compacta, leer esto primero.
 - Marcos aprobó 3 videos (unos 37,50 cr): paso lateral, levantarse del piso y tríceps en máquina. Dot los genera.
 - Lote 3C (Central) unido a wt/cand11 (f27286ed). Siguen en curso lote3a, lote3b y la revisión del contenido del lote 3 de Dot.
 
+- **REGISTRO DE PUNTOS (base de datos viva):** https://claude.ai/artifact/NKjMnWZEvpNL51rDR7u1cW, colección `puntos`, documentos p001…p193 con los campos n, codigo, titulo, detalle, quien, estado (listo/hecho/curso/otro/marcos/espera/rechazado), etapa y actualizado.
+  - **Regla de Marcos:** actualizarla con ArtifactData cada vez que se avance un punto, y añadir los nuevos desde el p194.
+  - Copia en docs/registro/puntos.json. Detalle en docs/REGISTRO-PUNTOS-91-EN-ADELANTE.md.
+
 ## Siguiente
 1. Esperar `docs/QA_ENCARGO_45.md` en `origin/claude/pc-android-qa-20`. Clave: si la app ya no se cierra con el PDF y el selector, y si compila el Kotlin del plugin.
 2. Si el 45 pasa: desplegar el servidor (aprobado por Marcos, «HAZLO») con checklist y rollback: migraciones 0020–0022, después el Worker y después la Central.
