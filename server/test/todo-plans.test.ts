@@ -121,7 +121,7 @@ describe("Planes por hacer: the draft becomes a plan v:2", () => {
       return "";
     };
     expect(message(() => draftToPlan(filled({ title: "" }), LIBRARY))).toBe("Ponle un título al plan.");
-    expect(message(() => draftToPlan(filled({ weeks: "99" }), LIBRARY))).toMatch(/entre 1 y 16/);
+    expect(message(() => draftToPlan(filled({ weeks: "99" }), LIBRARY))).toMatch(/entre 1 y 12/);
     expect(message(() => draftToPlan(filled({ days: [] }), LIBRARY))).toMatch(/al menos un día/);
     expect(planProblem(new Error("boom"))).toMatch(/^No se pudo preparar/);
   });

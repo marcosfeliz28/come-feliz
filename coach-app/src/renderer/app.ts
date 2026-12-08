@@ -14,7 +14,7 @@ import { type PlanContent } from '../../../src/lib/planContent';
 import { LEGACY_TEMPLATE_DAYS, TEMPLATE_DAYS } from '../../../src/lib/guideTemplate';
 import { TIP_MAX_CHARS } from '../../../src/lib/guideTips';
 import { COACH_IDS, COACHES, coachIdOf, filterByCoach, isCoachFilter, type CoachFilter, type CoachId } from '../../../src/lib/coaches';
-import { auditLine, byUrgency, CHANGES_MAX, draftHasContent, draftToPlan, emptyDay, emptyDraft, groupServices, MEAL_NAMES as PLAN_MEALS, planProblem, refundedNote, planToDraft, productLabel, SERVICE_STATE_NAMES, todoCountdown, versionDraftToPlan, templateToDraft, type AuditEntryView, type DayDraft, type LibraryExercise, type PlanDraft } from '../todoPlans';
+import { auditLine, byUrgency, CHANGES_MAX, draftHasContent, draftToPlan, emptyDay, emptyDraft, exerciseVideoWarnings, groupServices, maxPlanWeeks, MEAL_NAMES as PLAN_MEALS, planProblem, videoWarningText, refundedNote, planToDraft, productLabel, SERVICE_STATE_NAMES, todoCountdown, versionDraftToPlan, templateToDraft, type AuditEntryView, type DayDraft, type LibraryExercise, type PlanDraft } from '../todoPlans';
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 type Central = { invoke<T>(channel: string, ...args: unknown[]): Promise<Result<T>>; onChanged(fn: () => void): void };
@@ -1181,7 +1181,7 @@ function servicePane(s: TodoService): HTMLElement {
     body.append(pdfLanguagePicker(s));
     const currentPlan = (): PlanContent | null => {
       try {
-        return draftToPlan(todoDrafts.get(s.id) ?? emptyDraft(s.weeks), LIBRARY);
+        return draftToPlan(todoDrafts.get(s.id) ?? emptyDraft(s.weeks), LIBRARY, maxPlanWeeks(s.weeks));
       } catch (e) {
         todoProblem = planProblem(e);
         void renderMain();
@@ -1321,7 +1321,7 @@ function versionSection(s: TodoService, body: HTMLElement, buttons: HTMLElement[
   deliver.onclick = async () => {
     let plan: PlanContent;
     try {
-      plan = versionDraftToPlan(draft, LIBRARY);
+      plan = versionDraftToPlan(draft, LIBRARY, maxPlanWeeks(s.weeks));
     } catch (e) {
       todoProblem = planProblem(e);
       return void renderMain();
@@ -1425,7 +1425,8 @@ function planEditor(s: TodoService): HTMLElement {
     draft.title = title.value;
     changed();
   };
-  const weeks = el('input', { type: 'number', value: draft.weeks, min: '1', max: '16' } as Partial<HTMLInputElement>);
+  // L2-24: new plans are 1, 2 or 3 months (at most 12 weeks); a purchase of the retired 16 weeks keeps 16.
+  const weeks = el('input', { type: 'number', value: draft.weeks, min: '1', max: String(maxPlanWeeks(s.weeks)) } as Partial<HTMLInputElement>);
   weeks.setAttribute('aria-label', 'Semanas');
   weeks.oninput = () => {
     draft.weeks = weeks.value;
@@ -1463,8 +1464,24 @@ function planEditor(s: TodoService): HTMLElement {
   };
   // QA encargo 45: the editor and its days are not scroll boxes of their own (`.log`) inside the pane's body (a `.log`):
   // nested, they shrank to 40 px. They take their full height and the pane's body is the one place that scrolls.
+  // L2-24: the exercise lines that will show no video on the phone, said in words (not only a colour), with similar names.
+  const videoBox = el('div', { class: 'msg wide', role: 'status' });
+  const refreshVideoWarnings = () => {
+    const warnings = exerciseVideoWarnings(draft, LIBRARY);
+    videoBox.replaceChildren();
+    videoBox.hidden = warnings.length === 0;
+    if (!warnings.length) return;
+    videoBox.append(el('strong', { textContent: `🎬 ${warnings.length === 1 ? '1 ejercicio sin video' : `${warnings.length} ejercicios sin video`}` }));
+    const list = el('ul', {});
+    for (const w of warnings) list.append(el('li', { textContent: videoWarningText(w) }));
+    videoBox.append(list, el('p', { class: 'muted', textContent: 'El cliente ve el nombre y las fotos que haya, sin video. No impide entregar el plan.' }));
+  };
+  refreshVideoWarnings();
   const days = el('div', { class: 'plan-days' });
-  draft.days.forEach((day, i) => days.append(dayEditor(draft, day, i, changed)));
+  draft.days.forEach((day, i) => days.append(dayEditor(draft, day, i, () => {
+    changed();
+    refreshVideoWarnings();
+  })));
   const addDay = el('button', { class: 'ghost', textContent: 'Añadir día' });
   addDay.onclick = () => {
     draft.days.push(emptyDay(draft.days.length + 1));
@@ -1479,6 +1496,7 @@ function planEditor(s: TodoService): HTMLElement {
     el('label', {}, 'Semanas ', weeks),
     el('label', {}, 'Notas ', notes),
     days,
+    videoBox,
     el('div', { class: 'row' }, addDay),
   );
 }

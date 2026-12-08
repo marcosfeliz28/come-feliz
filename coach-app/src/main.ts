@@ -21,7 +21,7 @@ import { EXERCISES, exampleTemplate, templateCatalog } from '../../src/lib/guide
 import { extendLegacyTemplate, fillTipsFromExample, parseGuideTemplate } from '../../src/lib/guideTemplate';
 import { cleanByClient, cleanNote, cleanReplies, cleanTags, DEFAULT_REPLIES, isClientId, needsAttention } from './clientCare';
 import { checkClientKey, ClientKeyChanged, CoachClient, createCoachKeys, DEFAULT_SERVER, parseCoachKeys, publicKeys, samePlanApartFromPdf, ServerError, type ClientKeyBook, type ClientKeyChange, type CoachKeys, type CoachService } from './core';
-import { cleanDraft, cleanDrafts, draftHasContent, DRAFT_LIMITS, intakeLocale, planProblem, renewalChain, type PlanDraft } from './todoPlans';
+import { cleanDraft, cleanDrafts, draftHasContent, DRAFT_LIMITS, intakeLocale, maxPlanWeeks, planProblem, renewalChain, type PlanDraft } from './todoPlans';
 import { provisionalQuestions } from '../../src/lib/intakeQuestions';
 import { cleanAssistant, DEFAULT_ASSISTANT, type AssistantSettings } from './assistant';
 import { assistantApi, autoRound, type AssistantHost } from './assistantMain';
@@ -631,6 +631,9 @@ function registerIpc(): void {
       const opts = (options && typeof options === 'object' ? options : {}) as { locale?: unknown; withPdf?: unknown };
       const { service, clientKey } = await serviceWithKey(serviceId);
       if (service.state !== 'in_review') throw new Error('Este plan ya no está por preparar.');
+      // L2-24: a new plan has at most 12 weeks (16 only for a purchase of the retired 16 weeks), as the editor allows.
+      const maxWeeks = maxPlanWeeks(service.weeks);
+      if (plan.weeks !== undefined && plan.weeks > maxWeeks) throw new Error(planProblem(new Error(`bad_plan:weeks_max_${maxWeeks}`)));
       const planId = `svcplan_${serviceId}`;
       if (opts.withPdf !== false) {
         let printed;

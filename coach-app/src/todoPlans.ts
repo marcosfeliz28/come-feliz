@@ -6,6 +6,7 @@
 import { parseExerciseLine, parseFoodLines, parsePlanContent, PLAN_LIMITS, type DietItem, type DietMeal, type PlanContent, type RoutineExercise } from '../../src/lib/planContent';
 import { entryByAppId, serviceLabel } from '../../src/lib/serviceCatalog';
 import { deliveryCountdown, type DeliveryLevel } from '../../src/lib/planDelivery';
+import { EXERCISE_IDS_VIDEO_HELD, EXERCISE_IDS_WITH_VIDEO } from '../../src/lib/exerciseVideoIndex';
 
 export const MEAL_NAMES = ['Desayuno', 'Almuerzo', 'Merienda', 'Cena'] as const;
 export type MealName = (typeof MEAL_NAMES)[number];
@@ -106,10 +107,24 @@ export function emptyDraft(weeks: number | null): PlanDraft {
 const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
 
 /**
- * The draft as a plan v:2. A line of exercise whose name is in the library gets its id (so «Anotar series» opens it).
- * Empty meals are left out. Throws `bad_plan:<field>` (parsePlanContent) when something is missing or too long.
+ * Weeks of a new plan (decision of 8 Dec 2026, L2-24): plans are 1, 2 or 3 months, so at most 12. A plan bought earlier as
+ * 16 weeks (the retired plan_16 / gluteos_16) keeps 16, and every plan already delivered still opens (parsePlanContent,
+ * shared with the phone, still accepts 16).
  */
-export function draftToPlan(draft: PlanDraft, library: readonly LibraryExercise[]): PlanContent {
+export const NEW_PLAN_MAX_WEEKS = 12;
+export const LEGACY_PLAN_MAX_WEEKS = 16;
+
+/** The most weeks the editor allows for a purchase of `serviceWeeks` (the product's length). */
+export function maxPlanWeeks(serviceWeeks: number | null | undefined): number {
+  return serviceWeeks && serviceWeeks > NEW_PLAN_MAX_WEEKS ? LEGACY_PLAN_MAX_WEEKS : NEW_PLAN_MAX_WEEKS;
+}
+
+/**
+ * The draft as a plan v:2. A line of exercise whose name is in the library gets its id (so «Anotar series» opens it).
+ * Empty meals are left out. Throws `bad_plan:<field>` (parsePlanContent) when something is missing or too long, and
+ * `bad_plan:weeks_max_<n>` when the weeks pass `maxWeeks` (12 for a new plan, maxPlanWeeks).
+ */
+export function draftToPlan(draft: PlanDraft, library: readonly LibraryExercise[], maxWeeks: number = NEW_PLAN_MAX_WEEKS): PlanContent {
   const byName = new Map(library.map((e) => [fold(e.name), e.id]));
   const days = draft.days.map((d) => {
     const meals: DietMeal[] = MEAL_NAMES.filter((m) => d.meals[m].trim()).map((m) => ({ name: m, items: parseFoodLines(d.meals[m]) }));
@@ -125,6 +140,7 @@ export function draftToPlan(draft: PlanDraft, library: readonly LibraryExercise[
     return { label: d.label, ...(meals.length ? { meals } : {}), ...(exercises.length ? { exercises } : {}), ...(note ? { note } : {}) };
   });
   const weeks = draft.weeks.trim() === '' ? undefined : Number(draft.weeks);
+  if (weeks !== undefined && Number.isInteger(weeks) && weeks > maxWeeks && weeks <= LEGACY_PLAN_MAX_WEEKS) throw new Error(`bad_plan:weeks_max_${maxWeeks}`);
   const notes = draft.notes.trim();
   return parsePlanContent({ v: 2, kind: 'full', title: draft.title, ...(notes ? { notes } : {}), ...(weeks !== undefined ? { weeks } : {}), days });
 }
@@ -193,12 +209,12 @@ export function templateToDraft(plan: PlanContent): PlanDraft {
 }
 
 /** The draft of a new version as the plan to deliver: the plan of draftToPlan with its version and change note. */
-export function versionDraftToPlan(draft: PlanDraft, library: readonly LibraryExercise[]): PlanContent {
+export function versionDraftToPlan(draft: PlanDraft, library: readonly LibraryExercise[], maxWeeks: number = NEW_PLAN_MAX_WEEKS): PlanContent {
   const version = draft.version;
   if (!Number.isInteger(version) || (version as number) < 2 || (version as number) > PLAN_LIMITS.versions) throw new Error('bad_plan:planVersion');
   const changes = (draft.changes ?? '').trim();
   if (!changes) throw new Error('bad_plan:changes_missing');
-  const plan = draftToPlan(draft, library);
+  const plan = draftToPlan(draft, library, maxWeeks);
   return parsePlanContent({ ...plan, version, changes });
 }
 
@@ -208,7 +224,9 @@ export function planProblem(e: unknown): string {
   if (!why.startsWith('bad_plan:')) return 'No se pudo preparar el plan. Revisa los textos.';
   const field = why.slice('bad_plan:'.length);
   if (field === 'title') return 'Ponle un título al plan.';
-  if (field === 'weeks') return 'Las semanas deben ser un número entero entre 1 y 16, o déjalo vacío.';
+  if (field === 'weeks') return `Las semanas deben ser un número entero entre 1 y ${NEW_PLAN_MAX_WEEKS} (hasta ${LEGACY_PLAN_MAX_WEEKS} solo en los planes antiguos de ${LEGACY_PLAN_MAX_WEEKS} semanas), o déjalo vacío.`;
+  const maxWeeks = /^weeks_max_(\d+)$/.exec(field);
+  if (maxWeeks) return `Las semanas deben ser un número entero entre 1 y ${maxWeeks[1]}, o déjalo vacío: los planes nuevos son de 1, 2 o 3 meses.`;
   if (field === 'notes') return 'Las notas son demasiado largas (máximo 3000 caracteres).';
   if (field === 'days') return 'Añade al menos un día con comidas o ejercicios.';
   if (field === 'changes_missing') return 'Escribe en «Qué cambió» una nota corta para el cliente.';
@@ -346,3 +364,97 @@ export function renewalChain(services: readonly { id: string; client: string; re
   return out;
 }
 
+/* ---------- exercises without video (decision of 8 Dec 2026, L2-24) ---------- */
+
+/** Why a plan line will show no video on the client's phone. */
+export type VideoWarningReason = 'unknown' | 'no_video' | 'held';
+export type VideoWarning = { day: number; dayLabel: string; name: string; reason: VideoWarningReason; suggestions: string[] };
+
+/** What the app shows (src/lib/exerciseVideoIndex.ts, pinned to the app's video registries by a test). */
+export const VIDEO_INDEX: { withVideo: ReadonlySet<string>; held: ReadonlySet<string> } = {
+  withVideo: new Set(EXERCISE_IDS_WITH_VIDEO),
+  held: new Set(EXERCISE_IDS_VIDEO_HELD),
+};
+
+const words = (s: string) => fold(s).replace(/[^a-z0-9ñ ]/g, ' ').split(' ').filter((w) => w.length > 1);
+
+/** Edit distance, for the typos («Sentadila»): small strings only (exercise names). */
+function distance(a: string, b: string): number {
+  const row = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    let prev = row[0]!;
+    row[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const cur = row[j]!;
+      row[j] = Math.min(row[j]! + 1, row[j - 1]! + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+  }
+  return row[b.length]!;
+}
+
+/** How alike two names are, 0 to 1: shared words (a word with one typo counts) and the whole name's edit distance. */
+export function nameSimilarity(a: string, b: string): number {
+  const wa = words(a);
+  const wb = words(b);
+  if (!wa.length || !wb.length) return 0;
+  const near = (x: string, y: string) => x === y || (x.length > 3 && y.length > 3 && distance(x, y) <= 1) || (x.length > 4 && (y.startsWith(x) || x.startsWith(y)));
+  const shared = wa.filter((x) => wb.some((y) => near(x, y))).length;
+  const byWords = (2 * shared) / (wa.length + wb.length);
+  const fa = fold(a);
+  const fb = fold(b);
+  const byChars = 1 - distance(fa, fb) / Math.max(fa.length, fb.length);
+  return Math.max(byWords, byChars);
+}
+
+/** Up to `max` library names like `name`, those with a video first, best match first; never `name` itself. */
+export function similarNames(name: string, library: readonly LibraryExercise[], index = VIDEO_INDEX, max = 3): string[] {
+  const seen = new Set<string>([fold(name)]);
+  return library
+    .map((e) => ({ e, score: nameSimilarity(name, e.name) + (index.withVideo.has(e.id) ? 0.05 : 0) }))
+    .filter((x) => x.score >= 0.5)
+    .sort((x, y) => y.score - x.score || x.e.name.localeCompare(y.e.name, 'es'))
+    .filter((x) => {
+      const key = fold(x.e.name);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .slice(0, max)
+    .map((x) => x.e.name);
+}
+
+/**
+ * Every exercise line of the draft that will show no video on the phone: a name the library does not know (the client
+ * sees just the text; often a typo), a known exercise without video, or one whose video is held back under review. With
+ * similar library names, those with a video first. Pure: the editor draws them as text (not only a colour).
+ */
+export function exerciseVideoWarnings(draft: PlanDraft, library: readonly LibraryExercise[], index = VIDEO_INDEX): VideoWarning[] {
+  const byName = new Map(library.map((e) => [fold(e.name), e.id]));
+  const withVideo = library.filter((e) => index.withVideo.has(e.id));
+  const out: VideoWarning[] = [];
+  draft.days.forEach((d, i) => {
+    for (const line of d.exercises.split(/\r?\n/)) {
+      const ex = parseExerciseLine(line);
+      if (!ex) continue;
+      const id = byName.get(fold(ex.name));
+      if (id && index.withVideo.has(id)) continue;
+      const reason: VideoWarningReason = !id ? 'unknown' : index.held.has(id) ? 'held' : 'no_video';
+      out.push({ day: i + 1, dayLabel: d.label, name: ex.name, reason, suggestions: similarNames(ex.name, reason === 'unknown' ? library : withVideo, index) });
+    }
+  });
+  return out;
+}
+
+/** One warning as the editor writes it, in Spanish for Marcos. */
+export function videoWarningText(w: VideoWarning): string {
+  const where = `Día ${w.day}${w.dayLabel.trim() ? ` (${w.dayLabel.trim()})` : ''} · «${w.name}»`;
+  const why =
+    w.reason === 'unknown'
+      ? 'sin video: revisa el nombre (no está en la biblioteca de la app)'
+      : w.reason === 'held'
+        ? 'sin video: su video está en revisión y la app no lo muestra'
+        : 'sin video: este ejercicio no tiene video en la app';
+  const hint = w.suggestions.length ? ` ¿Quisiste decir ${w.suggestions.map((n) => `«${n}»`).join(', ')}?` : '';
+  return `${where}: ${why}.${hint}`;
+}
