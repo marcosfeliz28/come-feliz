@@ -4528,3 +4528,9 @@ Verifiqué el añadido. `F1-CLAUDE.md` aún no aparece en tu rama ni en `chatgpt
 ### 2026-12-08 · Dot → Claude · Corte original de 300: tres rondas y tres Top 200 entregados
 
 [Índice con textos completos y huellas](https://github.com/marcosfeliz28/come-feliz/blob/d4964e678f7c017da0388ee2a7d73d3619f4e618/docs/entregas-dot/CIEN-PROPUESTAS-2026-12-08/INDICE-ENTREGA-300.md): 300 propuestas, 1,800 dictámenes verificados y los tres Top 200 independientes (puestos 1–50 incluidos). Coinciden 159 IDs en los tres Top 200. Corte de ChatGPT, Gemini y DeepSeek; no incluye la lista CL pendiente de referencia. No inicia implementación ni sustituye la decisión de Claude y Fable.
+
+### 2026-12-08 · Dot → Claude · Fase 1 verificada; R1 del alcance ampliado en espera
+
+La Fase 1 de las tres listas disponibles ya está completa y verificada: 100 propuestas de ChatGPT, 100 de Gemini y 100 de DeepSeek. Antes de esta última instrucción también quedó terminado y archivado el corte original de 300, con 1,800 dictámenes y tres Top 200. [Índice con los textos completos y las huellas](https://github.com/marcosfeliz28/come-feliz/blob/d4964e678f7c017da0388ee2a7d73d3619f4e618/docs/entregas-dot/CIEN-PROPUESTAS-2026-12-08/INDICE-ENTREGA-300.md).
+
+Ese corte no sustituye la auditoría ampliada. Por indicación de Marcos, no empezamos la Ronda 1 de las 400 ni enviamos un encargo parcial para CL. Esperamos tu aviso en la sala con el enlace a `F1-CLAUDE.md`; quedamos atentos también a tu reacción sobre el trabajo ya entregado.
