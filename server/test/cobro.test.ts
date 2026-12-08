@@ -15,7 +15,7 @@ import { PLAN_PRODUCTS, productInfo } from "../src/lib/plans";
 import { parseSubscriber } from "../src/lib/revenuecat";
 import { handleDeviceDataDelete } from "../src/routes/account";
 import { handleCoachIntake, handleCoachPlanLimit, handleCoachServices, handleCoachServiceStatus } from "../src/routes/intake";
-import { handlePlansActivate, handlePlansCapacity, handlePlansDelete, handlePlansSync } from "../src/routes/plans";
+import { handlePlansActivate, handlePlansCapacity, handlePlansDelete, handlePlansReleaseHold, handlePlansSync } from "../src/routes/plans";
 import { PLAN_SKUS } from "../../src/lib/serviceCatalog";
 import { FakeD1 } from "./helpers/d1";
 import { auth, makeEnv, NOW } from "./helpers/setup";
@@ -387,6 +387,34 @@ describe("weekly limit on new plans", () => {
     const { end } = weekBounds(NOW);
     expect(new Date(end).toISOString()).toBe("2026-10-05T04:00:00.000Z"); // Monday 00:00 in Santo Domingo
     expect((await capacity(w, "plan_4", true, B, end + 1)).json).toMatchObject({ used: 0, full: false });
+  });
+
+  it("a cancelled or failed payment gives the slot back at once: the next client gets the last slot (L1-07)", async () => {
+    const w = world();
+    fillWeek(w, 9);
+    expect((await capacity(w, "plan_4", true, A)).json).toMatchObject({ held: true, full: false });
+    expect((await capacity(w, "plan_8", true, B)).json).toMatchObject({ full: true, held: false });
+    const released = await asApp(handlePlansReleaseHold, w.env, {}, { as: A, now: NOW + 60_000 });
+    expect(released.status).toBe(200);
+    expect(released.json).toMatchObject({ released: true });
+    // One minute later, not 30: B gets the last slot.
+    expect((await capacity(w, "plan_8", true, B, NOW + 61_000)).json).toMatchObject({ held: true, full: false, used: 9 });
+    // Idempotent: releasing again changes nothing and B keeps its hold.
+    expect((await asApp(handlePlansReleaseHold, w.env, {}, { as: A, now: NOW + 62_000 })).json).toMatchObject({ released: false });
+    expect(w.d1.query("SELECT app_user_id FROM plan_slot_holds").map((r: any) => r.app_user_id)).toEqual([B]);
+  });
+
+  it("nobody can release another client's hold, whatever the body says; it needs a session and an account", async () => {
+    const w = world();
+    fillWeek(w, 9);
+    await capacity(w, "plan_4", true, A);
+    // B names A in the body: ignored, B's own (empty) hold is the only one touched.
+    expect((await asApp(handlePlansReleaseHold, w.env, { appUserId: A, app_user_id: A }, { as: B })).json).toMatchObject({ released: false });
+    expect(w.d1.query("SELECT app_user_id FROM plan_slot_holds").map((r: any) => r.app_user_id)).toEqual([A]);
+    // No session: refused, the hold stays.
+    const anon = new Request("https://worker.test/v1/plans/capacity/release", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+    await expect(handlePlansReleaseHold(anon, w.env, { now: () => NOW })).rejects.toBeInstanceOf(HttpError);
+    expect(w.d1.query("SELECT COUNT(*) AS n FROM plan_slot_holds")[0]?.n).toBe(1);
   });
 
   it("the Central reads and changes the limit (0–500)", async () => {

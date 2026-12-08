@@ -63,7 +63,7 @@ import { handleCodeStatus, handleRedeemCode } from "./routes/coach";
 import { handleCoachMessage, handlePushRegister, handlePushUnregister } from "./routes/coachMessages";
 import { handleCredits } from "./routes/credits";
 import { handleCoachIntake, handleCoachPlanLimit, handleCoachServiceCoach, handleCoachServiceHistory, handleCoachServices, handleCoachServiceStatus, handlePlansIntake } from "./routes/intake";
-import { handlePlansActivate, handlePlansDelete, handlePlansEvents, handlePlansPause, handlePlansCapacity, handlePlansResume, handlePlansSync } from "./routes/plans";
+import { handlePlansActivate, handlePlansDelete, handlePlansEvents, handlePlansPause, handlePlansCapacity, handlePlansReleaseHold, handlePlansResume, handlePlansSync } from "./routes/plans";
 import { handleCreateMessage, handleDeleteMessage, handleListMessages } from "./routes/panel";
 import { handleProduct } from "./routes/products";
 import { handleSession } from "./routes/session";
@@ -190,6 +190,7 @@ const router = new Router<Env>()
   .post("/v1/push/unregister", (req, env) => handlePushUnregister(req, env))
   .post("/v1/plans/sync", (req, env) => handlePlansSync(req, env))
   .post("/v1/plans/capacity", (req, env) => handlePlansCapacity(req, env))
+  .post("/v1/plans/capacity/release", (req, env) => handlePlansReleaseHold(req, env))
   .post("/v1/plans/activate", (req, env) => handlePlansActivate(req, env))
   .post("/v1/plans/pause", (req, env) => handlePlansPause(req, env))
   .post("/v1/plans/resume", (req, env) => handlePlansResume(req, env))

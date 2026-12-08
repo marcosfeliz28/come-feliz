@@ -9,6 +9,7 @@
  *   POST /v1/plans/events    { events: [...] }                → { serverTime, accepted, rejected }
  *   POST /v1/plans/delete    { serviceId }                    → { ok: true, epoch }
  *   POST /v1/plans/capacity  { product, hold? }               → { serverTime, limit, used, full, resetsAt, held, limited }
+ *   POST /v1/plans/capacity/release {}                         → { serverTime, released }
  *
  * With PLANS_ENABLED off every route answers 503 not_enabled before anything else. The purchases come from
  * RevenueCat, never from the phone; if RevenueCat fails, sync still answers with what the server has
@@ -164,6 +165,19 @@ export async function handlePlansCapacity(request: Request, env: Env, deps: Plan
   const hold = isRecord(body) && body.hold === true;
   const cap = await checkCapacity(env.DB, caller.appUserId, product, hold, caller.now);
   return json({ serverTime: caller.now, ...cap });
+}
+
+/**
+ * POST /v1/plans/capacity/release {} — the app gives back its weekly slot as soon as the store's payment was cancelled or
+ * certainly failed (decision of 8 Dec 2026, L1-07), instead of waiting for the 30-minute expiry. Same session, account and
+ * rate limit as the hold. Only the caller's own hold, chosen by its session, never by anything in the body: nobody can
+ * release another client's slot. Idempotent: releasing nothing answers `released: false`.
+ */
+export async function handlePlansReleaseHold(request: Request, env: Env, deps: PlansDeps = {}): Promise<Response> {
+  const caller = await start(request, env, deps, "change");
+  await readJsonBody(request, SMALL_BODY_BYTES, "payload_too_large", true);
+  const released = await releaseHold(env.DB, caller.appUserId);
+  return json({ serverTime: caller.now, released });
 }
 
 /** POST /v1/plans/sync — registers new purchases and refunds, then lists the account's services. */

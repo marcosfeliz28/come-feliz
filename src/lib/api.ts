@@ -266,6 +266,14 @@ export function plansCapacity(product: string, hold: boolean): Promise<PlansCapa
   return authorized<PlansCapacityResult>('/v1/plans/capacity', { product, hold }, {}, 15_000);
 }
 
+/**
+ * Gives back this account's weekly slot when the store's payment was cancelled or certainly failed (server
+ * lib/planCapacity.ts releaseHold; decision of 8 Dec 2026, L1-07). Idempotent; the server picks the hold by the session.
+ */
+export function plansReleaseHold(): Promise<{ serverTime: number; released: boolean }> {
+  return authorized<{ serverTime: number; released: boolean }>('/v1/plans/capacity/release', {}, {}, 15_000);
+}
+
 export function plansActivate(serviceId: string, startDate: string): Promise<PlansServiceResult> {
   return authorized<PlansServiceResult>('/v1/plans/activate', { serviceId, startDate }, {}, 15_000);
 }

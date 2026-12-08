@@ -14,7 +14,7 @@ import { confirmPurchasedService, knownServiceIds } from '../lib/planPurchaseCon
 import { syncPlans } from '../lib/planSyncRunner';
 import { offerPlanPush, planPushTexts } from '../lib/planPush';
 import { currentLocale } from '../i18n';
-import { plansCapacity } from '../lib/api';
+import { plansCapacity, plansReleaseHold } from '../lib/api';
 import { canSellProduct } from '../lib/plansSelling';
 import { evaluateEligibility, isProductId, planConflict, productKind, questionsFor, type Answers } from '../lib/plans';
 import { loadPlanProduct, purchase } from '../lib/purchases';
@@ -132,6 +132,14 @@ export default function PlanEligibilityScreen() {
     if (buying) return;
     setBuyProblem(null);
     setBuying(true);
+    // A weekly slot this attempt holds on the server: given back at once when the payment certainly did not happen
+    // (cancelled, a definite store error, no store product), never when it may have gone through (network, pending, an
+    // unexpected error after the sheet). Best effort: the 30-minute expiry stays the fallback (L1-07).
+    let held = false;
+    const giveBackSlot = () => {
+      if (held) void plansReleaseHold().catch(() => undefined);
+      held = false;
+    };
     try {
       const account = await getLinkedAccount();
       if (!account) {
@@ -152,16 +160,21 @@ export default function PlanEligibilityScreen() {
           setBuyProblem(cap ? 'weekFull' : 'store');
           return;
         }
+        held = cap.held;
       }
       const before = await knownServiceIds(() => listBoughtServices(account.appUserId), product);
       const storeId = PLAN_STORE_PRODUCTS[product];
       const storeProduct = storeId ? await loadPlanProduct(storeId) : null;
       if (!storeProduct) {
+        giveBackSlot();
         setBuyProblem('store');
         return;
       }
       const outcome = await purchase(storeProduct);
-      if (outcome.status === 'cancelled') return;
+      if (outcome.status === 'cancelled') {
+        giveBackSlot();
+        return;
+      }
       if (outcome.status === 'error') {
         if (outcome.reason === 'network') {
           // The store's answer was lost: the payment may have gone through. Check, never buy again blindly.
@@ -169,6 +182,8 @@ export default function PlanEligibilityScreen() {
           setConfirming(before);
           return;
         }
+        // «pending» (a parent must approve, a slow bank) may still be paid: the slot stays until it expires.
+        if (outcome.reason !== 'pending') giveBackSlot();
         setBuyProblem(outcome.reason === 'pending' ? 'pending' : outcome.reason === 'identity' ? 'identity' : 'store');
         return;
       }

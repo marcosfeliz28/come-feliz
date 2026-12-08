@@ -922,6 +922,10 @@ evento una vez, con el orden del servidor), `plan_marks` (estado actual de cada 
   de planes nuevos (10 por defecto; lunes a domingo, hora dominicana; las compras de prueba no cuentan). Con `hold: true` y
   cupo libre, reserva uno 30 minutos para ese cliente (`plan_slot_holds`, en una sola sentencia); la app no abre el pago si
   `full`. Los retos no tienen cupo (`limited: false`). Al convertirse la compra en servicio, se libera la reserva.
+- `POST /v1/plans/capacity/release {}` → `{ serverTime, released }`. La app devuelve su reserva en cuanto el pago se cancela
+  o falla con seguridad (cancelado, error de la tienda, sin producto); no lo hace si se perdió la respuesta o el pago quedó
+  pendiente. Misma sesión, cuenta y límite que la reserva. Solo suelta la reserva de quien llama (por su sesión, nunca por
+  el cuerpo) y es idempotente: sin reserva responde `released: false`. Si la app no llega, la reserva caduca a los 30 min.
 - `POST /v1/coach-app/plan-limit { limit? }` (Central, firmado) → `{ limit, usedThisWeek, resetsAt }`. Sin `limit`, lo lee;
   con un entero 0–500, lo cambia (`coach_settings`).
 - `POST /v1/coach-app/services` añade `line`, `label`, `renewalOf`, `concurrent` a cada plan y `clientPurchases` (retos y

@@ -5,7 +5,8 @@
  * The store cannot refuse a purchase once paid, so the limit is enforced BEFORE paying: the app asks POST /v1/plans/capacity
  * with `hold: true`, and the server holds a slot for that client for HOLD_MS only if one is free. Taken slots = plans created
  * this week (test purchases left out) + slots other clients hold right now. A hold is released when the purchase becomes a
- * service (refreshPlanPurchases) or when it expires.
+ * service (refreshPlanPurchases), when the app reports the payment cancelled or failed (POST /v1/plans/capacity/release) or
+ * when it expires.
  */
 import { auditPlanLimit } from "./centralAudit";
 import { productInfo } from "./plans";
@@ -107,7 +108,11 @@ export async function checkCapacity(db: D1Database, appUserId: string, product: 
   return { ...cap, used: held ? cap.used : Math.max(cap.used, cap.limit), full: !held, held, limited: true };
 }
 
-/** A purchase that became a service no longer needs its hold. */
-export async function releaseHold(db: D1Database, appUserId: string): Promise<void> {
-  await db.prepare("DELETE FROM plan_slot_holds WHERE app_user_id = ?").bind(appUserId).run();
+/**
+ * A purchase that became a service no longer needs its hold, nor one whose payment was cancelled or failed (the app asks
+ * POST /v1/plans/capacity/release). True when a hold was there.
+ */
+export async function releaseHold(db: D1Database, appUserId: string): Promise<boolean> {
+  const res = await db.prepare("DELETE FROM plan_slot_holds WHERE app_user_id = ?").bind(appUserId).run();
+  return (res.meta.changes ?? 0) > 0;
 }

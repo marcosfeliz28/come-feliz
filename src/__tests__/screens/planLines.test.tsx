@@ -48,7 +48,8 @@ jest.mock('../../db/repo', () => ({ kvGet: async () => null, kvSet: async () => 
 jest.mock('../../lib/accountState', () => ({ getLinkedAccount: async () => ({ appUserId: 'u1' }) }));
 jest.mock('../../lib/planSyncRunner', () => ({ syncPlans: async () => undefined }));
 const mockCapacity = jest.fn();
-jest.mock('../../lib/api', () => ({ ...jest.requireActual('../../lib/api'), plansCapacity: (...a: unknown[]) => mockCapacity(...a) }));
+const mockRelease = jest.fn(async () => ({ serverTime: 0, released: true }));
+jest.mock('../../lib/api', () => ({ ...jest.requireActual('../../lib/api'), plansCapacity: (...a: unknown[]) => mockCapacity(...a), plansReleaseHold: () => mockRelease() }));
 const mockLoadPlanProduct = jest.fn();
 const mockPurchase = jest.fn();
 jest.mock('../../lib/purchases', () => ({ loadPlanProduct: (...a: unknown[]) => mockLoadPlanProduct(...a), purchase: (...a: unknown[]) => mockPurchase(...a) }));
@@ -81,6 +82,7 @@ beforeEach(() => {
   useApp.setState({ profile: PROFILE, ready: true } as never);
   mockPush.mockReset();
   mockCapacity.mockReset();
+  mockRelease.mockClear();
   mockLoadPlanProduct.mockReset();
   mockLoadPlanProduct.mockResolvedValue(null);
   mockPurchase.mockReset();
@@ -180,5 +182,49 @@ describe('the requirements hold a weekly slot for every new plan line before pay
     expect(mockLoadPlanProduct).not.toHaveBeenCalled();
     expect(mockPurchase).not.toHaveBeenCalled();
     expect(allText()).toContain(i18n.t('plans.eligibility.buyProblem.weekFull'));
+  });
+});
+
+describe('a cancelled or failed payment gives the weekly slot back at once (L1-07)', () => {
+  async function buyWith(product: string, outcome: unknown, storeProduct: unknown = { identifier: 'x', priceString: 'RD$ 1' }) {
+    mockParams = { product };
+    mockPlansStore = true;
+    mockCapacity.mockResolvedValue({ full: false, held: true, limit: 10, used: 3 });
+    mockLoadPlanProduct.mockResolvedValue(storeProduct);
+    mockPurchase.mockResolvedValue(outcome);
+    await render(<PlanEligibilityScreen />);
+    await pressByText('Comprobar requisitos');
+    await pressByText(i18n.t('plans.eligibility.buy'));
+  }
+
+  it.each([
+    ['cancelled in the store sheet', { status: 'cancelled' }],
+    ['a store error', { status: 'error', reason: 'other' }],
+    ['no store identity', { status: 'error', reason: 'identity' }],
+  ])('%s → the hold is released', async (_label, outcome) => {
+    await buyWith('plan_4', outcome);
+    expect(mockPurchase).toHaveBeenCalled();
+    expect(mockRelease).toHaveBeenCalledTimes(1);
+  });
+
+  it('no store product after holding → released, and no purchase sheet', async () => {
+    await buyWith('gluteos_8', null, null);
+    expect(mockPurchase).not.toHaveBeenCalled();
+    expect(mockRelease).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ['a lost answer (may be paid)', { status: 'error', reason: 'network' }],
+    ['a pending payment', { status: 'error', reason: 'pending' }],
+  ])('%s → the hold is kept until it expires', async (_label, outcome) => {
+    await buyWith('plan_4', outcome);
+    expect(mockPurchase).toHaveBeenCalled();
+    expect(mockRelease).not.toHaveBeenCalled();
+  });
+
+  it('a reto holds nothing, so nothing is released', async () => {
+    await buyWith('guide_cut', { status: 'cancelled' });
+    expect(mockCapacity).not.toHaveBeenCalled();
+    expect(mockRelease).not.toHaveBeenCalled();
   });
 });
