@@ -77,7 +77,7 @@ describe('openPage with the QA addresses', () => {
     let openPage!: (url: string) => Promise<void>;
     jest.isolateModules(() => {
       jest.doMock('expo-web-browser', () => ({ openBrowserAsync }));
-      jest.doMock('react-native', () => ({ Alert: { alert } }));
+      jest.doMock('react-native', () => ({ Alert: { alert }, Linking: { openURL: jest.fn() }, Platform: { OS: 'android', select: (o: Record<string, unknown>) => o.android ?? o.default } }));
       jest.doMock('../../i18n', () => ({ __esModule: true, default: { t: (k: string) => k } }));
       // eslint-disable-next-line @typescript-eslint/no-require-imports
       openPage = (require('../links') as typeof import('../links')).openPage;

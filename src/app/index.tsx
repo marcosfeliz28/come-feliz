@@ -135,7 +135,7 @@ export default function HomeScreen() {
 
   return (
     <EdScreen wide contentStyle={{ paddingBottom: Math.max(ED.group, insets.bottom + DENSITY.section) }}>
-      <EdBrand leafFirst />
+      <EdBrand leafFirst linkHome={false} />
       <EdTitle title={t('homeCompact.question')} />
 
       <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>

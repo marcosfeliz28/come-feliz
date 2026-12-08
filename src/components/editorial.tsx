@@ -76,7 +76,7 @@ export function EdScreen({ children, contentStyle, scrollRef, dense, wide, ...re
  * «COME FELIZ» in the display serif. `default`: capitals with the leaf (before or after the name). `plain`: «Come Feliz» as
  * written (light «Hoy»). `split`: COME in ink and FELIZ in terracotta (light «Progreso»). An optional button goes on the right.
  */
-export function EdBrand({ leafFirst = false, right, spaced = false, look = 'default', maxFontMultiplier }: { leafFirst?: boolean; right?: ReactNode; spaced?: boolean; look?: 'default' | 'plain' | 'split' | 'caps'; maxFontMultiplier?: number }) {
+export function EdBrand({ leafFirst = false, right, spaced = false, look = 'default', maxFontMultiplier, linkHome = true }: { leafFirst?: boolean; right?: ReactNode; spaced?: boolean; look?: 'default' | 'plain' | 'split' | 'caps'; maxFontMultiplier?: number; /** false on Inicio itself, where a logo to Inicio would do nothing. */ linkHome?: boolean }) {
   const c = useColors();
   const { t } = useTranslation();
   const light = useIsLight();
@@ -96,9 +96,10 @@ export function EdBrand({ leafFirst = false, right, spaced = false, look = 'defa
       {/* The logo goes to Inicio, as the «Come Feliz» header logo does (AppHeader; UI audit of 8 Dec 2026, A2). */}
       <Pressable
         key={light ? 'light' : 'dark'}
-        accessibilityRole="button"
-        accessibilityLabel={t('common.home')}
-        onPress={() => goHome({ dismissTo: () => router.dismissTo('/') })}
+        accessibilityRole={linkHome ? 'button' : undefined}
+        accessibilityLabel={linkHome ? t('common.home') : undefined}
+        disabled={!linkHome}
+        onPress={linkHome ? () => goHome({ dismissTo: () => router.dismissTo('/') }) : undefined}
         // No minHeight: the split header stays 28 tall; the slop gives the 48 touch target.
         hitSlop={{ top: 10, bottom: 10 }}
         style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1, opacity: pressed ? 0.6 : 1 })}

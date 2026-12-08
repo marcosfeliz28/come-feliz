@@ -11,7 +11,7 @@ import type { ActivityLevel, GoalType, Goals, Profile, Sex, UnitSystem } from '.
 import { ftInToCm, inputWeightToKg, kgToLb, parseDecimal } from '../../lib/units';
 import { font, radius, spacing, type, useColors } from '../../theme';
 import { Text } from '../typography';
-import { Body, Button, Card, Field, OptionCard, SectionTitle, Segmented, Small, WordFitText } from '../ui';
+import { Body, Button, Card, Field, OptionCard, SectionTitle, Segmented, Small, SubHeading, WordFitText } from '../ui';
 import { draftIsUnderweight, estimateGuestMacros, formatWeeklyRate, initialMacrosDraft, type MacrosSimpleDraft } from './guestMacros';
 import { MacrosAreaNav, type MacrosAreaNavItem } from './MacrosAreaNav';
 import { roundMacrosDraft, withExactPrefill } from './macrosDraftDisplay';
@@ -124,7 +124,7 @@ export function MacrosSimple({
           </View>
           <Card style={{ gap: spacing.md }}>
             <View style={{ gap: spacing.xs }}>
-              <Small style={{ fontWeight: '600' }}>{t('macrosArea.formulaSex')}</Small>
+              <SubHeading>{t('macrosArea.formulaSex')}</SubHeading>
               <Segmented<Sex | ''>
                 value={draft.sex}
                 onChange={(value) => set('sex', value)}
@@ -139,7 +139,7 @@ export function MacrosSimple({
               placeholder={t('macrosArea.birthYearExample')}
             />
             <View style={{ gap: spacing.xs }}>
-              <Small style={{ fontWeight: '600' }}>{t('macrosArea.units')}</Small>
+              <SubHeading>{t('macrosArea.units')}</SubHeading>
               <Segmented<UnitSystem>
                 value={draft.units}
                 onChange={switchUnits}
@@ -214,7 +214,7 @@ function ChoiceGrid<T extends string>({ title, options, value, onChange, compact
 }) {
   return (
     <View accessibilityRole="radiogroup" style={{ gap: spacing.sm }}>
-      <Small style={{ fontWeight: '600' }}>{title}</Small>
+      <SubHeading>{title}</SubHeading>
       {/* A column must not wrap: wrapped columns size to their content and the card's text column (flex: 1) gets
           no width, leaving only the radio circle (QA encargo 32, step 4). One card per row, full width. */}
       <View style={compact ? { flexDirection: 'column', gap: spacing.sm } : { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>

@@ -5,7 +5,7 @@ import { Modal, ScrollView, View } from 'react-native';
 
 import { Sw15ExerciseLibraryRow } from '../components/Sw15ExerciseLibraryRow';
 import { Text } from '../components/typography';
-import { Button, Chip, EmptyState, Field, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
+import { Button, Chip, EmptyState, Field, PageHeader, Screen, SectionTitle, Small, SubHeading } from '../components/ui';
 import { currentLocale } from '../i18n';
 import type { Translation } from '../i18n/es';
 import { OWN_GEAR, OWN_LEVELS, type OwnGear } from '../lib/ownExercises';
@@ -169,12 +169,12 @@ export default function WorkoutLibraryScreen() {
             <View style={{ width: '100%', maxWidth: 560, maxHeight: '85%', borderRadius: radius.lg, backgroundColor: c.surface, padding: spacing.lg }}>
               <ScrollView contentContainerStyle={{ gap: spacing.md }} keyboardShouldPersistTaps="handled">
                 <SectionTitle>{copy.filters}</SectionTitle>
-                <Text accessibilityRole="header">{copy.gear}</Text>
+                <SubHeading>{copy.gear}</SubHeading>
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs }}>
                   <Chip label={copy.all} accessibilityLabel={copy.gear + ': ' + copy.all} selected={draft.gear === null} onPress={() => setDraft({ ...draft, gear: null })} />
                   {OWN_GEAR.map((gear) => <Chip key={gear} label={t(gearTranslationKeys[gear])} selected={draft.gear === gear} onPress={() => setDraft({ ...draft, gear })} />)}
                 </View>
-                <Text accessibilityRole="header">{copy.level}</Text>
+                <SubHeading>{copy.level}</SubHeading>
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs }}>
                   <Chip label={copy.all} accessibilityLabel={copy.level + ': ' + copy.all} selected={draft.level === null} onPress={() => setDraft({ ...draft, level: null })} />
                   {OWN_LEVELS.map((level) => <Chip key={level} label={copy.levels[level]} selected={draft.level === level} onPress={() => setDraft({ ...draft, level })} />)}

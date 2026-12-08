@@ -105,7 +105,7 @@ export default function TrainingScreen() {
           <View style={{ gap: DENSITY.item + 2 }}>
             {renderTile(routineDestination, true)}
             <View style={{ gap: 6 }}>
-              <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: font.body }}>
+              <DisplayText accessibilityRole="header" style={{ color: c.heading ?? c.text, fontSize: font.body, fontWeight: '700' }}>
                 {t('areas.training.exploreHeading')}
               </DisplayText>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: DENSITY.item }}>
