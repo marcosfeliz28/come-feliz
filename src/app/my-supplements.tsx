@@ -67,6 +67,9 @@ export default function MySupplementsScreen() {
     () => (state && state !== 'unavailable' ? state.ids.map((id) => supplementById(id)).filter((s): s is Supplement => !!s) : []),
     [state],
   );
+  // L2-12: an id the catalog no longer has (an entry retired in an update) is never dropped silently: it stays listed, marked
+  // «Ya no está en el catálogo», until the person removes it. Nothing is deleted on its own.
+  const retired = useMemo(() => (state && state !== 'unavailable' ? state.ids.filter((id) => !supplementById(id)) : []), [state]);
   const goBack = () => (router.canGoBack() ? router.back() : router.replace('/supplements'));
 
   const share = async () => {
@@ -105,7 +108,7 @@ export default function MySupplementsScreen() {
     const { reminder } = state;
     body = (
       <>
-        {entries.length === 0 ? (
+        {entries.length === 0 && retired.length === 0 ? (
           <View style={{ gap: 12 }}>
             <BodyText>{t('supplements.mine.empty')}</BodyText>
             <SuppButton title={t('supplements.mine.seeCatalog')} onPress={() => router.replace('/supplements')} />
@@ -138,6 +141,26 @@ export default function MySupplementsScreen() {
                   onPress={() => void setTaking(s.id, false)}
                   accessibilityRole="button"
                   accessibilityLabel={t('supplements.mine.removeA11y', { name: supplementName(s, locale) })}
+                  style={({ pressed }) => ({ minHeight: 48, minWidth: 48, paddingHorizontal: 10, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
+                >
+                  <Text style={{ color: c.edPeach, ...type.bodyStrong, textDecorationLine: 'underline' }}>{t('supplements.mine.remove')}</Text>
+                </Pressable>
+              </View>
+            ))}
+            {retired.map((id) => (
+              <View key={id} testID="my-supplement-retired" style={{ flexDirection: 'row', alignItems: 'center', gap: 8, borderTopWidth: entries.length === 0 && id === retired[0] ? 0 : 1, borderTopColor: c.edBorder, minHeight: 64 }}>
+                <View style={{ flex: 1, minWidth: 0, paddingVertical: 8 }}>
+                  <Text style={{ color: c.text, ...type.subtitle }}>{id}</Text>
+                  <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 6, marginTop: 2 }}>
+                    <Ionicons name="information-circle-outline" size={18} color={c.edPeach} accessibilityElementsHidden importantForAccessibility="no" />
+                    <Text style={{ flex: 1, minWidth: 0, color: c.text, ...type.bodySmall }}>{t('supplements.mine.retired')}</Text>
+                  </View>
+                </View>
+                <Pressable
+                  testID="my-supplement-retired-remove"
+                  onPress={() => void setTaking(id, false)}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('supplements.mine.removeA11y', { name: id })}
                   style={({ pressed }) => ({ minHeight: 48, minWidth: 48, paddingHorizontal: 10, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
                 >
                   <Text style={{ color: c.edPeach, ...type.bodyStrong, textDecorationLine: 'underline' }}>{t('supplements.mine.remove')}</Text>

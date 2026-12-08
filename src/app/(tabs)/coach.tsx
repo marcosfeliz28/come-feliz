@@ -27,8 +27,9 @@ import { planDueKey } from '../../lib/planDelivery';
 import { planCoachKey, planFormTooOldKey, planRenewalKey } from '../../lib/planSyncRunner';
 import { COACHES, maybeCoachId, teamNames, type CoachId } from '../../lib/coaches';
 import { productKind } from '../../lib/plans';
-import { coachTimeActive, hasFeature } from '../../lib/tiers';
-import { useApp, useTier } from '../../store/app';
+import { coachTimeActive } from '../../lib/tiers';
+import { useAccess } from '../../store/access';
+import { useApp } from '../../store/app';
 import { relief } from '../../lib/relief';
 import { CONTENT_MAX_WIDTH, font, radius, spacing, useColors, useIsLight } from '../../theme';
 
@@ -41,12 +42,14 @@ export default function CoachScreen() {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
-  const tier = useTier();
+  // The retired «Coach» tier is never sold again (L2-16): the old WhatsApp path is decided by the access union, and stays
+  // only for whoever already bought that tier (legacyCoachWhatsApp). A plan's follow-up is the app chat, never WhatsApp.
+  const access = useAccess();
   const coachUntil = useApp((s) => s.coachUntil);
   const [howOpen, setHowOpen] = useState(false);
   // Measured height of the fixed «Ver servicios» block (grows with large text): the scroll content ends that far plus a gap above it.
   const [servicesHeight, setServicesHeight] = useState<number | null>(null);
-  const unlocked = hasFeature(tier, 'coachAccess');
+  const unlocked = access.legacyCoachWhatsApp;
   const messagesHref = messagesRowDestination(FEATURES);
   const codeActive = !!coachUntil && coachTimeActive(coachUntil);
   const coachFirst = BRAND.coachName.split(' ')[0];
@@ -236,6 +239,7 @@ const PLAN_VIEW: Record<string, PlanProgressView> = {
 
 function PersonalPlanCard({ service }: { service: PlanService }) {
   const { t } = useTranslation();
+  const { noAds } = useAccess();
   const view = PLAN_VIEW[service.state];
   // The date shown when the form was sent (src/app/intake.tsx): «Llega a más tardar el …».
   const [dueBy, setDueBy] = useState<string | null>(null);
@@ -291,7 +295,9 @@ function PersonalPlanCard({ service }: { service: PlanService }) {
   const dueText = dueBy ? t('planStatus.inReview.dueBy', { date: formatDateLongInline(dueBy, currentLocale()) }) : undefined;
   // «Seguimiento» as approved on 27 Nov 2026 (aprobados/sesion-2-62-pantallas-27, 33, 34 and 60).
   const formAgainText = view !== 'formPending' ? undefined : formTooOld ? t('planStatus.formPending.formTooOld') : renewal ? t('planStatus.formPending.renewalAgain') : undefined;
-  return <PlanProgress view={view} dueText={dueText} coachText={coachText} noteText={formAgainText} onFillForm={() => router.push(form)} onOpenPlan={() => router.push('/my-plan')} />;
+  // L2-19: «Plan terminado» says what stays and what ends; the ads line only if nothing else keeps them off.
+  const afterEndText = view === 'finished' ? [t('myPlan.run.afterEnd'), noAds ? '' : t('myPlan.run.afterEndAds')].filter(Boolean).join(' ') : undefined;
+  return <PlanProgress view={view} dueText={dueText} coachText={coachText} noteText={formAgainText ?? afterEndText} onFillForm={() => router.push(form)} onOpenPlan={() => router.push('/my-plan')} />;
 }
 
 function SoftRow({ image, title, text, href }: { image: ImageSourcePropType; title: string; text: string; href: Href }) {

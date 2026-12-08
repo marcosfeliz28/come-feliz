@@ -23,7 +23,7 @@ export type SecureBackend = {
   deleteItemAsync: (key: string) => Promise<void>;
 };
 
-const POINTER = 'come-feliz.intake-draft.v1';
+const INTAKE_POINTER = 'come-feliz.intake-draft.v1';
 // Some iOS versions limit the size of one value; the chunks are ASCII (see `encode`), so 1,800 characters are 1,800 bytes.
 export const DRAFT_CHUNK_SIZE = 1800;
 // 30 questions × 1,000 characters, every one escaped as \uXXXX, still fits (about 100 chunks).
@@ -43,10 +43,15 @@ function newId(): string {
   return id.slice(0, 12);
 }
 
-const partKey = (id: string, index: number) => `${POINTER}.${id}.${index}`;
-
-/** The draft store over a secure backend, moving the old kv copy (`legacy`) once. Every operation runs in call order. */
-export function createSecureDraftStore(secure: SecureBackend, legacy: IntakeDraftStore): IntakeDraftStore {
+/**
+ * The draft store over a secure backend, moving the old kv copy (`legacy`) once. Every operation runs in call order.
+ * `opts` lets another draft (the weekly check-in, src/lib/checkinDraft.ts) use the same chunked storage under its own key
+ * and pointer; by default it is the health form's.
+ */
+export function createSecureDraftStore(secure: SecureBackend, legacy: IntakeDraftStore, opts: { key?: string; pointer?: string } = {}): IntakeDraftStore {
+  const KEY = opts.key ?? INTAKE_DRAFT_KV;
+  const POINTER = opts.pointer ?? INTAKE_POINTER;
+  const partKey = (id: string, index: number) => `${POINTER}.${id}.${index}`;
   let tail: Promise<unknown> = Promise.resolve();
   let legacyGone = false;
   const serial = <T>(run: () => Promise<T>): Promise<T> => {
@@ -55,7 +60,7 @@ export function createSecureDraftStore(secure: SecureBackend, legacy: IntakeDraf
     return current;
   };
   const only = (key: string) => {
-    if (key !== INTAKE_DRAFT_KV) throw new Error('intake_draft_key');
+    if (key !== KEY) throw new Error('intake_draft_key');
   };
 
   /** The committed pointer, or null when there is none or it is not one of ours. A failed read throws. */
@@ -108,7 +113,7 @@ export function createSecureDraftStore(secure: SecureBackend, legacy: IntakeDraf
 
   const forgetLegacy = async () => {
     if (legacyGone) return;
-    await legacy.remove(INTAKE_DRAFT_KV);
+    await legacy.remove(KEY);
     legacyGone = true;
   };
 
@@ -127,7 +132,7 @@ export function createSecureDraftStore(secure: SecureBackend, legacy: IntakeDraf
           }
         }
         if (legacyGone) return null;
-        const old = await legacy.get(INTAKE_DRAFT_KV);
+        const old = await legacy.get(KEY);
         if (old === null || old === undefined) {
           legacyGone = true;
           return null;

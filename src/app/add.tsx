@@ -17,12 +17,13 @@ import { FOOD_COMBOS, type FoodCombo } from '../data/foodCombos';
 import { addEntries, copyMeal, getEntriesForDate, getRecentEntries, listCustomFoods, listRecipes, undoEntries } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { comboEntries, combosForMeal, combosMatching, comboTotals } from '../lib/combos';
-import { addDays, dateParam } from '../lib/dates';
-import { formatNumber } from '../lib/format';
+import { addDays, dateParam, todayKey } from '../lib/dates';
+import { formatNumber, formatTargetDay } from '../lib/format';
 import { customFoodToItem, entryToItem, listFavoriteFoods, recipeToItem, rememberFood } from '../lib/foods';
 import { genericDb, searchGenericFoods, withoutShownNames } from '../lib/genericFoods';
 import { isMealType, suggestedMeal } from '../lib/meals';
 import { todayRoute } from '../lib/diaryNavigation';
+import { remainingOf } from '../lib/tuDia';
 import { shouldStackQuickTiles } from '../lib/hoyLayout';
 import { relief } from '../lib/relief';
 import { REGISTRAR_ART, REGISTRAR_GLYPH, REGISTRAR_ROW_ART, type RegistrarArtId, type RegistrarIconId } from '../lib/registrarIcons';
@@ -91,6 +92,8 @@ export default function AddScreen() {
   // The meal can be changed here (point 77): by default the one asked for, or the one of this time of day.
   const [meal, setMeal] = useState<MealType>(() => (isMealType(params.meal) ? params.meal : suggestedMeal()));
   const date = dateParam(params.date);
+  /** Logging for another day than today (L2-01): the header and the confirmation say which one. */
+  const forDay = (key: string) => (key === todayKey() ? undefined : t('add.forDay', { day: formatTargetDay(key, currentLocale()) }));
   const recipeMode = params.mode === 'recipe';
   /** «Arma tu plato»: foods go to the plate being put together (src/app/plate.tsx), not to the diary. */
   const plateMode = params.mode === 'plate';
@@ -413,7 +416,9 @@ export default function AddScreen() {
         <PageHeader
           eyebrow={recipeMode ? undefined : compareWith ? t('compareFoods.eyebrow') : plateMode ? t('plateBuilder.eyebrow') : t('diary.logFood')}
           title={recipeMode ? t('add.titleRecipe') : compareWith ? t('compareFoods.pickSecond') : plateMode ? t('plateBuilder.addTitle') : t('add.titleLog', { meal: t(`meals.${meal}`) })}
+          subtitle={diaryMode || plateMode ? forDay(date) : undefined}
         />
+        {diaryMode && <DayTotalLine date={date} />}
         {pendingUri ? (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
             <ScreenImage resizeMethod="resize"
@@ -437,7 +442,8 @@ export default function AddScreen() {
             <View accessible accessibilityLiveRegion="polite" style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
               <Ionicons name="checkmark-circle" size={24} color={c.success} accessibilityElementsHidden importantForAccessibility="no" />
               <View style={{ flex: 1, minWidth: 0 }}>
-                <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('food.addedTo', { name: lastAdded.name, meal: t(`meals.${lastAdded.meal}`) })}</Text>
+                <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('food.addedTo', { portion: lastAdded.portion, name: lastAdded.name, meal: t(`meals.${lastAdded.meal}`) })}</Text>
+                {forDay(lastAdded.date) ? <Small>{forDay(lastAdded.date)}</Small> : null}
                 {added.length > 1 && <Small>{t('add.sessionCount', { count: added.length })}</Small>}
               </View>
               <Pressable
@@ -618,6 +624,48 @@ const FoodListRow = memo(function FoodListRow({ item, divider, last, onOpen }: {
     </View>
   );
 });
+
+/**
+ * L2-03: what the chosen day already holds, «Llevas X kcal · te quedan Y», so the next food is chosen knowing the day. It lives
+ * in the list's header (it scrolls with everything else, never pinned), is re-read after every add or «Deshacer», and is not
+ * drawn at all with «Ocultar números».
+ */
+function DayTotalLine({ date }: { date: string }) {
+  const { t } = useTranslation();
+  const c = useColors();
+  const hideNumbers = useApp((s) => s.hideNumbers);
+  const goalKcal = useApp((s) => s.goals?.kcal ?? null);
+  const dataVersion = useApp((s) => s.dataVersion);
+  const addedCount = useAddSession((s) => s.added.length);
+  const nonce = useAddSession((s) => s.nonce);
+  const [kcal, setKcal] = useState<number | null>(null);
+  const read = useCallback(() => {
+    let alive = true;
+    // Through a promise, so a read that throws at once leaves the line out instead of breaking the screen.
+    Promise.resolve()
+      .then(() => getEntriesForDate(date))
+      .then((entries) => alive && setKcal(entries.reduce((sum, e) => sum + (Number.isFinite(e.kcal) ? e.kcal : 0), 0)))
+      .catch(() => alive && setKcal(null));
+    return () => {
+      alive = false;
+    };
+  }, [date]);
+  useFocusEffect(read);
+  // Re-read when something was added or undone (the values themselves are not used).
+  useEffect(read, [read, dataVersion, addedCount, nonce]);
+  if (hideNumbers || kcal === null) return null;
+  const locale = currentLocale();
+  const eaten = t('add.dayTotal', { kcal: formatNumber(Math.round(kcal), locale) });
+  const rest = goalKcal && goalKcal > 0 ? remainingOf(goalKcal, kcal) : null;
+  const text = rest
+    ? `${eaten} · ${t(rest.kind === 'left' ? 'add.dayLeft' : 'add.dayAbove', { kcal: formatNumber(rest.amount, locale) })}`
+    : eaten;
+  return (
+    <Text testID="add-day-total" style={{ color: c.textMuted, ...type.bodySmall }}>
+      {text}
+    </Text>
+  );
+}
 
 /** Point 80: one-tap combos and «Repetir ayer» (log mode only). One insert, one Undo on Today. */
 function OneTapRow({ meal, date, only }: { meal: MealType; date: string; /** Point 79: just these combos (a search), without «Repetir ayer». */ only?: readonly FoodCombo[] }) {

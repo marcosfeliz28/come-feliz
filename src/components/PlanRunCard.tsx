@@ -5,7 +5,8 @@ import { BRAND } from '../config';
 import { currentLocale } from '../i18n';
 import { formatDateLongInline } from '../lib/format';
 import type { PlanRunView } from '../lib/planRun';
-import { font, spacing, useColors } from '../theme';
+import { useAccess } from '../store/access';
+import { font, spacing, type, useColors } from '../theme';
 import { Text } from './typography';
 import { Button, Card, Chip, ErrorNote } from './ui';
 
@@ -96,6 +97,24 @@ export function PlanRunCard({ view, tomorrow, busy, error, onPickTomorrow, onSta
     <Card style={{ gap: spacing.sm }}>
       <Text style={strong} accessibilityRole="header">{t('myPlan.run.finishedTitle')}</Text>
       <Text style={body}>{view.endDate ? t('myPlan.run.finished', { date: date(view.endDate), coach: BRAND.coachName }) : t('myPlan.run.finishedNoDate', { coach: BRAND.coachName })}</Text>
+      <AfterEnd />
     </Card>
+  );
+}
+
+/**
+ * L2-19: what stays and what ends with the plan. The ads line only when no other grant (a tool bought, another plan or reto
+ * running, an old tier) keeps them off: the access union already left this plan out once it ended.
+ */
+function AfterEnd() {
+  const { t } = useTranslation();
+  const c = useColors();
+  const { noAds } = useAccess();
+  const muted = { color: c.textMuted, ...type.bodySmall };
+  return (
+    <>
+      <Text style={muted}>{t('myPlan.run.afterEnd')}</Text>
+      {noAds ? null : <Text style={muted}>{t('myPlan.run.afterEndAds')}</Text>}
+    </>
   );
 }

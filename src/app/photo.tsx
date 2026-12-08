@@ -25,6 +25,7 @@ import { isMealType } from '../lib/meals';
 import { getAppUserId, refreshPurchases } from '../lib/purchases';
 import { type AiRow, initialRows } from '../lib/aiRows';
 import { refreshCredits } from '../lib/credits';
+import { creditSourceParts } from '../lib/creditSources';
 import { canUseAiPhotos } from '../lib/tiers';
 import { MEAL_TYPES, type MealType } from '../lib/types';
 import { aiConsentIsCurrent, aiConsentNow, newAiConsent } from '../lib/aiConsent';
@@ -342,6 +343,13 @@ export default function PhotoScreen() {
   return (
     <Screen>
       {credits && <Small style={{ textAlign: 'center' }}>{t('credits.remaining', { count: credits.remaining })}</Small>}
+      {credits?.sources && credits.remaining > 0 ? (
+        <Small style={{ textAlign: 'center' }}>
+          {creditSourceParts(credits.sources)
+            .map((p) => t(`credits.from.${p.key}`, { count: p.count }))
+            .join(' · ')}
+        </Small>
+      ) : null}
       {outOfCredits && <PhotoPackCard emphasis />}
 
       {phase.kind === 'idle' && savedUri ? (

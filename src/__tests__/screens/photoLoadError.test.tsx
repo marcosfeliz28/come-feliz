@@ -112,3 +112,21 @@ describe('Foto con IA: a failure is never silent', () => {
     expect(has(i18n.t('photo.resultsTitle'))).toBe(true);
   });
 });
+
+describe('where the photos left come from (L2-10)', () => {
+  it('says the server\'s split, «10 de Macros Avanzada · 30 de paquetes de fotos», and only the total without it', async () => {
+    act(() => r.unmount());
+    useApp.setState({ credits: { granted: 40, used: 0, remaining: 40, sources: { macros: 10, pack: 30, legacy: 0 } } });
+    await act(async () => {
+      r = create(<PhotoScreen />);
+    });
+    await flush();
+    expect(has(i18n.t('credits.remaining', { count: 40 }))).toBe(true);
+    expect(has('10 de Macros Avanzada · 30 de paquetes de fotos')).toBe(true);
+    // After a photo the server says only the new total: the split is not guessed, the total is shown alone.
+    mockAnalyze.mockResolvedValue({ items: [], notes: '', creditsRemaining: 39 });
+    await press(i18n.t('photo.pickPhoto'));
+    expect(useApp.getState().credits).toEqual({ granted: 40, used: 1, remaining: 39 });
+    expect(r.root.findAll((n) => (n.type as unknown) === 'Text' && textOf(n).includes('de Macros Avanzada'))).toHaveLength(0);
+  });
+});

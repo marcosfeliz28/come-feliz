@@ -156,3 +156,22 @@ test('a risk-flagged item kept from an older list: shown with its warning, no re
   render({ ids: ['dmaa'], reminder: { enabled: true, hour: 9, minute: 0 } });
   expect(has(i18n.t('supplements.mine.reminderNeedsOne'))).toBe(true);
 });
+
+test('an entry retired from the catalog is not dropped silently: it says so and can be removed, nothing on its own (L2-12)', () => {
+  render({ ids: ['creatine', 'no-such-entry'], reminder: off });
+  const rows = byId('my-supplement-retired').filter((n) => typeof n.type === 'string');
+  expect(rows).toHaveLength(1);
+  expect(has('no-such-entry')).toBe(true);
+  expect(has(i18n.t('supplements.mine.retired'))).toBe(true);
+  expect(mockSetTaking).not.toHaveBeenCalled();
+  const remove = r.root.findAll((n) => n.props.testID === 'my-supplement-retired-remove' && typeof n.props.onPress === 'function');
+  expect(remove).toHaveLength(1);
+  act(() => remove[0].props.onPress());
+  expect(mockSetTaking).toHaveBeenCalledWith('no-such-entry', false);
+});
+
+test('only retired entries left: no «empty list» text, the retired one is shown (L2-12)', () => {
+  render({ ids: ['no-such-entry'], reminder: off });
+  expect(has(i18n.t('supplements.mine.empty'))).toBe(false);
+  expect(byId('my-supplement-retired').filter((n) => typeof n.type === 'string')).toHaveLength(1);
+});

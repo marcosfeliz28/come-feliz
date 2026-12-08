@@ -207,6 +207,7 @@ describe("restore / alias: pools follow the purchase, not the RevenueCat id", ()
     expect(await b.json()).toEqual({
       tier: "coach",
       credits: { granted: 60, used: 10, remaining: 50 },
+      creditSources: { macros: 0, pack: 0, legacy: 50 },
       coachUntil: "2026-10-25T00:00:00.000Z",
       refreshed: true,
       sandbox: false,
@@ -475,6 +476,7 @@ describe("POST /v1/credits", () => {
     expect(await res.json()).toEqual({
       tier: "free",
       credits: { granted: 0, used: 0, remaining: 0 },
+      creditSources: { macros: 0, pack: 0, legacy: 0 },
       coachUntil: null,
       refreshed: true,
       sandbox: false,
@@ -491,6 +493,7 @@ describe("POST /v1/credits", () => {
     expect(await first.json()).toEqual({
       tier: "plus",
       credits: { granted: 150, used: 0, remaining: 150 },
+      creditSources: { macros: 0, pack: 0, legacy: 150 },
       coachUntil: null,
       refreshed: true,
       sandbox: false,
@@ -500,6 +503,7 @@ describe("POST /v1/credits", () => {
     expect(await second.json()).toEqual({
       tier: "plus",
       credits: { granted: 150, used: 20, remaining: 130 },
+      creditSources: { macros: 0, pack: 0, legacy: 130 },
       coachUntil: null,
       refreshed: false,
       sandbox: false,
@@ -531,6 +535,7 @@ describe("POST /v1/credits", () => {
     expect(await res.json()).toEqual({
       tier: "coach",
       credits: { granted: 120, used: 0, remaining: 120 },
+      creditSources: { macros: 0, pack: 0, legacy: 120 },
       coachUntil: "2026-11-19T00:00:00.000Z",
       refreshed: true,
       sandbox: false,

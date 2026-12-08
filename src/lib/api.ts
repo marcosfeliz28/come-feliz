@@ -138,6 +138,8 @@ export function analyzePhoto(imageBase64: string, locale: Locale, idempotencyKey
 export type CreditsResult = {
   tier: 'free' | 'basic' | 'plus' | 'coach';
   credits: { granted: number; used: number; remaining: number };
+  /** What is left of each origin (L2-10); older servers leave it out. */
+  creditSources?: { macros: number; pack: number; legacy: number };
   /** false when the server served cached purchases (refresh limit reached). */
   refreshed?: boolean;
   coachUntil: string | null;

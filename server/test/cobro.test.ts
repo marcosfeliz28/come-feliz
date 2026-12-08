@@ -8,7 +8,7 @@ import type { Env } from "../src/env";
 import { creditConfig } from "../src/env";
 import { bytesToBase64Url } from "../src/lib/base64url";
 import { coachSignedText } from "../src/lib/chat";
-import { computeAccess, poolBalance, upsertPools } from "../src/lib/credits";
+import { computeAccess, creditSource, poolBalance, poolBalanceBySource, upsertPools } from "../src/lib/credits";
 import { HttpError } from "../src/lib/http";
 import { DEFAULT_WEEKLY_PLAN_LIMIT, weekBounds } from "../src/lib/planCapacity";
 import { PLAN_PRODUCTS, productInfo } from "../src/lib/plans";
@@ -149,6 +149,24 @@ describe("photo credits", () => {
       ["app_store:f100", "comefeliz_fotos_100", 100],
       ["app_store:f30", "comefeliz_fotos_30", 30],
     ]);
+  });
+
+  it("L2-10: what is left is split by origin (Macros Avanzada, packs, retired), and the parts add up to the total", async () => {
+    const { d1 } = world();
+    const i = info([
+      { product: "comefeliz_macros_avanzada", date: "2026-09-01T00:00:00Z", txn: "m1" },
+      { product: "comefeliz_fotos_30", date: "2026-09-04T00:00:00Z", txn: "f30" },
+      { product: "comefeliz_fotos_100", date: "2026-08-04T00:00:00Z", txn: "f100" },
+    ]);
+    const pools = computeAccess(i.tier, i.purchases, CONFIG, NOW, "e").pools;
+    await upsertPools(d1 as unknown as D1Database, pools, NOW);
+    d1.execSql("UPDATE credit_pools SET used = 4 WHERE pool_key = 'app_store:m1'");
+    d1.execSql("UPDATE credit_pools SET used = 100 WHERE pool_key = 'app_store:f100'");
+    const split = await poolBalanceBySource(d1 as unknown as D1Database, pools);
+    expect(split.bySource).toEqual({ macros: 6, pack: 30, legacy: 0 });
+    expect(split.bySource.macros + split.bySource.pack + split.bySource.legacy).toBe(split.remaining);
+    expect(await poolBalance(d1 as unknown as D1Database, pools)).toEqual({ granted: 140, used: 104, remaining: 36 });
+    expect(["comefeliz_completa", "comefeliz_plus", "comefeliz_coach_1m", "entitlement"].map(creditSource)).toEqual(["macros", "legacy", "legacy", "legacy"]);
   });
 
   it("a refunded tool gives no photos; a retired Plus keeps its included photos", () => {

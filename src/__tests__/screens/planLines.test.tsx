@@ -128,6 +128,19 @@ describe('the product sheet of each line', () => {
     expect(mockPush).toHaveBeenLastCalledWith({ pathname: '/plan-eligibility', params: { product } });
   });
 
+  it.each([
+    [{ line: 'gluteos', weeks: '8' }, 'plans.product.afterEndPlan'],
+    [{ line: 'solo-dieta' }, 'plans.product.afterEndPlan'],
+    [{}, 'plans.product.afterEndGuide'],
+  ])('the sheet says what stays and what ends (%j) (L2-19)', async (params, key) => {
+    mockParams = params as Record<string, string>;
+    await render(<PlanProductScreen />);
+    const text = allText();
+    expect(text).toContain(i18n.t('plans.product.afterEndTitle'));
+    expect(text).toContain(i18n.t(key));
+    expect(i18n.t(key)).toMatch(/si ninguna compra tuya l[oa]s? incluye, vuelven los anuncios/);
+  });
+
   it('Glúteos changes product when another length is chosen', async () => {
     mockParams = { line: 'gluteos', weeks: '8' };
     await render(<PlanProductScreen />);
@@ -182,6 +195,30 @@ describe('the requirements hold a weekly slot for every new plan line before pay
     expect(mockLoadPlanProduct).not.toHaveBeenCalled();
     expect(mockPurchase).not.toHaveBeenCalled();
     expect(allText()).toContain(i18n.t('plans.eligibility.buyProblem.weekFull'));
+  });
+});
+
+describe('the server does not answer the weekly-slot check (L2-13)', () => {
+  it.each(['plan_4', 'gluteos_8', 'rutina_4'])('%s: no store sheet, a clear note and «Reintentar», which asks again', async (product) => {
+    mockParams = { product };
+    mockPlansStore = true;
+    mockCapacity.mockRejectedValue(new Error('timeout'));
+    await render(<PlanEligibilityScreen />);
+    await pressByText('Comprobar requisitos');
+    await pressByText(i18n.t('plans.eligibility.buy'));
+    expect(mockCapacity).toHaveBeenCalledWith(product, true);
+    expect(mockLoadPlanProduct).not.toHaveBeenCalled();
+    expect(mockPurchase).not.toHaveBeenCalled();
+    expect(mockRelease).not.toHaveBeenCalled();
+    expect(allText()).toContain(i18n.t('plans.eligibility.buyProblem.noAnswer'));
+    expect(allText()).toContain(i18n.t('common.retry'));
+    expect(allText()).not.toContain(i18n.t('plans.eligibility.buy'));
+    // The server is back: «Reintentar» holds the slot and only then asks the store.
+    mockCapacity.mockResolvedValue({ full: false, held: true, limit: 10, used: 3 });
+    mockLoadPlanProduct.mockResolvedValue(null);
+    await pressByText(i18n.t('common.retry'));
+    expect(mockCapacity).toHaveBeenCalledTimes(2);
+    expect(mockLoadPlanProduct).toHaveBeenCalled();
   });
 });
 

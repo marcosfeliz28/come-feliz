@@ -129,6 +129,9 @@ describe('chat hours text (owner, 7 December 2026)', () => {
     expect(es.plans.product.planIncludes.join(' | ')).toContain('si los envías de lunes a viernes a las 18:00 o después (hora de República Dominicana), cuentan desde el día siguiente; si llegan el viernes desde las 18:00 o el fin de semana, el lunes es el primer día');
     expect(en.plans.product.planIncludes.join(' | ')).toContain('if you send them Monday to Friday at 18:00 or later (Dominican Republic time), they count from the next day; if they arrive Friday from 18:00 or on the weekend, Monday is the first day');
     expect(JSON.stringify([es, en])).not.toMatch(/después de las 18:00 \(hora|after 18:00 \(Dominican/);
+    // The code it describes (L2-08): on a weekday 17:59 is still that day, 18:00 sharp is the next.
+    expect(formCountingDay(dr('2026-12-07T17:59:00'))).toBe('2026-12-07');
+    expect(formCountingDay(dr('2026-12-07T18:00:00'))).toBe('2026-12-08');
   });
 
   it('the due date is kept per purchase', () => {

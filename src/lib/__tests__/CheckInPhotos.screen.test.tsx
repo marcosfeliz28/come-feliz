@@ -42,6 +42,18 @@ jest.mock('../../lib/progressPhotos', () => ({ addProgressPhoto: (...a: unknown[
 jest.mock('../../lib/notifications', () => ({ applyReminders: async () => undefined, reminderTexts: () => ({}) }));
 jest.mock('../../lib/checkinReminderSource', () => ({ markCheckinSent: async () => undefined }));
 
+// The check-in draft (L2-04) has its own tests (CheckInDraft.screen.test.tsx): here its photos keep their address and the
+// draft store is a fresh in-memory one per test.
+jest.mock('../../lib/checkinDraftPhotos', () => ({ keepDraftPhoto: (p: unknown) => p, existingDraftPhotos: (p: unknown) => p, clearDraftPhotos: () => undefined }));
+jest.mock('../../lib/checkinDraft', () => {
+  const mockDraft = new Map<string, unknown>();
+  return {
+    ...jest.requireActual('../../lib/checkinDraft'),
+    checkInDraftStore: { get: async (k: string) => mockDraft.get(k) ?? null, set: async (k: string, v: unknown) => void mockDraft.set(k, v), remove: async (k: string) => void mockDraft.delete(k) },
+    mockDraft,
+  };
+});
+beforeEach(() => (jest.requireMock('../../lib/checkinDraft') as { mockDraft: Map<string, unknown> }).mockDraft.clear());
 let screen: ReactTestRenderer;
 afterEach(async () => {
   await act(async () => screen?.unmount());

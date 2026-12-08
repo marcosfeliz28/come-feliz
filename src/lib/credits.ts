@@ -1,5 +1,6 @@
 import { useApp } from '../store/app';
 import { ApiError, getCredits } from './api';
+import { sanitizeCreditSources } from './creditSources';
 import { getAppUserId } from './purchases';
 
 /**
@@ -11,7 +12,9 @@ export async function refreshCredits(refresh = false): Promise<void> {
   if (!(await getAppUserId())) return;
   try {
     const res = await getCredits(refresh);
-    useApp.getState().setCredits(res.credits);
+    // L2-10: the split by origin when the server sends it (an older server does not: the total alone is shown).
+    const sources = sanitizeCreditSources(res.creditSources, res.credits.remaining);
+    useApp.getState().setCredits(sources ? { ...res.credits, sources } : res.credits);
   } catch (error) {
     if (!(error instanceof ApiError)) console.warn('Credits refresh', error);
   }

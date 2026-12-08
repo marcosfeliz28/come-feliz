@@ -38,6 +38,19 @@ describe('refreshCredits', () => {
     expect(mockGetCredits).toHaveBeenLastCalledWith(true);
   });
 
+  it('L2-10: keeps the split by origin when it adds up to the total, and drops it otherwise (total only)', async () => {
+    mockGetCredits.mockResolvedValue({ credits: { granted: 50, used: 10, remaining: 40 }, creditSources: { macros: 10, pack: 30, legacy: 0 } });
+    await refreshCredits();
+    expect(mockSetCredits).toHaveBeenLastCalledWith({ granted: 50, used: 10, remaining: 40, sources: { macros: 10, pack: 30, legacy: 0 } });
+    mockGetCredits.mockResolvedValue({ credits: { granted: 50, used: 10, remaining: 40 }, creditSources: { macros: 10, pack: 20, legacy: 0 } });
+    await refreshCredits();
+    expect(mockSetCredits).toHaveBeenLastCalledWith({ granted: 50, used: 10, remaining: 40 });
+    // An older server: no split at all.
+    mockGetCredits.mockResolvedValue({ credits: { granted: 5, used: 0, remaining: 5 } });
+    await refreshCredits();
+    expect(mockSetCredits).toHaveBeenLastCalledWith({ granted: 5, used: 0, remaining: 5 });
+  });
+
   it('a server error (ApiError) keeps the last value silently', async () => {
     mockGetCredits.mockRejectedValue(new ApiError('network', 0));
     await expect(refreshCredits()).resolves.toBeUndefined();

@@ -9,6 +9,8 @@ import {
   formatFixed,
   formatMonthYear,
   formatNumber,
+  formatPortion,
+  formatTargetDay,
   formatTime,
   formatWeekdayShort,
   percentsTo100,
@@ -102,5 +104,20 @@ describe('percentsTo100', () => {
 
   it('a single share is 100', () => {
     expect(percentsTo100([7])).toEqual([100]);
+  });
+});
+
+describe('formatPortion (L2-02)', () => {
+  it('one serving is its label; any other amount says how many', () => {
+    expect(formatPortion(1, '1 taza', 'es')).toBe('1 taza');
+    expect(formatPortion(1.5, '1 taza', 'es')).toBe('1.5 × 1 taza');
+    expect(formatPortion(2, '1 cup', 'en')).toBe('2 × 1 cup');
+  });
+});
+
+describe('formatTargetDay (L2-01)', () => {
+  it('weekday, day and month, inside a sentence', () => {
+    expect(formatTargetDay('2026-12-07', 'es')).toBe('lunes 7 de diciembre');
+    expect(formatTargetDay('2026-12-07', 'en')).toBe('Monday, December 7');
   });
 });

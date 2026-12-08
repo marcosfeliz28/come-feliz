@@ -10,13 +10,15 @@ import { Button, Card, ErrorNote, Field, InfoNote, PageHeader, Screen, Segmented
 import { BRAND, FEATURES } from '../config';
 import { countCheckInLoggedDays, latestWeight } from '../db/repo';
 import { currentLocale } from '../i18n';
-import { getLinkedAccount } from '../lib/accountState';
+import { getActiveAppUserId, getLinkedAccount } from '../lib/accountState';
 import { isAccountIdentityEpochCurrent } from '../lib/accountIdentityEpoch';
 import { ApiError, chatPhotoPart } from '../lib/api';
 import { checkInChatDeps } from '../lib/chatDeps';
 import { sendChatText, startChat } from '../lib/chatClient';
 import { coachKeyNotice } from '../lib/coachKeyPin';
 import { CHECKIN_LIMITS, checkInText, weekStart, type CheckIn } from '../lib/checkin';
+import { checkInDraftStore, clearCheckInDraft, loadCheckInDraft, saveCheckInDraft } from '../lib/checkinDraft';
+import { clearDraftPhotos, existingDraftPhotos, keepDraftPhoto } from '../lib/checkinDraftPhotos';
 import { prepareCheckInPhoto } from '../lib/checkinPhotoPrep';
 import { CHECKIN_PHOTO_LIMITS, checkInPhotoRef, newCheckInPhotoId, uploadCheckInPhoto, type CheckInPhotoRef } from '../lib/checkinPhotos';
 import { TEXT_MAX_CHARS } from '../lib/chatPayload';
@@ -88,6 +90,47 @@ function CheckInForAccount({ version }: { version: number }) {
   const today = todayKey();
   const week = weekStart(today);
 
+  // L2-04: the answers and the photos chosen survive closing the app (src/lib/checkinDraft.ts). Nothing is saved before the
+  // draft was read, so an empty form never overwrites it; nothing is saved once the check-in went.
+  const draftOwner = useRef<string | null | undefined>(undefined);
+  const [draftReady, setDraftReady] = useState(false);
+  const sent = useRef(false);
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      const owner = await Promise.resolve()
+        .then(() => getActiveAppUserId())
+        .catch(() => null);
+      const draft = await loadCheckInDraft(checkInDraftStore, owner, week);
+      if (!active || !isAccountIdentityEpochCurrent({ version })) return;
+      draftOwner.current = owner;
+      if (draft) {
+        setFeeling(draft.feeling);
+        setShareWeight(draft.shareWeight);
+        setHardest(draft.hardest);
+        setProud(draft.proud);
+        setQuestion(draft.question);
+        setWaist(draft.waist);
+        setHip(draft.hip);
+        setPhotos(existingDraftPhotos(draft.photos));
+        setSendPhotos(draft.sendPhotos);
+      }
+      setDraftReady(true);
+    })();
+    return () => {
+      active = false;
+    };
+  }, [week, version]);
+  useEffect(() => {
+    if (!draftReady || sent.current || draftOwner.current === undefined) return;
+    const owner = draftOwner.current;
+    const timer = setTimeout(() => {
+      if (sent.current) return;
+      void saveCheckInDraft(checkInDraftStore, owner, week, { feeling, shareWeight, hardest, proud, question, waist, hip, photos, sendPhotos });
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [draftReady, week, feeling, shareWeight, hardest, proud, question, waist, hip, photos, sendPhotos]);
+
   useEffect(() => {
     alive.current = true;
     const current = () => alive.current && isAccountIdentityEpochCurrent({ version });
@@ -134,7 +177,10 @@ function CheckInForAccount({ version }: { version: number }) {
       return;
     }
     const asset = result.canceled ? undefined : result.assets?.[0];
-    if (asset && alive.current) setPhotos((list) => [...list, { uri: asset.uri, width: asset.width, height: asset.height }].slice(0, CHECKIN_PHOTO_LIMITS.photos));
+    if (!asset || !alive.current) return;
+    // A copy the draft can find again after the app is closed (the picker's own file may be cleaned up).
+    const kept = keepDraftPhoto({ uri: asset.uri, width: asset.width, height: asset.height });
+    setPhotos((list) => [...list, kept].slice(0, CHECKIN_PHOTO_LIMITS.photos));
   };
 
   const send = async () => {
@@ -223,8 +269,12 @@ function CheckInForAccount({ version }: { version: number }) {
         return;
       }
       await sendChatText(deps, session, text);
+      // Sent: the draft goes now, before anything else can fail, so reopening never offers to send it again.
+      sent.current = true;
+      void clearCheckInDraft(checkInDraftStore);
       // Photos not sent stay only on this phone, with the other progress photos.
       if (!sendPhotos) await keepPhotosLocal();
+      clearDraftPhotos();
       // This week's reminder is no longer needed (point 60); the next one stays.
       void markCheckinSent(account.appUserId, week)
         .then(() => applyReminders(useApp.getState().reminders, reminderTexts(t)))

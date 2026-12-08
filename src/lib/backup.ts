@@ -47,6 +47,12 @@ export const DEVICE_ONLY_KV = new Set([
   // now live in the secure storage (src/lib/intakeDraftSecure.ts); the key stays here for the web and for a copy an
   // older version left in kv until it is moved.
   'intakeDraft',
+  // The weekly check-in in progress (src/lib/checkinDraft.ts, L2-04): on the web only; the phone keeps it in the secure storage.
+  'checkinDraft',
+  // The routine being done and its rest between sets (src/lib/restTimer.ts, L2-05): this phone's moment, never a backup's.
+  'routineRun',
+  // The day this phone last prepared a device backup (src/lib/newPhone.ts, L2-22): about this phone, never restored.
+  'lastBackupShared',
   // A challenge/plan paid in the store whose server confirmation is still pending (plan-eligibility.tsx).
   'planPurchasePending',
 ]);

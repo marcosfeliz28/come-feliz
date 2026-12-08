@@ -129,6 +129,10 @@ export default function PlanProductScreen() {
       <Block title={t('plans.product.excludes')}>
         <Bullets items={excludes} />
       </Block>
+      {/* L2-19: what stays and what ends with it (every plan line grants the Versión completa; a reto only no ads). */}
+      <Block title={t('plans.product.afterEndTitle')}>
+        <Text style={[{ color: c.text }, type.body]}>{t(isPlan ? 'plans.product.afterEndPlan' : 'plans.product.afterEndGuide')}</Text>
+      </Block>
       {/* Audit point 65: a plan is attended by Marcos or Génesis (names only: their photo is approved for the Coach screen). */}
       {isPlan && (
         <Block title={t('plans.product.coachesTitle')}>

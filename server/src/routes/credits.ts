@@ -8,7 +8,7 @@
  * returned with `refreshed: false`.
  */
 import type { Env } from "../env";
-import { poolBalance, spendablePools, upsertPools } from "../lib/credits";
+import { poolBalanceBySource, spendablePools, upsertPools } from "../lib/credits";
 import { isRecord, json, readJsonBody } from "../lib/http";
 import { type IdentityDeps, lookupRevenueCat, reserveRefresh } from "../lib/identity";
 import { requireSession } from "../lib/session";
@@ -38,11 +38,13 @@ export async function handleCredits(request: Request, env: Env, deps: CreditsDep
   // The credits this user can spend (D-2: sandbox credits only when everything is sandbox). They stay
   // usable without Plus/Coach (V12), so they are reported whatever the tier.
   const spend = spendablePools(rc.pools);
-  const balance = await poolBalance(env.DB, spend.pools);
+  const { bySource, ...balance } = await poolBalanceBySource(env.DB, spend.pools);
 
   return json({
     tier: rc.tier,
     credits: balance,
+    // L2-10: what is left of each origin (adds up to credits.remaining). Older apps ignore it.
+    creditSources: bySource,
     sandbox: spend.budget === "sandbox",
     coachUntil: rc.coachUntil !== null && rc.coachUntil > now ? new Date(rc.coachUntil).toISOString() : null,
     refreshed: rc.fresh,

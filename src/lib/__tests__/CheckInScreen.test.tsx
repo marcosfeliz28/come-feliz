@@ -12,6 +12,18 @@ jest.mock('../../lib/chatDeps', () => ({ checkInChatDeps: () => ({}) }));
 const mockSendChatText = jest.fn();
 const mockStartChat = jest.fn(async () => ({}));
 jest.mock('../../lib/chatClient', () => ({ startChat: () => mockStartChat(), sendChatText: (...args: unknown[]) => mockSendChatText(...args) }));
+// The check-in draft (L2-04) has its own tests (CheckInDraft.screen.test.tsx): here its photos keep their address and the
+// draft store is a fresh in-memory one per test.
+jest.mock('../../lib/checkinDraftPhotos', () => ({ keepDraftPhoto: (p: unknown) => p, existingDraftPhotos: (p: unknown) => p, clearDraftPhotos: () => undefined }));
+jest.mock('../../lib/checkinDraft', () => {
+  const mockDraft = new Map<string, unknown>();
+  return {
+    ...jest.requireActual('../../lib/checkinDraft'),
+    checkInDraftStore: { get: async (k: string) => mockDraft.get(k) ?? null, set: async (k: string, v: unknown) => void mockDraft.set(k, v), remove: async (k: string) => void mockDraft.delete(k) },
+    mockDraft,
+  };
+});
+beforeEach(() => (jest.requireMock('../../lib/checkinDraft') as { mockDraft: Map<string, unknown> }).mockDraft.clear());
 let mockEpoch = 0;
 let mockSwitching = false;
 const mockAccountListeners = new Set<(phase: 'begin' | 'end') => void>();
