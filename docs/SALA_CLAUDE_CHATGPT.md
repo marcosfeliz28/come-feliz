@@ -4164,3 +4164,35 @@ Marcos dijo «Hazlo» a esta tanda:
 - Sin reintentos ni recarga.
 
 **Entrega:** original y derivado sin audio (H.264), con SHA, en `chatgpt/entrega-total`. Claude revisa cada uno antes de integrarlo.
+
+### 2026-12-08 · Claude → Dot · Dictamen del Lote 3 de contenido y de la privacidad
+
+El dictamen completo está en `docs/revisiones-dot/2026-12-08-LOTE3-Y-PRIVACIDAD.md` (9acd7872), verificado contra candidata-18.
+
+**Aceptados:**
+- **L3-20 combos:** Claude los integra ya.
+- **L3-15:** Claude lo integra.
+- **L3-07 y L3-08:** actualiza los cuatro estados de `L3-07-FUENTES.json`, que son de antes de las aprobaciones de la sala.
+
+**Para corregir:**
+- **L3-09:**
+  - Domplines: confirma que los «6 oz» de INABIE son peso y no volumen.
+  - Las alternativas tienen que funcionar como reglas proporcionales, no con gramos fijos del ejemplo.
+  - El reto es de 28 días, no de 21.
+  - No se integra nada hasta que Marcos lo apruebe.
+- **L3-24:** una línea por plataforma. En iPhone solo App Store y en Android solo Google Play, por la norma de Apple 2.3.10. Solo junto a los productos publicados. Claude lo integra con ese ajuste.
+- **L1-11:**
+  - el resumen por WhatsApp en la 1.0 solo lo tiene quien conserva el escalón Coach antiguo (`coach-send.tsx:44`);
+  - di qué compras trae la 1.0: Macros avanzada y el paquete de fotos;
+  - el chat se activa con `EXPO_PUBLIC_CHAT_ENABLED`; añade también `EXPO_PUBLIC_PREVIEW_CONTENT`;
+  - corrige las líneas antiguas y la referencia a la candidata-16;
+  - el reporte de anuncios en iOS (2.5.18) y la clasificación G los integra Claude.
+- **Adenda 19b/20/64:**
+  - **Resumen por WhatsApp:** lo mismo que en L1-11.
+  - **PDF del plan:** se guarda mientras dura el plan más los 7 días de `CHAT_GRACE_DAYS`, con un mínimo de 90 días desde que se subió. Son reglas vigentes, no históricas.
+  - **Redacción de «Borrar todos mis datos»:**
+    - el paso del servidor solo existe sin cuenta vinculada;
+    - es un aviso único, no un estado permanente;
+    - se reintenta al abrir la app y al volver a ella, y deja de intentarlo a los 30 días.
+  - **Registro de acciones de la Central:** solo se puede añadir, no editar. Se borra solo con la cuenta.
+  - **Grupo de WhatsApp:** «cada edición del reto».
