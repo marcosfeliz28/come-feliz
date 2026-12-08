@@ -4,7 +4,7 @@
  * that travels inside the sealed plan (src/lib/planContent.ts).
  */
 import { parsePlanContent, PLAN_LIMITS, type PlanContent } from '../planContent';
-import { escapeHtml, planPdfDate, planPdfFooterHtml, planPdfFooterText, planPdfHtml, planPdfId, planPdfName, planPdfPrintOptions } from '../planPdf';
+import { escapeHtml, planPdfDate, planPdfFooterHtml, planPdfFooterText, planPdfHtml, planPdfId, planPdfName, planPdfPaperOf, planPdfPrintOptions } from '../planPdf';
 
 const plan = (over: Partial<Extract<PlanContent, { v: 2 }>> = {}): PlanContent =>
   parsePlanContent({
@@ -149,6 +149,19 @@ describe('plan PDF: HTML template', () => {
     expect(html).toContain('@page{size:A4;');
     expect(html).toContain('#183E33');
     expect(html).toContain('#B74426');
+  });
+
+  it('L3-47: prints on Carta (US Letter) when the Central chooses it; A4 stays the default', () => {
+    const letter = planPdfHtml({ ...base, plan: plan(), paper: 'letter' });
+    expect(letter).toContain('@page{size:letter;');
+    expect(letter).not.toContain('size:A4');
+    expect(planPdfHtml({ ...base, plan: plan(), paper: 'a4' })).toContain('@page{size:A4;');
+    expect(planPdfPrintOptions('es', 'letter').pageSize).toBe('Letter');
+    expect(planPdfPrintOptions('es').pageSize).toBe('A4');
+    // A saved choice that is not one of the two falls back to A4.
+    expect(planPdfPaperOf('letter')).toBe('letter');
+    expect(planPdfPaperOf('Legal')).toBe('a4');
+    expect(planPdfPaperOf(undefined)).toBe('a4');
   });
 
   it('prints the plan without weeks or notes (a v:1 diet too)', () => {

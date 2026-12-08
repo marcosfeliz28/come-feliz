@@ -21,6 +21,23 @@ import type { PlanContent, PlanDay } from './planContent';
 
 export type PlanPdfLocale = 'es' | 'en';
 
+/**
+ * The sheet the plan is printed on (decision of 8 Dec 2026, L3-47; CL-090): A4, as until now, or Carta (US Letter, the usual
+ * sheet in the Dominican Republic). The Central offers the choice; without one it stays A4, so nothing changes until the coach
+ * picks Carta. A PDF already delivered keeps the sheet it was printed on (its bytes are stored as they were).
+ */
+export type PlanPdfPaper = 'a4' | 'letter';
+export const PLAN_PDF_PAPERS: readonly PlanPdfPaper[] = ['a4', 'letter'];
+export const DEFAULT_PLAN_PDF_PAPER: PlanPdfPaper = 'a4';
+
+/** A saved choice of sheet, or the default for anything else. */
+export function planPdfPaperOf(value: unknown): PlanPdfPaper {
+  return value === 'letter' || value === 'a4' ? value : DEFAULT_PLAN_PDF_PAPER;
+}
+
+/** The CSS @page size and Electron's pageSize of each sheet. */
+const PAPER = { a4: { css: 'A4', electron: 'A4' }, letter: { css: 'letter', electron: 'Letter' } } as const;
+
 /** Brand colors of the app's light theme (src/theme/index.ts) and its two typefaces (assets/fonts). */
 export const PLAN_PDF_BRAND = {
   green: '#183E33',
@@ -129,6 +146,8 @@ export type PlanPdfInput = {
   clientName?: string | null;
   /** The brand typefaces and logo, base64 (TTF, PNG). Without them the page falls back to system fonts and no logo. */
   assets?: { serif?: string; sans?: string; logo?: string };
+  /** The sheet (L3-47): A4 unless the coach chose Carta. */
+  paper?: PlanPdfPaper;
 };
 
 const B64 = /^[A-Za-z0-9+/]+={0,2}$/;
@@ -143,10 +162,10 @@ function fontFaces(assets: PlanPdfInput['assets']): string {
   return out.join('\n');
 }
 
-function css(assets: PlanPdfInput['assets']): string {
+function css(assets: PlanPdfInput['assets'], paper: PlanPdfPaper): string {
   const b = PLAN_PDF_BRAND;
   return `${fontFaces(assets)}
-@page{size:A4;margin:16mm 15mm 18mm 15mm;}
+@page{size:${PAPER[paper].css};margin:16mm 15mm 18mm 15mm;}
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;}
 body{font-family:'${b.sans}','Segoe UI',Arial,sans-serif;font-size:10.5pt;line-height:1.45;color:${b.green};-webkit-print-color-adjust:exact;print-color-adjust:exact;}
@@ -224,7 +243,7 @@ export function planPdfHtml(input: PlanPdfInput): string {
 <meta name="author" content="${escapeHtml(COACHES[input.coach].name)}">
 <meta name="subject" content="${escapeHtml(t.subject)}">
 <meta name="description" content="${escapeHtml(t.subject)}">
-<style>${css(input.assets)}</style>
+<style>${css(input.assets, planPdfPaperOf(input.paper))}</style>
 </head>
 <body>
 <header class="top">${logo ? `<img src="data:image/png;base64,${logo}" alt="">` : ''}<span class="brand">Come Feliz</span><span class="kicker">${t.kicker}</span></header>
@@ -242,10 +261,14 @@ ${plan.days.map((d) => dayHtml(d, t)).join('\n')}
 /**
  * The options the Central passes to Electron's `webContents.printToPDF` for the plan (coach-app/src/main.ts): the page size
  * from the page's own CSS, the footer, and a tagged PDF with its outline from the headings (L3-40), so screen readers can
- * read it. Both tag options are experimental in Electron 45 and are checked with a real screen reader.
+ * read it. Both tag options are experimental in Electron 45 and are checked with a real screen reader. `paper` (L3-47) must be
+ * the same sheet the page was made with.
  */
-export function planPdfPrintOptions(locale: PlanPdfLocale): {
-  pageSize: 'A4';
+export function planPdfPrintOptions(
+  locale: PlanPdfLocale,
+  paper: PlanPdfPaper = DEFAULT_PLAN_PDF_PAPER,
+): {
+  pageSize: 'A4' | 'Letter';
   preferCSSPageSize: true;
   printBackground: true;
   displayHeaderFooter: true;
@@ -255,7 +278,7 @@ export function planPdfPrintOptions(locale: PlanPdfLocale): {
   generateDocumentOutline: true;
 } {
   return {
-    pageSize: 'A4',
+    pageSize: PAPER[planPdfPaperOf(paper)].electron,
     preferCSSPageSize: true,
     printBackground: true,
     displayHeaderFooter: true,
