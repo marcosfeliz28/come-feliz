@@ -38,8 +38,11 @@ const RULES: readonly Rule[] = [
   rule('siempre disponible', 'siempre disponible\\p{L}*|always available', false),
 ];
 
-/** A negation shortly before the match: «no garantizamos», «no es un diagnóstico», «does not guarantee», «no amount is risk-free». */
-const NEGATION = /(?<![\p{L}\p{N}])(?:no|ni|nunca|jamás|sin|not|never|nor|doesn[’']t|don[’']t|cannot|can[’']t|no amount is|no hay una cantidad)(?![\p{L}\p{N}])[^.;:!?]{0,40}$/iu;
+/**
+ * A negation right before the match, at most three words earlier and with no punctuation between: «no garantizamos»,
+ * «no los prometemos ni los garantizamos», «no es un diagnóstico», «does not guarantee», «no amount is risk-free».
+ */
+const NEGATION = /(?<![\p{L}\p{N}])(?:no|ni|nunca|jamás|not|never|nor|doesn[’']t|don[’']t|cannot|can[’']t)(?:\s+[\p{L}’']+){0,3}\s+$/iu;
 
 /**
  * Exceptions that are not a promise, matched against the text around the hit; each with its reason. Kept short and exact:
@@ -123,6 +126,9 @@ describe('the scan itself catches what it must (planted strings)', () => {
     'Guaranteed results',
     'Coach support 24 hours a day',
     'Always available',
+    'Sin hambre y con resultados garantizados',
+    'No te preocupes, te garantizamos resultados',
+    'Sin dietas raras: te garantizamos que funciona',
   ])('fails on «%s»', (text) => {
     expect(claimHits('planted', text).length).toBeGreaterThan(0);
   });
