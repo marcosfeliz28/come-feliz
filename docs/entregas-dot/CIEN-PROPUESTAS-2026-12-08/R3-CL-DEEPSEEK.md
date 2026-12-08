@@ -3,8 +3,8 @@
 **No es el dictamen terminado.** Fuente candidata `fe10a6bb`, paquetes `e3f5ca15`. Marcos solicitó reevaluar exactamente DS-001–100 y CL-001–100, separado de cualquier ranking.
 
 - TODO-EN-UNO.md se adjuntó y fue confirmado por DeepSeek; la lectura declarada truncó en src/i18n/es.ts:1690. La salida DS-001–050 que sigue es testimonio, no 50 verificaciones del código.
-- 20 paquetes de área persistidos; 106 de 200 IDs distintos devueltos por área, 94 sin fila de área. 56 filas (29 CL y 27 DS) contienen al menos una referencia comprobada literalmente contra archivo y número de línea de `fe10a6bb`; no se hicieron pruebas que demuestren todas las conclusiones del modelo. Las 18 filas adicionales de Servidor se recuperaron por reintento serial; 11 de ellas añadieron citas con coincidencia literal.
-- 10 sesiones mostraban bloqueo temporal de generación y Central estaba activa tras un reintento; no reenviar a sesiones que ya están trabajando. No hay Top 200 ampliado verificado. No se toma decisión final de producto.
+- 20 paquetes de área persistidos; 129 de 200 IDs distintos devueltos por área, 71 sin fila de área. De las primeras 106 filas, 56 (29 CL y 27 DS) tienen al menos una referencia comprobada literalmente contra archivo y número de línea; no prueba todas las conclusiones del modelo. Central añadió 23 filas pendientes de cotejo.
+- 10 sesiones seguían en bloqueo temporal; Central e 08-servidor-a se recuperaron por reintento serial; no reenviar a sesiones que ya están trabajando. No hay Top 200 ampliado verificado. No se toma decisión final de producto.
 
 ## Recibos y estado
 
@@ -24,7 +24,7 @@
 | 07-chat-cifrado-y-notificaciones | [Abrir sesión](https://chat.deepseek.com/a/chat/s/cebcd727-3754-4c28-8bfd-370c069f5d2f) | Sí | 0 | Sí |
 | 08-servidor-a | [Abrir sesión](https://chat.deepseek.com/a/chat/s/44079708-282f-4ad2-bf93-c7686b3652d2) | Sí | 18 | No observado |
 | 08-servidor-b | [Abrir sesión](https://chat.deepseek.com/a/chat/s/7accc11d-d333-41c2-9482-24041087876c) | Sí | 0 | Sí |
-| 09-central | [Abrir sesión](https://chat.deepseek.com/a/chat/s/25a7fec6-ac56-4b38-adf1-a9450e3f902a) | Sí | 0 | No observado |
+| 09-central | [Abrir sesión](https://chat.deepseek.com/a/chat/s/25a7fec6-ac56-4b38-adf1-a9450e3f902a) | Sí | 23 | Recuperada |
 | 10-config-build-seguridad | [Abrir sesión](https://chat.deepseek.com/a/chat/s/35b35b34-396d-42bf-b0e8-7c4dd380f4b6) | Sí | 9 | No observado |
 | 11-backup-privacidad-borrado | [Abrir sesión](https://chat.deepseek.com/a/chat/s/3d7726b9-0618-4bab-b4e0-b9c76e222e7d) | Sí | 5 | No observado |
 | 12-i18n-es | [Abrir sesión](https://chat.deepseek.com/a/chat/s/7d094d96-bba4-4ee3-96a9-ec612727a819) | Sí | 0 | Sí |
@@ -346,3 +346,43 @@ No son cambios implementados, ni acreditan una prueba en dispositivo. Se detecta
 | DS-C02 | src/components/charts.tsx:229,242,315–316 | Formatear ticks y etiquetas de barras con el locale activo; el helper actual fija en-US. Probar al menos un número grande por locale. |
 | DS-C03 | src/app/guide.tsx:148,152 | Revisar incompatibilidad entre sincronizar con plansStore y devolver null cuando plansPreview está apagado; prueba combinaciones de flags y conserva las condiciones de acceso. |
 | DS-C04 | src/lib/backup.ts:24–52 | Añadir prueba de clasificación de claves nuevas de exportación; mantener local lo sensible y separar compras del respaldo. La lista de exclusiones existe; no se afirma fuga actual. |
+
+## Reintento serial 09-central · respuesta visible
+
+```text
+RECIBIDO 09-central (candidata fe10a6bb). Tras leerlo, cito dos rutas de extremos distintos: coach-app/build.mjs:1 y coach-app/src/core.ts:421. Cobertura: 23/23 IDs de CASOS; añado 1 propuesta nueva. No trato el código de candidata15 como prueba física ni activo cobro sin validación real; compra solo dentro de app y «5 + Más» se mantiene.
+
+text
+Copy
+Download
+DS-019 | DEFIENDE · NO VERIFICABLE | core.ts:160-161; main.ts:582-590; app.ts:1039-1048 no está en el paquete | Claude dice YA EXISTE, pero solo se comprueba ClientPurchase con state/refunded/test y su IPC; no la vista ni la ausencia de datos de pago. Acción: revisar app.ts y migración 0023 antes de cerrar.
+DS-027 | DEFIENDE · NO VERIFICABLE | core.ts:160-161; core.ts:360-366; main.ts:582-590; app.ts:928/1076 y server/src/routes/intake.ts:317 no están en el paquete | El paquete prueba test flag e includeTest, no la etiqueta/filtro visual ni el cupo semanal sandbox. Acción: abrir UI y ruta intake.
+DS-055 | DEFIENDE · NO VERIFICABLE | core.ts:160-161; main.ts:582-590; app.ts:1039-1048 no está en el paquete | Misma vista que DS-019; no se puede confirmar «estado sin pago» desde este paquete. Acción: validar app.ts antes de aceptar YA EXISTE.
+DS-056 | DEFIENDE · NO VERIFICABLE | todoPlans.ts:257-260 no está en el paquete | No se puede comprobar byUrgency ni el orden por vencimiento. Acción: revisar todoPlans.ts real.
+DS-057 | DEFIENDE · NO VERIFICABLE | todoPlans.ts:46-49 y serviceCatalog.ts:170 no están en el paquete | No se puede comprobar la etiqueta de scope en planes. Acción: revisar editor/lista real.
+DS-059 | DEFIENDE · NO VERIFICABLE | DS-026 no está en el paquete | Claude dice DUPLICADO DE DS-026, pero DS-026 no está aquí; no se confirma duplicado ni auditoría de estados. Acción: comparar DS-026 real.
+DS-060 | DEFIENDE · NO VERIFICABLE | core.ts:160-161; main.ts:582-590; app.ts:928/1076 no está en el paquete | Misma separación de pruebas que DS-027; solo hay evidencia de modelo/IPC, no de etiqueta/filtro visual. Acción: revisar UI.
+CL-029 | A FAVOR | app.ts:669-682, app.ts:809-858, app.ts:1412 no están en el paquete | Reutilizar controles del reto es correcto; residual: verificar guardado de IDs, notas libres y versiones anteriores.
+CL-030 | MODIFICAR | todoPlans.ts:64-72 y planRoutines.ts:40-41,65 no están en el paquete | Señal textual/estado accesible, no solo rojo; distinguir ejercicio conocido sin video aprobado.
+CL-031 | A FAVOR | app.ts:1442 no está en el paquete | Totales orientativos por ingrediente/preparación/porción; si falta dato, subtotal incompleto, no cero.
+CL-032 | MODIFICAR | app.ts:1361 no está en el paquete | Poner máximo 12 y usar semanas de compra por defecto, conservando históricos de 16 sin ofrecer nuevos; validar 1/2/3 meses.
+CL-033 | A FAVOR | app.ts no está en el paquete | Duplicar día/semana en borrador con confirmación; no copiar chequeos ni identidades ajenas.
+CL-035 | MODIFICAR | clientCare.ts:46-58 | needsAttention solo mira waiting/quiet; añadir «chequeo por revisar» y «esperado no recibido» a cola canónica sin duplicar alertas. GPT-052 no está en el paquete: no confirmo duplicado.
+CL-036 | MODIFICAR | main.ts:34-47; main.ts:341-351 | settings.bin y drafts.bin no tienen export/import cifrado; la copia actual es solo de llave. Diferenciar contenido/llaves y probar recuperación en entorno ficticio.
+CL-038 | MODIFICAR | main.ts:290-314 | No hay bloqueo por inactividad en main.ts adjunto; usar PIN local, ocultar contenido y verificación accesible; no fijar 10 minutos sin validar operación/recuperación.
+CL-039 | MODIFICAR | main.ts:123-126; main.ts:424-435 | El mensaje pide comparar por otro medio y acceptKey exige el código ofrecido; asistente de 3 pasos con canal independiente autenticado, sin pedir secretos por WhatsApp.
+CL-041 | MODIFICAR | main.ts:196; main.ts:582-590 | Hay Notification para asistente, pero compras list read-only sin aviso de compra. Añadir notificación neutral sin prometer inmediatez; DS-058 no está: no confirmo duplicado.
+CL-042 | A FAVOR | package.json:2-3; main.ts:196 | Cambio visible a «Central Come Feliz»; comprobar userData/llaves/updates antes de tocar productName.
+CL-049 | A FAVOR | index.html:10 no está en el paquete | Acotar aria-live a estado/error; comprobar con lector Windows que no narre todo ni silencie fallos.
+CL-050 | A FAVOR | app.ts:206-210 no está en el paquete | Conservar foco/posición al redibujar; si se elimina nodo, volver a acción vecina predecible, nunca a otro cliente.
+CL-051 | A FAVOR | app.ts:809-858 no está en el paquete | Etiquetas específicas por campo/día; probar teclado y lector en Central real.
+CL-062 | MODIFICAR | package.json:24; main.ts:6 | Electron ^45.5.0 y main.ts no importa autoUpdater; revisar por versión/soporte, no solo fecha de 90 días; aviso no bloqueante.
+CL-074 | A FAVOR | server/test/todo-plans.test.ts:242 no está en el paquete | Humo Playwright con harness simulado, fixtures propias y borrador reabierto; la prueba actual no está en el paquete.
+PROPUESTA NUEVA | main.ts:142-145 | El guardián IPC solo exige prefijo `file://`; validar origen exacto del renderer y allowlist de canales. Riesgo: un frame local no previsto podría invocar IPC; revisión defensiva, sin pasos de intrusión.
+
+Filas: 23 casos + 1 propuesta nueva = 24. No elevo nada a prueba física; QA46/candidata14 no se extrapola a esta candidata.
+```
+
+## Recuperación dirigida (sin contar como cobertura)
+
+El primer tramo compacto de 18 IDs faltantes se sometió en [DeepSeek](https://chat.deepseek.com/a/chat/s/89876a1e-a25b-48d7-bb4d-11fe4e66c733); no se suma hasta recibir el texto y cotejar IDs.
