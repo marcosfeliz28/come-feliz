@@ -1,0 +1,2 @@
+const { build } = require('C:/Users/marco/cf-noche/a52-H/coach-app/node_modules/esbuild');
+build({ entryPoints: [__dirname + '/src/harness52.ts'], outfile: __dirname + '/dist/harness52.js', bundle: true, platform: 'node', format: 'cjs', target: 'node20', external: ['electron'], nodePaths: ['C:/Users/marco/cf-noche/a52-H/coach-app/node_modules', 'C:/Users/marco/cf-noche/a52-H/node_modules'], logLevel: 'warning' }).then(() => console.log('ok'));

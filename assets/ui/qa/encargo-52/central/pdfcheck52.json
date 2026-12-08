@@ -1,0 +1,846 @@
+{
+ "app-print-1.pdf": {
+  "pages": 29,
+  "sizes": [
+   "A4"
+  ],
+  "detail": [
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 1095,
+    "last": "ir.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 1/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 937,
+    "last": "do.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 2/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 724,
+    "last": "za.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 3/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 743,
+    "last": "za.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 4/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 993,
+    "last": "do.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 5/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 678,
+    "last": "za.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 6/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 703,
+    "last": "za.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 7/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 728,
+    "last": "za.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 8/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 998,
+    "last": "do.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 9/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 700,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 10/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 724,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 11/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 947,
+    "last": "o.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 12/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 744,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 13/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 757,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 14/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 692,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 15/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 944,
+    "last": "o.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 16/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 675,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 17/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 791,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 18/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 973,
+    "last": "o.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 19/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 718,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 20/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 726,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 21/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 697,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 22/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 1005,
+    "last": "o.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 23/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 727,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 24/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 752,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 25/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 938,
+    "last": "o.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 26/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 726,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 27/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 737,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 28/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 1030,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 29/29"
+   }
+  ]
+ },
+ "central-ver-pdf-1.pdf": {
+  "pages": 29,
+  "sizes": [
+   "A4"
+  ],
+  "detail": [
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 1095,
+    "last": "ir.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 1/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 937,
+    "last": "do.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 2/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 724,
+    "last": "za.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 3/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 743,
+    "last": "za.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 4/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 993,
+    "last": "do.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 5/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 678,
+    "last": "za.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 6/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 703,
+    "last": "za.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 7/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 728,
+    "last": "za.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 8/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 998,
+    "last": "do.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 9/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 700,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 10/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 724,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 11/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 947,
+    "last": "o.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 12/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 744,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 13/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 757,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 14/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 692,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 15/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 944,
+    "last": "o.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 16/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 675,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 17/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 791,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 18/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 973,
+    "last": "o.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 19/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 718,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 20/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 726,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 21/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 697,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 22/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 1005,
+    "last": "o.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 23/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 727,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 24/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 752,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 25/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 938,
+    "last": "o.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 26/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 726,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 27/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 737,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 28/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 1030,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 29/29"
+   }
+  ]
+ },
+ "lib-a4-1.pdf": {
+  "pages": 29,
+  "sizes": [
+   "A4"
+  ],
+  "detail": [
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 1095,
+    "last": "ir.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 1/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 937,
+    "last": "do.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 2/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 724,
+    "last": "za.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 3/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 743,
+    "last": "za.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 4/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 993,
+    "last": "do.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 5/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 678,
+    "last": "za.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 6/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 703,
+    "last": "za.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 7/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 728,
+    "last": "za.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 8/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 998,
+    "last": "do.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 9/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 700,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 10/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 724,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 11/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 947,
+    "last": "o.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 12/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 744,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 13/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 757,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 14/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 692,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 15/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 944,
+    "last": "o.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 16/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 675,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 17/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 791,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 18/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 973,
+    "last": "o.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 19/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 718,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 20/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 726,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 21/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 697,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 22/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 1005,
+    "last": "o.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 23/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 727,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 24/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 752,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 25/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 938,
+    "last": "o.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 26/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 726,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 27/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 737,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 28/29"
+   },
+   {
+    "w": 595.0,
+    "h": 841.9,
+    "size": "A4",
+    "chars": 1030,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 29/29"
+   }
+  ]
+ },
+ "lib-letter-1.pdf": {
+  "pages": 29,
+  "sizes": [
+   "Letter"
+  ],
+  "detail": [
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 1094,
+    "last": "ir.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 1/29"
+   },
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 937,
+    "last": "do.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 2/29"
+   },
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 724,
+    "last": "za.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 3/29"
+   },
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 743,
+    "last": "za.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 4/29"
+   },
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 993,
+    "last": "do.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 5/29"
+   },
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 678,
+    "last": "za.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 6/29"
+   },
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 703,
+    "last": "za.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 7/29"
+   },
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 728,
+    "last": "za.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 8/29"
+   },
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 998,
+    "last": "do.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 9/29"
+   },
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 700,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 10/29"
+   },
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 724,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 11/29"
+   },
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 947,
+    "last": "o.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 12/29"
+   },
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 744,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 13/29"
+   },
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 757,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 14/29"
+   },
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 692,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 15/29"
+   },
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 944,
+    "last": "o.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 16/29"
+   },
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 675,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 17/29"
+   },
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 791,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 18/29"
+   },
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 973,
+    "last": "o.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 19/29"
+   },
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 718,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 20/29"
+   },
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 726,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 21/29"
+   },
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 697,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 22/29"
+   },
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 1005,
+    "last": "o.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 23/29"
+   },
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 727,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 24/29"
+   },
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 752,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 25/29"
+   },
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 938,
+    "last": "o.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 26/29"
+   },
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 726,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 27/29"
+   },
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 737,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 28/29"
+   },
+   {
+    "w": 612.0,
+    "h": 792.0,
+    "size": "Letter",
+    "chars": 1030,
+    "last": "a.\r\nMarcos Feliz y Génesis Vargas · Coaches de fitness y de transformación 29/29"
+   }
+  ]
+ }
+}

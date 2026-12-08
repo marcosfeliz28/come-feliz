@@ -1,0 +1,11 @@
+npm notice run come-feliz-server@1.0.0 npx
+npm notice run vitest run test/central-smoke.test.ts
+
+ RUN  v5.0.2 C:/Users/marco/cf-noche/a52-H/server
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  09:27:36
+   Duration  3.78s (tests 98%, transform 1%, import 1%)
+

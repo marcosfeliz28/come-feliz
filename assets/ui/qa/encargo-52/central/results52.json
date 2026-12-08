@@ -1,0 +1,333 @@
+{
+  "checks": {
+    "0 bloqueo de red verificado antes de abrir la app": {
+      "ok": true,
+      "detail": {
+        "global fetch https://example.com": "blocked (blocked_by_harness)",
+        "electron.net.fetch": "blocked (blocked_by_harness)",
+        "https.get": "blocked (blocked_by_harness)",
+        "node:net socket": "blocked (blocked_by_harness)",
+        "dns.lookup": "blocked (blocked_by_harness)",
+        "chromium session (original net.fetch)": "blocked (blocked_by_harness)"
+      }
+    },
+    "6 título de la ventana «Central Come Feliz»": {
+      "ok": true,
+      "detail": "Central Come Feliz"
+    },
+    "6 buscador filtra y el cursor sigue en la caja": {
+      "ok": true,
+      "detail": {
+        "focused": "Buscar cliente",
+        "items": 1
+      }
+    },
+    "1 la lista muestra el tipo de plan de cada compra": {
+      "ok": true,
+      "detail": {
+        "plan": true,
+        "gluteos": true,
+        "rutina": true,
+        "dieta": true,
+        "reto": true
+      }
+    },
+    "1 un plan reembolsado sale en «Reembolsados»": {
+      "ok": true,
+      "detail": [
+        "Necesitan atención (1)",
+        "Todos",
+        "Planes por hacer",
+        "Por preparar (5)",
+        "Esperando formulario (0)",
+        "Entregados (1)",
+        "No viables (0)",
+        "Reembolsados (1)",
+        "Retos y herramientas por cliente (1)",
+        "Cupo semanal de planes nuevos"
+      ]
+    },
+    "1 el plan en curso (12 semanas) sale en la lista": {
+      "ok": true,
+      "detail": [
+        "Cliente v_wBoESolo dieta · 1 mes (4 semanas) · comprado 8/12/26, 8:41 a. m. · atiende MarcosEntregar a más tardar el jue 10/12 (18:00) · faltan 56 h",
+        "Cliente v_wBoEPlan completo · 3 meses (12 semanas) · empieza 2026-11-18 · atiende Marcos"
+      ]
+    },
+    "1 compras de prueba: ocultas por defecto, salen con la casilla y marcadas «Prueba»": {
+      "ok": true,
+      "detail": {
+        "antes": 7,
+        "despues": 8,
+        "prueba": [
+          "[Prueba] Cliente rQNLZkPlan completo · 1 mes (4 semanas) · comprado 8/12/26, 8:41 a. m. · atiende Marcos"
+        ]
+      }
+    },
+    "1 textos en inglés en la lista": {
+      "ok": true,
+      "detail": []
+    },
+    "2 la Central muestra el próximo ajuste del plan (día 28, con fecha)": {
+      "ok": false,
+      "detail": {
+        "fila": "Cliente v_wBoEPlan completo · 3 meses (12 semanas) · empieza 2026-11-18 · atiende Marcos",
+        "textoAjuste": [
+          "Para ajustar el plan (cada 28 días, o un cambio menor), crea una versión nueva: el cliente verá la última con tu nota «Qué cambió» y podrá consultar las anteriores."
+        ]
+      }
+    },
+    "4 la Central ofrece elegir el papel (Carta o A4) al imprimir": {
+      "ok": false,
+      "detail": []
+    },
+    "4 «Ver PDF» genera el PDF en la PC (printToPDF) y lo guarda": {
+      "ok": true,
+      "detail": {
+        "prints": [
+          {
+            "appOptions": {
+              "pageSize": "A4",
+              "preferCSSPageSize": true,
+              "printBackground": true,
+              "displayHeaderFooter": true,
+              "headerTemplate": "<span></span>"
+            },
+            "cssPage": "@page{size:A4"
+          }
+        ],
+        "saved": [
+          "C:\\Users\\marco\\cf-noche\\e52\\H\\run52\\central-ver-pdf-1.pdf"
+        ],
+        "abrir": [
+          "C:\\Users\\marco\\cf-noche\\e52\\H\\run52\\central-ver-pdf-1.pdf"
+        ]
+      }
+    },
+    "4 tras «Ver PDF» no sale ningún error": {
+      "ok": true,
+      "detail": []
+    },
+    "6 + Alimento añade la línea": {
+      "ok": true,
+      "detail": "Desayuno\nAlmuerzo\nMerienda\nCena\ng\n+ Alimento\nAñadido a Desayuno: Aceite (vegetal o de oliva) — 150 g."
+    },
+    "6 + Ejercicio añade el ejercicio": {
+      "ok": true,
+      "detail": "x\ndescanso\n+ Ejercicio\nAñadido: Abdominal en máquina 3x12 descanso 60 s (con video)."
+    },
+    "6 Duplicar día añade un día": {
+      "ok": true,
+      "detail": {
+        "daysBefore": 28,
+        "daysAfter": 29
+      }
+    },
+    "6 «Borrador guardado en esta PC»": {
+      "ok": true,
+      "detail": [
+        "Borrador guardado en esta PC (9:42 a. m.)."
+      ]
+    },
+    "6 textos en inglés en el editor": {
+      "ok": true,
+      "detail": []
+    },
+    "5 cupo: 12 se guarda en el servidor simulado": {
+      "ok": true,
+      "detail": {
+        "aviso": " | Guardar cupo | Cambios: 8/12/26, 9:42 a. m. · Cupo semanal: 12 (antes: 0) · 8/12/26, 9:42 a. m. · Cupo semanal: 0 (antes: 10) · 7/12/26, 9:41 a. m. · Cupo semanal: 10 (antes: 10 por defecto)",
+        "servidor": 12
+      }
+    },
+    "5 cupo: valores inválidos (-3, 1000) no se envían y hay aviso": {
+      "ok": true,
+      "detail": {
+        "0": {
+          "aviso": " | Guardar cupo | Cambios: 8/12/26, 9:42 a. m. · Cupo semanal: 0 (antes: 10) · 7/12/26, 9:41 a. m. · Cupo semanal: 10 (antes: 10 por defecto)",
+          "servidor": 0
+        },
+        "12": {
+          "aviso": " | Guardar cupo | Cambios: 8/12/26, 9:42 a. m. · Cupo semanal: 12 (antes: 0) · 8/12/26, 9:42 a. m. · Cupo semanal: 0 (antes: 10) · 7/12/26, 9:41 a. m. · Cupo semanal: 10 (antes: 10 por defecto)",
+          "servidor": 12
+        },
+        "1000": {
+          "aviso": " | Guardar cupo | Cambios: 8/12/26, 9:42 a. m. · Cupo semanal: 0 (antes: 10) · 7/12/26, 9:41 a. m. · Cupo semanal: 10 (antes: 10 por defecto)",
+          "servidor": 0
+        },
+        "-3": {
+          "aviso": " | Guardar cupo | Cambios: 8/12/26, 9:42 a. m. · Cupo semanal: 0 (antes: 10) · 7/12/26, 9:41 a. m. · Cupo semanal: 10 (antes: 10 por defecto)",
+          "servidor": 0
+        }
+      }
+    },
+    "5 dos planes a la vez: aviso claro y «Entregar plan» bloqueado": {
+      "ok": false,
+      "detail": {
+        "fila": "Cliente OsOGqU\nPlan completo · 2 meses (8 semanas) · comprado 8/12/26, 8:41 a. m. · atiende Marcos\nEntregar a más tardar el jue 10/12 (18:00) · faltan 56 h\nEste cliente ya tiene otro plan abierto: un ",
+        "entregarDesactivado": false,
+        "aviso": ""
+      }
+    },
+    "5 «Ver PDF» de un plan vacío da un aviso entendible": {
+      "ok": true,
+      "detail": "Falta su revisión semanal · 20 d sin enviarla"
+    },
+    "5 «Entregar plan» pide confirmación (rechazada por el arnés) y no envía nada": {
+      "ok": true,
+      "detail": {
+        "dialogo": "rechazado: ¿Entregar el plan? Se envía cifrado al cliente con su PDF, recibe un solo aviso sin contenido y puede empezar el día 1 desde «Mi plan». Después ya no se edita desde aquí.",
+        "refusedDeliver": null
+      }
+    },
+    "3 aviso de llave cambiada con los dos códigos": {
+      "ok": true,
+      "detail": [
+        "Código que conocías: 0777 6033 4013 4851 1319 6630",
+        "Código nuevo: 7061 1671 0204 0695 4648 7338"
+      ]
+    },
+    "3 asistente de 3 pasos (pedir el código por WhatsApp con texto listo, comparar, aceptar)": {
+      "ok": false,
+      "detail": {
+        "pasosVisibles": false,
+        "botonesCopiarOWhatsApp": 1
+      }
+    },
+    "3 al aceptar (llave inventada) desaparece el aviso": {
+      "ok": true,
+      "detail": [
+        "aceptado: ¿Tu cliente te confirmó el código 7061 1671 0204 0695 4648 7338? Acepta solo si lo comprobaste por WhatsApp o en persona."
+      ]
+    },
+    "6 bloquear ahora y desbloquear con el PIN": {
+      "ok": true,
+      "detail": {
+        "pinIncorrecto": [
+          "🔒 La Central está bloqueada porque no se usó durante un rato. Escribe el PIN para seguir.",
+          "PIN incorrecto.",
+          "¿Olvidaste el PIN?"
+        ]
+      }
+    },
+    "6 al reabrir (abre bloqueada) el borrador sigue": {
+      "ok": true,
+      "detail": {
+        "abreBloqueada": true,
+        "titulo": "Plan de prueba QA 52 (ficticio)",
+        "dias": 29
+      }
+    },
+    "Z nada se entregó ni salió de la PC": {
+      "ok": true,
+      "detail": {
+        "simulated": [
+          "/v1/coach-app/threads",
+          "/v1/coach-app/services",
+          "/v1/coach-app/plan-limit",
+          "/v1/coach-app/intake",
+          "/v1/coach-app/service-history",
+          "/v1/coach-app/plan-list",
+          "/v1/coach-app/messages"
+        ],
+        "blocked": [
+          "global fetch https://example.com/",
+          "electron.net.fetch https://example.com/",
+          "node:http(s) https://example.com/",
+          "node:net [{\"port\":443,\"host\":\"93.184.215.14\"},null]",
+          "node:dns example.com",
+          "electron.net.request {\"session\":{},\"method\":\"GET\",\"url\":\"https://example.com/\",\"credentials\":\"include\",\"cache\":\"default\",\"referrerPolicy\":\"\",\"redirect\":\"follow\"}"
+        ],
+        "openExternal": []
+      }
+    }
+  },
+  "texts": {
+    "lista": "Clientes\n5 con chat\nVer \nTodos los clientes\nClientes de Marcos Feliz\nClientes de Génesis Vargas\n🗂 Planes por hacer\n🏆 Reto de 28 días\n📣 Mensajes para todos\n💬 Respuestas guardadas\n✨ Asistente y hoy\n💾 Copia de notas y borradores\n🔒 Bloqueo\nNECESITAN ATENCIÓN (1)\nCliente v_wBoE\nFalta su revisión semanal · 20 d sin enviarla\nAtiende Marcos Feliz\nTODOS\nCliente OsOGqU\nAtiende Marcos Feliz\nCliente 3MB2hE\nAtiende Marcos Feliz\nCliente _LXdFo\nAtiende Marcos Feliz\nCliente v_wBoE\nAtiende Marcos Feliz\nCliente rQNLZk\nPlanes por hacer\nPlanes que los clientes han comprado.\nVer \nTodos los clientes\nClientes de Marcos Feliz\nClientes de Génesis Vargas\n Mostrar compras de prueba\n← Clientes\nPor preparar (5)\nCliente _LXdFo\nSolo rutina · 1 mes (4 semanas) · comprado 3/12/26, 4:41 p. m. · atiende Marcos\nEntregar a más tardar el lun 07/12 (18:00) · atrasado 16 h\nCliente 3MB2hE\nPlan Glúteos · 2 meses (8 semanas) · comprado 6/12/26, 10:41 p. m. · atiende Marcos\nEntregar a más tardar el mar 08/12 (18:00) · faltan 8 h\nCliente OsOGqU\nPlan completo · 1 mes (4 semanas) · comprado 8/12/26, 8:41 a. m. · atiende Marcos\nEntregar a más tardar el jue 10/12 (18:00) · faltan 56 h\nCliente v_wBoE\nSolo dieta · 1 mes (4 semanas) · comprado 8/12/26, 8:41 a. m. · atiende Marcos\nEntregar a más tardar el jue 10/12 (18:00) · faltan 56 h\nCliente OsOGqU\nPlan completo · 2 meses (8 semanas) · comprado 8/12/26, 8:41 a. m. · atiende Marcos\nEntregar a más tardar el jue 10/12 (18:00) · faltan 56 h\nEste cliente ya tiene otro plan abierto: un cliente no puede tener dos planes a la vez. No se puede entregar este hasta que el otro termine o se marque como no viable.\nEsperando formulario (0)\n\nNada por aquí.\n\nEntregados (1)\nCliente v_wBoE\nPlan completo · 3 meses (12 semanas) · empieza 2026-11-18 · atiende Marcos\nNo viables (0)\n\nNada por aquí.\n\nReembolsados (1)\nCliente 3MB2hE\nPlan completo · 1 mes (4 semanas) · comprado 8/12/26, 8:41 a. m. · atiende Marcos\nReembolsado: la tienda devolvió el pago. No hay nada que preparar ni entregar.\nRetos y herramientas por cliente (1)\nCliente _LXdFo\nReto: Reto Secado · 28 días · 3/12/26, 9:41 a. m. · Activo\nCupo semanal de planes nuevos\n\nEsta semana: 3 de 10. Al llegar al cupo, la app muestra «Cupos de esta semana completos» y nadie puede pagar un plan hasta el lunes. Los retos no tienen cupo.\n\nGuardar cupo\nCambios: 7/12/26, 9:41 a. m. · Cupo semanal: 10 (antes: 10 por defecto)",
+    "planActivo": "Clientes\n5 con chat\nVer \nTodos los clientes\nClientes de Marcos Feliz\nClientes de Génesis Vargas\n🗂 Planes por hacer\n🏆 Reto de 28 días\n📣 Mensajes para todos\n💬 Respuestas guardadas\n✨ Asistente y hoy\n💾 Copia de notas y borradores\n🔒 Bloqueo\nNECESITAN ATENCIÓN (1)\nCliente v_wBoE\nFalta su revisión semanal · 20 d sin enviarla\nAtiende Marcos Feliz\nTODOS\nCliente OsOGqU\nAtiende Marcos Feliz\nCliente 3MB2hE\nAtiende Marcos Feliz\nCliente _LXdFo\nAtiende Marcos Feliz\nCliente v_wBoE\nAtiende Marcos Feliz\nCliente rQNLZk\nPlan completo · 3 meses (12 semanas) · Cliente v_wBoE\nActivo\n← Planes por hacer\nLo atiende\nMarcos Feliz\nGénesis Vargas\n📝 Formulario y cuestionario\nAceptó el aviso de salud el 8/12/26, 9:41 a. m. · enviado 8/12/26, 9:41 a. m.\nObjetivo (respuesta de prueba)\nBajar grasa (dato ficticio)\nDías de entrenamiento\n4\n¿Alergias?\nNo\n🕘 Historial\n\nTodavía no hay cambios registrados.\n\nNo se pudo abrir el plan entregado.\n\nPara ajustar el plan (cada 28 días, o un cambio menor), crea una versión nueva: el cliente verá la última con tu nota «Qué cambió» y podrá consultar las anteriores.\n\nNueva versión",
+    "editor": "Clientes\n5 con chat\nVer \nTodos los clientes\nClientes de Marcos Feliz\nClientes de Génesis Vargas\n🗂 Planes por hacer\n🏆 Reto de 28 días\n📣 Mensajes para todos\n💬 Respuestas guardadas\n✨ Asistente y hoy\n💾 Copia de notas y borradores\n🔒 Bloqueo\nNECESITAN ATENCIÓN (1)\nCliente v_wBoE\nFalta su revisión semanal · 20 d sin enviarla\nAtiende Marcos Feliz\nTODOS\nCliente OsOGqU\nAtiende Marcos Feliz\nCliente 3MB2hE\nAtiende Marcos Feliz\nCliente _LXdFo\nAtiende Marcos Feliz\nCliente v_wBoE\nAtiende Marcos Feliz\nCliente rQNLZk\nPlan completo · 1 mes (4 semanas) · Cliente OsOGqU\nPor preparar\n← Planes por hacer\n\nDía duplicado en el borrador.\n\nLo atiende\nMarcos Feliz\nGénesis Vargas\n📝 Formulario y cuestionario\nAceptó el aviso de salud el 8/12/26, 9:41 a. m. · enviado 8/12/26, 9:41 a. m.\nObjetivo (respuesta de prueba)\nBajar grasa (dato ficticio)\nDías de entrenamiento\n4\n¿Alergias?\nNo\n🕘 Historial\n8/12/26, 7:41 a. m. · Atiende Génesis (antes: Marcos)\n7/12/26, 3:41 a. m. · Por preparar (antes: Esperando el formulario) · automático: falta el formulario\nEntregar a más tardar el jue 10/12 (18:00) · faltan 56 h\nPlan\nElige una plantilla…\nBase · 4 semanas (principiante) · español\nBase · 4 semanas (principiante) · inglés\nSecado · 4 semanas (principiante) · español\nSecado · 4 semanas (principiante) · inglés\nUsar plantilla\n\nLas plantillas son ejemplos para adultos: adáptalas a tu cliente (porciones, ejercicios y semanas) antes de entregar.\n\nTítulo\nSemanas\nNotas\nDuplicar día\nQuitar día\nDesayuno\nAlmuerzo\nMerienda\nCena\nDesayuno\nAlmuerzo\nMerienda\nCena\ng\n+ Alimento\nRutina\nx\ndescanso\n+ Ejercicio\nNota del día\n\nTotales orientativos del día: 3276 kcal · proteína 136 g · carbohidratos 194,5 g · grasa 226,7 g (16 alimentos de la lista). Van en la nota del día del plan.\n\nDuplicar día\nQuitar día\nDesayuno\nAlmuerzo\nMerienda\nCena\nDesayuno\nAlmuerzo\nMerienda\nCena\ng\n+ Alimento\nRutina\nx\ndescanso\n+ Ejercicio\nNota del día\n\nTotales orientativos del día: 3276 kcal · proteína 136 g · carbohidratos 194,5 g · grasa 226,7 g (16 alimentos de la lista). Van en la nota del día del plan.\n\nDuplicar día\nQuitar día\nDesayuno\nAlmuerzo\nMerienda\nCena\nDesayuno\nAlmuerzo\nMerienda\nCena\ng\n+ Alimento\nRutina\nx\ndescanso\n+ Ejercicio\nNota del día\n\nTotales orientativos del día: 1870 kcal · proteína 132,7 g · carbohidratos 246,3 g · grasa 46,3 g (16 alimentos de la lista). Van en la nota del día del plan.\n\nDuplicar día\nQuitar día\nDesayuno\nAlmuerzo\nMerienda\nCena\nDesayuno\nAlmuerzo\nMerienda\nCena\ng\n+ Alimento\nRutina\nx\ndescanso\n+ Ejercicio\nNota del día\n\nTotales orientativos del día: 1900 kcal · proteína 134,1 g · carbohidratos 233,2 g · grasa 56,5 g (15 alimentos de la lista). Van en la nota del día del plan.\n\nDuplicar día\nQuitar día\nDesayuno\nAlmuerzo\nMerienda\nCena\nDesayuno\nAlmuerzo\nMerienda\nCena\ng\n+ Alimento\nRutina\nx\ndescanso\n+ Ejercicio\nNota del día\n\nTotales orientativos del día: 1972 kcal · proteína 141,8 g · carbohidratos 252,2 g · grasa 43,7 g (15 alimentos de la lista). Van en la nota del día del plan.\n\nDuplicar día\nQuitar día\nDesayuno\nAlmuerzo\nMerienda\nCena\nDesayuno\nAlmuerzo\nMerienda\nCena\ng\n+ Alimento\nRutina\nx\ndescanso\n+ Ejercicio\nNota del día\n\nTotales orientativos del día: 1891 kcal · proteína 122,1 g · carbohidratos 215,6 g · grasa 63,9 g (14 alimentos de la lista). Van en la nota del día del plan.\n\nDuplicar día\nQuitar día\nDesayuno\nAlmuerzo\nMerienda\nCena\nDesayuno\nAlmuerzo\nMerienda\nCena\ng\n+ Alimento\nRutina\nx\ndescanso\n+ Ejercicio\nNota del día\n\nTotales orientativos del día: 1905 kcal · proteína 131,7 g · carbohidratos 229,6 g · grasa 59,8 g (15 alimentos de la lista). Van en la nota del día del plan.\n\nDuplicar día\nQuitar día\nDesayuno\nAlmuerzo\nMerienda\nCena\nDesayuno\nAlmuerzo\nMerienda\nCena\ng\n+ Alimento\nRutina\nx\ndescanso\n+ Ejercicio\nNota del día\n\nTotales orientativos del día: 1885 kcal · proteína 154,6 g · carbohidratos 215 g · grasa 49,3 g (15 alimentos de la lista). Van en la nota del día del plan.\n\nDuplicar día\nQuitar día\nDesayuno\nAlmuerzo\nMerienda\nCena\nDesayuno\nAlmuerzo\nMerienda\nCena\ng\n+ Alimento\nRutina\nx\ndescanso\n+ Ejercicio\nNota del día\n\nTotales orientativos del día: 1976 kcal · proteína 144,4 g · carbohidratos 253,3 g · grasa 50,2 g (15 alimentos de la lista). Van en la nota del día del plan.\n\nDuplicar día\nQuitar día\nDesayuno\nAlmuerzo\nMerienda\nCena\nDesayuno\nAlmuerzo\nMerienda\nCena\ng\n+ Alimento\nRutina\nx\ndescanso\n+ Ejercicio\nNota del día\n\nTotales orientativos del día: 1905 kcal · proteína 130,9 g · carbohidratos 198,6 g · grasa 68,3 g (15 alimentos de la lista). Van en la nota del día del plan.\n\nDuplicar día\nQuitar día\nDesayuno\nAlmuerzo\nMerienda\nCena\nDesayuno\nAlmuerzo\nMerienda\nCena\ng\n+ Alimento\nRutina\nx\ndescanso\n+ Ejercicio\nNota del día\n\nTotales orientativos del día: 1935 kcal · proteína 133,9 g · carbohidratos 235,4 g · grasa 53,3 g (14 alimentos de la lista). Van en la nota del día del plan.\n\nDuplicar día\nQuitar día\nDesayuno\nAlmuerzo\nMerienda\nCena\nDesayuno\nAlmuerzo\nMerienda\nCena\ng\n+ Alimento\nRutina\nx\ndescanso\n+ Ejercicio\nNota del día\n\nTotales orientativos del día: 2007 kcal · proteína 130 g · carbohidratos 272,7 g · grasa 52,3 g (15 alimentos de la lista). Van en la nota del día del plan.\n\nDuplicar día\nQuitar día\nDesayuno\nAlmuerzo\nMerienda\nCena\nDesayuno\nAlmuerzo\nMerienda\nCena\ng\n+ Alimento\nRutina\nx\ndescanso\n+ Ejercicio\nNota del día\n\nTotales orientativos del día: 1919 kcal · proteína 160,3 g · carbohidratos 211,8 g · grasa 51,2 g (15 alimentos de la lista). Van en la nota del día del plan.\n\nDuplicar día\nQuitar día\nDesayuno\nAlmuerzo\nMerienda\nCena\nDesayuno\nAlmuerzo\nMerienda\nCena\ng\n+ Alimento\nRutina\nx\ndescanso\n+ Ejercicio\nNota del día\n\nTotales orientativos del día: 1935 kcal · proteína 137,8 g · carbohidratos 222,3 g · grasa 57,1 g (15 alimentos de la lista). Van en la nota del día del plan.\n\nDuplicar día\nQuitar día\nDesayuno\nAlmuerzo\nMerienda\nCena\nDesayuno\nAlmuerzo\nMerienda\nCena\ng\n+ Alimento\nRutina\nx\ndescanso\n+ Ejercicio\nNota del día\n\nTotales orientativos del día: 1917 kcal · proteína 136,1 g · carbohidratos 226,8 g · grasa 56,2 g (15 alimentos de la lista). Van en la nota de",
+    "llave": "Clientes\n5 con chat\nVer \nTodos los clientes\nClientes de Marcos Feliz\nClientes de Génesis Vargas\n🗂 Planes por hacer\n🏆 Reto de 28 días\n📣 Mensajes para todos\n💬 Respuestas guardadas\n✨ Asistente y hoy\n💾 Copia de notas y borradores\n🔒 Bloqueo\nNECESITAN ATENCIÓN (1)\nCliente v_wBoE\nFalta su revisión semanal · 20 d sin enviarla\nAtiende Marcos Feliz\nTODOS\nCliente OsOGqU\nAtiende Marcos Feliz\nCliente 3MB2hE\nSu llave cambió: revisa antes de escribirle\nAtiende Marcos Feliz\nCliente _LXdFo\nAtiende Marcos Feliz\nCliente v_wBoE\nAtiende Marcos Feliz\nCliente rQNLZk\nCliente 3MB2hE\nAtiende: Marcos Feliz\n📋 Planes\nLa llave de chat de este cliente cambió\n\nNo se le envía nada (mensajes, audios, PDF ni planes) y sus mensajes nuevos no se abren hasta que lo compruebes. Puede ser un teléfono nuevo o una app reinstalada, o alguien que se hace pasar por él.\n\nCódigo que conocías: 0777 6033 4013 4851 1319 6630\n\nCódigo nuevo: 7061 1671 0204 0695 4648 7338\n\nYa lo comprobé con mi cliente: aceptar la llave nueva\n\nCifrado de extremo a extremo: solo los coaches (Marcos Feliz y Génesis Vargas) y tu cliente leen estos mensajes y PDF; el servidor guarda texto cifrado.\n\nNotas privadas\nEtiquetas (separadas por comas)\nCon la etiqueta «pausa» deja de salir en «Sin noticias».\nSolo en esta PC. El cliente no las ve.\nEnviar\n💬 Respuestas guardadas…\n¡Hola {nombre}! Ya vi tu mensaje, te respondo con calma hoy …\n¡Buen trabajo esta semana, {nombre}! Lo importante es la con…\n¿Cómo te fue con el plan esta semana? Cuéntame qué te costó …\nRecuerda: si algo te duele o te sientes mal, para y consulta…\n🎙 Grabar audio\n📄 Enviar PDF\nSigamos por WhatsApp\n\n✨ Sugerir respuesta\n🧾 Resumen del cliente\nNo usar el asistente con este cliente\nIncluir mis notas privadas de este cliente (solo en esta petición)\nAl pulsar, los últimos mensajes de este chat se envían a Claude (Anthropic) sin el nombre ni los datos de contacto del cliente. Tus notas privadas NO se envían salvo que marques la casilla."
+  },
+  "dialogs": [
+    "aceptado: ¿Reemplazar lo que tiene este plan por la plantilla? Lo escrito se pierde.",
+    "aceptado: ¿Duplicar el día 1 («Semana 1 · Lunes»)? La copia va justo después, en el borrador.",
+    "rechazado: ¿Entregar el plan? Se envía cifrado al cliente con su PDF, recibe un solo aviso sin contenido y puede empezar el día 1 desde «Mi plan». Después ya no se edita desde aquí.",
+    "aceptado: ¿Tu cliente te confirmó el código 7061 1671 0204 0695 4648 7338? Acepta solo si lo comprobaste por WhatsApp o en persona."
+  ],
+  "rows": [
+    "Cliente _LXdFoSolo rutina · 1 mes (4 semanas) · comprado 3/12/26, 4:41 p. m. · atiende MarcosEntregar a más tardar el lun 07/12 (18:00) · atrasado 16 h",
+    "Cliente 3MB2hEPlan Glúteos · 2 meses (8 semanas) · comprado 6/12/26, 10:41 p. m. · atiende MarcosEntregar a más tardar el mar 08/12 (18:00) · faltan 8 h",
+    "Cliente OsOGqUPlan completo · 1 mes (4 semanas) · comprado 8/12/26, 8:41 a. m. · atiende MarcosEntregar a más tardar el jue 10/12 (18:00) · faltan 56 h",
+    "Cliente v_wBoESolo dieta · 1 mes (4 semanas) · comprado 8/12/26, 8:41 a. m. · atiende MarcosEntregar a más tardar el jue 10/12 (18:00) · faltan 56 h",
+    "Cliente OsOGqUPlan completo · 2 meses (8 semanas) · comprado 8/12/26, 8:41 a. m. · atiende MarcosEntregar a más tardar el jue 10/12 (18:00) · faltan 56 hEste cliente ya tiene otro plan abierto: un cliente no puede tener dos planes a la vez. No se puede entregar este hasta que el otro termine o se marque como no viable.",
+    "Cliente v_wBoEPlan completo · 3 meses (12 semanas) · empieza 2026-11-18 · atiende Marcos",
+    "Cliente 3MB2hEPlan completo · 1 mes (4 semanas) · comprado 8/12/26, 8:41 a. m. · atiende MarcosReembolsado: la tienda devolvió el pago. No hay nada que preparar ni entregar."
+  ],
+  "sections": [
+    "Necesitan atención (1)",
+    "Todos",
+    "Planes por hacer",
+    "Por preparar (5)",
+    "Esperando formulario (0)",
+    "Entregados (1)",
+    "No viables (0)",
+    "Reembolsados (1)",
+    "Retos y herramientas por cliente (1)",
+    "Cupo semanal de planes nuevos"
+  ],
+  "templates": [
+    "Elige una plantilla…",
+    "Base · 4 semanas (principiante) · español",
+    "Base · 4 semanas (principiante) · inglés",
+    "Secado · 4 semanas (principiante) · español",
+    "Secado · 4 semanas (principiante) · inglés"
+  ],
+  "prints": [
+    {
+      "n": 1,
+      "appOptions": {
+        "pageSize": "A4",
+        "preferCSSPageSize": true,
+        "printBackground": true,
+        "displayHeaderFooter": true,
+        "headerTemplate": "<span></span>"
+      },
+      "appFile": "C:\\Users\\marco\\cf-noche\\e52\\H\\run52\\app-print-1.pdf",
+      "cssPage": "@page{size:A4",
+      "lib_letter": {
+        "file": "C:\\Users\\marco\\cf-noche\\e52\\H\\run52\\lib-letter-1.pdf",
+        "pageSize": "Letter"
+      },
+      "lib_a4": {
+        "file": "C:\\Users\\marco\\cf-noche\\e52\\H\\run52\\lib-a4-1.pdf",
+        "pageSize": "A4"
+      }
+    }
+  ],
+  "savedPdfs": [
+    "C:\\Users\\marco\\cf-noche\\e52\\H\\run52\\central-ver-pdf-1.pdf"
+  ],
+  "openedPaths": [
+    "C:\\Users\\marco\\cf-noche\\e52\\H\\run52\\central-ver-pdf-1.pdf"
+  ],
+  "cupo": {
+    "0": {
+      "aviso": " | Guardar cupo | Cambios: 8/12/26, 9:42 a. m. · Cupo semanal: 0 (antes: 10) · 7/12/26, 9:41 a. m. · Cupo semanal: 10 (antes: 10 por defecto)",
+      "servidor": 0
+    },
+    "12": {
+      "aviso": " | Guardar cupo | Cambios: 8/12/26, 9:42 a. m. · Cupo semanal: 12 (antes: 0) · 8/12/26, 9:42 a. m. · Cupo semanal: 0 (antes: 10) · 7/12/26, 9:41 a. m. · Cupo semanal: 10 (antes: 10 por defecto)",
+      "servidor": 12
+    },
+    "1000": {
+      "aviso": " | Guardar cupo | Cambios: 8/12/26, 9:42 a. m. · Cupo semanal: 0 (antes: 10) · 7/12/26, 9:41 a. m. · Cupo semanal: 10 (antes: 10 por defecto)",
+      "servidor": 0
+    },
+    "-3": {
+      "aviso": " | Guardar cupo | Cambios: 8/12/26, 9:42 a. m. · Cupo semanal: 0 (antes: 10) · 7/12/26, 9:41 a. m. · Cupo semanal: 10 (antes: 10 por defecto)",
+      "servidor": 0
+    }
+  },
+  "console": [],
+  "reopenedLocked": true
+}
