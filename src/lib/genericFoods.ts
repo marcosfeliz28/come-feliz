@@ -177,8 +177,47 @@ export function orderPortions<T extends Pick<PortionRow, 'label_en' | 'grams'>>(
   return i <= 0 ? portions.slice() : [portions[i]!, ...portions.slice(0, i), ...portions.slice(i + 1)];
 }
 
+/**
+ * L3-46 (CL-088): USDA measures that read oddly in the Dominican Republic and Latin America: a bare amount in ounces, fluid
+ * ounces, pounds, quarts or pints, a cubic or surface inch, an inch, and USDA's «Guideline amount…». Cups, spoons, units
+ * (piece, slice, can, bottle, «1 cup (8 fl oz)»…) and grams stay. Read from the English label as stored.
+ */
+const ODD_PORTION = new RegExp(
+  '^\\s*\\d[\\d.,/]*(?:\\s+\\d[\\d/]*)?\\s*(?:fl\\.?\\s?oz|oz|lbs?|cubic inch(?:es)?|surface inch(?:es)?|inch(?:es)?|quarts?|pints?|gallons?)\\b' +
+    // «1 6 oz container», «6 inch sub»: a unit with its size, not an odd measure.
+    '(?!\\s*(?:container|can|bottle|package|pkg|bag|jar|box|pouch|carton|cup|bar|sub|serving|piece|slice|portion|link|patty|steak|fillet)s?\\b)' +
+    '|^guideline amount',
+  'i',
+);
+export const isOddUsdaPortion = (labelEn: string): boolean => ODD_PORTION.test(labelEn);
+
+/**
+ * The portions a generic food offers: in the order of `orderPortions`, without the odd USDA measures (L3-46), except the
+ * reviewed default of point 78 (a beer's «12 fl oz» can). Logged entries keep the portion they were logged with (their own
+ * label and grams), so nothing already in the diary changes.
+ */
+export function offeredPortions<T extends Pick<PortionRow, 'label_en' | 'grams'>>(foodId: string, portions: readonly T[]): T[] {
+  const want = DEFAULT_PORTIONS[foodId];
+  const isDefault = (p: T) => !!want && p.label_en === want.labelEn && Math.abs(p.grams - want.grams) < 0.01;
+  return orderPortions(foodId, portions).filter((p) => isDefault(p) || !isOddUsdaPortion(p.label_en));
+}
+
+/** Point 78's bar for a default serving: a food never opens on more than this (a whole roast, a whole pie). */
+export const MAX_DEFAULT_PORTION_GRAMS = 400;
+
+/**
+ * L3-46: once the odd measures are gone, some foods would open on a whole roast or a whole package (over 400 g). Those open on
+ * «100 g» instead; their other portions stay as choices. A reviewed default of point 78 is kept as it is.
+ */
+export function openWithUsualAmount<S extends { label: string; grams: number }>(foodId: string, servings: S[]): S[] {
+  const first = servings[0];
+  if (!first || DEFAULT_PORTIONS[foodId] || first.grams <= MAX_DEFAULT_PORTION_GRAMS) return servings;
+  const i = servings.findIndex((s) => s.grams === 100 && /^100\s?g$/.test(s.label));
+  return i <= 0 ? servings : [servings[i]!, ...servings.slice(0, i), ...servings.slice(i + 1)];
+}
+
 function toItem(row: FoodRow, portionRows: PortionRow[], locale: Locale): FoodItem {
-  const portions = orderPortions(row.id, portionRows);
+  const portions = offeredPortions(row.id, portionRows);
   const sugar = plausibleSugar(row.sugar, row.carbs);
   const cookState = cookStateFromUsdaName(row.name_en);
   return {
@@ -195,11 +234,11 @@ function toItem(row: FoodRow, portionRows: PortionRow[], locale: Locale): FoodIt
       ...(optional(row.sodium) !== undefined ? { sodium: row.sodium! } : {}),
     },
     ...(cookState ? { cookState } : {}),
-    servings: [
+    servings: openWithUsualAmount(row.id, [
       ...portions.map((p) => ({ label: locale === 'en' ? p.label_en : p.label_es, grams: p.grams })),
       // Foods without a USDA portion already have «100 g» (weight conversion) from the data package.
       ...(portions.some((p) => p.label_es === '100 g') ? [] : [{ label: '100 g', grams: 100 }]),
-    ],
+    ]),
     // The table the value comes from: USDA, or CoFID / AFCD / TACO for some verified popular foods.
     reference: row.ref ?? undefined,
     quality: qualityOf(row),
