@@ -1,6 +1,6 @@
 # R3 ampliada · DeepSeek · 200 IDs reevaluados
 
-Candidata `fe10a6bb`, paquetes `e3f5ca15`. Extraído de las respuestas de DeepSeek y ordenado por ID; **100 DS + 100 CL = 200 filas**, ninguna repetida ni ausente en la matriz. 78 filas declaran «no está en el paquete» / «no verificable» en veredicto o campo de referencia. No se homologan con comprobación de código. No se implementa ni se declara aprobación de producto.
+Candidata `fe10a6bb`, paquetes `e3f5ca15`. Extraído de las respuestas de DeepSeek y ordenado por ID; **100 DS + 100 CL = 200 filas**, ninguna repetida ni ausente en la matriz. 78 filas declaran «no está en el paquete» / «no verificable» en veredicto o campo de referencia. No se homologan con comprobación de código. De las 122 restantes, 113 (59 DS y 54 CL) contienen al menos una referencia cuyo archivo y número de línea existen literalmente en `fe10a6bb`; nueve quedan sin coincidencia literal bajo este control. Comprobar la cita no prueba por sí solo que el dictamen entero sea correcto. No se implementa ni se declara aprobación de producto.
 
 El TODO-EN-UNO.md fue enviado y recibido, pero DeepSeek reportó que solo leyó src/i18n/es.ts:1–1690, con el final cortado. La matriz de 200 se completó a partir de los paquetes de área y cuatro recuperaciones compactas en serie; no del monolito. El ranking ampliado es una entrega separada y no está afirmado en este archivo.
 
