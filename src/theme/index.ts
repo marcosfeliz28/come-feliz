@@ -340,8 +340,9 @@ export const ED_RADIUS = { card: 20, photo: 24, field: 14, button: 16, chip: 12 
 
 /**
  * The app's body font (ChatGPT's typography spec, 26 Nov 2026): IBM Plex Sans, SIL Open Font License 1.1
- * (assets/fonts/OFL-IBMPlexSans.txt). It is the official variable font (weights 100-700), embedded on
- * Android and iOS by the expo-font plugin (app.config.ts) and loaded on the web by
+ * (assets/fonts/OFL-IBMPlexSans.txt): the official variable font (weights 100-700) on iOS and the web, and on Android the
+ * official static file of each weight used (400-700 and their italics; a variable file there draws only its default
+ * weight, QA 52 item 7). Embedded by the expo-font plugin (app.config.ts) and loaded on the web by
  * src/theme/loadFonts.web.ts. Android names the family in its font XML; iOS reads it from the file.
  */
 export const FONT_FAMILY = Platform.select({
@@ -359,7 +360,8 @@ export const FONT_SERIF = Platform.select({
 
 /**
  * The display serif of the editorial titles («Hoy», «Agua», «Tu comida de hoy»): Source Serif 4 (SIL OFL 1.1,
- * assets/fonts/OFL-SourceSerif4.txt), the official variable font. One token, `font.display`.
+ * assets/fonts/OFL-SourceSerif4.txt), the official variable font (Android: the static 400/600/700 files, see FONT_FAMILY).
+ * One token, `font.display`.
  */
 export const DISPLAY_FONT = Platform.select({
   ios: 'Source Serif 4',
