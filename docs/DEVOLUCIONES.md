@@ -1,8 +1,8 @@
 # Devoluciones de retos y planes
 
 Rehecho el 8 de diciembre de 2026 a partir del catálogo vigente (`src/lib/serviceCatalog.ts`), con la misma regla que
-la app (punto L1-16 de la decisión final). Sustituye a la versión del 5 de octubre, que tenía precios y planes
-retirados: Glúteos a 95/145/185/255 USD y la columna de 16 semanas. Va así a la revisión del abogado.
+la app (punto L1-16 de la decisión final). Sustituye a la versión del 5 de octubre, que tenía los precios viejos de
+Glúteos y los planes retirados. Va así a la revisión del abogado.
 
 ## La regla, en una frase
 
@@ -48,8 +48,7 @@ prueba. La versión de tienda muestra el precio de la tienda.
 | Solo rutina | `comefeliz_rutina_4` | 1 mes | 70 |
 | Solo dieta | `comefeliz_dieta_4` | 1 mes | 70 |
 
-- **Retirados:** los planes de 16 semanas (`comefeliz_plan_16`, `comefeliz_plan_gluteos_16`) no se crean en las
-  tiendas ni se ofrecen.
+- **Retirados:** `comefeliz_plan_16` y `comefeliz_plan_gluteos_16` no se crean en las tiendas ni se ofrecen.
 - **Quién los atiende:** los coaches Marcos Feliz y Génesis Vargas, coaches de fitness y de transformación. No son
   médicos ni nutricionistas, y nada es «garantizado».
 - **Cómo se cobran:** todo se cobra con la compra de la tienda (Apple o Google). No hay pago fuera de la app.
@@ -79,7 +78,7 @@ solicitud de devolución ante la tienda. La decisión sigue siendo de la tienda.
 - **En iPhone nada es «sin que lo pida»:** si el coach apoya una devolución, le dice a la persona cómo pedírsela a
   Apple.
 
-`src/lib/refunds.ts` conserva los criterios con los que el coach decide cuándo apoyar una solicitud y qué responde el
+`src/lib/refunds.ts` (y su comentario, que aún describe la regla del 5 de octubre) conserva los criterios con los que el coach decide cuándo apoyar una solicitud y qué responde el
 servidor cuando Apple pregunta. Por ejemplo, nada mandado todavía, plan no adecuado, entrega tarde, o la parte del plan
 que falta por mandar. Son criterios internos, no una promesa a la persona: la que decide es la tienda.
 
@@ -112,5 +111,5 @@ regla anterior. Está en el historial de git de este archivo.
   legal).
 - 29 de noviembre de 2026: se pide por correo (principal) y por WhatsApp (alternativa).
 - 7 de diciembre de 2026: entrega en 2 días laborables, los feriados cuentan, corte a las 18:00; las devoluciones
-  las decide la tienda; el reto dura 28 días; el catálogo pasa a 10 productos, sin 16 semanas.
+  las decide la tienda; el reto dura 28 días; el catálogo pasa a 10 productos (se retiran los planes más largos).
 - 8 de diciembre de 2026: rehecho desde el catálogo vigente y con la regla de la app (L1-16).
