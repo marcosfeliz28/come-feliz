@@ -90,6 +90,117 @@ describe.each([
   });
 });
 
+/*
+ * L3-13 (GEM-080): the check is automatic and complete. Every token of the palette has a role, so a new color cannot be
+ * added without saying what it is (the type below fails to compile and the test fails); and the pairs come from the roles:
+ * every ink on every page, card and tile background, every «on» color on its own fill, in light and dark. A text pair under
+ * 4.5:1, or a bar or border under 3:1, fails.
+ */
+type Role = 'ink' | 'base' | 'tile' | 'fill' | 'onFill' | 'graphic' | 'decor';
+const ROLE = {
+  background: 'base',
+  surface: 'base',
+  surfaceAlt: 'base',
+  edBackground: 'base',
+  edCard: 'base',
+  // The bottom bar: the tab labels are drawn on it.
+  edTabBar: 'base',
+  edTile: 'tile',
+  primarySoft: 'tile',
+  waterSoft: 'tile',
+  edCream: 'fill',
+  edPill: 'fill',
+  primary: 'ink',
+  text: 'ink',
+  textMuted: 'ink',
+  success: 'ink',
+  danger: 'ink',
+  warningText: 'ink',
+  carbsText: 'ink',
+  fatText: 'ink',
+  water: 'ink',
+  edMuted: 'ink',
+  edMint: 'ink',
+  edPeach: 'ink',
+  brand: 'ink',
+  accent: 'ink',
+  protein: 'ink',
+  inverse: 'fill',
+  onPrimary: 'onFill',
+  onInverse: 'onFill',
+  onInverseMuted: 'onFill',
+  edOnMint: 'onFill',
+  edOnPeach: 'onFill',
+  edOnCream: 'onFill',
+  edOnCreamMuted: 'onFill',
+  edOnPill: 'onFill',
+  carbs: 'graphic',
+  fat: 'graphic',
+  controlBorder: 'graphic',
+  // Decorative only: dividers and tracks (always next to text or a stronger edge), the traffic-light dots (always next to their
+  // words) and the plate's parts, and the chart fill.
+  border: 'decor',
+  edBorder: 'decor',
+  track: 'decor',
+  edChart: 'decor',
+  lightGreen: 'decor',
+  lightYellow: 'decor',
+  lightOrange: 'decor',
+  lightRed: 'decor',
+  plateVeg: 'decor',
+  plateOther: 'decor',
+  // Only the border of a warning card (fasting, food), whose words use warningText: light #E67700 is 2.9:1 on white, so it is
+  // decoration, never the only signal and never text.
+  warning: 'decor',
+} as const satisfies Record<keyof Colors, Role>;
+
+/** The fill each «on» color is written on. */
+const ON_FILL: Record<string, (keyof Colors)[]> = {
+  onPrimary: ['primary'],
+  onInverse: ['inverse'],
+  onInverseMuted: ['inverse'],
+  edOnMint: ['edMint'],
+  edOnPeach: ['edPeach'],
+  edOnCream: ['edCream'],
+  edOnCreamMuted: ['edCream'],
+  edOnPill: ['edPill'],
+};
+/** Inks also written on the tiles (meal tiles, chips, soft notes): the neutral ones. */
+const TILE_INKS: (keyof Colors)[] = ['text', 'textMuted', 'edMuted', 'carbsText', 'fatText'];
+
+const keysOf = (role: Role) => (Object.keys(ROLE) as (keyof Colors)[]).filter((k) => ROLE[k] === role);
+const generatedTextPairs = (): Pair[] => [
+  ...keysOf('ink').flatMap((ink) => keysOf('base').map((bg): Pair => [ink, bg])),
+  ...TILE_INKS.flatMap((ink) => keysOf('tile').map((bg): Pair => [ink, bg])),
+  ...keysOf('onFill').flatMap((on) => (ON_FILL[on] ?? []).map((bg): Pair => [on, bg])),
+];
+const generatedGraphicPairs = (): Pair[] => keysOf('graphic').flatMap((g) => (['surface', 'background', 'edCard'] as (keyof Colors)[]).map((bg): Pair => [g, bg]));
+
+describe('L3-13: every token has a role and every pair it implies is measured', () => {
+  it('no token is left without a role, in either palette', () => {
+    for (const p of [palettes.light, palettes.dark]) expect(Object.keys(p).filter((k) => !(k in ROLE))).toEqual([]);
+    expect(Object.keys(ON_FILL).sort()).toEqual(keysOf('onFill').sort());
+  });
+
+  describe.each([
+    ['light', palettes.light],
+    ['dark', palettes.dark],
+  ] as const)('%s', (_name, p) => {
+    it.each(generatedTextPairs())('text %s on %s is at least 4.5:1', (fg, bg) => {
+      expect(contrast(p[fg], p[bg])).toBeGreaterThanOrEqual(4.5);
+    });
+    it.each(generatedGraphicPairs())('graphic %s on %s is at least 3:1', (fg, bg) => {
+      expect(contrast(p[fg], p[bg])).toBeGreaterThanOrEqual(3);
+    });
+  });
+
+  it('would fail a pair under 4.5:1', () => {
+    expect(contrast('#B74426', palettes.dark.background)).toBeLessThan(4.5);
+    expect(contrast('#767676', '#FFFFFF')).toBeGreaterThanOrEqual(4.5);
+    expect(contrast('#777777', '#FFFFFF')).toBeLessThan(4.5);
+  });
+});
+
 describe('the plan palette', () => {
   it('dark: primary action is #FFB39F with #10201B text', () => {
     expect(palettes.dark.primary).toBe('#FFB39F');
