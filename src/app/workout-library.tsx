@@ -7,6 +7,7 @@ import { Sw15ExerciseLibraryRow } from '../components/Sw15ExerciseLibraryRow';
 import { Text } from '../components/typography';
 import { Button, Chip, EmptyState, Field, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { currentLocale } from '../i18n';
+import type { Translation } from '../i18n/es';
 import { OWN_GEAR, OWN_LEVELS, type OwnGear } from '../lib/ownExercises';
 import { readSw15ExerciseFavorites } from '../lib/sw15ExerciseDetailFavorites';
 import {
@@ -31,65 +32,10 @@ const gearTranslationKeys = {
   kettlebell: 'workout.gear.kettlebell',
 } as const satisfies Record<OwnGear, string>;
 
-const labels = {
-  es: {
-    title: 'Biblioteca de ejercicios',
-    subtitle: 'Explora los movimientos de Come Feliz.',
-    search: 'Buscar',
-    searchPlaceholder: 'Nombre del ejercicio o músculo',
-    favorites: 'Favoritos',
-    map: 'Mapa corporal',
-    filters: 'Filtrar',
-    activeFilters: 'filtros activos',
-    gear: 'Equipo',
-    level: 'Dificultad',
-    all: 'Todos',
-    clear: 'Limpiar',
-    apply: 'Aplicar',
-    close: 'Cerrar',
-    back: 'Atrás',
-    noResults: 'No hay ejercicios que coincidan con esta búsqueda.',
-    noFavorites: 'Aún no hay favoritos. Marca la estrella en una ficha para guardarla aquí.',
-    favoritesError: 'No pude cargar tus favoritos. Vuelve a intentarlo.',
-    loading: 'Cargando favoritos…',
-    retry: 'Reintentar',
-    levels: { principiante: 'Principiante', intermedio: 'Intermedio', avanzado: 'Avanzado' },
-    open: 'Abrir ficha de',
-    singular: 'ejercicio',
-    plural: 'ejercicios',
-  },
-  en: {
-    title: 'Exercise library',
-    subtitle: 'Explore Come Feliz movements.',
-    search: 'Search',
-    searchPlaceholder: 'Exercise name or muscle',
-    favorites: 'Favorites',
-    map: 'Body map',
-    filters: 'Filter',
-    activeFilters: 'active filters',
-    gear: 'Equipment',
-    level: 'Difficulty',
-    all: 'All',
-    clear: 'Clear',
-    apply: 'Apply',
-    close: 'Close',
-    back: 'Back',
-    noResults: 'No exercises match this search.',
-    noFavorites: 'No favorites yet. Star an exercise to save it here.',
-    favoritesError: 'Your favorites could not be loaded. Try again.',
-    loading: 'Loading favorites…',
-    retry: 'Try again',
-    levels: { principiante: 'Beginner', intermedio: 'Intermediate', avanzado: 'Advanced' },
-    open: 'Open exercise details for',
-    singular: 'exercise',
-    plural: 'exercises',
-  },
-} as const;
-
 export default function WorkoutLibraryScreen() {
   const { t } = useTranslation();
   const locale = currentLocale();
-  const copy = labels[locale];
+  const copy = t('sw15Library', { returnObjects: true }) as unknown as Translation['sw15Library'];
   const logging = useLocalSearchParams<{ intent?: string }>().intent === 'log';
   const title = logging ? t('areas.training.explore.tiles.log') : copy.title;
   const c = useColors();

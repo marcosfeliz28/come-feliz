@@ -46,6 +46,12 @@ jest.mock('../../components/ui', () => {
   };
 });
 jest.mock('../../i18n', () => ({ currentLocale: () => 'es' }));
+// L3-38: the screen's words come from the translations; the Spanish ones, read straight from es.ts.
+jest.mock('react-i18next', () => ({
+  useTranslation: () => ({
+    t: (key: string) => key.split('.').reduce<unknown>((o, k) => (o as Record<string, unknown> | undefined)?.[k], jest.requireActual<typeof import('../../i18n/es')>('../../i18n/es').es),
+  }),
+}));
 jest.mock('../../lib/accountState', () => ({
   getAccountTransitionVersion: () => mockEpoch,
   getActiveAppUserId: async () => mockOwner,

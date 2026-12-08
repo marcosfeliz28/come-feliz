@@ -1,11 +1,13 @@
 import { router, useNavigation, useRoute } from 'expo-router';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Button } from './ui';
 import { getAccountTransitionVersion, getActiveAppUserId, isAccountTransitioning, subscribeAccountTransition } from '../lib/accountState';
 import { markTrainingRun, offerTrainingBridge } from '../lib/trainingRunBridge';
 
-export function TrainingRunBridgeLauncher({ es }: { es: boolean }) {
+export function TrainingRunBridgeLauncher() {
+  const { t } = useTranslation();
   const navigation = useNavigation();
   const key = useRoute().key;
   const [identity, setIdentity] = useState<{ owner: string; epoch: number } | null>(null);
@@ -28,7 +30,7 @@ export function TrainingRunBridgeLauncher({ es }: { es: boolean }) {
   return (
     <Button
       variant="secondary"
-      title={es ? 'Entrenar' : 'Train'}
+      title={t('trainingBridge.title')}
       onPress={() => {
         const state = navigation.getState();
         const nonce = state && identity && !isAccountTransitioning() && identity.epoch === getAccountTransitionVersion()

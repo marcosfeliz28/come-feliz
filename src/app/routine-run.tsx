@@ -234,7 +234,7 @@ function RoutineRunForAccount({ version }: { version: number }) {
         title={exercise.name[locale]}
         subtitle={routine.name}
       />
-      <TrainingRunBridgeLauncher es={locale === 'es'} />
+      <TrainingRunBridgeLauncher />
       {skippedNotice}
 
       <Card style={{ backgroundColor: c.surfaceAlt, borderLeftWidth: 4, borderLeftColor: c.brand }}>

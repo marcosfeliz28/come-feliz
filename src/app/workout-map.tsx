@@ -18,31 +18,9 @@ import {
   type Sw15Side,
 } from '../data/sw15Atlas';
 import { currentLocale } from '../i18n';
+import type { Translation } from '../i18n/es';
 import { canonicalOwnId } from '../lib/ownExercises';
 import { DENSITY, font, isWide, useColors, WIDE_CONTENT_MAX_WIDTH } from '../theme';
-
-const COPY = {
-  es: {
-    title: 'Mapa corporal', back: 'Atrás', views: 'Vista del atlas', front: 'Frente', rear: 'Espalda',
-    discipline: 'Filtrar por disciplina', all: 'Todas', strength: 'Pesas', cardio: 'Cardio', stretch: 'Estiramiento', plyometric: 'Pliometría',
-    followsBack: 'Esta región se muestra en la vista de espalda.',
-    hint: 'Selecciona una región en la figura o en la lista.', areas: 'Zonas musculares',
-    related: 'Ejercicios directos', approximate: 'Zona orientativa; el dibujo no aísla este músculo.',
-    noHits: 'Todavía no hay ejercicios verificados para esta zona y filtro.', select: 'Elige una zona para ver sus ejercicios.',
-    viewResults: 'Ver ejercicios directos',
-    resultCount: (count: number) => count + (count === 1 ? ' ejercicio directo' : ' ejercicios directos'),
-  },
-  en: {
-    title: 'Body map', back: 'Back', views: 'Atlas view', front: 'Front', rear: 'Rear',
-    discipline: 'Filter by type', all: 'All', strength: 'Weights', cardio: 'Cardio', stretch: 'Stretching', plyometric: 'Plyometrics',
-    followsBack: 'This region is shown in the rear view.',
-    hint: 'Select an area on the image or in the list.', areas: 'Muscle areas',
-    related: 'Targeted exercises', approximate: 'Approximate area; the artwork does not isolate this muscle.',
-    noHits: 'There are no verified exercises for this area and filter yet.', select: 'Choose an area to see its exercises.',
-    viewResults: 'See targeted exercises',
-    resultCount: (count: number) => count + (count === 1 ? ' targeted exercise' : ' targeted exercises'),
-  },
-} as const;
 
 function Option({ title, selected, onPress }: { title: string; selected: boolean; onPress: () => void }) {
   const c = useColors();
@@ -76,10 +54,10 @@ export default function WorkoutMapScreen() {
 }
 
 function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide: Sw15Side; initialId?: string; initialDiscipline: Sw15Discipline }) {
-  useTranslation(); // Subscribe to language changes without discarding the selected side, zone or filter.
+  const { t } = useTranslation(); // Also subscribes to language changes without discarding the selected side, zone or filter.
   const c = useColors();
   const locale = currentLocale();
-  const w = COPY[locale];
+  const w = t('sw15Map', { returnObjects: true }) as unknown as Translation['sw15Map'];
   const { width } = useWindowDimensions();
   const scroll = useRef<ScrollView>(null);
   const listY = useRef<number | undefined>(undefined);
@@ -230,7 +208,7 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
         </View>
         {region && (
           <Text testID="sw15-results-count" accessibilityLiveRegion="polite" style={{ color: c.edMint, fontSize: font.body, fontWeight: '600' }}>
-            {w.resultCount(exercises.length)}
+            {t('sw15Map.resultCount', { count: exercises.length })}
           </Text>
         )}
         {region && SW15_APPROXIMATE.some((key) => key === region.id) && (

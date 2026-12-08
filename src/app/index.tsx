@@ -6,36 +6,35 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { Text } from '../components/typography';
 import { Columns } from '../components/ui';
+import { BRAND } from '../config';
 import { areaEntry, type AreaId } from '../lib/navigation';
 import { useApp } from '../store/app';
 import { CONTENT_MAX_WIDTH, DENSITY, font, radius, useColors } from '../theme';
 
+/** The words of each action are in the translations (`homeCompact.actions.<id>`, L3-38). */
 type HomeAction = {
   id: AreaId | 'log';
   icon: keyof typeof Ionicons.glyphMap;
-  es: { title: string; body: string };
-  en: { title: string; body: string };
 };
 
 const PRIMARY: HomeAction[] = [
-  { id: 'log', icon: 'restaurant-outline', es: { title: 'Registrar comida', body: 'Añade alimentos a tu diario.' }, en: { title: 'Log food', body: 'Add foods to your diary.' } },
-  { id: 'movement', icon: 'barbell-outline', es: { title: 'Entrenar', body: 'Ejercicios y rutinas.' }, en: { title: 'Train', body: 'Exercises and routines.' } },
-  { id: 'macros', icon: 'calculator-outline', es: { title: 'Macros', body: 'Calcula tus metas de nutrición.' }, en: { title: 'Macros', body: 'Calculate your nutrition targets.' } },
+  { id: 'log', icon: 'restaurant-outline' },
+  { id: 'movement', icon: 'barbell-outline' },
+  { id: 'macros', icon: 'calculator-outline' },
 ];
 const SECONDARY: HomeAction[] = [
-  { id: 'plans', icon: 'map-outline', es: { title: 'Planes', body: 'Explora y abre tus planes.' }, en: { title: 'Plans', body: 'Explore and open your plans.' } },
-  { id: 'coach', icon: 'chatbubbles-outline', es: { title: 'Coach', body: 'Mensajes y revisiones.' }, en: { title: 'Coach', body: 'Messages and reviews.' } },
-  { id: 'progress', icon: 'trending-up-outline', es: { title: 'Progreso', body: 'Evolución y medidas.' }, en: { title: 'Progress', body: 'Trends and measurements.' } },
-  { id: 'settings', icon: 'settings-outline', es: { title: 'Ajustes', body: 'Perfil y preferencias.' }, en: { title: 'Settings', body: 'Profile and preferences.' } },
+  { id: 'plans', icon: 'map-outline' },
+  { id: 'coach', icon: 'chatbubbles-outline' },
+  { id: 'progress', icon: 'trending-up-outline' },
+  { id: 'settings', icon: 'settings-outline' },
 ];
 
 export default function HomeScreen() {
   const c = useColors();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const { i18n } = useTranslation();
+  const { t } = useTranslation();
   const hasProfile = useApp((state) => state.profile !== null);
-  const spanish = !(i18n.resolvedLanguage ?? i18n.language ?? 'es').toLowerCase().startsWith('en');
   const horizontal = width < 600 ? 16 : 20;
   const compact = width < 600;
 
@@ -48,7 +47,7 @@ export default function HomeScreen() {
   };
 
   const actionRow = (action: HomeAction, secondary: boolean) => {
-    const copy = spanish ? action.es : action.en;
+    const copy = { title: t(`homeCompact.actions.${action.id}.title`), body: t(`homeCompact.actions.${action.id}.body`) };
     return (
       <Pressable
         key={action.id}
@@ -98,11 +97,11 @@ export default function HomeScreen() {
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 36 }}>
             <Ionicons name="leaf-outline" size={compact ? 20 : 22} color={c.primary} />
             <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>
-              Come Feliz
+              {BRAND.appName}
             </Text>
           </View>
           <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.title, lineHeight: font.title + 7, fontWeight: '600' }}>
-            {spanish ? '¿Qué quieres hacer?' : 'What would you like to do?'}
+            {t('homeCompact.question')}
           </Text>
         </View>
 
@@ -110,8 +109,8 @@ export default function HomeScreen() {
           <Pressable
             onPress={() => router.push('/today')}
             accessibilityRole="button"
-            accessibilityLabel={spanish ? 'Tu día' : 'Your day'}
-            accessibilityHint={spanish ? 'Abre tus comidas y registros del día.' : "Opens today's meals and log."}
+            accessibilityLabel={t('homeCompact.yourDay')}
+            accessibilityHint={t('homeCompact.yourDayHint')}
             style={({ pressed }) => ({
               minHeight: 52,
               paddingHorizontal: compact ? 12 : 14,
@@ -129,10 +128,10 @@ export default function HomeScreen() {
             <Ionicons name="today-outline" size={22} color={c.primary} />
             <View style={{ flex: 1, gap: 2 }}>
               <Text style={{ color: c.text, fontSize: font.large, lineHeight: font.large + 5, fontWeight: '600' }}>
-                {spanish ? 'Tu día' : 'Your day'}
+                {t('homeCompact.yourDay')}
               </Text>
               <Text style={{ color: c.textMuted, fontSize: font.meta, lineHeight: font.meta + 5 }}>
-                {spanish ? 'Tus comidas, agua y registro diario.' : 'Your meals, water and daily log.'}
+                {t('homeCompact.yourDayBody')}
               </Text>
             </View>
             <Ionicons name="chevron-forward" size={20} color={c.primary} />
@@ -144,16 +143,14 @@ export default function HomeScreen() {
 
         <View style={{ gap: 6 }}>
           <Text accessibilityRole="header" style={{ color: c.text, fontWeight: '600', fontSize: font.body }}>
-            {spanish ? 'Más opciones' : 'More options'}
+            {t('homeCompact.moreOptions')}
           </Text>
           <Columns gap={6}>{SECONDARY.map((action) => actionRow(action, true))}</Columns>
         </View>
 
         {!hasProfile ? (
           <Text style={{ color: c.textMuted, fontSize: font.meta, lineHeight: font.meta + 5 }}>
-            {spanish
-              ? 'No se muestran registros, medidas, mensajes ni planes privados en modo invitado.'
-              : 'Guest mode does not show private logs, measurements, messages, or plans.'}
+            {t('homeCompact.guestNote')}
           </Text>
         ) : null}
       </ScrollView>

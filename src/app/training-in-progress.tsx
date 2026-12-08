@@ -1,13 +1,13 @@
 import { router, Stack, useLocalSearchParams, useNavigation, useRoute } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Button, PageHeader, Screen } from '../components/ui';
-import { currentLocale } from '../i18n';
 import { getAccountTransitionVersion, getActiveAppUserId, isAccountTransitioning, subscribeAccountTransition } from '../lib/accountState';
 import { verifyTrainingBridge } from '../lib/trainingRunBridge';
 
 export default function TrainingInProgressScreen() {
-  const es = currentLocale() === 'es';
+  const { t } = useTranslation();
   const navigation = useNavigation();
   const key = useRoute().key;
   const ticketValue = useLocalSearchParams<{ ticket?: string }>().ticket;
@@ -54,14 +54,14 @@ export default function TrainingInProgressScreen() {
   return (
     <Screen>
       <Stack.Screen options={{ title: '' }} />
-      <PageHeader title={es ? 'Entrenar' : 'Train'} />
+      <PageHeader title={t('trainingBridge.title')} />
       {ready ? (
-        <Button title={es ? 'Continuar rutina' : 'Continue routine'} icon="play-outline" onPress={() => { void changeRoute('continue'); }} />
+        <Button title={t('trainingBridge.continue')} icon="play-outline" onPress={() => { void changeRoute('continue'); }} />
       ) : (
-        <Button title={es ? 'Ir a Entrenar' : 'Go to Train'} onPress={fallback} />
+        <Button title={t('trainingBridge.goToTrain')} onPress={fallback} />
       )}
       {ready && (
-        <Button variant="secondary" title={es ? 'Registrar aparte' : 'Log separately'} icon="create-outline"
+        <Button variant="secondary" title={t('trainingBridge.logApart')} icon="create-outline"
           onPress={() => { void changeRoute('log'); }} />
       )}
     </Screen>
