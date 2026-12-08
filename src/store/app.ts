@@ -33,6 +33,11 @@ export type ReminderSettings = {
    * it only goes off once the phone allows notifications.
    */
   retoTips: boolean;
+  /**
+   * «Aviso de fin de plan» (L3-21, src/lib/planNotices.ts): one notice 5 days before a coach plan ends. On unless turned off;
+   * it only goes off once the phone allows notifications.
+   */
+  planEnd: boolean;
 };
 
 export const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6];
@@ -45,6 +50,7 @@ export const DEFAULT_REMINDERS: ReminderSettings = {
   quiet: { enabled: false, start: 22 * 60, end: 7 * 60 },
   days: ALL_DAYS,
   retoTips: true,
+  planEnd: true,
 };
 
 type AppState = {

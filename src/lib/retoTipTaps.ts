@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { Platform } from 'react-native';
 
 import { kvGet, kvSet } from '../db/repo';
+import { planNoticeRoute } from './planNotices';
 import { retoTipRoute } from './retoTips';
 
 /*
@@ -17,11 +18,14 @@ const HANDLED_KV = 'retoTipTapHandled';
 
 const dataOf = (response: Notifications.NotificationResponse) => response.notification.request.content.data;
 
+/** A challenge's tip opens that day; a plan notice (planNotices.ts, L3-21) opens «Mi plan». */
+const routeOf = (data: unknown) => retoTipRoute(data) ?? planNoticeRoute(data);
+
 /** Listens to taps while the app runs. Returns the cleanup. */
 export function listenRetoTipTaps(): () => void {
   if (Platform.OS === 'web') return () => {};
   const sub = Notifications.addNotificationResponseReceivedListener((response) => {
-    const route = retoTipRoute(dataOf(response));
+    const route = routeOf(dataOf(response));
     if (!route) return;
     void kvSet(HANDLED_KV, response.notification.request.identifier).catch(() => undefined);
     router.navigate(route);
@@ -35,7 +39,7 @@ export async function openLastRetoTipTap(now = Date.now()): Promise<void> {
   try {
     const last = await Notifications.getLastNotificationResponseAsync();
     if (!last) return;
-    const route = retoTipRoute(dataOf(last));
+    const route = routeOf(dataOf(last));
     if (!route) return;
     const sentAt = last.notification.date;
     if (typeof sentAt !== 'number' || !Number.isFinite(sentAt) || now - sentAt > RECENT_TAP_MS || sentAt > now + 60_000) return;

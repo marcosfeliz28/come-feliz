@@ -236,6 +236,24 @@ export default function RemindersScreen() {
         </>
       )}
 
+      {FEATURES.plansStore && FEATURES.chat && (
+        <>
+          <SectionTitle>{t('reminders.planSection')}</SectionTitle>
+          <Card style={{ paddingVertical: spacing.xs }}>
+            {/* L3-21: one notice 5 days before a coach plan ends (src/lib/planNotices.ts); on by default, no renewal by itself. */}
+            <ReminderRow
+              icon="calendar-outline"
+              title={t('reminders.planEnd')}
+              value={t('reminders.planEndValue')}
+              on={reminders.planEnd}
+              warning={reminders.planEnd ? blockedReason(null) : null}
+              switchLabel={t('reminders.planEndA11y')}
+              onToggle={(on) => apply({ ...reminders, planEnd: on }, on)}
+            />
+          </Card>
+        </>
+      )}
+
       <Card style={{ paddingVertical: spacing.xs }}>
         <ReminderRow
           icon="moon-outline"

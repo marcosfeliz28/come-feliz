@@ -13,6 +13,8 @@ import { checkinReminderPlan } from './checkinReminderSource';
 import { applyReminders, reminderTexts } from './notifications';
 import { setRetoTipSource } from './retoTips';
 import { retoTipPlan } from './retoTipSource';
+import { setPlanNoticeSource } from './planNotices';
+import { planNoticePlan } from './planNoticeSource';
 import { syncPlans } from './planSyncRunner';
 import { initPurchases, refreshPurchases } from './purchases';
 import { refreshAccessServices } from './accessServices';
@@ -22,6 +24,8 @@ import { subscribeLinkedAccount } from './accountState';
 setCheckinReminderSource(checkinReminderPlan);
 // The running challenge's daily tip at 8:00 (retoTips.ts), planned with the others.
 setRetoTipSource(retoTipPlan);
+// The coach plans' local notices (planNotices.ts: 5 days before the end), planned with the others.
+setPlanNoticeSource(planNoticePlan);
 
 /** Plan sync with the server: a no-op while the plans store is off; syncPlans never throws (offline is a status). */
 export function syncPlansInBackground() {
