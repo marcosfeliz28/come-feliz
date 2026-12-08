@@ -53,8 +53,9 @@ describe("the app's texts never say only Marcos reads", () => {
     const text = JSON.stringify([es, en]);
     expect(text).not.toMatch(/solo (?:tú y (?:Marcos|\{\{coach\}\})|(?:Marcos|\{\{coach\}\}) y tú)/i);
     expect(text).not.toMatch(/only (?:you and (?:Marcos|\{\{coach\}\})|(?:Marcos|\{\{coach\}\}) and you)/i);
-    expect(es.privacyInfo.leave11).toContain("tú y tu coach (Marcos Feliz o Génesis Vargas)");
-    expect(en.privacyInfo.leave11).toContain("you and your coach (Marcos Feliz or Génesis Vargas)");
+    // DM-01: both coaches share the Central key on purpose, so either can give support; the app says so.
+    expect(es.privacyInfo.leave11).toContain("tú y los dos coaches del equipo (Marcos Feliz y Génesis Vargas) pueden leer las respuestas para darte soporte");
+    expect(en.privacyInfo.leave11).toContain("you and both coaches on the team (Marcos Feliz and Génesis Vargas) can read your answers so either of them can support you");
   });
 });
 
@@ -77,3 +78,21 @@ describe("DM-02: the chat stays open 7 days after a plan ends (one constant)", (
     }
   });
 });
+
+describe("DM-01: both coaches can read and support every client (one shared Central key)", () => {
+  const { env } = makeEnv();
+  it("every app text about who reads the chat, the check-in, the photos and the form names both coaches, never «tu coach (… o …)»", () => {
+    const esReaders = [es.chat.private, es.checkin.private, es.checkin.photos.sendOn, es.privacyInfo.leave11, es.intake.subtitle];
+    const enReaders = [en.chat.private, en.checkin.private, en.checkin.photos.sendOn, en.privacyInfo.leave11, en.intake.subtitle];
+    for (const t of esReaders) expect(t).toMatch(/tú y los dos coaches del equipo \(Marcos Feliz y Génesis Vargas\).*para darte soporte/);
+    for (const t of enReaders) expect(t).toMatch(/you and both coaches on the team \(Marcos Feliz and Génesis Vargas\).*so either of them can support you/i);
+    const text = JSON.stringify([es, en]);
+    expect(text).not.toMatch(/tu coach \(Marcos Feliz o Génesis Vargas\)|your coach \(Marcos Feliz or Génesis Vargas\)/);
+  });
+
+  it("the policy says who reads: you and both coaches, for support", () => {
+    expect(renderLegalPage("privacy", "es", env)).toContain("Quién puede leerlos: tú y los dos coaches del equipo, para darte soporte.");
+    expect(renderLegalPage("privacy", "en", env)).toContain("Who can read them: you and both coaches on the team, so either of them can support you.");
+  });
+});
+

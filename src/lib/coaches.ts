@@ -2,7 +2,8 @@
  * The coaching team (audit point 65, docs/DISENO-DOS-COACHES.md): Marcos Feliz and Génesis Vargas sell and attend the
  * personalized plans together. Shared by the app and the Central; the server keeps the same roster
  * (server/src/lib/coaches.ts). Who attends a plan is a label the server stores per service: it changes the name the
- * client reads and the Central's filter, not who can read anything (one shared Central key for now).
+ * client reads and the Central's filter, not who can read anything: one shared Central key on purpose (owner, DM-01,
+ * 8 Dec 2026), so either coach can open and act on the other's clients to give support.
  */
 
 export const COACH_IDS = ['marcos', 'genesis'] as const;

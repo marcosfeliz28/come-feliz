@@ -168,3 +168,20 @@ describe('plan PDF in «Mi plan»', () => {
     await expect(fetchPlanPdf(async (_id, idx) => ({ box: forged[idx]!, total: forged.length }), session, ref)).rejects.toThrow();
   });
 });
+
+describe('DM-01: one shared Central key, either coach supports the other\'s clients', () => {
+  it('the filter only narrows the view: «all» lists every client and keeps who attends each one', () => {
+    const services = [
+      { client: 'm1', coach: 'marcos', state: 'active', createdAt: 2 },
+      { client: 'g1', coach: 'genesis', state: 'in_review', createdAt: 3 },
+    ];
+    const byClient = coachByClient(services);
+    const all = filterByCoach([{ client: 'm1' }, { client: 'g1' }], byClient, 'all');
+    expect(all.map((t) => [t.client, byClient.get(t.client)])).toEqual([['m1', 'marcos'], ['g1', 'genesis']]);
+    // Génesis looking at Marcos's clients (and back) only needs the filter: nothing else is gated by coach.
+    expect(filterByCoach(all, byClient, 'marcos').map((t) => t.client)).toEqual(['m1']);
+    expect(filterByCoach(all, byClient, 'genesis').map((t) => t.client)).toEqual(['g1']);
+    expect(isCoachFilter('all')).toBe(true);
+  });
+});
+
