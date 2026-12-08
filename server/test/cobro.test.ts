@@ -187,9 +187,10 @@ describe("services: restore, second account, refund", () => {
     ];
     expect((await sync(w)).status).toBe(200);
     expect((await sync(w)).status).toBe(200);
-    expect(servicesOf(w.d1, A).map((s) => [s.product, s.kind, s.state])).toEqual([
-      ["plan_4", "plan", "form_pending"],
+    // Both services are created in the same sync (same instant, random ids): compared sorted.
+    expect(servicesOf(w.d1, A).map((s) => [s.product, s.kind, s.state]).sort()).toEqual([
       ["guide_bulk", "guide", "assigned"],
+      ["plan_4", "plan", "form_pending"],
     ]);
     expect(w.d1.query("SELECT purchase_key, product FROM tool_purchases")).toEqual([{ purchase_key: "app_store:m1", product: "comefeliz_macros_avanzada" }]);
   });
