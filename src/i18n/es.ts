@@ -487,6 +487,11 @@ export const es = {
   },
   onboarding: {
     welcomeBack: 'Volver',
+    remindersTitle: '¿Te recordamos anotar?',
+    remindersBody: 'Un aviso suave a la hora de cada comida. Es opcional: si no quieres, toca «Ahora no».',
+    remindersHint: 'Puedes cambiar las horas o apagarlos cuando quieras en Ajustes › Recordatorios. El teléfono te pedirá permiso solo si tocas «Activar recordatorios».',
+    remindersOn: 'Activar recordatorios',
+    remindersLater: 'Ahora no',
     modeTitle: '¿Cómo quieres usar la app?',
     modeHint: 'Lo puedes cambiar después en Ajustes.',
     welcomeTitle: '¡Te damos la bienvenida a Come Feliz!',

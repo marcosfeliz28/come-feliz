@@ -9,21 +9,27 @@ import { LogoCEntrance } from '../components/LogoCEntrance';
 import { PAQUETE_OBJECTS } from '../components/paqueteUnico';
 import { TopInsetCover } from '../components/TopInsetCover';
 import { ActivityFields, AboutYouFields, GoalFields, GoalsProblemNote, MacroStyleFields, useProfileForm } from '../components/ProfileForm';
-import { Body, Button, Card, OptionCard, Small, Title } from '../components/ui';
+import { Body, Button, Card, IconButton, OptionCard, Small, Title } from '../components/ui';
 import { BRAND } from '../config';
 import { setWeight } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
-import { formatNumber, formatPercent } from '../lib/format';
+import { formatNumber, formatPercent, formatTime } from '../lib/format';
 import { GoalNotes } from '../components/GoalNotes';
 import { goalNotes } from '../lib/goalNotes';
 import { calculateGoals, macroPercents } from '../lib/nutrition';
 import { backOrHome, sanitizeReturnTo } from '../lib/navigation';
+import { applyReminders, ensurePermission, reminderTexts } from '../lib/notifications';
 import type { AppMode } from '../lib/types';
-import { useApp } from '../store/app';
-import { font, isWide, spacing, titleType, typeSize, useColors } from '../theme';
+import { useApp, type ReminderSettings } from '../store/app';
+import { font, isWide, spacing, titleType, type, typeSize, useColors } from '../theme';
 
-const STEPS = 5;
+/** L3-17: the last step offers meal reminders (never on the web, which has no notifications). */
+const REMINDER_STEP = 5;
+const STEPS = Platform.OS === 'web' ? 5 : 6;
+const MEALS = ['breakfast', 'lunch', 'dinner'] as const;
+type Meal = (typeof MEALS)[number];
+const DAY_MINUTES = 24 * 60;
 
 export default function OnboardingScreen() {
   const { t } = useTranslation();
@@ -37,6 +43,15 @@ export default function OnboardingScreen() {
   const saveProfile = useApp((s) => s.saveProfile);
   const setMode = useApp((s) => s.setMode);
   const setStartTab = useApp((s) => s.setStartTab);
+  const reminders = useApp((s) => s.reminders);
+  const setReminders = useApp((s) => s.setReminders);
+  // L3-17: three suggested times (the app's defaults), each one can be moved before turning them on.
+  const [times, setTimes] = useState<Record<Meal, number>>(() => ({
+    breakfast: reminders.breakfast.hour * 60 + reminders.breakfast.minute,
+    lunch: reminders.lunch.hour * 60 + reminders.lunch.minute,
+    dinner: reminders.dinner.hour * 60 + reminders.dinner.minute,
+  }));
+  const shift = (meal: Meal, delta: number) => setTimes((tm) => ({ ...tm, [meal]: (tm[meal] + delta + DAY_MINUTES) % DAY_MINUTES }));
   const [mode, chooseMode] = useState<AppMode>('simple');
   const form = useProfileForm();
   const [step, setStep] = useState(0);
@@ -55,8 +70,26 @@ export default function OnboardingScreen() {
     setStep((s) => Math.min(s + 1, STEPS - 1));
   };
 
-  const finish = async () => {
-    if (!profile || form.goalsProblem || form.lossBlocked) return;
+  /**
+   * L3-17: «Activar recordatorios». The permission is asked only here, after the tap. The choice is saved even if the phone
+   * says no (Recordatorios then explains how to allow them); whatever happens, the welcome ends.
+   */
+  const finishWithReminders = async () => {
+    if (!profile || form.goalsProblem || form.lossBlocked || saving) return;
+    setSaving(true);
+    try {
+      const at = (meal: Meal) => ({ enabled: true, hour: Math.floor(times[meal] / 60), minute: times[meal] % 60 });
+      const next: ReminderSettings = { ...reminders, breakfast: at('breakfast'), lunch: at('lunch'), dinner: at('dinner') };
+      await setReminders(next);
+      if (await ensurePermission().catch(() => false)) await applyReminders(next, reminderTexts(t)).catch(() => undefined);
+    } catch {
+      // A reminder that could not be set never stops the welcome.
+    }
+    await finish(true);
+  };
+
+  const finish = async (already = false) => {
+    if (!profile || form.goalsProblem || form.lossBlocked || (saving && !already)) return;
     setSaving(true);
     try {
       await setWeight(todayKey(), profile.weightKg);
@@ -157,11 +190,40 @@ export default function OnboardingScreen() {
           </>
         )}
 
+        {step === REMINDER_STEP && (
+          <>
+            <Title>{t('onboarding.remindersTitle')}</Title>
+            <Body muted>{t('onboarding.remindersBody')}</Body>
+            <Card style={{ gap: spacing.sm }}>
+              {MEALS.map((meal) => {
+                const name = t(`meals.${meal}`);
+                return (
+                  <View key={meal} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
+                    <Text style={{ flex: 1, color: c.text, ...type.bodyStrong }}>{name}</Text>
+                    <IconButton icon="remove-circle-outline" label={t('reminders.earlier', { meal: name })} onPress={() => shift(meal, -15)} />
+                    <Text accessibilityLiveRegion="polite" style={{ color: c.text, ...type.subtitle, minWidth: 64, textAlign: 'center' }}>
+                      {formatTime(Math.floor(times[meal] / 60), times[meal] % 60)}
+                    </Text>
+                    <IconButton icon="add-circle-outline" label={t('reminders.later', { meal: name })} onPress={() => shift(meal, 15)} />
+                  </View>
+                );
+              })}
+            </Card>
+            <Small>{t('onboarding.remindersHint')}</Small>
+          </>
+        )}
+
         <View style={{ gap: spacing.md, marginTop: 'auto' }}>
           {step < STEPS - 1 ? (
             <Button title={step === 0 ? t('onboarding.start') : t('common.next')} onPress={next} icon={step === 0 ? undefined : 'arrow-forward'} />
+          ) : step === REMINDER_STEP ? (
+            <>
+              <Button title={t('onboarding.remindersOn')} onPress={() => void finishWithReminders()} loading={saving} icon="notifications-outline" />
+              {/* «Ahora no» ends the welcome without asking for anything. */}
+              <Button title={t('onboarding.remindersLater')} variant="secondary" onPress={() => void finish()} disabled={saving} />
+            </>
           ) : (
-            <Button title={t('onboarding.finish')} onPress={finish} loading={saving} icon="checkmark" />
+            <Button title={t('onboarding.finish')} onPress={() => void finish()} loading={saving} icon="checkmark" />
           )}
           {/* The welcome also has a way out (Dot's web review, 6 Dec 2026): where the person came from, or Inicio. */}
           <Button

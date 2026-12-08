@@ -8,6 +8,7 @@ import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'rea
 import OnboardingScreen from '../../app/onboarding';
 import { aboutFieldMessage, birthYearError } from '../../components/ProfileForm';
 import i18n from '../../i18n';
+import { useApp } from '../../store/app';
 
 jest.mock('react-native-reanimated', () => ({ getUseOfValueInStyleWarning: () => null }));
 const mockCanGoBack = { value: true };
@@ -22,6 +23,20 @@ jest.mock('@expo/vector-icons', () => {
   const icon = () => mockReact.createElement('Icon');
   return { Ionicons: icon, MaterialCommunityIcons: icon };
 });
+
+jest.mock('../../db/repo', () => ({
+  ...jest.requireActual('../../db/repo'),
+  setWeight: jest.fn(async () => undefined),
+  kvSet: jest.fn(async () => undefined),
+  kvSetMany: jest.fn(async () => undefined),
+}));
+jest.mock('expo-notifications', () => ({
+  ...jest.requireActual('expo-notifications'),
+  getPermissionsAsync: jest.fn(async () => ({ granted: false, canAskAgain: true })),
+  requestPermissionsAsync: jest.fn(async () => ({ granted: false, canAskAgain: false })),
+  setNotificationChannelAsync: jest.fn(async () => undefined),
+  AndroidImportance: { DEFAULT: 3 },
+}));
 
 const mockRouter = (jest.requireMock('expo-router') as { router: Record<string, jest.Mock> }).router;
 let root: ReactTestRenderer | null = null;
@@ -122,5 +137,71 @@ describe('field messages', () => {
     expect(i18n.t('profile.birthYearMissing')).toBe('Enter your year of birth with 4 digits, for example 1990.');
     expect(i18n.t('onboarding.welcomeBack')).toBe('Go back');
     expect(i18n.t('common.loadingApp')).toBe('Loading Come Feliz…');
+  });
+});
+
+describe('L3-17: optional reminders at the end', () => {
+  const notifications = jest.requireMock('expo-notifications') as { requestPermissionsAsync: jest.Mock; getPermissionsAsync: jest.Mock };
+  const typeIn = (placeholder: string, value: string) => {
+    const box = root!.root.findAllByType(TextInput).find((n) => n.props.placeholder === placeholder)!;
+    act(() => box.props.onChangeText(value));
+  };
+  async function toReminders() {
+    await mount();
+    press('Empezar');
+    typeIn('1990', '1990');
+    typeIn('5', '5');
+    typeIn('6', '6');
+    typeIn('160', '160');
+    const adult = root!.root.findAll((n) => n.props.accessibilityLabel === i18n.t('profile.adultConfirm', { age: 18 }) && typeof n.props.onPress === 'function')[0]!;
+    act(() => adult.props.onPress());
+    press('Siguiente');
+    press('Siguiente');
+    press('Siguiente');
+    press('Siguiente');
+    expect(texts()).toContain(i18n.t('onboarding.remindersTitle'));
+    expect(texts()).toContain(i18n.t('onboarding.step', { current: 5, total: 5 }));
+  }
+
+  beforeEach(() => {
+    notifications.requestPermissionsAsync.mockClear();
+    notifications.getPermissionsAsync.mockClear();
+    useApp.setState({ profile: null, reminders: { ...useApp.getState().reminders, breakfast: { enabled: false, hour: 8, minute: 0 } } });
+  });
+
+  it('shows three suggested times that can be moved, and asks for nothing until a tap', async () => {
+    await toReminders();
+    expect(texts()).toEqual(expect.arrayContaining(['08:00', '12:30', '19:00']));
+    const later = root!.root.findAll((n) => n.props.accessibilityLabel === i18n.t('reminders.later', { meal: i18n.t('meals.breakfast') }) && typeof n.props.onPress === 'function')[0]!;
+    act(() => later.props.onPress());
+    expect(texts()).toContain('08:15');
+    expect(notifications.requestPermissionsAsync).not.toHaveBeenCalled();
+  });
+
+  it('«Ahora no» ends the welcome without asking for permission or turning anything on', async () => {
+    await toReminders();
+    await act(async () => {
+      button(i18n.t('onboarding.remindersLater')).props.onPress();
+      await new Promise((r) => setTimeout(r, 0));
+    });
+    expect(notifications.requestPermissionsAsync).not.toHaveBeenCalled();
+    expect(useApp.getState().reminders.breakfast.enabled).toBe(false);
+    expect(useApp.getState().profile).not.toBeNull();
+    expect(mockRouter.replace).toHaveBeenCalled();
+  });
+
+  it('«Activar recordatorios» asks once, after the tap, saves the times and ends the welcome even if the phone says no', async () => {
+    await toReminders();
+    const later = root!.root.findAll((n) => n.props.accessibilityLabel === i18n.t('reminders.later', { meal: i18n.t('meals.dinner') }) && typeof n.props.onPress === 'function')[0]!;
+    act(() => later.props.onPress());
+    expect(notifications.requestPermissionsAsync).not.toHaveBeenCalled();
+    await act(async () => {
+      button(i18n.t('onboarding.remindersOn')).props.onPress();
+      await new Promise((r) => setTimeout(r, 0));
+    });
+    expect(notifications.requestPermissionsAsync).toHaveBeenCalledTimes(1);
+    expect(useApp.getState().reminders).toMatchObject({ breakfast: { enabled: true, hour: 8, minute: 0 }, dinner: { enabled: true, hour: 19, minute: 15 } });
+    expect(useApp.getState().profile).not.toBeNull();
+    expect(mockRouter.replace).toHaveBeenCalled();
   });
 });

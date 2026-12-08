@@ -489,6 +489,11 @@ export const en: Translation = {
   },
   onboarding: {
     welcomeBack: 'Go back',
+    remindersTitle: 'Want a reminder to log?',
+    remindersBody: 'A gentle nudge at each meal time. It is optional: if you would rather not, tap “Not now”.',
+    remindersHint: 'You can change the times or turn them off any time in Settings › Reminders. The phone asks for permission only if you tap “Turn on reminders”.',
+    remindersOn: 'Turn on reminders',
+    remindersLater: 'Not now',
     modeTitle: 'How do you want to use the app?',
     modeHint: 'You can change it later in Settings.',
     welcomeTitle: 'Welcome to Come Feliz!',
