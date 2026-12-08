@@ -228,10 +228,22 @@ type GButtonProps = {
   style?: StyleProp<ViewStyle>;
 };
 
+/**
+ * A button's fill and text color. The secondary button sits on `raised` (the app's surfaceAlt), so its text is the app's
+ * `text`, a measured pair (4.5:1 or more in light and dark). It used to take `onButton`, the text of the coral primary
+ * button: white on beige in light, dark green on dark green in dark, so «Deshacer» after «Lo comí» looked switched off
+ * (QA 52, emulators C and D). Pure, for tests.
+ */
+export function gButtonColors(variant: NonNullable<GButtonProps['variant']>, off: boolean): { bg: string; fg: string } {
+  if (off) return { bg: galaxy.raised, fg: galaxy.textMuted };
+  if (variant === 'primary') return { bg: galaxy.button, fg: galaxy.onButton };
+  if (variant === 'secondary') return { bg: galaxy.raised, fg: galaxy.text };
+  return { bg: 'transparent', fg: galaxy.food };
+}
+
 export function GButton({ title, onPress, icon, variant = 'primary', disabled, loading, small, accessibilityLabel, style }: GButtonProps) {
   const off = !!disabled && !loading;
-  const bg = off ? galaxy.raised : variant === 'primary' ? galaxy.button : variant === 'secondary' ? galaxy.raised : 'transparent';
-  const fg = off ? galaxy.textMuted : variant === 'ghost' ? galaxy.food : galaxy.onButton;
+  const { bg, fg } = gButtonColors(variant, off);
   return (
     <Pressable
       onPress={onPress}
