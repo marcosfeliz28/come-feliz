@@ -27,15 +27,28 @@ export const SERVICE_STATE_NAMES: Record<string, string> = {
   active: 'Activo',
   paused: 'En pausa',
   not_viable: 'No viable',
+  refunded: 'Reembolsado',
 };
 
-/** The sections of the list, in order. A state not listed here (deleted, unknown) is not shown. */
+/**
+ * The sections of the list, in order. A state not listed here (deleted, unknown) is not shown. A refunded plan (the store
+ * refunded the purchase; the server marks it with the RevenueCat webhook) has its own section, so it never just vanishes.
+ */
 export const TODO_GROUPS = [
   { title: 'Por preparar', states: ['in_review'] },
   { title: 'Esperando formulario', states: ['form_pending'] },
   { title: 'Entregados', states: ['delivered', 'active', 'paused'] },
   { title: 'No viables', states: ['not_viable'] },
+  { title: 'Reembolsados', states: ['refunded'] },
 ] as const;
+
+/** The note on a refunded plan's row: whether Marcos still had a draft for it (nothing to finish any more). */
+export function refundedNote(state: string, hasDraft: boolean): string | null {
+  if (state !== 'refunded') return null;
+  return hasDraft
+    ? 'Reembolsado: la tienda devolvió el pago. Tenías un borrador sin entregar; ya no hace falta terminarlo.'
+    : 'Reembolsado: la tienda devolvió el pago. No hay nada que preparar ni entregar.';
+}
 
 export function groupServices<T extends { state: string }>(list: readonly T[]): { title: string; items: T[] }[] {
   return TODO_GROUPS.map((g) => ({ title: g.title, items: list.filter((s) => (g.states as readonly string[]).includes(s.state)) }));

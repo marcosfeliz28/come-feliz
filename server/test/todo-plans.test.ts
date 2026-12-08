@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { CoachClient, createCoachKeys } from "../../coach-app/src/core";
-import { byUrgency, CHANGES_MAX, cleanDraft, cleanDrafts, DRAFT_LIMITS, draftHasContent, draftToPlan, emptyDraft, groupServices, intakeLocale, planProblem, planToDraft, productLabel, renewalChain, templateToDraft, todoCountdown, versionDraftToPlan, type PlanDraft } from "../../coach-app/src/todoPlans";
+import { byUrgency, CHANGES_MAX, cleanDraft, cleanDrafts, DRAFT_LIMITS, draftHasContent, draftToPlan, emptyDraft, groupServices, intakeLocale, planProblem, planToDraft, productLabel, refundedNote, renewalChain, SERVICE_STATE_NAMES, templateToDraft, todoCountdown, versionDraftToPlan, type PlanDraft } from "../../coach-app/src/todoPlans";
 import { canonicalOwnId, exerciseNameIndex } from "../../src/lib/ownExercises";
 import { PLAN_TEMPLATE_IDS, planTemplate } from "../../src/lib/planTemplates";
 import { provisionalQuestions } from "../../src/lib/intakeQuestions";
@@ -33,13 +33,25 @@ describe("Planes por hacer: the list", () => {
       { id: "d", state: "not_viable" },
       { id: "e", state: "deleted" },
       { id: "f", state: "in_review" },
+      { id: "g", state: "refunded" },
     ]);
     expect(groups.map((g) => [g.title, g.items.map((s) => s.id)])).toEqual([
       ["Por preparar", ["b", "f"]],
       ["Esperando formulario", ["a"]],
       ["Entregados", ["c"]],
       ["No viables", ["d"]],
+      ["Reembolsados", ["g"]],
     ]);
+  });
+
+  it("shows refunded plans in their own labelled group (DS-058), never silently dropped", () => {
+    const groups = groupServices([{ id: "r", state: "refunded" }]);
+    expect(groups.find((g) => g.title === "Reembolsados")!.items.map((s) => s.id)).toEqual(["r"]);
+    expect(groups.filter((g) => g.title !== "Reembolsados").every((g) => g.items.length === 0)).toBe(true);
+    expect(SERVICE_STATE_NAMES.refunded).toBe("Reembolsado");
+    expect(refundedNote("refunded", true)).toMatch(/borrador/);
+    expect(refundedNote("refunded", false)).toMatch(/Reembolsado/);
+    expect(refundedNote("in_review", true)).toBeNull();
   });
 
   it("names the plan type and its length from the catalogue (weeks for an unknown product)", () => {

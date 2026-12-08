@@ -13,7 +13,7 @@ import { type PlanContent } from '../../../src/lib/planContent';
 import { LEGACY_TEMPLATE_DAYS, TEMPLATE_DAYS } from '../../../src/lib/guideTemplate';
 import { TIP_MAX_CHARS } from '../../../src/lib/guideTips';
 import { COACH_IDS, COACHES, coachIdOf, filterByCoach, isCoachFilter, type CoachFilter, type CoachId } from '../../../src/lib/coaches';
-import { byUrgency, CHANGES_MAX, draftHasContent, draftToPlan, emptyDay, emptyDraft, groupServices, MEAL_NAMES as PLAN_MEALS, planProblem, planToDraft, productLabel, SERVICE_STATE_NAMES, todoCountdown, versionDraftToPlan, templateToDraft, type DayDraft, type LibraryExercise, type PlanDraft } from '../todoPlans';
+import { byUrgency, CHANGES_MAX, draftHasContent, draftToPlan, emptyDay, emptyDraft, groupServices, MEAL_NAMES as PLAN_MEALS, planProblem, refundedNote, planToDraft, productLabel, SERVICE_STATE_NAMES, todoCountdown, versionDraftToPlan, templateToDraft, type DayDraft, type LibraryExercise, type PlanDraft } from '../todoPlans';
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 type Central = { invoke<T>(channel: string, ...args: unknown[]): Promise<Result<T>>; onChanged(fn: () => void): void };
@@ -1129,11 +1129,12 @@ function dueLine(s: TodoService): HTMLElement | null {
 function todoRow(s: TodoService): HTMLElement {
   const date = s.startDate ? `empieza ${s.startDate}` : `comprado ${when(s.createdAt)}`;
   const kept = todoDrafts.get(s.id);
-  const draft = !kept ? '' : s.state === 'in_review' ? ' · borrador guardado' : kept.version !== undefined ? ` · borrador de la versión ${kept.version}` : '';
+  const draft = !kept || s.state === 'refunded' ? '' : s.state === 'in_review' ? ' · borrador guardado' : kept.version !== undefined ? ` · borrador de la versión ${kept.version}` : '';
   const row = el('div', { class: 'msg wide todo-row', tabIndex: 0, role: 'button' },
     el('strong', { textContent: `${s.test ? '[Prueba] ' : ''}${s.name ?? shortId(s.client)}` }),
     el('small', { class: 'muted', textContent: `${productLabel(s.product, s.weeks)}${s.renewalOf ? ((s.reusesForm ?? (s.hasIntake && s.intakeAt == null)) ? ' · renovación (usa el formulario anterior)' : ' · renovación') : ''} · ${date}${s.hasIntake ? '' : ' · sin formulario'}${draft} · atiende ${COACHES[coachIdOf(s.coach)].first}` }),
     dueLine(s),
+    s.state === 'refunded' ? el('small', { class: 'muted', textContent: refundedNote(s.state, kept !== undefined) ?? '' }) : null,
     // Never two plans at once (audit E9): the server refuses to deliver this one while the other is open.
     s.concurrent ? el('small', { class: 'error', textContent: 'Este cliente ya tiene otro plan abierto: un cliente no puede tener dos planes a la vez. No se puede entregar este hasta que el otro termine o se marque como no viable.' }) : null,
   );
