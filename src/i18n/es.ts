@@ -2429,6 +2429,7 @@ export const es = {
       sourceTypeLabel: 'Etiqueta de un producto',
       sourceTypePublication: 'Publicación indexada',
       sourceTypeDocument: 'Documento de referencia',
+      checkedOn: 'Revisado el {{date}}',
       newTab: ' · nueva pestaña',
       pdfNewTab: ' · PDF, nueva pestaña',
       opensInBrowser: ' · se abre en el navegador',

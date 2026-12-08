@@ -22,6 +22,7 @@ import {
 } from '../components/supplementsEditorial';
 import { Text } from '../components/typography';
 import { currentLocale } from '../i18n';
+import { formatDayMonthYear } from '../lib/format';
 import { openPage } from '../lib/links';
 import { useSupplementsTaking } from '../lib/useSupplementsTaking';
 import { allSupplements, supplementById } from '../lib/supplementCatalog';
@@ -409,6 +410,8 @@ export default function SupplementScreen() {
             <View key={i} style={i > 0 ? { marginTop: 14, paddingTop: 14, borderTopWidth: 1, borderTopColor: c.edBorder } : undefined}>
               <Meta>{t(SOURCE_TYPE_KEY[sourceType(src)])}</Meta>
               {sourceLink(src)}
+              {/* L3-04: the day a person last opened and confirmed this link (set by hand; a failed check never changes it). */}
+              {src.checkedAt ? <Meta>{t('supplements.ed.checkedOn', { date: formatDayMonthYear(src.checkedAt, locale) })}</Meta> : null}
             </View>
           ))}
         </View>

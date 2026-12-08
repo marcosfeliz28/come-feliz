@@ -76,6 +76,11 @@ export function formatDateShort(key: string, locale: Locale): string {
 }
 
 /** e.g. "30/09/2026". */
+/** Day, month and year in words: «7 de diciembre de 2026» / «December 7, 2026» (L3-04). */
+export function formatDayMonthYear(key: string, locale: Locale): string {
+  return new Intl.DateTimeFormat(intlLocale(locale), { day: 'numeric', month: 'long', year: 'numeric' }).format(fromDateKey(key));
+}
+
 export function formatDateFull(key: string | Date, locale: Locale): string {
   const date = typeof key === 'string' ? fromDateKey(key) : key;
   return new Intl.DateTimeFormat(intlLocale(locale), { day: '2-digit', month: '2-digit', year: 'numeric' }).format(date);

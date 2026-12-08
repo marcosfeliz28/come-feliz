@@ -2431,6 +2431,7 @@ export const en: Translation = {
       sourceTypeLabel: 'Product label',
       sourceTypePublication: 'Indexed publication',
       sourceTypeDocument: 'Reference document',
+      checkedOn: 'Checked on {{date}}',
       newTab: ' · new tab',
       pdfNewTab: ' · PDF, new tab',
       opensInBrowser: ' · opens in the browser',
