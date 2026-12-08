@@ -3133,6 +3133,7 @@ export const en: Translation = {
         identity: 'We couldn’t confirm your account with the store. Check your connection and try again.',
         otherPlan: 'You already have another coach plan running. When it ends, you can buy this one. To keep going with the same one, renew it when it ends: you won’t have to fill in the form again.',
         weekFull: 'This week’s spots are full; please try again on Monday.',
+        noAnswer: 'We couldn’t check this week’s spots. The store didn’t open and you weren’t charged. Check your connection and tap «Retry».',
         planNotStarted: 'You already bought this plan and it hasn’t started yet. Finish that one first; when it ends, you can renew it without filling in the form again.',
       },
       notEligibleTitle: 'Not for you right now',

@@ -157,7 +157,8 @@ export default function PlanEligibilityScreen() {
       if (kind === 'plan') {
         const cap = await plansCapacity(product, true).catch(() => null);
         if (!cap || cap.full) {
-          setBuyProblem(cap ? 'weekFull' : 'store');
+          // No answer from the server: nothing was charged and no sheet opens; the button becomes «Reintentar» (L2-13).
+          setBuyProblem(cap ? 'weekFull' : 'noAnswer');
           return;
         }
         held = cap.held;
@@ -236,7 +237,7 @@ export default function PlanEligibilityScreen() {
               <FormButton title={t('plans.eligibility.checkAgain')} busy={buying} onPress={recheck} />
             </>
           ) : canBuy ? (
-            <FormButton title={t('plans.eligibility.buy')} busy={buying} onPress={buy} />
+            <FormButton title={buyProblem === 'noAnswer' ? t('common.retry') : t('plans.eligibility.buy')} busy={buying} onPress={buy} />
           ) : preview ? (
             <FormButton title={t('plans.eligibility.buySoon')} disabled />
           ) : null}
@@ -258,7 +259,7 @@ export default function PlanEligibilityScreen() {
   );
 }
 
-type BuyProblem = 'account' | 'store' | 'pending' | 'identity' | 'otherPlan' | 'planNotStarted' | 'weekFull';
+type BuyProblem = 'account' | 'store' | 'pending' | 'identity' | 'otherPlan' | 'planNotStarted' | 'weekFull' | 'noAnswer';
 const PENDING_KV = 'planPurchasePending';
 /** A «paid, confirming» note older than this is dropped, so a lost answer for a payment that never happened cannot lock the button. */
 const PENDING_MAX_MS = 24 * 3_600_000;

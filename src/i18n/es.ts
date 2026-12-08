@@ -3131,6 +3131,7 @@ export const es = {
         identity: 'No pudimos confirmar tu cuenta con la tienda. Revisa tu conexión e inténtalo de nuevo.',
         otherPlan: 'Ya tienes otro plan con coach en curso. Cuando termine, podrás comprar este. Si quieres seguir con el mismo, renuévalo al terminar: no tendrás que repetir el formulario.',
         weekFull: 'Cupos de esta semana completos; vuelve a intentarlo el lunes.',
+        noAnswer: 'No pudimos comprobar los cupos de esta semana. No se abrió la tienda y no se te cobró nada. Revisa tu conexión y toca «Reintentar».',
         planNotStarted: 'Ya compraste este plan y todavía no ha empezado. Termina ese primero; al terminar, podrás renovarlo sin repetir el formulario.',
       },
       notEligibleTitle: 'Ahora no es para ti',

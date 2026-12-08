@@ -185,6 +185,30 @@ describe('the requirements hold a weekly slot for every new plan line before pay
   });
 });
 
+describe('the server does not answer the weekly-slot check (L2-13)', () => {
+  it.each(['plan_4', 'gluteos_8', 'rutina_4'])('%s: no store sheet, a clear note and «Reintentar», which asks again', async (product) => {
+    mockParams = { product };
+    mockPlansStore = true;
+    mockCapacity.mockRejectedValue(new Error('timeout'));
+    await render(<PlanEligibilityScreen />);
+    await pressByText('Comprobar requisitos');
+    await pressByText(i18n.t('plans.eligibility.buy'));
+    expect(mockCapacity).toHaveBeenCalledWith(product, true);
+    expect(mockLoadPlanProduct).not.toHaveBeenCalled();
+    expect(mockPurchase).not.toHaveBeenCalled();
+    expect(mockRelease).not.toHaveBeenCalled();
+    expect(allText()).toContain(i18n.t('plans.eligibility.buyProblem.noAnswer'));
+    expect(allText()).toContain(i18n.t('common.retry'));
+    expect(allText()).not.toContain(i18n.t('plans.eligibility.buy'));
+    // The server is back: «Reintentar» holds the slot and only then asks the store.
+    mockCapacity.mockResolvedValue({ full: false, held: true, limit: 10, used: 3 });
+    mockLoadPlanProduct.mockResolvedValue(null);
+    await pressByText(i18n.t('common.retry'));
+    expect(mockCapacity).toHaveBeenCalledTimes(2);
+    expect(mockLoadPlanProduct).toHaveBeenCalled();
+  });
+});
+
 describe('a cancelled or failed payment gives the weekly slot back at once (L1-07)', () => {
   async function buyWith(product: string, outcome: unknown, storeProduct: unknown = { identifier: 'x', priceString: 'RD$ 1' }) {
     mockParams = { product };
