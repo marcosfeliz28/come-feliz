@@ -1,0 +1,10 @@
+../cand20-assets/qa-c20.apk (apk): 228.69 MiB en disco, 3161 archivos, 285.90 MiB sin comprimir
+  image                     83.86 MiB  (1740 archivos, 83.86 MiB sin comprimir)
+  video                     37.58 MiB  (93 archivos, 37.58 MiB sin comprimir)
+  native:x86_64             29.53 MiB  (28 archivos, 29.53 MiB sin comprimir)
+  native:arm64-v8a          27.97 MiB  (28 archivos, 27.97 MiB sin comprimir)
+  dex                       25.18 MiB  (8 archivos, 69.64 MiB sin comprimir)
+  js                         9.37 MiB  (1 archivos, 9.37 MiB sin comprimir)
+  other                      5.54 MiB  (186 archivos, 6.79 MiB sin comprimir)
+  font                       3.52 MiB  (25 archivos, 7.12 MiB sin comprimir)
+  resources-table            2.59 MiB  (1 archivos, 2.59 MiB sin comprimir)
