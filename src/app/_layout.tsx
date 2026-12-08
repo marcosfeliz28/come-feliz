@@ -288,6 +288,7 @@ export default function RootLayout() {
             <Stack.Screen name="month" options={{ title: '' }} />
             <Stack.Screen name="privacy-info" options={{ title: '' }} />
             <Stack.Screen name="new-phone" options={{ title: '' }} />
+            <Stack.Screen name="key-check" options={{ title: '' }} />
             <Stack.Screen name="progress-photos" options={{ title: t('progressPhotos.title') }} />
             <Stack.Screen name="premium" options={{ title: '' }} />
             <Stack.Screen name="redeem" options={{ title: '' }} />

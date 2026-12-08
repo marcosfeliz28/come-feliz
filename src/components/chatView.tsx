@@ -57,6 +57,8 @@ export type ChatViewProps = {
   onRetryLoad: () => void;
   onGoSettings: () => void;
   onWhatsApp: () => void;
+  /** L3-32: opens «Código de seguridad del chat» (src/app/key-check.tsx); without it no button is drawn. */
+  onKeyCheck?: () => void;
   onCheckin: () => void;
   onTogglePush: (on: boolean) => void;
   onRecord: () => void;
@@ -421,6 +423,7 @@ export function ChatView(p: ChatViewProps) {
         action={
           <>
             <ChatButton title={t('chat.whatsappWrite')} onPress={p.onWhatsApp} />
+            {p.onKeyCheck && <ChatButton title={t('keyCheck.open')} tone="secondary" icon="shield-checkmark-outline" onPress={p.onKeyCheck} />}
             <ChatButton title={t('common.retry')} tone="secondary" onPress={p.onRetryLoad} />
           </>
         }
@@ -536,6 +539,7 @@ export function ChatView(p: ChatViewProps) {
         <View style={{ gap: 12, marginTop: 24 }}>
           <ChatButton title={t('chat.whatsapp')} tone="quiet" onPress={p.onWhatsApp} />
           <ChatButton title={t('checkin.open')} tone="secondary" icon="clipboard-outline" onPress={p.onCheckin} />
+          {p.onKeyCheck && <ChatButton title={t('keyCheck.open')} tone="quiet" icon="shield-checkmark-outline" onPress={p.onKeyCheck} />}
         </View>
       </>
     );

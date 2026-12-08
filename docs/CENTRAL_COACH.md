@@ -103,3 +103,22 @@ avise «aplicación desconocida». La firma cuesta dinero; se decide antes de en
 
 Cada tanda termina con pruebas, la tabla de archivos (CLAUDE.md) y una entrada en `AUDITORIA.md`. Nada se
 despliega ni se publica sin el permiso del dueño, que el 19 de octubre dio para todo lo que Claude pueda hacer.
+
+## Cambio de llave de un cliente (L3-32) y reenvío del plan (L1-17)
+
+Decisión del 8 de diciembre de 2026. CL-039 se queda en L3-32; CL-040 se separó y es L1-17 (puerta 1B).
+
+- **L3-32, mitad del teléfono (hecha).** La app enseña el código de seguridad de la llave del chat de ese teléfono, el mismo
+  que la Central calcula para el cliente (`safetyCode`, `src/lib/e2e.ts`), en «Código de seguridad del chat»
+  (`src/app/key-check.tsx`). Son 3 pasos: el código, un texto listo para copiar o enviar por WhatsApp, y qué hace el coach.
+  Se llega desde el chat y desde los avisos de llave cambiada de Mi plan y del chequeo. Si el teléfono avisó de que cambió la
+  llave del coach, el texto lleva también el código que llegó. El teléfono nunca acepta una llave nueva del coach desde ahí.
+- **L3-32, mitad de la Central (pendiente, lote de la Central).** Hoy el aviso `ClientKeyChanged`
+  (`coach-app/src/main.ts`, `friendly`) pide comparar los códigos «por otro medio». Falta el asistente de 3 pasos:
+  1. pedir por WhatsApp el código que el cliente ve en «Código de seguridad del chat», con un texto listo para copiar;
+  2. comparar ese código con el «código nuevo» que muestra la Central;
+  3. aceptar la llave solo si coinciden.
+- **L1-17 (no hecho; no es parte de L3-32).** Ni la Central ni el servidor tienen reenvío (`coach-app/src`, `server/src` y `src`
+  no contienen «reenviar» ni «resend»). Antes hay que comprobar, con un cliente de prueba que cambia de teléfono, si de verdad
+  no puede abrir su plan. Si no puede, al aceptar la llave nueva la Central ofrecerá «Reenviar el plan, versión N» con el
+  contenido guardado, solo después de comprobar la llave.
